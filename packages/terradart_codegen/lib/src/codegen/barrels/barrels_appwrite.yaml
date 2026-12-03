@@ -112,6 +112,12 @@ barrels:
   domain:
     doc: |-
       /// `domain` factories, added by the weekly schema bump.
+  escalation:
+    doc: |-
+      /// `escalation` factories, added by the weekly schema bump.
+  monitor:
+    doc: |-
+      /// `monitor` factories, added by the weekly schema bump.
   project:
     doc: |-
       /// Appwrite projects and project API keys (organization-scoped).
