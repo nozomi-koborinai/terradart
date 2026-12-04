@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermVirtualHubBgpConnectionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_virtual_hub_bgp_connection`.
+///
+/// Manages a BGP Connection for a Virtual Hub.
 final class AzurermVirtualHubBgpConnection extends Resource {
   static const String tfType = 'azurerm_virtual_hub_bgp_connection';
 

@@ -570,6 +570,8 @@ final class SentinelAlertRuleNrtSentinelEntityMapping {
 }
 
 /// Factory wrapper for `azurerm_sentinel_alert_rule_nrt`.
+///
+/// Manages a Sentinel NRT Alert Rule.
 final class AzurermSentinelAlertRuleNrt extends Resource {
   static const String tfType = 'azurerm_sentinel_alert_rule_nrt';
 

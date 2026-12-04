@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermSynapseSqlPoolWorkloadGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_synapse_sql_pool_workload_group`.
+///
+/// Manages a Synapse SQL Pool Workload Group.
 final class AzurermSynapseSqlPoolWorkloadGroup extends Resource {
   static const String tfType = 'azurerm_synapse_sql_pool_workload_group';
 

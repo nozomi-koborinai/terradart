@@ -82,6 +82,8 @@ extension type const DataFactoryDatasetMysqlType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_data_factory_dataset_mysql`.
+///
+/// Manages a MySQL Dataset inside an Azure Data Factory.
 final class AzurermDataFactoryDatasetMysql extends Resource {
   static const String tfType = 'azurerm_data_factory_dataset_mysql';
 

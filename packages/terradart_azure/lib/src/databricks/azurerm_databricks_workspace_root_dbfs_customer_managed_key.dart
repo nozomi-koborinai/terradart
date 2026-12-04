@@ -10,6 +10,9 @@ const Set<String>
 _azurermDatabricksWorkspaceRootDbfsCustomerManagedKeySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_databricks_workspace_root_dbfs_customer_managed_key`.
+///
+/// Manages a Customer Managed Key for the Databricks Workspaces Root Databricks
+/// File System (DBFS).
 final class AzurermDatabricksWorkspaceRootDbfsCustomerManagedKey
     extends Resource {
   static const String tfType =

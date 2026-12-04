@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermNetworkWatcherSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_network_watcher`.
+///
+/// Manages a Network Watcher.
 final class AzurermNetworkWatcher extends Resource {
   static const String tfType = 'azurerm_network_watcher';
 

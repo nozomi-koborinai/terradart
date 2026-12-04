@@ -81,6 +81,8 @@ final class StorageAccountNetworkRulesPrivateLinkAccess {
 }
 
 /// Factory wrapper for `azurerm_storage_account_network_rules`.
+///
+/// Manages network rules inside of an Azure Storage Account.
 final class AzurermStorageAccountNetworkRules extends Resource {
   static const String tfType = 'azurerm_storage_account_network_rules';
 

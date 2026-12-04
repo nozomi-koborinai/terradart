@@ -179,6 +179,8 @@ final class PrivateEndpointPrivateConnectionResourceId
 }
 
 /// Factory wrapper for `azurerm_private_endpoint`.
+///
+/// Manages a Private Endpoint.
 final class AzurermPrivateEndpoint extends Resource {
   static const String tfType = 'azurerm_private_endpoint';
 

@@ -87,6 +87,8 @@ final class DatadogMonitorUser {
 }
 
 /// Factory wrapper for `azurerm_datadog_monitor`.
+///
+/// Manages a datadog Monitor.
 final class AzurermDatadogMonitor extends Resource {
   static const String tfType = 'azurerm_datadog_monitor';
 

@@ -979,6 +979,8 @@ extension type const WindowsVirtualMachineProtocol._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_windows_virtual_machine`.
+///
+/// Manages a Windows Virtual Machine.
 final class AzurermWindowsVirtualMachine extends Resource {
   static const String tfType = 'azurerm_windows_virtual_machine';
 

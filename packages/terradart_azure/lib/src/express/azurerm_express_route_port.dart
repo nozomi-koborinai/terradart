@@ -128,6 +128,8 @@ final class ExpressRoutePortLink2 {
 }
 
 /// Factory wrapper for `azurerm_express_route_port`.
+///
+/// Manages an Express Route Port.
 final class AzurermExpressRoutePort extends Resource {
   static const String tfType = 'azurerm_express_route_port';
 

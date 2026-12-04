@@ -29,6 +29,9 @@ final class DataFactoryLinkedServiceSnowflakeKeyVaultPassword {
 }
 
 /// Factory wrapper for `azurerm_data_factory_linked_service_snowflake`.
+///
+/// Manages a Linked Service (connection) between Snowflake and Azure Data
+/// Factory.
 final class AzurermDataFactoryLinkedServiceSnowflake extends Resource {
   static const String tfType = 'azurerm_data_factory_linked_service_snowflake';
 

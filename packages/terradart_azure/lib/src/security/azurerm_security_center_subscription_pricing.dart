@@ -117,6 +117,9 @@ final class SecurityCenterSubscriptionPricingExtension {
 }
 
 /// Factory wrapper for `azurerm_security_center_subscription_pricing`.
+///
+/// Manages the Pricing Tier for Azure Security Center in the current
+/// subscription.
 final class AzurermSecurityCenterSubscriptionPricing extends Resource {
   static const String tfType = 'azurerm_security_center_subscription_pricing';
 

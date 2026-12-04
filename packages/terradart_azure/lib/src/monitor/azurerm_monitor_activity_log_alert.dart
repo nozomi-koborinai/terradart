@@ -930,6 +930,8 @@ extension type const MonitorActivityLogAlertEvents._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_monitor_activity_log_alert`.
+///
+/// Manages an Activity Log Alert within Azure Monitor.
 final class AzurermMonitorActivityLogAlert extends Resource {
   static const String tfType = 'azurerm_monitor_activity_log_alert';
 

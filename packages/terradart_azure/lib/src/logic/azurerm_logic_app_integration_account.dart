@@ -33,6 +33,8 @@ extension type const LogicAppIntegrationAccountSkuName._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_logic_app_integration_account`.
+///
+/// Manages a Logic App Integration Account.
 final class AzurermLogicAppIntegrationAccount extends Resource {
   static const String tfType = 'azurerm_logic_app_integration_account';
 

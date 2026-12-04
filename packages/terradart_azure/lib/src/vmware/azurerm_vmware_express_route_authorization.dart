@@ -9,6 +9,8 @@ const Set<String> _azurermVmwareExpressRouteAuthorizationSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_vmware_express_route_authorization`.
+///
+/// Manages an Azure VMware Solution ExpressRoute Circuit Authorization.
 final class AzurermVmwareExpressRouteAuthorization extends Resource {
   static const String tfType = 'azurerm_vmware_express_route_authorization';
 

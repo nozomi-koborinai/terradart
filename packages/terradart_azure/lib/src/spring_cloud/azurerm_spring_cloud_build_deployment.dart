@@ -25,6 +25,8 @@ final class SpringCloudBuildDeploymentQuota {
 }
 
 /// Factory wrapper for `azurerm_spring_cloud_build_deployment`.
+///
+/// Manages a Spring Cloud Build Deployment.
 final class AzurermSpringCloudBuildDeployment extends Resource {
   static const String tfType = 'azurerm_spring_cloud_build_deployment';
 

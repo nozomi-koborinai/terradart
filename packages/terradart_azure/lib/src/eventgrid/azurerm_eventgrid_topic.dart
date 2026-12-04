@@ -159,6 +159,8 @@ final class EventgridTopicInputMappingFields {
 }
 
 /// Factory wrapper for `azurerm_eventgrid_topic`.
+///
+/// Manages an EventGrid Topic.
 final class AzurermEventgridTopic extends Resource {
   static const String tfType = 'azurerm_eventgrid_topic';
 

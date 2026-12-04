@@ -8,6 +8,8 @@ const Set<String> _azurermDataFactoryManagedPrivateEndpointSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_data_factory_managed_private_endpoint`.
+///
+/// Manages a Data Factory Managed Private Endpoint.
 final class AzurermDataFactoryManagedPrivateEndpoint extends Resource {
   static const String tfType = 'azurerm_data_factory_managed_private_endpoint';
 

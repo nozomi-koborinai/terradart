@@ -449,6 +449,8 @@ extension type const FirewallPolicyRuleCollectionGroupNetworkRuleCollectionProto
 }
 
 /// Factory wrapper for `azurerm_firewall_policy_rule_collection_group`.
+///
+/// Manages a Firewall Policy Rule Collection Group.
 final class AzurermFirewallPolicyRuleCollectionGroup extends Resource {
   static const String tfType = 'azurerm_firewall_policy_rule_collection_group';
 

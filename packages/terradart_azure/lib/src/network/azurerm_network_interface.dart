@@ -146,6 +146,8 @@ extension type const NetworkInterfacePrivateIpAddressVersion._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_network_interface`.
+///
+/// Manages a Network Interface.
 final class AzurermNetworkInterface extends Resource {
   static const String tfType = 'azurerm_network_interface';
 

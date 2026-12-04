@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermVirtualDesktopWorkspaceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_virtual_desktop_workspace`.
+///
+/// Manages a Virtual Desktop Workspace.
 final class AzurermVirtualDesktopWorkspace extends Resource {
   static const String tfType = 'azurerm_virtual_desktop_workspace';
 

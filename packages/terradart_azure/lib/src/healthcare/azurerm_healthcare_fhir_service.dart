@@ -167,6 +167,9 @@ final class HealthcareFhirServiceOciArtifact {
 }
 
 /// Factory wrapper for `azurerm_healthcare_fhir_service`.
+///
+/// Manages a Healthcare FHIR (Fast Healthcare Interoperability Resources)
+/// Service.
 final class AzurermHealthcareFhirService extends Resource {
   static const String tfType = 'azurerm_healthcare_fhir_service';
 

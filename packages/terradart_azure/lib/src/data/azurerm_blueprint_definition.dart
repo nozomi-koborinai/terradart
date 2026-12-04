@@ -7,6 +7,9 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermBlueprintDefinitionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_blueprint_definition`.
+///
+/// Use this data source to access information about an existing Azure Blueprint
+/// Definition.
 final class DataAzurermBlueprintDefinition extends Data {
   static const String tfType = 'azurerm_blueprint_definition';
 

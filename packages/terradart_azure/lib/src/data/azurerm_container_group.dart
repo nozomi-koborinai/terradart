@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermContainerGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_container_group`.
+///
+/// Use this data source to access information about an existing Container Group
+/// instance.
 final class DataAzurermContainerGroup extends Data {
   static const String tfType = 'azurerm_container_group';
 

@@ -141,6 +141,8 @@ extension type const DevTestScheduleWeekDays._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_dev_test_schedule`.
+///
+/// Manages automated startup and shutdown schedules for Azure Dev Test Lab.
 final class AzurermDevTestSchedule extends Resource {
   static const String tfType = 'azurerm_dev_test_schedule';
 

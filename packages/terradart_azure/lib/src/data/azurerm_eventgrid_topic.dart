@@ -12,6 +12,9 @@ const Set<String> _azurermEventgridTopicSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_eventgrid_topic`.
+///
+/// Use this data source to access information about an existing EventGrid
+/// Topic.
 final class DataAzurermEventgridTopic extends Data {
   static const String tfType = 'azurerm_eventgrid_topic';
 

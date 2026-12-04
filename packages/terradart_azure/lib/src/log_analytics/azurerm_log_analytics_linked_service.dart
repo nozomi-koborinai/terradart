@@ -82,6 +82,8 @@ final class LogAnalyticsLinkedServiceWriteAccessId
 }
 
 /// Factory wrapper for `azurerm_log_analytics_linked_service`.
+///
+/// Manages a Log Analytics Linked Service.
 final class AzurermLogAnalyticsLinkedService extends Resource {
   static const String tfType = 'azurerm_log_analytics_linked_service';
 

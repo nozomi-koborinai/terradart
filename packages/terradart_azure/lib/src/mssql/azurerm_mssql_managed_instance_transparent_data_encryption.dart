@@ -8,6 +8,9 @@ const Set<String>
 _azurermMssqlManagedInstanceTransparentDataEncryptionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_mssql_managed_instance_transparent_data_encryption`.
+///
+/// Manages the transparent data encryption configuration for an MSSQL Managed
+/// Instance.
 final class AzurermMssqlManagedInstanceTransparentDataEncryption
     extends Resource {
   static const String tfType =

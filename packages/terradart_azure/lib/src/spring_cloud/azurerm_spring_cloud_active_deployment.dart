@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermSpringCloudActiveDeploymentSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_spring_cloud_active_deployment`.
+///
+/// Manages an Active Azure Spring Cloud Deployment.
 final class AzurermSpringCloudActiveDeployment extends Resource {
   static const String tfType = 'azurerm_spring_cloud_active_deployment';
 

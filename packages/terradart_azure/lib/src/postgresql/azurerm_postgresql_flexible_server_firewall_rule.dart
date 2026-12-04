@@ -8,6 +8,8 @@ const Set<String> _azurermPostgresqlFlexibleServerFirewallRuleSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_postgresql_flexible_server_firewall_rule`.
+///
+/// Manages a PostgreSQL Flexible Server Firewall Rule.
 final class AzurermPostgresqlFlexibleServerFirewallRule extends Resource {
   static const String tfType =
       'azurerm_postgresql_flexible_server_firewall_rule';

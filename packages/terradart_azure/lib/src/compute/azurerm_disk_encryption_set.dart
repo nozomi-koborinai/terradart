@@ -56,6 +56,8 @@ final class DiskEncryptionSetIdentity {
 }
 
 /// Factory wrapper for `azurerm_disk_encryption_set`.
+///
+/// Manages a Disk Encryption Set.
 final class AzurermDiskEncryptionSet extends Resource {
   static const String tfType = 'azurerm_disk_encryption_set';
 

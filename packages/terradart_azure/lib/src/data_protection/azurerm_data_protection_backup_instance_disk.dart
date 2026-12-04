@@ -8,6 +8,8 @@ const Set<String> _azurermDataProtectionBackupInstanceDiskSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_data_protection_backup_instance_disk`.
+///
+/// Manages a Backup Instance to back up Disk.
 final class AzurermDataProtectionBackupInstanceDisk extends Resource {
   static const String tfType = 'azurerm_data_protection_backup_instance_disk';
 

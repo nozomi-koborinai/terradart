@@ -143,6 +143,8 @@ extension type const PrivateLinkServicePrivateIpAddressVersion._(
 }
 
 /// Factory wrapper for `azurerm_private_link_service`.
+///
+/// Manages a Private Link Service.
 final class AzurermPrivateLinkService extends Resource {
   static const String tfType = 'azurerm_private_link_service';
 

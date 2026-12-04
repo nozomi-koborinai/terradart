@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermVirtualHubRouteTableSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_virtual_hub_route_table`.
+///
+/// Uses this data source to access information about an existing Virtual Hub
+/// Route Table.
 final class DataAzurermVirtualHubRouteTable extends Data {
   static const String tfType = 'azurerm_virtual_hub_route_table';
 

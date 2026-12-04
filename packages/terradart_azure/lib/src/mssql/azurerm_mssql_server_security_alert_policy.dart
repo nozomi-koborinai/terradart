@@ -73,6 +73,8 @@ extension type const MssqlServerSecurityAlertPolicyState._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_mssql_server_security_alert_policy`.
+///
+/// Manages a Security Alert Policy for an MSSQL Server.
 final class AzurermMssqlServerSecurityAlertPolicy extends Resource {
   static const String tfType = 'azurerm_mssql_server_security_alert_policy';
 

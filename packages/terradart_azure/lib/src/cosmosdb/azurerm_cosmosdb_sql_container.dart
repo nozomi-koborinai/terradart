@@ -241,6 +241,8 @@ final class CosmosdbSqlContainerUniqueKey {
 }
 
 /// Factory wrapper for `azurerm_cosmosdb_sql_container`.
+///
+/// Manages a SQL Container within a Cosmos DB Account.
 final class AzurermCosmosdbSqlContainer extends Resource {
   static const String tfType = 'azurerm_cosmosdb_sql_container';
 

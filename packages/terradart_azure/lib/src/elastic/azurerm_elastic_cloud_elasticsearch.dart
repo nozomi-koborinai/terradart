@@ -85,6 +85,8 @@ extension type const ElasticCloudElasticsearchAction._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_elastic_cloud_elasticsearch`.
+///
+/// Manages an Elasticsearch in Elastic Cloud.
 final class AzurermElasticCloudElasticsearch extends Resource {
   static const String tfType = 'azurerm_elastic_cloud_elasticsearch';
 

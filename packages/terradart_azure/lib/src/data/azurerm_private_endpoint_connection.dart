@@ -8,6 +8,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermPrivateEndpointConnectionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_private_endpoint_connection`.
+///
+/// Use this data source to access the connection status information about an
+/// existing Private Endpoint Connection.
 final class DataAzurermPrivateEndpointConnection extends Data {
   static const String tfType = 'azurerm_private_endpoint_connection';
 

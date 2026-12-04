@@ -77,6 +77,8 @@ final class MssqlJobCredentialPasswordWo extends MssqlJobCredentialPassword {
 }
 
 /// Factory wrapper for `azurerm_mssql_job_credential`.
+///
+/// Manages an Elastic Job Credential.
 final class AzurermMssqlJobCredential extends Resource {
   static const String tfType = 'azurerm_mssql_job_credential';
 

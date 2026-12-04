@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermMssqlServerSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_mssql_server`.
+///
+/// Use this data source to access information about an existing Microsoft SQL
+/// Server.
 final class DataAzurermMssqlServer extends Data {
   static const String tfType = 'azurerm_mssql_server';
 

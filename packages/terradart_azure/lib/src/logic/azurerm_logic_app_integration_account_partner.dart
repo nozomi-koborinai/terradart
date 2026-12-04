@@ -31,6 +31,8 @@ final class LogicAppIntegrationAccountPartnerBusinessIdentity {
 }
 
 /// Factory wrapper for `azurerm_logic_app_integration_account_partner`.
+///
+/// Manages a Logic App Integration Account Partner.
 final class AzurermLogicAppIntegrationAccountPartner extends Resource {
   static const String tfType = 'azurerm_logic_app_integration_account_partner';
 

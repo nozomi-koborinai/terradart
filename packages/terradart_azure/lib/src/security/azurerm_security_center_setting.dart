@@ -37,6 +37,8 @@ extension type const SecurityCenterSettingName._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_security_center_setting`.
+///
+/// Manages the Data Access Settings for Azure Security Center.
 final class AzurermSecurityCenterSetting extends Resource {
   static const String tfType = 'azurerm_security_center_setting';
 

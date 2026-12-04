@@ -7,6 +7,9 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermExtendedLocationsSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_extended_locations`.
+///
+/// This data source returns the available Extended Locations for a specific
+/// Azure Region.
 final class DataAzurermExtendedLocations extends Data {
   static const String tfType = 'azurerm_extended_locations';
 

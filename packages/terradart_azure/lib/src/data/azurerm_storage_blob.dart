@@ -8,6 +8,8 @@ import '../storage/azurerm_storage_blob.dart';
 const Set<String> _azurermStorageBlobSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_storage_blob`.
+///
+/// Use this data source to access information about an existing Storage Blob.
 final class DataAzurermStorageBlob extends Data {
   static const String tfType = 'azurerm_storage_blob';
 

@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermAutomationWebhookSensitive = <String>{'uri'};
 
 /// Factory wrapper for `azurerm_automation_webhook`.
+///
+/// Manages an Automation Runbook's Webhook.
 final class AzurermAutomationWebhook extends Resource {
   static const String tfType = 'azurerm_automation_webhook';
 

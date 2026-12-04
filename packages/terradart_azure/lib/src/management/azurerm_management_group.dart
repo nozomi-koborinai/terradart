@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermManagementGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_management_group`.
+///
+/// Manages a Management Group.
 final class AzurermManagementGroup extends Resource {
   static const String tfType = 'azurerm_management_group';
 

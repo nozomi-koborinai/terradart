@@ -482,6 +482,8 @@ final class NetworkConnectionMonitorTestGroup {
 }
 
 /// Factory wrapper for `azurerm_network_connection_monitor`.
+///
+/// Manages a Network Connection Monitor.
 final class AzurermNetworkConnectionMonitor extends Resource {
   static const String tfType = 'azurerm_network_connection_monitor';
 

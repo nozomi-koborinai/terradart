@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermDnsAaaaRecordSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_dns_aaaa_record`.
+///
+/// Use this data source to access information about an existing DNS AAAA Record
+/// within Azure DNS.
 final class DataAzurermDnsAaaaRecord extends Data {
   static const String tfType = 'azurerm_dns_aaaa_record';
 

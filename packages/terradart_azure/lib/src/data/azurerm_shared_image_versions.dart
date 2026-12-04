@@ -8,6 +8,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermSharedImageVersionsSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_shared_image_versions`.
+///
+/// Use this data source to access information about existing Versions of a
+/// Shared Image within a Shared Image Gallery.
 final class DataAzurermSharedImageVersions extends Data {
   static const String tfType = 'azurerm_shared_image_versions';
 

@@ -9,6 +9,10 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermContainerRegistryScopeMapSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_container_registry_scope_map`.
+///
+/// Manages an Azure Container Registry scope map. For more information on scope
+/// maps see the [product
+/// documentation](https://learn.microsoft.com/azure/container-registry/container-registry-repository-scoped-permissions).
 final class AzurermContainerRegistryScopeMap extends Resource {
   static const String tfType = 'azurerm_container_registry_scope_map';
 

@@ -62,6 +62,8 @@ extension type const ApplicationInsightsAnalyticsItemType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_application_insights_analytics_item`.
+///
+/// Manages an Application Insights Analytics Item component.
 final class AzurermApplicationInsightsAnalyticsItem extends Resource {
   static const String tfType = 'azurerm_application_insights_analytics_item';
 

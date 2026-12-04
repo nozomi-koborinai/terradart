@@ -63,6 +63,8 @@ extension type const ContainerRegistryWebhookStatus._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_container_registry_webhook`.
+///
+/// Manages an Azure Container Registry Webhook.
 final class AzurermContainerRegistryWebhook extends Resource {
   static const String tfType = 'azurerm_container_registry_webhook';
 

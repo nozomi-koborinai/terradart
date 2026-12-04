@@ -8,6 +8,8 @@ const Set<String> _azurermPostgresqlFlexibleServerDatabaseSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_postgresql_flexible_server_database`.
+///
+/// Manages a PostgreSQL Flexible Server Database.
 final class AzurermPostgresqlFlexibleServerDatabase extends Resource {
   static const String tfType = 'azurerm_postgresql_flexible_server_database';
 

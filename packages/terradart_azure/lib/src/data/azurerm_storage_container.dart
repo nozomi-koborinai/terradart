@@ -9,6 +9,9 @@ import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 const Set<String> _azurermStorageContainerSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_storage_container`.
+///
+/// Use this data source to access information about an existing Storage
+/// Container.
 final class DataAzurermStorageContainer extends Data {
   static const String tfType = 'azurerm_storage_container';
 

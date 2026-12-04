@@ -9,6 +9,9 @@ const Set<String> _azurermManagementGroupTemplateDeploymentSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_management_group_template_deployment`.
+///
+/// Use this data source to access information about an existing Management
+/// Group Template Deployment.
 final class DataAzurermManagementGroupTemplateDeployment extends Data {
   static const String tfType = 'azurerm_management_group_template_deployment';
 

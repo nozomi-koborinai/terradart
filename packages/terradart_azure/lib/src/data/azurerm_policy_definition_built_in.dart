@@ -77,6 +77,10 @@ final class DataPolicyDefinitionBuiltInIdentifierName
 }
 
 /// Factory wrapper for `azurerm_policy_definition_built_in`.
+///
+/// Use this data source to access information about a Built-In Policy
+/// Definition. Retrieves Policy Definitions from your current subscription by
+/// default.
 final class DataAzurermPolicyDefinitionBuiltIn extends Data {
   static const String tfType = 'azurerm_policy_definition_built_in';
 

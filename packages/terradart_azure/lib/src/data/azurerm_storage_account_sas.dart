@@ -115,6 +115,9 @@ final class DataStorageAccountSasServices {
 }
 
 /// Factory wrapper for `azurerm_storage_account_sas`.
+///
+/// Use this data source to obtain a Shared Access Signature (SAS Token) for an
+/// existing Storage Account.
 final class DataAzurermStorageAccountSas extends Data {
   static const String tfType = 'azurerm_storage_account_sas';
 

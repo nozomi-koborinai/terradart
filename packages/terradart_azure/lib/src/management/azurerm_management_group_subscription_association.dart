@@ -8,6 +8,8 @@ const Set<String> _azurermManagementGroupSubscriptionAssociationSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_management_group_subscription_association`.
+///
+/// Manages a Management Group Subscription Association.
 final class AzurermManagementGroupSubscriptionAssociation extends Resource {
   static const String tfType =
       'azurerm_management_group_subscription_association';

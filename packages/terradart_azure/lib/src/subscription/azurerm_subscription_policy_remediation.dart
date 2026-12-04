@@ -33,6 +33,8 @@ extension type const SubscriptionPolicyRemediationResourceDiscoveryMode._(
 }
 
 /// Factory wrapper for `azurerm_subscription_policy_remediation`.
+///
+/// Manages an Azure Subscription Policy Remediation.
 final class AzurermSubscriptionPolicyRemediation extends Resource {
   static const String tfType = 'azurerm_subscription_policy_remediation';
 

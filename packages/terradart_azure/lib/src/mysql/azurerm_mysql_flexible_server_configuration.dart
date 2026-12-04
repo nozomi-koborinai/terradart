@@ -10,6 +10,8 @@ const Set<String> _azurermMysqlFlexibleServerConfigurationSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_mysql_flexible_server_configuration`.
+///
+/// Sets a MySQL Flexible Server Configuration value on a MySQL Flexible Server.
 final class AzurermMysqlFlexibleServerConfiguration extends Resource {
   static const String tfType = 'azurerm_mysql_flexible_server_configuration';
 

@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermBatchApplicationSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_batch_application`.
+///
+/// Manages Azure Batch Application instance.
 final class AzurermBatchApplication extends Resource {
   static const String tfType = 'azurerm_batch_application';
 

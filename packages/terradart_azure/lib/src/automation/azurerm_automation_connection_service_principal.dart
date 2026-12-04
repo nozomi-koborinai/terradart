@@ -10,6 +10,8 @@ const Set<String> _azurermAutomationConnectionServicePrincipalSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_automation_connection_service_principal`.
+///
+/// Manages an Automation Connection with type `AzureServicePrincipal`.
 final class AzurermAutomationConnectionServicePrincipal extends Resource {
   static const String tfType =
       'azurerm_automation_connection_service_principal';

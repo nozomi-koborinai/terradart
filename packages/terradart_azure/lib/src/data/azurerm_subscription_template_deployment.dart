@@ -8,6 +8,9 @@ import '../subscription/azurerm_subscription_template_deployment.dart';
 const Set<String> _azurermSubscriptionTemplateDeploymentSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_subscription_template_deployment`.
+///
+/// Use this data source to access information about an existing Subscription
+/// Template Deployment.
 final class DataAzurermSubscriptionTemplateDeployment extends Data {
   static const String tfType = 'azurerm_subscription_template_deployment';
 

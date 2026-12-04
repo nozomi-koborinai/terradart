@@ -14,6 +14,9 @@ const Set<String> _azurermWebPubsubSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_web_pubsub`.
+///
+/// Use this data source to access information about an existing Azure Web
+/// Pubsub service.
 final class DataAzurermWebPubsub extends Data {
   static const String tfType = 'azurerm_web_pubsub';
 

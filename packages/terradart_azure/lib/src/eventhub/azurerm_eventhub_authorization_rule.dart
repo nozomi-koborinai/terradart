@@ -16,6 +16,8 @@ const Set<String> _azurermEventhubAuthorizationRuleSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_eventhub_authorization_rule`.
+///
+/// Manages an Event Hubs authorization Rule within an Event Hub.
 final class AzurermEventhubAuthorizationRule extends Resource {
   static const String tfType = 'azurerm_eventhub_authorization_rule';
 

@@ -1217,6 +1217,8 @@ final class HdinsightHbaseClusterStorageAccountGen2 {
 }
 
 /// Factory wrapper for `azurerm_hdinsight_hbase_cluster`.
+///
+/// Manages an HDInsight HBase Cluster.
 final class AzurermHdinsightHbaseCluster extends Resource {
   static const String tfType = 'azurerm_hdinsight_hbase_cluster';
 

@@ -898,6 +898,8 @@ final class DataFactoryIntegrationRuntimeAzureSsisNetworkVnetId
 }
 
 /// Factory wrapper for `azurerm_data_factory_integration_runtime_azure_ssis`.
+///
+/// Manages a Data Factory Azure-SSIS Integration Runtime.
 final class AzurermDataFactoryIntegrationRuntimeAzureSsis extends Resource {
   static const String tfType =
       'azurerm_data_factory_integration_runtime_azure_ssis';

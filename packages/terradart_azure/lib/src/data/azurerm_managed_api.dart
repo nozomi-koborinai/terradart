@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermManagedApiSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_managed_api`.
+///
+/// Uses this data source to access information about an existing Managed API.
 final class DataAzurermManagedApi extends Data {
   static const String tfType = 'azurerm_managed_api';
 

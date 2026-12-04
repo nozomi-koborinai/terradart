@@ -165,6 +165,8 @@ final class SignalrServiceUpstreamEndpoint {
 }
 
 /// Factory wrapper for `azurerm_signalr_service`.
+///
+/// Manages an Azure SignalR service.
 final class AzurermSignalrService extends Resource {
   static const String tfType = 'azurerm_signalr_service';
 

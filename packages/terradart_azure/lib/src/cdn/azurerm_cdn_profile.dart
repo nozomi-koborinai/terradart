@@ -41,6 +41,8 @@ extension type const CdnProfileSku._(TfArg<String> _) implements TfArg<String> {
 }
 
 /// Factory wrapper for `azurerm_cdn_profile`.
+///
+/// Manages a CDN (classic) Profile to create a collection of CDN Endpoints.
 final class AzurermCdnProfile extends Resource {
   static const String tfType = 'azurerm_cdn_profile';
 

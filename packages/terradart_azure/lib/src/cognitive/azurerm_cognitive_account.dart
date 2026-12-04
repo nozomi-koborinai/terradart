@@ -377,6 +377,8 @@ final class CognitiveAccountStorage {
 }
 
 /// Factory wrapper for `azurerm_cognitive_account`.
+///
+/// Manages a Cognitive Services Account.
 final class AzurermCognitiveAccount extends Resource {
   static const String tfType = 'azurerm_cognitive_account';
 

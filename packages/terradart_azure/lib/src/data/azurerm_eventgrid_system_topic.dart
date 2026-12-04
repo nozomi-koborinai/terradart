@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermEventgridSystemTopicSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_eventgrid_system_topic`.
+///
+/// Use this data source to access information about an existing Event Grid
+/// System Topic.
 final class DataAzurermEventgridSystemTopic extends Data {
   static const String tfType = 'azurerm_eventgrid_system_topic';
 

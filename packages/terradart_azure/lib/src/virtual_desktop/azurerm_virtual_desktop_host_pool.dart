@@ -238,6 +238,8 @@ extension type const VirtualDesktopHostPoolDayOfWeek._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_virtual_desktop_host_pool`.
+///
+/// Manages a Virtual Desktop Host Pool.
 final class AzurermVirtualDesktopHostPool extends Resource {
   static const String tfType = 'azurerm_virtual_desktop_host_pool';
 

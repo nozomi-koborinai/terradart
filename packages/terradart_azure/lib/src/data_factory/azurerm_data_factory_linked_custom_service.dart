@@ -28,6 +28,10 @@ final class DataFactoryLinkedCustomServiceIntegrationRuntime {
 }
 
 /// Factory wrapper for `azurerm_data_factory_linked_custom_service`.
+///
+/// Manages a Linked Service (connection) between a resource and Azure Data
+/// Factory. This is a generic resource that supports all different Linked
+/// Service Types.
 final class AzurermDataFactoryLinkedCustomService extends Resource {
   static const String tfType = 'azurerm_data_factory_linked_custom_service';
 

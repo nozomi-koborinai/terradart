@@ -26,6 +26,8 @@ extension type const ContainerRegistryAgentPoolTier._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_container_registry_agent_pool`.
+///
+/// Manages an Azure Container Registry Agent Pool.
 final class AzurermContainerRegistryAgentPool extends Resource {
   static const String tfType = 'azurerm_container_registry_agent_pool';
 

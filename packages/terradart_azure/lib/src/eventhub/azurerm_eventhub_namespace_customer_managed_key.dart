@@ -8,6 +8,8 @@ const Set<String> _azurermEventhubNamespaceCustomerManagedKeySensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_eventhub_namespace_customer_managed_key`.
+///
+/// Manages a Customer Managed Key for an EventHub Namespace.
 final class AzurermEventhubNamespaceCustomerManagedKey extends Resource {
   static const String tfType =
       'azurerm_eventhub_namespace_customer_managed_key';

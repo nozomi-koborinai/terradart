@@ -8,6 +8,9 @@ const Set<String> _azurermPostgresqlFlexibleServerConfigurationSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_postgresql_flexible_server_configuration`.
+///
+/// Sets a PostgreSQL Configuration value on an Azure PostgreSQL Flexible
+/// Server.
 final class AzurermPostgresqlFlexibleServerConfiguration extends Resource {
   static const String tfType =
       'azurerm_postgresql_flexible_server_configuration';

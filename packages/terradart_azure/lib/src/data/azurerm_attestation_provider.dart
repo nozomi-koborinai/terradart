@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermAttestationProviderSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_attestation_provider`.
+///
+/// Use this data source to access information about an existing Attestation
+/// Provider.
 final class DataAzurermAttestationProvider extends Data {
   static const String tfType = 'azurerm_attestation_provider';
 

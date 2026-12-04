@@ -8,6 +8,8 @@ const Set<String>
 _azurermSentinelAlertRuleMachineLearningBehaviorAnalyticsSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_sentinel_alert_rule_machine_learning_behavior_analytics`.
+///
+/// Manages a Sentinel Machine Learning Behavior Analytics Alert Rule.
 final class AzurermSentinelAlertRuleMachineLearningBehaviorAnalytics
     extends Resource {
   static const String tfType =

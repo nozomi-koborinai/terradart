@@ -41,6 +41,8 @@ final class CosmosdbMongoCollectionIndex {
 }
 
 /// Factory wrapper for `azurerm_cosmosdb_mongo_collection`.
+///
+/// Manages a Mongo Collection within a Cosmos DB Account.
 final class AzurermCosmosdbMongoCollection extends Resource {
   static const String tfType = 'azurerm_cosmosdb_mongo_collection';
 

@@ -24,6 +24,8 @@ extension type const LbNatPoolProtocol._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_lb_nat_pool`.
+///
+/// Manages a Load Balancer NAT pool.
 final class AzurermLbNatPool extends Resource {
   static const String tfType = 'azurerm_lb_nat_pool';
 

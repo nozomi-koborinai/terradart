@@ -31,7 +31,7 @@ final class OracleExadataInfrastructureMaintenanceWindow {
 
   final TfArg<List<String>>? months;
 
-  final TfArg<String>? patchingMode;
+  final OracleExadataInfrastructurePatchingMode? patchingMode;
 
   final TfArg<String>? preference;
 
@@ -47,6 +47,29 @@ final class OracleExadataInfrastructureMaintenanceWindow {
     'preference': ?preference?.toTfJson(),
     'weeks_of_month': ?weeksOfMonth?.toTfJson(),
   };
+}
+
+/// `patching_mode` — derived from the provider schema description.
+extension type const OracleExadataInfrastructurePatchingMode._(TfArg<String> _)
+    implements TfArg<String> {
+  OracleExadataInfrastructurePatchingMode.variable(String name)
+    : this._(TfArg.variable(name));
+  OracleExadataInfrastructurePatchingMode.expression(String template)
+    : this._(TfArg.expression(template));
+  const OracleExadataInfrastructurePatchingMode.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const rolling = OracleExadataInfrastructurePatchingMode._(
+    TfArgLiteral('ROLLING'),
+  );
+  static const nonrolling = OracleExadataInfrastructurePatchingMode._(
+    TfArgLiteral('NONROLLING'),
+  );
+
+  static const List<OracleExadataInfrastructurePatchingMode> values = [
+    rolling,
+    nonrolling,
+  ];
 }
 
 /// Factory wrapper for `azurerm_oracle_exadata_infrastructure`.

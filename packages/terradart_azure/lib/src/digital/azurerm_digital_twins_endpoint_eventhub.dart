@@ -11,6 +11,8 @@ const Set<String> _azurermDigitalTwinsEndpointEventhubSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_digital_twins_endpoint_eventhub`.
+///
+/// Manages a Digital Twins Event Hub Endpoint.
 final class AzurermDigitalTwinsEndpointEventhub extends Resource {
   static const String tfType = 'azurerm_digital_twins_endpoint_eventhub';
 

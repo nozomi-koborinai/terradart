@@ -35,6 +35,8 @@ final class LbOutboundRuleFrontendIpConfiguration {
 }
 
 /// Factory wrapper for `azurerm_lb_outbound_rule`.
+///
+/// Manages a Load Balancer Outbound Rule.
 final class AzurermLbOutboundRule extends Resource {
   static const String tfType = 'azurerm_lb_outbound_rule';
 

@@ -7,6 +7,9 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermLighthouseAssignmentSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_lighthouse_assignment`.
+///
+/// Manages a [Lighthouse](https://learn.microsoft.com/azure/lighthouse)
+/// Assignment to a subscription, or to a Resource Group.
 final class AzurermLighthouseAssignment extends Resource {
   static const String tfType = 'azurerm_lighthouse_assignment';
 

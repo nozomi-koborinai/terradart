@@ -24,6 +24,8 @@ extension type const LbNatRuleProtocol._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_lb_nat_rule`.
+///
+/// Manages a Load Balancer NAT Rule.
 final class AzurermLbNatRule extends Resource {
   static const String tfType = 'azurerm_lb_nat_rule';
 

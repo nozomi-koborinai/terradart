@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermLogicAppTriggerCustomSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_logic_app_trigger_custom`.
+///
+/// Manages a Custom Trigger within a Logic App Workflow.
 final class AzurermLogicAppTriggerCustom extends Resource {
   static const String tfType = 'azurerm_logic_app_trigger_custom';
 

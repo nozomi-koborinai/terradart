@@ -8,6 +8,9 @@ import '../lb/azurerm_lb_backend_address_pool.dart';
 const Set<String> _azurermLbBackendAddressPoolSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_lb_backend_address_pool`.
+///
+/// Use this data source to access information about an existing Load Balancer's
+/// Backend Address Pool.
 final class DataAzurermLbBackendAddressPool extends Data {
   static const String tfType = 'azurerm_lb_backend_address_pool';
 

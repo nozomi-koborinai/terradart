@@ -30,6 +30,9 @@ final class DataFactoryLinkedServiceOdbcBasicAuthentication {
 }
 
 /// Factory wrapper for `azurerm_data_factory_linked_service_odbc`.
+///
+/// Manages a Linked Service (connection) between a Database and Azure Data
+/// Factory through ODBC protocol.
 final class AzurermDataFactoryLinkedServiceOdbc extends Resource {
   static const String tfType = 'azurerm_data_factory_linked_service_odbc';
 

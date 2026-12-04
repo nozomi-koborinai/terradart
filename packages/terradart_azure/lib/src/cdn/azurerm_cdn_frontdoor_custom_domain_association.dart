@@ -8,6 +8,9 @@ const Set<String> _azurermCdnFrontdoorCustomDomainAssociationSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_cdn_frontdoor_custom_domain_association`.
+///
+/// Manages the association between a Front Door (standard/premium) Custom
+/// Domain and one or more Front Door (standard/premium) Routes.
 final class AzurermCdnFrontdoorCustomDomainAssociation extends Resource {
   static const String tfType =
       'azurerm_cdn_frontdoor_custom_domain_association';

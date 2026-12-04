@@ -273,6 +273,8 @@ final class BackupPolicyFileShareRetentionYearly {
 }
 
 /// Factory wrapper for `azurerm_backup_policy_file_share`.
+///
+/// Manages an Azure File Share Backup Policy within a Recovery Services Vault.
 final class AzurermBackupPolicyFileShare extends Resource {
   static const String tfType = 'azurerm_backup_policy_file_share';
 

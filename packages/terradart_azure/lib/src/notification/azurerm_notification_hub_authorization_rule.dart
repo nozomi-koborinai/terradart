@@ -14,6 +14,9 @@ const Set<String> _azurermNotificationHubAuthorizationRuleSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_notification_hub_authorization_rule`.
+///
+/// Manages an Authorization Rule associated with a Notification Hub within a
+/// Notification Hub Namespace.
 final class AzurermNotificationHubAuthorizationRule extends Resource {
   static const String tfType = 'azurerm_notification_hub_authorization_rule';
 

@@ -108,6 +108,8 @@ extension type const DataFactoryDatasetCosmosdbSqlapiType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_data_factory_dataset_cosmosdb_sqlapi`.
+///
+/// Manages an Azure Cosmos DB SQL API Dataset inside an Azure Data Factory.
 final class AzurermDataFactoryDatasetCosmosdbSqlapi extends Resource {
   static const String tfType = 'azurerm_data_factory_dataset_cosmosdb_sqlapi';
 

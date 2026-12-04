@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermCdnProfileSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_cdn_profile`.
+///
+/// Use this data source to access information about an existing CDN Profile.
 final class DataAzurermCdnProfile extends Data {
   static const String tfType = 'azurerm_cdn_profile';
 

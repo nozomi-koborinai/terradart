@@ -185,6 +185,10 @@ final class VirtualNetworkIpAddressPool {
 }
 
 /// Factory wrapper for `azurerm_virtual_network`.
+///
+/// Manages a Virtual Network including any configured subnets. Each subnet can
+/// optionally be configured with a security group to be associated with the
+/// subnet.
 final class AzurermVirtualNetwork extends Resource {
   static const String tfType = 'azurerm_virtual_network';
 

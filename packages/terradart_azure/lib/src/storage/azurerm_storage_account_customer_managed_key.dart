@@ -10,6 +10,8 @@ const Set<String> _azurermStorageAccountCustomerManagedKeySensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_storage_account_customer_managed_key`.
+///
+/// Manages a Customer Managed Key for a Storage Account.
 final class AzurermStorageAccountCustomerManagedKey extends Resource {
   static const String tfType = 'azurerm_storage_account_customer_managed_key';
 

@@ -54,6 +54,8 @@ extension type const ApplicationInsightsApplicationType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_application_insights`.
+///
+/// Manages an Application Insights component.
 final class AzurermApplicationInsights extends Resource {
   static const String tfType = 'azurerm_application_insights';
 

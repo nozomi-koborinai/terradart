@@ -58,6 +58,8 @@ extension type const NetappPoolServiceLevel._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_netapp_pool`.
+///
+/// Manages a Pool within a NetApp Account.
 final class AzurermNetappPool extends Resource {
   static const String tfType = 'azurerm_netapp_pool';
 

@@ -10,6 +10,8 @@ const Set<String> _azurermLogicAppIntegrationAccountSessionSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_logic_app_integration_account_session`.
+///
+/// Manages a Logic App Integration Account Session.
 final class AzurermLogicAppIntegrationAccountSession extends Resource {
   static const String tfType = 'azurerm_logic_app_integration_account_session';
 

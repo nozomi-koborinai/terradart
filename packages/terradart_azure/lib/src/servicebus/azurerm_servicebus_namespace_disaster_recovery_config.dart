@@ -13,6 +13,8 @@ const Set<String> _azurermServicebusNamespaceDisasterRecoveryConfigSensitive =
     };
 
 /// Factory wrapper for `azurerm_servicebus_namespace_disaster_recovery_config`.
+///
+/// Manages a Disaster Recovery Config for a Service Bus Namespace.
 final class AzurermServicebusNamespaceDisasterRecoveryConfig extends Resource {
   static const String tfType =
       'azurerm_servicebus_namespace_disaster_recovery_config';

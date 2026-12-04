@@ -78,6 +78,9 @@ extension type const KustoDatabasePrincipalAssignmentRole._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_kusto_database_principal_assignment`.
+///
+/// Manages a Kusto (also known as Azure Data Explorer) Database Principal
+/// Assignment.
 final class AzurermKustoDatabasePrincipalAssignment extends Resource {
   static const String tfType = 'azurerm_kusto_database_principal_assignment';
 

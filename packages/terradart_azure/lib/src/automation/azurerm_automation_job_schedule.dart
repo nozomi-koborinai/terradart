@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermAutomationJobScheduleSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_automation_job_schedule`.
+///
+/// Links an Automation Runbook and Schedule.
 final class AzurermAutomationJobSchedule extends Resource {
   static const String tfType = 'azurerm_automation_job_schedule';
 

@@ -8,6 +8,9 @@ import '../healthcare/azurerm_healthcare_medtech_service.dart';
 const Set<String> _azurermHealthcareMedtechServiceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_healthcare_medtech_service`.
+///
+/// Use this data source to access information about an existing Healthcare Med
+/// Tech Service.
 final class DataAzurermHealthcareMedtechService extends Data {
   static const String tfType = 'azurerm_healthcare_medtech_service';
 

@@ -101,6 +101,8 @@ extension type const KustoIothubDataConnectionDatabaseRoutingType._(
 }
 
 /// Factory wrapper for `azurerm_kusto_iothub_data_connection`.
+///
+/// Manages a Kusto (also known as Azure Data Explorer) IotHub Data Connection.
 final class AzurermKustoIothubDataConnection extends Resource {
   static const String tfType = 'azurerm_kusto_iothub_data_connection';
 

@@ -31,6 +31,8 @@ extension type const StorageSyncIncomingTrafficPolicy._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_storage_sync`.
+///
+/// Manages a Storage Sync.
 final class AzurermStorageSync extends Resource {
   static const String tfType = 'azurerm_storage_sync';
 

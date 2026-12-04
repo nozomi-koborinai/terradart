@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermAppServiceCertificateOrderSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_app_service_certificate_order`.
+///
+/// Use this data source to access information about an existing App Service
+/// Certificate Order.
 final class DataAzurermAppServiceCertificateOrder extends Data {
   static const String tfType = 'azurerm_app_service_certificate_order';
 

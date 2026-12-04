@@ -133,6 +133,8 @@ final class AppConfigurationReplica {
 }
 
 /// Factory wrapper for `azurerm_app_configuration`.
+///
+/// Manages an Azure App Configuration.
 final class AzurermAppConfiguration extends Resource {
   static const String tfType = 'azurerm_app_configuration';
 

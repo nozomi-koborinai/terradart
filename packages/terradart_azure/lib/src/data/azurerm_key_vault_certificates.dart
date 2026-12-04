@@ -8,6 +8,9 @@ import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
 const Set<String> _azurermKeyVaultCertificatesSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_key_vault_certificates`.
+///
+/// Use this data source to retrieve a list of certificate names from an
+/// existing Key Vault.
 final class DataAzurermKeyVaultCertificates extends Data {
   static const String tfType = 'azurerm_key_vault_certificates';
 

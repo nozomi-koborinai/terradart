@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermAdvancedThreatProtectionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_advanced_threat_protection`.
+///
+/// Manages a resource's Advanced Threat Protection setting.
 final class AzurermAdvancedThreatProtection extends Resource {
   static const String tfType = 'azurerm_advanced_threat_protection';
 

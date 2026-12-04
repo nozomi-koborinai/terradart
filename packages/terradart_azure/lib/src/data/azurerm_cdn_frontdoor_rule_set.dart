@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermCdnFrontdoorRuleSetSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_cdn_frontdoor_rule_set`.
+///
+/// Use this data source to access information about an existing Front Door
+/// (standard/premium) Rule Set.
 final class DataAzurermCdnFrontdoorRuleSet extends Data {
   static const String tfType = 'azurerm_cdn_frontdoor_rule_set';
 

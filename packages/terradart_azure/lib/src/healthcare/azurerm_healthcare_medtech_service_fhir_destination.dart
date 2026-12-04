@@ -38,6 +38,8 @@ extension type const HealthcareMedtechServiceFhirDestinationIdentityResolutionTy
 }
 
 /// Factory wrapper for `azurerm_healthcare_medtech_service_fhir_destination`.
+///
+/// Manages a Healthcare Med Tech Service Fhir Destination.
 final class AzurermHealthcareMedtechServiceFhirDestination extends Resource {
   static const String tfType =
       'azurerm_healthcare_medtech_service_fhir_destination';

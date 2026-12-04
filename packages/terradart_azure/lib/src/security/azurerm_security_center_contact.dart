@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermSecurityCenterContactSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_security_center_contact`.
+///
+/// Manages the subscription's Security Center Contact.
 final class AzurermSecurityCenterContact extends Resource {
   static const String tfType = 'azurerm_security_center_contact';
 

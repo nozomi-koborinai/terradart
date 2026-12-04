@@ -22,6 +22,8 @@ final class MonitorAadDiagnosticSettingEnabledLog {
 }
 
 /// Factory wrapper for `azurerm_monitor_aad_diagnostic_setting`.
+///
+/// Manages an Azure Active Directory Diagnostic Setting for Azure Monitor.
 final class AzurermMonitorAadDiagnosticSetting extends Resource {
   static const String tfType = 'azurerm_monitor_aad_diagnostic_setting';
 

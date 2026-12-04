@@ -41,6 +41,8 @@ extension type const LogicAppIntegrationAccountMapType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_logic_app_integration_account_map`.
+///
+/// Manages a Logic App Integration Account Map.
 final class AzurermLogicAppIntegrationAccountMap extends Resource {
   static const String tfType = 'azurerm_logic_app_integration_account_map';
 

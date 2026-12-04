@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermSharedImageGallerySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_shared_image_gallery`.
+///
+/// Use this data source to access information about an existing Shared Image
+/// Gallery.
 final class DataAzurermSharedImageGallery extends Data {
   static const String tfType = 'azurerm_shared_image_gallery';
 

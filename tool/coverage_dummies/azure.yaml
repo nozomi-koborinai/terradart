@@ -3455,6 +3455,9 @@ KustoClusterCustomerManagedKeyIdentifierKeyVaultId.keyVaultId:
 LogAnalyticsClusterIdentity.type:
   value: 'UserAssigned'
   why: 'azurerm_log_analytics_cluster.log_analytics_cluster.identity.type rejected leftover: expected identity.0.type to be one of ["UserAssigned" "SystemAssigned"], got leftover (family one-of)'
+MachineLearningRegistryIdentity.type:
+  value: 'UserAssigned'
+  why: 'azurerm_machine_learning_registry.machine_learning_registry.identity.type rejected leftover: expected identity.0.type to be one of ["UserAssigned" "SystemAssigned" "SystemAssigned, UserAssigned"], got leftover (family one-of)'
 MachineLearningWorkspaceIdentity.type:
   value: 'UserAssigned'
   why: 'azurerm_machine_learning_workspace.machine_learning_workspace.identity.type rejected leftover: expected identity.0.type to be one of ["UserAssigned" "SystemAssigned" "SystemAssigned, UserAssigned"], got leftover (family one-of)'

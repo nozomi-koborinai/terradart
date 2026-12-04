@@ -52,6 +52,8 @@ final class SpringCloudJavaDeploymentQuota {
 }
 
 /// Factory wrapper for `azurerm_spring_cloud_java_deployment`.
+///
+/// Manages an Azure Spring Cloud Deployment with a Java runtime.
 final class AzurermSpringCloudJavaDeployment extends Resource {
   static const String tfType = 'azurerm_spring_cloud_java_deployment';
 

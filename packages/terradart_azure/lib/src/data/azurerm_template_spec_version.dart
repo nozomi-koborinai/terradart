@@ -8,6 +8,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermTemplateSpecVersionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_template_spec_version`.
+///
+/// Use this data source to access information about an existing Template Spec
+/// Version.
 final class DataAzurermTemplateSpecVersion extends Data {
   static const String tfType = 'azurerm_template_spec_version';
 

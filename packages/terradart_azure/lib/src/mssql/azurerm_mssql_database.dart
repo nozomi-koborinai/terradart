@@ -823,6 +823,8 @@ extension type const MssqlDatabaseState._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_mssql_database`.
+///
+/// Manages an MS SQL Database.
 final class AzurermMssqlDatabase extends Resource {
   static const String tfType = 'azurerm_mssql_database';
 

@@ -176,6 +176,9 @@ extension type const ImageOsType._(TfArg<String> _) implements TfArg<String> {
 }
 
 /// Factory wrapper for `azurerm_image`.
+///
+/// Manages a custom Virtual Machine image that can be used to create Virtual
+/// Machines.
 final class AzurermImage extends Resource {
   static const String tfType = 'azurerm_image';
 

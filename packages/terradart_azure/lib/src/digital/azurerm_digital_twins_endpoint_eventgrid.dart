@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermDigitalTwinsEndpointEventgridSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_digital_twins_endpoint_eventgrid`.
+///
+/// Manages a Digital Twins Event Grid Endpoint.
 final class AzurermDigitalTwinsEndpointEventgrid extends Resource {
   static const String tfType = 'azurerm_digital_twins_endpoint_eventgrid';
 

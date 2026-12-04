@@ -8,6 +8,8 @@ const Set<String> _azurermSynapseSqlPoolExtendedAuditingPolicySensitive =
     <String>{'storage_account_access_key'};
 
 /// Factory wrapper for `azurerm_synapse_sql_pool_extended_auditing_policy`.
+///
+/// Manages a Synapse SQL Pool Extended Auditing Policy.
 final class AzurermSynapseSqlPoolExtendedAuditingPolicy extends Resource {
   static const String tfType =
       'azurerm_synapse_sql_pool_extended_auditing_policy';

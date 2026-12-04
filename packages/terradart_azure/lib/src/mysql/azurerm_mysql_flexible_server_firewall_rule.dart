@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermMysqlFlexibleServerFirewallRuleSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_mysql_flexible_server_firewall_rule`.
+///
+/// Manages a Firewall Rule for a MySQL Flexible Server.
 final class AzurermMysqlFlexibleServerFirewallRule extends Resource {
   static const String tfType = 'azurerm_mysql_flexible_server_firewall_rule';
 

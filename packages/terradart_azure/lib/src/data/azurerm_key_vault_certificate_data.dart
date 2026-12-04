@@ -8,6 +8,9 @@ import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
 const Set<String> _azurermKeyVaultCertificateDataSensitive = <String>{'key'};
 
 /// Factory wrapper for `azurerm_key_vault_certificate_data`.
+///
+/// Use this data source to access data stored in an existing Key Vault
+/// Certificate.
 final class DataAzurermKeyVaultCertificateData extends Data {
   static const String tfType = 'azurerm_key_vault_certificate_data';
 

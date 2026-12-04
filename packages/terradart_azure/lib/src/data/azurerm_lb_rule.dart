@@ -8,6 +8,9 @@ import '../lb/azurerm_lb_rule.dart';
 const Set<String> _azurermLbRuleSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_lb_rule`.
+///
+/// Use this data source to access information about an existing Load Balancer
+/// Rule.
 final class DataAzurermLbRule extends Data {
   static const String tfType = 'azurerm_lb_rule';
 

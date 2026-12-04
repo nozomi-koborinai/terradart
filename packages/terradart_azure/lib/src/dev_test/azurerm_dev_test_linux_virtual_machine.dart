@@ -98,6 +98,8 @@ extension type const DevTestLinuxVirtualMachineProtocol._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_dev_test_linux_virtual_machine`.
+///
+/// Manages a Linux Virtual Machine within a Dev Test Lab.
 final class AzurermDevTestLinuxVirtualMachine extends Resource {
   static const String tfType = 'azurerm_dev_test_linux_virtual_machine';
 

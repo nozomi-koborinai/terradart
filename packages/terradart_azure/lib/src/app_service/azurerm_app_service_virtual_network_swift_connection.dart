@@ -10,6 +10,9 @@ const Set<String> _azurermAppServiceVirtualNetworkSwiftConnectionSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_app_service_virtual_network_swift_connection`.
+///
+/// Manages an App Service Virtual Network Association for [Regional VNet
+/// Integration](https://learn.microsoft.com/azure/app-service/web-sites-integrate-with-vnet#regional-vnet-integration).
 final class AzurermAppServiceVirtualNetworkSwiftConnection extends Resource {
   static const String tfType =
       'azurerm_app_service_virtual_network_swift_connection';

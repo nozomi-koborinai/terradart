@@ -11,6 +11,8 @@ const Set<String> _azurermExpressRouteCircuitAuthorizationSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_express_route_circuit_authorization`.
+///
+/// Manages an ExpressRoute Circuit Authorization.
 final class AzurermExpressRouteCircuitAuthorization extends Resource {
   static const String tfType = 'azurerm_express_route_circuit_authorization';
 

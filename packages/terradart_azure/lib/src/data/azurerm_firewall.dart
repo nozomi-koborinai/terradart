@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermFirewallSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_firewall`.
+///
+/// Use this data source to access information about an existing Azure Firewall.
 final class DataAzurermFirewall extends Data {
   static const String tfType = 'azurerm_firewall';
 

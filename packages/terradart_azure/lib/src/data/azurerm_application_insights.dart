@@ -11,6 +11,9 @@ const Set<String> _azurermApplicationInsightsSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_application_insights`.
+///
+/// Use this data source to access information about an existing Application
+/// Insights component.
 final class DataAzurermApplicationInsights extends Data {
   static const String tfType = 'azurerm_application_insights';
 

@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermVpnGatewaySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_vpn_gateway`.
+///
+/// Use this data source to access information about an existing VPN Gateway
+/// within a Virtual Hub.
 final class DataAzurermVpnGateway extends Data {
   static const String tfType = 'azurerm_vpn_gateway';
 

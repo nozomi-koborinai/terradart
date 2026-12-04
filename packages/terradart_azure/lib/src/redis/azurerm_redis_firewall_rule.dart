@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermRedisFirewallRuleSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_redis_firewall_rule`.
+///
+/// Manages a Firewall Rule associated with a Redis Cache.
 final class AzurermRedisFirewallRule extends Resource {
   static const String tfType = 'azurerm_redis_firewall_rule';
 

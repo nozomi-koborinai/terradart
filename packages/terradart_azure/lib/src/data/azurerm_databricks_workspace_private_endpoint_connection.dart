@@ -8,6 +8,9 @@ const Set<String>
 _azurermDatabricksWorkspacePrivateEndpointConnectionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_databricks_workspace_private_endpoint_connection`.
+///
+/// Use this data source to access information on an existing Databricks
+/// Workspace Private Endpoint connection state.
 final class DataAzurermDatabricksWorkspacePrivateEndpointConnection
     extends Data {
   static const String tfType =
