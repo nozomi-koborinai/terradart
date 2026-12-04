@@ -93,6 +93,8 @@ extension type const SecurityCenterAssessmentPolicyThreats._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_security_center_assessment_policy`.
+///
+/// Manages the Security Center Assessment Metadata for Azure Security Center.
 final class AzurermSecurityCenterAssessmentPolicy extends Resource {
   static const String tfType = 'azurerm_security_center_assessment_policy';
 

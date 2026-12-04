@@ -86,6 +86,8 @@ final class IothubEndpointServicebusQueueConnectionEndpointUri
 }
 
 /// Factory wrapper for `azurerm_iothub_endpoint_servicebus_queue`.
+///
+/// Manages an IotHub ServiceBus Queue Endpoint.
 final class AzurermIothubEndpointServicebusQueue extends Resource {
   static const String tfType = 'azurerm_iothub_endpoint_servicebus_queue';
 

@@ -27,6 +27,8 @@ final class EventgridSystemTopicIdentity {
 }
 
 /// Factory wrapper for `azurerm_eventgrid_system_topic`.
+///
+/// Manages an Event Grid System Topic.
 final class AzurermEventgridSystemTopic extends Resource {
   static const String tfType = 'azurerm_eventgrid_system_topic';
 

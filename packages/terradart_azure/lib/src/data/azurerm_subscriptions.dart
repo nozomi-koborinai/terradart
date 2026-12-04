@@ -7,6 +7,9 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermSubscriptionsSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_subscriptions`.
+///
+/// Use this data source to access information about all the Subscriptions
+/// currently available.
 final class DataAzurermSubscriptions extends Data {
   static const String tfType = 'azurerm_subscriptions';
 

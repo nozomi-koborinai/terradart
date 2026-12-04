@@ -79,6 +79,9 @@ final class DataStorageAccountBlobContainerSasPermissions {
 }
 
 /// Factory wrapper for `azurerm_storage_account_blob_container_sas`.
+///
+/// Use this data source to obtain a Shared Access Signature (SAS Token) for an
+/// existing Storage Account Blob Container.
 final class DataAzurermStorageAccountBlobContainerSas extends Data {
   static const String tfType = 'azurerm_storage_account_blob_container_sas';
 

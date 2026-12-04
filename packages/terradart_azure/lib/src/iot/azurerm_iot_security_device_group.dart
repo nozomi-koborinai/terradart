@@ -149,6 +149,8 @@ extension type const IotSecurityDeviceGroupType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_iot_security_device_group`.
+///
+/// Manages an Iot Security Device Group.
 final class AzurermIotSecurityDeviceGroup extends Resource {
   static const String tfType = 'azurerm_iot_security_device_group';
 

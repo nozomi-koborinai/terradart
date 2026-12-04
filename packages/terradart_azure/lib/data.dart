@@ -356,6 +356,8 @@ export 'src/data/azurerm_logic_app_standard.dart'
     show DataAzurermLogicAppStandard;
 export 'src/data/azurerm_logic_app_workflow.dart'
     show DataAzurermLogicAppWorkflow;
+export 'src/data/azurerm_machine_learning_registry.dart'
+    show DataAzurermMachineLearningRegistry;
 export 'src/data/azurerm_machine_learning_workspace.dart'
     show DataAzurermMachineLearningWorkspace;
 export 'src/data/azurerm_maintenance_configuration.dart'

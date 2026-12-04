@@ -1510,6 +1510,8 @@ extension type const WindowsVirtualMachineScaleSetProtocol._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_windows_virtual_machine_scale_set`.
+///
+/// Manages a Windows Virtual Machine Scale Set.
 final class AzurermWindowsVirtualMachineScaleSet extends Resource {
   static const String tfType = 'azurerm_windows_virtual_machine_scale_set';
 

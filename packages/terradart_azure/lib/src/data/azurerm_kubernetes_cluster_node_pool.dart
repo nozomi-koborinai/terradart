@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermKubernetesClusterNodePoolSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_kubernetes_cluster_node_pool`.
+///
+/// Use this data source to access information about an existing Kubernetes
+/// Cluster Node Pool.
 final class DataAzurermKubernetesClusterNodePool extends Data {
   static const String tfType = 'azurerm_kubernetes_cluster_node_pool';
 

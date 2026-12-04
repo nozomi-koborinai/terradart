@@ -147,6 +147,8 @@ final class CdnEndpointCustomDomainUserManagedHttps {
 }
 
 /// Factory wrapper for `azurerm_cdn_endpoint_custom_domain`.
+///
+/// Manages a Custom Domain for a CDN (classic) Endpoint.
 final class AzurermCdnEndpointCustomDomain extends Resource {
   static const String tfType = 'azurerm_cdn_endpoint_custom_domain';
 

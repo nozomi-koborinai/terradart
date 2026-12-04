@@ -96,6 +96,7 @@ final class DataFactoryGithubConfiguration {
     required this.accountName,
     required this.branchName,
     this.gitUrl,
+    this.lastCommitId,
     this.publishingEnabled,
     required this.repositoryName,
     required this.rootFolder,
@@ -106,6 +107,8 @@ final class DataFactoryGithubConfiguration {
   final TfArg<String> branchName;
 
   final TfArg<String>? gitUrl;
+
+  final TfArg<String>? lastCommitId;
 
   final TfArg<bool>? publishingEnabled;
 
@@ -118,6 +121,7 @@ final class DataFactoryGithubConfiguration {
     'account_name': accountName.toTfJson(),
     'branch_name': branchName.toTfJson(),
     'git_url': ?gitUrl?.toTfJson(),
+    'last_commit_id': ?lastCommitId?.toTfJson(),
     'publishing_enabled': ?publishingEnabled?.toTfJson(),
     'repository_name': repositoryName.toTfJson(),
     'root_folder': rootFolder.toTfJson(),
@@ -231,6 +235,8 @@ final class DataFactoryVstsConfiguration {
 }
 
 /// Factory wrapper for `azurerm_data_factory`.
+///
+/// Manages an Azure Data Factory (Version 2).
 final class AzurermDataFactory extends Resource {
   static const String tfType = 'azurerm_data_factory';
 

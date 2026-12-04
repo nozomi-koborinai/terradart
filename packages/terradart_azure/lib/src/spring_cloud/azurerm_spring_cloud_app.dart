@@ -108,6 +108,8 @@ final class SpringCloudAppPersistentDisk {
 }
 
 /// Factory wrapper for `azurerm_spring_cloud_app`.
+///
+/// Manage an Azure Spring Cloud Application.
 final class AzurermSpringCloudApp extends Resource {
   static const String tfType = 'azurerm_spring_cloud_app';
 

@@ -67,6 +67,8 @@ final class VirtualHubRoute {
 }
 
 /// Factory wrapper for `azurerm_virtual_hub`.
+///
+/// Manages a Virtual Hub within a Virtual WAN.
 final class AzurermVirtualHub extends Resource {
   static const String tfType = 'azurerm_virtual_hub';
 

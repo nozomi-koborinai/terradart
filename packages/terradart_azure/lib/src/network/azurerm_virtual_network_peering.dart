@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermVirtualNetworkPeeringSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_virtual_network_peering`.
+///
+/// Manages a Virtual Network peering which allows resources to access other
+/// resources in the linked Virtual Network.
 final class AzurermVirtualNetworkPeering extends Resource {
   static const String tfType = 'azurerm_virtual_network_peering';
 

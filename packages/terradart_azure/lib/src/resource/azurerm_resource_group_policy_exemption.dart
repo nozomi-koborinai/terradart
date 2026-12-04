@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermResourceGroupPolicyExemptionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_resource_group_policy_exemption`.
+///
+/// Manages a Resource Group Policy Exemption.
 final class AzurermResourceGroupPolicyExemption extends Resource {
   static const String tfType = 'azurerm_resource_group_policy_exemption';
 

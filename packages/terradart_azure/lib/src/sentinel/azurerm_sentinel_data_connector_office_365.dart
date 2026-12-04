@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermSentinelDataConnectorOffice365Sensitive = <String>{};
 
 /// Factory wrapper for `azurerm_sentinel_data_connector_office_365`.
+///
+/// Manages an Office 365 Data Connector.
 final class AzurermSentinelDataConnectorOffice365 extends Resource {
   static const String tfType = 'azurerm_sentinel_data_connector_office_365';
 

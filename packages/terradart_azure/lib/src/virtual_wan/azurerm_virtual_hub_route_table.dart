@@ -83,6 +83,8 @@ extension type const VirtualHubRouteTableNextHopType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_virtual_hub_route_table`.
+///
+/// Manages a Virtual Hub Route Table.
 final class AzurermVirtualHubRouteTable extends Resource {
   static const String tfType = 'azurerm_virtual_hub_route_table';
 

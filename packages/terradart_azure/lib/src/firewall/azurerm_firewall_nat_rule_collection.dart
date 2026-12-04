@@ -97,6 +97,8 @@ extension type const FirewallNatRuleCollectionProtocols._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_firewall_nat_rule_collection`.
+///
+/// Manages a NAT Rule Collection within an Azure Firewall.
 final class AzurermFirewallNatRuleCollection extends Resource {
   static const String tfType = 'azurerm_firewall_nat_rule_collection';
 

@@ -79,6 +79,9 @@ final class DataPortalDashboardIdentifierName
 }
 
 /// Factory wrapper for `azurerm_portal_dashboard`.
+///
+/// Use this data source to access information about an existing shared
+/// dashboard in the Azure Portal.
 final class DataAzurermPortalDashboard extends Data {
   static const String tfType = 'azurerm_portal_dashboard';
 

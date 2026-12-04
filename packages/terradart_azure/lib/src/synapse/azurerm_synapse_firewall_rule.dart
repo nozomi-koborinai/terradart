@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermSynapseFirewallRuleSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_synapse_firewall_rule`.
+///
+/// Manages a Synapse Firewall Rule.
 final class AzurermSynapseFirewallRule extends Resource {
   static const String tfType = 'azurerm_synapse_firewall_rule';
 

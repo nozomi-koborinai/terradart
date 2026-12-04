@@ -7,6 +7,9 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermMonitorDiagnosticCategoriesSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_monitor_diagnostic_categories`.
+///
+/// Use this data source to access information about the Monitor Diagnostics
+/// Categories supported by an existing Resource.
 final class DataAzurermMonitorDiagnosticCategories extends Data {
   static const String tfType = 'azurerm_monitor_diagnostic_categories';
 

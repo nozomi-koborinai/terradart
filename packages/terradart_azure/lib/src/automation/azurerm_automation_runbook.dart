@@ -178,6 +178,8 @@ final class AutomationRunbookPublishContentLink {
 }
 
 /// Factory wrapper for `azurerm_automation_runbook`.
+///
+/// Manages an Automation Runbook.
 final class AzurermAutomationRunbook extends Resource {
   static const String tfType = 'azurerm_automation_runbook';
 

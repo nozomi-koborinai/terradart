@@ -237,6 +237,8 @@ extension type const DatabricksWorkspaceComplianceSecurityProfileStandards._(
 }
 
 /// Factory wrapper for `azurerm_databricks_workspace`.
+///
+/// Manages a Databricks Workspace.
 final class AzurermDatabricksWorkspace extends Resource {
   static const String tfType = 'azurerm_databricks_workspace';
 

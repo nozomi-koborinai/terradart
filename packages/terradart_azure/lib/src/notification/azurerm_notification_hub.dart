@@ -104,6 +104,8 @@ final class NotificationHubGcmCredential {
 }
 
 /// Factory wrapper for `azurerm_notification_hub`.
+///
+/// Manages a Notification Hub within a Notification Hub Namespace.
 final class AzurermNotificationHub extends Resource {
   static const String tfType = 'azurerm_notification_hub';
 

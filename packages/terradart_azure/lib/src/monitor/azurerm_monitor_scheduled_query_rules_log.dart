@@ -71,6 +71,9 @@ extension type const MonitorScheduledQueryRulesLogOperator._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_monitor_scheduled_query_rules_log`.
+///
+/// Manages a LogToMetricAction Scheduled Query Rules resource within Azure
+/// Monitor.
 final class AzurermMonitorScheduledQueryRulesLog extends Resource {
   static const String tfType = 'azurerm_monitor_scheduled_query_rules_log';
 

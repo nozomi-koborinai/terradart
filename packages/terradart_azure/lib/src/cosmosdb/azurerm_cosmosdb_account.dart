@@ -616,6 +616,8 @@ final class CosmosdbAccountVirtualNetworkRule {
 }
 
 /// Factory wrapper for `azurerm_cosmosdb_account`.
+///
+/// Manages a CosmosDB (formally DocumentDB) Account.
 final class AzurermCosmosdbAccount extends Resource {
   static const String tfType = 'azurerm_cosmosdb_account';
 

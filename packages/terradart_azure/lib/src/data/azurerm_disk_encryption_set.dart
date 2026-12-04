@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermDiskEncryptionSetSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_disk_encryption_set`.
+///
+/// Use this data source to access information about an existing Disk Encryption
+/// Set.
 final class DataAzurermDiskEncryptionSet extends Data {
   static const String tfType = 'azurerm_disk_encryption_set';
 

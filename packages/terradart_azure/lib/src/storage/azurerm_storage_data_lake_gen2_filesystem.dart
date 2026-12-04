@@ -86,6 +86,8 @@ extension type const StorageDataLakeGen2FilesystemType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_storage_data_lake_gen2_filesystem`.
+///
+/// Manages a Data Lake Gen2 File System within an Azure Storage Account.
 final class AzurermStorageDataLakeGen2Filesystem extends Resource {
   static const String tfType = 'azurerm_storage_data_lake_gen2_filesystem';
 

@@ -331,6 +331,9 @@ final class DataFactoryLinkedServiceAzureDatabricksNewClusterConfig {
 }
 
 /// Factory wrapper for `azurerm_data_factory_linked_service_azure_databricks`.
+///
+/// Manages a Linked Service (connection) between Azure Databricks and Azure
+/// Data Factory.
 final class AzurermDataFactoryLinkedServiceAzureDatabricks extends Resource {
   static const String tfType =
       'azurerm_data_factory_linked_service_azure_databricks';

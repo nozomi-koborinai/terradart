@@ -28,6 +28,9 @@ final class DataFactoryCustomDatasetLinkedService {
 }
 
 /// Factory wrapper for `azurerm_data_factory_custom_dataset`.
+///
+/// Manages a Dataset inside an Azure Data Factory. This is a generic resource
+/// that supports all different Dataset Types.
 final class AzurermDataFactoryCustomDataset extends Resource {
   static const String tfType = 'azurerm_data_factory_custom_dataset';
 

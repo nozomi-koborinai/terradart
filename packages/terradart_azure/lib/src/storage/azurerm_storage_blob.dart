@@ -37,6 +37,8 @@ extension type const StorageBlobType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_storage_blob`.
+///
+/// Manages a Blob within a Storage Container.
 final class AzurermStorageBlob extends Resource {
   static const String tfType = 'azurerm_storage_blob';
 

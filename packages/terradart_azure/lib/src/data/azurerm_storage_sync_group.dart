@@ -8,6 +8,9 @@ import '../storage/azurerm_storage_sync_group.dart';
 const Set<String> _azurermStorageSyncGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_storage_sync_group`.
+///
+/// Use this data source to access information about an existing Storage Sync
+/// Group.
 final class DataAzurermStorageSyncGroup extends Data {
   static const String tfType = 'azurerm_storage_sync_group';
 

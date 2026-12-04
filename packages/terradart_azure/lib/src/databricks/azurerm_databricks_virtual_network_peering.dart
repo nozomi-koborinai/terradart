@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermDatabricksVirtualNetworkPeeringSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_databricks_virtual_network_peering`.
+///
+/// Manages a Databricks Virtual Network Peering.
 final class AzurermDatabricksVirtualNetworkPeering extends Resource {
   static const String tfType = 'azurerm_databricks_virtual_network_peering';
 

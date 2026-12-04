@@ -59,6 +59,10 @@ extension type const SiteRecoveryProtectionContainerMappingAuthenticationType._(
 }
 
 /// Factory wrapper for `azurerm_site_recovery_protection_container_mapping`.
+///
+/// Manages an Azure recovery vault protection container mapping. A protection
+/// container mapping decides how to translate the protection container when a
+/// VM is migrated from one region to another.
 final class AzurermSiteRecoveryProtectionContainerMapping extends Resource {
   static const String tfType =
       'azurerm_site_recovery_protection_container_mapping';

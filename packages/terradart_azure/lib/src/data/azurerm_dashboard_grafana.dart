@@ -27,6 +27,9 @@ final class DataDashboardGrafanaIdentity {
 }
 
 /// Factory wrapper for `azurerm_dashboard_grafana`.
+///
+/// Use this data source to access information about an existing Grafana
+/// Dashboard.
 final class DataAzurermDashboardGrafana extends Data {
   static const String tfType = 'azurerm_dashboard_grafana';
 

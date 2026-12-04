@@ -156,6 +156,8 @@ final class ServicebusSubscriptionRuleCorrelationFilter {
 }
 
 /// Factory wrapper for `azurerm_servicebus_subscription_rule`.
+///
+/// Manages a ServiceBus Subscription Rule.
 final class AzurermServicebusSubscriptionRule extends Resource {
   static const String tfType = 'azurerm_servicebus_subscription_rule';
 

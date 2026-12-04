@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermNetappPoolSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_netapp_pool`.
+///
+/// Use this data source to access information about an existing NetApp Pool.
 final class DataAzurermNetappPool extends Data {
   static const String tfType = 'azurerm_netapp_pool';
 

@@ -80,6 +80,8 @@ extension type const KeyVaultDefaultAction._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_key_vault`.
+///
+/// Manages a Key Vault.
 final class AzurermKeyVault extends Resource {
   static const String tfType = 'azurerm_key_vault';
 

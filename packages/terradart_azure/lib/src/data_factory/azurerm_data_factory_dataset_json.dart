@@ -233,6 +233,8 @@ extension type const DataFactoryDatasetJsonType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_data_factory_dataset_json`.
+///
+/// Manages an Azure JSON Dataset inside an Azure Data Factory.
 final class AzurermDataFactoryDatasetJson extends Resource {
   static const String tfType = 'azurerm_data_factory_dataset_json';
 

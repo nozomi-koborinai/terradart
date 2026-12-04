@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermSynapseWorkspaceKeySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_synapse_workspace_key`.
+///
+/// Manages Synapse Workspace keys.
 final class AzurermSynapseWorkspaceKey extends Resource {
   static const String tfType = 'azurerm_synapse_workspace_key';
 

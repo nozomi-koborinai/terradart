@@ -8,6 +8,9 @@ const Set<String> _azurermDataFactoryLinkedServiceCosmosdbMongoapiSensitive =
     <String>{'connection_string'};
 
 /// Factory wrapper for `azurerm_data_factory_linked_service_cosmosdb_mongoapi`.
+///
+/// Manages a Linked Service (connection) between a CosmosDB and Azure Data
+/// Factory using Mongo API.
 final class AzurermDataFactoryLinkedServiceCosmosdbMongoapi extends Resource {
   static const String tfType =
       'azurerm_data_factory_linked_service_cosmosdb_mongoapi';

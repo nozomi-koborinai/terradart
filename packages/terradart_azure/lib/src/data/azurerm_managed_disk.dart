@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermManagedDiskSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_managed_disk`.
+///
+/// Use this data source to access information about an existing Managed Disk.
 final class DataAzurermManagedDisk extends Data {
   static const String tfType = 'azurerm_managed_disk';
 

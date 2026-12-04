@@ -22,6 +22,8 @@ final class StackHciClusterIdentity {
 }
 
 /// Factory wrapper for `azurerm_stack_hci_cluster`.
+///
+/// Manages an Azure Stack HCI Cluster.
 final class AzurermStackHciCluster extends Resource {
   static const String tfType = 'azurerm_stack_hci_cluster';
 

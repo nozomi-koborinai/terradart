@@ -170,6 +170,8 @@ final class SynapseRoleAssignmentSynapseWorkspaceId
 }
 
 /// Factory wrapper for `azurerm_synapse_role_assignment`.
+///
+/// Manages a Synapse Role Assignment.
 final class AzurermSynapseRoleAssignment extends Resource {
   static const String tfType = 'azurerm_synapse_role_assignment';
 

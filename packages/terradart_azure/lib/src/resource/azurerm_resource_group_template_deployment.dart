@@ -124,6 +124,8 @@ final class ResourceGroupTemplateDeploymentTemplateSpecVersionId
 }
 
 /// Factory wrapper for `azurerm_resource_group_template_deployment`.
+///
+/// Manages a Resource Group Template Deployment.
 final class AzurermResourceGroupTemplateDeployment extends Resource {
   static const String tfType = 'azurerm_resource_group_template_deployment';
 

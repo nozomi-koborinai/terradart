@@ -59,6 +59,8 @@ final class VmwarePrivateCloudManagementCluster {
 }
 
 /// Factory wrapper for `azurerm_vmware_private_cloud`.
+///
+/// Manages an Azure VMware Solution Private Cloud.
 final class AzurermVmwarePrivateCloud extends Resource {
   static const String tfType = 'azurerm_vmware_private_cloud';
 

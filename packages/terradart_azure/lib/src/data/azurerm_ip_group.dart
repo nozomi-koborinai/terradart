@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermIpGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_ip_group`.
+///
+/// Use this data source to access information about an existing IP Group.
 final class DataAzurermIpGroup extends Data {
   static const String tfType = 'azurerm_ip_group';
 

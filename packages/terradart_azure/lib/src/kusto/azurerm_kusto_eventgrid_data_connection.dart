@@ -141,6 +141,9 @@ extension type const KustoEventgridDataConnectionDatabaseRoutingType._(
 }
 
 /// Factory wrapper for `azurerm_kusto_eventgrid_data_connection`.
+///
+/// Manages a Kusto (also known as Azure Data Explorer) Event Grid Data
+/// Connection.
 final class AzurermKustoEventgridDataConnection extends Resource {
   static const String tfType = 'azurerm_kusto_eventgrid_data_connection';
 

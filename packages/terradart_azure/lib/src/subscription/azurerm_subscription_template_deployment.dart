@@ -120,6 +120,8 @@ final class SubscriptionTemplateDeploymentTemplateSpecVersionId
 }
 
 /// Factory wrapper for `azurerm_subscription_template_deployment`.
+///
+/// Manages a Subscription Template Deployment.
 final class AzurermSubscriptionTemplateDeployment extends Resource {
   static const String tfType = 'azurerm_subscription_template_deployment';
 

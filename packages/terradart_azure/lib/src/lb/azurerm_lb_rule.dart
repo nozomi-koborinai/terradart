@@ -22,6 +22,8 @@ extension type const LbRuleProtocol._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_lb_rule`.
+///
+/// Manages a Load Balancer Rule.
 final class AzurermLbRule extends Resource {
   static const String tfType = 'azurerm_lb_rule';
 

@@ -101,6 +101,8 @@ final class VpnSiteTrafficCategory {
 }
 
 /// Factory wrapper for `azurerm_vpn_site`.
+///
+/// Manages a VPN Site.
 final class AzurermVpnSite extends Resource {
   static const String tfType = 'azurerm_vpn_site';
 

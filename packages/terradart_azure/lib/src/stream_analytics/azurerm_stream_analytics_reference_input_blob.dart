@@ -146,6 +146,12 @@ extension type const StreamAnalyticsReferenceInputBlobType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_stream_analytics_reference_input_blob`.
+///
+/// Manages a Stream Analytics Reference Input Blob. Reference data (also known
+/// as a lookup table) is a finite data set that is static or slowly changing in
+/// nature, used to perform a lookup or to correlate with your data stream.
+/// Learn more
+/// [here](https://learn.microsoft.com/azure/stream-analytics/stream-analytics-use-reference-data#azure-blob-storage).
 final class AzurermStreamAnalyticsReferenceInputBlob extends Resource {
   static const String tfType = 'azurerm_stream_analytics_reference_input_blob';
 

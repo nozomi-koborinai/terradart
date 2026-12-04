@@ -9,6 +9,9 @@ _azurermNetworkInterfaceApplicationSecurityGroupAssociationSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_network_interface_application_security_group_association`.
+///
+/// Manages the association between a Network Interface and an Application
+/// Security Group.
 final class AzurermNetworkInterfaceApplicationSecurityGroupAssociation
     extends Resource {
   static const String tfType =

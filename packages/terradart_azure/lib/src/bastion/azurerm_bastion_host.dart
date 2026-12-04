@@ -56,6 +56,8 @@ final class BastionHostIpConfiguration {
 }
 
 /// Factory wrapper for `azurerm_bastion_host`.
+///
+/// Manages a Bastion Host.
 final class AzurermBastionHost extends Resource {
   static const String tfType = 'azurerm_bastion_host';
 

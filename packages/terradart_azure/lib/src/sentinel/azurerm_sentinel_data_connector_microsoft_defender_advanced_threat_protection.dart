@@ -9,6 +9,8 @@ _azurermSentinelDataConnectorMicrosoftDefenderAdvancedThreatProtectionSensitive 
     <String>{};
 
 /// Factory wrapper for `azurerm_sentinel_data_connector_microsoft_defender_advanced_threat_protection`.
+///
+/// Manages a Microsoft Defender Advanced Threat Protection Data Connector.
 final class AzurermSentinelDataConnectorMicrosoftDefenderAdvancedThreatProtection
     extends Resource {
   static const String tfType =

@@ -90,6 +90,8 @@ extension type const SentinelAlertRuleMsSecurityIncidentSeverityFilter._(
 }
 
 /// Factory wrapper for `azurerm_sentinel_alert_rule_ms_security_incident`.
+///
+/// Manages a Sentinel MS Security Incident Alert Rule.
 final class AzurermSentinelAlertRuleMsSecurityIncident extends Resource {
   static const String tfType =
       'azurerm_sentinel_alert_rule_ms_security_incident';

@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermPrivateDnsAaaaRecordSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_private_dns_aaaa_record`.
+///
+/// Use this data source to access information about an existing Private DNS
+/// AAAA Record within Azure DNS.
 final class DataAzurermPrivateDnsAaaaRecord extends Data {
   static const String tfType = 'azurerm_private_dns_aaaa_record';
 

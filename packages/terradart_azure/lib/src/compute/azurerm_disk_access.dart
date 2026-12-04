@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermDiskAccessSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_disk_access`.
+///
+/// Manages a Disk Access.
 final class AzurermDiskAccess extends Resource {
   static const String tfType = 'azurerm_disk_access';
 

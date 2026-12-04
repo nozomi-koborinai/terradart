@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermConfidentialLedgerSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_confidential_ledger`.
+///
+/// Gets information about an existing Confidential Ledger.
 final class DataAzurermConfidentialLedger extends Data {
   static const String tfType = 'azurerm_confidential_ledger';
 

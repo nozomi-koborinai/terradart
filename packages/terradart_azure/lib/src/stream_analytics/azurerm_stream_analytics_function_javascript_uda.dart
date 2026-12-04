@@ -84,6 +84,8 @@ final class StreamAnalyticsFunctionJavascriptUdaOutput {
 }
 
 /// Factory wrapper for `azurerm_stream_analytics_function_javascript_uda`.
+///
+/// Manages a JavaScript UDA Function within a Stream Analytics Streaming Job.
 final class AzurermStreamAnalyticsFunctionJavascriptUda extends Resource {
   static const String tfType =
       'azurerm_stream_analytics_function_javascript_uda';

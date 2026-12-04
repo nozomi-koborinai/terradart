@@ -351,6 +351,8 @@ final class FirewallPolicyTlsCertificate {
 }
 
 /// Factory wrapper for `azurerm_firewall_policy`.
+///
+/// Manages a Firewall Policy.
 final class AzurermFirewallPolicy extends Resource {
   static const String tfType = 'azurerm_firewall_policy';
 

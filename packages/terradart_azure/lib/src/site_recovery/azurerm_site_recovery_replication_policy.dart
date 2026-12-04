@@ -9,6 +9,10 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermSiteRecoveryReplicationPolicySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_site_recovery_replication_policy`.
+///
+/// Manages an Azure Site Recovery replication policy within a recovery vault.
+/// Replication policies define the frequency at which recovery points are
+/// created and how long they are stored.
 final class AzurermSiteRecoveryReplicationPolicy extends Resource {
   static const String tfType = 'azurerm_site_recovery_replication_policy';
 

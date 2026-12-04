@@ -119,6 +119,8 @@ final class TenantTemplateDeploymentTemplateSpecVersionId
 }
 
 /// Factory wrapper for `azurerm_tenant_template_deployment`.
+///
+/// Manages a Template Deployment at the Tenant Scope.
 final class AzurermTenantTemplateDeployment extends Resource {
   static const String tfType = 'azurerm_tenant_template_deployment';
 

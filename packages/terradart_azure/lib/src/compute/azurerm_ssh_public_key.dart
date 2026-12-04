@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermSshPublicKeySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_ssh_public_key`.
+///
+/// Manages an SSH Public Key.
 final class AzurermSshPublicKey extends Resource {
   static const String tfType = 'azurerm_ssh_public_key';
 

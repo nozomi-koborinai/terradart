@@ -81,6 +81,9 @@ final class VirtualMachinePacketCaptureStorageLocation {
 }
 
 /// Factory wrapper for `azurerm_virtual_machine_packet_capture`.
+///
+/// Configures Network Packet Capturing against a Virtual Machine using a
+/// Network Watcher.
 final class AzurermVirtualMachinePacketCapture extends Resource {
   static const String tfType = 'azurerm_virtual_machine_packet_capture';
 

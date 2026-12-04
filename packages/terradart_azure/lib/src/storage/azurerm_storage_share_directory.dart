@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermStorageShareDirectorySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_storage_share_directory`.
+///
+/// Manages a Directory within an Azure Storage File Share.
 final class AzurermStorageShareDirectory extends Resource {
   static const String tfType = 'azurerm_storage_share_directory';
 

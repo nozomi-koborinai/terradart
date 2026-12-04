@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermActiveDirectoryDomainServiceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_active_directory_domain_service`.
+///
+/// Gets information about an Active Directory Domain Service.
 final class DataAzurermActiveDirectoryDomainService extends Data {
   static const String tfType = 'azurerm_active_directory_domain_service';
 

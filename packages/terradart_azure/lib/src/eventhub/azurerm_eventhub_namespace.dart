@@ -63,6 +63,8 @@ final class EventhubNamespaceIdentity {
 }
 
 /// Factory wrapper for `azurerm_eventhub_namespace`.
+///
+/// Manages an EventHub Namespace.
 final class AzurermEventhubNamespace extends Resource {
   static const String tfType = 'azurerm_eventhub_namespace';
 

@@ -173,6 +173,8 @@ extension type const StorageBlobInventoryPolicyBlobTypes._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_storage_blob_inventory_policy`.
+///
+/// Manages a Storage Blob Inventory Policy.
 final class AzurermStorageBlobInventoryPolicy extends Resource {
   static const String tfType = 'azurerm_storage_blob_inventory_policy';
 

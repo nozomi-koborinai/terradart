@@ -81,6 +81,8 @@ extension type const LogicAppActionHttpActionResult._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_logic_app_action_http`.
+///
+/// Manages an HTTP Action within a Logic App Workflow.
 final class AzurermLogicAppActionHttp extends Resource {
   static const String tfType = 'azurerm_logic_app_action_http';
 

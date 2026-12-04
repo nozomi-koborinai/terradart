@@ -156,6 +156,9 @@ final class VirtualMachineScaleSetPacketCaptureStorageLocation {
 }
 
 /// Factory wrapper for `azurerm_virtual_machine_scale_set_packet_capture`.
+///
+/// Configures Network Packet Capturing against a Virtual Machine Scale Set
+/// using a Network Watcher.
 final class AzurermVirtualMachineScaleSetPacketCapture extends Resource {
   static const String tfType =
       'azurerm_virtual_machine_scale_set_packet_capture';

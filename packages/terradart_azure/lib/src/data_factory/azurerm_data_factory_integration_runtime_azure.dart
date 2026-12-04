@@ -39,6 +39,8 @@ extension type const DataFactoryIntegrationRuntimeAzureComputeType._(
 }
 
 /// Factory wrapper for `azurerm_data_factory_integration_runtime_azure`.
+///
+/// Manages a Data Factory Azure Integration Runtime.
 final class AzurermDataFactoryIntegrationRuntimeAzure extends Resource {
   static const String tfType = 'azurerm_data_factory_integration_runtime_azure';
 

@@ -299,6 +299,8 @@ extension type const VirtualDesktopScalingPlanRampUpLoadBalancingAlgorithm._(
 }
 
 /// Factory wrapper for `azurerm_virtual_desktop_scaling_plan`.
+///
+/// Manages a Virtual Desktop Scaling Plan.
 final class AzurermVirtualDesktopScalingPlan extends Resource {
   static const String tfType = 'azurerm_virtual_desktop_scaling_plan';
 

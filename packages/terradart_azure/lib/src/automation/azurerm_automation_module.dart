@@ -44,6 +44,8 @@ final class AutomationModuleHash {
 }
 
 /// Factory wrapper for `azurerm_automation_module`.
+///
+/// Manages an Automation Module.
 final class AzurermAutomationModule extends Resource {
   static const String tfType = 'azurerm_automation_module';
 

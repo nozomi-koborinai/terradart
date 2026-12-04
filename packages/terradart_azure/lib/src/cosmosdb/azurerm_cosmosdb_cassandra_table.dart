@@ -111,6 +111,8 @@ final class CosmosdbCassandraTablePartitionKey {
 }
 
 /// Factory wrapper for `azurerm_cosmosdb_cassandra_table`.
+///
+/// Manages a Cassandra Table within a Cosmos DB Cassandra Keyspace.
 final class AzurermCosmosdbCassandraTable extends Resource {
   static const String tfType = 'azurerm_cosmosdb_cassandra_table';
 

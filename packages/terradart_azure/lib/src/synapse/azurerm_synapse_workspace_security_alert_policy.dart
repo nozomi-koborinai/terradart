@@ -51,6 +51,8 @@ extension type const SynapseWorkspaceSecurityAlertPolicyDisabledAlerts._(
 }
 
 /// Factory wrapper for `azurerm_synapse_workspace_security_alert_policy`.
+///
+/// Manages a Security Alert Policy for a Synapse Workspace.
 final class AzurermSynapseWorkspaceSecurityAlertPolicy extends Resource {
   static const String tfType =
       'azurerm_synapse_workspace_security_alert_policy';

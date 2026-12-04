@@ -334,6 +334,8 @@ final class SharedImageVersionPk {
 }
 
 /// Factory wrapper for `azurerm_shared_image_version`.
+///
+/// Manages a Version of a Shared Image within a Shared Image Gallery.
 final class AzurermSharedImageVersion extends Resource {
   static const String tfType = 'azurerm_shared_image_version';
 

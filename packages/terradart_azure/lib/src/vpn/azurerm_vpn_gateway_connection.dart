@@ -509,6 +509,8 @@ extension type const VpnGatewayConnectionPfsGroup._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_vpn_gateway_connection`.
+///
+/// Manages a VPN Gateway Connection.
 final class AzurermVpnGatewayConnection extends Resource {
   static const String tfType = 'azurerm_vpn_gateway_connection';
 

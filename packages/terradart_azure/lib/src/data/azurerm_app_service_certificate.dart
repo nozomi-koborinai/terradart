@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermAppServiceCertificateSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_app_service_certificate`.
+///
+/// Use this data source to access information about an App Service Certificate.
 final class DataAzurermAppServiceCertificate extends Data {
   static const String tfType = 'azurerm_app_service_certificate';
 

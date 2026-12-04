@@ -9,6 +9,9 @@ import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 const Set<String> _azurermSubnetNatGatewayAssociationSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_subnet_nat_gateway_association`.
+///
+/// Associates a [NAT Gateway](nat_gateway.html) with a [Subnet](subnet.html)
+/// within a [Virtual Network](virtual_network.html).
 final class AzurermSubnetNatGatewayAssociation extends Resource {
   static const String tfType = 'azurerm_subnet_nat_gateway_association';
 

@@ -113,6 +113,8 @@ final class BackupProtectedVmIncludeDiskLuns extends BackupProtectedVmDiskLuns {
 }
 
 /// Factory wrapper for `azurerm_backup_protected_vm`.
+///
+/// Manages an Azure Backup Protected Virtual Machine.
 final class AzurermBackupProtectedVm extends Resource {
   static const String tfType = 'azurerm_backup_protected_vm';
 

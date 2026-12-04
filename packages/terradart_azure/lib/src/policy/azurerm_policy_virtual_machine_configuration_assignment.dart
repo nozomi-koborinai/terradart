@@ -98,6 +98,8 @@ final class PolicyVirtualMachineConfigurationAssignmentParameter {
 }
 
 /// Factory wrapper for `azurerm_policy_virtual_machine_configuration_assignment`.
+///
+/// Applies a Guest Configuration Policy to a Virtual Machine.
 final class AzurermPolicyVirtualMachineConfigurationAssignment
     extends Resource {
   static const String tfType =

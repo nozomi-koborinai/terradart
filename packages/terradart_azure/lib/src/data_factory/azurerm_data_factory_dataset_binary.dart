@@ -289,6 +289,8 @@ final class DataFactoryDatasetBinarySftpServerLocation {
 }
 
 /// Factory wrapper for `azurerm_data_factory_dataset_binary`.
+///
+/// Manages a Data Factory Binary Dataset inside an Azure Data Factory.
 final class AzurermDataFactoryDatasetBinary extends Resource {
   static const String tfType = 'azurerm_data_factory_dataset_binary';
 

@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermLogicAppWorkflowSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_logic_app_workflow`.
+///
+/// Use this data source to access information about an existing Logic App
+/// Workflow.
 final class DataAzurermLogicAppWorkflow extends Data {
   static const String tfType = 'azurerm_logic_app_workflow';
 

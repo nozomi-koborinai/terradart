@@ -78,6 +78,8 @@ final class LogicAppIntegrationAccountAgreementHostIdentity {
 }
 
 /// Factory wrapper for `azurerm_logic_app_integration_account_agreement`.
+///
+/// Manages a Logic App Integration Account Agreement.
 final class AzurermLogicAppIntegrationAccountAgreement extends Resource {
   static const String tfType =
       'azurerm_logic_app_integration_account_agreement';

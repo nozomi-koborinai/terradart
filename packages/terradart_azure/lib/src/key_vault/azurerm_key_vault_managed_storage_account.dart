@@ -25,6 +25,8 @@ extension type const KeyVaultManagedStorageAccountKey._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_key_vault_managed_storage_account`.
+///
+/// Manages a Key Vault Managed Storage Account.
 final class AzurermKeyVaultManagedStorageAccount extends Resource {
   static const String tfType = 'azurerm_key_vault_managed_storage_account';
 

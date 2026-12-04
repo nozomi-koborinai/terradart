@@ -158,6 +158,8 @@ final class LogicAppWorkflowIdentity {
 }
 
 /// Factory wrapper for `azurerm_logic_app_workflow`.
+///
+/// Manages a Logic App Workflow.
 final class AzurermLogicAppWorkflow extends Resource {
   static const String tfType = 'azurerm_logic_app_workflow';
 

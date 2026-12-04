@@ -35,6 +35,9 @@ extension type const DataExpressRouteCircuitPeeringType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_express_route_circuit_peering`.
+///
+/// Use this data source to access information about an existing ExpressRoute
+/// Circuit Peering.
 final class DataAzurermExpressRouteCircuitPeering extends Data {
   static const String tfType = 'azurerm_express_route_circuit_peering';
 

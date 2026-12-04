@@ -8,6 +8,8 @@ const Set<String> _azurermWebPubsubSharedPrivateLinkResourceSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_web_pubsub_shared_private_link_resource`.
+///
+/// Manages the Shared Private Link Resource for a Web Pubsub service.
 final class AzurermWebPubsubSharedPrivateLinkResource extends Resource {
   static const String tfType =
       'azurerm_web_pubsub_shared_private_link_resource';

@@ -31,6 +31,8 @@ extension type const VirtualDesktopApplicationGroupType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_virtual_desktop_application_group`.
+///
+/// Manages a Virtual Desktop Application Group.
 final class AzurermVirtualDesktopApplicationGroup extends Resource {
   static const String tfType = 'azurerm_virtual_desktop_application_group';
 

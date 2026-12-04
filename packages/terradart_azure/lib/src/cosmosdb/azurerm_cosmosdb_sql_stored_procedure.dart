@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermCosmosdbSqlStoredProcedureSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_cosmosdb_sql_stored_procedure`.
+///
+/// Manages a SQL Stored Procedure within a Cosmos DB Account SQL Database.
 final class AzurermCosmosdbSqlStoredProcedure extends Resource {
   static const String tfType = 'azurerm_cosmosdb_sql_stored_procedure';
 

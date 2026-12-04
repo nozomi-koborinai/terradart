@@ -83,6 +83,8 @@ extension type const DatabaseMigrationProjectTargetPlatform._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_database_migration_project`.
+///
+/// Manages an Azure Database Migration Project.
 final class AzurermDatabaseMigrationProject extends Resource {
   static const String tfType = 'azurerm_database_migration_project';
 

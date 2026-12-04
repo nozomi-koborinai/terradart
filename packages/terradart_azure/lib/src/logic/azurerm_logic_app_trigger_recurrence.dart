@@ -111,6 +111,8 @@ extension type const LogicAppTriggerRecurrenceOnTheseDays._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_logic_app_trigger_recurrence`.
+///
+/// Manages a Recurrence Trigger within a Logic App Workflow.
 final class AzurermLogicAppTriggerRecurrence extends Resource {
   static const String tfType = 'azurerm_logic_app_trigger_recurrence';
 

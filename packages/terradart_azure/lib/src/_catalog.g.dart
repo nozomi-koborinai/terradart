@@ -71,7 +71,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secure_ldap.pfx_certificate_password',
     ],
     docComment:
-        'Factory wrapper for `azurerm_active_directory_domain_service`.',
+        'Factory wrapper for `azurerm_active_directory_domain_service`.\n\nManages an Active Directory Domain Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_active_directory_domain_service',
@@ -88,7 +88,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_active_directory_domain_service`.',
+        'Factory wrapper for `azurerm_active_directory_domain_service`.\n\nGets information about an Active Directory Domain Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_active_directory_domain_service_replica_set',
@@ -106,7 +106,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_active_directory_domain_service_replica_set`.',
+        'Factory wrapper for `azurerm_active_directory_domain_service_replica_set`.\n\nManages a Replica Set for an Active Directory Domain Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_active_directory_domain_service_trust',
@@ -137,7 +137,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'enabled', 'targetResourceId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_advanced_threat_protection`.',
+    docComment:
+        'Factory wrapper for `azurerm_advanced_threat_protection`.\n\nManages a resource\'s Advanced Threat Protection setting.',
   ),
   CatalogEntry(
     tfType: 'azurerm_advisor_recommendations',
@@ -276,7 +277,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_api_connection`.',
+    docComment:
+        'Factory wrapper for `azurerm_api_connection`.\n\nManages an API Connection.',
   ),
   CatalogEntry(
     tfType: 'azurerm_api_connection',
@@ -1812,7 +1814,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'AppConfigurationReplica',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_app_configuration`.',
+    docComment:
+        'Factory wrapper for `azurerm_app_configuration`.\n\nManages an Azure App Configuration.',
   ),
   CatalogEntry(
     tfType: 'azurerm_app_configuration',
@@ -1823,7 +1826,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_app_configuration`.',
+    docComment:
+        'Factory wrapper for `azurerm_app_configuration`.\n\nUse this data source to access information about an existing App\nConfiguration.',
   ),
   CatalogEntry(
     tfType: 'azurerm_app_configuration_feature',
@@ -1938,7 +1942,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'AppServiceCertificateSourcePfxBlob',
     ],
     sensitiveFields: <String>['password', 'pfx_blob'],
-    docComment: 'Factory wrapper for `azurerm_app_service_certificate`.',
+    docComment:
+        'Factory wrapper for `azurerm_app_service_certificate`.\n\nManages an App Service certificate.',
   ),
   CatalogEntry(
     tfType: 'azurerm_app_service_certificate',
@@ -1954,7 +1959,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_app_service_certificate`.',
+    docComment:
+        'Factory wrapper for `azurerm_app_service_certificate`.\n\nUse this data source to access information about an App Service Certificate.',
   ),
   CatalogEntry(
     tfType: 'azurerm_app_service_certificate_binding',
@@ -1971,7 +1977,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['AppServiceCertificateBindingSslState'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_app_service_certificate_binding`.',
+        'Factory wrapper for `azurerm_app_service_certificate_binding`.\n\nManages an App Service Certificate Binding.',
   ),
   CatalogEntry(
     tfType: 'azurerm_app_service_certificate_order',
@@ -1998,7 +2004,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'AppServiceCertificateOrderRequestDistinguishedName',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_app_service_certificate_order`.',
+    docComment:
+        'Factory wrapper for `azurerm_app_service_certificate_order`.\n\nManages an App Service Certificate Order.',
   ),
   CatalogEntry(
     tfType: 'azurerm_app_service_certificate_order',
@@ -2009,7 +2016,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_app_service_certificate_order`.',
+    docComment:
+        'Factory wrapper for `azurerm_app_service_certificate_order`.\n\nUse this data source to access information about an existing App Service\nCertificate Order.',
   ),
   CatalogEntry(
     tfType: 'azurerm_app_service_connection',
@@ -2058,7 +2066,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['AppServiceCustomHostnameBindingSslState'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_app_service_custom_hostname_binding`.',
+        'Factory wrapper for `azurerm_app_service_custom_hostname_binding`.\n\nManages a Hostname Binding within an App Service (or Function App).',
   ),
   CatalogEntry(
     tfType: 'azurerm_app_service_environment_v3',
@@ -2109,7 +2117,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_app_service_managed_certificate`.',
+        'Factory wrapper for `azurerm_app_service_managed_certificate`.\n\nThis certificate can be used to secure custom domains on App Services\n(Windows and Linux) hosted on an App Service Plan of Basic and above (free\nand shared tiers are not supported).',
   ),
   CatalogEntry(
     tfType: 'azurerm_app_service_public_certificate',
@@ -2127,7 +2135,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['AppServicePublicCertificateLocation'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_app_service_public_certificate`.',
+    docComment:
+        'Factory wrapper for `azurerm_app_service_public_certificate`.\n\nManages an App Service Public Certificate.',
   ),
   CatalogEntry(
     tfType: 'azurerm_app_service_slot_custom_hostname_binding',
@@ -2146,7 +2155,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['AppServiceSlotCustomHostnameBindingSslState'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_app_service_slot_custom_hostname_binding`.',
+        'Factory wrapper for `azurerm_app_service_slot_custom_hostname_binding`.\n\nManages a Hostname Binding within an App Service Slot.',
   ),
   CatalogEntry(
     tfType: 'azurerm_app_service_slot_virtual_network_swift_connection',
@@ -2164,7 +2173,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_app_service_slot_virtual_network_swift_connection`.',
+        'Factory wrapper for `azurerm_app_service_slot_virtual_network_swift_connection`.\n\nManages an App Service Slot\'s Virtual Network Association (this is for the\n[Regional VNet\nIntegration](https://learn.microsoft.com/azure/app-service/web-sites-integrate-with-vnet#regional-vnet-integration)\nwhich is still in preview).',
   ),
   CatalogEntry(
     tfType: 'azurerm_app_service_source_control',
@@ -2234,7 +2243,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_app_service_virtual_network_swift_connection`.',
+        'Factory wrapper for `azurerm_app_service_virtual_network_swift_connection`.\n\nManages an App Service Virtual Network Association for [Regional VNet\nIntegration](https://learn.microsoft.com/azure/app-service/web-sites-integrate-with-vnet#regional-vnet-integration).',
   ),
   CatalogEntry(
     tfType: 'azurerm_application_gateway',
@@ -2345,7 +2354,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'trusted_client_certificate.data',
       'trusted_root_certificate.data',
     ],
-    docComment: 'Factory wrapper for `azurerm_application_gateway`.',
+    docComment:
+        'Factory wrapper for `azurerm_application_gateway`.\n\nManages an Application Gateway.',
   ),
   CatalogEntry(
     tfType: 'azurerm_application_gateway',
@@ -2356,7 +2366,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_application_gateway`.',
+    docComment:
+        'Factory wrapper for `azurerm_application_gateway`.\n\nUse this data source to access information about an existing Application\nGateway.',
   ),
   CatalogEntry(
     tfType: 'azurerm_application_insights',
@@ -2384,7 +2395,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['ApplicationInsightsApplicationType'],
     sensitiveFields: <String>['connection_string', 'instrumentation_key'],
-    docComment: 'Factory wrapper for `azurerm_application_insights`.',
+    docComment:
+        'Factory wrapper for `azurerm_application_insights`.\n\nManages an Application Insights component.',
   ),
   CatalogEntry(
     tfType: 'azurerm_application_insights',
@@ -2395,7 +2407,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>['connection_string'],
-    docComment: 'Factory wrapper for `azurerm_application_insights`.',
+    docComment:
+        'Factory wrapper for `azurerm_application_insights`.\n\nUse this data source to access information about an existing Application\nInsights component.',
   ),
   CatalogEntry(
     tfType: 'azurerm_application_insights_analytics_item',
@@ -2419,7 +2432,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_application_insights_analytics_item`.',
+        'Factory wrapper for `azurerm_application_insights_analytics_item`.\n\nManages an Application Insights Analytics Item component.',
   ),
   CatalogEntry(
     tfType: 'azurerm_application_insights_api_key',
@@ -2439,7 +2452,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'ApplicationInsightsApiKeyWritePermissions',
     ],
     sensitiveFields: <String>['api_key'],
-    docComment: 'Factory wrapper for `azurerm_application_insights_api_key`.',
+    docComment:
+        'Factory wrapper for `azurerm_application_insights_api_key`.\n\nManages an Application Insights API key.',
   ),
   CatalogEntry(
     tfType: 'azurerm_application_insights_smart_detection_rule',
@@ -2459,7 +2473,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['ApplicationInsightsSmartDetectionRuleName'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_application_insights_smart_detection_rule`.',
+        'Factory wrapper for `azurerm_application_insights_smart_detection_rule`.\n\nManages an Application Insights Smart Detection Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_application_insights_standard_web_test',
@@ -2519,7 +2533,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['ApplicationInsightsWebTestKind'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_application_insights_web_test`.',
+    docComment:
+        'Factory wrapper for `azurerm_application_insights_web_test`.\n\nManages an Application Insights WebTest.',
   ),
   CatalogEntry(
     tfType: 'azurerm_application_insights_workbook',
@@ -2658,7 +2673,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_application_security_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_application_security_group`.\n\nManages an Application Security Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_application_security_group',
@@ -2669,7 +2685,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_application_security_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_application_security_group`.\n\nUse this data source to access information about an existing Application\nSecurity Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_arc_kubernetes_cluster',
@@ -2688,7 +2705,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['ArcKubernetesClusterIdentity'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_arc_kubernetes_cluster`.',
+    docComment:
+        'Factory wrapper for `azurerm_arc_kubernetes_cluster`.\n\nManages an Arc Kubernetes Cluster.',
   ),
   CatalogEntry(
     tfType: 'azurerm_arc_kubernetes_cluster_extension',
@@ -2939,7 +2957,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_attestation_provider`.',
+    docComment:
+        'Factory wrapper for `azurerm_attestation_provider`.\n\nManages an Attestation Provider.',
   ),
   CatalogEntry(
     tfType: 'azurerm_attestation_provider',
@@ -2950,7 +2969,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_attestation_provider`.',
+    docComment:
+        'Factory wrapper for `azurerm_attestation_provider`.\n\nUse this data source to access information about an existing Attestation\nProvider.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automanage_configuration',
@@ -3024,7 +3044,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'dsc_primary_access_key',
       'dsc_secondary_access_key',
     ],
-    docComment: 'Factory wrapper for `azurerm_automation_account`.',
+    docComment:
+        'Factory wrapper for `azurerm_automation_account`.\n\nManages an Automation Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_account',
@@ -3038,7 +3059,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'dsc_primary_access_key',
       'dsc_secondary_access_key',
     ],
-    docComment: 'Factory wrapper for `azurerm_automation_account`.',
+    docComment:
+        'Factory wrapper for `azurerm_automation_account`.\n\nUse this data source to access information about an existing Automation\nAccount.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_certificate',
@@ -3057,7 +3079,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>['base64'],
-    docComment: 'Factory wrapper for `azurerm_automation_certificate`.',
+    docComment:
+        'Factory wrapper for `azurerm_automation_certificate`.\n\nManages an Automation Certificate.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_connection',
@@ -3076,7 +3099,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_automation_connection`.',
+    docComment:
+        'Factory wrapper for `azurerm_automation_connection`.\n\nManages an Automation Connection.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_connection_certificate',
@@ -3096,7 +3120,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_automation_connection_certificate`.',
+        'Factory wrapper for `azurerm_automation_connection_certificate`.\n\nManages an Automation Connection with type `Azure`.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_connection_classic_certificate',
@@ -3118,7 +3142,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_automation_connection_classic_certificate`.',
+        'Factory wrapper for `azurerm_automation_connection_classic_certificate`.\n\nManages an Automation Connection with type `AzureClassicCertificate`.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_connection_service_principal',
@@ -3141,7 +3165,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_automation_connection_service_principal`.',
+        'Factory wrapper for `azurerm_automation_connection_service_principal`.\n\nManages an Automation Connection with type `AzureServicePrincipal`.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_connection_type',
@@ -3178,7 +3202,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>['password'],
-    docComment: 'Factory wrapper for `azurerm_automation_credential`.',
+    docComment:
+        'Factory wrapper for `azurerm_automation_credential`.\n\nManages an Automation Credential.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_dsc_configuration',
@@ -3199,7 +3224,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_automation_dsc_configuration`.',
+    docComment:
+        'Factory wrapper for `azurerm_automation_dsc_configuration`.\n\nManages an Automation DSC Configuration.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_dsc_nodeconfiguration',
@@ -3217,7 +3243,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_automation_dsc_nodeconfiguration`.',
+        'Factory wrapper for `azurerm_automation_dsc_nodeconfiguration`.\n\nManages an Automation DSC Node Configuration.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_hybrid_runbook_worker',
@@ -3275,7 +3301,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_automation_job_schedule`.',
+    docComment:
+        'Factory wrapper for `azurerm_automation_job_schedule`.\n\nLinks an Automation Runbook and Schedule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_module',
@@ -3292,7 +3319,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['AutomationModuleLink', 'AutomationModuleHash'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_automation_module`.',
+    docComment:
+        'Factory wrapper for `azurerm_automation_module`.\n\nManages an Automation Module.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_powershell72_module',
@@ -3368,7 +3396,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'AutomationRunbookPublishContentLink',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_automation_runbook`.',
+    docComment:
+        'Factory wrapper for `azurerm_automation_runbook`.\n\nManages an Automation Runbook.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_runbook',
@@ -3458,7 +3487,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'AutomationScheduleDay',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_automation_schedule`.',
+    docComment:
+        'Factory wrapper for `azurerm_automation_schedule`.\n\nManages an Automation Schedule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_source_control',
@@ -3504,7 +3534,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_automation_variable_bool`.',
+    docComment:
+        'Factory wrapper for `azurerm_automation_variable_bool`.\n\nManages a boolean variable in Azure Automation.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_variable_bool',
@@ -3520,7 +3551,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_automation_variable_bool`.',
+    docComment:
+        'Factory wrapper for `azurerm_automation_variable_bool`.\n\nUse this data source to access information about an existing Automation Bool\nVariable.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_variable_datetime',
@@ -3539,7 +3571,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_automation_variable_datetime`.',
+    docComment:
+        'Factory wrapper for `azurerm_automation_variable_datetime`.\n\nManages a DateTime variable in Azure Automation.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_variable_datetime',
@@ -3555,7 +3588,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_automation_variable_datetime`.',
+    docComment:
+        'Factory wrapper for `azurerm_automation_variable_datetime`.\n\nUse this data source to access information about an existing Automation\nDatetime Variable.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_variable_int',
@@ -3574,7 +3608,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_automation_variable_int`.',
+    docComment:
+        'Factory wrapper for `azurerm_automation_variable_int`.\n\nManages an integer variable in Azure Automation.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_variable_int',
@@ -3590,7 +3625,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_automation_variable_int`.',
+    docComment:
+        'Factory wrapper for `azurerm_automation_variable_int`.\n\nUse this data source to access information about an existing Automation Int\nVariable.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_variable_object',
@@ -3609,7 +3645,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_automation_variable_object`.',
+    docComment:
+        'Factory wrapper for `azurerm_automation_variable_object`.\n\nManages an object variable in Azure Automation.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_variable_object',
@@ -3625,7 +3662,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_automation_variable_object`.',
+    docComment:
+        'Factory wrapper for `azurerm_automation_variable_object`.\n\nUse this data source to access information about an existing Automation\nObject Variable.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_variable_string',
@@ -3644,7 +3682,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_automation_variable_string`.',
+    docComment:
+        'Factory wrapper for `azurerm_automation_variable_string`.\n\nManages a string variable in Azure Automation.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_variable_string',
@@ -3660,7 +3699,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_automation_variable_string`.',
+    docComment:
+        'Factory wrapper for `azurerm_automation_variable_string`.\n\nUse this data source to access information about an existing Automation\nString Variable.',
   ),
   CatalogEntry(
     tfType: 'azurerm_automation_variables',
@@ -3716,7 +3756,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>['uri'],
-    docComment: 'Factory wrapper for `azurerm_automation_webhook`.',
+    docComment:
+        'Factory wrapper for `azurerm_automation_webhook`.\n\nManages an Automation Runbook\'s Webhook.',
   ),
   CatalogEntry(
     tfType: 'azurerm_availability_set',
@@ -3737,7 +3778,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_availability_set`.',
+    docComment:
+        'Factory wrapper for `azurerm_availability_set`.\n\nManages an Availability Set for Virtual Machines.',
   ),
   CatalogEntry(
     tfType: 'azurerm_availability_set',
@@ -3748,7 +3790,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_availability_set`.',
+    docComment:
+        'Factory wrapper for `azurerm_availability_set`.\n\nUse this data source to access information about an existing Availability\nSet.',
   ),
   CatalogEntry(
     tfType: 'azurerm_backup_container_storage_account',
@@ -3765,7 +3808,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_backup_container_storage_account`.',
+        'Factory wrapper for `azurerm_backup_container_storage_account`.\n\nManages registration of a Storage Account with Azure Backup. Storage\nAccounts must be registered with an Azure Recovery Vault to backup file\nshares within the Storage Account. Registering a Storage Account with a\nvault creates what is known as a protection container within Azure Recovery\nServices. Once the container is created, Azure file shares within the\nStorage Account can be backed up using the\n`azurerm_backup_protected_file_share` resource.',
   ),
   CatalogEntry(
     tfType: 'azurerm_backup_policy_file_share',
@@ -3802,7 +3845,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'BackupPolicyFileShareRetentionYearly',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_backup_policy_file_share`.',
+    docComment:
+        'Factory wrapper for `azurerm_backup_policy_file_share`.\n\nManages an Azure File Share Backup Policy within a Recovery Services Vault.',
   ),
   CatalogEntry(
     tfType: 'azurerm_backup_policy_file_share',
@@ -3818,7 +3862,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_backup_policy_file_share`.',
+    docComment:
+        'Factory wrapper for `azurerm_backup_policy_file_share`.\n\nUse this data source to access information about an existing File Share\nBackup Policy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_backup_policy_vm',
@@ -3860,7 +3905,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'BackupPolicyVmMode',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_backup_policy_vm`.',
+    docComment:
+        'Factory wrapper for `azurerm_backup_policy_vm`.\n\nManages an Azure Backup VM Backup Policy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_backup_policy_vm',
@@ -3876,7 +3922,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_backup_policy_vm`.',
+    docComment:
+        'Factory wrapper for `azurerm_backup_policy_vm`.\n\nUse this data source to access information about an existing VM Backup\nPolicy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_backup_policy_vm_workload',
@@ -3927,7 +3974,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_backup_protected_file_share`.',
+    docComment:
+        'Factory wrapper for `azurerm_backup_protected_file_share`.\n\nManages an Azure Backup Protected File Share to enable backups for file\nshares within an Azure Storage Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_backup_protected_vm',
@@ -3951,7 +3999,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'BackupProtectedVmIncludeDiskLuns',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_backup_protected_vm`.',
+    docComment:
+        'Factory wrapper for `azurerm_backup_protected_vm`.\n\nManages an Azure Backup Protected Virtual Machine.',
   ),
   CatalogEntry(
     tfType: 'azurerm_bastion_host',
@@ -3980,7 +4029,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['BastionHostSku', 'BastionHostIpConfiguration'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_bastion_host`.',
+    docComment:
+        'Factory wrapper for `azurerm_bastion_host`.\n\nManages a Bastion Host.',
   ),
   CatalogEntry(
     tfType: 'azurerm_bastion_host',
@@ -3991,7 +4041,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_bastion_host`.',
+    docComment:
+        'Factory wrapper for `azurerm_bastion_host`.\n\nUse this data source to access information about an existing Bastion Host.',
   ),
   CatalogEntry(
     tfType: 'azurerm_batch_account',
@@ -4030,7 +4081,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'BatchAccountNodeManagementAccess',
     ],
     sensitiveFields: <String>['primary_access_key', 'secondary_access_key'],
-    docComment: 'Factory wrapper for `azurerm_batch_account`.',
+    docComment:
+        'Factory wrapper for `azurerm_batch_account`.\n\nManages an Azure Batch Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_batch_account',
@@ -4041,7 +4093,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>['primary_access_key', 'secondary_access_key'],
-    docComment: 'Factory wrapper for `azurerm_batch_account`.',
+    docComment:
+        'Factory wrapper for `azurerm_batch_account`.\n\nUse this data source to access information about an existing Batch Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_batch_application',
@@ -4060,7 +4113,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_batch_application`.',
+    docComment:
+        'Factory wrapper for `azurerm_batch_application`.\n\nManages Azure Batch Application instance.',
   ),
   CatalogEntry(
     tfType: 'azurerm_batch_application',
@@ -4076,7 +4130,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_batch_application`.',
+    docComment:
+        'Factory wrapper for `azurerm_batch_application`.\n\nUse this data source to access information about an existing Batch\nApplication instance.',
   ),
   CatalogEntry(
     tfType: 'azurerm_batch_job',
@@ -4194,7 +4249,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'user_accounts.linux_user_configuration.ssh_private_key',
       'user_accounts.password',
     ],
-    docComment: 'Factory wrapper for `azurerm_batch_pool`.',
+    docComment:
+        'Factory wrapper for `azurerm_batch_pool`.\n\nManages an Azure Batch pool.',
   ),
   CatalogEntry(
     tfType: 'azurerm_batch_pool',
@@ -4210,7 +4266,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_batch_pool`.',
+    docComment:
+        'Factory wrapper for `azurerm_batch_pool`.\n\nUse this data source to access information about an existing Batch pool.',
   ),
   CatalogEntry(
     tfType: 'azurerm_billing_account_cost_management_export',
@@ -4253,7 +4310,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_billing_enrollment_account_scope`.',
+        'Factory wrapper for `azurerm_billing_enrollment_account_scope`.\n\nUse this data source to access information about an existing Enrollment\nAccount Billing Scope.',
   ),
   CatalogEntry(
     tfType: 'azurerm_billing_mca_account_scope',
@@ -4269,7 +4326,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_billing_mca_account_scope`.',
+    docComment:
+        'Factory wrapper for `azurerm_billing_mca_account_scope`.\n\nUse this data source to access an ID for your MCA Account billing scope.',
   ),
   CatalogEntry(
     tfType: 'azurerm_billing_mpa_account_scope',
@@ -4284,7 +4342,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_billing_mpa_account_scope`.',
+    docComment:
+        'Factory wrapper for `azurerm_billing_mpa_account_scope`.\n\nUse this data source to access an ID for your MPA Account billing scope.',
   ),
   CatalogEntry(
     tfType: 'azurerm_blueprint_assignment',
@@ -4310,7 +4369,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'BlueprintAssignmentIdentity',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_blueprint_assignment`.',
+    docComment:
+        'Factory wrapper for `azurerm_blueprint_assignment`.\n\nManages a Blueprint Assignment resource.',
   ),
   CatalogEntry(
     tfType: 'azurerm_blueprint_definition',
@@ -4321,7 +4381,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'scopeId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_blueprint_definition`.',
+    docComment:
+        'Factory wrapper for `azurerm_blueprint_definition`.\n\nUse this data source to access information about an existing Azure Blueprint\nDefinition.',
   ),
   CatalogEntry(
     tfType: 'azurerm_blueprint_published_version',
@@ -4337,7 +4398,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_blueprint_published_version`.',
+    docComment:
+        'Factory wrapper for `azurerm_blueprint_published_version`.\n\nUse this data source to access information about an existing Blueprint\nPublished Version.',
   ),
   CatalogEntry(
     tfType: 'azurerm_bot_channel_alexa',
@@ -4354,7 +4416,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_bot_channel_alexa`.',
+    docComment:
+        'Factory wrapper for `azurerm_bot_channel_alexa`.\n\nManages an Alexa integration for a Bot Channel.',
   ),
   CatalogEntry(
     tfType: 'azurerm_bot_channel_direct_line_speech',
@@ -4375,7 +4438,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>['cognitive_service_access_key'],
-    docComment: 'Factory wrapper for `azurerm_bot_channel_direct_line_speech`.',
+    docComment:
+        'Factory wrapper for `azurerm_bot_channel_direct_line_speech`.\n\nManages a Direct Line Speech integration for a Bot Channel.',
   ),
   CatalogEntry(
     tfType: 'azurerm_bot_channel_directline',
@@ -4397,7 +4461,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'site.key',
       'site.key2',
     ],
-    docComment: 'Factory wrapper for `azurerm_bot_channel_directline`.',
+    docComment:
+        'Factory wrapper for `azurerm_bot_channel_directline`.\n\nManages a Directline integration for a Bot Channel.',
   ),
   CatalogEntry(
     tfType: 'azurerm_bot_channel_email',
@@ -4419,7 +4484,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'BotChannelEmailCredentialMagicCode',
     ],
     sensitiveFields: <String>['email_password', 'magic_code'],
-    docComment: 'Factory wrapper for `azurerm_bot_channel_email`.',
+    docComment:
+        'Factory wrapper for `azurerm_bot_channel_email`.\n\nManages an Email integration for a Bot Channel.',
   ),
   CatalogEntry(
     tfType: 'azurerm_bot_channel_facebook',
@@ -4441,7 +4507,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'facebook_application_secret',
       'page.access_token',
     ],
-    docComment: 'Factory wrapper for `azurerm_bot_channel_facebook`.',
+    docComment:
+        'Factory wrapper for `azurerm_bot_channel_facebook`.\n\nManages a Facebook integration for a Bot Channel.',
   ),
   CatalogEntry(
     tfType: 'azurerm_bot_channel_line',
@@ -4461,7 +4528,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'line_channel.access_token',
       'line_channel.secret',
     ],
-    docComment: 'Factory wrapper for `azurerm_bot_channel_line`.',
+    docComment:
+        'Factory wrapper for `azurerm_bot_channel_line`.\n\nManages a Line integration for a Bot Channel.',
   ),
   CatalogEntry(
     tfType: 'azurerm_bot_channel_ms_teams',
@@ -4480,7 +4548,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['BotChannelMsTeamsDeploymentEnvironment'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_bot_channel_ms_teams`.',
+    docComment:
+        'Factory wrapper for `azurerm_bot_channel_ms_teams`.\n\nManages an MS Teams integration for a Bot Channel.',
   ),
   CatalogEntry(
     tfType: 'azurerm_bot_channel_slack',
@@ -4505,7 +4574,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'signing_secret',
       'verification_token',
     ],
-    docComment: 'Factory wrapper for `azurerm_bot_channel_slack`.',
+    docComment:
+        'Factory wrapper for `azurerm_bot_channel_slack`.\n\nManages a Slack integration for a Bot Channel.',
   ),
   CatalogEntry(
     tfType: 'azurerm_bot_channel_sms',
@@ -4524,7 +4594,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>['sms_channel_auth_token'],
-    docComment: 'Factory wrapper for `azurerm_bot_channel_sms`.',
+    docComment:
+        'Factory wrapper for `azurerm_bot_channel_sms`.\n\nManages an SMS integration for a Bot Channel.',
   ),
   CatalogEntry(
     tfType: 'azurerm_bot_channel_web_chat',
@@ -4541,7 +4612,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['BotChannelWebChatSite'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_bot_channel_web_chat`.',
+    docComment:
+        'Factory wrapper for `azurerm_bot_channel_web_chat`.\n\nManages a Web Chat integration for a Bot Channel.',
   ),
   CatalogEntry(
     tfType: 'azurerm_bot_channels_registration',
@@ -4573,7 +4645,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>['developer_app_insights_api_key'],
-    docComment: 'Factory wrapper for `azurerm_bot_channels_registration`.',
+    docComment:
+        'Factory wrapper for `azurerm_bot_channels_registration`.\n\nManages a Bot Channels Registration.',
   ),
   CatalogEntry(
     tfType: 'azurerm_bot_connection',
@@ -4595,7 +4668,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>['client_secret'],
-    docComment: 'Factory wrapper for `azurerm_bot_connection`.',
+    docComment:
+        'Factory wrapper for `azurerm_bot_connection`.\n\nManages a Bot Connection.',
   ),
   CatalogEntry(
     tfType: 'azurerm_bot_service_azure_bot',
@@ -4658,7 +4732,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>['developer_app_insights_api_key', 'luis_key'],
-    docComment: 'Factory wrapper for `azurerm_bot_web_app`.',
+    docComment:
+        'Factory wrapper for `azurerm_bot_web_app`.\n\nManages a Bot Web App.',
   ),
   CatalogEntry(
     tfType: 'azurerm_capacity_reservation',
@@ -4676,7 +4751,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['CapacityReservationSku'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_capacity_reservation`.',
+    docComment:
+        'Factory wrapper for `azurerm_capacity_reservation`.\n\nManages a Capacity Reservation within a Capacity Reservation Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_capacity_reservation_group',
@@ -4694,7 +4770,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_capacity_reservation_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_capacity_reservation_group`.\n\nManages a Capacity Reservation Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cdn_endpoint',
@@ -4751,7 +4828,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'CdnEndpointOrigin',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cdn_endpoint`.',
+    docComment:
+        'Factory wrapper for `azurerm_cdn_endpoint`.\n\nA CDN (classic) Endpoint is the entity within a CDN Profile containing\nconfiguration information regarding caching behaviours and origins. The CDN\nEndpoint is exposed using the URL format `<endpointname>.azureedge.net`.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cdn_endpoint_custom_domain',
@@ -4775,7 +4853,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'CdnEndpointCustomDomainUserManagedHttps',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cdn_endpoint_custom_domain`.',
+    docComment:
+        'Factory wrapper for `azurerm_cdn_endpoint_custom_domain`.\n\nManages a Custom Domain for a CDN (classic) Endpoint.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cdn_frontdoor_batch_rule_set',
@@ -4883,7 +4962,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'CdnFrontdoorCustomDomainTls13',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cdn_frontdoor_custom_domain`.',
+    docComment:
+        'Factory wrapper for `azurerm_cdn_frontdoor_custom_domain`.\n\nManages a Front Door (standard/premium) Custom Domain.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cdn_frontdoor_custom_domain',
@@ -4899,7 +4979,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cdn_frontdoor_custom_domain`.',
+    docComment:
+        'Factory wrapper for `azurerm_cdn_frontdoor_custom_domain`.\n\nGets information about an existing Front Door (standard/premium) Custom\nDomain.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cdn_frontdoor_custom_domain_association',
@@ -4916,7 +4997,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_cdn_frontdoor_custom_domain_association`.',
+        'Factory wrapper for `azurerm_cdn_frontdoor_custom_domain_association`.\n\nManages the association between a Front Door (standard/premium) Custom\nDomain and one or more Front Door (standard/premium) Routes.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cdn_frontdoor_edge_action',
@@ -4949,7 +5030,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cdn_frontdoor_endpoint`.',
+    docComment:
+        'Factory wrapper for `azurerm_cdn_frontdoor_endpoint`.\n\nManages a Front Door (standard/premium) Endpoint.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cdn_frontdoor_endpoint',
@@ -4965,7 +5047,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cdn_frontdoor_endpoint`.',
+    docComment:
+        'Factory wrapper for `azurerm_cdn_frontdoor_endpoint`.\n\nUse this data source to access information about an existing Front Door\n(standard/premium) Endpoint.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cdn_frontdoor_firewall_policy',
@@ -5015,7 +5098,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'CdnFrontdoorFirewallPolicyRuleAction',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cdn_frontdoor_firewall_policy`.',
+    docComment:
+        'Factory wrapper for `azurerm_cdn_frontdoor_firewall_policy`.\n\nManages a Front Door (standard/premium) Firewall Policy instance.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cdn_frontdoor_firewall_policy',
@@ -5026,7 +5110,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cdn_frontdoor_firewall_policy`.',
+    docComment:
+        'Factory wrapper for `azurerm_cdn_frontdoor_firewall_policy`.\n\nUse this data source to access information about an existing Front Door\n(standard/premium) Firewall Policy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cdn_frontdoor_origin',
@@ -5053,7 +5138,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'CdnFrontdoorOriginTargetType',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cdn_frontdoor_origin`.',
+    docComment:
+        'Factory wrapper for `azurerm_cdn_frontdoor_origin`.\n\nManages a Front Door (standard/premium) Origin.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cdn_frontdoor_origin_group',
@@ -5077,7 +5163,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'CdnFrontdoorOriginGroupLoadBalancing',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cdn_frontdoor_origin_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_cdn_frontdoor_origin_group`.\n\nManages a Front Door (standard/premium) Origin Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cdn_frontdoor_origin_group',
@@ -5093,7 +5180,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cdn_frontdoor_origin_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_cdn_frontdoor_origin_group`.\n\nUse this data source to access information about an existing Front Door\n(standard/premium) Origin Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cdn_frontdoor_profile',
@@ -5118,7 +5206,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'CdnFrontdoorProfileMatchVariable',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cdn_frontdoor_profile`.',
+    docComment:
+        'Factory wrapper for `azurerm_cdn_frontdoor_profile`.\n\nManages a Front Door (standard/premium) Profile which contains a collection\nof endpoints and origin groups.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cdn_frontdoor_profile',
@@ -5129,7 +5218,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cdn_frontdoor_profile`.',
+    docComment:
+        'Factory wrapper for `azurerm_cdn_frontdoor_profile`.\n\nUse this data source to access information about an existing Front Door\n(standard/premium) Profile.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cdn_frontdoor_route',
@@ -5162,7 +5252,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'CdnFrontdoorRouteQueryStringCachingBehavior',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cdn_frontdoor_route`.',
+    docComment:
+        'Factory wrapper for `azurerm_cdn_frontdoor_route`.\n\nManages a Front Door (standard/premium) Route.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cdn_frontdoor_rule',
@@ -5240,7 +5331,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'cdnFrontdoorProfileId', 'name'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cdn_frontdoor_rule_set`.',
+    docComment:
+        'Factory wrapper for `azurerm_cdn_frontdoor_rule_set`.\n\nManages a Front Door (standard/premium) Rule Set.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cdn_frontdoor_rule_set',
@@ -5256,7 +5348,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cdn_frontdoor_rule_set`.',
+    docComment:
+        'Factory wrapper for `azurerm_cdn_frontdoor_rule_set`.\n\nUse this data source to access information about an existing Front Door\n(standard/premium) Rule Set.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cdn_frontdoor_secret',
@@ -5275,7 +5368,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'CdnFrontdoorSecretCustomerCertificate',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cdn_frontdoor_secret`.',
+    docComment:
+        'Factory wrapper for `azurerm_cdn_frontdoor_secret`.\n\nManages a Front Door (standard/premium) Secret.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cdn_frontdoor_secret',
@@ -5291,7 +5385,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cdn_frontdoor_secret`.',
+    docComment:
+        'Factory wrapper for `azurerm_cdn_frontdoor_secret`.\n\nUse this data source to access information about an existing Front Door\n(standard/premium) Secret.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cdn_frontdoor_security_policy',
@@ -5313,7 +5408,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'CdnFrontdoorSecurityPolicyDomain',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cdn_frontdoor_security_policy`.',
+    docComment:
+        'Factory wrapper for `azurerm_cdn_frontdoor_security_policy`.\n\nManages a Front Door (standard/premium) Security Policy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cdn_frontdoor_security_policy',
@@ -5347,7 +5443,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['CdnProfileSku'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cdn_profile`.',
+    docComment:
+        'Factory wrapper for `azurerm_cdn_profile`.\n\nManages a CDN (classic) Profile to create a collection of CDN Endpoints.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cdn_profile',
@@ -5358,7 +5455,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cdn_profile`.',
+    docComment:
+        'Factory wrapper for `azurerm_cdn_profile`.\n\nUse this data source to access information about an existing CDN Profile.',
   ),
   CatalogEntry(
     tfType: 'azurerm_chaos_studio_capability',
@@ -5426,7 +5524,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_client_config`.',
+    docComment:
+        'Factory wrapper for `azurerm_client_config`.\n\nUse this data source to access the configuration of the AzureRM provider.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cognitive_account',
@@ -5480,7 +5579,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'primary_access_key',
       'secondary_access_key',
     ],
-    docComment: 'Factory wrapper for `azurerm_cognitive_account`.',
+    docComment:
+        'Factory wrapper for `azurerm_cognitive_account`.\n\nManages a Cognitive Services Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cognitive_account',
@@ -5496,7 +5596,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>['primary_access_key', 'secondary_access_key'],
-    docComment: 'Factory wrapper for `azurerm_cognitive_account`.',
+    docComment:
+        'Factory wrapper for `azurerm_cognitive_account`.\n\nUse this data source to access information about an existing Cognitive\nServices Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cognitive_account_connection_account_key',
@@ -5619,7 +5720,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_cognitive_account_customer_managed_key`.',
+        'Factory wrapper for `azurerm_cognitive_account_customer_managed_key`.\n\nManages a Customer Managed Key for a Cognitive Services Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cognitive_account_project',
@@ -5824,7 +5925,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'ConfidentialLedgerCertificateBasedSecurityPrincipal',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_confidential_ledger`.',
+    docComment:
+        'Factory wrapper for `azurerm_confidential_ledger`.\n\nManages a Confidential Ledger.',
   ),
   CatalogEntry(
     tfType: 'azurerm_confidential_ledger',
@@ -5835,7 +5937,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_confidential_ledger`.',
+    docComment:
+        'Factory wrapper for `azurerm_confidential_ledger`.\n\nGets information about an existing Confidential Ledger.',
   ),
   CatalogEntry(
     tfType: 'azurerm_consumption_budget_management_group',
@@ -5906,7 +6009,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_consumption_budget_resource_group`.',
+        'Factory wrapper for `azurerm_consumption_budget_resource_group`.\n\nUse this data source to access information about an existing Consumption\nBudget for a specific Resource Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_consumption_budget_subscription',
@@ -5946,7 +6049,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_consumption_budget_subscription`.',
+        'Factory wrapper for `azurerm_consumption_budget_subscription`.\n\nUse this data source to access information about an existing Consumption\nBudget for a specific subscription.',
   ),
   CatalogEntry(
     tfType: 'azurerm_container_app',
@@ -6388,7 +6491,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'init_container.volume.secret',
       'init_container.volume.storage_account_key',
     ],
-    docComment: 'Factory wrapper for `azurerm_container_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_container_group`.\n\nManages an Azure Container Group instance.',
   ),
   CatalogEntry(
     tfType: 'azurerm_container_group',
@@ -6404,7 +6508,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_container_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_container_group`.\n\nUse this data source to access information about an existing Container Group\ninstance.',
   ),
   CatalogEntry(
     tfType: 'azurerm_container_registry',
@@ -6444,7 +6549,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'ContainerRegistryIdentity',
     ],
     sensitiveFields: <String>['admin_password'],
-    docComment: 'Factory wrapper for `azurerm_container_registry`.',
+    docComment:
+        'Factory wrapper for `azurerm_container_registry`.\n\nManages an Azure Container Registry.',
   ),
   CatalogEntry(
     tfType: 'azurerm_container_registry',
@@ -6455,7 +6561,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>['admin_password'],
-    docComment: 'Factory wrapper for `azurerm_container_registry`.',
+    docComment:
+        'Factory wrapper for `azurerm_container_registry`.\n\nUse this data source to access information about an existing Container\nRegistry.',
   ),
   CatalogEntry(
     tfType: 'azurerm_container_registry_agent_pool',
@@ -6476,7 +6583,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['ContainerRegistryAgentPoolTier'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_container_registry_agent_pool`.',
+    docComment:
+        'Factory wrapper for `azurerm_container_registry_agent_pool`.\n\nManages an Azure Container Registry Agent Pool.',
   ),
   CatalogEntry(
     tfType: 'azurerm_container_registry_cache_rule',
@@ -6545,7 +6653,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_container_registry_scope_map`.',
+    docComment:
+        'Factory wrapper for `azurerm_container_registry_scope_map`.\n\nManages an Azure Container Registry scope map. For more information on scope\nmaps see the [product\ndocumentation](https://learn.microsoft.com/azure/container-registry/container-registry-repository-scoped-permissions).',
   ),
   CatalogEntry(
     tfType: 'azurerm_container_registry_scope_map',
@@ -6561,7 +6670,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_container_registry_scope_map`.',
+    docComment:
+        'Factory wrapper for `azurerm_container_registry_scope_map`.\n\nUse this data source to access information about an existing Container\nRegistry scope map.',
   ),
   CatalogEntry(
     tfType: 'azurerm_container_registry_task',
@@ -6661,7 +6771,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_container_registry_token`.',
+    docComment:
+        'Factory wrapper for `azurerm_container_registry_token`.\n\nManages an Azure Container Registry token associated to a scope map. For\nmore information on scope maps and their tokens see the [product\ndocumentation](https://learn.microsoft.com/azure/container-registry/container-registry-repository-scoped-permissions).',
   ),
   CatalogEntry(
     tfType: 'azurerm_container_registry_token',
@@ -6677,7 +6788,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_container_registry_token`.',
+    docComment:
+        'Factory wrapper for `azurerm_container_registry_token`.\n\nUse this data source to access information about an existing Container\nRegistry token.',
   ),
   CatalogEntry(
     tfType: 'azurerm_container_registry_token_password',
@@ -6723,7 +6835,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'ContainerRegistryWebhookStatus',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_container_registry_webhook`.',
+    docComment:
+        'Factory wrapper for `azurerm_container_registry_webhook`.\n\nManages an Azure Container Registry Webhook.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cosmosdb_account',
@@ -6808,7 +6921,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_readonly_sql_connection_string',
       'secondary_sql_connection_string',
     ],
-    docComment: 'Factory wrapper for `azurerm_cosmosdb_account`.',
+    docComment:
+        'Factory wrapper for `azurerm_cosmosdb_account`.\n\nManages a CosmosDB (formally DocumentDB) Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cosmosdb_account',
@@ -6832,7 +6946,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_readonly_sql_connection_string',
       'secondary_sql_connection_string',
     ],
-    docComment: 'Factory wrapper for `azurerm_cosmosdb_account`.',
+    docComment:
+        'Factory wrapper for `azurerm_cosmosdb_account`.\n\nUse this data source to access information about an existing CosmosDB\n(formally DocumentDB) Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cosmosdb_cassandra_cluster',
@@ -6863,7 +6978,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'CosmosdbCassandraClusterIdentity',
     ],
     sensitiveFields: <String>['default_admin_password'],
-    docComment: 'Factory wrapper for `azurerm_cosmosdb_cassandra_cluster`.',
+    docComment:
+        'Factory wrapper for `azurerm_cosmosdb_cassandra_cluster`.\n\nManages a Cassandra Cluster.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cosmosdb_cassandra_datacenter',
@@ -6888,7 +7004,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cosmosdb_cassandra_datacenter`.',
+    docComment:
+        'Factory wrapper for `azurerm_cosmosdb_cassandra_datacenter`.\n\nManages a Cassandra Datacenter.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cosmosdb_cassandra_keyspace',
@@ -6906,7 +7023,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['CosmosdbCassandraKeyspaceAutoscaleSettings'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cosmosdb_cassandra_keyspace`.',
+    docComment:
+        'Factory wrapper for `azurerm_cosmosdb_cassandra_keyspace`.\n\nManages a Cassandra KeySpace within a Cosmos DB Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cosmosdb_cassandra_table',
@@ -6933,7 +7051,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'CosmosdbCassandraTablePartitionKey',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cosmosdb_cassandra_table`.',
+    docComment:
+        'Factory wrapper for `azurerm_cosmosdb_cassandra_table`.\n\nManages a Cassandra Table within a Cosmos DB Cassandra Keyspace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cosmosdb_gremlin_database',
@@ -6951,7 +7070,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['CosmosdbGremlinDatabaseAutoscaleSettings'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cosmosdb_gremlin_database`.',
+    docComment:
+        'Factory wrapper for `azurerm_cosmosdb_gremlin_database`.\n\nManages a Gremlin Database within a Cosmos DB Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cosmosdb_gremlin_graph',
@@ -6988,7 +7108,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'CosmosdbGremlinGraphUniqueKey',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cosmosdb_gremlin_graph`.',
+    docComment:
+        'Factory wrapper for `azurerm_cosmosdb_gremlin_graph`.\n\nManages a Gremlin Graph within a Cosmos DB Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cosmosdb_mongo_collection',
@@ -7014,7 +7135,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'CosmosdbMongoCollectionIndex',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cosmosdb_mongo_collection`.',
+    docComment:
+        'Factory wrapper for `azurerm_cosmosdb_mongo_collection`.\n\nManages a Mongo Collection within a Cosmos DB Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cosmosdb_mongo_database',
@@ -7032,7 +7154,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['CosmosdbMongoDatabaseAutoscaleSettings'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cosmosdb_mongo_database`.',
+    docComment:
+        'Factory wrapper for `azurerm_cosmosdb_mongo_database`.\n\nManages a Mongo Database within a Cosmos DB Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cosmosdb_mongo_database',
@@ -7048,7 +7171,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cosmosdb_mongo_database`.',
+    docComment:
+        'Factory wrapper for `azurerm_cosmosdb_mongo_database`.\n\nUse this data source to access information about an existing Cosmos DB Mongo\nDatabase.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cosmosdb_mongo_role_definition',
@@ -7195,7 +7319,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_cosmosdb_restorable_database_accounts`.',
+        'Factory wrapper for `azurerm_cosmosdb_restorable_database_accounts`.\n\nUse this data source to access information about Cosmos DB Restorable\nDatabase Accounts.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cosmosdb_sql_container',
@@ -7236,7 +7360,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'CosmosdbSqlContainerUniqueKey',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cosmosdb_sql_container`.',
+    docComment:
+        'Factory wrapper for `azurerm_cosmosdb_sql_container`.\n\nManages a SQL Container within a Cosmos DB Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cosmosdb_sql_database',
@@ -7254,7 +7379,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['CosmosdbSqlDatabaseAutoscaleSettings'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cosmosdb_sql_database`.',
+    docComment:
+        'Factory wrapper for `azurerm_cosmosdb_sql_database`.\n\nManages a SQL Database within a Cosmos DB Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cosmosdb_sql_database',
@@ -7270,7 +7396,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cosmosdb_sql_database`.',
+    docComment:
+        'Factory wrapper for `azurerm_cosmosdb_sql_database`.\n\nUse this data source to access information about an existing CosmosDB SQL\nDatabase.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cosmosdb_sql_dedicated_gateway',
@@ -7297,7 +7424,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'body', 'containerId', 'name'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cosmosdb_sql_function`.',
+    docComment:
+        'Factory wrapper for `azurerm_cosmosdb_sql_function`.\n\nManages an SQL User Defined Function.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cosmosdb_sql_role_assignment',
@@ -7316,7 +7444,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cosmosdb_sql_role_assignment`.',
+    docComment:
+        'Factory wrapper for `azurerm_cosmosdb_sql_role_assignment`.\n\nManages a Cosmos DB SQL Role Assignment.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cosmosdb_sql_role_definition',
@@ -7339,7 +7468,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'CosmosdbSqlRoleDefinitionPermissions',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cosmosdb_sql_role_definition`.',
+    docComment:
+        'Factory wrapper for `azurerm_cosmosdb_sql_role_definition`.\n\nManages a Cosmos DB SQL Role Definition.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cosmosdb_sql_role_definition',
@@ -7355,7 +7485,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cosmosdb_sql_role_definition`.',
+    docComment:
+        'Factory wrapper for `azurerm_cosmosdb_sql_role_definition`.\n\nUse this data source to access information about an existing Cosmos DB SQL\nRole Definition.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cosmosdb_sql_stored_procedure',
@@ -7374,7 +7505,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cosmosdb_sql_stored_procedure`.',
+    docComment:
+        'Factory wrapper for `azurerm_cosmosdb_sql_stored_procedure`.\n\nManages a SQL Stored Procedure within a Cosmos DB Account SQL Database.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cosmosdb_sql_trigger',
@@ -7395,7 +7527,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'CosmosdbSqlTriggerType',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cosmosdb_sql_trigger`.',
+    docComment:
+        'Factory wrapper for `azurerm_cosmosdb_sql_trigger`.\n\nManages an SQL Trigger.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cosmosdb_table',
@@ -7413,7 +7546,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['CosmosdbTableAutoscaleSettings'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_cosmosdb_table`.',
+    docComment:
+        'Factory wrapper for `azurerm_cosmosdb_table`.\n\nManages a Table within a Cosmos DB Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_cost_anomaly_alert',
@@ -7514,7 +7648,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'CustomProviderValidation',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_custom_provider`.',
+    docComment:
+        'Factory wrapper for `azurerm_custom_provider`.\n\nManages an Azure Custom Provider.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dashboard_grafana',
@@ -7567,7 +7702,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['DataDashboardGrafanaIdentity'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dashboard_grafana`.',
+    docComment:
+        'Factory wrapper for `azurerm_dashboard_grafana`.\n\nUse this data source to access information about an existing Grafana\nDashboard.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dashboard_grafana_managed_private_endpoint',
@@ -7625,7 +7761,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DataFactoryVstsConfiguration',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_data_factory`.',
+    docComment:
+        'Factory wrapper for `azurerm_data_factory`.\n\nManages an Azure Data Factory (Version 2).',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory',
@@ -7636,7 +7773,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_data_factory`.',
+    docComment:
+        'Factory wrapper for `azurerm_data_factory`.\n\nUse this data source to access information about an existing Azure Data\nFactory (Version 2).',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_credential_service_principal',
@@ -7702,7 +7840,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['DataFactoryCustomDatasetLinkedService'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_data_factory_custom_dataset`.',
+    docComment:
+        'Factory wrapper for `azurerm_data_factory_custom_dataset`.\n\nManages a Dataset inside an Azure Data Factory. This is a generic resource\nthat supports all different Dataset Types.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_customer_managed_key',
@@ -7751,7 +7890,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DataFactoryDataFlowTransformation',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_data_factory_data_flow`.',
+    docComment:
+        'Factory wrapper for `azurerm_data_factory_data_flow`.\n\nManages a Data Flow inside an Azure Data Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_dataset_azure_blob',
@@ -7781,7 +7921,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_dataset_azure_blob`.',
+        'Factory wrapper for `azurerm_data_factory_dataset_azure_blob`.\n\nManages an Azure Blob Dataset inside an Azure Data Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_dataset_azure_sql_table',
@@ -7844,7 +7984,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DataFactoryDatasetBinarySftpServerLocation',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_data_factory_dataset_binary`.',
+    docComment:
+        'Factory wrapper for `azurerm_data_factory_dataset_binary`.\n\nManages a Data Factory Binary Dataset inside an Azure Data Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_dataset_cosmosdb_sqlapi',
@@ -7872,7 +8013,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_dataset_cosmosdb_sqlapi`.',
+        'Factory wrapper for `azurerm_data_factory_dataset_cosmosdb_sqlapi`.\n\nManages an Azure Cosmos DB SQL API Dataset inside an Azure Data Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_dataset_delimited_text',
@@ -7918,7 +8059,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_dataset_delimited_text`.',
+        'Factory wrapper for `azurerm_data_factory_dataset_delimited_text`.\n\nManages an Azure Delimited Text Dataset inside an Azure Data Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_dataset_http',
@@ -7946,7 +8087,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DataFactoryDatasetHttpType',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_data_factory_dataset_http`.',
+    docComment:
+        'Factory wrapper for `azurerm_data_factory_dataset_http`.\n\nManages an Azure HTTP Dataset inside an Azure Data Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_dataset_json',
@@ -7978,7 +8120,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DataFactoryDatasetJsonType',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_data_factory_dataset_json`.',
+    docComment:
+        'Factory wrapper for `azurerm_data_factory_dataset_json`.\n\nManages an Azure JSON Dataset inside an Azure Data Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_dataset_mysql',
@@ -8004,7 +8147,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DataFactoryDatasetMysqlType',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_data_factory_dataset_mysql`.',
+    docComment:
+        'Factory wrapper for `azurerm_data_factory_dataset_mysql`.\n\nManages a MySQL Dataset inside an Azure Data Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_dataset_parquet',
@@ -8041,7 +8185,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DataFactoryDatasetParquetType',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_data_factory_dataset_parquet`.',
+    docComment:
+        'Factory wrapper for `azurerm_data_factory_dataset_parquet`.\n\nManages an Azure Parquet Dataset inside an Azure Data Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_dataset_postgresql',
@@ -8068,7 +8213,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_dataset_postgresql`.',
+        'Factory wrapper for `azurerm_data_factory_dataset_postgresql`.\n\nManages a PostgreSQL Dataset inside an Azure Data Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_dataset_snowflake',
@@ -8095,7 +8240,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DataFactoryDatasetSnowflakeType',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_data_factory_dataset_snowflake`.',
+    docComment:
+        'Factory wrapper for `azurerm_data_factory_dataset_snowflake`.\n\nManages a Snowflake Dataset inside an Azure Data Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_dataset_sql_server_table',
@@ -8123,7 +8269,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_dataset_sql_server_table`.',
+        'Factory wrapper for `azurerm_data_factory_dataset_sql_server_table`.\n\nManages a SQL Server Table Dataset inside an Azure Data Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_flowlet_data_flow',
@@ -8155,7 +8301,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DataFactoryFlowletDataFlowTransformation',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_data_factory_flowlet_data_flow`.',
+    docComment:
+        'Factory wrapper for `azurerm_data_factory_flowlet_data_flow`.\n\nManages a Flowlet Data Flow inside an Azure Data Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_integration_runtime_azure',
@@ -8180,7 +8327,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['DataFactoryIntegrationRuntimeAzureComputeType'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_integration_runtime_azure`.',
+        'Factory wrapper for `azurerm_data_factory_integration_runtime_azure`.\n\nManages a Data Factory Azure Integration Runtime.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_integration_runtime_azure_ssis',
@@ -8243,7 +8390,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'express_custom_setup.component.license',
     ],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_integration_runtime_azure_ssis`.',
+        'Factory wrapper for `azurerm_data_factory_integration_runtime_azure_ssis`.\n\nManages a Data Factory Azure-SSIS Integration Runtime.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_integration_runtime_self_hosted',
@@ -8265,7 +8412,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_integration_runtime_self_hosted`.',
+        'Factory wrapper for `azurerm_data_factory_integration_runtime_self_hosted`.\n\nManages a Data Factory Self-hosted Integration Runtime.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_linked_custom_service',
@@ -8289,7 +8436,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['DataFactoryLinkedCustomServiceIntegrationRuntime'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_linked_custom_service`.',
+        'Factory wrapper for `azurerm_data_factory_linked_custom_service`.\n\nManages a Linked Service (connection) between a resource and Azure Data\nFactory. This is a generic resource that supports all different Linked\nService Types.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_linked_service_azure_blob_storage',
@@ -8334,7 +8481,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'service_endpoint',
     ],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_linked_service_azure_blob_storage`.',
+        'Factory wrapper for `azurerm_data_factory_linked_service_azure_blob_storage`.\n\nManages a Linked Service (connection) between an Azure Blob Storage Account\nand Azure Data Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_linked_service_azure_databricks',
@@ -8371,7 +8518,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['access_token'],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_linked_service_azure_databricks`.',
+        'Factory wrapper for `azurerm_data_factory_linked_service_azure_databricks`.\n\nManages a Linked Service (connection) between Azure Databricks and Azure\nData Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_linked_service_azure_file_storage',
@@ -8401,7 +8548,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['connection_string', 'password'],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_linked_service_azure_file_storage`.',
+        'Factory wrapper for `azurerm_data_factory_linked_service_azure_file_storage`.\n\nManages a Linked Service (connection) between an SFTP Server and Azure Data\nFactory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_linked_service_azure_function',
@@ -8430,7 +8577,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['key'],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_linked_service_azure_function`.',
+        'Factory wrapper for `azurerm_data_factory_linked_service_azure_function`.\n\nManages a Linked Service (connection) between an Azure Function and Azure\nData Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_linked_service_azure_search',
@@ -8454,7 +8601,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_linked_service_azure_search`.',
+        'Factory wrapper for `azurerm_data_factory_linked_service_azure_search`.\n\nManages a Linked Service (connection) between Azure Search Service and Azure\nData Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_linked_service_azure_sql_database',
@@ -8491,7 +8638,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_linked_service_azure_sql_database`.',
+        'Factory wrapper for `azurerm_data_factory_linked_service_azure_sql_database`.\n\nManages a Linked Service (connection) between Azure SQL Database and Azure\nData Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_linked_service_azure_table_storage',
@@ -8514,7 +8661,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['connection_string'],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_linked_service_azure_table_storage`.',
+        'Factory wrapper for `azurerm_data_factory_linked_service_azure_table_storage`.\n\nManages a Linked Service (connection) between an Azure Table Storage and\nAzure Data Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_linked_service_cosmosdb',
@@ -8540,7 +8687,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['account_key', 'connection_string'],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_linked_service_cosmosdb`.',
+        'Factory wrapper for `azurerm_data_factory_linked_service_cosmosdb`.\n\nManages a Linked Service (connection) between a CosmosDB and Azure Data\nFactory using SQL API.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_linked_service_cosmosdb_mongoapi',
@@ -8565,7 +8712,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['connection_string'],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_linked_service_cosmosdb_mongoapi`.',
+        'Factory wrapper for `azurerm_data_factory_linked_service_cosmosdb_mongoapi`.\n\nManages a Linked Service (connection) between a CosmosDB and Azure Data\nFactory using Mongo API.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_linked_service_data_lake_storage_gen2',
@@ -8593,7 +8740,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['service_principal_key', 'storage_account_key'],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_linked_service_data_lake_storage_gen2`.',
+        'Factory wrapper for `azurerm_data_factory_linked_service_data_lake_storage_gen2`.\n\nManages a Linked Service (connection) between Data Lake Storage Gen2 and\nAzure Data Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_linked_service_key_vault',
@@ -8616,7 +8763,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_linked_service_key_vault`.',
+        'Factory wrapper for `azurerm_data_factory_linked_service_key_vault`.\n\nManages a Linked Service (connection) between Key Vault and Azure Data\nFactory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_linked_service_kusto',
@@ -8646,7 +8793,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['service_principal_key'],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_linked_service_kusto`.',
+        'Factory wrapper for `azurerm_data_factory_linked_service_kusto`.\n\nManages a Linked Service (connection) between a Kusto Cluster and Azure Data\nFactory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_linked_service_mysql',
@@ -8669,7 +8816,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['DataFactoryLinkedServiceMysqlDriverVersion'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_linked_service_mysql`.',
+        'Factory wrapper for `azurerm_data_factory_linked_service_mysql`.\n\nManages a Linked Service (connection) between MySQL and Azure Data Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_linked_service_odata',
@@ -8692,7 +8839,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['DataFactoryLinkedServiceOdataBasicAuthentication'],
     sensitiveFields: <String>['basic_authentication.password'],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_linked_service_odata`.',
+        'Factory wrapper for `azurerm_data_factory_linked_service_odata`.\n\nManages a Linked Service (connection) between a Database and Azure Data\nFactory through OData protocol.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_linked_service_odbc',
@@ -8715,7 +8862,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['DataFactoryLinkedServiceOdbcBasicAuthentication'],
     sensitiveFields: <String>['basic_authentication.password'],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_linked_service_odbc`.',
+        'Factory wrapper for `azurerm_data_factory_linked_service_odbc`.\n\nManages a Linked Service (connection) between a Database and Azure Data\nFactory through ODBC protocol.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_linked_service_postgresql',
@@ -8738,7 +8885,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_linked_service_postgresql`.',
+        'Factory wrapper for `azurerm_data_factory_linked_service_postgresql`.\n\nManages a Linked Service (connection) between PostgreSQL and Azure Data\nFactory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_linked_service_sftp',
@@ -8787,7 +8934,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'private_key_passphrase',
     ],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_linked_service_sftp`.',
+        'Factory wrapper for `azurerm_data_factory_linked_service_sftp`.\n\nManages a Linked Service (connection) between an SFTP Server and Azure Data\nFactory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_linked_service_snowflake',
@@ -8811,7 +8958,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['DataFactoryLinkedServiceSnowflakeKeyVaultPassword'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_linked_service_snowflake`.',
+        'Factory wrapper for `azurerm_data_factory_linked_service_snowflake`.\n\nManages a Linked Service (connection) between Snowflake and Azure Data\nFactory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_linked_service_sql_managed_instance',
@@ -8874,7 +9021,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_linked_service_sql_server`.',
+        'Factory wrapper for `azurerm_data_factory_linked_service_sql_server`.\n\nManages a Linked Service (connection) between a SQL Server and Azure Data\nFactory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_linked_service_synapse',
@@ -8898,7 +9045,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['DataFactoryLinkedServiceSynapseKeyVaultPassword'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_linked_service_synapse`.',
+        'Factory wrapper for `azurerm_data_factory_linked_service_synapse`.\n\nManages a Linked Service (connection) between Synapse and Azure Data\nFactory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_linked_service_web',
@@ -8923,7 +9070,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['password'],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_linked_service_web`.',
+        'Factory wrapper for `azurerm_data_factory_linked_service_web`.\n\nManages a Linked Service (connection) between a Web Server and Azure Data\nFactory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_managed_private_endpoint',
@@ -8943,7 +9090,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_managed_private_endpoint`.',
+        'Factory wrapper for `azurerm_data_factory_managed_private_endpoint`.\n\nManages a Data Factory Managed Private Endpoint.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_pipeline',
@@ -8966,7 +9113,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_data_factory_pipeline`.',
+    docComment:
+        'Factory wrapper for `azurerm_data_factory_pipeline`.\n\nManages a Pipeline inside an Azure Data Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_trigger_blob_event',
@@ -8995,7 +9143,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_trigger_blob_event`.',
+        'Factory wrapper for `azurerm_data_factory_trigger_blob_event`.\n\nManages a Blob Event Trigger inside an Azure Data Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_trigger_custom_event',
@@ -9020,7 +9168,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['DataFactoryTriggerCustomEventPipeline'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_trigger_custom_event`.',
+        'Factory wrapper for `azurerm_data_factory_trigger_custom_event`.\n\nManages a Custom Event Trigger inside an Azure Data Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_trigger_schedule',
@@ -9054,7 +9202,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DataFactoryTriggerScheduleMonthly',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_data_factory_trigger_schedule`.',
+    docComment:
+        'Factory wrapper for `azurerm_data_factory_trigger_schedule`.\n\nManages a Trigger Schedule inside an Azure Data Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_factory_trigger_schedule',
@@ -9110,7 +9259,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_factory_trigger_tumbling_window`.',
+        'Factory wrapper for `azurerm_data_factory_trigger_tumbling_window`.\n\nManages a Tumbling Window Trigger inside an Azure Data Factory.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_protection_backup_instance_blob_storage',
@@ -9131,7 +9280,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_protection_backup_instance_blob_storage`.',
+        'Factory wrapper for `azurerm_data_protection_backup_instance_blob_storage`.\n\nManages a Backup Instance Blob Storage.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_protection_backup_instance_cosmosdb_account',
@@ -9194,7 +9343,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_protection_backup_instance_disk`.',
+        'Factory wrapper for `azurerm_data_protection_backup_instance_disk`.\n\nManages a Backup Instance to back up Disk.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_protection_backup_instance_kubernetes_cluster',
@@ -9288,7 +9437,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_protection_backup_policy_blob_storage`.',
+        'Factory wrapper for `azurerm_data_protection_backup_policy_blob_storage`.\n\nManages a Backup Policy Blob Storage.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_protection_backup_policy_cosmosdb_account',
@@ -9371,7 +9520,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_protection_backup_policy_disk`.',
+        'Factory wrapper for `azurerm_data_protection_backup_policy_disk`.\n\nManages a Backup Policy Disk.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_protection_backup_policy_kubernetes_cluster',
@@ -9494,7 +9643,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DataProtectionBackupVaultIdentity',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_data_protection_backup_vault`.',
+    docComment:
+        'Factory wrapper for `azurerm_data_protection_backup_vault`.\n\nManages a Backup Vault.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_protection_backup_vault',
@@ -9505,7 +9655,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_data_protection_backup_vault`.',
+    docComment:
+        'Factory wrapper for `azurerm_data_protection_backup_vault`.\n\nUse this data source to access information about an existing Backup Vault.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_protection_backup_vault_customer_managed_key',
@@ -9557,7 +9708,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_data_protection_resource_guard`.',
+    docComment:
+        'Factory wrapper for `azurerm_data_protection_resource_guard`.\n\nManages a Resource Guard.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_share',
@@ -9580,7 +9732,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DataShareRecurrence',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_data_share`.',
+    docComment:
+        'Factory wrapper for `azurerm_data_share`.\n\nManages a Data Share.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_share',
@@ -9591,7 +9744,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'accountId', 'name'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_data_share`.',
+    docComment:
+        'Factory wrapper for `azurerm_data_share`.\n\nUse this data source to access information about an existing Data Share.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_share_account',
@@ -9609,7 +9763,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['DataShareAccountIdentity'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_data_share_account`.',
+    docComment:
+        'Factory wrapper for `azurerm_data_share_account`.\n\nManages a Data Share Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_share_account',
@@ -9620,7 +9775,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_data_share_account`.',
+    docComment:
+        'Factory wrapper for `azurerm_data_share_account`.\n\nUse this data source to access information about an existing Data Share\nAccount.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_share_dataset_blob_storage',
@@ -9644,7 +9800,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_share_dataset_blob_storage`.',
+        'Factory wrapper for `azurerm_data_share_dataset_blob_storage`.\n\nManages a Data Share Blob Storage Dataset.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_share_dataset_blob_storage',
@@ -9656,7 +9812,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_share_dataset_blob_storage`.',
+        'Factory wrapper for `azurerm_data_share_dataset_blob_storage`.\n\nUse this data source to access information about an existing Data Share Blob\nStorage Dataset.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_share_dataset_data_lake_gen2',
@@ -9679,7 +9835,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_share_dataset_data_lake_gen2`.',
+        'Factory wrapper for `azurerm_data_share_dataset_data_lake_gen2`.\n\nManages a Data Share Data Lake Gen2 Dataset.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_share_dataset_data_lake_gen2',
@@ -9691,7 +9847,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_share_dataset_data_lake_gen2`.',
+        'Factory wrapper for `azurerm_data_share_dataset_data_lake_gen2`.\n\nUse this data source to access information about an existing Data Share Data\nLake Gen2 Dataset.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_share_dataset_kusto_cluster',
@@ -9708,7 +9864,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_share_dataset_kusto_cluster`.',
+        'Factory wrapper for `azurerm_data_share_dataset_kusto_cluster`.\n\nManages a Data Share Kusto Cluster Dataset.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_share_dataset_kusto_cluster',
@@ -9720,7 +9876,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_share_dataset_kusto_cluster`.',
+        'Factory wrapper for `azurerm_data_share_dataset_kusto_cluster`.\n\nUse this data source to access information about an existing Data Share\nKusto Cluster Dataset.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_share_dataset_kusto_database',
@@ -9737,7 +9893,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_share_dataset_kusto_database`.',
+        'Factory wrapper for `azurerm_data_share_dataset_kusto_database`.\n\nManages a Data Share Kusto Database Dataset.',
   ),
   CatalogEntry(
     tfType: 'azurerm_data_share_dataset_kusto_database',
@@ -9749,7 +9905,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_data_share_dataset_kusto_database`.',
+        'Factory wrapper for `azurerm_data_share_dataset_kusto_database`.\n\nUse this data source to access information about an existing Data Share\nKusto Database Dataset.',
   ),
   CatalogEntry(
     tfType: 'azurerm_database_migration_project',
@@ -9772,7 +9928,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DatabaseMigrationProjectTargetPlatform',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_database_migration_project`.',
+    docComment:
+        'Factory wrapper for `azurerm_database_migration_project`.\n\nManages an Azure Database Migration Project.',
   ),
   CatalogEntry(
     tfType: 'azurerm_database_migration_project',
@@ -9788,7 +9945,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_database_migration_project`.',
+    docComment:
+        'Factory wrapper for `azurerm_database_migration_project`.\n\nUse this data source to access information about an existing Database\nMigration Project.',
   ),
   CatalogEntry(
     tfType: 'azurerm_database_migration_service',
@@ -9807,7 +9965,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['DatabaseMigrationServiceSkuName'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_database_migration_service`.',
+    docComment:
+        'Factory wrapper for `azurerm_database_migration_service`.\n\nManages an Azure Database Migration Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_database_migration_service',
@@ -9818,7 +9977,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_database_migration_service`.',
+    docComment:
+        'Factory wrapper for `azurerm_database_migration_service`.\n\nUse this data source to access information about an existing Database\nMigration Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_databox_edge_device',
@@ -9900,7 +10060,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_databricks_virtual_network_peering`.',
+        'Factory wrapper for `azurerm_databricks_virtual_network_peering`.\n\nManages a Databricks Virtual Network Peering.',
   ),
   CatalogEntry(
     tfType: 'azurerm_databricks_workspace',
@@ -9939,7 +10099,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DatabricksWorkspaceComplianceSecurityProfileStandards',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_databricks_workspace`.',
+    docComment:
+        'Factory wrapper for `azurerm_databricks_workspace`.\n\nManages a Databricks Workspace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_databricks_workspace',
@@ -9955,7 +10116,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_databricks_workspace`.',
+    docComment:
+        'Factory wrapper for `azurerm_databricks_workspace`.\n\nUse this data source to access information about an existing Databricks\nWorkspace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_databricks_workspace_private_endpoint_connection',
@@ -9972,7 +10134,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_databricks_workspace_private_endpoint_connection`.',
+        'Factory wrapper for `azurerm_databricks_workspace_private_endpoint_connection`.\n\nUse this data source to access information on an existing Databricks\nWorkspace Private Endpoint connection state.',
   ),
   CatalogEntry(
     tfType: 'azurerm_databricks_workspace_root_dbfs_customer_managed_key',
@@ -9990,7 +10152,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_databricks_workspace_root_dbfs_customer_managed_key`.',
+        'Factory wrapper for `azurerm_databricks_workspace_root_dbfs_customer_managed_key`.\n\nManages a Customer Managed Key for the Databricks Workspaces Root Databricks\nFile System (DBFS).',
   ),
   CatalogEntry(
     tfType: 'azurerm_datadog_monitor',
@@ -10021,7 +10183,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'datadog_organization.linking_auth_code',
       'datadog_organization.linking_client_id',
     ],
-    docComment: 'Factory wrapper for `azurerm_datadog_monitor`.',
+    docComment:
+        'Factory wrapper for `azurerm_datadog_monitor`.\n\nManages a datadog Monitor.',
   ),
   CatalogEntry(
     tfType: 'azurerm_datadog_monitor_sso_configuration',
@@ -10039,7 +10202,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['DatadogMonitorSsoConfigurationSingleSignOn'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_datadog_monitor_sso_configuration`.',
+        'Factory wrapper for `azurerm_datadog_monitor_sso_configuration`.\n\nManages SingleSignOn on the datadog Monitor.',
   ),
   CatalogEntry(
     tfType: 'azurerm_datadog_monitor_tag_rule',
@@ -10061,7 +10224,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DatadogMonitorTagRuleMetric',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_datadog_monitor_tag_rule`.',
+    docComment:
+        'Factory wrapper for `azurerm_datadog_monitor_tag_rule`.\n\nManages TagRules on the datadog Monitor.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dedicated_hardware_security_module',
@@ -10090,7 +10254,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_dedicated_hardware_security_module`.',
+        'Factory wrapper for `azurerm_dedicated_hardware_security_module`.\n\nManages a Dedicated Hardware Security Module.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dedicated_host',
@@ -10111,7 +10275,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['DedicatedHostLicenseType', 'DedicatedHostSkuName'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dedicated_host`.',
+    docComment:
+        'Factory wrapper for `azurerm_dedicated_host`.\n\nManage a Dedicated Host within a Dedicated Host Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dedicated_host',
@@ -10127,7 +10292,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dedicated_host`.',
+    docComment:
+        'Factory wrapper for `azurerm_dedicated_host`.\n\nUse this data source to access information about an existing Dedicated Host.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dedicated_host_group',
@@ -10147,7 +10313,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dedicated_host_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_dedicated_host_group`.\n\nManage a Dedicated Host Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dedicated_host_group',
@@ -10158,7 +10325,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dedicated_host_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_dedicated_host_group`.\n\nUse this data source to access information about an existing Dedicated Host\nGroup.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dev_center',
@@ -10487,7 +10655,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_dev_test_global_vm_shutdown_schedule`.',
+        'Factory wrapper for `azurerm_dev_test_global_vm_shutdown_schedule`.\n\nManages automated shutdown schedules for Azure VMs that are not within an\nAzure DevTest Lab. While this is part of the DevTest Labs service in Azure,\nthis resource applies only to standard VMs, not DevTest Lab VMs. To manage\nautomated shutdown schedules for DevTest Lab VMs, reference the\n[`azurerm_dev_test_schedule` resource](dev_test_schedule.html).',
   ),
   CatalogEntry(
     tfType: 'azurerm_dev_test_lab',
@@ -10504,7 +10672,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dev_test_lab`.',
+    docComment:
+        'Factory wrapper for `azurerm_dev_test_lab`.\n\nManages a Dev Test Lab.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dev_test_lab',
@@ -10515,7 +10684,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dev_test_lab`.',
+    docComment:
+        'Factory wrapper for `azurerm_dev_test_lab`.\n\nUse this data source to access information about an existing Dev Test Lab.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dev_test_linux_virtual_machine',
@@ -10550,7 +10720,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DevTestLinuxVirtualMachineProtocol',
     ],
     sensitiveFields: <String>['password'],
-    docComment: 'Factory wrapper for `azurerm_dev_test_linux_virtual_machine`.',
+    docComment:
+        'Factory wrapper for `azurerm_dev_test_linux_virtual_machine`.\n\nManages a Linux Virtual Machine within a Dev Test Lab.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dev_test_policy',
@@ -10572,7 +10743,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['DevTestPolicyEvaluatorType', 'DevTestPolicyName'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dev_test_policy`.',
+    docComment:
+        'Factory wrapper for `azurerm_dev_test_policy`.\n\nManages a Policy within a Dev Test Policy Set.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dev_test_schedule',
@@ -10605,7 +10777,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DevTestScheduleWeekDays',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dev_test_schedule`.',
+    docComment:
+        'Factory wrapper for `azurerm_dev_test_schedule`.\n\nManages automated startup and shutdown schedules for Azure Dev Test Lab.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dev_test_virtual_network',
@@ -10629,7 +10802,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DevTestVirtualNetworkTransportProtocol',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dev_test_virtual_network`.',
+    docComment:
+        'Factory wrapper for `azurerm_dev_test_virtual_network`.\n\nManages a Virtual Network within a DevTest Lab.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dev_test_virtual_network',
@@ -10645,7 +10819,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dev_test_virtual_network`.',
+    docComment:
+        'Factory wrapper for `azurerm_dev_test_virtual_network`.\n\nUse this data source to access information about an existing Dev Test Lab\nVirtual Network.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dev_test_windows_virtual_machine',
@@ -10680,7 +10855,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['password'],
     docComment:
-        'Factory wrapper for `azurerm_dev_test_windows_virtual_machine`.',
+        'Factory wrapper for `azurerm_dev_test_windows_virtual_machine`.\n\nManages a Windows Virtual Machine within a Dev Test Lab.',
   ),
   CatalogEntry(
     tfType: 'azurerm_digital_twins_endpoint_eventgrid',
@@ -10700,7 +10875,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_digital_twins_endpoint_eventgrid`.',
+        'Factory wrapper for `azurerm_digital_twins_endpoint_eventgrid`.\n\nManages a Digital Twins Event Grid Endpoint.',
   ),
   CatalogEntry(
     tfType: 'azurerm_digital_twins_endpoint_eventhub',
@@ -10723,7 +10898,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'eventhub_secondary_connection_string',
     ],
     docComment:
-        'Factory wrapper for `azurerm_digital_twins_endpoint_eventhub`.',
+        'Factory wrapper for `azurerm_digital_twins_endpoint_eventhub`.\n\nManages a Digital Twins Event Hub Endpoint.',
   ),
   CatalogEntry(
     tfType: 'azurerm_digital_twins_endpoint_servicebus',
@@ -10746,7 +10921,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'servicebus_secondary_connection_string',
     ],
     docComment:
-        'Factory wrapper for `azurerm_digital_twins_endpoint_servicebus`.',
+        'Factory wrapper for `azurerm_digital_twins_endpoint_servicebus`.\n\nManages a Digital Twins Service Bus Endpoint.',
   ),
   CatalogEntry(
     tfType: 'azurerm_digital_twins_instance',
@@ -10764,7 +10939,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['DigitalTwinsInstanceIdentity'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_digital_twins_instance`.',
+    docComment:
+        'Factory wrapper for `azurerm_digital_twins_instance`.\n\nManages a Digital Twins instance.',
   ),
   CatalogEntry(
     tfType: 'azurerm_digital_twins_instance',
@@ -10775,7 +10951,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_digital_twins_instance`.',
+    docComment:
+        'Factory wrapper for `azurerm_digital_twins_instance`.\n\nUse this data source to access information about an existing Digital Twins\ninstance.',
   ),
   CatalogEntry(
     tfType: 'azurerm_digital_twins_time_series_database_connection',
@@ -10817,7 +10994,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_disk_access`.',
+    docComment:
+        'Factory wrapper for `azurerm_disk_access`.\n\nManages a Disk Access.',
   ),
   CatalogEntry(
     tfType: 'azurerm_disk_access',
@@ -10828,7 +11006,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_disk_access`.',
+    docComment:
+        'Factory wrapper for `azurerm_disk_access`.\n\nUse this data source to access information about an existing Disk Access.',
   ),
   CatalogEntry(
     tfType: 'azurerm_disk_encryption_set',
@@ -10853,7 +11032,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DiskEncryptionSetIdentity',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_disk_encryption_set`.',
+    docComment:
+        'Factory wrapper for `azurerm_disk_encryption_set`.\n\nManages a Disk Encryption Set.',
   ),
   CatalogEntry(
     tfType: 'azurerm_disk_encryption_set',
@@ -10864,7 +11044,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_disk_encryption_set`.',
+    docComment:
+        'Factory wrapper for `azurerm_disk_encryption_set`.\n\nUse this data source to access information about an existing Disk Encryption\nSet.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dns_a_record',
@@ -10887,7 +11068,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DnsARecordTargetResourceId',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dns_a_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_dns_a_record`.\n\nEnables you to manage DNS A Records within Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dns_a_record',
@@ -10903,7 +11085,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dns_a_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_dns_a_record`.\n\nUse this data source to access information about an existing DNS A Record\nwithin Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dns_aaaa_record',
@@ -10926,7 +11109,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DnsAaaaRecordTargetResourceId',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dns_aaaa_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_dns_aaaa_record`.\n\nEnables you to manage DNS AAAA Records within Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dns_aaaa_record',
@@ -10942,7 +11126,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dns_aaaa_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_dns_aaaa_record`.\n\nUse this data source to access information about an existing DNS AAAA Record\nwithin Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dns_caa_record',
@@ -10961,7 +11146,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['DnsCaaRecord', 'DnsCaaRecordTag'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dns_caa_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_dns_caa_record`.\n\nEnables you to manage DNS CAA Records within Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dns_caa_record',
@@ -10977,7 +11163,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dns_caa_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_dns_caa_record`.\n\nUse this data source to access information about an existing DNS CAA Record\nwithin Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dns_cname_record',
@@ -11000,7 +11187,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DnsCnameRecordTargetResourceId',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dns_cname_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_dns_cname_record`.\n\nEnables you to manage DNS CNAME Records within Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dns_cname_record',
@@ -11016,7 +11204,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dns_cname_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_dns_cname_record`.\n\nUse this data source to access information about an existing DNS CNAME\nRecord within Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dns_mx_record',
@@ -11035,7 +11224,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['DnsMxRecord'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dns_mx_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_dns_mx_record`.\n\nEnables you to manage DNS MX Records within Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dns_mx_record',
@@ -11051,7 +11241,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dns_mx_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_dns_mx_record`.\n\nUse this data source to access information about an existing DNS MX Record\nwithin Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dns_ns_record',
@@ -11070,7 +11261,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dns_ns_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_dns_ns_record`.\n\nEnables you to manage DNS NS Records within Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dns_ns_record',
@@ -11086,7 +11278,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dns_ns_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_dns_ns_record`.\n\nUse this data source to access information about an existing DNS NS Record\nwithin Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dns_ptr_record',
@@ -11105,7 +11298,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dns_ptr_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_dns_ptr_record`.\n\nEnables you to manage DNS PTR Records within Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dns_ptr_record',
@@ -11121,7 +11315,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dns_ptr_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_dns_ptr_record`.\n\nUse this data source to access information about an existing DNS PTR Record\nwithin Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dns_soa_record',
@@ -11137,7 +11332,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dns_soa_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_dns_soa_record`.\n\nUse this data source to access information about an existing DNS SOA Record\nwithin Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dns_srv_record',
@@ -11156,7 +11352,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['DnsSrvRecord'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dns_srv_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_dns_srv_record`.\n\nEnables you to manage DNS SRV Records within Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dns_srv_record',
@@ -11172,7 +11369,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dns_srv_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_dns_srv_record`.\n\nUse this data source to access information about an existing DNS SRV Record\nwithin Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dns_txt_record',
@@ -11191,7 +11389,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['DnsTxtRecord'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dns_txt_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_dns_txt_record`.\n\nEnables you to manage DNS TXT Records within Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dns_txt_record',
@@ -11207,7 +11406,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_dns_txt_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_dns_txt_record`.\n\nUse this data source to access information about an existing DNS TXT Record\nwithin Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_dns_zone',
@@ -11325,7 +11525,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'ElasticCloudElasticsearchAction',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_elastic_cloud_elasticsearch`.',
+    docComment:
+        'Factory wrapper for `azurerm_elastic_cloud_elasticsearch`.\n\nManages an Elasticsearch in Elastic Cloud.',
   ),
   CatalogEntry(
     tfType: 'azurerm_elastic_cloud_elasticsearch',
@@ -11341,7 +11542,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['DataElasticCloudElasticsearchLogs'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_elastic_cloud_elasticsearch`.',
+    docComment:
+        'Factory wrapper for `azurerm_elastic_cloud_elasticsearch`.\n\nUse this data source to access information about an existing Elasticsearch\nresource.',
   ),
   CatalogEntry(
     tfType: 'azurerm_elastic_san',
@@ -11536,7 +11738,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'EventgridDomainInputMappingFields',
     ],
     sensitiveFields: <String>['primary_access_key', 'secondary_access_key'],
-    docComment: 'Factory wrapper for `azurerm_eventgrid_domain`.',
+    docComment:
+        'Factory wrapper for `azurerm_eventgrid_domain`.\n\nManages an EventGrid Domain.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventgrid_domain',
@@ -11547,7 +11750,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>['primary_access_key', 'secondary_access_key'],
-    docComment: 'Factory wrapper for `azurerm_eventgrid_domain`.',
+    docComment:
+        'Factory wrapper for `azurerm_eventgrid_domain`.\n\nUse this data source to access information about an existing EventGrid\nDomain.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventgrid_domain_topic',
@@ -11563,7 +11767,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_eventgrid_domain_topic`.',
+    docComment:
+        'Factory wrapper for `azurerm_eventgrid_domain_topic`.\n\nManages an EventGrid Domain Topic.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventgrid_domain_topic',
@@ -11579,7 +11784,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_eventgrid_domain_topic`.',
+    docComment:
+        'Factory wrapper for `azurerm_eventgrid_domain_topic`.\n\nUse this data source to access information about an existing EventGrid\nDomain Topic.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventgrid_event_subscription',
@@ -11646,7 +11852,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'EventgridEventSubscriptionWebhookEndpoint',
     ],
     sensitiveFields: <String>['delivery_property.value'],
-    docComment: 'Factory wrapper for `azurerm_eventgrid_event_subscription`.',
+    docComment:
+        'Factory wrapper for `azurerm_eventgrid_event_subscription`.\n\nManages an EventGrid Event Subscription.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventgrid_namespace',
@@ -11798,7 +12005,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['EventgridSystemTopicIdentity'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_eventgrid_system_topic`.',
+    docComment:
+        'Factory wrapper for `azurerm_eventgrid_system_topic`.\n\nManages an Event Grid System Topic.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventgrid_system_topic',
@@ -11809,7 +12017,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_eventgrid_system_topic`.',
+    docComment:
+        'Factory wrapper for `azurerm_eventgrid_system_topic`.\n\nUse this data source to access information about an existing Event Grid\nSystem Topic.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventgrid_system_topic_event_subscription',
@@ -11879,7 +12088,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['delivery_property.value'],
     docComment:
-        'Factory wrapper for `azurerm_eventgrid_system_topic_event_subscription`.',
+        'Factory wrapper for `azurerm_eventgrid_system_topic_event_subscription`.\n\nManages an EventGrid System Topic Event Subscription.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventgrid_topic',
@@ -11912,7 +12121,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'EventgridTopicInputMappingFields',
     ],
     sensitiveFields: <String>['primary_access_key', 'secondary_access_key'],
-    docComment: 'Factory wrapper for `azurerm_eventgrid_topic`.',
+    docComment:
+        'Factory wrapper for `azurerm_eventgrid_topic`.\n\nManages an EventGrid Topic.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventgrid_topic',
@@ -11923,7 +12133,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>['primary_access_key', 'secondary_access_key'],
-    docComment: 'Factory wrapper for `azurerm_eventgrid_topic`.',
+    docComment:
+        'Factory wrapper for `azurerm_eventgrid_topic`.\n\nUse this data source to access information about an existing EventGrid\nTopic.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventhub',
@@ -11957,7 +12168,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'EventhubCleanupPolicy',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_eventhub`.',
+    docComment:
+        'Factory wrapper for `azurerm_eventhub`.\n\nManages an Event Hub as a nested resource within an Event Hubs namespace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventhub',
@@ -11973,7 +12185,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_eventhub`.',
+    docComment:
+        'Factory wrapper for `azurerm_eventhub`.\n\nUse this data source to access information about an existing EventHub.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventhub_authorization_rule',
@@ -12000,7 +12213,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_connection_string_alias',
       'secondary_key',
     ],
-    docComment: 'Factory wrapper for `azurerm_eventhub_authorization_rule`.',
+    docComment:
+        'Factory wrapper for `azurerm_eventhub_authorization_rule`.\n\nManages an Event Hubs authorization Rule within an Event Hub.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventhub_authorization_rule',
@@ -12027,7 +12241,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_connection_string_alias',
       'secondary_key',
     ],
-    docComment: 'Factory wrapper for `azurerm_eventhub_authorization_rule`.',
+    docComment:
+        'Factory wrapper for `azurerm_eventhub_authorization_rule`.\n\nUse this data source to access information about an existing Event Hubs\nAuthorization Rule within an Event Hub.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventhub_cluster',
@@ -12045,7 +12260,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_eventhub_cluster`.',
+    docComment:
+        'Factory wrapper for `azurerm_eventhub_cluster`.\n\nManages an EventHub Cluster.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventhub_cluster',
@@ -12056,7 +12272,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_eventhub_cluster`.',
+    docComment:
+        'Factory wrapper for `azurerm_eventhub_cluster`.\n\nUse this data source to access information about an existing EventHub.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventhub_consumer_group',
@@ -12091,7 +12308,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_eventhub_consumer_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_eventhub_consumer_group`.\n\nUse this data source to access information about an existing Event Hubs\nConsumer Group within an Event Hub.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventhub_namespace',
@@ -12129,7 +12347,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'default_secondary_connection_string_alias',
       'default_secondary_key',
     ],
-    docComment: 'Factory wrapper for `azurerm_eventhub_namespace`.',
+    docComment:
+        'Factory wrapper for `azurerm_eventhub_namespace`.\n\nManages an EventHub Namespace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventhub_namespace',
@@ -12147,7 +12366,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'default_secondary_connection_string_alias',
       'default_secondary_key',
     ],
-    docComment: 'Factory wrapper for `azurerm_eventhub_namespace`.',
+    docComment:
+        'Factory wrapper for `azurerm_eventhub_namespace`.\n\nUse this data source to access information about an existing EventHub\nNamespace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventhub_namespace_authorization_rule',
@@ -12175,7 +12395,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_key',
     ],
     docComment:
-        'Factory wrapper for `azurerm_eventhub_namespace_authorization_rule`.',
+        'Factory wrapper for `azurerm_eventhub_namespace_authorization_rule`.\n\nManages an Authorization Rule for an Event Hub Namespace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventhub_namespace_authorization_rule',
@@ -12200,7 +12420,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_key',
     ],
     docComment:
-        'Factory wrapper for `azurerm_eventhub_namespace_authorization_rule`.',
+        'Factory wrapper for `azurerm_eventhub_namespace_authorization_rule`.\n\nUse this data source to access information about an Authorization Rule for\nan Event Hub Namespace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventhub_namespace_customer_managed_key',
@@ -12219,7 +12439,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_eventhub_namespace_customer_managed_key`.',
+        'Factory wrapper for `azurerm_eventhub_namespace_customer_managed_key`.\n\nManages a Customer Managed Key for an EventHub Namespace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventhub_namespace_disaster_recovery_config',
@@ -12238,7 +12458,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_eventhub_namespace_disaster_recovery_config`.',
+        'Factory wrapper for `azurerm_eventhub_namespace_disaster_recovery_config`.\n\nManages a Disaster Recovery Config for an Event Hub Namespace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventhub_namespace_schema_group',
@@ -12259,7 +12479,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_eventhub_namespace_schema_group`.',
+        'Factory wrapper for `azurerm_eventhub_namespace_schema_group`.\n\nManages a Schema Group for an EventHub Namespace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_eventhub_sas',
@@ -12300,7 +12520,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'ExpressRouteCircuitTier',
     ],
     sensitiveFields: <String>['authorization_key', 'service_key'],
-    docComment: 'Factory wrapper for `azurerm_express_route_circuit`.',
+    docComment:
+        'Factory wrapper for `azurerm_express_route_circuit`.\n\nManages an ExpressRoute circuit.',
   ),
   CatalogEntry(
     tfType: 'azurerm_express_route_circuit',
@@ -12311,7 +12532,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_express_route_circuit`.',
+    docComment:
+        'Factory wrapper for `azurerm_express_route_circuit`.\n\nUse this data source to access information about an existing ExpressRoute\ncircuit.',
   ),
   CatalogEntry(
     tfType: 'azurerm_express_route_circuit_authorization',
@@ -12329,7 +12551,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['authorization_key'],
     docComment:
-        'Factory wrapper for `azurerm_express_route_circuit_authorization`.',
+        'Factory wrapper for `azurerm_express_route_circuit_authorization`.\n\nManages an ExpressRoute Circuit Authorization.',
   ),
   CatalogEntry(
     tfType: 'azurerm_express_route_circuit_connection',
@@ -12349,7 +12571,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['authorization_key'],
     docComment:
-        'Factory wrapper for `azurerm_express_route_circuit_connection`.',
+        'Factory wrapper for `azurerm_express_route_circuit_connection`.\n\nManages an Express Route Circuit Connection.',
   ),
   CatalogEntry(
     tfType: 'azurerm_express_route_circuit_peering',
@@ -12379,7 +12601,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'ExpressRouteCircuitPeeringMicrosoftPeeringConfig',
     ],
     sensitiveFields: <String>['shared_key'],
-    docComment: 'Factory wrapper for `azurerm_express_route_circuit_peering`.',
+    docComment:
+        'Factory wrapper for `azurerm_express_route_circuit_peering`.\n\nManages an ExpressRoute Circuit Peering.',
   ),
   CatalogEntry(
     tfType: 'azurerm_express_route_circuit_peering',
@@ -12395,7 +12618,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['DataExpressRouteCircuitPeeringType'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_express_route_circuit_peering`.',
+    docComment:
+        'Factory wrapper for `azurerm_express_route_circuit_peering`.\n\nUse this data source to access information about an existing ExpressRoute\nCircuit Peering.',
   ),
   CatalogEntry(
     tfType: 'azurerm_express_route_connection',
@@ -12419,7 +12643,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'ExpressRouteConnectionPropagatedRouteTable',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_express_route_connection`.',
+    docComment:
+        'Factory wrapper for `azurerm_express_route_connection`.\n\nManages an Express Route Connection.',
   ),
   CatalogEntry(
     tfType: 'azurerm_express_route_gateway',
@@ -12439,7 +12664,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_express_route_gateway`.',
+    docComment:
+        'Factory wrapper for `azurerm_express_route_gateway`.\n\nManages an ExpressRoute gateway.',
   ),
   CatalogEntry(
     tfType: 'azurerm_express_route_port',
@@ -12469,7 +12695,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'ExpressRoutePortLink2',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_express_route_port`.',
+    docComment:
+        'Factory wrapper for `azurerm_express_route_port`.\n\nManages an Express Route Port.',
   ),
   CatalogEntry(
     tfType: 'azurerm_express_route_port_authorization',
@@ -12486,7 +12713,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['authorization_key'],
     docComment:
-        'Factory wrapper for `azurerm_express_route_port_authorization`.',
+        'Factory wrapper for `azurerm_express_route_port_authorization`.\n\nManages an ExpressRoute Port Authorization.',
   ),
   CatalogEntry(
     tfType: 'azurerm_extended_location_custom_location',
@@ -12535,7 +12762,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'location'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_extended_locations`.',
+    docComment:
+        'Factory wrapper for `azurerm_extended_locations`.\n\nThis data source returns the available Extended Locations for a specific\nAzure Region.',
   ),
   CatalogEntry(
     tfType: 'azurerm_fabric_capacity',
@@ -12611,7 +12839,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'FirewallVirtualHub',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_firewall`.',
+    docComment:
+        'Factory wrapper for `azurerm_firewall`.\n\nManages an Azure Firewall.',
   ),
   CatalogEntry(
     tfType: 'azurerm_firewall',
@@ -12627,7 +12856,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_firewall`.',
+    docComment:
+        'Factory wrapper for `azurerm_firewall`.\n\nUse this data source to access information about an existing Azure Firewall.',
   ),
   CatalogEntry(
     tfType: 'azurerm_firewall_application_rule_collection',
@@ -12653,7 +12883,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_firewall_application_rule_collection`.',
+        'Factory wrapper for `azurerm_firewall_application_rule_collection`.\n\nManages an Application Rule Collection within an Azure Firewall.',
   ),
   CatalogEntry(
     tfType: 'azurerm_firewall_nat_rule_collection',
@@ -12676,7 +12906,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'FirewallNatRuleCollectionProtocols',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_firewall_nat_rule_collection`.',
+    docComment:
+        'Factory wrapper for `azurerm_firewall_nat_rule_collection`.\n\nManages a NAT Rule Collection within an Azure Firewall.',
   ),
   CatalogEntry(
     tfType: 'azurerm_firewall_network_rule_collection',
@@ -12700,7 +12931,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_firewall_network_rule_collection`.',
+        'Factory wrapper for `azurerm_firewall_network_rule_collection`.\n\nManages a Network Rule Collection within an Azure Firewall.',
   ),
   CatalogEntry(
     tfType: 'azurerm_firewall_policy',
@@ -12746,7 +12977,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'FirewallPolicyTlsCertificate',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_firewall_policy`.',
+    docComment:
+        'Factory wrapper for `azurerm_firewall_policy`.\n\nManages a Firewall Policy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_firewall_policy',
@@ -12757,7 +12989,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_firewall_policy`.',
+    docComment:
+        'Factory wrapper for `azurerm_firewall_policy`.\n\nUse this data source to access information about an existing Firewall\nPolicy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_firewall_policy_rule_collection_group',
@@ -12792,7 +13025,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_firewall_policy_rule_collection_group`.',
+        'Factory wrapper for `azurerm_firewall_policy_rule_collection_group`.\n\nManages a Firewall Policy Rule Collection Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_fluid_relay_server',
@@ -12857,7 +13090,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'FrontdoorRedirectType',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_frontdoor`.',
+    docComment:
+        'Factory wrapper for `azurerm_frontdoor`.\n\nManages an Azure Front Door (classic) instance.',
   ),
   CatalogEntry(
     tfType: 'azurerm_frontdoor_custom_https_configuration',
@@ -12878,7 +13112,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_frontdoor_custom_https_configuration`.',
+        'Factory wrapper for `azurerm_frontdoor_custom_https_configuration`.\n\nManages the Custom HTTPS Configuration for an Azure Front Door (classic)\nFrontend Endpoint.',
   ),
   CatalogEntry(
     tfType: 'azurerm_frontdoor_firewall_policy',
@@ -12916,7 +13150,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'FrontdoorFirewallPolicyRule',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_frontdoor_firewall_policy`.',
+    docComment:
+        'Factory wrapper for `azurerm_frontdoor_firewall_policy`.\n\nManages an Azure Front Door (classic) Web Application Firewall Policy\ninstance.',
   ),
   CatalogEntry(
     tfType: 'azurerm_frontdoor_rules_engine',
@@ -12944,7 +13179,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'FrontdoorRulesEngineVariable',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_frontdoor_rules_engine`.',
+    docComment:
+        'Factory wrapper for `azurerm_frontdoor_rules_engine`.\n\nManages an Azure Front Door (classic) Rules Engine configuration and rules.',
   ),
   CatalogEntry(
     tfType: 'azurerm_function_app_active_slot',
@@ -13158,7 +13394,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'signalr_extension_key',
       'webpubsub_extension_key',
     ],
-    docComment: 'Factory wrapper for `azurerm_function_app_host_keys`.',
+    docComment:
+        'Factory wrapper for `azurerm_function_app_host_keys`.\n\nUse this data source to fetch the Host Keys of an existing Function App.',
   ),
   CatalogEntry(
     tfType: 'azurerm_function_app_hybrid_connection',
@@ -13268,7 +13505,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_hdinsight_cluster`.',
+    docComment:
+        'Factory wrapper for `azurerm_hdinsight_cluster`.\n\nUse this data source to access information about an existing HDInsight\nCluster.',
   ),
   CatalogEntry(
     tfType: 'azurerm_hdinsight_hadoop_cluster',
@@ -13349,7 +13587,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'security_profile.domain_user_password',
       'storage_account.storage_account_key',
     ],
-    docComment: 'Factory wrapper for `azurerm_hdinsight_hadoop_cluster`.',
+    docComment:
+        'Factory wrapper for `azurerm_hdinsight_hadoop_cluster`.\n\nManages an HDInsight Hadoop Cluster.',
   ),
   CatalogEntry(
     tfType: 'azurerm_hdinsight_hbase_cluster',
@@ -13425,7 +13664,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'security_profile.domain_user_password',
       'storage_account.storage_account_key',
     ],
-    docComment: 'Factory wrapper for `azurerm_hdinsight_hbase_cluster`.',
+    docComment:
+        'Factory wrapper for `azurerm_hdinsight_hbase_cluster`.\n\nManages an HDInsight HBase Cluster.',
   ),
   CatalogEntry(
     tfType: 'azurerm_hdinsight_interactive_query_cluster',
@@ -13504,7 +13744,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'storage_account.storage_account_key',
     ],
     docComment:
-        'Factory wrapper for `azurerm_hdinsight_interactive_query_cluster`.',
+        'Factory wrapper for `azurerm_hdinsight_interactive_query_cluster`.\n\nManages an HDInsight Interactive Query Cluster.',
   ),
   CatalogEntry(
     tfType: 'azurerm_hdinsight_kafka_cluster',
@@ -13582,7 +13822,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'security_profile.domain_user_password',
       'storage_account.storage_account_key',
     ],
-    docComment: 'Factory wrapper for `azurerm_hdinsight_kafka_cluster`.',
+    docComment:
+        'Factory wrapper for `azurerm_hdinsight_kafka_cluster`.\n\nManages an HDInsight Kafka Cluster.',
   ),
   CatalogEntry(
     tfType: 'azurerm_hdinsight_spark_cluster',
@@ -13661,7 +13902,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'security_profile.domain_user_password',
       'storage_account.storage_account_key',
     ],
-    docComment: 'Factory wrapper for `azurerm_hdinsight_spark_cluster`.',
+    docComment:
+        'Factory wrapper for `azurerm_hdinsight_spark_cluster`.\n\nManages an HDInsight Spark Cluster.',
   ),
   CatalogEntry(
     tfType: 'azurerm_healthbot',
@@ -13679,7 +13921,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['HealthbotSkuName'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_healthbot`.',
+    docComment:
+        'Factory wrapper for `azurerm_healthbot`.\n\nManages a Healthbot Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_healthcare_dicom_service',
@@ -13706,7 +13949,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'HealthcareDicomServiceStorage',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_healthcare_dicom_service`.',
+    docComment:
+        'Factory wrapper for `azurerm_healthcare_dicom_service`.\n\nManages a Healthcare DICOM Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_healthcare_dicom_service',
@@ -13717,7 +13961,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'workspaceId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_healthcare_dicom_service`.',
+    docComment:
+        'Factory wrapper for `azurerm_healthcare_dicom_service`.\n\nUse this data source to access information about an existing Healthcare\nDICOM Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_healthcare_fhir_service',
@@ -13750,7 +13995,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'HealthcareFhirServiceOciArtifact',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_healthcare_fhir_service`.',
+    docComment:
+        'Factory wrapper for `azurerm_healthcare_fhir_service`.\n\nManages a Healthcare FHIR (Fast Healthcare Interoperability Resources)\nService.',
   ),
   CatalogEntry(
     tfType: 'azurerm_healthcare_fhir_service',
@@ -13761,7 +14007,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'tags', 'workspaceId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_healthcare_fhir_service`.',
+    docComment:
+        'Factory wrapper for `azurerm_healthcare_fhir_service`.\n\nUse this data source to access information about an existing Healthcare FHIR\nService (Fast Healthcare Interoperability Resources).',
   ),
   CatalogEntry(
     tfType: 'azurerm_healthcare_medtech_service',
@@ -13783,7 +14030,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['HealthcareMedtechServiceIdentity'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_healthcare_medtech_service`.',
+    docComment:
+        'Factory wrapper for `azurerm_healthcare_medtech_service`.\n\nManages a Healthcare Med Tech Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_healthcare_medtech_service',
@@ -13794,7 +14042,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'workspaceId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_healthcare_medtech_service`.',
+    docComment:
+        'Factory wrapper for `azurerm_healthcare_medtech_service`.\n\nUse this data source to access information about an existing Healthcare Med\nTech Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_healthcare_medtech_service_fhir_destination',
@@ -13817,7 +14066,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_healthcare_medtech_service_fhir_destination`.',
+        'Factory wrapper for `azurerm_healthcare_medtech_service_fhir_destination`.\n\nManages a Healthcare Med Tech Service Fhir Destination.',
   ),
   CatalogEntry(
     tfType: 'azurerm_healthcare_service',
@@ -13849,7 +14098,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'HealthcareServiceIdentity',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_healthcare_service`.',
+    docComment:
+        'Factory wrapper for `azurerm_healthcare_service`.\n\nManages a Healthcare Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_healthcare_service',
@@ -13865,7 +14115,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_healthcare_service`.',
+    docComment:
+        'Factory wrapper for `azurerm_healthcare_service`.\n\nUse this data source to access information about an existing Healthcare\nService.',
   ),
   CatalogEntry(
     tfType: 'azurerm_healthcare_workspace',
@@ -13882,7 +14133,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_healthcare_workspace`.',
+    docComment:
+        'Factory wrapper for `azurerm_healthcare_workspace`.\n\nManages a Healthcare workspace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_healthcare_workspace',
@@ -13893,7 +14145,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_healthcare_workspace`.',
+    docComment:
+        'Factory wrapper for `azurerm_healthcare_workspace`.\n\nUse this data source to access information about an existing Healthcare\nWorkspace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_horizondb_cluster',
@@ -13981,7 +14234,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'ImageOsType',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_image`.',
+    docComment:
+        'Factory wrapper for `azurerm_image`.\n\nManages a custom Virtual Machine image that can be used to create Virtual\nMachines.',
   ),
   CatalogEntry(
     tfType: 'azurerm_image',
@@ -14001,7 +14255,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DataImageNameRegex',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_image`.',
+    docComment:
+        'Factory wrapper for `azurerm_image`.\n\nUse this data source to access information about an existing Image.',
   ),
   CatalogEntry(
     tfType: 'azurerm_images',
@@ -14012,7 +14267,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'resourceGroupName', 'tagsFilter'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_images`.',
+    docComment:
+        'Factory wrapper for `azurerm_images`.\n\nUse this data source to access information about existing Images within a\nResource Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_iot_security_device_group',
@@ -14033,7 +14289,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'IotSecurityDeviceGroupType',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_iot_security_device_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_iot_security_device_group`.\n\nManages an Iot Security Device Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_iot_security_solution',
@@ -14065,7 +14322,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'IotSecuritySolutionRecommendations',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_iot_security_solution`.',
+    docComment:
+        'Factory wrapper for `azurerm_iot_security_solution`.\n\nManages an iot security solution.',
   ),
   CatalogEntry(
     tfType: 'azurerm_iotcentral_application',
@@ -14091,7 +14349,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'IotcentralApplicationIdentity',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_iotcentral_application`.',
+    docComment:
+        'Factory wrapper for `azurerm_iotcentral_application`.\n\nManages an IoT Central Application.',
   ),
   CatalogEntry(
     tfType: 'azurerm_iotcentral_application_network_rule_set',
@@ -14172,7 +14431,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'IothubSku',
     ],
     sensitiveFields: <String>['file_upload.connection_string'],
-    docComment: 'Factory wrapper for `azurerm_iothub`.',
+    docComment: 'Factory wrapper for `azurerm_iothub`.\n\nManages an IotHub.',
   ),
   CatalogEntry(
     tfType: 'azurerm_iothub',
@@ -14188,7 +14447,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_iothub`.',
+    docComment:
+        'Factory wrapper for `azurerm_iothub`.\n\nUse this data source to access information about an existing IoTHub.',
   ),
   CatalogEntry(
     tfType: 'azurerm_iothub_certificate',
@@ -14206,7 +14466,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>['certificate_content'],
-    docComment: 'Factory wrapper for `azurerm_iothub_certificate`.',
+    docComment:
+        'Factory wrapper for `azurerm_iothub_certificate`.\n\nManages an IotHub Certificate.',
   ),
   CatalogEntry(
     tfType: 'azurerm_iothub_consumer_group',
@@ -14223,7 +14484,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_iothub_consumer_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_iothub_consumer_group`.\n\nManages a Consumer Group within an IotHub.',
   ),
   CatalogEntry(
     tfType: 'azurerm_iothub_device_update_account',
@@ -14295,7 +14557,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'IothubDpsSkuName',
     ],
     sensitiveFields: <String>['linked_hub.connection_string'],
-    docComment: 'Factory wrapper for `azurerm_iothub_dps`.',
+    docComment:
+        'Factory wrapper for `azurerm_iothub_dps`.\n\nManages an IotHub Device Provisioning Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_iothub_dps',
@@ -14311,7 +14574,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_iothub_dps`.',
+    docComment:
+        'Factory wrapper for `azurerm_iothub_dps`.\n\nUse this data source to access information about an existing IotHub Device\nProvisioning Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_iothub_dps_certificate',
@@ -14329,7 +14593,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>['certificate_content'],
-    docComment: 'Factory wrapper for `azurerm_iothub_dps_certificate`.',
+    docComment:
+        'Factory wrapper for `azurerm_iothub_dps_certificate`.\n\nManages an IotHub Device Provisioning Service Certificate.',
   ),
   CatalogEntry(
     tfType: 'azurerm_iothub_dps_shared_access_policy',
@@ -14356,7 +14621,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_key',
     ],
     docComment:
-        'Factory wrapper for `azurerm_iothub_dps_shared_access_policy`.',
+        'Factory wrapper for `azurerm_iothub_dps_shared_access_policy`.\n\nManages an IotHub Device Provisioning Service Shared Access Policy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_iothub_dps_shared_access_policy',
@@ -14378,7 +14643,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_key',
     ],
     docComment:
-        'Factory wrapper for `azurerm_iothub_dps_shared_access_policy`.',
+        'Factory wrapper for `azurerm_iothub_dps_shared_access_policy`.\n\nUse this data source to access information about an existing IotHub Device\nProvisioning Service Shared Access Policy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_iothub_endpoint_cosmosdb_account',
@@ -14430,7 +14695,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'IothubEndpointEventhubConnectionEndpointUri',
     ],
     sensitiveFields: <String>['connection_string'],
-    docComment: 'Factory wrapper for `azurerm_iothub_endpoint_eventhub`.',
+    docComment:
+        'Factory wrapper for `azurerm_iothub_endpoint_eventhub`.\n\nManages an IotHub EventHub Endpoint.',
   ),
   CatalogEntry(
     tfType: 'azurerm_iothub_endpoint_servicebus_queue',
@@ -14456,7 +14722,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['connection_string'],
     docComment:
-        'Factory wrapper for `azurerm_iothub_endpoint_servicebus_queue`.',
+        'Factory wrapper for `azurerm_iothub_endpoint_servicebus_queue`.\n\nManages an IotHub ServiceBus Queue Endpoint.',
   ),
   CatalogEntry(
     tfType: 'azurerm_iothub_endpoint_servicebus_topic',
@@ -14482,7 +14748,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['connection_string'],
     docComment:
-        'Factory wrapper for `azurerm_iothub_endpoint_servicebus_topic`.',
+        'Factory wrapper for `azurerm_iothub_endpoint_servicebus_topic`.\n\nManages an IotHub ServiceBus Topic Endpoint.',
   ),
   CatalogEntry(
     tfType: 'azurerm_iothub_endpoint_storage_container',
@@ -14512,7 +14778,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['connection_string'],
     docComment:
-        'Factory wrapper for `azurerm_iothub_endpoint_storage_container`.',
+        'Factory wrapper for `azurerm_iothub_endpoint_storage_container`.\n\nManages an IotHub Storage Container Endpoint.',
   ),
   CatalogEntry(
     tfType: 'azurerm_iothub_enrichment',
@@ -14530,7 +14796,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_iothub_enrichment`.',
+    docComment:
+        'Factory wrapper for `azurerm_iothub_enrichment`.\n\nManages an IotHub Enrichment.',
   ),
   CatalogEntry(
     tfType: 'azurerm_iothub_fallback_route',
@@ -14549,7 +14816,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['IothubFallbackRouteSource'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_iothub_fallback_route`.',
+    docComment:
+        'Factory wrapper for `azurerm_iothub_fallback_route`.\n\nManages an IotHub Fallback Route.',
   ),
   CatalogEntry(
     tfType: 'azurerm_iothub_file_upload',
@@ -14592,7 +14860,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['IothubRouteSource'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_iothub_route`.',
+    docComment:
+        'Factory wrapper for `azurerm_iothub_route`.\n\nManages an IotHub Route.',
   ),
   CatalogEntry(
     tfType: 'azurerm_iothub_shared_access_policy',
@@ -14617,7 +14886,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_connection_string',
       'secondary_key',
     ],
-    docComment: 'Factory wrapper for `azurerm_iothub_shared_access_policy`.',
+    docComment:
+        'Factory wrapper for `azurerm_iothub_shared_access_policy`.\n\nManages an IotHub Shared Access Policy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_iothub_shared_access_policy',
@@ -14638,7 +14908,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_connection_string',
       'secondary_key',
     ],
-    docComment: 'Factory wrapper for `azurerm_iothub_shared_access_policy`.',
+    docComment:
+        'Factory wrapper for `azurerm_iothub_shared_access_policy`.\n\nUse this data source to access information about an existing IotHub Shared\nAccess Policy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_ip_group',
@@ -14656,7 +14927,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_ip_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_ip_group`.\n\nManages an IP group that contains a list of CIDRs and/or IP addresses.',
   ),
   CatalogEntry(
     tfType: 'azurerm_ip_group',
@@ -14667,7 +14939,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_ip_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_ip_group`.\n\nUse this data source to access information about an existing IP Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_ip_group_cidr',
@@ -14678,7 +14951,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'cidr', 'ipGroupId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_ip_group_cidr`.',
+    docComment:
+        'Factory wrapper for `azurerm_ip_group_cidr`.\n\nManages IP Group CIDR records.',
   ),
   CatalogEntry(
     tfType: 'azurerm_ip_groups',
@@ -14689,7 +14963,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_ip_groups`.',
+    docComment:
+        'Factory wrapper for `azurerm_ip_groups`.\n\nUse this data source to access information about existing IP Groups.',
   ),
   CatalogEntry(
     tfType: 'azurerm_key_vault',
@@ -14722,7 +14997,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'KeyVaultDefaultAction',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_key_vault`.',
+    docComment:
+        'Factory wrapper for `azurerm_key_vault`.\n\nManages a Key Vault.',
   ),
   CatalogEntry(
     tfType: 'azurerm_key_vault',
@@ -14733,7 +15009,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_key_vault`.',
+    docComment:
+        'Factory wrapper for `azurerm_key_vault`.\n\nUse this data source to access information about an existing Key Vault.',
   ),
   CatalogEntry(
     tfType: 'azurerm_key_vault_access_policy',
@@ -14759,7 +15036,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'KeyVaultAccessPolicyStoragePermissions',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_key_vault_access_policy`.',
+    docComment:
+        'Factory wrapper for `azurerm_key_vault_access_policy`.\n\nManages a Key Vault Access Policy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_key_vault_access_policy',
@@ -14770,7 +15048,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name'],
     nestedTypes: <String>['DataKeyVaultAccessPolicyName'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_key_vault_access_policy`.',
+    docComment:
+        'Factory wrapper for `azurerm_key_vault_access_policy`.\n\nUse this data source to access information about the permissions from the\nManagement Key Vault Templates.',
   ),
   CatalogEntry(
     tfType: 'azurerm_key_vault_certificate',
@@ -14800,7 +15079,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'KeyVaultCertificateSubjectAlternativeNames',
     ],
     sensitiveFields: <String>['certificate.contents', 'certificate.password'],
-    docComment: 'Factory wrapper for `azurerm_key_vault_certificate`.',
+    docComment:
+        'Factory wrapper for `azurerm_key_vault_certificate`.\n\nManages a Key Vault Certificate.',
   ),
   CatalogEntry(
     tfType: 'azurerm_key_vault_certificate',
@@ -14811,7 +15091,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'keyVaultId', 'name', 'version'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_key_vault_certificate`.',
+    docComment:
+        'Factory wrapper for `azurerm_key_vault_certificate`.\n\nUse this data source to access information about an existing Key Vault\nCertificate.',
   ),
   CatalogEntry(
     tfType: 'azurerm_key_vault_certificate_contacts',
@@ -14833,7 +15114,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'keyVaultId', 'name', 'version'],
     nestedTypes: <String>[],
     sensitiveFields: <String>['key'],
-    docComment: 'Factory wrapper for `azurerm_key_vault_certificate_data`.',
+    docComment:
+        'Factory wrapper for `azurerm_key_vault_certificate_data`.\n\nUse this data source to access data stored in an existing Key Vault\nCertificate.',
   ),
   CatalogEntry(
     tfType: 'azurerm_key_vault_certificate_issuer',
@@ -14856,7 +15138,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'KeyVaultCertificateIssuerAdmin',
     ],
     sensitiveFields: <String>['password'],
-    docComment: 'Factory wrapper for `azurerm_key_vault_certificate_issuer`.',
+    docComment:
+        'Factory wrapper for `azurerm_key_vault_certificate_issuer`.\n\nManages a Key Vault Certificate Issuer.',
   ),
   CatalogEntry(
     tfType: 'azurerm_key_vault_certificate_issuer',
@@ -14867,7 +15150,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'keyVaultId', 'name'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_key_vault_certificate_issuer`.',
+    docComment:
+        'Factory wrapper for `azurerm_key_vault_certificate_issuer`.\n\nUse this data source to access information about an existing Key Vault\nCertificate Issuer.',
   ),
   CatalogEntry(
     tfType: 'azurerm_key_vault_certificates',
@@ -14878,7 +15162,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'includePending', 'keyVaultId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_key_vault_certificates`.',
+    docComment:
+        'Factory wrapper for `azurerm_key_vault_certificates`.\n\nUse this data source to retrieve a list of certificate names from an\nexisting Key Vault.',
   ),
   CatalogEntry(
     tfType: 'azurerm_key_vault_encrypted_value',
@@ -14932,7 +15217,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'KeyVaultKeyAutomatic',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_key_vault_key`.',
+    docComment:
+        'Factory wrapper for `azurerm_key_vault_key`.\n\nManages a Key Vault Key.',
   ),
   CatalogEntry(
     tfType: 'azurerm_key_vault_key',
@@ -14943,7 +15229,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'keyVaultId', 'name'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_key_vault_key`.',
+    docComment:
+        'Factory wrapper for `azurerm_key_vault_key`.\n\nUse this data source to access information about an existing Key Vault Key.',
   ),
   CatalogEntry(
     tfType: 'azurerm_key_vault_managed_hardware_security_module',
@@ -15134,7 +15421,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['KeyVaultManagedStorageAccountKey'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_key_vault_managed_storage_account`.',
+        'Factory wrapper for `azurerm_key_vault_managed_storage_account`.\n\nManages a Key Vault Managed Storage Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_key_vault_managed_storage_account_sas_token_definition',
@@ -15157,7 +15444,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_key_vault_managed_storage_account_sas_token_definition`.',
+        'Factory wrapper for `azurerm_key_vault_managed_storage_account_sas_token_definition`.\n\nManages a Key Vault Managed Storage Account SAS Definition.',
   ),
   CatalogEntry(
     tfType: 'azurerm_key_vault_secret',
@@ -15182,7 +15469,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'KeyVaultSecretValueWo',
     ],
     sensitiveFields: <String>['value'],
-    docComment: 'Factory wrapper for `azurerm_key_vault_secret`.',
+    docComment:
+        'Factory wrapper for `azurerm_key_vault_secret`.\n\nManages a Key Vault Secret.',
   ),
   CatalogEntry(
     tfType: 'azurerm_key_vault_secret',
@@ -15193,7 +15481,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'keyVaultId', 'name', 'version'],
     nestedTypes: <String>[],
     sensitiveFields: <String>['value'],
-    docComment: 'Factory wrapper for `azurerm_key_vault_secret`.',
+    docComment:
+        'Factory wrapper for `azurerm_key_vault_secret`.\n\nUse this data source to access information about an existing Key Vault\nSecret.',
   ),
   CatalogEntry(
     tfType: 'azurerm_key_vault_secrets',
@@ -15204,7 +15493,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'keyVaultId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_key_vault_secrets`.',
+    docComment:
+        'Factory wrapper for `azurerm_key_vault_secrets`.\n\nUse this data source to retrieve a list of secret names from an existing Key\nVault Secret.',
   ),
   CatalogEntry(
     tfType: 'azurerm_kubernetes_automatic_cluster',
@@ -15403,7 +15693,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'service_principal.client_secret',
       'windows_profile.admin_password',
     ],
-    docComment: 'Factory wrapper for `azurerm_kubernetes_cluster`.',
+    docComment:
+        'Factory wrapper for `azurerm_kubernetes_cluster`.\n\nManages a Managed Kubernetes Cluster (also known as AKS / Azure Kubernetes\nService).',
   ),
   CatalogEntry(
     tfType: 'azurerm_kubernetes_cluster',
@@ -15419,7 +15710,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'kube_config',
       'kube_config_raw',
     ],
-    docComment: 'Factory wrapper for `azurerm_kubernetes_cluster`.',
+    docComment:
+        'Factory wrapper for `azurerm_kubernetes_cluster`.\n\nUse this data source to access information about an existing Managed\nKubernetes Cluster (AKS).',
   ),
   CatalogEntry(
     tfType: 'azurerm_kubernetes_cluster_deployment_safeguard',
@@ -15556,7 +15848,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'KubernetesClusterNodePoolWindowsProfile',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_kubernetes_cluster_node_pool`.',
+    docComment:
+        'Factory wrapper for `azurerm_kubernetes_cluster_node_pool`.\n\nManages a Node Pool within a Kubernetes Cluster.',
   ),
   CatalogEntry(
     tfType: 'azurerm_kubernetes_cluster_node_pool',
@@ -15572,7 +15865,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_kubernetes_cluster_node_pool`.',
+    docComment:
+        'Factory wrapper for `azurerm_kubernetes_cluster_node_pool`.\n\nUse this data source to access information about an existing Kubernetes\nCluster Node Pool.',
   ),
   CatalogEntry(
     tfType: 'azurerm_kubernetes_cluster_trusted_access_role_binding',
@@ -15771,7 +16065,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_kubernetes_service_versions`.',
+    docComment:
+        'Factory wrapper for `azurerm_kubernetes_service_versions`.\n\nUse this data source to retrieve the version of Kubernetes supported by\nAzure Kubernetes Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_kusto_attached_database_configuration',
@@ -15801,7 +16096,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_kusto_attached_database_configuration`.',
+        'Factory wrapper for `azurerm_kusto_attached_database_configuration`.\n\nManages a Kusto (also known as Azure Data Explorer) Attached Database\nConfiguration.',
   ),
   CatalogEntry(
     tfType: 'azurerm_kusto_cluster',
@@ -15843,7 +16138,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'KustoClusterSkuName',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_kusto_cluster`.',
+    docComment:
+        'Factory wrapper for `azurerm_kusto_cluster`.\n\nManages a Kusto (also known as Azure Data Explorer) Cluster.',
   ),
   CatalogEntry(
     tfType: 'azurerm_kusto_cluster',
@@ -15854,7 +16150,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_kusto_cluster`.',
+    docComment:
+        'Factory wrapper for `azurerm_kusto_cluster`.\n\nUse this data source to access information about an existing Kusto (also\nknown as Azure Data Explorer) Cluster.',
   ),
   CatalogEntry(
     tfType: 'azurerm_kusto_cluster_customer_managed_key',
@@ -15878,7 +16175,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_kusto_cluster_customer_managed_key`.',
+        'Factory wrapper for `azurerm_kusto_cluster_customer_managed_key`.\n\nManages a Customer Managed Key for a Kusto Cluster.',
   ),
   CatalogEntry(
     tfType: 'azurerm_kusto_cluster_managed_private_endpoint',
@@ -15900,7 +16197,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_kusto_cluster_managed_private_endpoint`.',
+        'Factory wrapper for `azurerm_kusto_cluster_managed_private_endpoint`.\n\nManages a Managed Private Endpoint for a Kusto Cluster.',
   ),
   CatalogEntry(
     tfType: 'azurerm_kusto_cluster_principal_assignment',
@@ -15925,7 +16222,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_kusto_cluster_principal_assignment`.',
+        'Factory wrapper for `azurerm_kusto_cluster_principal_assignment`.\n\nManages a Kusto Cluster Principal Assignment.',
   ),
   CatalogEntry(
     tfType: 'azurerm_kusto_cosmosdb_data_connection',
@@ -15965,7 +16262,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_kusto_database`.',
+    docComment:
+        'Factory wrapper for `azurerm_kusto_database`.\n\nManages a Kusto (also known as Azure Data Explorer) Database.',
   ),
   CatalogEntry(
     tfType: 'azurerm_kusto_database',
@@ -15981,7 +16279,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_kusto_database`.',
+    docComment:
+        'Factory wrapper for `azurerm_kusto_database`.\n\nUse this data source to access information about an existing Kusto Database.',
   ),
   CatalogEntry(
     tfType: 'azurerm_kusto_database_principal_assignment',
@@ -16007,7 +16306,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_kusto_database_principal_assignment`.',
+        'Factory wrapper for `azurerm_kusto_database_principal_assignment`.\n\nManages a Kusto (also known as Azure Data Explorer) Database Principal\nAssignment.',
   ),
   CatalogEntry(
     tfType: 'azurerm_kusto_eventgrid_data_connection',
@@ -16041,7 +16340,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_kusto_eventgrid_data_connection`.',
+        'Factory wrapper for `azurerm_kusto_eventgrid_data_connection`.\n\nManages a Kusto (also known as Azure Data Explorer) Event Grid Data\nConnection.',
   ),
   CatalogEntry(
     tfType: 'azurerm_kusto_eventhub_data_connection',
@@ -16073,7 +16372,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'KustoEventhubDataConnectionDatabaseRoutingType',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_kusto_eventhub_data_connection`.',
+    docComment:
+        'Factory wrapper for `azurerm_kusto_eventhub_data_connection`.\n\nManages a Kusto (also known as Azure Data Explorer) EventHub Data\nConnection.',
   ),
   CatalogEntry(
     tfType: 'azurerm_kusto_iothub_data_connection',
@@ -16103,7 +16403,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'KustoIothubDataConnectionDatabaseRoutingType',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_kusto_iothub_data_connection`.',
+    docComment:
+        'Factory wrapper for `azurerm_kusto_iothub_data_connection`.\n\nManages a Kusto (also known as Azure Data Explorer) IotHub Data Connection.',
   ),
   CatalogEntry(
     tfType: 'azurerm_kusto_script',
@@ -16130,7 +16431,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'KustoScriptContentUrl',
     ],
     sensitiveFields: <String>['sas_token', 'script_content'],
-    docComment: 'Factory wrapper for `azurerm_kusto_script`.',
+    docComment:
+        'Factory wrapper for `azurerm_kusto_script`.\n\nManages a Kusto Script.',
   ),
   CatalogEntry(
     tfType: 'azurerm_lb',
@@ -16157,7 +16459,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'LbPrivateIpAddressVersion',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_lb`.',
+    docComment:
+        'Factory wrapper for `azurerm_lb`.\n\nManages a Load Balancer Resource.',
   ),
   CatalogEntry(
     tfType: 'azurerm_lb',
@@ -16168,7 +16471,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_lb`.',
+    docComment:
+        'Factory wrapper for `azurerm_lb`.\n\nUse this data source to access information about an existing Load Balancer.',
   ),
   CatalogEntry(
     tfType: 'azurerm_lb_backend_address_pool',
@@ -16191,7 +16495,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'LbBackendAddressPoolType',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_lb_backend_address_pool`.',
+    docComment:
+        'Factory wrapper for `azurerm_lb_backend_address_pool`.\n\nManages a Load Balancer Backend Address Pool.',
   ),
   CatalogEntry(
     tfType: 'azurerm_lb_backend_address_pool',
@@ -16202,7 +16507,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'loadbalancerId', 'name'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_lb_backend_address_pool`.',
+    docComment:
+        'Factory wrapper for `azurerm_lb_backend_address_pool`.\n\nUse this data source to access information about an existing Load Balancer\'s\nBackend Address Pool.',
   ),
   CatalogEntry(
     tfType: 'azurerm_lb_backend_address_pool_address',
@@ -16248,7 +16554,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['LbNatPoolProtocol'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_lb_nat_pool`.',
+    docComment:
+        'Factory wrapper for `azurerm_lb_nat_pool`.\n\nManages a Load Balancer NAT pool.',
   ),
   CatalogEntry(
     tfType: 'azurerm_lb_nat_rule',
@@ -16274,7 +16581,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['LbNatRuleProtocol'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_lb_nat_rule`.',
+    docComment:
+        'Factory wrapper for `azurerm_lb_nat_rule`.\n\nManages a Load Balancer NAT Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_lb_outbound_rule',
@@ -16298,7 +16606,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'LbOutboundRuleFrontendIpConfiguration',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_lb_outbound_rule`.',
+    docComment:
+        'Factory wrapper for `azurerm_lb_outbound_rule`.\n\nManages a Load Balancer Outbound Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_lb_outbound_rule',
@@ -16309,7 +16618,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'loadbalancerId', 'name'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_lb_outbound_rule`.',
+    docComment:
+        'Factory wrapper for `azurerm_lb_outbound_rule`.\n\nUse this data source to access information about an existing Load Balancer\nOutbound Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_lb_probe',
@@ -16334,7 +16644,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'LbProbeProtocol',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_lb_probe`.',
+    docComment:
+        'Factory wrapper for `azurerm_lb_probe`.\n\nManages a LoadBalancer Probe Resource.',
   ),
   CatalogEntry(
     tfType: 'azurerm_lb_rule',
@@ -16360,7 +16671,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['LbRuleProtocol'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_lb_rule`.',
+    docComment:
+        'Factory wrapper for `azurerm_lb_rule`.\n\nManages a Load Balancer Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_lb_rule',
@@ -16371,7 +16683,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'loadbalancerId', 'name'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_lb_rule`.',
+    docComment:
+        'Factory wrapper for `azurerm_lb_rule`.\n\nUse this data source to access information about an existing Load Balancer\nRule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_lighthouse_assignment',
@@ -16387,7 +16700,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_lighthouse_assignment`.',
+    docComment:
+        'Factory wrapper for `azurerm_lighthouse_assignment`.\n\nManages a [Lighthouse](https://learn.microsoft.com/azure/lighthouse)\nAssignment to a subscription, or to a Resource Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_lighthouse_definition',
@@ -16415,7 +16729,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'LighthouseDefinitionPlan',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_lighthouse_definition`.',
+    docComment:
+        'Factory wrapper for `azurerm_lighthouse_definition`.\n\nManages a [Lighthouse](https://learn.microsoft.com/azure/lighthouse)\nDefinition.',
   ),
   CatalogEntry(
     tfType: 'azurerm_linux_function_app',
@@ -16839,7 +17154,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'LinuxVirtualMachineTerminationNotification',
     ],
     sensitiveFields: <String>['admin_password', 'custom_data'],
-    docComment: 'Factory wrapper for `azurerm_linux_virtual_machine`.',
+    docComment:
+        'Factory wrapper for `azurerm_linux_virtual_machine`.\n\nManages a Linux Virtual Machine.',
   ),
   CatalogEntry(
     tfType: 'azurerm_linux_virtual_machine_scale_set',
@@ -16962,7 +17278,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'extension.protected_settings',
     ],
     docComment:
-        'Factory wrapper for `azurerm_linux_virtual_machine_scale_set`.',
+        'Factory wrapper for `azurerm_linux_virtual_machine_scale_set`.\n\nManages a Linux Virtual Machine Scale Set.',
   ),
   CatalogEntry(
     tfType: 'azurerm_linux_web_app',
@@ -17344,7 +17660,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'LocalNetworkGatewayBgpSettings',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_local_network_gateway`.',
+    docComment:
+        'Factory wrapper for `azurerm_local_network_gateway`.\n\nManages a Local Network Gateway connection over which specific connections\ncan be configured.',
   ),
   CatalogEntry(
     tfType: 'azurerm_local_network_gateway',
@@ -17355,7 +17672,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_local_network_gateway`.',
+    docComment:
+        'Factory wrapper for `azurerm_local_network_gateway`.\n\nUse this data source to access information about an existing Local Network\nGateway.',
   ),
   CatalogEntry(
     tfType: 'azurerm_location',
@@ -17402,7 +17720,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_log_analytics_cluster_customer_managed_key`.',
+        'Factory wrapper for `azurerm_log_analytics_cluster_customer_managed_key`.\n\nManages a Log Analytics Cluster Customer Managed Key.',
   ),
   CatalogEntry(
     tfType: 'azurerm_log_analytics_data_export_rule',
@@ -17421,7 +17739,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_log_analytics_data_export_rule`.',
+    docComment:
+        'Factory wrapper for `azurerm_log_analytics_data_export_rule`.\n\nManages a Log Analytics Data Export Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_log_analytics_datasource_windows_event',
@@ -17441,7 +17760,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['LogAnalyticsDatasourceWindowsEventTypes'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_log_analytics_datasource_windows_event`.',
+        'Factory wrapper for `azurerm_log_analytics_datasource_windows_event`.\n\nManages a Log Analytics Windows Event DataSource.',
   ),
   CatalogEntry(
     tfType: 'azurerm_log_analytics_datasource_windows_performance_counter',
@@ -17463,7 +17782,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_log_analytics_datasource_windows_performance_counter`.',
+        'Factory wrapper for `azurerm_log_analytics_datasource_windows_performance_counter`.\n\nManages a Log Analytics (formally Operational Insights) Windows Performance\nCounter DataSource.',
   ),
   CatalogEntry(
     tfType: 'azurerm_log_analytics_linked_service',
@@ -17483,7 +17802,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'LogAnalyticsLinkedServiceWriteAccessId',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_log_analytics_linked_service`.',
+    docComment:
+        'Factory wrapper for `azurerm_log_analytics_linked_service`.\n\nManages a Log Analytics Linked Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_log_analytics_linked_storage_account',
@@ -17502,7 +17822,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['LogAnalyticsLinkedStorageAccountDataSourceType'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_log_analytics_linked_storage_account`.',
+        'Factory wrapper for `azurerm_log_analytics_linked_storage_account`.\n\nManages a Log Analytics Linked Storage Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_log_analytics_query_pack',
@@ -17567,7 +17887,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_log_analytics_saved_search`.',
+    docComment:
+        'Factory wrapper for `azurerm_log_analytics_saved_search`.\n\nManages a Log Analytics (formally Operational Insights) Saved Search.',
   ),
   CatalogEntry(
     tfType: 'azurerm_log_analytics_solution',
@@ -17607,7 +17928,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>['storage_account_key'],
-    docComment: 'Factory wrapper for `azurerm_log_analytics_storage_insights`.',
+    docComment:
+        'Factory wrapper for `azurerm_log_analytics_storage_insights`.\n\nManages a Log Analytics Storage Insights resource.',
   ),
   CatalogEntry(
     tfType: 'azurerm_log_analytics_workspace',
@@ -17641,7 +17963,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'LogAnalyticsWorkspaceIdentity',
     ],
     sensitiveFields: <String>['primary_shared_key', 'secondary_shared_key'],
-    docComment: 'Factory wrapper for `azurerm_log_analytics_workspace`.',
+    docComment:
+        'Factory wrapper for `azurerm_log_analytics_workspace`.\n\nManages a Log Analytics (formally Operational Insights) Workspace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_log_analytics_workspace',
@@ -17652,7 +17975,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>['primary_shared_key', 'secondary_shared_key'],
-    docComment: 'Factory wrapper for `azurerm_log_analytics_workspace`.',
+    docComment:
+        'Factory wrapper for `azurerm_log_analytics_workspace`.\n\nUse this data source to access information about an existing Log Analytics\n(formally Operational Insights) Workspace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_log_analytics_workspace_table',
@@ -17746,7 +18070,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'body', 'logicAppId', 'name'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_logic_app_action_custom`.',
+    docComment:
+        'Factory wrapper for `azurerm_logic_app_action_custom`.\n\nManages a Custom Action within a Logic App Workflow.',
   ),
   CatalogEntry(
     tfType: 'azurerm_logic_app_action_http',
@@ -17771,7 +18096,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'LogicAppActionHttpActionResult',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_logic_app_action_http`.',
+    docComment:
+        'Factory wrapper for `azurerm_logic_app_action_http`.\n\nManages an HTTP Action within a Logic App Workflow.',
   ),
   CatalogEntry(
     tfType: 'azurerm_logic_app_integration_account',
@@ -17790,7 +18116,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['LogicAppIntegrationAccountSkuName'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_logic_app_integration_account`.',
+    docComment:
+        'Factory wrapper for `azurerm_logic_app_integration_account`.\n\nManages a Logic App Integration Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_logic_app_integration_account',
@@ -17801,7 +18128,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_logic_app_integration_account`.',
+    docComment:
+        'Factory wrapper for `azurerm_logic_app_integration_account`.\n\nUse this data source to access information about an existing Logic App\nIntegration Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_logic_app_integration_account_agreement',
@@ -17830,7 +18158,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_logic_app_integration_account_agreement`.',
+        'Factory wrapper for `azurerm_logic_app_integration_account_agreement`.\n\nManages a Logic App Integration Account Agreement.',
   ),
   CatalogEntry(
     tfType: 'azurerm_logic_app_integration_account_assembly',
@@ -17853,7 +18181,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_logic_app_integration_account_assembly`.',
+        'Factory wrapper for `azurerm_logic_app_integration_account_assembly`.\n\nManages a Logic App Integration Account Assembly.',
   ),
   CatalogEntry(
     tfType: 'azurerm_logic_app_integration_account_batch_configuration',
@@ -17882,7 +18210,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_logic_app_integration_account_batch_configuration`.',
+        'Factory wrapper for `azurerm_logic_app_integration_account_batch_configuration`.\n\nManages a Logic App Integration Account Batch Configuration.',
   ),
   CatalogEntry(
     tfType: 'azurerm_logic_app_integration_account_certificate',
@@ -17903,7 +18231,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['LogicAppIntegrationAccountCertificateKeyVaultKey'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_logic_app_integration_account_certificate`.',
+        'Factory wrapper for `azurerm_logic_app_integration_account_certificate`.\n\nManages a Logic App Integration Account Certificate.',
   ),
   CatalogEntry(
     tfType: 'azurerm_logic_app_integration_account_map',
@@ -17923,7 +18251,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['LogicAppIntegrationAccountMapType'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_logic_app_integration_account_map`.',
+        'Factory wrapper for `azurerm_logic_app_integration_account_map`.\n\nManages a Logic App Integration Account Map.',
   ),
   CatalogEntry(
     tfType: 'azurerm_logic_app_integration_account_partner',
@@ -17943,7 +18271,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['LogicAppIntegrationAccountPartnerBusinessIdentity'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_logic_app_integration_account_partner`.',
+        'Factory wrapper for `azurerm_logic_app_integration_account_partner`.\n\nManages a Logic App Integration Account Partner.',
   ),
   CatalogEntry(
     tfType: 'azurerm_logic_app_integration_account_schema',
@@ -17964,7 +18292,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_logic_app_integration_account_schema`.',
+        'Factory wrapper for `azurerm_logic_app_integration_account_schema`.\n\nManages a Logic App Integration Account Schema.',
   ),
   CatalogEntry(
     tfType: 'azurerm_logic_app_integration_account_session',
@@ -17983,7 +18311,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_logic_app_integration_account_session`.',
+        'Factory wrapper for `azurerm_logic_app_integration_account_session`.\n\nManages a Logic App Integration Account Session.',
   ),
   CatalogEntry(
     tfType: 'azurerm_logic_app_standard',
@@ -18056,7 +18384,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>['storage_account_access_key'],
-    docComment: 'Factory wrapper for `azurerm_logic_app_standard`.',
+    docComment:
+        'Factory wrapper for `azurerm_logic_app_standard`.\n\nUse this data source to access information about an existing Logic App\nStandard instance.',
   ),
   CatalogEntry(
     tfType: 'azurerm_logic_app_trigger_custom',
@@ -18067,7 +18396,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'body', 'logicAppId', 'name'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_logic_app_trigger_custom`.',
+    docComment:
+        'Factory wrapper for `azurerm_logic_app_trigger_custom`.\n\nManages a Custom Trigger within a Logic App Workflow.',
   ),
   CatalogEntry(
     tfType: 'azurerm_logic_app_trigger_http_request',
@@ -18085,7 +18415,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['LogicAppTriggerHttpRequestMethod'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_logic_app_trigger_http_request`.',
+    docComment:
+        'Factory wrapper for `azurerm_logic_app_trigger_http_request`.\n\nManages an HTTP Request Trigger within a Logic App Workflow.',
   ),
   CatalogEntry(
     tfType: 'azurerm_logic_app_trigger_recurrence',
@@ -18109,7 +18440,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'LogicAppTriggerRecurrenceOnTheseDays',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_logic_app_trigger_recurrence`.',
+    docComment:
+        'Factory wrapper for `azurerm_logic_app_trigger_recurrence`.\n\nManages a Recurrence Trigger within a Logic App Workflow.',
   ),
   CatalogEntry(
     tfType: 'azurerm_logic_app_workflow',
@@ -18144,7 +18476,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'LogicAppWorkflowIdentity',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_logic_app_workflow`.',
+    docComment:
+        'Factory wrapper for `azurerm_logic_app_workflow`.\n\nManages a Logic App Workflow.',
   ),
   CatalogEntry(
     tfType: 'azurerm_logic_app_workflow',
@@ -18155,7 +18488,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_logic_app_workflow`.',
+    docComment:
+        'Factory wrapper for `azurerm_logic_app_workflow`.\n\nUse this data source to access information about an existing Logic App\nWorkflow.',
   ),
   CatalogEntry(
     tfType: 'azurerm_machine_learning_compute_cluster',
@@ -18328,6 +18662,45 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     sensitiveFields: <String>[],
     docComment:
         'Factory wrapper for `azurerm_machine_learning_inference_cluster`.',
+  ),
+  CatalogEntry(
+    tfType: 'azurerm_machine_learning_registry',
+    className: 'AzurermMachineLearningRegistry',
+    barrel: 'machine_learning',
+    kind: CatalogKind.resource,
+    summary: 'Factory wrapper for `azurerm_machine_learning_registry`.',
+    constructorParams: <String>[
+      'localName',
+      'location',
+      'name',
+      'publicNetworkAccess',
+      'resourceGroupName',
+      'systemCreatedStorageAccountHierarchicalNamespaceEnabled',
+      'systemCreatedStorageAccountType',
+      'tags',
+      'identity',
+      'replicationRegion',
+    ],
+    nestedTypes: <String>[
+      'MachineLearningRegistryPublicNetworkAccess',
+      'MachineLearningRegistrySystemCreatedStorageAccountType',
+      'MachineLearningRegistryIdentity',
+      'MachineLearningRegistryReplicationRegion',
+      'MachineLearningRegistryReplicationRegionSystemCreatedStorageAccountType',
+    ],
+    sensitiveFields: <String>[],
+    docComment: 'Factory wrapper for `azurerm_machine_learning_registry`.',
+  ),
+  CatalogEntry(
+    tfType: 'azurerm_machine_learning_registry',
+    className: 'DataAzurermMachineLearningRegistry',
+    barrel: 'data',
+    kind: CatalogKind.dataSource,
+    summary: 'Factory wrapper for `azurerm_machine_learning_registry`.',
+    constructorParams: <String>['localName', 'name', 'resourceGroupName'],
+    nestedTypes: <String>[],
+    sensitiveFields: <String>[],
+    docComment: 'Factory wrapper for `azurerm_machine_learning_registry`.',
   ),
   CatalogEntry(
     tfType: 'azurerm_machine_learning_synapse_spark',
@@ -18606,7 +18979,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'location', 'name'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_managed_api`.',
+    docComment:
+        'Factory wrapper for `azurerm_managed_api`.\n\nUses this data source to access information about an existing Managed API.',
   ),
   CatalogEntry(
     tfType: 'azurerm_managed_application',
@@ -18800,7 +19174,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'ManagedDiskKeyEncryptionKey',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_managed_disk`.',
+    docComment:
+        'Factory wrapper for `azurerm_managed_disk`.\n\nManages a Managed Disk.',
   ),
   CatalogEntry(
     tfType: 'azurerm_managed_disk',
@@ -18811,7 +19186,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_managed_disk`.',
+    docComment:
+        'Factory wrapper for `azurerm_managed_disk`.\n\nUse this data source to access information about an existing Managed Disk.',
   ),
   CatalogEntry(
     tfType: 'azurerm_managed_disk_sas_token',
@@ -18827,7 +19203,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['ManagedDiskSasTokenAccessLevel'],
     sensitiveFields: <String>['sas_url'],
-    docComment: 'Factory wrapper for `azurerm_managed_disk_sas_token`.',
+    docComment:
+        'Factory wrapper for `azurerm_managed_disk_sas_token`.\n\nManages a Disk SAS Token.',
   ),
   CatalogEntry(
     tfType: 'azurerm_managed_disks',
@@ -18990,7 +19367,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_management_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_management_group`.\n\nManages a Management Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_management_group',
@@ -19005,7 +19383,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DataManagementGroupIdentifierName',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_management_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_management_group`.\n\nUse this data source to access information about an existing Management\nGroup.',
   ),
   CatalogEntry(
     tfType: 'azurerm_management_group_policy_assignment',
@@ -19064,7 +19443,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_management_group_policy_exemption`.',
+        'Factory wrapper for `azurerm_management_group_policy_exemption`.\n\nManages a Management Group Policy Exemption.',
   ),
   CatalogEntry(
     tfType: 'azurerm_management_group_policy_remediation',
@@ -19087,7 +19466,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_management_group_policy_remediation`.',
+        'Factory wrapper for `azurerm_management_group_policy_remediation`.\n\nManages an Azure Management Group Policy Remediation.',
   ),
   CatalogEntry(
     tfType: 'azurerm_management_group_policy_set_definition',
@@ -19132,7 +19511,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_management_group_subscription_association`.',
+        'Factory wrapper for `azurerm_management_group_subscription_association`.\n\nManages a Management Group Subscription Association.',
   ),
   CatalogEntry(
     tfType: 'azurerm_management_group_template_deployment',
@@ -19159,7 +19538,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_management_group_template_deployment`.',
+        'Factory wrapper for `azurerm_management_group_template_deployment`.\n\nManages a Template Deployment at a Management Group Scope.',
   ),
   CatalogEntry(
     tfType: 'azurerm_management_group_template_deployment',
@@ -19172,7 +19551,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_management_group_template_deployment`.',
+        'Factory wrapper for `azurerm_management_group_template_deployment`.\n\nUse this data source to access information about an existing Management\nGroup Template Deployment.',
   ),
   CatalogEntry(
     tfType: 'azurerm_management_lock',
@@ -19189,7 +19568,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['ManagementLockLevel'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_management_lock`.',
+    docComment:
+        'Factory wrapper for `azurerm_management_lock`.\n\nManages a Management Lock which is scoped to a Subscription, Resource Group\nor Resource.',
   ),
   CatalogEntry(
     tfType: 'azurerm_maps_account',
@@ -19216,7 +19596,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'MapsAccountIdentity',
     ],
     sensitiveFields: <String>['primary_access_key', 'secondary_access_key'],
-    docComment: 'Factory wrapper for `azurerm_maps_account`.',
+    docComment:
+        'Factory wrapper for `azurerm_maps_account`.\n\nManages an Azure Maps Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_maps_account',
@@ -19232,7 +19613,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>['primary_access_key', 'secondary_access_key'],
-    docComment: 'Factory wrapper for `azurerm_maps_account`.',
+    docComment:
+        'Factory wrapper for `azurerm_maps_account`.\n\nUse this data source to access information about an existing Azure Maps\nAccount.',
   ),
   CatalogEntry(
     tfType: 'azurerm_marketplace_agreement',
@@ -19243,7 +19625,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'offer', 'plan', 'publisher'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_marketplace_agreement`.',
+    docComment:
+        'Factory wrapper for `azurerm_marketplace_agreement`.\n\nAllows accepting the Legal Terms for a Marketplace Image.',
   ),
   CatalogEntry(
     tfType: 'azurerm_marketplace_agreement',
@@ -19254,7 +19637,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'offer', 'plan', 'publisher'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_marketplace_agreement`.',
+    docComment:
+        'Factory wrapper for `azurerm_marketplace_agreement`.\n\nUses this data source to access information about an existing Marketplace\nAgreement.',
   ),
   CatalogEntry(
     tfType: 'azurerm_marketplace_role_assignment',
@@ -19386,7 +19770,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['MonitorAadDiagnosticSettingEnabledLog'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_monitor_aad_diagnostic_setting`.',
+    docComment:
+        'Factory wrapper for `azurerm_monitor_aad_diagnostic_setting`.\n\nManages an Azure Active Directory Diagnostic Setting for Azure Monitor.',
   ),
   CatalogEntry(
     tfType: 'azurerm_monitor_action_group',
@@ -19429,7 +19814,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'MonitorActionGroupAadAuth',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_monitor_action_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_monitor_action_group`.\n\nManages an Action Group within Azure Monitor.',
   ),
   CatalogEntry(
     tfType: 'azurerm_monitor_action_group',
@@ -19440,7 +19826,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_monitor_action_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_monitor_action_group`.\n\nUse this data source to access the properties of an Action Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_monitor_activity_log_alert',
@@ -19501,7 +19888,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'MonitorActivityLogAlertEvents',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_monitor_activity_log_alert`.',
+    docComment:
+        'Factory wrapper for `azurerm_monitor_activity_log_alert`.\n\nManages an Activity Log Alert within Azure Monitor.',
   ),
   CatalogEntry(
     tfType: 'azurerm_monitor_alert_processing_rule_action_group',
@@ -19656,7 +20044,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'MonitorAutoscaleSettingType',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_monitor_autoscale_setting`.',
+    docComment:
+        'Factory wrapper for `azurerm_monitor_autoscale_setting`.\n\nManages an AutoScale Setting which can be applied to Virtual Machine Scale\nSets, App Services and other scalable resources.',
   ),
   CatalogEntry(
     tfType: 'azurerm_monitor_data_collection_endpoint',
@@ -19796,7 +20185,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'resourceId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_monitor_diagnostic_categories`.',
+    docComment:
+        'Factory wrapper for `azurerm_monitor_diagnostic_categories`.\n\nUse this data source to access information about the Monitor Diagnostics\nCategories supported by an existing Resource.',
   ),
   CatalogEntry(
     tfType: 'azurerm_monitor_diagnostic_setting',
@@ -19823,7 +20213,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'MonitorDiagnosticSettingEnabledMetric',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_monitor_diagnostic_setting`.',
+    docComment:
+        'Factory wrapper for `azurerm_monitor_diagnostic_setting`.\n\nManages a Diagnostic Setting for an existing Resource.',
   ),
   CatalogEntry(
     tfType: 'azurerm_monitor_metric_alert',
@@ -19867,7 +20258,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'MonitorMetricAlertDynamicCriteriaOperator',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_monitor_metric_alert`.',
+    docComment:
+        'Factory wrapper for `azurerm_monitor_metric_alert`.\n\nManages a Metric Alert within Azure Monitor.',
   ),
   CatalogEntry(
     tfType: 'azurerm_monitor_private_link_scope',
@@ -19888,7 +20280,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'MonitorPrivateLinkScopeQueryAccessMode',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_monitor_private_link_scope`.',
+    docComment:
+        'Factory wrapper for `azurerm_monitor_private_link_scope`.\n\nManages an Azure Monitor Private Link Scope.',
   ),
   CatalogEntry(
     tfType: 'azurerm_monitor_private_link_scoped_service',
@@ -19907,7 +20300,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_monitor_private_link_scoped_service`.',
+        'Factory wrapper for `azurerm_monitor_private_link_scoped_service`.\n\nManages an Azure Monitor Private Link Scoped Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_monitor_scheduled_query_rules_alert',
@@ -19948,7 +20341,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_monitor_scheduled_query_rules_alert`.',
+        'Factory wrapper for `azurerm_monitor_scheduled_query_rules_alert`.\n\nManages an AlertingAction Scheduled Query Rules resource within Azure\nMonitor.',
   ),
   CatalogEntry(
     tfType: 'azurerm_monitor_scheduled_query_rules_alert',
@@ -19961,7 +20354,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_monitor_scheduled_query_rules_alert`.',
+        'Factory wrapper for `azurerm_monitor_scheduled_query_rules_alert`.\n\nUse this data source to access the properties of an AlertingAction scheduled\nquery rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_monitor_scheduled_query_rules_alert_v2',
@@ -20036,7 +20429,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_monitor_scheduled_query_rules_log`.',
+        'Factory wrapper for `azurerm_monitor_scheduled_query_rules_log`.\n\nManages a LogToMetricAction Scheduled Query Rules resource within Azure\nMonitor.',
   ),
   CatalogEntry(
     tfType: 'azurerm_monitor_scheduled_query_rules_log',
@@ -20048,7 +20441,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_monitor_scheduled_query_rules_log`.',
+        'Factory wrapper for `azurerm_monitor_scheduled_query_rules_log`.\n\nUse this data source to access the properties of a LogToMetricAction\nscheduled query rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_monitor_smart_detector_alert_rule',
@@ -20077,7 +20470,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_monitor_smart_detector_alert_rule`.',
+        'Factory wrapper for `azurerm_monitor_smart_detector_alert_rule`.\n\nManages a Monitor Smart Detector Alert Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_monitor_workspace',
@@ -20179,7 +20572,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'import.storage_key',
       'threat_detection_policy.storage_account_access_key',
     ],
-    docComment: 'Factory wrapper for `azurerm_mssql_database`.',
+    docComment:
+        'Factory wrapper for `azurerm_mssql_database`.\n\nManages an MS SQL Database.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mssql_database',
@@ -20190,7 +20584,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'serverId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_mssql_database`.',
+    docComment:
+        'Factory wrapper for `azurerm_mssql_database`.\n\nUse this data source to access information about an existing SQL database.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mssql_database_extended_auditing_policy',
@@ -20212,7 +20607,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['storage_account_access_key'],
     docComment:
-        'Factory wrapper for `azurerm_mssql_database_extended_auditing_policy`.',
+        'Factory wrapper for `azurerm_mssql_database_extended_auditing_policy`.\n\nManages an MS SQL Database Extended Auditing Policy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mssql_database_vulnerability_assessment_rule_baseline',
@@ -20235,7 +20630,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_mssql_database_vulnerability_assessment_rule_baseline`.',
+        'Factory wrapper for `azurerm_mssql_database_vulnerability_assessment_rule_baseline`.\n\nManages a Database Vulnerability Assessment Rule Baseline.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mssql_elasticpool',
@@ -20273,7 +20668,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'MssqlElasticpoolTier',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_mssql_elasticpool`.',
+    docComment:
+        'Factory wrapper for `azurerm_mssql_elasticpool`.\n\nAllows you to manage an Azure SQL Elastic Pool.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mssql_elasticpool',
@@ -20289,7 +20685,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_mssql_elasticpool`.',
+    docComment:
+        'Factory wrapper for `azurerm_mssql_elasticpool`.\n\nUse this data source to access information about an existing SQL elastic\npool.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mssql_failover_group',
@@ -20341,7 +20738,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_mssql_firewall_rule`.',
+    docComment:
+        'Factory wrapper for `azurerm_mssql_firewall_rule`.\n\nAllows you to manage an Azure SQL Firewall Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mssql_job',
@@ -20376,7 +20774,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['MssqlJobAgentSku', 'MssqlJobAgentIdentity'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_mssql_job_agent`.',
+    docComment:
+        'Factory wrapper for `azurerm_mssql_job_agent`.\n\nManages an Elastic Job Agent.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mssql_job_credential',
@@ -20398,7 +20797,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'MssqlJobCredentialPasswordWo',
     ],
     sensitiveFields: <String>['password'],
-    docComment: 'Factory wrapper for `azurerm_mssql_job_credential`.',
+    docComment:
+        'Factory wrapper for `azurerm_mssql_job_credential`.\n\nManages an Elastic Job Credential.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mssql_job_schedule',
@@ -20627,7 +21027,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['storage_account_access_key'],
     docComment:
-        'Factory wrapper for `azurerm_mssql_managed_instance_security_alert_policy`.',
+        'Factory wrapper for `azurerm_mssql_managed_instance_security_alert_policy`.\n\nManages a Security Alert Policy for an MS SQL Managed Instance.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mssql_managed_instance_start_stop_schedule',
@@ -20668,7 +21068,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_mssql_managed_instance_transparent_data_encryption`.',
+        'Factory wrapper for `azurerm_mssql_managed_instance_transparent_data_encryption`.\n\nManages the transparent data encryption configuration for an MSSQL Managed\nInstance.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mssql_managed_instance_vulnerability_assessment',
@@ -20693,7 +21093,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'storage_container_sas_key',
     ],
     docComment:
-        'Factory wrapper for `azurerm_mssql_managed_instance_vulnerability_assessment`.',
+        'Factory wrapper for `azurerm_mssql_managed_instance_vulnerability_assessment`.\n\nManages the Vulnerability Assessment for an MS Managed Instance.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mssql_outbound_firewall_rule',
@@ -20704,7 +21104,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'serverId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_mssql_outbound_firewall_rule`.',
+    docComment:
+        'Factory wrapper for `azurerm_mssql_outbound_firewall_rule`.\n\nAllows you to manage an Azure SQL Outbound Firewall Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mssql_server',
@@ -20746,7 +21147,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'administrator_login_password',
       'administrator_login_password_wo',
     ],
-    docComment: 'Factory wrapper for `azurerm_mssql_server`.',
+    docComment:
+        'Factory wrapper for `azurerm_mssql_server`.\n\nManages a Microsoft SQL Azure Database Server.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mssql_server',
@@ -20757,7 +21159,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_mssql_server`.',
+    docComment:
+        'Factory wrapper for `azurerm_mssql_server`.\n\nUse this data source to access information about an existing Microsoft SQL\nServer.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mssql_server_dns_alias',
@@ -20796,7 +21199,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'storage_account_subscription_id',
     ],
     docComment:
-        'Factory wrapper for `azurerm_mssql_server_extended_auditing_policy`.',
+        'Factory wrapper for `azurerm_mssql_server_extended_auditing_policy`.\n\nManages an MS SQL Server Extended Auditing Policy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mssql_server_microsoft_support_auditing_policy',
@@ -20820,7 +21223,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'storage_account_subscription_id',
     ],
     docComment:
-        'Factory wrapper for `azurerm_mssql_server_microsoft_support_auditing_policy`.',
+        'Factory wrapper for `azurerm_mssql_server_microsoft_support_auditing_policy`.\n\nManages an MS SQL Server Microsoft Support Auditing Policy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mssql_server_security_alert_policy',
@@ -20847,7 +21250,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['storage_account_access_key'],
     docComment:
-        'Factory wrapper for `azurerm_mssql_server_security_alert_policy`.',
+        'Factory wrapper for `azurerm_mssql_server_security_alert_policy`.\n\nManages a Security Alert Policy for an MSSQL Server.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mssql_server_transparent_data_encryption',
@@ -20865,7 +21268,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_mssql_server_transparent_data_encryption`.',
+        'Factory wrapper for `azurerm_mssql_server_transparent_data_encryption`.\n\nManages the transparent data encryption configuration for an MSSQL Server.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mssql_server_vulnerability_assessment',
@@ -20888,7 +21291,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'storage_container_sas_key',
     ],
     docComment:
-        'Factory wrapper for `azurerm_mssql_server_vulnerability_assessment`.',
+        'Factory wrapper for `azurerm_mssql_server_vulnerability_assessment`.\n\nManages the Vulnerability Assessment for an MS SQL Server.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mssql_virtual_machine',
@@ -20948,7 +21351,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'wsfc_domain_credential.cluster_operator_account_password',
       'wsfc_domain_credential.sql_service_account_password',
     ],
-    docComment: 'Factory wrapper for `azurerm_mssql_virtual_machine`.',
+    docComment:
+        'Factory wrapper for `azurerm_mssql_virtual_machine`.\n\nManages a Microsoft SQL Virtual Machine.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mssql_virtual_machine_availability_group_listener',
@@ -21023,7 +21427,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_mssql_virtual_network_rule`.',
+    docComment:
+        'Factory wrapper for `azurerm_mssql_virtual_network_rule`.\n\nAllows you to manage rules for allowing traffic between an Azure SQL server\nand a subnet of a Virtual Network.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mysql_flexible_database',
@@ -21041,7 +21446,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_mysql_flexible_database`.',
+    docComment:
+        'Factory wrapper for `azurerm_mysql_flexible_database`.\n\nManages a MySQL Database within a MySQL Flexible Server.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mysql_flexible_server',
@@ -21092,7 +21498,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'MysqlFlexibleServerStorage',
     ],
     sensitiveFields: <String>['administrator_password'],
-    docComment: 'Factory wrapper for `azurerm_mysql_flexible_server`.',
+    docComment:
+        'Factory wrapper for `azurerm_mysql_flexible_server`.\n\nManages a MySQL Flexible Server.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mysql_flexible_server',
@@ -21103,7 +21510,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_mysql_flexible_server`.',
+    docComment:
+        'Factory wrapper for `azurerm_mysql_flexible_server`.\n\nUse this data source to access information about an existing MySQL Flexible\nServer.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mysql_flexible_server_active_directory_administrator',
@@ -21142,7 +21550,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_mysql_flexible_server_configuration`.',
+        'Factory wrapper for `azurerm_mysql_flexible_server_configuration`.\n\nSets a MySQL Flexible Server Configuration value on a MySQL Flexible Server.',
   ),
   CatalogEntry(
     tfType: 'azurerm_mysql_flexible_server_firewall_rule',
@@ -21162,7 +21570,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_mysql_flexible_server_firewall_rule`.',
+        'Factory wrapper for `azurerm_mysql_flexible_server_firewall_rule`.\n\nManages a Firewall Rule for a MySQL Flexible Server.',
   ),
   CatalogEntry(
     tfType: 'azurerm_nat_gateway',
@@ -21182,7 +21590,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['NatGatewaySkuName'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_nat_gateway`.',
+    docComment:
+        'Factory wrapper for `azurerm_nat_gateway`.\n\nManages an Azure NAT Gateway.',
   ),
   CatalogEntry(
     tfType: 'azurerm_nat_gateway',
@@ -21199,7 +21608,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_nat_gateway`.',
+    docComment:
+        'Factory wrapper for `azurerm_nat_gateway`.\n\nUse this data source to access information about an existing NAT Gateway.',
   ),
   CatalogEntry(
     tfType: 'azurerm_nat_gateway_public_ip_association',
@@ -21215,7 +21625,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_nat_gateway_public_ip_association`.',
+        'Factory wrapper for `azurerm_nat_gateway_public_ip_association`.\n\nManages a NAT Gateway Public IP Address association.',
   ),
   CatalogEntry(
     tfType: 'azurerm_nat_gateway_public_ip_prefix_association',
@@ -21232,7 +21642,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_nat_gateway_public_ip_prefix_association`.',
+        'Factory wrapper for `azurerm_nat_gateway_public_ip_prefix_association`.\n\nManages a NAT Gateway Public IP Prefix association.',
   ),
   CatalogEntry(
     tfType: 'azurerm_netapp_account',
@@ -21258,7 +21668,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'active_directory.password',
       'active_directory.server_root_ca_certificate',
     ],
-    docComment: 'Factory wrapper for `azurerm_netapp_account`.',
+    docComment:
+        'Factory wrapper for `azurerm_netapp_account`.\n\nManages a NetApp Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_netapp_account',
@@ -21274,7 +21685,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['DataNetappAccountIdentity'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_netapp_account`.',
+    docComment:
+        'Factory wrapper for `azurerm_netapp_account`.\n\nUse this data source to access information about an existing NetApp Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_netapp_account_encryption',
@@ -21407,7 +21819,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'NetappPoolServiceLevel',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_netapp_pool`.',
+    docComment:
+        'Factory wrapper for `azurerm_netapp_pool`.\n\nManages a Pool within a NetApp Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_netapp_pool',
@@ -21423,7 +21836,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_netapp_pool`.',
+    docComment:
+        'Factory wrapper for `azurerm_netapp_pool`.\n\nUse this data source to access information about an existing NetApp Pool.',
   ),
   CatalogEntry(
     tfType: 'azurerm_netapp_snapshot',
@@ -21442,7 +21856,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_netapp_snapshot`.',
+    docComment:
+        'Factory wrapper for `azurerm_netapp_snapshot`.\n\nManages a NetApp Snapshot.',
   ),
   CatalogEntry(
     tfType: 'azurerm_netapp_snapshot',
@@ -21460,7 +21875,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_netapp_snapshot`.',
+    docComment:
+        'Factory wrapper for `azurerm_netapp_snapshot`.\n\nUse this data source to access information about an existing NetApp\nSnapshot.',
   ),
   CatalogEntry(
     tfType: 'azurerm_netapp_snapshot_policy',
@@ -21504,7 +21920,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_netapp_snapshot_policy`.',
+    docComment:
+        'Factory wrapper for `azurerm_netapp_snapshot_policy`.\n\nUse this data source to access information about an existing NetApp Snapshot\nPolicy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_netapp_volume',
@@ -21570,7 +21987,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'NetappVolumeProtocol',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_netapp_volume`.',
+    docComment:
+        'Factory wrapper for `azurerm_netapp_volume`.\n\nManages a NetApp Volume.',
   ),
   CatalogEntry(
     tfType: 'azurerm_netapp_volume',
@@ -21588,7 +22006,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_netapp_volume`.',
+    docComment:
+        'Factory wrapper for `azurerm_netapp_volume`.\n\nUse this data source to access information about an existing NetApp Volume.',
   ),
   CatalogEntry(
     tfType: 'azurerm_netapp_volume_bucket',
@@ -21829,7 +22248,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'NetworkConnectionMonitorTestGroup',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_network_connection_monitor`.',
+    docComment:
+        'Factory wrapper for `azurerm_network_connection_monitor`.\n\nManages a Network Connection Monitor.',
   ),
   CatalogEntry(
     tfType: 'azurerm_network_ddos_protection_plan',
@@ -21846,7 +22266,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_network_ddos_protection_plan`.',
+    docComment:
+        'Factory wrapper for `azurerm_network_ddos_protection_plan`.\n\nManages an AzureNetwork DDoS Protection Plan.',
   ),
   CatalogEntry(
     tfType: 'azurerm_network_ddos_protection_plan',
@@ -21857,7 +22278,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_network_ddos_protection_plan`.',
+    docComment:
+        'Factory wrapper for `azurerm_network_ddos_protection_plan`.\n\nUse this data source to access information about an existing Azure Network\nDDoS Protection Plan.',
   ),
   CatalogEntry(
     tfType: 'azurerm_network_function_azure_traffic_collector',
@@ -21931,7 +22353,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'NetworkInterfacePrivateIpAddressVersion',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_network_interface`.',
+    docComment:
+        'Factory wrapper for `azurerm_network_interface`.\n\nManages a Network Interface.',
   ),
   CatalogEntry(
     tfType: 'azurerm_network_interface',
@@ -21942,7 +22365,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_network_interface`.',
+    docComment:
+        'Factory wrapper for `azurerm_network_interface`.\n\nUse this data source to access information about an existing Network\nInterface.',
   ),
   CatalogEntry(
     tfType:
@@ -21962,7 +22386,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_network_interface_application_gateway_backend_address_pool_association`.',
+        'Factory wrapper for `azurerm_network_interface_application_gateway_backend_address_pool_association`.\n\nManages the association between a Network Interface and an Application\nGateway\'s Backend Address Pool.',
   ),
   CatalogEntry(
     tfType: 'azurerm_network_interface_application_security_group_association',
@@ -21979,7 +22403,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_network_interface_application_security_group_association`.',
+        'Factory wrapper for `azurerm_network_interface_application_security_group_association`.\n\nManages the association between a Network Interface and an Application\nSecurity Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_network_interface_backend_address_pool_association',
@@ -21997,7 +22421,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_network_interface_backend_address_pool_association`.',
+        'Factory wrapper for `azurerm_network_interface_backend_address_pool_association`.\n\nManages the association between a Network Interface and a Load Balancer\'s\nBackend Address Pool.',
   ),
   CatalogEntry(
     tfType: 'azurerm_network_interface_nat_rule_association',
@@ -22015,7 +22439,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_network_interface_nat_rule_association`.',
+        'Factory wrapper for `azurerm_network_interface_nat_rule_association`.\n\nManages the association between a Network Interface and a Load Balancer\'s\nNAT Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_network_interface_security_group_association',
@@ -22032,7 +22456,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_network_interface_security_group_association`.',
+        'Factory wrapper for `azurerm_network_interface_security_group_association`.\n\nManages the association between a Network Interface and a Network Security\nGroup.',
   ),
   CatalogEntry(
     tfType: 'azurerm_network_manager',
@@ -22483,7 +22907,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'NetworkProfileIpConfiguration',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_network_profile`.',
+    docComment:
+        'Factory wrapper for `azurerm_network_profile`.\n\nManages a Network Profile.',
   ),
   CatalogEntry(
     tfType: 'azurerm_network_security_group',
@@ -22501,7 +22926,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_network_security_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_network_security_group`.\n\nManages a Network Security Group that contains a list of Network Security\nRules. Network Security Groups enable inbound or outbound traffic to be\nenabled or denied.',
   ),
   CatalogEntry(
     tfType: 'azurerm_network_security_group',
@@ -22512,7 +22938,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_network_security_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_network_security_group`.\n\nUse this data source to access information about an existing Network\nSecurity Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_network_security_perimeter',
@@ -22662,7 +23089,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'NetworkSecurityRuleSourcePortRangeSourcePortRanges',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_network_security_rule`.',
+    docComment:
+        'Factory wrapper for `azurerm_network_security_rule`.\n\nManages a Network Security Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_network_service_tags',
@@ -22678,7 +23106,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_network_service_tags`.',
+    docComment:
+        'Factory wrapper for `azurerm_network_service_tags`.\n\nUse this data source to access information about Service Tags.',
   ),
   CatalogEntry(
     tfType: 'azurerm_network_watcher',
@@ -22695,7 +23124,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_network_watcher`.',
+    docComment:
+        'Factory wrapper for `azurerm_network_watcher`.\n\nManages a Network Watcher.',
   ),
   CatalogEntry(
     tfType: 'azurerm_network_watcher',
@@ -22706,7 +23136,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_network_watcher`.',
+    docComment:
+        'Factory wrapper for `azurerm_network_watcher`.\n\nUse this data source to access information about an existing Network\nWatcher.',
   ),
   CatalogEntry(
     tfType: 'azurerm_network_watcher_flow_log',
@@ -22733,7 +23164,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'NetworkWatcherFlowLogTrafficAnalytics',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_network_watcher_flow_log`.',
+    docComment:
+        'Factory wrapper for `azurerm_network_watcher_flow_log`.\n\nManages a Network Watcher Flow Log.',
   ),
   CatalogEntry(
     tfType: 'azurerm_new_relic_monitor',
@@ -22963,7 +23395,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'browser_credential.vapid_private_key',
       'gcm_credential.api_key',
     ],
-    docComment: 'Factory wrapper for `azurerm_notification_hub`.',
+    docComment:
+        'Factory wrapper for `azurerm_notification_hub`.\n\nManages a Notification Hub within a Notification Hub Namespace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_notification_hub',
@@ -22979,7 +23412,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_notification_hub`.',
+    docComment:
+        'Factory wrapper for `azurerm_notification_hub`.\n\nUse this data source to access information about an existing Notification\nHub within a Notification Hub Namespace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_notification_hub_authorization_rule',
@@ -23006,7 +23440,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_connection_string',
     ],
     docComment:
-        'Factory wrapper for `azurerm_notification_hub_authorization_rule`.',
+        'Factory wrapper for `azurerm_notification_hub_authorization_rule`.\n\nManages an Authorization Rule associated with a Notification Hub within a\nNotification Hub Namespace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_notification_hub_namespace',
@@ -23032,7 +23466,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'NotificationHubNamespaceSkuName',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_notification_hub_namespace`.',
+    docComment:
+        'Factory wrapper for `azurerm_notification_hub_namespace`.\n\nManages a Notification Hub Namespace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_notification_hub_namespace',
@@ -23043,7 +23478,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_notification_hub_namespace`.',
+    docComment:
+        'Factory wrapper for `azurerm_notification_hub_namespace`.\n\nUse this data source to access information about an existing Notification\nHub Namespace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_oracle_adbs_character_sets',
@@ -23361,6 +23797,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'fileSystemConfiguration',
     ],
     nestedTypes: <String>[
+      'OracleCloudVmClusterLicenseModel',
       'OracleCloudVmClusterDataCollectionOptions',
       'OracleCloudVmClusterFileSystemConfiguration',
     ],
@@ -23463,7 +23900,10 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'zones',
       'maintenanceWindow',
     ],
-    nestedTypes: <String>['OracleExadataInfrastructureMaintenanceWindow'],
+    nestedTypes: <String>[
+      'OracleExadataInfrastructureMaintenanceWindow',
+      'OracleExadataInfrastructurePatchingMode',
+    ],
     sensitiveFields: <String>[],
     docComment: 'Factory wrapper for `azurerm_oracle_exadata_infrastructure`.',
   ),
@@ -23676,7 +24116,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'user_data_base64',
     ],
     docComment:
-        'Factory wrapper for `azurerm_orchestrated_virtual_machine_scale_set`.',
+        'Factory wrapper for `azurerm_orchestrated_virtual_machine_scale_set`.\n\nManages an Orchestrated Virtual Machine Scale Set in Flexible Orchestration\nMode.',
   ),
   CatalogEntry(
     tfType: 'azurerm_orchestrated_virtual_machine_scale_set',
@@ -24167,7 +24607,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_platform_image`.',
+    docComment:
+        'Factory wrapper for `azurerm_platform_image`.\n\nUse this data source to access information about a Platform Image.',
   ),
   CatalogEntry(
     tfType: 'azurerm_playwright_workspace',
@@ -24223,7 +24664,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'PointToSiteVpnGatewayVpnClientAddressPool',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_point_to_site_vpn_gateway`.',
+    docComment:
+        'Factory wrapper for `azurerm_point_to_site_vpn_gateway`.\n\nManages a Point-to-Site VPN Gateway.',
   ),
   CatalogEntry(
     tfType: 'azurerm_policy_assignment',
@@ -24256,7 +24698,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['PolicyDefinitionMode'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_policy_definition`.',
+    docComment:
+        'Factory wrapper for `azurerm_policy_definition`.\n\nManages a policy rule definition on a Management Group or your provider\nsubscription.',
   ),
   CatalogEntry(
     tfType: 'azurerm_policy_definition',
@@ -24275,7 +24718,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DataPolicyDefinitionIdentifierName',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_policy_definition`.',
+    docComment:
+        'Factory wrapper for `azurerm_policy_definition`.\n\nUse this data source to access information about a Policy Definition, both\ncustom and built in. Retrieves Policy Definitions from your current\nsubscription by default.',
   ),
   CatalogEntry(
     tfType: 'azurerm_policy_definition_built_in',
@@ -24294,7 +24738,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DataPolicyDefinitionBuiltInIdentifierName',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_policy_definition_built_in`.',
+    docComment:
+        'Factory wrapper for `azurerm_policy_definition_built_in`.\n\nUse this data source to access information about a Built-In Policy\nDefinition. Retrieves Policy Definitions from your current subscription by\ndefault.',
   ),
   CatalogEntry(
     tfType: 'azurerm_policy_set_definition',
@@ -24338,7 +24783,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DataPolicySetDefinitionIdentifierName',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_policy_set_definition`.',
+    docComment:
+        'Factory wrapper for `azurerm_policy_set_definition`.\n\nUse this data source to access information about an existing Policy Set\nDefinition.',
   ),
   CatalogEntry(
     tfType: 'azurerm_policy_virtual_machine_configuration_assignment',
@@ -24361,7 +24807,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_policy_virtual_machine_configuration_assignment`.',
+        'Factory wrapper for `azurerm_policy_virtual_machine_configuration_assignment`.\n\nApplies a Guest Configuration Policy to a Virtual Machine.',
   ),
   CatalogEntry(
     tfType: 'azurerm_policy_virtual_machine_configuration_assignment',
@@ -24379,7 +24825,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_policy_virtual_machine_configuration_assignment`.',
+        'Factory wrapper for `azurerm_policy_virtual_machine_configuration_assignment`.\n\nUse this data source to access information about an existing Guest\nConfiguration Policy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_portal_dashboard',
@@ -24397,7 +24843,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_portal_dashboard`.',
+    docComment:
+        'Factory wrapper for `azurerm_portal_dashboard`.\n\nManages a shared dashboard in the Azure Portal.',
   ),
   CatalogEntry(
     tfType: 'azurerm_portal_dashboard',
@@ -24417,7 +24864,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DataPortalDashboardIdentifierName',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_portal_dashboard`.',
+    docComment:
+        'Factory wrapper for `azurerm_portal_dashboard`.\n\nUse this data source to access information about an existing shared\ndashboard in the Azure Portal.',
   ),
   CatalogEntry(
     tfType: 'azurerm_portal_tenant_configuration',
@@ -24428,7 +24876,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'privateMarkdownStorageEnforced'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_portal_tenant_configuration`.',
+    docComment:
+        'Factory wrapper for `azurerm_portal_tenant_configuration`.\n\nManages Portal Tenant Configuration.',
   ),
   CatalogEntry(
     tfType: 'azurerm_postgresql_flexible_server',
@@ -24488,7 +24937,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'PostgresqlFlexibleServerMaintenanceWindow',
     ],
     sensitiveFields: <String>['administrator_password'],
-    docComment: 'Factory wrapper for `azurerm_postgresql_flexible_server`.',
+    docComment:
+        'Factory wrapper for `azurerm_postgresql_flexible_server`.\n\nManages a PostgreSQL Flexible Server.',
   ),
   CatalogEntry(
     tfType: 'azurerm_postgresql_flexible_server',
@@ -24499,7 +24949,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_postgresql_flexible_server`.',
+    docComment:
+        'Factory wrapper for `azurerm_postgresql_flexible_server`.\n\nUse this data source to access information about an existing PostgreSQL\nFlexible Server.',
   ),
   CatalogEntry(
     tfType: 'azurerm_postgresql_flexible_server_active_directory_administrator',
@@ -24522,7 +24973,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_postgresql_flexible_server_active_directory_administrator`.',
+        'Factory wrapper for `azurerm_postgresql_flexible_server_active_directory_administrator`.\n\nAllows you to set a user or group as the AD administrator for a PostgreSQL\nFlexible Server.',
   ),
   CatalogEntry(
     tfType: 'azurerm_postgresql_flexible_server_backup',
@@ -24547,7 +24998,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_postgresql_flexible_server_configuration`.',
+        'Factory wrapper for `azurerm_postgresql_flexible_server_configuration`.\n\nSets a PostgreSQL Configuration value on an Azure PostgreSQL Flexible\nServer.',
   ),
   CatalogEntry(
     tfType: 'azurerm_postgresql_flexible_server_database',
@@ -24566,7 +25017,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_postgresql_flexible_server_database`.',
+        'Factory wrapper for `azurerm_postgresql_flexible_server_database`.\n\nManages a PostgreSQL Flexible Server Database.',
   ),
   CatalogEntry(
     tfType: 'azurerm_postgresql_flexible_server_firewall_rule',
@@ -24585,7 +25036,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_postgresql_flexible_server_firewall_rule`.',
+        'Factory wrapper for `azurerm_postgresql_flexible_server_firewall_rule`.\n\nManages a PostgreSQL Flexible Server Firewall Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_postgresql_flexible_server_virtual_endpoint',
@@ -24624,7 +25075,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['PowerbiEmbeddedMode', 'PowerbiEmbeddedSkuName'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_powerbi_embedded`.',
+    docComment:
+        'Factory wrapper for `azurerm_powerbi_embedded`.\n\nManages a PowerBI Embedded.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_dns_a_record',
@@ -24642,7 +25094,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_private_dns_a_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_private_dns_a_record`.\n\nEnables you to manage DNS A Records within Azure Private DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_dns_a_record',
@@ -24658,7 +25111,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_private_dns_a_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_private_dns_a_record`.\n\nUse this data source to access information about an existing Private DNS A\nRecord within Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_dns_aaaa_record',
@@ -24676,7 +25130,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_private_dns_aaaa_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_private_dns_aaaa_record`.\n\nEnables you to manage DNS AAAA Records within Azure Private DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_dns_aaaa_record',
@@ -24692,7 +25147,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_private_dns_aaaa_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_private_dns_aaaa_record`.\n\nUse this data source to access information about an existing Private DNS\nAAAA Record within Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_dns_cname_record',
@@ -24710,7 +25166,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_private_dns_cname_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_private_dns_cname_record`.\n\nEnables you to manage DNS CNAME Records within Azure Private DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_dns_cname_record',
@@ -24726,7 +25183,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_private_dns_cname_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_private_dns_cname_record`.\n\nUse this data source to access information about an existing Private DNS\nCNAME Record within Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_dns_mx_record',
@@ -24744,7 +25202,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['PrivateDnsMxRecord'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_private_dns_mx_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_private_dns_mx_record`.\n\nEnables you to manage DNS MX Records within Azure Private DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_dns_mx_record',
@@ -24760,7 +25219,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_private_dns_mx_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_private_dns_mx_record`.\n\nUse this data source to access information about an existing Private DNS MX\nRecord within Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_dns_ptr_record',
@@ -24778,7 +25238,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_private_dns_ptr_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_private_dns_ptr_record`.\n\nEnables you to manage DNS PTR Records within Azure Private DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_dns_ptr_record',
@@ -24794,7 +25255,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_private_dns_ptr_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_private_dns_ptr_record`.\n\nUse this data source to access information about an existing Private DNS PTR\nRecord within Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_dns_resolver',
@@ -25007,7 +25469,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_private_dns_soa_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_private_dns_soa_record`.\n\nUse this data source to access information about an existing Private DNS SOA\nRecord within Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_dns_srv_record',
@@ -25025,7 +25488,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['PrivateDnsSrvRecord'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_private_dns_srv_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_private_dns_srv_record`.\n\nEnables you to manage DNS SRV Records within Azure Private DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_dns_srv_record',
@@ -25041,7 +25505,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_private_dns_srv_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_private_dns_srv_record`.\n\nUse this data source to access information about an existing Private DNS SRV\nRecord within Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_dns_txt_record',
@@ -25059,7 +25524,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['PrivateDnsTxtRecord'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_private_dns_txt_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_private_dns_txt_record`.\n\nEnables you to manage DNS TXT Records within Azure Private DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_dns_txt_record',
@@ -25075,7 +25541,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_private_dns_txt_record`.',
+    docComment:
+        'Factory wrapper for `azurerm_private_dns_txt_record`.\n\nUse this data source to access information about an existing Private DNS TXT\nRecord within Azure DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_dns_zone',
@@ -25092,7 +25559,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['PrivateDnsZoneSoaRecord'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_private_dns_zone`.',
+    docComment:
+        'Factory wrapper for `azurerm_private_dns_zone`.\n\nEnables you to manage Private DNS zones within Azure DNS. These zones are\nhosted on Azure\'s name servers.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_dns_zone',
@@ -25108,7 +25576,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_private_dns_zone`.',
+    docComment:
+        'Factory wrapper for `azurerm_private_dns_zone`.\n\nUse this data source to access information about an existing Private DNS\nZone.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_dns_zone_virtual_network_link',
@@ -25129,7 +25598,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['PrivateDnsZoneVirtualNetworkLinkResolutionPolicy'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_private_dns_zone_virtual_network_link`.',
+        'Factory wrapper for `azurerm_private_dns_zone_virtual_network_link`.\n\nEnables you to manage Private DNS zone Virtual Network Links. These Links\nenable DNS resolution and registration inside Azure Virtual Networks using\nAzure Private DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_dns_zone_virtual_network_link',
@@ -25147,7 +25616,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_private_dns_zone_virtual_network_link`.',
+        'Factory wrapper for `azurerm_private_dns_zone_virtual_network_link`.\n\nUse this data source to access information about an existing Private DNS\nzone Virtual Network Link. These Links enable DNS resolution and\nregistration inside Azure Virtual Networks using Azure Private DNS.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_endpoint',
@@ -25179,7 +25648,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'PrivateEndpointPrivateConnectionResourceId',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_private_endpoint`.',
+    docComment:
+        'Factory wrapper for `azurerm_private_endpoint`.\n\nManages a Private Endpoint.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_endpoint_application_security_group_association',
@@ -25207,7 +25677,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_private_endpoint_connection`.',
+    docComment:
+        'Factory wrapper for `azurerm_private_endpoint_connection`.\n\nUse this data source to access the connection status information about an\nexisting Private Endpoint Connection.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_link_service',
@@ -25236,7 +25707,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'PrivateLinkServicePrivateIpAddressVersion',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_private_link_service`.',
+    docComment:
+        'Factory wrapper for `azurerm_private_link_service`.\n\nManages a Private Link Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_link_service',
@@ -25247,7 +25719,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_private_link_service`.',
+    docComment:
+        'Factory wrapper for `azurerm_private_link_service`.\n\nUse this data source to access information about an existing Private Link\nService.',
   ),
   CatalogEntry(
     tfType: 'azurerm_private_link_service_endpoint_connections',
@@ -25260,7 +25733,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_private_link_service_endpoint_connections`.',
+        'Factory wrapper for `azurerm_private_link_service_endpoint_connections`.\n\nUse this data source to access endpoint connection information about an\nexisting Private Link Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_proximity_placement_group',
@@ -25279,7 +25752,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_proximity_placement_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_proximity_placement_group`.\n\nManages a Proximity Placement Group for Virtual Machines, Virtual Machine\nScale Sets and Availability Sets.',
   ),
   CatalogEntry(
     tfType: 'azurerm_proximity_placement_group',
@@ -25290,7 +25764,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_proximity_placement_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_proximity_placement_group`.\n\nUse this data source to access information about an existing Proximity\nPlacement Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_public_ip',
@@ -25328,7 +25803,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'PublicIpSkuTier',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_public_ip`.',
+    docComment:
+        'Factory wrapper for `azurerm_public_ip`.\n\nManages a Public IP Address.',
   ),
   CatalogEntry(
     tfType: 'azurerm_public_ip',
@@ -25339,7 +25815,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_public_ip`.',
+    docComment:
+        'Factory wrapper for `azurerm_public_ip`.\n\nUse this data source to access information about an existing Public IP\nAddress.',
   ),
   CatalogEntry(
     tfType: 'azurerm_public_ip_prefix',
@@ -25350,6 +25827,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>[
       'localName',
       'customIpPrefixId',
+      'edgeZone',
       'ipVersion',
       'location',
       'name',
@@ -25366,7 +25844,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'PublicIpPrefixSkuTier',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_public_ip_prefix`.',
+    docComment:
+        'Factory wrapper for `azurerm_public_ip_prefix`.\n\nManages a Public IP Prefix.',
   ),
   CatalogEntry(
     tfType: 'azurerm_public_ip_prefix',
@@ -25377,7 +25856,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_public_ip_prefix`.',
+    docComment:
+        'Factory wrapper for `azurerm_public_ip_prefix`.\n\nUse this data source to access information about an existing Public IP\nPrefix.',
   ),
   CatalogEntry(
     tfType: 'azurerm_public_ips',
@@ -25397,7 +25877,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DataPublicIpsAttachmentStatus',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_public_ips`.',
+    docComment:
+        'Factory wrapper for `azurerm_public_ips`.\n\nUse this data source to access information about a set of existing Public IP\nAddresses.',
   ),
   CatalogEntry(
     tfType: 'azurerm_public_maintenance_configurations',
@@ -25436,7 +25917,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'atlas_kafka_endpoint_primary_connection_string',
       'atlas_kafka_endpoint_secondary_connection_string',
     ],
-    docComment: 'Factory wrapper for `azurerm_purview_account`.',
+    docComment:
+        'Factory wrapper for `azurerm_purview_account`.\n\nManages a Purview Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_qumulo_file_system',
@@ -25494,7 +25976,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'RecoveryServicesVaultMonitoring',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_recovery_services_vault`.',
+    docComment:
+        'Factory wrapper for `azurerm_recovery_services_vault`.\n\nManages a Recovery Services Vault.',
   ),
   CatalogEntry(
     tfType: 'azurerm_recovery_services_vault',
@@ -25616,7 +26099,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_access_key',
       'secondary_connection_string',
     ],
-    docComment: 'Factory wrapper for `azurerm_redis_cache`.',
+    docComment:
+        'Factory wrapper for `azurerm_redis_cache`.\n\nManages a Redis Cache.',
   ),
   CatalogEntry(
     tfType: 'azurerm_redis_cache',
@@ -25632,7 +26116,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_access_key',
       'secondary_connection_string',
     ],
-    docComment: 'Factory wrapper for `azurerm_redis_cache`.',
+    docComment:
+        'Factory wrapper for `azurerm_redis_cache`.\n\nUse this data source to access information about an existing Redis Cache.',
   ),
   CatalogEntry(
     tfType: 'azurerm_redis_cache_access_policy',
@@ -25686,7 +26171,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_redis_firewall_rule`.',
+    docComment:
+        'Factory wrapper for `azurerm_redis_firewall_rule`.\n\nManages a Firewall Rule associated with a Redis Cache.',
   ),
   CatalogEntry(
     tfType: 'azurerm_redis_linked_server',
@@ -25704,7 +26190,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['RedisLinkedServerRole'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_redis_linked_server`.',
+    docComment:
+        'Factory wrapper for `azurerm_redis_linked_server`.\n\nManages a Redis Linked Server (i.e. Geo Location).',
   ),
   CatalogEntry(
     tfType: 'azurerm_relay_hybrid_connection',
@@ -25749,7 +26236,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_key',
     ],
     docComment:
-        'Factory wrapper for `azurerm_relay_hybrid_connection_authorization_rule`.',
+        'Factory wrapper for `azurerm_relay_hybrid_connection_authorization_rule`.\n\nManages an Azure Relay Hybrid Connection Authorization Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_relay_namespace',
@@ -25911,7 +26398,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_resource_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_resource_group`.\n\nManages a Resource Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_resource_group',
@@ -25922,7 +26410,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_resource_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_resource_group`.\n\nUse this data source to access information about an existing Resource Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_resource_group_cost_management_export',
@@ -26039,7 +26528,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_resource_group_policy_exemption`.',
+        'Factory wrapper for `azurerm_resource_group_policy_exemption`.\n\nManages a Resource Group Policy Exemption.',
   ),
   CatalogEntry(
     tfType: 'azurerm_resource_group_policy_remediation',
@@ -26064,7 +26553,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_resource_group_policy_remediation`.',
+        'Factory wrapper for `azurerm_resource_group_policy_remediation`.\n\nManages an Azure Resource Group Policy Remediation.',
   ),
   CatalogEntry(
     tfType: 'azurerm_resource_group_template_deployment',
@@ -26091,7 +26580,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_resource_group_template_deployment`.',
+        'Factory wrapper for `azurerm_resource_group_template_deployment`.\n\nManages a Resource Group Template Deployment.',
   ),
   CatalogEntry(
     tfType: 'azurerm_resource_group_template_deployment',
@@ -26104,7 +26593,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_resource_group_template_deployment`.',
+        'Factory wrapper for `azurerm_resource_group_template_deployment`.\n\nUse this data source to access information about an existing Resource Group\nTemplate Deployment.',
   ),
   CatalogEntry(
     tfType: 'azurerm_resource_management_private_link',
@@ -26196,7 +26685,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_resource_policy_exemption`.',
+    docComment:
+        'Factory wrapper for `azurerm_resource_policy_exemption`.\n\nManages a Resource Policy Exemption.',
   ),
   CatalogEntry(
     tfType: 'azurerm_resource_policy_remediation',
@@ -26218,7 +26708,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['ResourcePolicyRemediationResourceDiscoveryMode'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_resource_policy_remediation`.',
+    docComment:
+        'Factory wrapper for `azurerm_resource_policy_remediation`.\n\nManages an Azure Resource Policy Remediation.',
   ),
   CatalogEntry(
     tfType: 'azurerm_resource_provider_feature_registration',
@@ -26259,7 +26750,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_resources`.',
+    docComment:
+        'Factory wrapper for `azurerm_resources`.\n\nUse this data source to access information about existing resources.',
   ),
   CatalogEntry(
     tfType: 'azurerm_role_assignment',
@@ -26288,7 +26780,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'RoleAssignmentRoleDefinitionName',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_role_assignment`.',
+    docComment:
+        'Factory wrapper for `azurerm_role_assignment`.\n\nAssigns a given Principal (User or Group) to a given Role.',
   ),
   CatalogEntry(
     tfType: 'azurerm_role_assignments',
@@ -26408,7 +26901,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['RouteNextHopType'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_route`.',
+    docComment:
+        'Factory wrapper for `azurerm_route`.\n\nManages a Route within a Route Table.',
   ),
   CatalogEntry(
     tfType: 'azurerm_route_filter',
@@ -26426,7 +26920,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_route_filter`.',
+    docComment:
+        'Factory wrapper for `azurerm_route_filter`.\n\nManages a Route Filter.',
   ),
   CatalogEntry(
     tfType: 'azurerm_route_filter',
@@ -26437,7 +26932,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_route_filter`.',
+    docComment:
+        'Factory wrapper for `azurerm_route_filter`.\n\nUse this data source to access information about an existing Route Filter.',
   ),
   CatalogEntry(
     tfType: 'azurerm_route_map',
@@ -26478,7 +26974,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['RouteServerHubRoutingPreference', 'RouteServerSku'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_route_server`.',
+    docComment:
+        'Factory wrapper for `azurerm_route_server`.\n\nManages an Azure Route Server.',
   ),
   CatalogEntry(
     tfType: 'azurerm_route_server_bgp_connection',
@@ -26495,7 +26992,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_route_server_bgp_connection`.',
+    docComment:
+        'Factory wrapper for `azurerm_route_server_bgp_connection`.\n\nManages a BGP Connection for a Route Server.',
   ),
   CatalogEntry(
     tfType: 'azurerm_route_table',
@@ -26514,7 +27012,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_route_table`.',
+    docComment:
+        'Factory wrapper for `azurerm_route_table`.\n\nManages a Route Table.',
   ),
   CatalogEntry(
     tfType: 'azurerm_route_table',
@@ -26525,7 +27024,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_route_table`.',
+    docComment:
+        'Factory wrapper for `azurerm_route_table`.\n\nUse this data source to access information about an existing Route Table.',
   ),
   CatalogEntry(
     tfType: 'azurerm_search_service',
@@ -26561,7 +27061,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'SearchServiceIdentity',
     ],
     sensitiveFields: <String>['primary_key', 'secondary_key'],
-    docComment: 'Factory wrapper for `azurerm_search_service`.',
+    docComment:
+        'Factory wrapper for `azurerm_search_service`.\n\nManages a Search Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_search_service',
@@ -26572,7 +27073,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>['primary_key', 'secondary_key'],
-    docComment: 'Factory wrapper for `azurerm_search_service`.',
+    docComment:
+        'Factory wrapper for `azurerm_search_service`.\n\nManages a Search Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_search_service_datasource_blob',
@@ -26632,7 +27134,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['SecurityCenterAssessmentStatus'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_security_center_assessment`.',
+    docComment:
+        'Factory wrapper for `azurerm_security_center_assessment`.\n\nManages the Security Center Assessment for Azure Security Center.',
   ),
   CatalogEntry(
     tfType: 'azurerm_security_center_assessment_policy',
@@ -26657,7 +27160,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_security_center_assessment_policy`.',
+        'Factory wrapper for `azurerm_security_center_assessment_policy`.\n\nManages the Security Center Assessment Metadata for Azure Security Center.',
   ),
   CatalogEntry(
     tfType: 'azurerm_security_center_automation',
@@ -26688,7 +27191,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'SecurityCenterAutomationPropertyType',
     ],
     sensitiveFields: <String>['action.connection_string', 'action.trigger_url'],
-    docComment: 'Factory wrapper for `azurerm_security_center_automation`.',
+    docComment:
+        'Factory wrapper for `azurerm_security_center_automation`.\n\nManages Security Center Automation and Continuous Export. This resource\nsupports three types of destination in the `action`, Logic Apps, Log\nAnalytics and Event Hubs.',
   ),
   CatalogEntry(
     tfType: 'azurerm_security_center_contact',
@@ -26706,7 +27210,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_security_center_contact`.',
+    docComment:
+        'Factory wrapper for `azurerm_security_center_contact`.\n\nManages the subscription\'s Security Center Contact.',
   ),
   CatalogEntry(
     tfType:
@@ -26721,7 +27226,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_security_center_server_vulnerability_assessment_virtual_machine`.',
+        'Factory wrapper for `azurerm_security_center_server_vulnerability_assessment_virtual_machine`.\n\nManages an Azure Server Vulnerability Assessment (Qualys) to a VM.',
   ),
   CatalogEntry(
     tfType: 'azurerm_security_center_server_vulnerability_assessments_setting',
@@ -26736,7 +27241,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_security_center_server_vulnerability_assessments_setting`.',
+        'Factory wrapper for `azurerm_security_center_server_vulnerability_assessments_setting`.\n\nManages the Server Vulnerability Assessments Setting for Azure Security\nCenter.',
   ),
   CatalogEntry(
     tfType: 'azurerm_security_center_setting',
@@ -26747,7 +27252,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'enabled', 'settingName'],
     nestedTypes: <String>['SecurityCenterSettingName'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_security_center_setting`.',
+    docComment:
+        'Factory wrapper for `azurerm_security_center_setting`.\n\nManages the Data Access Settings for Azure Security Center.',
   ),
   CatalogEntry(
     tfType: 'azurerm_security_center_storage_defender',
@@ -26789,7 +27295,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_security_center_subscription_pricing`.',
+        'Factory wrapper for `azurerm_security_center_subscription_pricing`.\n\nManages the Pricing Tier for Azure Security Center in the current\nsubscription.',
   ),
   CatalogEntry(
     tfType: 'azurerm_security_center_workspace',
@@ -26800,7 +27306,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'scope', 'workspaceId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_security_center_workspace`.',
+    docComment:
+        'Factory wrapper for `azurerm_security_center_workspace`.\n\nManages the subscription\'s Security Center Workspace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_sentinel_alert_rule',
@@ -26811,7 +27318,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'logAnalyticsWorkspaceId', 'name'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_sentinel_alert_rule`.',
+    docComment:
+        'Factory wrapper for `azurerm_sentinel_alert_rule`.\n\nUse this data source to access information about an existing Sentinel Alert\nRule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_sentinel_alert_rule_anomaly',
@@ -26905,7 +27413,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'SentinelAlertRuleFusionSeveritiesAllowed',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_sentinel_alert_rule_fusion`.',
+    docComment:
+        'Factory wrapper for `azurerm_sentinel_alert_rule_fusion`.\n\nManages a Sentinel Fusion Alert Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_sentinel_alert_rule_machine_learning_behavior_analytics',
@@ -26924,7 +27433,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_sentinel_alert_rule_machine_learning_behavior_analytics`.',
+        'Factory wrapper for `azurerm_sentinel_alert_rule_machine_learning_behavior_analytics`.\n\nManages a Sentinel Machine Learning Behavior Analytics Alert Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_sentinel_alert_rule_ms_security_incident',
@@ -26952,7 +27461,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_sentinel_alert_rule_ms_security_incident`.',
+        'Factory wrapper for `azurerm_sentinel_alert_rule_ms_security_incident`.\n\nManages a Sentinel MS Security Incident Alert Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_sentinel_alert_rule_nrt',
@@ -27001,7 +27510,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'SentinelAlertRuleNrtSentinelEntityMapping',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_sentinel_alert_rule_nrt`.',
+    docComment:
+        'Factory wrapper for `azurerm_sentinel_alert_rule_nrt`.\n\nManages a Sentinel NRT Alert Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_sentinel_alert_rule_scheduled',
@@ -27055,7 +27565,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'SentinelAlertRuleScheduledSentinelEntityMapping',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_sentinel_alert_rule_scheduled`.',
+    docComment:
+        'Factory wrapper for `azurerm_sentinel_alert_rule_scheduled`.\n\nManages a Sentinel Scheduled Alert Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_sentinel_alert_rule_template',
@@ -27074,7 +27585,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DataSentinelAlertRuleTemplateIdentifierName',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_sentinel_alert_rule_template`.',
+    docComment:
+        'Factory wrapper for `azurerm_sentinel_alert_rule_template`.\n\nUse this data source to access information about an existing Sentinel Alert\nRule Template.',
   ),
   CatalogEntry(
     tfType: 'azurerm_sentinel_alert_rule_threat_intelligence',
@@ -27127,7 +27639,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'SentinelAutomationRuleActionPlaybook',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_sentinel_automation_rule`.',
+    docComment:
+        'Factory wrapper for `azurerm_sentinel_automation_rule`.\n\nManages a Sentinel Automation Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_sentinel_data_connector_aws_cloud_trail',
@@ -27145,7 +27658,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_sentinel_data_connector_aws_cloud_trail`.',
+        'Factory wrapper for `azurerm_sentinel_data_connector_aws_cloud_trail`.\n\nManages an AWS CloudTrail Data Connector.',
   ),
   CatalogEntry(
     tfType: 'azurerm_sentinel_data_connector_aws_s3',
@@ -27181,7 +27694,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_sentinel_data_connector_azure_active_directory`.',
+        'Factory wrapper for `azurerm_sentinel_data_connector_azure_active_directory`.\n\nManages an Azure Active Directory Data Connector.',
   ),
   CatalogEntry(
     tfType: 'azurerm_sentinel_data_connector_azure_advanced_threat_protection',
@@ -27199,7 +27712,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_sentinel_data_connector_azure_advanced_threat_protection`.',
+        'Factory wrapper for `azurerm_sentinel_data_connector_azure_advanced_threat_protection`.\n\nManages an Azure Advanced Threat Protection Data Connector.',
   ),
   CatalogEntry(
     tfType: 'azurerm_sentinel_data_connector_azure_security_center',
@@ -27217,7 +27730,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_sentinel_data_connector_azure_security_center`.',
+        'Factory wrapper for `azurerm_sentinel_data_connector_azure_security_center`.\n\nManages an Azure Security Center Data Connector.',
   ),
   CatalogEntry(
     tfType: 'azurerm_sentinel_data_connector_dynamics_365',
@@ -27271,7 +27784,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_sentinel_data_connector_microsoft_cloud_app_security`.',
+        'Factory wrapper for `azurerm_sentinel_data_connector_microsoft_cloud_app_security`.\n\nManages a Microsoft Cloud App Security Data Connector.',
   ),
   CatalogEntry(
     tfType:
@@ -27291,7 +27804,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_sentinel_data_connector_microsoft_defender_advanced_threat_protection`.',
+        'Factory wrapper for `azurerm_sentinel_data_connector_microsoft_defender_advanced_threat_protection`.\n\nManages a Microsoft Defender Advanced Threat Protection Data Connector.',
   ),
   CatalogEntry(
     tfType: 'azurerm_sentinel_data_connector_microsoft_threat_intelligence',
@@ -27349,7 +27862,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_sentinel_data_connector_office_365`.',
+        'Factory wrapper for `azurerm_sentinel_data_connector_office_365`.\n\nManages an Office 365 Data Connector.',
   ),
   CatalogEntry(
     tfType: 'azurerm_sentinel_data_connector_office_365_project',
@@ -27385,7 +27898,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_sentinel_data_connector_office_atp`.',
+        'Factory wrapper for `azurerm_sentinel_data_connector_office_atp`.\n\nManages an Office ATP Data Connector.',
   ),
   CatalogEntry(
     tfType: 'azurerm_sentinel_data_connector_office_irm',
@@ -27440,7 +27953,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_sentinel_data_connector_threat_intelligence`.',
+        'Factory wrapper for `azurerm_sentinel_data_connector_threat_intelligence`.\n\nManages a Threat Intelligence Data Connector.',
   ),
   CatalogEntry(
     tfType: 'azurerm_sentinel_data_connector_threat_intelligence_taxii',
@@ -27665,7 +28178,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'ServiceFabricClusterHealthPolicy',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_service_fabric_cluster`.',
+    docComment:
+        'Factory wrapper for `azurerm_service_fabric_cluster`.\n\nManages a Service Fabric Cluster.',
   ),
   CatalogEntry(
     tfType: 'azurerm_service_fabric_managed_cluster',
@@ -27786,7 +28300,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'default_secondary_connection_string',
       'default_secondary_key',
     ],
-    docComment: 'Factory wrapper for `azurerm_servicebus_namespace`.',
+    docComment:
+        'Factory wrapper for `azurerm_servicebus_namespace`.\n\nManages a ServiceBus Namespace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_servicebus_namespace',
@@ -27802,7 +28317,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'default_secondary_connection_string',
       'default_secondary_key',
     ],
-    docComment: 'Factory wrapper for `azurerm_servicebus_namespace`.',
+    docComment:
+        'Factory wrapper for `azurerm_servicebus_namespace`.\n\nUse this data source to access information about an existing ServiceBus\nNamespace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_servicebus_namespace_authorization_rule',
@@ -27829,7 +28345,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_key',
     ],
     docComment:
-        'Factory wrapper for `azurerm_servicebus_namespace_authorization_rule`.',
+        'Factory wrapper for `azurerm_servicebus_namespace_authorization_rule`.\n\nManages a ServiceBus Namespace authorization Rule within a ServiceBus\nNamespace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_servicebus_namespace_authorization_rule',
@@ -27849,7 +28365,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_key',
     ],
     docComment:
-        'Factory wrapper for `azurerm_servicebus_namespace_authorization_rule`.',
+        'Factory wrapper for `azurerm_servicebus_namespace_authorization_rule`.\n\nUse this data source to access information about an existing ServiceBus\nNamespace Authorization Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_servicebus_namespace_customer_managed_key',
@@ -27891,7 +28407,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_connection_string_alias',
     ],
     docComment:
-        'Factory wrapper for `azurerm_servicebus_namespace_disaster_recovery_config`.',
+        'Factory wrapper for `azurerm_servicebus_namespace_disaster_recovery_config`.\n\nManages a Disaster Recovery Config for a Service Bus Namespace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_servicebus_namespace_disaster_recovery_config',
@@ -27914,7 +28430,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_connection_string_alias',
     ],
     docComment:
-        'Factory wrapper for `azurerm_servicebus_namespace_disaster_recovery_config`.',
+        'Factory wrapper for `azurerm_servicebus_namespace_disaster_recovery_config`.\n\nUse this data source to access information about an existing Service Bus\nDisaster Recovery Config.',
   ),
   CatalogEntry(
     tfType: 'azurerm_servicebus_queue',
@@ -27945,7 +28461,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['ServicebusQueueStatus'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_servicebus_queue`.',
+    docComment:
+        'Factory wrapper for `azurerm_servicebus_queue`.\n\nManages a ServiceBus Queue.',
   ),
   CatalogEntry(
     tfType: 'azurerm_servicebus_queue',
@@ -27956,7 +28473,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'namespaceId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_servicebus_queue`.',
+    docComment:
+        'Factory wrapper for `azurerm_servicebus_queue`.\n\nUse this data source to access information about an existing Service Bus\nQueue.',
   ),
   CatalogEntry(
     tfType: 'azurerm_servicebus_queue_authorization_rule',
@@ -27983,7 +28501,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_key',
     ],
     docComment:
-        'Factory wrapper for `azurerm_servicebus_queue_authorization_rule`.',
+        'Factory wrapper for `azurerm_servicebus_queue_authorization_rule`.\n\nManages an Authorization Rule for a ServiceBus Queue.',
   ),
   CatalogEntry(
     tfType: 'azurerm_servicebus_queue_authorization_rule',
@@ -28010,7 +28528,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_key',
     ],
     docComment:
-        'Factory wrapper for `azurerm_servicebus_queue_authorization_rule`.',
+        'Factory wrapper for `azurerm_servicebus_queue_authorization_rule`.\n\nUse this data source to access information about an existing ServiceBus\nQueue Authorisation Rule within a ServiceBus Queue.',
   ),
   CatalogEntry(
     tfType: 'azurerm_servicebus_subscription',
@@ -28041,7 +28559,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'ServicebusSubscriptionClientScopedSubscription',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_servicebus_subscription`.',
+    docComment:
+        'Factory wrapper for `azurerm_servicebus_subscription`.\n\nManages a ServiceBus Subscription.',
   ),
   CatalogEntry(
     tfType: 'azurerm_servicebus_subscription',
@@ -28052,7 +28571,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'topicId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_servicebus_subscription`.',
+    docComment:
+        'Factory wrapper for `azurerm_servicebus_subscription`.\n\nUse this data source to access information about an existing ServiceBus\nSubscription.',
   ),
   CatalogEntry(
     tfType: 'azurerm_servicebus_subscription_rule',
@@ -28076,7 +28596,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'ServicebusSubscriptionRuleCorrelationFilter',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_servicebus_subscription_rule`.',
+    docComment:
+        'Factory wrapper for `azurerm_servicebus_subscription_rule`.\n\nManages a ServiceBus Subscription Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_servicebus_topic',
@@ -28102,7 +28623,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['ServicebusTopicStatus'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_servicebus_topic`.',
+    docComment:
+        'Factory wrapper for `azurerm_servicebus_topic`.\n\nManages a ServiceBus Topic.',
   ),
   CatalogEntry(
     tfType: 'azurerm_servicebus_topic',
@@ -28113,7 +28635,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'namespaceId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_servicebus_topic`.',
+    docComment:
+        'Factory wrapper for `azurerm_servicebus_topic`.\n\nUse this data source to access information about an existing Service Bus\nTopic.',
   ),
   CatalogEntry(
     tfType: 'azurerm_servicebus_topic_authorization_rule',
@@ -28140,7 +28663,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_key',
     ],
     docComment:
-        'Factory wrapper for `azurerm_servicebus_topic_authorization_rule`.',
+        'Factory wrapper for `azurerm_servicebus_topic_authorization_rule`.\n\nManages a ServiceBus Topic authorization Rule within a ServiceBus Topic.',
   ),
   CatalogEntry(
     tfType: 'azurerm_servicebus_topic_authorization_rule',
@@ -28168,7 +28691,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_key',
     ],
     docComment:
-        'Factory wrapper for `azurerm_servicebus_topic_authorization_rule`.',
+        'Factory wrapper for `azurerm_servicebus_topic_authorization_rule`.\n\nUse this data source to access information about a ServiceBus Topic\nAuthorization Rule within a ServiceBus Topic.',
   ),
   CatalogEntry(
     tfType: 'azurerm_shared_image',
@@ -28218,7 +28741,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'SharedImagePurchasePlan',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_shared_image`.',
+    docComment:
+        'Factory wrapper for `azurerm_shared_image`.\n\nManages a Shared Image within a Shared Image Gallery.',
   ),
   CatalogEntry(
     tfType: 'azurerm_shared_image',
@@ -28234,7 +28758,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_shared_image`.',
+    docComment:
+        'Factory wrapper for `azurerm_shared_image`.\n\nUse this data source to access information about an existing Shared Image\nwithin a Shared Image Gallery.',
   ),
   CatalogEntry(
     tfType: 'azurerm_shared_image_gallery',
@@ -28257,7 +28782,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'SharedImageGalleryCommunityGallery',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_shared_image_gallery`.',
+    docComment:
+        'Factory wrapper for `azurerm_shared_image_gallery`.\n\nManages a Shared Image Gallery.',
   ),
   CatalogEntry(
     tfType: 'azurerm_shared_image_gallery',
@@ -28268,7 +28794,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_shared_image_gallery`.',
+    docComment:
+        'Factory wrapper for `azurerm_shared_image_gallery`.\n\nUse this data source to access information about an existing Shared Image\nGallery.',
   ),
   CatalogEntry(
     tfType: 'azurerm_shared_image_version',
@@ -28310,7 +28837,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'SharedImageVersionPk',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_shared_image_version`.',
+    docComment:
+        'Factory wrapper for `azurerm_shared_image_version`.\n\nManages a Version of a Shared Image within a Shared Image Gallery.',
   ),
   CatalogEntry(
     tfType: 'azurerm_shared_image_version',
@@ -28329,7 +28857,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_shared_image_version`.',
+    docComment:
+        'Factory wrapper for `azurerm_shared_image_version`.\n\nUse this data source to access information about an existing Version of a\nShared Image within a Shared Image Gallery.',
   ),
   CatalogEntry(
     tfType: 'azurerm_shared_image_versions',
@@ -28346,7 +28875,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_shared_image_versions`.',
+    docComment:
+        'Factory wrapper for `azurerm_shared_image_versions`.\n\nUse this data source to access information about existing Versions of a\nShared Image within a Shared Image Gallery.',
   ),
   CatalogEntry(
     tfType: 'azurerm_signalr_service',
@@ -28391,7 +28921,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_access_key',
       'secondary_connection_string',
     ],
-    docComment: 'Factory wrapper for `azurerm_signalr_service`.',
+    docComment:
+        'Factory wrapper for `azurerm_signalr_service`.\n\nManages an Azure SignalR service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_signalr_service',
@@ -28407,7 +28938,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_access_key',
       'secondary_connection_string',
     ],
-    docComment: 'Factory wrapper for `azurerm_signalr_service`.',
+    docComment:
+        'Factory wrapper for `azurerm_signalr_service`.\n\nUse this data source to access information about an existing Azure SignalR\nservice.',
   ),
   CatalogEntry(
     tfType: 'azurerm_signalr_service_custom_certificate',
@@ -28468,7 +29000,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'SignalrServiceNetworkAclPublicNetworkDeniedRequestTypes',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_signalr_service_network_acl`.',
+    docComment:
+        'Factory wrapper for `azurerm_signalr_service_network_acl`.\n\nManages the Network ACL for a SignalR service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_signalr_shared_private_link_resource',
@@ -28488,7 +29021,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_signalr_shared_private_link_resource`.',
+        'Factory wrapper for `azurerm_signalr_shared_private_link_resource`.\n\nManages the Shared Private Link Resource for a Signalr service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_site_recovery_fabric',
@@ -28505,7 +29038,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_site_recovery_fabric`.',
+    docComment:
+        'Factory wrapper for `azurerm_site_recovery_fabric`.\n\nManages an Azure Site Recovery Replication Fabric within a Recovery Services\nVault. Only Azure fabrics are supported at this time. Replication Fabrics\nserve as a container within an Azure region for other Site Recovery\nresources such as protection containers, protected items, network mappings.',
   ),
   CatalogEntry(
     tfType: 'azurerm_site_recovery_fabric',
@@ -28521,7 +29055,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_site_recovery_fabric`.',
+    docComment:
+        'Factory wrapper for `azurerm_site_recovery_fabric`.\n\nUse this data source to access information about an existing Site Recovery\nReplication Fabric.',
   ),
   CatalogEntry(
     tfType: 'azurerm_site_recovery_hyperv_network_mapping',
@@ -28599,7 +29134,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_site_recovery_network_mapping`.',
+    docComment:
+        'Factory wrapper for `azurerm_site_recovery_network_mapping`.\n\nManages a Site Recovery network mapping on Azure. A network mapping decides\nhow to translate connected networks when a VM is migrated from one region to\nanother.',
   ),
   CatalogEntry(
     tfType: 'azurerm_site_recovery_protection_container',
@@ -28618,7 +29154,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_site_recovery_protection_container`.',
+        'Factory wrapper for `azurerm_site_recovery_protection_container`.\n\nManages an Azure Site Recovery protection container. Protection containers\nserve as containers for replicated VMs and belong to a single region /\nrecovery fabric. Protection containers can contain more than one replicated\nVM. To replicate a VM, a container must exist in both the source and target\nAzure regions.',
   ),
   CatalogEntry(
     tfType: 'azurerm_site_recovery_protection_container',
@@ -28637,7 +29173,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_site_recovery_protection_container`.',
+        'Factory wrapper for `azurerm_site_recovery_protection_container`.\n\nUse this data source to access information about an existing Site Recovery\nservices protection container.',
   ),
   CatalogEntry(
     tfType: 'azurerm_site_recovery_protection_container_mapping',
@@ -28663,7 +29199,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_site_recovery_protection_container_mapping`.',
+        'Factory wrapper for `azurerm_site_recovery_protection_container_mapping`.\n\nManages an Azure recovery vault protection container mapping. A protection\ncontainer mapping decides how to translate the protection container when a\nVM is migrated from one region to another.',
   ),
   CatalogEntry(
     tfType: 'azurerm_site_recovery_replicated_vm',
@@ -28703,7 +29239,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'SiteRecoveryReplicatedVmTargetZone',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_site_recovery_replicated_vm`.',
+    docComment:
+        'Factory wrapper for `azurerm_site_recovery_replicated_vm`.\n\nManages a VM replicated using Azure Site Recovery (Azure to Azure only). A\nreplicated VM keeps a copiously updated image of the VM in another region to\nbe able to start the VM in that region in case of a disaster.',
   ),
   CatalogEntry(
     tfType: 'azurerm_site_recovery_replication_policy',
@@ -28722,7 +29259,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_site_recovery_replication_policy`.',
+        'Factory wrapper for `azurerm_site_recovery_replication_policy`.\n\nManages an Azure Site Recovery replication policy within a recovery vault.\nReplication policies define the frequency at which recovery points are\ncreated and how long they are stored.',
   ),
   CatalogEntry(
     tfType: 'azurerm_site_recovery_replication_policy',
@@ -28739,7 +29276,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_site_recovery_replication_policy`.',
+        'Factory wrapper for `azurerm_site_recovery_replication_policy`.\n\nUse this data source to access information about an existing Azure Site\nRecovery replication policy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_site_recovery_replication_recovery_plan',
@@ -28910,7 +29447,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'SnapshotKeyEncryptionKey',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_snapshot`.',
+    docComment:
+        'Factory wrapper for `azurerm_snapshot`.\n\nManages a Disk Snapshot.',
   ),
   CatalogEntry(
     tfType: 'azurerm_snapshot',
@@ -28921,7 +29459,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_snapshot`.',
+    docComment:
+        'Factory wrapper for `azurerm_snapshot`.\n\nUse this data source to access information about an existing Snapshot.',
   ),
   CatalogEntry(
     tfType: 'azurerm_source_control_token',
@@ -28969,7 +29508,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_spring_cloud_active_deployment`.',
+    docComment:
+        'Factory wrapper for `azurerm_spring_cloud_active_deployment`.\n\nManages an Active Azure Spring Cloud Deployment.',
   ),
   CatalogEntry(
     tfType: 'azurerm_spring_cloud_api_portal',
@@ -29011,7 +29551,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_spring_cloud_api_portal_custom_domain`.',
+        'Factory wrapper for `azurerm_spring_cloud_api_portal_custom_domain`.\n\nManages a Spring Cloud API Portal Domain.',
   ),
   CatalogEntry(
     tfType: 'azurerm_spring_cloud_app',
@@ -29041,7 +29581,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'SpringCloudAppPersistentDisk',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_spring_cloud_app`.',
+    docComment:
+        'Factory wrapper for `azurerm_spring_cloud_app`.\n\nManage an Azure Spring Cloud Application.',
   ),
   CatalogEntry(
     tfType: 'azurerm_spring_cloud_app',
@@ -29057,7 +29598,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_spring_cloud_app`.',
+    docComment:
+        'Factory wrapper for `azurerm_spring_cloud_app`.\n\nUse this data source to access information about an existing Spring Cloud\nApplication.',
   ),
   CatalogEntry(
     tfType: 'azurerm_spring_cloud_app_cosmosdb_association',
@@ -29082,7 +29624,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['SpringCloudAppCosmosdbAssociationApiType'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_spring_cloud_app_cosmosdb_association`.',
+        'Factory wrapper for `azurerm_spring_cloud_app_cosmosdb_association`.\n\nAssociates a [Spring Cloud Application](spring_cloud_app.html) with a\n[CosmosDB Account](cosmosdb_account.html).',
   ),
   CatalogEntry(
     tfType:
@@ -29131,7 +29673,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['password'],
     docComment:
-        'Factory wrapper for `azurerm_spring_cloud_app_mysql_association`.',
+        'Factory wrapper for `azurerm_spring_cloud_app_mysql_association`.\n\nAssociates a [Spring Cloud Application](spring_cloud_app.html) with a MySQL\nDatabase.',
   ),
   CatalogEntry(
     tfType: 'azurerm_spring_cloud_app_redis_association',
@@ -29151,7 +29693,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_spring_cloud_app_redis_association`.',
+        'Factory wrapper for `azurerm_spring_cloud_app_redis_association`.\n\nAssociates a [Spring Cloud Application](spring_cloud_app.html) with a [Redis\nCache](redis_cache.html).',
   ),
   CatalogEntry(
     tfType:
@@ -29210,7 +29752,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['SpringCloudBuildDeploymentQuota'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_spring_cloud_build_deployment`.',
+    docComment:
+        'Factory wrapper for `azurerm_spring_cloud_build_deployment`.\n\nManages a Spring Cloud Build Deployment.',
   ),
   CatalogEntry(
     tfType: 'azurerm_spring_cloud_build_pack_binding',
@@ -29231,7 +29774,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_spring_cloud_build_pack_binding`.',
+        'Factory wrapper for `azurerm_spring_cloud_build_pack_binding`.\n\nManages a Spring Cloud Build Pack Binding.',
   ),
   CatalogEntry(
     tfType: 'azurerm_spring_cloud_builder',
@@ -29251,7 +29794,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'SpringCloudBuilderStack',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_spring_cloud_builder`.',
+    docComment:
+        'Factory wrapper for `azurerm_spring_cloud_builder`.\n\nManages a Spring Cloud Builder.',
   ),
   CatalogEntry(
     tfType: 'azurerm_spring_cloud_certificate',
@@ -29270,7 +29814,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_spring_cloud_certificate`.',
+    docComment:
+        'Factory wrapper for `azurerm_spring_cloud_certificate`.\n\nManages an Azure Spring Cloud Certificate.',
   ),
   CatalogEntry(
     tfType: 'azurerm_spring_cloud_configuration_service',
@@ -29352,7 +29897,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_spring_cloud_container_deployment`.',
+        'Factory wrapper for `azurerm_spring_cloud_container_deployment`.\n\nManages a Spring Cloud Container Deployment.',
   ),
   CatalogEntry(
     tfType: 'azurerm_spring_cloud_custom_domain',
@@ -29369,7 +29914,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_spring_cloud_custom_domain`.',
+    docComment:
+        'Factory wrapper for `azurerm_spring_cloud_custom_domain`.\n\nManages an Azure Spring Cloud Custom Domain.',
   ),
   CatalogEntry(
     tfType: 'azurerm_spring_cloud_customized_accelerator',
@@ -29535,7 +30081,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_spring_cloud_gateway_custom_domain`.',
+        'Factory wrapper for `azurerm_spring_cloud_gateway_custom_domain`.\n\nManages a Spring Cloud Gateway Custom Domain.',
   ),
   CatalogEntry(
     tfType: 'azurerm_spring_cloud_gateway_route_config',
@@ -29561,7 +30107,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_spring_cloud_gateway_route_config`.',
+        'Factory wrapper for `azurerm_spring_cloud_gateway_route_config`.\n\nManages a Spring Cloud Gateway Route Config.',
   ),
   CatalogEntry(
     tfType: 'azurerm_spring_cloud_java_deployment',
@@ -29584,7 +30130,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'SpringCloudJavaDeploymentQuota',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_spring_cloud_java_deployment`.',
+    docComment:
+        'Factory wrapper for `azurerm_spring_cloud_java_deployment`.\n\nManages an Azure Spring Cloud Deployment with a Java runtime.',
   ),
   CatalogEntry(
     tfType: 'azurerm_spring_cloud_new_relic_application_performance_monitoring',
@@ -29664,7 +30211,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'config_server_git_setting.ssh_auth.private_key',
       'container_registry.password',
     ],
-    docComment: 'Factory wrapper for `azurerm_spring_cloud_service`.',
+    docComment:
+        'Factory wrapper for `azurerm_spring_cloud_service`.\n\nManages an Azure Spring Cloud Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_spring_cloud_service',
@@ -29675,7 +30223,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_spring_cloud_service`.',
+    docComment:
+        'Factory wrapper for `azurerm_spring_cloud_service`.\n\nUse this data source to access information about an existing Spring Cloud\nService.',
   ),
   CatalogEntry(
     tfType: 'azurerm_spring_cloud_storage',
@@ -29692,7 +30241,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_spring_cloud_storage`.',
+    docComment:
+        'Factory wrapper for `azurerm_spring_cloud_storage`.\n\nManages a Spring Cloud Storage.',
   ),
   CatalogEntry(
     tfType: 'azurerm_ssh_public_key',
@@ -29710,7 +30260,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_ssh_public_key`.',
+    docComment:
+        'Factory wrapper for `azurerm_ssh_public_key`.\n\nManages an SSH Public Key.',
   ),
   CatalogEntry(
     tfType: 'azurerm_ssh_public_key',
@@ -29726,7 +30277,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_ssh_public_key`.',
+    docComment:
+        'Factory wrapper for `azurerm_ssh_public_key`.\n\nUse this data source to access information about an existing SSH Public Key.',
   ),
   CatalogEntry(
     tfType: 'azurerm_stack_hci_cluster',
@@ -29747,7 +30299,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['StackHciClusterIdentity'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_stack_hci_cluster`.',
+    docComment:
+        'Factory wrapper for `azurerm_stack_hci_cluster`.\n\nManages an Azure Stack HCI Cluster.',
   ),
   CatalogEntry(
     tfType: 'azurerm_stack_hci_cluster',
@@ -30128,7 +30681,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_blob_connection_string',
       'secondary_connection_string',
     ],
-    docComment: 'Factory wrapper for `azurerm_storage_account`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_account`.\n\nManages an Azure Storage Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_account',
@@ -30151,7 +30705,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_blob_connection_string',
       'secondary_connection_string',
     ],
-    docComment: 'Factory wrapper for `azurerm_storage_account`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_account`.\n\nUse this data source to access information about an existing Storage\nAccount.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_account_blob_container_sas',
@@ -30178,7 +30733,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['DataStorageAccountBlobContainerSasPermissions'],
     sensitiveFields: <String>['connection_string', 'sas'],
     docComment:
-        'Factory wrapper for `azurerm_storage_account_blob_container_sas`.',
+        'Factory wrapper for `azurerm_storage_account_blob_container_sas`.\n\nUse this data source to obtain a Shared Access Signature (SAS Token) for an\nexisting Storage Account Blob Container.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_account_customer_managed_key',
@@ -30197,7 +30752,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_storage_account_customer_managed_key`.',
+        'Factory wrapper for `azurerm_storage_account_customer_managed_key`.\n\nManages a Customer Managed Key for a Storage Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_account_local_user',
@@ -30245,7 +30800,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'StorageAccountNetworkRulesPrivateLinkAccess',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_account_network_rules`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_account_network_rules`.\n\nManages network rules inside of an Azure Storage Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_account_queue_properties',
@@ -30296,7 +30852,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'DataStorageAccountSasServices',
     ],
     sensitiveFields: <String>['connection_string', 'sas'],
-    docComment: 'Factory wrapper for `azurerm_storage_account_sas`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_account_sas`.\n\nUse this data source to obtain a Shared Access Signature (SAS Token) for an\nexisting Storage Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_account_static_website',
@@ -30375,7 +30932,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['StorageBlobAccessTier', 'StorageBlobType'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_blob`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_blob`.\n\nManages a Blob within a Storage Container.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_blob',
@@ -30391,7 +30949,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_blob`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_blob`.\n\nUse this data source to access information about an existing Storage Blob.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_blob_inventory_policy',
@@ -30409,7 +30968,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'StorageBlobInventoryPolicyBlobTypes',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_blob_inventory_policy`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_blob_inventory_policy`.\n\nManages a Storage Blob Inventory Policy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_container',
@@ -30428,7 +30988,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['StorageContainerAccessType'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_container`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_container`.\n\nManages a Container within an Azure Storage Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_container',
@@ -30444,7 +31005,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_container`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_container`.\n\nUse this data source to access information about an existing Storage\nContainer.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_container_immutability_policy',
@@ -30500,7 +31062,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_storage_data_lake_gen2_filesystem`.',
+        'Factory wrapper for `azurerm_storage_data_lake_gen2_filesystem`.\n\nManages a Data Lake Gen2 File System within an Azure Storage Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_data_lake_gen2_path',
@@ -30525,7 +31087,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'StorageDataLakeGen2PathType',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_data_lake_gen2_path`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_data_lake_gen2_path`.\n\nManages a Data Lake Gen2 Path in a File System within an Azure Storage\nAccount.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_discovery_workspace',
@@ -30568,7 +31131,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['StorageEncryptionScopeSource'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_encryption_scope`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_encryption_scope`.\n\nManages a Storage Encryption Scope.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_encryption_scope',
@@ -30579,7 +31143,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'storageAccountId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_encryption_scope`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_encryption_scope`.\n\nUse this data source to access information about an existing Storage\nEncryption Scope.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_management_policy',
@@ -30600,7 +31165,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'StorageManagementPolicyOperation',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_management_policy`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_management_policy`.\n\nManages an Azure Storage Account Management Policy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_management_policy',
@@ -30611,7 +31177,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'storageAccountId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_management_policy`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_management_policy`.\n\nUse this data source to access information about an existing Storage\nManagement Policy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_mover',
@@ -30739,7 +31306,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['StorageObjectReplicationRules'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_object_replication`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_object_replication`.\n\nManages a Storage Object Replication.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_queue',
@@ -30755,7 +31323,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_queue`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_queue`.\n\nManages a Queue within an Azure Storage Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_queue',
@@ -30771,7 +31340,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_queue`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_queue`.\n\nUse this data source to access information about an existing Storage Queue.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_share',
@@ -30796,7 +31366,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'StorageShareAccessPolicy',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_share`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_share`.\n\nManages a File Share within Azure Storage.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_share',
@@ -30813,7 +31384,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['DataStorageShareAcl'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_share`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_share`.\n\nUse this data source to access information about an existing File Share.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_share_directory',
@@ -30829,7 +31401,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_share_directory`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_share_directory`.\n\nManages a Directory within an Azure Storage File Share.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_share_file',
@@ -30855,7 +31428,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'StorageShareFileSourceContent',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_share_file`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_share_file`.\n\nManages a File within an Azure Storage File Share.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_sync',
@@ -30873,7 +31447,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['StorageSyncIncomingTrafficPolicy'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_sync`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_sync`.\n\nManages a Storage Sync.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_sync',
@@ -30884,7 +31459,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_sync`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_sync`.\n\nUse this data source to access information about an existing Storage Sync.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_sync_cloud_endpoint',
@@ -30902,7 +31478,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_sync_cloud_endpoint`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_sync_cloud_endpoint`.\n\nManages a Storage Sync Cloud Endpoint.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_sync_group',
@@ -30913,7 +31490,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'storageSyncId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_sync_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_sync_group`.\n\nManages a Storage Sync Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_sync_group',
@@ -30924,7 +31502,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'storageSyncId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_sync_group`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_sync_group`.\n\nUse this data source to access information about an existing Storage Sync\nGroup.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_sync_server_endpoint',
@@ -30960,7 +31539,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'storageAccountId', 'acl'],
     nestedTypes: <String>['StorageTableAcl', 'StorageTableAccessPolicy'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_table`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_table`.\n\nManages a Table within an Azure Storage Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_table',
@@ -31004,7 +31584,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_table_entity`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_table_entity`.\n\nManages an Entity within a Table in an Azure Storage Account.',
   ),
   CatalogEntry(
     tfType: 'azurerm_storage_table_entity',
@@ -31020,7 +31601,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_storage_table_entity`.',
+    docComment:
+        'Factory wrapper for `azurerm_storage_table_entity`.\n\nUse this data source to access information about an existing Storage Table\nEntity.',
   ),
   CatalogEntry(
     tfType: 'azurerm_stream_analytics_cluster',
@@ -31062,7 +31644,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_stream_analytics_function_javascript_uda`.',
+        'Factory wrapper for `azurerm_stream_analytics_function_javascript_uda`.\n\nManages a JavaScript UDA Function within a Stream Analytics Streaming Job.',
   ),
   CatalogEntry(
     tfType: 'azurerm_stream_analytics_function_javascript_udf',
@@ -31087,7 +31669,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_stream_analytics_function_javascript_udf`.',
+        'Factory wrapper for `azurerm_stream_analytics_function_javascript_udf`.\n\nManages a JavaScript UDF Function within a Stream Analytics Streaming Job.',
   ),
   CatalogEntry(
     tfType: 'azurerm_stream_analytics_job',
@@ -31128,7 +31710,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'StreamAnalyticsJobAuthenticationMode',
     ],
     sensitiveFields: <String>['job_storage_account.account_key'],
-    docComment: 'Factory wrapper for `azurerm_stream_analytics_job`.',
+    docComment:
+        'Factory wrapper for `azurerm_stream_analytics_job`.\n\nManages a Stream Analytics Job.',
   ),
   CatalogEntry(
     tfType: 'azurerm_stream_analytics_job',
@@ -31139,7 +31722,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_stream_analytics_job`.',
+    docComment:
+        'Factory wrapper for `azurerm_stream_analytics_job`.\n\nUse this data source to access information about an existing Stream\nAnalytics Job.',
   ),
   CatalogEntry(
     tfType: 'azurerm_stream_analytics_job_schedule',
@@ -31229,7 +31813,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'StreamAnalyticsOutputBlobType',
     ],
     sensitiveFields: <String>['storage_account_key'],
-    docComment: 'Factory wrapper for `azurerm_stream_analytics_output_blob`.',
+    docComment:
+        'Factory wrapper for `azurerm_stream_analytics_output_blob`.\n\nManages a Stream Analytics Output to Blob Storage.',
   ),
   CatalogEntry(
     tfType: 'azurerm_stream_analytics_output_cosmosdb',
@@ -31283,7 +31868,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['shared_access_policy_key'],
     docComment:
-        'Factory wrapper for `azurerm_stream_analytics_output_eventhub`.',
+        'Factory wrapper for `azurerm_stream_analytics_output_eventhub`.\n\nManages a Stream Analytics Output to an EventHub.',
   ),
   CatalogEntry(
     tfType: 'azurerm_stream_analytics_output_function',
@@ -31329,7 +31914,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['StreamAnalyticsOutputMssqlAuthenticationMode'],
     sensitiveFields: <String>['password'],
-    docComment: 'Factory wrapper for `azurerm_stream_analytics_output_mssql`.',
+    docComment:
+        'Factory wrapper for `azurerm_stream_analytics_output_mssql`.\n\nManages a Stream Analytics Output to Microsoft SQL Server Database.',
   ),
   CatalogEntry(
     tfType: 'azurerm_stream_analytics_output_powerbi',
@@ -31384,7 +31970,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['shared_access_policy_key'],
     docComment:
-        'Factory wrapper for `azurerm_stream_analytics_output_servicebus_queue`.',
+        'Factory wrapper for `azurerm_stream_analytics_output_servicebus_queue`.\n\nManages a Stream Analytics Output to a ServiceBus Queue.',
   ),
   CatalogEntry(
     tfType: 'azurerm_stream_analytics_output_servicebus_topic',
@@ -31417,7 +32003,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['shared_access_policy_key'],
     docComment:
-        'Factory wrapper for `azurerm_stream_analytics_output_servicebus_topic`.',
+        'Factory wrapper for `azurerm_stream_analytics_output_servicebus_topic`.\n\nManages a Stream Analytics Output to a ServiceBus Topic.',
   ),
   CatalogEntry(
     tfType: 'azurerm_stream_analytics_output_synapse',
@@ -31439,7 +32025,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['password'],
     docComment:
-        'Factory wrapper for `azurerm_stream_analytics_output_synapse`.',
+        'Factory wrapper for `azurerm_stream_analytics_output_synapse`.\n\nManages a Stream Analytics Output to an Azure Synapse Analytics Workspace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_stream_analytics_output_table',
@@ -31494,7 +32080,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['storage_account_key'],
     docComment:
-        'Factory wrapper for `azurerm_stream_analytics_reference_input_blob`.',
+        'Factory wrapper for `azurerm_stream_analytics_reference_input_blob`.\n\nManages a Stream Analytics Reference Input Blob. Reference data (also known\nas a lookup table) is a finite data set that is static or slowly changing in\nnature, used to perform a lookup or to correlate with your data stream.\nLearn more\n[here](https://learn.microsoft.com/azure/stream-analytics/stream-analytics-use-reference-data#azure-blob-storage).',
   ),
   CatalogEntry(
     tfType: 'azurerm_stream_analytics_reference_input_mssql',
@@ -31521,7 +32107,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['StreamAnalyticsReferenceInputMssqlRefreshType'],
     sensitiveFields: <String>['password'],
     docComment:
-        'Factory wrapper for `azurerm_stream_analytics_reference_input_mssql`.',
+        'Factory wrapper for `azurerm_stream_analytics_reference_input_mssql`.\n\nManages a Stream Analytics Reference Input from MS SQL. Reference data (also\nknown as a lookup table) is a finite data set that is static or slowly\nchanging in nature, used to perform a lookup or to correlate with your data\nstream. Learn more\n[here](https://learn.microsoft.com/azure/stream-analytics/stream-analytics-use-reference-data#azure-sql-database).',
   ),
   CatalogEntry(
     tfType: 'azurerm_stream_analytics_stream_input_blob',
@@ -31553,7 +32139,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['storage_account_key'],
     docComment:
-        'Factory wrapper for `azurerm_stream_analytics_stream_input_blob`.',
+        'Factory wrapper for `azurerm_stream_analytics_stream_input_blob`.\n\nManages a Stream Analytics Stream Input Blob.',
   ),
   CatalogEntry(
     tfType: 'azurerm_stream_analytics_stream_input_eventhub',
@@ -31585,7 +32171,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['shared_access_policy_key'],
     docComment:
-        'Factory wrapper for `azurerm_stream_analytics_stream_input_eventhub`.',
+        'Factory wrapper for `azurerm_stream_analytics_stream_input_eventhub`.\n\nManages a Stream Analytics Stream Input EventHub.',
   ),
   CatalogEntry(
     tfType: 'azurerm_stream_analytics_stream_input_eventhub_v2',
@@ -31645,7 +32231,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['shared_access_policy_key'],
     docComment:
-        'Factory wrapper for `azurerm_stream_analytics_stream_input_iothub`.',
+        'Factory wrapper for `azurerm_stream_analytics_stream_input_iothub`.\n\nManages a Stream Analytics Stream Input IoTHub.',
   ),
   CatalogEntry(
     tfType: 'azurerm_subnet',
@@ -31685,7 +32271,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'SubnetServiceEndpoint',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_subnet`.',
+    docComment:
+        'Factory wrapper for `azurerm_subnet`.\n\nManages a subnet. Subnets represent network segments within the IP space\ndefined by the Virtual Network.',
   ),
   CatalogEntry(
     tfType: 'azurerm_subnet',
@@ -31701,7 +32288,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_subnet`.',
+    docComment:
+        'Factory wrapper for `azurerm_subnet`.\n\nUse this data source to access information about an existing Subnet within a\nVirtual Network.',
   ),
   CatalogEntry(
     tfType: 'azurerm_subnet_nat_gateway_association',
@@ -31712,7 +32300,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'natGatewayId', 'subnetId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_subnet_nat_gateway_association`.',
+    docComment:
+        'Factory wrapper for `azurerm_subnet_nat_gateway_association`.\n\nAssociates a [NAT Gateway](nat_gateway.html) with a [Subnet](subnet.html)\nwithin a [Virtual Network](virtual_network.html).',
   ),
   CatalogEntry(
     tfType: 'azurerm_subnet_network_security_group_association',
@@ -31729,7 +32318,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_subnet_network_security_group_association`.',
+        'Factory wrapper for `azurerm_subnet_network_security_group_association`.\n\nAssociates a [Network Security Group](network_security_group.html) with a\n[Subnet](subnet.html) within a [Virtual Network](virtual_network.html).',
   ),
   CatalogEntry(
     tfType: 'azurerm_subnet_route_table_association',
@@ -31740,7 +32329,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'routeTableId', 'subnetId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_subnet_route_table_association`.',
+    docComment:
+        'Factory wrapper for `azurerm_subnet_route_table_association`.\n\nAssociates a [Route Table](route_table.html) with a [Subnet](subnet.html)\nwithin a [Virtual Network](virtual_network.html).',
   ),
   CatalogEntry(
     tfType: 'azurerm_subnet_service_endpoint_storage_policy',
@@ -31763,7 +32353,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_subnet_service_endpoint_storage_policy`.',
+        'Factory wrapper for `azurerm_subnet_service_endpoint_storage_policy`.\n\nManages a Subnet Service Endpoint Storage Policy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_subscription',
@@ -31786,7 +32376,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'SubscriptionSourceSubscriptionId',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_subscription`.',
+    docComment:
+        'Factory wrapper for `azurerm_subscription`.\n\nManages an Alias for a Subscription - which adds an Alias to an existing\nSubscription, allowing it to be managed in Terraform - or create a new\nSubscription with a new Alias.',
   ),
   CatalogEntry(
     tfType: 'azurerm_subscription',
@@ -31797,7 +32388,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'subscriptionId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_subscription`.',
+    docComment:
+        'Factory wrapper for `azurerm_subscription`.\n\nUse this data source to access information about an existing Subscription.',
   ),
   CatalogEntry(
     tfType: 'azurerm_subscription_cost_management_export',
@@ -31911,7 +32503,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_subscription_policy_exemption`.',
+    docComment:
+        'Factory wrapper for `azurerm_subscription_policy_exemption`.\n\nManages a Subscription Policy Exemption.',
   ),
   CatalogEntry(
     tfType: 'azurerm_subscription_policy_remediation',
@@ -31934,7 +32527,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['SubscriptionPolicyRemediationResourceDiscoveryMode'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_subscription_policy_remediation`.',
+        'Factory wrapper for `azurerm_subscription_policy_remediation`.\n\nManages an Azure Subscription Policy Remediation.',
   ),
   CatalogEntry(
     tfType: 'azurerm_subscription_template_deployment',
@@ -31959,7 +32552,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_subscription_template_deployment`.',
+        'Factory wrapper for `azurerm_subscription_template_deployment`.\n\nManages a Subscription Template Deployment.',
   ),
   CatalogEntry(
     tfType: 'azurerm_subscription_template_deployment',
@@ -31971,7 +32564,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_subscription_template_deployment`.',
+        'Factory wrapper for `azurerm_subscription_template_deployment`.\n\nUse this data source to access information about an existing Subscription\nTemplate Deployment.',
   ),
   CatalogEntry(
     tfType: 'azurerm_subscriptions',
@@ -31986,7 +32579,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_subscriptions`.',
+    docComment:
+        'Factory wrapper for `azurerm_subscriptions`.\n\nUse this data source to access information about all the Subscriptions\ncurrently available.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_firewall_rule',
@@ -32003,7 +32597,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_synapse_firewall_rule`.',
+    docComment:
+        'Factory wrapper for `azurerm_synapse_firewall_rule`.\n\nManages a Synapse Firewall Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_integration_runtime_azure',
@@ -32024,7 +32619,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_synapse_integration_runtime_azure`.',
+        'Factory wrapper for `azurerm_synapse_integration_runtime_azure`.\n\nManages a Synapse Azure Integration Runtime.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_integration_runtime_self_hosted',
@@ -32042,7 +32637,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_synapse_integration_runtime_self_hosted`.',
+        'Factory wrapper for `azurerm_synapse_integration_runtime_self_hosted`.\n\nManages a Synapse Self-hosted Integration Runtime.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_linked_service',
@@ -32064,7 +32659,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['SynapseLinkedServiceIntegrationRuntime'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_synapse_linked_service`.',
+    docComment:
+        'Factory wrapper for `azurerm_synapse_linked_service`.\n\nManages a Synapse Linked Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_managed_private_endpoint',
@@ -32083,7 +32679,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_synapse_managed_private_endpoint`.',
+        'Factory wrapper for `azurerm_synapse_managed_private_endpoint`.\n\nManages a Synapse Managed Private Endpoint.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_private_link_hub',
@@ -32100,7 +32696,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_synapse_private_link_hub`.',
+    docComment:
+        'Factory wrapper for `azurerm_synapse_private_link_hub`.\n\nManages a Synapse Private Link Hub.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_role_assignment',
@@ -32123,7 +32720,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'SynapseRoleAssignmentSynapseWorkspaceId',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_synapse_role_assignment`.',
+    docComment:
+        'Factory wrapper for `azurerm_synapse_role_assignment`.\n\nManages a Synapse Role Assignment.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_spark_pool',
@@ -32165,7 +32763,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'SynapseSparkPoolSparkConfig',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_synapse_spark_pool`.',
+    docComment:
+        'Factory wrapper for `azurerm_synapse_spark_pool`.\n\nManages a Synapse Spark Pool.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_sql_pool',
@@ -32195,7 +32794,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'SynapseSqlPoolRestore',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_synapse_sql_pool`.',
+    docComment:
+        'Factory wrapper for `azurerm_synapse_sql_pool`.\n\nManages a Synapse SQL Pool.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_sql_pool_extended_auditing_policy',
@@ -32216,7 +32816,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['storage_account_access_key'],
     docComment:
-        'Factory wrapper for `azurerm_synapse_sql_pool_extended_auditing_policy`.',
+        'Factory wrapper for `azurerm_synapse_sql_pool_extended_auditing_policy`.\n\nManages a Synapse SQL Pool Extended Auditing Policy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_sql_pool_security_alert_policy',
@@ -32239,7 +32839,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['SynapseSqlPoolSecurityAlertPolicyDisabledAlerts'],
     sensitiveFields: <String>['storage_account_access_key'],
     docComment:
-        'Factory wrapper for `azurerm_synapse_sql_pool_security_alert_policy`.',
+        'Factory wrapper for `azurerm_synapse_sql_pool_security_alert_policy`.\n\nManages a Security Alert Policy for a Synapse SQL Pool.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_sql_pool_vulnerability_assessment',
@@ -32264,7 +32864,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'storage_container_sas_key',
     ],
     docComment:
-        'Factory wrapper for `azurerm_synapse_sql_pool_vulnerability_assessment`.',
+        'Factory wrapper for `azurerm_synapse_sql_pool_vulnerability_assessment`.\n\nManages the Vulnerability Assessment for a Synapse SQL Pool.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_sql_pool_vulnerability_assessment_baseline',
@@ -32283,7 +32883,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['SynapseSqlPoolVulnerabilityAssessmentBaseline'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_synapse_sql_pool_vulnerability_assessment_baseline`.',
+        'Factory wrapper for `azurerm_synapse_sql_pool_vulnerability_assessment_baseline`.\n\nManages a Synapse SQL Pool Vulnerability Assessment Rule Baseline.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_sql_pool_workload_classifier',
@@ -32306,7 +32906,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['SynapseSqlPoolWorkloadClassifierImportance'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_synapse_sql_pool_workload_classifier`.',
+        'Factory wrapper for `azurerm_synapse_sql_pool_workload_classifier`.\n\nManages a Synapse SQL Pool Workload Classifier.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_sql_pool_workload_group',
@@ -32328,7 +32928,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_synapse_sql_pool_workload_group`.',
+        'Factory wrapper for `azurerm_synapse_sql_pool_workload_group`.\n\nManages a Synapse SQL Pool Workload Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_workspace',
@@ -32368,7 +32968,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'SynapseWorkspaceIdentity',
     ],
     sensitiveFields: <String>['sql_administrator_login_password'],
-    docComment: 'Factory wrapper for `azurerm_synapse_workspace`.',
+    docComment:
+        'Factory wrapper for `azurerm_synapse_workspace`.\n\nManages a Synapse Workspace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_workspace',
@@ -32379,7 +32980,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_synapse_workspace`.',
+    docComment:
+        'Factory wrapper for `azurerm_synapse_workspace`.\n\nUse this data source to access information about an existing Synapse\nWorkspace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_workspace_aad_admin',
@@ -32396,7 +32998,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_synapse_workspace_aad_admin`.',
+    docComment:
+        'Factory wrapper for `azurerm_synapse_workspace_aad_admin`.\n\nManages an Azure Active Directory Administrator setting for a Synapse\nWorkspace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_workspace_extended_auditing_policy',
@@ -32417,7 +33020,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['storage_account_access_key'],
     docComment:
-        'Factory wrapper for `azurerm_synapse_workspace_extended_auditing_policy`.',
+        'Factory wrapper for `azurerm_synapse_workspace_extended_auditing_policy`.\n\nManages a Synapse Workspace Extended Auditing Policy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_workspace_key',
@@ -32434,7 +33037,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_synapse_workspace_key`.',
+    docComment:
+        'Factory wrapper for `azurerm_synapse_workspace_key`.\n\nManages Synapse Workspace keys.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_workspace_security_alert_policy',
@@ -32457,7 +33061,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['SynapseWorkspaceSecurityAlertPolicyDisabledAlerts'],
     sensitiveFields: <String>['storage_account_access_key'],
     docComment:
-        'Factory wrapper for `azurerm_synapse_workspace_security_alert_policy`.',
+        'Factory wrapper for `azurerm_synapse_workspace_security_alert_policy`.\n\nManages a Security Alert Policy for a Synapse Workspace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_workspace_sql_aad_admin',
@@ -32475,7 +33079,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_synapse_workspace_sql_aad_admin`.',
+        'Factory wrapper for `azurerm_synapse_workspace_sql_aad_admin`.\n\nManages an Azure Active Directory SQL Administrator setting for a Synapse\nWorkspace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_synapse_workspace_vulnerability_assessment',
@@ -32500,7 +33104,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'storage_container_sas_key',
     ],
     docComment:
-        'Factory wrapper for `azurerm_synapse_workspace_vulnerability_assessment`.',
+        'Factory wrapper for `azurerm_synapse_workspace_vulnerability_assessment`.\n\nManages the Vulnerability Assessment for a Synapse Workspace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_system_center_virtual_machine_manager_availability_set',
@@ -32703,7 +33307,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_template_spec_version`.',
+    docComment:
+        'Factory wrapper for `azurerm_template_spec_version`.\n\nUse this data source to access information about an existing Template Spec\nVersion.',
   ),
   CatalogEntry(
     tfType: 'azurerm_tenant_template_deployment',
@@ -32727,7 +33332,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'TenantTemplateDeploymentTemplateSpecVersionId',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_tenant_template_deployment`.',
+    docComment:
+        'Factory wrapper for `azurerm_tenant_template_deployment`.\n\nManages a Template Deployment at the Tenant Scope.',
   ),
   CatalogEntry(
     tfType: 'azurerm_tenant_template_deployment',
@@ -32738,7 +33344,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_tenant_template_deployment`.',
+    docComment:
+        'Factory wrapper for `azurerm_tenant_template_deployment`.\n\nUse this data source to access information about an existing Tenant Template\nDeployment.',
   ),
   CatalogEntry(
     tfType: 'azurerm_traffic_manager_azure_endpoint',
@@ -32764,7 +33371,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'TrafficManagerAzureEndpointSubnet',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_traffic_manager_azure_endpoint`.',
+    docComment:
+        'Factory wrapper for `azurerm_traffic_manager_azure_endpoint`.\n\nManages an Azure Endpoint within a Traffic Manager Profile.',
   ),
   CatalogEntry(
     tfType: 'azurerm_traffic_manager_external_endpoint',
@@ -32792,7 +33400,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_traffic_manager_external_endpoint`.',
+        'Factory wrapper for `azurerm_traffic_manager_external_endpoint`.\n\nManages an External Endpoint within a Traffic Manager Profile.',
   ),
   CatalogEntry(
     tfType: 'azurerm_traffic_manager_geographical_location',
@@ -32805,7 +33413,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_traffic_manager_geographical_location`.',
+        'Factory wrapper for `azurerm_traffic_manager_geographical_location`.\n\nUse this data source to access the ID of a specified Traffic Manager\nGeographical Location within the Geographical Hierarchy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_traffic_manager_nested_endpoint',
@@ -32835,7 +33443,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_traffic_manager_nested_endpoint`.',
+        'Factory wrapper for `azurerm_traffic_manager_nested_endpoint`.\n\nManages a Nested Endpoint within a Traffic Manager Profile.',
   ),
   CatalogEntry(
     tfType: 'azurerm_traffic_manager_profile',
@@ -32864,7 +33472,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'TrafficManagerProfileCustomHeader',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_traffic_manager_profile`.',
+    docComment:
+        'Factory wrapper for `azurerm_traffic_manager_profile`.\n\nManages a Traffic Manager Profile to which multiple endpoints can be\nattached.',
   ),
   CatalogEntry(
     tfType: 'azurerm_traffic_manager_profile',
@@ -32881,7 +33490,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_traffic_manager_profile`.',
+    docComment:
+        'Factory wrapper for `azurerm_traffic_manager_profile`.\n\nUse this data source to access information about an existing Traffic Manager\nProfile.',
   ),
   CatalogEntry(
     tfType: 'azurerm_trusted_signing_account',
@@ -32986,7 +33596,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['VirtualDesktopApplicationCommandLineArgumentPolicy'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_desktop_application`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_desktop_application`.\n\nManages a Virtual Desktop Application.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_desktop_application_group',
@@ -33009,7 +33620,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>['VirtualDesktopApplicationGroupType'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_virtual_desktop_application_group`.',
+        'Factory wrapper for `azurerm_virtual_desktop_application_group`.\n\nManages a Virtual Desktop Application Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_desktop_application_group',
@@ -33060,7 +33671,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'VirtualDesktopHostPoolDayOfWeek',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_desktop_host_pool`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_desktop_host_pool`.\n\nManages a Virtual Desktop Host Pool.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_desktop_host_pool',
@@ -33071,7 +33683,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_desktop_host_pool`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_desktop_host_pool`.\n\nUse this data source to access information about an existing Virtual Desktop\nHost Pool.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_desktop_host_pool_registration_info',
@@ -33084,7 +33697,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['token'],
     docComment:
-        'Factory wrapper for `azurerm_virtual_desktop_host_pool_registration_info`.',
+        'Factory wrapper for `azurerm_virtual_desktop_host_pool_registration_info`.\n\nManages the Registration Info for a Virtual Desktop Host Pool.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_desktop_scaling_plan',
@@ -33116,7 +33729,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'VirtualDesktopScalingPlanRampUpLoadBalancingAlgorithm',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_desktop_scaling_plan`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_desktop_scaling_plan`.\n\nManages a Virtual Desktop Scaling Plan.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_desktop_scaling_plan_host_pool_association',
@@ -33134,7 +33748,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_virtual_desktop_scaling_plan_host_pool_association`.',
+        'Factory wrapper for `azurerm_virtual_desktop_scaling_plan_host_pool_association`.\n\nManages a Virtual Desktop Scaling Plan Host Pool Association.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_desktop_workspace',
@@ -33154,7 +33768,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_desktop_workspace`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_desktop_workspace`.\n\nManages a Virtual Desktop Workspace.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_desktop_workspace',
@@ -33182,7 +33797,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_virtual_desktop_workspace_application_group_association`.',
+        'Factory wrapper for `azurerm_virtual_desktop_workspace_application_group_association`.\n\nManages a Virtual Desktop Workspace Application Group Association.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_hub',
@@ -33210,7 +33825,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'VirtualHubRoute',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_hub`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_hub`.\n\nManages a Virtual Hub within a Virtual WAN.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_hub',
@@ -33221,7 +33837,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_hub`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_hub`.\n\nUses this data source to access information about an existing Virtual Hub.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_hub_bgp_connection',
@@ -33239,7 +33856,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_hub_bgp_connection`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_hub_bgp_connection`.\n\nManages a BGP Connection for a Virtual Hub.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_hub_connection',
@@ -33262,7 +33880,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'VirtualHubConnectionStaticVnetRoute',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_hub_connection`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_hub_connection`.\n\nManages a Connection for a Virtual Hub.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_hub_connection',
@@ -33278,7 +33897,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_hub_connection`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_hub_connection`.\n\nUses this data source to access information about an existing Virtual Hub\nConnection.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_hub_ip',
@@ -33297,7 +33917,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['VirtualHubIpPrivateIpAllocationMethod'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_hub_ip`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_hub_ip`.\n\nManages a Virtual Hub IP. This resource is also known as a Route Server.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_hub_route_table',
@@ -33318,7 +33939,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'VirtualHubRouteTableNextHopType',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_hub_route_table`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_hub_route_table`.\n\nManages a Virtual Hub Route Table.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_hub_route_table',
@@ -33334,7 +33956,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_hub_route_table`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_hub_route_table`.\n\nUses this data source to access information about an existing Virtual Hub\nRoute Table.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_hub_route_table_route',
@@ -33356,7 +33979,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'VirtualHubRouteTableRouteNextHopType',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_hub_route_table_route`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_hub_route_table_route`.\n\nManages a Route in a Virtual Hub Route Table.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_hub_routing_intent',
@@ -33398,7 +34022,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_virtual_hub_security_partner_provider`.',
+        'Factory wrapper for `azurerm_virtual_hub_security_partner_provider`.\n\nManages a Security Partner Provider which could be associated with Virtual\nHub.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_machine',
@@ -33466,7 +34090,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'os_profile.admin_password',
       'os_profile_windows_config.additional_unattend_config.content',
     ],
-    docComment: 'Factory wrapper for `azurerm_virtual_machine`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_machine`.\n\nManages a Virtual Machine.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_machine',
@@ -33477,7 +34102,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_machine`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_machine`.\n\nUse this data source to access information about an existing Virtual\nMachine.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_machine_automanage_configuration_assignment',
@@ -33518,7 +34144,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_virtual_machine_data_disk_attachment`.',
+        'Factory wrapper for `azurerm_virtual_machine_data_disk_attachment`.\n\nManages attaching a Disk to a Virtual Machine.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_machine_extension',
@@ -33548,7 +34174,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'VirtualMachineExtensionProtectedSettingsFromKeyVault',
     ],
     sensitiveFields: <String>['protected_settings'],
-    docComment: 'Factory wrapper for `azurerm_virtual_machine_extension`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_machine_extension`.\n\nManages a Virtual Machine Extension to provide post deployment configuration\nand run automated tasks.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_machine_gallery_application_assignment',
@@ -33619,7 +34246,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'VirtualMachinePacketCaptureStorageLocation',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_machine_packet_capture`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_machine_packet_capture`.\n\nConfigures Network Packet Capturing against a Virtual Machine using a\nNetwork Watcher.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_machine_restore_point',
@@ -33781,7 +34409,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'os_profile.admin_password',
       'os_profile_windows_config.additional_unattend_config.content',
     ],
-    docComment: 'Factory wrapper for `azurerm_virtual_machine_scale_set`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_machine_scale_set`.\n\nManages a Virtual Machine Scale Set.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_machine_scale_set',
@@ -33792,7 +34421,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_machine_scale_set`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_machine_scale_set`.\n\nUse this data source to access information about an existing Virtual Machine\nScale Set.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_machine_scale_set_extension',
@@ -33824,7 +34454,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['protected_settings'],
     docComment:
-        'Factory wrapper for `azurerm_virtual_machine_scale_set_extension`.',
+        'Factory wrapper for `azurerm_virtual_machine_scale_set_extension`.\n\nManages an Extension for a Virtual Machine Scale Set.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_machine_scale_set_packet_capture',
@@ -33855,7 +34485,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_virtual_machine_scale_set_packet_capture`.',
+        'Factory wrapper for `azurerm_virtual_machine_scale_set_packet_capture`.\n\nConfigures Network Packet Capturing against a Virtual Machine Scale Set\nusing a Network Watcher.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_machine_scale_set_standby_pool',
@@ -33916,7 +34546,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'VirtualNetworkIpAddressPool',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_network`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_network`.\n\nManages a Virtual Network including any configured subnets. Each subnet can\noptionally be configured with a security group to be associated with the\nsubnet.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_network',
@@ -33927,7 +34558,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_network`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_network`.\n\nUse this data source to access information about an existing Virtual\nNetwork.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_network_dns_servers',
@@ -33938,7 +34570,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'dnsServers', 'virtualNetworkId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_network_dns_servers`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_network_dns_servers`.\n\nManages the DNS servers associated with a Virtual Network.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_network_gateway',
@@ -34005,7 +34638,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'vpn_client_configuration.radius_server.secret',
       'vpn_client_configuration.radius_server_secret',
     ],
-    docComment: 'Factory wrapper for `azurerm_virtual_network_gateway`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_network_gateway`.\n\nManages a Virtual Network Gateway to establish secure, cross-premises\nconnectivity.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_network_gateway',
@@ -34016,7 +34650,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_network_gateway`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_network_gateway`.\n\nUse this data source to access information about an existing Virtual Network\nGateway.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_network_gateway_connection',
@@ -34069,7 +34704,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['authorization_key', 'shared_key'],
     docComment:
-        'Factory wrapper for `azurerm_virtual_network_gateway_connection`.',
+        'Factory wrapper for `azurerm_virtual_network_gateway_connection`.\n\nManages a connection in an existing Virtual Network Gateway.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_network_gateway_connection',
@@ -34082,7 +34717,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_virtual_network_gateway_connection`.',
+        'Factory wrapper for `azurerm_virtual_network_gateway_connection`.\n\nUse this data source to access information about an existing Virtual Network\nGateway Connection.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_network_gateway_nat_rule',
@@ -34109,7 +34744,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_virtual_network_gateway_nat_rule`.',
+        'Factory wrapper for `azurerm_virtual_network_gateway_nat_rule`.\n\nManages a Virtual Network Gateway NAT Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_network_peering',
@@ -34135,7 +34770,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_network_peering`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_network_peering`.\n\nManages a Virtual Network peering which allows resources to access other\nresources in the linked Virtual Network.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_network_peering',
@@ -34167,7 +34803,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['VirtualWanOffice365LocalBreakoutCategory'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_wan`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_wan`.\n\nManages a Virtual WAN.',
   ),
   CatalogEntry(
     tfType: 'azurerm_virtual_wan',
@@ -34178,7 +34815,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_virtual_wan`.',
+    docComment:
+        'Factory wrapper for `azurerm_virtual_wan`.\n\nUse this data source to access information about an existing Virtual Wan.',
   ),
   CatalogEntry(
     tfType: 'azurerm_vmware_cluster',
@@ -34195,7 +34833,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['VmwareClusterSkuName'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_vmware_cluster`.',
+    docComment:
+        'Factory wrapper for `azurerm_vmware_cluster`.\n\nManages an Azure VMware Solution Cluster.',
   ),
   CatalogEntry(
     tfType: 'azurerm_vmware_express_route_authorization',
@@ -34208,7 +34847,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['express_route_authorization_key'],
     docComment:
-        'Factory wrapper for `azurerm_vmware_express_route_authorization`.',
+        'Factory wrapper for `azurerm_vmware_express_route_authorization`.\n\nManages an Azure VMware Solution ExpressRoute Circuit Authorization.',
   ),
   CatalogEntry(
     tfType: 'azurerm_vmware_netapp_volume_attachment',
@@ -34251,7 +34890,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'VmwarePrivateCloudManagementCluster',
     ],
     sensitiveFields: <String>['nsxt_password', 'vcenter_password'],
-    docComment: 'Factory wrapper for `azurerm_vmware_private_cloud`.',
+    docComment:
+        'Factory wrapper for `azurerm_vmware_private_cloud`.\n\nManages an Azure VMware Solution Private Cloud.',
   ),
   CatalogEntry(
     tfType: 'azurerm_vmware_private_cloud',
@@ -34262,7 +34902,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_vmware_private_cloud`.',
+    docComment:
+        'Factory wrapper for `azurerm_vmware_private_cloud`.\n\nUse this data source to access information about an existing Azure VMware\nSolution Private Cloud.',
   ),
   CatalogEntry(
     tfType: 'azurerm_vpn_gateway',
@@ -34289,7 +34930,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'VpnGatewayInstance1BgpPeeringAddress',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_vpn_gateway`.',
+    docComment:
+        'Factory wrapper for `azurerm_vpn_gateway`.\n\nManages a VPN Gateway within a Virtual Hub, which enables Site-to-Site\ncommunication.',
   ),
   CatalogEntry(
     tfType: 'azurerm_vpn_gateway',
@@ -34300,7 +34942,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'name', 'resourceGroupName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_vpn_gateway`.',
+    docComment:
+        'Factory wrapper for `azurerm_vpn_gateway`.\n\nUse this data source to access information about an existing VPN Gateway\nwithin a Virtual Hub.',
   ),
   CatalogEntry(
     tfType: 'azurerm_vpn_gateway_connection',
@@ -34335,7 +34978,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'VpnGatewayConnectionPfsGroup',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_vpn_gateway_connection`.',
+    docComment:
+        'Factory wrapper for `azurerm_vpn_gateway_connection`.\n\nManages a VPN Gateway Connection.',
   ),
   CatalogEntry(
     tfType: 'azurerm_vpn_gateway_nat_rule',
@@ -34361,7 +35005,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'VpnGatewayNatRuleInternalMapping',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_vpn_gateway_nat_rule`.',
+    docComment:
+        'Factory wrapper for `azurerm_vpn_gateway_nat_rule`.\n\nManages a VPN Gateway NAT Rule.',
   ),
   CatalogEntry(
     tfType: 'azurerm_vpn_server_configuration',
@@ -34402,7 +35047,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'VpnServerConfigurationServerRootCertificate',
     ],
     sensitiveFields: <String>['radius.server.secret'],
-    docComment: 'Factory wrapper for `azurerm_vpn_server_configuration`.',
+    docComment:
+        'Factory wrapper for `azurerm_vpn_server_configuration`.\n\nManages a VPN Server Configuration.',
   ),
   CatalogEntry(
     tfType: 'azurerm_vpn_server_configuration',
@@ -34436,7 +35082,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_vpn_server_configuration_policy_group`.',
+        'Factory wrapper for `azurerm_vpn_server_configuration_policy_group`.\n\nManages a VPN Server Configuration Policy Group.',
   ),
   CatalogEntry(
     tfType: 'azurerm_vpn_site',
@@ -34464,7 +35110,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'VpnSiteTrafficCategory',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_vpn_site`.',
+    docComment:
+        'Factory wrapper for `azurerm_vpn_site`.\n\nManages a VPN Site.',
   ),
   CatalogEntry(
     tfType: 'azurerm_web_app_active_slot',
@@ -34551,7 +35198,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_web_application_firewall_policy`.',
+        'Factory wrapper for `azurerm_web_application_firewall_policy`.\n\nManages an Azure Web Application Firewall Policy instance.',
   ),
   CatalogEntry(
     tfType: 'azurerm_web_application_firewall_policy',
@@ -34568,7 +35215,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_web_application_firewall_policy`.',
+        'Factory wrapper for `azurerm_web_application_firewall_policy`.\n\nUse this data source to access information about an existing Web Application\nFirewall Policy.',
   ),
   CatalogEntry(
     tfType: 'azurerm_web_pubsub',
@@ -34602,7 +35249,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_access_key',
       'secondary_connection_string',
     ],
-    docComment: 'Factory wrapper for `azurerm_web_pubsub`.',
+    docComment:
+        'Factory wrapper for `azurerm_web_pubsub`.\n\nManages an Azure Web PubSub Service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_web_pubsub',
@@ -34618,7 +35266,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'secondary_access_key',
       'secondary_connection_string',
     ],
-    docComment: 'Factory wrapper for `azurerm_web_pubsub`.',
+    docComment:
+        'Factory wrapper for `azurerm_web_pubsub`.\n\nUse this data source to access information about an existing Azure Web\nPubsub service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_web_pubsub_custom_certificate',
@@ -34675,7 +35324,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'WebPubsubHubSystemEventNameFilter',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_web_pubsub_hub`.',
+    docComment:
+        'Factory wrapper for `azurerm_web_pubsub_hub`.\n\nManages the hub settings for a Web Pubsub.',
   ),
   CatalogEntry(
     tfType: 'azurerm_web_pubsub_network_acl',
@@ -34701,7 +35351,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'WebPubsubNetworkAclPublicNetworkDeniedRequestTypes',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `azurerm_web_pubsub_network_acl`.',
+    docComment:
+        'Factory wrapper for `azurerm_web_pubsub_network_acl`.\n\nManages the Network ACL for a Web Pubsub.',
   ),
   CatalogEntry(
     tfType: 'azurerm_web_pubsub_private_link_resource',
@@ -34713,7 +35364,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_web_pubsub_private_link_resource`.',
+        'Factory wrapper for `azurerm_web_pubsub_private_link_resource`.\n\nUse this data source to access information about the Private Link Resource\nsupported by the Web Pubsub Resource.',
   ),
   CatalogEntry(
     tfType: 'azurerm_web_pubsub_shared_private_link_resource',
@@ -34733,7 +35384,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `azurerm_web_pubsub_shared_private_link_resource`.',
+        'Factory wrapper for `azurerm_web_pubsub_shared_private_link_resource`.\n\nManages the Shared Private Link Resource for a Web Pubsub service.',
   ),
   CatalogEntry(
     tfType: 'azurerm_web_pubsub_socketio',
@@ -35193,7 +35844,8 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'admin_password',
       'custom_data',
     ],
-    docComment: 'Factory wrapper for `azurerm_windows_virtual_machine`.',
+    docComment:
+        'Factory wrapper for `azurerm_windows_virtual_machine`.\n\nManages a Windows Virtual Machine.',
   ),
   CatalogEntry(
     tfType: 'azurerm_windows_virtual_machine_scale_set',
@@ -35324,7 +35976,7 @@ const List<CatalogEntry> terradartAzureCatalog = <CatalogEntry>[
       'extension.protected_settings',
     ],
     docComment:
-        'Factory wrapper for `azurerm_windows_virtual_machine_scale_set`.',
+        'Factory wrapper for `azurerm_windows_virtual_machine_scale_set`.\n\nManages a Windows Virtual Machine Scale Set.',
   ),
   CatalogEntry(
     tfType: 'azurerm_windows_web_app',

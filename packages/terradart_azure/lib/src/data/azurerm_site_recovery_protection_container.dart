@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermSiteRecoveryProtectionContainerSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_site_recovery_protection_container`.
+///
+/// Use this data source to access information about an existing Site Recovery
+/// services protection container.
 final class DataAzurermSiteRecoveryProtectionContainer extends Data {
   static const String tfType = 'azurerm_site_recovery_protection_container';
 

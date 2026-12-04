@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermDataProtectionBackupVaultSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_data_protection_backup_vault`.
+///
+/// Use this data source to access information about an existing Backup Vault.
 final class DataAzurermDataProtectionBackupVault extends Data {
   static const String tfType = 'azurerm_data_protection_backup_vault';
 

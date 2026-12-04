@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermClientConfigSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_client_config`.
+///
+/// Use this data source to access the configuration of the AzureRM provider.
 final class DataAzurermClientConfig extends Data {
   static const String tfType = 'azurerm_client_config';
 

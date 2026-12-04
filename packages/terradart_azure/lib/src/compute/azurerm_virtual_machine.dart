@@ -726,6 +726,8 @@ extension type const VirtualMachineOsType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_virtual_machine`.
+///
+/// Manages a Virtual Machine.
 final class AzurermVirtualMachine extends Resource {
   static const String tfType = 'azurerm_virtual_machine';
 

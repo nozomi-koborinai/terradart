@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermDataShareAccountSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_data_share_account`.
+///
+/// Use this data source to access information about an existing Data Share
+/// Account.
 final class DataAzurermDataShareAccount extends Data {
   static const String tfType = 'azurerm_data_share_account';
 

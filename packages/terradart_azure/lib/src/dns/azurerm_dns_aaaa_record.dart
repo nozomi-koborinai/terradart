@@ -82,6 +82,8 @@ final class DnsAaaaRecordTargetResourceId extends DnsAaaaRecordTarget {
 }
 
 /// Factory wrapper for `azurerm_dns_aaaa_record`.
+///
+/// Enables you to manage DNS AAAA Records within Azure DNS.
 final class AzurermDnsAaaaRecord extends Resource {
   static const String tfType = 'azurerm_dns_aaaa_record';
 

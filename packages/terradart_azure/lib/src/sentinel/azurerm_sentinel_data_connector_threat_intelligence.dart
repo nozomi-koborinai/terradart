@@ -8,6 +8,8 @@ const Set<String> _azurermSentinelDataConnectorThreatIntelligenceSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_sentinel_data_connector_threat_intelligence`.
+///
+/// Manages a Threat Intelligence Data Connector.
 final class AzurermSentinelDataConnectorThreatIntelligence extends Resource {
   static const String tfType =
       'azurerm_sentinel_data_connector_threat_intelligence';

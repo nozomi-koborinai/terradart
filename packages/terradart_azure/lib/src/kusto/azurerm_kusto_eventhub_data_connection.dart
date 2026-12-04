@@ -136,6 +136,9 @@ extension type const KustoEventhubDataConnectionDatabaseRoutingType._(
 }
 
 /// Factory wrapper for `azurerm_kusto_eventhub_data_connection`.
+///
+/// Manages a Kusto (also known as Azure Data Explorer) EventHub Data
+/// Connection.
 final class AzurermKustoEventhubDataConnection extends Resource {
   static const String tfType = 'azurerm_kusto_eventhub_data_connection';
 

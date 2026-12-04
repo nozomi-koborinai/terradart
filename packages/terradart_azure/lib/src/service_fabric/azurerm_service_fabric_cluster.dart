@@ -740,6 +740,8 @@ final class ServiceFabricClusterHealthPolicy {
 }
 
 /// Factory wrapper for `azurerm_service_fabric_cluster`.
+///
+/// Manages a Service Fabric Cluster.
 final class AzurermServiceFabricCluster extends Resource {
   static const String tfType = 'azurerm_service_fabric_cluster';
 

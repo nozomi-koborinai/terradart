@@ -86,6 +86,8 @@ final class IothubEndpointEventhubConnectionEndpointUri
 }
 
 /// Factory wrapper for `azurerm_iothub_endpoint_eventhub`.
+///
+/// Manages an IotHub EventHub Endpoint.
 final class AzurermIothubEndpointEventhub extends Resource {
   static const String tfType = 'azurerm_iothub_endpoint_eventhub';
 

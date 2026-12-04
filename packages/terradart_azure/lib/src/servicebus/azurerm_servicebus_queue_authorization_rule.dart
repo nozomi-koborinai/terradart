@@ -14,6 +14,8 @@ const Set<String> _azurermServicebusQueueAuthorizationRuleSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_servicebus_queue_authorization_rule`.
+///
+/// Manages an Authorization Rule for a ServiceBus Queue.
 final class AzurermServicebusQueueAuthorizationRule extends Resource {
   static const String tfType = 'azurerm_servicebus_queue_authorization_rule';
 

@@ -7,6 +7,9 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermBlueprintPublishedVersionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_blueprint_published_version`.
+///
+/// Use this data source to access information about an existing Blueprint
+/// Published Version.
 final class DataAzurermBlueprintPublishedVersion extends Data {
   static const String tfType = 'azurerm_blueprint_published_version';
 

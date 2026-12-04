@@ -9,6 +9,8 @@ _azurermVirtualDesktopWorkspaceApplicationGroupAssociationSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_virtual_desktop_workspace_application_group_association`.
+///
+/// Manages a Virtual Desktop Workspace Application Group Association.
 final class AzurermVirtualDesktopWorkspaceApplicationGroupAssociation
     extends Resource {
   static const String tfType =

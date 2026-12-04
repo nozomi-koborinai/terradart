@@ -8,6 +8,8 @@ const Set<String> _azurermLogAnalyticsClusterCustomerManagedKeySensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_log_analytics_cluster_customer_managed_key`.
+///
+/// Manages a Log Analytics Cluster Customer Managed Key.
 final class AzurermLogAnalyticsClusterCustomerManagedKey extends Resource {
   static const String tfType =
       'azurerm_log_analytics_cluster_customer_managed_key';

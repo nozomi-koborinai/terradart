@@ -8,6 +8,9 @@ const Set<String> _azurermCosmosdbRestorableDatabaseAccountsSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_cosmosdb_restorable_database_accounts`.
+///
+/// Use this data source to access information about Cosmos DB Restorable
+/// Database Accounts.
 final class DataAzurermCosmosdbRestorableDatabaseAccounts extends Data {
   static const String tfType = 'azurerm_cosmosdb_restorable_database_accounts';
 

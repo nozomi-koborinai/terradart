@@ -77,6 +77,8 @@ final class HealthcareDicomServiceStorage {
 }
 
 /// Factory wrapper for `azurerm_healthcare_dicom_service`.
+///
+/// Manages a Healthcare DICOM Service.
 final class AzurermHealthcareDicomService extends Resource {
   static const String tfType = 'azurerm_healthcare_dicom_service';
 

@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermIpGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_ip_group`.
+///
+/// Manages an IP group that contains a list of CIDRs and/or IP addresses.
 final class AzurermIpGroup extends Resource {
   static const String tfType = 'azurerm_ip_group';
 

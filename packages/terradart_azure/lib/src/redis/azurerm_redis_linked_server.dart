@@ -23,6 +23,8 @@ extension type const RedisLinkedServerRole._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_redis_linked_server`.
+///
+/// Manages a Redis Linked Server (i.e. Geo Location).
 final class AzurermRedisLinkedServer extends Resource {
   static const String tfType = 'azurerm_redis_linked_server';
 

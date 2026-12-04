@@ -52,6 +52,8 @@ final class TrafficManagerAzureEndpointSubnet {
 }
 
 /// Factory wrapper for `azurerm_traffic_manager_azure_endpoint`.
+///
+/// Manages an Azure Endpoint within a Traffic Manager Profile.
 final class AzurermTrafficManagerAzureEndpoint extends Resource {
   static const String tfType = 'azurerm_traffic_manager_azure_endpoint';
 

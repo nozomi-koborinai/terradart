@@ -52,6 +52,8 @@ extension type const PowerbiEmbeddedSkuName._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_powerbi_embedded`.
+///
+/// Manages a PowerBI Embedded.
 final class AzurermPowerbiEmbedded extends Resource {
   static const String tfType = 'azurerm_powerbi_embedded';
 

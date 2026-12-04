@@ -252,6 +252,8 @@ extension type const LogicAppIntegrationAccountBatchConfigurationWeekday._(
 }
 
 /// Factory wrapper for `azurerm_logic_app_integration_account_batch_configuration`.
+///
+/// Manages a Logic App Integration Account Batch Configuration.
 final class AzurermLogicAppIntegrationAccountBatchConfiguration
     extends Resource {
   static const String tfType =

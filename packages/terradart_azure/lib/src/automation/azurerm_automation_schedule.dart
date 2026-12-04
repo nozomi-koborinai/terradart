@@ -214,6 +214,8 @@ extension type const AutomationScheduleDay._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_automation_schedule`.
+///
+/// Manages an Automation Schedule.
 final class AzurermAutomationSchedule extends Resource {
   static const String tfType = 'azurerm_automation_schedule';
 

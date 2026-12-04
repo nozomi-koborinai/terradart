@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermVirtualNetworkGatewaySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_virtual_network_gateway`.
+///
+/// Use this data source to access information about an existing Virtual Network
+/// Gateway.
 final class DataAzurermVirtualNetworkGateway extends Data {
   static const String tfType = 'azurerm_virtual_network_gateway';
 

@@ -8,6 +8,8 @@ const Set<String> _azurermMssqlDatabaseExtendedAuditingPolicySensitive =
     <String>{'storage_account_access_key'};
 
 /// Factory wrapper for `azurerm_mssql_database_extended_auditing_policy`.
+///
+/// Manages an MS SQL Database Extended Auditing Policy.
 final class AzurermMssqlDatabaseExtendedAuditingPolicy extends Resource {
   static const String tfType =
       'azurerm_mssql_database_extended_auditing_policy';

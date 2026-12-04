@@ -384,6 +384,9 @@ final class DataFactoryLinkedServiceSftpKeyVaultPrivateKeyPassphrase {
 }
 
 /// Factory wrapper for `azurerm_data_factory_linked_service_sftp`.
+///
+/// Manages a Linked Service (connection) between an SFTP Server and Azure Data
+/// Factory.
 final class AzurermDataFactoryLinkedServiceSftp extends Resource {
   static const String tfType = 'azurerm_data_factory_linked_service_sftp';
 

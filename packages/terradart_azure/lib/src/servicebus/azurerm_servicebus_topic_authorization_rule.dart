@@ -14,6 +14,8 @@ const Set<String> _azurermServicebusTopicAuthorizationRuleSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_servicebus_topic_authorization_rule`.
+///
+/// Manages a ServiceBus Topic authorization Rule within a ServiceBus Topic.
 final class AzurermServicebusTopicAuthorizationRule extends Resource {
   static const String tfType = 'azurerm_servicebus_topic_authorization_rule';
 

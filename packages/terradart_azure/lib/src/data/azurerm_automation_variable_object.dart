@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermAutomationVariableObjectSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_automation_variable_object`.
+///
+/// Use this data source to access information about an existing Automation
+/// Object Variable.
 final class DataAzurermAutomationVariableObject extends Data {
   static const String tfType = 'azurerm_automation_variable_object';
 

@@ -10,6 +10,8 @@ const Set<String> _azurermMssqlServerExtendedAuditingPolicySensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_mssql_server_extended_auditing_policy`.
+///
+/// Manages an MS SQL Server Extended Auditing Policy.
 final class AzurermMssqlServerExtendedAuditingPolicy extends Resource {
   static const String tfType = 'azurerm_mssql_server_extended_auditing_policy';
 

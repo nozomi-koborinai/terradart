@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermCdnFrontdoorOriginGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_cdn_frontdoor_origin_group`.
+///
+/// Use this data source to access information about an existing Front Door
+/// (standard/premium) Origin Group.
 final class DataAzurermCdnFrontdoorOriginGroup extends Data {
   static const String tfType = 'azurerm_cdn_frontdoor_origin_group';
 

@@ -44,6 +44,8 @@ extension type const LbProbeProtocol._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_lb_probe`.
+///
+/// Manages a LoadBalancer Probe Resource.
 final class AzurermLbProbe extends Resource {
   static const String tfType = 'azurerm_lb_probe';
 

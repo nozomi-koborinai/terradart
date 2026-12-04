@@ -11,6 +11,8 @@ const Set<String> _azurermExpressRoutePortAuthorizationSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_express_route_port_authorization`.
+///
+/// Manages an ExpressRoute Port Authorization.
 final class AzurermExpressRoutePortAuthorization extends Resource {
   static const String tfType = 'azurerm_express_route_port_authorization';
 

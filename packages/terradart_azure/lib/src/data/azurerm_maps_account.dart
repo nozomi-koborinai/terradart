@@ -12,6 +12,9 @@ const Set<String> _azurermMapsAccountSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_maps_account`.
+///
+/// Use this data source to access information about an existing Azure Maps
+/// Account.
 final class DataAzurermMapsAccount extends Data {
   static const String tfType = 'azurerm_maps_account';
 

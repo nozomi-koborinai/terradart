@@ -8,6 +8,8 @@ const Set<String> _azurermCognitiveAccountCustomerManagedKeySensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_cognitive_account_customer_managed_key`.
+///
+/// Manages a Customer Managed Key for a Cognitive Services Account.
 final class AzurermCognitiveAccountCustomerManagedKey extends Resource {
   static const String tfType = 'azurerm_cognitive_account_customer_managed_key';
 

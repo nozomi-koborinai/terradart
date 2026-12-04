@@ -123,6 +123,8 @@ final class DedicatedHardwareSecurityModuleNetworkProfile {
 }
 
 /// Factory wrapper for `azurerm_dedicated_hardware_security_module`.
+///
+/// Manages a Dedicated Hardware Security Module.
 final class AzurermDedicatedHardwareSecurityModule extends Resource {
   static const String tfType = 'azurerm_dedicated_hardware_security_module';
 

@@ -75262,6 +75262,265 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       ],
     ),
     MigrateEntry(
+      tfType: 'azurerm_machine_learning_registry',
+      className: 'AzurermMachineLearningRegistry',
+      barrel: 'machine_learning',
+      kind: CatalogKind.resource,
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'location',
+          dartName: 'location',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'public_network_access',
+          dartName: 'publicNetworkAccess',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'MachineLearningRegistryPublicNetworkAccess',
+        ),
+        MigrateSlot(
+          tfName: 'resource_group_name',
+          dartName: 'resourceGroupName',
+          kind: MigrateSlotKind.reference,
+          required: true,
+          dartType: 'AzurermResourceGroup',
+          attribute: 'name',
+        ),
+        MigrateSlot(
+          tfName:
+              'system_created_storage_account_hierarchical_namespace_enabled',
+          dartName: 'systemCreatedStorageAccountHierarchicalNamespaceEnabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'system_created_storage_account_type',
+          dartName: 'systemCreatedStorageAccountType',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'MachineLearningRegistrySystemCreatedStorageAccountType',
+        ),
+        MigrateSlot(
+          tfName: 'tags',
+          dartName: 'tags',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'Map<String, String>',
+        ),
+        MigrateSlot(
+          tfName: 'identity',
+          dartName: 'identity',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          helper: 'MachineLearningRegistryIdentity',
+        ),
+        MigrateSlot(
+          tfName: 'replication_region',
+          dartName: 'replicationRegion',
+          kind: MigrateSlotKind.helper,
+          required: false,
+          repeated: true,
+          wrapped: false,
+          helper: 'MachineLearningRegistryReplicationRegion',
+        ),
+      ],
+      getters: <MigrateGetter>[
+        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
+        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
+        MigrateGetter(
+          tfName: 'discovery_url',
+          dartName: 'discoveryUrl',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'intellectual_property_publisher',
+          dartName: 'intellectualPropertyPublisher',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'machine_learning_flow_registry_uri',
+          dartName: 'machineLearningFlowRegistryUri',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'managed_resource_group_id',
+          dartName: 'managedResourceGroupId',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'system_created_container_registry_id',
+          dartName: 'systemCreatedContainerRegistryId',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'system_created_container_registry_name',
+          dartName: 'systemCreatedContainerRegistryName',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'system_created_storage_account_id',
+          dartName: 'systemCreatedStorageAccountId',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'system_created_storage_account_name',
+          dartName: 'systemCreatedStorageAccountName',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'location',
+          dartName: 'location',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'public_network_access',
+          dartName: 'publicNetworkAccess',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'resource_group_name',
+          dartName: 'resourceGroupName',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName:
+              'system_created_storage_account_hierarchical_namespace_enabled',
+          dartName: 'systemCreatedStorageAccountHierarchicalNamespaceEnabled',
+          dartType: 'bool',
+        ),
+        MigrateGetter(
+          tfName: 'system_created_storage_account_type',
+          dartName: 'systemCreatedStorageAccountType',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'tags',
+          dartName: 'tags',
+          dartType: 'Map<String, String>',
+        ),
+      ],
+    ),
+    MigrateEntry(
+      tfType: 'azurerm_machine_learning_registry',
+      className: 'DataAzurermMachineLearningRegistry',
+      barrel: 'machine_learning',
+      kind: CatalogKind.dataSource,
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'resource_group_name',
+          dartName: 'resourceGroupName',
+          kind: MigrateSlotKind.reference,
+          required: true,
+          dartType: 'AzurermResourceGroup',
+          attribute: 'name',
+        ),
+      ],
+      getters: <MigrateGetter>[
+        MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
+        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
+        MigrateGetter(
+          tfName: 'discovery_url',
+          dartName: 'discoveryUrl',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'identity',
+          dartName: 'identity',
+          dartType: 'List<Map<String, Object?>>',
+        ),
+        MigrateGetter(
+          tfName: 'intellectual_property_publisher',
+          dartName: 'intellectualPropertyPublisher',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'location',
+          dartName: 'location',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'machine_learning_flow_registry_uri',
+          dartName: 'machineLearningFlowRegistryUri',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'managed_resource_group_id',
+          dartName: 'managedResourceGroupId',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'public_network_access',
+          dartName: 'publicNetworkAccess',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'replication_regions',
+          dartName: 'replicationRegions',
+          dartType: 'List<Map<String, Object?>>',
+        ),
+        MigrateGetter(
+          tfName: 'system_created_container_registry_id',
+          dartName: 'systemCreatedContainerRegistryId',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'system_created_container_registry_name',
+          dartName: 'systemCreatedContainerRegistryName',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName:
+              'system_created_storage_account_hierarchical_namespace_enabled',
+          dartName: 'systemCreatedStorageAccountHierarchicalNamespaceEnabled',
+          dartType: 'bool',
+        ),
+        MigrateGetter(
+          tfName: 'system_created_storage_account_id',
+          dartName: 'systemCreatedStorageAccountId',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'system_created_storage_account_name',
+          dartName: 'systemCreatedStorageAccountName',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'system_created_storage_account_type',
+          dartName: 'systemCreatedStorageAccountType',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'tags',
+          dartName: 'tags',
+          dartType: 'Map<String, String>',
+        ),
+        MigrateGetter(
+          tfName: 'resource_group_name',
+          dartName: 'resourceGroupName',
+          dartType: 'String',
+        ),
+      ],
+    ),
+    MigrateEntry(
       tfType: 'azurerm_machine_learning_synapse_spark',
       className: 'AzurermMachineLearningSynapseSpark',
       barrel: 'machine_learning',
@@ -96855,9 +97114,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'license_model',
           dartName: 'licenseModel',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'OracleCloudVmClusterLicenseModel',
         ),
         MigrateSlot(
           tfName: 'local_backup_enabled',
@@ -105240,6 +105499,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'edge_zone',
+          dartName: 'edgeZone',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'ip_version',
           dartName: 'ipVersion',
           kind: MigrateSlotKind.enumValue,
@@ -105315,6 +105581,11 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateGetter(
           tfName: 'custom_ip_prefix_id',
           dartName: 'customIpPrefixId',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'edge_zone',
+          dartName: 'edgeZone',
           dartType: 'String',
         ),
         MigrateGetter(
@@ -166526,6 +166797,13 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'last_commit_id',
+          dartName: 'lastCommitId',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'publishing_enabled',
           dartName: 'publishingEnabled',
           kind: MigrateSlotKind.scalar,
@@ -197415,6 +197693,53 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'MachineLearningRegistryIdentity': MigrateHelper(
+      className: 'MachineLearningRegistryIdentity',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'identity_ids',
+          dartName: 'identityIds',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
+          tfName: 'type',
+          dartName: 'type',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          dartType: 'String',
+        ),
+      ],
+    ),
+    'MachineLearningRegistryReplicationRegion': MigrateHelper(
+      className: 'MachineLearningRegistryReplicationRegion',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'location',
+          dartName: 'location',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName:
+              'system_created_storage_account_hierarchical_namespace_enabled',
+          dartName: 'systemCreatedStorageAccountHierarchicalNamespaceEnabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'system_created_storage_account_type',
+          dartName: 'systemCreatedStorageAccountType',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType:
+              'MachineLearningRegistryReplicationRegionSystemCreatedStorageAccountType',
+        ),
+      ],
+    ),
     'MachineLearningSynapseSparkIdentity': MigrateHelper(
       className: 'MachineLearningSynapseSparkIdentity',
       slots: <MigrateSlot>[
@@ -207208,9 +207533,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'patching_mode',
           dartName: 'patchingMode',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'OracleExadataInfrastructurePatchingMode',
         ),
         MigrateSlot(
           tfName: 'preference',
@@ -243943,6 +244268,38 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'FastProd': 'fastprod',
       },
     ),
+    'MachineLearningRegistryPublicNetworkAccess': MigrateEnum(
+      name: 'MachineLearningRegistryPublicNetworkAccess',
+      members: <String, String>{'Enabled': 'enabled', 'Disabled': 'disabled'},
+    ),
+    'MachineLearningRegistryReplicationRegionSystemCreatedStorageAccountType':
+        MigrateEnum(
+          name:
+              'MachineLearningRegistryReplicationRegionSystemCreatedStorageAccountType',
+          members: <String, String>{
+            'Standard_LRS': 'standardLrs',
+            'Standard_GRS': 'standardGrs',
+            'Standard_RAGRS': 'standardRagrs',
+            'Standard_ZRS': 'standardZrs',
+            'Standard_GZRS': 'standardGzrs',
+            'Standard_RAGZRS': 'standardRagzrs',
+            'Premium_LRS': 'premiumLrs',
+            'Premium_ZRS': 'premiumZrs',
+          },
+        ),
+    'MachineLearningRegistrySystemCreatedStorageAccountType': MigrateEnum(
+      name: 'MachineLearningRegistrySystemCreatedStorageAccountType',
+      members: <String, String>{
+        'Standard_LRS': 'standardLrs',
+        'Standard_GRS': 'standardGrs',
+        'Standard_RAGRS': 'standardRagrs',
+        'Standard_ZRS': 'standardZrs',
+        'Standard_GZRS': 'standardGzrs',
+        'Standard_RAGZRS': 'standardRagzrs',
+        'Premium_LRS': 'premiumLrs',
+        'Premium_ZRS': 'premiumZrs',
+      },
+    ),
     'MachineLearningWorkspaceIsolationMode': MigrateEnum(
       name: 'MachineLearningWorkspaceIsolationMode',
       members: <String, String>{
@@ -246110,6 +246467,20 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'OneTime': 'onetime',
         'Weekly': 'weekly',
         'Yearly': 'yearly',
+      },
+    ),
+    'OracleCloudVmClusterLicenseModel': MigrateEnum(
+      name: 'OracleCloudVmClusterLicenseModel',
+      members: <String, String>{
+        'BringYourOwnLicense': 'bringyourownlicense',
+        'LicenseIncluded': 'licenseincluded',
+      },
+    ),
+    'OracleExadataInfrastructurePatchingMode': MigrateEnum(
+      name: 'OracleExadataInfrastructurePatchingMode',
+      members: <String, String>{
+        'ROLLING': 'rolling',
+        'NONROLLING': 'nonrolling',
       },
     ),
     'OrchestratedVirtualMachineScaleSetAction': MigrateEnum(

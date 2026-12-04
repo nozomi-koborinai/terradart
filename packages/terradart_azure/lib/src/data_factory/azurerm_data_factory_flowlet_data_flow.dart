@@ -229,6 +229,8 @@ final class DataFactoryFlowletDataFlowTransformation {
 }
 
 /// Factory wrapper for `azurerm_data_factory_flowlet_data_flow`.
+///
+/// Manages a Flowlet Data Flow inside an Azure Data Factory.
 final class AzurermDataFactoryFlowletDataFlow extends Resource {
   static const String tfType = 'azurerm_data_factory_flowlet_data_flow';
 

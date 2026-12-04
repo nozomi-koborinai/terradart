@@ -9,6 +9,9 @@ _azurermNetworkInterfaceApplicationGatewayBackendAddressPoolAssociationSensitive
     <String>{};
 
 /// Factory wrapper for `azurerm_network_interface_application_gateway_backend_address_pool_association`.
+///
+/// Manages the association between a Network Interface and an Application
+/// Gateway's Backend Address Pool.
 final class AzurermNetworkInterfaceApplicationGatewayBackendAddressPoolAssociation
     extends Resource {
   static const String tfType =

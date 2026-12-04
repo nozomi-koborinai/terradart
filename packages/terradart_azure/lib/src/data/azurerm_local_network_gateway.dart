@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermLocalNetworkGatewaySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_local_network_gateway`.
+///
+/// Use this data source to access information about an existing Local Network
+/// Gateway.
 final class DataAzurermLocalNetworkGateway extends Data {
   static const String tfType = 'azurerm_local_network_gateway';
 

@@ -57,6 +57,8 @@ extension type const MonitorPrivateLinkScopeQueryAccessMode._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_monitor_private_link_scope`.
+///
+/// Manages an Azure Monitor Private Link Scope.
 final class AzurermMonitorPrivateLinkScope extends Resource {
   static const String tfType = 'azurerm_monitor_private_link_scope';
 
