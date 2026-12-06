@@ -1,5 +1,3 @@
-// ignore_for_file: avoid_print
-
 import 'dart:io';
 
 import 'package:terradart_codegen/src/codegen/sealed_name_debt.dart';

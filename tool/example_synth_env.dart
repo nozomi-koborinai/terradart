@@ -1,5 +1,3 @@
-// ignore_for_file: avoid_print
-
 const exampleSynthEnvironment = {
   'GCP_PROJECT_ID': 'ci-test-project-id',
   'DB_PASSWORD': 'ci-synth-placeholder',

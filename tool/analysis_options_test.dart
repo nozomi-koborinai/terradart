@@ -1,5 +1,8 @@
 import 'dart:io';
 
+import 'package:analyzer/dart/analysis/features.dart';
+import 'package:analyzer/dart/analysis/utilities.dart';
+import 'package:analyzer/dart/ast/token.dart';
 import 'package:test/test.dart';
 import 'package:yaml/yaml.dart';
 
@@ -8,6 +11,10 @@ const _requiredStrictModes = [
   'strict-inference',
   'strict-raw-types',
 ];
+
+final _avoidPrintIgnore = RegExp(
+  r'^//\s*ignore(?:_for_file)?:\s*(?:[^,\n]+,\s*)*avoid_print(?:\s*,|\s*$)',
+);
 
 /// Violations in `packages/*/analysis_options.yaml`.
 ///
@@ -50,6 +57,35 @@ List<String> packageAnalysisOptionsViolations(
         }
       }
     }
+  }
+  return violations;
+}
+
+/// Returns violations for any per-file or inline `avoid_print` ignore comment
+/// in [source] (e.g. `// ignore_for_file: avoid_print`).
+List<String> avoidPrintIgnoreViolations(String path, String source) {
+  final parsed = parseString(
+    content: source,
+    featureSet: FeatureSet.latestLanguageVersion(),
+    throwIfDiagnostics: false,
+  );
+  final violations = <String>[];
+  Token? token = parsed.unit.beginToken;
+  while (token != null) {
+    Token? comment = token.precedingComments;
+    while (comment != null) {
+      final text = comment.lexeme.trim();
+      if (_avoidPrintIgnore.hasMatch(text)) {
+        final line = parsed.lineInfo.getLocation(comment.offset).lineNumber;
+        violations.add(
+          '$path:$line: "$text" is redundant — `avoid_print` is disabled for '
+          '`tool/` in `tool/analysis_options.yaml`; remove the ignore comment.',
+        );
+      }
+      comment = comment.next;
+    }
+    if (token.isEof) break;
+    token = token.next;
   }
   return violations;
 }
@@ -104,6 +140,74 @@ analyzer:
         optionsByPackage[name] = file.readAsStringSync();
       }
       expect(packageAnalysisOptionsViolations(optionsByPackage), isEmpty);
+    },
+  );
+
+  test('tool/analysis_options.yaml includes root and disables avoid_print', () {
+    final file = File('tool/analysis_options.yaml');
+    expect(file.existsSync(), isTrue);
+    final doc = loadYaml(file.readAsStringSync()) as YamlMap;
+    expect(doc['include'], '../analysis_options.yaml');
+    final linter = doc['linter'] as YamlMap?;
+    final rules = linter?['rules'] as YamlMap?;
+    expect(rules?['avoid_print'], isFalse);
+  });
+
+  test(
+    'avoidPrintIgnoreViolations catches standalone, inline, and list ignores',
+    () {
+      expect(
+        avoidPrintIgnoreViolations(
+          'tool/a.dart',
+          '// ignore_for_file: avoid_print\nvoid main() {}\n',
+        ),
+        [contains('tool/analysis_options.yaml')],
+      );
+      expect(
+        avoidPrintIgnoreViolations(
+          'tool/b.dart',
+          '// ignore_for_file: unused_import, avoid_print\nvoid main() {}\n',
+        ),
+        [contains('tool/analysis_options.yaml')],
+      );
+      expect(
+        avoidPrintIgnoreViolations(
+          'tool/c.dart',
+          "void main() {\n  print('hi'); // ignore: avoid_print\n}\n",
+        ),
+        [contains('tool/c.dart:2:')],
+      );
+      // String literals mentioning the comment are not flagged.
+      expect(
+        avoidPrintIgnoreViolations(
+          'tool/d.dart',
+          "const s = '// ignore_for_file: avoid_print';\n",
+        ),
+        isEmpty,
+      );
+    },
+  );
+
+  test(
+    'no Dart file under tool/ reintroduces per-file avoid_print ignores',
+    () {
+      final violations = <String>[];
+      final files =
+          Directory('tool')
+              .listSync(recursive: true)
+              .whereType<File>()
+              .where((f) => f.path.endsWith('.dart'))
+              .toList()
+            ..sort((a, b) => a.path.compareTo(b.path));
+      for (final file in files) {
+        violations.addAll(
+          avoidPrintIgnoreViolations(
+            file.path.replaceAll(r'\', '/'),
+            file.readAsStringSync(),
+          ),
+        );
+      }
+      expect(violations, isEmpty);
     },
   );
 }
