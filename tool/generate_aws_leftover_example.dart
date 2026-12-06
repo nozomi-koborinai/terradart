@@ -75,6 +75,7 @@ const awsLeftoverStack = LeftoverStackGenerator(
   requiredAtValidate: _requiredAtValidate,
   listCounts: _listCounts,
   maxDepth: 20,
+  filterByCatalog: true,
   fitBeforeType: true,
   typedMapLiterals: true,
   arnRepeatValue: _arnRepeat,

@@ -65,6 +65,7 @@ final class LeftoverStackGenerator implements CoverageStackGenerator {
     this.minListCount = const {},
     this.supportsSecretMap = false,
     this.maxDepth = 8,
+    this.filterByCatalog = false,
     this.fitBeforeType = false,
     this.typedMapLiterals = false,
     this.arnRepeatValue,
@@ -94,6 +95,9 @@ final class LeftoverStackGenerator implements CoverageStackGenerator {
   final Map<String, int> minListCount;
   final bool supportsSecretMap;
   final int maxDepth;
+
+  /// When true, only emits resource/data classes listed in `_catalog.g.dart`.
+  final bool filterByCatalog;
 
   /// When true, fits dummy values against the full parameter type before
   /// falling back to type-driven rendering (including `RefTo`, `List`, and
@@ -189,7 +193,9 @@ final class _LeftoverRenderer {
   var _insideHelper = false;
 
   RenderedStack render({required Set<String> exclude}) {
-    final catalogued = catalogClassNames(config.srcRoot);
+    final catalogued = config.filterByCatalog
+        ? catalogClassNames(config.srcRoot)
+        : null;
     final files =
         Directory(config.srcRoot)
             .listSync(recursive: true)
@@ -207,6 +213,11 @@ final class _LeftoverRenderer {
       parsedFiles[file.path] = _parseFile(file);
       _collectEnums(file.readAsStringSync());
     }
+    for (final sealed in config.sealedMember.keys) {
+      if (!_sealedVariants.containsKey(sealed)) {
+        throw StateError('sealedMember: no sealed type $sealed');
+      }
+    }
 
     final helpers = <String, _ClassInfo>{};
     final factories = <LeftoverFactory>[];
@@ -217,7 +228,8 @@ final class _LeftoverRenderer {
           helpers[cls.name] = cls;
         } else if (cls.kind == LeftoverKind.resource ||
             cls.kind == LeftoverKind.data) {
-          if (cls.tfType == null || !catalogued.contains(cls.name)) continue;
+          if (cls.tfType == null) continue;
+          if (catalogued != null && !catalogued.contains(cls.name)) continue;
           if (cls.kind == LeftoverKind.resource &&
               config.skipResourceTypes.contains(cls.tfType)) {
             continue;
