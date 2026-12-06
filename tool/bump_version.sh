@@ -301,6 +301,9 @@ for f in README.md \
          website/src/content/docs/docs/status.md \
          website/src/content/docs/docs/getting-started.mdx \
          website/src/content/docs/docs/why-terradart.md \
+         website/src/content/docs/docs/how-it-works.mdx \
+         website/src/content/docs/docs/how-its-built.mdx \
+         website/src/content/docs/docs/providers/*.md \
          cookbook/*/README.md; do
   [ -f "$f" ] || continue
   sed_inplace "s#${OLD_MINOR_RE}\\.x#${NEW_MINOR}.x#g" "$f"
@@ -351,7 +354,10 @@ STALE=$(
       website/src/content/docs/docs/index.md \
       website/src/content/docs/docs/status.md \
       website/src/content/docs/docs/getting-started.mdx \
-      website/src/content/docs/docs/why-terradart.md 2>/dev/null
+      website/src/content/docs/docs/why-terradart.md \
+      website/src/content/docs/docs/how-it-works.mdx \
+      website/src/content/docs/docs/how-its-built.mdx \
+      website/src/content/docs/docs/providers/*.md 2>/dev/null
   fi
 )
 set -e
