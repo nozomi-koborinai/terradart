@@ -62,11 +62,8 @@ String outputEnvironmentName(String name) => name
     .replaceAll('-', '_')
     .toUpperCase();
 
-String dartStringLiteral(String value) {
-  final needsEscape =
-      value.contains("'") || value.codeUnits.any((c) => c < 0x20 || c == 0x7f);
-  if (!needsEscape) return "r'$value'";
-  final buf = StringBuffer("'");
+String escapeDartStringBody(String value) {
+  final buf = StringBuffer();
   for (final rune in value.runes) {
     switch (rune) {
       case 0x5c:
@@ -89,6 +86,12 @@ String dartStringLiteral(String value) {
         }
     }
   }
-  buf.write("'");
   return buf.toString();
+}
+
+String dartStringLiteral(String value) {
+  final needsEscape =
+      value.contains("'") || value.codeUnits.any((c) => c < 0x20 || c == 0x7f);
+  if (!needsEscape) return "r'$value'";
+  return "'${escapeDartStringBody(value)}'";
 }

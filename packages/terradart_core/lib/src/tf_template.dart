@@ -47,7 +47,7 @@ List<String> templateSequenceBodies(String template) {
       while (j < n) {
         final c = template[j];
         if (c == '"') {
-          final close = _closingQuote(template, j + 1);
+          final close = closingQuote(template, j + 1);
           nested.addAll(
             templateSequenceBodies(template.substring(j + 1, close)),
           );
@@ -74,7 +74,7 @@ List<String> templateSequenceBodies(String template) {
   return out;
 }
 
-int _closingQuote(String s, int from) {
+int closingQuote(String s, int from) {
   var k = from;
   while (k < s.length) {
     final c = s[k];

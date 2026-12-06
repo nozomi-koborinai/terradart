@@ -266,10 +266,13 @@ void main() {
   });
 
   group('versions', () {
-    test('compare numerically', () {
+    test('compare numerically and by SemVer prerelease precedence', () {
       expect(compareVersions('1.13.1', '1.9.0'), 1);
       expect(compareVersions('1.6.0', '1.6.0'), 0);
       expect(compareVersions('1.6.0-beta1', '1.6.1'), -1);
+      expect(compareVersions('1.10.0-rc1', '1.10.0'), -1);
+      expect(compareVersions('1.10.0-alpha.2', '1.10.0-alpha.10'), -1);
+      expect(compareVersions('not-a-version', '1.0.0'), isNull);
     });
 
     test('warn on an older engine for the same state', () {
@@ -279,6 +282,10 @@ void main() {
       expect(
         engineSwitchWarning(recorded, EngineKind.tofu, '1.12.0'),
         contains('newer than 1.12.0'),
+      );
+      expect(
+        engineSwitchWarning(recorded, EngineKind.tofu, '1.13.1-rc1'),
+        contains('newer than 1.13.1-rc1'),
       );
     });
   });

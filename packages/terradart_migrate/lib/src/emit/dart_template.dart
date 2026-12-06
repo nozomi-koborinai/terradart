@@ -1,3 +1,6 @@
+import 'package:terradart_core/internal.dart'
+    show closingQuote, escapeDartStringBody;
+
 import 'dart_literal.dart';
 
 String? dartTemplate(
@@ -40,7 +43,7 @@ String? dartTemplate(
   for (var k = 0; k < parts.length; k++) {
     final part = parts[k];
     if (part.isLiteral) {
-      buf.write(_dartStringBody(part.text));
+      buf.write(escapeDartStringBody(part.text));
       continue;
     }
     final next = k + 1 < parts.length ? parts[k + 1].text : '';
@@ -65,7 +68,7 @@ int? _sequenceEnd(String s, int start) {
   while (j < s.length) {
     final c = s[j];
     if (c == '"') {
-      j = _closingQuote(s, j + 1) + 1;
+      j = closingQuote(s, j + 1) + 1;
       continue;
     }
     if (c == '{') depth++;
@@ -77,27 +80,5 @@ int? _sequenceEnd(String s, int start) {
   }
   return null;
 }
-
-int _closingQuote(String s, int from) {
-  var k = from;
-  while (k < s.length) {
-    final c = s[k];
-    if (c == r'\') {
-      k += 2;
-      continue;
-    }
-    if (c == '"') return k;
-    k++;
-  }
-  return s.length;
-}
-
-String _dartStringBody(String text) => text
-    .replaceAll('\\', r'\\')
-    .replaceAll("'", r"\'")
-    .replaceAll(r'$', r'\$')
-    .replaceAll('\n', r'\n')
-    .replaceAll('\r', r'\r')
-    .replaceAll('\t', r'\t');
 
 final RegExp _continuesDartIdentifier = RegExp('^[A-Za-z0-9_]');
