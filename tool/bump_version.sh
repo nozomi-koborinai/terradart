@@ -178,11 +178,12 @@ for f in "${NPX_SKILL_DOCS[@]}"; do
   echo "    - $f (npx skills add ...#v$NEW)"
 done
 
-# 3. Every example pubspec: terradart_core + terradart_google carets.
+# 3. Every example pubspec: terradart_* carets.
+STACK_CARET_SED="s#^( *terradart_(core|google|google_beta|appwrite|cloudflare|aws|azure|time)): \\^${OLD_RE}\$#\\1: ^${NEW}#"
 echo "  Example pubspecs:"
 EXAMPLE_COUNT=0
 for f in examples/*/pubspec.yaml; do
-  sed_inplace "s#^( *terradart_(core|google|google_beta|appwrite|cloudflare|aws|azure|time)): \\^${OLD_RE}\$#\\1: ^${NEW}#" "$f"
+  sed_inplace "$STACK_CARET_SED" "$f"
   EXAMPLE_COUNT=$((EXAMPLE_COUNT + 1))
 done
 echo "    - bumped $EXAMPLE_COUNT examples to terradart_{core,google,google_beta,appwrite,cloudflare,aws,azure,time}: ^$NEW"
@@ -196,10 +197,10 @@ echo "  Cookbook recipe pubspecs:"
 COOKBOOK_COUNT=0
 for f in cookbook/*/pubspec.yaml cookbook/*/*/pubspec.yaml; do
   [ -f "$f" ] || continue
-  sed_inplace "s#^( *terradart_(core|google|google_beta|appwrite|cloudflare|aws|time)): \\^${OLD_RE}\$#\\1: ^${NEW}#" "$f"
+  sed_inplace "$STACK_CARET_SED" "$f"
   COOKBOOK_COUNT=$((COOKBOOK_COUNT + 1))
 done
-echo "    - scanned $COOKBOOK_COUNT cookbook pubspecs for terradart_{core,google,google_beta,appwrite,cloudflare,aws,time}: ^$NEW"
+echo "    - scanned $COOKBOOK_COUNT cookbook pubspecs for terradart_{core,google,google_beta,appwrite,cloudflare,aws,azure,time}: ^$NEW"
 
 # Extract old/new minor for plain x.y.x-style references (e.g. "0.13.x").
 OLD_MINOR="$(printf '%s' "$OLD" | sed 's/\.[^.]*$//')"

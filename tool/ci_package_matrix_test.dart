@@ -4,6 +4,92 @@ import 'package:test/test.dart';
 import 'package:yaml/yaml.dart';
 
 import 'lane_surface.dart';
+import 'wrap_lanes.dart';
+
+/// Violations in `RELEASE.md`'s `for pkg in ...; do` loops against
+/// [workspacePackages].
+List<String> releaseChecklistLoopViolations(
+  String releaseMd,
+  Set<String> workspacePackages,
+) {
+  final matches = RegExp(
+    r'for pkg in ([^;]+); do',
+  ).allMatches(releaseMd).toList();
+  if (matches.isEmpty) {
+    return ['RELEASE.md has no `for pkg in ...; do` loops'];
+  }
+  final violations = <String>[];
+  for (var i = 0; i < matches.length; i++) {
+    final listed = matches[i]
+        .group(1)!
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((s) => s.isNotEmpty)
+        .toSet();
+    final missing = workspacePackages.difference(listed).toList()..sort();
+    final extra = listed.difference(workspacePackages).toList()..sort();
+    if (missing.isNotEmpty) {
+      violations.add(
+        'RELEASE.md loop #${i + 1} omits workspace package(s): '
+        '${missing.join(', ')}',
+      );
+    }
+    if (extra.isNotEmpty) {
+      violations.add(
+        'RELEASE.md loop #${i + 1} names unknown package(s): '
+        '${extra.join(', ')}',
+      );
+    }
+  }
+  return violations;
+}
+
+/// Violations in `tool/hook_lib.sh`'s `HOOK_HANDWRITTEN_PACKAGES` array:
+/// together with [lanePackages] (from `tool/providers.yaml`), it must
+/// partition [workspacePackages].
+List<String> hookHandwrittenPackagesViolations(
+  String hookLibSh,
+  Set<String> workspacePackages,
+  Set<String> lanePackages,
+) {
+  final match = RegExp(
+    r'HOOK_HANDWRITTEN_PACKAGES=\(([^)]*)\)',
+    dotAll: true,
+  ).firstMatch(hookLibSh);
+  if (match == null) {
+    return ['tool/hook_lib.sh has no HOOK_HANDWRITTEN_PACKAGES=(...) array'];
+  }
+  final handwritten = <String>{};
+  for (final raw in match.group(1)!.split(RegExp(r'\s+'))) {
+    final trimmed = raw.trim();
+    if (trimmed.isEmpty) continue;
+    handwritten.add(trimmed.split('/').last);
+  }
+  final violations = <String>[];
+  final overlap = handwritten.intersection(lanePackages).toList()..sort();
+  if (overlap.isNotEmpty) {
+    violations.add(
+      'HOOK_HANDWRITTEN_PACKAGES overlaps provider lane package(s): '
+      '${overlap.join(', ')}',
+    );
+  }
+  final union = {...handwritten, ...lanePackages};
+  final missing = workspacePackages.difference(union).toList()..sort();
+  if (missing.isNotEmpty) {
+    violations.add(
+      'HOOK_HANDWRITTEN_PACKAGES + providers.yaml omits workspace package(s): '
+      '${missing.join(', ')}',
+    );
+  }
+  final extra = union.difference(workspacePackages).toList()..sort();
+  if (extra.isNotEmpty) {
+    violations.add(
+      'HOOK_HANDWRITTEN_PACKAGES + providers.yaml names unknown package(s): '
+      '${extra.join(', ')}',
+    );
+  }
+  return violations;
+}
 
 void main() {
   final packages =
@@ -99,4 +185,28 @@ void main() {
       );
     },
   );
+
+  test('RELEASE.md loops cover every workspace package', () {
+    final releaseMd = File('RELEASE.md').readAsStringSync();
+    expect(
+      releaseChecklistLoopViolations(releaseMd, packages.toSet()),
+      isEmpty,
+    );
+  });
+
+  test('HOOK_HANDWRITTEN_PACKAGES and providers.yaml partition workspace', () {
+    final hookLib = File('tool/hook_lib.sh').readAsStringSync();
+    final lanePackages = {
+      for (final lane in parseWrapLanes(File(providersPath).readAsStringSync()))
+        lane.outputPackage.split('/').last,
+    };
+    expect(
+      hookHandwrittenPackagesViolations(
+        hookLib,
+        packages.toSet(),
+        lanePackages,
+      ),
+      isEmpty,
+    );
+  });
 }
