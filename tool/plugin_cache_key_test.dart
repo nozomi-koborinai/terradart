@@ -1,9 +1,170 @@
 import 'dart:io';
 
+import 'package:analyzer/dart/analysis/utilities.dart';
+import 'package:analyzer/dart/ast/ast.dart';
+import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:test/test.dart';
 import 'package:yaml/yaml.dart';
 
 import 'plugin_cache_key.dart';
+
+const _lockFileOptInKey = 'TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE';
+
+/// Non-test `tool/*.dart` files that invoke Terraform/OpenTofu `init` without
+/// passing `kPluginCacheEnv` (or setting [_lockFileOptInKey]).
+({List<String> offenders, Set<String> cacheSafeScripts})
+auditToolInitPluginCacheOptIn(Map<String, String> toolSources) {
+  final offenders = <String>[];
+  final cacheSafeScripts = <String>{};
+  for (final MapEntry(key: path, value: source) in toolSources.entries) {
+    if (path.endsWith('_test.dart') || path == 'tool/validate_engine.dart') {
+      continue;
+    }
+    final unit = parseString(content: source).unit;
+    final visitor = _InitCallVisitor();
+    unit.accept(visitor);
+    if (!visitor.runsInit) continue;
+    if (visitor.directInitMissingEnv.isNotEmpty) {
+      offenders.add(
+        '$path: init call without kPluginCacheEnv '
+        '(pass `environment: kPluginCacheEnv` from tool/validate_engine.dart)',
+      );
+      continue;
+    }
+    if (!visitor.hasAnyProcessCallWithOptIn) {
+      offenders.add(
+        '$path: invokes init without kPluginCacheEnv '
+        '(pass `environment: kPluginCacheEnv` from tool/validate_engine.dart)',
+      );
+      continue;
+    }
+    cacheSafeScripts.add(path);
+  }
+  return (offenders: offenders, cacheSafeScripts: cacheSafeScripts);
+}
+
+final class _InitCallVisitor extends RecursiveAstVisitor<void> {
+  bool runsInit = false;
+  bool hasAnyProcessCallWithOptIn = false;
+  final List<MethodInvocation> directInitMissingEnv = [];
+
+  @override
+  void visitListLiteral(ListLiteral node) {
+    if (_isInitArgList(node)) runsInit = true;
+    super.visitListLiteral(node);
+  }
+
+  @override
+  void visitSimpleIdentifier(SimpleIdentifier node) {
+    if (node.name == 'kValidateLeg') runsInit = true;
+    super.visitSimpleIdentifier(node);
+  }
+
+  @override
+  void visitMethodInvocation(MethodInvocation node) {
+    if (_isProcessRun(node)) {
+      final hasOptIn = _passesPluginCacheOptIn(node);
+      if (hasOptIn) hasAnyProcessCallWithOptIn = true;
+      final positional = node.argumentList.arguments
+          .where((a) => a is! NamedArgument)
+          .toList();
+      final directInit = positional.any(
+        (arg) => arg is ListLiteral && _isInitArgList(arg),
+      );
+      if (directInit) {
+        runsInit = true;
+        if (!hasOptIn) directInitMissingEnv.add(node);
+      }
+    }
+    super.visitMethodInvocation(node);
+  }
+
+  static bool _isInitArgList(ListLiteral node) {
+    final strings = <String>[];
+    for (final e in node.elements.take(2)) {
+      if (e is SimpleStringLiteral) strings.add(e.value);
+    }
+    if (strings.isEmpty) return false;
+    return strings.first == 'init' ||
+        (strings.length >= 2 &&
+            (strings.first == 'terraform' || strings.first == 'tofu') &&
+            strings[1] == 'init');
+  }
+
+  static bool _isProcessRun(MethodInvocation node) {
+    final name = node.methodName.name;
+    if (name == 'runProcess') return true;
+    final target = node.realTarget;
+    return (name == 'run' || name == 'runSync') &&
+        target is SimpleIdentifier &&
+        target.name == 'Process';
+  }
+
+  static bool _passesPluginCacheOptIn(MethodInvocation node) {
+    for (final arg in node.argumentList.arguments.whereType<NamedArgument>()) {
+      if (arg.name.lexeme == 'environment') {
+        final src = arg.argumentExpression.toSource();
+        return src.contains('kPluginCacheEnv') ||
+            src.contains(_lockFileOptInKey);
+      }
+    }
+    return false;
+  }
+}
+
+/// Workflow jobs that set `TF_PLUGIN_CACHE_DIR` without either setting
+/// [_lockFileOptInKey]=1 or delegating `init` to a verified Dart tool script.
+List<String> ciJobsMissingPluginCacheOptIn(
+  String workflowYaml, {
+  required Set<String> cacheSafeScripts,
+}) {
+  final doc = loadYaml(workflowYaml) as YamlMap;
+  final jobs = doc['jobs'] as YamlMap? ?? YamlMap();
+  final offenders = <String>[];
+  final bareInit = RegExp(
+    r'(?:^|[;&|(\s])(?:"?\$?\w*(?:terraform|tofu|engine)\w*"?\s+)init\b',
+    multiLine: true,
+  );
+  final dartTool = RegExp(r'\bdart\s+(tool/[A-Za-z0-9_]+\.dart)\b');
+
+  for (final MapEntry(key: jobId, value: rawJob) in jobs.entries) {
+    if (rawJob is! YamlMap) continue;
+    final jobEnv = rawJob['env'] as YamlMap?;
+    final usesCache = jobEnv?.containsKey('TF_PLUGIN_CACHE_DIR') ?? false;
+    if (!usesCache) continue;
+    if (jobEnv?[_lockFileOptInKey]?.toString() == '1') continue;
+
+    final steps = rawJob['steps'] as YamlList? ?? YamlList();
+    var delegatesToSafeScript = false;
+    for (final step in steps.whereType<YamlMap>()) {
+      final run = step['run'];
+      if (run is! String) continue;
+      final stepEnv = step['env'] as YamlMap?;
+      final stepHasOptIn =
+          stepEnv?[_lockFileOptInKey]?.toString() == '1' ||
+          run.contains('$_lockFileOptInKey=1');
+      if (bareInit.hasMatch(run) && !stepHasOptIn) {
+        offenders.add(
+          '$jobId: sets TF_PLUGIN_CACHE_DIR and runs init without '
+          '$_lockFileOptInKey=1',
+        );
+      }
+      for (final m in dartTool.allMatches(run)) {
+        if (cacheSafeScripts.contains(m.group(1)!)) {
+          delegatesToSafeScript = true;
+        }
+      }
+    }
+    if (!delegatesToSafeScript &&
+        !offenders.any((e) => e.startsWith('$jobId:'))) {
+      offenders.add(
+        '$jobId: sets TF_PLUGIN_CACHE_DIR without $_lockFileOptInKey=1 '
+        'or a verified cache-safe tool script',
+      );
+    }
+  }
+  return offenders;
+}
 
 void main() {
   test('~> 8.0 selects the newest stable release below 9', () {
@@ -141,6 +302,111 @@ void main() {
         2,
         reason: 'one save for tofuplugins and one for tfplugins',
       );
+    },
+  );
+
+  test('auditToolInitPluginCacheOptIn catches missing opt-in', () {
+    final result = auditToolInitPluginCacheOptIn({
+      'tool/direct_bad.dart': '''
+import 'dart:io';
+Future<void> f() async {
+  await Process.run('terraform', ['init', '-backend=false']);
+}
+''',
+      'tool/helper_bad.dart': '''
+import 'dart:io';
+Future<void> run(List<String> cmd) => Process.run(cmd.first, cmd.sublist(1));
+Future<void> f() => run(['terraform', 'init', '-input=false']);
+''',
+      'tool/good.dart': '''
+import 'dart:io';
+import 'validate_engine.dart' show kPluginCacheEnv;
+Future<void> f() => Process.run('tofu', ['init', '-backend=false'], environment: kPluginCacheEnv);
+''',
+    });
+    expect(result.offenders, hasLength(2));
+    expect(result.offenders[0], contains('tool/direct_bad.dart'));
+    expect(result.offenders[1], contains('tool/helper_bad.dart'));
+    expect(result.cacheSafeScripts, {'tool/good.dart'});
+  });
+
+  test('ciJobsMissingPluginCacheOptIn catches cache job without opt-in', () {
+    const workflow = '''
+jobs:
+  bad_bare:
+    env:
+      TF_PLUGIN_CACHE_DIR: /tmp/cache
+    steps:
+      - run: terraform init -backend=false
+  bad_tool:
+    env:
+      TF_PLUGIN_CACHE_DIR: /tmp/cache
+    steps:
+      - run: dart tool/unchecked_gate.dart
+  good_env:
+    env:
+      TF_PLUGIN_CACHE_DIR: /tmp/cache
+      TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE: "1"
+    steps:
+      - run: tofu init -backend=false
+  good_tool:
+    env:
+      TF_PLUGIN_CACHE_DIR: /tmp/cache
+    steps:
+      - run: dart tool/checked_gate.dart
+''';
+    final offenders = ciJobsMissingPluginCacheOptIn(
+      workflow,
+      cacheSafeScripts: const {'tool/checked_gate.dart'},
+    );
+    expect(offenders, hasLength(2));
+    expect(offenders[0], startsWith('bad_bare:'));
+    expect(offenders[1], startsWith('bad_tool:'));
+  });
+
+  test(
+    'every tool init runner and cached CI job sets the plugin cache opt-in',
+    () {
+      final toolSources = <String, String>{
+        for (final f
+            in Directory('tool')
+                .listSync()
+                .whereType<File>()
+                .where((f) => f.path.endsWith('.dart'))
+                .toList()
+              ..sort((a, b) => a.path.compareTo(b.path)))
+          f.path: f.readAsStringSync(),
+      };
+      final toolAudit = auditToolInitPluginCacheOptIn(toolSources);
+      expect(toolAudit.offenders, isEmpty);
+      expect(
+        toolAudit.cacheSafeScripts,
+        containsAll([
+          'tool/example_synth_gates.dart',
+          'tool/validate_example_shard.dart',
+          'tool/coverage_stack.dart',
+          'tool/migrate_fixture_gates.dart',
+          'tool/migrate_moved_gates.dart',
+          'tool/extract_schema_subset.dart',
+        ]),
+      );
+
+      for (final f
+          in Directory('.github/workflows')
+              .listSync()
+              .whereType<File>()
+              .where((f) => f.path.endsWith('.yml'))
+              .toList()
+            ..sort((a, b) => a.path.compareTo(b.path))) {
+        expect(
+          ciJobsMissingPluginCacheOptIn(
+            f.readAsStringSync(),
+            cacheSafeScripts: toolAudit.cacheSafeScripts,
+          ),
+          isEmpty,
+          reason: f.path,
+        );
+      }
     },
   );
 }
