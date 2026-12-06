@@ -35,7 +35,7 @@ StateWriter? stateWriter(Object? state, {Set<String> pinned = const {}}) {
     );
   }
   if (version is String &&
-      compareVersions(version, _firstOpenTofuVersion) < 0) {
+      (compareVersions(version, _firstOpenTofuVersion) ?? 0) < 0) {
     return (
       kind: EngineKind.terraform,
       evidence: 'Terraform $version, older than OpenTofu',

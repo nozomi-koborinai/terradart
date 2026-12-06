@@ -1,43 +1,7 @@
-const Set<String> dartReservedWords = {
-  'assert',
-  'break',
-  'case',
-  'catch',
-  'class',
-  'const',
-  'continue',
-  'default',
-  'do',
-  'else',
-  'enum',
-  'extends',
-  'false',
-  'final',
-  'finally',
-  'for',
-  'if',
-  'in',
-  'is',
-  'new',
-  'null',
-  'rethrow',
-  'return',
-  'super',
-  'switch',
-  'this',
-  'throw',
-  'true',
-  'try',
-  'var',
-  'void',
-  'while',
-  'with',
-};
+import 'package:terradart_core/internal.dart' show escapeDartStringBody;
 
-final RegExp _identifier = RegExp(r'^[A-Za-z_$][A-Za-z0-9_$]*$');
-
-bool isDartIdentifier(String name) =>
-    _identifier.hasMatch(name) && !dartReservedWords.contains(name);
+export 'package:terradart_core/internal.dart'
+    show dartReservedWords, isDartIdentifier;
 
 String dartString(String value) {
   final hasControl = value.codeUnits.any((c) => c < 0x20 || c == 0x7f);
@@ -46,31 +10,7 @@ String dartString(String value) {
     if (!value.contains("'")) return "$raw'$value'";
     if (!value.contains('"')) return '$raw"$value"';
   }
-  final buf = StringBuffer("'");
-  for (final rune in value.runes) {
-    switch (rune) {
-      case 0x5c:
-        buf.write(r'\\');
-      case 0x27:
-        buf.write(r"\'");
-      case 0x24:
-        buf.write(r'\$');
-      case 0x0a:
-        buf.write(r'\n');
-      case 0x0d:
-        buf.write(r'\r');
-      case 0x09:
-        buf.write(r'\t');
-      default:
-        if (rune < 0x20 || rune == 0x7f) {
-          buf.write('\\u{${rune.toRadixString(16)}}');
-        } else {
-          buf.writeCharCode(rune);
-        }
-    }
-  }
-  buf.write("'");
-  return buf.toString();
+  return "'${escapeDartStringBody(value)}'";
 }
 
 String dartValue(Object? value) => switch (value) {
