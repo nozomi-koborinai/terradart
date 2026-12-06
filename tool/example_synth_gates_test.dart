@@ -1,4 +1,3 @@
-// ignore_for_file: avoid_print
 import 'package:terradart_google/project.dart'
     show GoogleApi, requiredApiForTerraformType;
 
