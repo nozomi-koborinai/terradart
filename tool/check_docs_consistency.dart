@@ -27,15 +27,18 @@ List<String> exampleReadmeVersionViolations(
   int minor,
 ) {
   final errors = <String>[];
-  if (RegExp(r'\^0\.(\d+)\.0-dev\b').hasMatch(text)) {
-    errors.add('$path: stale ^0.x.0-dev constraint');
-  }
   final reported = <String>{};
-  for (final match in RegExp(r'\^0\.(\d+)\.\d+\b').allMatches(text)) {
+  for (final match in RegExp(
+    r'\^0\.(\d+)\.\d+(?:-[0-9A-Za-z.-]+)?(?![0-9A-Za-z._-])',
+  ).allMatches(text)) {
+    final token = match.group(0)!;
     final found = int.parse(match.group(1)!);
-    if (found < minor && reported.add(match.group(0)!)) {
+    final hasPrerelease = token.contains('-');
+    if ((hasPrerelease || found < minor) && reported.add(token)) {
       errors.add(
-        '$path: stale caret "${match.group(0)}" (current minor is ^0.$minor.0)',
+        hasPrerelease
+            ? '$path: stale prerelease caret "$token" (current minor is ^0.$minor.0)'
+            : '$path: stale caret "$token" (current minor is ^0.$minor.0)',
       );
     }
   }

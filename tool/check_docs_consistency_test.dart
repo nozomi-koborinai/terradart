@@ -5,6 +5,14 @@ import 'package:test/test.dart';
 import 'check_docs_consistency.dart'
     show exampleReadmeVersionViolations, kNoStaleVersionLineFiles;
 
+Set<String> _shellPathTokens(String raw) {
+  final unwrapped = raw.replaceAll('\\\n', ' ');
+  return {
+    for (final token in unwrapped.split(RegExp(r'\s+')))
+      if (token.isNotEmpty) token.replaceAll(RegExp(r'^["\x27]|["\x27]$'), ''),
+  };
+}
+
 /// Checks that `tool/bump_version.sh`'s bare-minor sweep (`4c`) and
 /// stale-minor verification `grep` (`5`) both cover every file in
 /// [kNoStaleVersionLineFiles] plus `website/src/content/docs/docs/providers/*.md`.
@@ -27,7 +35,7 @@ List<String> bumpVersionSweepAlignmentViolations(String bumpScript) {
   if (sweepMatch == null) {
     violations.add('tool/bump_version.sh has no bare-minor sweep loop (4c)');
   } else {
-    final sweep = sweepMatch.group(1)!;
+    final sweep = _shellPathTokens(sweepMatch.group(1)!);
     for (final path in expected) {
       if (!sweep.contains(path)) {
         violations.add(
@@ -41,7 +49,7 @@ List<String> bumpVersionSweepAlignmentViolations(String bumpScript) {
   if (grepMatch == null) {
     violations.add('tool/bump_version.sh has no bare-minor stale-check grep');
   } else {
-    final grep = grepMatch.group(1)!;
+    final grep = _shellPathTokens(grepMatch.group(1)!);
     for (final path in expected) {
       if (!grep.contains(path)) {
         violations.add(
@@ -66,7 +74,19 @@ void main() {
     );
     expect(
       exampleReadmeVersionViolations('examples/a/README.md', '^0.38.0-dev', 38),
-      [contains('stale ^0.x.0-dev constraint')],
+      [contains('stale prerelease caret "^0.38.0-dev"')],
+    );
+    expect(
+      exampleReadmeVersionViolations(
+        'examples/a/README.md',
+        '^0.38.0-dev.1',
+        38,
+      ),
+      [contains('stale prerelease caret "^0.38.0-dev.1"')],
+    );
+    expect(
+      exampleReadmeVersionViolations('examples/a/README.md', '^0.35.0-dev', 38),
+      [contains('stale prerelease caret "^0.35.0-dev"')],
     );
     expect(
       exampleReadmeVersionViolations('examples/a/README.md', '^0.38.0', 38),
@@ -81,5 +101,18 @@ void main() {
   test('bump_version.sh sweep covers check_docs_consistency file set', () {
     final script = File('tool/bump_version.sh').readAsStringSync();
     expect(bumpVersionSweepAlignmentViolations(script), isEmpty);
+
+    // Dropping root README.md is caught even though cookbook/*/README.md remains.
+    final withoutRootReadme = script.replaceAll(
+      RegExp(r'(?<= )README\.md(?= )'),
+      '',
+    );
+    expect(
+      bumpVersionSweepAlignmentViolations(withoutRootReadme),
+      containsAll([
+        contains('bare-minor sweep (4c) omits README.md'),
+        contains('stale-minor grep omits README.md'),
+      ]),
+    );
   });
 }
