@@ -6,6 +6,45 @@ import 'package:pub_semver/pub_semver.dart';
 
 import 'doc_expectations.dart';
 
+/// Fixed files checked for stale `0.<n>.x` version lines and `^0.<n>.<p>`
+/// carets; `tool/bump_version.sh`'s bare-minor sweep must cover this exact set
+/// (plus `website/src/content/docs/docs/providers/*.md`).
+const List<String> kNoStaleVersionLineFiles = [
+  'README.md',
+  'CONTRIBUTING.md',
+  'website/src/content/docs/docs/index.md',
+  'website/src/content/docs/docs/status.md',
+  'website/src/content/docs/docs/getting-started.mdx',
+  'website/src/content/docs/docs/why-terradart.md',
+  'website/src/content/docs/docs/how-it-works.mdx',
+  'website/src/content/docs/docs/how-its-built.mdx',
+];
+
+/// Returns stale-constraint errors in an example README against [minor].
+List<String> exampleReadmeVersionViolations(
+  String path,
+  String text,
+  int minor,
+) {
+  final errors = <String>[];
+  final reported = <String>{};
+  for (final match in RegExp(
+    r'\^0\.(\d+)\.\d+(?:-[0-9A-Za-z.-]+)?(?![0-9A-Za-z._-])',
+  ).allMatches(text)) {
+    final token = match.group(0)!;
+    final found = int.parse(match.group(1)!);
+    final hasPrerelease = token.contains('-');
+    if ((hasPrerelease || found < minor) && reported.add(token)) {
+      errors.add(
+        hasPrerelease
+            ? '$path: stale prerelease caret "$token" (current minor is ^0.$minor.0)'
+            : '$path: stale caret "$token" (current minor is ^0.$minor.0)',
+      );
+    }
+  }
+  return errors;
+}
+
 Future<void> main(List<String> args) async {
   if (args.contains('--fix')) {
     for (final path in googleCountPages) {
@@ -72,17 +111,7 @@ Future<void> main(List<String> args) async {
     '$curatedFactoryCount curated resource factories + $dataSourceCatalogPhrase',
     '($catalogEntryCount catalog entries)',
   );
-  for (final page in [
-    'README.md',
-    'CONTRIBUTING.md',
-    'website/src/content/docs/docs/index.md',
-    'website/src/content/docs/docs/status.md',
-    'website/src/content/docs/docs/getting-started.mdx',
-    'website/src/content/docs/docs/why-terradart.md',
-    'website/src/content/docs/docs/how-it-works.mdx',
-    'website/src/content/docs/docs/how-its-built.mdx',
-    ..._providerPages(),
-  ]) {
+  for (final page in [...kNoStaleVersionLineFiles, ..._providerPages()]) {
     _checkNoStaleVersionLine(errors, minor, page);
   }
   for (final page in _providerPages()) {
@@ -124,17 +153,7 @@ Future<void> main(List<String> args) async {
 
   for (final readme in _exampleReadmes()) {
     final text = File(readme).readAsStringSync();
-    if (text.contains(RegExp(r'\^0\.(\d+)\.0-dev'))) {
-      errors.add('$readme: stale ^0.x.0-dev constraint');
-    }
-    if (text.contains('^0.') && !text.contains('^0.$minor.')) {
-      final hasOld =
-          RegExp(r'\^0\.(10|11|1)\.').hasMatch(text) ||
-          text.contains('^0.1.0-dev');
-      if (hasOld) {
-        errors.add('$readme: caret minor should be ^0.$minor.0');
-      }
-    }
+    errors.addAll(exampleReadmeVersionViolations(readme, text, minor));
   }
 
   if (errors.isEmpty) {
