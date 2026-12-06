@@ -16,7 +16,8 @@ const _lockFileOptInKey = 'TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE';
 auditToolInitPluginCacheOptIn(Map<String, String> toolSources) {
   final offenders = <String>[];
   final cacheSafeScripts = <String>{};
-  for (final MapEntry(key: path, value: source) in toolSources.entries) {
+  for (final MapEntry(key: rawPath, value: source) in toolSources.entries) {
+    final path = rawPath.replaceAll(r'\', '/');
     if (path.endsWith('_test.dart') || path == 'tool/validate_engine.dart') {
       continue;
     }
@@ -24,14 +25,14 @@ auditToolInitPluginCacheOptIn(Map<String, String> toolSources) {
     final visitor = _InitCallVisitor();
     unit.accept(visitor);
     if (!visitor.runsInit) continue;
-    if (visitor.directInitMissingEnv.isNotEmpty) {
+    if (visitor.initCallsMissingEnv.isNotEmpty) {
       offenders.add(
         '$path: init call without kPluginCacheEnv '
         '(pass `environment: kPluginCacheEnv` from tool/validate_engine.dart)',
       );
       continue;
     }
-    if (!visitor.hasAnyProcessCallWithOptIn) {
+    if (!visitor.hasOptedInInitCall) {
       offenders.add(
         '$path: invokes init without kPluginCacheEnv '
         '(pass `environment: kPluginCacheEnv` from tool/validate_engine.dart)',
@@ -44,9 +45,19 @@ auditToolInitPluginCacheOptIn(Map<String, String> toolSources) {
 }
 
 final class _InitCallVisitor extends RecursiveAstVisitor<void> {
+  static const _nonEngineExecutables = {
+    'dart',
+    'git',
+    'which',
+    'bash',
+    'sh',
+    'tar',
+    'chmod',
+  };
+
   bool runsInit = false;
-  bool hasAnyProcessCallWithOptIn = false;
-  final List<MethodInvocation> directInitMissingEnv = [];
+  bool hasOptedInInitCall = false;
+  final List<MethodInvocation> initCallsMissingEnv = [];
 
   @override
   void visitListLiteral(ListLiteral node) {
@@ -63,20 +74,48 @@ final class _InitCallVisitor extends RecursiveAstVisitor<void> {
   @override
   void visitMethodInvocation(MethodInvocation node) {
     if (_isProcessRun(node)) {
-      final hasOptIn = _passesPluginCacheOptIn(node);
-      if (hasOptIn) hasAnyProcessCallWithOptIn = true;
       final positional = node.argumentList.arguments
-          .where((a) => a is! NamedArgument)
+          .whereType<Expression>()
           .toList();
-      final directInit = positional.any(
-        (arg) => arg is ListLiteral && _isInitArgList(arg),
-      );
-      if (directInit) {
-        runsInit = true;
-        if (!hasOptIn) directInitMissingEnv.add(node);
+      final executable = positional.isNotEmpty ? positional[0] : null;
+      final argsExpr = positional.length >= 2 ? positional[1] : null;
+
+      if (!_isNonEngineExecutable(executable) && !_forwardsEnvironment(node)) {
+        final hasOptIn = _passesPluginCacheOptIn(node);
+        final isDirectInit =
+            argsExpr is ListLiteral && _isInitArgList(argsExpr);
+        final isKnownNonInit =
+            argsExpr is ListLiteral && !_isInitArgList(argsExpr);
+        if (isDirectInit) runsInit = true;
+        if (isDirectInit || !isKnownNonInit) {
+          if (hasOptIn) {
+            hasOptedInInitCall = true;
+          } else {
+            initCallsMissingEnv.add(node);
+          }
+        }
       }
     }
     super.visitMethodInvocation(node);
+  }
+
+  static bool _isNonEngineExecutable(Expression? expr) {
+    if (expr == null) return false;
+    if (expr is SimpleStringLiteral) {
+      return _nonEngineExecutables.contains(expr.value);
+    }
+    return expr.toSource() == 'Platform.resolvedExecutable';
+  }
+
+  static bool _forwardsEnvironment(MethodInvocation node) {
+    for (final arg in node.argumentList.arguments.whereType<NamedArgument>()) {
+      if (arg.name.lexeme == 'environment' &&
+          arg.argumentExpression is SimpleIdentifier &&
+          (arg.argumentExpression as SimpleIdentifier).name == 'environment') {
+        return true;
+      }
+    }
+    return false;
   }
 
   static bool _isInitArgList(ListLiteral node) {
@@ -318,15 +357,29 @@ import 'dart:io';
 Future<void> run(List<String> cmd) => Process.run(cmd.first, cmd.sublist(1));
 Future<void> f() => run(['terraform', 'init', '-input=false']);
 ''',
-      'tool/good.dart': '''
+      'tool/unrelated_optin_bad.dart': '''
+import 'dart:io';
+import 'validate_engine.dart' show kPluginCacheEnv, kValidateLeg;
+Future<void> f(String engine) async {
+  await Process.run(engine, ['version'], environment: kPluginCacheEnv);
+  for (final args in kValidateLeg) {
+    await Process.run(engine, args);
+  }
+}
+''',
+      r'tool\validate_engine.dart': '''
+const kValidateLeg = [['init']];
+''',
+      r'tool\good.dart': '''
 import 'dart:io';
 import 'validate_engine.dart' show kPluginCacheEnv;
 Future<void> f() => Process.run('tofu', ['init', '-backend=false'], environment: kPluginCacheEnv);
 ''',
     });
-    expect(result.offenders, hasLength(2));
+    expect(result.offenders, hasLength(3));
     expect(result.offenders[0], contains('tool/direct_bad.dart'));
     expect(result.offenders[1], contains('tool/helper_bad.dart'));
+    expect(result.offenders[2], contains('tool/unrelated_optin_bad.dart'));
     expect(result.cacheSafeScripts, {'tool/good.dart'});
   });
 
@@ -375,7 +428,7 @@ jobs:
                 .where((f) => f.path.endsWith('.dart'))
                 .toList()
               ..sort((a, b) => a.path.compareTo(b.path)))
-          f.path: f.readAsStringSync(),
+          f.path.replaceAll(r'\', '/'): f.readAsStringSync(),
       };
       final toolAudit = auditToolInitPluginCacheOptIn(toolSources);
       expect(toolAudit.offenders, isEmpty);
