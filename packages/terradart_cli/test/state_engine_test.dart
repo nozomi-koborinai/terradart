@@ -55,6 +55,10 @@ void main() {
 
     test('without providers, only a version before OpenTofu tells', () {
       expect(stateWriter(_state('1.5.7', []))?.kind, EngineKind.terraform);
+      expect(stateWriter(_state('1.5.7-rc1', []))?.kind, EngineKind.terraform);
+      expect(stateWriter(_state('1.6.0-alpha1', [])), isNull);
+      expect(stateWriter(_state('1.6.0-rc1', [])), isNull);
+      expect(stateWriter(_state('1.6.0', [])), isNull);
       expect(stateWriter(_state('1.9.0', [])), isNull);
       expect(stateTextWriter(''), isNull);
       expect(stateTextWriter('not json'), isNull);
