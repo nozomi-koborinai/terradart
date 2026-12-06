@@ -102,11 +102,11 @@ hook_is_handwritten_dart() {
 }
 
 # Prints the paths the format gate checks, one per line: every hand-written
-# package directory, then each tracked or untracked-but-not-ignored
+# package directory, tool/, then each tracked or untracked-but-not-ignored
 # hand-written Dart file of the provider packages. Run from the repo root.
 hook_format_scope() {
   hook_load_provider_lanes
-  printf '%s\n' "${HOOK_HANDWRITTEN_PACKAGES[@]}"
+  printf '%s\n' "${HOOK_HANDWRITTEN_PACKAGES[@]}" tool
   local f
   git ls-files -z --cached --others --exclude-standard -- \
     "${HOOK_PROVIDER_PACKAGES[@]/%//*.dart}" |

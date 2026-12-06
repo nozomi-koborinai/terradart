@@ -203,6 +203,23 @@ providers:
     },
   );
 
+  test(
+    'hook_format_scope includes tool/ alongside hand-written packages',
+    () async {
+      final result = await Process.run('bash', [
+        '-c',
+        'source tool/hook_lib.sh && hook_format_scope',
+      ]);
+      expect(result.exitCode, 0, reason: result.stderr.toString());
+      final paths = (result.stdout as String)
+          .split('\n')
+          .where((line) => line.isNotEmpty)
+          .toList();
+      expect(paths, contains('tool'));
+      expect(paths, contains('packages/terradart_core'));
+    },
+  );
+
   test('committed catalogs parse one entry per CatalogEntry', () {
     final lanes = parseWrapLanes(File(providersPath).readAsStringSync());
     for (final path in laneCatalogPaths(lanes)) {
