@@ -6,7 +6,111 @@ import 'package:test/test.dart';
 import 'package:yaml/yaml.dart';
 
 import 'bump_plan.dart';
+import 'lane_surface.dart';
 import 'wrap_lanes.dart';
+
+/// Structural checks for hand-kept package lists in `tool/bump_version.sh`:
+/// - the `for pkg in ...; do` loop must match [workspacePackages]
+/// - every multi-provider `terradart_(...)` regex alternation (>= 4 branches)
+///   must include every suffix in [lanePackages]
+/// - every lane's `packages/<pkg>/README.md` must appear in both the caret
+///   bump loop and the stale-check `grep`
+List<String> bumpVersionListViolations(
+  String bumpScript,
+  Set<String> workspacePackages,
+  Set<String> lanePackages,
+) {
+  final violations = <String>[];
+  final loopMatch = RegExp(
+    r'^for pkg in ([^;]+); do',
+    multiLine: true,
+  ).firstMatch(bumpScript);
+  if (loopMatch == null) {
+    violations.add('tool/bump_version.sh has no `for pkg in ...; do` loop');
+  } else {
+    final listed = loopMatch
+        .group(1)!
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((s) => s.isNotEmpty)
+        .toSet();
+    final missing = workspacePackages.difference(listed).toList()..sort();
+    final extra = listed.difference(workspacePackages).toList()..sort();
+    if (missing.isNotEmpty) {
+      violations.add(
+        'tool/bump_version.sh `for pkg in` loop omits: ${missing.join(', ')}',
+      );
+    }
+    if (extra.isNotEmpty) {
+      violations.add(
+        'tool/bump_version.sh `for pkg in` loop names unknown: '
+        '${extra.join(', ')}',
+      );
+    }
+  }
+
+  final laneSuffixes = {
+    for (final pkg in lanePackages)
+      pkg.replaceFirst(RegExp(r'^terradart_'), ''),
+  };
+  final lines = bumpScript.split('\n');
+  final altRe = RegExp(r'terradart_\(([a-z0-9_|]+)\)');
+  for (var i = 0; i < lines.length; i++) {
+    final line = lines[i];
+    if (line.trimLeft().startsWith('#')) continue;
+    for (final match in altRe.allMatches(line)) {
+      final branches = match.group(1)!.split('|').toSet();
+      if (branches.length < 4) continue;
+      final missing = laneSuffixes.difference(branches).toList()..sort();
+      if (missing.isNotEmpty) {
+        violations.add(
+          'tool/bump_version.sh:${i + 1}: `terradart_(${match.group(1)})` '
+          'omits lane suffix(es): ${missing.join(', ')}',
+        );
+      }
+    }
+  }
+
+  for (final pkg in lanePackages.toList()..sort()) {
+    final readme = 'packages/$pkg/README.md';
+    final count = RegExp(
+      r'^\s*' + RegExp.escape(readme) + r'(?:\s+\\|\s+2>/dev/null)?\s*$',
+      multiLine: true,
+    ).allMatches(bumpScript).length;
+    if (count < 2) {
+      violations.add(
+        'tool/bump_version.sh lists $readme only $count time(s) '
+        '(expected in both the caret-bump loop and the stale-check grep)',
+      );
+    }
+  }
+
+  return violations;
+}
+
+/// Checks that `tool/sensitive_inputs_test.dart`'s `_catalogs` map covers
+/// every lane package in `tool/providers.yaml`.
+List<String> sensitiveInputsCatalogViolations(
+  String sensitiveInputsTest,
+  Set<String> lanePackages,
+) {
+  final match = RegExp(
+    r'final _catalogs\s*=\s*<String,[^{]+\{([^}]*)\};',
+    dotAll: true,
+  ).firstMatch(sensitiveInputsTest);
+  if (match == null) {
+    return ['tool/sensitive_inputs_test.dart has no `_catalogs` map'];
+  }
+  final listed = {
+    for (final m in RegExp(r"'([^']+)'\s*:").allMatches(match.group(1)!))
+      m.group(1)!,
+  };
+  final missing = lanePackages.difference(listed).toList()..sort();
+  return [
+    for (final pkg in missing)
+      'tool/sensitive_inputs_test.dart _catalogs omits lane package $pkg',
+  ];
+}
 
 void main() {
   final yaml = File(providersPath).readAsStringSync();
@@ -89,13 +193,35 @@ void main() {
   });
 
   test('the release bump and the migrator pubspec name every lane package', () {
+    final workspacePackages = workspacePackageNames(
+      File('pubspec.yaml').readAsStringSync(),
+    ).toSet();
+    final lanePackages = {for (final lane in lanes) packageOf(lane)};
+    expect(
+      bumpVersionListViolations(
+        File('tool/bump_version.sh').readAsStringSync(),
+        workspacePackages,
+        lanePackages,
+      ),
+      isEmpty,
+    );
     for (final lane in lanes) {
-      expectMentions('tool/bump_version.sh', packageOf(lane));
       expectMentions(
         'packages/terradart_migrate/pubspec.yaml',
         packageOf(lane),
       );
     }
+  });
+
+  test('sensitive_inputs_test covers every lane catalog', () {
+    final lanePackages = {for (final lane in lanes) packageOf(lane)};
+    expect(
+      sensitiveInputsCatalogViolations(
+        File('tool/sensitive_inputs_test.dart').readAsStringSync(),
+        lanePackages,
+      ),
+      isEmpty,
+    );
   });
 
   test('labeler.yml covers each lane path from the yaml', () {

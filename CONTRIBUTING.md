@@ -101,9 +101,9 @@ These stay hand-edited. The agreement test fails if the lane is missing from the
 - A block in `.github/labeler.yml` for the package, the override directory, and the schema fixture.
 - The `cron` and the `workflow_dispatch` choice in `.github/workflows/schema-bump.yml`, when the lane has `bump:`.
 - A coverage-stack generator when `bump.exampleGenerator` is set. `tool/coverage_stack_test.dart` already requires that path to be a key of `kCoverageStacks`.
-- A provider guide under `website/src/content/docs/docs/providers/`, the sidebar in `website/astro.config.mjs`, and `website/src/components/landing/providers.ts` when the lane has a guide. The coverage sidebar entry is required for every lane.
+- A provider guide under `website/src/content/docs/docs/providers/`, the sidebar in `website/astro.config.mjs`, and `website/src/lib/providers.ts` when the lane has a guide. The coverage sidebar entry is required for every lane.
 - The package name in `README.md`, this file's catalog paragraph, `AGENTS.md`, and `skills/terradart/SKILL.md`.
-- `kNotOnOpenTofuRegistry` in `tool/validate_engine.dart` and `kTerraformOnlyProviders` in `packages/terradart_cli/lib/src/engine.dart`, when the OpenTofu registry does not host the provider. Today both sets are `appwrite/appwrite`.
+- `kTerraformOnlyProviders` in `packages/terradart_cli/lib/src/engine.dart` (aliased as `kNotOnOpenTofuRegistry` in `tool/validate_engine.dart`), when the OpenTofu registry does not host the provider. Today the set is `appwrite/appwrite`.
 - `providerPins` in `tool/plugin_cache_key.dart`, plus the path dev dependency in the root `pubspec.yaml`. The constraints are Dart constants on the provider classes, so the list cannot come from `tool/providers.yaml`. `hashicorp/time` is an extra pin because it is not a wrap lane. `tool/plugin_cache_key_test.dart` fails when a yaml `source` has no pin. The cache-key job does not name lanes.
 - `InitProvider` in `packages/terradart_cli/lib/src/init_templates.dart`, when `terradart init` should scaffold that provider. google-beta and time are not in that enum.
 

@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:terradart_cli/src/engine.dart' show kTerraformOnlyProviders;
 import 'package:test/test.dart';
 
 import 'validate_engine.dart';
@@ -14,6 +15,10 @@ void main() {
       },
     },
   };
+
+  test('kNotOnOpenTofuRegistry aliases CLI kTerraformOnlyProviders', () {
+    expect(kNotOnOpenTofuRegistry, same(kTerraformOnlyProviders));
+  });
 
   test('a provider the OpenTofu registry lacks picks terraform', () {
     expect(
