@@ -374,7 +374,12 @@ Future<ShardValidateResult> runValidatePhase({
         r'$ '
         '$engineKind ${cmd.join(' ')}',
       );
-      final result = await runProcess(binary, cmd, workingDirectory: tfOutPath);
+      final result = await runProcess(
+        binary,
+        cmd,
+        workingDirectory: tfOutPath,
+        environment: cmd.first == 'init' ? kPluginCacheEnv : null,
+      );
       final combined = _combineOutput(result);
       if (combined.isNotEmpty) log.writeln(combined);
       if (result.exitCode != 0) {

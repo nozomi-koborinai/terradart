@@ -174,7 +174,8 @@ void main() {
         );
 
         var resolveCalls = 0;
-        final callsByDir = <String, List<(String, List<String>)>>{};
+        final callsByDir =
+            <String, List<(String, List<String>, Map<String, String>?)>>{};
         final log = StringBuffer();
 
         final result = await runValidatePhase(
@@ -190,6 +191,7 @@ void main() {
               callsByDir.putIfAbsent(workingDirectory, () => []).add((
                 exe,
                 args,
+                environment,
               ));
             }
             return ProcessResult(0, 0, 'ok', '');
@@ -215,6 +217,13 @@ void main() {
             kValidateLeg,
             reason: '${entry.key} must run exact kValidateLeg',
           );
+          for (final (_, args, env) in calls) {
+            expect(
+              env,
+              args.first == 'init' ? kPluginCacheEnv : isNull,
+              reason: '${entry.key} ${args.first} plugin cache env',
+            );
+          }
         }
 
         final summary = formatStepSummary(

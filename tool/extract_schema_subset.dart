@@ -3,6 +3,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'validate_engine.dart' show kPluginCacheEnv;
+
 const _exitUsage = 64;
 const _exitExtract = 69;
 
@@ -241,6 +243,7 @@ terraform {
         'terraform',
         ['init', '-no-color'],
         workingDirectory: tmp.path,
+        environment: kPluginCacheEnv,
         stdoutEncoding: utf8,
         stderrEncoding: utf8,
       );

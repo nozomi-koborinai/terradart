@@ -18,7 +18,7 @@ import 'generate_cloudflare_leftover_example.dart' show cloudflareLeftoverStack;
 import 'generate_data_source_leftover_example.dart' show googleDataSourceStack;
 import 'provider_diagnostics.dart';
 import 'validate_engine.dart'
-    show kValidateLeg, providersNotOnOpenTofu, resolveOpenTofu;
+    show kPluginCacheEnv, kValidateLeg, providersNotOnOpenTofu, resolveOpenTofu;
 import 'wrap_lanes.dart' show providersPath;
 
 abstract interface class CoverageStackGenerator {
@@ -636,7 +636,12 @@ final class ProcessOracle implements Oracle {
       (OracleStage.fmt, fmt),
       (OracleStage.init, init),
     ]) {
-      final r = await Process.run(engine, args, workingDirectory: tfOut);
+      final r = await Process.run(
+        engine,
+        args,
+        workingDirectory: tfOut,
+        environment: stage == OracleStage.init ? kPluginCacheEnv : null,
+      );
       if (r.exitCode != 0) return OracleBroken(stage, '${r.stdout}${r.stderr}');
     }
     final mainTfJson = File('$tfOut/main.tf.json').readAsStringSync();

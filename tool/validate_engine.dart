@@ -14,6 +14,13 @@ const kValidateLeg = <List<String>>[
   ['validate'],
 ];
 
+/// Opt-in so `terraform init` / `tofu init` in lockfile-less directories
+/// (`tf-out/`, fresh temp dirs) reuses `TF_PLUGIN_CACHE_DIR` instead of
+/// re-downloading providers from the registry.
+const kPluginCacheEnv = <String, String>{
+  'TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE': '1',
+};
+
 Set<String> providersNotOnOpenTofu(Map<String, dynamic> mainTfJson) {
   final terraform = mainTfJson['terraform'];
   final required = terraform is Map ? terraform['required_providers'] : null;

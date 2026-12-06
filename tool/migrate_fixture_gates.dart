@@ -9,6 +9,7 @@ import 'package:terradart_migrate/terradart_migrate.dart';
 
 import 'lane_surface.dart';
 import 'migrate_fixture_pins.dart';
+import 'validate_engine.dart' show kPluginCacheEnv;
 import 'wrap_lanes.dart';
 
 const _treeFixtures = ['config_tree', 'real_plan_src'];
@@ -605,9 +606,7 @@ Future<bool> _run(
     command.first,
     command.sublist(1),
     workingDirectory: cwd.path,
-    // A fresh temp dir has no lock file, and without this opt-in terraform
-    // ignores TF_PLUGIN_CACHE_DIR and downloads every provider again.
-    environment: const {'TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE': '1'},
+    environment: kPluginCacheEnv,
   );
   if (r.exitCode == 0) return true;
   errors.add(
