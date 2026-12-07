@@ -9,6 +9,5 @@ final class EmptyStack extends Stack {
 
 void main() {
   final result = EmptyStack().synth();
-  // ignore: avoid_print
   print(const JsonEncoder.withIndent('  ').convert(result.tfJson));
 }

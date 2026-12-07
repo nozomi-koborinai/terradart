@@ -17,6 +17,5 @@ final class HelloBetaStack extends Stack {
 
 void main() {
   final result = HelloBetaStack(projectId: 'YOUR-PROJECT-ID').synth();
-  // ignore: avoid_print
   print(const JsonEncoder.withIndent('  ').convert(result.tfJson));
 }
