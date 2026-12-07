@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermLogicAppIntegrationAccountSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_logic_app_integration_account`.
+///
+/// Use this data source to access information about an existing Logic App
+/// Integration Account.
 final class DataAzurermLogicAppIntegrationAccount extends Data {
   static const String tfType = 'azurerm_logic_app_integration_account';
 

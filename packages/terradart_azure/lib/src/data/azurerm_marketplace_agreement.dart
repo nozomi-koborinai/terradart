@@ -8,6 +8,9 @@ import '../marketplace/azurerm_marketplace_agreement.dart';
 const Set<String> _azurermMarketplaceAgreementSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_marketplace_agreement`.
+///
+/// Uses this data source to access information about an existing Marketplace
+/// Agreement.
 final class DataAzurermMarketplaceAgreement extends Data {
   static const String tfType = 'azurerm_marketplace_agreement';
 

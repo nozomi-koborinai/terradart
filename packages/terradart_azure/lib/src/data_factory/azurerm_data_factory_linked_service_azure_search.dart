@@ -8,6 +8,9 @@ const Set<String> _azurermDataFactoryLinkedServiceAzureSearchSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_data_factory_linked_service_azure_search`.
+///
+/// Manages a Linked Service (connection) between Azure Search Service and Azure
+/// Data Factory.
 final class AzurermDataFactoryLinkedServiceAzureSearch extends Resource {
   static const String tfType =
       'azurerm_data_factory_linked_service_azure_search';

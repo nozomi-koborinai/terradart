@@ -60,6 +60,8 @@ extension type const VpnServerConfigurationPolicyGroupType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_vpn_server_configuration_policy_group`.
+///
+/// Manages a VPN Server Configuration Policy Group.
 final class AzurermVpnServerConfigurationPolicyGroup extends Resource {
   static const String tfType = 'azurerm_vpn_server_configuration_policy_group';
 

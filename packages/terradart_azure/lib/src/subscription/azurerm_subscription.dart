@@ -96,6 +96,10 @@ final class SubscriptionSourceSubscriptionId extends SubscriptionSource {
 }
 
 /// Factory wrapper for `azurerm_subscription`.
+///
+/// Manages an Alias for a Subscription - which adds an Alias to an existing
+/// Subscription, allowing it to be managed in Terraform - or create a new
+/// Subscription with a new Alias.
 final class AzurermSubscription extends Resource {
   static const String tfType = 'azurerm_subscription';
 

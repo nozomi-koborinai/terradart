@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermLogicAppActionCustomSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_logic_app_action_custom`.
+///
+/// Manages a Custom Action within a Logic App Workflow.
 final class AzurermLogicAppActionCustom extends Resource {
   static const String tfType = 'azurerm_logic_app_action_custom';
 

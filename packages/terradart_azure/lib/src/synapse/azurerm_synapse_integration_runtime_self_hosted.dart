@@ -8,6 +8,8 @@ const Set<String> _azurermSynapseIntegrationRuntimeSelfHostedSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_synapse_integration_runtime_self_hosted`.
+///
+/// Manages a Synapse Self-hosted Integration Runtime.
 final class AzurermSynapseIntegrationRuntimeSelfHosted extends Resource {
   static const String tfType =
       'azurerm_synapse_integration_runtime_self_hosted';

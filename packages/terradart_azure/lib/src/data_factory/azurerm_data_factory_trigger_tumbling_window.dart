@@ -73,6 +73,8 @@ final class DataFactoryTriggerTumblingWindowTriggerDependency {
 }
 
 /// Factory wrapper for `azurerm_data_factory_trigger_tumbling_window`.
+///
+/// Manages a Tumbling Window Trigger inside an Azure Data Factory.
 final class AzurermDataFactoryTriggerTumblingWindow extends Resource {
   static const String tfType = 'azurerm_data_factory_trigger_tumbling_window';
 

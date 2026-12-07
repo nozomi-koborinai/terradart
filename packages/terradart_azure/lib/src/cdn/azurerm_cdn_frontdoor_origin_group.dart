@@ -93,6 +93,8 @@ final class CdnFrontdoorOriginGroupLoadBalancing {
 }
 
 /// Factory wrapper for `azurerm_cdn_frontdoor_origin_group`.
+///
+/// Manages a Front Door (standard/premium) Origin Group.
 final class AzurermCdnFrontdoorOriginGroup extends Resource {
   static const String tfType = 'azurerm_cdn_frontdoor_origin_group';
 

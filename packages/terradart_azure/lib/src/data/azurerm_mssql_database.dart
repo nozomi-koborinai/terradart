@@ -8,6 +8,8 @@ import '../mssql/azurerm_mssql_database.dart';
 const Set<String> _azurermMssqlDatabaseSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_mssql_database`.
+///
+/// Use this data source to access information about an existing SQL database.
 final class DataAzurermMssqlDatabase extends Data {
   static const String tfType = 'azurerm_mssql_database';
 

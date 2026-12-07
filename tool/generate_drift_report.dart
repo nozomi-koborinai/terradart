@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:meta/meta.dart';
 import 'package:yaml/yaml.dart';
 
 import 'coverage_verdict.dart';
@@ -79,7 +78,6 @@ _Args? _parseArgs(List<String> args) {
   return _Args(inputs, out, decisionOut, lane);
 }
 
-@visibleForTesting
 class ReportLane {
   const ReportLane({
     required this.name,
@@ -127,7 +125,6 @@ class ReportLane {
       name == 'google' ? 'universal QA gates' : 'lane QA gates ($name)';
 }
 
-@visibleForTesting
 class ReportInputs {
   ReportInputs({
     required this.state,
@@ -159,7 +156,6 @@ class ReportInputs {
   final CoverageVerdict? coverage;
 }
 
-@visibleForTesting
 ReportInputs readInputs(String dir, {ReportLane lane = ReportLane.google}) {
   final state =
       jsonDecode(File('$dir/state.json').readAsStringSync())
@@ -211,7 +207,6 @@ ReportInputs readInputs(String dir, {ReportLane lane = ReportLane.google}) {
   );
 }
 
-@visibleForTesting
 String buildReport(ReportInputs i) {
   final b = StringBuffer();
   final banner = buildNewMajorBanner(i);
@@ -263,7 +258,6 @@ String buildReport(ReportInputs i) {
   return b.toString();
 }
 
-@visibleForTesting
 List<String> autoMergeBlockers(ReportInputs i) {
   final blockers = <String>[
     if (i.lane.prOnly)
@@ -307,7 +301,6 @@ List<String> autoMergeBlockers(ReportInputs i) {
   return [...blockers, ...coverageBlockers(i)];
 }
 
-@visibleForTesting
 List<String> coverageBlockers(ReportInputs i) {
   if (!i.lane.hasCoverageStack) return const [];
   return switch (i.coverage) {
@@ -331,7 +324,6 @@ List<String> coverageBlockers(ReportInputs i) {
   };
 }
 
-@visibleForTesting
 String? buildCoverageSection(ReportInputs i) {
   if (!i.lane.hasCoverageStack) return null;
   final lane = i.lane.name;
@@ -477,7 +469,6 @@ int _count(ReportInputs i, String key) =>
 bool _tracksDataSources(ReportInputs i) =>
     i.schemaDiff.containsKey('added_data_sources');
 
-@visibleForTesting
 String buildAutoMergeSection(ReportInputs i) {
   final blockers = autoMergeBlockers(i);
   if (blockers.isEmpty) {
@@ -491,7 +482,6 @@ String buildAutoMergeSection(ReportInputs i) {
       '${blockers.map((b) => '- $b').join('\n')}';
 }
 
-@visibleForTesting
 String buildApiSection(ReportInputs i) {
   final api = i.apiDiff;
   if (api == null) {
@@ -517,7 +507,6 @@ String buildApiSection(ReportInputs i) {
   return b.toString();
 }
 
-@visibleForTesting
 String? buildNewMajorBanner(ReportInputs i) {
   if (i.state['new_major_available'] != true) return null;
   final maxMajor = i.state['max_major_version'] ?? 'unknown';
@@ -530,7 +519,6 @@ String? buildNewMajorBanner(ReportInputs i) {
       '> Action: open a separate planning issue when ready to absorb v$maxMajor.';
 }
 
-@visibleForTesting
 String buildSummaryTable(ReportInputs i) {
   final current = i.state['current'] ?? 'unknown';
   final latest = i.state['latest'] ?? current;
@@ -558,7 +546,6 @@ String buildSummaryTable(ReportInputs i) {
       '| Removed curated types | ${removed == 0 ? "✅ none" : "⚠️ $removed"} |';
 }
 
-@visibleForTesting
 String? betaSummaryRow(ReportInputs i) {
   final beta = i.betaBump;
   if (beta == null) return null;
@@ -571,7 +558,6 @@ String? betaSummaryRow(ReportInputs i) {
   return '| `hashicorp/google-beta` | $status |';
 }
 
-@visibleForTesting
 String? buildBetaSection(ReportInputs i) {
   final beta = i.betaBump;
   if (beta == null) return null;
@@ -614,7 +600,6 @@ String? buildBetaSection(ReportInputs i) {
   return b.toString().trimRight();
 }
 
-@visibleForTesting
 String buildSchemaSection(ReportInputs i) {
   final current = i.state['current'] ?? 'unknown';
   final latest = i.state['latest'] ?? current;
@@ -623,7 +608,6 @@ String buildSchemaSection(ReportInputs i) {
       '`${i.lane.schemaDir}/schema.json`.';
 }
 
-@visibleForTesting
 String? buildMmYamlSection(ReportInputs i) {
   final mm = i.mmYamlSync;
   if (mm == null) return null;
@@ -655,7 +639,6 @@ String? buildMmYamlSection(ReportInputs i) {
   return b.toString().trimRight();
 }
 
-@visibleForTesting
 String buildDivergenceSection(ReportInputs i) {
   if (i.wrapCheckExitCode == 0) {
     return '## ✅ `terradart wrap --check`\n\n'
@@ -671,7 +654,6 @@ String buildDivergenceSection(ReportInputs i) {
       '```';
 }
 
-@visibleForTesting
 String buildGateSection(ReportInputs i) {
   final label = i.lane.gatesLabel;
   final title = '${label[0].toUpperCase()}${label.substring(1)}';
@@ -684,7 +666,6 @@ String buildGateSection(ReportInputs i) {
       '```';
 }
 
-@visibleForTesting
 String buildNewResourceSection(ReportInputs i) {
   final prefix = i.lane.typePrefix;
   final generated = {
@@ -763,7 +744,6 @@ String buildNewResourceSection(ReportInputs i) {
   return b.toString().trimRight();
 }
 
-@visibleForTesting
 String buildRemovedResourceSection(ReportInputs i) {
   final removed = [
     for (final r in (i.schemaDiff['removed_resources'] as List?) ?? const [])

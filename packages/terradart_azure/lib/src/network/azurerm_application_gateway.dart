@@ -1860,6 +1860,8 @@ extension type const ApplicationGatewaySelectorMatchOperator._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_application_gateway`.
+///
+/// Manages an Application Gateway.
 final class AzurermApplicationGateway extends Resource {
   static const String tfType = 'azurerm_application_gateway';
 

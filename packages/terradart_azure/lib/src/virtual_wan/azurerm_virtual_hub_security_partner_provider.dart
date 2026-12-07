@@ -40,6 +40,9 @@ extension type const VirtualHubSecurityPartnerProviderSecurityProviderName._(
 }
 
 /// Factory wrapper for `azurerm_virtual_hub_security_partner_provider`.
+///
+/// Manages a Security Partner Provider which could be associated with Virtual
+/// Hub.
 final class AzurermVirtualHubSecurityPartnerProvider extends Resource {
   static const String tfType = 'azurerm_virtual_hub_security_partner_provider';
 

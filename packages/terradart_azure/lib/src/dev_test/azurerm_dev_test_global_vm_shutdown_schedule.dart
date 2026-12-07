@@ -36,6 +36,12 @@ final class DevTestGlobalVmShutdownScheduleNotificationSettings {
 }
 
 /// Factory wrapper for `azurerm_dev_test_global_vm_shutdown_schedule`.
+///
+/// Manages automated shutdown schedules for Azure VMs that are not within an
+/// Azure DevTest Lab. While this is part of the DevTest Labs service in Azure,
+/// this resource applies only to standard VMs, not DevTest Lab VMs. To manage
+/// automated shutdown schedules for DevTest Lab VMs, reference the
+/// [`azurerm_dev_test_schedule` resource](dev_test_schedule.html).
 final class AzurermDevTestGlobalVmShutdownSchedule extends Resource {
   static const String tfType = 'azurerm_dev_test_global_vm_shutdown_schedule';
 

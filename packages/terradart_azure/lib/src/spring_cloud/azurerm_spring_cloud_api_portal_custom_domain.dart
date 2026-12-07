@@ -8,6 +8,8 @@ const Set<String> _azurermSpringCloudApiPortalCustomDomainSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_spring_cloud_api_portal_custom_domain`.
+///
+/// Manages a Spring Cloud API Portal Domain.
 final class AzurermSpringCloudApiPortalCustomDomain extends Resource {
   static const String tfType = 'azurerm_spring_cloud_api_portal_custom_domain';
 

@@ -73,6 +73,8 @@ extension type const ExpressRouteCircuitTier._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_express_route_circuit`.
+///
+/// Manages an ExpressRoute circuit.
 final class AzurermExpressRouteCircuit extends Resource {
   static const String tfType = 'azurerm_express_route_circuit';
 

@@ -9,6 +9,10 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermNetworkSecurityGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_network_security_group`.
+///
+/// Manages a Network Security Group that contains a list of Network Security
+/// Rules. Network Security Groups enable inbound or outbound traffic to be
+/// enabled or denied.
 final class AzurermNetworkSecurityGroup extends Resource {
   static const String tfType = 'azurerm_network_security_group';
 

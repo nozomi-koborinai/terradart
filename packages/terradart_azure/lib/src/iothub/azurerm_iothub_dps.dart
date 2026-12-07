@@ -135,6 +135,8 @@ extension type const IothubDpsSkuName._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_iothub_dps`.
+///
+/// Manages an IotHub Device Provisioning Service.
 final class AzurermIothubDps extends Resource {
   static const String tfType = 'azurerm_iothub_dps';
 

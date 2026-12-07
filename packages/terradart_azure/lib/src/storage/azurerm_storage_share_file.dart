@@ -76,6 +76,8 @@ final class StorageShareFileSourceContent extends StorageShareFileSource {
 }
 
 /// Factory wrapper for `azurerm_storage_share_file`.
+///
+/// Manages a File within an Azure Storage File Share.
 final class AzurermStorageShareFile extends Resource {
   static const String tfType = 'azurerm_storage_share_file';
 

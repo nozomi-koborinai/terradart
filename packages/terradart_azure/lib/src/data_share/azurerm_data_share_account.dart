@@ -22,6 +22,8 @@ final class DataShareAccountIdentity {
 }
 
 /// Factory wrapper for `azurerm_data_share_account`.
+///
+/// Manages a Data Share Account.
 final class AzurermDataShareAccount extends Resource {
   static const String tfType = 'azurerm_data_share_account';
 

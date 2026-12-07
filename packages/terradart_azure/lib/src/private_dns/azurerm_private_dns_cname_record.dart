@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermPrivateDnsCnameRecordSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_private_dns_cname_record`.
+///
+/// Enables you to manage DNS CNAME Records within Azure Private DNS.
 final class AzurermPrivateDnsCnameRecord extends Resource {
   static const String tfType = 'azurerm_private_dns_cname_record';
 

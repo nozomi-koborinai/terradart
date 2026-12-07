@@ -8,6 +8,9 @@ import '../healthcare/azurerm_healthcare_dicom_service.dart';
 const Set<String> _azurermHealthcareDicomServiceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_healthcare_dicom_service`.
+///
+/// Use this data source to access information about an existing Healthcare
+/// DICOM Service.
 final class DataAzurermHealthcareDicomService extends Data {
   static const String tfType = 'azurerm_healthcare_dicom_service';
 

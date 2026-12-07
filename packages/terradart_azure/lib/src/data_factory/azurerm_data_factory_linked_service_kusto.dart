@@ -92,6 +92,9 @@ final class DataFactoryLinkedServiceKustoAuthenticationUseManagedIdentity
 }
 
 /// Factory wrapper for `azurerm_data_factory_linked_service_kusto`.
+///
+/// Manages a Linked Service (connection) between a Kusto Cluster and Azure Data
+/// Factory.
 final class AzurermDataFactoryLinkedServiceKusto extends Resource {
   static const String tfType = 'azurerm_data_factory_linked_service_kusto';
 

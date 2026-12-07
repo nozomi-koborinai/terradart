@@ -126,6 +126,8 @@ final class ExpressRouteCircuitPeeringMicrosoftPeeringConfig {
 }
 
 /// Factory wrapper for `azurerm_express_route_circuit_peering`.
+///
+/// Manages an ExpressRoute Circuit Peering.
 final class AzurermExpressRouteCircuitPeering extends Resource {
   static const String tfType = 'azurerm_express_route_circuit_peering';
 

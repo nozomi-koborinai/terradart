@@ -24,6 +24,8 @@ final class CosmosdbGremlinDatabaseAutoscaleSettings {
 }
 
 /// Factory wrapper for `azurerm_cosmosdb_gremlin_database`.
+///
+/// Manages a Gremlin Database within a Cosmos DB Account.
 final class AzurermCosmosdbGremlinDatabase extends Resource {
   static const String tfType = 'azurerm_cosmosdb_gremlin_database';
 

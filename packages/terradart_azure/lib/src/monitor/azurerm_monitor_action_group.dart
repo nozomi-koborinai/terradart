@@ -346,6 +346,8 @@ final class MonitorActionGroupAadAuth {
 }
 
 /// Factory wrapper for `azurerm_monitor_action_group`.
+///
+/// Manages an Action Group within Azure Monitor.
 final class AzurermMonitorActionGroup extends Resource {
   static const String tfType = 'azurerm_monitor_action_group';
 

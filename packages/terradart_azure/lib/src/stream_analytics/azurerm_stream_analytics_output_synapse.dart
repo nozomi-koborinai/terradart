@@ -11,6 +11,8 @@ const Set<String> _azurermStreamAnalyticsOutputSynapseSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_stream_analytics_output_synapse`.
+///
+/// Manages a Stream Analytics Output to an Azure Synapse Analytics Workspace.
 final class AzurermStreamAnalyticsOutputSynapse extends Resource {
   static const String tfType = 'azurerm_stream_analytics_output_synapse';
 

@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermIpGroupCidrSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_ip_group_cidr`.
+///
+/// Manages IP Group CIDR records.
 final class AzurermIpGroupCidr extends Resource {
   static const String tfType = 'azurerm_ip_group_cidr';
 

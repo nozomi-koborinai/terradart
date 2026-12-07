@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermSiteRecoveryFabricSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_site_recovery_fabric`.
+///
+/// Use this data source to access information about an existing Site Recovery
+/// Replication Fabric.
 final class DataAzurermSiteRecoveryFabric extends Data {
   static const String tfType = 'azurerm_site_recovery_fabric';
 

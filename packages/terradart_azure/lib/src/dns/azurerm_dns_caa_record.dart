@@ -55,6 +55,8 @@ extension type const DnsCaaRecordTag._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_dns_caa_record`.
+///
+/// Enables you to manage DNS CAA Records within Azure DNS.
 final class AzurermDnsCaaRecord extends Resource {
   static const String tfType = 'azurerm_dns_caa_record';
 

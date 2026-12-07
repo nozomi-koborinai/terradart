@@ -13,3 +13,4 @@ linter:
     - prefer_final_locals
     - require_trailing_commas
     - sort_constructors_first
+    - unnecessary_ignore

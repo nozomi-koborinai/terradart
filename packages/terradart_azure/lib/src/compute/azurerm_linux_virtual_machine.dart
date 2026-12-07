@@ -940,6 +940,8 @@ final class LinuxVirtualMachineTerminationNotification {
 }
 
 /// Factory wrapper for `azurerm_linux_virtual_machine`.
+///
+/// Manages a Linux Virtual Machine.
 final class AzurermLinuxVirtualMachine extends Resource {
   static const String tfType = 'azurerm_linux_virtual_machine';
 

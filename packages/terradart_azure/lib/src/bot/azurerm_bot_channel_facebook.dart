@@ -30,6 +30,8 @@ final class BotChannelFacebookPage {
 }
 
 /// Factory wrapper for `azurerm_bot_channel_facebook`.
+///
+/// Manages a Facebook integration for a Bot Channel.
 final class AzurermBotChannelFacebook extends Resource {
   static const String tfType = 'azurerm_bot_channel_facebook';
 

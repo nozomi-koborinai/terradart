@@ -118,6 +118,8 @@ extension type const PublicIpSkuTier._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_public_ip`.
+///
+/// Manages a Public IP Address.
 final class AzurermPublicIp extends Resource {
   static const String tfType = 'azurerm_public_ip';
 

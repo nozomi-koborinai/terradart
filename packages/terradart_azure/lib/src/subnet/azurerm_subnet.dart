@@ -576,6 +576,9 @@ final class SubnetServiceEndpoint {
 }
 
 /// Factory wrapper for `azurerm_subnet`.
+///
+/// Manages a subnet. Subnets represent network segments within the IP space
+/// defined by the Virtual Network.
 final class AzurermSubnet extends Resource {
   static const String tfType = 'azurerm_subnet';
 

@@ -9,6 +9,8 @@ import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 const Set<String> _azurermStorageSyncCloudEndpointSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_storage_sync_cloud_endpoint`.
+///
+/// Manages a Storage Sync Cloud Endpoint.
 final class AzurermStorageSyncCloudEndpoint extends Resource {
   static const String tfType = 'azurerm_storage_sync_cloud_endpoint';
 

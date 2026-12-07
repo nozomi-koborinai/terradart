@@ -145,6 +145,8 @@ extension type const DedicatedHostSkuName._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_dedicated_host`.
+///
+/// Manage a Dedicated Host within a Dedicated Host Group.
 final class AzurermDedicatedHost extends Resource {
   static const String tfType = 'azurerm_dedicated_host';
 

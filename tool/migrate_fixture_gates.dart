@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:meta/meta.dart';
 import 'package:path/path.dart' as p;
 import 'package:terradart_hcl/terradart_hcl.dart';
 import 'package:terradart_migrate/terradart_migrate.dart';
@@ -31,7 +30,6 @@ final class FixturePlan {
   final List<String> failures;
 }
 
-@visibleForTesting
 FixturePlan planFixtures({
   required List<WrapLane> lanes,
   required Set<String> onDisk,
@@ -91,7 +89,6 @@ Set<String> _fixturesOnDisk(String fixturesRoot) {
   return names;
 }
 
-@visibleForTesting
 List<String> pinDrift(
   String fixture,
   List<({String relPath, TfModule module, String synthesized})> modules,

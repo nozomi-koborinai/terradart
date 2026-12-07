@@ -8,6 +8,9 @@ import '../servicebus/azurerm_servicebus_queue.dart';
 const Set<String> _azurermServicebusQueueSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_servicebus_queue`.
+///
+/// Use this data source to access information about an existing Service Bus
+/// Queue.
 final class DataAzurermServicebusQueue extends Data {
   static const String tfType = 'azurerm_servicebus_queue';
 

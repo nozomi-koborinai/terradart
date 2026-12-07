@@ -806,6 +806,8 @@ final class EventgridSystemTopicEventSubscriptionWebhookEndpoint {
 }
 
 /// Factory wrapper for `azurerm_eventgrid_system_topic_event_subscription`.
+///
+/// Manages an EventGrid System Topic Event Subscription.
 final class AzurermEventgridSystemTopicEventSubscription extends Resource {
   static const String tfType =
       'azurerm_eventgrid_system_topic_event_subscription';

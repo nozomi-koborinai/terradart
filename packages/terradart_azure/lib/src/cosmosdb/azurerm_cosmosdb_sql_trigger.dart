@@ -45,6 +45,8 @@ extension type const CosmosdbSqlTriggerType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_cosmosdb_sql_trigger`.
+///
+/// Manages an SQL Trigger.
 final class AzurermCosmosdbSqlTrigger extends Resource {
   static const String tfType = 'azurerm_cosmosdb_sql_trigger';
 

@@ -21,6 +21,8 @@ extension type const ServicebusTopicStatus._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_servicebus_topic`.
+///
+/// Manages a ServiceBus Topic.
 final class AzurermServicebusTopic extends Resource {
   static const String tfType = 'azurerm_servicebus_topic';
 

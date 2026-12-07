@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermPlatformImageSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_platform_image`.
+///
+/// Use this data source to access information about a Platform Image.
 final class DataAzurermPlatformImage extends Data {
   static const String tfType = 'azurerm_platform_image';
 

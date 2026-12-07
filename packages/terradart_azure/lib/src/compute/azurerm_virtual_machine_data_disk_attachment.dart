@@ -60,6 +60,8 @@ extension type const VirtualMachineDataDiskAttachmentCreateOption._(
 }
 
 /// Factory wrapper for `azurerm_virtual_machine_data_disk_attachment`.
+///
+/// Manages attaching a Disk to a Virtual Machine.
 final class AzurermVirtualMachineDataDiskAttachment extends Resource {
   static const String tfType = 'azurerm_virtual_machine_data_disk_attachment';
 

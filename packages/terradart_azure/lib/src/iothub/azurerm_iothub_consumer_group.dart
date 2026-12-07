@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermIothubConsumerGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_iothub_consumer_group`.
+///
+/// Manages a Consumer Group within an IotHub.
 final class AzurermIothubConsumerGroup extends Resource {
   static const String tfType = 'azurerm_iothub_consumer_group';
 

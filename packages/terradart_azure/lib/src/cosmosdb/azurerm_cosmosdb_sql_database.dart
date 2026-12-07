@@ -24,6 +24,8 @@ final class CosmosdbSqlDatabaseAutoscaleSettings {
 }
 
 /// Factory wrapper for `azurerm_cosmosdb_sql_database`.
+///
+/// Manages a SQL Database within a Cosmos DB Account.
 final class AzurermCosmosdbSqlDatabase extends Resource {
   static const String tfType = 'azurerm_cosmosdb_sql_database';
 

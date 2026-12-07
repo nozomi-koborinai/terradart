@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermVirtualWanSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_virtual_wan`.
+///
+/// Use this data source to access information about an existing Virtual Wan.
 final class DataAzurermVirtualWan extends Data {
   static const String tfType = 'azurerm_virtual_wan';
 

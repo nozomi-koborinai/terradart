@@ -325,6 +325,8 @@ extension type const EventhubCleanupPolicy._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_eventhub`.
+///
+/// Manages an Event Hub as a nested resource within an Event Hubs namespace.
 final class AzurermEventhub extends Resource {
   static const String tfType = 'azurerm_eventhub';
 

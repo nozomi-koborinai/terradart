@@ -8,6 +8,9 @@ const Set<String> _azurermDataFactoryLinkedServiceDataLakeStorageGen2Sensitive =
     <String>{'service_principal_key', 'storage_account_key'};
 
 /// Factory wrapper for `azurerm_data_factory_linked_service_data_lake_storage_gen2`.
+///
+/// Manages a Linked Service (connection) between Data Lake Storage Gen2 and
+/// Azure Data Factory.
 final class AzurermDataFactoryLinkedServiceDataLakeStorageGen2
     extends Resource {
   static const String tfType =

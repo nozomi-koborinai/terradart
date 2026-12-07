@@ -22,6 +22,8 @@ final class ArcKubernetesClusterIdentity {
 }
 
 /// Factory wrapper for `azurerm_arc_kubernetes_cluster`.
+///
+/// Manages an Arc Kubernetes Cluster.
 final class AzurermArcKubernetesCluster extends Resource {
   static const String tfType = 'azurerm_arc_kubernetes_cluster';
 

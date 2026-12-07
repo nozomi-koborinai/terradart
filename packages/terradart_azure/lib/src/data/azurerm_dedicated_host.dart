@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermDedicatedHostSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_dedicated_host`.
+///
+/// Use this data source to access information about an existing Dedicated Host.
 final class DataAzurermDedicatedHost extends Data {
   static const String tfType = 'azurerm_dedicated_host';
 

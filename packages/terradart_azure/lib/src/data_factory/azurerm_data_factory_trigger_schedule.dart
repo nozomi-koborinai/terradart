@@ -184,6 +184,8 @@ final class DataFactoryTriggerScheduleMonthly {
 }
 
 /// Factory wrapper for `azurerm_data_factory_trigger_schedule`.
+///
+/// Manages a Trigger Schedule inside an Azure Data Factory.
 final class AzurermDataFactoryTriggerSchedule extends Resource {
   static const String tfType = 'azurerm_data_factory_trigger_schedule';
 

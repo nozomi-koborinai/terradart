@@ -50,6 +50,9 @@ final class PrivateDnsZoneSoaRecord {
 }
 
 /// Factory wrapper for `azurerm_private_dns_zone`.
+///
+/// Enables you to manage Private DNS zones within Azure DNS. These zones are
+/// hosted on Azure's name servers.
 final class AzurermPrivateDnsZone extends Resource {
   static const String tfType = 'azurerm_private_dns_zone';
 

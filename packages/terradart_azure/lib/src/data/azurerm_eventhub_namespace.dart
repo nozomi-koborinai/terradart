@@ -16,6 +16,9 @@ const Set<String> _azurermEventhubNamespaceSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_eventhub_namespace`.
+///
+/// Use this data source to access information about an existing EventHub
+/// Namespace.
 final class DataAzurermEventhubNamespace extends Data {
   static const String tfType = 'azurerm_eventhub_namespace';
 

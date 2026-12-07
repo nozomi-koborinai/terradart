@@ -103,6 +103,9 @@ final class DataFactoryLinkedServiceAzureFunctionKeyVaultKey {
 }
 
 /// Factory wrapper for `azurerm_data_factory_linked_service_azure_function`.
+///
+/// Manages a Linked Service (connection) between an Azure Function and Azure
+/// Data Factory.
 final class AzurermDataFactoryLinkedServiceAzureFunction extends Resource {
   static const String tfType =
       'azurerm_data_factory_linked_service_azure_function';

@@ -8,6 +8,8 @@ import '../data_share/azurerm_data_share.dart';
 const Set<String> _azurermDataShareSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_data_share`.
+///
+/// Use this data source to access information about an existing Data Share.
 final class DataAzurermDataShare extends Data {
   static const String tfType = 'azurerm_data_share';
 

@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermSubnetSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_subnet`.
+///
+/// Use this data source to access information about an existing Subnet within a
+/// Virtual Network.
 final class DataAzurermSubnet extends Data {
   static const String tfType = 'azurerm_subnet';
 

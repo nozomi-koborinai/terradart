@@ -115,6 +115,8 @@ final class MonitorSmartDetectorAlertRuleActionGroup {
 }
 
 /// Factory wrapper for `azurerm_monitor_smart_detector_alert_rule`.
+///
+/// Manages a Monitor Smart Detector Alert Rule.
 final class AzurermMonitorSmartDetectorAlertRule extends Resource {
   static const String tfType = 'azurerm_monitor_smart_detector_alert_rule';
 

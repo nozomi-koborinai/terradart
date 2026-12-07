@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermResourceGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_resource_group`.
+///
+/// Manages a Resource Group.
 final class AzurermResourceGroup extends Resource {
   static const String tfType = 'azurerm_resource_group';
 

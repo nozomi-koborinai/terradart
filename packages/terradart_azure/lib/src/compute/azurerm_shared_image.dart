@@ -266,6 +266,8 @@ final class SharedImagePurchasePlan {
 }
 
 /// Factory wrapper for `azurerm_shared_image`.
+///
+/// Manages a Shared Image within a Shared Image Gallery.
 final class AzurermSharedImage extends Resource {
   static const String tfType = 'azurerm_shared_image';
 

@@ -124,6 +124,8 @@ final class IotSecuritySolutionRecommendations {
 }
 
 /// Factory wrapper for `azurerm_iot_security_solution`.
+///
+/// Manages an iot security solution.
 final class AzurermIotSecuritySolution extends Resource {
   static const String tfType = 'azurerm_iot_security_solution';
 

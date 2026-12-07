@@ -1,8 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:meta/meta.dart';
-
 const _exitUsage = 64;
 const _exitNoResources = 65;
 const _exitFailed = 66;
@@ -102,7 +100,6 @@ Future<void> main(List<String> args) async {
   }
 }
 
-@visibleForTesting
 class BatchWrapInitArgs {
   BatchWrapInitArgs({
     required this.resources,
@@ -123,7 +120,6 @@ class BatchWrapInitArgs {
   final bool fillParamOrder;
 }
 
-@visibleForTesting
 BatchWrapInitArgs? parseArgs(List<String> args) {
   List<String>? resources;
   String? prefix;
@@ -177,7 +173,6 @@ BatchWrapInitArgs? parseArgs(List<String> args) {
   );
 }
 
-@visibleForTesting
 List<String> resolveResources({
   required List<String>? explicit,
   required String? prefix,

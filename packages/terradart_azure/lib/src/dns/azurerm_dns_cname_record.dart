@@ -81,6 +81,8 @@ final class DnsCnameRecordTargetResourceId extends DnsCnameRecordTarget {
 }
 
 /// Factory wrapper for `azurerm_dns_cname_record`.
+///
+/// Enables you to manage DNS CNAME Records within Azure DNS.
 final class AzurermDnsCnameRecord extends Resource {
   static const String tfType = 'azurerm_dns_cname_record';
 

@@ -45,6 +45,8 @@ extension type const SynapseSqlPoolWorkloadClassifierImportance._(
 }
 
 /// Factory wrapper for `azurerm_synapse_sql_pool_workload_classifier`.
+///
+/// Manages a Synapse SQL Pool Workload Classifier.
 final class AzurermSynapseSqlPoolWorkloadClassifier extends Resource {
   static const String tfType = 'azurerm_synapse_sql_pool_workload_classifier';
 

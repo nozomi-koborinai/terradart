@@ -123,6 +123,8 @@ extension type const WebPubsubHubSystemEventNameFilter._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_web_pubsub_hub`.
+///
+/// Manages the hub settings for a Web Pubsub.
 final class AzurermWebPubsubHub extends Resource {
   static const String tfType = 'azurerm_web_pubsub_hub';
 

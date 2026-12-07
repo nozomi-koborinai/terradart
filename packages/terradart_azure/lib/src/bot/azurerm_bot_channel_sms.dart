@@ -11,6 +11,8 @@ const Set<String> _azurermBotChannelSmsSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_bot_channel_sms`.
+///
+/// Manages an SMS integration for a Bot Channel.
 final class AzurermBotChannelSms extends Resource {
   static const String tfType = 'azurerm_bot_channel_sms';
 

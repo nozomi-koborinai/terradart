@@ -22,6 +22,8 @@ extension type const ManagedDiskSasTokenAccessLevel._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_managed_disk_sas_token`.
+///
+/// Manages a Disk SAS Token.
 final class AzurermManagedDiskSasToken extends Resource {
   static const String tfType = 'azurerm_managed_disk_sas_token';
 

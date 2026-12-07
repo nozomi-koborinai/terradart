@@ -70,6 +70,8 @@ extension type const DevTestPolicyName._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_dev_test_policy`.
+///
+/// Manages a Policy within a Dev Test Policy Set.
 final class AzurermDevTestPolicy extends Resource {
   static const String tfType = 'azurerm_dev_test_policy';
 

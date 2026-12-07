@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermDnsSrvRecordSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_dns_srv_record`.
+///
+/// Use this data source to access information about an existing DNS SRV Record
+/// within Azure DNS.
 final class DataAzurermDnsSrvRecord extends Data {
   static const String tfType = 'azurerm_dns_srv_record';
 

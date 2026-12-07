@@ -15,6 +15,8 @@ const Set<String> _azurermRelayHybridConnectionAuthorizationRuleSensitive =
     };
 
 /// Factory wrapper for `azurerm_relay_hybrid_connection_authorization_rule`.
+///
+/// Manages an Azure Relay Hybrid Connection Authorization Rule.
 final class AzurermRelayHybridConnectionAuthorizationRule extends Resource {
   static const String tfType =
       'azurerm_relay_hybrid_connection_authorization_rule';

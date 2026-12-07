@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:meta/meta.dart';
 import 'package:terradart_migrate/terradart_migrate.dart';
 import 'package:yaml/yaml.dart';
 
@@ -82,7 +81,6 @@ List<MigrateManifest> laneManifests(String providersYaml, List<String> lanes) {
   return [for (final lane in lanes) manifest(lane)];
 }
 
-@visibleForTesting
 Map<String, Map<String, Object?>> apiSurface(List<MigrateManifest> manifests) {
   final out = <String, Map<String, Object?>>{};
   for (final m in manifests) {
@@ -138,7 +136,6 @@ void _addSlots(
   }
 }
 
-@visibleForTesting
 Map<String, Object> diffApiSurface(
   Map<String, Map<String, Object?>> before,
   Map<String, Map<String, Object?>> after,

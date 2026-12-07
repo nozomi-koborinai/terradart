@@ -45,6 +45,9 @@ extension type const PostgresqlFlexibleServerActiveDirectoryAdministratorPrincip
 }
 
 /// Factory wrapper for `azurerm_postgresql_flexible_server_active_directory_administrator`.
+///
+/// Allows you to set a user or group as the AD administrator for a PostgreSQL
+/// Flexible Server.
 final class AzurermPostgresqlFlexibleServerActiveDirectoryAdministrator
     extends Resource {
   static const String tfType =

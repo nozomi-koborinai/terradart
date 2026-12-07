@@ -789,6 +789,10 @@ final class CdnEndpointOrigin {
 }
 
 /// Factory wrapper for `azurerm_cdn_endpoint`.
+///
+/// A CDN (classic) Endpoint is the entity within a CDN Profile containing
+/// configuration information regarding caching behaviours and origins. The CDN
+/// Endpoint is exposed using the URL format `<endpointname>.azureedge.net`.
 final class AzurermCdnEndpoint extends Resource {
   static const String tfType = 'azurerm_cdn_endpoint';
 

@@ -134,6 +134,8 @@ final class DataProtectionBackupVaultIdentity {
 }
 
 /// Factory wrapper for `azurerm_data_protection_backup_vault`.
+///
+/// Manages a Backup Vault.
 final class AzurermDataProtectionBackupVault extends Resource {
   static const String tfType = 'azurerm_data_protection_backup_vault';
 

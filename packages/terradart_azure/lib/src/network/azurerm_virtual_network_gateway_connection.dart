@@ -452,6 +452,8 @@ final class VirtualNetworkGatewayConnectionTrafficSelectorPolicy {
 }
 
 /// Factory wrapper for `azurerm_virtual_network_gateway_connection`.
+///
+/// Manages a connection in an existing Virtual Network Gateway.
 final class AzurermVirtualNetworkGatewayConnection extends Resource {
   static const String tfType = 'azurerm_virtual_network_gateway_connection';
 

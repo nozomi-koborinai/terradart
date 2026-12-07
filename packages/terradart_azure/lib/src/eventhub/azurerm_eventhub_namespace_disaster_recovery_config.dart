@@ -10,6 +10,8 @@ const Set<String> _azurermEventhubNamespaceDisasterRecoveryConfigSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_eventhub_namespace_disaster_recovery_config`.
+///
+/// Manages a Disaster Recovery Config for an Event Hub Namespace.
 final class AzurermEventhubNamespaceDisasterRecoveryConfig extends Resource {
   static const String tfType =
       'azurerm_eventhub_namespace_disaster_recovery_config';

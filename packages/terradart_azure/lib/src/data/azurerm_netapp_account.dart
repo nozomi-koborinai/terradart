@@ -27,6 +27,8 @@ final class DataNetappAccountIdentity {
 }
 
 /// Factory wrapper for `azurerm_netapp_account`.
+///
+/// Use this data source to access information about an existing NetApp Account.
 final class DataAzurermNetappAccount extends Data {
   static const String tfType = 'azurerm_netapp_account';
 

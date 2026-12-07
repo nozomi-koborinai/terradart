@@ -6,6 +6,8 @@ import 'package:analyzer/dart/ast/token.dart';
 import 'package:test/test.dart';
 import 'package:yaml/yaml.dart';
 
+import 'wrap_lanes.dart';
+
 const _requiredStrictModes = [
   'strict-casts',
   'strict-inference',
@@ -56,6 +58,38 @@ List<String> packageAnalysisOptionsViolations(
           );
         }
       }
+    }
+  }
+  return violations;
+}
+
+/// Returns whether [content] enables linter [rule] (either as a YAML list
+/// entry `- <rule>` or a YAML map entry `<rule>: true`).
+bool hasLinterRule(String content, String rule) {
+  final doc = loadYaml(content);
+  if (doc is! YamlMap) return false;
+  final linter = doc['linter'];
+  if (linter is! YamlMap) return false;
+  final rules = linter['rules'];
+  if (rules is YamlList) {
+    return rules.any((entry) => entry.toString().trim() == rule);
+  }
+  if (rules is YamlMap) {
+    return rules[rule] == true;
+  }
+  return false;
+}
+
+/// Violations for `analysis_options.yaml` files that must enable
+/// `unnecessary_ignore` so dead `// ignore:` comments cannot accumulate.
+List<String> unnecessaryIgnoreViolations(Map<String, String> optionsByPath) {
+  final violations = <String>[];
+  for (final MapEntry(key: path, value: content) in optionsByPath.entries) {
+    if (!hasLinterRule(content, 'unnecessary_ignore')) {
+      violations.add(
+        '$path: enable `unnecessary_ignore` under `linter.rules` so stale '
+        '`// ignore:` comments fail `dart analyze`.',
+      );
     }
   }
   return violations;
@@ -210,4 +244,76 @@ analyzer:
       expect(violations, isEmpty);
     },
   );
+
+  test('unnecessaryIgnoreViolations catches missing or disabled rule', () {
+    final violations = unnecessaryIgnoreViolations({
+      'a/analysis_options.yaml': '''
+linter:
+  rules:
+    - prefer_final_locals
+''',
+      'b/analysis_options.yaml': '''
+linter:
+  rules:
+    unnecessary_ignore: false
+''',
+      'c/analysis_options.yaml': '''
+linter:
+  rules:
+    - unnecessary_ignore
+''',
+      'd/analysis_options.yaml': '''
+linter:
+  rules:
+    unnecessary_ignore: true
+''',
+    });
+    expect(violations, hasLength(2));
+    expect(violations[0], contains('a/analysis_options.yaml'));
+    expect(violations[1], contains('b/analysis_options.yaml'));
+  });
+
+  test('root, non-lane packages, and provider package examples enable '
+      'unnecessary_ignore', () {
+    // Generated wrapper files emit `// ignore_for_file: prefer_relative_imports`
+    // from codegen's header, so provider package roots themselves cannot enable
+    // `unnecessary_ignore`, while root (`tool/`), hand-written packages, and
+    // every provider package's `example/` directory must.
+    final laneOutputDirs = {
+      for (final lane in parseWrapLanes(File(providersPath).readAsStringSync()))
+        lane.outputPackage.replaceAll(r'\', '/'),
+    };
+    final packageDirs =
+        Directory('packages')
+            .listSync()
+            .whereType<Directory>()
+            .where((d) => File('${d.path}/pubspec.yaml').existsSync())
+            .toList()
+          ..sort((a, b) => a.path.compareTo(b.path));
+
+    final optionsByPath = <String, String>{
+      'analysis_options.yaml': File('analysis_options.yaml').readAsStringSync(),
+    };
+    final exampleOptionsByPackage = <String, String>{};
+    for (final dir in packageDirs) {
+      final normalized = dir.path.replaceAll(r'\', '/');
+      if (laneOutputDirs.contains(normalized)) {
+        final exampleOpts = File('$normalized/example/analysis_options.yaml');
+        expect(
+          exampleOpts.existsSync(),
+          isTrue,
+          reason: '${exampleOpts.path} missing for provider package example',
+        );
+        final content = exampleOpts.readAsStringSync();
+        optionsByPath[exampleOpts.path] = content;
+        exampleOptionsByPackage[exampleOpts.path] = content;
+      } else {
+        final pkgOpts = File('$normalized/analysis_options.yaml');
+        optionsByPath[pkgOpts.path] = pkgOpts.readAsStringSync();
+      }
+    }
+
+    expect(unnecessaryIgnoreViolations(optionsByPath), isEmpty);
+    expect(packageAnalysisOptionsViolations(exampleOptionsByPackage), isEmpty);
+  });
 }

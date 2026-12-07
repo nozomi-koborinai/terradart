@@ -11,6 +11,9 @@ const Set<String> _azurermLogicAppStandardSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_logic_app_standard`.
+///
+/// Use this data source to access information about an existing Logic App
+/// Standard instance.
 final class DataAzurermLogicAppStandard extends Data {
   static const String tfType = 'azurerm_logic_app_standard';
 

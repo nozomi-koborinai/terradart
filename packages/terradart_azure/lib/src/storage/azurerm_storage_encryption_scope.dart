@@ -31,6 +31,8 @@ extension type const StorageEncryptionScopeSource._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_storage_encryption_scope`.
+///
+/// Manages a Storage Encryption Scope.
 final class AzurermStorageEncryptionScope extends Resource {
   static const String tfType = 'azurerm_storage_encryption_scope';
 

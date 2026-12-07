@@ -40,7 +40,6 @@ bool _dependsOn(String pubspecYaml, String package) {
   ].any((deps) => deps is YamlMap && deps.containsKey(package));
 }
 
-@visibleForTesting
 List<LaneGate> laneGates(WrapLane lane, {List<String> examples = const []}) =>
     switch (lane.name) {
       'google' => const [

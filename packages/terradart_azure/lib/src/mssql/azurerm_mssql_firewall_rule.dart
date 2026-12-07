@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermMssqlFirewallRuleSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_mssql_firewall_rule`.
+///
+/// Allows you to manage an Azure SQL Firewall Rule.
 final class AzurermMssqlFirewallRule extends Resource {
   static const String tfType = 'azurerm_mssql_firewall_rule';
 

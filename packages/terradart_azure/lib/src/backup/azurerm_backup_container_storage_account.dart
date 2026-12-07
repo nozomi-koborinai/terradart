@@ -10,6 +10,14 @@ import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 const Set<String> _azurermBackupContainerStorageAccountSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_backup_container_storage_account`.
+///
+/// Manages registration of a Storage Account with Azure Backup. Storage
+/// Accounts must be registered with an Azure Recovery Vault to backup file
+/// shares within the Storage Account. Registering a Storage Account with a
+/// vault creates what is known as a protection container within Azure Recovery
+/// Services. Once the container is created, Azure file shares within the
+/// Storage Account can be backed up using the
+/// `azurerm_backup_protected_file_share` resource.
 final class AzurermBackupContainerStorageAccount extends Resource {
   static const String tfType = 'azurerm_backup_container_storage_account';
 

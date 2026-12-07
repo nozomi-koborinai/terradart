@@ -221,6 +221,8 @@ final class SynapseSparkPoolSparkConfig {
 }
 
 /// Factory wrapper for `azurerm_synapse_spark_pool`.
+///
+/// Manages a Synapse Spark Pool.
 final class AzurermSynapseSparkPool extends Resource {
   static const String tfType = 'azurerm_synapse_spark_pool';
 

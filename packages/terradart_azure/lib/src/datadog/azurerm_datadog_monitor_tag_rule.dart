@@ -90,6 +90,8 @@ final class DatadogMonitorTagRuleMetric {
 }
 
 /// Factory wrapper for `azurerm_datadog_monitor_tag_rule`.
+///
+/// Manages TagRules on the datadog Monitor.
 final class AzurermDatadogMonitorTagRule extends Resource {
   static const String tfType = 'azurerm_datadog_monitor_tag_rule';
 

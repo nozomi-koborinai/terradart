@@ -14,6 +14,9 @@ const Set<String> _azurermServicebusNamespaceDisasterRecoveryConfigSensitive =
     };
 
 /// Factory wrapper for `azurerm_servicebus_namespace_disaster_recovery_config`.
+///
+/// Use this data source to access information about an existing Service Bus
+/// Disaster Recovery Config.
 final class DataAzurermServicebusNamespaceDisasterRecoveryConfig extends Data {
   static const String tfType =
       'azurerm_servicebus_namespace_disaster_recovery_config';

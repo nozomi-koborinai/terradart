@@ -84,6 +84,9 @@ final class VpnGatewayInstance1BgpPeeringAddress {
 }
 
 /// Factory wrapper for `azurerm_vpn_gateway`.
+///
+/// Manages a VPN Gateway within a Virtual Hub, which enables Site-to-Site
+/// communication.
 final class AzurermVpnGateway extends Resource {
   static const String tfType = 'azurerm_vpn_gateway';
 

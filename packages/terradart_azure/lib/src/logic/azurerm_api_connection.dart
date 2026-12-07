@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermApiConnectionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_api_connection`.
+///
+/// Manages an API Connection.
 final class AzurermApiConnection extends Resource {
   static const String tfType = 'azurerm_api_connection';
 

@@ -40,6 +40,8 @@ extension type const DatadogMonitorSsoConfigurationSingleSignOn._(
 }
 
 /// Factory wrapper for `azurerm_datadog_monitor_sso_configuration`.
+///
+/// Manages SingleSignOn on the datadog Monitor.
 final class AzurermDatadogMonitorSsoConfiguration extends Resource {
   static const String tfType = 'azurerm_datadog_monitor_sso_configuration';
 

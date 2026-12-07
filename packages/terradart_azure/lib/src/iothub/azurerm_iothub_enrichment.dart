@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermIothubEnrichmentSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_iothub_enrichment`.
+///
+/// Manages an IotHub Enrichment.
 final class AzurermIothubEnrichment extends Resource {
   static const String tfType = 'azurerm_iothub_enrichment';
 

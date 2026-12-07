@@ -117,6 +117,8 @@ final class VirtualMachineScaleSetExtensionProtectedSettingsFromKeyVault {
 }
 
 /// Factory wrapper for `azurerm_virtual_machine_scale_set_extension`.
+///
+/// Manages an Extension for a Virtual Machine Scale Set.
 final class AzurermVirtualMachineScaleSetExtension extends Resource {
   static const String tfType = 'azurerm_virtual_machine_scale_set_extension';
 

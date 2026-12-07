@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermAutomationVariableObjectSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_automation_variable_object`.
+///
+/// Manages an object variable in Azure Automation.
 final class AzurermAutomationVariableObject extends Resource {
   static const String tfType = 'azurerm_automation_variable_object';
 

@@ -36,6 +36,8 @@ final class StorageObjectReplicationRules {
 }
 
 /// Factory wrapper for `azurerm_storage_object_replication`.
+///
+/// Manages a Storage Object Replication.
 final class AzurermStorageObjectReplication extends Resource {
   static const String tfType = 'azurerm_storage_object_replication';
 

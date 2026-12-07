@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermPostgresqlFlexibleServerSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_postgresql_flexible_server`.
+///
+/// Use this data source to access information about an existing PostgreSQL
+/// Flexible Server.
 final class DataAzurermPostgresqlFlexibleServer extends Data {
   static const String tfType = 'azurerm_postgresql_flexible_server';
 

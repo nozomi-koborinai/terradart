@@ -167,6 +167,8 @@ extension type const StreamAnalyticsOutputEventhubType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_stream_analytics_output_eventhub`.
+///
+/// Manages a Stream Analytics Output to an EventHub.
 final class AzurermStreamAnalyticsOutputEventhub extends Resource {
   static const String tfType = 'azurerm_stream_analytics_output_eventhub';
 

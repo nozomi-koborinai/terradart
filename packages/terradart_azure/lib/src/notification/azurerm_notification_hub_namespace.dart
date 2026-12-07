@@ -102,6 +102,8 @@ extension type const NotificationHubNamespaceSkuName._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_notification_hub_namespace`.
+///
+/// Manages a Notification Hub Namespace.
 final class AzurermNotificationHubNamespace extends Resource {
   static const String tfType = 'azurerm_notification_hub_namespace';
 

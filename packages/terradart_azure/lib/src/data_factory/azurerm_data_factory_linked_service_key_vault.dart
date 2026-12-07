@@ -10,6 +10,9 @@ const Set<String> _azurermDataFactoryLinkedServiceKeyVaultSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_data_factory_linked_service_key_vault`.
+///
+/// Manages a Linked Service (connection) between Key Vault and Azure Data
+/// Factory.
 final class AzurermDataFactoryLinkedServiceKeyVault extends Resource {
   static const String tfType = 'azurerm_data_factory_linked_service_key_vault';
 

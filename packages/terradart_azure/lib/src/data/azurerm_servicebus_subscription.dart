@@ -8,6 +8,9 @@ import '../servicebus/azurerm_servicebus_subscription.dart';
 const Set<String> _azurermServicebusSubscriptionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_servicebus_subscription`.
+///
+/// Use this data source to access information about an existing ServiceBus
+/// Subscription.
 final class DataAzurermServicebusSubscription extends Data {
   static const String tfType = 'azurerm_servicebus_subscription';
 

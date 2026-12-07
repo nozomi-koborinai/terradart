@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermDevTestLabSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_dev_test_lab`.
+///
+/// Manages a Dev Test Lab.
 final class AzurermDevTestLab extends Resource {
   static const String tfType = 'azurerm_dev_test_lab';
 

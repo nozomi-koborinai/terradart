@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermNetappSnapshotSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_netapp_snapshot`.
+///
+/// Manages a NetApp Snapshot.
 final class AzurermNetappSnapshot extends Resource {
   static const String tfType = 'azurerm_netapp_snapshot';
 

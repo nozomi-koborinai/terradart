@@ -42,4 +42,5 @@ linter:
     - require_trailing_commas
     - sort_pub_dependencies
     - unawaited_futures
+    - unnecessary_ignore
     - use_super_parameters

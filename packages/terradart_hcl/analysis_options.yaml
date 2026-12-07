@@ -23,4 +23,5 @@ linter:
     - require_trailing_commas
     - sort_constructors_first
     - unawaited_futures
+    - unnecessary_ignore
     - use_super_parameters

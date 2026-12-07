@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermNetworkSecurityGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_network_security_group`.
+///
+/// Use this data source to access information about an existing Network
+/// Security Group.
 final class DataAzurermNetworkSecurityGroup extends Data {
   static const String tfType = 'azurerm_network_security_group';
 

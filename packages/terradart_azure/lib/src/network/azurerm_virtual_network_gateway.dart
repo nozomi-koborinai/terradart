@@ -758,6 +758,9 @@ final class VirtualNetworkGatewayClientConnection {
 }
 
 /// Factory wrapper for `azurerm_virtual_network_gateway`.
+///
+/// Manages a Virtual Network Gateway to establish secure, cross-premises
+/// connectivity.
 final class AzurermVirtualNetworkGateway extends Resource {
   static const String tfType = 'azurerm_virtual_network_gateway';
 

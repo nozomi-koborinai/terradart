@@ -12,6 +12,8 @@ const Set<String> _azurermBatchAccountSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_batch_account`.
+///
+/// Use this data source to access information about an existing Batch Account.
 final class DataAzurermBatchAccount extends Data {
   static const String tfType = 'azurerm_batch_account';
 

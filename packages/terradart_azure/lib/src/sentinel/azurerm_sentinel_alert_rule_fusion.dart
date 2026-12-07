@@ -87,6 +87,8 @@ extension type const SentinelAlertRuleFusionSeveritiesAllowed._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_sentinel_alert_rule_fusion`.
+///
+/// Manages a Sentinel Fusion Alert Rule.
 final class AzurermSentinelAlertRuleFusion extends Resource {
   static const String tfType = 'azurerm_sentinel_alert_rule_fusion';
 

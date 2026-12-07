@@ -204,6 +204,8 @@ final class SynapseWorkspaceIdentity {
 }
 
 /// Factory wrapper for `azurerm_synapse_workspace`.
+///
+/// Manages a Synapse Workspace.
 final class AzurermSynapseWorkspace extends Resource {
   static const String tfType = 'azurerm_synapse_workspace';
 

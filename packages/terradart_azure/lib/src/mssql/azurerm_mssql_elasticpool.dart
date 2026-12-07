@@ -578,6 +578,8 @@ extension type const MssqlElasticpoolTier._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_mssql_elasticpool`.
+///
+/// Allows you to manage an Azure SQL Elastic Pool.
 final class AzurermMssqlElasticpool extends Resource {
   static const String tfType = 'azurerm_mssql_elasticpool';
 

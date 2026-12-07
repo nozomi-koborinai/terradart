@@ -459,6 +459,8 @@ final class NetworkSecurityRuleSourcePortRangeSourcePortRanges
 }
 
 /// Factory wrapper for `azurerm_network_security_rule`.
+///
+/// Manages a Network Security Rule.
 final class AzurermNetworkSecurityRule extends Resource {
   static const String tfType = 'azurerm_network_security_rule';
 

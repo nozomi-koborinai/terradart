@@ -8,6 +8,8 @@ const Set<String> _azurermVirtualDesktopHostPoolRegistrationInfoSensitive =
     <String>{'token'};
 
 /// Factory wrapper for `azurerm_virtual_desktop_host_pool_registration_info`.
+///
+/// Manages the Registration Info for a Virtual Desktop Host Pool.
 final class AzurermVirtualDesktopHostPoolRegistrationInfo extends Resource {
   static const String tfType =
       'azurerm_virtual_desktop_host_pool_registration_info';

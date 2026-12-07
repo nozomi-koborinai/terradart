@@ -22,6 +22,8 @@ final class DnsTxtRecord {
 }
 
 /// Factory wrapper for `azurerm_dns_txt_record`.
+///
+/// Enables you to manage DNS TXT Records within Azure DNS.
 final class AzurermDnsTxtRecord extends Resource {
   static const String tfType = 'azurerm_dns_txt_record';
 

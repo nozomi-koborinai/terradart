@@ -34,6 +34,8 @@ extension type const ResourceGroupPolicyRemediationResourceDiscoveryMode._(
 }
 
 /// Factory wrapper for `azurerm_resource_group_policy_remediation`.
+///
+/// Manages an Azure Resource Group Policy Remediation.
 final class AzurermResourceGroupPolicyRemediation extends Resource {
   static const String tfType = 'azurerm_resource_group_policy_remediation';
 

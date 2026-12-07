@@ -11,6 +11,8 @@ const Set<String> _azurermIothubCertificateSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_iothub_certificate`.
+///
+/// Manages an IotHub Certificate.
 final class AzurermIothubCertificate extends Resource {
   static const String tfType = 'azurerm_iothub_certificate';
 

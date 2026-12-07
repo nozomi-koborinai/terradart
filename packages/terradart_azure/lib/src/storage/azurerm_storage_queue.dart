@@ -9,6 +9,8 @@ import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 const Set<String> _azurermStorageQueueSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_storage_queue`.
+///
+/// Manages a Queue within an Azure Storage Account.
 final class AzurermStorageQueue extends Resource {
   static const String tfType = 'azurerm_storage_queue';
 

@@ -9,6 +9,10 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermSiteRecoveryNetworkMappingSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_site_recovery_network_mapping`.
+///
+/// Manages a Site Recovery network mapping on Azure. A network mapping decides
+/// how to translate connected networks when a VM is migrated from one region to
+/// another.
 final class AzurermSiteRecoveryNetworkMapping extends Resource {
   static const String tfType = 'azurerm_site_recovery_network_mapping';
 

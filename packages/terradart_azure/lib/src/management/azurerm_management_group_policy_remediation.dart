@@ -8,6 +8,8 @@ const Set<String> _azurermManagementGroupPolicyRemediationSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_management_group_policy_remediation`.
+///
+/// Manages an Azure Management Group Policy Remediation.
 final class AzurermManagementGroupPolicyRemediation extends Resource {
   static const String tfType = 'azurerm_management_group_policy_remediation';
 

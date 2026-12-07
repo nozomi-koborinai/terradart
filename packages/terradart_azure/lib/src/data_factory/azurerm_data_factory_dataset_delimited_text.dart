@@ -406,6 +406,8 @@ extension type const DataFactoryDatasetDelimitedTextType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_data_factory_dataset_delimited_text`.
+///
+/// Manages an Azure Delimited Text Dataset inside an Azure Data Factory.
 final class AzurermDataFactoryDatasetDelimitedText extends Resource {
   static const String tfType = 'azurerm_data_factory_dataset_delimited_text';
 

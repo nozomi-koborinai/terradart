@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:meta/meta.dart';
 import 'package:pub_semver/pub_semver.dart';
 import 'package:yaml/yaml.dart';
 
@@ -42,7 +41,6 @@ Future<void> main(List<String> args) async {
   );
 }
 
-@visibleForTesting
 Map<String, Object?> bumpState(
   List<Map<String, dynamic>> releases, {
   required String repo,
@@ -108,7 +106,6 @@ _Args _parseArgs(List<String> args) {
   );
 }
 
-@visibleForTesting
 ({String repo, int major}) laneBumpCoordinates(String yamlText, String lane) {
   final providers = (loadYaml(yamlText) as YamlMap)['providers'] as YamlMap;
   final entry = providers[lane];
@@ -152,7 +149,6 @@ Future<List<Map<String, dynamic>>?> _fetchReleases(String repo) async {
   }
 }
 
-@visibleForTesting
 Version? findLatestInMajor(List<Map<String, dynamic>> releases, int major) {
   Version? best;
   for (final v in _stableVersions(releases)) {
@@ -162,7 +158,6 @@ Version? findLatestInMajor(List<Map<String, dynamic>> releases, int major) {
   return best;
 }
 
-@visibleForTesting
 Version? findMaxMajor(List<Map<String, dynamic>> releases) {
   Version? best;
   for (final v in _stableVersions(releases)) {
@@ -183,7 +178,6 @@ Iterable<Version> _stableVersions(List<Map<String, dynamic>> releases) sync* {
   }
 }
 
-@visibleForTesting
 Version? tryParseVersion(String s) {
   try {
     return Version.parse(s);

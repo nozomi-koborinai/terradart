@@ -26,6 +26,8 @@ extension type const HealthbotSkuName._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_healthbot`.
+///
+/// Manages a Healthbot Service.
 final class AzurermHealthbot extends Resource {
   static const String tfType = 'azurerm_healthbot';
 

@@ -86,6 +86,8 @@ final class IothubEndpointServicebusTopicConnectionEndpointUri
 }
 
 /// Factory wrapper for `azurerm_iothub_endpoint_servicebus_topic`.
+///
+/// Manages an IotHub ServiceBus Topic Endpoint.
 final class AzurermIothubEndpointServicebusTopic extends Resource {
   static const String tfType = 'azurerm_iothub_endpoint_servicebus_topic';
 

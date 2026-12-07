@@ -23,6 +23,9 @@ extension type const ManagementLockLevel._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_management_lock`.
+///
+/// Manages a Management Lock which is scoped to a Subscription, Resource Group
+/// or Resource.
 final class AzurermManagementLock extends Resource {
   static const String tfType = 'azurerm_management_lock';
 

@@ -56,6 +56,9 @@ extension type const PolicyDefinitionMode._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_policy_definition`.
+///
+/// Manages a policy rule definition on a Management Group or your provider
+/// subscription.
 final class AzurermPolicyDefinition extends Resource {
   static const String tfType = 'azurerm_policy_definition';
 

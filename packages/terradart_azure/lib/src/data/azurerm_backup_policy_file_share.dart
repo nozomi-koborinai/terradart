@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermBackupPolicyFileShareSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_backup_policy_file_share`.
+///
+/// Use this data source to access information about an existing File Share
+/// Backup Policy.
 final class DataAzurermBackupPolicyFileShare extends Data {
   static const String tfType = 'azurerm_backup_policy_file_share';
 

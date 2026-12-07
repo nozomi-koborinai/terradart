@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermCapacityReservationGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_capacity_reservation_group`.
+///
+/// Manages a Capacity Reservation Group.
 final class AzurermCapacityReservationGroup extends Resource {
   static const String tfType = 'azurerm_capacity_reservation_group';
 

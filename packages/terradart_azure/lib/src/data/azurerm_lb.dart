@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermLbSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_lb`.
+///
+/// Use this data source to access information about an existing Load Balancer.
 final class DataAzurermLb extends Data {
   static const String tfType = 'azurerm_lb';
 

@@ -40,6 +40,8 @@ extension type const DatabaseMigrationServiceSkuName._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_database_migration_service`.
+///
+/// Manages an Azure Database Migration Service.
 final class AzurermDatabaseMigrationService extends Resource {
   static const String tfType = 'azurerm_database_migration_service';
 

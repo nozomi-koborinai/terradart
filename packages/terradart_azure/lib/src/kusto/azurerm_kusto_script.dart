@@ -117,6 +117,8 @@ final class KustoScriptContentUrl extends KustoScriptContent {
 }
 
 /// Factory wrapper for `azurerm_kusto_script`.
+///
+/// Manages a Kusto Script.
 final class AzurermKustoScript extends Resource {
   static const String tfType = 'azurerm_kusto_script';
 
