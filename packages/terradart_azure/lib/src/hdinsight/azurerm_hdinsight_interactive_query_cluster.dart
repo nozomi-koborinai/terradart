@@ -1274,6 +1274,8 @@ final class HdinsightInteractiveQueryClusterStorageAccountGen2 {
 }
 
 /// Factory wrapper for `azurerm_hdinsight_interactive_query_cluster`.
+///
+/// Manages an HDInsight Interactive Query Cluster.
 final class AzurermHdinsightInteractiveQueryCluster extends Resource {
   static const String tfType = 'azurerm_hdinsight_interactive_query_cluster';
 

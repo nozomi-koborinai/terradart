@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermNatGatewayPublicIpAssociationSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_nat_gateway_public_ip_association`.
+///
+/// Manages a NAT Gateway Public IP Address association.
 final class AzurermNatGatewayPublicIpAssociation extends Resource {
   static const String tfType = 'azurerm_nat_gateway_public_ip_association';
 

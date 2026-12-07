@@ -45,6 +45,9 @@ extension type const DataPublicIpsAttachmentStatus._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_public_ips`.
+///
+/// Use this data source to access information about a set of existing Public IP
+/// Addresses.
 final class DataAzurermPublicIps extends Data {
   static const String tfType = 'azurerm_public_ips';
 

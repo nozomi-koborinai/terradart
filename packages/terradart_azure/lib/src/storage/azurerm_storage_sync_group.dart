@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermStorageSyncGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_storage_sync_group`.
+///
+/// Manages a Storage Sync Group.
 final class AzurermStorageSyncGroup extends Resource {
   static const String tfType = 'azurerm_storage_sync_group';
 

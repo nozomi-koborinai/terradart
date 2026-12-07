@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermPrivateDnsAaaaRecordSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_private_dns_aaaa_record`.
+///
+/// Enables you to manage DNS AAAA Records within Azure Private DNS.
 final class AzurermPrivateDnsAaaaRecord extends Resource {
   static const String tfType = 'azurerm_private_dns_aaaa_record';
 

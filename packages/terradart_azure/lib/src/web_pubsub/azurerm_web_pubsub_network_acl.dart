@@ -189,6 +189,8 @@ final class WebPubsubNetworkAclPublicNetworkDeniedRequestTypes
 }
 
 /// Factory wrapper for `azurerm_web_pubsub_network_acl`.
+///
+/// Manages the Network ACL for a Web Pubsub.
 final class AzurermWebPubsubNetworkAcl extends Resource {
   static const String tfType = 'azurerm_web_pubsub_network_acl';
 

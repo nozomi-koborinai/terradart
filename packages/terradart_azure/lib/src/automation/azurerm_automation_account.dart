@@ -64,6 +64,8 @@ final class AutomationAccountIdentity {
 }
 
 /// Factory wrapper for `azurerm_automation_account`.
+///
+/// Manages an Automation Account.
 final class AzurermAutomationAccount extends Resource {
   static const String tfType = 'azurerm_automation_account';
 

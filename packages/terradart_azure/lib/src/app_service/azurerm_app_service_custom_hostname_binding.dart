@@ -32,6 +32,8 @@ extension type const AppServiceCustomHostnameBindingSslState._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_app_service_custom_hostname_binding`.
+///
+/// Manages a Hostname Binding within an App Service (or Function App).
 final class AzurermAppServiceCustomHostnameBinding extends Resource {
   static const String tfType = 'azurerm_app_service_custom_hostname_binding';
 

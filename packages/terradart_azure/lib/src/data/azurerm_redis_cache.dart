@@ -14,6 +14,8 @@ const Set<String> _azurermRedisCacheSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_redis_cache`.
+///
+/// Use this data source to access information about an existing Redis Cache.
 final class DataAzurermRedisCache extends Data {
   static const String tfType = 'azurerm_redis_cache';
 

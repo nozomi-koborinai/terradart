@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermNatGatewaySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_nat_gateway`.
+///
+/// Use this data source to access information about an existing NAT Gateway.
 final class DataAzurermNatGateway extends Data {
   static const String tfType = 'azurerm_nat_gateway';
 

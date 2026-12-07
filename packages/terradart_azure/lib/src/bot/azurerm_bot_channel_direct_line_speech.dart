@@ -11,6 +11,8 @@ const Set<String> _azurermBotChannelDirectLineSpeechSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_bot_channel_direct_line_speech`.
+///
+/// Manages a Direct Line Speech integration for a Bot Channel.
 final class AzurermBotChannelDirectLineSpeech extends Resource {
   static const String tfType = 'azurerm_bot_channel_direct_line_speech';
 

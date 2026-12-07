@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermVirtualMachineSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_virtual_machine`.
+///
+/// Use this data source to access information about an existing Virtual
+/// Machine.
 final class DataAzurermVirtualMachine extends Data {
   static const String tfType = 'azurerm_virtual_machine';
 

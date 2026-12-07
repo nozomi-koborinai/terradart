@@ -7,6 +7,9 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermWebPubsubPrivateLinkResourceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_web_pubsub_private_link_resource`.
+///
+/// Use this data source to access information about the Private Link Resource
+/// supported by the Web Pubsub Resource.
 final class DataAzurermWebPubsubPrivateLinkResource extends Data {
   static const String tfType = 'azurerm_web_pubsub_private_link_resource';
 

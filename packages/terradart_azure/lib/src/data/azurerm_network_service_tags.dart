@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermNetworkServiceTagsSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_network_service_tags`.
+///
+/// Use this data source to access information about Service Tags.
 final class DataAzurermNetworkServiceTags extends Data {
   static const String tfType = 'azurerm_network_service_tags';
 

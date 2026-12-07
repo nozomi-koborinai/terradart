@@ -8,6 +8,8 @@ const Set<String>
 _azurermVirtualDesktopScalingPlanHostPoolAssociationSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_virtual_desktop_scaling_plan_host_pool_association`.
+///
+/// Manages a Virtual Desktop Scaling Plan Host Pool Association.
 final class AzurermVirtualDesktopScalingPlanHostPoolAssociation
     extends Resource {
   static const String tfType =

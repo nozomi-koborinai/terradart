@@ -65,6 +65,9 @@ extension type const FrontdoorCustomHttpsConfigurationCertificateSource._(
 }
 
 /// Factory wrapper for `azurerm_frontdoor_custom_https_configuration`.
+///
+/// Manages the Custom HTTPS Configuration for an Azure Front Door (classic)
+/// Frontend Endpoint.
 final class AzurermFrontdoorCustomHttpsConfiguration extends Resource {
   static const String tfType = 'azurerm_frontdoor_custom_https_configuration';
 

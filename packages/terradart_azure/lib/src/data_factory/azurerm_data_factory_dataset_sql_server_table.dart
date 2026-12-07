@@ -108,6 +108,8 @@ extension type const DataFactoryDatasetSqlServerTableType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_data_factory_dataset_sql_server_table`.
+///
+/// Manages a SQL Server Table Dataset inside an Azure Data Factory.
 final class AzurermDataFactoryDatasetSqlServerTable extends Resource {
   static const String tfType = 'azurerm_data_factory_dataset_sql_server_table';
 

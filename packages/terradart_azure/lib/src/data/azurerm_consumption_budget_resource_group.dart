@@ -8,6 +8,9 @@ import '../consumption/azurerm_consumption_budget_resource_group.dart';
 const Set<String> _azurermConsumptionBudgetResourceGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_consumption_budget_resource_group`.
+///
+/// Use this data source to access information about an existing Consumption
+/// Budget for a specific Resource Group.
 final class DataAzurermConsumptionBudgetResourceGroup extends Data {
   static const String tfType = 'azurerm_consumption_budget_resource_group';
 

@@ -129,6 +129,8 @@ final class LogAnalyticsWorkspaceIdentity {
 }
 
 /// Factory wrapper for `azurerm_log_analytics_workspace`.
+///
+/// Manages a Log Analytics (formally Operational Insights) Workspace.
 final class AzurermLogAnalyticsWorkspace extends Resource {
   static const String tfType = 'azurerm_log_analytics_workspace';
 

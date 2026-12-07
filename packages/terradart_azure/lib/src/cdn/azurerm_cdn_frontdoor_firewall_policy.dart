@@ -764,6 +764,8 @@ extension type const CdnFrontdoorFirewallPolicyRuleAction._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_cdn_frontdoor_firewall_policy`.
+///
+/// Manages a Front Door (standard/premium) Firewall Policy instance.
 final class AzurermCdnFrontdoorFirewallPolicy extends Resource {
   static const String tfType = 'azurerm_cdn_frontdoor_firewall_policy';
 

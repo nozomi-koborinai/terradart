@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermPortalDashboardSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_portal_dashboard`.
+///
+/// Manages a shared dashboard in the Azure Portal.
 final class AzurermPortalDashboard extends Resource {
   static const String tfType = 'azurerm_portal_dashboard';
 

@@ -100,6 +100,8 @@ final class VpnGatewayNatRuleInternalMapping {
 }
 
 /// Factory wrapper for `azurerm_vpn_gateway_nat_rule`.
+///
+/// Manages a VPN Gateway NAT Rule.
 final class AzurermVpnGatewayNatRule extends Resource {
   static const String tfType = 'azurerm_vpn_gateway_nat_rule';
 

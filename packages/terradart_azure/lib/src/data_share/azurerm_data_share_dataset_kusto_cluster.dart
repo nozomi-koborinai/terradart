@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermDataShareDatasetKustoClusterSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_data_share_dataset_kusto_cluster`.
+///
+/// Manages a Data Share Kusto Cluster Dataset.
 final class AzurermDataShareDatasetKustoCluster extends Resource {
   static const String tfType = 'azurerm_data_share_dataset_kusto_cluster';
 

@@ -31,6 +31,8 @@ extension type const StorageContainerAccessType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_storage_container`.
+///
+/// Manages a Container within an Azure Storage Account.
 final class AzurermStorageContainer extends Resource {
   static const String tfType = 'azurerm_storage_container';
 

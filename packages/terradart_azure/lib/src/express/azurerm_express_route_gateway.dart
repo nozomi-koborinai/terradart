@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermExpressRouteGatewaySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_express_route_gateway`.
+///
+/// Manages an ExpressRoute gateway.
 final class AzurermExpressRouteGateway extends Resource {
   static const String tfType = 'azurerm_express_route_gateway';
 

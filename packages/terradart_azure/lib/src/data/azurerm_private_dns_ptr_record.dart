@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermPrivateDnsPtrRecordSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_private_dns_ptr_record`.
+///
+/// Use this data source to access information about an existing Private DNS PTR
+/// Record within Azure DNS.
 final class DataAzurermPrivateDnsPtrRecord extends Data {
   static const String tfType = 'azurerm_private_dns_ptr_record';
 

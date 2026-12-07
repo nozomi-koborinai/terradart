@@ -74,6 +74,8 @@ extension type const ApplicationInsightsSmartDetectionRuleName._(
 }
 
 /// Factory wrapper for `azurerm_application_insights_smart_detection_rule`.
+///
+/// Manages an Application Insights Smart Detection Rule.
 final class AzurermApplicationInsightsSmartDetectionRule extends Resource {
   static const String tfType =
       'azurerm_application_insights_smart_detection_rule';

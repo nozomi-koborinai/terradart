@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermDatabricksWorkspaceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_databricks_workspace`.
+///
+/// Use this data source to access information about an existing Databricks
+/// Workspace.
 final class DataAzurermDatabricksWorkspace extends Data {
   static const String tfType = 'azurerm_databricks_workspace';
 

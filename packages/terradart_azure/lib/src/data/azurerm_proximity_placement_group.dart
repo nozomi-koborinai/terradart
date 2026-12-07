@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermProximityPlacementGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_proximity_placement_group`.
+///
+/// Use this data source to access information about an existing Proximity
+/// Placement Group.
 final class DataAzurermProximityPlacementGroup extends Data {
   static const String tfType = 'azurerm_proximity_placement_group';
 

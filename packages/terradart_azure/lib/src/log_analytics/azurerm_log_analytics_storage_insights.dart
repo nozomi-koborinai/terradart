@@ -12,6 +12,8 @@ const Set<String> _azurermLogAnalyticsStorageInsightsSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_log_analytics_storage_insights`.
+///
+/// Manages a Log Analytics Storage Insights resource.
 final class AzurermLogAnalyticsStorageInsights extends Resource {
   static const String tfType = 'azurerm_log_analytics_storage_insights';
 

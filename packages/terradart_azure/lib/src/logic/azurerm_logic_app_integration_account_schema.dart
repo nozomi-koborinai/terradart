@@ -10,6 +10,8 @@ const Set<String> _azurermLogicAppIntegrationAccountSchemaSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_logic_app_integration_account_schema`.
+///
+/// Manages a Logic App Integration Account Schema.
 final class AzurermLogicAppIntegrationAccountSchema extends Resource {
   static const String tfType = 'azurerm_logic_app_integration_account_schema';
 

@@ -49,6 +49,8 @@ extension type const RouteServerSku._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_route_server`.
+///
+/// Manages an Azure Route Server.
 final class AzurermRouteServer extends Resource {
   static const String tfType = 'azurerm_route_server';
 

@@ -59,6 +59,8 @@ extension type const DataShareRecurrence._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_data_share`.
+///
+/// Manages a Data Share.
 final class AzurermDataShare extends Resource {
   static const String tfType = 'azurerm_data_share';
 

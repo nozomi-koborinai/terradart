@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermSpringCloudGatewayCustomDomainSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_spring_cloud_gateway_custom_domain`.
+///
+/// Manages a Spring Cloud Gateway Custom Domain.
 final class AzurermSpringCloudGatewayCustomDomain extends Resource {
   static const String tfType = 'azurerm_spring_cloud_gateway_custom_domain';
 

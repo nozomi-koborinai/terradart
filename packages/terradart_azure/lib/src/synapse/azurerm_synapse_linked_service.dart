@@ -28,6 +28,8 @@ final class SynapseLinkedServiceIntegrationRuntime {
 }
 
 /// Factory wrapper for `azurerm_synapse_linked_service`.
+///
+/// Manages a Synapse Linked Service.
 final class AzurermSynapseLinkedService extends Resource {
   static const String tfType = 'azurerm_synapse_linked_service';
 

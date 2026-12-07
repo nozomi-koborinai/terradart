@@ -32,6 +32,8 @@ extension type const BotChannelMsTeamsDeploymentEnvironment._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_bot_channel_ms_teams`.
+///
+/// Manages an MS Teams integration for a Bot Channel.
 final class AzurermBotChannelMsTeams extends Resource {
   static const String tfType = 'azurerm_bot_channel_ms_teams';
 

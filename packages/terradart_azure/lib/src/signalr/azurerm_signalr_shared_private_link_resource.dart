@@ -8,6 +8,8 @@ const Set<String> _azurermSignalrSharedPrivateLinkResourceSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_signalr_shared_private_link_resource`.
+///
+/// Manages the Shared Private Link Resource for a Signalr service.
 final class AzurermSignalrSharedPrivateLinkResource extends Resource {
   static const String tfType = 'azurerm_signalr_shared_private_link_resource';
 

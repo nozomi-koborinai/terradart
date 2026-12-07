@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermCosmosdbCassandraDatacenterSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_cosmosdb_cassandra_datacenter`.
+///
+/// Manages a Cassandra Datacenter.
 final class AzurermCosmosdbCassandraDatacenter extends Resource {
   static const String tfType = 'azurerm_cosmosdb_cassandra_datacenter';
 

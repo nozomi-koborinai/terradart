@@ -322,6 +322,8 @@ final class MysqlFlexibleServerStorage {
 }
 
 /// Factory wrapper for `azurerm_mysql_flexible_server`.
+///
+/// Manages a MySQL Flexible Server.
 final class AzurermMysqlFlexibleServer extends Resource {
   static const String tfType = 'azurerm_mysql_flexible_server';
 

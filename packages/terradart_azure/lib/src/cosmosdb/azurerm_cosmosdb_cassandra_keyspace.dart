@@ -24,6 +24,8 @@ final class CosmosdbCassandraKeyspaceAutoscaleSettings {
 }
 
 /// Factory wrapper for `azurerm_cosmosdb_cassandra_keyspace`.
+///
+/// Manages a Cassandra KeySpace within a Cosmos DB Account.
 final class AzurermCosmosdbCassandraKeyspace extends Resource {
   static const String tfType = 'azurerm_cosmosdb_cassandra_keyspace';
 

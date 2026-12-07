@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermSynapsePrivateLinkHubSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_synapse_private_link_hub`.
+///
+/// Manages a Synapse Private Link Hub.
 final class AzurermSynapsePrivateLinkHub extends Resource {
   static const String tfType = 'azurerm_synapse_private_link_hub';
 

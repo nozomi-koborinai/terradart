@@ -272,6 +272,10 @@ extension type const SecurityCenterAutomationPropertyType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_security_center_automation`.
+///
+/// Manages Security Center Automation and Continuous Export. This resource
+/// supports three types of destination in the `action`, Logic Apps, Log
+/// Analytics and Event Hubs.
 final class AzurermSecurityCenterAutomation extends Resource {
   static const String tfType = 'azurerm_security_center_automation';
 

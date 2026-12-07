@@ -8,6 +8,9 @@ const Set<String> _azurermDataFactoryLinkedServicePostgresqlSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_data_factory_linked_service_postgresql`.
+///
+/// Manages a Linked Service (connection) between PostgreSQL and Azure Data
+/// Factory.
 final class AzurermDataFactoryLinkedServicePostgresql extends Resource {
   static const String tfType = 'azurerm_data_factory_linked_service_postgresql';
 

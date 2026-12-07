@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermDedicatedHostGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_dedicated_host_group`.
+///
+/// Manage a Dedicated Host Group.
 final class AzurermDedicatedHostGroup extends Resource {
   static const String tfType = 'azurerm_dedicated_host_group';
 

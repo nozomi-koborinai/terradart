@@ -11,6 +11,8 @@ const Set<String> _azurermDigitalTwinsEndpointServicebusSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_digital_twins_endpoint_servicebus`.
+///
+/// Manages a Digital Twins Service Bus Endpoint.
 final class AzurermDigitalTwinsEndpointServicebus extends Resource {
   static const String tfType = 'azurerm_digital_twins_endpoint_servicebus';
 

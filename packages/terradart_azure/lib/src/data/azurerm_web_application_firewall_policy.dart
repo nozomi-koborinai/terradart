@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermWebApplicationFirewallPolicySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_web_application_firewall_policy`.
+///
+/// Use this data source to access information about an existing Web Application
+/// Firewall Policy.
 final class DataAzurermWebApplicationFirewallPolicy extends Data {
   static const String tfType = 'azurerm_web_application_firewall_policy';
 

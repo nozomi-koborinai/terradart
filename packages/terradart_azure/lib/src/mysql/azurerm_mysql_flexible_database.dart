@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermMysqlFlexibleDatabaseSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_mysql_flexible_database`.
+///
+/// Manages a MySQL Database within a MySQL Flexible Server.
 final class AzurermMysqlFlexibleDatabase extends Resource {
   static const String tfType = 'azurerm_mysql_flexible_database';
 

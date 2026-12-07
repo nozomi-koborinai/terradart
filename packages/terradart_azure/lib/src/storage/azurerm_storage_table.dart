@@ -52,6 +52,8 @@ final class StorageTableAccessPolicy {
 }
 
 /// Factory wrapper for `azurerm_storage_table`.
+///
+/// Manages a Table within an Azure Storage Account.
 final class AzurermStorageTable extends Resource {
   static const String tfType = 'azurerm_storage_table';
 

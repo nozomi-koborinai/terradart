@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermDataFactoryPipelineSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_data_factory_pipeline`.
+///
+/// Manages a Pipeline inside an Azure Data Factory.
 final class AzurermDataFactoryPipeline extends Resource {
   static const String tfType = 'azurerm_data_factory_pipeline';
 

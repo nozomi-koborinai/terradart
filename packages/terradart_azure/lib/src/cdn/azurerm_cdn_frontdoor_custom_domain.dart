@@ -191,6 +191,8 @@ extension type const CdnFrontdoorCustomDomainTls13._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_cdn_frontdoor_custom_domain`.
+///
+/// Manages a Front Door (standard/premium) Custom Domain.
 final class AzurermCdnFrontdoorCustomDomain extends Resource {
   static const String tfType = 'azurerm_cdn_frontdoor_custom_domain';
 

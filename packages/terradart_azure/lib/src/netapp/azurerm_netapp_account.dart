@@ -148,6 +148,8 @@ final class NetappAccountIdentity {
 }
 
 /// Factory wrapper for `azurerm_netapp_account`.
+///
+/// Manages a NetApp Account.
 final class AzurermNetappAccount extends Resource {
   static const String tfType = 'azurerm_netapp_account';
 

@@ -224,6 +224,8 @@ extension type const RedisCacheDataPersistenceAuthenticationMethod._(
 }
 
 /// Factory wrapper for `azurerm_redis_cache`.
+///
+/// Manages a Redis Cache.
 final class AzurermRedisCache extends Resource {
   static const String tfType = 'azurerm_redis_cache';
 

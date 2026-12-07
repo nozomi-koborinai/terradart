@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermDataProtectionResourceGuardSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_data_protection_resource_guard`.
+///
+/// Manages a Resource Guard.
 final class AzurermDataProtectionResourceGuard extends Resource {
   static const String tfType = 'azurerm_data_protection_resource_guard';
 

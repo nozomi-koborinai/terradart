@@ -78,6 +78,9 @@ final class DataManagementGroupIdentifierName
 }
 
 /// Factory wrapper for `azurerm_management_group`.
+///
+/// Use this data source to access information about an existing Management
+/// Group.
 final class DataAzurermManagementGroup extends Data {
   static const String tfType = 'azurerm_management_group';
 

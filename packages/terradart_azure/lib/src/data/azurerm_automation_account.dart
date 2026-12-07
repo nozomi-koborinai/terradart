@@ -12,6 +12,9 @@ const Set<String> _azurermAutomationAccountSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_automation_account`.
+///
+/// Use this data source to access information about an existing Automation
+/// Account.
 final class DataAzurermAutomationAccount extends Data {
   static const String tfType = 'azurerm_automation_account';
 

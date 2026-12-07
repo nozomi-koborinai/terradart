@@ -36,6 +36,10 @@ extension type const PrivateDnsZoneVirtualNetworkLinkResolutionPolicy._(
 }
 
 /// Factory wrapper for `azurerm_private_dns_zone_virtual_network_link`.
+///
+/// Enables you to manage Private DNS zone Virtual Network Links. These Links
+/// enable DNS resolution and registration inside Azure Virtual Networks using
+/// Azure Private DNS.
 final class AzurermPrivateDnsZoneVirtualNetworkLink extends Resource {
   static const String tfType = 'azurerm_private_dns_zone_virtual_network_link';
 

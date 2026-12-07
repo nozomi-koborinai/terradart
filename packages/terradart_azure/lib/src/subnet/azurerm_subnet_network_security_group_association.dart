@@ -12,6 +12,9 @@ const Set<String> _azurermSubnetNetworkSecurityGroupAssociationSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_subnet_network_security_group_association`.
+///
+/// Associates a [Network Security Group](network_security_group.html) with a
+/// [Subnet](subnet.html) within a [Virtual Network](virtual_network.html).
 final class AzurermSubnetNetworkSecurityGroupAssociation extends Resource {
   static const String tfType =
       'azurerm_subnet_network_security_group_association';

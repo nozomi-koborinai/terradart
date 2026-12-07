@@ -942,6 +942,8 @@ extension type const StorageAccountVersions._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_storage_account`.
+///
+/// Manages an Azure Storage Account.
 final class AzurermStorageAccount extends Resource {
   static const String tfType = 'azurerm_storage_account';
 

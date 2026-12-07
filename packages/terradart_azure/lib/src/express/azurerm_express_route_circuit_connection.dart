@@ -9,6 +9,8 @@ const Set<String> _azurermExpressRouteCircuitConnectionSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_express_route_circuit_connection`.
+///
+/// Manages an Express Route Circuit Connection.
 final class AzurermExpressRouteCircuitConnection extends Resource {
   static const String tfType = 'azurerm_express_route_circuit_connection';
 

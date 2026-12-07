@@ -87,6 +87,8 @@ final class AppServiceCertificateSourcePfxBlob
 }
 
 /// Factory wrapper for `azurerm_app_service_certificate`.
+///
+/// Manages an App Service certificate.
 final class AzurermAppServiceCertificate extends Resource {
   static const String tfType = 'azurerm_app_service_certificate';
 

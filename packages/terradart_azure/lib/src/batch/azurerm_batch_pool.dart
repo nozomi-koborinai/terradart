@@ -1139,6 +1139,8 @@ final class BatchPoolWindows {
 }
 
 /// Factory wrapper for `azurerm_batch_pool`.
+///
+/// Manages an Azure Batch pool.
 final class AzurermBatchPool extends Resource {
   static const String tfType = 'azurerm_batch_pool';
 

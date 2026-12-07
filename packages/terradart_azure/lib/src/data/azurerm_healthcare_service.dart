@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermHealthcareServiceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_healthcare_service`.
+///
+/// Use this data source to access information about an existing Healthcare
+/// Service.
 final class DataAzurermHealthcareService extends Data {
   static const String tfType = 'azurerm_healthcare_service';
 

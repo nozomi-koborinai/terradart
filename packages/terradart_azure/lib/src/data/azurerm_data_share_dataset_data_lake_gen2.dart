@@ -8,6 +8,9 @@ import '../data_share/azurerm_data_share_dataset_data_lake_gen2.dart';
 const Set<String> _azurermDataShareDatasetDataLakeGen2Sensitive = <String>{};
 
 /// Factory wrapper for `azurerm_data_share_dataset_data_lake_gen2`.
+///
+/// Use this data source to access information about an existing Data Share Data
+/// Lake Gen2 Dataset.
 final class DataAzurermDataShareDatasetDataLakeGen2 extends Data {
   static const String tfType = 'azurerm_data_share_dataset_data_lake_gen2';
 

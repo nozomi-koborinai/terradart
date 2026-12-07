@@ -27,6 +27,8 @@ final class DnsMxRecord {
 }
 
 /// Factory wrapper for `azurerm_dns_mx_record`.
+///
+/// Enables you to manage DNS MX Records within Azure DNS.
 final class AzurermDnsMxRecord extends Resource {
   static const String tfType = 'azurerm_dns_mx_record';
 

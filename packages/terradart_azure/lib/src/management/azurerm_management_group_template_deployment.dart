@@ -123,6 +123,8 @@ final class ManagementGroupTemplateDeploymentTemplateSpecVersionId
 }
 
 /// Factory wrapper for `azurerm_management_group_template_deployment`.
+///
+/// Manages a Template Deployment at a Management Group Scope.
 final class AzurermManagementGroupTemplateDeployment extends Resource {
   static const String tfType = 'azurerm_management_group_template_deployment';
 

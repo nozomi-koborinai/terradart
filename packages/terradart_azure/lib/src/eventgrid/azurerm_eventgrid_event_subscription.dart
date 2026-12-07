@@ -791,6 +791,8 @@ final class EventgridEventSubscriptionWebhookEndpoint {
 }
 
 /// Factory wrapper for `azurerm_eventgrid_event_subscription`.
+///
+/// Manages an EventGrid Event Subscription.
 final class AzurermEventgridEventSubscription extends Resource {
   static const String tfType = 'azurerm_eventgrid_event_subscription';
 

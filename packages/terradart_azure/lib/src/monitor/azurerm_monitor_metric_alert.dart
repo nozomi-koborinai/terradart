@@ -478,6 +478,8 @@ extension type const MonitorMetricAlertDynamicCriteriaOperator._(
 }
 
 /// Factory wrapper for `azurerm_monitor_metric_alert`.
+///
+/// Manages a Metric Alert within Azure Monitor.
 final class AzurermMonitorMetricAlert extends Resource {
   static const String tfType = 'azurerm_monitor_metric_alert';
 

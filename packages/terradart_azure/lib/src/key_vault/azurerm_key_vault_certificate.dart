@@ -251,6 +251,8 @@ final class KeyVaultCertificateSubjectAlternativeNames {
 }
 
 /// Factory wrapper for `azurerm_key_vault_certificate`.
+///
+/// Manages a Key Vault Certificate.
 final class AzurermKeyVaultCertificate extends Resource {
   static const String tfType = 'azurerm_key_vault_certificate';
 

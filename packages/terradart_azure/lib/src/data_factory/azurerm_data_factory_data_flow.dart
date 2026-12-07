@@ -223,6 +223,8 @@ final class DataFactoryDataFlowTransformation {
 }
 
 /// Factory wrapper for `azurerm_data_factory_data_flow`.
+///
+/// Manages a Data Flow inside an Azure Data Factory.
 final class AzurermDataFactoryDataFlow extends Resource {
   static const String tfType = 'azurerm_data_factory_data_flow';
 

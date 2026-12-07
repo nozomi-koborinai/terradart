@@ -27,6 +27,8 @@ final class DigitalTwinsInstanceIdentity {
 }
 
 /// Factory wrapper for `azurerm_digital_twins_instance`.
+///
+/// Manages a Digital Twins instance.
 final class AzurermDigitalTwinsInstance extends Resource {
   static const String tfType = 'azurerm_digital_twins_instance';
 

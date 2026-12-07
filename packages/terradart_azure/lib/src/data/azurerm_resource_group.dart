@@ -8,6 +8,8 @@ import '../resource/azurerm_resource_group.dart';
 const Set<String> _azurermResourceGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_resource_group`.
+///
+/// Use this data source to access information about an existing Resource Group.
 final class DataAzurermResourceGroup extends Data {
   static const String tfType = 'azurerm_resource_group';
 

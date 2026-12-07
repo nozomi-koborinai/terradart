@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermMonitorActionGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_monitor_action_group`.
+///
+/// Use this data source to access the properties of an Action Group.
 final class DataAzurermMonitorActionGroup extends Data {
   static const String tfType = 'azurerm_monitor_action_group';
 

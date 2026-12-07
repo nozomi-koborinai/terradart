@@ -82,6 +82,8 @@ extension type const DataFactoryDatasetHttpType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_data_factory_dataset_http`.
+///
+/// Manages an Azure HTTP Dataset inside an Azure Data Factory.
 final class AzurermDataFactoryDatasetHttp extends Resource {
   static const String tfType = 'azurerm_data_factory_dataset_http';
 

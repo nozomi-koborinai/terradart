@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermDataFactorySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_data_factory`.
+///
+/// Use this data source to access information about an existing Azure Data
+/// Factory (Version 2).
 final class DataAzurermDataFactory extends Data {
   static const String tfType = 'azurerm_data_factory';
 

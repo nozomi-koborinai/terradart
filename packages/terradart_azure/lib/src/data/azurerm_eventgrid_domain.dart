@@ -12,6 +12,9 @@ const Set<String> _azurermEventgridDomainSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_eventgrid_domain`.
+///
+/// Use this data source to access information about an existing EventGrid
+/// Domain.
 final class DataAzurermEventgridDomain extends Data {
   static const String tfType = 'azurerm_eventgrid_domain';
 

@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermBotChannelAlexaSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_bot_channel_alexa`.
+///
+/// Manages an Alexa integration for a Bot Channel.
 final class AzurermBotChannelAlexa extends Resource {
   static const String tfType = 'azurerm_bot_channel_alexa';
 

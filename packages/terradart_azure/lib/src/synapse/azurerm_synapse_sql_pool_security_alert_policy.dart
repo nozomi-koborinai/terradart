@@ -49,6 +49,8 @@ extension type const SynapseSqlPoolSecurityAlertPolicyDisabledAlerts._(
 }
 
 /// Factory wrapper for `azurerm_synapse_sql_pool_security_alert_policy`.
+///
+/// Manages a Security Alert Policy for a Synapse SQL Pool.
 final class AzurermSynapseSqlPoolSecurityAlertPolicy extends Resource {
   static const String tfType = 'azurerm_synapse_sql_pool_security_alert_policy';
 

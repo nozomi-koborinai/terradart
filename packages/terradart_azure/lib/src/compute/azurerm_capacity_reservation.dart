@@ -25,6 +25,8 @@ final class CapacityReservationSku {
 }
 
 /// Factory wrapper for `azurerm_capacity_reservation`.
+///
+/// Manages a Capacity Reservation within a Capacity Reservation Group.
 final class AzurermCapacityReservation extends Resource {
   static const String tfType = 'azurerm_capacity_reservation';
 

@@ -68,6 +68,8 @@ final class SpringCloudGatewayRouteConfigRoute {
 }
 
 /// Factory wrapper for `azurerm_spring_cloud_gateway_route_config`.
+///
+/// Manages a Spring Cloud Gateway Route Config.
 final class AzurermSpringCloudGatewayRouteConfig extends Resource {
   static const String tfType = 'azurerm_spring_cloud_gateway_route_config';
 

@@ -16,6 +16,9 @@ const Set<String> _azurermStorageAccountSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_storage_account`.
+///
+/// Use this data source to access information about an existing Storage
+/// Account.
 final class DataAzurermStorageAccount extends Data {
   static const String tfType = 'azurerm_storage_account';
 

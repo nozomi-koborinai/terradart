@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermSiteRecoveryReplicationPolicySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_site_recovery_replication_policy`.
+///
+/// Use this data source to access information about an existing Azure Site
+/// Recovery replication policy.
 final class DataAzurermSiteRecoveryReplicationPolicy extends Data {
   static const String tfType = 'azurerm_site_recovery_replication_policy';
 

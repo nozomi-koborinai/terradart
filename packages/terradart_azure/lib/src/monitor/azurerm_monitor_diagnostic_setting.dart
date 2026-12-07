@@ -66,6 +66,8 @@ final class MonitorDiagnosticSettingEnabledMetric {
 }
 
 /// Factory wrapper for `azurerm_monitor_diagnostic_setting`.
+///
+/// Manages a Diagnostic Setting for an existing Resource.
 final class AzurermMonitorDiagnosticSetting extends Resource {
   static const String tfType = 'azurerm_monitor_diagnostic_setting';
 

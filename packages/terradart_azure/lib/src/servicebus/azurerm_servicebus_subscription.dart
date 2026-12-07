@@ -53,6 +53,8 @@ final class ServicebusSubscriptionClientScopedSubscription {
 }
 
 /// Factory wrapper for `azurerm_servicebus_subscription`.
+///
+/// Manages a ServiceBus Subscription.
 final class AzurermServicebusSubscription extends Resource {
   static const String tfType = 'azurerm_servicebus_subscription';
 

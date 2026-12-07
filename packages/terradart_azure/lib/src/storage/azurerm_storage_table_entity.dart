@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermStorageTableEntitySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_storage_table_entity`.
+///
+/// Manages an Entity within a Table in an Azure Storage Account.
 final class AzurermStorageTableEntity extends Resource {
   static const String tfType = 'azurerm_storage_table_entity';
 

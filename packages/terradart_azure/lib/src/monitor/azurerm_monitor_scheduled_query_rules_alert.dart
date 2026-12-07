@@ -246,6 +246,9 @@ extension type const MonitorScheduledQueryRulesAlertMetricTriggerType._(
 }
 
 /// Factory wrapper for `azurerm_monitor_scheduled_query_rules_alert`.
+///
+/// Manages an AlertingAction Scheduled Query Rules resource within Azure
+/// Monitor.
 final class AzurermMonitorScheduledQueryRulesAlert extends Resource {
   static const String tfType = 'azurerm_monitor_scheduled_query_rules_alert';
 

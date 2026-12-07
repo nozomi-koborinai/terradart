@@ -83,6 +83,8 @@ final class BotChannelEmailCredentialMagicCode
 }
 
 /// Factory wrapper for `azurerm_bot_channel_email`.
+///
+/// Manages an Email integration for a Bot Channel.
 final class AzurermBotChannelEmail extends Resource {
   static const String tfType = 'azurerm_bot_channel_email';
 

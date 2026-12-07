@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermApplicationSecurityGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_application_security_group`.
+///
+/// Manages an Application Security Group.
 final class AzurermApplicationSecurityGroup extends Resource {
   static const String tfType = 'azurerm_application_security_group';
 

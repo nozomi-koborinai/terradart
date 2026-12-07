@@ -9,6 +9,10 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermContainerRegistryTokenSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_container_registry_token`.
+///
+/// Manages an Azure Container Registry token associated to a scope map. For
+/// more information on scope maps and their tokens see the [product
+/// documentation](https://learn.microsoft.com/azure/container-registry/container-registry-repository-scoped-permissions).
 final class AzurermContainerRegistryToken extends Resource {
   static const String tfType = 'azurerm_container_registry_token';
 

@@ -9,6 +9,8 @@ import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
 const Set<String> _azurermVirtualNetworkDnsServersSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_virtual_network_dns_servers`.
+///
+/// Manages the DNS servers associated with a Virtual Network.
 final class AzurermVirtualNetworkDnsServers extends Resource {
   static const String tfType = 'azurerm_virtual_network_dns_servers';
 

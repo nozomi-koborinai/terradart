@@ -40,6 +40,8 @@ extension type const VmwareClusterSkuName._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_vmware_cluster`.
+///
+/// Manages an Azure VMware Solution Cluster.
 final class AzurermVmwareCluster extends Resource {
   static const String tfType = 'azurerm_vmware_cluster';
 

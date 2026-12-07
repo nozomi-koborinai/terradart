@@ -35,6 +35,8 @@ extension type const KeyVaultManagedStorageAccountSasTokenDefinitionSasType._(
 }
 
 /// Factory wrapper for `azurerm_key_vault_managed_storage_account_sas_token_definition`.
+///
+/// Manages a Key Vault Managed Storage Account SAS Definition.
 final class AzurermKeyVaultManagedStorageAccountSasTokenDefinition
     extends Resource {
   static const String tfType =

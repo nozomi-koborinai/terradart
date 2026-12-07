@@ -393,6 +393,8 @@ final class SpringCloudServiceTrace {
 }
 
 /// Factory wrapper for `azurerm_spring_cloud_service`.
+///
+/// Manages an Azure Spring Cloud Service.
 final class AzurermSpringCloudService extends Resource {
   static const String tfType = 'azurerm_spring_cloud_service';
 

@@ -8,6 +8,8 @@ const Set<String> _azurermSynapseWorkspaceExtendedAuditingPolicySensitive =
     <String>{'storage_account_access_key'};
 
 /// Factory wrapper for `azurerm_synapse_workspace_extended_auditing_policy`.
+///
+/// Manages a Synapse Workspace Extended Auditing Policy.
 final class AzurermSynapseWorkspaceExtendedAuditingPolicy extends Resource {
   static const String tfType =
       'azurerm_synapse_workspace_extended_auditing_policy';

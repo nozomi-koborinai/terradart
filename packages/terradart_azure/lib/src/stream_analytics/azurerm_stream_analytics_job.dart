@@ -200,6 +200,8 @@ extension type const StreamAnalyticsJobAuthenticationMode._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_stream_analytics_job`.
+///
+/// Manages a Stream Analytics Job.
 final class AzurermStreamAnalyticsJob extends Resource {
   static const String tfType = 'azurerm_stream_analytics_job';
 

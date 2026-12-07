@@ -63,6 +63,8 @@ final class SpringCloudBuildPackBindingLaunch {
 }
 
 /// Factory wrapper for `azurerm_spring_cloud_build_pack_binding`.
+///
+/// Manages a Spring Cloud Build Pack Binding.
 final class AzurermSpringCloudBuildPackBinding extends Resource {
   static const String tfType = 'azurerm_spring_cloud_build_pack_binding';
 

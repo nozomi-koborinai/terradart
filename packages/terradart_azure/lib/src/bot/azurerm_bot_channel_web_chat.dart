@@ -38,6 +38,8 @@ final class BotChannelWebChatSite {
 }
 
 /// Factory wrapper for `azurerm_bot_channel_web_chat`.
+///
+/// Manages a Web Chat integration for a Bot Channel.
 final class AzurermBotChannelWebChat extends Resource {
   static const String tfType = 'azurerm_bot_channel_web_chat';
 

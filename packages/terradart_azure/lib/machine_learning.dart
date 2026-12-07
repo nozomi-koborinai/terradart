@@ -4,6 +4,8 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+export 'src/data/azurerm_machine_learning_registry.dart'
+    show DataAzurermMachineLearningRegistry;
 export 'src/data/azurerm_machine_learning_workspace.dart'
     show DataAzurermMachineLearningWorkspace;
 export 'src/machine_learning/azurerm_machine_learning_compute_cluster.dart'
@@ -41,6 +43,14 @@ export 'src/machine_learning/azurerm_machine_learning_inference_cluster.dart'
         MachineLearningInferenceClusterIdentity,
         MachineLearningInferenceClusterPurpose,
         MachineLearningInferenceClusterSsl;
+export 'src/machine_learning/azurerm_machine_learning_registry.dart'
+    show
+        AzurermMachineLearningRegistry,
+        MachineLearningRegistryIdentity,
+        MachineLearningRegistryPublicNetworkAccess,
+        MachineLearningRegistryReplicationRegion,
+        MachineLearningRegistryReplicationRegionSystemCreatedStorageAccountType,
+        MachineLearningRegistrySystemCreatedStorageAccountType;
 export 'src/machine_learning/azurerm_machine_learning_synapse_spark.dart'
     show
         AzurermMachineLearningSynapseSpark,

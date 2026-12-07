@@ -1074,6 +1074,8 @@ extension type const WebApplicationFirewallPolicyRuleSelectorMatchOperator._(
 }
 
 /// Factory wrapper for `azurerm_web_application_firewall_policy`.
+///
+/// Manages an Azure Web Application Firewall Policy instance.
 final class AzurermWebApplicationFirewallPolicy extends Resource {
   static const String tfType = 'azurerm_web_application_firewall_policy';
 

@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermRouteServerBgpConnectionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_route_server_bgp_connection`.
+///
+/// Manages a BGP Connection for a Route Server.
 final class AzurermRouteServerBgpConnection extends Resource {
   static const String tfType = 'azurerm_route_server_bgp_connection';
 

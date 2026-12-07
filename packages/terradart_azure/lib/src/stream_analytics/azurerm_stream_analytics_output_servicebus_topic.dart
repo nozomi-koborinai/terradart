@@ -175,6 +175,8 @@ extension type const StreamAnalyticsOutputServicebusTopicType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_stream_analytics_output_servicebus_topic`.
+///
+/// Manages a Stream Analytics Output to a ServiceBus Topic.
 final class AzurermStreamAnalyticsOutputServicebusTopic extends Resource {
   static const String tfType =
       'azurerm_stream_analytics_output_servicebus_topic';

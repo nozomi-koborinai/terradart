@@ -9,6 +9,9 @@ import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 const Set<String> _azurermSubnetRouteTableAssociationSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_subnet_route_table_association`.
+///
+/// Associates a [Route Table](route_table.html) with a [Subnet](subnet.html)
+/// within a [Virtual Network](virtual_network.html).
 final class AzurermSubnetRouteTableAssociation extends Resource {
   static const String tfType = 'azurerm_subnet_route_table_association';
 

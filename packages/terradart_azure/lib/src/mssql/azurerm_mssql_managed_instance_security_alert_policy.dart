@@ -60,6 +60,8 @@ extension type const MssqlManagedInstanceSecurityAlertPolicyDisabledAlerts._(
 }
 
 /// Factory wrapper for `azurerm_mssql_managed_instance_security_alert_policy`.
+///
+/// Manages a Security Alert Policy for an MS SQL Managed Instance.
 final class AzurermMssqlManagedInstanceSecurityAlertPolicy extends Resource {
   static const String tfType =
       'azurerm_mssql_managed_instance_security_alert_policy';

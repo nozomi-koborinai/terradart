@@ -12,6 +12,8 @@ const Set<String> _azurermSearchServiceSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_search_service`.
+///
+/// Manages a Search Service.
 final class DataAzurermSearchService extends Data {
   static const String tfType = 'azurerm_search_service';
 

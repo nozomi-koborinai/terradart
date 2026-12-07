@@ -9,6 +9,9 @@ import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 const Set<String> _azurermStorageManagementPolicySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_storage_management_policy`.
+///
+/// Use this data source to access information about an existing Storage
+/// Management Policy.
 final class DataAzurermStorageManagementPolicy extends Data {
   static const String tfType = 'azurerm_storage_management_policy';
 

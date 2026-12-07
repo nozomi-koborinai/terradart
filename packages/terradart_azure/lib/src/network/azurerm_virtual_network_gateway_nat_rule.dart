@@ -94,6 +94,8 @@ final class VirtualNetworkGatewayNatRuleInternalMapping {
 }
 
 /// Factory wrapper for `azurerm_virtual_network_gateway_nat_rule`.
+///
+/// Manages a Virtual Network Gateway NAT Rule.
 final class AzurermVirtualNetworkGatewayNatRule extends Resource {
   static const String tfType = 'azurerm_virtual_network_gateway_nat_rule';
 

@@ -78,6 +78,9 @@ final class DataSentinelAlertRuleTemplateIdentifierName
 }
 
 /// Factory wrapper for `azurerm_sentinel_alert_rule_template`.
+///
+/// Use this data source to access information about an existing Sentinel Alert
+/// Rule Template.
 final class DataAzurermSentinelAlertRuleTemplate extends Data {
   static const String tfType = 'azurerm_sentinel_alert_rule_template';
 

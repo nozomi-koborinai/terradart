@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermEventhubClusterSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_eventhub_cluster`.
+///
+/// Use this data source to access information about an existing EventHub.
 final class DataAzurermEventhubCluster extends Data {
   static const String tfType = 'azurerm_eventhub_cluster';
 

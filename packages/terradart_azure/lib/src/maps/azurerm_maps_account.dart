@@ -76,6 +76,8 @@ final class MapsAccountIdentity {
 }
 
 /// Factory wrapper for `azurerm_maps_account`.
+///
+/// Manages an Azure Maps Account.
 final class AzurermMapsAccount extends Resource {
   static const String tfType = 'azurerm_maps_account';
 

@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermRouteTableSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_route_table`.
+///
+/// Manages a Route Table.
 final class AzurermRouteTable extends Resource {
   static const String tfType = 'azurerm_route_table';
 
