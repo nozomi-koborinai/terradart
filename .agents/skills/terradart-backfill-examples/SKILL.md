@@ -22,7 +22,7 @@ Read [`CONTEXT.md`](../../../CONTEXT.md) for vocabulary. Wave policy lives in [`
 - [ ] 1. **Pick targets** from `tool/example_debt.yaml`. Prefer extending the natural quickstart (Storage → `storage_quickstart`, Compute LB → `compute_lb_quickstart`) over inventing a new example. Entries whose reason cites `never_apply`, a `gcp-cost` SKU, apply-smoke, or `terradart-validate` are payable — the reason describes an apply-time gate, which no longer blocks example coverage.
 - [ ] 2. **Extend `lib/main.dart`** with minimal, self-contained resources that demonstrate real constructor patterns (refs to siblings in the same stack). Apply-gated factories (organization, entitlement, real external inputs, billing while they exist, or something that cannot be deleted afterwards) go only into a **gated example** — README `## Before you apply`, see `AGENTS.md` **Example verification**: extend the product's gated example or create one. Placeholder ids (organization, instance UUID, partner account) are fine — CI never applies.
 - [ ] 3. **Apply pitfall checklist** (below) before committing.
-- [ ] 4. **Sensitive / variable fields** — use `TfArg.variable('name')` in the stack and declare the variable in `bin/infra.dart` via `tf-out/variables.tf.json` (see existing `cloud_sql_quickstart`, `firebase_app_check_quickstart`, `compute_lb_quickstart`).
+- [ ] 4. **Sensitive / variable fields** — declare the variable on the `Stack` with `variable<String>('name', sensitive: true)` and pass the returned handle (see existing `cloud_sql_quickstart`, `firebase_app_check_quickstart`, `compute_lb_quickstart`).
 - [ ] 5. **Remove covered lines** from `tool/example_debt.yaml`. Keep reasoned deferrals only: `iam-adjunct-debt:` for binding/policy when the sibling member is in synth, or a factory whose required arguments no placeholder can satisfy at `terraform validate` time (quote the error). Org/folder scope, cost, and entitlements are not deferral reasons.
 - [ ] 6. **Tighten topology** — wire must-reference factories into siblings; see [`terradart-tighten-example-topology`](../terradart-tighten-example-topology/SKILL.md).
 - [ ] 7. **Verify** — from repo root:
@@ -39,12 +39,12 @@ Read [`CONTEXT.md`](../../../CONTEXT.md) for vocabulary. Wave policy lives in [`
 |---------|-----------------|
 | Flat map keys copied from a **different** resource's docs (e.g. `bigquery_dataset: {dataset: ...}` on `listing_subscription`) | Read the **target resource's** Terraform schema nested blocks. Run `terraform validate` on the example. |
 | `destination_dataset` on Analytics Hub listing subscription | `location` + `dataset_reference` list with `dataset_id` / `project_id` — not a `dataset` URL string. |
-| Sensitive provider fields with `TfArg.literal` (including `certificate` / `private_key` on `google_compute_ssl_certificate`) | `TfArg.variable` + `variables.tf.json` in `bin/infra.dart`. Synth fails with a `SensitiveLiteral` issue if you use literals on sensitive paths. |
+| Sensitive provider fields with `TfArg.literal` (including `certificate` / `private_key` on `google_compute_ssl_certificate`) | `variable<String>('name', sensitive: true)` on `Stack` (synth emits the `variable` block and throws on undeclared references or `SensitiveLiteral` paths). |
 | GCS notification `topic` as bare topic name | `topic.ref` on a sibling `GooglePubsubTopic` (emits the full `id` path). |
 | Eventarc / workflow destinations as nested objects when schema expects a map | Match provider schema literally; validate early. |
-| Forgetting to remove `example_debt.yaml` entry after coverage | `check_docs_consistency` fails on stale debt lines. |
-| IAM member references an identity that does not exist (apply says "does not exist") | Create the service account in-stack and `TfArg.ref` it; a Google Group cannot be created via Terraform. |
-| Project **id** where the API wants the project **number** (Dataplex `entry_type`, entry-link targets → 400) | Resolve via a `GoogleProject` data source's `.number`. |
+| Forgetting to remove `example_debt.yaml` entry after coverage | `example_synth_gates` fails on stale debt lines. |
+| IAM member references an identity that does not exist (apply says "does not exist") | Create the service account in-stack and pass `sa.principal` (or `sa.ref`); a Google Group cannot be created via Terraform. |
+| Project **id** where the API wants the project **number** (Dataplex `entry_type`, entry-link targets → 400) | Resolve via a `DataGoogleProject` data source's `.number`. |
 | Predefined resource-level role rejected (e.g. Binary Authorization `…attestorViewer`) | Use a basic role such as `roles/viewer`. |
 | Dataplex "data asset" fields given a Dataplex asset name | Pass the underlying resource's full name (`//bigquery.googleapis.com/…`). |
 | Spark-SQL Dataplex task missing `output_location` | Add it in `execution_spec.args` (some resources need extra required args beyond schema). |

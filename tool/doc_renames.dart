@@ -35,7 +35,7 @@ final _label = RegExp(r'^[A-Z][a-z0-9]+:');
 final _quoted = RegExp(r'''\'[^']*'|"[^"]*"''');
 final _template = RegExp(r'[>}][A-Za-z]');
 final _memberSpan = RegExp(r'^([A-Z]\w*\.[a-z]\w*|[a-z][a-zA-Z0-9]*[A-Z]\w*)$');
-final _words = RegExp(r'^[\w-]+( [\w-]+)+$');
+final _words = RegExp(r'^[\w-]+(\s+[\w-]+)+:?$');
 final _word = RegExp(r'^[A-Z][a-z0-9]+$');
 final _docComment = RegExp(r'^\s*/// ?(.*)$');
 final _prefix = RegExp(r'(?<![\w$.])[a-z][a-z0-9_]*\.(?=[A-Za-z])');
@@ -1034,6 +1034,7 @@ Set<int> publicDocLines(
 
 ({List<String> docs, List<String> libs}) renameScanTargets(String root) {
   final help = Directory(p.join(root, 'packages', 'terradart_cli', 'help'));
+  final agentSkills = Directory(p.join(root, '.agents', 'skills'));
   final libs = <String>[
     for (final pkg in docCommentPackages) 'packages/$pkg/lib',
   ];
@@ -1054,6 +1055,9 @@ Set<int> publicDocLines(
       ...snippetDocuments(root),
       if (help.existsSync())
         for (final f in help.listSync().whereType<File>())
+          if (f.path.endsWith('.md')) p.relative(f.path, from: root),
+      if (agentSkills.existsSync())
+        for (final f in agentSkills.listSync(recursive: true).whereType<File>())
           if (f.path.endsWith('.md')) p.relative(f.path, from: root),
     ]..sort(),
     libs: libs..sort(),

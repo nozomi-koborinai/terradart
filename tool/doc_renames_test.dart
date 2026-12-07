@@ -51,7 +51,8 @@ final kind = FencedKind();
         migratingSymbols('''
 `Foo(type: 'NONE')`, `Health<Protocol>Config`, `*IamMember`,
 `{Aws,Oidc}Trust`, `…ServerTlsPolicy`, `Zone Settings Read`,
-`Next: terradart plan`
+`Next: terradart plan`, `Available values:`, `Possible
+values:`
 ''').keys.toSet(),
         {'Foo'},
       );
@@ -659,6 +660,17 @@ final class Foo extends Resource {
         ]),
       );
     });
+  });
+
+  test('renameScanTargets includes committed .agents/skills docs', () {
+    final targets = renameScanTargets(Directory.current.path);
+    expect(
+      targets.docs,
+      containsAll([
+        '.agents/skills/terradart-backfill-examples/SKILL.md',
+        '.agents/skills/terradart-tighten-example-topology/SKILL.md',
+      ]),
+    );
   });
 
   test('no doc names a symbol the public API removed', () async {

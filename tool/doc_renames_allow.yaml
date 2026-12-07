@@ -15,6 +15,10 @@ notApi:
   Or: the suffix a placeholder sealed name ends with, not a type
   Ref: the suffix of the removed `<input>Ref` getters, not a type
   ExactlyOneOf: the provider schema rule, not a Dart symbol
+  customSlots: wrapper-override YAML axis in terradart_codegen, not public Dart API
+  deriveNestedTypes: wrapper-override YAML axis in terradart_codegen, not public Dart API
+  paramOrder: wrapper-override YAML axis in terradart_codegen, not public Dart API
+  sealedNames: wrapper-override YAML axis in terradart_codegen, not public Dart API
 
 # Mentions that are not the Dart symbol: path (or directory ending in /) to
 # symbol to reason.
