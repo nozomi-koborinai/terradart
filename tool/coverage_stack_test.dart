@@ -376,14 +376,33 @@ String _literal(String className, String name) {
     });
 
     test('no leftover generator chooses a dummy value itself', () {
+      final paths = [
+        ...kCoverageStacks.keys,
+        'tool/leftover_example_generator.dart',
+      ];
       expect(
         {
-          for (final path in kCoverageStacks.keys)
+          for (final path in paths)
             path: generatorViolations(File(path).readAsStringSync()),
         },
-        {for (final path in kCoverageStacks.keys) path: isEmpty},
+        {for (final path in paths) path: isEmpty},
       );
     });
+
+    test(
+      'leftover generators delegate rendering to LeftoverStackGenerator',
+      () {
+        expect(
+          {
+            for (final path in kCoverageStacks.keys)
+              path: leftoverEngineDuplicationViolations(
+                File(path).readAsStringSync(),
+              ),
+          },
+          {for (final path in kCoverageStacks.keys) path: isEmpty},
+        );
+      },
+    );
 
     test('the schema bump runs the driver, never a generator', () {
       final workflow = File(
@@ -1282,4 +1301,23 @@ List<String> generatorViolations(String source) => [
     r"|\bcase\s+'(?:Data)?(?:Aws|Cloudflare|Google)[A-Z]\w*'",
   ).allMatches(source))
     'compares an owner class name: ${m[0]}',
+];
+
+const _sharedEngineDecls = [
+  '_parseFile',
+  '_parseCtor',
+  '_collectEnums',
+  '_dummyForType',
+  '_constructHelper',
+  '_sealedChoice',
+];
+
+List<String> leftoverEngineDuplicationViolations(String source) => [
+  for (final name in _sharedEngineDecls)
+    if (RegExp(
+      '^[^\\s/].*\\b${RegExp.escape(name)}\\s*\\(',
+      multiLine: true,
+    ).hasMatch(source))
+      're-implements $name — share tool/leftover_example_generator.dart '
+          '(LeftoverStackGenerator) instead of copying the renderer',
 ];

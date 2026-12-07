@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# SDK `dart format` gate over every hand-written Dart path in packages/: the
-# hand-written packages whole, plus the provider packages' files without
-# wrap's generated header (tool/hook_lib.sh `hook_format_scope`). Generated
-# files keep wrap's pinned dart_style and are guarded by `wrap --check`.
+# SDK `dart format` gate over every hand-written Dart path in packages/ and
+# tool/: the hand-written packages whole, tool/, plus the provider packages'
+# files without wrap's generated header (tool/hook_lib.sh `hook_format_scope`).
+# Generated files keep wrap's pinned dart_style and are guarded by `wrap --check`.
 #
 # Usage (from anywhere):
 #   tool/format_check.sh           # fail when any path is unformatted
@@ -31,7 +31,7 @@ case "${1:-}" in
 esac
 
 mapfile -t paths < <(hook_format_scope)
-if ((${#paths[@]} <= ${#HOOK_HANDWRITTEN_PACKAGES[@]})); then
+if ((${#paths[@]} <= ${#HOOK_HANDWRITTEN_PACKAGES[@]} + 1)); then
   echo "format_check.sh: found no hand-written provider-package files" >&2
   exit 1
 fi

@@ -1,5 +1,3 @@
-// ignore_for_file: avoid_print
-
 import 'dart:convert';
 import 'dart:io';
 
@@ -137,12 +135,12 @@ Future<void> _checkValidate(
       continue;
     }
     final name = engine == terraform ? 'terraform' : 'tofu';
-    final init = await Process.run(engine, [
-      'init',
-      '-backend=false',
-      '-input=false',
-      '-reconfigure',
-    ], workingDirectory: tfOut.path);
+    final init = await Process.run(
+      engine,
+      ['init', '-backend=false', '-input=false', '-reconfigure'],
+      workingDirectory: tfOut.path,
+      environment: kPluginCacheEnv,
+    );
     if (init.exitCode != 0) {
       errors.add(
         'examples/$slug: $name init failed (exit ${init.exitCode})\n'

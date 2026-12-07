@@ -9,7 +9,6 @@ analyzer:
     dead_code: error
     unused_import: error
     unused_local_variable: error
-    use_null_aware_elements: ignore
 
 linter:
   rules:

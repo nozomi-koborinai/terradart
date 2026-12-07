@@ -8,6 +8,9 @@ import 'output/exit_codes.dart';
 import 'host.dart';
 import 'opentofu.dart';
 import 'process_runner.dart';
+import 'semver.dart';
+
+export 'semver.dart' show compareVersions;
 
 enum EngineKind {
   tofu('OpenTofu'),
@@ -330,25 +333,13 @@ String? engineSwitchWarning(
         'terradart.engine: ${recorded.kind.name} in pubspec.yaml to keep '
         'using ${recorded.kind.label}.';
   }
-  if (version != null && compareVersions(version, recorded.version) < 0) {
+  if (version != null &&
+      (compareVersions(version, recorded.version) ?? 0) < 0) {
     return 'This state was last applied with ${recorded.kind.label} '
         '${recorded.version}, newer than $version; an older engine may not '
         'read it.';
   }
   return null;
-}
-
-int compareVersions(String a, String b) {
-  List<int> parts(String v) => [
-    for (final s in v.split('-').first.split('.')) int.tryParse(s) ?? 0,
-  ];
-  final x = parts(a);
-  final y = parts(b);
-  for (var i = 0; i < 3; i++) {
-    final d = (i < x.length ? x[i] : 0) - (i < y.length ? y[i] : 0);
-    if (d != 0) return d.sign;
-  }
-  return 0;
 }
 
 void _noLog(String _) {}

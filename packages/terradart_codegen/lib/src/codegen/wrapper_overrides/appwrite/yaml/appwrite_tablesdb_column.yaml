@@ -31,10 +31,10 @@ paramOrder:
 customSlots:
   defaultValue:
     paramDeclaration: 'TfArg<String>? defaultValue'
-    argMapEntry: "if (defaultValue != null) 'default': defaultValue,"
+    argMapEntry: "'default': ?defaultValue,"
   columnRequired:
     paramDeclaration: 'TfArg<bool>? columnRequired'
-    argMapEntry: "if (columnRequired != null) 'required': columnRequired,"
+    argMapEntry: "'required': ?columnRequired,"
 
 # The provider enforces this set (`allColumnTypes`) in Create's `switch`, not
 # with a validator, so tool/extract_provider_hints.dart cannot see it.

@@ -1,18 +1,23 @@
-// ignore_for_file: avoid_print
-
 import 'dart:convert';
 import 'dart:io';
 
-const kNotOnOpenTofuRegistry = {
-  // 404 on registry.opentofu.org/v1/providers/appwrite/appwrite/versions.
-  'appwrite/appwrite',
-};
+import 'package:terradart_cli/src/engine.dart' show kTerraformOnlyProviders;
+
+/// Single source of truth lives in `package:terradart_cli/src/engine.dart`.
+const kNotOnOpenTofuRegistry = kTerraformOnlyProviders;
 
 const kValidateLeg = <List<String>>[
   ['fmt', '-check'],
   ['init', '-backend=false', '-input=false'],
   ['validate'],
 ];
+
+/// Opt-in so `terraform init` / `tofu init` in lockfile-less directories
+/// (`tf-out/`, fresh temp dirs) reuses `TF_PLUGIN_CACHE_DIR` instead of
+/// re-downloading providers from the registry.
+const kPluginCacheEnv = <String, String>{
+  'TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE': '1',
+};
 
 Set<String> providersNotOnOpenTofu(Map<String, dynamic> mainTfJson) {
   final terraform = mainTfJson['terraform'];

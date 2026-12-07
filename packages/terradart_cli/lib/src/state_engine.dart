@@ -35,7 +35,7 @@ StateWriter? stateWriter(Object? state, {Set<String> pinned = const {}}) {
     );
   }
   if (version is String &&
-      compareVersions(version, _firstOpenTofuVersion) < 0) {
+      (compareVersions(version, _firstOpenTofuVersion) ?? 0) < 0) {
     return (
       kind: EngineKind.terraform,
       evidence: 'Terraform $version, older than OpenTofu',
@@ -241,7 +241,9 @@ bool initializedRemoteBackend(String dir) {
   }
 }
 
-const _firstOpenTofuVersion = '1.6.0';
+// OpenTofu's earliest releases were 1.6.0-alpha1..rc1; using the lowest SemVer
+// 1.6.0 prerelease keeps any 1.6.0-* state ambiguous instead of assuming Terraform.
+const _firstOpenTofuVersion = '1.6.0-0';
 const _terraformRegistry = 'registry.terraform.io';
 const _tofuRegistry = 'registry.opentofu.org';
 

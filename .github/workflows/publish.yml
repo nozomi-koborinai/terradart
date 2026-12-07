@@ -38,11 +38,7 @@ permissions:
 # which has been indexed since Phase 2's wait — no extra sleep needed).
 # Phase 6 publishes terradart_cloudflare (same shape and rationale).
 # Phase 7 publishes terradart_aws (same shape and rationale).
-# Phase 8 publishes terradart_azure (same shape and rationale). The package
-# is not on pub.dev yet. The first tag's job fails, and publish-migrate
-# and publish-cli wait on it. Publish the package by hand, then re-run
-# the workflow (RELEASE.md). Once that version is on pub.dev,
-# skip_if_published skips it.
+# Phase 8 publishes terradart_azure (same shape and rationale).
 # Phase 9 waits again, then publishes terradart_migrate, which depends on
 # terradart_hcl and every provider package (terradart_azure was just published).
 # Phase 10 waits again, then publishes terradart_cli. It depends on
