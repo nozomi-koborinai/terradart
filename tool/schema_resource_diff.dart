@@ -1,8 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:meta/meta.dart';
-
 const _exitUsage = 64;
 const _exitInput = 65;
 
@@ -50,7 +48,6 @@ void main(List<String> args) {
 Map<String, dynamic> _decode(String path) =>
     jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
 
-@visibleForTesting
 Map<String, Object> schemaResourceDiff({
   required Map<String, dynamic> oldSchema,
   required Map<String, dynamic> newSchema,
@@ -85,7 +82,6 @@ Map<String, Object> schemaResourceDiff({
   return out;
 }
 
-@visibleForTesting
 ({Set<String> resources, Set<String> dataSources}) catalogTypes(String source) {
   final entry = RegExp(
     r"tfType:\s*'([^']+)'[\s\S]*?kind:\s*CatalogKind\.(\w+)",

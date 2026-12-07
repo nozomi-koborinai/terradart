@@ -159,7 +159,6 @@ List<BumpLane> parseBumpLanes(String providersYaml) {
   return out;
 }
 
-@visibleForTesting
 List<BumpLane> planLanes(
   List<BumpLane> lanes, {
   String? schedule,
