@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermKustoClusterSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_kusto_cluster`.
+///
+/// Use this data source to access information about an existing Kusto (also
+/// known as Azure Data Explorer) Cluster.
 final class DataAzurermKustoCluster extends Data {
   static const String tfType = 'azurerm_kusto_cluster';
 

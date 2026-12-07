@@ -52,6 +52,8 @@ final class TrafficManagerExternalEndpointSubnet {
 }
 
 /// Factory wrapper for `azurerm_traffic_manager_external_endpoint`.
+///
+/// Manages an External Endpoint within a Traffic Manager Profile.
 final class AzurermTrafficManagerExternalEndpoint extends Resource {
   static const String tfType = 'azurerm_traffic_manager_external_endpoint';
 

@@ -8,6 +8,8 @@ const Set<String> _azurermMssqlServerMicrosoftSupportAuditingPolicySensitive =
     <String>{'storage_account_access_key', 'storage_account_subscription_id'};
 
 /// Factory wrapper for `azurerm_mssql_server_microsoft_support_auditing_policy`.
+///
+/// Manages an MS SQL Server Microsoft Support Auditing Policy.
 final class AzurermMssqlServerMicrosoftSupportAuditingPolicy extends Resource {
   static const String tfType =
       'azurerm_mssql_server_microsoft_support_auditing_policy';

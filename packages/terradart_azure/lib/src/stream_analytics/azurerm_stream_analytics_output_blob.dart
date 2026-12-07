@@ -178,6 +178,8 @@ extension type const StreamAnalyticsOutputBlobType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_stream_analytics_output_blob`.
+///
+/// Manages a Stream Analytics Output to Blob Storage.
 final class AzurermStreamAnalyticsOutputBlob extends Resource {
   static const String tfType = 'azurerm_stream_analytics_output_blob';
 

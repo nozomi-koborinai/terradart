@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermCosmosdbMongoDatabaseSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_cosmosdb_mongo_database`.
+///
+/// Use this data source to access information about an existing Cosmos DB Mongo
+/// Database.
 final class DataAzurermCosmosdbMongoDatabase extends Data {
   static const String tfType = 'azurerm_cosmosdb_mongo_database';
 

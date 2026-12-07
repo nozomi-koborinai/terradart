@@ -50,6 +50,9 @@ extension type const DataKeyVaultAccessPolicyName._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_key_vault_access_policy`.
+///
+/// Use this data source to access information about the permissions from the
+/// Management Key Vault Templates.
 final class DataAzurermKeyVaultAccessPolicy extends Data {
   static const String tfType = 'azurerm_key_vault_access_policy';
 

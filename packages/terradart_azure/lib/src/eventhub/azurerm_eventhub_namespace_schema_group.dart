@@ -63,6 +63,8 @@ extension type const EventhubNamespaceSchemaGroupSchemaType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_eventhub_namespace_schema_group`.
+///
+/// Manages a Schema Group for an EventHub Namespace.
 final class AzurermEventhubNamespaceSchemaGroup extends Resource {
   static const String tfType = 'azurerm_eventhub_namespace_schema_group';
 

@@ -87,6 +87,10 @@ final class SiteRecoveryReplicatedVmTargetZone
 }
 
 /// Factory wrapper for `azurerm_site_recovery_replicated_vm`.
+///
+/// Manages a VM replicated using Azure Site Recovery (Azure to Azure only). A
+/// replicated VM keeps a copiously updated image of the VM in another region to
+/// be able to start the VM in that region in case of a disaster.
 final class AzurermSiteRecoveryReplicatedVm extends Resource {
   static const String tfType = 'azurerm_site_recovery_replicated_vm';
 

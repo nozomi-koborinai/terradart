@@ -72,6 +72,8 @@ extension type const CdnFrontdoorOriginTargetType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_cdn_frontdoor_origin`.
+///
+/// Manages a Front Door (standard/premium) Origin.
 final class AzurermCdnFrontdoorOrigin extends Resource {
   static const String tfType = 'azurerm_cdn_frontdoor_origin';
 

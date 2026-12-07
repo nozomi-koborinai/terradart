@@ -192,6 +192,8 @@ final class KeyVaultKeyAutomatic {
 }
 
 /// Factory wrapper for `azurerm_key_vault_key`.
+///
+/// Manages a Key Vault Key.
 final class AzurermKeyVaultKey extends Resource {
   static const String tfType = 'azurerm_key_vault_key';
 

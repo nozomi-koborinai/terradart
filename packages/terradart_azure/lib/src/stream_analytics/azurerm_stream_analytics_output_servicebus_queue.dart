@@ -175,6 +175,8 @@ extension type const StreamAnalyticsOutputServicebusQueueType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_stream_analytics_output_servicebus_queue`.
+///
+/// Manages a Stream Analytics Output to a ServiceBus Queue.
 final class AzurermStreamAnalyticsOutputServicebusQueue extends Resource {
   static const String tfType =
       'azurerm_stream_analytics_output_servicebus_queue';

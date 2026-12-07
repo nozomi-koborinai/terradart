@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermDnsPtrRecordSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_dns_ptr_record`.
+///
+/// Enables you to manage DNS PTR Records within Azure DNS.
 final class AzurermDnsPtrRecord extends Resource {
   static const String tfType = 'azurerm_dns_ptr_record';
 

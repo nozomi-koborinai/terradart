@@ -198,6 +198,8 @@ final class CosmosdbGremlinGraphUniqueKey {
 }
 
 /// Factory wrapper for `azurerm_cosmosdb_gremlin_graph`.
+///
+/// Manages a Gremlin Graph within a Cosmos DB Account.
 final class AzurermCosmosdbGremlinGraph extends Resource {
   static const String tfType = 'azurerm_cosmosdb_gremlin_graph';
 

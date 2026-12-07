@@ -564,6 +564,9 @@ extension type const MonitorAutoscaleSettingType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_monitor_autoscale_setting`.
+///
+/// Manages an AutoScale Setting which can be applied to Virtual Machine Scale
+/// Sets, App Services and other scalable resources.
 final class AzurermMonitorAutoscaleSetting extends Resource {
   static const String tfType = 'azurerm_monitor_autoscale_setting';
 

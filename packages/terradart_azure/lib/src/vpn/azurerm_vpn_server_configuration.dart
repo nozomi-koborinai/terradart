@@ -512,6 +512,8 @@ final class VpnServerConfigurationServerRootCertificate {
 }
 
 /// Factory wrapper for `azurerm_vpn_server_configuration`.
+///
+/// Manages a VPN Server Configuration.
 final class AzurermVpnServerConfiguration extends Resource {
   static const String tfType = 'azurerm_vpn_server_configuration';
 

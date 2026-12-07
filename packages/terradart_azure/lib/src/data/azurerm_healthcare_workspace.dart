@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermHealthcareWorkspaceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_healthcare_workspace`.
+///
+/// Use this data source to access information about an existing Healthcare
+/// Workspace.
 final class DataAzurermHealthcareWorkspace extends Data {
   static const String tfType = 'azurerm_healthcare_workspace';
 

@@ -9,6 +9,11 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermSiteRecoveryFabricSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_site_recovery_fabric`.
+///
+/// Manages an Azure Site Recovery Replication Fabric within a Recovery Services
+/// Vault. Only Azure fabrics are supported at this time. Replication Fabrics
+/// serve as a container within an Azure region for other Site Recovery
+/// resources such as protection containers, protected items, network mappings.
 final class AzurermSiteRecoveryFabric extends Resource {
   static const String tfType = 'azurerm_site_recovery_fabric';
 

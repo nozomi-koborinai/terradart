@@ -8,6 +8,8 @@ const Set<String> _azurermMssqlServerTransparentDataEncryptionSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_mssql_server_transparent_data_encryption`.
+///
+/// Manages the transparent data encryption configuration for an MSSQL Server.
 final class AzurermMssqlServerTransparentDataEncryption extends Resource {
   static const String tfType =
       'azurerm_mssql_server_transparent_data_encryption';

@@ -81,11 +81,13 @@ export 'src/oracle/azurerm_oracle_cloud_vm_cluster.dart'
     show
         AzurermOracleCloudVmCluster,
         OracleCloudVmClusterDataCollectionOptions,
-        OracleCloudVmClusterFileSystemConfiguration;
+        OracleCloudVmClusterFileSystemConfiguration,
+        OracleCloudVmClusterLicenseModel;
 export 'src/oracle/azurerm_oracle_exadata_infrastructure.dart'
     show
         AzurermOracleExadataInfrastructure,
-        OracleExadataInfrastructureMaintenanceWindow;
+        OracleExadataInfrastructureMaintenanceWindow,
+        OracleExadataInfrastructurePatchingMode;
 export 'src/oracle/azurerm_oracle_exascale_database_storage_vault.dart'
     show
         AzurermOracleExascaleDatabaseStorageVault,

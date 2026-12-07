@@ -100,6 +100,8 @@ extension type const LbBackendAddressPoolType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_lb_backend_address_pool`.
+///
+/// Manages a Load Balancer Backend Address Pool.
 final class AzurermLbBackendAddressPool extends Resource {
   static const String tfType = 'azurerm_lb_backend_address_pool';
 

@@ -8,6 +8,8 @@ import '../subscription/azurerm_subscription.dart';
 const Set<String> _azurermSubscriptionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_subscription`.
+///
+/// Use this data source to access information about an existing Subscription.
 final class DataAzurermSubscription extends Data {
   static const String tfType = 'azurerm_subscription';
 

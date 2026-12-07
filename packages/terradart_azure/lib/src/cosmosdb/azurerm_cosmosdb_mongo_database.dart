@@ -24,6 +24,8 @@ final class CosmosdbMongoDatabaseAutoscaleSettings {
 }
 
 /// Factory wrapper for `azurerm_cosmosdb_mongo_database`.
+///
+/// Manages a Mongo Database within a Cosmos DB Account.
 final class AzurermCosmosdbMongoDatabase extends Resource {
   static const String tfType = 'azurerm_cosmosdb_mongo_database';
 

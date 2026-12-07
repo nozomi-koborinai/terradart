@@ -300,6 +300,8 @@ extension type const KeyVaultAccessPolicyStoragePermissions._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_key_vault_access_policy`.
+///
+/// Manages a Key Vault Access Policy.
 final class AzurermKeyVaultAccessPolicy extends Resource {
   static const String tfType = 'azurerm_key_vault_access_policy';
 

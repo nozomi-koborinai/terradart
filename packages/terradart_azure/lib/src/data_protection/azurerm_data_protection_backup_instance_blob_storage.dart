@@ -10,6 +10,8 @@ const Set<String> _azurermDataProtectionBackupInstanceBlobStorageSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_data_protection_backup_instance_blob_storage`.
+///
+/// Manages a Backup Instance Blob Storage.
 final class AzurermDataProtectionBackupInstanceBlobStorage extends Resource {
   static const String tfType =
       'azurerm_data_protection_backup_instance_blob_storage';

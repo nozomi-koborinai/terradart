@@ -11,6 +11,28 @@ import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 /// Sensitive field paths for `azurerm_oracle_cloud_vm_cluster`.
 const Set<String> _azurermOracleCloudVmClusterSensitive = <String>{};
 
+/// Oracle Cloud Vm Cluster License enum for `license_model`.
+extension type const OracleCloudVmClusterLicenseModel._(TfArg<String> _)
+    implements TfArg<String> {
+  OracleCloudVmClusterLicenseModel.variable(String name)
+    : this._(TfArg.variable(name));
+  OracleCloudVmClusterLicenseModel.expression(String template)
+    : this._(TfArg.expression(template));
+  const OracleCloudVmClusterLicenseModel.arg(TfArg<String> arg) : this._(arg);
+
+  static const bringyourownlicense = OracleCloudVmClusterLicenseModel._(
+    TfArgLiteral('BringYourOwnLicense'),
+  );
+  static const licenseincluded = OracleCloudVmClusterLicenseModel._(
+    TfArgLiteral('LicenseIncluded'),
+  );
+
+  static const List<OracleCloudVmClusterLicenseModel> values = [
+    bringyourownlicense,
+    licenseincluded,
+  ];
+}
+
 /// Typed helper for the `data_collection_options` block of
 /// `azurerm_oracle_cloud_vm_cluster` (derived from provider schema).
 @immutable
@@ -73,7 +95,7 @@ final class AzurermOracleCloudVmCluster extends Resource {
     TfArg<String>? domain,
     required TfArg<String> giVersion,
     required TfArg<String> hostname,
-    required TfArg<String> licenseModel,
+    required OracleCloudVmClusterLicenseModel licenseModel,
     TfArg<bool>? localBackupEnabled,
     required TfArg<String> location,
     TfArg<num>? memorySizeInGbs,

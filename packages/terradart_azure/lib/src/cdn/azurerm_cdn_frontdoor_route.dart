@@ -305,6 +305,8 @@ extension type const CdnFrontdoorRouteQueryStringCachingBehavior._(
 }
 
 /// Factory wrapper for `azurerm_cdn_frontdoor_route`.
+///
+/// Manages a Front Door (standard/premium) Route.
 final class AzurermCdnFrontdoorRoute extends Resource {
   static const String tfType = 'azurerm_cdn_frontdoor_route';
 

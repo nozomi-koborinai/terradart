@@ -32,6 +32,8 @@ extension type const VirtualHubIpPrivateIpAllocationMethod._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_virtual_hub_ip`.
+///
+/// Manages a Virtual Hub IP. This resource is also known as a Route Server.
 final class AzurermVirtualHubIp extends Resource {
   static const String tfType = 'azurerm_virtual_hub_ip';
 

@@ -693,6 +693,8 @@ final class ContainerGroupInitContainer {
 }
 
 /// Factory wrapper for `azurerm_container_group`.
+///
+/// Manages an Azure Container Group instance.
 final class AzurermContainerGroup extends Resource {
   static const String tfType = 'azurerm_container_group';
 

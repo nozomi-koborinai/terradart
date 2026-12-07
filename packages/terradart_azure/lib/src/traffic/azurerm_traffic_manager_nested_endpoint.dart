@@ -52,6 +52,8 @@ final class TrafficManagerNestedEndpointSubnet {
 }
 
 /// Factory wrapper for `azurerm_traffic_manager_nested_endpoint`.
+///
+/// Manages a Nested Endpoint within a Traffic Manager Profile.
 final class AzurermTrafficManagerNestedEndpoint extends Resource {
   static const String tfType = 'azurerm_traffic_manager_nested_endpoint';
 

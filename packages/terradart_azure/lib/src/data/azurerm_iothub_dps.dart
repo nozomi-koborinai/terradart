@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermIothubDpsSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_iothub_dps`.
+///
+/// Use this data source to access information about an existing IotHub Device
+/// Provisioning Service.
 final class DataAzurermIothubDps extends Data {
   static const String tfType = 'azurerm_iothub_dps';
 

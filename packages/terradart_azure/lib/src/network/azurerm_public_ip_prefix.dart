@@ -51,12 +51,15 @@ extension type const PublicIpPrefixSkuTier._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_public_ip_prefix`.
+///
+/// Manages a Public IP Prefix.
 final class AzurermPublicIpPrefix extends Resource {
   static const String tfType = 'azurerm_public_ip_prefix';
 
   AzurermPublicIpPrefix(
     super.localName, {
     TfArg<String>? customIpPrefixId,
+    TfArg<String>? edgeZone,
     PublicIpPrefixIpVersion? ipVersion,
     required TfArg<String> location,
     required TfArg<String> name,
@@ -74,6 +77,7 @@ final class AzurermPublicIpPrefix extends Resource {
          terraformType: tfType,
          argMap: {
            'custom_ip_prefix_id': ?customIpPrefixId,
+           'edge_zone': ?edgeZone,
            'ip_version': ?ipVersion,
            'location': location,
            'name': name,
@@ -105,6 +109,9 @@ final class AzurermPublicIpPrefix extends Resource {
   /// Reference to `custom_ip_prefix_id` attribute.
   TfRef<String> get customIpPrefixId =>
       TfRef.attribute<String>(this, 'custom_ip_prefix_id');
+
+  /// Reference to `edge_zone` attribute.
+  TfRef<String> get edgeZone => TfRef.attribute<String>(this, 'edge_zone');
 
   /// Reference to `ip_version` attribute.
   TfRef<String> get ipVersion => TfRef.attribute<String>(this, 'ip_version');

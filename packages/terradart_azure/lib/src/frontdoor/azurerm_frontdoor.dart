@@ -471,6 +471,8 @@ extension type const FrontdoorRedirectType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_frontdoor`.
+///
+/// Manages an Azure Front Door (classic) instance.
 final class AzurermFrontdoor extends Resource {
   static const String tfType = 'azurerm_frontdoor';
 

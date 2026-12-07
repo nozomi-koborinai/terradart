@@ -109,6 +109,8 @@ final class AppServiceCertificateOrderRequestDistinguishedName
 }
 
 /// Factory wrapper for `azurerm_app_service_certificate_order`.
+///
+/// Manages an App Service Certificate Order.
 final class AzurermAppServiceCertificateOrder extends Resource {
   static const String tfType = 'azurerm_app_service_certificate_order';
 

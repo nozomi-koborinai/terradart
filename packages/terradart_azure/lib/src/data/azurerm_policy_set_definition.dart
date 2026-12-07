@@ -78,6 +78,9 @@ final class DataPolicySetDefinitionIdentifierName
 }
 
 /// Factory wrapper for `azurerm_policy_set_definition`.
+///
+/// Use this data source to access information about an existing Policy Set
+/// Definition.
 final class DataAzurermPolicySetDefinition extends Data {
   static const String tfType = 'azurerm_policy_set_definition';
 

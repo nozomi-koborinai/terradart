@@ -11,6 +11,9 @@ const Set<String> _azurermContainerRegistrySensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_container_registry`.
+///
+/// Use this data source to access information about an existing Container
+/// Registry.
 final class DataAzurermContainerRegistry extends Data {
   static const String tfType = 'azurerm_container_registry';
 

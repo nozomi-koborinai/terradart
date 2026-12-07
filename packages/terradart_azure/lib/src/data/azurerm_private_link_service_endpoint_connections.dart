@@ -9,6 +9,9 @@ const Set<String> _azurermPrivateLinkServiceEndpointConnectionsSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_private_link_service_endpoint_connections`.
+///
+/// Use this data source to access endpoint connection information about an
+/// existing Private Link Service.
 final class DataAzurermPrivateLinkServiceEndpointConnections extends Data {
   static const String tfType =
       'azurerm_private_link_service_endpoint_connections';

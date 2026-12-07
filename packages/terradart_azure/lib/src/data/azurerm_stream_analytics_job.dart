@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermStreamAnalyticsJobSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_stream_analytics_job`.
+///
+/// Use this data source to access information about an existing Stream
+/// Analytics Job.
 final class DataAzurermStreamAnalyticsJob extends Data {
   static const String tfType = 'azurerm_stream_analytics_job';
 

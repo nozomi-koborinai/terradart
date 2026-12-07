@@ -47,6 +47,8 @@ extension type const LogAnalyticsLinkedStorageAccountDataSourceType._(
 }
 
 /// Factory wrapper for `azurerm_log_analytics_linked_storage_account`.
+///
+/// Manages a Log Analytics Linked Storage Account.
 final class AzurermLogAnalyticsLinkedStorageAccount extends Resource {
   static const String tfType = 'azurerm_log_analytics_linked_storage_account';
 

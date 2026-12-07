@@ -8,6 +8,9 @@ import '../lb/azurerm_lb_outbound_rule.dart';
 const Set<String> _azurermLbOutboundRuleSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_lb_outbound_rule`.
+///
+/// Use this data source to access information about an existing Load Balancer
+/// Outbound Rule.
 final class DataAzurermLbOutboundRule extends Data {
   static const String tfType = 'azurerm_lb_outbound_rule';
 

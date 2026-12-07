@@ -40,6 +40,8 @@ extension type const ServicebusQueueStatus._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_servicebus_queue`.
+///
+/// Manages a ServiceBus Queue.
 final class AzurermServicebusQueue extends Resource {
   static const String tfType = 'azurerm_servicebus_queue';
 

@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermMonitorScheduledQueryRulesLogSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_monitor_scheduled_query_rules_log`.
+///
+/// Use this data source to access the properties of a LogToMetricAction
+/// scheduled query rule.
 final class DataAzurermMonitorScheduledQueryRulesLog extends Data {
   static const String tfType = 'azurerm_monitor_scheduled_query_rules_log';
 

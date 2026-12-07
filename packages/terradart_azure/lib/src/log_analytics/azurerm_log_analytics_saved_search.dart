@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermLogAnalyticsSavedSearchSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_log_analytics_saved_search`.
+///
+/// Manages a Log Analytics (formally Operational Insights) Saved Search.
 final class AzurermLogAnalyticsSavedSearch extends Resource {
   static const String tfType = 'azurerm_log_analytics_saved_search';
 

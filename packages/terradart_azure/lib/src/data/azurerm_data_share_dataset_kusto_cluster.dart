@@ -8,6 +8,9 @@ import '../data_share/azurerm_data_share_dataset_kusto_cluster.dart';
 const Set<String> _azurermDataShareDatasetKustoClusterSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_data_share_dataset_kusto_cluster`.
+///
+/// Use this data source to access information about an existing Data Share
+/// Kusto Cluster Dataset.
 final class DataAzurermDataShareDatasetKustoCluster extends Data {
   static const String tfType = 'azurerm_data_share_dataset_kusto_cluster';
 

@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermNetappSnapshotPolicySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_netapp_snapshot_policy`.
+///
+/// Use this data source to access information about an existing NetApp Snapshot
+/// Policy.
 final class DataAzurermNetappSnapshotPolicy extends Data {
   static const String tfType = 'azurerm_netapp_snapshot_policy';
 

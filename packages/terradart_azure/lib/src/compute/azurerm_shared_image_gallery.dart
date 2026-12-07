@@ -82,6 +82,8 @@ final class SharedImageGalleryCommunityGallery {
 }
 
 /// Factory wrapper for `azurerm_shared_image_gallery`.
+///
+/// Manages a Shared Image Gallery.
 final class AzurermSharedImageGallery extends Resource {
   static const String tfType = 'azurerm_shared_image_gallery';
 

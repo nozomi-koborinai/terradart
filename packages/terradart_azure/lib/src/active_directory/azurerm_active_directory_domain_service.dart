@@ -171,6 +171,8 @@ final class ActiveDirectoryDomainServiceSecurity {
 }
 
 /// Factory wrapper for `azurerm_active_directory_domain_service`.
+///
+/// Manages an Active Directory Domain Service.
 final class AzurermActiveDirectoryDomainService extends Resource {
   static const String tfType = 'azurerm_active_directory_domain_service';
 

@@ -28,6 +28,9 @@ final class DataFactoryLinkedServiceSynapseKeyVaultPassword {
 }
 
 /// Factory wrapper for `azurerm_data_factory_linked_service_synapse`.
+///
+/// Manages a Linked Service (connection) between Synapse and Azure Data
+/// Factory.
 final class AzurermDataFactoryLinkedServiceSynapse extends Resource {
   static const String tfType = 'azurerm_data_factory_linked_service_synapse';
 

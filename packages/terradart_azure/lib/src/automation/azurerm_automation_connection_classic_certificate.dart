@@ -10,6 +10,8 @@ const Set<String> _azurermAutomationConnectionClassicCertificateSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_automation_connection_classic_certificate`.
+///
+/// Manages an Automation Connection with type `AzureClassicCertificate`.
 final class AzurermAutomationConnectionClassicCertificate extends Resource {
   static const String tfType =
       'azurerm_automation_connection_classic_certificate';

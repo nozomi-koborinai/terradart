@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermAutomationDscConfigurationSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_automation_dsc_configuration`.
+///
+/// Manages an Automation DSC Configuration.
 final class AzurermAutomationDscConfiguration extends Resource {
   static const String tfType = 'azurerm_automation_dsc_configuration';
 

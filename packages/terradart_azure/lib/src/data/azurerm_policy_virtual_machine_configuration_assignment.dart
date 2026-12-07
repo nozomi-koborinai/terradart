@@ -10,6 +10,9 @@ const Set<String> _azurermPolicyVirtualMachineConfigurationAssignmentSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_policy_virtual_machine_configuration_assignment`.
+///
+/// Use this data source to access information about an existing Guest
+/// Configuration Policy.
 final class DataAzurermPolicyVirtualMachineConfigurationAssignment
     extends Data {
   static const String tfType =

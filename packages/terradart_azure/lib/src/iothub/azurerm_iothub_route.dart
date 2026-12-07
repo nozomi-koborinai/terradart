@@ -48,6 +48,8 @@ extension type const IothubRouteSource._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_iothub_route`.
+///
+/// Manages an IotHub Route.
 final class AzurermIothubRoute extends Resource {
   static const String tfType = 'azurerm_iothub_route';
 

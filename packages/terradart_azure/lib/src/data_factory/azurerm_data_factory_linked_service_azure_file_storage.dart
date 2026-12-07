@@ -29,6 +29,9 @@ final class DataFactoryLinkedServiceAzureFileStorageKeyVaultPassword {
 }
 
 /// Factory wrapper for `azurerm_data_factory_linked_service_azure_file_storage`.
+///
+/// Manages a Linked Service (connection) between an SFTP Server and Azure Data
+/// Factory.
 final class AzurermDataFactoryLinkedServiceAzureFileStorage extends Resource {
   static const String tfType =
       'azurerm_data_factory_linked_service_azure_file_storage';

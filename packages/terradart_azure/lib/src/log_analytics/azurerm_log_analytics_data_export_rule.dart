@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermLogAnalyticsDataExportRuleSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_log_analytics_data_export_rule`.
+///
+/// Manages a Log Analytics Data Export Rule.
 final class AzurermLogAnalyticsDataExportRule extends Resource {
   static const String tfType = 'azurerm_log_analytics_data_export_rule';
 

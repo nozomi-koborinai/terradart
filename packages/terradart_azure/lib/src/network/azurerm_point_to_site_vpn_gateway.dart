@@ -102,6 +102,8 @@ final class PointToSiteVpnGatewayVpnClientAddressPool {
 }
 
 /// Factory wrapper for `azurerm_point_to_site_vpn_gateway`.
+///
+/// Manages a Point-to-Site VPN Gateway.
 final class AzurermPointToSiteVpnGateway extends Resource {
   static const String tfType = 'azurerm_point_to_site_vpn_gateway';
 

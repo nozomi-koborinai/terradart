@@ -22,6 +22,9 @@ const Set<String> _azurermCosmosdbAccountSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_cosmosdb_account`.
+///
+/// Use this data source to access information about an existing CosmosDB
+/// (formally DocumentDB) Account.
 final class DataAzurermCosmosdbAccount extends Data {
   static const String tfType = 'azurerm_cosmosdb_account';
 

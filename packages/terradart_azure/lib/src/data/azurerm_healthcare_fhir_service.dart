@@ -8,6 +8,9 @@ import '../healthcare/azurerm_healthcare_fhir_service.dart';
 const Set<String> _azurermHealthcareFhirServiceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_healthcare_fhir_service`.
+///
+/// Use this data source to access information about an existing Healthcare FHIR
+/// Service (Fast Healthcare Interoperability Resources).
 final class DataAzurermHealthcareFhirService extends Data {
   static const String tfType = 'azurerm_healthcare_fhir_service';
 

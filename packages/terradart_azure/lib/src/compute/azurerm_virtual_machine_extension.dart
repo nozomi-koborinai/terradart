@@ -115,6 +115,9 @@ final class VirtualMachineExtensionProtectedSettingsFromKeyVault {
 }
 
 /// Factory wrapper for `azurerm_virtual_machine_extension`.
+///
+/// Manages a Virtual Machine Extension to provide post deployment configuration
+/// and run automated tasks.
 final class AzurermVirtualMachineExtension extends Resource {
   static const String tfType = 'azurerm_virtual_machine_extension';
 

@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermSynapseManagedPrivateEndpointSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_synapse_managed_private_endpoint`.
+///
+/// Manages a Synapse Managed Private Endpoint.
 final class AzurermSynapseManagedPrivateEndpoint extends Resource {
   static const String tfType = 'azurerm_synapse_managed_private_endpoint';
 

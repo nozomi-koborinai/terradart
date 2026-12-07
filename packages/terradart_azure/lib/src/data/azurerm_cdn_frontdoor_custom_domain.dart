@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermCdnFrontdoorCustomDomainSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_cdn_frontdoor_custom_domain`.
+///
+/// Gets information about an existing Front Door (standard/premium) Custom
+/// Domain.
 final class DataAzurermCdnFrontdoorCustomDomain extends Data {
   static const String tfType = 'azurerm_cdn_frontdoor_custom_domain';
 

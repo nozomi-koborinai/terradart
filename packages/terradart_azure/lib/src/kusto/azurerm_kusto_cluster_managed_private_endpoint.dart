@@ -10,6 +10,8 @@ const Set<String> _azurermKustoClusterManagedPrivateEndpointSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_kusto_cluster_managed_private_endpoint`.
+///
+/// Manages a Managed Private Endpoint for a Kusto Cluster.
 final class AzurermKustoClusterManagedPrivateEndpoint extends Resource {
   static const String tfType = 'azurerm_kusto_cluster_managed_private_endpoint';
 

@@ -127,6 +127,8 @@ final class HealthcareServiceIdentity {
 }
 
 /// Factory wrapper for `azurerm_healthcare_service`.
+///
+/// Manages a Healthcare Service.
 final class AzurermHealthcareService extends Resource {
   static const String tfType = 'azurerm_healthcare_service';
 

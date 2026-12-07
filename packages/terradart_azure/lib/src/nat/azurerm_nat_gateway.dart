@@ -23,6 +23,8 @@ extension type const NatGatewaySkuName._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_nat_gateway`.
+///
+/// Manages an Azure NAT Gateway.
 final class AzurermNatGateway extends Resource {
   static const String tfType = 'azurerm_nat_gateway';
 

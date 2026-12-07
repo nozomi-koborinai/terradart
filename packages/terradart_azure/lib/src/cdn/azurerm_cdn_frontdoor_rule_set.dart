@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermCdnFrontdoorRuleSetSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_cdn_frontdoor_rule_set`.
+///
+/// Manages a Front Door (standard/premium) Rule Set.
 final class AzurermCdnFrontdoorRuleSet extends Resource {
   static const String tfType = 'azurerm_cdn_frontdoor_rule_set';
 

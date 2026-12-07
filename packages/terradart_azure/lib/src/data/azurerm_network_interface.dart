@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermNetworkInterfaceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_network_interface`.
+///
+/// Use this data source to access information about an existing Network
+/// Interface.
 final class DataAzurermNetworkInterface extends Data {
   static const String tfType = 'azurerm_network_interface';
 

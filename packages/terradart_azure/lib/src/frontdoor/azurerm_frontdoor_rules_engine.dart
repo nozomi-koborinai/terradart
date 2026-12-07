@@ -321,6 +321,8 @@ extension type const FrontdoorRulesEngineVariable._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_frontdoor_rules_engine`.
+///
+/// Manages an Azure Front Door (classic) Rules Engine configuration and rules.
 final class AzurermFrontdoorRulesEngine extends Resource {
   static const String tfType = 'azurerm_frontdoor_rules_engine';
 

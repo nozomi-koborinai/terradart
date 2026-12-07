@@ -119,6 +119,8 @@ final class FirewallVirtualHub {
 }
 
 /// Factory wrapper for `azurerm_firewall`.
+///
+/// Manages an Azure Firewall.
 final class AzurermFirewall extends Resource {
   static const String tfType = 'azurerm_firewall';
 

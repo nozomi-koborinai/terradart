@@ -8,6 +8,9 @@ const Set<String>
 _azurermNetworkInterfaceBackendAddressPoolAssociationSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_network_interface_backend_address_pool_association`.
+///
+/// Manages the association between a Network Interface and a Load Balancer's
+/// Backend Address Pool.
 final class AzurermNetworkInterfaceBackendAddressPoolAssociation
     extends Resource {
   static const String tfType =

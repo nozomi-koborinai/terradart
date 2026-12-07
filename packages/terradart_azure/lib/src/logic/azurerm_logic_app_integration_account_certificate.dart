@@ -35,6 +35,8 @@ final class LogicAppIntegrationAccountCertificateKeyVaultKey {
 }
 
 /// Factory wrapper for `azurerm_logic_app_integration_account_certificate`.
+///
+/// Manages a Logic App Integration Account Certificate.
 final class AzurermLogicAppIntegrationAccountCertificate extends Resource {
   static const String tfType =
       'azurerm_logic_app_integration_account_certificate';

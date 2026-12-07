@@ -5773,6 +5773,18 @@ final class AzureLeftoverStack extends Stack {
     );
 
     add(
+      AzurermMachineLearningRegistry(
+        'machine_learning_registry',
+        location: .literal(location),
+        name: .literal(leftover),
+        resourceGroupName: .literal(resourceGroupName),
+        identity: MachineLearningRegistryIdentity(
+          type: .literal('UserAssigned'),
+        ),
+      ),
+    );
+
+    add(
       AzurermMachineLearningWorkspace(
         'machine_learning_workspace',
         applicationInsightsId: .literal(
@@ -7372,7 +7384,7 @@ final class AzureLeftoverStack extends Stack {
         displayName: .literal(leftover),
         giVersion: .literal(leftover),
         hostname: .literal(leftover),
-        licenseModel: .literal('BringYourOwnLicense'),
+        licenseModel: .bringyourownlicense,
         location: .literal(location),
         name: .literal(leftover),
         resourceGroupName: .literal(resourceGroupName),
@@ -13122,6 +13134,14 @@ final class AzureLeftoverStack extends Stack {
     add(
       DataAzurermLogicAppWorkflow(
         'd_logic_app_workflow',
+        name: .literal(leftover),
+        resourceGroupName: .literal(resourceGroupName),
+      ),
+    );
+
+    add(
+      DataAzurermMachineLearningRegistry(
+        'd_machine_learning_registry',
         name: .literal(leftover),
         resourceGroupName: .literal(resourceGroupName),
       ),

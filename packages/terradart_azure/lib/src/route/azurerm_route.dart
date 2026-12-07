@@ -40,6 +40,8 @@ extension type const RouteNextHopType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_route`.
+///
+/// Manages a Route within a Route Table.
 final class AzurermRoute extends Resource {
   static const String tfType = 'azurerm_route';
 

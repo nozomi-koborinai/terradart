@@ -36,6 +36,8 @@ extension type const AppServicePublicCertificateLocation._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_app_service_public_certificate`.
+///
+/// Manages an App Service Public Certificate.
 final class AzurermAppServicePublicCertificate extends Resource {
   static const String tfType = 'azurerm_app_service_public_certificate';
 

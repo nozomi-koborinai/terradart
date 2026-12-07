@@ -120,6 +120,8 @@ final class ContainerRegistryIdentity {
 }
 
 /// Factory wrapper for `azurerm_container_registry`.
+///
+/// Manages an Azure Container Registry.
 final class AzurermContainerRegistry extends Resource {
   static const String tfType = 'azurerm_container_registry';
 

@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermCosmosdbSqlRoleDefinitionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_cosmosdb_sql_role_definition`.
+///
+/// Use this data source to access information about an existing Cosmos DB SQL
+/// Role Definition.
 final class DataAzurermCosmosdbSqlRoleDefinition extends Data {
   static const String tfType = 'azurerm_cosmosdb_sql_role_definition';
 

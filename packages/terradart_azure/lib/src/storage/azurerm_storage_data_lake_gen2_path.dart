@@ -96,6 +96,9 @@ extension type const StorageDataLakeGen2PathType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_storage_data_lake_gen2_path`.
+///
+/// Manages a Data Lake Gen2 Path in a File System within an Azure Storage
+/// Account.
 final class AzurermStorageDataLakeGen2Path extends Resource {
   static const String tfType = 'azurerm_storage_data_lake_gen2_path';
 

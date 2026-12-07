@@ -63,6 +63,8 @@ final class NetworkWatcherFlowLogTrafficAnalytics {
 }
 
 /// Factory wrapper for `azurerm_network_watcher_flow_log`.
+///
+/// Manages a Network Watcher Flow Log.
 final class AzurermNetworkWatcherFlowLog extends Resource {
   static const String tfType = 'azurerm_network_watcher_flow_log';
 

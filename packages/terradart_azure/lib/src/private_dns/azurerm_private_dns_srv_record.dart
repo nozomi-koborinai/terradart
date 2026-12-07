@@ -36,6 +36,8 @@ final class PrivateDnsSrvRecord {
 }
 
 /// Factory wrapper for `azurerm_private_dns_srv_record`.
+///
+/// Enables you to manage DNS SRV Records within Azure Private DNS.
 final class AzurermPrivateDnsSrvRecord extends Resource {
   static const String tfType = 'azurerm_private_dns_srv_record';
 

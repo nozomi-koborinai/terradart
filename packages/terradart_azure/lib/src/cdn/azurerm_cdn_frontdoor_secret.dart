@@ -38,6 +38,8 @@ final class CdnFrontdoorSecretCustomerCertificate {
 }
 
 /// Factory wrapper for `azurerm_cdn_frontdoor_secret`.
+///
+/// Manages a Front Door (standard/premium) Secret.
 final class AzurermCdnFrontdoorSecret extends Resource {
   static const String tfType = 'azurerm_cdn_frontdoor_secret';
 

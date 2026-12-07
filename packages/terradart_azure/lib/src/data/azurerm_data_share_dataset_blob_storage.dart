@@ -8,6 +8,9 @@ import '../data_share/azurerm_data_share_dataset_blob_storage.dart';
 const Set<String> _azurermDataShareDatasetBlobStorageSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_data_share_dataset_blob_storage`.
+///
+/// Use this data source to access information about an existing Data Share Blob
+/// Storage Dataset.
 final class DataAzurermDataShareDatasetBlobStorage extends Data {
   static const String tfType = 'azurerm_data_share_dataset_blob_storage';
 

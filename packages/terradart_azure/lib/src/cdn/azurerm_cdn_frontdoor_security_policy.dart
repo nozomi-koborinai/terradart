@@ -93,6 +93,8 @@ final class CdnFrontdoorSecurityPolicyDomain {
 }
 
 /// Factory wrapper for `azurerm_cdn_frontdoor_security_policy`.
+///
+/// Manages a Front Door (standard/premium) Security Policy.
 final class AzurermCdnFrontdoorSecurityPolicy extends Resource {
   static const String tfType = 'azurerm_cdn_frontdoor_security_policy';
 

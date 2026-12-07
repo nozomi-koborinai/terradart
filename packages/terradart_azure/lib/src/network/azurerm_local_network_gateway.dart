@@ -106,6 +106,9 @@ final class LocalNetworkGatewayBgpSettings {
 }
 
 /// Factory wrapper for `azurerm_local_network_gateway`.
+///
+/// Manages a Local Network Gateway connection over which specific connections
+/// can be configured.
 final class AzurermLocalNetworkGateway extends Resource {
   static const String tfType = 'azurerm_local_network_gateway';
 

@@ -193,6 +193,8 @@ final class MssqlServerIdentity {
 }
 
 /// Factory wrapper for `azurerm_mssql_server`.
+///
+/// Manages a Microsoft SQL Azure Database Server.
 final class AzurermMssqlServer extends Resource {
   static const String tfType = 'azurerm_mssql_server';
 

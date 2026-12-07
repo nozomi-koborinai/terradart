@@ -86,6 +86,8 @@ final class IothubEndpointStorageContainerConnectionEndpointUri
 }
 
 /// Factory wrapper for `azurerm_iothub_endpoint_storage_container`.
+///
+/// Manages an IotHub Storage Container Endpoint.
 final class AzurermIothubEndpointStorageContainer extends Resource {
   static const String tfType = 'azurerm_iothub_endpoint_storage_container';
 

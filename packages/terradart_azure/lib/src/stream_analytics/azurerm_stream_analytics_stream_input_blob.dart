@@ -141,6 +141,8 @@ extension type const StreamAnalyticsStreamInputBlobType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_stream_analytics_stream_input_blob`.
+///
+/// Manages a Stream Analytics Stream Input Blob.
 final class AzurermStreamAnalyticsStreamInputBlob extends Resource {
   static const String tfType = 'azurerm_stream_analytics_stream_input_blob';
 

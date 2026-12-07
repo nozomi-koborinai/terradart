@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermSynapseWorkspaceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_synapse_workspace`.
+///
+/// Use this data source to access information about an existing Synapse
+/// Workspace.
 final class DataAzurermSynapseWorkspace extends Data {
   static const String tfType = 'azurerm_synapse_workspace';
 

@@ -169,6 +169,9 @@ final class TrafficManagerProfileCustomHeader {
 }
 
 /// Factory wrapper for `azurerm_traffic_manager_profile`.
+///
+/// Manages a Traffic Manager Profile to which multiple endpoints can be
+/// attached.
 final class AzurermTrafficManagerProfile extends Resource {
   static const String tfType = 'azurerm_traffic_manager_profile';
 

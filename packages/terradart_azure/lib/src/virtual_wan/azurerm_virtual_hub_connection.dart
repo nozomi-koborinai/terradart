@@ -123,6 +123,8 @@ final class VirtualHubConnectionStaticVnetRoute {
 }
 
 /// Factory wrapper for `azurerm_virtual_hub_connection`.
+///
+/// Manages a Connection for a Virtual Hub.
 final class AzurermVirtualHubConnection extends Resource {
   static const String tfType = 'azurerm_virtual_hub_connection';
 

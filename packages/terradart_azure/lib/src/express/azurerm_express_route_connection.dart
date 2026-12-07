@@ -56,6 +56,8 @@ final class ExpressRouteConnectionPropagatedRouteTable {
 }
 
 /// Factory wrapper for `azurerm_express_route_connection`.
+///
+/// Manages an Express Route Connection.
 final class AzurermExpressRouteConnection extends Resource {
   static const String tfType = 'azurerm_express_route_connection';
 

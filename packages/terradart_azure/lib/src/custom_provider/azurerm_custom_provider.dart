@@ -80,6 +80,8 @@ final class CustomProviderValidation {
 }
 
 /// Factory wrapper for `azurerm_custom_provider`.
+///
+/// Manages an Azure Custom Provider.
 final class AzurermCustomProvider extends Resource {
   static const String tfType = 'azurerm_custom_provider';
 

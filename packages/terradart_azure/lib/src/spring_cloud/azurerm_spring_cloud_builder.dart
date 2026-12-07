@@ -45,6 +45,8 @@ final class SpringCloudBuilderStack {
 }
 
 /// Factory wrapper for `azurerm_spring_cloud_builder`.
+///
+/// Manages a Spring Cloud Builder.
 final class AzurermSpringCloudBuilder extends Resource {
   static const String tfType = 'azurerm_spring_cloud_builder';
 

@@ -8,6 +8,8 @@ const Set<String> _azurermNatGatewayPublicIpPrefixAssociationSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_nat_gateway_public_ip_prefix_association`.
+///
+/// Manages a NAT Gateway Public IP Prefix association.
 final class AzurermNatGatewayPublicIpPrefixAssociation extends Resource {
   static const String tfType =
       'azurerm_nat_gateway_public_ip_prefix_association';

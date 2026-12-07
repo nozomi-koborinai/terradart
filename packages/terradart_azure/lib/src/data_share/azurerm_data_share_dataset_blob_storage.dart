@@ -103,6 +103,8 @@ final class DataShareDatasetBlobStorageAccount {
 }
 
 /// Factory wrapper for `azurerm_data_share_dataset_blob_storage`.
+///
+/// Manages a Data Share Blob Storage Dataset.
 final class AzurermDataShareDatasetBlobStorage extends Resource {
   static const String tfType = 'azurerm_data_share_dataset_blob_storage';
 

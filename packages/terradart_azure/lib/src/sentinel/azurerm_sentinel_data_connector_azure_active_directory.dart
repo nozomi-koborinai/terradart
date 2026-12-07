@@ -8,6 +8,8 @@ const Set<String> _azurermSentinelDataConnectorAzureActiveDirectorySensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_sentinel_data_connector_azure_active_directory`.
+///
+/// Manages an Azure Active Directory Data Connector.
 final class AzurermSentinelDataConnectorAzureActiveDirectory extends Resource {
   static const String tfType =
       'azurerm_sentinel_data_connector_azure_active_directory';

@@ -400,6 +400,8 @@ final class PostgresqlFlexibleServerMaintenanceWindow {
 }
 
 /// Factory wrapper for `azurerm_postgresql_flexible_server`.
+///
+/// Manages a PostgreSQL Flexible Server.
 final class AzurermPostgresqlFlexibleServer extends Resource {
   static const String tfType = 'azurerm_postgresql_flexible_server';
 

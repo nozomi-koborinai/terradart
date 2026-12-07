@@ -8,6 +8,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermImagesSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_images`.
+///
+/// Use this data source to access information about existing Images within a
+/// Resource Group.
 final class DataAzurermImages extends Data {
   static const String tfType = 'azurerm_images';
 

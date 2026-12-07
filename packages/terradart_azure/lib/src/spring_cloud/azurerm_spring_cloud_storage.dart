@@ -9,6 +9,8 @@ import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 const Set<String> _azurermSpringCloudStorageSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_spring_cloud_storage`.
+///
+/// Manages a Spring Cloud Storage.
 final class AzurermSpringCloudStorage extends Resource {
   static const String tfType = 'azurerm_spring_cloud_storage';
 

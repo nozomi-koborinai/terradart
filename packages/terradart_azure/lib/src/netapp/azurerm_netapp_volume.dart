@@ -392,6 +392,8 @@ extension type const NetappVolumeProtocol._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_netapp_volume`.
+///
+/// Manages a NetApp Volume.
 final class AzurermNetappVolume extends Resource {
   static const String tfType = 'azurerm_netapp_volume';
 

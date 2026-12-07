@@ -10,6 +10,8 @@ const Set<String> _azurermActiveDirectoryDomainServiceReplicaSetSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_active_directory_domain_service_replica_set`.
+///
+/// Manages a Replica Set for an Active Directory Domain Service.
 final class AzurermActiveDirectoryDomainServiceReplicaSet extends Resource {
   static const String tfType =
       'azurerm_active_directory_domain_service_replica_set';

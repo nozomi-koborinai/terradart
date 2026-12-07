@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermDevTestVirtualNetworkSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_dev_test_virtual_network`.
+///
+/// Use this data source to access information about an existing Dev Test Lab
+/// Virtual Network.
 final class DataAzurermDevTestVirtualNetwork extends Data {
   static const String tfType = 'azurerm_dev_test_virtual_network';
 

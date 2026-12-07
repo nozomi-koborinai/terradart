@@ -10,6 +10,10 @@ const Set<String> _azurermPrivateDnsZoneVirtualNetworkLinkSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_private_dns_zone_virtual_network_link`.
+///
+/// Use this data source to access information about an existing Private DNS
+/// zone Virtual Network Link. These Links enable DNS resolution and
+/// registration inside Azure Virtual Networks using Azure Private DNS.
 final class DataAzurermPrivateDnsZoneVirtualNetworkLink extends Data {
   static const String tfType = 'azurerm_private_dns_zone_virtual_network_link';
 

@@ -69,6 +69,8 @@ extension type const ApplicationInsightsApiKeyWritePermissions._(
 }
 
 /// Factory wrapper for `azurerm_application_insights_api_key`.
+///
+/// Manages an Application Insights API key.
 final class AzurermApplicationInsightsApiKey extends Resource {
   static const String tfType = 'azurerm_application_insights_api_key';
 

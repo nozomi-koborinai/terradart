@@ -54,6 +54,8 @@ final class DataFactoryTriggerBlobEventPipeline {
 }
 
 /// Factory wrapper for `azurerm_data_factory_trigger_blob_event`.
+///
+/// Manages a Blob Event Trigger inside an Azure Data Factory.
 final class AzurermDataFactoryTriggerBlobEvent extends Resource {
   static const String tfType = 'azurerm_data_factory_trigger_blob_event';
 

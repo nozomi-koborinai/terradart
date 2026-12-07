@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermContainerRegistryTokenSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_container_registry_token`.
+///
+/// Use this data source to access information about an existing Container
+/// Registry token.
 final class DataAzurermContainerRegistryToken extends Data {
   static const String tfType = 'azurerm_container_registry_token';
 

@@ -12,6 +12,8 @@ const Set<String> _azurermBotWebAppSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_bot_web_app`.
+///
+/// Manages a Bot Web App.
 final class AzurermBotWebApp extends Resource {
   static const String tfType = 'azurerm_bot_web_app';
 

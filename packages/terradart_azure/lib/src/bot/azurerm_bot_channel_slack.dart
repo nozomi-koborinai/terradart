@@ -13,6 +13,8 @@ const Set<String> _azurermBotChannelSlackSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_bot_channel_slack`.
+///
+/// Manages a Slack integration for a Bot Channel.
 final class AzurermBotChannelSlack extends Resource {
   static const String tfType = 'azurerm_bot_channel_slack';
 

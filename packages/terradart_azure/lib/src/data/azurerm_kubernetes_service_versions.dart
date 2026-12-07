@@ -7,6 +7,9 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermKubernetesServiceVersionsSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_kubernetes_service_versions`.
+///
+/// Use this data source to retrieve the version of Kubernetes supported by
+/// Azure Kubernetes Service.
 final class DataAzurermKubernetesServiceVersions extends Data {
   static const String tfType = 'azurerm_kubernetes_service_versions';
 

@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermAutomationConnectionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_automation_connection`.
+///
+/// Manages an Automation Connection.
 final class AzurermAutomationConnection extends Resource {
   static const String tfType = 'azurerm_automation_connection';
 

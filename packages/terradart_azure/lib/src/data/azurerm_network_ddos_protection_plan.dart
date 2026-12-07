@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermNetworkDdosProtectionPlanSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_network_ddos_protection_plan`.
+///
+/// Use this data source to access information about an existing Azure Network
+/// DDoS Protection Plan.
 final class DataAzurermNetworkDdosProtectionPlan extends Data {
   static const String tfType = 'azurerm_network_ddos_protection_plan';
 

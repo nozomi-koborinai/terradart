@@ -7,6 +7,10 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermAppServiceManagedCertificateSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_app_service_managed_certificate`.
+///
+/// This certificate can be used to secure custom domains on App Services
+/// (Windows and Linux) hosted on an App Service Plan of Basic and above (free
+/// and shared tiers are not supported).
 final class AzurermAppServiceManagedCertificate extends Resource {
   static const String tfType = 'azurerm_app_service_managed_certificate';
 

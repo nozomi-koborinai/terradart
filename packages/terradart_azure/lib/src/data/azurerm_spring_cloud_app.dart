@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermSpringCloudAppSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_spring_cloud_app`.
+///
+/// Use this data source to access information about an existing Spring Cloud
+/// Application.
 final class DataAzurermSpringCloudApp extends Data {
   static const String tfType = 'azurerm_spring_cloud_app';
 

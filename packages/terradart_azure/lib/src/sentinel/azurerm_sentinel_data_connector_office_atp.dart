@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermSentinelDataConnectorOfficeAtpSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_sentinel_data_connector_office_atp`.
+///
+/// Manages an Office ATP Data Connector.
 final class AzurermSentinelDataConnectorOfficeAtp extends Resource {
   static const String tfType = 'azurerm_sentinel_data_connector_office_atp';
 

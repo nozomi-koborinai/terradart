@@ -90,6 +90,8 @@ final class StorageShareAccessPolicy {
 }
 
 /// Factory wrapper for `azurerm_storage_share`.
+///
+/// Manages a File Share within Azure Storage.
 final class AzurermStorageShare extends Resource {
   static const String tfType = 'azurerm_storage_share';
 

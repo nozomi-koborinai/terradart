@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermDigitalTwinsInstanceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_digital_twins_instance`.
+///
+/// Use this data source to access information about an existing Digital Twins
+/// instance.
 final class DataAzurermDigitalTwinsInstance extends Data {
   static const String tfType = 'azurerm_digital_twins_instance';
 

@@ -16,6 +16,9 @@ const Set<String> _azurermServicebusNamespaceAuthorizationRuleSensitive =
     };
 
 /// Factory wrapper for `azurerm_servicebus_namespace_authorization_rule`.
+///
+/// Use this data source to access information about an existing ServiceBus
+/// Namespace Authorization Rule.
 final class DataAzurermServicebusNamespaceAuthorizationRule extends Data {
   static const String tfType =
       'azurerm_servicebus_namespace_authorization_rule';

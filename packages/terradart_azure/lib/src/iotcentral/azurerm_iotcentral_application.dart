@@ -37,6 +37,8 @@ final class IotcentralApplicationIdentity {
 }
 
 /// Factory wrapper for `azurerm_iotcentral_application`.
+///
+/// Manages an IoT Central Application.
 final class AzurermIotcentralApplication extends Resource {
   static const String tfType = 'azurerm_iotcentral_application';
 

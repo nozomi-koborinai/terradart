@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermMonitorScheduledQueryRulesAlertSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_monitor_scheduled_query_rules_alert`.
+///
+/// Use this data source to access the properties of an AlertingAction scheduled
+/// query rule.
 final class DataAzurermMonitorScheduledQueryRulesAlert extends Data {
   static const String tfType = 'azurerm_monitor_scheduled_query_rules_alert';
 

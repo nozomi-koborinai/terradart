@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermSynapseIntegrationRuntimeAzureSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_synapse_integration_runtime_azure`.
+///
+/// Manages a Synapse Azure Integration Runtime.
 final class AzurermSynapseIntegrationRuntimeAzure extends Resource {
   static const String tfType = 'azurerm_synapse_integration_runtime_azure';
 

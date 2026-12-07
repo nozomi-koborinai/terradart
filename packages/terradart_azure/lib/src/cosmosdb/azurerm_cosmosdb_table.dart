@@ -24,6 +24,8 @@ final class CosmosdbTableAutoscaleSettings {
 }
 
 /// Factory wrapper for `azurerm_cosmosdb_table`.
+///
+/// Manages a Table within a Cosmos DB Account.
 final class AzurermCosmosdbTable extends Resource {
   static const String tfType = 'azurerm_cosmosdb_table';
 

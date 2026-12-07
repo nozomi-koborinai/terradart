@@ -308,6 +308,8 @@ extension type const BackupPolicyVmMode._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_backup_policy_vm`.
+///
+/// Manages an Azure Backup VM Backup Policy.
 final class AzurermBackupPolicyVm extends Resource {
   static const String tfType = 'azurerm_backup_policy_vm';
 

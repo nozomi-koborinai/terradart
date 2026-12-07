@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermBillingMcaAccountScopeSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_billing_mca_account_scope`.
+///
+/// Use this data source to access an ID for your MCA Account billing scope.
 final class DataAzurermBillingMcaAccountScope extends Data {
   static const String tfType = 'azurerm_billing_mca_account_scope';
 

@@ -90,6 +90,8 @@ final class KustoClusterCustomerManagedKeyIdentifierManagedHsmKeyId
 }
 
 /// Factory wrapper for `azurerm_kusto_cluster_customer_managed_key`.
+///
+/// Manages a Customer Managed Key for a Kusto Cluster.
 final class AzurermKustoClusterCustomerManagedKey extends Resource {
   static const String tfType = 'azurerm_kusto_cluster_customer_managed_key';
 

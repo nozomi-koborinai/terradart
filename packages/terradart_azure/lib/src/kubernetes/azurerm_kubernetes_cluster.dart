@@ -2235,6 +2235,9 @@ final class KubernetesClusterWorkloadAutoscalerProfile {
 }
 
 /// Factory wrapper for `azurerm_kubernetes_cluster`.
+///
+/// Manages a Managed Kubernetes Cluster (also known as AKS / Azure Kubernetes
+/// Service).
 final class AzurermKubernetesCluster extends Resource {
   static const String tfType = 'azurerm_kubernetes_cluster';
 

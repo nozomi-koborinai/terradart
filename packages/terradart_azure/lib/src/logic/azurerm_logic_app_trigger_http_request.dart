@@ -35,6 +35,8 @@ extension type const LogicAppTriggerHttpRequestMethod._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_logic_app_trigger_http_request`.
+///
+/// Manages an HTTP Request Trigger within a Logic App Workflow.
 final class AzurermLogicAppTriggerHttpRequest extends Resource {
   static const String tfType = 'azurerm_logic_app_trigger_http_request';
 

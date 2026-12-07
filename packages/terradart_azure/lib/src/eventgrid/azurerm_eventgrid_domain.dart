@@ -159,6 +159,8 @@ final class EventgridDomainInputMappingFields {
 }
 
 /// Factory wrapper for `azurerm_eventgrid_domain`.
+///
+/// Manages an EventGrid Domain.
 final class AzurermEventgridDomain extends Resource {
   static const String tfType = 'azurerm_eventgrid_domain';
 

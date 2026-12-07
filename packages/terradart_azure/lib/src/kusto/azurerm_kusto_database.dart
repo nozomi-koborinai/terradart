@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermKustoDatabaseSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_kusto_database`.
+///
+/// Manages a Kusto (also known as Azure Data Explorer) Database.
 final class AzurermKustoDatabase extends Resource {
   static const String tfType = 'azurerm_kusto_database';
 

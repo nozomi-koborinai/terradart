@@ -75,6 +75,8 @@ final class DataImageNameRegex extends DataImageName {
 }
 
 /// Factory wrapper for `azurerm_image`.
+///
+/// Use this data source to access information about an existing Image.
 final class DataAzurermImage extends Data {
   static const String tfType = 'azurerm_image';
 
