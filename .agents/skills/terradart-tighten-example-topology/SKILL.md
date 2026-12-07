@@ -14,7 +14,7 @@ Use after [`terradart-backfill-examples`](../terradart-backfill-examples/SKILL.m
 
 ## Workflow
 
-- [ ] 1. **Identify orphans** — resources with no incoming `TfArg.ref` / `dependsOn` from siblings. Natural **leaf** nodes (forwarding rules, IAM members, one-shot jobs, firewalls) do not need incoming refs.
+- [ ] 1. **Identify orphans** — resources with no incoming `.ref` / `dependsOn` from siblings. Natural **leaf** nodes (forwarding rules, IAM members, one-shot jobs, firewalls) do not need incoming refs.
 - [ ] 2. **Wire must-reference types** (common cases):
 
   | Factory type | Wire into |
@@ -26,7 +26,7 @@ Use after [`terradart-backfill-examples`](../terradart-backfill-examples/SKILL.m
   | `GoogleComputeRegionTargetHttpProxy` | `target` on `GoogleComputeForwardingRule` (regional ILB) |
 
 - [ ] 3. **Reorder** `add(...)` blocks so referenced resources are created before consumers; capture `final x = add(...)` when later siblings need `x.*`.
-- [ ] 4. **Sensitive fields** — keep `TfArg.variable` + `variables.tf.json` (see backfill skill).
+- [ ] 4. **Sensitive fields** — keep `Stack.variable(..., sensitive: true)` declarations (see backfill skill).
 - [ ] 5. **Register strict quickstarts** — add slug to `strict:` in `tool/example_topology_allowlist.yaml` when the example should enforce must-reference rules in CI.
 - [ ] 6. **Verify**:
   ```bash
