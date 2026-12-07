@@ -19,6 +19,5 @@ final class WaitStack extends Stack {
 
 void main() {
   final result = WaitStack().synth();
-  // ignore: avoid_print
   print(const JsonEncoder.withIndent('  ').convert(result.tfJson));
 }
