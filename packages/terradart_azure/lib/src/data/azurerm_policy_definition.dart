@@ -78,6 +78,10 @@ final class DataPolicyDefinitionIdentifierName
 }
 
 /// Factory wrapper for `azurerm_policy_definition`.
+///
+/// Use this data source to access information about a Policy Definition, both
+/// custom and built in. Retrieves Policy Definitions from your current
+/// subscription by default.
 final class DataAzurermPolicyDefinition extends Data {
   static const String tfType = 'azurerm_policy_definition';
 

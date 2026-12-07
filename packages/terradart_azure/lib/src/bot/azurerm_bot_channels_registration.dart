@@ -11,6 +11,8 @@ const Set<String> _azurermBotChannelsRegistrationSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_bot_channels_registration`.
+///
+/// Manages a Bot Channels Registration.
 final class AzurermBotChannelsRegistration extends Resource {
   static const String tfType = 'azurerm_bot_channels_registration';
 

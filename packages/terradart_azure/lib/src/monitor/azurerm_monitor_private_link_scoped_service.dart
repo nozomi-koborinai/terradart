@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermMonitorPrivateLinkScopedServiceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_monitor_private_link_scoped_service`.
+///
+/// Manages an Azure Monitor Private Link Scoped Service.
 final class AzurermMonitorPrivateLinkScopedService extends Resource {
   static const String tfType = 'azurerm_monitor_private_link_scoped_service';
 

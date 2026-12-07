@@ -116,6 +116,8 @@ extension type const LbPrivateIpAddressVersion._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_lb`.
+///
+/// Manages a Load Balancer Resource.
 final class AzurermLb extends Resource {
   static const String tfType = 'azurerm_lb';
 

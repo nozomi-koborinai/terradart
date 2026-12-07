@@ -8,6 +8,8 @@ const Set<String> _azurermSentinelDataConnectorAwsCloudTrailSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_sentinel_data_connector_aws_cloud_trail`.
+///
+/// Manages an AWS CloudTrail Data Connector.
 final class AzurermSentinelDataConnectorAwsCloudTrail extends Resource {
   static const String tfType =
       'azurerm_sentinel_data_connector_aws_cloud_trail';

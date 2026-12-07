@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermProximityPlacementGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_proximity_placement_group`.
+///
+/// Manages a Proximity Placement Group for Virtual Machines, Virtual Machine
+/// Scale Sets and Availability Sets.
 final class AzurermProximityPlacementGroup extends Resource {
   static const String tfType = 'azurerm_proximity_placement_group';
 

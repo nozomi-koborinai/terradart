@@ -9,6 +9,9 @@ const Set<String> _azurermDataFactoryLinkedServiceWebSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_data_factory_linked_service_web`.
+///
+/// Manages a Linked Service (connection) between a Web Server and Azure Data
+/// Factory.
 final class AzurermDataFactoryLinkedServiceWeb extends Resource {
   static const String tfType = 'azurerm_data_factory_linked_service_web';
 

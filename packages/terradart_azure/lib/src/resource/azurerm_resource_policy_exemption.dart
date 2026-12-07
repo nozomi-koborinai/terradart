@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermResourcePolicyExemptionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_resource_policy_exemption`.
+///
+/// Manages a Resource Policy Exemption.
 final class AzurermResourcePolicyExemption extends Resource {
   static const String tfType = 'azurerm_resource_policy_exemption';
 

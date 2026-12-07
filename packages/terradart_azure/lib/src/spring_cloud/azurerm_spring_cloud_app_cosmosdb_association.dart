@@ -43,6 +43,9 @@ extension type const SpringCloudAppCosmosdbAssociationApiType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_spring_cloud_app_cosmosdb_association`.
+///
+/// Associates a [Spring Cloud Application](spring_cloud_app.html) with a
+/// [CosmosDB Account](cosmosdb_account.html).
 final class AzurermSpringCloudAppCosmosdbAssociation extends Resource {
   static const String tfType = 'azurerm_spring_cloud_app_cosmosdb_association';
 

@@ -382,6 +382,8 @@ final class ManagedDiskKeyEncryptionKey {
 }
 
 /// Factory wrapper for `azurerm_managed_disk`.
+///
+/// Manages a Managed Disk.
 final class AzurermManagedDisk extends Resource {
   static const String tfType = 'azurerm_managed_disk';
 

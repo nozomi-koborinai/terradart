@@ -71,6 +71,8 @@ final class CosmosdbCassandraClusterIdentity {
 }
 
 /// Factory wrapper for `azurerm_cosmosdb_cassandra_cluster`.
+///
+/// Manages a Cassandra Cluster.
 final class AzurermCosmosdbCassandraCluster extends Resource {
   static const String tfType = 'azurerm_cosmosdb_cassandra_cluster';
 

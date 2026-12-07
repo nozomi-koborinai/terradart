@@ -49,6 +49,8 @@ extension type const IothubFallbackRouteSource._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_iothub_fallback_route`.
+///
+/// Manages an IotHub Fallback Route.
 final class AzurermIothubFallbackRoute extends Resource {
   static const String tfType = 'azurerm_iothub_fallback_route';
 

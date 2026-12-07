@@ -828,6 +828,8 @@ final class KubernetesClusterNodePoolWindowsProfile {
 }
 
 /// Factory wrapper for `azurerm_kubernetes_cluster_node_pool`.
+///
+/// Manages a Node Pool within a Kubernetes Cluster.
 final class AzurermKubernetesClusterNodePool extends Resource {
   static const String tfType = 'azurerm_kubernetes_cluster_node_pool';
 

@@ -12,6 +12,9 @@ const Set<String> _azurermLogAnalyticsWorkspaceSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_log_analytics_workspace`.
+///
+/// Use this data source to access information about an existing Log Analytics
+/// (formally Operational Insights) Workspace.
 final class DataAzurermLogAnalyticsWorkspace extends Data {
   static const String tfType = 'azurerm_log_analytics_workspace';
 

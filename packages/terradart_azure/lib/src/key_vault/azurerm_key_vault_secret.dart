@@ -76,6 +76,8 @@ final class KeyVaultSecretValueWo extends KeyVaultSecretValue {
 }
 
 /// Factory wrapper for `azurerm_key_vault_secret`.
+///
+/// Manages a Key Vault Secret.
 final class AzurermKeyVaultSecret extends Resource {
   static const String tfType = 'azurerm_key_vault_secret';
 

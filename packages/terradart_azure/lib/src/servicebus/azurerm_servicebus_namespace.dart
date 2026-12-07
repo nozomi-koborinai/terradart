@@ -163,6 +163,8 @@ final class ServicebusNamespaceNetworkRules {
 }
 
 /// Factory wrapper for `azurerm_servicebus_namespace`.
+///
+/// Manages a ServiceBus Namespace.
 final class AzurermServicebusNamespace extends Resource {
   static const String tfType = 'azurerm_servicebus_namespace';
 

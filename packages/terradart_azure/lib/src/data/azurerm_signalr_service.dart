@@ -14,6 +14,9 @@ const Set<String> _azurermSignalrServiceSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_signalr_service`.
+///
+/// Use this data source to access information about an existing Azure SignalR
+/// service.
 final class DataAzurermSignalrService extends Data {
   static const String tfType = 'azurerm_signalr_service';
 

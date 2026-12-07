@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermPrivateDnsCnameRecordSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_private_dns_cname_record`.
+///
+/// Use this data source to access information about an existing Private DNS
+/// CNAME Record within Azure DNS.
 final class DataAzurermPrivateDnsCnameRecord extends Data {
   static const String tfType = 'azurerm_private_dns_cname_record';
 

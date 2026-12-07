@@ -32,6 +32,8 @@ final class SecurityCenterAssessmentStatus {
 }
 
 /// Factory wrapper for `azurerm_security_center_assessment`.
+///
+/// Manages the Security Center Assessment for Azure Security Center.
 final class AzurermSecurityCenterAssessment extends Resource {
   static const String tfType = 'azurerm_security_center_assessment';
 

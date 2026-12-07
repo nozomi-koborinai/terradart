@@ -160,6 +160,8 @@ final class RecoveryServicesVaultMonitoring {
 }
 
 /// Factory wrapper for `azurerm_recovery_services_vault`.
+///
+/// Manages a Recovery Services Vault.
 final class AzurermRecoveryServicesVault extends Resource {
   static const String tfType = 'azurerm_recovery_services_vault';
 

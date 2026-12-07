@@ -35,6 +35,8 @@ extension type const VirtualDesktopApplicationCommandLineArgumentPolicy._(
 }
 
 /// Factory wrapper for `azurerm_virtual_desktop_application`.
+///
+/// Manages a Virtual Desktop Application.
 final class AzurermVirtualDesktopApplication extends Resource {
   static const String tfType = 'azurerm_virtual_desktop_application';
 

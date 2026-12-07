@@ -8,6 +8,9 @@ const Set<String> _azurermNetworkInterfaceNatRuleAssociationSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_network_interface_nat_rule_association`.
+///
+/// Manages the association between a Network Interface and a Load Balancer's
+/// NAT Rule.
 final class AzurermNetworkInterfaceNatRuleAssociation extends Resource {
   static const String tfType = 'azurerm_network_interface_nat_rule_association';
 

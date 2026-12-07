@@ -1242,6 +1242,8 @@ final class HdinsightSparkClusterStorageAccountGen2 {
 }
 
 /// Factory wrapper for `azurerm_hdinsight_spark_cluster`.
+///
+/// Manages an HDInsight Spark Cluster.
 final class AzurermHdinsightSparkCluster extends Resource {
   static const String tfType = 'azurerm_hdinsight_spark_cluster';
 

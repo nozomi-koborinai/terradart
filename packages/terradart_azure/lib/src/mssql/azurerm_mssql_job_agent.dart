@@ -41,6 +41,8 @@ final class MssqlJobAgentIdentity {
 }
 
 /// Factory wrapper for `azurerm_mssql_job_agent`.
+///
+/// Manages an Elastic Job Agent.
 final class AzurermMssqlJobAgent extends Resource {
   static const String tfType = 'azurerm_mssql_job_agent';
 

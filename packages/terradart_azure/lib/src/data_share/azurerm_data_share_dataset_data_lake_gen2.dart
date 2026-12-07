@@ -81,6 +81,8 @@ final class DataShareDatasetDataLakeGen2FolderPath
 }
 
 /// Factory wrapper for `azurerm_data_share_dataset_data_lake_gen2`.
+///
+/// Manages a Data Share Data Lake Gen2 Dataset.
 final class AzurermDataShareDatasetDataLakeGen2 extends Resource {
   static const String tfType = 'azurerm_data_share_dataset_data_lake_gen2';
 

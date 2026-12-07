@@ -8,6 +8,9 @@ import '../tenant/azurerm_tenant_template_deployment.dart';
 const Set<String> _azurermTenantTemplateDeploymentSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_tenant_template_deployment`.
+///
+/// Use this data source to access information about an existing Tenant Template
+/// Deployment.
 final class DataAzurermTenantTemplateDeployment extends Data {
   static const String tfType = 'azurerm_tenant_template_deployment';
 

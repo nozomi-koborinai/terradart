@@ -9,6 +9,9 @@ import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
 const Set<String> _azurermKeyVaultCertificateIssuerSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_key_vault_certificate_issuer`.
+///
+/// Use this data source to access information about an existing Key Vault
+/// Certificate Issuer.
 final class DataAzurermKeyVaultCertificateIssuer extends Data {
   static const String tfType = 'azurerm_key_vault_certificate_issuer';
 

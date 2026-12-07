@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermBatchPoolSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_batch_pool`.
+///
+/// Use this data source to access information about an existing Batch pool.
 final class DataAzurermBatchPool extends Data {
   static const String tfType = 'azurerm_batch_pool';
 

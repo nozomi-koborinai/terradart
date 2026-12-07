@@ -263,6 +263,8 @@ final class IothubSku {
 }
 
 /// Factory wrapper for `azurerm_iothub`.
+///
+/// Manages an IotHub.
 final class AzurermIothub extends Resource {
   static const String tfType = 'azurerm_iothub';
 

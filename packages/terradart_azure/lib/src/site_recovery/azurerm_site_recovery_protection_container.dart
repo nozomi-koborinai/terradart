@@ -9,6 +9,12 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermSiteRecoveryProtectionContainerSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_site_recovery_protection_container`.
+///
+/// Manages an Azure Site Recovery protection container. Protection containers
+/// serve as containers for replicated VMs and belong to a single region /
+/// recovery fabric. Protection containers can contain more than one replicated
+/// VM. To replicate a VM, a container must exist in both the source and target
+/// Azure regions.
 final class AzurermSiteRecoveryProtectionContainer extends Resource {
   static const String tfType = 'azurerm_site_recovery_protection_container';
 

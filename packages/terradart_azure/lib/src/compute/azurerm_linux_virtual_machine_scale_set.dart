@@ -1395,6 +1395,8 @@ final class LinuxVirtualMachineScaleSetTerminationNotification {
 }
 
 /// Factory wrapper for `azurerm_linux_virtual_machine_scale_set`.
+///
+/// Manages a Linux Virtual Machine Scale Set.
 final class AzurermLinuxVirtualMachineScaleSet extends Resource {
   static const String tfType = 'azurerm_linux_virtual_machine_scale_set';
 

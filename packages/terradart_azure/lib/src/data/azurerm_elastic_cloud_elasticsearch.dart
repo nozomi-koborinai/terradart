@@ -20,6 +20,9 @@ final class DataElasticCloudElasticsearchLogs {
 }
 
 /// Factory wrapper for `azurerm_elastic_cloud_elasticsearch`.
+///
+/// Use this data source to access information about an existing Elasticsearch
+/// resource.
 final class DataAzurermElasticCloudElasticsearch extends Data {
   static const String tfType = 'azurerm_elastic_cloud_elasticsearch';
 

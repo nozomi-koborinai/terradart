@@ -1,5 +1,26 @@
 # Migrating terradart
 
+## Unreleased
+
+### Azure provider 5.16.0
+
+**Breaking (`terradart_azure`).** Provider 5.16.0 documents the allowed string
+values on two Oracle inputs (`azurerm_oracle_cloud_vm_cluster.license_model` and
+`azurerm_oracle_exadata_infrastructure.maintenance_window.patching_mode`), so
+codegen now types both as generated enums instead of `TfArg<String>`. The
+Terraform JSON for the same values is unchanged.
+
+- `AzurermOracleCloudVmCluster.licenseModel` now takes
+  `OracleCloudVmClusterLicenseModel` (`.bringyourownlicense`,
+  `.licenseincluded`).
+- `OracleExadataInfrastructureMaintenanceWindow.patchingMode` now takes
+  `OracleExadataInfrastructurePatchingMode` (`.rolling`, `.nonrolling`).
+
+| Before | After |
+|---|---|
+| `AzurermOracleCloudVmCluster('vm', licenseModel: .literal('BringYourOwnLicense'), ...)` | `AzurermOracleCloudVmCluster('vm', licenseModel: .bringyourownlicense, ...)` |
+| `OracleExadataInfrastructureMaintenanceWindow(patchingMode: .literal('ROLLING'))` | `OracleExadataInfrastructureMaintenanceWindow(patchingMode: .rolling)` |
+
 ## 0.37.x → 0.38.0
 
 ### Provider packages export each public name once

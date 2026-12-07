@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermTrafficManagerProfileSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_traffic_manager_profile`.
+///
+/// Use this data source to access information about an existing Traffic Manager
+/// Profile.
 final class DataAzurermTrafficManagerProfile extends Data {
   static const String tfType = 'azurerm_traffic_manager_profile';
 

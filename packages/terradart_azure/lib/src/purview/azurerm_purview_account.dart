@@ -30,6 +30,8 @@ final class PurviewAccountIdentity {
 }
 
 /// Factory wrapper for `azurerm_purview_account`.
+///
+/// Manages a Purview Account.
 final class AzurermPurviewAccount extends Resource {
   static const String tfType = 'azurerm_purview_account';
 

@@ -26,6 +26,8 @@ extension type const ApplicationInsightsWebTestKind._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_application_insights_web_test`.
+///
+/// Manages an Application Insights WebTest.
 final class AzurermApplicationInsightsWebTest extends Resource {
   static const String tfType = 'azurerm_application_insights_web_test';
 

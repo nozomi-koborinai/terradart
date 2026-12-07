@@ -14,6 +14,9 @@ const Set<String> _azurermIothubSharedAccessPolicySensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_iothub_shared_access_policy`.
+///
+/// Use this data source to access information about an existing IotHub Shared
+/// Access Policy.
 final class DataAzurermIothubSharedAccessPolicy extends Data {
   static const String tfType = 'azurerm_iothub_shared_access_policy';
 

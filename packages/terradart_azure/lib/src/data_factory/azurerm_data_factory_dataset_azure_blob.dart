@@ -94,6 +94,8 @@ extension type const DataFactoryDatasetAzureBlobType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_data_factory_dataset_azure_blob`.
+///
+/// Manages an Azure Blob Dataset inside an Azure Data Factory.
 final class AzurermDataFactoryDatasetAzureBlob extends Resource {
   static const String tfType = 'azurerm_data_factory_dataset_azure_blob';
 

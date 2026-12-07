@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermPortalTenantConfigurationSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_portal_tenant_configuration`.
+///
+/// Manages Portal Tenant Configuration.
 final class AzurermPortalTenantConfiguration extends Resource {
   static const String tfType = 'azurerm_portal_tenant_configuration';
 

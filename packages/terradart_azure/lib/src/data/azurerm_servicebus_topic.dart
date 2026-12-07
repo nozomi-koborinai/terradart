@@ -8,6 +8,9 @@ import '../servicebus/azurerm_servicebus_topic.dart';
 const Set<String> _azurermServicebusTopicSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_servicebus_topic`.
+///
+/// Use this data source to access information about an existing Service Bus
+/// Topic.
 final class DataAzurermServicebusTopic extends Data {
   static const String tfType = 'azurerm_servicebus_topic';
 

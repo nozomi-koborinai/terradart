@@ -7,6 +7,9 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermBillingEnrollmentAccountScopeSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_billing_enrollment_account_scope`.
+///
+/// Use this data source to access information about an existing Enrollment
+/// Account Billing Scope.
 final class DataAzurermBillingEnrollmentAccountScope extends Data {
   static const String tfType = 'azurerm_billing_enrollment_account_scope';
 

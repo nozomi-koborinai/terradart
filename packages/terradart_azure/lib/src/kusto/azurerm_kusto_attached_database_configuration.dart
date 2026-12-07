@@ -172,6 +172,9 @@ final class KustoAttachedDatabaseConfigurationSharing {
 }
 
 /// Factory wrapper for `azurerm_kusto_attached_database_configuration`.
+///
+/// Manages a Kusto (also known as Azure Data Explorer) Attached Database
+/// Configuration.
 final class AzurermKustoAttachedDatabaseConfiguration extends Resource {
   static const String tfType = 'azurerm_kusto_attached_database_configuration';
 

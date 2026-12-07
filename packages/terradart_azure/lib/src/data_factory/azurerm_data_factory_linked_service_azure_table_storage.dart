@@ -8,6 +8,9 @@ const Set<String> _azurermDataFactoryLinkedServiceAzureTableStorageSensitive =
     <String>{'connection_string'};
 
 /// Factory wrapper for `azurerm_data_factory_linked_service_azure_table_storage`.
+///
+/// Manages a Linked Service (connection) between an Azure Table Storage and
+/// Azure Data Factory.
 final class AzurermDataFactoryLinkedServiceAzureTableStorage extends Resource {
   static const String tfType =
       'azurerm_data_factory_linked_service_azure_table_storage';

@@ -221,6 +221,8 @@ final class BatchAccountNodeManagementAccess {
 }
 
 /// Factory wrapper for `azurerm_batch_account`.
+///
+/// Manages an Azure Batch Account.
 final class AzurermBatchAccount extends Resource {
   static const String tfType = 'azurerm_batch_account';
 

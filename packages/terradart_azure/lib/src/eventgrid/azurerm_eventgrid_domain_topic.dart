@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermEventgridDomainTopicSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_eventgrid_domain_topic`.
+///
+/// Manages an EventGrid Domain Topic.
 final class AzurermEventgridDomainTopic extends Resource {
   static const String tfType = 'azurerm_eventgrid_domain_topic';
 

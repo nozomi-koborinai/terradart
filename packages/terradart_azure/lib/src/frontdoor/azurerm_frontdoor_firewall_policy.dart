@@ -504,6 +504,9 @@ final class FrontdoorFirewallPolicyRule {
 }
 
 /// Factory wrapper for `azurerm_frontdoor_firewall_policy`.
+///
+/// Manages an Azure Front Door (classic) Web Application Firewall Policy
+/// instance.
 final class AzurermFrontdoorFirewallPolicy extends Resource {
   static const String tfType = 'azurerm_frontdoor_firewall_policy';
 

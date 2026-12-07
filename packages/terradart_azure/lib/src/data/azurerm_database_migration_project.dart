@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermDatabaseMigrationProjectSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_database_migration_project`.
+///
+/// Use this data source to access information about an existing Database
+/// Migration Project.
 final class DataAzurermDatabaseMigrationProject extends Data {
   static const String tfType = 'azurerm_database_migration_project';
 

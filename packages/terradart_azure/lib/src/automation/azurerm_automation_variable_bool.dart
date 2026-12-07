@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermAutomationVariableBoolSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_automation_variable_bool`.
+///
+/// Manages a boolean variable in Azure Automation.
 final class AzurermAutomationVariableBool extends Resource {
   static const String tfType = 'azurerm_automation_variable_bool';
 

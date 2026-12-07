@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermMarketplaceAgreementSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_marketplace_agreement`.
+///
+/// Allows accepting the Legal Terms for a Marketplace Image.
 final class AzurermMarketplaceAgreement extends Resource {
   static const String tfType = 'azurerm_marketplace_agreement';
 

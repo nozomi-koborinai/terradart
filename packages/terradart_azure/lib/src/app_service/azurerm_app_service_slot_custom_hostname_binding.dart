@@ -33,6 +33,8 @@ extension type const AppServiceSlotCustomHostnameBindingSslState._(
 }
 
 /// Factory wrapper for `azurerm_app_service_slot_custom_hostname_binding`.
+///
+/// Manages a Hostname Binding within an App Service Slot.
 final class AzurermAppServiceSlotCustomHostnameBinding extends Resource {
   static const String tfType =
       'azurerm_app_service_slot_custom_hostname_binding';

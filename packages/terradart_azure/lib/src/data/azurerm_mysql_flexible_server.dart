@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermMysqlFlexibleServerSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_mysql_flexible_server`.
+///
+/// Use this data source to access information about an existing MySQL Flexible
+/// Server.
 final class DataAzurermMysqlFlexibleServer extends Data {
   static const String tfType = 'azurerm_mysql_flexible_server';
 

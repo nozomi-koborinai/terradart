@@ -123,6 +123,8 @@ final class RoleAssignmentRoleDefinitionName
 }
 
 /// Factory wrapper for `azurerm_role_assignment`.
+///
+/// Assigns a given Principal (User or Group) to a given Role.
 final class AzurermRoleAssignment extends Resource {
   static const String tfType = 'azurerm_role_assignment';
 

@@ -17,6 +17,8 @@ const Set<String> _azurermEventhubNamespaceAuthorizationRuleSensitive =
     };
 
 /// Factory wrapper for `azurerm_eventhub_namespace_authorization_rule`.
+///
+/// Manages an Authorization Rule for an Event Hub Namespace.
 final class AzurermEventhubNamespaceAuthorizationRule extends Resource {
   static const String tfType = 'azurerm_eventhub_namespace_authorization_rule';
 

@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermDnsNsRecordSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_dns_ns_record`.
+///
+/// Enables you to manage DNS NS Records within Azure DNS.
 final class AzurermDnsNsRecord extends Resource {
   static const String tfType = 'azurerm_dns_ns_record';
 

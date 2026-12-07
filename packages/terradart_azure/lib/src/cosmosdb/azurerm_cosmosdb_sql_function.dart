@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermCosmosdbSqlFunctionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_cosmosdb_sql_function`.
+///
+/// Manages an SQL User Defined Function.
 final class AzurermCosmosdbSqlFunction extends Resource {
   static const String tfType = 'azurerm_cosmosdb_sql_function';
 

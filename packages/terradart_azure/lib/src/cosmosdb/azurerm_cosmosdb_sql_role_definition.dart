@@ -44,6 +44,8 @@ final class CosmosdbSqlRoleDefinitionPermissions {
 }
 
 /// Factory wrapper for `azurerm_cosmosdb_sql_role_definition`.
+///
+/// Manages a Cosmos DB SQL Role Definition.
 final class AzurermCosmosdbSqlRoleDefinition extends Resource {
   static const String tfType = 'azurerm_cosmosdb_sql_role_definition';
 

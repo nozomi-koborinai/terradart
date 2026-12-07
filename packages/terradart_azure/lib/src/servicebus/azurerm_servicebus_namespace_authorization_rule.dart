@@ -15,6 +15,9 @@ const Set<String> _azurermServicebusNamespaceAuthorizationRuleSensitive =
     };
 
 /// Factory wrapper for `azurerm_servicebus_namespace_authorization_rule`.
+///
+/// Manages a ServiceBus Namespace authorization Rule within a ServiceBus
+/// Namespace.
 final class AzurermServicebusNamespaceAuthorizationRule extends Resource {
   static const String tfType =
       'azurerm_servicebus_namespace_authorization_rule';

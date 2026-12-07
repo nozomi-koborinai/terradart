@@ -79,6 +79,8 @@ final class WebPubsubLiveTrace {
 }
 
 /// Factory wrapper for `azurerm_web_pubsub`.
+///
+/// Manages an Azure Web PubSub Service.
 final class AzurermWebPubsub extends Resource {
   static const String tfType = 'azurerm_web_pubsub';
 

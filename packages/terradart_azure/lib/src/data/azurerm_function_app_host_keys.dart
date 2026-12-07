@@ -17,6 +17,8 @@ const Set<String> _azurermFunctionAppHostKeysSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_function_app_host_keys`.
+///
+/// Use this data source to fetch the Host Keys of an existing Function App.
 final class DataAzurermFunctionAppHostKeys extends Data {
   static const String tfType = 'azurerm_function_app_host_keys';
 

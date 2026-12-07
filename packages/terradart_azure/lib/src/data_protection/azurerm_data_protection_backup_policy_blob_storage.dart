@@ -187,6 +187,8 @@ extension type const DataProtectionBackupPolicyBlobStorageDataStoreType._(
 }
 
 /// Factory wrapper for `azurerm_data_protection_backup_policy_blob_storage`.
+///
+/// Manages a Backup Policy Blob Storage.
 final class AzurermDataProtectionBackupPolicyBlobStorage extends Resource {
   static const String tfType =
       'azurerm_data_protection_backup_policy_blob_storage';

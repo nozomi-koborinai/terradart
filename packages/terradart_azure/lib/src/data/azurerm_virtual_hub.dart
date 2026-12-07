@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermVirtualHubSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_virtual_hub`.
+///
+/// Uses this data source to access information about an existing Virtual Hub.
 final class DataAzurermVirtualHub extends Data {
   static const String tfType = 'azurerm_virtual_hub';
 

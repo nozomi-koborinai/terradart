@@ -33,6 +33,8 @@ final class BotChannelLineChannel {
 }
 
 /// Factory wrapper for `azurerm_bot_channel_line`.
+///
+/// Manages a Line integration for a Bot Channel.
 final class AzurermBotChannelLine extends Resource {
   static const String tfType = 'azurerm_bot_channel_line';
 

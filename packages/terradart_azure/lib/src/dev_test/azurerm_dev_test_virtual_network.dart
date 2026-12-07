@@ -89,6 +89,8 @@ extension type const DevTestVirtualNetworkTransportProtocol._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_dev_test_virtual_network`.
+///
+/// Manages a Virtual Network within a DevTest Lab.
 final class AzurermDevTestVirtualNetwork extends Resource {
   static const String tfType = 'azurerm_dev_test_virtual_network';
 

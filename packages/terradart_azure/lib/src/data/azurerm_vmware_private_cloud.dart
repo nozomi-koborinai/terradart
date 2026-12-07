@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermVmwarePrivateCloudSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_vmware_private_cloud`.
+///
+/// Use this data source to access information about an existing Azure VMware
+/// Solution Private Cloud.
 final class DataAzurermVmwarePrivateCloud extends Data {
   static const String tfType = 'azurerm_vmware_private_cloud';
 

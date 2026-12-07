@@ -30,6 +30,8 @@ extension type const AppServiceCertificateBindingSslState._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_app_service_certificate_binding`.
+///
+/// Manages an App Service Certificate Binding.
 final class AzurermAppServiceCertificateBinding extends Resource {
   static const String tfType = 'azurerm_app_service_certificate_binding';
 

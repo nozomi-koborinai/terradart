@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermExpressRouteCircuitSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_express_route_circuit`.
+///
+/// Use this data source to access information about an existing ExpressRoute
+/// circuit.
 final class DataAzurermExpressRouteCircuit extends Data {
   static const String tfType = 'azurerm_express_route_circuit';
 

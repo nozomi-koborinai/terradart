@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermCosmosdbSqlRoleAssignmentSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_cosmosdb_sql_role_assignment`.
+///
+/// Manages a Cosmos DB SQL Role Assignment.
 final class AzurermCosmosdbSqlRoleAssignment extends Resource {
   static const String tfType = 'azurerm_cosmosdb_sql_role_assignment';
 

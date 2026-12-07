@@ -1747,6 +1747,9 @@ final class OrchestratedVirtualMachineScaleSetTerminationNotification {
 }
 
 /// Factory wrapper for `azurerm_orchestrated_virtual_machine_scale_set`.
+///
+/// Manages an Orchestrated Virtual Machine Scale Set in Flexible Orchestration
+/// Mode.
 final class AzurermOrchestratedVirtualMachineScaleSet extends Resource {
   static const String tfType = 'azurerm_orchestrated_virtual_machine_scale_set';
 

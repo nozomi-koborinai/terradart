@@ -20,6 +20,8 @@ final class DataStorageShareAcl {
 }
 
 /// Factory wrapper for `azurerm_storage_share`.
+///
+/// Use this data source to access information about an existing File Share.
 final class DataAzurermStorageShare extends Data {
   static const String tfType = 'azurerm_storage_share';
 

@@ -609,6 +609,8 @@ final class MssqlVirtualMachineWsfcDomainCredential {
 }
 
 /// Factory wrapper for `azurerm_mssql_virtual_machine`.
+///
+/// Manages a Microsoft SQL Virtual Machine.
 final class AzurermMssqlVirtualMachine extends Resource {
   static const String tfType = 'azurerm_mssql_virtual_machine';
 

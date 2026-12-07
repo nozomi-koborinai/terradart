@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermAutomationVariableIntSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_automation_variable_int`.
+///
+/// Manages an integer variable in Azure Automation.
 final class AzurermAutomationVariableInt extends Resource {
   static const String tfType = 'azurerm_automation_variable_int';
 

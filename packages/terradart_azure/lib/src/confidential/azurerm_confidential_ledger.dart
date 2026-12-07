@@ -92,6 +92,8 @@ final class ConfidentialLedgerCertificateBasedSecurityPrincipal {
 }
 
 /// Factory wrapper for `azurerm_confidential_ledger`.
+///
+/// Manages a Confidential Ledger.
 final class AzurermConfidentialLedger extends Resource {
   static const String tfType = 'azurerm_confidential_ledger';
 

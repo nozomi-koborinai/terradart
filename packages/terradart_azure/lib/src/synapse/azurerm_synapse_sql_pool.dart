@@ -170,6 +170,8 @@ final class SynapseSqlPoolRestore {
 }
 
 /// Factory wrapper for `azurerm_synapse_sql_pool`.
+///
+/// Manages a Synapse SQL Pool.
 final class AzurermSynapseSqlPool extends Resource {
   static const String tfType = 'azurerm_synapse_sql_pool';
 

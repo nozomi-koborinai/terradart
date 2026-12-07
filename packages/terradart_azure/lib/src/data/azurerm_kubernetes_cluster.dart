@@ -14,6 +14,9 @@ const Set<String> _azurermKubernetesClusterSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_kubernetes_cluster`.
+///
+/// Use this data source to access information about an existing Managed
+/// Kubernetes Cluster (AKS).
 final class DataAzurermKubernetesCluster extends Data {
   static const String tfType = 'azurerm_kubernetes_cluster';
 

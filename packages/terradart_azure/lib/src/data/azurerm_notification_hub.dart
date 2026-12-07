@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermNotificationHubSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_notification_hub`.
+///
+/// Use this data source to access information about an existing Notification
+/// Hub within a Notification Hub Namespace.
 final class DataAzurermNotificationHub extends Data {
   static const String tfType = 'azurerm_notification_hub';
 

@@ -703,6 +703,8 @@ final class VirtualMachineScaleSetStorageProfileOsDisk {
 }
 
 /// Factory wrapper for `azurerm_virtual_machine_scale_set`.
+///
+/// Manages a Virtual Machine Scale Set.
 final class AzurermVirtualMachineScaleSet extends Resource {
   static const String tfType = 'azurerm_virtual_machine_scale_set';
 

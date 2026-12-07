@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermAutomationVariableBoolSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_automation_variable_bool`.
+///
+/// Use this data source to access information about an existing Automation Bool
+/// Variable.
 final class DataAzurermAutomationVariableBool extends Data {
   static const String tfType = 'azurerm_automation_variable_bool';
 

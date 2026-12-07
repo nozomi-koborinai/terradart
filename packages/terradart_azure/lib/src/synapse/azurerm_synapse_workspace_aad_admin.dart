@@ -7,6 +7,9 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermSynapseWorkspaceAadAdminSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_synapse_workspace_aad_admin`.
+///
+/// Manages an Azure Active Directory Administrator setting for a Synapse
+/// Workspace.
 final class AzurermSynapseWorkspaceAadAdmin extends Resource {
   static const String tfType = 'azurerm_synapse_workspace_aad_admin';
 

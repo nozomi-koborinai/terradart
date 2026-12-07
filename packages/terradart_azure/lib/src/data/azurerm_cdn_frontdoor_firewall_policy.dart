@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermCdnFrontdoorFirewallPolicySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_cdn_frontdoor_firewall_policy`.
+///
+/// Use this data source to access information about an existing Front Door
+/// (standard/premium) Firewall Policy.
 final class DataAzurermCdnFrontdoorFirewallPolicy extends Data {
   static const String tfType = 'azurerm_cdn_frontdoor_firewall_policy';
 

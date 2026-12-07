@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermBotConnectionSensitive = <String>{'client_secret'};
 
 /// Factory wrapper for `azurerm_bot_connection`.
+///
+/// Manages a Bot Connection.
 final class AzurermBotConnection extends Resource {
   static const String tfType = 'azurerm_bot_connection';
 

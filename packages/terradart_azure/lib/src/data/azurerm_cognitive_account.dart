@@ -12,6 +12,9 @@ const Set<String> _azurermCognitiveAccountSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_cognitive_account`.
+///
+/// Use this data source to access information about an existing Cognitive
+/// Services Account.
 final class DataAzurermCognitiveAccount extends Data {
   static const String tfType = 'azurerm_cognitive_account';
 

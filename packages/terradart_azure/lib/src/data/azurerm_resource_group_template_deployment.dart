@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermResourceGroupTemplateDeploymentSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_resource_group_template_deployment`.
+///
+/// Use this data source to access information about an existing Resource Group
+/// Template Deployment.
 final class DataAzurermResourceGroupTemplateDeployment extends Data {
   static const String tfType = 'azurerm_resource_group_template_deployment';
 

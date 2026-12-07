@@ -218,6 +218,9 @@ final class DataFactoryLinkedServiceAzureSqlDatabaseKeyVaultPassword {
 }
 
 /// Factory wrapper for `azurerm_data_factory_linked_service_azure_sql_database`.
+///
+/// Manages a Linked Service (connection) between Azure SQL Database and Azure
+/// Data Factory.
 final class AzurermDataFactoryLinkedServiceAzureSqlDatabase extends Resource {
   static const String tfType =
       'azurerm_data_factory_linked_service_azure_sql_database';

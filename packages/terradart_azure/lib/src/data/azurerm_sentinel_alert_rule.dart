@@ -7,6 +7,9 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermSentinelAlertRuleSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_sentinel_alert_rule`.
+///
+/// Use this data source to access information about an existing Sentinel Alert
+/// Rule.
 final class DataAzurermSentinelAlertRule extends Data {
   static const String tfType = 'azurerm_sentinel_alert_rule';
 

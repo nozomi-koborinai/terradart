@@ -25,6 +25,8 @@ final class PrivateDnsMxRecord {
 }
 
 /// Factory wrapper for `azurerm_private_dns_mx_record`.
+///
+/// Enables you to manage DNS MX Records within Azure Private DNS.
 final class AzurermPrivateDnsMxRecord extends Resource {
   static const String tfType = 'azurerm_private_dns_mx_record';
 

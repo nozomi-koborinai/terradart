@@ -38,6 +38,8 @@ final class DnsSrvRecord {
 }
 
 /// Factory wrapper for `azurerm_dns_srv_record`.
+///
+/// Enables you to manage DNS SRV Records within Azure DNS.
 final class AzurermDnsSrvRecord extends Resource {
   static const String tfType = 'azurerm_dns_srv_record';
 

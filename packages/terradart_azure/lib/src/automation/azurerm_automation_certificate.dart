@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermAutomationCertificateSensitive = <String>{'base64'};
 
 /// Factory wrapper for `azurerm_automation_certificate`.
+///
+/// Manages an Automation Certificate.
 final class AzurermAutomationCertificate extends Resource {
   static const String tfType = 'azurerm_automation_certificate';
 

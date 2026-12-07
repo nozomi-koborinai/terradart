@@ -9,6 +9,9 @@ import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 const Set<String> _azurermMssqlVirtualNetworkRuleSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_mssql_virtual_network_rule`.
+///
+/// Allows you to manage rules for allowing traffic between an Azure SQL server
+/// and a subnet of a Virtual Network.
 final class AzurermMssqlVirtualNetworkRule extends Resource {
   static const String tfType = 'azurerm_mssql_virtual_network_rule';
 

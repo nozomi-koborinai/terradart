@@ -87,6 +87,8 @@ extension type const DataProtectionBackupPolicyDiskAbsoluteCriteria._(
 }
 
 /// Factory wrapper for `azurerm_data_protection_backup_policy_disk`.
+///
+/// Manages a Backup Policy Disk.
 final class AzurermDataProtectionBackupPolicyDisk extends Resource {
   static const String tfType = 'azurerm_data_protection_backup_policy_disk';
 

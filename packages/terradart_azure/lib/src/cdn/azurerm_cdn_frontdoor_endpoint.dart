@@ -7,6 +7,8 @@ import 'package:terradart_core/terradart_core.dart';
 const Set<String> _azurermCdnFrontdoorEndpointSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_cdn_frontdoor_endpoint`.
+///
+/// Manages a Front Door (standard/premium) Endpoint.
 final class AzurermCdnFrontdoorEndpoint extends Resource {
   static const String tfType = 'azurerm_cdn_frontdoor_endpoint';
 

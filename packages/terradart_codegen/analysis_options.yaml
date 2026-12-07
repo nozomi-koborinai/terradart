@@ -17,3 +17,4 @@ linter:
     - directives_ordering
     - prefer_const_constructors
     - avoid_print
+    - unnecessary_ignore

@@ -8,6 +8,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermPrivateDnsSoaRecordSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_private_dns_soa_record`.
+///
+/// Use this data source to access information about an existing Private DNS SOA
+/// Record within Azure DNS.
 final class DataAzurermPrivateDnsSoaRecord extends Data {
   static const String tfType = 'azurerm_private_dns_soa_record';
 

@@ -9,6 +9,9 @@ import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 const Set<String> _azurermStorageEncryptionScopeSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_storage_encryption_scope`.
+///
+/// Use this data source to access information about an existing Storage
+/// Encryption Scope.
 final class DataAzurermStorageEncryptionScope extends Data {
   static const String tfType = 'azurerm_storage_encryption_scope';
 

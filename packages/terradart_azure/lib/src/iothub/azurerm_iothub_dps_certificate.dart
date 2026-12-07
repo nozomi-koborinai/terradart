@@ -11,6 +11,8 @@ const Set<String> _azurermIothubDpsCertificateSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_iothub_dps_certificate`.
+///
+/// Manages an IotHub Device Provisioning Service Certificate.
 final class AzurermIothubDpsCertificate extends Resource {
   static const String tfType = 'azurerm_iothub_dps_certificate';
 

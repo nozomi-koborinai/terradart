@@ -110,6 +110,8 @@ final class SnapshotKeyEncryptionKey {
 }
 
 /// Factory wrapper for `azurerm_snapshot`.
+///
+/// Manages a Disk Snapshot.
 final class AzurermSnapshot extends Resource {
   static const String tfType = 'azurerm_snapshot';
 

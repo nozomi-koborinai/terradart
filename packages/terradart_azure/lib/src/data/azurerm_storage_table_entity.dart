@@ -8,6 +8,9 @@ import '../storage/azurerm_storage_table_entity.dart';
 const Set<String> _azurermStorageTableEntitySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_storage_table_entity`.
+///
+/// Use this data source to access information about an existing Storage Table
+/// Entity.
 final class DataAzurermStorageTableEntity extends Data {
   static const String tfType = 'azurerm_storage_table_entity';
 

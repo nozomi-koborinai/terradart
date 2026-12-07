@@ -9,6 +9,8 @@ _azurermSentinelDataConnectorAzureAdvancedThreatProtectionSensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_sentinel_data_connector_azure_advanced_threat_protection`.
+///
+/// Manages an Azure Advanced Threat Protection Data Connector.
 final class AzurermSentinelDataConnectorAzureAdvancedThreatProtection
     extends Resource {
   static const String tfType =

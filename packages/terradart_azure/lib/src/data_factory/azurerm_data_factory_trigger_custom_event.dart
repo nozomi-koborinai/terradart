@@ -28,6 +28,8 @@ final class DataFactoryTriggerCustomEventPipeline {
 }
 
 /// Factory wrapper for `azurerm_data_factory_trigger_custom_event`.
+///
+/// Manages a Custom Event Trigger inside an Azure Data Factory.
 final class AzurermDataFactoryTriggerCustomEvent extends Resource {
   static const String tfType = 'azurerm_data_factory_trigger_custom_event';
 

@@ -419,6 +419,8 @@ extension type const KustoClusterSkuName._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_kusto_cluster`.
+///
+/// Manages a Kusto (also known as Azure Data Explorer) Cluster.
 final class AzurermKustoCluster extends Resource {
   static const String tfType = 'azurerm_kusto_cluster';
 

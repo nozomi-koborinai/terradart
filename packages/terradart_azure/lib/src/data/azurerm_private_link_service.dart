@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermPrivateLinkServiceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_private_link_service`.
+///
+/// Use this data source to access information about an existing Private Link
+/// Service.
 final class DataAzurermPrivateLinkService extends Data {
   static const String tfType = 'azurerm_private_link_service';
 

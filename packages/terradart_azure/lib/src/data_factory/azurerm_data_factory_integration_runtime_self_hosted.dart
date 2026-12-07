@@ -23,6 +23,8 @@ final class DataFactoryIntegrationRuntimeSelfHostedRbacAuthorization {
 }
 
 /// Factory wrapper for `azurerm_data_factory_integration_runtime_self_hosted`.
+///
+/// Manages a Data Factory Self-hosted Integration Runtime.
 final class AzurermDataFactoryIntegrationRuntimeSelfHosted extends Resource {
   static const String tfType =
       'azurerm_data_factory_integration_runtime_self_hosted';

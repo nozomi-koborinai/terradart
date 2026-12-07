@@ -14,6 +14,9 @@ const Set<String> _azurermServicebusNamespaceSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_servicebus_namespace`.
+///
+/// Use this data source to access information about an existing ServiceBus
+/// Namespace.
 final class DataAzurermServicebusNamespace extends Data {
   static const String tfType = 'azurerm_servicebus_namespace';
 

@@ -304,6 +304,9 @@ final class DataFactoryLinkedServiceAzureBlobStorageServicePrincipalLinkedKeyVau
 }
 
 /// Factory wrapper for `azurerm_data_factory_linked_service_azure_blob_storage`.
+///
+/// Manages a Linked Service (connection) between an Azure Blob Storage Account
+/// and Azure Data Factory.
 final class AzurermDataFactoryLinkedServiceAzureBlobStorage extends Resource {
   static const String tfType =
       'azurerm_data_factory_linked_service_azure_blob_storage';

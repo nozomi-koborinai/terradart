@@ -157,6 +157,9 @@ final class LighthouseDefinitionPlan {
 }
 
 /// Factory wrapper for `azurerm_lighthouse_definition`.
+///
+/// Manages a [Lighthouse](https://learn.microsoft.com/azure/lighthouse)
+/// Definition.
 final class AzurermLighthouseDefinition extends Resource {
   static const String tfType = 'azurerm_lighthouse_definition';
 

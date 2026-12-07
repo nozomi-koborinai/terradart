@@ -75,6 +75,8 @@ final class KeyVaultCertificateIssuerAdmin {
 }
 
 /// Factory wrapper for `azurerm_key_vault_certificate_issuer`.
+///
+/// Manages a Key Vault Certificate Issuer.
 final class AzurermKeyVaultCertificateIssuer extends Resource {
   static const String tfType = 'azurerm_key_vault_certificate_issuer';
 

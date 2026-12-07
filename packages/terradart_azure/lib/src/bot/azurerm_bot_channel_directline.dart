@@ -64,6 +64,8 @@ final class BotChannelDirectlineSite {
 }
 
 /// Factory wrapper for `azurerm_bot_channel_directline`.
+///
+/// Manages a Directline integration for a Bot Channel.
 final class AzurermBotChannelDirectline extends Resource {
   static const String tfType = 'azurerm_bot_channel_directline';
 

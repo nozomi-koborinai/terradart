@@ -65,6 +65,8 @@ extension type const KustoClusterPrincipalAssignmentRole._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_kusto_cluster_principal_assignment`.
+///
+/// Manages a Kusto Cluster Principal Assignment.
 final class AzurermKustoClusterPrincipalAssignment extends Resource {
   static const String tfType = 'azurerm_kusto_cluster_principal_assignment';
 

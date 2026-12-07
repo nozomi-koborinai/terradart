@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermPublicIpSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_public_ip`.
+///
+/// Use this data source to access information about an existing Public IP
+/// Address.
 final class DataAzurermPublicIp extends Data {
   static const String tfType = 'azurerm_public_ip';
 

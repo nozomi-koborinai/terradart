@@ -50,6 +50,8 @@ final class NetworkProfileIpConfiguration {
 }
 
 /// Factory wrapper for `azurerm_network_profile`.
+///
+/// Manages a Network Profile.
 final class AzurermNetworkProfile extends Resource {
   static const String tfType = 'azurerm_network_profile';
 

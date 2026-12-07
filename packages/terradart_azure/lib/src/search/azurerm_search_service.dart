@@ -146,6 +146,8 @@ final class SearchServiceIdentity {
 }
 
 /// Factory wrapper for `azurerm_search_service`.
+///
+/// Manages a Search Service.
 final class AzurermSearchService extends Resource {
   static const String tfType = 'azurerm_search_service';
 

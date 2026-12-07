@@ -10,6 +10,9 @@ const Set<String> _azurermDataFactoryLinkedServiceCosmosdbSensitive = <String>{
 };
 
 /// Factory wrapper for `azurerm_data_factory_linked_service_cosmosdb`.
+///
+/// Manages a Linked Service (connection) between a CosmosDB and Azure Data
+/// Factory using SQL API.
 final class AzurermDataFactoryLinkedServiceCosmosdb extends Resource {
   static const String tfType = 'azurerm_data_factory_linked_service_cosmosdb';
 

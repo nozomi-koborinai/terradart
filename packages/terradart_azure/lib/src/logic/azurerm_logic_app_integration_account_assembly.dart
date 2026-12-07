@@ -10,6 +10,8 @@ const Set<String> _azurermLogicAppIntegrationAccountAssemblySensitive =
     <String>{};
 
 /// Factory wrapper for `azurerm_logic_app_integration_account_assembly`.
+///
+/// Manages a Logic App Integration Account Assembly.
 final class AzurermLogicAppIntegrationAccountAssembly extends Resource {
   static const String tfType = 'azurerm_logic_app_integration_account_assembly';
 

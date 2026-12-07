@@ -303,6 +303,8 @@ extension type const StorageManagementPolicyOperation._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_storage_management_policy`.
+///
+/// Manages an Azure Storage Account Management Policy.
 final class AzurermStorageManagementPolicy extends Resource {
   static const String tfType = 'azurerm_storage_management_policy';
 

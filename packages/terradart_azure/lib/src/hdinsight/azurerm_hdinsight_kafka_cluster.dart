@@ -1223,6 +1223,8 @@ final class HdinsightKafkaClusterStorageAccountGen2 {
 }
 
 /// Factory wrapper for `azurerm_hdinsight_kafka_cluster`.
+///
+/// Manages an HDInsight Kafka Cluster.
 final class AzurermHdinsightKafkaCluster extends Resource {
   static const String tfType = 'azurerm_hdinsight_kafka_cluster';
 

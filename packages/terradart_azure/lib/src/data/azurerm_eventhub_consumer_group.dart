@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermEventhubConsumerGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_eventhub_consumer_group`.
+///
+/// Use this data source to access information about an existing Event Hubs
+/// Consumer Group within an Event Hub.
 final class DataAzurermEventhubConsumerGroup extends Data {
   static const String tfType = 'azurerm_eventhub_consumer_group';
 

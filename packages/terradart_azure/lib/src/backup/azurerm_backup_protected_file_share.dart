@@ -9,6 +9,9 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermBackupProtectedFileShareSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_backup_protected_file_share`.
+///
+/// Manages an Azure Backup Protected File Share to enable backups for file
+/// shares within an Azure Storage Account.
 final class AzurermBackupProtectedFileShare extends Resource {
   static const String tfType = 'azurerm_backup_protected_file_share';
 

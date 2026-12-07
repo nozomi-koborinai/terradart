@@ -8,6 +8,8 @@ const Set<String>
 _azurermSentinelDataConnectorMicrosoftCloudAppSecuritySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_sentinel_data_connector_microsoft_cloud_app_security`.
+///
+/// Manages a Microsoft Cloud App Security Data Connector.
 final class AzurermSentinelDataConnectorMicrosoftCloudAppSecurity
     extends Resource {
   static const String tfType =

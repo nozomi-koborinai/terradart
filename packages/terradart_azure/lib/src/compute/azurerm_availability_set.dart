@@ -9,6 +9,8 @@ import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 const Set<String> _azurermAvailabilitySetSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_availability_set`.
+///
+/// Manages an Availability Set for Virtual Machines.
 final class AzurermAvailabilitySet extends Resource {
   static const String tfType = 'azurerm_availability_set';
 

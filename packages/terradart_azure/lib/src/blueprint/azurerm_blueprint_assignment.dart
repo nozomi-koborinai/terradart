@@ -49,6 +49,8 @@ final class BlueprintAssignmentIdentity {
 }
 
 /// Factory wrapper for `azurerm_blueprint_assignment`.
+///
+/// Manages a Blueprint Assignment resource.
 final class AzurermBlueprintAssignment extends Resource {
   static const String tfType = 'azurerm_blueprint_assignment';
 

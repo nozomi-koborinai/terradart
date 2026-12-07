@@ -121,6 +121,8 @@ extension type const FirewallApplicationRuleCollectionType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_firewall_application_rule_collection`.
+///
+/// Manages an Application Rule Collection within an Azure Firewall.
 final class AzurermFirewallApplicationRuleCollection extends Resource {
   static const String tfType = 'azurerm_firewall_application_rule_collection';
 

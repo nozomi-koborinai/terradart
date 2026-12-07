@@ -40,6 +40,8 @@ extension type const VirtualWanOffice365LocalBreakoutCategory._(TfArg<String> _)
 }
 
 /// Factory wrapper for `azurerm_virtual_wan`.
+///
+/// Manages a Virtual WAN.
 final class AzurermVirtualWan extends Resource {
   static const String tfType = 'azurerm_virtual_wan';
 
