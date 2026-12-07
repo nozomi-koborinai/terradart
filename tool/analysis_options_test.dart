@@ -14,6 +14,17 @@ const _requiredStrictModes = [
   'strict-raw-types',
 ];
 
+const _exampleRequiredErrors = [
+  'unused_import',
+  'unused_local_variable',
+  'dead_code',
+];
+
+const _exampleRequiredLints = [
+  'prefer_final_locals',
+  'require_trailing_commas',
+];
+
 final _avoidPrintIgnore = RegExp(
   r'^//\s*ignore(?:_for_file)?:\s*(?:[^,\n]+,\s*)*avoid_print(?:\s*,|\s*$)',
 );
@@ -56,6 +67,76 @@ List<String> packageAnalysisOptionsViolations(
             '$pkg: analyzer.errors.$key: ignore is forbidden at package '
             'scope; fix the diagnostic or add a justified line-level ignore',
           );
+        }
+      }
+    }
+  }
+  return violations;
+}
+
+/// Violations in `examples/*/analysis_options.yaml`.
+///
+/// Every example package under `examples/` must include the shared
+/// `examples/analysis_options.yaml` rather than copying settings or falling
+/// back to a bare `package:lints/recommended.yaml`, and must not weaken its
+/// strict modes, error promotions, or required lint rules.
+List<String> exampleAnalysisOptionsViolations(
+  Map<String, String> optionsByExample,
+) {
+  final violations = <String>[];
+  for (final MapEntry(key: example, value: content)
+      in optionsByExample.entries) {
+    final doc = loadYaml(content);
+    if (doc is! YamlMap) {
+      violations.add('$example: analysis_options.yaml must be a YAML map');
+      continue;
+    }
+    if (doc['include'] != '../analysis_options.yaml') {
+      violations.add(
+        '$example: analysis_options.yaml must include '
+        '../analysis_options.yaml (found: ${doc['include']})',
+      );
+    }
+    final analyzer = doc['analyzer'];
+    if (analyzer is YamlMap) {
+      final language = analyzer['language'];
+      if (language is YamlMap) {
+        for (final mode in _requiredStrictModes) {
+          if (language.containsKey(mode) && language[mode] != true) {
+            violations.add(
+              '$example: analyzer.language.$mode must not be disabled',
+            );
+          }
+        }
+      }
+      final errors = analyzer['errors'];
+      if (errors is YamlMap) {
+        for (final MapEntry(:key, :value) in errors.entries) {
+          final name = key.toString().trim();
+          final severity = value.toString().trim().toLowerCase();
+          if (severity == 'ignore') {
+            violations.add(
+              '$example: analyzer.errors.$name: ignore is forbidden; '
+              'fix the diagnostic or use a justified line-level ignore',
+            );
+          } else if (_exampleRequiredErrors.contains(name) &&
+              severity != 'error') {
+            violations.add(
+              '$example: analyzer.errors.$name must remain error '
+              '(found: $severity)',
+            );
+          }
+        }
+      }
+    }
+    final linter = doc['linter'];
+    if (linter is YamlMap) {
+      final rules = linter['rules'];
+      if (rules is YamlMap) {
+        for (final rule in _exampleRequiredLints) {
+          if (rules[rule] == false) {
+            violations.add('$example: linter.rules.$rule must not be disabled');
+          }
         }
       }
     }
@@ -315,5 +396,94 @@ linter:
 
     expect(unnecessaryIgnoreViolations(optionsByPath), isEmpty);
     expect(packageAnalysisOptionsViolations(exampleOptionsByPackage), isEmpty);
+  });
+
+  test(
+    'exampleAnalysisOptionsViolations catches missing include and weakened settings',
+    () {
+      final violations = exampleAnalysisOptionsViolations({
+        'bare_example': 'include: package:lints/recommended.yaml\n',
+        'weakened_example': '''
+include: ../analysis_options.yaml
+analyzer:
+  language:
+    strict-casts: false
+  errors:
+    dead_code: ignore
+    unused_import: warning
+linter:
+  rules:
+    prefer_final_locals: false
+''',
+        'good_minimal': 'include: ../analysis_options.yaml\n',
+        'good_with_exclude': '''
+include: ../analysis_options.yaml
+analyzer:
+  exclude:
+    - app/**
+''',
+      });
+      expect(violations, hasLength(5));
+      expect(violations[0], contains('bare_example'));
+      expect(violations[0], contains('../analysis_options.yaml'));
+      expect(violations[1], contains('strict-casts'));
+      expect(violations[2], contains('dead_code: ignore'));
+      expect(violations[3], contains('unused_import must remain error'));
+      expect(violations[4], contains('prefer_final_locals'));
+    },
+  );
+
+  test('examples/analysis_options.yaml defines shared strict config and every '
+      'example includes it', () {
+    final sharedFile = File('examples/analysis_options.yaml');
+    expect(
+      sharedFile.existsSync(),
+      isTrue,
+      reason: 'examples/analysis_options.yaml missing',
+    );
+    final sharedContent = sharedFile.readAsStringSync();
+    expect(
+      packageAnalysisOptionsViolations({
+        'examples/analysis_options.yaml': sharedContent,
+      }),
+      isEmpty,
+    );
+    final sharedDoc = loadYaml(sharedContent) as YamlMap;
+    expect(sharedDoc['include'], 'package:lints/recommended.yaml');
+    final errors = (sharedDoc['analyzer'] as YamlMap)['errors'] as YamlMap?;
+    for (final code in _exampleRequiredErrors) {
+      expect(
+        errors?[code],
+        'error',
+        reason:
+            'examples/analysis_options.yaml: analyzer.errors.$code must be error',
+      );
+    }
+    for (final rule in _exampleRequiredLints) {
+      expect(
+        hasLinterRule(sharedContent, rule),
+        isTrue,
+        reason:
+            'examples/analysis_options.yaml: linter.rules must enable $rule',
+      );
+    }
+
+    final exampleDirs =
+        Directory('examples')
+            .listSync()
+            .whereType<Directory>()
+            .where((d) => File('${d.path}/pubspec.yaml').existsSync())
+            .toList()
+          ..sort((a, b) => a.path.compareTo(b.path));
+    expect(exampleDirs, isNotEmpty);
+
+    final optionsByExample = <String, String>{};
+    for (final dir in exampleDirs) {
+      final name = dir.uri.pathSegments.where((s) => s.isNotEmpty).last;
+      final file = File('${dir.path}/analysis_options.yaml');
+      expect(file.existsSync(), isTrue, reason: '${file.path} missing');
+      optionsByExample[name] = file.readAsStringSync();
+    }
+    expect(exampleAnalysisOptionsViolations(optionsByExample), isEmpty);
   });
 }
