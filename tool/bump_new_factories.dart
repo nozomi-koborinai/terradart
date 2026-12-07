@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
-import 'package:meta/meta.dart';
 import 'package:path/path.dart' as p;
 import 'package:terradart_codegen/src/parser/schema_parser.dart';
 import 'package:yaml/yaml.dart';
@@ -61,7 +60,6 @@ String _camel(String snake) => [
     if (w.isNotEmpty) w[0].toUpperCase() + w.substring(1),
 ].join();
 
-@visibleForTesting
 List<String> guessMmUpstreams(String type, String mmSources) {
   final files = (loadYaml(mmSources) as YamlMap)['files'] as YamlMap;
   final products = <String, Map<String, int>>{};
@@ -90,7 +88,6 @@ List<String> guessMmUpstreams(String type, String mmSources) {
   ];
 }
 
-@visibleForTesting
 String addMmSourceRows(String mmSources, Map<String, String?> upstreams) {
   final listed = ((loadYaml(mmSources) as YamlMap)['files'] as YamlMap).keys;
   final rows = StringBuffer();
@@ -111,7 +108,6 @@ String addMmSourceRows(String mmSources, Map<String, String?> upstreams) {
   return mmSources.replaceRange(at, at, '$rows');
 }
 
-@visibleForTesting
 String addMmDataSourceRows(String mmSources, List<String> dataSources) {
   final listed = ((loadYaml(mmSources) as YamlMap)['files'] as YamlMap).keys;
   final lines = mmSources.trimRight().split('\n');
@@ -136,7 +132,6 @@ String addMmDataSourceRows(String mmSources, List<String> dataSources) {
   return '${lines.join('\n')}\n';
 }
 
-@visibleForTesting
 List<String> scaffoldDataSourceOverrides(
   List<String> dataSources, {
   required String schema,
@@ -171,7 +166,6 @@ MmFetch mmFetchAt(Manifest manifest, String ref) => (upstreamPath) async {
 
 typedef GoHeaderLookup = Future<String?> Function(String type);
 
-@visibleForTesting
 Future<Map<String, String?>> resolveMmUpstreams(
   List<String> resources, {
   required String mmSources,
@@ -231,7 +225,6 @@ Set<String> overrideBarrels(String overridesRoot) => {
       if (loadYaml(f.readAsStringSync()) case {'outputDir': final String d}) d,
 };
 
-@visibleForTesting
 String addMissingBarrels(String manifest, Set<String> barrels) {
   final existing = ((loadYaml(manifest) as YamlMap)['barrels'] as YamlMap).keys
       .toSet();
@@ -268,7 +261,6 @@ List<CatalogFactory> readCatalog(String source) => [
     (tfType: m[1]!, className: m[2]!, kind: m[3]!),
 ];
 
-@visibleForTesting
 List<CatalogFactory> newFactories(
   Map<String, dynamic> diff,
   List<CatalogFactory> catalog,
@@ -284,7 +276,6 @@ List<CatalogFactory> newFactories(
   ];
 }
 
-@visibleForTesting
 List<CatalogFactory> awaitingExample(
   List<CatalogFactory> factories,
   Set<String> coveredKinds,
@@ -300,7 +291,6 @@ List<CatalogFactory> awaitingExample(
   ];
 }
 
-@visibleForTesting
 List<ExcludedFactory> leftExisting(
   CoverageVerdict? coverage,
   List<CatalogFactory> factories,
@@ -313,7 +303,6 @@ List<ExcludedFactory> leftExisting(
   ];
 }
 
-@visibleForTesting
 String appendAwaitingExampleDebt(
   String debtYaml, {
   required List<CatalogFactory> factories,
