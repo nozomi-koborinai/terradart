@@ -683,13 +683,13 @@ final class Foo extends Resource {
   });
 
   test('allComments scans //, /// and /* */ comments and ignores strings', () {
-    const source = '''
-/// Doc mention of `TfArg.variable`.
-final url = 'https://example.com/TfArg.variable';
-// Declared here so the TfArg.variable references below resolve.
-final x = 1; // Trailing mention of TfRef.resource.
-/* Block mention of `TfArg.variable`. */
-''';
+    final source = [
+      '/// Doc mention of `TfArg.variable`.',
+      "final url = 'https://example.com/TfArg.variable';",
+      '// Declared here so the TfArg.variable references below resolve.',
+      'final x = 1; // Trailing mention of TfRef.resource.',
+      '/* Block mention of `TfArg.variable`. */',
+    ].join('\n');
     expect(
       staleMentions(
         'example.dart',
@@ -714,10 +714,12 @@ final x = 1; // Trailing mention of TfRef.resource.
       final exLib = Directory(p.join(tmp.path, 'examples', 'demo', 'lib'))
         ..createSync(recursive: true);
       final file = File(p.join(exLib.path, 'main.dart'))
-        ..writeAsStringSync('''
-// Declared here so the TfArg.variable references below resolve.
-final x = 'TfArg.variable';
-''');
+        ..writeAsStringSync(
+          [
+            '// Declared here so the TfArg.variable references below resolve.',
+            "final x = 'TfArg.variable';",
+          ].join('\n'),
+        );
       final rel = p.relative(file.path, from: Directory.current.path);
       expect(
         await checkDocRenames(
