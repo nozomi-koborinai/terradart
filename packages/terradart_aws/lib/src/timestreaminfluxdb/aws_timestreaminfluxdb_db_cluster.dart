@@ -160,6 +160,70 @@ extension type const TimestreaminfluxdbDbClusterNetworkType._(TfArg<String> _)
   ];
 }
 
+/// Typed helper for the `db_backup_configuration` block of
+/// `aws_timestreaminfluxdb_db_cluster` (derived from provider schema).
+@immutable
+final class TimestreaminfluxdbDbClusterDbBackupConfiguration {
+  const TimestreaminfluxdbDbClusterDbBackupConfiguration({
+    this.customSchedule,
+    required this.enabled,
+    required this.retentionDays,
+    required this.type,
+  });
+
+  final TfArg<String>? customSchedule;
+
+  final TfArg<bool> enabled;
+
+  final TfArg<num> retentionDays;
+
+  final TimestreaminfluxdbDbClusterType type;
+
+  @internal
+  Map<String, Object?> encode() => {
+    'custom_schedule': ?customSchedule?.toTfJson(),
+    'enabled': enabled.toTfJson(),
+    'retention_days': retentionDays.toTfJson(),
+    'type': type.toTfJson(),
+  };
+}
+
+/// `type` — derived from the provider schema description.
+extension type const TimestreaminfluxdbDbClusterType._(TfArg<String> _)
+    implements TfArg<String> {
+  TimestreaminfluxdbDbClusterType.variable(String name)
+    : this._(TfArg.variable(name));
+  TimestreaminfluxdbDbClusterType.expression(String template)
+    : this._(TfArg.expression(template));
+  const TimestreaminfluxdbDbClusterType.arg(TfArg<String> arg) : this._(arg);
+
+  static const hourly = TimestreaminfluxdbDbClusterType._(
+    TfArgLiteral('HOURLY'),
+  );
+  static const daily = TimestreaminfluxdbDbClusterType._(TfArgLiteral('DAILY'));
+  static const weekly = TimestreaminfluxdbDbClusterType._(
+    TfArgLiteral('WEEKLY'),
+  );
+  static const monthly = TimestreaminfluxdbDbClusterType._(
+    TfArgLiteral('MONTHLY'),
+  );
+  static const customSchedule = TimestreaminfluxdbDbClusterType._(
+    TfArgLiteral('CUSTOM_SCHEDULE'),
+  );
+  static const continuous = TimestreaminfluxdbDbClusterType._(
+    TfArgLiteral('CONTINUOUS'),
+  );
+
+  static const List<TimestreaminfluxdbDbClusterType> values = [
+    hourly,
+    daily,
+    weekly,
+    monthly,
+    customSchedule,
+    continuous,
+  ];
+}
+
 /// Typed helper for the `log_delivery_configuration` block of
 /// `aws_timestreaminfluxdb_db_cluster` (derived from provider schema).
 @immutable
@@ -217,6 +281,53 @@ final class TimestreaminfluxdbDbClusterMaintenanceSchedule {
   };
 }
 
+/// Typed helper for the `restore` block of
+/// `aws_timestreaminfluxdb_db_cluster` (derived from provider schema).
+@immutable
+final class TimestreaminfluxdbDbClusterRestore {
+  const TimestreaminfluxdbDbClusterRestore({
+    this.restoreMode,
+    this.restoreToTime,
+    required this.sourceDbBackupId,
+  });
+
+  final TimestreaminfluxdbDbClusterRestoreMode? restoreMode;
+
+  final TfArg<String>? restoreToTime;
+
+  final TfArg<String> sourceDbBackupId;
+
+  @internal
+  Map<String, Object?> encode() => {
+    'restore_mode': ?restoreMode?.toTfJson(),
+    'restore_to_time': ?restoreToTime?.toTfJson(),
+    'source_db_backup_id': sourceDbBackupId.toTfJson(),
+  };
+}
+
+/// `restore_mode` — derived from the provider schema description.
+extension type const TimestreaminfluxdbDbClusterRestoreMode._(TfArg<String> _)
+    implements TfArg<String> {
+  TimestreaminfluxdbDbClusterRestoreMode.variable(String name)
+    : this._(TfArg.variable(name));
+  TimestreaminfluxdbDbClusterRestoreMode.expression(String template)
+    : this._(TfArg.expression(template));
+  const TimestreaminfluxdbDbClusterRestoreMode.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const newResource = TimestreaminfluxdbDbClusterRestoreMode._(
+    TfArgLiteral('NEW_RESOURCE'),
+  );
+  static const replaceExisting = TimestreaminfluxdbDbClusterRestoreMode._(
+    TfArgLiteral('REPLACE_EXISTING'),
+  );
+
+  static const List<TimestreaminfluxdbDbClusterRestoreMode> values = [
+    newResource,
+    replaceExisting,
+  ];
+}
+
 /// Factory wrapper for `aws_timestreaminfluxdb_db_cluster`.
 final class AwsTimestreaminfluxdbDbCluster extends Resource {
   static const String tfType = 'aws_timestreaminfluxdb_db_cluster';
@@ -225,7 +336,7 @@ final class AwsTimestreaminfluxdbDbCluster extends Resource {
     super.localName, {
     TfArg<num>? allocatedStorage,
     TfArg<String>? bucket,
-    required TimestreaminfluxdbDbClusterDbInstanceType dbInstanceType,
+    TimestreaminfluxdbDbClusterDbInstanceType? dbInstanceType,
     TfArg<String>? dbParameterGroupIdentifier,
     TimestreaminfluxdbDbClusterDbStorageType? dbStorageType,
     TimestreaminfluxdbDbClusterDeploymentType? deploymentType,
@@ -239,11 +350,14 @@ final class AwsTimestreaminfluxdbDbCluster extends Resource {
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
     TfArg<String>? username,
-    required TfArg<List<RefTo<AwsSecurityGroup>>> vpcSecurityGroupIds,
-    required TfArg<List<String>> vpcSubnetIds,
+    TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
+    TfArg<List<String>>? vpcSubnetIds,
+    List<TimestreaminfluxdbDbClusterDbBackupConfiguration>?
+    dbBackupConfiguration,
     List<TimestreaminfluxdbDbClusterLogDeliveryConfiguration>?
     logDeliveryConfiguration,
     List<TimestreaminfluxdbDbClusterMaintenanceSchedule>? maintenanceSchedule,
+    List<TimestreaminfluxdbDbClusterRestore>? restore,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -253,7 +367,7 @@ final class AwsTimestreaminfluxdbDbCluster extends Resource {
          argMap: {
            'allocated_storage': ?allocatedStorage,
            'bucket': ?bucket,
-           'db_instance_type': dbInstanceType,
+           'db_instance_type': ?dbInstanceType,
            'db_parameter_group_identifier': ?dbParameterGroupIdentifier,
            'db_storage_type': ?dbStorageType,
            'deployment_type': ?deploymentType,
@@ -267,8 +381,12 @@ final class AwsTimestreaminfluxdbDbCluster extends Resource {
            'region': ?region,
            'tags': ?tags,
            'username': ?username,
-           'vpc_security_group_ids': vpcSecurityGroupIds.encodeAs('id'),
-           'vpc_subnet_ids': vpcSubnetIds,
+           'vpc_security_group_ids': ?vpcSecurityGroupIds?.encodeAs('id'),
+           'vpc_subnet_ids': ?vpcSubnetIds,
+           if (dbBackupConfiguration != null)
+             'db_backup_configuration': TfArg.literal([
+               for (final e in dbBackupConfiguration) e.encode(),
+             ]),
            if (logDeliveryConfiguration != null)
              'log_delivery_configuration': TfArg.literal([
                for (final e in logDeliveryConfiguration) e.encode(),
@@ -277,6 +395,8 @@ final class AwsTimestreaminfluxdbDbCluster extends Resource {
              'maintenance_schedule': TfArg.literal([
                for (final e in maintenanceSchedule) e.encode(),
              ]),
+           if (restore != null)
+             'restore': TfArg.literal([for (final e in restore) e.encode()]),
          },
        );
 
@@ -309,6 +429,10 @@ final class AwsTimestreaminfluxdbDbCluster extends Resource {
   /// Reference to `reader_endpoint` attribute.
   TfRef<String> get readerEndpoint =>
       TfRef.attribute<String>(this, 'reader_endpoint');
+
+  /// Reference to `restored_from_db_backup_id` attribute.
+  TfRef<String> get restoredFromDbBackupId =>
+      TfRef.attribute<String>(this, 'restored_from_db_backup_id');
 
   /// Reference to `tags_all` attribute.
   TfRef<Map<String, String>> get tagsAll =>

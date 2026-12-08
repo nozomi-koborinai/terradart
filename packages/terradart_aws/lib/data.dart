@@ -1229,6 +1229,8 @@ export 'src/data/aws_synthetics_runtime_version.dart'
     show DataAwsSyntheticsRuntimeVersion;
 export 'src/data/aws_synthetics_runtime_versions.dart'
     show DataAwsSyntheticsRuntimeVersions;
+export 'src/data/aws_timestreaminfluxdb_db_backups.dart'
+    show DataAwsTimestreaminfluxdbDbBackups;
 export 'src/data/aws_timestreamwrite_database.dart'
     show DataAwsTimestreamwriteDatabase;
 export 'src/data/aws_timestreamwrite_table.dart'

@@ -3899,6 +3899,29 @@ final class AwsLeftoverStack extends Stack {
       ),
     );
 
+    add(AwsContinuumCollector('continuum_collector'));
+
+    add(
+      AwsContinuumIntegration(
+        'continuum_integration',
+        name: .literal(leftover),
+        providerConfiguration: [
+          ContinuumIntegrationProviderConfiguration(
+            github: [
+              .new(
+                authorization: [
+                  .new(
+                    authorizationCode: leftoverSecret,
+                    state: .literal(leftover),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+
     add(
       AwsControltowerBaseline(
         'controltower_baseline',
@@ -6252,6 +6275,13 @@ final class AwsLeftoverStack extends Stack {
         name: .literal(leftover),
         releaseLabel: .literal(leftover),
         type: .literal(leftover),
+      ),
+    );
+
+    add(
+      AwsEventbridgev2EventBus(
+        'eventbridgev2_event_bus',
+        name: .literal(leftover),
       ),
     );
 
@@ -14121,27 +14151,24 @@ final class AwsLeftoverStack extends Stack {
     );
 
     add(
+      AwsTimestreaminfluxdbDbBackup(
+        'timestreaminfluxdb_db_backup',
+        dbResourceId: .literal(leftover),
+        name: .literal(leftover),
+      ),
+    );
+
+    add(
       AwsTimestreaminfluxdbDbCluster(
         'timestreaminfluxdb_db_cluster',
-        dbInstanceType: .dbInfluxMedium,
         name: .literal(leftover),
-        vpcSecurityGroupIds: .literal([.literal('sg-huetvnpt7rr')]),
-        vpcSubnetIds: .literal(['subnet-d7c56hy72wj']),
       ),
     );
 
     add(
       AwsTimestreaminfluxdbDbInstance(
         'timestreaminfluxdb_db_instance',
-        allocatedStorage: .literal(200),
-        bucket: .literal(leftover),
-        dbInstanceType: .dbInfluxMedium,
         name: .literal(leftover),
-        organization: .literal(leftover),
-        password: leftoverSecret,
-        username: .literal(leftover),
-        vpcSecurityGroupIds: .literal([.literal('sg-huetvnpt7rr')]),
-        vpcSubnetIds: .literal(['subnet-d7c56hy72wj']),
       ),
     );
 
@@ -18803,6 +18830,8 @@ final class AwsLeftoverStack extends Stack {
     );
 
     add(DataAwsSyntheticsRuntimeVersions('d_synthetics_runtime_versions'));
+
+    add(DataAwsTimestreaminfluxdbDbBackups('d_timestreaminfluxdb_db_backups'));
 
     add(
       DataAwsTimestreamwriteDatabase(

@@ -306,6 +306,9 @@ barrels:
   connect:
     doc: |-
       /// AWS Connect.
+  continuum:
+    doc: |-
+      /// `continuum` factories, added by the weekly schema bump.
   controltower:
     doc: |-
       /// AWS Control Tower.
@@ -427,6 +430,9 @@ barrels:
   emrserverless:
     doc: |-
       /// AWS EMR Serverless.
+  eventbridgev2:
+    doc: |-
+      /// `eventbridgev2` factories, added by the weekly schema bump.
   evidently:
     doc: |-
       /// AWS CloudWatch Evidently.

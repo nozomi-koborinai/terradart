@@ -219,6 +219,9 @@ AwsConnectInstanceStorageConfig.resourceType: 'CHAT_TRANSCRIPTS'
 AwsConnectPhoneNumber.countryCode: 'AF'
 AwsConnectPhoneNumber.type: 'TOLL_FREE'
 AwsConnectVocabulary.languageCode: 'ar-AE'
+AwsContinuumIntegration.providerConfiguration:
+  include: true
+  why: 'aws_continuum_integration.continuum_integration: Block provider_configuration must have a configuration value as the provider has marked it as required'
 AwsControltowerControl.controlIdentifier: '${arn}'
 AwsControltowerControl.targetIdentifier: '${arn}'
 AwsControltowerLandingZone.manifestJson: '${policy}'
@@ -737,6 +740,9 @@ ConnectQuickConnectConfig.quickConnectType: 'USER'
 ConnectRoutingProfileMediaConcurrencies.channel: 'VOICE'
 ConnectRoutingProfileMediaConcurrencies.concurrency: 1
 ConnectUserPhoneConfig.phoneType: 'SOFT_PHONE'
+ContinuumIntegrationGithub.authorization:
+  include: true
+  why: 'aws_continuum_integration.continuum_integration: Block provider_configuration[0].github[0].authorization must have a configuration value as the provider has marked it as required'
 DataAwsApiGatewayExport.exportType: 'oas30'
 DataAwsApiGatewaySdk.sdkType: 'java'
 DataAwsApigatewayv2Export.outputType: 'JSON'
