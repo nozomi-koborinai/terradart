@@ -1,5 +1,3 @@
-// ignore_for_file: avoid_print
-//
 // Scaffolds thin wrap-init-style override YAMLs for every resource + data
 // source in a provider lane's schema fixture, and prints the unique
 // resource outputDir set so the lane's barrels manifest can stay
@@ -25,7 +23,7 @@ import 'package:terradart_codegen/src/codegen/wrapper_overrides/wrapper_override
 import 'package:yaml/yaml.dart';
 
 Never _fail(String message) {
-  print('scaffold_lane_overrides: $message');
+  stderr.writeln('scaffold_lane_overrides: $message');
   exit(1);
 }
 
@@ -128,10 +126,12 @@ void main(List<String> args) {
   }
 
   final barrelList = barrels.toList()..sort();
-  print('wrote $wrote yaml files, kept $kept existing');
-  print('resources ${resources.length} data_sources ${dataSources.length}');
-  print('resource barrels (${barrelList.length}):');
+  stdout.writeln('wrote $wrote yaml files, kept $kept existing');
+  stdout.writeln(
+    'resources ${resources.length} data_sources ${dataSources.length}',
+  );
+  stdout.writeln('resource barrels (${barrelList.length}):');
   for (final b in barrelList) {
-    print('  $b');
+    stdout.writeln('  $b');
   }
 }

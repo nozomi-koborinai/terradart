@@ -224,8 +224,7 @@ void main() {
     final tsvPath = p.join(Directory.systemTemp.path, 'defatten_discovery.tsv');
     File(tsvPath).writeAsStringSync(rows.join('\n'));
 
-    // ignore: avoid_print
-    print(
+    stdout.writeln(
       'DEFATTEN DISCOVERY: checked=${rows.length - 1} skipped=$skipped '
       'report=$tsvPath',
     );

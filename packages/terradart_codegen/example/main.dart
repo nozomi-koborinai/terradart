@@ -1,3 +1,5 @@
+import 'dart:io';
+
 /// Example: invoke the terradart maintainer CLI.
 ///
 /// ```bash
@@ -8,6 +10,7 @@
 ///   --output path/to/output
 /// ```
 void main() {
-  // ignore: avoid_print
-  print('Run terradart_codegen via the `terradart-codegen` CLI; see README.');
+  stdout.writeln(
+    'Run terradart_codegen via the `terradart-codegen` CLI; see README.',
+  );
 }

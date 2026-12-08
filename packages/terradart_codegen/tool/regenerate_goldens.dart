@@ -1,4 +1,3 @@
-// ignore_for_file: avoid_print
 /// Regenerate wrapper_emitter golden files from current emitter output.
 /// Run from packages/terradart_codegen/:
 ///   dart run tool/regenerate_goldens.dart
@@ -67,7 +66,7 @@ void _emitResource(
   final formatter = packageFormatter('../terradart_google');
   final formatted = formatter.format(raw);
   File(goldenPath).writeAsStringSync(formatted);
-  print('Written: $goldenPath');
+  stdout.writeln('Written: $goldenPath');
 }
 
 void _emitDataSource(
@@ -83,7 +82,7 @@ void _emitDataSource(
   // emitter doesn't add it; the wrap pipeline does). Match the test's
   // comparison shape exactly.
   File(goldenPath).writeAsStringSync('$generatedFileHeader$formatted');
-  print('Written: $goldenPath');
+  stdout.writeln('Written: $goldenPath');
 }
 
 void main() {
@@ -170,5 +169,5 @@ void main() {
     _emitDataSource(dataSourceOverrides, entry.value.golden, def);
   }
 
-  print('Done. Run dart test to verify.');
+  stdout.writeln('Done. Run dart test to verify.');
 }
