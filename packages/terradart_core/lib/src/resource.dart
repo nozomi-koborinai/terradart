@@ -93,3 +93,8 @@ abstract base class Resource implements TfAddressed, ReplaceTrigger {
   @protected
   Set<String> get sensitiveFields;
 }
+
+/// Package-internal reader for [Resource.sensitiveFields] so the synth
+/// pipeline can inspect sensitive paths without suppressing `@protected`.
+@internal
+Set<String> sensitiveFieldsOf(Resource resource) => resource.sensitiveFields;
