@@ -20,7 +20,7 @@ paramOrder:
 
 extraImports:
   - "import 'package:meta/meta.dart';"
-  - "import 'package:terradart_google/src/compute/google_compute_security_policy.dart' show SecurityPolicyRuleMatchVersionedExpr, SecurityPolicyRuleRateLimitEnforceOnKey, SecurityPolicyWafExclusionOperator, SecurityPolicyLogLevel;"
+  - "import 'google_compute_security_policy.dart' show SecurityPolicyRuleMatchVersionedExpr, SecurityPolicyRuleRateLimitEnforceOnKey, SecurityPolicyWafExclusionOperator, SecurityPolicyLogLevel;"
 
 prelude: |
   // ===========================================================================

@@ -5,7 +5,7 @@ deriveNestedTypes: true
 deriveOutputGetters: true
 
 extraImports:
-  - "import 'package:terradart_google/src/eventarc/google_eventarc_message_bus.dart' show EventarcMessageBusLoggingConfig;"
+  - "import 'google_eventarc_message_bus.dart' show EventarcMessageBusLoggingConfig;"
 
 customSlots:
   logging_config:

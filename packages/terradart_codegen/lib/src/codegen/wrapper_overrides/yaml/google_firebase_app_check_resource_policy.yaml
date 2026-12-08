@@ -92,4 +92,4 @@ dartTypeOverrides:
   enforcement_mode: AppCheckEnforcementMode
 
 extraImports:
-  - "import 'package:terradart_google/src/firebase_app_check/google_firebase_app_check_service_config.dart' show AppCheckEnforcementMode;"
+  - "import 'google_firebase_app_check_service_config.dart' show AppCheckEnforcementMode;"

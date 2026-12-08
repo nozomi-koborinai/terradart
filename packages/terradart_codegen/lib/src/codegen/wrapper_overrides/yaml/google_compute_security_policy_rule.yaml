@@ -29,7 +29,7 @@ paramOrder:
 
 extraImports:
   - "import 'package:meta/meta.dart';"
-  - "import 'package:terradart_google/src/compute/google_compute_security_policy.dart' show SecurityPolicyRuleMatchVersionedExpr, SecurityPolicyRuleRateLimitEnforceOnKey, SecurityPolicyWafExclusionOperator;"
+  - "import 'google_compute_security_policy.dart' show SecurityPolicyRuleMatchVersionedExpr, SecurityPolicyRuleRateLimitEnforceOnKey, SecurityPolicyWafExclusionOperator;"
 
 prelude: |
   /// `match` block — condition that fires this standalone rule.

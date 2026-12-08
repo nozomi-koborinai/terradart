@@ -2,8 +2,7 @@
 // Run `terradart wrap` to regenerate.
 // ignore_for_file: prefer_relative_imports
 import 'package:meta/meta.dart';
-import 'package:terradart_google/src/cloud_run/google_cloud_run_v2_service.dart'
-    show EmptyDirMedium, ScalingMode;
+import 'google_cloud_run_v2_service.dart' show EmptyDirMedium, ScalingMode;
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
