@@ -9,8 +9,8 @@
 /// authentication uses the `APPWRITE_ORGANIZATION_API_KEY` /
 /// `APPWRITE_API_KEY` environment variables (see `AppwriteProvider`).
 /// Demo literals stand in for organization / project IDs; replace them
-/// when applying for real. Sensitive constructor inputs use
-/// `TfArg.variable` (declared in `bin/infra.dart`).
+/// when applying for real. Sensitive constructor inputs use Terraform
+/// variables declared via `Stack.variable`.
 ///
 /// Run `bin/infra.dart` to synth into `tf-out/`.
 library;
@@ -43,8 +43,6 @@ final class AppwriteDemoStack extends Stack {
           ),
         ],
       ) {
-    // Declared here so the TfArg.variable references below resolve;
-    // the values themselves arrive at `terradart apply -- -var` time.
     final backupAccessKey = variable<String>(
       'backup_access_key',
       sensitive: true,

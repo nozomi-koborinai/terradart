@@ -460,7 +460,7 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['value', 'value_wo'],
     docComment:
-        'Factory wrapper for `appwrite_function_variable`.\n\nManages an Appwrite function environment variable.\n\nFunction environment variable. [value] sets exactly one of `value`\nand `value_wo`. Pass `.value(TfArg.variable(\'name\'))` so the secret\nnever enters synth output.',
+        'Factory wrapper for `appwrite_function_variable`.\n\nManages an Appwrite function environment variable.\n\nFunction environment variable. [value] sets exactly one of `value`\nand `value_wo`; both take a [Sensitive] value (such as the handle\nreturned by [Stack.variable]) so the secret never enters synth output.',
   ),
   CatalogEntry(
     tfType: 'appwrite_messaging_provider',
@@ -603,7 +603,7 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
     nestedTypes: <String>['MongoBackupStorageProvider'],
     sensitiveFields: <String>['access_key', 'secret_key'],
     docComment:
-        'Factory wrapper for `appwrite_mongo_backup_storage`.\n\nSends the backups of a dedicated Appwrite MongoDB database to a bucket you\nown rather than Appwrite\'s default storage.\n\nThe API offers no route to read this configuration back, so Terraform cannot\ndetect drift, cannot verify what the server currently has, and cannot import\nan existing configuration. Destroying this resource only removes it from\nstate; backups continue going to the last destination applied. Change the\ndestination by applying a new one.\n\nCustom MongoDB backup destination. The API has no read route, so\nTerraform cannot detect drift or import an existing configuration.\n[accessKey] / [secretKey] are sensitive — use `TfArg.variable`.',
+        'Factory wrapper for `appwrite_mongo_backup_storage`.\n\nSends the backups of a dedicated Appwrite MongoDB database to a bucket you\nown rather than Appwrite\'s default storage.\n\nThe API offers no route to read this configuration back, so Terraform cannot\ndetect drift, cannot verify what the server currently has, and cannot import\nan existing configuration. Destroying this resource only removes it from\nstate; backups continue going to the last destination applied. Change the\ndestination by applying a new one.\n\nCustom MongoDB backup destination. The API has no read route, so\nTerraform cannot detect drift or import an existing configuration.\n[accessKey] / [secretKey] take a [Sensitive] value (for example, a\nhandle returned by [Stack.variable]).',
   ),
   CatalogEntry(
     tfType: 'appwrite_mongo_backups',
@@ -806,7 +806,7 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
     nestedTypes: <String>['MysqlBackupStorageProvider'],
     sensitiveFields: <String>['access_key', 'secret_key'],
     docComment:
-        'Factory wrapper for `appwrite_mysql_backup_storage`.\n\nSends the backups of a dedicated Appwrite MySQL database to a bucket you own\nrather than Appwrite\'s default storage.\n\nThe API offers no route to read this configuration back, so Terraform cannot\ndetect drift, cannot verify what the server currently has, and cannot import\nan existing configuration. Destroying this resource only removes it from\nstate; backups continue going to the last destination applied. Change the\ndestination by applying a new one.\n\nCustom MySQL backup destination. The API has no read route, so\nTerraform cannot detect drift or import an existing configuration.\n[accessKey] / [secretKey] are sensitive — use `TfArg.variable`.',
+        'Factory wrapper for `appwrite_mysql_backup_storage`.\n\nSends the backups of a dedicated Appwrite MySQL database to a bucket you own\nrather than Appwrite\'s default storage.\n\nThe API offers no route to read this configuration back, so Terraform cannot\ndetect drift, cannot verify what the server currently has, and cannot import\nan existing configuration. Destroying this resource only removes it from\nstate; backups continue going to the last destination applied. Change the\ndestination by applying a new one.\n\nCustom MySQL backup destination. The API has no read route, so\nTerraform cannot detect drift or import an existing configuration.\n[accessKey] / [secretKey] take a [Sensitive] value (for example, a\nhandle returned by [Stack.variable]).',
   ),
   CatalogEntry(
     tfType: 'appwrite_mysql_backups',
@@ -997,7 +997,7 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
     nestedTypes: <String>['PostgresqlBackupStorageProvider'],
     sensitiveFields: <String>['access_key', 'secret_key'],
     docComment:
-        'Factory wrapper for `appwrite_postgresql_backup_storage`.\n\nSends the backups of a dedicated Appwrite PostgreSQL database to a bucket\nyou own rather than Appwrite\'s default storage.\n\nThe API offers no route to read this configuration back, so Terraform cannot\ndetect drift, cannot verify what the server currently has, and cannot import\nan existing configuration. Destroying this resource only removes it from\nstate; backups continue going to the last destination applied. Change the\ndestination by applying a new one.\n\nCustom PostgreSQL backup destination. The API has no read route, so\nTerraform cannot detect drift or import an existing configuration.\n[accessKey] / [secretKey] are sensitive — use `TfArg.variable`.',
+        'Factory wrapper for `appwrite_postgresql_backup_storage`.\n\nSends the backups of a dedicated Appwrite PostgreSQL database to a bucket\nyou own rather than Appwrite\'s default storage.\n\nThe API offers no route to read this configuration back, so Terraform cannot\ndetect drift, cannot verify what the server currently has, and cannot import\nan existing configuration. Destroying this resource only removes it from\nstate; backups continue going to the last destination applied. Change the\ndestination by applying a new one.\n\nCustom PostgreSQL backup destination. The API has no read route, so\nTerraform cannot detect drift or import an existing configuration.\n[accessKey] / [secretKey] take a [Sensitive] value (for example, a\nhandle returned by [Stack.variable]).',
   ),
   CatalogEntry(
     tfType: 'appwrite_postgresql_backups',
@@ -1583,7 +1583,7 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['value', 'value_wo'],
     docComment:
-        'Factory wrapper for `appwrite_site_variable`.\n\nManages an Appwrite site environment variable.\n\nSite environment variable. [value] sets exactly one of `value` and\n`value_wo`. Pass `.value(TfArg.variable(\'name\'))` so the secret never\nenters synth output.',
+        'Factory wrapper for `appwrite_site_variable`.\n\nManages an Appwrite site environment variable.\n\nSite environment variable. [value] sets exactly one of `value` and\n`value_wo`; both take a [Sensitive] value (such as the handle returned\nby [Stack.variable]) so the secret never enters synth output.',
   ),
   CatalogEntry(
     tfType: 'appwrite_storage_bucket',

@@ -16,8 +16,8 @@ const Set<String> _googleComputeBackendServiceSignedUrlKeySensitive = <String>{
 /// A key for signing Cloud CDN signed URLs for Backend Services.
 ///
 /// Cloud CDN signed-URL key on a [GoogleComputeBackendService].
-/// [keyValue] is a 128-bit RFC 4648 §5 base64url secret — pass it via
-/// [TfArg.variable], not a literal (synth rejects sensitive literals).
+/// [keyValue] is a 128-bit RFC 4648 §5 base64url secret — pass a
+/// [Sensitive] value such as a handle returned by [Stack.variable].
 final class GoogleComputeBackendServiceSignedUrlKey extends Resource {
   static const String tfType = 'google_compute_backend_service_signed_url_key';
 

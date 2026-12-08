@@ -34,8 +34,6 @@ final class CryptoStack extends Stack {
           const TimeProvider(),
         ],
       ) {
-    // Declared here so the TfArg.variable references below resolve;
-    // the values themselves arrive at `terradart apply -- -var` time.
     final kmsSecretPlaintext = variable<String>(
       'kms_secret_plaintext',
       sensitive: true,
@@ -173,7 +171,7 @@ final class CryptoStack extends Stack {
       GoogleKmsSecretCiphertext(
         'payments_secret',
         cryptoKey: paymentsKey.ref,
-        // Schema-sensitive — must be a Terraform variable (see bin/infra.dart).
+        // Schema-sensitive — must be a Terraform variable.
         plaintext: kmsSecretPlaintext,
         dependsOn: [...apiDeps, paymentsKey],
       ),
