@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'lane_surface.dart';
+import 'quickstart_slugs.dart';
 import 'wrap_lanes.dart';
 
 const incompleteQuickstartTfOutExit = 2;
@@ -240,16 +241,11 @@ Map<String, String> renderPages(Map<String, List<String>> tfTypeToExamples) {
 
 Map<String, List<String>> _walkTfOuts() {
   final map = <String, Set<String>>{};
-  final dirs = Directory('examples').listSync().whereType<Directory>().toList()
-    ..sort((a, b) => a.path.compareTo(b.path));
+  final slugs = quickstartSlugs();
   var seen = 0;
-  var quickstarts = 0;
   final missing = <String>[];
-  for (final dir in dirs) {
-    final slug = dir.path.split(Platform.pathSeparator).last;
-    if (!slug.endsWith('_quickstart')) continue;
-    quickstarts++;
-    final tfJson = File('${dir.path}/tf-out/main.tf.json');
+  for (final slug in slugs) {
+    final tfJson = File('examples/$slug/tf-out/main.tf.json');
     if (!tfJson.existsSync()) {
       missing.add(slug);
       continue;
@@ -265,9 +261,9 @@ Map<String, List<String>> _walkTfOuts() {
       }
     }
   }
-  if (seen < quickstarts) {
+  if (seen < slugs.length) {
     print(
-      'render_coverage_page: tf-out present for only $seen of $quickstarts '
+      'render_coverage_page: tf-out present for only $seen of ${slugs.length} '
       'quickstarts — run `dart tool/example_synth_gates.dart '
       '--skip-validate` first (missing: ${missing.take(5).join(', ')}'
       '${missing.length > 5 ? ', …' : ''}).',

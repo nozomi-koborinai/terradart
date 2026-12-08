@@ -72,6 +72,16 @@ TraversalExpr? singleReference(Expr expr) {
   return null;
 }
 
+TraversalExpr? traversalOf(String? source) {
+  if (source == null) return null;
+  try {
+    final e = parseHclExpression(source);
+    return e is TraversalExpr ? e : null;
+  } on HclParseException {
+    return null;
+  }
+}
+
 sealed class ReferenceTarget {
   const ReferenceTarget();
 }

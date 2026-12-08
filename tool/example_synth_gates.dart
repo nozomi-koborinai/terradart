@@ -6,6 +6,7 @@ import 'package:yaml/yaml.dart';
 
 import 'example_synth_env.dart';
 import 'lane_surface.dart';
+import 'quickstart_slugs.dart';
 import 'readme_excerpts.dart';
 import 'validate_engine.dart';
 import 'wrap_lanes.dart';
@@ -31,7 +32,7 @@ Future<void> runExampleSynthGates(
   List<String> errors, {
   bool skipValidate = false,
 }) async {
-  final quickstarts = _quickstartSlugs();
+  final quickstarts = quickstartSlugs();
   final synthByExample = <String, Map<String, dynamic>>{};
   final allResourceTypes = <String>{};
   final allDataTypes = <String>{};
@@ -166,16 +167,6 @@ Future<void> _checkValidate(
     '${quickstarts.length} quickstarts OK (${counts.join(', ')})'
     '${skipped.isEmpty ? '' : '; skipped ${skipped.join(', ')} (provider not on the OpenTofu registry, no terraform on PATH)'}',
   );
-}
-
-List<String> _quickstartSlugs() {
-  return Directory('examples')
-      .listSync()
-      .whereType<Directory>()
-      .map((d) => d.path.split(Platform.pathSeparator).last)
-      .where((name) => name.endsWith('_quickstart'))
-      .toList()
-    ..sort();
 }
 
 Future<Map<String, dynamic>?> synthExample(

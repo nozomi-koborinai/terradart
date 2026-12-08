@@ -6,8 +6,10 @@ import 'package:terradart_migrate/terradart_migrate.dart';
 import 'package:yaml/yaml.dart';
 
 import 'example_synth_gates.dart' show synthExample;
-import 'migrate_shape_fixtures.dart';
+import 'json_diff.dart';
 import 'lane_surface.dart';
+import 'migrate_shape_fixtures.dart';
+import 'quickstart_slugs.dart';
 import 'wrap_lanes.dart';
 
 const _ledgerPath = 'tool/migrate_roundtrip_debt.yaml';
@@ -46,7 +48,7 @@ Future<bool> runMigrateRoundtripGates(
     for (final m in allMigrateManifests) shapeFixtureSlug(m.package): m,
   };
   final slugs = [
-    ..._quickstartSlugs(),
+    ...quickstartSlugs(),
     ...shapeFixtures.keys,
   ].where((s) => only == null || only.contains(s));
 
@@ -303,7 +305,14 @@ analyzer:
       File('${temp.path}/out/$slug.json').readAsStringSync(),
     );
     final diffs = <String>[];
-    _diff(expected[slug], actual, r'$', diffs);
+    diffJson(
+      expected[slug],
+      actual,
+      r'$',
+      diffs,
+      expectedLabel: 'expected',
+      actualLabel: 'migrated',
+    );
     if (diffs.isEmpty) {
       okCount++;
     } else {
@@ -375,42 +384,6 @@ Map<String, dynamic> _withoutKept(
   return out;
 }
 
-void _diff(Object? expected, Object? actual, String path, List<String> out) {
-  if (out.length >= 50) return;
-  if (expected is Map && actual is Map) {
-    for (final key in expected.keys) {
-      if (!actual.containsKey(key)) {
-        out.add('$path.$key: missing in migrated synth');
-        continue;
-      }
-      _diff(expected[key], actual[key], '$path.$key', out);
-    }
-    for (final key in actual.keys) {
-      if (!expected.containsKey(key)) {
-        out.add('$path.$key: unexpected in migrated synth');
-      }
-    }
-    return;
-  }
-  if (expected is List && actual is List) {
-    if (expected.length != actual.length) {
-      out.add(
-        '$path: ${expected.length} elements expected, ${actual.length} migrated',
-      );
-      return;
-    }
-    for (var i = 0; i < expected.length; i++) {
-      _diff(expected[i], actual[i], '$path[$i]', out);
-    }
-    return;
-  }
-  if (expected != actual || expected.runtimeType != actual.runtimeType) {
-    out.add(
-      '$path: expected ${jsonEncode(expected)}, migrated ${jsonEncode(actual)}',
-    );
-  }
-}
-
 Map<String, Map<String, String>> _loadLedger(File file) {
   if (!file.existsSync()) return const {};
   final doc = loadYaml(file.readAsStringSync());
@@ -440,14 +413,4 @@ Map<String, Map<String, String>> _loadLedger(File file) {
     }
   }
   return out;
-}
-
-List<String> _quickstartSlugs() {
-  return Directory('examples')
-      .listSync()
-      .whereType<Directory>()
-      .map((d) => d.path.split(Platform.pathSeparator).last)
-      .where((name) => name.endsWith('_quickstart'))
-      .toList()
-    ..sort();
 }

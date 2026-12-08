@@ -521,7 +521,7 @@ final class ReferenceRewriter {
     for (final element in list.elements) {
       final text = element.constantString;
       if (text != null) {
-        final t = _traversalOf(text);
+        final t = traversalOf(text);
         if (t == null) {
           out.add(element);
           continue;
@@ -735,14 +735,5 @@ final class ReferenceRewriter {
       });
     }
     return out;
-  }
-}
-
-TraversalExpr? _traversalOf(String source) {
-  try {
-    final e = parseHclExpression(source);
-    return e is TraversalExpr ? e : null;
-  } on HclParseException {
-    return null;
   }
 }
