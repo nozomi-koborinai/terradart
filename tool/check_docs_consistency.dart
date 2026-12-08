@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:pub_semver/pub_semver.dart';
 
 import 'doc_expectations.dart';
+import 'quickstart_slugs.dart';
 
 /// Fixed files checked for stale `0.<n>.x` version lines and `^0.<n>.<p>`
 /// carets; `tool/bump_version.sh`'s bare-minor sweep must cover this exact set
@@ -140,7 +141,7 @@ Future<void> main(List<String> args) async {
     _checkCaretMinor(errors, minor, template);
   }
 
-  for (final example in _exampleDirs()) {
+  for (final example in quickstartSlugs()) {
     final pubspec = File('examples/$example/pubspec.yaml');
     if (!pubspec.existsSync()) continue;
     final text = pubspec.readAsStringSync();
@@ -407,15 +408,6 @@ List<String> _proseFiles() {
         (p.endsWith('.md') || p.endsWith('.mdx') || p.endsWith('.astro')),
   );
   return files..sort();
-}
-
-List<String> _exampleDirs() {
-  return Directory('examples')
-      .listSync()
-      .whereType<Directory>()
-      .map((d) => d.path.split('/').last)
-      .where((name) => name.endsWith('_quickstart'))
-      .toList();
 }
 
 List<String> _exampleReadmes() {

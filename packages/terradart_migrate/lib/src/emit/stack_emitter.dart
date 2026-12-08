@@ -1723,7 +1723,7 @@ final class StackEmitter {
       final e = values[key];
       if (e == null) throw MigrateBlocker('moved block has no "$key"');
       final text = e.constantString;
-      final t = text != null ? _traversalOf(text) : singleReference(e);
+      final t = text != null ? traversalOf(text) : singleReference(e);
       if (t == null) {
         throw MigrateBlocker('moved.$key = ${hclSource(e)} is not an address');
       }
@@ -1912,7 +1912,7 @@ final class StackEmitter {
           }
           final refs = <String>[];
           for (final e in v.elements) {
-            final t = singleReference(e) ?? _traversalOf(e.constantString);
+            final t = singleReference(e) ?? traversalOf(e.constantString);
             final c = t == null ? null : classifyTraversal(t);
             if (c is! BlockReference) {
               throw MigrateBlocker(
@@ -2506,20 +2506,10 @@ final class StackEmitter {
 void _addAddresses(Expr list, Set<String> out) {
   if (list is! TupleExpr) return;
   for (final e in list.elements) {
-    final t = singleReference(e) ?? _traversalOf(e.constantString);
+    final t = singleReference(e) ?? traversalOf(e.constantString);
     final c = t == null ? null : classifyTraversal(t);
     if (c is BlockReference) out.add(c.address);
     if (c is ModuleReference) out.add(c.address);
-  }
-}
-
-TraversalExpr? _traversalOf(String? source) {
-  if (source == null) return null;
-  try {
-    final e = parseHclExpression(source);
-    return e is TraversalExpr ? e : null;
-  } on HclParseException {
-    return null;
   }
 }
 

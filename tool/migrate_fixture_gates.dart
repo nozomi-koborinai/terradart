@@ -6,6 +6,7 @@ import 'package:path/path.dart' as p;
 import 'package:terradart_hcl/terradart_hcl.dart';
 import 'package:terradart_migrate/terradart_migrate.dart';
 
+import 'json_diff.dart';
 import 'lane_surface.dart';
 import 'migrate_fixture_pins.dart';
 import 'validate_engine.dart' show kPluginCacheEnv;
@@ -349,11 +350,13 @@ Future<({bool ok, String out, String err})> _mergeEnvGate({
         continue;
       }
       final diffs = <String>[];
-      _diff(
+      diffJson(
         jsonDecode(before.readAsStringSync()),
         jsonDecode(after.readAsStringSync()),
         r'$',
         diffs,
+        expectedLabel: 'before',
+        actualLabel: 'after',
       );
       if (diffs.isNotEmpty) {
         errors.add(
@@ -417,34 +420,6 @@ Future<bool> _build(
     if (!passed) return false;
   }
   return true;
-}
-
-void _diff(Object? a, Object? b, String path, List<String> out) {
-  if (a is Map && b is Map) {
-    for (final key in {...a.keys, ...b.keys}) {
-      if (!a.containsKey(key)) {
-        out.add('$path.$key: only after the merge');
-      } else if (!b.containsKey(key)) {
-        out.add('$path.$key: only before the merge');
-      } else {
-        _diff(a[key], b[key], '$path.$key', out);
-      }
-    }
-    return;
-  }
-  if (a is List && b is List) {
-    if (a.length != b.length) {
-      out.add('$path: ${a.length} entries before, ${b.length} after');
-      return;
-    }
-    for (var i = 0; i < a.length; i++) {
-      _diff(a[i], b[i], '$path[$i]', out);
-    }
-    return;
-  }
-  if (jsonEncode(a) != jsonEncode(b)) {
-    out.add('$path: ${jsonEncode(a)} before, ${jsonEncode(b)} after');
-  }
 }
 
 Future<({bool ok, String out, String err})> _gate(

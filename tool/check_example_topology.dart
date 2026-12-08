@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:yaml/yaml.dart';
 
 import 'example_synth_gates.dart';
+import 'quickstart_slugs.dart';
 
 Future<void> main(List<String> args) async {
   final reuseTfOut = args.contains('--reuse-tf-out');
@@ -16,14 +17,7 @@ Future<void> main(List<String> args) async {
   final strict = config.strict;
   final mustBeReferenced = config.mustBeReferenced;
 
-  final quickstarts =
-      Directory('examples')
-          .listSync()
-          .whereType<Directory>()
-          .map((d) => d.path.split(Platform.pathSeparator).last)
-          .where((name) => name.endsWith('_quickstart'))
-          .toList()
-        ..sort();
+  final quickstarts = quickstartSlugs();
 
   var strictViolations = 0;
 
