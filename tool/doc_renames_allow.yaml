@@ -23,6 +23,16 @@ notApi:
 # Mentions that are not the Dart symbol: path (or directory ending in /) to
 # symbol to reason.
 mentions:
+  packages/terradart_core/README.md:
+    TfArg.variable: documents the low-level runtime API and generated enum extension type shape
+  packages/terradart_core/lib/src/ref_to.dart:
+    TfArg.variable: documents passing a whole-list variable to RefToList
+  packages/terradart_core/lib/src/synth/synth_issue.dart:
+    TfArg.variable: UndeclaredVariable dartdoc explains how an undeclared variable reference can arise
+  packages/terradart_core/lib/src/tf_arg.dart:
+    TfArg.variable: Sensitive.variable dartdoc cross-references TfArg.variable
+  packages/terradart_core/lib/src/tf_ref.dart:
+    TfRef.resource: ResourceRef dartdoc names its factory constructor
   packages/terradart_google/lib/src/clouddeploy/google_clouddeploy_custom_target_type.dart:
     Target: the upstream description names the Cloud Deploy API resource
   packages/terradart_google/lib/src/clouddeploy/google_clouddeploy_target.dart:
@@ -31,3 +41,5 @@ mentions:
     Template: the upstream description names the Model Armor API resource
   packages/terradart_google/lib/src/monitoring/google_monitoring_dashboard.dart:
     Settings: the Cloud Console menu path `Settings -> JSON`
+  website/src/content/docs/docs/upgrading.md:
+    TfArg.variable: 0.31 -> 0.32 upgrade snippet contrasts `region` with `// was TfArg.variable('region')`

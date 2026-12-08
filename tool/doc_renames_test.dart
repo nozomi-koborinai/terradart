@@ -662,7 +662,8 @@ final class Foo extends Resource {
     });
   });
 
-  test('renameScanTargets includes committed .agents/skills docs', () {
+  test('renameScanTargets includes committed .agents/skills docs and '
+      'example/cookbook bin dirs', () {
     final targets = renameScanTargets(Directory.current.path);
     expect(
       targets.docs,
@@ -671,7 +672,65 @@ final class Foo extends Resource {
         '.agents/skills/terradart-tighten-example-topology/SKILL.md',
       ]),
     );
+    expect(
+      targets.libs,
+      containsAll([
+        'examples/appwrite_quickstart/bin',
+        'examples/appwrite_quickstart/lib',
+        'examples/kms_quickstart/lib',
+      ]),
+    );
   });
+
+  test('allComments scans //, /// and /* */ comments and ignores strings', () {
+    const source = '''
+/// Doc mention of `TfArg.variable`.
+final url = 'https://example.com/TfArg.variable';
+// Declared here so the TfArg.variable references below resolve.
+final x = 1; // Trailing mention of TfRef.resource.
+/* Block mention of `TfArg.variable`. */
+''';
+    expect(
+      staleMentions(
+        'example.dart',
+        source,
+        supersededSymbols,
+        allComments: true,
+      ),
+      [
+        (file: 'example.dart', line: 1, symbol: 'TfArg.variable'),
+        (file: 'example.dart', line: 3, symbol: 'TfArg.variable'),
+        (file: 'example.dart', line: 4, symbol: 'TfRef.resource'),
+        (file: 'example.dart', line: 5, symbol: 'TfArg.variable'),
+      ],
+    );
+  });
+
+  test(
+    'checkDocRenames flags superseded symbols in example // comments',
+    () async {
+      final tmp = Directory.systemTemp.createTempSync('doc_renames_ex_');
+      addTearDown(() => tmp.deleteSync(recursive: true));
+      final exLib = Directory(p.join(tmp.path, 'examples', 'demo', 'lib'))
+        ..createSync(recursive: true);
+      final file = File(p.join(exLib.path, 'main.dart'))
+        ..writeAsStringSync('''
+// Declared here so the TfArg.variable references below resolve.
+final x = 'TfArg.variable';
+''');
+      final rel = p.relative(file.path, from: Directory.current.path);
+      expect(
+        await checkDocRenames(
+          Directory.current.path,
+          docs: const [],
+          libs: [exLib.path],
+          allow: (notApi: const {}, mentions: const {}),
+          released: false,
+        ),
+        [startsWith('$rel:1: `TfArg.variable` was superseded')],
+      );
+    },
+  );
 
   test('no doc names a symbol the public API removed', () async {
     final failures = await checkDocRenames(Directory.current.path);
