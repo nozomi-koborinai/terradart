@@ -62,6 +62,7 @@ export 'src/arcregionswitch/aws_arcregionswitch_plan.dart'
         ArcregionswitchPlanStep,
         ArcregionswitchPlanTriggers,
         ArcregionswitchPlanUngracefulBehavior,
+        ArcregionswitchPlanWaitElbTargetGroupHealthy,
         ArcregionswitchPlanWorkflow,
         ArcregionswitchPlanWorkflowTargetAction,
         AwsArcregionswitchPlan;

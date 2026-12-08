@@ -5,7 +5,10 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 /// Sensitive field paths for `aws_arcregionswitch_plan`.
-const Set<String> _awsArcregionswitchPlanSensitive = <String>{};
+const Set<String> _awsArcregionswitchPlanSensitive = <String>{
+  'workflow.step.custom_action_lambda_config.lambda.payload',
+  'workflow.step.parallel_config.step.custom_action_lambda_config.lambda.payload',
+};
 
 /// Arcregionswitch Plan Recovery enum for `recovery_approach`.
 extension type const ArcregionswitchPlanRecoveryApproach._(TfArg<String> _)
@@ -773,6 +776,7 @@ final class ArcregionswitchPlanLambda {
     required this.arn,
     this.crossAccountRole,
     this.externalId,
+    this.payload,
   });
 
   final TfArg<String> arn;
@@ -781,11 +785,14 @@ final class ArcregionswitchPlanLambda {
 
   final TfArg<String>? externalId;
 
+  final Sensitive<String>? payload;
+
   @internal
   Map<String, Object?> encode() => {
     'arn': arn.toTfJson(),
     'cross_account_role': ?crossAccountRole?.toTfJson(),
     'external_id': ?externalId?.toTfJson(),
+    'payload': ?payload?.toTfJson(),
   };
 }
 
@@ -932,6 +939,7 @@ final class ArcregionswitchPlanEc2AsgCapacityIncreaseConfig {
     required this.capacityMonitoringApproach,
     this.targetPercent,
     this.timeoutMinutes,
+    this.waitElbTargetGroupHealthy,
     this.asg,
     this.ungraceful,
   });
@@ -943,6 +951,8 @@ final class ArcregionswitchPlanEc2AsgCapacityIncreaseConfig {
 
   final TfArg<num>? timeoutMinutes;
 
+  final ArcregionswitchPlanWaitElbTargetGroupHealthy? waitElbTargetGroupHealthy;
+
   final List<ArcregionswitchPlanAsg>? asg;
 
   final List<ArcregionswitchPlanEc2AsgCapacityIncreaseConfigUngraceful>?
@@ -953,6 +963,7 @@ final class ArcregionswitchPlanEc2AsgCapacityIncreaseConfig {
     'capacity_monitoring_approach': capacityMonitoringApproach.toTfJson(),
     'target_percent': ?targetPercent?.toTfJson(),
     'timeout_minutes': ?timeoutMinutes?.toTfJson(),
+    'wait_elb_target_group_healthy': ?waitElbTargetGroupHealthy?.toTfJson(),
     if (asg != null) 'asg': [for (final e in asg!) e.encode()],
     if (ungraceful != null)
       'ungraceful': [for (final e in ungraceful!) e.encode()],
@@ -987,6 +998,31 @@ extension type const ArcregionswitchPlanEc2AsgCapacityIncreaseConfigCapacityMoni
     ArcregionswitchPlanEc2AsgCapacityIncreaseConfigCapacityMonitoringApproach
   >
   values = [sampledmaxinlast24hours, autoscalingmaxinlast24hours];
+}
+
+/// `wait_elb_target_group_healthy` — derived from the provider schema description.
+extension type const ArcregionswitchPlanWaitElbTargetGroupHealthy._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  ArcregionswitchPlanWaitElbTargetGroupHealthy.variable(String name)
+    : this._(TfArg.variable(name));
+  ArcregionswitchPlanWaitElbTargetGroupHealthy.expression(String template)
+    : this._(TfArg.expression(template));
+  const ArcregionswitchPlanWaitElbTargetGroupHealthy.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const enabled = ArcregionswitchPlanWaitElbTargetGroupHealthy._(
+    TfArgLiteral('enabled'),
+  );
+  static const disabled = ArcregionswitchPlanWaitElbTargetGroupHealthy._(
+    TfArgLiteral('disabled'),
+  );
+
+  static const List<ArcregionswitchPlanWaitElbTargetGroupHealthy> values = [
+    enabled,
+    disabled,
+  ];
 }
 
 /// Typed helper for the `workflow.step.ec2_asg_capacity_increase_config.asg` block of
@@ -1040,6 +1076,7 @@ final class ArcregionswitchPlanEcsCapacityIncreaseConfig {
     required this.capacityMonitoringApproach,
     this.targetPercent,
     this.timeoutMinutes,
+    this.waitElbTargetGroupHealthy,
     this.service,
     this.ungraceful,
   });
@@ -1051,6 +1088,8 @@ final class ArcregionswitchPlanEcsCapacityIncreaseConfig {
 
   final TfArg<num>? timeoutMinutes;
 
+  final ArcregionswitchPlanWaitElbTargetGroupHealthy? waitElbTargetGroupHealthy;
+
   final List<ArcregionswitchPlanService>? service;
 
   final List<ArcregionswitchPlanEc2AsgCapacityIncreaseConfigUngraceful>?
@@ -1061,6 +1100,7 @@ final class ArcregionswitchPlanEcsCapacityIncreaseConfig {
     'capacity_monitoring_approach': capacityMonitoringApproach.toTfJson(),
     'target_percent': ?targetPercent?.toTfJson(),
     'timeout_minutes': ?timeoutMinutes?.toTfJson(),
+    'wait_elb_target_group_healthy': ?waitElbTargetGroupHealthy?.toTfJson(),
     if (service != null) 'service': [for (final e in service!) e.encode()],
     if (ungraceful != null)
       'ungraceful': [for (final e in ungraceful!) e.encode()],
@@ -1893,6 +1933,7 @@ final class AwsArcregionswitchPlan extends Resource {
     TfArg<num>? recoveryTimeObjectiveMinutes,
     TfArg<String>? region,
     required TfArg<List<String>> regions,
+    TfArg<bool>? serviceQuotaChecksEnabled,
     TfArg<Map<String, String>>? tags,
     List<ArcregionswitchPlanAssociatedAlarms>? associatedAlarms,
     List<ArcregionswitchPlanReportConfiguration>? reportConfiguration,
@@ -1913,6 +1954,7 @@ final class AwsArcregionswitchPlan extends Resource {
            'recovery_time_objective_minutes': ?recoveryTimeObjectiveMinutes,
            'region': ?region,
            'regions': regions,
+           'service_quota_checks_enabled': ?serviceQuotaChecksEnabled,
            'tags': ?tags,
            if (associatedAlarms != null)
              'associated_alarms': TfArg.literal([
@@ -1971,6 +2013,10 @@ final class AwsArcregionswitchPlan extends Resource {
   /// Reference to `regions` attribute.
   TfRef<List<String>> get regions =>
       TfRef.attribute<List<String>>(this, 'regions');
+
+  /// Reference to `service_quota_checks_enabled` attribute.
+  TfRef<bool> get serviceQuotaChecksEnabled =>
+      TfRef.attribute<bool>(this, 'service_quota_checks_enabled');
 
   /// Reference to `tags` attribute.
   TfRef<Map<String, String>> get tags =>
