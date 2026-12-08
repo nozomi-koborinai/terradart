@@ -6,7 +6,7 @@ deriveOutputGetters: true
 
 extraImports:
   - "import 'package:meta/meta.dart';"
-  - "import 'package:terradart_google/src/dns/google_dns_managed_zone.dart' show ForwardingPath;"
+  - "import 'google_dns_managed_zone.dart' show ForwardingPath;"
 
 prelude: |
   @immutable

@@ -96,14 +96,12 @@ void main() {
         checked++;
       }
 
-      // ignore: avoid_print
-      print(
+      stdout.writeln(
         'CONVERGENCE TRACER: checked=$checked skipped=$skipped '
         'mismatches=${mismatches.length}',
       );
       for (final m in mismatches) {
-        // ignore: avoid_print
-        print('  MISMATCH $m');
+        stdout.writeln('  MISMATCH $m');
       }
       expect(true, isTrue);
     },
@@ -162,8 +160,7 @@ void main() {
         if (diffs.isNotEmpty) offenders.add('$tfType -> ${diffs.join('; ')}');
       }
 
-      // ignore: avoid_print
-      print(
+      stdout.writeln(
         'CONVERGENCE (kind+outputDir+stub): skipped=$skipped '
         '(no schema fixture)',
       );

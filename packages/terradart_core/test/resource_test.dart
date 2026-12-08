@@ -34,6 +34,12 @@ void main() {
     test('default sensitiveFields is empty', () {
       final r = _FakeResource('main', name: const TfArgLiteral('hello'));
       expect(r.sensitiveFields, isEmpty);
+      expect(sensitiveFieldsOf(r), isEmpty);
+    });
+
+    test('sensitiveFieldsOf returns the resource sensitive field paths', () {
+      final r = FakeSecretVersion('main', argMap: const {});
+      expect(sensitiveFieldsOf(r), {'secret_data'});
     });
 
     test('lifecycle is exposed', () {

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:terradart_hcl/terradart_hcl.dart';
 
 const _mainTf = r'''
@@ -27,13 +29,11 @@ void main() {
   final module = TfModule.fromHcl(_mainTf, fileName: 'main.tf');
 
   for (final variable in module.variables) {
-    // ignore: avoid_print
-    print('variable ${variable.name}');
+    stdout.writeln('variable ${variable.name}');
   }
   for (final resource in module.resources) {
     final args = resource.body.attributes.map((a) => a.name).join(', ');
-    // ignore: avoid_print
-    print('resource ${resource.address}: $args');
+    stdout.writeln('resource ${resource.address}: $args');
   }
 
   final worker = module.resource(
@@ -41,9 +41,7 @@ void main() {
     'orders_worker',
   )!;
   final ref = worker.argument('topic')! as TraversalExpr;
-  // ignore: avoid_print
-  print('orders_worker.topic references ${ref.dottedPath}');
+  stdout.writeln('orders_worker.topic references ${ref.dottedPath}');
 
-  // ignore: avoid_print
-  print(const HclWriter().writeEntry(worker.block));
+  stdout.writeln(const HclWriter().writeEntry(worker.block));
 }

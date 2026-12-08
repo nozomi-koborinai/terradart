@@ -379,8 +379,7 @@ enum _Source { terraform, environment, dartDefine }
       ResourceRef() => throw StateError('unreachable: checked in addConstant'),
     };
     final address = ref.bareAddress;
-    // ignore: invalid_use_of_protected_member
-    if (owner is Resource && owner.sensitiveFields.contains(attr)) {
+    if (owner is Resource && sensitiveFieldsOf(owner).contains(attr)) {
       return fail(
         'it reads $address, a sensitive field; a secret never becomes a '
         "Dart constant. Use addOutput('<name>', <attribute>, sensitive: true) "

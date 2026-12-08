@@ -2,8 +2,7 @@
 // Run `terradart wrap` to regenerate.
 // ignore_for_file: prefer_relative_imports
 import 'package:meta/meta.dart';
-import 'package:terradart_google/src/dns/google_dns_managed_zone.dart'
-    show ForwardingPath;
+import 'google_dns_managed_zone.dart' show ForwardingPath;
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;

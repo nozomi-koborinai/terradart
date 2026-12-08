@@ -315,8 +315,7 @@ abstract final class StackValidator {
 
   static Iterable<SynthIssue> _sensitiveLiterals(Stack stack) sync* {
     for (final r in [...stack.resources, ...stack.dataSources]) {
-      // ignore: invalid_use_of_protected_member
-      final sensitive = r.sensitiveFields;
+      final sensitive = sensitiveFieldsOf(r);
       if (sensitive.isEmpty) continue;
       for (final field in sensitiveLiteralFields(r.argMap, sensitive)) {
         yield SensitiveLiteral(address: r.tfAddress, field: field);
@@ -346,8 +345,7 @@ abstract final class StackValidator {
           when _isSensitive(owner, attr):
         return '${owner.tfAddress}.$attr';
       case ResourceRef(:final Resource owner)
-          // ignore: invalid_use_of_protected_member
-          when owner.sensitiveFields.isNotEmpty:
+          when sensitiveFieldsOf(owner).isNotEmpty:
         return owner.tfAddress;
       default:
         break;
@@ -374,8 +372,7 @@ abstract final class StackValidator {
   );
 
   static bool _isSensitive(Resource block, String attr) =>
-      // ignore: invalid_use_of_protected_member
-      block.sensitiveFields.any((f) => f == attr || f.startsWith('$attr.'));
+      sensitiveFieldsOf(block).any((f) => f == attr || f.startsWith('$attr.'));
 
   static List<String> sensitiveLiteralFields(
     Map<String, TfArg<dynamic>?> argMap,

@@ -2,7 +2,7 @@
 // Run `terradart wrap` to regenerate.
 // ignore_for_file: prefer_relative_imports
 import 'package:meta/meta.dart';
-import 'package:terradart_google/src/compute/google_compute_security_policy.dart'
+import 'google_compute_security_policy.dart'
     show
         SecurityPolicyRuleMatchVersionedExpr,
         SecurityPolicyRuleRateLimitEnforceOnKey,

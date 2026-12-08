@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:terradart_hcl/terradart_hcl.dart';
 import 'package:terradart_migrate/terradart_migrate.dart';
 
@@ -27,8 +29,6 @@ void main() {
   final module = TfModule.fromHcl(_mainTf, fileName: 'main.tf');
   final result = migrateModule(module, name: 'orders');
 
-  // ignore: avoid_print
-  print(result.report.renderText());
-  // ignore: avoid_print
-  print(result.stackSource);
+  stdout.writeln(result.report.renderText());
+  stdout.writeln(result.stackSource);
 }

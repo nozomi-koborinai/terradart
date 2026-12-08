@@ -222,8 +222,7 @@ void main() {
     );
     File(tsvPath).writeAsStringSync(rows.join('\n'));
 
-    // ignore: avoid_print
-    print(
+    stdout.writeln(
       [
         'ENUM DERIVATION PROBE:',
         'files-with-hand-enums=$withHandEnums (skipped-no-schema=$skipped)',
@@ -236,12 +235,10 @@ void main() {
       ].join(' '),
     );
     if (flipCandidates.isNotEmpty) {
-      // ignore: avoid_print
-      print('FLIP CANDIDATES: ${(flipCandidates..sort()).join(', ')}');
+      stdout.writeln('FLIP CANDIDATES: ${(flipCandidates..sort()).join(', ')}');
     }
     if (gateOnWithHandEnums.isNotEmpty) {
-      // ignore: avoid_print
-      print(
+      stdout.writeln(
         'GATE-ON WITH HAND ENUMS (E=exact/M=member-drift/N=name-drift/'
         'X=not-derivable): ${(gateOnWithHandEnums..sort()).join('; ')}',
       );

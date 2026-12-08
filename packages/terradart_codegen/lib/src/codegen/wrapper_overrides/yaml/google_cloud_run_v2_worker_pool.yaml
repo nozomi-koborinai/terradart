@@ -13,7 +13,7 @@ dartTypeOverrides:
 
 extraImports:
   - "import 'package:meta/meta.dart';"
-  - "import 'package:terradart_google/src/cloud_run/google_cloud_run_v2_service.dart' show EmptyDirMedium, ScalingMode;"
+  - "import 'google_cloud_run_v2_service.dart' show EmptyDirMedium, ScalingMode;"
 
 prelude: |
   /// Launch stage for `google_cloud_run_v2_worker_pool.launch_stage`. Shares
