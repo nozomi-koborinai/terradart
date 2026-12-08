@@ -3,8 +3,8 @@
 ///
 /// No Appwrite credentials are required for synth — authentication is an
 /// apply-time concern (`APPWRITE_*` env vars). Sensitive constructor
-/// inputs use `TfArg.variable` and are declared here for
-/// `terraform validate`.
+/// inputs use Terraform variables declared via `Stack.variable` in
+/// `AppwriteDemoStack`.
 library;
 
 import 'package:terradart_core/terradart_core.dart';

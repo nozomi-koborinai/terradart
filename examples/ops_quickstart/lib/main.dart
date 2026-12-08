@@ -23,8 +23,6 @@ final class AuditPipelineStack extends Stack {
           GoogleProvider(project: projectId, region: 'asia-northeast1'),
         ],
       ) {
-    // Declared here so the TfArg.variable references below resolve;
-    // the values themselves arrive at `terradart apply -- -var` time.
     final opsFolderId = variable<String>('ops_folder_id');
     final opsOrganizationId = variable<String>('ops_organization_id');
 

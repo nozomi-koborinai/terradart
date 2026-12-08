@@ -572,14 +572,15 @@ final class PrivatecaCertificatePolicyIds {
 ///   location: .literal('us-central1'),
 ///   tier: .devops,
 /// ));
+/// final leafCertCsrPem = variable<String>('leaf_cert_csr_pem');
 /// GooglePrivatecaCertificate(
 ///   'leaf_cert',
-///   name: TfArg.literal('app-leaf-cert'),
+///   name: .literal('app-leaf-cert'),
 ///   pool: caPool.ref,
-///   location: TfArg.literal('us-central1'),
-///   certificateAuthority: TfArg.literal('app-root-ca'),
-///   lifetime: TfArg.literal('86400s'),
-///   request: .pemCsr(TfArg.variable('leaf_cert_csr_pem')),
+///   location: .literal('us-central1'),
+///   certificateAuthority: .literal('app-root-ca'),
+///   lifetime: .literal('86400s'),
+///   request: .pemCsr(leafCertCsrPem),
 /// );
 /// ```
 final class GooglePrivatecaCertificate extends Resource {

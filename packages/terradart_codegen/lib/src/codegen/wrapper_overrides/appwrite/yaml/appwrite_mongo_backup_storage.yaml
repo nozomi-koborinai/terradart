@@ -7,4 +7,5 @@ deriveExactlyOne: true
 curatedDoc: |-
   /// Custom MongoDB backup destination. The API has no read route, so
   /// Terraform cannot detect drift or import an existing configuration.
-  /// [accessKey] / [secretKey] are sensitive — use `TfArg.variable`.
+  /// [accessKey] / [secretKey] take a [Sensitive] value (for example, a
+  /// handle returned by [Stack.variable]).

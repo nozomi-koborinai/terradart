@@ -11485,7 +11485,7 @@ const List<CatalogEntry> terradartGoogleCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['key_value'],
     docComment:
-        'Factory wrapper for `google_compute_backend_bucket_signed_url_key`.\n\nA key for signing Cloud CDN signed URLs for BackendBuckets.\n\nCloud CDN signed-URL key on a [GoogleComputeBackendBucket].\n[keyValue] is a 128-bit RFC 4648 §5 base64url secret — pass it via\n[TfArg.variable], not a literal (synth rejects sensitive literals).',
+        'Factory wrapper for `google_compute_backend_bucket_signed_url_key`.\n\nA key for signing Cloud CDN signed URLs for BackendBuckets.\n\nCloud CDN signed-URL key on a [GoogleComputeBackendBucket].\n[keyValue] is a 128-bit RFC 4648 §5 base64url secret — pass a\n[Sensitive] value such as a handle returned by [Stack.variable].',
   ),
   CatalogEntry(
     tfType: 'google_compute_backend_service',
@@ -11619,7 +11619,7 @@ const List<CatalogEntry> terradartGoogleCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['key_value'],
     docComment:
-        'Factory wrapper for `google_compute_backend_service_signed_url_key`.\n\nA key for signing Cloud CDN signed URLs for Backend Services.\n\nCloud CDN signed-URL key on a [GoogleComputeBackendService].\n[keyValue] is a 128-bit RFC 4648 §5 base64url secret — pass it via\n[TfArg.variable], not a literal (synth rejects sensitive literals).',
+        'Factory wrapper for `google_compute_backend_service_signed_url_key`.\n\nA key for signing Cloud CDN signed URLs for Backend Services.\n\nCloud CDN signed-URL key on a [GoogleComputeBackendService].\n[keyValue] is a 128-bit RFC 4648 §5 base64url secret — pass a\n[Sensitive] value such as a handle returned by [Stack.variable].',
   ),
   CatalogEntry(
     tfType: 'google_compute_bulk_per_instance_config',
@@ -38236,7 +38236,7 @@ const List<CatalogEntry> terradartGoogleCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `google_privateca_certificate`.\n\nA Certificate corresponds to a signed X.509 certificate issued by a\nCertificate.\n\n~> **Note:** The Certificate Authority that is referenced by this resource\n**must** be `tier = "ENTERPRISE"`\n\nCertificate Authority Service (CAS) issued X.509 certificate.\n\nIssues a cert from a [GooglePrivatecaCertificateAuthority] inside a\n[GooglePrivatecaCaPool]. The parent CA pool must be **ENTERPRISE** tier\nat apply time (see provider docs).\n\nRequired identity:\n- [localName]: Terraform local name.\n- [name]: certificate ID within the pool.\n- [pool]: CAS pool — `pool.id` from [GooglePrivatecaCaPool].\n- [location]: regional location (match the pool).\n\nIssue via CSR (the `.pemCsr` request) or an inline config\n(the `.config` request: subject + public key).\n\nExample (CSR-based issuance from a root CA):\n```dart\nfinal caPool = add(GooglePrivatecaCaPool(\n  \'pool\',\n  name: .literal(\'pool\'),\n  location: .literal(\'us-central1\'),\n  tier: .devops,\n));\nGooglePrivatecaCertificate(\n  \'leaf_cert\',\n  name: TfArg.literal(\'app-leaf-cert\'),\n  pool: caPool.ref,\n  location: TfArg.literal(\'us-central1\'),\n  certificateAuthority: TfArg.literal(\'app-root-ca\'),\n  lifetime: TfArg.literal(\'86400s\'),\n  request: .pemCsr(TfArg.variable(\'leaf_cert_csr_pem\')),\n);\n```',
+        'Factory wrapper for `google_privateca_certificate`.\n\nA Certificate corresponds to a signed X.509 certificate issued by a\nCertificate.\n\n~> **Note:** The Certificate Authority that is referenced by this resource\n**must** be `tier = "ENTERPRISE"`\n\nCertificate Authority Service (CAS) issued X.509 certificate.\n\nIssues a cert from a [GooglePrivatecaCertificateAuthority] inside a\n[GooglePrivatecaCaPool]. The parent CA pool must be **ENTERPRISE** tier\nat apply time (see provider docs).\n\nRequired identity:\n- [localName]: Terraform local name.\n- [name]: certificate ID within the pool.\n- [pool]: CAS pool — `pool.id` from [GooglePrivatecaCaPool].\n- [location]: regional location (match the pool).\n\nIssue via CSR (the `.pemCsr` request) or an inline config\n(the `.config` request: subject + public key).\n\nExample (CSR-based issuance from a root CA):\n```dart\nfinal caPool = add(GooglePrivatecaCaPool(\n  \'pool\',\n  name: .literal(\'pool\'),\n  location: .literal(\'us-central1\'),\n  tier: .devops,\n));\nfinal leafCertCsrPem = variable<String>(\'leaf_cert_csr_pem\');\nGooglePrivatecaCertificate(\n  \'leaf_cert\',\n  name: .literal(\'app-leaf-cert\'),\n  pool: caPool.ref,\n  location: .literal(\'us-central1\'),\n  certificateAuthority: .literal(\'app-root-ca\'),\n  lifetime: .literal(\'86400s\'),\n  request: .pemCsr(leafCertCsrPem),\n);\n```',
   ),
   CatalogEntry(
     tfType: 'google_privateca_certificate_authority',

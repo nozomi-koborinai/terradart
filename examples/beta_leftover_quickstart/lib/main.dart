@@ -36,8 +36,6 @@ final class BetaLeftoverStack extends Stack {
           GoogleBetaProvider(project: projectId, region: 'us-central1'),
         ],
       ) {
-    // Declared here so the TfArg.variable references below resolve;
-    // the values themselves arrive at `terradart apply -- -var` time.
     final runtimeconfigVariableText = variable<String>(
       'runtimeconfig_variable_text',
       sensitive: true,

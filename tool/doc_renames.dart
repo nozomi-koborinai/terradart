@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:analyzer/dart/analysis/utilities.dart';
 import 'package:analyzer/dart/ast/ast.dart';
+import 'package:analyzer/dart/ast/token.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
@@ -14,6 +15,15 @@ import 'migrating_cells.dart'
 
 const migratingPath = 'MIGRATING.md';
 const allowPath = 'tool/doc_renames_allow.yaml';
+
+/// Symbols that remain declared for low-level or codegen use, so [PublicApi]
+/// still sees them, but are superseded in user-facing Stacks, docs, skills,
+/// and examples (unless explicitly allowlisted in [allowPath]).
+const supersededSymbols = <String, String>{
+  'TfArg.variable':
+      'use the handle from Stack.variable<T>() (or .variable(...) where needed)',
+  'TfRef.resource': 'pass the Resource directly instead',
+};
 
 const _note = r'(?: *\([^()|]*\))?';
 final _version = RegExp(r'^\d+\.\d+(\.(\d+|x))?$');
@@ -890,17 +900,69 @@ List<String> _siblingLibs(String root, String lib) {
   ];
 }
 
+List<String?> dartCommentLines(String text) {
+  final rawLines = text.split('\n');
+  final out = List<String?>.filled(rawLines.length, null);
+  final unit = parseString(content: text, throwIfDiagnostics: false).unit;
+
+  void addLine(int index, String body) {
+    if (index < 0 || index >= out.length) return;
+    final existing = out[index];
+    out[index] = existing == null ? body : '$existing $body';
+  }
+
+  Token? token = unit.beginToken;
+  while (token != null) {
+    for (Token? c = token.precedingComments; c != null; c = c.next) {
+      final lexeme = c.lexeme;
+      final start = unit.lineInfo.getLocation(c.offset).lineNumber - 1;
+      if (lexeme.startsWith('///')) {
+        addLine(
+          start,
+          lexeme.startsWith('/// ') ? lexeme.substring(4) : lexeme.substring(3),
+        );
+      } else if (lexeme.startsWith('//')) {
+        addLine(
+          start,
+          lexeme.startsWith('// ') ? lexeme.substring(3) : lexeme.substring(2),
+        );
+      } else if (lexeme.startsWith('/*')) {
+        var inner = lexeme.startsWith('/**')
+            ? lexeme.substring(3)
+            : lexeme.substring(2);
+        if (inner.endsWith('*/')) {
+          inner = inner.substring(0, inner.length - 2);
+        }
+        final parts = inner.split('\n');
+        for (var i = 0; i < parts.length; i++) {
+          final part = i == 0
+              ? parts[i].trimLeft()
+              : parts[i].replaceFirst(RegExp(r'^\s*\* ?'), '');
+          addLine(start + i, part);
+        }
+      }
+    }
+    if (token.isEof) break;
+    token = token.next;
+  }
+  return out;
+}
+
 List<StaleMention> staleMentions(
   String file,
   String text,
   Map<String, String> removed, {
   bool docComments = false,
+  bool allComments = false,
 }) {
   if (removed.isEmpty) return const [];
-  final List<String?> lines = docComments
+  final inDartComment = docComments || allComments;
+  final List<String?> lines = allComments
+      ? dartCommentLines(text)
+      : docComments
       ? docCommentLines(text)
       : text.split('\n');
-  if (!docComments) {
+  if (!inDartComment) {
     for (final MapEntry(key: n, value: column) in beforeColumns(text).entries) {
       lines[n - 1] = (_cells(lines[n - 1]!)..removeAt(column)).join(' | ');
     }
@@ -924,7 +986,7 @@ List<StaleMention> staleMentions(
         for (final code in spans[n] ?? const <String>[]) (code, true),
       ];
     } else if (fence != null) {
-      final dart = fence.isEmpty ? docComments : fence.startsWith('dart');
+      final dart = fence.isEmpty ? inDartComment : fence.startsWith('dart');
       final line = lines[i]!;
       segments = [(dart ? line.replaceAll(_quoted, "''") : line, dart)];
     } else {
@@ -1046,8 +1108,12 @@ Set<int> publicDocLines(
           p.split(pubspec.path).any((s) => s.startsWith('.'))) {
         continue;
       }
-      final lib = p.join(p.dirname(pubspec.path), 'lib');
-      if (Directory(lib).existsSync()) libs.add(p.relative(lib, from: root));
+      for (final sub in ['lib', 'bin']) {
+        final target = p.join(p.dirname(pubspec.path), sub);
+        if (Directory(target).existsSync()) {
+          libs.add(p.relative(target, from: root));
+        }
+      }
     }
   }
   return (
@@ -1132,7 +1198,7 @@ Future<List<String>> checkDocRenames(
       );
     }
   }
-  final forbidden = {...internal, ...removed};
+  final forbidden = {...internal, ...supersededSymbols, ...removed};
   final targets = docs != null && libs != null
       ? (docs: docs, libs: libs)
       : renameScanTargets(root);
@@ -1159,7 +1225,8 @@ Future<List<String>> checkDocRenames(
         rel,
         text,
         forbidden,
-        docComments: true,
+        docComments: package,
+        allComments: !package,
       );
       final fileUnresolved = unresolvedReferences(rel, text, current.declares);
       if (fileMentions.isEmpty && fileUnresolved.isEmpty) continue;
@@ -1176,6 +1243,7 @@ Future<List<String>> checkDocRenames(
       mentions.addAll(
         fileMentions.where(
           (m) =>
+              supersededSymbols.containsKey(m.symbol) ||
               public.contains(m.line) ||
               !current.declaresWith(m.symbol, sibling),
         ),
@@ -1205,6 +1273,9 @@ Future<List<String>> checkDocRenames(
       removed.containsKey(m.symbol)
           ? '${m.file}:${m.line}: `${m.symbol}` was removed or renamed '
                 '(${removed[m.symbol]})'
+          : supersededSymbols.containsKey(m.symbol)
+          ? '${m.file}:${m.line}: `${m.symbol}` was superseded '
+                '(${supersededSymbols[m.symbol]})'
           : '${m.file}:${m.line}: `${m.symbol}` is internal '
                 '(${internal[m.symbol]}); name the public API',
     );

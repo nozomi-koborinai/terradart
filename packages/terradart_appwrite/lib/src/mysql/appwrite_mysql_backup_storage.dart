@@ -41,7 +41,8 @@ extension type const MysqlBackupStorageProvider._(TfArg<String> _)
 ///
 /// Custom MySQL backup destination. The API has no read route, so
 /// Terraform cannot detect drift or import an existing configuration.
-/// [accessKey] / [secretKey] are sensitive — use `TfArg.variable`.
+/// [accessKey] / [secretKey] take a [Sensitive] value (for example, a
+/// handle returned by [Stack.variable]).
 final class AppwriteMysqlBackupStorage extends Resource {
   static const String tfType = 'appwrite_mysql_backup_storage';
 

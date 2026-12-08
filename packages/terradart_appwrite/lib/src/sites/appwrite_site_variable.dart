@@ -84,8 +84,8 @@ final class SiteVariableValueWo extends SiteVariableValue {
 /// Manages an Appwrite site environment variable.
 ///
 /// Site environment variable. [value] sets exactly one of `value` and
-/// `value_wo`. Pass `.value(TfArg.variable('name'))` so the secret never
-/// enters synth output.
+/// `value_wo`; both take a [Sensitive] value (such as the handle returned
+/// by [Stack.variable]) so the secret never enters synth output.
 final class AppwriteSiteVariable extends Resource {
   static const String tfType = 'appwrite_site_variable';
 

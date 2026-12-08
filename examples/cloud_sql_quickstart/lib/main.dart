@@ -33,8 +33,6 @@ final class CloudSqlStack extends Stack {
           GoogleProvider(project: projectId, region: 'asia-northeast1'),
         ],
       ) {
-    // Declared here so the TfArg.variable references below resolve;
-    // the values themselves arrive at `terradart apply -- -var` time.
     final sourceRepPassword = variable<String>(
       'source_rep_password',
       sensitive: true,
