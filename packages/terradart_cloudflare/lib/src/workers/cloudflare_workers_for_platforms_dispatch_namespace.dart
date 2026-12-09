@@ -13,7 +13,9 @@ const Set<String> _cloudflareWorkersForPlatformsDispatchNamespaceSensitive =
 ///
 /// Accepted Permissions
 ///
-/// - `Workers Scripts Read` - `Workers Scripts Write` - `Workers Tail Read`
+/// - `Workers Admin` - `Workers Content Read-Only` - `Workers Editor` -
+/// `Workers Metadata Read-Only` - `Workers Namespace Admin` - `Workers Scripts
+/// Read` - `Workers Scripts Write` - `Workers Tail Read`
 final class CloudflareWorkersForPlatformsDispatchNamespace extends Resource {
   static const String tfType =
       'cloudflare_workers_for_platforms_dispatch_namespace';
@@ -22,13 +24,18 @@ final class CloudflareWorkersForPlatformsDispatchNamespace extends Resource {
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
     TfArg<String>? name,
+    TfArg<bool>? trustedWorkers,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'account_id': accountId.encodeAs('id'), 'name': ?name},
+         argMap: {
+           'account_id': accountId.encodeAs('id'),
+           'name': ?name,
+           'trusted_workers': ?trustedWorkers,
+         },
        );
 
   @override
@@ -69,10 +76,10 @@ final class CloudflareWorkersForPlatformsDispatchNamespace extends Resource {
   /// Reference to `script_count` attribute.
   TfRef<num> get scriptCount => TfRef.attribute<num>(this, 'script_count');
 
+  /// Reference to `account_id` attribute.
+  TfRef<String> get accountId => TfRef.attribute<String>(this, 'account_id');
+
   /// Reference to `trusted_workers` attribute.
   TfRef<bool> get trustedWorkers =>
       TfRef.attribute<bool>(this, 'trusted_workers');
-
-  /// Reference to `account_id` attribute.
-  TfRef<String> get accountId => TfRef.attribute<String>(this, 'account_id');
 }

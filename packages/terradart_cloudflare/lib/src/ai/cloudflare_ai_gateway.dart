@@ -780,7 +780,8 @@ final class AiGatewayUsageEvents {
 ///
 /// Accepted Permissions
 ///
-/// - `AI Gateway Read` - `AI Gateway Write`
+/// - `AI Gateway Metadata Read` - `AI Gateway Read` - `AI Gateway Write` - `AI
+/// Search Index Engine` - `Auto Rag Write Run Engine`
 final class CloudflareAiGateway extends Resource {
   static const String tfType = 'cloudflare_ai_gateway';
 
@@ -798,6 +799,7 @@ final class CloudflareAiGateway extends Resource {
     AiGatewayLogManagementStrategy? logManagementStrategy,
     TfArg<bool>? logpush,
     TfArg<String>? logpushPublicKey,
+    TfArg<bool>? multiproviderEnabled,
     required TfArg<num> rateLimitingInterval,
     required TfArg<num> rateLimitingLimit,
     AiGatewayRateLimitingTechnique? rateLimitingTechnique,
@@ -831,6 +833,7 @@ final class CloudflareAiGateway extends Resource {
            'log_management_strategy': ?logManagementStrategy,
            'logpush': ?logpush,
            'logpush_public_key': ?logpushPublicKey,
+           'multiprovider_enabled': ?multiproviderEnabled,
            'rate_limiting_interval': rateLimitingInterval,
            'rate_limiting_limit': rateLimitingLimit,
            'rate_limiting_technique': ?rateLimitingTechnique,
@@ -871,6 +874,9 @@ final class CloudflareAiGateway extends Resource {
   /// Reference to `fedramp_mode` attribute.
   TfRef<String> get fedrampMode =>
       TfRef.attribute<String>(this, 'fedramp_mode');
+
+  /// Reference to `internal_id` attribute.
+  TfRef<String> get internalId => TfRef.attribute<String>(this, 'internal_id');
 
   /// Reference to `is_default` attribute.
   TfRef<bool> get isDefault => TfRef.attribute<bool>(this, 'is_default');
@@ -915,6 +921,10 @@ final class CloudflareAiGateway extends Resource {
   /// Reference to `logpush_public_key` attribute.
   TfRef<String> get logpushPublicKey =>
       TfRef.attribute<String>(this, 'logpush_public_key');
+
+  /// Reference to `multiprovider_enabled` attribute.
+  TfRef<bool> get multiproviderEnabled =>
+      TfRef.attribute<bool>(this, 'multiprovider_enabled');
 
   /// Reference to `rate_limiting_interval` attribute.
   TfRef<num> get rateLimitingInterval =>

@@ -45,7 +45,7 @@ extension type const AccountSubscriptionFrequency._(TfArg<String> _)
 final class AccountSubscriptionRatePlan {
   const AccountSubscriptionRatePlan({this.id, this.scope});
 
-  final AccountSubscriptionRatePlanId? id;
+  final TfArg<String>? id;
 
   final TfArg<String>? scope;
 
@@ -54,54 +54,6 @@ final class AccountSubscriptionRatePlan {
     'id': ?id?.toTfJson(),
     'scope': ?scope?.toTfJson(),
   };
-}
-
-/// `id` — derived from the provider schema description.
-extension type const AccountSubscriptionRatePlanId._(TfArg<String> _)
-    implements TfArg<String> {
-  AccountSubscriptionRatePlanId.variable(String name)
-    : this._(TfArg.variable(name));
-  AccountSubscriptionRatePlanId.expression(String template)
-    : this._(TfArg.expression(template));
-  const AccountSubscriptionRatePlanId.arg(TfArg<String> arg) : this._(arg);
-
-  static const free = AccountSubscriptionRatePlanId._(TfArgLiteral('free'));
-  static const lite = AccountSubscriptionRatePlanId._(TfArgLiteral('lite'));
-  static const pro = AccountSubscriptionRatePlanId._(TfArgLiteral('pro'));
-  static const proPlus = AccountSubscriptionRatePlanId._(
-    TfArgLiteral('pro_plus'),
-  );
-  static const business = AccountSubscriptionRatePlanId._(
-    TfArgLiteral('business'),
-  );
-  static const enterprise = AccountSubscriptionRatePlanId._(
-    TfArgLiteral('enterprise'),
-  );
-  static const partnersFree = AccountSubscriptionRatePlanId._(
-    TfArgLiteral('partners_free'),
-  );
-  static const partnersPro = AccountSubscriptionRatePlanId._(
-    TfArgLiteral('partners_pro'),
-  );
-  static const partnersBusiness = AccountSubscriptionRatePlanId._(
-    TfArgLiteral('partners_business'),
-  );
-  static const partnersEnterprise = AccountSubscriptionRatePlanId._(
-    TfArgLiteral('partners_enterprise'),
-  );
-
-  static const List<AccountSubscriptionRatePlanId> values = [
-    free,
-    lite,
-    pro,
-    proPlus,
-    business,
-    enterprise,
-    partnersFree,
-    partnersPro,
-    partnersBusiness,
-    partnersEnterprise,
-  ];
 }
 
 /// Factory wrapper for `cloudflare_account_subscription`.

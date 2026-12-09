@@ -8,6 +8,11 @@ import '../account/cloudflare_account.dart' show CloudflareAccount;
 const Set<String> _cloudflareAiSearchNamespacesSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_ai_search_namespaces`.
+///
+/// Accepted Permissions
+///
+/// - `AI Search Metadata Read` - `AI Search Read` - `AI Search Write` - `Auto
+/// Rag Read` - `Auto Rag Write`
 final class DataCloudflareAiSearchNamespaces extends Data {
   static const String tfType = 'cloudflare_ai_search_namespaces';
 

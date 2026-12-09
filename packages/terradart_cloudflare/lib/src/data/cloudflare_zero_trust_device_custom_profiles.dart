@@ -35,6 +35,10 @@ extension type const DataZeroTrustDeviceCustomProfilesProfileType._(
 }
 
 /// Factory wrapper for `cloudflare_zero_trust_device_custom_profiles`.
+///
+/// Accepted Permissions
+///
+/// - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustDeviceCustomProfiles extends Data {
   static const String tfType = 'cloudflare_zero_trust_device_custom_profiles';
 

@@ -12,7 +12,9 @@ const Set<String> _cloudflareR2BucketEventNotificationSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Workers R2 Storage Read` - `Workers R2 Storage Write`
+/// - `AI Search Index Engine` - `Auto Rag Write Run Engine` - `Workers R2
+/// Storage Metadata Read` - `Workers R2 Storage Read` - `Workers R2 Storage
+/// Write`
 final class DataCloudflareR2BucketEventNotification extends Data {
   static const String tfType = 'cloudflare_r2_bucket_event_notification';
 

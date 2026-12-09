@@ -78,13 +78,14 @@ extension type const R2BucketStorageClass._(TfArg<String> _)
 ///
 /// Accepted Permissions
 ///
-/// - `Workers R2 Storage Write`
+/// - `Auto Rag Write Run Engine` - `Workers R2 Storage Write`
 final class CloudflareR2Bucket extends Resource {
   static const String tfType = 'cloudflare_r2_bucket';
 
   CloudflareR2Bucket(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
+    TfArg<bool>? forceDestroy,
     R2BucketJurisdiction? jurisdiction,
     R2BucketLocation? location,
     required TfArg<String> name,
@@ -97,6 +98,7 @@ final class CloudflareR2Bucket extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
+           'force_destroy': ?forceDestroy,
            'jurisdiction': ?jurisdiction,
            'location': ?location,
            'name': name,
@@ -123,6 +125,9 @@ final class CloudflareR2Bucket extends Resource {
 
   /// Reference to `account_id` attribute.
   TfRef<String> get accountId => TfRef.attribute<String>(this, 'account_id');
+
+  /// Reference to `force_destroy` attribute.
+  TfRef<bool> get forceDestroy => TfRef.attribute<bool>(this, 'force_destroy');
 
   /// Reference to `jurisdiction` attribute.
   TfRef<String> get jurisdiction =>

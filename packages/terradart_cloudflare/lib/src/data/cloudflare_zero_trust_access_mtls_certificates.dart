@@ -14,7 +14,7 @@ const Set<String> _cloudflareZeroTrustAccessMtlsCertificatesSensitive =
 /// Accepted Permissions
 ///
 /// - `Access: Mutual TLS Certificates Read` - `Access: Mutual TLS Certificates
-/// Write`
+/// Write` - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustAccessMtlsCertificates extends Data {
   static const String tfType = 'cloudflare_zero_trust_access_mtls_certificates';
 

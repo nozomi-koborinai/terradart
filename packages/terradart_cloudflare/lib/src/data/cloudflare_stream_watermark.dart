@@ -12,7 +12,7 @@ const Set<String> _cloudflareStreamWatermarkSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Stream Read` - `Stream Write`
+/// - `Stream Metadata Read` - `Stream Read` - `Stream Write`
 final class DataCloudflareStreamWatermark extends Data {
   static const String tfType = 'cloudflare_stream_watermark';
 

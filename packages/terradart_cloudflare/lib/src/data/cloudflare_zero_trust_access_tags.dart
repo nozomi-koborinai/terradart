@@ -8,6 +8,12 @@ import '../account/cloudflare_account.dart' show CloudflareAccount;
 const Set<String> _cloudflareZeroTrustAccessTagsSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_zero_trust_access_tags`.
+///
+/// Accepted Permissions
+///
+/// - `Access: Apps and Policies Read` - `Access: Apps and Policies Write` -
+/// `Access: Tags Read` - `Access: Tags Write` - `Zero Trust Read` - `Zero Trust
+/// Write`
 final class DataCloudflareZeroTrustAccessTags extends Data {
   static const String tfType = 'cloudflare_zero_trust_access_tags';
 

@@ -9,6 +9,10 @@ import '../account/cloudflare_account.dart' show CloudflareAccount;
 const Set<String> _cloudflareZeroTrustGatewayCertificateSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_zero_trust_gateway_certificate`.
+///
+/// Accepted Permissions
+///
+/// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustGatewayCertificate extends Resource {
   static const String tfType = 'cloudflare_zero_trust_gateway_certificate';
 
@@ -16,6 +20,7 @@ final class CloudflareZeroTrustGatewayCertificate extends Resource {
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
     TfArg<bool>? activate,
+    TfArg<String>? region,
     TfArg<num>? validityPeriodDays,
     super.lifecycle,
     super.dependsOn,
@@ -26,6 +31,7 @@ final class CloudflareZeroTrustGatewayCertificate extends Resource {
          argMap: {
            'account_id': accountId.encodeAs('id'),
            'activate': ?activate,
+           'region': ?region,
            'validity_period_days': ?validityPeriodDays,
          },
        );
@@ -66,9 +72,6 @@ final class CloudflareZeroTrustGatewayCertificate extends Resource {
   /// Reference to `issuer_raw` attribute.
   TfRef<String> get issuerRaw => TfRef.attribute<String>(this, 'issuer_raw');
 
-  /// Reference to `region` attribute.
-  TfRef<String> get region => TfRef.attribute<String>(this, 'region');
-
   /// Reference to `type` attribute.
   TfRef<String> get type => TfRef.attribute<String>(this, 'type');
 
@@ -83,6 +86,9 @@ final class CloudflareZeroTrustGatewayCertificate extends Resource {
 
   /// Reference to `activate` attribute.
   TfRef<bool> get activate => TfRef.attribute<bool>(this, 'activate');
+
+  /// Reference to `region` attribute.
+  TfRef<String> get region => TfRef.attribute<String>(this, 'region');
 
   /// Reference to `validity_period_days` attribute.
   TfRef<num> get validityPeriodDays =>

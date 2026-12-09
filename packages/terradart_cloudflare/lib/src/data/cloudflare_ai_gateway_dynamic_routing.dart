@@ -12,7 +12,8 @@ const Set<String> _cloudflareAiGatewayDynamicRoutingSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `AI Gateway Read` - `AI Gateway Write`
+/// - `AI Gateway Metadata Read` - `AI Gateway Read` - `AI Gateway Write` - `AI
+/// Search Index Engine` - `Auto Rag Write Run Engine`
 final class DataCloudflareAiGatewayDynamicRouting extends Data {
   static const String tfType = 'cloudflare_ai_gateway_dynamic_routing';
 

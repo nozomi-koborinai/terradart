@@ -12,7 +12,9 @@ const Set<String> _cloudflareZoneSettingSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Zone Settings Read` - `Zone Settings Write`
+/// - `Workers Admin` - `Workers Content Read-Only` - `Workers Editor` -
+/// `Workers Metadata Read-Only` - `Workers Routes Read` - `Workers Routes
+/// Write` - `Zone Settings Read` - `Zone Settings Write`
 final class DataCloudflareZoneSetting extends Data {
   static const String tfType = 'cloudflare_zone_setting';
 
@@ -52,7 +54,7 @@ final class DataCloudflareZoneSetting extends Data {
   TfRef<num> get timeRemaining => TfRef.attribute<num>(this, 'time_remaining');
 
   /// Reference to `value` attribute.
-  TfRef<String> get value => TfRef.attribute<String>(this, 'value');
+  TfRef<Object?> get value => TfRef.attribute<Object?>(this, 'value');
 
   /// Reference to `setting_id` attribute.
   TfRef<String> get settingId => TfRef.attribute<String>(this, 'setting_id');

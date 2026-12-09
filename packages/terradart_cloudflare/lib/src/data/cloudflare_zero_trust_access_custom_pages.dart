@@ -11,7 +11,8 @@ const Set<String> _cloudflareZeroTrustAccessCustomPagesSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Access: Custom Pages Read` - `Access: Custom Pages Write`
+/// - `Access: Custom Pages Read` - `Access: Custom Pages Write` - `Zero Trust
+/// Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustAccessCustomPages extends Data {
   static const String tfType = 'cloudflare_zero_trust_access_custom_pages';
 

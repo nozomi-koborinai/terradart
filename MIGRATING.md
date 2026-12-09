@@ -2,6 +2,85 @@
 
 ## Unreleased
 
+### Cloudflare provider 5.30.0
+
+**Breaking (`terradart_cloudflare`).** Provider 5.30.0 updates schemas,
+validators, and output types across ten Cloudflare resources and data sources:
+
+- **`CloudflareAccountSubscription` (`AccountSubscriptionRatePlan`)** —
+  `AccountSubscriptionRatePlan.id` now takes `TfArg<String>?` instead of
+  `AccountSubscriptionRatePlanId?`, and `AccountSubscriptionRatePlanId` is
+  removed along with its ten values (`.free`, `.lite`, `.pro`, `.proPlus`,
+  `.business`, `.enterprise`, `.partnersFree`, `.partnersPro`,
+  `.partnersBusiness`, `.partnersEnterprise`) because upstream dropped the enum
+  validator on `rate_plan.id`. Pass a string literal (using snake_case values
+  such as `'pro_plus'` or `'partners_enterprise'`); the Terraform JSON is
+  unchanged.
+- **`CloudflareFlagshipFlag`** — `CloudflareFlagshipFlag.variations` now takes
+  `TfArg<Object?>` instead of `TfArg<Map<String, String>>`, and its output
+  getter `CloudflareFlagshipFlag.variations` now returns `TfRef<Object?>`
+  instead of `TfRef<Map<String, String>>`. Existing `.literal({...})` map
+  arguments keep compiling; update explicit `TfArg<Map<String, String>>`
+  annotations and call sites reading the getter as `TfRef<Map<String, String>>`.
+- **`CloudflareSecretsStoreSecret`** — `CloudflareSecretsStoreSecret.scopes`
+  now takes `EnumList<SecretsStoreSecretScopes>?` instead of
+  `TfArg<List<String>>?`, restoring the `SecretsStoreSecretScopes` enum
+  (`.workers`, `.aiGateway`, `.dex`, `.access`, `.containers`, `.websearch`,
+  `.agents`). Pass enum members instead of string literals; the Terraform JSON
+  for the same values is unchanged.
+- **`CloudflareTurnstileWidget`** — removes five list/pagination attributes
+  dropped from `cloudflare_turnstile_widget`: constructor parameters and output
+  getters `direction`, `filter`, `order`, `page`, and `perPage`, along with the
+  `TurnstileWidgetDirection` (`.asc`, `.desc`) and `TurnstileWidgetOrder`
+  (`.id`, `.sitekey`, `.name`, `.createdOn`, `.modifiedOn`) enums. Drop those
+  arguments and remove any references to their getters or enums. (The data
+  source enums `DataTurnstileWidgetDirection` and `DataTurnstileWidgetOrder`
+  are unchanged.)
+- **`CloudflareWorker` (`WorkerPreviewsBaseConfig`)** —
+  `WorkerPreviewsBaseConfig.observability` now takes `WorkerObservability?`
+  instead of `WorkerPreviewsBaseConfigObservability?`, and
+  `WorkerPreviewsBaseConfigObservability` (with its separate `enabled`,
+  `headSamplingRate`, `issues`, `logs`, `redactQueryString`, and `traces`
+  fields) is removed because provider 5.30.0 aligned the top-level and preview
+  `observability` block shapes. Replace explicit
+  `WorkerPreviewsBaseConfigObservability` references with
+  `WorkerObservability`; all six existing fields keep their names and types,
+  `.new(...)` dot shorthands keep compiling, and the Terraform JSON is
+  unchanged.
+- **`CloudflareWorkersScript` (`WorkersScriptOutbound`)** —
+  `WorkersScriptOutbound.params` now takes `List<WorkersScriptParams>?` instead
+  of `TfArg<List<String>>?`. Wrap each parameter name in a
+  `WorkersScriptParams` helper; Terraform JSON changes from a list of strings to
+  a list of `{"name": "..."}` objects to match provider 5.30.0.
+- **`DataCloudflareQueueConsumer`** — adds a new required `consumerId`
+  (`TfArg<String>`) parameter. Pass the consumer ID on every call.
+- **`DataCloudflareZeroTrustRiskBehavior`** — `accountId`
+  (`RefTo<CloudflareAccount>`) is now required instead of optional. Pass
+  `accountId` on every call.
+- **`DataCloudflareZoneHold`** — the `DataCloudflareZoneHold.includeSubdomains`
+  output getter now returns `TfRef<bool>` instead of `TfRef<String>`. Update
+  call sites typed as `TfRef<String>` to accept `TfRef<bool>`.
+- **`DataCloudflareZoneSetting`** — the `DataCloudflareZoneSetting.value`
+  output getter now returns `TfRef<Object?>` instead of `TfRef<String>`. Update
+  call sites typed as `TfRef<String>` to accept `TfRef<Object?>`.
+
+| Before | After |
+|---|---|
+| `AccountSubscriptionRatePlan(id: AccountSubscriptionRatePlanId.proPlus)` | `AccountSubscriptionRatePlan(id: .literal('pro_plus'))` |
+| `CloudflareFlagshipFlag('f', variations: TfArg<Map<String, String>>.literal({'on': 'true'}), ...)` | `CloudflareFlagshipFlag('f', variations: TfArg<Object?>.literal({'on': true}), ...)` |
+| `CloudflareSecretsStoreSecret('s', scopes: .literal(['workers']), ...)` | `CloudflareSecretsStoreSecret('s', scopes: .literal([.workers]), ...)` |
+| `CloudflareTurnstileWidget('w', direction: .asc, filter: .literal('app'), order: .name, page: .literal(1), perPage: .literal(25), ...)` | `CloudflareTurnstileWidget('w', ...)` |
+| `WorkerPreviewsBaseConfig(observability: WorkerPreviewsBaseConfigObservability(enabled: .literal(true), redactQueryString: .literal(true)))` | `WorkerPreviewsBaseConfig(observability: WorkerObservability(enabled: .literal(true), redactQueryString: .literal(true)))` |
+| `WorkersScriptOutbound(params: .literal(['user_id']))` | `WorkersScriptOutbound(params: [WorkersScriptParams(name: .literal('user_id'))])` |
+| `DataCloudflareQueueConsumer('c', accountId: .literal('00000000000000000000000000000001'), queueId: .literal('00000000000000000000000000000001'))` | `DataCloudflareQueueConsumer('c', accountId: .literal('00000000000000000000000000000001'), consumerId: .literal('00000000000000000000000000000001'), queueId: .literal('00000000000000000000000000000001'))` |
+| `DataCloudflareZeroTrustRiskBehavior('rb')` | `DataCloudflareZeroTrustRiskBehavior('rb', accountId: .literal('00000000000000000000000000000001'))` |
+
+| Getter | Before | After |
+|---|---|---|
+| `CloudflareFlagshipFlag.variations` | `TfRef<Map<String, String>>` | `TfRef<Object?>` |
+| `DataCloudflareZoneHold.includeSubdomains` | `TfRef<String>` | `TfRef<bool>` |
+| `DataCloudflareZoneSetting.value` | `TfRef<String>` | `TfRef<Object?>` |
+
 ### Azure provider 5.16.0
 
 **Breaking (`terradart_azure`).** Provider 5.16.0 documents the allowed string

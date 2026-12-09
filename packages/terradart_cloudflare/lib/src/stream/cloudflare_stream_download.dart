@@ -12,7 +12,8 @@ const Set<String> _cloudflareStreamDownloadSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Stream Read` - `Stream Write`
+/// - `AI Search Index Engine` - `Stream Metadata Read` - `Stream Read` -
+/// `Stream Write`
 final class CloudflareStreamDownload extends Resource {
   static const String tfType = 'cloudflare_stream_download';
 

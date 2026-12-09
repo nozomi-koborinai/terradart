@@ -11,7 +11,7 @@ const Set<String> _cloudflareZeroTrustCasbPoliciesSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Zero Trust Read` - `Zero Trust Write`
+/// - `CASB Read` - `CASB Write` - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustCasbPolicies extends Data {
   static const String tfType = 'cloudflare_zero_trust_casb_policies';
 

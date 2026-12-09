@@ -12,7 +12,9 @@ const Set<String> _cloudflareR2CustomDomainSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Workers R2 Storage Read` - `Workers R2 Storage Write`
+/// - `AI Search Index Engine` - `Auto Rag Write Run Engine` - `Workers R2
+/// Storage Metadata Read` - `Workers R2 Storage Read` - `Workers R2 Storage
+/// Write`
 final class DataCloudflareR2CustomDomain extends Data {
   static const String tfType = 'cloudflare_r2_custom_domain';
 

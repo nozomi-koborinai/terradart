@@ -41,7 +41,8 @@ extension type const DataWorkersKvNamespacesOrder._(TfArg<String> _)
 ///
 /// Accepted Permissions
 ///
-/// - `Workers KV Storage Read` - `Workers KV Storage Write`
+/// - `Workers KV Storage Metadata Read` - `Workers KV Storage Read` - `Workers
+/// KV Storage Write`
 final class DataCloudflareWorkersKvNamespaces extends Data {
   static const String tfType = 'cloudflare_workers_kv_namespaces';
 

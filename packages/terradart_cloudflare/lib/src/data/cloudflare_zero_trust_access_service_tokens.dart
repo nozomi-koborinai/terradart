@@ -12,7 +12,9 @@ const Set<String> _cloudflareZeroTrustAccessServiceTokensSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Access: Service Tokens Read` - `Access: Service Tokens Write`
+/// - `Access: Service Tokens Read` - `Access: Service Tokens Write` -
+/// `Individual Access Service Token Admin` - `Individual Access Service Token
+/// Read` - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustAccessServiceTokens extends Data {
   static const String tfType = 'cloudflare_zero_trust_access_service_tokens';
 

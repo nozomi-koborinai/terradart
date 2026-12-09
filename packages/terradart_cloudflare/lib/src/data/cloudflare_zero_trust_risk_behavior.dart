@@ -18,13 +18,13 @@ final class DataCloudflareZeroTrustRiskBehavior extends Data {
 
   DataCloudflareZeroTrustRiskBehavior(
     super.localName, {
-    RefTo<CloudflareAccount>? accountId,
+    required RefTo<CloudflareAccount> accountId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'account_id': ?accountId?.encodeAs('id')},
+         argMap: {'account_id': accountId.encodeAs('id')},
        );
 
   @override

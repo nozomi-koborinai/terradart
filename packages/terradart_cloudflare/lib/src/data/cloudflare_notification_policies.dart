@@ -12,7 +12,8 @@ const Set<String> _cloudflareNotificationPoliciesSensitive = <String>{};
 /// Accepted Permissions
 ///
 /// - `Account Settings Read` - `Account Settings Write` - `Notifications Read`
-/// - `Notifications Write` - `Zero Trust: PII Read`
+/// - `Notifications Write` - `Observability Read` - `Observability Write` -
+/// `Zero Trust: PII Read`
 final class DataCloudflareNotificationPolicies extends Data {
   static const String tfType = 'cloudflare_notification_policies';
 

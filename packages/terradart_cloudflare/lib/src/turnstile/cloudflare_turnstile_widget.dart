@@ -38,20 +38,6 @@ extension type const TurnstileWidgetClearanceLevel._(TfArg<String> _)
   ];
 }
 
-/// Turnstile Widget enum for `direction`.
-extension type const TurnstileWidgetDirection._(TfArg<String> _)
-    implements TfArg<String> {
-  TurnstileWidgetDirection.variable(String name) : this._(TfArg.variable(name));
-  TurnstileWidgetDirection.expression(String template)
-    : this._(TfArg.expression(template));
-  const TurnstileWidgetDirection.arg(TfArg<String> arg) : this._(arg);
-
-  static const asc = TurnstileWidgetDirection._(TfArgLiteral('asc'));
-  static const desc = TurnstileWidgetDirection._(TfArgLiteral('desc'));
-
-  static const List<TurnstileWidgetDirection> values = [asc, desc];
-}
-
 /// Turnstile Widget enum for `mode`.
 extension type const TurnstileWidgetMode._(TfArg<String> _)
     implements TfArg<String> {
@@ -70,29 +56,6 @@ extension type const TurnstileWidgetMode._(TfArg<String> _)
     nonInteractive,
     invisible,
     managed,
-  ];
-}
-
-/// Turnstile Widget enum for `order`.
-extension type const TurnstileWidgetOrder._(TfArg<String> _)
-    implements TfArg<String> {
-  TurnstileWidgetOrder.variable(String name) : this._(TfArg.variable(name));
-  TurnstileWidgetOrder.expression(String template)
-    : this._(TfArg.expression(template));
-  const TurnstileWidgetOrder.arg(TfArg<String> arg) : this._(arg);
-
-  static const id = TurnstileWidgetOrder._(TfArgLiteral('id'));
-  static const sitekey = TurnstileWidgetOrder._(TfArgLiteral('sitekey'));
-  static const name = TurnstileWidgetOrder._(TfArgLiteral('name'));
-  static const createdOn = TurnstileWidgetOrder._(TfArgLiteral('created_on'));
-  static const modifiedOn = TurnstileWidgetOrder._(TfArgLiteral('modified_on'));
-
-  static const List<TurnstileWidgetOrder> values = [
-    id,
-    sitekey,
-    name,
-    createdOn,
-    modifiedOn,
   ];
 }
 
@@ -124,16 +87,11 @@ final class CloudflareTurnstileWidget extends Resource {
     required RefTo<CloudflareAccount> accountId,
     TfArg<bool>? botFightMode,
     TurnstileWidgetClearanceLevel? clearanceLevel,
-    TurnstileWidgetDirection? direction,
     required TfArg<List<String>> domains,
     TfArg<bool>? ephemeralId,
-    TfArg<String>? filter,
     required TurnstileWidgetMode mode,
     required TfArg<String> name,
     TfArg<bool>? offlabel,
-    TurnstileWidgetOrder? order,
-    TfArg<num>? page,
-    TfArg<num>? perPage,
     TurnstileWidgetRegion? region,
     super.lifecycle,
     super.dependsOn,
@@ -145,16 +103,11 @@ final class CloudflareTurnstileWidget extends Resource {
            'account_id': accountId.encodeAs('id'),
            'bot_fight_mode': ?botFightMode,
            'clearance_level': ?clearanceLevel,
-           'direction': ?direction,
            'domains': domains,
            'ephemeral_id': ?ephemeralId,
-           'filter': ?filter,
            'mode': mode,
            'name': name,
            'offlabel': ?offlabel,
-           'order': ?order,
-           'page': ?page,
-           'per_page': ?perPage,
            'region': ?region,
          },
        );
@@ -202,9 +155,6 @@ final class CloudflareTurnstileWidget extends Resource {
   TfRef<String> get clearanceLevel =>
       TfRef.attribute<String>(this, 'clearance_level');
 
-  /// Reference to `direction` attribute.
-  TfRef<String> get direction => TfRef.attribute<String>(this, 'direction');
-
   /// Reference to `domains` attribute.
   TfRef<List<String>> get domains =>
       TfRef.attribute<List<String>>(this, 'domains');
@@ -212,23 +162,11 @@ final class CloudflareTurnstileWidget extends Resource {
   /// Reference to `ephemeral_id` attribute.
   TfRef<bool> get ephemeralId => TfRef.attribute<bool>(this, 'ephemeral_id');
 
-  /// Reference to `filter` attribute.
-  TfRef<String> get filter => TfRef.attribute<String>(this, 'filter');
-
   /// Reference to `mode` attribute.
   TfRef<String> get mode => TfRef.attribute<String>(this, 'mode');
 
   /// Reference to `offlabel` attribute.
   TfRef<bool> get offlabel => TfRef.attribute<bool>(this, 'offlabel');
-
-  /// Reference to `order` attribute.
-  TfRef<String> get order => TfRef.attribute<String>(this, 'order');
-
-  /// Reference to `page` attribute.
-  TfRef<num> get page => TfRef.attribute<num>(this, 'page');
-
-  /// Reference to `per_page` attribute.
-  TfRef<num> get perPage => TfRef.attribute<num>(this, 'per_page');
 
   /// Reference to `region` attribute.
   TfRef<String> get region => TfRef.attribute<String>(this, 'region');

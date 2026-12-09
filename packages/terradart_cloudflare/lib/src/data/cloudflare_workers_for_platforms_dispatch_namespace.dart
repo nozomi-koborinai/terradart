@@ -13,7 +13,9 @@ const Set<String> _cloudflareWorkersForPlatformsDispatchNamespaceSensitive =
 ///
 /// Accepted Permissions
 ///
-/// - `Workers Scripts Read` - `Workers Scripts Write` - `Workers Tail Read`
+/// - `Workers Admin` - `Workers Content Read-Only` - `Workers Editor` -
+/// `Workers Metadata Read-Only` - `Workers Namespace Admin` - `Workers Scripts
+/// Read` - `Workers Scripts Write` - `Workers Tail Read`
 final class DataCloudflareWorkersForPlatformsDispatchNamespace extends Data {
   static const String tfType =
       'cloudflare_workers_for_platforms_dispatch_namespace';

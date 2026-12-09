@@ -852,8 +852,9 @@ final class ZeroTrustAccessGroupRequire {
 ///
 /// Accepted Permissions
 ///
-/// - `Access: Organizations, Identity Providers, and Groups Read` - `Access:
-/// Organizations, Identity Providers, and Groups Write`
+/// - `Access: Groups Read` - `Access: Groups Write` - `Access: Organizations,
+/// Identity Providers, and Groups Read` - `Access: Organizations, Identity
+/// Providers, and Groups Write` - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustAccessGroup extends Resource {
   static const String tfType = 'cloudflare_zero_trust_access_group';
 

@@ -34,8 +34,17 @@ extension type const NotificationPolicyAlertType._(TfArg<String> _)
   static const advancedHttpAlertError = NotificationPolicyAlertType._(
     TfArgLiteral('advanced_http_alert_error'),
   );
+  static const attackLifecycle = NotificationPolicyAlertType._(
+    TfArgLiteral('attack_lifecycle'),
+  );
+  static const bgpAdvertisementChange = NotificationPolicyAlertType._(
+    TfArgLiteral('bgp_advertisement_change'),
+  );
   static const bgpHijackNotification = NotificationPolicyAlertType._(
     TfArgLiteral('bgp_hijack_notification'),
+  );
+  static const billingBudgetAlert = NotificationPolicyAlertType._(
+    TfArgLiteral('billing_budget_alert'),
   );
   static const billingUsageAlert = NotificationPolicyAlertType._(
     TfArgLiteral('billing_usage_alert'),
@@ -58,17 +67,29 @@ extension type const NotificationPolicyAlertType._(TfArg<String> _)
   static const brandProtectionDigest = NotificationPolicyAlertType._(
     TfArgLiteral('brand_protection_digest'),
   );
+  static const casbWeeklyDigest = NotificationPolicyAlertType._(
+    TfArgLiteral('casb_weekly_digest'),
+  );
   static const clickhouseAlertFwAnomaly = NotificationPolicyAlertType._(
     TfArgLiteral('clickhouse_alert_fw_anomaly'),
   );
   static const clickhouseAlertFwEntAnomaly = NotificationPolicyAlertType._(
     TfArgLiteral('clickhouse_alert_fw_ent_anomaly'),
   );
+  static const closedPortScanAlert = NotificationPolicyAlertType._(
+    TfArgLiteral('closed_port_scan_alert'),
+  );
   static const cloudforceOneRequestNotification = NotificationPolicyAlertType._(
     TfArgLiteral('cloudforce_one_request_notification'),
   );
+  static const cmdManagedDefenseNotification = NotificationPolicyAlertType._(
+    TfArgLiteral('cmd_managed_defense_notification'),
+  );
   static const cniMaintenanceNotification = NotificationPolicyAlertType._(
     TfArgLiteral('cni_maintenance_notification'),
+  );
+  static const containersSecurityAlert = NotificationPolicyAlertType._(
+    TfArgLiteral('containers_security_alert'),
   );
   static const customAnalytics = NotificationPolicyAlertType._(
     TfArgLiteral('custom_analytics'),
@@ -85,11 +106,24 @@ extension type const NotificationPolicyAlertType._(TfArg<String> _)
   static const deviceConnectivityAnomalyAlert = NotificationPolicyAlertType._(
     TfArgLiteral('device_connectivity_anomaly_alert'),
   );
+  static const dexDeviceConnectivityAlert = NotificationPolicyAlertType._(
+    TfArgLiteral('dex_device_connectivity_alert'),
+  );
+  static const dexSyntheticTestAvailabilityAlert =
+      NotificationPolicyAlertType._(
+        TfArgLiteral('dex_synthetic_test_availability_alert'),
+      );
+  static const dexSyntheticTestLatencyAlert = NotificationPolicyAlertType._(
+    TfArgLiteral('dex_synthetic_test_latency_alert'),
+  );
   static const dosAttackL4 = NotificationPolicyAlertType._(
     TfArgLiteral('dos_attack_l4'),
   );
   static const dosAttackL7 = NotificationPolicyAlertType._(
     TfArgLiteral('dos_attack_l7'),
+  );
+  static const executiveCommunications = NotificationPolicyAlertType._(
+    TfArgLiteral('executive_communications'),
   );
   static const expiringServiceTokenAlert = NotificationPolicyAlertType._(
     TfArgLiteral('expiring_service_token_alert'),
@@ -128,14 +162,27 @@ extension type const NotificationPolicyAlertType._(TfArg<String> _)
   static const incidentAlert = NotificationPolicyAlertType._(
     TfArgLiteral('incident_alert'),
   );
+  static const leakedServiceTokenAlert = NotificationPolicyAlertType._(
+    TfArgLiteral('leaked_service_token_alert'),
+  );
   static const loadBalancingHealthAlert = NotificationPolicyAlertType._(
     TfArgLiteral('load_balancing_health_alert'),
   );
   static const loadBalancingPoolEnablementAlert = NotificationPolicyAlertType._(
     TfArgLiteral('load_balancing_pool_enablement_alert'),
   );
+  static const logExplorerIngestRateLimit = NotificationPolicyAlertType._(
+    TfArgLiteral('log_explorer_ingest_rate_limit'),
+  );
+  static const logExplorerScheduledQueryResultsAlert =
+      NotificationPolicyAlertType._(
+        TfArgLiteral('log_explorer_scheduled_query_results_alert'),
+      );
   static const logoMatchAlert = NotificationPolicyAlertType._(
     TfArgLiteral('logo_match_alert'),
+  );
+  static const magicEndpointHealthcheckAlert = NotificationPolicyAlertType._(
+    TfArgLiteral('magic_endpoint_healthcheck_alert'),
   );
   static const magicTunnelHealthCheckEvent = NotificationPolicyAlertType._(
     TfArgLiteral('magic_tunnel_health_check_event'),
@@ -150,6 +197,9 @@ extension type const NotificationPolicyAlertType._(TfArg<String> _)
       NotificationPolicyAlertType._(
         TfArgLiteral('mtls_certificate_store_certificate_expiration_type'),
       );
+  static const openPortScanAlert = NotificationPolicyAlertType._(
+    TfArgLiteral('open_port_scan_alert'),
+  );
   static const pagesEventAlert = NotificationPolicyAlertType._(
     TfArgLiteral('pages_event_alert'),
   );
@@ -208,6 +258,16 @@ extension type const NotificationPolicyAlertType._(TfArg<String> _)
   static const sentinelAlert = NotificationPolicyAlertType._(
     TfArgLiteral('sentinel_alert'),
   );
+  static const stakeoutCredentialLeakAlert = NotificationPolicyAlertType._(
+    TfArgLiteral('stakeout_credential_leak_alert'),
+  );
+  static const stakeoutSavedQueryDailyDigestAlert =
+      NotificationPolicyAlertType._(
+        TfArgLiteral('stakeout_saved_query_daily_digest_alert'),
+      );
+  static const stakeoutSavedQueryImmediateAlert = NotificationPolicyAlertType._(
+    TfArgLiteral('stakeout_saved_query_immediate_alert'),
+  );
   static const streamLiveNotifications = NotificationPolicyAlertType._(
     TfArgLiteral('stream_live_notifications'),
   );
@@ -233,6 +293,16 @@ extension type const NotificationPolicyAlertType._(TfArg<String> _)
   static const webAnalyticsMetricsUpdate = NotificationPolicyAlertType._(
     TfArgLiteral('web_analytics_metrics_update'),
   );
+  static const workersForPlatformsSecurityAlert = NotificationPolicyAlertType._(
+    TfArgLiteral('workers_for_platforms_security_alert'),
+  );
+  static const workersObservabilityAlert = NotificationPolicyAlertType._(
+    TfArgLiteral('workers_observability_alert'),
+  );
+  static const workersObservabilityRealTimeIssue =
+      NotificationPolicyAlertType._(
+        TfArgLiteral('workers_observability_real_time_issue'),
+      );
   static const zoneAopCustomCertificateExpirationType =
       NotificationPolicyAlertType._(
         TfArgLiteral('zone_aop_custom_certificate_expiration_type'),
@@ -244,7 +314,10 @@ extension type const NotificationPolicyAlertType._(TfArg<String> _)
     advancedDdosAttackL4Alert,
     advancedDdosAttackL7Alert,
     advancedHttpAlertError,
+    attackLifecycle,
+    bgpAdvertisementChange,
     bgpHijackNotification,
+    billingBudgetAlert,
     billingUsageAlert,
     blockNotificationBlockRemoved,
     blockNotificationNewBlock,
@@ -252,17 +325,25 @@ extension type const NotificationPolicyAlertType._(TfArg<String> _)
     botTrafficBasicAlert,
     brandProtectionAlert,
     brandProtectionDigest,
+    casbWeeklyDigest,
     clickhouseAlertFwAnomaly,
     clickhouseAlertFwEntAnomaly,
+    closedPortScanAlert,
     cloudforceOneRequestNotification,
+    cmdManagedDefenseNotification,
     cniMaintenanceNotification,
+    containersSecurityAlert,
     customAnalytics,
     customBotDetectionAlert,
     customSslCertificateEventType,
     dedicatedSslCertificateEventType,
     deviceConnectivityAnomalyAlert,
+    dexDeviceConnectivityAlert,
+    dexSyntheticTestAvailabilityAlert,
+    dexSyntheticTestLatencyAlert,
     dosAttackL4,
     dosAttackL7,
+    executiveCommunications,
     expiringServiceTokenAlert,
     failingLogpushJobDisabledAlert,
     fbmAutoAdvertisement,
@@ -275,13 +356,18 @@ extension type const NotificationPolicyAlertType._(TfArg<String> _)
     imageNotification,
     imageResizingNotification,
     incidentAlert,
+    leakedServiceTokenAlert,
     loadBalancingHealthAlert,
     loadBalancingPoolEnablementAlert,
+    logExplorerIngestRateLimit,
+    logExplorerScheduledQueryResultsAlert,
     logoMatchAlert,
+    magicEndpointHealthcheckAlert,
     magicTunnelHealthCheckEvent,
     magicWanTunnelHealth,
     maintenanceEventNotification,
     mtlsCertificateStoreCertificateExpirationType,
+    openPortScanAlert,
     pagesEventAlert,
     radarNotification,
     realOriginMonitoring,
@@ -299,6 +385,9 @@ extension type const NotificationPolicyAlertType._(TfArg<String> _)
     secondaryDnsZoneValidationWarning,
     securityInsightsAlert,
     sentinelAlert,
+    stakeoutCredentialLeakAlert,
+    stakeoutSavedQueryDailyDigestAlert,
+    stakeoutSavedQueryImmediateAlert,
     streamLiveNotifications,
     syntheticTestLatencyAlert,
     syntheticTestLowAvailabilityAlert,
@@ -307,6 +396,9 @@ extension type const NotificationPolicyAlertType._(TfArg<String> _)
     tunnelUpdateEvent,
     universalSslEventType,
     webAnalyticsMetricsUpdate,
+    workersForPlatformsSecurityAlert,
+    workersObservabilityAlert,
+    workersObservabilityRealTimeIssue,
     zoneAopCustomCertificateExpirationType,
   ];
 }
@@ -322,12 +414,18 @@ final class NotificationPolicyFilters {
     this.affectedLocations,
     this.airportCode,
     this.alertTriggerPreferences,
+    this.alertTriggerPreferencesLongWindow,
+    this.alertTriggerPreferencesMinimumThreshold,
+    this.alertTriggerPreferencesOperator,
+    this.alertTriggerPreferencesShortWindow,
     this.alertTriggerPreferencesValue,
+    this.checkId,
     this.enabled,
     this.environment,
     this.event,
     this.eventSource,
     this.eventType,
+    this.executionInterval,
     this.groupBy,
     this.healthCheckId,
     this.incidentImpact,
@@ -344,16 +442,19 @@ final class NotificationPolicyFilters {
     this.product,
     this.projectId,
     this.protocol,
+    this.queryId,
     this.queryTag,
     this.requestsPerSecond,
     this.selectors,
     this.services,
     this.slo,
+    this.source,
     this.status,
     this.targetHostname,
     this.targetIp,
     this.targetZoneName,
     this.tokenId,
+    this.totalSpendDollars,
     this.trafficExclusions,
     this.tunnelId,
     this.tunnelName,
@@ -374,7 +475,18 @@ final class NotificationPolicyFilters {
 
   final TfArg<List<String>>? alertTriggerPreferences;
 
+  final TfArg<List<String>>? alertTriggerPreferencesLongWindow;
+
+  final TfArg<List<String>>? alertTriggerPreferencesMinimumThreshold;
+
+  final EnumList<NotificationPolicyAlertTriggerPreferencesOperator>?
+  alertTriggerPreferencesOperator;
+
+  final TfArg<List<String>>? alertTriggerPreferencesShortWindow;
+
   final TfArg<List<String>>? alertTriggerPreferencesValue;
+
+  final TfArg<List<String>>? checkId;
 
   final TfArg<List<String>>? enabled;
 
@@ -385,6 +497,8 @@ final class NotificationPolicyFilters {
   final TfArg<List<String>>? eventSource;
 
   final TfArg<List<String>>? eventType;
+
+  final TfArg<List<String>>? executionInterval;
 
   final TfArg<List<String>>? groupBy;
 
@@ -418,6 +532,8 @@ final class NotificationPolicyFilters {
 
   final TfArg<List<String>>? protocol;
 
+  final TfArg<List<String>>? queryId;
+
   final TfArg<List<String>>? queryTag;
 
   final TfArg<List<String>>? requestsPerSecond;
@@ -428,6 +544,8 @@ final class NotificationPolicyFilters {
 
   final TfArg<List<String>>? slo;
 
+  final EnumList<NotificationPolicySource>? source;
+
   final TfArg<List<String>>? status;
 
   final TfArg<List<String>>? targetHostname;
@@ -437,6 +555,8 @@ final class NotificationPolicyFilters {
   final TfArg<List<String>>? targetZoneName;
 
   final TfArg<List<String>>? tokenId;
+
+  final TfArg<List<String>>? totalSpendDollars;
 
   final EnumList<NotificationPolicyTrafficExclusions>? trafficExclusions;
 
@@ -458,13 +578,23 @@ final class NotificationPolicyFilters {
     'affected_locations': ?affectedLocations?.toTfJson(),
     'airport_code': ?airportCode?.toTfJson(),
     'alert_trigger_preferences': ?alertTriggerPreferences?.toTfJson(),
+    'alert_trigger_preferences_long_window': ?alertTriggerPreferencesLongWindow
+        ?.toTfJson(),
+    'alert_trigger_preferences_minimum_threshold':
+        ?alertTriggerPreferencesMinimumThreshold?.toTfJson(),
+    'alert_trigger_preferences_operator': ?alertTriggerPreferencesOperator
+        ?.toTfJson(),
+    'alert_trigger_preferences_short_window':
+        ?alertTriggerPreferencesShortWindow?.toTfJson(),
     'alert_trigger_preferences_value': ?alertTriggerPreferencesValue
         ?.toTfJson(),
+    'check_id': ?checkId?.toTfJson(),
     'enabled': ?enabled?.toTfJson(),
     'environment': ?environment?.toTfJson(),
     'event': ?event?.toTfJson(),
     'event_source': ?eventSource?.toTfJson(),
     'event_type': ?eventType?.toTfJson(),
+    'execution_interval': ?executionInterval?.toTfJson(),
     'group_by': ?groupBy?.toTfJson(),
     'health_check_id': ?healthCheckId?.toTfJson(),
     'incident_impact': ?incidentImpact?.toTfJson(),
@@ -481,16 +611,19 @@ final class NotificationPolicyFilters {
     'product': ?product?.toTfJson(),
     'project_id': ?projectId?.toTfJson(),
     'protocol': ?protocol?.toTfJson(),
+    'query_id': ?queryId?.toTfJson(),
     'query_tag': ?queryTag?.toTfJson(),
     'requests_per_second': ?requestsPerSecond?.toTfJson(),
     'selectors': ?selectors?.toTfJson(),
     'services': ?services?.toTfJson(),
     'slo': ?slo?.toTfJson(),
+    'source': ?source?.toTfJson(),
     'status': ?status?.toTfJson(),
     'target_hostname': ?targetHostname?.toTfJson(),
     'target_ip': ?targetIp?.toTfJson(),
     'target_zone_name': ?targetZoneName?.toTfJson(),
     'token_id': ?tokenId?.toTfJson(),
+    'total_spend_dollars': ?totalSpendDollars?.toTfJson(),
     'traffic_exclusions': ?trafficExclusions?.toTfJson(),
     'tunnel_id': ?tunnelId?.toTfJson(),
     'tunnel_name': ?tunnelName?.toTfJson(),
@@ -498,6 +631,41 @@ final class NotificationPolicyFilters {
     'where': ?where?.toTfJson(),
     'zones': ?zones?.toTfJson(),
   };
+}
+
+/// `alert_trigger_preferences_operator` — derived from the provider schema description.
+extension type const NotificationPolicyAlertTriggerPreferencesOperator._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  NotificationPolicyAlertTriggerPreferencesOperator.variable(String name)
+    : this._(TfArg.variable(name));
+  NotificationPolicyAlertTriggerPreferencesOperator.expression(String template)
+    : this._(TfArg.expression(template));
+  const NotificationPolicyAlertTriggerPreferencesOperator.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const lt = NotificationPolicyAlertTriggerPreferencesOperator._(
+    TfArgLiteral('<'),
+  );
+  static const gt = NotificationPolicyAlertTriggerPreferencesOperator._(
+    TfArgLiteral('>'),
+  );
+  static const lte = NotificationPolicyAlertTriggerPreferencesOperator._(
+    TfArgLiteral('<='),
+  );
+  static const gte = NotificationPolicyAlertTriggerPreferencesOperator._(
+    TfArgLiteral('>='),
+  );
+  static const eq = NotificationPolicyAlertTriggerPreferencesOperator._(
+    TfArgLiteral('=='),
+  );
+  static const ne = NotificationPolicyAlertTriggerPreferencesOperator._(
+    TfArgLiteral('!='),
+  );
+
+  static const List<NotificationPolicyAlertTriggerPreferencesOperator> values =
+      [lt, gt, lte, gte, eq, ne];
 }
 
 /// `incident_impact` — derived from the provider schema description.
@@ -527,6 +695,25 @@ extension type const NotificationPolicyIncidentImpact._(TfArg<String> _)
     incidentImpactMinor,
     incidentImpactMajor,
     incidentImpactCritical,
+  ];
+}
+
+/// `source` — derived from the provider schema description.
+extension type const NotificationPolicySource._(TfArg<String> _)
+    implements TfArg<String> {
+  NotificationPolicySource.variable(String name) : this._(TfArg.variable(name));
+  NotificationPolicySource.expression(String template)
+    : this._(TfArg.expression(template));
+  const NotificationPolicySource.arg(TfArg<String> arg) : this._(arg);
+
+  static const workersAnalyticsEngine = NotificationPolicySource._(
+    TfArgLiteral('workers_analytics_engine'),
+  );
+  static const sqlApi = NotificationPolicySource._(TfArgLiteral('sql_api'));
+
+  static const List<NotificationPolicySource> values = [
+    workersAnalyticsEngine,
+    sqlApi,
   ];
 }
 
@@ -615,7 +802,8 @@ final class NotificationPolicyWebhooks {
 /// Accepted Permissions
 ///
 /// - `Account Settings Read` - `Account Settings Write` - `Notifications Read`
-/// - `Notifications Write` - `Zero Trust: PII Read`
+/// - `Notifications Write` - `Observability Read` - `Observability Write` -
+/// `Zero Trust: PII Read`
 final class CloudflareNotificationPolicy extends Resource {
   static const String tfType = 'cloudflare_notification_policy';
 

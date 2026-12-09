@@ -500,6 +500,7 @@ export 'src/zero_trust/cloudflare_zero_trust_access_application.dart'
         ZeroTrustAccessApplicationAuthType,
         ZeroTrustAccessApplicationAuthentication,
         ZeroTrustAccessApplicationAzureAd,
+        ZeroTrustAccessApplicationBehavior,
         ZeroTrustAccessApplicationCertificate,
         ZeroTrustAccessApplicationCommonName,
         ZeroTrustAccessApplicationConnectionRules,
@@ -543,6 +544,7 @@ export 'src/zero_trust/cloudflare_zero_trust_access_application.dart'
         ZeroTrustAccessApplicationOkta,
         ZeroTrustAccessApplicationOperations,
         ZeroTrustAccessApplicationOrigins,
+        ZeroTrustAccessApplicationOverrides,
         ZeroTrustAccessApplicationPolicies,
         ZeroTrustAccessApplicationPoliciesExclude,
         ZeroTrustAccessApplicationPoliciesInclude,
@@ -972,6 +974,7 @@ export 'src/zero_trust/cloudflare_zero_trust_gateway_settings.dart'
         ZeroTrustGatewaySettingsNotificationSettings,
         ZeroTrustGatewaySettingsProtocolDetection,
         ZeroTrustGatewaySettingsProxyInspectionMode,
+        ZeroTrustGatewaySettingsRegions,
         ZeroTrustGatewaySettingsSandbox,
         ZeroTrustGatewaySettingsTlsDecrypt;
 export 'src/zero_trust/cloudflare_zero_trust_list.dart'

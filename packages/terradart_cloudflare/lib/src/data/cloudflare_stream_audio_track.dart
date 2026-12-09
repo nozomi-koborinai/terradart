@@ -12,7 +12,8 @@ const Set<String> _cloudflareStreamAudioTrackSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Stream Read` - `Stream Write`
+/// - `AI Search Index Engine` - `Stream Metadata Read` - `Stream Read` -
+/// `Stream Write`
 final class DataCloudflareStreamAudioTrack extends Data {
   static const String tfType = 'cloudflare_stream_audio_track';
 

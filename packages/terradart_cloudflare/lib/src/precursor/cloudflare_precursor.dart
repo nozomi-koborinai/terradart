@@ -53,6 +53,10 @@ final class PrecursorRules {
 
 /// Factory wrapper for `cloudflare_precursor`.
 ///
+/// Accepted Permissions
+///
+/// - `Precursor Read` - `Precursor Write`
+///
 /// Precursor detection for a zone: `mode` controls zone-level detection
 /// (`off`, `monitor`, or `arm`), `showInterstitial` controls whether an
 /// interstitial is shown on action, and `rules` holds the ordered filter rules.

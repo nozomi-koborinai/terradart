@@ -437,6 +437,7 @@ final class ZeroTrustAccessApplicationDestinations {
     this.uri,
     this.vnetId,
     this.workerId,
+    this.overrides,
   });
 
   final TfArg<String>? cidr;
@@ -457,6 +458,8 @@ final class ZeroTrustAccessApplicationDestinations {
 
   final TfArg<String>? workerId;
 
+  final List<ZeroTrustAccessApplicationOverrides>? overrides;
+
   @internal
   Map<String, Object?> encode() => {
     'cidr': ?cidr?.toTfJson(),
@@ -468,6 +471,8 @@ final class ZeroTrustAccessApplicationDestinations {
     'uri': ?uri?.toTfJson(),
     'vnet_id': ?vnetId?.toTfJson(),
     'worker_id': ?workerId?.toTfJson(),
+    if (overrides != null)
+      'overrides': [for (final e in overrides!) e.encode()],
   };
 }
 
@@ -535,6 +540,42 @@ extension type const ZeroTrustAccessApplicationDestinationsType._(
     allWorkers,
     allPreviewWorkers,
   ];
+}
+
+/// Typed helper for the `destinations.overrides` block of
+/// `cloudflare_zero_trust_access_application` (derived from provider schema).
+@immutable
+final class ZeroTrustAccessApplicationOverrides {
+  const ZeroTrustAccessApplicationOverrides({
+    required this.behavior,
+    required this.pathPattern,
+  });
+
+  final ZeroTrustAccessApplicationBehavior behavior;
+
+  final TfArg<String> pathPattern;
+
+  @internal
+  Map<String, Object?> encode() => {
+    'behavior': behavior.toTfJson(),
+    'path_pattern': pathPattern.toTfJson(),
+  };
+}
+
+/// `behavior` — derived from the provider schema description.
+extension type const ZeroTrustAccessApplicationBehavior._(TfArg<String> _)
+    implements TfArg<String> {
+  ZeroTrustAccessApplicationBehavior.variable(String name)
+    : this._(TfArg.variable(name));
+  ZeroTrustAccessApplicationBehavior.expression(String template)
+    : this._(TfArg.expression(template));
+  const ZeroTrustAccessApplicationBehavior.arg(TfArg<String> arg) : this._(arg);
+
+  static const public = ZeroTrustAccessApplicationBehavior._(
+    TfArgLiteral('public'),
+  );
+
+  static const List<ZeroTrustAccessApplicationBehavior> values = [public];
 }
 
 /// Typed helper for the `footer_links` block of
@@ -734,6 +775,7 @@ final class ZeroTrustAccessApplicationPolicies {
     required this.policy,
     this.name,
     this.precedence,
+    this.sessionDuration,
     this.connectionRules,
     this.exclude,
     this.mfaConfig,
@@ -747,6 +789,8 @@ final class ZeroTrustAccessApplicationPolicies {
   final TfArg<String>? name;
 
   final TfArg<num>? precedence;
+
+  final TfArg<String>? sessionDuration;
 
   final ZeroTrustAccessApplicationConnectionRules? connectionRules;
 
@@ -762,6 +806,7 @@ final class ZeroTrustAccessApplicationPolicies {
     ...policy.encode(),
     'name': ?name?.toTfJson(),
     'precedence': ?precedence?.toTfJson(),
+    'session_duration': ?sessionDuration?.toTfJson(),
     'connection_rules': ?connectionRules?.encode(),
     if (exclude != null) 'exclude': [for (final e in exclude!) e.encode()],
     'mfa_config': ?mfaConfig?.encode(),

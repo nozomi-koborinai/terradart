@@ -12,7 +12,8 @@ const Set<String> _cloudflareStreamSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Stream Read` - `Stream Write`
+/// - `AI Search Index Engine` - `Stream Metadata Read` - `Stream Read` -
+/// `Stream Write`
 final class DataCloudflareStream extends Data {
   static const String tfType = 'cloudflare_stream';
 
@@ -53,8 +54,16 @@ final class DataCloudflareStream extends Data {
   /// Reference to `creator` attribute.
   TfRef<String> get creator => TfRef.attribute<String>(this, 'creator');
 
+  /// Reference to `customer_code` attribute.
+  TfRef<String> get customerCode =>
+      TfRef.attribute<String>(this, 'customer_code');
+
   /// Reference to `duration` attribute.
   TfRef<num> get duration => TfRef.attribute<num>(this, 'duration');
+
+  /// Reference to `encoding_mode` attribute.
+  TfRef<String> get encodingMode =>
+      TfRef.attribute<String>(this, 'encoding_mode');
 
   /// Reference to `live_input` attribute.
   TfRef<String> get liveInput => TfRef.attribute<String>(this, 'live_input');
@@ -74,6 +83,10 @@ final class DataCloudflareStream extends Data {
 
   /// Reference to `preview` attribute.
   TfRef<String> get preview => TfRef.attribute<String>(this, 'preview');
+
+  /// Reference to `preview_status` attribute.
+  TfRef<String> get previewStatus =>
+      TfRef.attribute<String>(this, 'preview_status');
 
   /// Reference to `ready_to_stream` attribute.
   TfRef<bool> get readyToStream =>

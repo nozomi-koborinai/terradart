@@ -100,7 +100,9 @@ extension type const R2BucketEventNotificationActions._(TfArg<String> _)
 ///
 /// Accepted Permissions
 ///
-/// - `Workers R2 Storage Read` - `Workers R2 Storage Write`
+/// - `AI Search Index Engine` - `Auto Rag Write Run Engine` - `Workers R2
+/// Storage Metadata Read` - `Workers R2 Storage Read` - `Workers R2 Storage
+/// Write`
 final class CloudflareR2BucketEventNotification extends Resource {
   static const String tfType = 'cloudflare_r2_bucket_event_notification';
 

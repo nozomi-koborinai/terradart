@@ -716,6 +716,9 @@ export 'src/data/cloudflare_secrets_stores.dart'
         DataCloudflareSecretsStores,
         DataSecretsStoresDirection,
         DataSecretsStoresOrder;
+export 'src/data/cloudflare_security_insights_configuration.dart'
+    show DataCloudflareSecurityInsightsConfiguration;
+export 'src/data/cloudflare_security_txt.dart' show DataCloudflareSecurityTxt;
 export 'src/data/cloudflare_share.dart'
     show
         DataCloudflareShare,
@@ -845,6 +848,8 @@ export 'src/data/cloudflare_vulnerability_scanner_target_environment.dart'
     show DataCloudflareVulnerabilityScannerTargetEnvironment;
 export 'src/data/cloudflare_vulnerability_scanner_target_environments.dart'
     show DataCloudflareVulnerabilityScannerTargetEnvironments;
+export 'src/data/cloudflare_waf_payload_logging_key.dart'
+    show DataCloudflareWafPayloadLoggingKey;
 export 'src/data/cloudflare_waiting_room.dart' show DataCloudflareWaitingRoom;
 export 'src/data/cloudflare_waiting_room_event.dart'
     show DataCloudflareWaitingRoomEvent;

@@ -63,7 +63,7 @@ final class ZeroTrustCasbPolicyWebhookConfigs {
 ///
 /// Accepted Permissions
 ///
-/// - `Zero Trust Read` - `Zero Trust Write`
+/// - `CASB Read` - `CASB Write` - `Zero Trust Read` - `Zero Trust Write`
 ///
 /// CASB policy: runs [ZeroTrustCasbPolicyActions] (webhooks and at most
 /// one remediation) when a finding of `findingTypeId` is raised.

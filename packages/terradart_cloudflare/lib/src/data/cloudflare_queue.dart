@@ -12,8 +12,9 @@ const Set<String> _cloudflareQueueSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Queues Read` - `Queues Write` - `Workers Scripts Read` - `Workers Scripts
-/// Write`
+/// - `Queues Metadata Read` - `Queues Read` - `Queues Write` - `Workers Admin`
+/// - `Workers Content Read-Only` - `Workers Editor` - `Workers Metadata
+/// Read-Only` - `Workers Scripts Read` - `Workers Scripts Write`
 final class DataCloudflareQueue extends Data {
   static const String tfType = 'cloudflare_queue';
 

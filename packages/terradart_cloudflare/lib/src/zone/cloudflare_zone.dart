@@ -37,18 +37,27 @@ final class ZoneAccount {
 ///
 /// Accepted Permissions
 ///
-/// - `Access: Apps and Policies Read` - `Access: Apps and Policies Revoke` -
+/// - `Access: Apps Read` - `Access: Apps Revoke` - `Access: Apps Write` -
+/// `Access: Apps and Policies Read` - `Access: Apps and Policies Revoke` -
 /// `Access: Apps and Policies Write` - `Access: Mutual TLS Certificates Write`
-/// - `Access: Organizations, Identity Providers, and Groups Write` - `Analytics
-/// Read` - `Apps Write` - `Cache Purge` - `DNS Read` - `DNS Write` - `Firewall
-/// Services Read` - `Firewall Services Write` - `Load Balancers Read` - `Load
-/// Balancers Write` - `Logs Read` - `Logs Write` - `Page Rules Read` - `Page
-/// Rules Write` - `SSL and Certificates Read` - `SSL and Certificates Write` -
-/// `Stream Read` - `Stream Write` - `Trust and Safety Read` - `Trust and Safety
-/// Write` - `Workers Routes Read` - `Workers Routes Write` - `Workers Scripts
-/// Read` - `Workers Scripts Write` - `Zaraz Admin` - `Zaraz Edit` - `Zaraz
-/// Read` - `Zero Trust: PII Read` - `Zone DNS Edit` - `Zone Read` - `Zone
-/// Settings Read` - `Zone Settings Write` - `Zone Write` - `Zone Zone Edit`
+/// - `Access: Organizations, Identity Providers, and Groups Write` - `Access:
+/// Policies Read` - `Access: Policies Write` - `Account Abuse Protection PII
+/// Read` - `Analytics Read` - `Apps Write` - `Cache Purge` - `DNS Read` - `DNS
+/// Write` - `Firewall Services Read` - `Firewall Services Write` - `Load
+/// Balancers Read` - `Load Balancers Write` - `Logs Read` - `Logs Write` -
+/// `Observability Read` - `Observability Write` - `Page Rules Read` - `Page
+/// Rules Write` - `Precursor Read` - `Precursor Write` - `Registrar Domains
+/// Admin` - `Registrar Domains Read` - `Registrar Sandbox Domains Admin` -
+/// `Registrar Sandbox Domains Read` - `SSL and Certificates Read` - `SSL and
+/// Certificates Write` - `Stream Read` - `Stream Write` - `Trust and Safety
+/// Read` - `Trust and Safety Write` - `Workers Admin` - `Workers Content
+/// Read-Only` - `Workers Editor` - `Workers Metadata Read-Only` - `Workers
+/// Routes Read` - `Workers Routes Write` - `Workers Scripts Read` - `Workers
+/// Scripts Write` - `Zaraz Admin` - `Zaraz Edit` - `Zaraz Read` - `Zero Trust:
+/// PII Read` - `Zone DNS Edit` - `Zone Read` - `Zone Security Center Insights
+/// Read` - `Zone Security Center Insights Write` - `Zone Security Insights
+/// Partner Assets Read` - `Zone Settings Read` - `Zone Settings Write` - `Zone
+/// Write` - `Zone Zone Edit`
 ///
 /// Cloudflare **zone** — a domain under Cloudflare management, the
 /// starting point for pointing a custom domain at a Dart backend

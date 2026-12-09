@@ -63,12 +63,14 @@ export 'src/ai/cloudflare_ai_gateway_dynamic_routing.dart'
 export 'src/ai/cloudflare_ai_search_instance.dart'
     show
         AiSearchInstanceBoostBy,
+        AiSearchInstanceBrowserRenderingWaitUntil,
         AiSearchInstanceCacheThreshold,
         AiSearchInstanceChatCompletionsEndpoint,
         AiSearchInstanceContentSelector,
         AiSearchInstanceCreatedFromEmdashPlugin,
         AiSearchInstanceCreatedFromEmdashPluginType,
         AiSearchInstanceCustomMetadata,
+        AiSearchInstanceD1,
         AiSearchInstanceDataType,
         AiSearchInstanceDirection,
         AiSearchInstanceDiscoverOptions,
@@ -88,6 +90,7 @@ export 'src/ai/cloudflare_ai_search_instance.dart'
         AiSearchInstanceSearchEndpoint,
         AiSearchInstanceSourceParams,
         AiSearchInstanceTechnique,
+        AiSearchInstanceTemplate,
         AiSearchInstanceType,
         AiSearchInstanceWebCrawler,
         CloudflareAiSearchInstance;

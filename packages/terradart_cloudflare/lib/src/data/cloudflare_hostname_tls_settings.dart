@@ -39,7 +39,9 @@ final class DataCloudflareHostnameTlsSettings extends Data {
 
   DataCloudflareHostnameTlsSettings(
     super.localName, {
+    TfArg<num>? limit,
     TfArg<num>? maxItems,
+    TfArg<num>? offset,
     required DataHostnameTlsSettingsName settingId,
     required RefTo<CloudflareZone> zoneId,
     super.dependsOn,
@@ -48,7 +50,9 @@ final class DataCloudflareHostnameTlsSettings extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
+           'limit': ?limit,
            'max_items': ?maxItems,
+           'offset': ?offset,
            'setting_id': settingId,
            'zone_id': zoneId.encodeAs('id'),
          },
@@ -57,8 +61,14 @@ final class DataCloudflareHostnameTlsSettings extends Data {
   @override
   Set<String> get sensitiveFields => _cloudflareHostnameTlsSettingsSensitive;
 
+  /// Reference to `limit` attribute.
+  TfRef<num> get limit => TfRef.attribute<num>(this, 'limit');
+
   /// Reference to `max_items` attribute.
   TfRef<num> get maxItems => TfRef.attribute<num>(this, 'max_items');
+
+  /// Reference to `offset` attribute.
+  TfRef<num> get offset => TfRef.attribute<num>(this, 'offset');
 
   /// Reference to `setting_id` attribute.
   TfRef<String> get settingId => TfRef.attribute<String>(this, 'setting_id');

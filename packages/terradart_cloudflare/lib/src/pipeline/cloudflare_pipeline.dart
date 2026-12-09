@@ -57,6 +57,9 @@ final class CloudflarePipeline extends Resource {
   /// Reference to `modified_at` attribute.
   TfRef<String> get modifiedAt => TfRef.attribute<String>(this, 'modified_at');
 
+  /// Reference to `outdated` attribute.
+  TfRef<bool> get outdated => TfRef.attribute<bool>(this, 'outdated');
+
   /// Reference to `status` attribute.
   TfRef<String> get status => TfRef.attribute<String>(this, 'status');
 

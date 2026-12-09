@@ -110,6 +110,10 @@ final class DataCloudflareWorker extends Data {
   /// Reference to `deployed_on` attribute.
   TfRef<String> get deployedOn => TfRef.attribute<String>(this, 'deployed_on');
 
+  /// Reference to `immutable_id` attribute.
+  TfRef<String> get immutableId =>
+      TfRef.attribute<String>(this, 'immutable_id');
+
   /// Reference to `logpush` attribute.
   TfRef<bool> get logpush => TfRef.attribute<bool>(this, 'logpush');
 

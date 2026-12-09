@@ -114,6 +114,10 @@ final class DataCloudflareSpectrumApplication extends Data {
   /// Reference to `created_on` attribute.
   TfRef<String> get createdOn => TfRef.attribute<String>(this, 'created_on');
 
+  /// Reference to `edge_alpn_protocols` attribute.
+  TfRef<List<String>> get edgeAlpnProtocols =>
+      TfRef.attribute<List<String>>(this, 'edge_alpn_protocols');
+
   /// Reference to `ip_firewall` attribute.
   TfRef<bool> get ipFirewall => TfRef.attribute<bool>(this, 'ip_firewall');
 

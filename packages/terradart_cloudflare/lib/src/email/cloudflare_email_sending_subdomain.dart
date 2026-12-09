@@ -10,6 +10,10 @@ const Set<String> _cloudflareEmailSendingSubdomainSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_email_sending_subdomain`.
 ///
+/// Accepted Permissions
+///
+/// - `Email Sending Read` - `Email Sending Write`
+///
 /// Email Sending subdomain: a name inside the zone that Cloudflare Email
 /// Sending sends from. A wildcard is allowed only as the whole leftmost
 /// label (`*.example.com`) and needs the account's wildcard entitlement.

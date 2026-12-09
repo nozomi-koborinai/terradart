@@ -117,6 +117,7 @@ final class ZeroTrustAccessIdentityProviderConfig {
     this.issuerUrl,
     this.loginPageAutoPrompt,
     this.maxSsoUrlLength,
+    this.metadataUrl,
     this.oktaAccount,
     this.oneloginAccount,
     this.pingEnvId,
@@ -172,6 +173,8 @@ final class ZeroTrustAccessIdentityProviderConfig {
 
   final TfArg<num>? maxSsoUrlLength;
 
+  final TfArg<String>? metadataUrl;
+
   final TfArg<String>? oktaAccount;
 
   final TfArg<String>? oneloginAccount;
@@ -220,6 +223,7 @@ final class ZeroTrustAccessIdentityProviderConfig {
     'issuer_url': ?issuerUrl?.toTfJson(),
     'login_page_auto_prompt': ?loginPageAutoPrompt?.toTfJson(),
     'max_sso_url_length': ?maxSsoUrlLength?.toTfJson(),
+    'metadata_url': ?metadataUrl?.toTfJson(),
     'okta_account': ?oktaAccount?.toTfJson(),
     'onelogin_account': ?oneloginAccount?.toTfJson(),
     'ping_env_id': ?pingEnvId?.toTfJson(),
@@ -351,8 +355,11 @@ extension type const ZeroTrustAccessIdentityProviderIdentityUpdateBehavior._(
 ///
 /// Accepted Permissions
 ///
-/// - `Access: Organizations, Identity Providers, and Groups Read` - `Access:
-/// Organizations, Identity Providers, and Groups Write`
+/// - `Access: Identity Providers Read` - `Access: Identity Providers Write` -
+/// `Access: Organizations, Identity Providers, and Groups Read` - `Access:
+/// Organizations, Identity Providers, and Groups Write` - `Individual Access
+/// Identity Provider Admin` - `Individual Access Identity Provider Read` -
+/// `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustAccessIdentityProvider extends Resource {
   static const String tfType = 'cloudflare_zero_trust_access_identity_provider';
 

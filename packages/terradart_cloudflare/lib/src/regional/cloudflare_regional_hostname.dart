@@ -12,7 +12,7 @@ const Set<String> _cloudflareRegionalHostnameSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `DNS Read` - `DNS Write`
+/// - `DLS: Read` - `DLS: Write` - `DNS Read` - `DNS Write`
 final class CloudflareRegionalHostname extends Resource {
   static const String tfType = 'cloudflare_regional_hostname';
 

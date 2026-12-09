@@ -9,6 +9,10 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 const Set<String> _cloudflarePrecursorSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_precursor`.
+///
+/// Accepted Permissions
+///
+/// - `Precursor Read` - `Precursor Write`
 final class DataCloudflarePrecursor extends Data {
   static const String tfType = 'cloudflare_precursor';
 

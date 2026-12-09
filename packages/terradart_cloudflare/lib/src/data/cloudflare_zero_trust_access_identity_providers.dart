@@ -13,8 +13,11 @@ const Set<String> _cloudflareZeroTrustAccessIdentityProvidersSensitive =
 ///
 /// Accepted Permissions
 ///
-/// - `Access: Organizations, Identity Providers, and Groups Read` - `Access:
-/// Organizations, Identity Providers, and Groups Write`
+/// - `Access: Identity Providers Read` - `Access: Identity Providers Write` -
+/// `Access: Organizations, Identity Providers, and Groups Read` - `Access:
+/// Organizations, Identity Providers, and Groups Write` - `Individual Access
+/// Identity Provider Admin` - `Individual Access Identity Provider Read` -
+/// `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustAccessIdentityProviders extends Data {
   static const String tfType =
       'cloudflare_zero_trust_access_identity_providers';

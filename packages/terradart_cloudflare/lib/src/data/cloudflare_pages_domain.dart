@@ -12,7 +12,7 @@ const Set<String> _cloudflarePagesDomainSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Pages Read` - `Pages Write`
+/// - `Pages Metadata Read` - `Pages Read` - `Pages Write`
 final class DataCloudflarePagesDomain extends Data {
   static const String tfType = 'cloudflare_pages_domain';
 

@@ -8,6 +8,10 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 const Set<String> _cloudflareEmailSendingSubdomainsSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_email_sending_subdomains`.
+///
+/// Accepted Permissions
+///
+/// - `Email Sending Read` - `Email Sending Write`
 final class DataCloudflareEmailSendingSubdomains extends Data {
   static const String tfType = 'cloudflare_email_sending_subdomains';
 

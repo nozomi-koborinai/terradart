@@ -49,6 +49,8 @@ extension type const DataDnsRecordsOrder._(TfArg<String> _)
   static const content = DataDnsRecordsOrder._(TfArgLiteral('content'));
   static const ttl = DataDnsRecordsOrder._(TfArgLiteral('ttl'));
   static const proxied = DataDnsRecordsOrder._(TfArgLiteral('proxied'));
+  static const createdOn = DataDnsRecordsOrder._(TfArgLiteral('created_on'));
+  static const modifiedOn = DataDnsRecordsOrder._(TfArgLiteral('modified_on'));
 
   static const List<DataDnsRecordsOrder> values = [
     type,
@@ -56,6 +58,8 @@ extension type const DataDnsRecordsOrder._(TfArg<String> _)
     content,
     ttl,
     proxied,
+    createdOn,
+    modifiedOn,
   ];
 }
 
@@ -266,11 +270,13 @@ final class DataCloudflareDnsRecords extends Data {
 
   DataCloudflareDnsRecords(
     super.localName, {
+    TfArg<String>? cursor,
     DataDnsRecordsDirection? direction,
     TfArg<bool>? includeShadowMetadata,
     DataDnsRecordsMatch? match,
     TfArg<num>? maxItems,
     DataDnsRecordsOrder? order,
+    TfArg<String>? prevCursor,
     TfArg<bool>? proxied,
     TfArg<String>? search,
     TfArg<String>? shadowedByName,
@@ -288,11 +294,13 @@ final class DataCloudflareDnsRecords extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
+           'cursor': ?cursor,
            'direction': ?direction,
            'include_shadow_metadata': ?includeShadowMetadata,
            'match': ?match,
            'max_items': ?maxItems,
            'order': ?order,
+           'prev_cursor': ?prevCursor,
            'proxied': ?proxied,
            'search': ?search,
            'shadowed_by_name': ?shadowedByName,
@@ -310,6 +318,9 @@ final class DataCloudflareDnsRecords extends Data {
   @override
   Set<String> get sensitiveFields => _cloudflareDnsRecordsSensitive;
 
+  /// Reference to `cursor` attribute.
+  TfRef<String> get cursor => TfRef.attribute<String>(this, 'cursor');
+
   /// Reference to `direction` attribute.
   TfRef<String> get direction => TfRef.attribute<String>(this, 'direction');
 
@@ -325,6 +336,9 @@ final class DataCloudflareDnsRecords extends Data {
 
   /// Reference to `order` attribute.
   TfRef<String> get order => TfRef.attribute<String>(this, 'order');
+
+  /// Reference to `prev_cursor` attribute.
+  TfRef<String> get prevCursor => TfRef.attribute<String>(this, 'prev_cursor');
 
   /// Reference to `proxied` attribute.
   TfRef<bool> get proxied => TfRef.attribute<bool>(this, 'proxied');

@@ -12,7 +12,7 @@ const Set<String> _cloudflareLogpullRetentionSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Logs Read` - `Logs Write`
+/// - `Logs Read` - `Logs Write` - `Observability Read` - `Observability Write`
 final class CloudflareLogpullRetention extends Resource {
   static const String tfType = 'cloudflare_logpull_retention';
 

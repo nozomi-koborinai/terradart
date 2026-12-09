@@ -13,12 +13,14 @@ export 'src/data/cloudflare_notification_policy_webhooks_list.dart'
 export 'src/notifications/cloudflare_notification_policy.dart'
     show
         CloudflareNotificationPolicy,
+        NotificationPolicyAlertTriggerPreferencesOperator,
         NotificationPolicyAlertType,
         NotificationPolicyEmail,
         NotificationPolicyFilters,
         NotificationPolicyIncidentImpact,
         NotificationPolicyMechanisms,
         NotificationPolicyPagerduty,
+        NotificationPolicySource,
         NotificationPolicyTrafficExclusions,
         NotificationPolicyWebhooks;
 export 'src/notifications/cloudflare_notification_policy_webhooks.dart'

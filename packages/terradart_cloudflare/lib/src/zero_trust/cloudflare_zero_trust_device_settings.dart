@@ -59,6 +59,9 @@ final class CloudflareZeroTrustDeviceSettings extends Resource {
   /// `RefTo<CloudflareZeroTrustDeviceSettings>`.
   RefTo<CloudflareZeroTrustDeviceSettings> get ref => RefTo.of(this);
 
+  /// Reference to `id` attribute.
+  TfRef<String> get id => TfRef.attribute<String>(this, 'id');
+
   /// Reference to `account_id` attribute.
   TfRef<String> get accountId => TfRef.attribute<String>(this, 'account_id');
 

@@ -10,6 +10,10 @@ const Set<String> _cloudflareZeroTrustDeviceDeploymentGroupsSensitive =
     <String>{};
 
 /// Factory wrapper for `cloudflare_zero_trust_device_deployment_groups`.
+///
+/// Accepted Permissions
+///
+/// - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustDeviceDeploymentGroups extends Data {
   static const String tfType = 'cloudflare_zero_trust_device_deployment_groups';
 

@@ -14,9 +14,11 @@ const Set<String> _cloudflareDnsRecordSensitive = <String>{};
 @immutable
 final class DataDnsRecordFilter {
   const DataDnsRecordFilter({
+    this.cursor,
     this.direction,
     this.match,
     this.order,
+    this.prevCursor,
     this.proxied,
     this.search,
     this.shadowedByName,
@@ -29,11 +31,15 @@ final class DataDnsRecordFilter {
     this.tag,
   });
 
+  final TfArg<String>? cursor;
+
   final DataDnsRecordDirection? direction;
 
   final DataDnsRecordMatch? match;
 
   final DataDnsRecordOrder? order;
+
+  final TfArg<String>? prevCursor;
 
   final TfArg<bool>? proxied;
 
@@ -57,9 +63,11 @@ final class DataDnsRecordFilter {
 
   @internal
   Map<String, Object?> encode() => {
+    'cursor': ?cursor?.toTfJson(),
     'direction': ?direction?.toTfJson(),
     'match': ?match?.toTfJson(),
     'order': ?order?.toTfJson(),
+    'prev_cursor': ?prevCursor?.toTfJson(),
     'proxied': ?proxied?.toTfJson(),
     'search': ?search?.toTfJson(),
     'shadowed_by_name': ?shadowedByName?.toTfJson(),
@@ -114,6 +122,8 @@ extension type const DataDnsRecordOrder._(TfArg<String> _)
   static const content = DataDnsRecordOrder._(TfArgLiteral('content'));
   static const ttl = DataDnsRecordOrder._(TfArgLiteral('ttl'));
   static const proxied = DataDnsRecordOrder._(TfArgLiteral('proxied'));
+  static const createdOn = DataDnsRecordOrder._(TfArgLiteral('created_on'));
+  static const modifiedOn = DataDnsRecordOrder._(TfArgLiteral('modified_on'));
 
   static const List<DataDnsRecordOrder> values = [
     type,
@@ -121,6 +131,8 @@ extension type const DataDnsRecordOrder._(TfArg<String> _)
     content,
     ttl,
     proxied,
+    createdOn,
+    modifiedOn,
   ];
 }
 

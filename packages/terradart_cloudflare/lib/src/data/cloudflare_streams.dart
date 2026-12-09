@@ -42,7 +42,8 @@ extension type const DataStreamsStatus._(TfArg<String> _)
 ///
 /// Accepted Permissions
 ///
-/// - `Stream Read` - `Stream Write`
+/// - `AI Search Index Engine` - `Stream Metadata Read` - `Stream Read` -
+/// `Stream Write`
 final class DataCloudflareStreams extends Data {
   static const String tfType = 'cloudflare_streams';
 

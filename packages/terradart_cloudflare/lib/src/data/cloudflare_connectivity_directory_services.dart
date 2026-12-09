@@ -29,6 +29,11 @@ extension type const DataConnectivityDirectoryServicesType._(TfArg<String> _)
 }
 
 /// Factory wrapper for `cloudflare_connectivity_directory_services`.
+///
+/// Accepted Permissions
+///
+/// - `Connectivity Directory Admin` - `Connectivity Directory Bind` -
+/// `Connectivity Directory Read`
 final class DataCloudflareConnectivityDirectoryServices extends Data {
   static const String tfType = 'cloudflare_connectivity_directory_services';
 

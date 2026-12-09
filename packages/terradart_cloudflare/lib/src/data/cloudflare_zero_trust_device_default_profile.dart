@@ -56,6 +56,9 @@ final class DataCloudflareZeroTrustDeviceDefaultProfile extends Data {
   /// Reference to `default` attribute.
   TfRef<bool> get defaultAttr => TfRef.attribute<bool>(this, 'default');
 
+  /// Reference to `description` attribute.
+  TfRef<String> get description => TfRef.attribute<String>(this, 'description');
+
   /// Reference to `disable_auto_fallback` attribute.
   TfRef<bool> get disableAutoFallback =>
       TfRef.attribute<bool>(this, 'disable_auto_fallback');
@@ -63,6 +66,9 @@ final class DataCloudflareZeroTrustDeviceDefaultProfile extends Data {
   /// Reference to `enable_device_credential_authentication` attribute.
   TfRef<bool> get enableDeviceCredentialAuthentication =>
       TfRef.attribute<bool>(this, 'enable_device_credential_authentication');
+
+  /// Reference to `enable_netbt` attribute.
+  TfRef<bool> get enableNetbt => TfRef.attribute<bool>(this, 'enable_netbt');
 
   /// Reference to `enabled` attribute.
   TfRef<bool> get enabled => TfRef.attribute<bool>(this, 'enabled');
@@ -74,6 +80,14 @@ final class DataCloudflareZeroTrustDeviceDefaultProfile extends Data {
   /// Reference to `gateway_unique_id` attribute.
   TfRef<String> get gatewayUniqueId =>
       TfRef.attribute<String>(this, 'gateway_unique_id');
+
+  /// Reference to `lan_allow_minutes` attribute.
+  TfRef<num> get lanAllowMinutes =>
+      TfRef.attribute<num>(this, 'lan_allow_minutes');
+
+  /// Reference to `lan_allow_subnet_size` attribute.
+  TfRef<num> get lanAllowSubnetSize =>
+      TfRef.attribute<num>(this, 'lan_allow_subnet_size');
 
   /// Reference to `policy_id` attribute.
   TfRef<String> get policyId => TfRef.attribute<String>(this, 'policy_id');

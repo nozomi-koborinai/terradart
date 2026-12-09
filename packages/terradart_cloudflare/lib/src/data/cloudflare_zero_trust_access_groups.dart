@@ -12,8 +12,9 @@ const Set<String> _cloudflareZeroTrustAccessGroupsSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Access: Organizations, Identity Providers, and Groups Read` - `Access:
-/// Organizations, Identity Providers, and Groups Write`
+/// - `Access: Groups Read` - `Access: Groups Write` - `Access: Organizations,
+/// Identity Providers, and Groups Read` - `Access: Organizations, Identity
+/// Providers, and Groups Write` - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustAccessGroups extends Data {
   static const String tfType = 'cloudflare_zero_trust_access_groups';
 

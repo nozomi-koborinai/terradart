@@ -15,17 +15,21 @@ const Set<String> _cloudflareZeroTrustRiskBehaviorSensitive = <String>{};
 final class ZeroTrustRiskBehaviorBehaviors {
   const ZeroTrustRiskBehaviorBehaviors({
     required this.enabled,
-    required this.riskLevel,
+    this.points,
+    this.riskLevel,
   });
 
   final TfArg<bool> enabled;
 
-  final ZeroTrustRiskBehaviorRiskLevel riskLevel;
+  final TfArg<num>? points;
+
+  final ZeroTrustRiskBehaviorRiskLevel? riskLevel;
 
   @internal
   Map<String, Object?> encode() => {
     'enabled': enabled.toTfJson(),
-    'risk_level': riskLevel.toTfJson(),
+    'points': ?points?.toTfJson(),
+    'risk_level': ?riskLevel?.toTfJson(),
   };
 }
 

@@ -52,6 +52,7 @@ export 'src/data/cloudflare_workers_scripts.dart'
 export 'src/workers/cloudflare_worker.dart'
     show
         CloudflareWorker,
+        WorkerAgents,
         WorkerCacheOptions,
         WorkerEnv,
         WorkerIssues,
@@ -61,7 +62,6 @@ export 'src/workers/cloudflare_worker.dart'
         WorkerObservability,
         WorkerPlacement,
         WorkerPreviewsBaseConfig,
-        WorkerPreviewsBaseConfigObservability,
         WorkerPropagationPolicy,
         WorkerSubdomain,
         WorkerTailConsumers,
@@ -133,6 +133,7 @@ export 'src/workers/cloudflare_workers_route.dart' show CloudflareWorkersRoute;
 export 'src/workers/cloudflare_workers_script.dart'
     show
         CloudflareWorkersScript,
+        WorkersScriptAgents,
         WorkersScriptAnnotations,
         WorkersScriptAssets,
         WorkersScriptBindings,
@@ -162,6 +163,7 @@ export 'src/workers/cloudflare_workers_script.dart'
         WorkersScriptObservability,
         WorkersScriptOutbound,
         WorkersScriptPackageDependencies,
+        WorkersScriptParams,
         WorkersScriptPlacement,
         WorkersScriptPlacementMode,
         WorkersScriptPropagationPolicy,
@@ -173,6 +175,7 @@ export 'src/workers/cloudflare_workers_script.dart'
         WorkersScriptSourceJwt,
         WorkersScriptSteps,
         WorkersScriptTailConsumers,
+        WorkersScriptTarget,
         WorkersScriptTraces,
         WorkersScriptTransferredClasses,
         WorkersScriptType,

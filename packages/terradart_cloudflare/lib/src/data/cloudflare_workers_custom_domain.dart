@@ -54,7 +54,9 @@ final class DataWorkersCustomDomainFilter {
 ///
 /// Accepted Permissions
 ///
-/// - `Workers Scripts Read` - `Workers Scripts Write`
+/// - `Workers Admin` - `Workers Content Read-Only` - `Workers Editor` -
+/// `Workers Metadata Read-Only` - `Workers Scripts Read` - `Workers Scripts
+/// Write`
 final class DataCloudflareWorkersCustomDomain extends Data {
   static const String tfType = 'cloudflare_workers_custom_domain';
 

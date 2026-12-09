@@ -680,7 +680,7 @@ final class CloudflareLeftoverStack extends Stack {
         defaultVariation: .literal(leftover),
         enabled: .literal(true),
         key: .literal(leftover),
-        variations: .literal({'k': leftover}),
+        variations: .literal(leftover),
         rules: [
           FlagshipFlagRules(
             priority: .literal(200),
@@ -696,7 +696,6 @@ final class CloudflareLeftoverStack extends Stack {
         'google_tag_gateway',
         enabled: .literal(true),
         endpoint: .literal(leftover),
-        hideOriginalIp: .literal(true),
         measurementId: .literal('00000000000000000000000000000001'),
         zoneId: .literal(zoneId),
       ),
@@ -1355,6 +1354,24 @@ final class CloudflareLeftoverStack extends Stack {
     );
 
     add(
+      CloudflareSecurityInsightsConfiguration(
+        'security_insights_configuration',
+        accountId: .literal(accountId),
+        scansEnabled: .literal(true),
+      ),
+    );
+
+    add(
+      CloudflareSecurityTxt(
+        'security_txt',
+        contact: .literal([leftover]),
+        enabled: .literal(true),
+        expires: .literal('2024-01-01T00:00:00Z'),
+        zoneId: .literal(zoneId),
+      ),
+    );
+
+    add(
       CloudflareShare(
         'share',
         accountId: .literal(accountId),
@@ -1535,7 +1552,6 @@ final class CloudflareLeftoverStack extends Stack {
         domains: .literal([leftover]),
         mode: .nonInteractive,
         name: .literal(leftover),
-        filter: .literal(leftover),
       ),
     );
 
@@ -1614,6 +1630,14 @@ final class CloudflareLeftoverStack extends Stack {
           type: .zone,
           zoneTag: .literal(leftover),
         ),
+      ),
+    );
+
+    add(
+      CloudflareWafPayloadLoggingKey(
+        'waf_payload_logging_key',
+        publicKey: .literal(leftover),
+        accountId: .literal(accountId),
       ),
     );
 
@@ -2485,10 +2509,7 @@ final class CloudflareLeftoverStack extends Stack {
         'zero_trust_risk_behavior',
         accountId: .literal(accountId),
         behaviors: {
-          'k': ZeroTrustRiskBehaviorBehaviors(
-            enabled: .literal(true),
-            riskLevel: .info,
-          ),
+          'k': ZeroTrustRiskBehaviorBehaviors(enabled: .literal(true)),
         },
       ),
     );
@@ -4246,6 +4267,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareQueueConsumer(
         'd_queue_consumer',
         accountId: .literal(accountId),
+        consumerId: .literal('00000000000000000000000000000001'),
         queueId: .literal('00000000000000000000000000000001'),
       ),
     );
@@ -4451,6 +4473,15 @@ final class CloudflareLeftoverStack extends Stack {
     );
 
     add(
+      DataCloudflareSecurityInsightsConfiguration(
+        'd_security_insights_configuration',
+        accountId: .literal(accountId),
+      ),
+    );
+
+    add(DataCloudflareSecurityTxt('d_security_txt', zoneId: .literal(zoneId)));
+
+    add(
       DataCloudflareShare(
         'd_share',
         accountId: .literal(accountId),
@@ -4598,7 +4629,11 @@ final class CloudflareLeftoverStack extends Stack {
     );
 
     add(
-      DataCloudflareStreamKey('d_stream_key', accountId: .literal(accountId)),
+      DataCloudflareStreamKey(
+        'd_stream_key',
+        accountId: .literal(accountId),
+        keyId: .literal('00000000000000000000000000000001'),
+      ),
     );
 
     add(
@@ -4784,6 +4819,13 @@ final class CloudflareLeftoverStack extends Stack {
     add(
       DataCloudflareVulnerabilityScannerTargetEnvironments(
         'd_vulnerability_scanner_target_environments',
+        accountId: .literal(accountId),
+      ),
+    );
+
+    add(
+      DataCloudflareWafPayloadLoggingKey(
+        'd_waf_payload_logging_key',
         accountId: .literal(accountId),
       ),
     );

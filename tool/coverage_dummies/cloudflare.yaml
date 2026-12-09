@@ -89,6 +89,9 @@ CloudflarePipelineSink.type: 'r2'
 CloudflareQueueConsumer.type: 'worker'
 CloudflareRuleset.kind: 'zone'
 CloudflareSchemaValidationSchema.kind: 'openapi_v3'
+CloudflareSecurityTxt.expires:
+  value: '2024-01-01T00:00:00Z'
+  why: 'cloudflare_security_txt.security_txt.expires rejected leftover: A string value was provided that is not valid RFC3339 string format. (family rfc3339)'
 CloudflareShareResource.meta: '{}'
 CloudflareSnippet.files:
   dart: '[{''name'': ''main.js'', ''content'': ''export default {};''},]'
