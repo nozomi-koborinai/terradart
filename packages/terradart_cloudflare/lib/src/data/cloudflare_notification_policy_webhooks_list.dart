@@ -14,7 +14,8 @@ const Set<String> _cloudflareNotificationPolicyWebhooksListSensitive = <String>{
 /// Accepted Permissions
 ///
 /// - `Account Settings Read` - `Account Settings Write` - `Notifications Read`
-/// - `Notifications Write` - `Zero Trust: PII Read`
+/// - `Notifications Write` - `Observability Read` - `Observability Write` -
+/// `Zero Trust: PII Read`
 final class DataCloudflareNotificationPolicyWebhooksList extends Data {
   static const String tfType = 'cloudflare_notification_policy_webhooks_list';
 

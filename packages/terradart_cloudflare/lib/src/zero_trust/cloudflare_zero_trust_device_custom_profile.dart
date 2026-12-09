@@ -306,11 +306,14 @@ final class CloudflareZeroTrustDeviceCustomProfile extends Resource {
     TfArg<bool>? allowModeSwitch,
     TfArg<bool>? allowUpdates,
     TfArg<bool>? allowedToLeave,
+    TfArg<List<Map<String, String>>>? alwaysExclude,
+    TfArg<List<Map<String, String>>>? alwaysInclude,
     TfArg<num>? autoConnect,
     TfArg<num>? captivePortal,
     TfArg<String>? description,
     TfArg<bool>? disableAutoFallback,
     TfArg<bool>? enableDeviceCredentialAuthentication,
+    TfArg<bool>? enableNetbt,
     TfArg<bool>? enabled,
     TfArg<bool>? excludeOfficeIps,
     TfArg<num>? lanAllowMinutes,
@@ -321,6 +324,7 @@ final class CloudflareZeroTrustDeviceCustomProfile extends Resource {
     ZeroTrustDeviceCustomProfileType? profileType,
     TfArg<bool>? registerInterfaceIpWithDns,
     TfArg<bool>? sccmVpnBoundarySupport,
+    TfArg<Map<String, String>>? speedTestSettings,
     TfArg<String>? supportUrl,
     TfArg<bool>? switchLocked,
     TfArg<String>? tunnelProtocol,
@@ -342,12 +346,15 @@ final class CloudflareZeroTrustDeviceCustomProfile extends Resource {
            'allow_mode_switch': ?allowModeSwitch,
            'allow_updates': ?allowUpdates,
            'allowed_to_leave': ?allowedToLeave,
+           'always_exclude': ?alwaysExclude,
+           'always_include': ?alwaysInclude,
            'auto_connect': ?autoConnect,
            'captive_portal': ?captivePortal,
            'description': ?description,
            'disable_auto_fallback': ?disableAutoFallback,
            'enable_device_credential_authentication':
                ?enableDeviceCredentialAuthentication,
+           'enable_netbt': ?enableNetbt,
            'enabled': ?enabled,
            'exclude_office_ips': ?excludeOfficeIps,
            'lan_allow_minutes': ?lanAllowMinutes,
@@ -358,6 +365,7 @@ final class CloudflareZeroTrustDeviceCustomProfile extends Resource {
            'profile_type': ?profileType,
            'register_interface_ip_with_dns': ?registerInterfaceIpWithDns,
            'sccm_vpn_boundary_support': ?sccmVpnBoundarySupport,
+           'speed_test_settings': ?speedTestSettings,
            'support_url': ?supportUrl,
            'switch_locked': ?switchLocked,
            'tunnel_protocol': ?tunnelProtocol,
@@ -418,6 +426,14 @@ final class CloudflareZeroTrustDeviceCustomProfile extends Resource {
   TfRef<bool> get allowedToLeave =>
       TfRef.attribute<bool>(this, 'allowed_to_leave');
 
+  /// Reference to `always_exclude` attribute.
+  TfRef<List<Map<String, String>>> get alwaysExclude =>
+      TfRef.attribute<List<Map<String, String>>>(this, 'always_exclude');
+
+  /// Reference to `always_include` attribute.
+  TfRef<List<Map<String, String>>> get alwaysInclude =>
+      TfRef.attribute<List<Map<String, String>>>(this, 'always_include');
+
   /// Reference to `auto_connect` attribute.
   TfRef<num> get autoConnect => TfRef.attribute<num>(this, 'auto_connect');
 
@@ -434,6 +450,9 @@ final class CloudflareZeroTrustDeviceCustomProfile extends Resource {
   /// Reference to `enable_device_credential_authentication` attribute.
   TfRef<bool> get enableDeviceCredentialAuthentication =>
       TfRef.attribute<bool>(this, 'enable_device_credential_authentication');
+
+  /// Reference to `enable_netbt` attribute.
+  TfRef<bool> get enableNetbt => TfRef.attribute<bool>(this, 'enable_netbt');
 
   /// Reference to `enabled` attribute.
   TfRef<bool> get enabled => TfRef.attribute<bool>(this, 'enabled');
@@ -467,6 +486,10 @@ final class CloudflareZeroTrustDeviceCustomProfile extends Resource {
   /// Reference to `sccm_vpn_boundary_support` attribute.
   TfRef<bool> get sccmVpnBoundarySupport =>
       TfRef.attribute<bool>(this, 'sccm_vpn_boundary_support');
+
+  /// Reference to `speed_test_settings` attribute.
+  TfRef<Map<String, String>> get speedTestSettings =>
+      TfRef.attribute<Map<String, String>>(this, 'speed_test_settings');
 
   /// Reference to `support_url` attribute.
   TfRef<String> get supportUrl => TfRef.attribute<String>(this, 'support_url');

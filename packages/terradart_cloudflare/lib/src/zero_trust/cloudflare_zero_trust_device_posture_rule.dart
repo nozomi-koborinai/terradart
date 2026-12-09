@@ -356,6 +356,12 @@ extension type const ZeroTrustDevicePostureRuleComplianceStatus._(
   static const error = ZeroTrustDevicePostureRuleComplianceStatus._(
     TfArgLiteral('error'),
   );
+  static const conflict = ZeroTrustDevicePostureRuleComplianceStatus._(
+    TfArgLiteral('conflict'),
+  );
+  static const configmanager = ZeroTrustDevicePostureRuleComplianceStatus._(
+    TfArgLiteral('configmanager'),
+  );
 
   static const List<ZeroTrustDevicePostureRuleComplianceStatus> values = [
     compliant,
@@ -364,6 +370,8 @@ extension type const ZeroTrustDevicePostureRuleComplianceStatus._(
     notapplicable,
     ingraceperiod,
     error,
+    conflict,
+    configmanager,
   ];
 }
 

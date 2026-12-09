@@ -95,10 +95,12 @@ final class DataOrganizationsName {
 /// `cloudflare_organizations` (derived from provider schema).
 @immutable
 final class DataOrganizationsParent {
-  const DataOrganizationsParent();
+  const DataOrganizationsParent({this.id});
+
+  final TfArg<String>? id;
 
   @internal
-  Map<String, Object?> encode() => {};
+  Map<String, Object?> encode() => {'id': ?id?.toTfJson()};
 }
 
 /// Factory wrapper for `cloudflare_organizations`.

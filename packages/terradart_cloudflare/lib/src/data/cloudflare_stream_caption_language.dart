@@ -12,7 +12,8 @@ const Set<String> _cloudflareStreamCaptionLanguageSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Stream Read` - `Stream Write`
+/// - `AI Search Index Engine` - `Stream Metadata Read` - `Stream Read` -
+/// `Stream Write`
 final class DataCloudflareStreamCaptionLanguage extends Data {
   static const String tfType = 'cloudflare_stream_caption_language';
 

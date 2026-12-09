@@ -115,7 +115,7 @@ extension type const D1DatabaseMode._(TfArg<String> _)
 ///
 /// Accepted Permissions
 ///
-/// - `D1 Read` - `D1 Write`
+/// - `AI Search Index Engine` - `D1 Metadata Read` - `D1 Read` - `D1 Write`
 final class CloudflareD1Database extends Resource {
   static const String tfType = 'cloudflare_d1_database';
 

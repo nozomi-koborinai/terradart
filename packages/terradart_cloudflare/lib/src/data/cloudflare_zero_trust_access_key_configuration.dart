@@ -13,8 +13,9 @@ const Set<String> _cloudflareZeroTrustAccessKeyConfigurationSensitive =
 ///
 /// Accepted Permissions
 ///
-/// - `Access: Organizations, Identity Providers, and Groups Read` - `Access:
-/// Organizations, Identity Providers, and Groups Write`
+/// - `Access: Keys Read` - `Access: Keys Write` - `Access: Organizations,
+/// Identity Providers, and Groups Read` - `Access: Organizations, Identity
+/// Providers, and Groups Write` - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustAccessKeyConfiguration extends Data {
   static const String tfType = 'cloudflare_zero_trust_access_key_configuration';
 

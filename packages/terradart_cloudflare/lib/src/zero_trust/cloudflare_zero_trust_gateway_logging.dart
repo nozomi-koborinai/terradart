@@ -85,6 +85,10 @@ final class ZeroTrustGatewayLoggingL4 {
 }
 
 /// Factory wrapper for `cloudflare_zero_trust_gateway_logging`.
+///
+/// Accepted Permissions
+///
+/// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustGatewayLogging extends Resource {
   static const String tfType = 'cloudflare_zero_trust_gateway_logging';
 

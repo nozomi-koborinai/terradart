@@ -105,7 +105,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_account`.\n\nAccepted Permissions\n\n- `Account Firewall Access Rules Read` - `Account Firewall Access Rules\nWrite` - `Account Settings Read` - `Account Settings Write` - `Billing Read`\n- `Billing Write` - `DDoS Botnet Feed Read` - `DDoS Botnet Feed Write` -\n`DDoS Protection Read` - `DDoS Protection Write` - `DNS Firewall Read` -\n`DNS Firewall Write` - `DNS View Read` - `DNS View Write` - `Load Balancers\nAccount Read` - `Load Balancers Account Write` - `Load Balancing: Monitors\nand Pools Read` - `Load Balancing: Monitors and Pools Write` - `SCIM\nProvisioning` - `Trust and Safety Read` - `Trust and Safety Write` -\n`Workers KV Storage Read` - `Workers KV Storage Write` - `Workers R2 Storage\nRead` - `Workers R2 Storage Write` - `Workers Scripts Read` - `Workers\nScripts Write` - `Workers Tail Read` - `Zero Trust: PII Read`',
+        'Factory wrapper for `cloudflare_account`.\n\nAccepted Permissions\n\n- `AI Search Index Engine` - `Account Abuse Protection PII Read` - `Account\nFirewall Access Rules Read` - `Account Firewall Access Rules Write` -\n`Account Security Center Insights Read` - `Account Security Center Insights\nWrite` - `Account Security Insights Partner Integrations Read` - `Account\nSecurity Insights Partner Integrations Write` - `Account Settings Read` -\n`Account Settings Write` - `Auto Rag Write Run Engine` - `Billing Read` -\n`Billing Write` - `DDoS Botnet Feed Read` - `DDoS Botnet Feed Write` - `DDoS\nProtection Read` - `DDoS Protection Write` - `DNS Firewall Read` - `DNS\nFirewall Write` - `DNS View Read` - `DNS View Write` - `Load Balancers\nAccount Read` - `Load Balancers Account Write` - `Load Balancing: Monitors\nand Pools Read` - `Load Balancing: Monitors and Pools Write` -\n`Observability Read` - `Observability Write` - `SCIM Provisioning` - `Trust\nand Safety Read` - `Trust and Safety Write` - `Workers Admin` - `Workers\nContent Read-Only` - `Workers Editor` - `Workers KV Storage Read` - `Workers\nKV Storage Write` - `Workers Metadata Read-Only` - `Workers R2 Storage\nMetadata Read` - `Workers R2 Storage Read` - `Workers R2 Storage Write` -\n`Workers Scripts Read` - `Workers Scripts Write` - `Workers Tail Read` -\n`Zero Trust: PII Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_account',
@@ -117,7 +117,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['DataAccountFilter', 'DataAccountDirection'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_account`.\n\nAccepted Permissions\n\n- `Account Firewall Access Rules Read` - `Account Firewall Access Rules\nWrite` - `Account Settings Read` - `Account Settings Write` - `Billing Read`\n- `Billing Write` - `DDoS Botnet Feed Read` - `DDoS Botnet Feed Write` -\n`DDoS Protection Read` - `DDoS Protection Write` - `DNS Firewall Read` -\n`DNS Firewall Write` - `DNS View Read` - `DNS View Write` - `Load Balancers\nAccount Read` - `Load Balancers Account Write` - `Load Balancing: Monitors\nand Pools Read` - `Load Balancing: Monitors and Pools Write` - `SCIM\nProvisioning` - `Trust and Safety Read` - `Trust and Safety Write` -\n`Workers KV Storage Read` - `Workers KV Storage Write` - `Workers R2 Storage\nRead` - `Workers R2 Storage Write` - `Workers Scripts Read` - `Workers\nScripts Write` - `Workers Tail Read` - `Zero Trust: PII Read`',
+        'Factory wrapper for `cloudflare_account`.\n\nAccepted Permissions\n\n- `AI Search Index Engine` - `Account Abuse Protection PII Read` - `Account\nFirewall Access Rules Read` - `Account Firewall Access Rules Write` -\n`Account Security Center Insights Read` - `Account Security Center Insights\nWrite` - `Account Security Insights Partner Integrations Read` - `Account\nSecurity Insights Partner Integrations Write` - `Account Settings Read` -\n`Account Settings Write` - `Auto Rag Write Run Engine` - `Billing Read` -\n`Billing Write` - `DDoS Botnet Feed Read` - `DDoS Botnet Feed Write` - `DDoS\nProtection Read` - `DDoS Protection Write` - `DNS Firewall Read` - `DNS\nFirewall Write` - `DNS View Read` - `DNS View Write` - `Load Balancers\nAccount Read` - `Load Balancers Account Write` - `Load Balancing: Monitors\nand Pools Read` - `Load Balancing: Monitors and Pools Write` -\n`Observability Read` - `Observability Write` - `SCIM Provisioning` - `Trust\nand Safety Read` - `Trust and Safety Write` - `Workers Admin` - `Workers\nContent Read-Only` - `Workers Editor` - `Workers KV Storage Read` - `Workers\nKV Storage Write` - `Workers Metadata Read-Only` - `Workers R2 Storage\nMetadata Read` - `Workers R2 Storage Read` - `Workers R2 Storage Write` -\n`Workers Scripts Read` - `Workers Scripts Write` - `Workers Tail Read` -\n`Zero Trust: PII Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_account_api_token_permission_groups',
@@ -324,7 +324,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_account_permission_group`.\n\nAccepted Permissions\n\n- `Account Firewall Access Rules Read` - `Account Firewall Access Rules\nWrite` - `Account Settings Read` - `Account Settings Write` - `Billing Read`\n- `Billing Write` - `DDoS Botnet Feed Read` - `DDoS Botnet Feed Write` -\n`DDoS Protection Read` - `DDoS Protection Write` - `DNS Firewall Read` -\n`DNS Firewall Write` - `DNS View Read` - `DNS View Write` - `Load Balancers\nAccount Read` - `Load Balancers Account Write` - `Load Balancing: Monitors\nand Pools Read` - `Load Balancing: Monitors and Pools Write` - `SCIM\nProvisioning` - `Trust and Safety Read` - `Trust and Safety Write` -\n`Workers KV Storage Read` - `Workers KV Storage Write` - `Workers R2 Storage\nRead` - `Workers R2 Storage Write` - `Workers Scripts Read` - `Workers\nScripts Write` - `Workers Tail Read` - `Zero Trust: PII Read`',
+        'Factory wrapper for `cloudflare_account_permission_group`.\n\nAccepted Permissions\n\n- `AI Search Index Engine` - `Account Abuse Protection PII Read` - `Account\nFirewall Access Rules Read` - `Account Firewall Access Rules Write` -\n`Account Security Center Insights Read` - `Account Security Center Insights\nWrite` - `Account Security Insights Partner Integrations Read` - `Account\nSecurity Insights Partner Integrations Write` - `Account Settings Read` -\n`Account Settings Write` - `Auto Rag Write Run Engine` - `Billing Read` -\n`Billing Write` - `DDoS Botnet Feed Read` - `DDoS Botnet Feed Write` - `DDoS\nProtection Read` - `DDoS Protection Write` - `DNS Firewall Read` - `DNS\nFirewall Write` - `DNS View Read` - `DNS View Write` - `Load Balancers\nAccount Read` - `Load Balancers Account Write` - `Load Balancing: Monitors\nand Pools Read` - `Load Balancing: Monitors and Pools Write` -\n`Observability Read` - `Observability Write` - `SCIM Provisioning` - `Trust\nand Safety Read` - `Trust and Safety Write` - `Workers Admin` - `Workers\nContent Read-Only` - `Workers Editor` - `Workers KV Storage Read` - `Workers\nKV Storage Write` - `Workers Metadata Read-Only` - `Workers R2 Storage\nMetadata Read` - `Workers R2 Storage Read` - `Workers R2 Storage Write` -\n`Workers Scripts Read` - `Workers Scripts Write` - `Workers Tail Read` -\n`Zero Trust: PII Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_account_permission_groups',
@@ -342,7 +342,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_account_permission_groups`.\n\nAccepted Permissions\n\n- `Account Firewall Access Rules Read` - `Account Firewall Access Rules\nWrite` - `Account Settings Read` - `Account Settings Write` - `Billing Read`\n- `Billing Write` - `DDoS Botnet Feed Read` - `DDoS Botnet Feed Write` -\n`DDoS Protection Read` - `DDoS Protection Write` - `DNS Firewall Read` -\n`DNS Firewall Write` - `DNS View Read` - `DNS View Write` - `Load Balancers\nAccount Read` - `Load Balancers Account Write` - `Load Balancing: Monitors\nand Pools Read` - `Load Balancing: Monitors and Pools Write` - `SCIM\nProvisioning` - `Trust and Safety Read` - `Trust and Safety Write` -\n`Workers KV Storage Read` - `Workers KV Storage Write` - `Workers R2 Storage\nRead` - `Workers R2 Storage Write` - `Workers Scripts Read` - `Workers\nScripts Write` - `Workers Tail Read` - `Zero Trust: PII Read`',
+        'Factory wrapper for `cloudflare_account_permission_groups`.\n\nAccepted Permissions\n\n- `AI Search Index Engine` - `Account Abuse Protection PII Read` - `Account\nFirewall Access Rules Read` - `Account Firewall Access Rules Write` -\n`Account Security Center Insights Read` - `Account Security Center Insights\nWrite` - `Account Security Insights Partner Integrations Read` - `Account\nSecurity Insights Partner Integrations Write` - `Account Settings Read` -\n`Account Settings Write` - `Auto Rag Write Run Engine` - `Billing Read` -\n`Billing Write` - `DDoS Botnet Feed Read` - `DDoS Botnet Feed Write` - `DDoS\nProtection Read` - `DDoS Protection Write` - `DNS Firewall Read` - `DNS\nFirewall Write` - `DNS View Read` - `DNS View Write` - `Load Balancers\nAccount Read` - `Load Balancers Account Write` - `Load Balancing: Monitors\nand Pools Read` - `Load Balancing: Monitors and Pools Write` -\n`Observability Read` - `Observability Write` - `SCIM Provisioning` - `Trust\nand Safety Read` - `Trust and Safety Write` - `Workers Admin` - `Workers\nContent Read-Only` - `Workers Editor` - `Workers KV Storage Read` - `Workers\nKV Storage Write` - `Workers Metadata Read-Only` - `Workers R2 Storage\nMetadata Read` - `Workers R2 Storage Read` - `Workers R2 Storage Write` -\n`Workers Scripts Read` - `Workers Scripts Write` - `Workers Tail Read` -\n`Zero Trust: PII Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_account_role',
@@ -383,7 +383,6 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[
       'AccountSubscriptionFrequency',
       'AccountSubscriptionRatePlan',
-      'AccountSubscriptionRatePlanId',
     ],
     sensitiveFields: <String>[],
     docComment:
@@ -537,6 +536,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'logManagementStrategy',
       'logpush',
       'logpushPublicKey',
+      'multiproviderEnabled',
       'rateLimitingInterval',
       'rateLimitingLimit',
       'rateLimitingTechnique',
@@ -596,7 +596,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_ai_gateway`.\n\nAccepted Permissions\n\n- `AI Gateway Read` - `AI Gateway Write`',
+        'Factory wrapper for `cloudflare_ai_gateway`.\n\nAccepted Permissions\n\n- `AI Gateway Metadata Read` - `AI Gateway Read` - `AI Gateway Write` - `AI\nSearch Index Engine` - `Auto Rag Write Run Engine`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_ai_gateway',
@@ -608,7 +608,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['DataAiGatewayFilter'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_ai_gateway`.\n\nAccepted Permissions\n\n- `AI Gateway Read` - `AI Gateway Write`',
+        'Factory wrapper for `cloudflare_ai_gateway`.\n\nAccepted Permissions\n\n- `AI Gateway Metadata Read` - `AI Gateway Read` - `AI Gateway Write` - `AI\nSearch Index Engine` - `Auto Rag Write Run Engine`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_ai_gateway_dynamic_routing',
@@ -637,7 +637,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_ai_gateway_dynamic_routing`.\n\nAccepted Permissions\n\n- `AI Gateway Read` - `AI Gateway Write`',
+        'Factory wrapper for `cloudflare_ai_gateway_dynamic_routing`.\n\nAccepted Permissions\n\n- `AI Gateway Metadata Read` - `AI Gateway Read` - `AI Gateway Write` - `AI\nSearch Index Engine` - `Auto Rag Write Run Engine`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_ai_gateway_dynamic_routing',
@@ -649,7 +649,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_ai_gateway_dynamic_routing`.\n\nAccepted Permissions\n\n- `AI Gateway Read` - `AI Gateway Write`',
+        'Factory wrapper for `cloudflare_ai_gateway_dynamic_routing`.\n\nAccepted Permissions\n\n- `AI Gateway Metadata Read` - `AI Gateway Read` - `AI Gateway Write` - `AI\nSearch Index Engine` - `Auto Rag Write Run Engine`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_ai_gateways',
@@ -661,7 +661,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_ai_gateways`.\n\nAccepted Permissions\n\n- `AI Gateway Read` - `AI Gateway Write`',
+        'Factory wrapper for `cloudflare_ai_gateways`.\n\nAccepted Permissions\n\n- `AI Gateway Metadata Read` - `AI Gateway Read` - `AI Gateway Write` - `AI\nSearch Index Engine` - `Auto Rag Write Run Engine`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_ai_search_instance',
@@ -732,15 +732,19 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'AiSearchInstanceBoostBy',
       'AiSearchInstanceDirection',
       'AiSearchInstanceSourceParams',
+      'AiSearchInstanceD1',
+      'AiSearchInstanceTemplate',
       'AiSearchInstanceWebCrawler',
       'AiSearchInstanceParseType',
       'AiSearchInstanceDiscoverOptions',
       'AiSearchInstanceDiscoverOptionsSource',
       'AiSearchInstanceParseOptions',
+      'AiSearchInstanceBrowserRenderingWaitUntil',
       'AiSearchInstanceContentSelector',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_ai_search_instance`.',
+    docComment:
+        'Factory wrapper for `cloudflare_ai_search_instance`.\n\nAccepted Permissions\n\n- `AI Search Metadata Read` - `AI Search Read` - `AI Search Write` - `Auto\nRag Read` - `Auto Rag Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_ai_search_instance',
@@ -760,7 +764,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'DataAiSearchInstanceOrderByDirection',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_ai_search_instance`.',
+    docComment:
+        'Factory wrapper for `cloudflare_ai_search_instance`.\n\nAccepted Permissions\n\n- `AI Search Metadata Read` - `AI Search Read` - `AI Search Write` - `Auto\nRag Read` - `Auto Rag Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_ai_search_instances',
@@ -783,7 +788,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'DataAiSearchInstancesOrderByDirection',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_ai_search_instances`.',
+    docComment:
+        'Factory wrapper for `cloudflare_ai_search_instances`.\n\nAccepted Permissions\n\n- `AI Search Metadata Read` - `AI Search Read` - `AI Search Write` - `Auto\nRag Read` - `Auto Rag Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_ai_search_namespace',
@@ -807,7 +813,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'AiSearchNamespaceSearchEndpoint',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_ai_search_namespace`.',
+    docComment:
+        'Factory wrapper for `cloudflare_ai_search_namespace`.\n\nAccepted Permissions\n\n- `AI Search Metadata Read` - `AI Search Read` - `AI Search Write` - `Auto\nRag Read` - `Auto Rag Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_ai_search_namespace',
@@ -818,7 +825,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'accountId', 'name', 'filter'],
     nestedTypes: <String>['DataAiSearchNamespaceFilter'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_ai_search_namespace`.',
+    docComment:
+        'Factory wrapper for `cloudflare_ai_search_namespace`.\n\nAccepted Permissions\n\n- `AI Search Metadata Read` - `AI Search Read` - `AI Search Write` - `Auto\nRag Read` - `Auto Rag Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_ai_search_namespaces',
@@ -829,7 +837,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'accountId', 'maxItems', 'search'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_ai_search_namespaces`.',
+    docComment:
+        'Factory wrapper for `cloudflare_ai_search_namespaces`.\n\nAccepted Permissions\n\n- `AI Search Metadata Read` - `AI Search Read` - `AI Search Write` - `Auto\nRag Read` - `Auto Rag Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_ai_search_token',
@@ -847,7 +856,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>['cf_api_key'],
-    docComment: 'Factory wrapper for `cloudflare_ai_search_token`.',
+    docComment:
+        'Factory wrapper for `cloudflare_ai_search_token`.\n\nAccepted Permissions\n\n- `AI Search Metadata Read` - `AI Search Read` - `AI Search Write` - `Auto\nRag Read` - `Auto Rag Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_ai_search_token',
@@ -858,7 +868,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'accountId', 'filter'],
     nestedTypes: <String>['DataAiSearchTokenFilter'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_ai_search_token`.',
+    docComment:
+        'Factory wrapper for `cloudflare_ai_search_token`.\n\nAccepted Permissions\n\n- `AI Search Metadata Read` - `AI Search Read` - `AI Search Write` - `Auto\nRag Read` - `Auto Rag Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_ai_search_tokens',
@@ -869,7 +880,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'accountId', 'maxItems', 'search'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_ai_search_tokens`.',
+    docComment:
+        'Factory wrapper for `cloudflare_ai_search_tokens`.\n\nAccepted Permissions\n\n- `AI Search Metadata Read` - `AI Search Read` - `AI Search Write` - `Auto\nRag Read` - `Auto Rag Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_ai_security',
@@ -1257,7 +1269,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['ArgoSmartRoutingValue'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_argo_smart_routing`.\n\nAccepted Permissions\n\n- `Zone Settings Read` - `Zone Settings Write`',
+        'Factory wrapper for `cloudflare_argo_smart_routing`.\n\nAccepted Permissions\n\n- `Workers Admin` - `Workers Content Read-Only` - `Workers Editor` -\n`Workers Metadata Read-Only` - `Workers Routes Read` - `Workers Routes\nWrite` - `Zone Settings Read` - `Zone Settings Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_argo_smart_routing',
@@ -1269,7 +1281,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_argo_smart_routing`.\n\nAccepted Permissions\n\n- `Zone Settings Read` - `Zone Settings Write`',
+        'Factory wrapper for `cloudflare_argo_smart_routing`.\n\nAccepted Permissions\n\n- `Workers Admin` - `Workers Content Read-Only` - `Workers Editor` -\n`Workers Metadata Read-Only` - `Workers Routes Read` - `Workers Routes\nWrite` - `Zone Settings Read` - `Zone Settings Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_argo_tiered_caching',
@@ -1561,7 +1573,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['secret'],
     docComment:
-        'Factory wrapper for `cloudflare_calls_sfu_app`.\n\nAccepted Permissions\n\n- `Calls Read` - `Calls Write`',
+        'Factory wrapper for `cloudflare_calls_sfu_app`.\n\nAccepted Permissions\n\n- `Calls Read` - `Calls Write` - `Realtime` - `Realtime Admin` - `Realtime\nRead`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_calls_sfu_app',
@@ -1573,7 +1585,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_calls_sfu_app`.\n\nAccepted Permissions\n\n- `Calls Read` - `Calls Write`',
+        'Factory wrapper for `cloudflare_calls_sfu_app`.\n\nAccepted Permissions\n\n- `Calls Read` - `Calls Write` - `Realtime` - `Realtime Admin` - `Realtime\nRead`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_calls_sfu_apps',
@@ -1585,7 +1597,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_calls_sfu_apps`.\n\nAccepted Permissions\n\n- `Calls Read` - `Calls Write`',
+        'Factory wrapper for `cloudflare_calls_sfu_apps`.\n\nAccepted Permissions\n\n- `Calls Read` - `Calls Write` - `Realtime` - `Realtime Admin` - `Realtime\nRead`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_calls_turn_app',
@@ -1597,7 +1609,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['key'],
     docComment:
-        'Factory wrapper for `cloudflare_calls_turn_app`.\n\nAccepted Permissions\n\n- `Calls Read` - `Calls Write`',
+        'Factory wrapper for `cloudflare_calls_turn_app`.\n\nAccepted Permissions\n\n- `Calls Read` - `Calls Write` - `Realtime` - `Realtime Admin` - `Realtime\nRead`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_calls_turn_app',
@@ -1609,7 +1621,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_calls_turn_app`.\n\nAccepted Permissions\n\n- `Calls Read` - `Calls Write`',
+        'Factory wrapper for `cloudflare_calls_turn_app`.\n\nAccepted Permissions\n\n- `Calls Read` - `Calls Write` - `Realtime` - `Realtime Admin` - `Realtime\nRead`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_calls_turn_apps',
@@ -1621,7 +1633,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_calls_turn_apps`.\n\nAccepted Permissions\n\n- `Calls Read` - `Calls Write`',
+        'Factory wrapper for `cloudflare_calls_turn_apps`.\n\nAccepted Permissions\n\n- `Calls Read` - `Calls Write` - `Realtime` - `Realtime Admin` - `Realtime\nRead`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_certificate_authorities_hostname_associations',
@@ -2012,7 +2024,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_connectivity_directory_service`.',
+        'Factory wrapper for `cloudflare_connectivity_directory_service`.\n\nAccepted Permissions\n\n- `Connectivity Directory Admin` - `Connectivity Directory Bind` -\n`Connectivity Directory Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_connectivity_directory_service',
@@ -2032,7 +2044,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_connectivity_directory_service`.',
+        'Factory wrapper for `cloudflare_connectivity_directory_service`.\n\nAccepted Permissions\n\n- `Connectivity Directory Admin` - `Connectivity Directory Bind` -\n`Connectivity Directory Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_connectivity_directory_services',
@@ -2045,7 +2057,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['DataConnectivityDirectoryServicesType'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_connectivity_directory_services`.',
+        'Factory wrapper for `cloudflare_connectivity_directory_services`.\n\nAccepted Permissions\n\n- `Connectivity Directory Admin` - `Connectivity Directory Bind` -\n`Connectivity Directory Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_content_scanning',
@@ -2356,7 +2368,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_custom_page_asset`.',
+    docComment:
+        'Factory wrapper for `cloudflare_custom_page_asset`.\n\nAccepted Permissions\n\n- `Account Custom Asset Read` - `Account Custom Asset Write` - `Account\nCustom Error Rules Read` - `Account Custom Error Rules Write` - `Account\nCustom Pages Read` - `Account Custom Pages Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_custom_page_asset',
@@ -2372,7 +2385,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_custom_page_asset`.',
+    docComment:
+        'Factory wrapper for `cloudflare_custom_page_asset`.\n\nAccepted Permissions\n\n- `Account Custom Asset Read` - `Account Custom Asset Write` - `Account\nCustom Error Rules Read` - `Account Custom Error Rules Write` - `Account\nCustom Pages Read` - `Account Custom Pages Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_custom_page_assets',
@@ -2383,7 +2397,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'accountId', 'maxItems', 'zoneId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_custom_page_assets`.',
+    docComment:
+        'Factory wrapper for `cloudflare_custom_page_assets`.\n\nAccepted Permissions\n\n- `Account Custom Asset Read` - `Account Custom Asset Write` - `Account\nCustom Error Rules Read` - `Account Custom Error Rules Write` - `Account\nCustom Pages Read` - `Account Custom Pages Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_custom_pages',
@@ -2525,7 +2540,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_d1_database`.\n\nAccepted Permissions\n\n- `D1 Read` - `D1 Write`',
+        'Factory wrapper for `cloudflare_d1_database`.\n\nAccepted Permissions\n\n- `AI Search Index Engine` - `D1 Metadata Read` - `D1 Read` - `D1 Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_d1_database',
@@ -2543,7 +2558,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['DataD1DatabaseFilter'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_d1_database`.\n\nAccepted Permissions\n\n- `D1 Read` - `D1 Write`',
+        'Factory wrapper for `cloudflare_d1_database`.\n\nAccepted Permissions\n\n- `AI Search Index Engine` - `D1 Metadata Read` - `D1 Read` - `D1 Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_d1_databases',
@@ -2551,11 +2566,17 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     barrel: 'data',
     kind: CatalogKind.dataSource,
     summary: 'Factory wrapper for `cloudflare_d1_databases`.',
-    constructorParams: <String>['localName', 'accountId', 'maxItems', 'name'],
+    constructorParams: <String>[
+      'localName',
+      'accountId',
+      'fields',
+      'maxItems',
+      'name',
+    ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_d1_databases`.\n\nAccepted Permissions\n\n- `D1 Read` - `D1 Write`',
+        'Factory wrapper for `cloudflare_d1_databases`.\n\nAccepted Permissions\n\n- `AI Search Index Engine` - `D1 Metadata Read` - `D1 Read` - `D1 Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_dcv_delegation',
@@ -2732,11 +2753,13 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     summary: 'Factory wrapper for `cloudflare_dns_records`.',
     constructorParams: <String>[
       'localName',
+      'cursor',
       'direction',
       'includeShadowMetadata',
       'match',
       'maxItems',
       'order',
+      'prevCursor',
       'proxied',
       'search',
       'shadowedByName',
@@ -3503,7 +3526,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_email_sending_subdomain`.\n\nEmail Sending subdomain: a name inside the zone that Cloudflare Email\nSending sends from. A wildcard is allowed only as the whole leftmost\nlabel (`*.example.com`) and needs the account\'s wildcard entitlement.',
+        'Factory wrapper for `cloudflare_email_sending_subdomain`.\n\nAccepted Permissions\n\n- `Email Sending Read` - `Email Sending Write`\n\nEmail Sending subdomain: a name inside the zone that Cloudflare Email\nSending sends from. A wildcard is allowed only as the whole leftmost\nlabel (`*.example.com`) and needs the account\'s wildcard entitlement.',
   ),
   CatalogEntry(
     tfType: 'cloudflare_email_sending_subdomain',
@@ -3514,7 +3537,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'subdomainId', 'zoneId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_email_sending_subdomain`.',
+    docComment:
+        'Factory wrapper for `cloudflare_email_sending_subdomain`.\n\nAccepted Permissions\n\n- `Email Sending Read` - `Email Sending Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_email_sending_subdomains',
@@ -3525,7 +3549,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'maxItems', 'zoneId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_email_sending_subdomains`.',
+    docComment:
+        'Factory wrapper for `cloudflare_email_sending_subdomains`.\n\nAccepted Permissions\n\n- `Email Sending Read` - `Email Sending Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_field_extractor',
@@ -3882,7 +3907,14 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     barrel: 'data',
     kind: CatalogKind.dataSource,
     summary: 'Factory wrapper for `cloudflare_hostname_tls_settings`.',
-    constructorParams: <String>['localName', 'maxItems', 'settingId', 'zoneId'],
+    constructorParams: <String>[
+      'localName',
+      'limit',
+      'maxItems',
+      'offset',
+      'settingId',
+      'zoneId',
+    ],
     nestedTypes: <String>['DataHostnameTlsSettingsName'],
     sensitiveFields: <String>[],
     docComment:
@@ -3972,7 +4004,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_image`.\n\nAccepted Permissions\n\n- `Images Read` - `Images Write`',
+        'Factory wrapper for `cloudflare_image`.\n\nAccepted Permissions\n\n- `Images Metadata Read` - `Images Read` - `Images Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_image_variant',
@@ -3994,7 +4026,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_image_variant`.\n\nAccepted Permissions\n\n- `Images Read` - `Images Write`',
+        'Factory wrapper for `cloudflare_image_variant`.\n\nAccepted Permissions\n\n- `Images Metadata Read` - `Images Read` - `Images Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_image_variant',
@@ -4006,7 +4038,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_image_variant`.\n\nAccepted Permissions\n\n- `Images Read` - `Images Write`',
+        'Factory wrapper for `cloudflare_image_variant`.\n\nAccepted Permissions\n\n- `Images Metadata Read` - `Images Read` - `Images Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_images',
@@ -4023,7 +4055,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_images`.\n\nAccepted Permissions\n\n- `Images Read` - `Images Write`',
+        'Factory wrapper for `cloudflare_images`.\n\nAccepted Permissions\n\n- `Images Metadata Read` - `Images Read` - `Images Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_ip_ranges',
@@ -4059,7 +4091,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_keyless_certificate`.\n\nAccepted Permissions\n\n- `Access: Apps and Policies Read` - `Access: Apps and Policies Revoke` -\n`Access: Apps and Policies Write` - `Access: Mutual TLS Certificates Write`\n- `Access: Organizations, Identity Providers, and Groups Write` - `Analytics\nRead` - `Apps Write` - `Cache Purge` - `DNS Read` - `DNS Write` - `Firewall\nServices Read` - `Firewall Services Write` - `Load Balancers Read` - `Load\nBalancers Write` - `Logs Read` - `Logs Write` - `Page Rules Read` - `Page\nRules Write` - `SSL and Certificates Read` - `SSL and Certificates Write` -\n`Stream Read` - `Stream Write` - `Trust and Safety Read` - `Trust and Safety\nWrite` - `Workers Routes Read` - `Workers Routes Write` - `Workers Scripts\nRead` - `Workers Scripts Write` - `Zaraz Admin` - `Zaraz Edit` - `Zaraz\nRead` - `Zero Trust: PII Read` - `Zone Read` - `Zone Settings Read` - `Zone\nSettings Write` - `Zone Write`',
+        'Factory wrapper for `cloudflare_keyless_certificate`.\n\nAccepted Permissions\n\n- `Access: Apps Read` - `Access: Apps Revoke` - `Access: Apps Write` -\n`Access: Apps and Policies Read` - `Access: Apps and Policies Revoke` -\n`Access: Apps and Policies Write` - `Access: Mutual TLS Certificates Write`\n- `Access: Organizations, Identity Providers, and Groups Write` - `Access:\nPolicies Read` - `Access: Policies Write` - `Account Abuse Protection PII\nRead` - `Analytics Read` - `Apps Write` - `Cache Purge` - `DNS Read` - `DNS\nWrite` - `Firewall Services Read` - `Firewall Services Write` - `Load\nBalancers Read` - `Load Balancers Write` - `Logs Read` - `Logs Write` -\n`Observability Read` - `Observability Write` - `Page Rules Read` - `Page\nRules Write` - `Precursor Read` - `Precursor Write` - `Registrar Domains\nAdmin` - `Registrar Domains Read` - `Registrar Sandbox Domains Admin` -\n`Registrar Sandbox Domains Read` - `SSL and Certificates Read` - `SSL and\nCertificates Write` - `Stream Read` - `Stream Write` - `Trust and Safety\nRead` - `Trust and Safety Write` - `Workers Admin` - `Workers Content\nRead-Only` - `Workers Editor` - `Workers Metadata Read-Only` - `Workers\nRoutes Read` - `Workers Routes Write` - `Workers Scripts Read` - `Workers\nScripts Write` - `Zaraz Admin` - `Zaraz Edit` - `Zaraz Read` - `Zero Trust:\nPII Read` - `Zone Read` - `Zone Security Center Insights Read` - `Zone\nSecurity Center Insights Write` - `Zone Security Insights Partner Assets\nRead` - `Zone Settings Read` - `Zone Settings Write` - `Zone Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_keyless_certificate',
@@ -4071,7 +4103,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_keyless_certificate`.\n\nAccepted Permissions\n\n- `Access: Apps and Policies Read` - `Access: Apps and Policies Revoke` -\n`Access: Apps and Policies Write` - `Access: Mutual TLS Certificates Write`\n- `Access: Organizations, Identity Providers, and Groups Write` - `Analytics\nRead` - `Apps Write` - `Cache Purge` - `DNS Read` - `DNS Write` - `Firewall\nServices Read` - `Firewall Services Write` - `Load Balancers Read` - `Load\nBalancers Write` - `Logs Read` - `Logs Write` - `Page Rules Read` - `Page\nRules Write` - `SSL and Certificates Read` - `SSL and Certificates Write` -\n`Stream Read` - `Stream Write` - `Trust and Safety Read` - `Trust and Safety\nWrite` - `Workers Routes Read` - `Workers Routes Write` - `Workers Scripts\nRead` - `Workers Scripts Write` - `Zaraz Admin` - `Zaraz Edit` - `Zaraz\nRead` - `Zero Trust: PII Read` - `Zone Read` - `Zone Settings Read` - `Zone\nSettings Write` - `Zone Write`',
+        'Factory wrapper for `cloudflare_keyless_certificate`.\n\nAccepted Permissions\n\n- `Access: Apps Read` - `Access: Apps Revoke` - `Access: Apps Write` -\n`Access: Apps and Policies Read` - `Access: Apps and Policies Revoke` -\n`Access: Apps and Policies Write` - `Access: Mutual TLS Certificates Write`\n- `Access: Organizations, Identity Providers, and Groups Write` - `Access:\nPolicies Read` - `Access: Policies Write` - `Account Abuse Protection PII\nRead` - `Analytics Read` - `Apps Write` - `Cache Purge` - `DNS Read` - `DNS\nWrite` - `Firewall Services Read` - `Firewall Services Write` - `Load\nBalancers Read` - `Load Balancers Write` - `Logs Read` - `Logs Write` -\n`Observability Read` - `Observability Write` - `Page Rules Read` - `Page\nRules Write` - `Precursor Read` - `Precursor Write` - `Registrar Domains\nAdmin` - `Registrar Domains Read` - `Registrar Sandbox Domains Admin` -\n`Registrar Sandbox Domains Read` - `SSL and Certificates Read` - `SSL and\nCertificates Write` - `Stream Read` - `Stream Write` - `Trust and Safety\nRead` - `Trust and Safety Write` - `Workers Admin` - `Workers Content\nRead-Only` - `Workers Editor` - `Workers Metadata Read-Only` - `Workers\nRoutes Read` - `Workers Routes Write` - `Workers Scripts Read` - `Workers\nScripts Write` - `Zaraz Admin` - `Zaraz Edit` - `Zaraz Read` - `Zero Trust:\nPII Read` - `Zone Read` - `Zone Security Center Insights Read` - `Zone\nSecurity Center Insights Write` - `Zone Security Insights Partner Assets\nRead` - `Zone Settings Read` - `Zone Settings Write` - `Zone Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_keyless_certificates',
@@ -4376,7 +4408,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['LoadBalancerMonitorGroupMembers'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_load_balancer_monitor_group`.',
+    docComment:
+        'Factory wrapper for `cloudflare_load_balancer_monitor_group`.\n\nAccepted Permissions\n\n- `Load Balancing: Monitors and Pools Read` - `Load Balancing: Monitors and\nPools Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_load_balancer_monitor_group',
@@ -4387,7 +4420,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'accountId', 'monitorGroupId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_load_balancer_monitor_group`.',
+    docComment:
+        'Factory wrapper for `cloudflare_load_balancer_monitor_group`.\n\nAccepted Permissions\n\n- `Load Balancing: Monitors and Pools Read` - `Load Balancing: Monitors and\nPools Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_load_balancer_monitor_groups',
@@ -4399,7 +4433,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_load_balancer_monitor_groups`.',
+        'Factory wrapper for `cloudflare_load_balancer_monitor_groups`.\n\nAccepted Permissions\n\n- `Load Balancing: Monitors and Pools Read` - `Load Balancing: Monitors and\nPools Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_load_balancer_monitors',
@@ -4551,7 +4585,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_logpull_retention`.\n\nAccepted Permissions\n\n- `Logs Read` - `Logs Write`',
+        'Factory wrapper for `cloudflare_logpull_retention`.\n\nAccepted Permissions\n\n- `Logs Read` - `Logs Write` - `Observability Read` - `Observability Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_logpull_retention',
@@ -4563,7 +4597,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_logpull_retention`.\n\nAccepted Permissions\n\n- `Logs Read` - `Logs Write`',
+        'Factory wrapper for `cloudflare_logpull_retention`.\n\nAccepted Permissions\n\n- `Logs Read` - `Logs Write` - `Observability Read` - `Observability Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_logpush_dataset_field',
@@ -5264,7 +5298,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_managed_transforms`.\n\nAccepted Permissions\n\n- `Account Rulesets Read` - `Account Rulesets Write` - `Account WAF Read` -\n`Account WAF Write` - `Bot Management Read` - `Bot Management Write` -\n`Cache Settings Read` - `Cache Settings Write` - `Config Settings Read` -\n`Config Settings Write` - `Custom Errors Read` - `Custom Errors Write` -\n`Dynamic URL Redirects Read` - `Dynamic URL Redirects Write` - `HTTP DDoS\nManaged Ruleset Read` - `HTTP DDoS Managed Ruleset Write` - `L4 DDoS Managed\nRuleset Read` - `L4 DDoS Managed Ruleset Write` - `Logs Read` - `Logs Write`\n- `Magic Firewall Read` - `Magic Firewall Write` - `Managed headers Read` -\n`Managed headers Write` - `Mass URL Redirects Read` - `Mass URL Redirects\nWrite` - `Origin Read` - `Origin Write` - `Response Compression Read` -\n`Response Compression Write` - `Sanitize Read` - `Sanitize Write` - `Select\nConfiguration Read` - `Select Configuration Write` - `Transform Rules Read`\n- `Transform Rules Write` - `Zone Transform Rules Read` - `Zone Transform\nRules Write` - `Zone WAF Read` - `Zone WAF Write`',
+        'Factory wrapper for `cloudflare_managed_transforms`.\n\nAccepted Permissions\n\n- `Account Custom Error Rules Read` - `Account Custom Error Rules Write` -\n`Account Custom Pages Read` - `Account Custom Pages Write` - `Account\nRulesets Read` - `Account Rulesets Write` - `Account WAF Read` - `Account\nWAF Write` - `Bot Management Read` - `Bot Management Write` - `Cache\nSettings Read` - `Cache Settings Write` - `Config Settings Read` - `Config\nSettings Write` - `Custom Errors Read` - `Custom Errors Write` - `Custom\nPages Read` - `Custom Pages Write` - `Dynamic URL Redirects Read` - `Dynamic\nURL Redirects Write` - `HTTP DDoS Managed Ruleset Read` - `HTTP DDoS Managed\nRuleset Write` - `L4 DDoS Managed Ruleset Read` - `L4 DDoS Managed Ruleset\nWrite` - `Logs Read` - `Logs Write` - `Magic Firewall Read` - `Magic\nFirewall Write` - `Managed headers Read` - `Managed headers Write` - `Mass\nURL Redirects Read` - `Mass URL Redirects Write` - `Origin Read` - `Origin\nWrite` - `Response Compression Read` - `Response Compression Write` -\n`Sanitize Read` - `Sanitize Write` - `Select Configuration Read` - `Select\nConfiguration Write` - `Transform Rules Read` - `Transform Rules Write` -\n`Zone Transform Rules Read` - `Zone Transform Rules Write` - `Zone WAF Read`\n- `Zone WAF Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_managed_transforms',
@@ -5276,7 +5310,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_managed_transforms`.\n\nAccepted Permissions\n\n- `Account Rulesets Read` - `Account Rulesets Write` - `Account WAF Read` -\n`Account WAF Write` - `Bot Management Read` - `Bot Management Write` -\n`Cache Settings Read` - `Cache Settings Write` - `Config Settings Read` -\n`Config Settings Write` - `Custom Errors Read` - `Custom Errors Write` -\n`Dynamic URL Redirects Read` - `Dynamic URL Redirects Write` - `HTTP DDoS\nManaged Ruleset Read` - `HTTP DDoS Managed Ruleset Write` - `L4 DDoS Managed\nRuleset Read` - `L4 DDoS Managed Ruleset Write` - `Logs Read` - `Logs Write`\n- `Magic Firewall Read` - `Magic Firewall Write` - `Managed headers Read` -\n`Managed headers Write` - `Mass URL Redirects Read` - `Mass URL Redirects\nWrite` - `Origin Read` - `Origin Write` - `Response Compression Read` -\n`Response Compression Write` - `Sanitize Read` - `Sanitize Write` - `Select\nConfiguration Read` - `Select Configuration Write` - `Transform Rules Read`\n- `Transform Rules Write` - `Zone Transform Rules Read` - `Zone Transform\nRules Write` - `Zone WAF Read` - `Zone WAF Write`',
+        'Factory wrapper for `cloudflare_managed_transforms`.\n\nAccepted Permissions\n\n- `Account Custom Error Rules Read` - `Account Custom Error Rules Write` -\n`Account Custom Pages Read` - `Account Custom Pages Write` - `Account\nRulesets Read` - `Account Rulesets Write` - `Account WAF Read` - `Account\nWAF Write` - `Bot Management Read` - `Bot Management Write` - `Cache\nSettings Read` - `Cache Settings Write` - `Config Settings Read` - `Config\nSettings Write` - `Custom Errors Read` - `Custom Errors Write` - `Custom\nPages Read` - `Custom Pages Write` - `Dynamic URL Redirects Read` - `Dynamic\nURL Redirects Write` - `HTTP DDoS Managed Ruleset Read` - `HTTP DDoS Managed\nRuleset Write` - `L4 DDoS Managed Ruleset Read` - `L4 DDoS Managed Ruleset\nWrite` - `Logs Read` - `Logs Write` - `Magic Firewall Read` - `Magic\nFirewall Write` - `Managed headers Read` - `Managed headers Write` - `Mass\nURL Redirects Read` - `Mass URL Redirects Write` - `Origin Read` - `Origin\nWrite` - `Response Compression Read` - `Response Compression Write` -\n`Sanitize Read` - `Sanitize Write` - `Select Configuration Read` - `Select\nConfiguration Write` - `Transform Rules Read` - `Transform Rules Write` -\n`Zone Transform Rules Read` - `Zone Transform Rules Write` - `Zone WAF Read`\n- `Zone WAF Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_monetization_rules',
@@ -5432,7 +5466,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_notification_policies`.\n\nAccepted Permissions\n\n- `Account Settings Read` - `Account Settings Write` - `Notifications Read`\n- `Notifications Write` - `Zero Trust: PII Read`',
+        'Factory wrapper for `cloudflare_notification_policies`.\n\nAccepted Permissions\n\n- `Account Settings Read` - `Account Settings Write` - `Notifications Read`\n- `Notifications Write` - `Observability Read` - `Observability Write` -\n`Zero Trust: PII Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_notification_policy',
@@ -5454,7 +5488,9 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[
       'NotificationPolicyAlertType',
       'NotificationPolicyFilters',
+      'NotificationPolicyAlertTriggerPreferencesOperator',
       'NotificationPolicyIncidentImpact',
+      'NotificationPolicySource',
       'NotificationPolicyTrafficExclusions',
       'NotificationPolicyMechanisms',
       'NotificationPolicyEmail',
@@ -5463,7 +5499,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_notification_policy`.\n\nAccepted Permissions\n\n- `Account Settings Read` - `Account Settings Write` - `Notifications Read`\n- `Notifications Write` - `Zero Trust: PII Read`',
+        'Factory wrapper for `cloudflare_notification_policy`.\n\nAccepted Permissions\n\n- `Account Settings Read` - `Account Settings Write` - `Notifications Read`\n- `Notifications Write` - `Observability Read` - `Observability Write` -\n`Zero Trust: PII Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_notification_policy',
@@ -5475,7 +5511,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_notification_policy`.\n\nAccepted Permissions\n\n- `Account Settings Read` - `Account Settings Write` - `Notifications Read`\n- `Notifications Write` - `Zero Trust: PII Read`',
+        'Factory wrapper for `cloudflare_notification_policy`.\n\nAccepted Permissions\n\n- `Account Settings Read` - `Account Settings Write` - `Notifications Read`\n- `Notifications Write` - `Observability Read` - `Observability Write` -\n`Zero Trust: PII Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_notification_policy_webhooks',
@@ -5493,7 +5529,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['secret'],
     docComment:
-        'Factory wrapper for `cloudflare_notification_policy_webhooks`.\n\nAccepted Permissions\n\n- `Account Settings Read` - `Account Settings Write` - `Notifications Read`\n- `Notifications Write` - `Zero Trust: PII Read`',
+        'Factory wrapper for `cloudflare_notification_policy_webhooks`.\n\nAccepted Permissions\n\n- `Account Settings Read` - `Account Settings Write` - `Notifications Read`\n- `Notifications Write` - `Observability Read` - `Observability Write` -\n`Zero Trust: PII Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_notification_policy_webhooks',
@@ -5505,7 +5541,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['secret'],
     docComment:
-        'Factory wrapper for `cloudflare_notification_policy_webhooks`.\n\nAccepted Permissions\n\n- `Account Settings Read` - `Account Settings Write` - `Notifications Read`\n- `Notifications Write` - `Zero Trust: PII Read`',
+        'Factory wrapper for `cloudflare_notification_policy_webhooks`.\n\nAccepted Permissions\n\n- `Account Settings Read` - `Account Settings Write` - `Notifications Read`\n- `Notifications Write` - `Observability Read` - `Observability Write` -\n`Zero Trust: PII Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_notification_policy_webhooks_list',
@@ -5518,7 +5554,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['result.secret'],
     docComment:
-        'Factory wrapper for `cloudflare_notification_policy_webhooks_list`.\n\nAccepted Permissions\n\n- `Account Settings Read` - `Account Settings Write` - `Notifications Read`\n- `Notifications Write` - `Zero Trust: PII Read`',
+        'Factory wrapper for `cloudflare_notification_policy_webhooks_list`.\n\nAccepted Permissions\n\n- `Account Settings Read` - `Account Settings Write` - `Notifications Read`\n- `Notifications Write` - `Observability Read` - `Observability Write` -\n`Zero Trust: PII Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_oauth_client',
@@ -5869,7 +5905,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_page_rule`.\n\nAccepted Permissions\n\n- `Access: Apps and Policies Read` - `Access: Apps and Policies Revoke` -\n`Access: Apps and Policies Write` - `Access: Mutual TLS Certificates Write`\n- `Access: Organizations, Identity Providers, and Groups Write` - `Analytics\nRead` - `Apps Write` - `Cache Purge` - `DNS Read` - `DNS Write` - `Firewall\nServices Read` - `Firewall Services Write` - `Load Balancers Read` - `Load\nBalancers Write` - `Logs Read` - `Logs Write` - `Page Rules Read` - `Page\nRules Write` - `SSL and Certificates Read` - `SSL and Certificates Write` -\n`Stream Read` - `Stream Write` - `Trust and Safety Read` - `Trust and Safety\nWrite` - `Workers Routes Read` - `Workers Routes Write` - `Workers Scripts\nRead` - `Workers Scripts Write` - `Zaraz Admin` - `Zaraz Edit` - `Zaraz\nRead` - `Zero Trust: PII Read` - `Zone Read` - `Zone Settings Read` - `Zone\nSettings Write` - `Zone Write`',
+        'Factory wrapper for `cloudflare_page_rule`.\n\nAccepted Permissions\n\n- `Access: Apps Read` - `Access: Apps Revoke` - `Access: Apps Write` -\n`Access: Apps and Policies Read` - `Access: Apps and Policies Revoke` -\n`Access: Apps and Policies Write` - `Access: Mutual TLS Certificates Write`\n- `Access: Organizations, Identity Providers, and Groups Write` - `Access:\nPolicies Read` - `Access: Policies Write` - `Account Abuse Protection PII\nRead` - `Analytics Read` - `Apps Write` - `Cache Purge` - `DNS Read` - `DNS\nWrite` - `Firewall Services Read` - `Firewall Services Write` - `Load\nBalancers Read` - `Load Balancers Write` - `Logs Read` - `Logs Write` -\n`Observability Read` - `Observability Write` - `Page Rules Read` - `Page\nRules Write` - `Precursor Read` - `Precursor Write` - `Registrar Domains\nAdmin` - `Registrar Domains Read` - `Registrar Sandbox Domains Admin` -\n`Registrar Sandbox Domains Read` - `SSL and Certificates Read` - `SSL and\nCertificates Write` - `Stream Read` - `Stream Write` - `Trust and Safety\nRead` - `Trust and Safety Write` - `Workers Admin` - `Workers Content\nRead-Only` - `Workers Editor` - `Workers Metadata Read-Only` - `Workers\nRoutes Read` - `Workers Routes Write` - `Workers Scripts Read` - `Workers\nScripts Write` - `Zaraz Admin` - `Zaraz Edit` - `Zaraz Read` - `Zero Trust:\nPII Read` - `Zone Read` - `Zone Security Center Insights Read` - `Zone\nSecurity Center Insights Write` - `Zone Security Insights Partner Assets\nRead` - `Zone Settings Read` - `Zone Settings Write` - `Zone Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_page_rule',
@@ -5881,7 +5917,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_page_rule`.\n\nAccepted Permissions\n\n- `Access: Apps and Policies Read` - `Access: Apps and Policies Revoke` -\n`Access: Apps and Policies Write` - `Access: Mutual TLS Certificates Write`\n- `Access: Organizations, Identity Providers, and Groups Write` - `Analytics\nRead` - `Apps Write` - `Cache Purge` - `DNS Read` - `DNS Write` - `Firewall\nServices Read` - `Firewall Services Write` - `Load Balancers Read` - `Load\nBalancers Write` - `Logs Read` - `Logs Write` - `Page Rules Read` - `Page\nRules Write` - `SSL and Certificates Read` - `SSL and Certificates Write` -\n`Stream Read` - `Stream Write` - `Trust and Safety Read` - `Trust and Safety\nWrite` - `Workers Routes Read` - `Workers Routes Write` - `Workers Scripts\nRead` - `Workers Scripts Write` - `Zaraz Admin` - `Zaraz Edit` - `Zaraz\nRead` - `Zero Trust: PII Read` - `Zone Read` - `Zone Settings Read` - `Zone\nSettings Write` - `Zone Write`',
+        'Factory wrapper for `cloudflare_page_rule`.\n\nAccepted Permissions\n\n- `Access: Apps Read` - `Access: Apps Revoke` - `Access: Apps Write` -\n`Access: Apps and Policies Read` - `Access: Apps and Policies Revoke` -\n`Access: Apps and Policies Write` - `Access: Mutual TLS Certificates Write`\n- `Access: Organizations, Identity Providers, and Groups Write` - `Access:\nPolicies Read` - `Access: Policies Write` - `Account Abuse Protection PII\nRead` - `Analytics Read` - `Apps Write` - `Cache Purge` - `DNS Read` - `DNS\nWrite` - `Firewall Services Read` - `Firewall Services Write` - `Load\nBalancers Read` - `Load Balancers Write` - `Logs Read` - `Logs Write` -\n`Observability Read` - `Observability Write` - `Page Rules Read` - `Page\nRules Write` - `Precursor Read` - `Precursor Write` - `Registrar Domains\nAdmin` - `Registrar Domains Read` - `Registrar Sandbox Domains Admin` -\n`Registrar Sandbox Domains Read` - `SSL and Certificates Read` - `SSL and\nCertificates Write` - `Stream Read` - `Stream Write` - `Trust and Safety\nRead` - `Trust and Safety Write` - `Workers Admin` - `Workers Content\nRead-Only` - `Workers Editor` - `Workers Metadata Read-Only` - `Workers\nRoutes Read` - `Workers Routes Write` - `Workers Scripts Read` - `Workers\nScripts Write` - `Zaraz Admin` - `Zaraz Edit` - `Zaraz Read` - `Zero Trust:\nPII Read` - `Zone Read` - `Zone Security Center Insights Read` - `Zone\nSecurity Center Insights Write` - `Zone Security Insights Partner Assets\nRead` - `Zone Settings Read` - `Zone Settings Write` - `Zone Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_page_shield_connections',
@@ -6081,7 +6117,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_pages_domain`.\n\nAccepted Permissions\n\n- `Pages Read` - `Pages Write`',
+        'Factory wrapper for `cloudflare_pages_domain`.\n\nAccepted Permissions\n\n- `Pages Metadata Read` - `Pages Read` - `Pages Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_pages_domain',
@@ -6098,7 +6134,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_pages_domain`.\n\nAccepted Permissions\n\n- `Pages Read` - `Pages Write`',
+        'Factory wrapper for `cloudflare_pages_domain`.\n\nAccepted Permissions\n\n- `Pages Metadata Read` - `Pages Read` - `Pages Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_pages_domains',
@@ -6115,7 +6151,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_pages_domains`.\n\nAccepted Permissions\n\n- `Pages Read` - `Pages Write`',
+        'Factory wrapper for `cloudflare_pages_domains`.\n\nAccepted Permissions\n\n- `Pages Metadata Read` - `Pages Read` - `Pages Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_pages_project',
@@ -6169,7 +6205,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'latest_deployment.env_vars.*.value',
     ],
     docComment:
-        'Factory wrapper for `cloudflare_pages_project`.\n\nAccepted Permissions\n\n- `Pages Read` - `Pages Write`',
+        'Factory wrapper for `cloudflare_pages_project`.\n\nAccepted Permissions\n\n- `Pages Metadata Read` - `Pages Read` - `Pages Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_pages_project',
@@ -6189,7 +6225,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'latest_deployment.env_vars.*.value',
     ],
     docComment:
-        'Factory wrapper for `cloudflare_pages_project`.\n\nAccepted Permissions\n\n- `Pages Read` - `Pages Write`',
+        'Factory wrapper for `cloudflare_pages_project`.\n\nAccepted Permissions\n\n- `Pages Metadata Read` - `Pages Read` - `Pages Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_pages_projects',
@@ -6209,7 +6245,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'result.latest_deployment.env_vars.*.value',
     ],
     docComment:
-        'Factory wrapper for `cloudflare_pages_projects`.\n\nAccepted Permissions\n\n- `Pages Read` - `Pages Write`',
+        'Factory wrapper for `cloudflare_pages_projects`.\n\nAccepted Permissions\n\n- `Pages Metadata Read` - `Pages Read` - `Pages Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_pipeline',
@@ -6402,7 +6438,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['PrecursorMode', 'PrecursorRules'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_precursor`.\n\nPrecursor detection for a zone: `mode` controls zone-level detection\n(`off`, `monitor`, or `arm`), `showInterstitial` controls whether an\ninterstitial is shown on action, and `rules` holds the ordered filter rules.',
+        'Factory wrapper for `cloudflare_precursor`.\n\nAccepted Permissions\n\n- `Precursor Read` - `Precursor Write`\n\nPrecursor detection for a zone: `mode` controls zone-level detection\n(`off`, `monitor`, or `arm`), `showInterstitial` controls whether an\ninterstitial is shown on action, and `rules` holds the ordered filter rules.',
   ),
   CatalogEntry(
     tfType: 'cloudflare_precursor',
@@ -6413,7 +6449,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'zoneId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_precursor`.',
+    docComment:
+        'Factory wrapper for `cloudflare_precursor`.\n\nAccepted Permissions\n\n- `Precursor Read` - `Precursor Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_queue',
@@ -6431,7 +6468,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['QueueJurisdiction', 'QueueSettings'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_queue`.\n\nAccepted Permissions\n\n- `Queues Read` - `Queues Write` - `Workers Scripts Read` - `Workers Scripts\nWrite`',
+        'Factory wrapper for `cloudflare_queue`.\n\nAccepted Permissions\n\n- `Queues Metadata Read` - `Queues Read` - `Queues Write` - `Workers Admin`\n- `Workers Content Read-Only` - `Workers Editor` - `Workers Metadata\nRead-Only` - `Workers Scripts Read` - `Workers Scripts Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_queue',
@@ -6443,7 +6480,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_queue`.\n\nAccepted Permissions\n\n- `Queues Read` - `Queues Write` - `Workers Scripts Read` - `Workers Scripts\nWrite`',
+        'Factory wrapper for `cloudflare_queue`.\n\nAccepted Permissions\n\n- `Queues Metadata Read` - `Queues Read` - `Queues Write` - `Workers Admin`\n- `Workers Content Read-Only` - `Workers Editor` - `Workers Metadata\nRead-Only` - `Workers Scripts Read` - `Workers Scripts Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_queue_consumer',
@@ -6469,7 +6506,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_queue_consumer`.\n\nAccepted Permissions\n\n- `Queues Read` - `Queues Write` - `Workers Scripts Read` - `Workers Scripts\nWrite`',
+        'Factory wrapper for `cloudflare_queue_consumer`.\n\nAccepted Permissions\n\n- `Queues Metadata Read` - `Queues Read` - `Queues Write` - `Workers Admin`\n- `Workers Content Read-Only` - `Workers Editor` - `Workers Metadata\nRead-Only` - `Workers Scripts Read` - `Workers Scripts Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_queue_consumer',
@@ -6477,11 +6514,16 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     barrel: 'data',
     kind: CatalogKind.dataSource,
     summary: 'Factory wrapper for `cloudflare_queue_consumer`.',
-    constructorParams: <String>['localName', 'accountId', 'queueId'],
+    constructorParams: <String>[
+      'localName',
+      'accountId',
+      'consumerId',
+      'queueId',
+    ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_queue_consumer`.\n\nAccepted Permissions\n\n- `Queues Read` - `Queues Write` - `Workers Scripts Read` - `Workers Scripts\nWrite`',
+        'Factory wrapper for `cloudflare_queue_consumer`.\n\nAccepted Permissions\n\n- `Queues Metadata Read` - `Queues Read` - `Queues Write` - `Workers Admin`\n- `Workers Content Read-Only` - `Workers Editor` - `Workers Metadata\nRead-Only` - `Workers Scripts Read` - `Workers Scripts Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_queue_consumers',
@@ -6498,7 +6540,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_queue_consumers`.\n\nAccepted Permissions\n\n- `Queues Read` - `Queues Write` - `Workers Scripts Read` - `Workers Scripts\nWrite`',
+        'Factory wrapper for `cloudflare_queue_consumers`.\n\nAccepted Permissions\n\n- `Queues Metadata Read` - `Queues Read` - `Queues Write` - `Workers Admin`\n- `Workers Content Read-Only` - `Workers Editor` - `Workers Metadata\nRead-Only` - `Workers Scripts Read` - `Workers Scripts Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_queues',
@@ -6510,7 +6552,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_queues`.\n\nAccepted Permissions\n\n- `Queues Read` - `Queues Write` - `Workers Scripts Read` - `Workers Scripts\nWrite`',
+        'Factory wrapper for `cloudflare_queues`.\n\nAccepted Permissions\n\n- `Queues Metadata Read` - `Queues Read` - `Queues Write` - `Workers Admin`\n- `Workers Content Read-Only` - `Workers Editor` - `Workers Metadata\nRead-Only` - `Workers Scripts Read` - `Workers Scripts Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_r2_bucket',
@@ -6521,6 +6563,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     constructorParams: <String>[
       'localName',
       'accountId',
+      'forceDestroy',
       'jurisdiction',
       'location',
       'name',
@@ -6533,7 +6576,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_r2_bucket`.\n\nAccepted Permissions\n\n- `Workers R2 Storage Write`',
+        'Factory wrapper for `cloudflare_r2_bucket`.\n\nAccepted Permissions\n\n- `Auto Rag Write Run Engine` - `Workers R2 Storage Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_r2_bucket',
@@ -6600,7 +6643,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_r2_bucket_event_notification`.\n\nAccepted Permissions\n\n- `Workers R2 Storage Read` - `Workers R2 Storage Write`',
+        'Factory wrapper for `cloudflare_r2_bucket_event_notification`.\n\nAccepted Permissions\n\n- `AI Search Index Engine` - `Auto Rag Write Run Engine` - `Workers R2\nStorage Metadata Read` - `Workers R2 Storage Read` - `Workers R2 Storage\nWrite`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_r2_bucket_event_notification',
@@ -6617,7 +6660,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_r2_bucket_event_notification`.\n\nAccepted Permissions\n\n- `Workers R2 Storage Read` - `Workers R2 Storage Write`',
+        'Factory wrapper for `cloudflare_r2_bucket_event_notification`.\n\nAccepted Permissions\n\n- `AI Search Index Engine` - `Auto Rag Write Run Engine` - `Workers R2\nStorage Metadata Read` - `Workers R2 Storage Read` - `Workers R2 Storage\nWrite`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_r2_bucket_lifecycle',
@@ -6721,7 +6764,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'source.secret_access_key',
     ],
     docComment:
-        'Factory wrapper for `cloudflare_r2_bucket_sippy`.\n\nAccepted Permissions\n\n- `Workers R2 Storage Write`',
+        'Factory wrapper for `cloudflare_r2_bucket_sippy`.\n\nAccepted Permissions\n\n- `Auto Rag Write Run Engine` - `Workers R2 Storage Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_r2_bucket_sippy',
@@ -6754,7 +6797,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['R2CustomDomainJurisdiction', 'R2CustomDomainMinTls'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_r2_custom_domain`.\n\nAccepted Permissions\n\n- `Workers R2 Storage Read` - `Workers R2 Storage Write`',
+        'Factory wrapper for `cloudflare_r2_custom_domain`.\n\nAccepted Permissions\n\n- `AI Search Index Engine` - `Auto Rag Write Run Engine` - `Workers R2\nStorage Metadata Read` - `Workers R2 Storage Read` - `Workers R2 Storage\nWrite`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_r2_custom_domain',
@@ -6771,7 +6814,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_r2_custom_domain`.\n\nAccepted Permissions\n\n- `Workers R2 Storage Read` - `Workers R2 Storage Write`',
+        'Factory wrapper for `cloudflare_r2_custom_domain`.\n\nAccepted Permissions\n\n- `AI Search Index Engine` - `Auto Rag Write Run Engine` - `Workers R2\nStorage Metadata Read` - `Workers R2 Storage Read` - `Workers R2 Storage\nWrite`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_r2_data_catalog',
@@ -6788,7 +6831,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['R2DataCatalogCredential'],
     sensitiveFields: <String>['credential.token'],
     docComment:
-        'Factory wrapper for `cloudflare_r2_data_catalog`.\n\nAccepted Permissions\n\n- `Workers R2 Data Catalog Read` - `Workers R2 Data Catalog Write`',
+        'Factory wrapper for `cloudflare_r2_data_catalog`.\n\nAccepted Permissions\n\n- `Workers R2 Data Catalog Read` - `Workers R2 Data Catalog Write` -\n`Workers R2 SQL Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_r2_data_catalog',
@@ -6800,7 +6843,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_r2_data_catalog`.\n\nAccepted Permissions\n\n- `Workers R2 Data Catalog Read` - `Workers R2 Data Catalog Write`',
+        'Factory wrapper for `cloudflare_r2_data_catalog`.\n\nAccepted Permissions\n\n- `Workers R2 Data Catalog Read` - `Workers R2 Data Catalog Write` -\n`Workers R2 SQL Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_r2_managed_domain',
@@ -6877,7 +6920,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_regional_hostname`.\n\nAccepted Permissions\n\n- `DNS Read` - `DNS Write`',
+        'Factory wrapper for `cloudflare_regional_hostname`.\n\nAccepted Permissions\n\n- `DLS: Read` - `DLS: Write` - `DNS Read` - `DNS Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_regional_hostname',
@@ -6889,7 +6932,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_regional_hostname`.\n\nAccepted Permissions\n\n- `DNS Read` - `DNS Write`',
+        'Factory wrapper for `cloudflare_regional_hostname`.\n\nAccepted Permissions\n\n- `DLS: Read` - `DLS: Write` - `DNS Read` - `DNS Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_regional_hostnames',
@@ -6901,7 +6944,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_regional_hostnames`.\n\nAccepted Permissions\n\n- `DNS Read` - `DNS Write`',
+        'Factory wrapper for `cloudflare_regional_hostnames`.\n\nAccepted Permissions\n\n- `DLS: Read` - `DLS: Write` - `DNS Read` - `DNS Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_regional_tiered_cache',
@@ -7089,6 +7132,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     constructorParams: <String>[
       'localName',
       'accountId',
+      'includeRules',
       'rulesetId',
       'zoneId',
     ],
@@ -7282,7 +7326,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'storeId',
       'value',
     ],
-    nestedTypes: <String>[],
+    nestedTypes: <String>['SecretsStoreSecretScopes'],
     sensitiveFields: <String>['value'],
     docComment:
         'Factory wrapper for `cloudflare_secrets_store_secret`.\n\nAccepted Permissions\n\n- `Secrets Store Read` - `Secrets Store Write`',
@@ -7353,6 +7397,68 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     sensitiveFields: <String>[],
     docComment:
         'Factory wrapper for `cloudflare_secrets_stores`.\n\nAccepted Permissions\n\n- `Secrets Store Read` - `Secrets Store Write`',
+  ),
+  CatalogEntry(
+    tfType: 'cloudflare_security_insights_configuration',
+    className: 'CloudflareSecurityInsightsConfiguration',
+    barrel: 'security',
+    kind: CatalogKind.resource,
+    summary:
+        'Factory wrapper for `cloudflare_security_insights_configuration`.',
+    constructorParams: <String>['localName', 'accountId', 'scansEnabled'],
+    nestedTypes: <String>[],
+    sensitiveFields: <String>[],
+    docComment:
+        'Factory wrapper for `cloudflare_security_insights_configuration`.\n\nAccount-level Security Insights configuration for enabling or disabling\nscheduled security scans.',
+  ),
+  CatalogEntry(
+    tfType: 'cloudflare_security_insights_configuration',
+    className: 'DataCloudflareSecurityInsightsConfiguration',
+    barrel: 'data',
+    kind: CatalogKind.dataSource,
+    summary:
+        'Factory wrapper for `cloudflare_security_insights_configuration`.',
+    constructorParams: <String>['localName', 'accountId'],
+    nestedTypes: <String>[],
+    sensitiveFields: <String>[],
+    docComment:
+        'Factory wrapper for `cloudflare_security_insights_configuration`.\n\nAccount-level Security Insights configuration for enabling or disabling\nscheduled security scans.',
+  ),
+  CatalogEntry(
+    tfType: 'cloudflare_security_txt',
+    className: 'CloudflareSecurityTxt',
+    barrel: 'security',
+    kind: CatalogKind.resource,
+    summary: 'Factory wrapper for `cloudflare_security_txt`.',
+    constructorParams: <String>[
+      'localName',
+      'acknowledgments',
+      'canonical',
+      'contact',
+      'enabled',
+      'encryption',
+      'expires',
+      'hiring',
+      'policy',
+      'preferredLanguages',
+      'zoneId',
+    ],
+    nestedTypes: <String>[],
+    sensitiveFields: <String>[],
+    docComment:
+        'Factory wrapper for `cloudflare_security_txt`.\n\nAccepted Permissions\n\n- `Zone Settings Read` - `Zone Settings Write`\n\nSecurity.txt configuration for a zone, including vulnerability reporting\ncontacts, disclosure policies, and other information published at\n`/.well-known/security.txt` when enabled.',
+  ),
+  CatalogEntry(
+    tfType: 'cloudflare_security_txt',
+    className: 'DataCloudflareSecurityTxt',
+    barrel: 'data',
+    kind: CatalogKind.dataSource,
+    summary: 'Factory wrapper for `cloudflare_security_txt`.',
+    constructorParams: <String>['localName', 'zoneId'],
+    nestedTypes: <String>[],
+    sensitiveFields: <String>[],
+    docComment:
+        'Factory wrapper for `cloudflare_security_txt`.\n\nAccepted Permissions\n\n- `Zone Settings Read` - `Zone Settings Write`\n\nSecurity.txt configuration for a zone, including vulnerability reporting\ncontacts, disclosure policies, and other information published at\n`/.well-known/security.txt` when enabled.',
   ),
   CatalogEntry(
     tfType: 'cloudflare_share',
@@ -7683,6 +7789,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     constructorParams: <String>[
       'localName',
       'argoSmartRouting',
+      'edgeAlpnProtocols',
       'ipFirewall',
       'originDirect',
       'originPort',
@@ -7830,7 +7937,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['StreamPublicDetails'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_stream`.\n\nAccepted Permissions\n\n- `Stream Read` - `Stream Write`',
+        'Factory wrapper for `cloudflare_stream`.\n\nAccepted Permissions\n\n- `AI Search Index Engine` - `Stream Metadata Read` - `Stream Read` -\n`Stream Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_stream',
@@ -7842,7 +7949,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_stream`.\n\nAccepted Permissions\n\n- `Stream Read` - `Stream Write`',
+        'Factory wrapper for `cloudflare_stream`.\n\nAccepted Permissions\n\n- `AI Search Index Engine` - `Stream Metadata Read` - `Stream Read` -\n`Stream Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_stream_audio_track',
@@ -7861,7 +7968,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_stream_audio_track`.\n\nAccepted Permissions\n\n- `Stream Read` - `Stream Write`',
+        'Factory wrapper for `cloudflare_stream_audio_track`.\n\nAccepted Permissions\n\n- `AI Search Index Engine` - `Stream Metadata Read` - `Stream Read` -\n`Stream Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_stream_audio_track',
@@ -7873,7 +7980,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_stream_audio_track`.\n\nAccepted Permissions\n\n- `Stream Read` - `Stream Write`',
+        'Factory wrapper for `cloudflare_stream_audio_track`.\n\nAccepted Permissions\n\n- `AI Search Index Engine` - `Stream Metadata Read` - `Stream Read` -\n`Stream Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_stream_caption_language',
@@ -7891,7 +7998,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_stream_caption_language`.\n\nAccepted Permissions\n\n- `Stream Read` - `Stream Write`',
+        'Factory wrapper for `cloudflare_stream_caption_language`.\n\nAccepted Permissions\n\n- `AI Search Index Engine` - `Stream Metadata Read` - `Stream Read` -\n`Stream Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_stream_caption_language',
@@ -7908,7 +8015,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_stream_caption_language`.\n\nAccepted Permissions\n\n- `Stream Read` - `Stream Write`',
+        'Factory wrapper for `cloudflare_stream_caption_language`.\n\nAccepted Permissions\n\n- `AI Search Index Engine` - `Stream Metadata Read` - `Stream Read` -\n`Stream Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_stream_download',
@@ -7920,7 +8027,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_stream_download`.\n\nAccepted Permissions\n\n- `Stream Read` - `Stream Write`',
+        'Factory wrapper for `cloudflare_stream_download`.\n\nAccepted Permissions\n\n- `AI Search Index Engine` - `Stream Metadata Read` - `Stream Read` -\n`Stream Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_stream_download',
@@ -7932,7 +8039,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_stream_download`.\n\nAccepted Permissions\n\n- `Stream Read` - `Stream Write`',
+        'Factory wrapper for `cloudflare_stream_download`.\n\nAccepted Permissions\n\n- `AI Search Index Engine` - `Stream Metadata Read` - `Stream Read` -\n`Stream Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_stream_key',
@@ -7944,7 +8051,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['jwk', 'pem'],
     docComment:
-        'Factory wrapper for `cloudflare_stream_key`.\n\nAccepted Permissions\n\n- `Stream Read` - `Stream Write`',
+        'Factory wrapper for `cloudflare_stream_key`.\n\nAccepted Permissions\n\n- `Stream Metadata Read` - `Stream Read` - `Stream Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_stream_key',
@@ -7952,11 +8059,11 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     barrel: 'data',
     kind: CatalogKind.dataSource,
     summary: 'Factory wrapper for `cloudflare_stream_key`.',
-    constructorParams: <String>['localName', 'accountId'],
+    constructorParams: <String>['localName', 'accountId', 'keyId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_stream_key`.\n\nAccepted Permissions\n\n- `Stream Read` - `Stream Write`',
+        'Factory wrapper for `cloudflare_stream_key`.\n\nAccepted Permissions\n\n- `Stream Metadata Read` - `Stream Read` - `Stream Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_stream_live_input',
@@ -7989,7 +8096,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'web_rtc_playback.url',
     ],
     docComment:
-        'Factory wrapper for `cloudflare_stream_live_input`.\n\nAccepted Permissions\n\n- `Stream Read` - `Stream Write`',
+        'Factory wrapper for `cloudflare_stream_live_input`.\n\nAccepted Permissions\n\n- `Stream Metadata Read` - `Stream Read` - `Stream Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_stream_live_input',
@@ -8016,7 +8123,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'web_rtc_playback.url',
     ],
     docComment:
-        'Factory wrapper for `cloudflare_stream_live_input`.\n\nAccepted Permissions\n\n- `Stream Read` - `Stream Write`',
+        'Factory wrapper for `cloudflare_stream_live_input`.\n\nAccepted Permissions\n\n- `Stream Metadata Read` - `Stream Read` - `Stream Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_stream_watermark',
@@ -8038,7 +8145,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_stream_watermark`.\n\nAccepted Permissions\n\n- `Stream Read` - `Stream Write`',
+        'Factory wrapper for `cloudflare_stream_watermark`.\n\nAccepted Permissions\n\n- `Stream Metadata Read` - `Stream Read` - `Stream Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_stream_watermark',
@@ -8050,7 +8157,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_stream_watermark`.\n\nAccepted Permissions\n\n- `Stream Read` - `Stream Write`',
+        'Factory wrapper for `cloudflare_stream_watermark`.\n\nAccepted Permissions\n\n- `Stream Metadata Read` - `Stream Read` - `Stream Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_stream_watermarks',
@@ -8062,7 +8169,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_stream_watermarks`.\n\nAccepted Permissions\n\n- `Stream Read` - `Stream Write`',
+        'Factory wrapper for `cloudflare_stream_watermarks`.\n\nAccepted Permissions\n\n- `Stream Metadata Read` - `Stream Read` - `Stream Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_stream_webhook',
@@ -8074,7 +8181,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['secret'],
     docComment:
-        'Factory wrapper for `cloudflare_stream_webhook`.\n\nAccepted Permissions\n\n- `Stream Read` - `Stream Write`',
+        'Factory wrapper for `cloudflare_stream_webhook`.\n\nAccepted Permissions\n\n- `Stream Metadata Read` - `Stream Read` - `Stream Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_stream_webhook',
@@ -8086,7 +8193,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['secret'],
     docComment:
-        'Factory wrapper for `cloudflare_stream_webhook`.\n\nAccepted Permissions\n\n- `Stream Read` - `Stream Write`',
+        'Factory wrapper for `cloudflare_stream_webhook`.\n\nAccepted Permissions\n\n- `Stream Metadata Read` - `Stream Read` - `Stream Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_streams',
@@ -8116,7 +8223,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['DataStreamsStatus'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_streams`.\n\nAccepted Permissions\n\n- `Stream Read` - `Stream Write`',
+        'Factory wrapper for `cloudflare_streams`.\n\nAccepted Permissions\n\n- `AI Search Index Engine` - `Stream Metadata Read` - `Stream Read` -\n`Stream Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_tiered_cache',
@@ -8298,23 +8405,16 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'accountId',
       'botFightMode',
       'clearanceLevel',
-      'direction',
       'domains',
       'ephemeralId',
-      'filter',
       'mode',
       'name',
       'offlabel',
-      'order',
-      'page',
-      'perPage',
       'region',
     ],
     nestedTypes: <String>[
       'TurnstileWidgetClearanceLevel',
-      'TurnstileWidgetDirection',
       'TurnstileWidgetMode',
-      'TurnstileWidgetOrder',
       'TurnstileWidgetRegion',
     ],
     sensitiveFields: <String>['secret'],
@@ -8396,7 +8496,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_url_normalization_settings`.\n\nAccepted Permissions\n\n- `Account Rulesets Read` - `Account Rulesets Write` - `Account WAF Read` -\n`Account WAF Write` - `Bot Management Read` - `Bot Management Write` -\n`Cache Settings Read` - `Cache Settings Write` - `Config Settings Read` -\n`Config Settings Write` - `Custom Errors Read` - `Custom Errors Write` -\n`Dynamic URL Redirects Read` - `Dynamic URL Redirects Write` - `HTTP DDoS\nManaged Ruleset Read` - `HTTP DDoS Managed Ruleset Write` - `L4 DDoS Managed\nRuleset Read` - `L4 DDoS Managed Ruleset Write` - `Logs Read` - `Logs Write`\n- `Magic Firewall Read` - `Magic Firewall Write` - `Managed headers Read` -\n`Managed headers Write` - `Mass URL Redirects Read` - `Mass URL Redirects\nWrite` - `Origin Read` - `Origin Write` - `Response Compression Read` -\n`Response Compression Write` - `Sanitize Read` - `Sanitize Write` - `Select\nConfiguration Read` - `Select Configuration Write` - `Transform Rules Read`\n- `Transform Rules Write` - `Zone Transform Rules Read` - `Zone Transform\nRules Write` - `Zone WAF Read` - `Zone WAF Write`',
+        'Factory wrapper for `cloudflare_url_normalization_settings`.\n\nAccepted Permissions\n\n- `Account Custom Error Rules Read` - `Account Custom Error Rules Write` -\n`Account Custom Pages Read` - `Account Custom Pages Write` - `Account\nRulesets Read` - `Account Rulesets Write` - `Account WAF Read` - `Account\nWAF Write` - `Bot Management Read` - `Bot Management Write` - `Cache\nSettings Read` - `Cache Settings Write` - `Config Settings Read` - `Config\nSettings Write` - `Custom Errors Read` - `Custom Errors Write` - `Custom\nPages Read` - `Custom Pages Write` - `Dynamic URL Redirects Read` - `Dynamic\nURL Redirects Write` - `HTTP DDoS Managed Ruleset Read` - `HTTP DDoS Managed\nRuleset Write` - `L4 DDoS Managed Ruleset Read` - `L4 DDoS Managed Ruleset\nWrite` - `Logs Read` - `Logs Write` - `Magic Firewall Read` - `Magic\nFirewall Write` - `Managed headers Read` - `Managed headers Write` - `Mass\nURL Redirects Read` - `Mass URL Redirects Write` - `Origin Read` - `Origin\nWrite` - `Response Compression Read` - `Response Compression Write` -\n`Sanitize Read` - `Sanitize Write` - `Select Configuration Read` - `Select\nConfiguration Write` - `Transform Rules Read` - `Transform Rules Write` -\n`Zone Transform Rules Read` - `Zone Transform Rules Write` - `Zone WAF Read`\n- `Zone WAF Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_url_normalization_settings',
@@ -8408,7 +8508,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_url_normalization_settings`.\n\nAccepted Permissions\n\n- `Account Rulesets Read` - `Account Rulesets Write` - `Account WAF Read` -\n`Account WAF Write` - `Bot Management Read` - `Bot Management Write` -\n`Cache Settings Read` - `Cache Settings Write` - `Config Settings Read` -\n`Config Settings Write` - `Custom Errors Read` - `Custom Errors Write` -\n`Dynamic URL Redirects Read` - `Dynamic URL Redirects Write` - `HTTP DDoS\nManaged Ruleset Read` - `HTTP DDoS Managed Ruleset Write` - `L4 DDoS Managed\nRuleset Read` - `L4 DDoS Managed Ruleset Write` - `Logs Read` - `Logs Write`\n- `Magic Firewall Read` - `Magic Firewall Write` - `Managed headers Read` -\n`Managed headers Write` - `Mass URL Redirects Read` - `Mass URL Redirects\nWrite` - `Origin Read` - `Origin Write` - `Response Compression Read` -\n`Response Compression Write` - `Sanitize Read` - `Sanitize Write` - `Select\nConfiguration Read` - `Select Configuration Write` - `Transform Rules Read`\n- `Transform Rules Write` - `Zone Transform Rules Read` - `Zone Transform\nRules Write` - `Zone WAF Read` - `Zone WAF Write`',
+        'Factory wrapper for `cloudflare_url_normalization_settings`.\n\nAccepted Permissions\n\n- `Account Custom Error Rules Read` - `Account Custom Error Rules Write` -\n`Account Custom Pages Read` - `Account Custom Pages Write` - `Account\nRulesets Read` - `Account Rulesets Write` - `Account WAF Read` - `Account\nWAF Write` - `Bot Management Read` - `Bot Management Write` - `Cache\nSettings Read` - `Cache Settings Write` - `Config Settings Read` - `Config\nSettings Write` - `Custom Errors Read` - `Custom Errors Write` - `Custom\nPages Read` - `Custom Pages Write` - `Dynamic URL Redirects Read` - `Dynamic\nURL Redirects Write` - `HTTP DDoS Managed Ruleset Read` - `HTTP DDoS Managed\nRuleset Write` - `L4 DDoS Managed Ruleset Read` - `L4 DDoS Managed Ruleset\nWrite` - `Logs Read` - `Logs Write` - `Magic Firewall Read` - `Magic\nFirewall Write` - `Managed headers Read` - `Managed headers Write` - `Mass\nURL Redirects Read` - `Mass URL Redirects Write` - `Origin Read` - `Origin\nWrite` - `Response Compression Read` - `Response Compression Write` -\n`Sanitize Read` - `Sanitize Write` - `Select Configuration Read` - `Select\nConfiguration Write` - `Transform Rules Read` - `Transform Rules Write` -\n`Zone Transform Rules Read` - `Zone Transform Rules Write` - `Zone WAF Read`\n- `Zone WAF Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_user',
@@ -8734,6 +8834,33 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     sensitiveFields: <String>[],
     docComment:
         'Factory wrapper for `cloudflare_vulnerability_scanner_target_environments`.',
+  ),
+  CatalogEntry(
+    tfType: 'cloudflare_waf_payload_logging_key',
+    className: 'CloudflareWafPayloadLoggingKey',
+    barrel: 'security',
+    kind: CatalogKind.resource,
+    summary: 'Factory wrapper for `cloudflare_waf_payload_logging_key`.',
+    constructorParams: <String>[
+      'localName',
+      'accountId',
+      'publicKey',
+      'zoneId',
+    ],
+    nestedTypes: <String>[],
+    sensitiveFields: <String>[],
+    docComment: 'Factory wrapper for `cloudflare_waf_payload_logging_key`.',
+  ),
+  CatalogEntry(
+    tfType: 'cloudflare_waf_payload_logging_key',
+    className: 'DataCloudflareWafPayloadLoggingKey',
+    barrel: 'data',
+    kind: CatalogKind.dataSource,
+    summary: 'Factory wrapper for `cloudflare_waf_payload_logging_key`.',
+    constructorParams: <String>['localName', 'accountId', 'zoneId'],
+    nestedTypes: <String>[],
+    sensitiveFields: <String>[],
+    docComment: 'Factory wrapper for `cloudflare_waf_payload_logging_key`.',
   ),
   CatalogEntry(
     tfType: 'cloudflare_waiting_room',
@@ -9064,6 +9191,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>[
       'WorkerObservability',
+      'WorkerAgents',
       'WorkerIssues',
       'WorkerLogs',
       'WorkerTraces',
@@ -9072,7 +9200,6 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'WorkerCacheOptions',
       'WorkerEnv',
       'WorkerLimits',
-      'WorkerPreviewsBaseConfigObservability',
       'WorkerPlacement',
       'WorkerMode',
       'WorkerTarget',
@@ -9289,7 +9416,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_workers_custom_domain`.\n\nAccepted Permissions\n\n- `Workers Scripts Read` - `Workers Scripts Write`',
+        'Factory wrapper for `cloudflare_workers_custom_domain`.\n\nAccepted Permissions\n\n- `Workers Admin` - `Workers Content Read-Only` - `Workers Editor` -\n`Workers Metadata Read-Only` - `Workers Scripts Read` - `Workers Scripts\nWrite`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_workers_custom_domain',
@@ -9301,7 +9428,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['DataWorkersCustomDomainFilter'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_workers_custom_domain`.\n\nAccepted Permissions\n\n- `Workers Scripts Read` - `Workers Scripts Write`',
+        'Factory wrapper for `cloudflare_workers_custom_domain`.\n\nAccepted Permissions\n\n- `Workers Admin` - `Workers Content Read-Only` - `Workers Editor` -\n`Workers Metadata Read-Only` - `Workers Scripts Read` - `Workers Scripts\nWrite`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_workers_custom_domains',
@@ -9324,7 +9451,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_workers_custom_domains`.\n\nAccepted Permissions\n\n- `Workers Scripts Read` - `Workers Scripts Write`',
+        'Factory wrapper for `cloudflare_workers_custom_domains`.\n\nAccepted Permissions\n\n- `Workers Admin` - `Workers Content Read-Only` - `Workers Editor` -\n`Workers Metadata Read-Only` - `Workers Scripts Read` - `Workers Scripts\nWrite`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_workers_deployment',
@@ -9396,11 +9523,16 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     kind: CatalogKind.resource,
     summary:
         'Factory wrapper for `cloudflare_workers_for_platforms_dispatch_namespace`.',
-    constructorParams: <String>['localName', 'accountId', 'name'],
+    constructorParams: <String>[
+      'localName',
+      'accountId',
+      'name',
+      'trustedWorkers',
+    ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_workers_for_platforms_dispatch_namespace`.\n\nAccepted Permissions\n\n- `Workers Scripts Read` - `Workers Scripts Write` - `Workers Tail Read`',
+        'Factory wrapper for `cloudflare_workers_for_platforms_dispatch_namespace`.\n\nAccepted Permissions\n\n- `Workers Admin` - `Workers Content Read-Only` - `Workers Editor` -\n`Workers Metadata Read-Only` - `Workers Namespace Admin` - `Workers Scripts\nRead` - `Workers Scripts Write` - `Workers Tail Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_workers_for_platforms_dispatch_namespace',
@@ -9413,7 +9545,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_workers_for_platforms_dispatch_namespace`.\n\nAccepted Permissions\n\n- `Workers Scripts Read` - `Workers Scripts Write` - `Workers Tail Read`',
+        'Factory wrapper for `cloudflare_workers_for_platforms_dispatch_namespace`.\n\nAccepted Permissions\n\n- `Workers Admin` - `Workers Content Read-Only` - `Workers Editor` -\n`Workers Metadata Read-Only` - `Workers Namespace Admin` - `Workers Scripts\nRead` - `Workers Scripts Write` - `Workers Tail Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_workers_for_platforms_dispatch_namespaces',
@@ -9426,7 +9558,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_workers_for_platforms_dispatch_namespaces`.\n\nAccepted Permissions\n\n- `Workers Scripts Read` - `Workers Scripts Write` - `Workers Tail Read`',
+        'Factory wrapper for `cloudflare_workers_for_platforms_dispatch_namespaces`.\n\nAccepted Permissions\n\n- `Workers Admin` - `Workers Content Read-Only` - `Workers Editor` -\n`Workers Metadata Read-Only` - `Workers Scripts Read` - `Workers Scripts\nWrite` - `Workers Tail Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_workers_kv',
@@ -9485,7 +9617,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_workers_kv_namespace`.\n\nAccepted Permissions\n\n- `Workers KV Storage Read` - `Workers KV Storage Write`',
+        'Factory wrapper for `cloudflare_workers_kv_namespace`.\n\nAccepted Permissions\n\n- `Workers KV Storage Metadata Read` - `Workers KV Storage Read` - `Workers\nKV Storage Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_workers_kv_namespace',
@@ -9506,7 +9638,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_workers_kv_namespace`.\n\nAccepted Permissions\n\n- `Workers KV Storage Read` - `Workers KV Storage Write`',
+        'Factory wrapper for `cloudflare_workers_kv_namespace`.\n\nAccepted Permissions\n\n- `Workers KV Storage Metadata Read` - `Workers KV Storage Read` - `Workers\nKV Storage Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_workers_kv_namespaces',
@@ -9527,7 +9659,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_workers_kv_namespaces`.\n\nAccepted Permissions\n\n- `Workers KV Storage Read` - `Workers KV Storage Write`',
+        'Factory wrapper for `cloudflare_workers_kv_namespaces`.\n\nAccepted Permissions\n\n- `Workers KV Storage Metadata Read` - `Workers KV Storage Read` - `Workers\nKV Storage Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_workers_route',
@@ -9539,7 +9671,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_workers_route`.\n\nAccepted Permissions\n\n- `Workers Routes Read` - `Workers Routes Write`',
+        'Factory wrapper for `cloudflare_workers_route`.\n\nAccepted Permissions\n\n- `Workers Metadata Read-Only` - `Workers Routes Read` - `Workers Routes\nWrite`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_workers_route',
@@ -9551,7 +9683,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_workers_route`.\n\nAccepted Permissions\n\n- `Workers Routes Read` - `Workers Routes Write`',
+        'Factory wrapper for `cloudflare_workers_route`.\n\nAccepted Permissions\n\n- `Workers Metadata Read-Only` - `Workers Routes Read` - `Workers Routes\nWrite`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_workers_routes',
@@ -9563,7 +9695,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_workers_routes`.\n\nAccepted Permissions\n\n- `Workers Routes Read` - `Workers Routes Write`',
+        'Factory wrapper for `cloudflare_workers_routes`.\n\nAccepted Permissions\n\n- `Workers Metadata Read-Only` - `Workers Routes Read` - `Workers Routes\nWrite`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_workers_script',
@@ -9623,6 +9755,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'WorkersScriptType',
       'WorkersScriptUsages',
       'WorkersScriptOutbound',
+      'WorkersScriptParams',
       'WorkersScriptWorker',
       'WorkersScriptRetry',
       'WorkersScriptSimple',
@@ -9641,6 +9774,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'WorkersScriptSteps',
       'WorkersScriptTransferredClasses',
       'WorkersScriptObservability',
+      'WorkersScriptAgents',
       'WorkersScriptIssues',
       'WorkersScriptLogs',
       'WorkersScriptTraces',
@@ -9648,6 +9782,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'WorkersScriptPackageDependencies',
       'WorkersScriptPlacement',
       'WorkersScriptPlacementMode',
+      'WorkersScriptTarget',
       'WorkersScriptTailConsumers',
     ],
     sensitiveFields: <String>[
@@ -9745,7 +9880,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_workflow`.\n\nAccepted Permissions\n\n- `Workers Scripts Read` - `Workers Scripts Write` - `Workers Tail Read`',
+        'Factory wrapper for `cloudflare_workflow`.\n\nAccepted Permissions\n\n- `Granular Workers Scripts Read` - `Individual Workers Admin` - `Individual\nWorkers Content Read-Only` - `Individual Workers Editor` - `Individual\nWorkers Metadata Read-Only` - `Workers Admin` - `Workers Content Read-Only`\n- `Workers Editor` - `Workers Metadata Read-Only` - `Workers Scripts Read` -\n`Workers Scripts Write` - `Workers Tail Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_workflow',
@@ -9762,7 +9897,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['DataWorkflowFilter'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_workflow`.\n\nAccepted Permissions\n\n- `Workers Scripts Read` - `Workers Scripts Write` - `Workers Tail Read`',
+        'Factory wrapper for `cloudflare_workflow`.\n\nAccepted Permissions\n\n- `Granular Workers Scripts Read` - `Individual Workers Admin` - `Individual\nWorkers Content Read-Only` - `Individual Workers Editor` - `Individual\nWorkers Metadata Read-Only` - `Workers Admin` - `Workers Content Read-Only`\n- `Workers Editor` - `Workers Metadata Read-Only` - `Workers Scripts Read` -\n`Workers Scripts Write` - `Workers Tail Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_workflows',
@@ -9774,7 +9909,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_workflows`.\n\nAccepted Permissions\n\n- `Workers Scripts Read` - `Workers Scripts Write` - `Workers Tail Read`',
+        'Factory wrapper for `cloudflare_workflows`.\n\nAccepted Permissions\n\n- `Granular Workers Scripts Read` - `Individual Workers Admin` - `Individual\nWorkers Content Read-Only` - `Individual Workers Editor` - `Individual\nWorkers Metadata Read-Only` - `Workers Admin` - `Workers Content Read-Only`\n- `Workers Editor` - `Workers Metadata Read-Only` - `Workers Scripts Read` -\n`Workers Scripts Write` - `Workers Tail Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_ai_controls_mcp_portal',
@@ -9955,6 +10090,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'ZeroTrustAccessApplicationDestinations',
       'ZeroTrustAccessApplicationL4Protocol',
       'ZeroTrustAccessApplicationDestinationsType',
+      'ZeroTrustAccessApplicationOverrides',
+      'ZeroTrustAccessApplicationBehavior',
       'ZeroTrustAccessApplicationFooterLinks',
       'ZeroTrustAccessApplicationLandingPageDesign',
       'ZeroTrustAccessApplicationMfaConfig',
@@ -10100,7 +10237,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['ZeroTrustAccessCustomPageType'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_custom_page`.\n\nAccepted Permissions\n\n- `Access: Custom Pages Read` - `Access: Custom Pages Write`',
+        'Factory wrapper for `cloudflare_zero_trust_access_custom_page`.\n\nAccepted Permissions\n\n- `Access: Custom Pages Read` - `Access: Custom Pages Write` - `Zero Trust\nRead` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_custom_page',
@@ -10112,7 +10249,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_custom_page`.\n\nAccepted Permissions\n\n- `Access: Custom Pages Read` - `Access: Custom Pages Write`',
+        'Factory wrapper for `cloudflare_zero_trust_access_custom_page`.\n\nAccepted Permissions\n\n- `Access: Custom Pages Read` - `Access: Custom Pages Write` - `Zero Trust\nRead` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_custom_pages',
@@ -10124,7 +10261,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_custom_pages`.\n\nAccepted Permissions\n\n- `Access: Custom Pages Read` - `Access: Custom Pages Write`',
+        'Factory wrapper for `cloudflare_zero_trust_access_custom_pages`.\n\nAccepted Permissions\n\n- `Access: Custom Pages Read` - `Access: Custom Pages Write` - `Zero Trust\nRead` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_group',
@@ -10177,7 +10314,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_group`.\n\nAccepted Permissions\n\n- `Access: Organizations, Identity Providers, and Groups Read` - `Access:\nOrganizations, Identity Providers, and Groups Write`',
+        'Factory wrapper for `cloudflare_zero_trust_access_group`.\n\nAccepted Permissions\n\n- `Access: Groups Read` - `Access: Groups Write` - `Access: Organizations,\nIdentity Providers, and Groups Read` - `Access: Organizations, Identity\nProviders, and Groups Write` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_group',
@@ -10195,7 +10332,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['DataZeroTrustAccessGroupFilter'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_group`.\n\nAccepted Permissions\n\n- `Access: Organizations, Identity Providers, and Groups Read` - `Access:\nOrganizations, Identity Providers, and Groups Write`',
+        'Factory wrapper for `cloudflare_zero_trust_access_group`.\n\nAccepted Permissions\n\n- `Access: Groups Read` - `Access: Groups Write` - `Access: Organizations,\nIdentity Providers, and Groups Read` - `Access: Organizations, Identity\nProviders, and Groups Write` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_groups',
@@ -10214,7 +10351,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_groups`.\n\nAccepted Permissions\n\n- `Access: Organizations, Identity Providers, and Groups Read` - `Access:\nOrganizations, Identity Providers, and Groups Write`',
+        'Factory wrapper for `cloudflare_zero_trust_access_groups`.\n\nAccepted Permissions\n\n- `Access: Groups Read` - `Access: Groups Write` - `Access: Organizations,\nIdentity Providers, and Groups Read` - `Access: Organizations, Identity\nProviders, and Groups Write` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_identity_provider',
@@ -10244,7 +10381,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['config.client_secret', 'scim_config.secret'],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_identity_provider`.\n\nAccepted Permissions\n\n- `Access: Organizations, Identity Providers, and Groups Read` - `Access:\nOrganizations, Identity Providers, and Groups Write`',
+        'Factory wrapper for `cloudflare_zero_trust_access_identity_provider`.\n\nAccepted Permissions\n\n- `Access: Identity Providers Read` - `Access: Identity Providers Write` -\n`Access: Organizations, Identity Providers, and Groups Read` - `Access:\nOrganizations, Identity Providers, and Groups Write` - `Individual Access\nIdentity Provider Admin` - `Individual Access Identity Provider Read` -\n`Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_identity_provider',
@@ -10263,7 +10400,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['DataZeroTrustAccessIdentityProviderFilter'],
     sensitiveFields: <String>['config.client_secret', 'scim_config.secret'],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_identity_provider`.\n\nAccepted Permissions\n\n- `Access: Organizations, Identity Providers, and Groups Read` - `Access:\nOrganizations, Identity Providers, and Groups Write`',
+        'Factory wrapper for `cloudflare_zero_trust_access_identity_provider`.\n\nAccepted Permissions\n\n- `Access: Identity Providers Read` - `Access: Identity Providers Write` -\n`Access: Organizations, Identity Providers, and Groups Read` - `Access:\nOrganizations, Identity Providers, and Groups Write` - `Individual Access\nIdentity Provider Admin` - `Individual Access Identity Provider Read` -\n`Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_identity_providers',
@@ -10285,7 +10422,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'result.scim_config.secret',
     ],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_identity_providers`.\n\nAccepted Permissions\n\n- `Access: Organizations, Identity Providers, and Groups Read` - `Access:\nOrganizations, Identity Providers, and Groups Write`',
+        'Factory wrapper for `cloudflare_zero_trust_access_identity_providers`.\n\nAccepted Permissions\n\n- `Access: Identity Providers Read` - `Access: Identity Providers Write` -\n`Access: Organizations, Identity Providers, and Groups Read` - `Access:\nOrganizations, Identity Providers, and Groups Write` - `Individual Access\nIdentity Provider Admin` - `Individual Access Identity Provider Read` -\n`Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_infrastructure_target',
@@ -10308,7 +10445,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_infrastructure_target`.',
+        'Factory wrapper for `cloudflare_zero_trust_access_infrastructure_target`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_infrastructure_target',
@@ -10325,7 +10462,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_infrastructure_target`.',
+        'Factory wrapper for `cloudflare_zero_trust_access_infrastructure_target`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_infrastructure_targets',
@@ -10364,7 +10501,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_infrastructure_targets`.',
+        'Factory wrapper for `cloudflare_zero_trust_access_infrastructure_targets`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_key_configuration',
@@ -10381,7 +10518,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_key_configuration`.\n\nAccepted Permissions\n\n- `Access: Organizations, Identity Providers, and Groups Read` - `Access:\nOrganizations, Identity Providers, and Groups Write`',
+        'Factory wrapper for `cloudflare_zero_trust_access_key_configuration`.\n\nAccepted Permissions\n\n- `Access: Keys Read` - `Access: Keys Write` - `Access: Organizations,\nIdentity Providers, and Groups Read` - `Access: Organizations, Identity\nProviders, and Groups Write` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_key_configuration',
@@ -10394,7 +10531,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_key_configuration`.\n\nAccepted Permissions\n\n- `Access: Organizations, Identity Providers, and Groups Read` - `Access:\nOrganizations, Identity Providers, and Groups Write`',
+        'Factory wrapper for `cloudflare_zero_trust_access_key_configuration`.\n\nAccepted Permissions\n\n- `Access: Keys Read` - `Access: Keys Write` - `Access: Organizations,\nIdentity Providers, and Groups Read` - `Access: Organizations, Identity\nProviders, and Groups Write` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_mtls_certificate',
@@ -10414,7 +10551,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_mtls_certificate`.\n\nAccepted Permissions\n\n- `Access: Mutual TLS Certificates Read` - `Access: Mutual TLS Certificates\nWrite`',
+        'Factory wrapper for `cloudflare_zero_trust_access_mtls_certificate`.\n\nAccepted Permissions\n\n- `Access: Mutual TLS Certificates Read` - `Access: Mutual TLS Certificates\nWrite` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_mtls_certificate',
@@ -10432,7 +10569,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_mtls_certificate`.\n\nAccepted Permissions\n\n- `Access: Mutual TLS Certificates Read` - `Access: Mutual TLS Certificates\nWrite`',
+        'Factory wrapper for `cloudflare_zero_trust_access_mtls_certificate`.\n\nAccepted Permissions\n\n- `Access: Mutual TLS Certificates Read` - `Access: Mutual TLS Certificates\nWrite` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_mtls_certificates',
@@ -10445,7 +10582,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_mtls_certificates`.\n\nAccepted Permissions\n\n- `Access: Mutual TLS Certificates Read` - `Access: Mutual TLS Certificates\nWrite`',
+        'Factory wrapper for `cloudflare_zero_trust_access_mtls_certificates`.\n\nAccepted Permissions\n\n- `Access: Mutual TLS Certificates Read` - `Access: Mutual TLS Certificates\nWrite` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_mtls_hostname_settings',
@@ -10458,7 +10595,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['ZeroTrustAccessMtlsHostnameSettings'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_mtls_hostname_settings`.\n\nAccepted Permissions\n\n- `Access: Mutual TLS Certificates Read` - `Access: Mutual TLS Certificates\nWrite`',
+        'Factory wrapper for `cloudflare_zero_trust_access_mtls_hostname_settings`.\n\nAccepted Permissions\n\n- `Access: Mutual TLS Certificates Read` - `Access: Mutual TLS Certificates\nWrite` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_mtls_hostname_settings',
@@ -10471,7 +10608,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_mtls_hostname_settings`.\n\nAccepted Permissions\n\n- `Access: Mutual TLS Certificates Read` - `Access: Mutual TLS Certificates\nWrite`',
+        'Factory wrapper for `cloudflare_zero_trust_access_mtls_hostname_settings`.\n\nAccepted Permissions\n\n- `Access: Mutual TLS Certificates Read` - `Access: Mutual TLS Certificates\nWrite` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_policies',
@@ -10483,7 +10620,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_policies`.\n\nAccepted Permissions\n\n- `Access: Apps and Policies Read` - `Access: Apps and Policies Write`',
+        'Factory wrapper for `cloudflare_zero_trust_access_policies`.\n\nAccepted Permissions\n\n- `Access: Apps and Policies Read` - `Access: Apps and Policies Write` -\n`Access: Policies Read` - `Access: Policies Write` - `Individual Access\nPolicy Admin` - `Individual Access Policy Read` - `Zero Trust Read` - `Zero\nTrust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_policy',
@@ -10552,7 +10689,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_policy`.\n\nAccepted Permissions\n\n- `Access: Apps and Policies Read` - `Access: Apps and Policies Write`',
+        'Factory wrapper for `cloudflare_zero_trust_access_policy`.\n\nAccepted Permissions\n\n- `Access: Apps and Policies Read` - `Access: Apps and Policies Write` -\n`Access: Policies Read` - `Access: Policies Write` - `Individual Access\nPolicy Admin` - `Individual Access Policy Read` - `Zero Trust Read` - `Zero\nTrust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_policy',
@@ -10564,7 +10701,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_policy`.\n\nAccepted Permissions\n\n- `Access: Apps and Policies Read` - `Access: Apps and Policies Write`',
+        'Factory wrapper for `cloudflare_zero_trust_access_policy`.\n\nAccepted Permissions\n\n- `Access: Apps and Policies Read` - `Access: Apps and Policies Write` -\n`Access: Policies Read` - `Access: Policies Write` - `Individual Access\nPolicy Admin` - `Individual Access Policy Read` - `Zero Trust Read` - `Zero\nTrust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_service_token',
@@ -10587,7 +10724,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['client_secret'],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_service_token`.\n\nAccepted Permissions\n\n- `Access: Service Tokens Read` - `Access: Service Tokens Write`',
+        'Factory wrapper for `cloudflare_zero_trust_access_service_token`.\n\nAccepted Permissions\n\n- `Access: Service Tokens Read` - `Access: Service Tokens Write` -\n`Individual Access Service Token Admin` - `Individual Access Service Token\nRead` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_service_token',
@@ -10606,7 +10743,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['DataZeroTrustAccessServiceTokenFilter'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_service_token`.\n\nAccepted Permissions\n\n- `Access: Service Tokens Read` - `Access: Service Tokens Write`',
+        'Factory wrapper for `cloudflare_zero_trust_access_service_token`.\n\nAccepted Permissions\n\n- `Access: Service Tokens Read` - `Access: Service Tokens Write` -\n`Individual Access Service Token Admin` - `Individual Access Service Token\nRead` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_service_tokens',
@@ -10626,7 +10763,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_service_tokens`.\n\nAccepted Permissions\n\n- `Access: Service Tokens Read` - `Access: Service Tokens Write`',
+        'Factory wrapper for `cloudflare_zero_trust_access_service_tokens`.\n\nAccepted Permissions\n\n- `Access: Service Tokens Read` - `Access: Service Tokens Write` -\n`Individual Access Service Token Admin` - `Individual Access Service Token\nRead` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_short_lived_certificate',
@@ -10639,7 +10776,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_short_lived_certificate`.\n\nAccepted Permissions\n\n- `Access: Apps and Policies Read` - `Access: Apps and Policies Write`',
+        'Factory wrapper for `cloudflare_zero_trust_access_short_lived_certificate`.\n\nAccepted Permissions\n\n- `Access: Apps Read` - `Access: Apps Write` - `Access: Apps and Policies\nRead` - `Access: Apps and Policies Write` - `Individual Access App Admin` -\n`Individual Access App Read` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_short_lived_certificate',
@@ -10652,7 +10789,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_short_lived_certificate`.\n\nAccepted Permissions\n\n- `Access: Apps and Policies Read` - `Access: Apps and Policies Write`',
+        'Factory wrapper for `cloudflare_zero_trust_access_short_lived_certificate`.\n\nAccepted Permissions\n\n- `Access: Apps Read` - `Access: Apps Write` - `Access: Apps and Policies\nRead` - `Access: Apps and Policies Write` - `Individual Access App Admin` -\n`Individual Access App Read` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_short_lived_certificates',
@@ -10665,7 +10802,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_access_short_lived_certificates`.\n\nAccepted Permissions\n\n- `Access: Apps and Policies Read` - `Access: Apps and Policies Write`',
+        'Factory wrapper for `cloudflare_zero_trust_access_short_lived_certificates`.\n\nAccepted Permissions\n\n- `Access: Apps Read` - `Access: Apps Write` - `Access: Apps and Policies\nRead` - `Access: Apps and Policies Write` - `Individual Access App Admin` -\n`Individual Access App Read` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_tag',
@@ -10676,7 +10813,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'accountId', 'name'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_zero_trust_access_tag`.',
+    docComment:
+        'Factory wrapper for `cloudflare_zero_trust_access_tag`.\n\nAccepted Permissions\n\n- `Access: Apps and Policies Read` - `Access: Apps and Policies Write` -\n`Access: Tags Read` - `Access: Tags Write` - `Zero Trust Read` - `Zero Trust\nWrite`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_tag',
@@ -10687,7 +10825,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'accountId', 'tagName'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_zero_trust_access_tag`.',
+    docComment:
+        'Factory wrapper for `cloudflare_zero_trust_access_tag`.\n\nAccepted Permissions\n\n- `Access: Apps and Policies Read` - `Access: Apps and Policies Write` -\n`Access: Tags Read` - `Access: Tags Write` - `Zero Trust Read` - `Zero Trust\nWrite`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_access_tags',
@@ -10698,7 +10837,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'accountId', 'maxItems'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_zero_trust_access_tags`.',
+    docComment:
+        'Factory wrapper for `cloudflare_zero_trust_access_tags`.\n\nAccepted Permissions\n\n- `Access: Apps and Policies Read` - `Access: Apps and Policies Write` -\n`Access: Tags Read` - `Access: Tags Write` - `Zero Trust Read` - `Zero Trust\nWrite`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_casb_finding_type',
@@ -10724,7 +10864,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_casb_finding_type`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
+        'Factory wrapper for `cloudflare_zero_trust_casb_finding_type`.\n\nAccepted Permissions\n\n- `CASB Read` - `CASB Write` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_casb_finding_type',
@@ -10745,7 +10885,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_casb_finding_type`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
+        'Factory wrapper for `cloudflare_zero_trust_casb_finding_type`.\n\nAccepted Permissions\n\n- `CASB Read` - `CASB Write` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_casb_finding_types',
@@ -10774,7 +10914,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_casb_finding_types`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
+        'Factory wrapper for `cloudflare_zero_trust_casb_finding_types`.\n\nAccepted Permissions\n\n- `CASB Read` - `CASB Write` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_casb_integration',
@@ -10885,7 +11025,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_casb_policies`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
+        'Factory wrapper for `cloudflare_zero_trust_casb_policies`.\n\nAccepted Permissions\n\n- `CASB Read` - `CASB Write` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_casb_policy',
@@ -10911,7 +11051,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_casb_policy`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`\n\nCASB policy: runs [ZeroTrustCasbPolicyActions] (webhooks and at most\none remediation) when a finding of `findingTypeId` is raised.\n\nSet [appliesToAllIntegrations] to true, or to false together\nwith `integrationIds` — the provider requires the list when the flag\nis false.',
+        'Factory wrapper for `cloudflare_zero_trust_casb_policy`.\n\nAccepted Permissions\n\n- `CASB Read` - `CASB Write` - `Zero Trust Read` - `Zero Trust Write`\n\nCASB policy: runs [ZeroTrustCasbPolicyActions] (webhooks and at most\none remediation) when a finding of `findingTypeId` is raised.\n\nSet [appliesToAllIntegrations] to true, or to false together\nwith `integrationIds` — the provider requires the list when the flag\nis false.',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_casb_policy',
@@ -10923,7 +11063,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_casb_policy`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
+        'Factory wrapper for `cloudflare_zero_trust_casb_policy`.\n\nAccepted Permissions\n\n- `CASB Read` - `CASB Write` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_casb_webhook',
@@ -10948,7 +11088,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>['headers.value', 'signing_secret'],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_casb_webhook`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`\n\nCASB webhook: where a `CloudflareZeroTrustCasbPolicy` action sends\nits data. `signingSecret` is used only with the `HMAC-Signing`\nauthentication type; it and the header values are sensitive.',
+        'Factory wrapper for `cloudflare_zero_trust_casb_webhook`.\n\nAccepted Permissions\n\n- `CASB Read` - `CASB Write` - `Zero Trust Read` - `Zero Trust Write`\n\nCASB webhook: where a `CloudflareZeroTrustCasbPolicy` action sends\nits data. `signingSecret` is used only with the `HMAC-Signing`\nauthentication type; it and the header values are sensitive.',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_casb_webhook',
@@ -10960,7 +11100,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['headers.value'],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_casb_webhook`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
+        'Factory wrapper for `cloudflare_zero_trust_casb_webhook`.\n\nAccepted Permissions\n\n- `CASB Read` - `CASB Write` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_casb_webhooks',
@@ -10972,7 +11112,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>['result.headers.value'],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_casb_webhooks`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
+        'Factory wrapper for `cloudflare_zero_trust_casb_webhooks`.\n\nAccepted Permissions\n\n- `CASB Read` - `CASB Write` - `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_connectivity_settings',
@@ -11709,11 +11849,14 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'allowModeSwitch',
       'allowUpdates',
       'allowedToLeave',
+      'alwaysExclude',
+      'alwaysInclude',
       'autoConnect',
       'captivePortal',
       'description',
       'disableAutoFallback',
       'enableDeviceCredentialAuthentication',
+      'enableNetbt',
       'enabled',
       'excludeOfficeIps',
       'lanAllowMinutes',
@@ -11724,6 +11867,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'profileType',
       'registerInterfaceIpWithDns',
       'sccmVpnBoundarySupport',
+      'speedTestSettings',
       'supportUrl',
       'switchLocked',
       'tunnelProtocol',
@@ -11767,7 +11911,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_device_custom_profile`.',
+        'Factory wrapper for `cloudflare_zero_trust_device_custom_profile`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_device_custom_profile_local_domain_fallback',
@@ -11818,7 +11962,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['DataZeroTrustDeviceCustomProfilesProfileType'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_device_custom_profiles`.',
+        'Factory wrapper for `cloudflare_zero_trust_device_custom_profiles`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_device_default_profile',
@@ -11833,15 +11977,20 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'allowModeSwitch',
       'allowUpdates',
       'allowedToLeave',
+      'alwaysExclude',
+      'alwaysInclude',
       'autoConnect',
       'captivePortal',
+      'description',
       'disableAutoFallback',
       'enableDeviceCredentialAuthentication',
+      'enableNetbt',
       'excludeOfficeIps',
       'lanAllowMinutes',
       'lanAllowSubnetSize',
       'registerInterfaceIpWithDns',
       'sccmVpnBoundarySupport',
+      'speedTestSettings',
       'supportUrl',
       'switchLocked',
       'tunnelProtocol',
@@ -11953,7 +12102,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['ZeroTrustDeviceDeploymentGroupsVersionConfig'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_device_deployment_groups`.',
+        'Factory wrapper for `cloudflare_zero_trust_device_deployment_groups`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_device_deployment_groups',
@@ -11966,7 +12115,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_device_deployment_groups`.',
+        'Factory wrapper for `cloudflare_zero_trust_device_deployment_groups`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_device_deployment_groups_list',
@@ -13185,12 +13334,13 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'localName',
       'accountId',
       'activate',
+      'region',
       'validityPeriodDays',
     ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_gateway_certificate`.',
+        'Factory wrapper for `cloudflare_zero_trust_gateway_certificate`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_gateway_certificate',
@@ -13202,7 +13352,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_gateway_certificate`.',
+        'Factory wrapper for `cloudflare_zero_trust_gateway_certificate`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_gateway_certificates',
@@ -13215,7 +13365,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_gateway_certificates`.',
+        'Factory wrapper for `cloudflare_zero_trust_gateway_certificates`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_gateway_dns_destination_ips_list',
@@ -13249,7 +13399,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'ZeroTrustGatewayLoggingL4',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_zero_trust_gateway_logging`.',
+    docComment:
+        'Factory wrapper for `cloudflare_zero_trust_gateway_logging`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_gateway_logging',
@@ -13260,7 +13411,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'accountId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_zero_trust_gateway_logging`.',
+    docComment:
+        'Factory wrapper for `cloudflare_zero_trust_gateway_logging`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_gateway_pacfile',
@@ -13325,7 +13477,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'DataZeroTrustGatewayPoliciesOrderBy',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_zero_trust_gateway_policies`.',
+    docComment:
+        'Factory wrapper for `cloudflare_zero_trust_gateway_policies`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_gateway_policy',
@@ -13383,7 +13536,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'ZeroTrustGatewayPolicySchedule',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_zero_trust_gateway_policy`.',
+    docComment:
+        'Factory wrapper for `cloudflare_zero_trust_gateway_policy`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_gateway_policy',
@@ -13398,7 +13552,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'DataZeroTrustGatewayPolicyOrderBy',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_zero_trust_gateway_policy`.',
+    docComment:
+        'Factory wrapper for `cloudflare_zero_trust_gateway_policy`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_gateway_proxy_endpoint',
@@ -13417,7 +13572,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['ZeroTrustGatewayProxyEndpointKind'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_gateway_proxy_endpoint`.',
+        'Factory wrapper for `cloudflare_zero_trust_gateway_proxy_endpoint`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_gateway_proxy_endpoint',
@@ -13439,7 +13594,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_gateway_proxy_endpoint`.',
+        'Factory wrapper for `cloudflare_zero_trust_gateway_proxy_endpoint`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_gateway_proxy_endpoints',
@@ -13463,7 +13618,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_gateway_proxy_endpoints`.',
+        'Factory wrapper for `cloudflare_zero_trust_gateway_proxy_endpoints`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_gateway_settings',
@@ -13490,12 +13645,14 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'ZeroTrustGatewaySettingsInspection',
       'ZeroTrustGatewaySettingsProxyInspectionMode',
       'ZeroTrustGatewaySettingsProtocolDetection',
+      'ZeroTrustGatewaySettingsRegions',
+      'ZeroTrustGatewaySettingsTlsDecrypt',
       'ZeroTrustGatewaySettingsSandbox',
       'ZeroTrustGatewaySettingsFallbackAction',
-      'ZeroTrustGatewaySettingsTlsDecrypt',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_zero_trust_gateway_settings`.',
+    docComment:
+        'Factory wrapper for `cloudflare_zero_trust_gateway_settings`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_gateway_settings',
@@ -13506,7 +13663,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     constructorParams: <String>['localName', 'accountId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_zero_trust_gateway_settings`.',
+    docComment:
+        'Factory wrapper for `cloudflare_zero_trust_gateway_settings`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_list',
@@ -13524,7 +13682,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     nestedTypes: <String>['ZeroTrustListType', 'ZeroTrustListItems'],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_zero_trust_list`.',
+    docComment:
+        'Factory wrapper for `cloudflare_zero_trust_list`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_list',
@@ -13540,7 +13699,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'DataZeroTrustListFilterType',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_zero_trust_list`.',
+    docComment:
+        'Factory wrapper for `cloudflare_zero_trust_list`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_lists',
@@ -13564,7 +13724,8 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'DataZeroTrustListsType',
     ],
     sensitiveFields: <String>[],
-    docComment: 'Factory wrapper for `cloudflare_zero_trust_lists`.',
+    docComment:
+        'Factory wrapper for `cloudflare_zero_trust_lists`.\n\nAccepted Permissions\n\n- `Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_network_hostname_route',
@@ -13671,7 +13832,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_organization`.\n\nAccepted Permissions\n\n- `Access: Organizations, Identity Providers, and Groups Read` - `Access:\nOrganizations, Identity Providers, and Groups Revoke` - `Access:\nOrganizations, Identity Providers, and Groups Write`',
+        'Factory wrapper for `cloudflare_zero_trust_organization`.\n\nAccepted Permissions\n\n- `Access: Organizations Read` - `Access: Organizations Revoke` - `Access:\nOrganizations Write` - `Access: Organizations, Identity Providers, and\nGroups Read` - `Access: Organizations, Identity Providers, and Groups\nRevoke` - `Access: Organizations, Identity Providers, and Groups Write` -\n`Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_organization',
@@ -13683,7 +13844,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_organization`.\n\nAccepted Permissions\n\n- `Access: Organizations, Identity Providers, and Groups Read` - `Access:\nOrganizations, Identity Providers, and Groups Revoke` - `Access:\nOrganizations, Identity Providers, and Groups Write`',
+        'Factory wrapper for `cloudflare_zero_trust_organization`.\n\nAccepted Permissions\n\n- `Access: Organizations Read` - `Access: Organizations Revoke` - `Access:\nOrganizations Write` - `Access: Organizations, Identity Providers, and\nGroups Read` - `Access: Organizations, Identity Providers, and Groups\nRevoke` - `Access: Organizations, Identity Providers, and Groups Write` -\n`Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_organization_trust_settings',
@@ -13701,7 +13862,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_organization_trust_settings`.\n\nAccepted Permissions\n\n- `Access: Organizations, Identity Providers, and Groups Read` - `Access:\nOrganizations, Identity Providers, and Groups Revoke` - `Access:\nOrganizations, Identity Providers, and Groups Write`',
+        'Factory wrapper for `cloudflare_zero_trust_organization_trust_settings`.\n\nAccepted Permissions\n\n- `Access: Organizations Read` - `Access: Organizations Revoke` - `Access:\nOrganizations Write` - `Access: Organizations, Identity Providers, and\nGroups Read` - `Access: Organizations, Identity Providers, and Groups\nRevoke` - `Access: Organizations, Identity Providers, and Groups Write` -\n`Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_organization_trust_settings',
@@ -13714,7 +13875,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_organization_trust_settings`.\n\nAccepted Permissions\n\n- `Access: Organizations, Identity Providers, and Groups Read` - `Access:\nOrganizations, Identity Providers, and Groups Revoke` - `Access:\nOrganizations, Identity Providers, and Groups Write`',
+        'Factory wrapper for `cloudflare_zero_trust_organization_trust_settings`.\n\nAccepted Permissions\n\n- `Access: Organizations Read` - `Access: Organizations Revoke` - `Access:\nOrganizations Write` - `Access: Organizations, Identity Providers, and\nGroups Read` - `Access: Organizations, Identity Providers, and Groups\nRevoke` - `Access: Organizations, Identity Providers, and Groups Write` -\n`Zero Trust Read` - `Zero Trust Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_resource_library_application',
@@ -13897,7 +14058,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['ZeroTrustTunnelCloudflaredConfigSrc'],
     sensitiveFields: <String>['tunnel_secret'],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_tunnel_cloudflared`.\n\nAccepted Permissions\n\n- `Cloudflare One Connector: cloudflared Read` - `Cloudflare One Connector:\ncloudflared Write` - `Cloudflare One Connectors Read` - `Cloudflare One\nConnectors Write` - `Cloudflare Tunnel Read` - `Cloudflare Tunnel Write`',
+        'Factory wrapper for `cloudflare_zero_trust_tunnel_cloudflared`.\n\nAccepted Permissions\n\n- `Cloudflare One Connector: cloudflared Read` - `Cloudflare One Connector:\ncloudflared Write` - `Cloudflare One Connectors Read` - `Cloudflare One\nConnectors Write` - `Cloudflare Tunnel Read` - `Cloudflare Tunnel Write` -\n`Connectivity Directory Admin` - `Connectivity Directory Bind` -\n`Connectivity Directory Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_tunnel_cloudflared',
@@ -13912,7 +14073,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_tunnel_cloudflared`.\n\nAccepted Permissions\n\n- `Cloudflare One Connector: cloudflared Read` - `Cloudflare One Connector:\ncloudflared Write` - `Cloudflare One Connectors Read` - `Cloudflare One\nConnectors Write` - `Cloudflare Tunnel Read` - `Cloudflare Tunnel Write`',
+        'Factory wrapper for `cloudflare_zero_trust_tunnel_cloudflared`.\n\nAccepted Permissions\n\n- `Cloudflare One Connector: cloudflared Read` - `Cloudflare One Connector:\ncloudflared Write` - `Cloudflare One Connectors Read` - `Cloudflare One\nConnectors Write` - `Cloudflare Tunnel Read` - `Cloudflare Tunnel Write` -\n`Connectivity Directory Admin` - `Connectivity Directory Bind` -\n`Connectivity Directory Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_tunnel_cloudflared_config',
@@ -13937,7 +14098,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_tunnel_cloudflared_config`.\n\nAccepted Permissions\n\n- `Cloudflare One Connector: cloudflared Read` - `Cloudflare One Connector:\ncloudflared Write` - `Cloudflare One Connectors Read` - `Cloudflare One\nConnectors Write` - `Cloudflare Tunnel Read` - `Cloudflare Tunnel Write`',
+        'Factory wrapper for `cloudflare_zero_trust_tunnel_cloudflared_config`.\n\nAccepted Permissions\n\n- `Cloudflare One Connector: cloudflared Read` - `Cloudflare One Connector:\ncloudflared Write` - `Cloudflare One Connectors Read` - `Cloudflare One\nConnectors Write` - `Cloudflare Tunnel Read` - `Cloudflare Tunnel Write` -\n`Connectivity Directory Admin` - `Connectivity Directory Bind` -\n`Connectivity Directory Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_tunnel_cloudflared_config',
@@ -13950,7 +14111,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_tunnel_cloudflared_config`.\n\nAccepted Permissions\n\n- `Cloudflare One Connector: cloudflared Read` - `Cloudflare One Connector:\ncloudflared Write` - `Cloudflare One Connectors Read` - `Cloudflare One\nConnectors Write` - `Cloudflare Tunnel Read` - `Cloudflare Tunnel Write`',
+        'Factory wrapper for `cloudflare_zero_trust_tunnel_cloudflared_config`.\n\nAccepted Permissions\n\n- `Cloudflare One Connector: cloudflared Read` - `Cloudflare One Connector:\ncloudflared Write` - `Cloudflare One Connectors Read` - `Cloudflare One\nConnectors Write` - `Cloudflare Tunnel Read` - `Cloudflare Tunnel Write` -\n`Connectivity Directory Admin` - `Connectivity Directory Bind` -\n`Connectivity Directory Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_tunnel_cloudflared_route',
@@ -14106,7 +14267,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['DataZeroTrustTunnelCloudflaredsStatus'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zero_trust_tunnel_cloudflareds`.\n\nAccepted Permissions\n\n- `Cloudflare One Connector: cloudflared Read` - `Cloudflare One Connector:\ncloudflared Write` - `Cloudflare One Connectors Read` - `Cloudflare One\nConnectors Write` - `Cloudflare Tunnel Read` - `Cloudflare Tunnel Write`',
+        'Factory wrapper for `cloudflare_zero_trust_tunnel_cloudflareds`.\n\nAccepted Permissions\n\n- `Cloudflare One Connector: cloudflared Read` - `Cloudflare One Connector:\ncloudflared Write` - `Cloudflare One Connectors Read` - `Cloudflare One\nConnectors Write` - `Cloudflare Tunnel Read` - `Cloudflare Tunnel Write` -\n`Connectivity Directory Admin` - `Connectivity Directory Bind` -\n`Connectivity Directory Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zero_trust_tunnel_warp_connector',
@@ -14236,7 +14397,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>['ZoneType', 'ZoneAccount'],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zone`.\n\nAccepted Permissions\n\n- `Access: Apps and Policies Read` - `Access: Apps and Policies Revoke` -\n`Access: Apps and Policies Write` - `Access: Mutual TLS Certificates Write`\n- `Access: Organizations, Identity Providers, and Groups Write` - `Analytics\nRead` - `Apps Write` - `Cache Purge` - `DNS Read` - `DNS Write` - `Firewall\nServices Read` - `Firewall Services Write` - `Load Balancers Read` - `Load\nBalancers Write` - `Logs Read` - `Logs Write` - `Page Rules Read` - `Page\nRules Write` - `SSL and Certificates Read` - `SSL and Certificates Write` -\n`Stream Read` - `Stream Write` - `Trust and Safety Read` - `Trust and Safety\nWrite` - `Workers Routes Read` - `Workers Routes Write` - `Workers Scripts\nRead` - `Workers Scripts Write` - `Zaraz Admin` - `Zaraz Edit` - `Zaraz\nRead` - `Zero Trust: PII Read` - `Zone DNS Edit` - `Zone Read` - `Zone\nSettings Read` - `Zone Settings Write` - `Zone Write` - `Zone Zone Edit`\n\nCloudflare **zone** — a domain under Cloudflare management, the\nstarting point for pointing a custom domain at a Dart backend\n(Cloud Run, Firebase Hosting, ...).\n\n`account` is a typed [ZoneAccount] helper (`id` is the Cloudflare\naccount identifier). Apply authenticates via `CLOUDFLARE_*`\nenvironment variables — see [CloudflareProvider]; synth output\nnever contains credentials.',
+        'Factory wrapper for `cloudflare_zone`.\n\nAccepted Permissions\n\n- `Access: Apps Read` - `Access: Apps Revoke` - `Access: Apps Write` -\n`Access: Apps and Policies Read` - `Access: Apps and Policies Revoke` -\n`Access: Apps and Policies Write` - `Access: Mutual TLS Certificates Write`\n- `Access: Organizations, Identity Providers, and Groups Write` - `Access:\nPolicies Read` - `Access: Policies Write` - `Account Abuse Protection PII\nRead` - `Analytics Read` - `Apps Write` - `Cache Purge` - `DNS Read` - `DNS\nWrite` - `Firewall Services Read` - `Firewall Services Write` - `Load\nBalancers Read` - `Load Balancers Write` - `Logs Read` - `Logs Write` -\n`Observability Read` - `Observability Write` - `Page Rules Read` - `Page\nRules Write` - `Precursor Read` - `Precursor Write` - `Registrar Domains\nAdmin` - `Registrar Domains Read` - `Registrar Sandbox Domains Admin` -\n`Registrar Sandbox Domains Read` - `SSL and Certificates Read` - `SSL and\nCertificates Write` - `Stream Read` - `Stream Write` - `Trust and Safety\nRead` - `Trust and Safety Write` - `Workers Admin` - `Workers Content\nRead-Only` - `Workers Editor` - `Workers Metadata Read-Only` - `Workers\nRoutes Read` - `Workers Routes Write` - `Workers Scripts Read` - `Workers\nScripts Write` - `Zaraz Admin` - `Zaraz Edit` - `Zaraz Read` - `Zero Trust:\nPII Read` - `Zone DNS Edit` - `Zone Read` - `Zone Security Center Insights\nRead` - `Zone Security Center Insights Write` - `Zone Security Insights\nPartner Assets Read` - `Zone Settings Read` - `Zone Settings Write` - `Zone\nWrite` - `Zone Zone Edit`\n\nCloudflare **zone** — a domain under Cloudflare management, the\nstarting point for pointing a custom domain at a Dart backend\n(Cloud Run, Firebase Hosting, ...).\n\n`account` is a typed [ZoneAccount] helper (`id` is the Cloudflare\naccount identifier). Apply authenticates via `CLOUDFLARE_*`\nenvironment variables — see [CloudflareProvider]; synth output\nnever contains credentials.',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zone',
@@ -14255,7 +14416,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     ],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zone`.\n\nAccepted Permissions\n\n- `Access: Apps and Policies Read` - `Access: Apps and Policies Revoke` -\n`Access: Apps and Policies Write` - `Access: Mutual TLS Certificates Write`\n- `Access: Organizations, Identity Providers, and Groups Write` - `Analytics\nRead` - `Apps Write` - `Cache Purge` - `DNS Read` - `DNS Write` - `Firewall\nServices Read` - `Firewall Services Write` - `Load Balancers Read` - `Load\nBalancers Write` - `Logs Read` - `Logs Write` - `Page Rules Read` - `Page\nRules Write` - `SSL and Certificates Read` - `SSL and Certificates Write` -\n`Stream Read` - `Stream Write` - `Trust and Safety Read` - `Trust and Safety\nWrite` - `Workers Routes Read` - `Workers Routes Write` - `Workers Scripts\nRead` - `Workers Scripts Write` - `Zaraz Admin` - `Zaraz Edit` - `Zaraz\nRead` - `Zero Trust: PII Read` - `Zone Read` - `Zone Settings Read` - `Zone\nSettings Write` - `Zone Write` - `Zone Zone Read`',
+        'Factory wrapper for `cloudflare_zone`.\n\nAccepted Permissions\n\n- `Access: Apps Read` - `Access: Apps Revoke` - `Access: Apps Write` -\n`Access: Apps and Policies Read` - `Access: Apps and Policies Revoke` -\n`Access: Apps and Policies Write` - `Access: Mutual TLS Certificates Write`\n- `Access: Organizations, Identity Providers, and Groups Write` - `Access:\nPolicies Read` - `Access: Policies Write` - `Account Abuse Protection PII\nRead` - `Analytics Read` - `Apps Write` - `Cache Purge` - `DNS Read` - `DNS\nWrite` - `Firewall Services Read` - `Firewall Services Write` - `Load\nBalancers Read` - `Load Balancers Write` - `Logs Read` - `Logs Write` -\n`Observability Read` - `Observability Write` - `Page Rules Read` - `Page\nRules Write` - `Precursor Read` - `Precursor Write` - `Registrar Domains\nAdmin` - `Registrar Domains Read` - `Registrar Sandbox Domains Admin` -\n`Registrar Sandbox Domains Read` - `SSL and Certificates Read` - `SSL and\nCertificates Write` - `Stream Read` - `Stream Write` - `Trust and Safety\nRead` - `Trust and Safety Write` - `Workers Admin` - `Workers Content\nRead-Only` - `Workers Editor` - `Workers Metadata Read-Only` - `Workers\nRoutes Read` - `Workers Routes Write` - `Workers Scripts Read` - `Workers\nScripts Write` - `Zaraz Admin` - `Zaraz Edit` - `Zaraz Read` - `Zero Trust:\nPII Read` - `Zone Read` - `Zone Security Center Insights Read` - `Zone\nSecurity Center Insights Write` - `Zone Security Insights Partner Assets\nRead` - `Zone Settings Read` - `Zone Settings Write` - `Zone Write` - `Zone\nZone Read`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zone_auto_origin_tls_kex',
@@ -14414,7 +14575,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zone_hold`.\n\nAccepted Permissions\n\n- `Access: Apps and Policies Read` - `Access: Apps and Policies Revoke` -\n`Access: Apps and Policies Write` - `Access: Mutual TLS Certificates Write`\n- `Access: Organizations, Identity Providers, and Groups Write` - `Analytics\nRead` - `Apps Write` - `Cache Purge` - `DNS Read` - `DNS Write` - `Firewall\nServices Read` - `Firewall Services Write` - `Load Balancers Read` - `Load\nBalancers Write` - `Logs Read` - `Logs Write` - `Page Rules Read` - `Page\nRules Write` - `SSL and Certificates Read` - `SSL and Certificates Write` -\n`Stream Read` - `Stream Write` - `Trust and Safety Read` - `Trust and Safety\nWrite` - `Workers Routes Read` - `Workers Routes Write` - `Workers Scripts\nRead` - `Workers Scripts Write` - `Zaraz Admin` - `Zaraz Edit` - `Zaraz\nRead` - `Zero Trust: PII Read` - `Zone Read` - `Zone Settings Read` - `Zone\nSettings Write` - `Zone Write`',
+        'Factory wrapper for `cloudflare_zone_hold`.\n\nAccepted Permissions\n\n- `Access: Apps Read` - `Access: Apps Revoke` - `Access: Apps Write` -\n`Access: Apps and Policies Read` - `Access: Apps and Policies Revoke` -\n`Access: Apps and Policies Write` - `Access: Mutual TLS Certificates Write`\n- `Access: Organizations, Identity Providers, and Groups Write` - `Access:\nPolicies Read` - `Access: Policies Write` - `Account Abuse Protection PII\nRead` - `Analytics Read` - `Apps Write` - `Cache Purge` - `DNS Read` - `DNS\nWrite` - `Firewall Services Read` - `Firewall Services Write` - `Load\nBalancers Read` - `Load Balancers Write` - `Logs Read` - `Logs Write` -\n`Observability Read` - `Observability Write` - `Page Rules Read` - `Page\nRules Write` - `Precursor Read` - `Precursor Write` - `Registrar Domains\nAdmin` - `Registrar Domains Read` - `Registrar Sandbox Domains Admin` -\n`Registrar Sandbox Domains Read` - `SSL and Certificates Read` - `SSL and\nCertificates Write` - `Stream Read` - `Stream Write` - `Trust and Safety\nRead` - `Trust and Safety Write` - `Workers Admin` - `Workers Content\nRead-Only` - `Workers Editor` - `Workers Metadata Read-Only` - `Workers\nRoutes Read` - `Workers Routes Write` - `Workers Scripts Read` - `Workers\nScripts Write` - `Zaraz Admin` - `Zaraz Edit` - `Zaraz Read` - `Zero Trust:\nPII Read` - `Zone Read` - `Zone Security Center Insights Read` - `Zone\nSecurity Center Insights Write` - `Zone Security Insights Partner Assets\nRead` - `Zone Settings Read` - `Zone Settings Write` - `Zone Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zone_hold',
@@ -14426,7 +14587,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zone_hold`.\n\nAccepted Permissions\n\n- `Access: Apps and Policies Read` - `Access: Apps and Policies Revoke` -\n`Access: Apps and Policies Write` - `Access: Mutual TLS Certificates Write`\n- `Access: Organizations, Identity Providers, and Groups Write` - `Analytics\nRead` - `Apps Write` - `Cache Purge` - `DNS Read` - `DNS Write` - `Firewall\nServices Read` - `Firewall Services Write` - `Load Balancers Read` - `Load\nBalancers Write` - `Logs Read` - `Logs Write` - `Page Rules Read` - `Page\nRules Write` - `SSL and Certificates Read` - `SSL and Certificates Write` -\n`Stream Read` - `Stream Write` - `Trust and Safety Read` - `Trust and Safety\nWrite` - `Workers Routes Read` - `Workers Routes Write` - `Workers Scripts\nRead` - `Workers Scripts Write` - `Zaraz Admin` - `Zaraz Edit` - `Zaraz\nRead` - `Zero Trust: PII Read` - `Zone Read` - `Zone Settings Read` - `Zone\nSettings Write` - `Zone Write`',
+        'Factory wrapper for `cloudflare_zone_hold`.\n\nAccepted Permissions\n\n- `Access: Apps Read` - `Access: Apps Revoke` - `Access: Apps Write` -\n`Access: Apps and Policies Read` - `Access: Apps and Policies Revoke` -\n`Access: Apps and Policies Write` - `Access: Mutual TLS Certificates Write`\n- `Access: Organizations, Identity Providers, and Groups Write` - `Access:\nPolicies Read` - `Access: Policies Write` - `Account Abuse Protection PII\nRead` - `Analytics Read` - `Apps Write` - `Cache Purge` - `DNS Read` - `DNS\nWrite` - `Firewall Services Read` - `Firewall Services Write` - `Load\nBalancers Read` - `Load Balancers Write` - `Logs Read` - `Logs Write` -\n`Observability Read` - `Observability Write` - `Page Rules Read` - `Page\nRules Write` - `Precursor Read` - `Precursor Write` - `Registrar Domains\nAdmin` - `Registrar Domains Read` - `Registrar Sandbox Domains Admin` -\n`Registrar Sandbox Domains Read` - `SSL and Certificates Read` - `SSL and\nCertificates Write` - `Stream Read` - `Stream Write` - `Trust and Safety\nRead` - `Trust and Safety Write` - `Workers Admin` - `Workers Content\nRead-Only` - `Workers Editor` - `Workers Metadata Read-Only` - `Workers\nRoutes Read` - `Workers Routes Write` - `Workers Scripts Read` - `Workers\nScripts Write` - `Zaraz Admin` - `Zaraz Edit` - `Zaraz Read` - `Zero Trust:\nPII Read` - `Zone Read` - `Zone Security Center Insights Read` - `Zone\nSecurity Center Insights Write` - `Zone Security Insights Partner Assets\nRead` - `Zone Settings Read` - `Zone Settings Write` - `Zone Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zone_lockdown',
@@ -14501,7 +14662,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zone_setting`.\n\nAccepted Permissions\n\n- `Zone Settings Read` - `Zone Settings Write`',
+        'Factory wrapper for `cloudflare_zone_setting`.\n\nAccepted Permissions\n\n- `Workers Admin` - `Workers Content Read-Only` - `Workers Editor` -\n`Workers Metadata Read-Only` - `Workers Routes Read` - `Workers Routes\nWrite` - `Zone Settings Read` - `Zone Settings Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zone_setting',
@@ -14513,7 +14674,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
-        'Factory wrapper for `cloudflare_zone_setting`.\n\nAccepted Permissions\n\n- `Zone Settings Read` - `Zone Settings Write`',
+        'Factory wrapper for `cloudflare_zone_setting`.\n\nAccepted Permissions\n\n- `Workers Admin` - `Workers Content Read-Only` - `Workers Editor` -\n`Workers Metadata Read-Only` - `Workers Routes Read` - `Workers Routes\nWrite` - `Zone Settings Read` - `Zone Settings Write`',
   ),
   CatalogEntry(
     tfType: 'cloudflare_zone_subscription',

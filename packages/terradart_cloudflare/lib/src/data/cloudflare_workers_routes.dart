@@ -11,7 +11,8 @@ const Set<String> _cloudflareWorkersRoutesSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Workers Routes Read` - `Workers Routes Write`
+/// - `Workers Metadata Read-Only` - `Workers Routes Read` - `Workers Routes
+/// Write`
 final class DataCloudflareWorkersRoutes extends Data {
   static const String tfType = 'cloudflare_workers_routes';
 

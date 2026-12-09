@@ -13,9 +13,11 @@ const Set<String> _cloudflareZeroTrustOrganizationSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Access: Organizations, Identity Providers, and Groups Read` - `Access:
-/// Organizations, Identity Providers, and Groups Revoke` - `Access:
-/// Organizations, Identity Providers, and Groups Write`
+/// - `Access: Organizations Read` - `Access: Organizations Revoke` - `Access:
+/// Organizations Write` - `Access: Organizations, Identity Providers, and
+/// Groups Read` - `Access: Organizations, Identity Providers, and Groups
+/// Revoke` - `Access: Organizations, Identity Providers, and Groups Write` -
+/// `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustOrganization extends Data {
   static const String tfType = 'cloudflare_zero_trust_organization';
 

@@ -220,6 +220,7 @@ final class CloudflareSpectrumApplication extends Resource {
   CloudflareSpectrumApplication(
     super.localName, {
     TfArg<bool>? argoSmartRouting,
+    TfArg<List<String>>? edgeAlpnProtocols,
     TfArg<bool>? ipFirewall,
     TfArg<List<String>>? originDirect,
     TfArg<Object?>? originPort,
@@ -241,6 +242,7 @@ final class CloudflareSpectrumApplication extends Resource {
          terraformType: tfType,
          argMap: {
            'argo_smart_routing': ?argoSmartRouting,
+           'edge_alpn_protocols': ?edgeAlpnProtocols,
            'ip_firewall': ?ipFirewall,
            'origin_direct': ?originDirect,
            'origin_port': ?originPort,
@@ -285,6 +287,10 @@ final class CloudflareSpectrumApplication extends Resource {
   /// Reference to `argo_smart_routing` attribute.
   TfRef<bool> get argoSmartRouting =>
       TfRef.attribute<bool>(this, 'argo_smart_routing');
+
+  /// Reference to `edge_alpn_protocols` attribute.
+  TfRef<List<String>> get edgeAlpnProtocols =>
+      TfRef.attribute<List<String>>(this, 'edge_alpn_protocols');
 
   /// Reference to `ip_firewall` attribute.
   TfRef<bool> get ipFirewall => TfRef.attribute<bool>(this, 'ip_firewall');

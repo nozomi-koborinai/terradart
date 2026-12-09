@@ -70,7 +70,7 @@ extension type const StreamLiveInputMode._(TfArg<String> _)
 ///
 /// Accepted Permissions
 ///
-/// - `Stream Read` - `Stream Write`
+/// - `Stream Metadata Read` - `Stream Read` - `Stream Write`
 final class CloudflareStreamLiveInput extends Resource {
   static const String tfType = 'cloudflare_stream_live_input';
 

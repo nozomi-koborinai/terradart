@@ -127,7 +127,7 @@ extension type const DataZeroTrustCasbFindingTypeOrder._(TfArg<String> _)
 ///
 /// Accepted Permissions
 ///
-/// - `Zero Trust Read` - `Zero Trust Write`
+/// - `CASB Read` - `CASB Write` - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustCasbFindingType extends Data {
   static const String tfType = 'cloudflare_zero_trust_casb_finding_type';
 

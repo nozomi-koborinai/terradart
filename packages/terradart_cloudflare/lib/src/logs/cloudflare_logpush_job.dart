@@ -361,6 +361,10 @@ final class CloudflareLogpushJob extends Resource {
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');
 
+  /// Reference to `destination_name` attribute.
+  TfRef<String> get destinationName =>
+      TfRef.attribute<String>(this, 'destination_name');
+
   /// Reference to `error_message` attribute.
   TfRef<String> get errorMessage =>
       TfRef.attribute<String>(this, 'error_message');

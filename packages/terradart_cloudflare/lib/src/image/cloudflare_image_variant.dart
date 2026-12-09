@@ -79,7 +79,7 @@ extension type const ImageVariantMetadata._(TfArg<String> _)
 ///
 /// Accepted Permissions
 ///
-/// - `Images Read` - `Images Write`
+/// - `Images Metadata Read` - `Images Read` - `Images Write`
 final class CloudflareImageVariant extends Resource {
   static const String tfType = 'cloudflare_image_variant';
 

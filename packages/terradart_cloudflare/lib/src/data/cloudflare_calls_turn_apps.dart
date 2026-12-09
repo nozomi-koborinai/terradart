@@ -11,7 +11,8 @@ const Set<String> _cloudflareCallsTurnAppsSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Calls Read` - `Calls Write`
+/// - `Calls Read` - `Calls Write` - `Realtime` - `Realtime Admin` - `Realtime
+/// Read`
 final class DataCloudflareCallsTurnApps extends Data {
   static const String tfType = 'cloudflare_calls_turn_apps';
 

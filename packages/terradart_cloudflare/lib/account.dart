@@ -37,7 +37,6 @@ export 'src/account/cloudflare_account_subscription.dart'
     show
         AccountSubscriptionFrequency,
         AccountSubscriptionRatePlan,
-        AccountSubscriptionRatePlanId,
         CloudflareAccountSubscription;
 export 'src/account/cloudflare_account_token.dart'
     show

@@ -12,7 +12,9 @@ const Set<String> _cloudflareZoneSettingSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Zone Settings Read` - `Zone Settings Write`
+/// - `Workers Admin` - `Workers Content Read-Only` - `Workers Editor` -
+/// `Workers Metadata Read-Only` - `Workers Routes Read` - `Workers Routes
+/// Write` - `Zone Settings Read` - `Zone Settings Write`
 final class CloudflareZoneSetting extends Resource {
   static const String tfType = 'cloudflare_zone_setting';
 

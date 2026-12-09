@@ -13,7 +13,7 @@ Each provider package wraps its provider's catalog at the pinned release. Its pa
 | [Google Cloud (beta-only)](/docs/coverage/google-beta/) | `terradart_google_beta` | 99 | 0 | 99 |
 | [AWS](/docs/coverage/aws/) | `terradart_aws` | 1775 | 690 | 2460 |
 | [Azure](/docs/coverage/azure/) | `terradart_azure` | 1115 | 399 | 1313 |
-| [Cloudflare](/docs/coverage/cloudflare/) | `terradart_cloudflare` | 289 | 499 | 787 |
+| [Cloudflare](/docs/coverage/cloudflare/) | `terradart_cloudflare` | 292 | 502 | 793 |
 | [Appwrite](/docs/coverage/appwrite/) | `terradart_appwrite` | 66 | 29 | 92 |
 
 A factory without an example is recorded with a reason in [`tool/example_debt.yaml`](https://github.com/nozomi-koborinai/terradart/blob/main/tool/example_debt.yaml).

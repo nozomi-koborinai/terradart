@@ -117,8 +117,9 @@ final class QueueConsumerWebhooks {
 ///
 /// Accepted Permissions
 ///
-/// - `Queues Read` - `Queues Write` - `Workers Scripts Read` - `Workers Scripts
-/// Write`
+/// - `Queues Metadata Read` - `Queues Read` - `Queues Write` - `Workers Admin`
+/// - `Workers Content Read-Only` - `Workers Editor` - `Workers Metadata
+/// Read-Only` - `Workers Scripts Read` - `Workers Scripts Write`
 final class CloudflareQueueConsumer extends Resource {
   static const String tfType = 'cloudflare_queue_consumer';
 
@@ -152,6 +153,9 @@ final class CloudflareQueueConsumer extends Resource {
   /// A reference to this resource, for arguments typed
   /// `RefTo<CloudflareQueueConsumer>`.
   RefTo<CloudflareQueueConsumer> get ref => RefTo.of(this);
+
+  /// Reference to `id` attribute.
+  TfRef<String> get id => TfRef.attribute<String>(this, 'id');
 
   /// Reference to `consumer_id` attribute.
   TfRef<String> get consumerId => TfRef.attribute<String>(this, 'consumer_id');

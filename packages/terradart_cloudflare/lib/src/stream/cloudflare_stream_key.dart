@@ -12,7 +12,7 @@ const Set<String> _cloudflareStreamKeySensitive = <String>{'jwk', 'pem'};
 ///
 /// Accepted Permissions
 ///
-/// - `Stream Read` - `Stream Write`
+/// - `Stream Metadata Read` - `Stream Read` - `Stream Write`
 final class CloudflareStreamKey extends Resource {
   static const String tfType = 'cloudflare_stream_key';
 

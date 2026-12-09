@@ -14,7 +14,9 @@ const Set<String> _cloudflareZeroTrustAccessShortLivedCertificateSensitive =
 ///
 /// Accepted Permissions
 ///
-/// - `Access: Apps and Policies Read` - `Access: Apps and Policies Write`
+/// - `Access: Apps Read` - `Access: Apps Write` - `Access: Apps and Policies
+/// Read` - `Access: Apps and Policies Write` - `Individual Access App Admin` -
+/// `Individual Access App Read` - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustAccessShortLivedCertificate extends Data {
   static const String tfType =
       'cloudflare_zero_trust_access_short_lived_certificate';

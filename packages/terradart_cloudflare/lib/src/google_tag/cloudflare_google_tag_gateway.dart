@@ -20,7 +20,7 @@ final class CloudflareGoogleTagGateway extends Resource {
     super.localName, {
     required TfArg<bool> enabled,
     required TfArg<String> endpoint,
-    required TfArg<bool> hideOriginalIp,
+    TfArg<bool>? hideOriginalIp,
     required TfArg<String> measurementId,
     TfArg<bool>? setUpTag,
     required RefTo<CloudflareZone> zoneId,
@@ -33,7 +33,7 @@ final class CloudflareGoogleTagGateway extends Resource {
          argMap: {
            'enabled': enabled,
            'endpoint': endpoint,
-           'hide_original_ip': hideOriginalIp,
+           'hide_original_ip': ?hideOriginalIp,
            'measurement_id': measurementId,
            'set_up_tag': ?setUpTag,
            'zone_id': zoneId.encodeAs('id'),

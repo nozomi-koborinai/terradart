@@ -11,11 +11,14 @@ const Set<String> _cloudflareWorkerSensitive = <String>{};
 
 /// Typed helper for the `observability` block of
 /// `cloudflare_worker` (derived from provider schema).
+/// Shared by every block of this shape in the resource.
 @immutable
 final class WorkerObservability {
   const WorkerObservability({
     this.enabled,
     this.headSamplingRate,
+    this.redactQueryString,
+    this.agents,
     this.issues,
     this.logs,
     this.traces,
@@ -24,6 +27,10 @@ final class WorkerObservability {
   final TfArg<bool>? enabled;
 
   final TfArg<num>? headSamplingRate;
+
+  final TfArg<bool>? redactQueryString;
+
+  final WorkerAgents? agents;
 
   final WorkerIssues? issues;
 
@@ -35,9 +42,32 @@ final class WorkerObservability {
   Map<String, Object?> encode() => {
     'enabled': ?enabled?.toTfJson(),
     'head_sampling_rate': ?headSamplingRate?.toTfJson(),
+    'redact_query_string': ?redactQueryString?.toTfJson(),
+    'agents': ?agents?.encode(),
     'issues': ?issues?.encode(),
     'logs': ?logs?.encode(),
     'traces': ?traces?.encode(),
+  };
+}
+
+/// Typed helper for the `observability.agents` block of
+/// `cloudflare_worker` (derived from provider schema).
+/// Shared by every block of this shape in the resource.
+@immutable
+final class WorkerAgents {
+  const WorkerAgents({this.enabled, this.headSamplingRate, this.persist});
+
+  final TfArg<bool>? enabled;
+
+  final TfArg<num>? headSamplingRate;
+
+  final TfArg<bool>? persist;
+
+  @internal
+  Map<String, Object?> encode() => {
+    'enabled': ?enabled?.toTfJson(),
+    'head_sampling_rate': ?headSamplingRate?.toTfJson(),
+    'persist': ?persist?.toTfJson(),
   };
 }
 
@@ -158,7 +188,7 @@ final class WorkerPreviewsBaseConfig {
 
   final WorkerLimits? limits;
 
-  final WorkerPreviewsBaseConfigObservability? observability;
+  final WorkerObservability? observability;
 
   final WorkerPlacement? placement;
 
@@ -221,42 +251,6 @@ final class WorkerLimits {
   Map<String, Object?> encode() => {
     'cpu_ms': ?cpuMs?.toTfJson(),
     'subrequests': ?subrequests?.toTfJson(),
-  };
-}
-
-/// Typed helper for the `previews_base_config.observability` block of
-/// `cloudflare_worker` (derived from provider schema).
-@immutable
-final class WorkerPreviewsBaseConfigObservability {
-  const WorkerPreviewsBaseConfigObservability({
-    this.enabled,
-    this.headSamplingRate,
-    this.redactQueryString,
-    this.issues,
-    this.logs,
-    this.traces,
-  });
-
-  final TfArg<bool>? enabled;
-
-  final TfArg<num>? headSamplingRate;
-
-  final TfArg<bool>? redactQueryString;
-
-  final WorkerIssues? issues;
-
-  final WorkerLogs? logs;
-
-  final WorkerTraces? traces;
-
-  @internal
-  Map<String, Object?> encode() => {
-    'enabled': ?enabled?.toTfJson(),
-    'head_sampling_rate': ?headSamplingRate?.toTfJson(),
-    'redact_query_string': ?redactQueryString?.toTfJson(),
-    'issues': ?issues?.encode(),
-    'logs': ?logs?.encode(),
-    'traces': ?traces?.encode(),
   };
 }
 

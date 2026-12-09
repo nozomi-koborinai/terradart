@@ -39,7 +39,9 @@ extension type const ZeroTrustTunnelCloudflaredConfigSrc._(TfArg<String> _)
 ///
 /// - `Cloudflare One Connector: cloudflared Read` - `Cloudflare One Connector:
 /// cloudflared Write` - `Cloudflare One Connectors Read` - `Cloudflare One
-/// Connectors Write` - `Cloudflare Tunnel Read` - `Cloudflare Tunnel Write`
+/// Connectors Write` - `Cloudflare Tunnel Read` - `Cloudflare Tunnel Write` -
+/// `Connectivity Directory Admin` - `Connectivity Directory Bind` -
+/// `Connectivity Directory Read`
 final class CloudflareZeroTrustTunnelCloudflared extends Resource {
   static const String tfType = 'cloudflare_zero_trust_tunnel_cloudflared';
 

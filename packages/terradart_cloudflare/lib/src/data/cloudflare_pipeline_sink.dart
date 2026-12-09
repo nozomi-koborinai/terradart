@@ -110,11 +110,17 @@ final class DataCloudflarePipelineSink extends Data {
   /// Reference to `created_at` attribute.
   TfRef<String> get createdAt => TfRef.attribute<String>(this, 'created_at');
 
+  /// Reference to `latest` attribute.
+  TfRef<num> get latest => TfRef.attribute<num>(this, 'latest');
+
   /// Reference to `modified_at` attribute.
   TfRef<String> get modifiedAt => TfRef.attribute<String>(this, 'modified_at');
 
   /// Reference to `type` attribute.
   TfRef<String> get type => TfRef.attribute<String>(this, 'type');
+
+  /// Reference to `version` attribute.
+  TfRef<num> get version => TfRef.attribute<num>(this, 'version');
 
   /// Reference to `account_id` attribute.
   TfRef<String> get accountId => TfRef.attribute<String>(this, 'account_id');

@@ -12,7 +12,7 @@ const Set<String> _cloudflareImageSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Images Read` - `Images Write`
+/// - `Images Metadata Read` - `Images Read` - `Images Write`
 final class DataCloudflareImage extends Data {
   static const String tfType = 'cloudflare_image';
 

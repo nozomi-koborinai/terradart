@@ -1791,6 +1791,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'multiprovider_enabled',
+          dartName: 'multiproviderEnabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'rate_limiting_interval',
           dartName: 'rateLimitingInterval',
           kind: MigrateSlotKind.scalar,
@@ -1913,6 +1920,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateGetter(
+          tfName: 'internal_id',
+          dartName: 'internalId',
+          dartType: 'String',
+        ),
+        MigrateGetter(
           tfName: 'is_default',
           dartName: 'isDefault',
           dartType: 'bool',
@@ -1972,6 +1984,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           tfName: 'logpush_public_key',
           dartName: 'logpushPublicKey',
           dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'multiprovider_enabled',
+          dartName: 'multiproviderEnabled',
+          dartType: 'bool',
         ),
         MigrateGetter(
           tfName: 'rate_limiting_interval',
@@ -2082,6 +2099,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateGetter(
+          tfName: 'internal_id',
+          dartName: 'internalId',
+          dartType: 'String',
+        ),
+        MigrateGetter(
           tfName: 'is_default',
           dartName: 'isDefault',
           dartType: 'bool',
@@ -2111,6 +2133,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           tfName: 'modified_at',
           dartName: 'modifiedAt',
           dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'multiprovider_enabled',
+          dartName: 'multiproviderEnabled',
+          dartType: 'bool',
         ),
         MigrateGetter(
           tfName: 'rate_limiting_interval',
@@ -10104,6 +10131,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           attribute: 'id',
         ),
         MigrateSlot(
+          tfName: 'fields',
+          dartName: 'fields',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
           tfName: 'max_items',
           dartName: 'maxItems',
           kind: MigrateSlotKind.scalar,
@@ -10124,6 +10158,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           tfName: 'account_id',
           dartName: 'accountId',
           dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'fields',
+          dartName: 'fields',
+          dartType: 'List<String>',
         ),
         MigrateGetter(
           tfName: 'max_items',
@@ -10843,6 +10882,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
+          tfName: 'cursor',
+          dartName: 'cursor',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'direction',
           dartName: 'direction',
           kind: MigrateSlotKind.enumValue,
@@ -10876,6 +10922,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           dartType: 'DataDnsRecordsOrder',
+        ),
+        MigrateSlot(
+          tfName: 'prev_cursor',
+          dartName: 'prevCursor',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'proxied',
@@ -10961,6 +11014,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         ),
       ],
       getters: <MigrateGetter>[
+        MigrateGetter(tfName: 'cursor', dartName: 'cursor', dartType: 'String'),
         MigrateGetter(
           tfName: 'direction',
           dartName: 'direction',
@@ -10978,6 +11032,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'num',
         ),
         MigrateGetter(tfName: 'order', dartName: 'order', dartType: 'String'),
+        MigrateGetter(
+          tfName: 'prev_cursor',
+          dartName: 'prevCursor',
+          dartType: 'String',
+        ),
         MigrateGetter(tfName: 'proxied', dartName: 'proxied', dartType: 'bool'),
         MigrateGetter(tfName: 'search', dartName: 'search', dartType: 'String'),
         MigrateGetter(
@@ -14854,7 +14913,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartName: 'variations',
           kind: MigrateSlotKind.scalar,
           required: true,
-          dartType: 'Map<String, String>',
+          dartType: 'Object',
         ),
         MigrateSlot(
           tfName: 'rules',
@@ -14905,7 +14964,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         MigrateGetter(
           tfName: 'variations',
           dartName: 'variations',
-          dartType: 'Map<String, String>',
+          dartType: 'Object?',
         ),
       ],
     ),
@@ -15069,7 +15128,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           tfName: 'hide_original_ip',
           dartName: 'hideOriginalIp',
           kind: MigrateSlotKind.scalar,
-          required: true,
+          required: false,
           dartType: 'bool',
         ),
         MigrateSlot(
@@ -15602,8 +15661,22 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
       kind: CatalogKind.dataSource,
       slots: <MigrateSlot>[
         MigrateSlot(
+          tfName: 'limit',
+          dartName: 'limit',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'num',
+        ),
+        MigrateSlot(
           tfName: 'max_items',
           dartName: 'maxItems',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'num',
+        ),
+        MigrateSlot(
+          tfName: 'offset',
+          dartName: 'offset',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'num',
@@ -15625,11 +15698,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         ),
       ],
       getters: <MigrateGetter>[
+        MigrateGetter(tfName: 'limit', dartName: 'limit', dartType: 'num'),
         MigrateGetter(
           tfName: 'max_items',
           dartName: 'maxItems',
           dartType: 'num',
         ),
+        MigrateGetter(tfName: 'offset', dartName: 'offset', dartType: 'num'),
         MigrateGetter(
           tfName: 'setting_id',
           dartName: 'settingId',
@@ -18515,6 +18590,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartName: 'destinationConf',
           dartType: 'String',
         ),
+        MigrateGetter(
+          tfName: 'destination_name',
+          dartName: 'destinationName',
+          dartType: 'String',
+        ),
         MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
         MigrateGetter(
           tfName: 'error_message',
@@ -18705,6 +18785,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         MigrateGetter(tfName: 'kind', dartName: 'kindAttr', dartType: 'String'),
         MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
         MigrateGetter(
+          tfName: 'destination_name',
+          dartName: 'destinationName',
+          dartType: 'String',
+        ),
+        MigrateGetter(
           tfName: 'error_message',
           dartName: 'errorMessage',
           dartType: 'String',
@@ -18820,6 +18905,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         MigrateGetter(
           tfName: 'destination_conf',
           dartName: 'destinationConf',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'destination_name',
+          dartName: 'destinationName',
           dartType: 'String',
         ),
         MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
@@ -25068,6 +25158,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartName: 'modifiedAt',
           dartType: 'String',
         ),
+        MigrateGetter(
+          tfName: 'outdated',
+          dartName: 'outdated',
+          dartType: 'bool',
+        ),
         MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
         MigrateGetter(
           tfName: 'account_id',
@@ -25116,6 +25211,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           tfName: 'modified_at',
           dartName: 'modifiedAt',
           dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'outdated',
+          dartName: 'outdated',
+          dartType: 'bool',
         ),
         MigrateGetter(tfName: 'sql', dartName: 'sql', dartType: 'String'),
         MigrateGetter(tfName: 'status', dartName: 'status', dartType: 'String'),
@@ -25192,11 +25292,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartName: 'createdAt',
           dartType: 'String',
         ),
+        MigrateGetter(tfName: 'latest', dartName: 'latest', dartType: 'num'),
         MigrateGetter(
           tfName: 'modified_at',
           dartName: 'modifiedAt',
           dartType: 'String',
         ),
+        MigrateGetter(tfName: 'version', dartName: 'version', dartType: 'num'),
         MigrateGetter(
           tfName: 'account_id',
           dartName: 'accountId',
@@ -25243,12 +25345,14 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartName: 'createdAt',
           dartType: 'String',
         ),
+        MigrateGetter(tfName: 'latest', dartName: 'latest', dartType: 'num'),
         MigrateGetter(
           tfName: 'modified_at',
           dartName: 'modifiedAt',
           dartType: 'String',
         ),
         MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
+        MigrateGetter(tfName: 'version', dartName: 'version', dartType: 'num'),
         MigrateGetter(
           tfName: 'account_id',
           dartName: 'accountId',
@@ -25842,6 +25946,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         ),
       ],
       getters: <MigrateGetter>[
+        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
         MigrateGetter(
           tfName: 'consumer_id',
           dartName: 'consumerId',
@@ -25895,6 +26000,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           attribute: 'id',
         ),
         MigrateSlot(
+          tfName: 'consumer_id',
+          dartName: 'consumerId',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'queue_id',
           dartName: 'queueId',
           kind: MigrateSlotKind.scalar,
@@ -25903,11 +26015,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         ),
       ],
       getters: <MigrateGetter>[
-        MigrateGetter(
-          tfName: 'consumer_id',
-          dartName: 'consumerId',
-          dartType: 'String',
-        ),
+        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
         MigrateGetter(
           tfName: 'created_on',
           dartName: 'createdOn',
@@ -25932,6 +26040,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         MigrateGetter(
           tfName: 'account_id',
           dartName: 'accountId',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'consumer_id',
+          dartName: 'consumerId',
           dartType: 'String',
         ),
         MigrateGetter(
@@ -26038,6 +26151,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           attribute: 'id',
         ),
         MigrateSlot(
+          tfName: 'force_destroy',
+          dartName: 'forceDestroy',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'jurisdiction',
           dartName: 'jurisdiction',
           kind: MigrateSlotKind.enumValue,
@@ -26078,6 +26198,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           tfName: 'account_id',
           dartName: 'accountId',
           dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'force_destroy',
+          dartName: 'forceDestroy',
+          dartType: 'bool',
         ),
         MigrateGetter(
           tfName: 'jurisdiction',
@@ -26855,6 +26980,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
         MigrateGetter(tfName: 'bucket', dartName: 'bucket', dartType: 'String'),
         MigrateGetter(
+          tfName: 'catalog_uri',
+          dartName: 'catalogUri',
+          dartType: 'String',
+        ),
+        MigrateGetter(
           tfName: 'credential_status',
           dartName: 'credentialStatus',
           dartType: 'String',
@@ -26903,6 +27033,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
         MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
         MigrateGetter(tfName: 'bucket', dartName: 'bucket', dartType: 'String'),
+        MigrateGetter(
+          tfName: 'catalog_uri',
+          dartName: 'catalogUri',
+          dartType: 'String',
+        ),
         MigrateGetter(
           tfName: 'credential_status',
           dartName: 'credentialStatus',
@@ -27522,6 +27657,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           attribute: 'id',
         ),
         MigrateSlot(
+          tfName: 'include_rules',
+          dartName: 'includeRules',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'ruleset_id',
           dartName: 'rulesetId',
           kind: MigrateSlotKind.scalar,
@@ -27561,6 +27703,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           tfName: 'account_id',
           dartName: 'accountId',
           dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'include_rules',
+          dartName: 'includeRules',
+          dartType: 'bool',
         ),
         MigrateGetter(
           tfName: 'ruleset_id',
@@ -28171,9 +28318,10 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'scopes',
           dartName: 'scopes',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'SecretsStoreSecretScopes',
         ),
         MigrateSlot(
           tfName: 'store_id',
@@ -28445,6 +28593,264 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'num',
         ),
         MigrateGetter(tfName: 'order', dartName: 'order', dartType: 'String'),
+      ],
+    ),
+    MigrateEntry(
+      tfType: 'cloudflare_security_insights_configuration',
+      className: 'CloudflareSecurityInsightsConfiguration',
+      barrel: 'security',
+      kind: CatalogKind.resource,
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'account_id',
+          dartName: 'accountId',
+          kind: MigrateSlotKind.reference,
+          required: true,
+          dartType: 'CloudflareAccount',
+          attribute: 'id',
+        ),
+        MigrateSlot(
+          tfName: 'scans_enabled',
+          dartName: 'scansEnabled',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          dartType: 'bool',
+        ),
+      ],
+      getters: <MigrateGetter>[
+        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
+        MigrateGetter(
+          tfName: 'account_id',
+          dartName: 'accountId',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'scans_enabled',
+          dartName: 'scansEnabled',
+          dartType: 'bool',
+        ),
+      ],
+    ),
+    MigrateEntry(
+      tfType: 'cloudflare_security_insights_configuration',
+      className: 'DataCloudflareSecurityInsightsConfiguration',
+      barrel: 'security',
+      kind: CatalogKind.dataSource,
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'account_id',
+          dartName: 'accountId',
+          kind: MigrateSlotKind.reference,
+          required: true,
+          dartType: 'CloudflareAccount',
+          attribute: 'id',
+        ),
+      ],
+      getters: <MigrateGetter>[
+        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
+        MigrateGetter(
+          tfName: 'scans_enabled',
+          dartName: 'scansEnabled',
+          dartType: 'bool',
+        ),
+        MigrateGetter(
+          tfName: 'account_id',
+          dartName: 'accountId',
+          dartType: 'String',
+        ),
+      ],
+    ),
+    MigrateEntry(
+      tfType: 'cloudflare_security_txt',
+      className: 'CloudflareSecurityTxt',
+      barrel: 'security',
+      kind: CatalogKind.resource,
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'acknowledgments',
+          dartName: 'acknowledgments',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
+          tfName: 'canonical',
+          dartName: 'canonical',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
+          tfName: 'contact',
+          dartName: 'contact',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
+          tfName: 'enabled',
+          dartName: 'enabled',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'encryption',
+          dartName: 'encryption',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
+          tfName: 'expires',
+          dartName: 'expires',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'hiring',
+          dartName: 'hiring',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
+          tfName: 'policy',
+          dartName: 'policy',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
+          tfName: 'preferred_languages',
+          dartName: 'preferredLanguages',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'zone_id',
+          dartName: 'zoneId',
+          kind: MigrateSlotKind.reference,
+          required: true,
+          dartType: 'CloudflareZone',
+          attribute: 'id',
+        ),
+      ],
+      getters: <MigrateGetter>[
+        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
+        MigrateGetter(
+          tfName: 'acknowledgments',
+          dartName: 'acknowledgments',
+          dartType: 'List<String>',
+        ),
+        MigrateGetter(
+          tfName: 'canonical',
+          dartName: 'canonical',
+          dartType: 'List<String>',
+        ),
+        MigrateGetter(
+          tfName: 'contact',
+          dartName: 'contact',
+          dartType: 'List<String>',
+        ),
+        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
+        MigrateGetter(
+          tfName: 'encryption',
+          dartName: 'encryption',
+          dartType: 'List<String>',
+        ),
+        MigrateGetter(
+          tfName: 'expires',
+          dartName: 'expires',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'hiring',
+          dartName: 'hiring',
+          dartType: 'List<String>',
+        ),
+        MigrateGetter(
+          tfName: 'policy',
+          dartName: 'policy',
+          dartType: 'List<String>',
+        ),
+        MigrateGetter(
+          tfName: 'preferred_languages',
+          dartName: 'preferredLanguages',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'zone_id',
+          dartName: 'zoneId',
+          dartType: 'String',
+        ),
+      ],
+    ),
+    MigrateEntry(
+      tfType: 'cloudflare_security_txt',
+      className: 'DataCloudflareSecurityTxt',
+      barrel: 'security',
+      kind: CatalogKind.dataSource,
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'zone_id',
+          dartName: 'zoneId',
+          kind: MigrateSlotKind.reference,
+          required: true,
+          dartType: 'CloudflareZone',
+          attribute: 'id',
+        ),
+      ],
+      getters: <MigrateGetter>[
+        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
+        MigrateGetter(
+          tfName: 'acknowledgments',
+          dartName: 'acknowledgments',
+          dartType: 'List<String>',
+        ),
+        MigrateGetter(
+          tfName: 'canonical',
+          dartName: 'canonical',
+          dartType: 'List<String>',
+        ),
+        MigrateGetter(
+          tfName: 'contact',
+          dartName: 'contact',
+          dartType: 'List<String>',
+        ),
+        MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
+        MigrateGetter(
+          tfName: 'encryption',
+          dartName: 'encryption',
+          dartType: 'List<String>',
+        ),
+        MigrateGetter(
+          tfName: 'expires',
+          dartName: 'expires',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'hiring',
+          dartName: 'hiring',
+          dartType: 'List<String>',
+        ),
+        MigrateGetter(
+          tfName: 'policy',
+          dartName: 'policy',
+          dartType: 'List<String>',
+        ),
+        MigrateGetter(
+          tfName: 'preferred_languages',
+          dartName: 'preferredLanguages',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'zone_id',
+          dartName: 'zoneId',
+          dartType: 'String',
+        ),
       ],
     ),
     MigrateEntry(
@@ -29731,6 +30137,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'bool',
         ),
         MigrateSlot(
+          tfName: 'edge_alpn_protocols',
+          dartName: 'edgeAlpnProtocols',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
           tfName: 'ip_firewall',
           dartName: 'ipFirewall',
           kind: MigrateSlotKind.scalar,
@@ -29854,6 +30267,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'bool',
         ),
         MigrateGetter(
+          tfName: 'edge_alpn_protocols',
+          dartName: 'edgeAlpnProtocols',
+          dartType: 'List<String>',
+        ),
+        MigrateGetter(
           tfName: 'ip_firewall',
           dartName: 'ipFirewall',
           dartType: 'bool',
@@ -29942,6 +30360,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           tfName: 'created_on',
           dartName: 'createdOn',
           dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'edge_alpn_protocols',
+          dartName: 'edgeAlpnProtocols',
+          dartType: 'List<String>',
         ),
         MigrateGetter(
           tfName: 'ip_firewall',
@@ -30379,9 +30802,19 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateGetter(
+          tfName: 'customer_code',
+          dartName: 'customerCode',
+          dartType: 'String',
+        ),
+        MigrateGetter(
           tfName: 'duration',
           dartName: 'duration',
           dartType: 'num',
+        ),
+        MigrateGetter(
+          tfName: 'encoding_mode',
+          dartName: 'encodingMode',
+          dartType: 'String',
         ),
         MigrateGetter(
           tfName: 'live_input',
@@ -30401,6 +30834,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         MigrateGetter(
           tfName: 'preview',
           dartName: 'preview',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'preview_status',
+          dartName: 'previewStatus',
           dartType: 'String',
         ),
         MigrateGetter(
@@ -30522,9 +30960,19 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateGetter(
+          tfName: 'customer_code',
+          dartName: 'customerCode',
+          dartType: 'String',
+        ),
+        MigrateGetter(
           tfName: 'duration',
           dartName: 'duration',
           dartType: 'num',
+        ),
+        MigrateGetter(
+          tfName: 'encoding_mode',
+          dartName: 'encodingMode',
+          dartType: 'String',
         ),
         MigrateGetter(
           tfName: 'live_input',
@@ -30550,6 +30998,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         MigrateGetter(
           tfName: 'preview',
           dartName: 'preview',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'preview_status',
+          dartName: 'previewStatus',
           dartType: 'String',
         ),
         MigrateGetter(
@@ -30942,6 +31395,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'CloudflareAccount',
           attribute: 'id',
         ),
+        MigrateSlot(
+          tfName: 'key_id',
+          dartName: 'keyId',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
       ],
       getters: <MigrateGetter>[
         MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
@@ -30950,12 +31410,12 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartName: 'created',
           dartType: 'String',
         ),
-        MigrateGetter(tfName: 'key_id', dartName: 'keyId', dartType: 'String'),
         MigrateGetter(
           tfName: 'account_id',
           dartName: 'accountId',
           dartType: 'String',
         ),
+        MigrateGetter(tfName: 'key_id', dartName: 'keyId', dartType: 'String'),
       ],
     ),
     MigrateEntry(
@@ -32201,13 +32661,6 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'TurnstileWidgetClearanceLevel',
         ),
         MigrateSlot(
-          tfName: 'direction',
-          dartName: 'direction',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'TurnstileWidgetDirection',
-        ),
-        MigrateSlot(
           tfName: 'domains',
           dartName: 'domains',
           kind: MigrateSlotKind.scalar,
@@ -32220,13 +32673,6 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'filter',
-          dartName: 'filter',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'mode',
@@ -32248,27 +32694,6 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'order',
-          dartName: 'order',
-          kind: MigrateSlotKind.enumValue,
-          required: false,
-          dartType: 'TurnstileWidgetOrder',
-        ),
-        MigrateSlot(
-          tfName: 'page',
-          dartName: 'page',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'per_page',
-          dartName: 'perPage',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
         ),
         MigrateSlot(
           tfName: 'region',
@@ -32323,11 +32748,6 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateGetter(
-          tfName: 'direction',
-          dartName: 'direction',
-          dartType: 'String',
-        ),
-        MigrateGetter(
           tfName: 'domains',
           dartName: 'domains',
           dartType: 'List<String>',
@@ -32337,16 +32757,12 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartName: 'ephemeralId',
           dartType: 'bool',
         ),
-        MigrateGetter(tfName: 'filter', dartName: 'filter', dartType: 'String'),
         MigrateGetter(tfName: 'mode', dartName: 'mode', dartType: 'String'),
         MigrateGetter(
           tfName: 'offlabel',
           dartName: 'offlabel',
           dartType: 'bool',
         ),
-        MigrateGetter(tfName: 'order', dartName: 'order', dartType: 'String'),
-        MigrateGetter(tfName: 'page', dartName: 'page', dartType: 'num'),
-        MigrateGetter(tfName: 'per_page', dartName: 'perPage', dartType: 'num'),
         MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
       ],
     ),
@@ -33718,6 +34134,95 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           tfName: 'max_items',
           dartName: 'maxItems',
           dartType: 'num',
+        ),
+      ],
+    ),
+    MigrateEntry(
+      tfType: 'cloudflare_waf_payload_logging_key',
+      className: 'CloudflareWafPayloadLoggingKey',
+      barrel: 'security',
+      kind: CatalogKind.resource,
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'account_id',
+          dartName: 'accountId',
+          kind: MigrateSlotKind.reference,
+          required: false,
+          dartType: 'CloudflareAccount',
+          attribute: 'id',
+        ),
+        MigrateSlot(
+          tfName: 'public_key',
+          dartName: 'publicKey',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'zone_id',
+          dartName: 'zoneId',
+          kind: MigrateSlotKind.reference,
+          required: false,
+          dartType: 'CloudflareZone',
+          attribute: 'id',
+        ),
+      ],
+      getters: <MigrateGetter>[
+        MigrateGetter(
+          tfName: 'account_id',
+          dartName: 'accountId',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'public_key',
+          dartName: 'publicKey',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'zone_id',
+          dartName: 'zoneId',
+          dartType: 'String',
+        ),
+      ],
+    ),
+    MigrateEntry(
+      tfType: 'cloudflare_waf_payload_logging_key',
+      className: 'DataCloudflareWafPayloadLoggingKey',
+      barrel: 'security',
+      kind: CatalogKind.dataSource,
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'account_id',
+          dartName: 'accountId',
+          kind: MigrateSlotKind.reference,
+          required: false,
+          dartType: 'CloudflareAccount',
+          attribute: 'id',
+        ),
+        MigrateSlot(
+          tfName: 'zone_id',
+          dartName: 'zoneId',
+          kind: MigrateSlotKind.reference,
+          required: false,
+          dartType: 'CloudflareZone',
+          attribute: 'id',
+        ),
+      ],
+      getters: <MigrateGetter>[
+        MigrateGetter(
+          tfName: 'public_key',
+          dartName: 'publicKey',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'account_id',
+          dartName: 'accountId',
+          dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'zone_id',
+          dartName: 'zoneId',
+          dartType: 'String',
         ),
       ],
     ),
@@ -35370,6 +35875,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartName: 'deployedOn',
           dartType: 'String',
         ),
+        MigrateGetter(
+          tfName: 'immutable_id',
+          dartName: 'immutableId',
+          dartType: 'String',
+        ),
         MigrateGetter(tfName: 'logpush', dartName: 'logpush', dartType: 'bool'),
         MigrateGetter(
           tfName: 'tags',
@@ -36473,6 +36983,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           required: false,
           dartType: 'String',
         ),
+        MigrateSlot(
+          tfName: 'trusted_workers',
+          dartName: 'trustedWorkers',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
       ],
       getters: <MigrateGetter>[
         MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
@@ -36513,14 +37030,14 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'num',
         ),
         MigrateGetter(
-          tfName: 'trusted_workers',
-          dartName: 'trustedWorkers',
-          dartType: 'bool',
-        ),
-        MigrateGetter(
           tfName: 'account_id',
           dartName: 'accountId',
           dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'trusted_workers',
+          dartName: 'trustedWorkers',
+          dartType: 'bool',
         ),
       ],
     ),
@@ -45137,6 +45654,20 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'bool',
         ),
         MigrateSlot(
+          tfName: 'always_exclude',
+          dartName: 'alwaysExclude',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<Map<String, String>>',
+        ),
+        MigrateSlot(
+          tfName: 'always_include',
+          dartName: 'alwaysInclude',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<Map<String, String>>',
+        ),
+        MigrateSlot(
           tfName: 'auto_connect',
           dartName: 'autoConnect',
           kind: MigrateSlotKind.scalar,
@@ -45167,6 +45698,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'enable_device_credential_authentication',
           dartName: 'enableDeviceCredentialAuthentication',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'enable_netbt',
+          dartName: 'enableNetbt',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'bool',
@@ -45240,6 +45778,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'speed_test_settings',
+          dartName: 'speedTestSettings',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'Map<String, String>',
         ),
         MigrateSlot(
           tfName: 'support_url',
@@ -45362,6 +45907,16 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'bool',
         ),
         MigrateGetter(
+          tfName: 'always_exclude',
+          dartName: 'alwaysExclude',
+          dartType: 'List<Map<String, String>>',
+        ),
+        MigrateGetter(
+          tfName: 'always_include',
+          dartName: 'alwaysInclude',
+          dartType: 'List<Map<String, String>>',
+        ),
+        MigrateGetter(
           tfName: 'auto_connect',
           dartName: 'autoConnect',
           dartType: 'num',
@@ -45384,6 +45939,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         MigrateGetter(
           tfName: 'enable_device_credential_authentication',
           dartName: 'enableDeviceCredentialAuthentication',
+          dartType: 'bool',
+        ),
+        MigrateGetter(
+          tfName: 'enable_netbt',
+          dartName: 'enableNetbt',
           dartType: 'bool',
         ),
         MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
@@ -45422,6 +45982,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           tfName: 'sccm_vpn_boundary_support',
           dartName: 'sccmVpnBoundarySupport',
           dartType: 'bool',
+        ),
+        MigrateGetter(
+          tfName: 'speed_test_settings',
+          dartName: 'speedTestSettings',
+          dartType: 'Map<String, String>',
         ),
         MigrateGetter(
           tfName: 'support_url',
@@ -45521,6 +46086,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         MigrateGetter(
           tfName: 'enable_device_credential_authentication',
           dartName: 'enableDeviceCredentialAuthentication',
+          dartType: 'bool',
+        ),
+        MigrateGetter(
+          tfName: 'enable_netbt',
+          dartName: 'enableNetbt',
           dartType: 'bool',
         ),
         MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
@@ -45775,6 +46345,20 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'bool',
         ),
         MigrateSlot(
+          tfName: 'always_exclude',
+          dartName: 'alwaysExclude',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<Map<String, String>>',
+        ),
+        MigrateSlot(
+          tfName: 'always_include',
+          dartName: 'alwaysInclude',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<Map<String, String>>',
+        ),
+        MigrateSlot(
           tfName: 'auto_connect',
           dartName: 'autoConnect',
           kind: MigrateSlotKind.scalar,
@@ -45789,6 +46373,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'num',
         ),
         MigrateSlot(
+          tfName: 'description',
+          dartName: 'description',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'disable_auto_fallback',
           dartName: 'disableAutoFallback',
           kind: MigrateSlotKind.scalar,
@@ -45798,6 +46389,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'enable_device_credential_authentication',
           dartName: 'enableDeviceCredentialAuthentication',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'enable_netbt',
+          dartName: 'enableNetbt',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'bool',
@@ -45836,6 +46434,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'speed_test_settings',
+          dartName: 'speedTestSettings',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'Map<String, String>',
         ),
         MigrateSlot(
           tfName: 'support_url',
@@ -45955,6 +46560,16 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'bool',
         ),
         MigrateGetter(
+          tfName: 'always_exclude',
+          dartName: 'alwaysExclude',
+          dartType: 'List<Map<String, String>>',
+        ),
+        MigrateGetter(
+          tfName: 'always_include',
+          dartName: 'alwaysInclude',
+          dartType: 'List<Map<String, String>>',
+        ),
+        MigrateGetter(
           tfName: 'auto_connect',
           dartName: 'autoConnect',
           dartType: 'num',
@@ -45965,6 +46580,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'num',
         ),
         MigrateGetter(
+          tfName: 'description',
+          dartName: 'description',
+          dartType: 'String',
+        ),
+        MigrateGetter(
           tfName: 'disable_auto_fallback',
           dartName: 'disableAutoFallback',
           dartType: 'bool',
@@ -45972,6 +46592,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         MigrateGetter(
           tfName: 'enable_device_credential_authentication',
           dartName: 'enableDeviceCredentialAuthentication',
+          dartType: 'bool',
+        ),
+        MigrateGetter(
+          tfName: 'enable_netbt',
+          dartName: 'enableNetbt',
           dartType: 'bool',
         ),
         MigrateGetter(
@@ -45998,6 +46623,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           tfName: 'sccm_vpn_boundary_support',
           dartName: 'sccmVpnBoundarySupport',
           dartType: 'bool',
+        ),
+        MigrateGetter(
+          tfName: 'speed_test_settings',
+          dartName: 'speedTestSettings',
+          dartType: 'Map<String, String>',
         ),
         MigrateGetter(
           tfName: 'support_url',
@@ -46069,6 +46699,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'bool',
         ),
         MigrateGetter(
+          tfName: 'description',
+          dartName: 'description',
+          dartType: 'String',
+        ),
+        MigrateGetter(
           tfName: 'disable_auto_fallback',
           dartName: 'disableAutoFallback',
           dartType: 'bool',
@@ -46076,6 +46711,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         MigrateGetter(
           tfName: 'enable_device_credential_authentication',
           dartName: 'enableDeviceCredentialAuthentication',
+          dartType: 'bool',
+        ),
+        MigrateGetter(
+          tfName: 'enable_netbt',
+          dartName: 'enableNetbt',
           dartType: 'bool',
         ),
         MigrateGetter(tfName: 'enabled', dartName: 'enabled', dartType: 'bool'),
@@ -46088,6 +46728,16 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           tfName: 'gateway_unique_id',
           dartName: 'gatewayUniqueId',
           dartType: 'String',
+        ),
+        MigrateGetter(
+          tfName: 'lan_allow_minutes',
+          dartName: 'lanAllowMinutes',
+          dartType: 'num',
+        ),
+        MigrateGetter(
+          tfName: 'lan_allow_subnet_size',
+          dartName: 'lanAllowSubnetSize',
+          dartType: 'num',
         ),
         MigrateGetter(
           tfName: 'policy_id',
@@ -47147,6 +47797,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         ),
       ],
       getters: <MigrateGetter>[
+        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
         MigrateGetter(
           tfName: 'account_id',
           dartName: 'accountId',
@@ -47215,6 +47866,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         ),
       ],
       getters: <MigrateGetter>[
+        MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
         MigrateGetter(
           tfName: 'disable_for_time',
           dartName: 'disableForTime',
@@ -51041,6 +51693,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'bool',
         ),
         MigrateSlot(
+          tfName: 'region',
+          dartName: 'region',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'validity_period_days',
           dartName: 'validityPeriodDays',
           kind: MigrateSlotKind.scalar,
@@ -51086,7 +51745,6 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartName: 'issuerRaw',
           dartType: 'String',
         ),
-        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
         MigrateGetter(tfName: 'type', dartName: 'type', dartType: 'String'),
         MigrateGetter(
           tfName: 'updated_at',
@@ -51108,6 +51766,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartName: 'activate',
           dartType: 'bool',
         ),
+        MigrateGetter(tfName: 'region', dartName: 'region', dartType: 'String'),
         MigrateGetter(
           tfName: 'validity_period_days',
           dartName: 'validityPeriodDays',
@@ -53608,7 +54267,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           tfName: 'account_id',
           dartName: 'accountId',
           kind: MigrateSlotKind.reference,
-          required: false,
+          required: true,
           dartType: 'CloudflareAccount',
           attribute: 'id',
         ),
@@ -56069,7 +56728,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         MigrateGetter(
           tfName: 'include_subdomains',
           dartName: 'includeSubdomains',
-          dartType: 'String',
+          dartType: 'bool',
         ),
         MigrateGetter(
           tfName: 'zone_id',
@@ -56476,7 +57135,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartName: 'timeRemaining',
           dartType: 'num',
         ),
-        MigrateGetter(tfName: 'value', dartName: 'value', dartType: 'String'),
+        MigrateGetter(tfName: 'value', dartName: 'value', dartType: 'Object?'),
         MigrateGetter(
           tfName: 'setting_id',
           dartName: 'settingId',
@@ -57149,9 +57808,9 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'id',
           dartName: 'id',
-          kind: MigrateSlotKind.enumValue,
+          kind: MigrateSlotKind.scalar,
           required: false,
-          dartType: 'AccountSubscriptionRatePlanId',
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'scope',
@@ -58101,6 +58760,25 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'AiSearchInstanceD1': MigrateHelper(
+      className: 'AiSearchInstanceD1',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'query',
+          dartName: 'query',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'template',
+          dartName: 'template',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'AiSearchInstanceTemplate',
+        ),
+      ],
+    ),
     'AiSearchInstanceDiscoverOptions': MigrateHelper(
       className: 'AiSearchInstanceDiscoverOptions',
       slots: <MigrateSlot>[
@@ -58171,6 +58849,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
       className: 'AiSearchInstanceIndexingOptions',
       slots: <MigrateSlot>[
         MigrateSlot(
+          tfName: 'file_summary',
+          dartName: 'fileSummary',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'keyword_tokenizer',
           dartName: 'keywordTokenizer',
           kind: MigrateSlotKind.enumValue,
@@ -58235,6 +58920,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
     'AiSearchInstanceParseOptions': MigrateHelper(
       className: 'AiSearchInstanceParseOptions',
       slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'browser_rendering_wait_until',
+          dartName: 'browserRenderingWaitUntil',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'AiSearchInstanceBrowserRenderingWaitUntil',
+        ),
         MigrateSlot(
           tfName: 'include_headers',
           dartName: 'includeHeaders',
@@ -58428,6 +59120,14 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'd1',
+          dartName: 'd1',
+          kind: MigrateSlotKind.helper,
+          required: false,
+          wrapped: false,
+          helper: 'AiSearchInstanceD1',
         ),
         MigrateSlot(
           tfName: 'web_crawler',
@@ -59822,6 +60522,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
       className: 'DataD1DatabaseFilter',
       slots: <MigrateSlot>[
         MigrateSlot(
+          tfName: 'fields',
+          dartName: 'fields',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
           tfName: 'name',
           dartName: 'name',
           kind: MigrateSlotKind.scalar,
@@ -59833,6 +60540,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
     'DataDnsRecordFilter': MigrateHelper(
       className: 'DataDnsRecordFilter',
       slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'cursor',
+          dartName: 'cursor',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
         MigrateSlot(
           tfName: 'direction',
           dartName: 'direction',
@@ -59853,6 +60567,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           dartType: 'DataDnsRecordOrder',
+        ),
+        MigrateSlot(
+          tfName: 'prev_cursor',
+          dartName: 'prevCursor',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'proxied',
@@ -60879,7 +61600,15 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
     ),
     'DataOrganizationsParent': MigrateHelper(
       className: 'DataOrganizationsParent',
-      slots: <MigrateSlot>[],
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'id',
+          dartName: 'id',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+      ],
     ),
     'DataOriginCaCertificateFilter': MigrateHelper(
       className: 'DataOriginCaCertificateFilter',
@@ -65771,8 +66500,44 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'List<String>',
         ),
         MigrateSlot(
+          tfName: 'alert_trigger_preferences_long_window',
+          dartName: 'alertTriggerPreferencesLongWindow',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
+          tfName: 'alert_trigger_preferences_minimum_threshold',
+          dartName: 'alertTriggerPreferencesMinimumThreshold',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
+          tfName: 'alert_trigger_preferences_operator',
+          dartName: 'alertTriggerPreferencesOperator',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          repeated: true,
+          dartType: 'NotificationPolicyAlertTriggerPreferencesOperator',
+        ),
+        MigrateSlot(
+          tfName: 'alert_trigger_preferences_short_window',
+          dartName: 'alertTriggerPreferencesShortWindow',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
           tfName: 'alert_trigger_preferences_value',
           dartName: 'alertTriggerPreferencesValue',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
+          tfName: 'check_id',
+          dartName: 'checkId',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'List<String>',
@@ -65808,6 +66573,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'event_type',
           dartName: 'eventType',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
+          tfName: 'execution_interval',
+          dartName: 'executionInterval',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'List<String>',
@@ -65926,6 +66698,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'List<String>',
         ),
         MigrateSlot(
+          tfName: 'query_id',
+          dartName: 'queryId',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
           tfName: 'query_tag',
           dartName: 'queryTag',
           kind: MigrateSlotKind.scalar,
@@ -65961,6 +66740,14 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'List<String>',
         ),
         MigrateSlot(
+          tfName: 'source',
+          dartName: 'source',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          repeated: true,
+          dartType: 'NotificationPolicySource',
+        ),
+        MigrateSlot(
           tfName: 'status',
           dartName: 'status',
           kind: MigrateSlotKind.scalar,
@@ -65991,6 +66778,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'token_id',
           dartName: 'tokenId',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
+          tfName: 'total_spend_dollars',
+          dartName: 'totalSpendDollars',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'List<String>',
@@ -71293,6 +72087,32 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'WorkerAgents': MigrateHelper(
+      className: 'WorkerAgents',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'enabled',
+          dartName: 'enabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'head_sampling_rate',
+          dartName: 'headSamplingRate',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'num',
+        ),
+        MigrateSlot(
+          tfName: 'persist',
+          dartName: 'persist',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+      ],
+    ),
     'WorkerCacheOptions': MigrateHelper(
       className: 'WorkerCacheOptions',
       slots: <MigrateSlot>[
@@ -71413,6 +72233,21 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'num',
         ),
         MigrateSlot(
+          tfName: 'redact_query_string',
+          dartName: 'redactQueryString',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'agents',
+          dartName: 'agents',
+          kind: MigrateSlotKind.helper,
+          required: false,
+          wrapped: false,
+          helper: 'WorkerAgents',
+        ),
+        MigrateSlot(
           tfName: 'issues',
           dartName: 'issues',
           kind: MigrateSlotKind.helper,
@@ -71521,7 +72356,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.helper,
           required: false,
           wrapped: false,
-          helper: 'WorkerPreviewsBaseConfigObservability',
+          helper: 'WorkerObservability',
         ),
         MigrateSlot(
           tfName: 'placement',
@@ -71539,56 +72374,6 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           repeated: true,
           wrapped: false,
           helper: 'WorkerTailConsumers',
-        ),
-      ],
-    ),
-    'WorkerPreviewsBaseConfigObservability': MigrateHelper(
-      className: 'WorkerPreviewsBaseConfigObservability',
-      slots: <MigrateSlot>[
-        MigrateSlot(
-          tfName: 'enabled',
-          dartName: 'enabled',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'head_sampling_rate',
-          dartName: 'headSamplingRate',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'num',
-        ),
-        MigrateSlot(
-          tfName: 'redact_query_string',
-          dartName: 'redactQueryString',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'bool',
-        ),
-        MigrateSlot(
-          tfName: 'issues',
-          dartName: 'issues',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'WorkerIssues',
-        ),
-        MigrateSlot(
-          tfName: 'logs',
-          dartName: 'logs',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'WorkerLogs',
-        ),
-        MigrateSlot(
-          tfName: 'traces',
-          dartName: 'traces',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'WorkerTraces',
         ),
       ],
     ),
@@ -72690,6 +73475,32 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'WorkersScriptAgents': MigrateHelper(
+      className: 'WorkersScriptAgents',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'enabled',
+          dartName: 'enabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'head_sampling_rate',
+          dartName: 'headSamplingRate',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'num',
+        ),
+        MigrateSlot(
+          tfName: 'persist',
+          dartName: 'persist',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+      ],
+    ),
     'WorkersScriptAnnotations': MigrateHelper(
       className: 'WorkersScriptAnnotations',
       slots: <MigrateSlot>[
@@ -73411,6 +74222,21 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'num',
         ),
         MigrateSlot(
+          tfName: 'redact_query_string',
+          dartName: 'redactQueryString',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'agents',
+          dartName: 'agents',
+          kind: MigrateSlotKind.helper,
+          required: false,
+          wrapped: false,
+          helper: 'WorkersScriptAgents',
+        ),
+        MigrateSlot(
           tfName: 'issues',
           dartName: 'issues',
           kind: MigrateSlotKind.helper,
@@ -73442,9 +74268,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'params',
           dartName: 'params',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.helper,
           required: false,
-          dartType: 'List<String>',
+          repeated: true,
+          wrapped: false,
+          helper: 'WorkersScriptParams',
         ),
         MigrateSlot(
           tfName: 'worker',
@@ -73482,15 +74310,57 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'WorkersScriptParams': MigrateHelper(
+      className: 'WorkersScriptParams',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'name',
+          dartName: 'name',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          dartType: 'String',
+        ),
+      ],
+    ),
     'WorkersScriptPlacement': MigrateHelper(
       className: 'WorkersScriptPlacement',
       slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'host',
+          dartName: 'host',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'hostname',
+          dartName: 'hostname',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
         MigrateSlot(
           tfName: 'mode',
           dartName: 'mode',
           kind: MigrateSlotKind.enumValue,
           required: false,
           dartType: 'WorkersScriptPlacementMode',
+        ),
+        MigrateSlot(
+          tfName: 'region',
+          dartName: 'region',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'target',
+          dartName: 'target',
+          kind: MigrateSlotKind.helper,
+          required: false,
+          repeated: true,
+          wrapped: false,
+          helper: 'WorkersScriptTarget',
         ),
       ],
     ),
@@ -73656,6 +74526,32 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'WorkersScriptTarget': MigrateHelper(
+      className: 'WorkersScriptTarget',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'host',
+          dartName: 'host',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'hostname',
+          dartName: 'hostname',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'region',
+          dartName: 'region',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+      ],
+    ),
     'WorkersScriptTraces': MigrateHelper(
       className: 'WorkersScriptTraces',
       slots: <MigrateSlot>[
@@ -73725,6 +74621,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
     'WorkersScriptWorker': MigrateHelper(
       className: 'WorkersScriptWorker',
       slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'entrypoint',
+          dartName: 'entrypoint',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
         MigrateSlot(
           tfName: 'environment',
           dartName: 'environment',
@@ -74433,6 +75336,15 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           required: false,
           dartType: 'String',
         ),
+        MigrateSlot(
+          tfName: 'overrides',
+          dartName: 'overrides',
+          kind: MigrateSlotKind.helper,
+          required: false,
+          repeated: true,
+          wrapped: false,
+          helper: 'ZeroTrustAccessApplicationOverrides',
+        ),
       ],
     ),
     'ZeroTrustAccessApplicationDevicePosture': MigrateHelper(
@@ -74946,6 +75858,25 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'ZeroTrustAccessApplicationOverrides': MigrateHelper(
+      className: 'ZeroTrustAccessApplicationOverrides',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'behavior',
+          dartName: 'behavior',
+          kind: MigrateSlotKind.enumValue,
+          required: true,
+          dartType: 'ZeroTrustAccessApplicationBehavior',
+        ),
+        MigrateSlot(
+          tfName: 'path_pattern',
+          dartName: 'pathPattern',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          dartType: 'String',
+        ),
+      ],
+    ),
     'ZeroTrustAccessApplicationPolicies': MigrateHelper(
       className: 'ZeroTrustAccessApplicationPolicies',
       slots: <MigrateSlot>[
@@ -74981,6 +75912,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'num',
+        ),
+        MigrateSlot(
+          tfName: 'session_duration',
+          dartName: 'sessionDuration',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'connection_rules',
@@ -77322,6 +78260,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'num',
         ),
         MigrateSlot(
+          tfName: 'metadata_url',
+          dartName: 'metadataUrl',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'okta_account',
           dartName: 'oktaAccount',
           kind: MigrateSlotKind.scalar,
@@ -79547,14 +80492,14 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           tfName: 'allowed',
           dartName: 'allowed',
           kind: MigrateSlotKind.scalar,
-          required: true,
+          required: false,
           dartType: 'List<String>',
         ),
         MigrateSlot(
           tfName: 'default',
           dartName: 'defaultCase',
           kind: MigrateSlotKind.scalar,
-          required: true,
+          required: false,
           dartType: 'String',
         ),
       ],
@@ -81333,6 +82278,15 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           helper: 'ZeroTrustGatewaySettingsProtocolDetection',
         ),
         MigrateSlot(
+          tfName: 'regions',
+          dartName: 'regions',
+          kind: MigrateSlotKind.helper,
+          required: false,
+          keyed: true,
+          wrapped: false,
+          helper: 'ZeroTrustGatewaySettingsRegions',
+        ),
+        MigrateSlot(
           tfName: 'sandbox',
           dartName: 'sandbox',
           kind: MigrateSlotKind.helper,
@@ -81675,6 +82629,27 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'ZeroTrustGatewaySettingsRegions': MigrateHelper(
+      className: 'ZeroTrustGatewaySettingsRegions',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'certificate',
+          dartName: 'certificate',
+          kind: MigrateSlotKind.helper,
+          required: false,
+          wrapped: false,
+          helper: 'ZeroTrustGatewaySettingsCertificate',
+        ),
+        MigrateSlot(
+          tfName: 'tls_decrypt',
+          dartName: 'tlsDecrypt',
+          kind: MigrateSlotKind.helper,
+          required: false,
+          wrapped: false,
+          helper: 'ZeroTrustGatewaySettingsTlsDecrypt',
+        ),
+      ],
+    ),
     'ZeroTrustGatewaySettingsSandbox': MigrateHelper(
       className: 'ZeroTrustGatewaySettingsSandbox',
       slots: <MigrateSlot>[
@@ -81896,10 +82871,17 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
           dartType: 'bool',
         ),
         MigrateSlot(
+          tfName: 'points',
+          dartName: 'points',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'num',
+        ),
+        MigrateSlot(
           tfName: 'risk_level',
           dartName: 'riskLevel',
           kind: MigrateSlotKind.enumValue,
-          required: true,
+          required: false,
           dartType: 'ZeroTrustRiskBehaviorRiskLevel',
         ),
       ],
@@ -82486,21 +83468,6 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         'not-applicable': 'notApplicable',
       },
     ),
-    'AccountSubscriptionRatePlanId': MigrateEnum(
-      name: 'AccountSubscriptionRatePlanId',
-      members: <String, String>{
-        'free': 'free',
-        'lite': 'lite',
-        'pro': 'pro',
-        'pro_plus': 'proPlus',
-        'business': 'business',
-        'enterprise': 'enterprise',
-        'partners_free': 'partnersFree',
-        'partners_pro': 'partnersPro',
-        'partners_business': 'partnersBusiness',
-        'partners_enterprise': 'partnersEnterprise',
-      },
-    ),
     'AccountTokenEffect': MigrateEnum(
       name: 'AccountTokenEffect',
       members: <String, String>{'allow': 'allow', 'deny': 'deny'},
@@ -82654,6 +83621,15 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
       name: 'AiGatewayWorkersAiBillingMode',
       members: <String, String>{'postpaid': 'postpaid', 'unified': 'unified'},
     ),
+    'AiSearchInstanceBrowserRenderingWaitUntil': MigrateEnum(
+      name: 'AiSearchInstanceBrowserRenderingWaitUntil',
+      members: <String, String>{
+        'load': 'load',
+        'domcontentloaded': 'domcontentloaded',
+        'networkidle0': 'networkidle0',
+        'networkidle2': 'networkidle2',
+      },
+    ),
     'AiSearchInstanceCacheThreshold': MigrateEnum(
       name: 'AiSearchInstanceCacheThreshold',
       members: <String, String>{
@@ -82713,9 +83689,22 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
       name: 'AiSearchInstanceTechnique',
       members: <String, String>{'fixed': 'fixed', 'sliding': 'sliding'},
     ),
+    'AiSearchInstanceTemplate': MigrateEnum(
+      name: 'AiSearchInstanceTemplate',
+      members: <String, String>{
+        'labelled': 'labelled',
+        'content_only': 'contentOnly',
+        'key_value': 'keyValue',
+        'json': 'json',
+      },
+    ),
     'AiSearchInstanceType': MigrateEnum(
       name: 'AiSearchInstanceType',
-      members: <String, String>{'r2': 'r2', 'web-crawler': 'webCrawler'},
+      members: <String, String>{
+        'r2': 'r2',
+        'web-crawler': 'webCrawler',
+        'd1': 'd1',
+      },
     ),
     'AiSearchNamespaceTechnique': MigrateEnum(
       name: 'AiSearchNamespaceTechnique',
@@ -83631,6 +84620,8 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         'content': 'content',
         'ttl': 'ttl',
         'proxied': 'proxied',
+        'created_on': 'createdOn',
+        'modified_on': 'modifiedOn',
       },
     ),
     'DataDnsRecordTagMatch': MigrateEnum(
@@ -83653,6 +84644,8 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         'content': 'content',
         'ttl': 'ttl',
         'proxied': 'proxied',
+        'created_on': 'createdOn',
+        'modified_on': 'modifiedOn',
       },
     ),
     'DataDnsRecordsTagMatch': MigrateEnum(
@@ -85616,6 +86609,17 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         'origin_controlled': 'originControlled',
       },
     ),
+    'NotificationPolicyAlertTriggerPreferencesOperator': MigrateEnum(
+      name: 'NotificationPolicyAlertTriggerPreferencesOperator',
+      members: <String, String>{
+        '<': 'lt',
+        '>': 'gt',
+        '<=': 'lte',
+        '>=': 'gte',
+        '==': 'eq',
+        '!=': 'ne',
+      },
+    ),
     'NotificationPolicyAlertType': MigrateEnum(
       name: 'NotificationPolicyAlertType',
       members: <String, String>{
@@ -85625,7 +86629,10 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         'advanced_ddos_attack_l4_alert': 'advancedDdosAttackL4Alert',
         'advanced_ddos_attack_l7_alert': 'advancedDdosAttackL7Alert',
         'advanced_http_alert_error': 'advancedHttpAlertError',
+        'attack_lifecycle': 'attackLifecycle',
+        'bgp_advertisement_change': 'bgpAdvertisementChange',
         'bgp_hijack_notification': 'bgpHijackNotification',
+        'billing_budget_alert': 'billingBudgetAlert',
         'billing_usage_alert': 'billingUsageAlert',
         'block_notification_block_removed': 'blockNotificationBlockRemoved',
         'block_notification_new_block': 'blockNotificationNewBlock',
@@ -85633,19 +86640,28 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         'bot_traffic_basic_alert': 'botTrafficBasicAlert',
         'brand_protection_alert': 'brandProtectionAlert',
         'brand_protection_digest': 'brandProtectionDigest',
+        'casb_weekly_digest': 'casbWeeklyDigest',
         'clickhouse_alert_fw_anomaly': 'clickhouseAlertFwAnomaly',
         'clickhouse_alert_fw_ent_anomaly': 'clickhouseAlertFwEntAnomaly',
+        'closed_port_scan_alert': 'closedPortScanAlert',
         'cloudforce_one_request_notification':
             'cloudforceOneRequestNotification',
+        'cmd_managed_defense_notification': 'cmdManagedDefenseNotification',
         'cni_maintenance_notification': 'cniMaintenanceNotification',
+        'containers_security_alert': 'containersSecurityAlert',
         'custom_analytics': 'customAnalytics',
         'custom_bot_detection_alert': 'customBotDetectionAlert',
         'custom_ssl_certificate_event_type': 'customSslCertificateEventType',
         'dedicated_ssl_certificate_event_type':
             'dedicatedSslCertificateEventType',
         'device_connectivity_anomaly_alert': 'deviceConnectivityAnomalyAlert',
+        'dex_device_connectivity_alert': 'dexDeviceConnectivityAlert',
+        'dex_synthetic_test_availability_alert':
+            'dexSyntheticTestAvailabilityAlert',
+        'dex_synthetic_test_latency_alert': 'dexSyntheticTestLatencyAlert',
         'dos_attack_l4': 'dosAttackL4',
         'dos_attack_l7': 'dosAttackL7',
+        'executive_communications': 'executiveCommunications',
         'expiring_service_token_alert': 'expiringServiceTokenAlert',
         'failing_logpush_job_disabled_alert': 'failingLogpushJobDisabledAlert',
         'fbm_auto_advertisement': 'fbmAutoAdvertisement',
@@ -85659,15 +86675,21 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         'image_notification': 'imageNotification',
         'image_resizing_notification': 'imageResizingNotification',
         'incident_alert': 'incidentAlert',
+        'leaked_service_token_alert': 'leakedServiceTokenAlert',
         'load_balancing_health_alert': 'loadBalancingHealthAlert',
         'load_balancing_pool_enablement_alert':
             'loadBalancingPoolEnablementAlert',
+        'log_explorer_ingest_rate_limit': 'logExplorerIngestRateLimit',
+        'log_explorer_scheduled_query_results_alert':
+            'logExplorerScheduledQueryResultsAlert',
         'logo_match_alert': 'logoMatchAlert',
+        'magic_endpoint_healthcheck_alert': 'magicEndpointHealthcheckAlert',
         'magic_tunnel_health_check_event': 'magicTunnelHealthCheckEvent',
         'magic_wan_tunnel_health': 'magicWanTunnelHealth',
         'maintenance_event_notification': 'maintenanceEventNotification',
         'mtls_certificate_store_certificate_expiration_type':
             'mtlsCertificateStoreCertificateExpirationType',
+        'open_port_scan_alert': 'openPortScanAlert',
         'pages_event_alert': 'pagesEventAlert',
         'radar_notification': 'radarNotification',
         'real_origin_monitoring': 'realOriginMonitoring',
@@ -85693,6 +86715,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
             'secondaryDnsZoneValidationWarning',
         'security_insights_alert': 'securityInsightsAlert',
         'sentinel_alert': 'sentinelAlert',
+        'stakeout_credential_leak_alert': 'stakeoutCredentialLeakAlert',
+        'stakeout_saved_query_daily_digest_alert':
+            'stakeoutSavedQueryDailyDigestAlert',
+        'stakeout_saved_query_immediate_alert':
+            'stakeoutSavedQueryImmediateAlert',
         'stream_live_notifications': 'streamLiveNotifications',
         'synthetic_test_latency_alert': 'syntheticTestLatencyAlert',
         'synthetic_test_low_availability_alert':
@@ -85702,6 +86729,11 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         'tunnel_update_event': 'tunnelUpdateEvent',
         'universal_ssl_event_type': 'universalSslEventType',
         'web_analytics_metrics_update': 'webAnalyticsMetricsUpdate',
+        'workers_for_platforms_security_alert':
+            'workersForPlatformsSecurityAlert',
+        'workers_observability_alert': 'workersObservabilityAlert',
+        'workers_observability_real_time_issue':
+            'workersObservabilityRealTimeIssue',
         'zone_aop_custom_certificate_expiration_type':
             'zoneAopCustomCertificateExpirationType',
       },
@@ -85713,6 +86745,13 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         'INCIDENT_IMPACT_MINOR': 'incidentImpactMinor',
         'INCIDENT_IMPACT_MAJOR': 'incidentImpactMajor',
         'INCIDENT_IMPACT_CRITICAL': 'incidentImpactCritical',
+      },
+    ),
+    'NotificationPolicySource': MigrateEnum(
+      name: 'NotificationPolicySource',
+      members: <String, String>{
+        'workers_analytics_engine': 'workersAnalyticsEngine',
+        'sql_api': 'sqlApi',
       },
     ),
     'NotificationPolicyTrafficExclusions': MigrateEnum(
@@ -86492,6 +87531,18 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
       name: 'SchemaValidationSettingsValidationOverrideMitigationAction',
       members: <String, String>{'none': 'none'},
     ),
+    'SecretsStoreSecretScopes': MigrateEnum(
+      name: 'SecretsStoreSecretScopes',
+      members: <String, String>{
+        'workers': 'workers',
+        'ai_gateway': 'aiGateway',
+        'dex': 'dex',
+        'access': 'access',
+        'containers': 'containers',
+        'websearch': 'websearch',
+        'agents': 'agents',
+      },
+    ),
     'ShareIncludeTagsFrom': MigrateEnum(
       name: 'ShareIncludeTagsFrom',
       members: <String, String>{'api': 'api', 'mirror': 'mirror'},
@@ -86625,26 +87676,12 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         'interactive': 'interactive',
       },
     ),
-    'TurnstileWidgetDirection': MigrateEnum(
-      name: 'TurnstileWidgetDirection',
-      members: <String, String>{'asc': 'asc', 'desc': 'desc'},
-    ),
     'TurnstileWidgetMode': MigrateEnum(
       name: 'TurnstileWidgetMode',
       members: <String, String>{
         'non-interactive': 'nonInteractive',
         'invisible': 'invisible',
         'managed': 'managed',
-      },
-    ),
-    'TurnstileWidgetOrder': MigrateEnum(
-      name: 'TurnstileWidgetOrder',
-      members: <String, String>{
-        'id': 'id',
-        'sitekey': 'sitekey',
-        'name': 'name',
-        'created_on': 'createdOn',
-        'modified_on': 'modifiedOn',
       },
     ),
     'TurnstileWidgetRegion': MigrateEnum(
@@ -87076,6 +88113,7 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         'wasm_module': 'wasmModule',
         'vpc_service': 'vpcService',
         'vpc_network': 'vpcNetwork',
+        'worker_loader': 'workerLoader',
       },
     ),
     'WorkersScriptUsageModel': MigrateEnum(
@@ -87159,6 +88197,10 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
     'ZeroTrustAccessApplicationAuthType': MigrateEnum(
       name: 'ZeroTrustAccessApplicationAuthType',
       members: <String, String>{'saml': 'saml', 'oidc': 'oidc'},
+    ),
+    'ZeroTrustAccessApplicationBehavior': MigrateEnum(
+      name: 'ZeroTrustAccessApplicationBehavior',
+      members: <String, String>{'public': 'public'},
     ),
     'ZeroTrustAccessApplicationDecision': MigrateEnum(
       name: 'ZeroTrustAccessApplicationDecision',
@@ -87476,6 +88518,8 @@ const MigrateManifest cloudflareMigrateManifest = MigrateManifest(
         'notapplicable': 'notapplicable',
         'ingraceperiod': 'ingraceperiod',
         'error': 'error',
+        'conflict': 'conflict',
+        'configmanager': 'configmanager',
       },
     ),
     'ZeroTrustDevicePostureRuleCountOperator': MigrateEnum(

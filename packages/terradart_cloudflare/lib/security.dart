@@ -50,6 +50,9 @@ export 'src/data/cloudflare_page_shield_scripts_list.dart'
         DataPageShieldScriptsListOrderBy,
         DataPageShieldScriptsListStatus;
 export 'src/data/cloudflare_rate_limit.dart' show DataCloudflareRateLimit;
+export 'src/data/cloudflare_security_insights_configuration.dart'
+    show DataCloudflareSecurityInsightsConfiguration;
+export 'src/data/cloudflare_security_txt.dart' show DataCloudflareSecurityTxt;
 export 'src/data/cloudflare_user_agent_blocking_rule.dart'
     show DataCloudflareUserAgentBlockingRule, DataUserAgentBlockingRuleFilter;
 export 'src/data/cloudflare_vulnerability_scanner_credential.dart'
@@ -64,6 +67,8 @@ export 'src/data/cloudflare_vulnerability_scanner_target_environment.dart'
     show DataCloudflareVulnerabilityScannerTargetEnvironment;
 export 'src/data/cloudflare_vulnerability_scanner_target_environments.dart'
     show DataCloudflareVulnerabilityScannerTargetEnvironments;
+export 'src/data/cloudflare_waf_payload_logging_key.dart'
+    show DataCloudflareWafPayloadLoggingKey;
 export 'src/security/cloudflare_bot_management.dart'
     show
         BotManagementAiAgents,
@@ -112,6 +117,9 @@ export 'src/security/cloudflare_rate_limit.dart'
         RateLimitMode,
         RateLimitOp,
         RateLimitRequest;
+export 'src/security/cloudflare_security_insights_configuration.dart'
+    show CloudflareSecurityInsightsConfiguration;
+export 'src/security/cloudflare_security_txt.dart' show CloudflareSecurityTxt;
 export 'src/security/cloudflare_user_agent_blocking_rule.dart'
     show
         CloudflareUserAgentBlockingRule,
@@ -129,3 +137,5 @@ export 'src/security/cloudflare_vulnerability_scanner_target_environment.dart'
         CloudflareVulnerabilityScannerTargetEnvironment,
         VulnerabilityScannerTargetEnvironmentTarget,
         VulnerabilityScannerTargetEnvironmentType;
+export 'src/security/cloudflare_waf_payload_logging_key.dart'
+    show CloudflareWafPayloadLoggingKey;

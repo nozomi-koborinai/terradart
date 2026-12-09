@@ -20,7 +20,7 @@ const Set<String> _cloudflarePagesProjectSensitive = <String>{
 ///
 /// Accepted Permissions
 ///
-/// - `Pages Read` - `Pages Write`
+/// - `Pages Metadata Read` - `Pages Read` - `Pages Write`
 final class DataCloudflarePagesProject extends Data {
   static const String tfType = 'cloudflare_pages_project';
 

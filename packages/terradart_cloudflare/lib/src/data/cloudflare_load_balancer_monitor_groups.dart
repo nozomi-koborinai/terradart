@@ -8,6 +8,11 @@ import '../account/cloudflare_account.dart' show CloudflareAccount;
 const Set<String> _cloudflareLoadBalancerMonitorGroupsSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_load_balancer_monitor_groups`.
+///
+/// Accepted Permissions
+///
+/// - `Load Balancing: Monitors and Pools Read` - `Load Balancing: Monitors and
+/// Pools Write`
 final class DataCloudflareLoadBalancerMonitorGroups extends Data {
   static const String tfType = 'cloudflare_load_balancer_monitor_groups';
 

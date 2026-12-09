@@ -12,7 +12,8 @@ const Set<String> _cloudflareR2DataCatalogSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Workers R2 Data Catalog Read` - `Workers R2 Data Catalog Write`
+/// - `Workers R2 Data Catalog Read` - `Workers R2 Data Catalog Write` -
+/// `Workers R2 SQL Read`
 final class DataCloudflareR2DataCatalog extends Data {
   static const String tfType = 'cloudflare_r2_data_catalog';
 
@@ -47,6 +48,9 @@ final class DataCloudflareR2DataCatalog extends Data {
 
   /// Reference to `bucket` attribute.
   TfRef<String> get bucket => TfRef.attribute<String>(this, 'bucket');
+
+  /// Reference to `catalog_uri` attribute.
+  TfRef<String> get catalogUri => TfRef.attribute<String>(this, 'catalog_uri');
 
   /// Reference to `credential_status` attribute.
   TfRef<String> get credentialStatus =>

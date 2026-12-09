@@ -13,19 +13,24 @@ const Set<String> _cloudflareD1DatabaseSensitive = <String>{};
 /// `cloudflare_d1_database` (derived from provider schema).
 @immutable
 final class DataD1DatabaseFilter {
-  const DataD1DatabaseFilter({this.name});
+  const DataD1DatabaseFilter({this.fields, this.name});
+
+  final TfArg<List<String>>? fields;
 
   final TfArg<String>? name;
 
   @internal
-  Map<String, Object?> encode() => {'name': ?name?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'fields': ?fields?.toTfJson(),
+    'name': ?name?.toTfJson(),
+  };
 }
 
 /// Factory wrapper for `cloudflare_d1_database`.
 ///
 /// Accepted Permissions
 ///
-/// - `D1 Read` - `D1 Write`
+/// - `AI Search Index Engine` - `D1 Metadata Read` - `D1 Read` - `D1 Write`
 final class DataCloudflareD1Database extends Data {
   static const String tfType = 'cloudflare_d1_database';
 

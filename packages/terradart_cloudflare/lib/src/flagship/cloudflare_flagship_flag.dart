@@ -332,7 +332,7 @@ final class CloudflareFlagshipFlag extends Resource {
     required TfArg<String> key,
     TfArg<Object?>? metadata,
     FlagshipFlagType? type,
-    required TfArg<Map<String, String>> variations,
+    required TfArg<Object?> variations,
     required List<FlagshipFlagRules> rules,
     super.lifecycle,
     super.dependsOn,
@@ -396,6 +396,5 @@ final class CloudflareFlagshipFlag extends Resource {
   TfRef<String> get type => TfRef.attribute<String>(this, 'type');
 
   /// Reference to `variations` attribute.
-  TfRef<Map<String, String>> get variations =>
-      TfRef.attribute<Map<String, String>>(this, 'variations');
+  TfRef<Object?> get variations => TfRef.attribute<Object?>(this, 'variations');
 }

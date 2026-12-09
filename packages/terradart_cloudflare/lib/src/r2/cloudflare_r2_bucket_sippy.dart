@@ -164,7 +164,7 @@ extension type const R2BucketSippySourceCloudProvider._(TfArg<String> _)
 ///
 /// Accepted Permissions
 ///
-/// - `Workers R2 Storage Write`
+/// - `Auto Rag Write Run Engine` - `Workers R2 Storage Write`
 final class CloudflareR2BucketSippy extends Resource {
   static const String tfType = 'cloudflare_r2_bucket_sippy';
 

@@ -724,7 +724,7 @@ extension type const PagesProjectPreviewDeploymentSetting._(TfArg<String> _)
 ///
 /// Accepted Permissions
 ///
-/// - `Pages Read` - `Pages Write`
+/// - `Pages Metadata Read` - `Pages Read` - `Pages Write`
 final class CloudflarePagesProject extends Resource {
   static const String tfType = 'cloudflare_pages_project';
 

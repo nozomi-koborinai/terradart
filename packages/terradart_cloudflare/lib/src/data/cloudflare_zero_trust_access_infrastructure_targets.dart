@@ -57,6 +57,10 @@ extension type const DataZeroTrustAccessInfrastructureTargetsOrder._(
 }
 
 /// Factory wrapper for `cloudflare_zero_trust_access_infrastructure_targets`.
+///
+/// Accepted Permissions
+///
+/// - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustAccessInfrastructureTargets extends Data {
   static const String tfType =
       'cloudflare_zero_trust_access_infrastructure_targets';

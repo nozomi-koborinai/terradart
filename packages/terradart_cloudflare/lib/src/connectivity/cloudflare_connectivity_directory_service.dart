@@ -136,6 +136,11 @@ final class ConnectivityDirectoryServiceTlsSettings {
 }
 
 /// Factory wrapper for `cloudflare_connectivity_directory_service`.
+///
+/// Accepted Permissions
+///
+/// - `Connectivity Directory Admin` - `Connectivity Directory Bind` -
+/// `Connectivity Directory Read`
 final class CloudflareConnectivityDirectoryService extends Resource {
   static const String tfType = 'cloudflare_connectivity_directory_service';
 

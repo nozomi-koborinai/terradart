@@ -23,7 +23,7 @@ const Set<String> _cloudflareStreamLiveInputSensitive = <String>{
 ///
 /// Accepted Permissions
 ///
-/// - `Stream Read` - `Stream Write`
+/// - `Stream Metadata Read` - `Stream Read` - `Stream Write`
 final class DataCloudflareStreamLiveInput extends Data {
   static const String tfType = 'cloudflare_stream_live_input';
 

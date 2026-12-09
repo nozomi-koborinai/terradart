@@ -38,6 +38,11 @@ final class LoadBalancerMonitorGroupMembers {
 }
 
 /// Factory wrapper for `cloudflare_load_balancer_monitor_group`.
+///
+/// Accepted Permissions
+///
+/// - `Load Balancing: Monitors and Pools Read` - `Load Balancing: Monitors and
+/// Pools Write`
 final class CloudflareLoadBalancerMonitorGroup extends Resource {
   static const String tfType = 'cloudflare_load_balancer_monitor_group';
 

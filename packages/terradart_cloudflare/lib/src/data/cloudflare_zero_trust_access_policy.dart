@@ -12,7 +12,10 @@ const Set<String> _cloudflareZeroTrustAccessPolicySensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Access: Apps and Policies Read` - `Access: Apps and Policies Write`
+/// - `Access: Apps and Policies Read` - `Access: Apps and Policies Write` -
+/// `Access: Policies Read` - `Access: Policies Write` - `Individual Access
+/// Policy Admin` - `Individual Access Policy Read` - `Zero Trust Read` - `Zero
+/// Trust Write`
 final class DataCloudflareZeroTrustAccessPolicy extends Data {
   static const String tfType = 'cloudflare_zero_trust_access_policy';
 

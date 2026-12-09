@@ -16,6 +16,7 @@ final class DataCloudflareRuleset extends Data {
   DataCloudflareRuleset(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
+    TfArg<bool>? includeRules,
     TfArg<String>? rulesetId,
     RefTo<CloudflareZone>? zoneId,
     super.dependsOn,
@@ -25,6 +26,7 @@ final class DataCloudflareRuleset extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': ?accountId?.encodeAs('id'),
+           'include_rules': ?includeRules,
            'ruleset_id': ?rulesetId,
            'zone_id': ?zoneId?.encodeAs('id'),
          },
@@ -62,6 +64,9 @@ final class DataCloudflareRuleset extends Data {
 
   /// Reference to `account_id` attribute.
   TfRef<String> get accountId => TfRef.attribute<String>(this, 'account_id');
+
+  /// Reference to `include_rules` attribute.
+  TfRef<bool> get includeRules => TfRef.attribute<bool>(this, 'include_rules');
 
   /// Reference to `ruleset_id` attribute.
   TfRef<String> get rulesetId => TfRef.attribute<String>(this, 'ruleset_id');

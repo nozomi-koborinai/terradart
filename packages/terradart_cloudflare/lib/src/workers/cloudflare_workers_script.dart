@@ -618,6 +618,9 @@ extension type const WorkersScriptType._(TfArg<String> _)
   static const wasmModule = WorkersScriptType._(TfArgLiteral('wasm_module'));
   static const vpcService = WorkersScriptType._(TfArgLiteral('vpc_service'));
   static const vpcNetwork = WorkersScriptType._(TfArgLiteral('vpc_network'));
+  static const workerLoader = WorkersScriptType._(
+    TfArgLiteral('worker_loader'),
+  );
 
   static const List<WorkersScriptType> values = [
     ai,
@@ -659,6 +662,7 @@ extension type const WorkersScriptType._(TfArg<String> _)
     wasmModule,
     vpcService,
     vpcNetwork,
+    workerLoader,
   ];
 }
 
@@ -697,22 +701,36 @@ extension type const WorkersScriptUsages._(TfArg<String> _)
 final class WorkersScriptOutbound {
   const WorkersScriptOutbound({this.params, this.worker});
 
-  final TfArg<List<String>>? params;
+  final List<WorkersScriptParams>? params;
 
   final WorkersScriptWorker? worker;
 
   @internal
   Map<String, Object?> encode() => {
-    'params': ?params?.toTfJson(),
+    if (params != null) 'params': [for (final e in params!) e.encode()],
     'worker': ?worker?.encode(),
   };
+}
+
+/// Typed helper for the `bindings.outbound.params` block of
+/// `cloudflare_workers_script` (derived from provider schema).
+@immutable
+final class WorkersScriptParams {
+  const WorkersScriptParams({required this.name});
+
+  final TfArg<String> name;
+
+  @internal
+  Map<String, Object?> encode() => {'name': name.toTfJson()};
 }
 
 /// Typed helper for the `bindings.outbound.worker` block of
 /// `cloudflare_workers_script` (derived from provider schema).
 @immutable
 final class WorkersScriptWorker {
-  const WorkersScriptWorker({this.environment, this.service});
+  const WorkersScriptWorker({this.entrypoint, this.environment, this.service});
+
+  final TfArg<String>? entrypoint;
 
   final TfArg<String>? environment;
 
@@ -720,6 +738,7 @@ final class WorkersScriptWorker {
 
   @internal
   Map<String, Object?> encode() => {
+    'entrypoint': ?entrypoint?.toTfJson(),
     'environment': ?environment?.toTfJson(),
     'service': ?service?.toTfJson(),
   };
@@ -1067,6 +1086,8 @@ final class WorkersScriptObservability {
   const WorkersScriptObservability({
     required this.enabled,
     this.headSamplingRate,
+    this.redactQueryString,
+    this.agents,
     this.issues,
     this.logs,
     this.traces,
@@ -1075,6 +1096,10 @@ final class WorkersScriptObservability {
   final TfArg<bool> enabled;
 
   final TfArg<num>? headSamplingRate;
+
+  final TfArg<bool>? redactQueryString;
+
+  final WorkersScriptAgents? agents;
 
   final WorkersScriptIssues? issues;
 
@@ -1086,9 +1111,35 @@ final class WorkersScriptObservability {
   Map<String, Object?> encode() => {
     'enabled': enabled.toTfJson(),
     'head_sampling_rate': ?headSamplingRate?.toTfJson(),
+    'redact_query_string': ?redactQueryString?.toTfJson(),
+    'agents': ?agents?.encode(),
     'issues': ?issues?.encode(),
     'logs': ?logs?.encode(),
     'traces': ?traces?.encode(),
+  };
+}
+
+/// Typed helper for the `observability.agents` block of
+/// `cloudflare_workers_script` (derived from provider schema).
+@immutable
+final class WorkersScriptAgents {
+  const WorkersScriptAgents({
+    this.enabled,
+    this.headSamplingRate,
+    this.persist,
+  });
+
+  final TfArg<bool>? enabled;
+
+  final TfArg<num>? headSamplingRate;
+
+  final TfArg<bool>? persist;
+
+  @internal
+  Map<String, Object?> encode() => {
+    'enabled': ?enabled?.toTfJson(),
+    'head_sampling_rate': ?headSamplingRate?.toTfJson(),
+    'persist': ?persist?.toTfJson(),
   };
 }
 
@@ -1218,12 +1269,32 @@ final class WorkersScriptPackageDependencies {
 /// `cloudflare_workers_script` (derived from provider schema).
 @immutable
 final class WorkersScriptPlacement {
-  const WorkersScriptPlacement({this.mode});
+  const WorkersScriptPlacement({
+    this.host,
+    this.hostname,
+    this.mode,
+    this.region,
+    this.target,
+  });
+
+  final TfArg<String>? host;
+
+  final TfArg<String>? hostname;
 
   final WorkersScriptPlacementMode? mode;
 
+  final TfArg<String>? region;
+
+  final List<WorkersScriptTarget>? target;
+
   @internal
-  Map<String, Object?> encode() => {'mode': ?mode?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'host': ?host?.toTfJson(),
+    'hostname': ?hostname?.toTfJson(),
+    'mode': ?mode?.toTfJson(),
+    'region': ?region?.toTfJson(),
+    if (target != null) 'target': [for (final e in target!) e.encode()],
+  };
 }
 
 /// `mode` — derived from the provider schema description.
@@ -1241,6 +1312,26 @@ extension type const WorkersScriptPlacementMode._(TfArg<String> _)
   );
 
   static const List<WorkersScriptPlacementMode> values = [smart, targeted];
+}
+
+/// Typed helper for the `placement.target` block of
+/// `cloudflare_workers_script` (derived from provider schema).
+@immutable
+final class WorkersScriptTarget {
+  const WorkersScriptTarget({this.host, this.hostname, this.region});
+
+  final TfArg<String>? host;
+
+  final TfArg<String>? hostname;
+
+  final TfArg<String>? region;
+
+  @internal
+  Map<String, Object?> encode() => {
+    'host': ?host?.toTfJson(),
+    'hostname': ?hostname?.toTfJson(),
+    'region': ?region?.toTfJson(),
+  };
 }
 
 /// Typed helper for the `tail_consumers` block of

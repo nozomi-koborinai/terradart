@@ -9,6 +9,10 @@ import '../account/cloudflare_account.dart' show CloudflareAccount;
 const Set<String> _cloudflareZeroTrustGatewaySettingsSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_zero_trust_gateway_settings`.
+///
+/// Accepted Permissions
+///
+/// - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustGatewaySettings extends Data {
   static const String tfType = 'cloudflare_zero_trust_gateway_settings';
 

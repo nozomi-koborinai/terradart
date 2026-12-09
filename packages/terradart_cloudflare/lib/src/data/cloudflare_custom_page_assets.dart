@@ -9,6 +9,12 @@ import '../zone/cloudflare_zone.dart' show CloudflareZone;
 const Set<String> _cloudflareCustomPageAssetsSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_custom_page_assets`.
+///
+/// Accepted Permissions
+///
+/// - `Account Custom Asset Read` - `Account Custom Asset Write` - `Account
+/// Custom Error Rules Read` - `Account Custom Error Rules Write` - `Account
+/// Custom Pages Read` - `Account Custom Pages Write`
 final class DataCloudflareCustomPageAssets extends Data {
   static const String tfType = 'cloudflare_custom_page_assets';
 

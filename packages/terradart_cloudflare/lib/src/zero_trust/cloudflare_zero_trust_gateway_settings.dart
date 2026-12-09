@@ -27,6 +27,7 @@ final class ZeroTrustGatewaySettings {
     this.hostSelector,
     this.inspection,
     this.protocolDetection,
+    this.regions,
     this.sandbox,
     this.tlsDecrypt,
   });
@@ -57,6 +58,8 @@ final class ZeroTrustGatewaySettings {
 
   final ZeroTrustGatewaySettingsProtocolDetection? protocolDetection;
 
+  final Map<String, ZeroTrustGatewaySettingsRegions>? regions;
+
   final ZeroTrustGatewaySettingsSandbox? sandbox;
 
   final ZeroTrustGatewaySettingsTlsDecrypt? tlsDecrypt;
@@ -76,6 +79,8 @@ final class ZeroTrustGatewaySettings {
     'host_selector': ?hostSelector?.encode(),
     'inspection': ?inspection?.encode(),
     'protocol_detection': ?protocolDetection?.encode(),
+    if (regions != null)
+      'regions': {for (final e in regions!.entries) e.key: e.value.encode()},
     'sandbox': ?sandbox?.encode(),
     'tls_decrypt': ?tlsDecrypt?.encode(),
   };
@@ -308,6 +313,7 @@ final class ZeroTrustGatewaySettingsBrowserIsolation {
 
 /// Typed helper for the `settings.certificate` block of
 /// `cloudflare_zero_trust_gateway_settings` (derived from provider schema).
+/// Shared by every block of this shape in the resource.
 @immutable
 final class ZeroTrustGatewaySettingsCertificate {
   const ZeroTrustGatewaySettingsCertificate({required this.id});
@@ -431,6 +437,36 @@ final class ZeroTrustGatewaySettingsProtocolDetection {
   Map<String, Object?> encode() => {'enabled': ?enabled?.toTfJson()};
 }
 
+/// Typed helper for the `settings.regions` block of
+/// `cloudflare_zero_trust_gateway_settings` (derived from provider schema).
+@immutable
+final class ZeroTrustGatewaySettingsRegions {
+  const ZeroTrustGatewaySettingsRegions({this.certificate, this.tlsDecrypt});
+
+  final ZeroTrustGatewaySettingsCertificate? certificate;
+
+  final ZeroTrustGatewaySettingsTlsDecrypt? tlsDecrypt;
+
+  @internal
+  Map<String, Object?> encode() => {
+    'certificate': ?certificate?.encode(),
+    'tls_decrypt': ?tlsDecrypt?.encode(),
+  };
+}
+
+/// Typed helper for the `settings.tls_decrypt` block of
+/// `cloudflare_zero_trust_gateway_settings` (derived from provider schema).
+/// Shared by every block of this shape in the resource.
+@immutable
+final class ZeroTrustGatewaySettingsTlsDecrypt {
+  const ZeroTrustGatewaySettingsTlsDecrypt({this.enabled});
+
+  final TfArg<bool>? enabled;
+
+  @internal
+  Map<String, Object?> encode() => {'enabled': ?enabled?.toTfJson()};
+}
+
 /// Typed helper for the `settings.sandbox` block of
 /// `cloudflare_zero_trust_gateway_settings` (derived from provider schema).
 @immutable
@@ -471,19 +507,11 @@ extension type const ZeroTrustGatewaySettingsFallbackAction._(TfArg<String> _)
   ];
 }
 
-/// Typed helper for the `settings.tls_decrypt` block of
-/// `cloudflare_zero_trust_gateway_settings` (derived from provider schema).
-@immutable
-final class ZeroTrustGatewaySettingsTlsDecrypt {
-  const ZeroTrustGatewaySettingsTlsDecrypt({this.enabled});
-
-  final TfArg<bool>? enabled;
-
-  @internal
-  Map<String, Object?> encode() => {'enabled': ?enabled?.toTfJson()};
-}
-
 /// Factory wrapper for `cloudflare_zero_trust_gateway_settings`.
+///
+/// Accepted Permissions
+///
+/// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustGatewaySettings extends Resource {
   static const String tfType = 'cloudflare_zero_trust_gateway_settings';
 

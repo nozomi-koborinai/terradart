@@ -44,6 +44,11 @@ extension type const DataAiSearchInstancesOrderByDirection._(TfArg<String> _)
 }
 
 /// Factory wrapper for `cloudflare_ai_search_instances`.
+///
+/// Accepted Permissions
+///
+/// - `AI Search Metadata Read` - `AI Search Read` - `AI Search Write` - `Auto
+/// Rag Read` - `Auto Rag Write`
 final class DataCloudflareAiSearchInstances extends Data {
   static const String tfType = 'cloudflare_ai_search_instances';
 

@@ -58,6 +58,10 @@ final class ZeroTrustListItems {
 }
 
 /// Factory wrapper for `cloudflare_zero_trust_list`.
+///
+/// Accepted Permissions
+///
+/// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustList extends Resource {
   static const String tfType = 'cloudflare_zero_trust_list';
 

@@ -55,6 +55,9 @@ final class DataCloudflarePipeline extends Data {
   /// Reference to `modified_at` attribute.
   TfRef<String> get modifiedAt => TfRef.attribute<String>(this, 'modified_at');
 
+  /// Reference to `outdated` attribute.
+  TfRef<bool> get outdated => TfRef.attribute<bool>(this, 'outdated');
+
   /// Reference to `sql` attribute.
   TfRef<String> get sql => TfRef.attribute<String>(this, 'sql');
 

@@ -22,6 +22,11 @@ final class DataAiSearchTokenFilter {
 }
 
 /// Factory wrapper for `cloudflare_ai_search_token`.
+///
+/// Accepted Permissions
+///
+/// - `AI Search Metadata Read` - `AI Search Read` - `AI Search Write` - `Auto
+/// Rag Read` - `Auto Rag Write`
 final class DataCloudflareAiSearchToken extends Data {
   static const String tfType = 'cloudflare_ai_search_token';
 

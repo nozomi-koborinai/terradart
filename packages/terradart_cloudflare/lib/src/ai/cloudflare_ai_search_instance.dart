@@ -64,8 +64,9 @@ extension type const AiSearchInstanceType._(TfArg<String> _)
 
   static const r2 = AiSearchInstanceType._(TfArgLiteral('r2'));
   static const webCrawler = AiSearchInstanceType._(TfArgLiteral('web-crawler'));
+  static const d1 = AiSearchInstanceType._(TfArgLiteral('d1'));
 
-  static const List<AiSearchInstanceType> values = [r2, webCrawler];
+  static const List<AiSearchInstanceType> values = [r2, webCrawler, d1];
 }
 
 /// Typed helper for the `custom_metadata` block of
@@ -130,7 +131,13 @@ final class AiSearchInstanceIndexMethod {
 /// `cloudflare_ai_search_instance` (derived from provider schema).
 @immutable
 final class AiSearchInstanceIndexingOptions {
-  const AiSearchInstanceIndexingOptions({this.keywordTokenizer, this.useOcr});
+  const AiSearchInstanceIndexingOptions({
+    this.fileSummary,
+    this.keywordTokenizer,
+    this.useOcr,
+  });
+
+  final TfArg<bool>? fileSummary;
 
   final AiSearchInstanceKeywordTokenizer? keywordTokenizer;
 
@@ -138,6 +145,7 @@ final class AiSearchInstanceIndexingOptions {
 
   @internal
   Map<String, Object?> encode() => {
+    'file_summary': ?fileSummary?.toTfJson(),
     'keyword_tokenizer': ?keywordTokenizer?.toTfJson(),
     'use_ocr': ?useOcr?.toTfJson(),
   };
@@ -440,6 +448,7 @@ final class AiSearchInstanceSourceParams {
     this.includeItems,
     this.prefix,
     this.r2Jurisdiction,
+    this.d1,
     this.webCrawler,
   });
 
@@ -451,6 +460,8 @@ final class AiSearchInstanceSourceParams {
 
   final TfArg<String>? r2Jurisdiction;
 
+  final AiSearchInstanceD1? d1;
+
   final AiSearchInstanceWebCrawler? webCrawler;
 
   @internal
@@ -459,8 +470,49 @@ final class AiSearchInstanceSourceParams {
     'include_items': ?includeItems?.toTfJson(),
     'prefix': ?prefix?.toTfJson(),
     'r2_jurisdiction': ?r2Jurisdiction?.toTfJson(),
+    'd1': ?d1?.encode(),
     'web_crawler': ?webCrawler?.encode(),
   };
+}
+
+/// Typed helper for the `source_params.d1` block of
+/// `cloudflare_ai_search_instance` (derived from provider schema).
+@immutable
+final class AiSearchInstanceD1 {
+  const AiSearchInstanceD1({required this.query, this.template});
+
+  final TfArg<String> query;
+
+  final AiSearchInstanceTemplate? template;
+
+  @internal
+  Map<String, Object?> encode() => {
+    'query': query.toTfJson(),
+    'template': ?template?.toTfJson(),
+  };
+}
+
+/// `template` — derived from the provider schema description.
+extension type const AiSearchInstanceTemplate._(TfArg<String> _)
+    implements TfArg<String> {
+  AiSearchInstanceTemplate.variable(String name) : this._(TfArg.variable(name));
+  AiSearchInstanceTemplate.expression(String template)
+    : this._(TfArg.expression(template));
+  const AiSearchInstanceTemplate.arg(TfArg<String> arg) : this._(arg);
+
+  static const labelled = AiSearchInstanceTemplate._(TfArgLiteral('labelled'));
+  static const contentOnly = AiSearchInstanceTemplate._(
+    TfArgLiteral('content_only'),
+  );
+  static const keyValue = AiSearchInstanceTemplate._(TfArgLiteral('key_value'));
+  static const json = AiSearchInstanceTemplate._(TfArgLiteral('json'));
+
+  static const List<AiSearchInstanceTemplate> values = [
+    labelled,
+    contentOnly,
+    keyValue,
+    json,
+  ];
 }
 
 /// Typed helper for the `source_params.web_crawler` block of
@@ -570,12 +622,15 @@ extension type const AiSearchInstanceDiscoverOptionsSource._(TfArg<String> _)
 @immutable
 final class AiSearchInstanceParseOptions {
   const AiSearchInstanceParseOptions({
+    this.browserRenderingWaitUntil,
     this.includeHeaders,
     this.includeImages,
     this.specificSitemaps,
     this.useBrowserRendering,
     this.contentSelector,
   });
+
+  final AiSearchInstanceBrowserRenderingWaitUntil? browserRenderingWaitUntil;
 
   final TfArg<Map<String, String>>? includeHeaders;
 
@@ -589,6 +644,7 @@ final class AiSearchInstanceParseOptions {
 
   @internal
   Map<String, Object?> encode() => {
+    'browser_rendering_wait_until': ?browserRenderingWaitUntil?.toTfJson(),
     'include_headers': ?includeHeaders?.toTfJson(),
     'include_images': ?includeImages?.toTfJson(),
     'specific_sitemaps': ?specificSitemaps?.toTfJson(),
@@ -596,6 +652,39 @@ final class AiSearchInstanceParseOptions {
     if (contentSelector != null)
       'content_selector': [for (final e in contentSelector!) e.encode()],
   };
+}
+
+/// `browser_rendering_wait_until` — derived from the provider schema description.
+extension type const AiSearchInstanceBrowserRenderingWaitUntil._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  AiSearchInstanceBrowserRenderingWaitUntil.variable(String name)
+    : this._(TfArg.variable(name));
+  AiSearchInstanceBrowserRenderingWaitUntil.expression(String template)
+    : this._(TfArg.expression(template));
+  const AiSearchInstanceBrowserRenderingWaitUntil.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const load = AiSearchInstanceBrowserRenderingWaitUntil._(
+    TfArgLiteral('load'),
+  );
+  static const domcontentloaded = AiSearchInstanceBrowserRenderingWaitUntil._(
+    TfArgLiteral('domcontentloaded'),
+  );
+  static const networkidle0 = AiSearchInstanceBrowserRenderingWaitUntil._(
+    TfArgLiteral('networkidle0'),
+  );
+  static const networkidle2 = AiSearchInstanceBrowserRenderingWaitUntil._(
+    TfArgLiteral('networkidle2'),
+  );
+
+  static const List<AiSearchInstanceBrowserRenderingWaitUntil> values = [
+    load,
+    domcontentloaded,
+    networkidle0,
+    networkidle2,
+  ];
 }
 
 /// Typed helper for the `source_params.web_crawler.parse_options.content_selector` block of
@@ -619,6 +708,11 @@ final class AiSearchInstanceContentSelector {
 }
 
 /// Factory wrapper for `cloudflare_ai_search_instance`.
+///
+/// Accepted Permissions
+///
+/// - `AI Search Metadata Read` - `AI Search Read` - `AI Search Write` - `Auto
+/// Rag Read` - `Auto Rag Write`
 final class CloudflareAiSearchInstance extends Resource {
   static const String tfType = 'cloudflare_ai_search_instance';
 

@@ -12,7 +12,8 @@ const Set<String> _cloudflareCallsSfuAppSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Calls Read` - `Calls Write`
+/// - `Calls Read` - `Calls Write` - `Realtime` - `Realtime Admin` - `Realtime
+/// Read`
 final class DataCloudflareCallsSfuApp extends Data {
   static const String tfType = 'cloudflare_calls_sfu_app';
 

@@ -25,7 +25,8 @@ final class DataAiGatewayFilter {
 ///
 /// Accepted Permissions
 ///
-/// - `AI Gateway Read` - `AI Gateway Write`
+/// - `AI Gateway Metadata Read` - `AI Gateway Read` - `AI Gateway Write` - `AI
+/// Search Index Engine` - `Auto Rag Write Run Engine`
 final class DataCloudflareAiGateway extends Data {
   static const String tfType = 'cloudflare_ai_gateway';
 
@@ -83,6 +84,9 @@ final class DataCloudflareAiGateway extends Data {
   TfRef<String> get fedrampMode =>
       TfRef.attribute<String>(this, 'fedramp_mode');
 
+  /// Reference to `internal_id` attribute.
+  TfRef<String> get internalId => TfRef.attribute<String>(this, 'internal_id');
+
   /// Reference to `is_default` attribute.
   TfRef<bool> get isDefault => TfRef.attribute<bool>(this, 'is_default');
 
@@ -106,6 +110,10 @@ final class DataCloudflareAiGateway extends Data {
 
   /// Reference to `modified_at` attribute.
   TfRef<String> get modifiedAt => TfRef.attribute<String>(this, 'modified_at');
+
+  /// Reference to `multiprovider_enabled` attribute.
+  TfRef<bool> get multiproviderEnabled =>
+      TfRef.attribute<bool>(this, 'multiprovider_enabled');
 
   /// Reference to `rate_limiting_interval` attribute.
   TfRef<num> get rateLimitingInterval =>

@@ -40,7 +40,7 @@ final class ZeroTrustAccessMtlsHostnameSettings {
 /// Accepted Permissions
 ///
 /// - `Access: Mutual TLS Certificates Read` - `Access: Mutual TLS Certificates
-/// Write`
+/// Write` - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustAccessMtlsHostnameSettings extends Resource {
   static const String tfType =
       'cloudflare_zero_trust_access_mtls_hostname_settings';

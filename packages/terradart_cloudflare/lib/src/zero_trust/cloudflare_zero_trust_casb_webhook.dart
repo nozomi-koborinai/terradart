@@ -85,7 +85,7 @@ final class ZeroTrustCasbWebhookHeaders {
 ///
 /// Accepted Permissions
 ///
-/// - `Zero Trust Read` - `Zero Trust Write`
+/// - `CASB Read` - `CASB Write` - `Zero Trust Read` - `Zero Trust Write`
 ///
 /// CASB webhook: where a `CloudflareZeroTrustCasbPolicy` action sends
 /// its data. `signingSecret` is used only with the `HMAC-Signing`

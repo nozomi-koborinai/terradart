@@ -12,19 +12,20 @@ const Set<String> _cloudflareStreamKeySensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `Stream Read` - `Stream Write`
+/// - `Stream Metadata Read` - `Stream Read` - `Stream Write`
 final class DataCloudflareStreamKey extends Data {
   static const String tfType = 'cloudflare_stream_key';
 
   DataCloudflareStreamKey(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
+    TfArg<String>? keyId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'account_id': ?accountId?.encodeAs('id')},
+         argMap: {'account_id': ?accountId?.encodeAs('id'), 'key_id': ?keyId},
        );
 
   @override
@@ -41,9 +42,9 @@ final class DataCloudflareStreamKey extends Data {
   /// Reference to `created` attribute.
   TfRef<String> get created => TfRef.attribute<String>(this, 'created');
 
-  /// Reference to `key_id` attribute.
-  TfRef<String> get keyId => TfRef.attribute<String>(this, 'key_id');
-
   /// Reference to `account_id` attribute.
   TfRef<String> get accountId => TfRef.attribute<String>(this, 'account_id');
+
+  /// Reference to `key_id` attribute.
+  TfRef<String> get keyId => TfRef.attribute<String>(this, 'key_id');
 }

@@ -32,6 +32,9 @@ final class DataCloudflareZeroTrustDeviceSettings extends Data {
   RefTo<CloudflareZeroTrustDeviceSettings> get ref =>
       RefTo.read(this); // ignore: invalid_use_of_internal_member
 
+  /// Reference to `id` attribute.
+  TfRef<String> get id => TfRef.attribute<String>(this, 'id');
+
   /// Reference to `disable_for_time` attribute.
   TfRef<num> get disableForTime =>
       TfRef.attribute<num>(this, 'disable_for_time');

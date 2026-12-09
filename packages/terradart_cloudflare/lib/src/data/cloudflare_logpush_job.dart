@@ -58,6 +58,10 @@ final class DataCloudflareLogpushJob extends Data {
   TfRef<String> get destinationConf =>
       TfRef.attribute<String>(this, 'destination_conf');
 
+  /// Reference to `destination_name` attribute.
+  TfRef<String> get destinationName =>
+      TfRef.attribute<String>(this, 'destination_name');
+
   /// Reference to `enabled` attribute.
   TfRef<bool> get enabled => TfRef.attribute<bool>(this, 'enabled');
 

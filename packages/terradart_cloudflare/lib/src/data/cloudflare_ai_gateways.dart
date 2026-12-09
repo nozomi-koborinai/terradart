@@ -11,7 +11,8 @@ const Set<String> _cloudflareAiGatewaysSensitive = <String>{};
 ///
 /// Accepted Permissions
 ///
-/// - `AI Gateway Read` - `AI Gateway Write`
+/// - `AI Gateway Metadata Read` - `AI Gateway Read` - `AI Gateway Write` - `AI
+/// Search Index Engine` - `Auto Rag Write Run Engine`
 final class DataCloudflareAiGateways extends Data {
   static const String tfType = 'cloudflare_ai_gateways';
 
