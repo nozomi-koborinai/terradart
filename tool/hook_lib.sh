@@ -22,6 +22,13 @@ HOOK_HANDWRITTEN_PACKAGES=(
   packages/terradart_time
 )
 
+# Top-level directories outside packages/ whose Dart files are hand-written:
+# both the afterFileEdit hook and CI format_check.sh format all of them.
+HOOK_HANDWRITTEN_DIRS=(
+  tool
+  examples
+)
+
 # Packages `terradart wrap` generates into, filled from tool/providers.yaml
 # by hook_load_provider_lanes. Their generated files keep the format of
 # wrap's pinned dart_style (guarded byte-for-byte by `wrap --check`); only
@@ -80,16 +87,14 @@ hook_is_generated_dart() {
 }
 
 # SDK dart format applies: the hand-written packages, the hand-written files
-# of the provider packages, plus tool/ and examples/. [rel] is repo-relative;
-# [root] (default: cwd) resolves it for the generated-header check.
+# of the provider packages, plus HOOK_HANDWRITTEN_DIRS (tool/, examples/).
+# [rel] is repo-relative; [root] (default: cwd) resolves it for the
+# generated-header check.
 hook_is_handwritten_dart() {
-  local rel="$1" root="${2:-.}" pkg
+  local rel="$1" root="${2:-.}" dir pkg
   [[ "$rel" == *.dart ]] || return 1
-  case "$rel" in
-    tool/* | examples/*) return 0 ;;
-  esac
-  for pkg in "${HOOK_HANDWRITTEN_PACKAGES[@]}"; do
-    [[ "$rel" == "$pkg"/* ]] && return 0
+  for dir in "${HOOK_HANDWRITTEN_DIRS[@]}" "${HOOK_HANDWRITTEN_PACKAGES[@]}"; do
+    [[ "$rel" == "$dir"/* ]] && return 0
   done
   hook_load_provider_lanes
   for pkg in "${HOOK_PROVIDER_PACKAGES[@]}"; do
@@ -102,11 +107,12 @@ hook_is_handwritten_dart() {
 }
 
 # Prints the paths the format gate checks, one per line: every hand-written
-# package directory, tool/, then each tracked or untracked-but-not-ignored
-# hand-written Dart file of the provider packages. Run from the repo root.
+# package directory, HOOK_HANDWRITTEN_DIRS (tool/, examples/), then each
+# tracked or untracked-but-not-ignored hand-written Dart file of the provider
+# packages. Run from the repo root.
 hook_format_scope() {
   hook_load_provider_lanes
-  printf '%s\n' "${HOOK_HANDWRITTEN_PACKAGES[@]}" tool
+  printf '%s\n' "${HOOK_HANDWRITTEN_PACKAGES[@]}" "${HOOK_HANDWRITTEN_DIRS[@]}"
   local f
   git ls-files -z --cached --others --exclude-standard -- \
     "${HOOK_PROVIDER_PACKAGES[@]/%//*.dart}" |
