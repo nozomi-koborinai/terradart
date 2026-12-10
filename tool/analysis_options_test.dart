@@ -25,6 +25,8 @@ const _exampleRequiredLints = [
   'require_trailing_commas',
 ];
 
+const _cookbookRequiredLints = [..._exampleRequiredLints, 'unnecessary_ignore'];
+
 final _avoidPrintIgnore = RegExp(
   r'^//\s*ignore(?:_for_file)?:\s*(?:[^,\n]+,\s*)*avoid_print(?:\s*,|\s*$)',
 );
@@ -74,27 +76,23 @@ List<String> packageAnalysisOptionsViolations(
   return violations;
 }
 
-/// Violations in `examples/*/analysis_options.yaml`.
-///
-/// Every example package under `examples/` must include the shared
-/// `examples/analysis_options.yaml` rather than copying settings or falling
-/// back to a bare `package:lints/recommended.yaml`, and must not weaken its
-/// strict modes, error promotions, or required lint rules.
-List<String> exampleAnalysisOptionsViolations(
-  Map<String, String> optionsByExample,
-) {
+List<String> _childAnalysisOptionsViolations(
+  Map<String, ({String content, String expectedInclude})> optionsByDir, {
+  required List<String> requiredErrors,
+  required List<String> requiredLints,
+}) {
   final violations = <String>[];
-  for (final MapEntry(key: example, value: content)
-      in optionsByExample.entries) {
+  for (final MapEntry(key: name, value: (:content, :expectedInclude))
+      in optionsByDir.entries) {
     final doc = loadYaml(content);
     if (doc is! YamlMap) {
-      violations.add('$example: analysis_options.yaml must be a YAML map');
+      violations.add('$name: analysis_options.yaml must be a YAML map');
       continue;
     }
-    if (doc['include'] != '../analysis_options.yaml') {
+    if (doc['include'] != expectedInclude) {
       violations.add(
-        '$example: analysis_options.yaml must include '
-        '../analysis_options.yaml (found: ${doc['include']})',
+        '$name: analysis_options.yaml must include '
+        '$expectedInclude (found: ${doc['include']})',
       );
     }
     final analyzer = doc['analyzer'];
@@ -104,7 +102,7 @@ List<String> exampleAnalysisOptionsViolations(
         for (final mode in _requiredStrictModes) {
           if (language.containsKey(mode) && language[mode] != true) {
             violations.add(
-              '$example: analyzer.language.$mode must not be disabled',
+              '$name: analyzer.language.$mode must not be disabled',
             );
           }
         }
@@ -112,17 +110,16 @@ List<String> exampleAnalysisOptionsViolations(
       final errors = analyzer['errors'];
       if (errors is YamlMap) {
         for (final MapEntry(:key, :value) in errors.entries) {
-          final name = key.toString().trim();
+          final errName = key.toString().trim();
           final severity = value.toString().trim().toLowerCase();
           if (severity == 'ignore') {
             violations.add(
-              '$example: analyzer.errors.$name: ignore is forbidden; '
+              '$name: analyzer.errors.$errName: ignore is forbidden; '
               'fix the diagnostic or use a justified line-level ignore',
             );
-          } else if (_exampleRequiredErrors.contains(name) &&
-              severity != 'error') {
+          } else if (requiredErrors.contains(errName) && severity != 'error') {
             violations.add(
-              '$example: analyzer.errors.$name must remain error '
+              '$name: analyzer.errors.$errName must remain error '
               '(found: $severity)',
             );
           }
@@ -133,9 +130,9 @@ List<String> exampleAnalysisOptionsViolations(
     if (linter is YamlMap) {
       final rules = linter['rules'];
       if (rules is YamlMap) {
-        for (final rule in _exampleRequiredLints) {
+        for (final rule in requiredLints) {
           if (rules[rule] == false) {
-            violations.add('$example: linter.rules.$rule must not be disabled');
+            violations.add('$name: linter.rules.$rule must not be disabled');
           }
         }
       }
@@ -143,6 +140,36 @@ List<String> exampleAnalysisOptionsViolations(
   }
   return violations;
 }
+
+/// Violations in `examples/*/analysis_options.yaml`.
+///
+/// Every example package under `examples/` must include the shared
+/// `examples/analysis_options.yaml` rather than copying settings or falling
+/// back to a bare `package:lints/recommended.yaml`, and must not weaken its
+/// strict modes, error promotions, or required lint rules.
+List<String> exampleAnalysisOptionsViolations(
+  Map<String, String> optionsByExample,
+) => _childAnalysisOptionsViolations(
+  {
+    for (final MapEntry(:key, :value) in optionsByExample.entries)
+      key: (content: value, expectedInclude: '../analysis_options.yaml'),
+  },
+  requiredErrors: _exampleRequiredErrors,
+  requiredLints: _exampleRequiredLints,
+);
+
+/// Violations in non-Flutter `cookbook/**/analysis_options.yaml` files.
+///
+/// Every non-Flutter package under `cookbook/` must include the shared
+/// `cookbook/analysis_options.yaml` at its relative depth and must not weaken
+/// strict modes, error promotions, or required lint rules.
+List<String> cookbookAnalysisOptionsViolations(
+  Map<String, ({String content, String expectedInclude})> optionsByPackage,
+) => _childAnalysisOptionsViolations(
+  optionsByPackage,
+  requiredErrors: _exampleRequiredErrors,
+  requiredLints: _cookbookRequiredLints,
+);
 
 /// Returns whether [content] enables linter [rule] (either as a YAML list
 /// entry `- <rule>` or a YAML map entry `<rule>: true`).
@@ -490,5 +517,139 @@ analyzer:
       optionsByExample[name] = file.readAsStringSync();
     }
     expect(exampleAnalysisOptionsViolations(optionsByExample), isEmpty);
+  });
+
+  test(
+    'cookbookAnalysisOptionsViolations catches bare includes, wrong relative '
+    'depth, and weakened settings',
+    () {
+      final violations = cookbookAnalysisOptionsViolations({
+        'cookbook/bare': (
+          content: 'include: package:lints/recommended.yaml\n',
+          expectedInclude: '../analysis_options.yaml',
+        ),
+        'cookbook/nested/wrong_depth': (
+          content: 'include: ../analysis_options.yaml\n',
+          expectedInclude: '../../analysis_options.yaml',
+        ),
+        'cookbook/weakened': (
+          content: '''
+include: ../analysis_options.yaml
+analyzer:
+  language:
+    strict-raw-types: false
+  errors:
+    dead_code: warning
+linter:
+  rules:
+    unnecessary_ignore: false
+''',
+          expectedInclude: '../analysis_options.yaml',
+        ),
+        'cookbook/nested/good': (
+          content: '''
+include: ../../analysis_options.yaml
+analyzer:
+  exclude:
+    - lib/**/*.g.dart
+''',
+          expectedInclude: '../../analysis_options.yaml',
+        ),
+      });
+      expect(violations, hasLength(5));
+      expect(violations[0], contains('cookbook/bare'));
+      expect(violations[1], contains('../../analysis_options.yaml'));
+      expect(violations[2], contains('strict-raw-types'));
+      expect(violations[3], contains('dead_code must remain error'));
+      expect(violations[4], contains('unnecessary_ignore'));
+    },
+  );
+
+  test('cookbook/analysis_options.yaml defines shared strict config and every '
+      'non-Flutter cookbook package includes it', () {
+    final sharedFile = File('cookbook/analysis_options.yaml');
+    expect(
+      sharedFile.existsSync(),
+      isTrue,
+      reason: 'cookbook/analysis_options.yaml missing',
+    );
+    final sharedContent = sharedFile.readAsStringSync();
+    expect(
+      packageAnalysisOptionsViolations({
+        'cookbook/analysis_options.yaml': sharedContent,
+      }),
+      isEmpty,
+    );
+    expect(
+      unnecessaryIgnoreViolations({
+        'cookbook/analysis_options.yaml': sharedContent,
+      }),
+      isEmpty,
+    );
+    final sharedDoc = loadYaml(sharedContent) as YamlMap;
+    expect(sharedDoc['include'], 'package:lints/recommended.yaml');
+    final errors = (sharedDoc['analyzer'] as YamlMap)['errors'] as YamlMap?;
+    for (final code in _exampleRequiredErrors) {
+      expect(
+        errors?[code],
+        'error',
+        reason:
+            'cookbook/analysis_options.yaml: analyzer.errors.$code must be error',
+      );
+    }
+    for (final rule in _cookbookRequiredLints) {
+      expect(
+        hasLinterRule(sharedContent, rule),
+        isTrue,
+        reason:
+            'cookbook/analysis_options.yaml: linter.rules must enable $rule',
+      );
+    }
+
+    final cookbookPkgDirs = <Directory>[];
+    void walk(Directory dir) {
+      for (final entity in dir.listSync()) {
+        if (entity is! Directory) continue;
+        final name = entity.uri.pathSegments.where((s) => s.isNotEmpty).last;
+        if (const {'.dart_tool', 'build', 'tf-out'}.contains(name)) continue;
+        final pubspecFile = File('${entity.path}/pubspec.yaml');
+        if (pubspecFile.existsSync()) {
+          final pubspec = loadYaml(pubspecFile.readAsStringSync());
+          final deps = pubspec is YamlMap ? pubspec['dependencies'] : null;
+          final flutter = deps is YamlMap ? deps['flutter'] : null;
+          final isFlutter = flutter is YamlMap && flutter['sdk'] == 'flutter';
+          if (!isFlutter) {
+            cookbookPkgDirs.add(entity);
+          }
+        } else {
+          walk(entity);
+        }
+      }
+    }
+
+    walk(Directory('cookbook'));
+    cookbookPkgDirs.sort((a, b) => a.path.compareTo(b.path));
+    expect(cookbookPkgDirs, isNotEmpty);
+
+    final optionsByPackage =
+        <String, ({String content, String expectedInclude})>{};
+    for (final dir in cookbookPkgDirs) {
+      final rel = dir.path.replaceAll(r'\', '/');
+      final segmentsUnderCookbook = rel
+          .substring('cookbook/'.length)
+          .split('/')
+          .where((s) => s.isNotEmpty)
+          .length;
+      final expectedInclude =
+          '${List.filled(segmentsUnderCookbook, '..').join('/')}'
+          '/analysis_options.yaml';
+      final file = File('${dir.path}/analysis_options.yaml');
+      expect(file.existsSync(), isTrue, reason: '${file.path} missing');
+      optionsByPackage[rel] = (
+        content: file.readAsStringSync(),
+        expectedInclude: expectedInclude,
+      );
+    }
+    expect(cookbookAnalysisOptionsViolations(optionsByPackage), isEmpty);
   });
 }

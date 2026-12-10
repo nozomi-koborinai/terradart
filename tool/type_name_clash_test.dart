@@ -13,7 +13,7 @@ import 'package:terradart_google_beta/catalog.dart';
 import 'package:terradart_google_beta/terradart_google_beta.dart';
 import 'package:test/test.dart';
 
-import 'doc_renames.dart' show entrypointNamespaces;
+import 'dart_exports.dart' show entrypointNamespaces;
 import 'type_name_length_test.dart' show lanePackages;
 
 /// Each public name two of [packages] export from distinct declarations,

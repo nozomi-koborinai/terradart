@@ -76,7 +76,7 @@ void main() {
     });
 
     test('authoritative IAM adjuncts seed a replace-semantics curatedDoc', () {
-      TodoAxis curatedDoc(String type) =>
+      TodoAxis? curatedDoc(String type) =>
           generator()
                   .generate(
                     terraformType: type,
@@ -85,17 +85,34 @@ void main() {
                     mm: null,
                   )
                   .axes
-                  .firstWhere((WrapInitAxis a) => a.key == 'curatedDoc')
-              as TodoAxis;
-      expect(curatedDoc('google_pubsub_topic').seed, isNull);
-      final binding = curatedDoc('google_pubsub_topic_iam_binding').seed;
+                  .where((WrapInitAxis a) => a.key == 'curatedDoc')
+                  .firstOrNull
+              as TodoAxis?;
+      expect(curatedDoc('google_pubsub_topic'), isNull);
+      final binding = curatedDoc('google_pubsub_topic_iam_binding')!.seed;
       expect(binding, startsWith('/// Authoritative IAM binding'));
       expect(binding, contains('`google_pubsub_topic_iam_member`'));
       expect(
-        curatedDoc('google_pubsub_topic_iam_policy').seed,
+        curatedDoc('google_pubsub_topic_iam_policy')!.seed,
         contains('Replaces the entire IAM policy'),
       );
     });
+
+    test(
+      'omits redundant extraGetters TODO when deriveOutputGetters is set',
+      () {
+        final draft = generator().generate(
+          terraformType: 'google_pubsub_topic',
+          def: googlePubsubTopic,
+          kind: WrapperOverrideKind.resource,
+          mm: null,
+        );
+        expect(
+          draft.axes.where((WrapInitAxis a) => a.key == 'extraGetters'),
+          isEmpty,
+        );
+      },
+    );
 
     test('fillParamOrder writes the natural constructor order', () {
       Object? paramOrder({required bool fill}) {

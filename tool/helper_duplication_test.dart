@@ -4,6 +4,7 @@ import 'package:analyzer/dart/analysis/features.dart';
 import 'package:analyzer/dart/analysis/utilities.dart';
 import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
+import 'package:analyzer/source/line_info.dart';
 import 'package:test/test.dart';
 
 const _canonicalFunctions = <String, ({String owner, Set<String> aliases})>{
@@ -15,6 +16,34 @@ const _canonicalFunctions = <String, ({String owner, Set<String> aliases})>{
   'traversalOf': (
     owner: 'packages/terradart_migrate/lib/src/emit/tf_expr.dart',
     aliases: {'traversalOf', '_traversalOf'},
+  ),
+  'pubGetOfflineFirst': (
+    owner: 'tool/sandbox_pub.dart',
+    aliases: {'pubGetOfflineFirst', '_pubGetOfflineFirst'},
+  ),
+  'markdownTableCells': (
+    owner: 'tool/code_spans.dart',
+    aliases: {'markdownTableCells', '_cells'},
+  ),
+  'markdownTableCellSlices': (
+    owner: 'tool/code_spans.dart',
+    aliases: {'markdownTableCellSlices', '_tableCellSlices'},
+  ),
+  'declaredPublicNames': (
+    owner: 'tool/dart_exports.dart',
+    aliases: {'declaredPublicNames', '_declaredPublicNames'},
+  ),
+  'exportNamespace': (
+    owner: 'tool/dart_exports.dart',
+    aliases: {'exportNamespace', '_exportNamespace'},
+  ),
+  'exportedNames': (
+    owner: 'tool/dart_exports.dart',
+    aliases: {'exportedNames', '_exportedNamesOf'},
+  ),
+  'entrypointNamespaces': (
+    owner: 'tool/dart_exports.dart',
+    aliases: {'entrypointNamespaces'},
   ),
 };
 
@@ -202,6 +231,130 @@ List<String> helperDuplicationViolations(Map<String, String> dartSources) {
   return violations;
 }
 
+const _exportWalkTypes = {
+  'ExportDirective',
+  'ShowCombinator',
+  'HideCombinator',
+};
+
+const _pubGetExemptPaths = {
+  'tool/sandbox_pub.dart',
+  'tool/sandbox_pub_test.dart',
+  'tool/helper_duplication_test.dart',
+};
+
+const _exportWalkExemptPaths = {
+  'tool/dart_exports.dart',
+  'tool/dart_exports_test.dart',
+  'tool/helper_duplication_test.dart',
+};
+
+/// Catches copy-pasted inline `dart pub get --offline` loops, AST export-walk
+/// directives, and duplicated `migrating_cells` analysis runners in `tool/`.
+List<String> toolBoilerplateViolations(Map<String, String> toolSources) {
+  final violations = <String>[];
+  for (final MapEntry(key: rawPath, value: source) in toolSources.entries) {
+    final path = rawPath.replaceAll(r'\', '/');
+    final parsed = parseString(
+      content: source,
+      featureSet: FeatureSet.latestLanguageVersion(),
+      throwIfDiagnostics: false,
+    );
+    final visitor = _ToolBoilerplateVisitor(
+      path: path,
+      lineInfo: parsed.lineInfo,
+      violations: violations,
+    );
+    parsed.unit.accept(visitor);
+    if (path == 'tool/migrating_cells.dart' &&
+        visitor.analyzeCallers.length > 1) {
+      violations.add(
+        '$path: multiple top-level functions invoke `analyzeDiagnostics` '
+        '(${visitor.analyzeCallers.join(', ')}) — fold into one '
+        'parameterized runner',
+      );
+    }
+  }
+  return violations;
+}
+
+final class _ToolBoilerplateVisitor extends RecursiveAstVisitor<void> {
+  _ToolBoilerplateVisitor({
+    required this.path,
+    required this.lineInfo,
+    required this.violations,
+  });
+
+  final String path;
+  final LineInfo lineInfo;
+  final List<String> violations;
+  final List<String> analyzeCallers = [];
+  String? _topLevelFunction;
+
+  int _lineOf(AstNode node) => lineInfo.getLocation(node.offset).lineNumber;
+
+  @override
+  void visitFunctionDeclaration(FunctionDeclaration node) {
+    final isTopLevel = node.parent is CompilationUnit;
+    final previous = _topLevelFunction;
+    if (isTopLevel) _topLevelFunction = node.name.lexeme;
+    super.visitFunctionDeclaration(node);
+    _topLevelFunction = previous;
+  }
+
+  @override
+  void visitListLiteral(ListLiteral node) {
+    if (!_pubGetExemptPaths.contains(path)) {
+      final strings = <String>[];
+      var allStrings = true;
+      for (final e in node.elements) {
+        if (e is SimpleStringLiteral) {
+          strings.add(e.value);
+        } else {
+          allStrings = false;
+          break;
+        }
+      }
+      if (allStrings &&
+          strings.contains('pub') &&
+          strings.contains('get') &&
+          strings.contains('--offline')) {
+        violations.add(
+          '$path:${_lineOf(node)}: inline `dart pub get --offline` must not '
+          'be duplicated outside `tool/sandbox_pub.dart` — reuse '
+          '`pubGetOfflineFirst` from `tool/sandbox_pub.dart`',
+        );
+      }
+    }
+    super.visitListLiteral(node);
+  }
+
+  @override
+  void visitNamedType(NamedType node) {
+    if (!_exportWalkExemptPaths.contains(path) &&
+        _exportWalkTypes.contains(node.name.lexeme)) {
+      violations.add(
+        '$path:${_lineOf(node)}: AST export walking (`${node.name.lexeme}`) '
+        'must not be duplicated outside `tool/dart_exports.dart` — reuse '
+        '`exportNamespace`, `exportedNames`, or `entrypointNamespaces` from '
+        '`tool/dart_exports.dart`',
+      );
+    }
+    super.visitNamedType(node);
+  }
+
+  @override
+  void visitMethodInvocation(MethodInvocation node) {
+    if (path == 'tool/migrating_cells.dart' &&
+        node.methodName.name == 'analyzeDiagnostics' &&
+        _topLevelFunction != null &&
+        !analyzeCallers.contains(_topLevelFunction)) {
+      analyzeCallers.add(_topLevelFunction!);
+    }
+    super.visitMethodInvocation(node);
+  }
+}
+
 void main() {
   test('helperDuplicationViolations catches duplicated declarations', () {
     final violations = helperDuplicationViolations({
@@ -303,8 +456,7 @@ class ValidValuesEmitter {
     },
   );
 
-  test('quickstartSlugs, diffJson, and traversalOf are defined only in their '
-      'shared libraries', () {
+  test('canonical helpers are defined only in their shared libraries', () {
     final sources = <String, String>{};
     final roots = <Directory>[
       Directory('tool'),
@@ -345,5 +497,53 @@ class ValidValuesEmitter {
         reason: 'canonical shared library ${spec.owner} must exist',
       );
     }
+  });
+
+  test('toolBoilerplateViolations catches inline pub get, export walking, and '
+      'duplicated migrating_cells runners', () {
+    final violations = toolBoilerplateViolations({
+      'tool/some_gate.dart': '''
+import 'dart:io';
+Future<void> f() async {
+  await Process.run('dart', ['pub', 'get', '--offline']);
+}
+void walk(Object d) {
+  if (d is ExportDirective) {}
+}
+''',
+      'tool/migrating_cells.dart': '''
+void analyzeDiagnostics(String d) {}
+void checkMigratingCells() { analyzeDiagnostics('.'); }
+void checkMigratingAfterCells() { analyzeDiagnostics('.'); }
+''',
+      'tool/sandbox_pub.dart': '''
+const args = ['pub', 'get', '--offline'];
+''',
+      'tool/dart_exports.dart': '''
+void walk(Object d) { if (d is ExportDirective) {} }
+''',
+    });
+    expect(violations, hasLength(3));
+    expect(violations, [
+      contains('tool/some_gate.dart:3:'),
+      contains('tool/some_gate.dart:6:'),
+      contains('tool/migrating_cells.dart: multiple top-level functions'),
+    ]);
+  });
+
+  test('tool/ does not duplicate offline pub get, AST export walking, or '
+      'migrating_cells analysis loops', () {
+    final toolSources = <String, String>{};
+    final files =
+        Directory('tool')
+            .listSync(recursive: true)
+            .whereType<File>()
+            .where((f) => f.path.endsWith('.dart'))
+            .toList()
+          ..sort((a, b) => a.path.compareTo(b.path));
+    for (final f in files) {
+      toolSources[f.path.replaceAll(r'\', '/')] = f.readAsStringSync();
+    }
+    expect(toolBoilerplateViolations(toolSources), isEmpty);
   });
 }

@@ -169,3 +169,78 @@ final _docComment = RegExp(r'^\s*/// ?(.*)$');
 List<String?> docCommentLines(String text) => [
   for (final line in text.split('\n')) _docComment.firstMatch(line)?.group(1),
 ];
+
+typedef TableCellSlice = ({int start, int end, String text});
+
+/// Splits a GitHub-Flavored Markdown table [row] into cell slices, preserving
+/// escaped pipes (`\|`) and pipes inside inline backtick code spans.
+List<TableCellSlice> markdownTableCellSlices(String row) {
+  var i = 0;
+  while (i < row.length && (row[i] == ' ' || row[i] == '\t')) {
+    i++;
+  }
+  if (i < row.length && row[i] == '|') i++;
+  final out = <TableCellSlice>[];
+  var start = i;
+  var codeTicks = 0;
+
+  bool isEscaped(int at) {
+    var backslashes = 0;
+    for (var k = at - 1; k >= start && row[k] == r'\'; k--) {
+      backslashes++;
+    }
+    return backslashes.isOdd;
+  }
+
+  int tickRun(int at) {
+    var n = 0;
+    while (at + n < row.length && row[at + n] == '`') {
+      n++;
+    }
+    return n;
+  }
+
+  bool hasClosingTicks(int from, int count) {
+    var j = from;
+    while (j < row.length) {
+      if (row[j] != '`') {
+        j++;
+        continue;
+      }
+      final n = tickRun(j);
+      if (n == count) return true;
+      j += n;
+    }
+    return false;
+  }
+
+  while (i < row.length) {
+    final c = row[i];
+    if (c == '`') {
+      final n = tickRun(i);
+      if (codeTicks == 0) {
+        if (!isEscaped(i) && hasClosingTicks(i + n, n)) {
+          codeTicks = n;
+        }
+      } else if (n == codeTicks) {
+        codeTicks = 0;
+      }
+      i += n;
+      continue;
+    }
+    if (c == '|' && codeTicks == 0 && !isEscaped(i)) {
+      out.add((start: start, end: i, text: row.substring(start, i)));
+      start = i + 1;
+    }
+    i++;
+  }
+  if (start < row.length && row.substring(start).trim().isNotEmpty) {
+    out.add((start: start, end: row.length, text: row.substring(start)));
+  }
+  return out;
+}
+
+/// Splits a GitHub-Flavored Markdown table [row] into trimmed cell strings.
+List<String> markdownTableCells(String row) => [
+  for (final slice in markdownTableCellSlices(row)) slice.text.trim(),
+];
