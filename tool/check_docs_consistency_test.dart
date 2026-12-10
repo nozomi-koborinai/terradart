@@ -24,13 +24,20 @@ Set<String> _shellPathTokens(String raw) {
 
 /// Checks that `tool/bump_version.sh`'s bare-minor sweep (`4c`) and
 /// stale-minor verification `grep` (`5`) match [kNoStaleVersionLineFiles] plus
-/// [kNoStaleVersionLineGlobs] in both directions.
+/// [kNoStaleVersionLineGlobs] in both directions, and that `4c` also rewrites
+/// carets with `$DOC_CARET_SED`.
 List<String> bumpVersionSweepAlignmentViolations(String bumpScript) {
   final violations = <String>[];
-  final sweepMatch = RegExp(
-    r'for f in ([^;]+); do\s*\n\s*\[ -f "\$f" \] \|\| continue\s*\n\s*sed_inplace "s#\$\{OLD_MINOR_RE\}\\\\.x#',
-    multiLine: true,
-  ).firstMatch(bumpScript);
+  final sweepMatch =
+      RegExp(
+            r'for f in ([^;]+); do\s*\n\s*\[ -f "\$f" \] \|\| continue\s*\n((?:[^\n]*\n)*?)\s*done',
+            multiLine: true,
+          )
+          .allMatches(bumpScript)
+          .where(
+            (m) => m.group(2)!.contains(r'sed_inplace "s#${OLD_MINOR_RE}\\.x#'),
+          )
+          .firstOrNull;
   final grepMatch = RegExp(
     r'grep -nE "\\\\b\$\{OLD_MINOR_RE\}\\\\.x\\\\b"((?:[^\n]*\\\n)*[^\n]*)',
     multiLine: true,
@@ -41,6 +48,12 @@ List<String> bumpVersionSweepAlignmentViolations(String bumpScript) {
   if (sweepMatch == null) {
     violations.add('tool/bump_version.sh has no bare-minor sweep loop (4c)');
   } else {
+    if (!sweepMatch.group(2)!.contains(r'sed_inplace "$DOC_CARET_SED" "$f"')) {
+      violations.add(
+        'tool/bump_version.sh bare-minor sweep (4c) omits '
+        r'`sed_inplace "$DOC_CARET_SED" "$f"`',
+      );
+    }
     final sweep = _shellPathTokens(sweepMatch.group(1)!);
     for (final path in expected.toList()..sort()) {
       if (!sweep.contains(path)) {
@@ -85,8 +98,9 @@ List<String> bumpVersionSweepAlignmentViolations(String bumpScript) {
 }
 
 /// Checks that `tool/bump_version.sh`'s `DOC_CARET_SED` passes and stale-caret
-/// `grep`s match [caretMinorDocFiles] plus
-/// `website/src/content/docs/docs/providers/*.md` in both directions.
+/// `grep`s match every file checked for carets in `check_docs_consistency.dart`
+/// ([caretMinorDocFiles], [kNoStaleVersionLineFiles], and
+/// [kNoStaleVersionLineGlobs]) in both directions.
 List<String> bumpVersionCaretAlignmentViolations(
   String bumpScript,
   List<WrapLane> lanes,
@@ -94,13 +108,23 @@ List<String> bumpVersionCaretAlignmentViolations(
   final violations = <String>[];
   final checked = {
     ...caretMinorDocFiles(lanes),
-    'website/src/content/docs/docs/providers/*.md',
+    ...kNoStaleVersionLineFiles,
+    ...kNoStaleVersionLineGlobs,
   };
 
-  final loopMatch = RegExp(
-    r'for f in ([^;]+); do\s*\n\s*\[ -f "\$f" \] \|\| continue\s*\n\s*sed_inplace "\$DOC_CARET_SED"',
+  final loopBumped = <String>{};
+  var caretLoopCount = 0;
+  for (final m in RegExp(
+    r'for (\w+) in ([^;]+); do\s*\n((?:[^\n]*\n)*?)\s*done',
     multiLine: true,
-  ).firstMatch(bumpScript);
+  ).allMatches(bumpScript)) {
+    final varName = m.group(1)!;
+    final body = m.group(3)!;
+    if (body.contains('sed_inplace "\$DOC_CARET_SED" "\$$varName"')) {
+      caretLoopCount++;
+      loopBumped.addAll(_shellPathTokens(m.group(2)!));
+    }
+  }
   final standalone = {
     for (final m in RegExp(
       r'^\s*sed_inplace "\$DOC_CARET_SED" ([^\s"$]+)\s*$',
@@ -109,10 +133,10 @@ List<String> bumpVersionCaretAlignmentViolations(
       m.group(1)!,
   };
 
-  if (loopMatch == null) {
+  if (caretLoopCount == 0) {
     violations.add('tool/bump_version.sh has no DOC_CARET_SED loop');
   } else {
-    final bumped = {..._shellPathTokens(loopMatch.group(1)!), ...standalone};
+    final bumped = {...loopBumped, ...standalone};
     for (final path in checked.toList()..sort()) {
       if (!bumped.contains(path)) {
         violations.add(
@@ -141,7 +165,6 @@ List<String> bumpVersionCaretAlignmentViolations(
     final grepped = {
       for (final m in grepMatches) ..._shellPathTokens(m.group(1)!),
     };
-    final allowedGrepped = {...checked, ...kNoStaleVersionLineFiles};
     for (final path in checked.toList()..sort()) {
       if (!grepped.contains(path)) {
         violations.add(
@@ -151,7 +174,7 @@ List<String> bumpVersionCaretAlignmentViolations(
       }
     }
     for (final path in grepped.toList()..sort()) {
-      if (!allowedGrepped.contains(path)) {
+      if (!checked.contains(path)) {
         violations.add(
           'tool/check_docs_consistency.dart omits $path '
           '(checked by tool/bump_version.sh stale-caret grep)',
@@ -349,36 +372,51 @@ dependencies:
     );
   });
 
-  test(
-    'bump_version.sh sweep matches check_docs_consistency bidirectionally',
-    () {
-      final script = File('tool/bump_version.sh').readAsStringSync();
-      expect(bumpVersionSweepAlignmentViolations(script), isEmpty);
+  test('bump_version.sh sweep matches check_docs_consistency bidirectionally', () {
+    final script = File('tool/bump_version.sh').readAsStringSync();
+    expect(bumpVersionSweepAlignmentViolations(script), isEmpty);
 
-      // Dropping root README.md is caught even though cookbook/*/README.md remains.
-      final withoutRootReadme = script.replaceAll(
-        RegExp(r'(?<= )README\.md(?= )'),
-        '',
-      );
-      expect(
-        bumpVersionSweepAlignmentViolations(withoutRootReadme),
-        containsAll([
-          contains('bare-minor sweep (4c) omits README.md'),
-          contains('stale-minor grep omits README.md'),
-        ]),
-      );
+    // Dropping root README.md is caught even though cookbook/*/README.md remains.
+    final withoutRootReadme = script.replaceAll(
+      RegExp(r'(?<= )README\.md(?= )'),
+      '',
+    );
+    expect(
+      bumpVersionSweepAlignmentViolations(withoutRootReadme),
+      containsAll([
+        contains('bare-minor sweep (4c) omits README.md'),
+        contains('stale-minor grep omits README.md'),
+      ]),
+    );
 
-      // Adding an extra file to 4c without checking it in Dart is caught.
-      final withExtraSwept = script.replaceFirst(
-        'cookbook/*/README.md; do',
-        'cookbook/*/README.md docs/extra.md; do',
-      );
-      expect(
-        bumpVersionSweepAlignmentViolations(withExtraSwept),
-        contains(contains('check_docs_consistency.dart omits docs/extra.md')),
-      );
-    },
-  );
+    // Adding an extra file to 4c without checking it in Dart is caught.
+    final withExtraSwept = script.replaceFirst(
+      'cookbook/*/README.md; do',
+      'cookbook/*/README.md docs/extra.md; do',
+    );
+    expect(
+      bumpVersionSweepAlignmentViolations(withExtraSwept),
+      contains(contains('check_docs_consistency.dart omits docs/extra.md')),
+    );
+
+    // Dropping DOC_CARET_SED from 4c is caught by both sweep and caret checks.
+    final withoutSweepCarets = script.replaceFirst(
+      '  sed_inplace "s#\${OLD_MINOR_RE}\\\\.x#\${NEW_MINOR}.x#g" "\$f"\n'
+          '  sed_inplace "\$DOC_CARET_SED" "\$f"',
+      '  sed_inplace "s#\${OLD_MINOR_RE}\\\\.x#\${NEW_MINOR}.x#g" "\$f"',
+    );
+    expect(
+      bumpVersionSweepAlignmentViolations(withoutSweepCarets),
+      contains(contains('bare-minor sweep (4c) omits')),
+    );
+    expect(
+      bumpVersionCaretAlignmentViolations(
+        withoutSweepCarets,
+        parseWrapLanes(File(providersPath).readAsStringSync()),
+      ),
+      contains(contains('DOC_CARET_SED omits cookbook/*/README.md')),
+    );
+  });
 
   test('bump_version.sh carets match check_docs_consistency bidirectionally', () {
     final script = File('tool/bump_version.sh').readAsStringSync();
