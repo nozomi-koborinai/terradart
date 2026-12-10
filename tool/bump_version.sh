@@ -306,6 +306,7 @@ for f in README.md \
          website/src/content/docs/docs/providers/*.md \
          cookbook/*/README.md; do
   [ -f "$f" ] || continue
+  sed_inplace "$DOC_CARET_SED" "$f"
   sed_inplace "s#${OLD_MINOR_RE}\\.x#${NEW_MINOR}.x#g" "$f"
   echo "    - $f"
 done
@@ -336,8 +337,13 @@ STALE=$(
       website/src/content/docs/docs/getting-started.mdx 2>/dev/null
     grep -nE "\\^${OLD_MINOR_RE}\\.(0|x)([^0-9A-Za-z.-]|\$)" \
       README.md website/src/content/docs/docs/getting-started.mdx \
+      website/src/content/docs/docs/index.md \
       website/src/content/docs/docs/status.md \
+      website/src/content/docs/docs/why-terradart.md \
+      website/src/content/docs/docs/how-it-works.mdx \
+      website/src/content/docs/docs/how-its-built.mdx \
       website/src/content/docs/docs/providers/*.md \
+      cookbook/*/README.md \
       packages/terradart_codegen/example/main.dart \
       packages/terradart_core/README.md \
       packages/terradart_google/README.md \
@@ -357,7 +363,8 @@ STALE=$(
       website/src/content/docs/docs/why-terradart.md \
       website/src/content/docs/docs/how-it-works.mdx \
       website/src/content/docs/docs/how-its-built.mdx \
-      website/src/content/docs/docs/providers/*.md 2>/dev/null
+      website/src/content/docs/docs/providers/*.md \
+      cookbook/*/README.md 2>/dev/null
   fi
 )
 set -e

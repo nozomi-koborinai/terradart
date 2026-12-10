@@ -1,9 +1,9 @@
 import 'package:terradart_google/cloud_run.dart';
 import 'package:terradart_google/data.dart';
+import 'package:terradart_google/iap.dart';
 
 import 'constants.dart';
 import 'database.dart';
-import 'iap_access.dart';
 import 'network.dart';
 import 'runtime_identity.dart';
 
@@ -118,12 +118,12 @@ GoogleCloudRunV2Service addCloudRunService({
   );
 
   stack.add(
-    IapWebCloudRunServiceIamMember(
+    GoogleIapWebCloudRunServiceIamMember(
       'speaker_iap_access',
       cloudRunServiceName: service.name,
       location: .literal(region),
       role: .literal('roles/iap.httpsResourceAccessor'),
-      member: .literal('user:$invokerEmail'),
+      member: .user(invokerEmail),
       dependsOn: [service, iapApi],
     ),
   );
