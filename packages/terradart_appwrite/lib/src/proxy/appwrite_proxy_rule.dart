@@ -10,7 +10,8 @@ const Set<String> _appwriteProxyRuleSensitive = <String>{};
 /// Factory wrapper for `appwrite_proxy_rule`.
 ///
 /// Manages a custom domain proxy rule: serving an Appwrite site, function or
-/// the Appwrite API on a domain, or redirecting a domain to a URL.
+/// the Appwrite API on a domain, redirecting a domain to a URL, or executing a
+/// function for email the domain receives.
 final class AppwriteProxyRule extends Resource {
   static const String tfType = 'appwrite_proxy_rule';
 

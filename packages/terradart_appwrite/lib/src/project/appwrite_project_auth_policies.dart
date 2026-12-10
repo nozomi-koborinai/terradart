@@ -96,6 +96,23 @@ final class ProjectAuthPoliciesPasswordPwned {
   };
 }
 
+/// Typed helper for the `password_rotation` block of
+/// `appwrite_project_auth_policies` (derived from provider schema).
+@immutable
+final class ProjectAuthPoliciesPasswordRotation {
+  const ProjectAuthPoliciesPasswordRotation({this.enabled, this.maxAge});
+
+  final TfArg<bool>? enabled;
+
+  final TfArg<num>? maxAge;
+
+  @internal
+  Map<String, Object?> encode() => {
+    'enabled': ?enabled?.toTfJson(),
+    'max_age': ?maxAge?.toTfJson(),
+  };
+}
+
 /// Typed helper for the `password_strength` block of
 /// `appwrite_project_auth_policies` (derived from provider schema).
 @immutable
@@ -130,11 +147,11 @@ final class ProjectAuthPoliciesPasswordStrength {
 
 /// Factory wrapper for `appwrite_project_auth_policies`.
 ///
-/// Manages a project's password, session, user, team membership, MFA and
-/// sign-up email policies. Every project has these settings, so creating this
-/// resource takes them over rather than creating anything, and destroying it
-/// resets them to Appwrite's defaults. An attribute left out of the
-/// configuration is set to its default too. Use one per project: two would
+/// Manages a project's password, session, user, team membership, MFA, sign-up
+/// email, realtime and passkey policies. Every project has these settings, so
+/// creating this resource takes them over rather than creating anything, and
+/// destroying it resets them to Appwrite's defaults. An attribute left out of
+/// the configuration is set to its default too. Use one per project: two would
 /// overwrite each other.
 final class AppwriteProjectAuthPolicies extends Resource {
   static const String tfType = 'appwrite_project_auth_policies';
@@ -145,6 +162,8 @@ final class AppwriteProjectAuthPolicies extends Resource {
     TfArg<bool>? denyCorporateEmail,
     TfArg<bool>? denyDisposableEmail,
     TfArg<bool>? denyFreeEmail,
+    TfArg<bool>? denyRealtimeGuests,
+    TfArg<String>? passkeyRpId,
     TfArg<bool>? passwordDictionary,
     TfArg<num>? passwordHistory,
     TfArg<bool>? passwordPersonalData,
@@ -157,6 +176,7 @@ final class AppwriteProjectAuthPolicies extends Resource {
     ProjectAuthPoliciesMembershipPrivacy? membershipPrivacy,
     ProjectAuthPoliciesMfaFactors? mfaFactors,
     ProjectAuthPoliciesPasswordPwned? passwordPwned,
+    ProjectAuthPoliciesPasswordRotation? passwordRotation,
     ProjectAuthPoliciesPasswordStrength? passwordStrength,
     super.lifecycle,
     super.dependsOn,
@@ -169,6 +189,8 @@ final class AppwriteProjectAuthPolicies extends Resource {
            'deny_corporate_email': ?denyCorporateEmail,
            'deny_disposable_email': ?denyDisposableEmail,
            'deny_free_email': ?denyFreeEmail,
+           'deny_realtime_guests': ?denyRealtimeGuests,
+           'passkey_rp_id': ?passkeyRpId,
            'password_dictionary': ?passwordDictionary,
            'password_history': ?passwordHistory,
            'password_personal_data': ?passwordPersonalData,
@@ -184,6 +206,8 @@ final class AppwriteProjectAuthPolicies extends Resource {
              'mfa_factors': TfArg.literal(mfaFactors.encode()),
            if (passwordPwned != null)
              'password_pwned': TfArg.literal(passwordPwned.encode()),
+           if (passwordRotation != null)
+             'password_rotation': TfArg.literal(passwordRotation.encode()),
            if (passwordStrength != null)
              'password_strength': TfArg.literal(passwordStrength.encode()),
          },
@@ -214,6 +238,14 @@ final class AppwriteProjectAuthPolicies extends Resource {
   /// Reference to `deny_free_email` attribute.
   TfRef<bool> get denyFreeEmail =>
       TfRef.attribute<bool>(this, 'deny_free_email');
+
+  /// Reference to `deny_realtime_guests` attribute.
+  TfRef<bool> get denyRealtimeGuests =>
+      TfRef.attribute<bool>(this, 'deny_realtime_guests');
+
+  /// Reference to `passkey_rp_id` attribute.
+  TfRef<String> get passkeyRpId =>
+      TfRef.attribute<String>(this, 'passkey_rp_id');
 
   /// Reference to `password_dictionary` attribute.
   TfRef<bool> get passwordDictionary =>

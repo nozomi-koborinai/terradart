@@ -106,6 +106,9 @@ barrels:
   analytics:
     doc: |-
       /// `analytics` factories, added by the weekly schema bump.
+  app:
+    doc: |-
+      /// `app` factories, added by the weekly schema bump.
   documentsdb:
     doc: |-
       /// `documentsdb` factories, added by the weekly schema bump.
@@ -118,6 +121,9 @@ barrels:
   monitor:
     doc: |-
       /// `monitor` factories, added by the weekly schema bump.
+  organization:
+    doc: |-
+      /// `organization` factories, added by the weekly schema bump.
   project:
     doc: |-
       /// Appwrite projects and project API keys (organization-scoped).

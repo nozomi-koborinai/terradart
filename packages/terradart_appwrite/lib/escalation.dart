@@ -4,5 +4,6 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+export 'src/data/appwrite_escalation.dart' show DataAppwriteEscalation;
 export 'src/escalation/appwrite_escalation.dart'
     show AppwriteEscalation, EscalationSteps;

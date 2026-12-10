@@ -1,11 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../project/appwrite_project.dart' show AppwriteProject;
 
 /// Sensitive field paths for `appwrite_waf_rule`.
-const Set<String> _appwriteWafRuleSensitive = <String>{};
+const Set<String> _appwriteWafRuleSensitive = <String>{
+  'password',
+  'password_wo',
+};
 
 /// Waf Rule enum for `key`.
 extension type const WafRuleKey._(TfArg<String> _) implements TfArg<String> {
@@ -19,6 +23,73 @@ extension type const WafRuleKey._(TfArg<String> _) implements TfArg<String> {
   static const List<WafRuleKey> values = [ip, userid];
 }
 
+/// At most one of `password`, `password_wo` on `appwrite_waf_rule`: the provider rejects
+/// more than one, so each variant sets one of them and a
+/// null choice sets none.
+///
+/// Pick one with a dot shorthand: `.password(...)`.
+sealed class WafRulePassword {
+  const WafRulePassword();
+
+  /// Sets `password`.
+  const factory WafRulePassword.password(Sensitive<String> password) =
+      WafRulePasswordChoice;
+
+  /// Sets `password_wo`.
+  const factory WafRulePassword.passwordWo(Sensitive<String> passwordWo) =
+      WafRulePasswordWo;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+
+  /// The resource arguments behind [encode], as the caller's
+  /// [TfArg]s.
+  @internal
+  Map<String, TfArg<Object?>> get argMap;
+}
+
+/// The [WafRulePassword.password] choice: sets `password`.
+final class WafRulePasswordChoice extends WafRulePassword {
+  const WafRulePasswordChoice(this.password);
+
+  final Sensitive<String> password;
+
+  @internal
+  @override
+  String get blockKey => 'password';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'password': password.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'password': password};
+}
+
+/// The [WafRulePassword.passwordWo] choice: sets `password_wo`.
+final class WafRulePasswordWo extends WafRulePassword {
+  const WafRulePasswordWo(this.passwordWo);
+
+  final Sensitive<String> passwordWo;
+
+  @internal
+  @override
+  String get blockKey => 'password_wo';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'password_wo': passwordWo.toTfJson()};
+
+  @internal
+  @override
+  Map<String, TfArg<Object?>> get argMap => {'password_wo': passwordWo};
+}
+
 /// Factory wrapper for `appwrite_waf_rule`.
 ///
 /// Manages a web application firewall (WAF) rule on an Appwrite Cloud project.
@@ -27,6 +98,8 @@ final class AppwriteWafRule extends Resource {
 
   AppwriteWafRule(
     super.localName, {
+    TfArg<num>? attempts,
+    TfArg<num>? attemptsInterval,
     TfArg<String>? challengeType,
     TfArg<List<String>>? conditions,
     TfArg<String>? description,
@@ -38,6 +111,8 @@ final class AppwriteWafRule extends Resource {
     TfArg<String>? location,
     TfArg<num>? maxBucketSize,
     required TfArg<String> name,
+    WafRulePassword? password,
+    TfArg<num>? passwordWoVersion,
     TfArg<num>? priority,
     RefTo<AppwriteProject>? projectId,
     TfArg<String>? resourceId,
@@ -53,6 +128,8 @@ final class AppwriteWafRule extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
+           'attempts': ?attempts,
+           'attempts_interval': ?attemptsInterval,
            'challenge_type': ?challengeType,
            'conditions': ?conditions,
            'description': ?description,
@@ -64,6 +141,8 @@ final class AppwriteWafRule extends Resource {
            'location': ?location,
            'max_bucket_size': ?maxBucketSize,
            'name': name,
+           ...?password?.argMap,
+           'password_wo_version': ?passwordWoVersion,
            'priority': ?priority,
            'project_id': ?projectId?.encodeAs('id'),
            'resource_id': ?resourceId,
@@ -93,6 +172,13 @@ final class AppwriteWafRule extends Resource {
 
   /// Reference to `updated_at` attribute.
   TfRef<String> get updatedAt => TfRef.attribute<String>(this, 'updated_at');
+
+  /// Reference to `attempts` attribute.
+  TfRef<num> get attempts => TfRef.attribute<num>(this, 'attempts');
+
+  /// Reference to `attempts_interval` attribute.
+  TfRef<num> get attemptsInterval =>
+      TfRef.attribute<num>(this, 'attempts_interval');
 
   /// Reference to `challenge_type` attribute.
   TfRef<String> get challengeType =>
@@ -125,6 +211,13 @@ final class AppwriteWafRule extends Resource {
 
   /// Reference to `max_bucket_size` attribute.
   TfRef<num> get maxBucketSize => TfRef.attribute<num>(this, 'max_bucket_size');
+
+  /// Reference to `password` attribute.
+  TfRef<String> get password => TfRef.attribute<String>(this, 'password');
+
+  /// Reference to `password_wo_version` attribute.
+  TfRef<num> get passwordWoVersion =>
+      TfRef.attribute<num>(this, 'password_wo_version');
 
   /// Reference to `priority` attribute.
   TfRef<num> get priority => TfRef.attribute<num>(this, 'priority');

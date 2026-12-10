@@ -16,6 +16,7 @@ final class AppwriteSite extends Resource {
   AppwriteSite(
     super.localName, {
     TfArg<String>? adapter,
+    TfArg<bool>? analytics,
     TfArg<String>? buildCommand,
     required TfArg<String> buildRuntime,
     TfArg<String>? buildSpecification,
@@ -44,6 +45,7 @@ final class AppwriteSite extends Resource {
          terraformType: tfType,
          argMap: {
            'adapter': ?adapter,
+           'analytics': ?analytics,
            'build_command': ?buildCommand,
            'build_runtime': buildRuntime,
            'build_specification': ?buildSpecification,
@@ -92,6 +94,9 @@ final class AppwriteSite extends Resource {
 
   /// Reference to `adapter` attribute.
   TfRef<String> get adapter => TfRef.attribute<String>(this, 'adapter');
+
+  /// Reference to `analytics` attribute.
+  TfRef<bool> get analytics => TfRef.attribute<bool>(this, 'analytics');
 
   /// Reference to `build_command` attribute.
   TfRef<String> get buildCommand =>

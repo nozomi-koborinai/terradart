@@ -8,6 +8,10 @@ import '../project/appwrite_project.dart' show AppwriteProject;
 /// Sensitive field paths for `appwrite_auth_user`.
 const Set<String> _appwriteAuthUserSensitive = <String>{
   'password',
+  'password_hash.hash',
+  'password_hash.salt',
+  'password_hash.salt_separator',
+  'password_hash.signer_key',
   'password_wo',
 };
 
@@ -89,13 +93,16 @@ final class AppwriteAuthUser extends Resource {
     TfArg<String>? email,
     TfArg<bool>? emailVerification,
     TfArg<List<String>>? labels,
+    TfArg<bool>? mfa,
     TfArg<String>? name,
     AuthUserPassword? password,
     TfArg<num>? passwordWoVersion,
     TfArg<String>? phone,
     TfArg<bool>? phoneVerification,
+    TfArg<String>? prefs,
     RefTo<AppwriteProject>? projectId,
     TfArg<bool>? status,
+    TfArg<Map<String, dynamic>>? passwordHash,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -106,13 +113,16 @@ final class AppwriteAuthUser extends Resource {
            'email': ?email,
            'email_verification': ?emailVerification,
            'labels': ?labels,
+           'mfa': ?mfa,
            'name': ?name,
            ...?password?.argMap,
            'password_wo_version': ?passwordWoVersion,
            'phone': ?phone,
            'phone_verification': ?phoneVerification,
+           'prefs': ?prefs,
            'project_id': ?projectId?.encodeAs('id'),
            'status': ?status,
+           'password_hash': ?passwordHash,
          },
        );
 
@@ -146,6 +156,9 @@ final class AppwriteAuthUser extends Resource {
   TfRef<List<String>> get labels =>
       TfRef.attribute<List<String>>(this, 'labels');
 
+  /// Reference to `mfa` attribute.
+  TfRef<bool> get mfa => TfRef.attribute<bool>(this, 'mfa');
+
   /// Reference to `password` attribute.
   TfRef<String> get password => TfRef.attribute<String>(this, 'password');
 
@@ -159,6 +172,9 @@ final class AppwriteAuthUser extends Resource {
   /// Reference to `phone_verification` attribute.
   TfRef<bool> get phoneVerification =>
       TfRef.attribute<bool>(this, 'phone_verification');
+
+  /// Reference to `prefs` attribute.
+  TfRef<String> get prefs => TfRef.attribute<String>(this, 'prefs');
 
   /// Reference to `project_id` attribute.
   TfRef<String> get projectId => TfRef.attribute<String>(this, 'project_id');
