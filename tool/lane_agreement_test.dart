@@ -171,6 +171,35 @@ void main() {
     );
     expect((ci['ci_gate'] as YamlMap)['needs'], contains('wrap_check'));
 
+    final action =
+        loadYaml(
+              File(
+                '.github/actions/publish-package/action.yml',
+              ).readAsStringSync(),
+            )
+            as YamlMap;
+    final actionSteps = ((action['runs'] as YamlMap)['steps'] as YamlList)
+        .cast<YamlMap>()
+        .toList();
+    final actionRuns = [
+      for (final step in actionSteps)
+        if (step['run'] case final String run) run.trim(),
+    ];
+    final verifyIndex = actionRuns.indexWhere(
+      (r) => r.contains('dart tool/wrap_lanes.dart --gate wrap --lane'),
+    );
+    final publishIndex = actionRuns.indexOf('dart pub publish --force');
+    expect(
+      verifyIndex,
+      isNonNegative,
+      reason: 'publish-package action skips the wrap gate',
+    );
+    expect(
+      verifyIndex,
+      lessThan(publishIndex),
+      reason: 'publish-package action publishes before the wrap gate',
+    );
+
     final publish = jobsOf('.github/workflows/publish.yml');
     for (final lane in lanes) {
       final package = packageOf(lane);
@@ -179,15 +208,17 @@ void main() {
           if (job['name'] == 'publish $package') job,
       ];
       expect(jobs, hasLength(1), reason: 'publish $package');
-      final runs = runsOf(jobs.single);
-      final verify = runs.indexOf(
-        'dart tool/wrap_lanes.dart --gate wrap --lane ${lane.name}',
+      final steps = (jobs.single['steps'] as YamlList).cast<YamlMap>().toList();
+      final actionStep = steps.firstWhere(
+        (s) => s['uses'] == './.github/actions/publish-package',
+        orElse: () => fail('$package does not use publish-package action'),
       );
-      expect(verify, isNonNegative, reason: '$package skips the wrap gate');
+      final inputs = actionStep['with'] as YamlMap;
+      expect(inputs['package'], package, reason: 'publish $package');
       expect(
-        verify,
-        lessThan(runs.indexOf('dart pub publish --force')),
-        reason: '$package publishes before the wrap gate',
+        inputs['lane'],
+        lane.name,
+        reason: '$package must pass lane: ${lane.name} to run the wrap gate',
       );
     }
   });
