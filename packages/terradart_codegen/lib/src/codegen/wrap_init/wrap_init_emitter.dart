@@ -4,20 +4,44 @@ import 'wrap_init_templates.dart';
 class WrapInitEmitter {
   const WrapInitEmitter();
 
+  static const Map<String, String> _derivedTodoGates = {
+    'curatedDoc': 'deriveClassDoc',
+    'extraGetters': 'deriveOutputGetters',
+  };
+
   String emit(WrapInitDraft draft) {
+    final derivedGates = {
+      for (final axis in draft.axes)
+        if (axis is FilledAxis && (axis.value == true || axis.value == 'true'))
+          axis.key,
+    };
+    final axes = [
+      for (final axis in draft.axes)
+        if (!_isRedundantTodo(axis, derivedGates)) axis,
+    ];
+
     final buf = StringBuffer();
 
     final date = draft.bannerDate.toIso8601String().substring(0, 10);
     buf.write(wrapInitBannerTemplate.replaceAll('{date}', date));
+    if (axes.any((a) => a is TodoAxis)) {
+      buf.write(wrapInitTodoReviewBanner);
+    }
     buf.writeln();
 
-    for (var i = 0; i < draft.axes.length; i++) {
-      final axis = draft.axes[i];
+    for (var i = 0; i < axes.length; i++) {
+      final axis = axes[i];
       _emitAxis(buf, axis);
-      if (i != draft.axes.length - 1) buf.writeln();
+      if (i != axes.length - 1) buf.writeln();
     }
 
     return buf.toString();
+  }
+
+  bool _isRedundantTodo(WrapInitAxis axis, Set<String> derivedGates) {
+    if (axis is! TodoAxis || axis.seed != null) return false;
+    final gate = _derivedTodoGates[axis.key];
+    return gate != null && derivedGates.contains(gate);
   }
 
   void _emitAxis(StringBuffer buf, WrapInitAxis axis) {

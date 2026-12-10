@@ -4,9 +4,11 @@ import 'dart:isolate';
 import 'package:args/command_runner.dart';
 import 'package:meta/meta.dart';
 import 'package:path/path.dart' as p;
+import 'package:yaml/yaml.dart';
 
 import '../codegen/override_linter.dart';
 import '../codegen/wrapper_overrides/_registry.dart';
+import '../codegen/wrapper_overrides/wrapper_override.dart';
 import '../codegen/wrapper_overrides/yaml_loader.dart';
 import '../parser/mm_yaml_parser.dart';
 import 'exit_codes.dart';
@@ -128,6 +130,9 @@ class LintOverrideCommand extends Command<int> {
       }
       return CliExitCodes.dataError;
     }
+    final backlog = _loadCurationBacklog(
+      curationBacklogPathForOverrideRoot(rootDir),
+    );
     final violations = lintOverrides(
       lintBag,
       mmByType: mmByType,
@@ -135,6 +140,8 @@ class LintOverrideCommand extends Command<int> {
         context: migrateContext,
         debt: migrateDebt.keys.toSet(),
       ),
+      rawSources: loaded.rawSourcesAsLintMap(),
+      curationBacklog: backlogLintKeysFor(loaded, backlog),
     );
 
     if (violations.isEmpty) {
@@ -187,10 +194,55 @@ String? exactlyOneLintDebtPathForOverrideRoot(String overrideYamlRoot) =>
 String? migrateManifestDebtPathForOverrideRoot(String overrideYamlRoot) =>
     _ledgerPath(overrideYamlRoot, lintDebtLedgerFileNames[1]);
 
+String? curationBacklogPathForOverrideRoot(String overrideYamlRoot) =>
+    _ledgerPath(overrideYamlRoot, 'curation_backlog.yaml');
+
 String? _ledgerPath(String overrideYamlRoot, String fileName) {
   final toolDir = lintDebtToolDirForOverrideRoot(overrideYamlRoot);
   return toolDir == null ? null : p.join(toolDir, fileName);
 }
+
+typedef CurationBacklog = ({Set<String> resources, Set<String> dataSources});
+
+const CurationBacklog emptyCurationBacklog = (
+  resources: <String>{},
+  dataSources: <String>{},
+);
+
+CurationBacklog _loadCurationBacklog(String? path) =>
+    path == null ? emptyCurationBacklog : loadCurationBacklog(path);
+
+CurationBacklog loadCurationBacklog(String path) {
+  final file = File(path);
+  if (!file.existsSync()) return emptyCurationBacklog;
+  final doc = loadYaml(file.readAsStringSync());
+  if (doc is! YamlMap) return emptyCurationBacklog;
+  final raw = doc['entries'];
+  if (raw is! YamlList) return emptyCurationBacklog;
+  final resources = <String>{};
+  final dataSources = <String>{};
+  for (final item in raw) {
+    if (item is! YamlMap) continue;
+    final resource = item['resource'];
+    if (resource is String && resource.isNotEmpty) resources.add(resource);
+    final dataSource = item['data_source'];
+    if (dataSource is String && dataSource.isNotEmpty) {
+      dataSources.add(dataSource);
+    }
+  }
+  return (resources: resources, dataSources: dataSources);
+}
+
+Set<String> backlogLintKeysFor(
+  LoadedOverrides loaded,
+  CurationBacklog backlog,
+) => {
+  for (final tfType in loaded.resources.keys)
+    if (backlog.resources.contains(tfType)) tfType,
+  for (final tfType in loaded.dataSources.keys)
+    if (backlog.dataSources.contains(tfType))
+      loaded.lintKey(tfType, WrapperOverrideKind.dataSource),
+};
 
 Map<String, String> _loadLedger(String? path) =>
     path == null ? const {} : loadLintDebtLedger(path);

@@ -24,6 +24,8 @@ List<LintViolation> lintOverride(
   WrapperOverride override, {
   MmResourceOverrides? mm,
   MigrateShapeLintInput? migrate,
+  String? rawYaml,
+  bool inCurationBacklog = false,
 }) {
   final violations = <LintViolation>[];
 
@@ -60,6 +62,16 @@ List<LintViolation> lintOverride(
 
   if (migrate != null) {
     violations.addAll(lintMigrateShapes(tfType, override, migrate));
+  }
+
+  if (rawYaml != null) {
+    violations.addAll(
+      lintWrapInitTodoComments(
+        tfType,
+        rawYaml,
+        inCurationBacklog: inCurationBacklog,
+      ),
+    );
   }
 
   return violations;
@@ -381,14 +393,55 @@ LintViolation _exactlyOneViolation({
 bool _paramDeclarationIsOptional(String paramDeclaration) =>
     paramDeclaration.contains('?');
 
+bool hasWrapInitTodoComment(String yamlSource) {
+  for (final raw in yamlSource.split('\n')) {
+    final line = raw.trimLeft();
+    if (!line.startsWith('#')) continue;
+    if (line.contains('TODO(wrap-init)') ||
+        line.contains('Review every TODO before committing')) {
+      return true;
+    }
+  }
+  return false;
+}
+
+List<LintViolation> lintWrapInitTodoComments(
+  String tfType,
+  String rawYaml, {
+  bool inCurationBacklog = false,
+}) {
+  if (inCurationBacklog) return const [];
+  if (!hasWrapInitTodoComment(rawYaml)) return const [];
+  return [
+    LintViolation(
+      tfType: tfType,
+      rule: 'leftover-wrap-init-todo',
+      detail:
+          'override contains leftover `# TODO(wrap-init):` / review-banner '
+          'comments but is absent from tool/curation_backlog.yaml. Review '
+          'and remove the wrap-init TODO comments once curation is complete '
+          '(or keep the type in tool/curation_backlog.yaml until curated).',
+    ),
+  ];
+}
+
 List<LintViolation> lintOverrides(
   Map<String, WrapperOverride> overrides, {
   Map<String, MmResourceOverrides>? mmByType,
   MigrateShapeLintInput? migrate,
+  Map<String, String>? rawSources,
+  Set<String> curationBacklog = const {},
 }) {
   final keys = overrides.keys.toList()..sort();
   return [
     for (final k in keys)
-      ...lintOverride(k, overrides[k]!, mm: mmByType?[k], migrate: migrate),
+      ...lintOverride(
+        k,
+        overrides[k]!,
+        mm: mmByType?[k],
+        migrate: migrate,
+        rawYaml: rawSources?[k],
+        inCurationBacklog: curationBacklog.contains(k),
+      ),
   ];
 }
