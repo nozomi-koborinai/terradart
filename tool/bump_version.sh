@@ -306,8 +306,8 @@ for f in README.md \
          website/src/content/docs/docs/providers/*.md \
          cookbook/*/README.md; do
   [ -f "$f" ] || continue
-  sed_inplace "s#${OLD_MINOR_RE}\\.x#${NEW_MINOR}.x#g" "$f"
   sed_inplace "$DOC_CARET_SED" "$f"
+  sed_inplace "s#${OLD_MINOR_RE}\\.x#${NEW_MINOR}.x#g" "$f"
   echo "    - $f"
 done
 

@@ -48,10 +48,19 @@ List<String> bumpVersionSweepAlignmentViolations(String bumpScript) {
   if (sweepMatch == null) {
     violations.add('tool/bump_version.sh has no bare-minor sweep loop (4c)');
   } else {
-    if (!sweepMatch.group(2)!.contains(r'sed_inplace "$DOC_CARET_SED" "$f"')) {
+    final body = sweepMatch.group(2)!;
+    final caretIdx = body.indexOf(r'sed_inplace "$DOC_CARET_SED" "$f"');
+    final minorIdx = body.indexOf(r'sed_inplace "s#${OLD_MINOR_RE}\\.x#');
+    if (caretIdx == -1) {
       violations.add(
         'tool/bump_version.sh bare-minor sweep (4c) omits '
         r'`sed_inplace "$DOC_CARET_SED" "$f"`',
+      );
+    } else if (caretIdx > minorIdx) {
+      violations.add(
+        'tool/bump_version.sh bare-minor sweep (4c) must run '
+        r'`sed_inplace "$DOC_CARET_SED" "$f"` before the bare-minor rewrite '
+        'so legacy `^<old>.x` pins rewrite to `^<new>.0`',
       );
     }
     final sweep = _shellPathTokens(sweepMatch.group(1)!);
@@ -401,8 +410,8 @@ dependencies:
 
     // Dropping DOC_CARET_SED from 4c is caught by both sweep and caret checks.
     final withoutSweepCarets = script.replaceFirst(
-      '  sed_inplace "s#\${OLD_MINOR_RE}\\\\.x#\${NEW_MINOR}.x#g" "\$f"\n'
-          '  sed_inplace "\$DOC_CARET_SED" "\$f"',
+      '  sed_inplace "\$DOC_CARET_SED" "\$f"\n'
+          '  sed_inplace "s#\${OLD_MINOR_RE}\\\\.x#\${NEW_MINOR}.x#g" "\$f"',
       '  sed_inplace "s#\${OLD_MINOR_RE}\\\\.x#\${NEW_MINOR}.x#g" "\$f"',
     );
     expect(
@@ -415,6 +424,18 @@ dependencies:
         parseWrapLanes(File(providersPath).readAsStringSync()),
       ),
       contains(contains('DOC_CARET_SED omits cookbook/*/README.md')),
+    );
+
+    // Running DOC_CARET_SED after the bare-minor rewrite in 4c is caught.
+    final reversedSweepCarets = script.replaceFirst(
+      '  sed_inplace "\$DOC_CARET_SED" "\$f"\n'
+          '  sed_inplace "s#\${OLD_MINOR_RE}\\\\.x#\${NEW_MINOR}.x#g" "\$f"',
+      '  sed_inplace "s#\${OLD_MINOR_RE}\\\\.x#\${NEW_MINOR}.x#g" "\$f"\n'
+          '  sed_inplace "\$DOC_CARET_SED" "\$f"',
+    );
+    expect(
+      bumpVersionSweepAlignmentViolations(reversedSweepCarets),
+      contains(contains('before the bare-minor rewrite')),
     );
   });
 
