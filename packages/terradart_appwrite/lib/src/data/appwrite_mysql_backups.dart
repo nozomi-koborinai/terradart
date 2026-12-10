@@ -1,6 +1,5 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
-// ignore_for_file: prefer_relative_imports
 import 'package:terradart_core/terradart_core.dart';
 import '../mysql/appwrite_mysql_database.dart' show AppwriteMysqlDatabase;
 import '../project/appwrite_project.dart' show AppwriteProject;

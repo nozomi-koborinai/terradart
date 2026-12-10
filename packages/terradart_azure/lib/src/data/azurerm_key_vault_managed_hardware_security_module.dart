@@ -1,6 +1,5 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
-// ignore_for_file: prefer_relative_imports
 import 'package:terradart_core/terradart_core.dart';
 import '../key_vault/azurerm_key_vault_managed_hardware_security_module.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;

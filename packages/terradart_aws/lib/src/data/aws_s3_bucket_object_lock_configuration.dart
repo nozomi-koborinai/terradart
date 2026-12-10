@@ -1,6 +1,5 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
-// ignore_for_file: prefer_relative_imports
 import 'package:terradart_core/terradart_core.dart';
 import '../s3/aws_s3_bucket_object_lock_configuration.dart';
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;

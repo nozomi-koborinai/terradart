@@ -1,6 +1,5 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
-// ignore_for_file: prefer_relative_imports
 import 'package:terradart_core/terradart_core.dart';
 import '../monitor/azurerm_monitor_scheduled_query_rules_alert.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;

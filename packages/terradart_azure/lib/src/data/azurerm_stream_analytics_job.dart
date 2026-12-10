@@ -1,6 +1,5 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
-// ignore_for_file: prefer_relative_imports
 import 'package:terradart_core/terradart_core.dart';
 import '../stream_analytics/azurerm_stream_analytics_job.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;

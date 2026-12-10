@@ -1,6 +1,5 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
-// ignore_for_file: prefer_relative_imports
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
@@ -311,7 +310,6 @@ final class BigqueryConnectionCloudSpanner extends BigqueryConnectionBackend {
     if (useDataBoost != null) 'use_data_boost': useDataBoost!.toTfJson(),
     if (databaseRole != null) 'database_role': databaseRole!.toTfJson(),
     if (useServerlessAnalytics != null)
-      // ignore: deprecated_member_use_from_same_package
       'use_serverless_analytics': useServerlessAnalytics!.toTfJson(),
   };
 
