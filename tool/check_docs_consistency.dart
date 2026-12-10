@@ -1,13 +1,16 @@
 import 'dart:io';
 
 import 'package:pub_semver/pub_semver.dart';
+import 'package:yaml/yaml.dart';
 
 import 'doc_expectations.dart';
+import 'lane_surface.dart';
 import 'quickstart_slugs.dart';
+import 'wrap_lanes.dart';
 
 /// Fixed files checked for stale `0.<n>.x` version lines and `^0.<n>.<p>`
-/// carets; `tool/bump_version.sh`'s bare-minor sweep must cover this exact set
-/// (plus `website/src/content/docs/docs/providers/*.md`).
+/// carets; `tool/bump_version.sh`'s bare-minor sweep and stale-minor grep must
+/// match this list plus [kNoStaleVersionLineGlobs].
 const List<String> kNoStaleVersionLineFiles = [
   'README.md',
   'CONTRIBUTING.md',
@@ -18,6 +21,113 @@ const List<String> kNoStaleVersionLineFiles = [
   'website/src/content/docs/docs/how-it-works.mdx',
   'website/src/content/docs/docs/how-its-built.mdx',
 ];
+
+/// Directory globs expanded alongside [kNoStaleVersionLineFiles] for stale
+/// `0.<n>.x` version lines and `^0.<n>.<p>` carets.
+const List<String> kNoStaleVersionLineGlobs = [
+  'website/src/content/docs/docs/providers/*.md',
+  'cookbook/*/README.md',
+];
+
+/// Fixed non-lane files checked for a current `^0.<minor>.0` caret pin.
+const List<String> kFixedCaretMinorFiles = [
+  'README.md',
+  'CONTRIBUTING.md',
+  'SECURITY.md',
+  'packages/terradart_core/README.md',
+  'packages/terradart_codegen/README.md',
+  'packages/terradart_codegen/example/main.dart',
+  'packages/terradart_time/README.md',
+  'website/src/content/docs/docs/getting-started.mdx',
+];
+
+/// Every fixed file plus every provider-lane package README (derived from
+/// `tool/providers.yaml`) checked for a current `^0.<minor>.0` caret pin.
+List<String> caretMinorDocFiles(List<WrapLane> lanes) => [
+  ...kFixedCaretMinorFiles,
+  for (final lane in lanes) '${lane.outputPackage}/README.md',
+];
+
+/// Docs that restate `terradart_google_beta`'s resource factory count.
+const List<String> kGoogleBetaCountFiles = [
+  'README.md',
+  'CONTRIBUTING.md',
+  'AGENTS.md',
+  'website/src/content/docs/docs/status.md',
+  'packages/terradart_google/README.md',
+  'packages/terradart_google_beta/README.md',
+];
+
+/// Returns missing- or stale-count errors for docs that state
+/// `terradart_google_beta`'s resource factory count (`<n> resource factories`).
+List<String> betaCatalogCountViolations(
+  String path,
+  String text,
+  int expectedCount,
+) {
+  final matches = RegExp(
+    r'\b(\d+) resource factories\b',
+  ).allMatches(text).toList();
+  if (matches.isEmpty) {
+    return [
+      '$path: expected "$expectedCount resource factories" for '
+          'terradart_google_beta',
+    ];
+  }
+  final errors = <String>[];
+  final reported = <int>{};
+  for (final match in matches) {
+    final found = int.parse(match.group(1)!);
+    if (found != expectedCount && reported.add(found)) {
+      errors.add(
+        '$path: stale terradart_google_beta count "$found resource factories" '
+        '(catalog has $expectedCount)',
+      );
+    }
+  }
+  return errors;
+}
+
+/// Returns violations for any `terradart_*` dependency in a pubspec whose
+/// constraint does not match `^0.<minor>.<patch>` (or `^0.<minor>.<patch>-...`
+/// when [allowPrerelease] is true).
+List<String> pubspecTerradartCaretViolations(
+  String path,
+  String text,
+  int minor, {
+  bool allowPrerelease = false,
+}) {
+  final Object? doc;
+  try {
+    doc = loadYaml(text);
+  } on YamlException catch (e) {
+    return ['$path: invalid YAML (${e.message})'];
+  }
+  if (doc is! YamlMap) {
+    return ['$path: expected a YAML mapping'];
+  }
+  final valid = RegExp(
+    allowPrerelease
+        ? '^\\^0\\.$minor\\.\\d+(?:-[0-9A-Za-z.-]+)?\$'
+        : '^\\^0\\.$minor\\.\\d+\$',
+  );
+  final errors = <String>[];
+  for (final section in const ['dependencies', 'dev_dependencies']) {
+    final deps = doc[section];
+    if (deps is! YamlMap) continue;
+    for (final entry in deps.entries) {
+      final pkg = entry.key;
+      if (pkg is! String || !pkg.startsWith('terradart_')) continue;
+      final value = entry.value;
+      if (value is! String || !valid.hasMatch(value)) {
+        errors.add(
+          '$path: $section.$pkg constraint "$value" does not match ^0.$minor.N',
+        );
+      }
+    }
+  }
+  return errors;
+}
 
 /// Returns stale-constraint errors in an example README against [minor].
 List<String> exampleReadmeVersionViolations(
@@ -72,49 +182,65 @@ Future<void> main(List<String> args) async {
   }
   final errors = <String>[];
 
-  final minor = _workspaceMinor();
+  final workspace = _workspaceVersion();
+  final minor = workspace.minor;
   print(
     'Workspace minor: 0.$minor.x (from packages/terradart_core/pubspec.yaml)',
   );
 
-  _checkCaretMinor(
-    errors,
-    minor,
-    'README.md',
-    mustContain: [curatedCatalogPhrase, catalogEntriesPhrase],
-  );
-  _checkCaretMinor(
-    errors,
-    minor,
-    'CONTRIBUTING.md',
-    mustContain: [curatedCatalogPhrase],
-  );
-  _checkCaretMinor(errors, minor, 'SECURITY.md');
-  _checkCaretMinor(errors, minor, 'packages/terradart_core/README.md');
-  _checkCaretMinor(
-    errors,
-    minor,
-    'packages/terradart_google/README.md',
-    mustContain: [curatedCatalogPhrase],
-  );
-  _checkCaretMinor(errors, minor, 'packages/terradart_codegen/README.md');
-  _checkCaretMinor(errors, minor, 'packages/terradart_time/README.md');
-  _checkCaretMinor(
-    errors,
-    minor,
-    'website/src/content/docs/docs/getting-started.mdx',
-  );
+  final lanes = parseWrapLanes(File(providersPath).readAsStringSync());
+  final providerPages = _providerPages();
+  final staleChecked = <String>{
+    ...kNoStaleVersionLineFiles,
+    ...providerPages,
+    ..._cookbookReadmes(),
+  };
+
+  final mustContainByPath = <String, List<String>>{
+    'README.md': [curatedCatalogPhrase, catalogEntriesPhrase],
+    'CONTRIBUTING.md': [curatedCatalogPhrase],
+    'packages/terradart_google/README.md': [curatedCatalogPhrase],
+  };
+  for (final path in caretMinorDocFiles(lanes)) {
+    _checkCaretMinor(
+      errors,
+      minor,
+      path,
+      mustContain: mustContainByPath[path] ?? const [],
+      checkStaleCarets: !staleChecked.contains(path),
+    );
+  }
   _checkPhrase(
     errors,
     'website/src/content/docs/docs/coverage/google.md',
     '$curatedFactoryCount curated resource factories + $dataSourceCatalogPhrase',
     '($catalogEntryCount catalog entries)',
   );
-  for (final page in [...kNoStaleVersionLineFiles, ..._providerPages()]) {
+  for (final page in staleChecked) {
     _checkNoStaleVersionLine(errors, minor, page);
   }
-  for (final page in _providerPages()) {
+  for (final page in providerPages) {
     _checkCaretMinor(errors, minor, page);
+  }
+  final betaLane = lanes.firstWhere((lane) => lane.name == 'google-beta');
+  final betaResourceCount = parseCatalogEntries(
+    File(
+      '${betaLane.outputPackage}/lib/src/_catalog.g.dart',
+    ).readAsStringSync(),
+  ).where((entry) => entry.kind == 'resource').length;
+  for (final path in kGoogleBetaCountFiles) {
+    final file = File(path);
+    if (!file.existsSync()) {
+      errors.add('Missing file: $path');
+      continue;
+    }
+    errors.addAll(
+      betaCatalogCountViolations(
+        path,
+        file.readAsStringSync(),
+        betaResourceCount,
+      ),
+    );
   }
   for (final page in [
     'README.md',
@@ -142,12 +268,33 @@ Future<void> main(List<String> args) async {
   }
 
   for (final example in quickstartSlugs()) {
-    final pubspec = File('examples/$example/pubspec.yaml');
+    final path = 'examples/$example/pubspec.yaml';
+    final pubspec = File(path);
     if (!pubspec.existsSync()) continue;
     final text = pubspec.readAsStringSync();
-    if (!text.contains('^0.$minor.')) {
-      errors.add('examples/$example/pubspec.yaml: expected caret ^0.$minor.N');
+    final depErrors = pubspecTerradartCaretViolations(
+      path,
+      text,
+      minor,
+      allowPrerelease: workspace.isPrerelease,
+    );
+    if (depErrors.isNotEmpty) {
+      errors.addAll(depErrors);
+    } else if (!text.contains('^0.$minor.')) {
+      errors.add('$path: expected caret ^0.$minor.N');
     }
+  }
+
+  for (final path in _cookbookPubspecs()) {
+    final text = File(path).readAsStringSync();
+    errors.addAll(
+      pubspecTerradartCaretViolations(
+        path,
+        text,
+        minor,
+        allowPrerelease: workspace.isPrerelease,
+      ),
+    );
   }
 
   for (final readme in _exampleReadmes()) {
@@ -166,12 +313,12 @@ Future<void> main(List<String> args) async {
   exit(1);
 }
 
-int _workspaceMinor() {
+({int minor, bool isPrerelease}) _workspaceVersion() {
   final pubspec = File(
     'packages/terradart_core/pubspec.yaml',
   ).readAsStringSync();
   final match = RegExp(
-    r'^version:\s*0\.(\d+)\.\d+',
+    r'^version:\s*0\.(\d+)\.\d+(-[0-9A-Za-z.-]+)?',
     multiLine: true,
   ).firstMatch(pubspec);
   if (match == null) {
@@ -180,7 +327,10 @@ int _workspaceMinor() {
     );
     exit(2);
   }
-  return int.parse(match.group(1)!);
+  return (
+    minor: int.parse(match.group(1)!),
+    isPrerelease: match.group(2) != null,
+  );
 }
 
 void _checkBumpSchedule(List<String> errors) {
@@ -265,6 +415,7 @@ void _checkCaretMinor(
   int minor,
   String path, {
   List<String> mustContain = const [],
+  bool checkStaleCarets = false,
 }) {
   final file = File(path);
   if (!file.existsSync()) {
@@ -281,6 +432,9 @@ void _checkCaretMinor(
     } else {
       errors.add('$path: expected $caret (or ^0.$minor.N patch caret)');
     }
+  }
+  if (checkStaleCarets) {
+    errors.addAll(exampleReadmeVersionViolations(path, text, minor));
   }
   for (final phrase in mustContain) {
     if (!text.contains(phrase)) {
@@ -408,6 +562,19 @@ List<String> _proseFiles() {
         (p.endsWith('.md') || p.endsWith('.mdx') || p.endsWith('.astro')),
   );
   return files..sort();
+}
+
+List<String> _cookbookPubspecs() =>
+    _filesUnder('cookbook', (p) => p.endsWith('/pubspec.yaml'))..sort();
+
+List<String> _cookbookReadmes() {
+  final dir = Directory('cookbook');
+  if (!dir.existsSync()) return const [];
+  return [
+    for (final entry in dir.listSync().whereType<Directory>())
+      if (File('${entry.path}/README.md').existsSync())
+        '${entry.path}/README.md',
+  ]..sort();
 }
 
 List<String> _exampleReadmes() {
