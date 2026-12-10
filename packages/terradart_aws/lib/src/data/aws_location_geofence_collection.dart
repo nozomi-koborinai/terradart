@@ -1,6 +1,5 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
-// ignore_for_file: prefer_relative_imports
 import 'package:terradart_core/terradart_core.dart';
 import '../location/aws_location_geofence_collection.dart';
 import '../kms/aws_kms_key.dart' show AwsKmsKey;

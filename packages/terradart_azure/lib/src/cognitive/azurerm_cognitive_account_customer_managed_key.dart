@@ -1,6 +1,5 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
-// ignore_for_file: prefer_relative_imports
 import 'package:terradart_core/terradart_core.dart';
 
 /// Sensitive field paths for `azurerm_cognitive_account_customer_managed_key`.

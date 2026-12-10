@@ -428,7 +428,6 @@ prelude: |
       if (useDataBoost != null) 'use_data_boost': useDataBoost!.toTfJson(),
       if (databaseRole != null) 'database_role': databaseRole!.toTfJson(),
       if (useServerlessAnalytics != null)
-        // ignore: deprecated_member_use_from_same_package
         'use_serverless_analytics': useServerlessAnalytics!.toTfJson(),
     };
 

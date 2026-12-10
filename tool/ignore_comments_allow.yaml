@@ -6,20 +6,12 @@
 # matches a live ignore comment fails the test as stale.
 
 # Exact repo-relative file path -> diagnostic code -> reason.
-files:
-  packages/terradart_google/lib/src/bigquery/google_bigquery_connection.dart:
-    deprecated_member_use_from_same_package: >-
-      from google_bigquery_connection.yaml prelude; toArgMap() still serializes
-      the @Deprecated useServerlessAnalytics field for backwards compatibility.
+files: {}
 
 # Generated-file categories (matched strictly by line-1 generated header) ->
 # diagnostic code -> reason.
 generated:
   wrap:
-    prefer_relative_imports: >-
-      emitted by generatedFileHeader across 6,860 generated wrappers; deferred
-      to a dedicated mechanical regen PR that will also enable
-      unnecessary_ignore on provider packages.
     invalid_use_of_internal_member: >-
       emitted by emitDataSourceRefGetter for RefTo.read(this), the
       cross-package @internal contract between terradart_core and generated

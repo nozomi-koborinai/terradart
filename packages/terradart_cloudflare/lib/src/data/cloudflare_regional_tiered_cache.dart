@@ -1,6 +1,5 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
-// ignore_for_file: prefer_relative_imports
 import 'package:terradart_core/terradart_core.dart';
 import '../cache/cloudflare_regional_tiered_cache.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;

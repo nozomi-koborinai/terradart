@@ -16,3 +16,4 @@ linter:
     - prefer_const_constructors_in_immutables
     - prefer_final_locals
     - prefer_relative_imports
+    - unnecessary_ignore

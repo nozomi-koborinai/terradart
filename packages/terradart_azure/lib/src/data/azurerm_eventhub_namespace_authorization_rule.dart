@@ -1,6 +1,5 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
-// ignore_for_file: prefer_relative_imports
 import 'package:terradart_core/terradart_core.dart';
 import '../eventhub/azurerm_eventhub_namespace_authorization_rule.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;

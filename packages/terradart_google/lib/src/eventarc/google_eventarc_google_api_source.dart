@@ -1,6 +1,5 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
-// ignore_for_file: prefer_relative_imports
 import 'package:meta/meta.dart';
 import 'google_eventarc_message_bus.dart' show EventarcMessageBusLoggingConfig;
 import 'package:terradart_core/terradart_core.dart';

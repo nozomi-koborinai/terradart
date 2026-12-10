@@ -1,6 +1,5 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
-// ignore_for_file: prefer_relative_imports
 import '../project/google_api.dart' show GoogleApi;
 import 'package:terradart_core/terradart_core.dart';
 import '../project/google_project_service.dart';

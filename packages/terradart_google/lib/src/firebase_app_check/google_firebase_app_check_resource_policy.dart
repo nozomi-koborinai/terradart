@@ -1,6 +1,5 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
-// ignore_for_file: prefer_relative_imports
 import 'google_firebase_app_check_service_config.dart'
     show AppCheckEnforcementMode;
 import 'package:terradart_core/terradart_core.dart';

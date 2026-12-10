@@ -1,6 +1,5 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
-// ignore_for_file: prefer_relative_imports
 import 'package:terradart_core/terradart_core.dart';
 import '../custom_hostname/cloudflare_custom_hostname_fallback_origin.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;

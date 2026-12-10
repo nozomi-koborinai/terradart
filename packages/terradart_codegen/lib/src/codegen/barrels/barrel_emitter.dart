@@ -1,4 +1,5 @@
 import '../catalog_metadata_emitter.dart';
+import '../generated_file_header.dart';
 import 'barrel_manifest.dart';
 
 const String coreExport =
@@ -6,9 +7,7 @@ const String coreExport =
 
 const String dataBarrel = 'data';
 
-const String barrelFileHeader =
-    '// GENERATED FILE - DO NOT EDIT\n'
-    '// Run `terradart wrap` to regenerate.\n';
+const String barrelFileHeader = generatedFileHeader;
 
 Map<String, String> buildBarrelFiles({
   required List<CatalogEntryData> entries,

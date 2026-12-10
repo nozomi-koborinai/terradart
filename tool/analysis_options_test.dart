@@ -354,12 +354,9 @@ linter:
     expect(violations[1], contains('b/analysis_options.yaml'));
   });
 
-  test('root, non-lane packages, and provider package examples enable '
-      'unnecessary_ignore', () {
-    // Generated wrapper files emit `// ignore_for_file: prefer_relative_imports`
-    // from codegen's header, so provider package roots themselves cannot enable
-    // `unnecessary_ignore`, while root (`tool/`), hand-written packages, and
-    // every provider package's `example/` directory must.
+  test('root, every workspace package, and provider package examples enable '
+      'unnecessary_ignore, and provider packages enable '
+      'prefer_relative_imports', () {
     final laneOutputDirs = {
       for (final lane in parseWrapLanes(File(providersPath).readAsStringSync()))
         lane.outputPackage.replaceAll(r'\', '/'),
@@ -376,9 +373,19 @@ linter:
       'analysis_options.yaml': File('analysis_options.yaml').readAsStringSync(),
     };
     final exampleOptionsByPackage = <String, String>{};
+    final missingPreferRelative = <String>[];
     for (final dir in packageDirs) {
       final normalized = dir.path.replaceAll(r'\', '/');
+      final pkgOpts = File('$normalized/analysis_options.yaml');
+      final pkgContent = pkgOpts.readAsStringSync();
+      optionsByPath[pkgOpts.path] = pkgContent;
       if (laneOutputDirs.contains(normalized)) {
+        if (!hasLinterRule(pkgContent, 'prefer_relative_imports')) {
+          missingPreferRelative.add(
+            '${pkgOpts.path}: enable `prefer_relative_imports` under '
+            '`linter.rules` so generated wrappers are checked by the lint.',
+          );
+        }
         final exampleOpts = File('$normalized/example/analysis_options.yaml');
         expect(
           exampleOpts.existsSync(),
@@ -388,13 +395,11 @@ linter:
         final content = exampleOpts.readAsStringSync();
         optionsByPath[exampleOpts.path] = content;
         exampleOptionsByPackage[exampleOpts.path] = content;
-      } else {
-        final pkgOpts = File('$normalized/analysis_options.yaml');
-        optionsByPath[pkgOpts.path] = pkgOpts.readAsStringSync();
       }
     }
 
     expect(unnecessaryIgnoreViolations(optionsByPath), isEmpty);
+    expect(missingPreferRelative, isEmpty);
     expect(packageAnalysisOptionsViolations(exampleOptionsByPackage), isEmpty);
   });
 
