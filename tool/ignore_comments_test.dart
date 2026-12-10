@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:analyzer/dart/analysis/features.dart';
 import 'package:analyzer/dart/analysis/utilities.dart';
 import 'package:analyzer/dart/ast/token.dart';
+import 'package:terradart_codegen/src/codegen/barrels/barrel_emitter.dart';
+import 'package:terradart_codegen/src/codegen/generated_file_header.dart';
 import 'package:test/test.dart';
 import 'package:yaml/yaml.dart';
 
@@ -401,6 +403,26 @@ generated:
     expect(violations[1], contains('stale generated entry'));
   });
 
+  test('generatedFileHeader and barrelFileHeader carry no ignore comments', () {
+    expect(
+      extractIgnoreComments(
+        'packages/terradart_codegen/lib/src/codegen/generated_file_header.dart',
+        generatedFileHeader,
+      ),
+      isEmpty,
+      reason:
+          'Generated wrappers must satisfy prefer_relative_imports and other '
+          'lints directly instead of suppressing them in the file header.',
+    );
+    expect(
+      extractIgnoreComments(
+        'packages/terradart_codegen/lib/src/codegen/barrels/barrel_emitter.dart',
+        barrelFileHeader,
+      ),
+      isEmpty,
+    );
+  });
+
   test('every ignore comment across the repository is allowlisted with a '
       'reason and no allowlist entry is stale', () {
     final allowlist = parseIgnoreAllowlist(
@@ -445,8 +467,8 @@ generated:
       selfImports,
       isEmpty,
       reason:
-          'Use relative imports inside lib/ so prefer_relative_imports never '
-          'fires (and generated wrappers stay ready to drop the header ignore).',
+          'Use relative imports inside lib/ so prefer_relative_imports passes '
+          'on both hand-written and generated code.',
     );
   });
 }
