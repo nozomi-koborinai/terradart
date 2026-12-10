@@ -70,7 +70,7 @@ extension type const StreamAnalyticsStreamInputIothubFieldDelimiter._(
     TfArgLiteral(','),
   );
   static const value3 = StreamAnalyticsStreamInputIothubFieldDelimiter._(
-    TfArgLiteral('	'),
+    TfArgLiteral('\t'),
   );
   static const value4 = StreamAnalyticsStreamInputIothubFieldDelimiter._(
     TfArgLiteral('|'),

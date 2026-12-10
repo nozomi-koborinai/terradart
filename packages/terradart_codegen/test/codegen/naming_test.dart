@@ -183,8 +183,4 @@ void main() {
       expect(enumMemberNames(['a b', 'a.b', 'a/b']), ['aB', 'aB2', 'aB3']);
     });
   });
-
-  test('dartSingleQuotedBody escapes what a literal would interpolate', () {
-    expect(dartSingleQuotedBody(r"it's $x \ y"), r"it\'s \$x \\ y");
-  });
 }

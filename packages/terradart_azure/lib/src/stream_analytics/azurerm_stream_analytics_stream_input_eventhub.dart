@@ -97,7 +97,7 @@ extension type const StreamAnalyticsStreamInputEventhubFieldDelimiter._(
     TfArgLiteral(','),
   );
   static const value3 = StreamAnalyticsStreamInputEventhubFieldDelimiter._(
-    TfArgLiteral('	'),
+    TfArgLiteral('\t'),
   );
   static const value4 = StreamAnalyticsStreamInputEventhubFieldDelimiter._(
     TfArgLiteral('|'),

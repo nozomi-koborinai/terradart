@@ -99,7 +99,7 @@ extension type const StreamAnalyticsReferenceInputBlobFieldDelimiter._(
     TfArgLiteral(','),
   );
   static const value3 = StreamAnalyticsReferenceInputBlobFieldDelimiter._(
-    TfArgLiteral('	'),
+    TfArgLiteral('\t'),
   );
   static const value4 = StreamAnalyticsReferenceInputBlobFieldDelimiter._(
     TfArgLiteral('|'),

@@ -114,7 +114,7 @@ extension type const StreamAnalyticsOutputBlobFieldDelimiter._(TfArg<String> _)
     TfArgLiteral(','),
   );
   static const value3 = StreamAnalyticsOutputBlobFieldDelimiter._(
-    TfArgLiteral('	'),
+    TfArgLiteral('\t'),
   );
   static const value4 = StreamAnalyticsOutputBlobFieldDelimiter._(
     TfArgLiteral('|'),

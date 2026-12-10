@@ -104,7 +104,7 @@ extension type const StreamAnalyticsOutputServicebusQueueFieldDelimiter._(
     TfArgLiteral(','),
   );
   static const value3 = StreamAnalyticsOutputServicebusQueueFieldDelimiter._(
-    TfArgLiteral('	'),
+    TfArgLiteral('\t'),
   );
   static const value4 = StreamAnalyticsOutputServicebusQueueFieldDelimiter._(
     TfArgLiteral('|'),
