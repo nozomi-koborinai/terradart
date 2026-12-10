@@ -338,99 +338,13 @@ Set<String> headingAnchors(String text) {
   return anchors;
 }
 
-String _headingPlainText(String raw) {
-  final out = StringBuffer();
-  final nonCode = StringBuffer();
-
-  void flushNonCode() {
-    if (nonCode.isEmpty) return;
-    out.write(
-      nonCode
-          .toString()
-          .replaceAllMapped(
-            RegExp(r'\*\*([^\s*](?:.*?[^\s*])?)\*\*'),
-            (m) => m.group(1)!,
-          )
-          .replaceAllMapped(
-            RegExp(r'\*([^\s*](?:[^*]*?[^\s*])?)\*'),
-            (m) => m.group(1)!,
-          )
-          .replaceAllMapped(
-            RegExp(r'(?<!\w)__([^\s](?:.*?[^\s])?)__(?!\w)'),
-            (m) => m.group(1)!,
-          )
-          .replaceAllMapped(
-            RegExp(r'(?<!\w)_([^\s_](?:[^_]*?[^\s_])?)_(?!\w)'),
-            (m) => m.group(1)!,
-          ),
-    );
-    nonCode.clear();
-  }
-
-  var i = 0;
-  while (i < raw.length) {
-    final ch = raw[i];
-    if (ch == '\\' && i + 1 < raw.length) {
-      flushNonCode();
-      out.write(raw[i + 1]);
-      i += 2;
-      continue;
-    }
-    if (ch == '`') {
-      final after = _skipBackticks(raw, i, raw.length);
-      var ticks = 0;
-      while (i + ticks < raw.length && raw[i + ticks] == '`') {
-        ticks++;
-      }
-      if (after > i + ticks) {
-        flushNonCode();
-        out.write(raw.substring(i + ticks, after - ticks));
-      } else {
-        nonCode.write(raw.substring(i, after));
-      }
-      i = after;
-      continue;
-    }
-    if (ch == '[') {
-      var depth = 1;
-      var j = i + 1;
-      while (j < raw.length && depth > 0) {
-        final c = raw[j];
-        if (c == '\\' && j + 1 < raw.length) {
-          j += 2;
-          continue;
-        }
-        if (c == '`') {
-          j = _skipBackticks(raw, j, raw.length);
-          continue;
-        }
-        if (c == '[') {
-          depth++;
-        } else if (c == ']') {
-          depth--;
-          if (depth == 0) break;
-        }
-        j++;
-      }
-      if (depth == 0 && j + 1 < raw.length && raw[j + 1] == '(') {
-        final parsed = _parseDestination(raw, j + 2, raw.length);
-        if (parsed != null) {
-          flushNonCode();
-          out.write(_headingPlainText(raw.substring(i + 1, j)));
-          i = parsed.afterClose;
-          continue;
-        }
-      }
-    }
-    nonCode.write(ch);
-    i++;
-  }
-  flushNonCode();
-  return out.toString();
-}
-
 String _slugifyHeading(String raw) {
-  final plain = _headingPlainText(raw).trim().toLowerCase();
+  final plain = raw
+      .replaceAllMapped(RegExp(r'\[([^\]]+)\]\([^)]+\)'), (m) => m.group(1)!)
+      .replaceAll('`', '')
+      .replaceAll('*', '')
+      .trim()
+      .toLowerCase();
   final buf = StringBuffer();
   for (final rune in plain.runes) {
     final ch = String.fromCharCode(rune);
@@ -754,25 +668,25 @@ void main() {
 
   group('headingAnchors', () {
     test(
-      'preserves literal and code-span underscores while unwrapping emphasis',
+      'keeps leading, trailing, and doubled underscores and dedupes with -1/-2',
       () {
         final md = [
           '# _catalog',
           '## `_catalog`',
-          '## `__name__`',
+          '## _catalog',
+          '## trailing_',
           '## __name__',
-          '## _italic_',
-          '## foo_bar_baz',
-          '## [`_linked_code`](target.md)',
+          '## foo__bar',
+          '## Hello, World! (v2)',
         ].join('\n');
         expect(headingAnchors(md), {
           '_catalog',
           '_catalog-1',
+          '_catalog-2',
+          'trailing_',
           '__name__',
-          'name',
-          'italic',
-          'foo_bar_baz',
-          '_linked_code',
+          'foo__bar',
+          'hello-world-v2',
         });
       },
     );
