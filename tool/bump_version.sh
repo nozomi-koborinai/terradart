@@ -357,7 +357,8 @@ STALE=$(
       website/src/content/docs/docs/why-terradart.md \
       website/src/content/docs/docs/how-it-works.mdx \
       website/src/content/docs/docs/how-its-built.mdx \
-      website/src/content/docs/docs/providers/*.md 2>/dev/null
+      website/src/content/docs/docs/providers/*.md \
+      cookbook/*/README.md 2>/dev/null
   fi
 )
 set -e

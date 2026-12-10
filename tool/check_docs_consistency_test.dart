@@ -1,21 +1,30 @@
 import 'dart:io';
 
 import 'package:test/test.dart';
+import 'package:yaml/yaml.dart';
 
 import 'check_docs_consistency.dart'
-    show exampleReadmeVersionViolations, kNoStaleVersionLineFiles;
+    show
+        betaCatalogCountViolations,
+        caretMinorDocFiles,
+        exampleReadmeVersionViolations,
+        kNoStaleVersionLineFiles,
+        kNoStaleVersionLineGlobs,
+        pubspecTerradartCaretViolations;
+import 'wrap_lanes.dart' show WrapLane, parseWrapLanes, providersPath;
 
 Set<String> _shellPathTokens(String raw) {
-  final unwrapped = raw.replaceAll('\\\n', ' ');
+  final unwrapped = raw.replaceAll(RegExp(r'\\\r?\n'), ' ');
   return {
     for (final token in unwrapped.split(RegExp(r'\s+')))
-      if (token.isNotEmpty) token.replaceAll(RegExp(r'^["\x27]|["\x27]$'), ''),
+      if (token.isNotEmpty && !token.startsWith('2>'))
+        token.replaceAll(RegExp(r'^["\x27]|["\x27]$'), ''),
   };
 }
 
 /// Checks that `tool/bump_version.sh`'s bare-minor sweep (`4c`) and
-/// stale-minor verification `grep` (`5`) both cover every file in
-/// [kNoStaleVersionLineFiles] plus `website/src/content/docs/docs/providers/*.md`.
+/// stale-minor verification `grep` (`5`) match [kNoStaleVersionLineFiles] plus
+/// [kNoStaleVersionLineGlobs] in both directions.
 List<String> bumpVersionSweepAlignmentViolations(String bumpScript) {
   final violations = <String>[];
   final sweepMatch = RegExp(
@@ -27,20 +36,25 @@ List<String> bumpVersionSweepAlignmentViolations(String bumpScript) {
     multiLine: true,
   ).firstMatch(bumpScript);
 
-  final expected = [
-    ...kNoStaleVersionLineFiles,
-    'website/src/content/docs/docs/providers/*.md',
-  ];
+  final expected = {...kNoStaleVersionLineFiles, ...kNoStaleVersionLineGlobs};
 
   if (sweepMatch == null) {
     violations.add('tool/bump_version.sh has no bare-minor sweep loop (4c)');
   } else {
     final sweep = _shellPathTokens(sweepMatch.group(1)!);
-    for (final path in expected) {
+    for (final path in expected.toList()..sort()) {
       if (!sweep.contains(path)) {
         violations.add(
           'tool/bump_version.sh bare-minor sweep (4c) omits $path '
           '(checked by check_docs_consistency.dart)',
+        );
+      }
+    }
+    for (final path in sweep.toList()..sort()) {
+      if (!expected.contains(path)) {
+        violations.add(
+          'tool/check_docs_consistency.dart omits $path '
+          '(swept by tool/bump_version.sh 4c)',
         );
       }
     }
@@ -50,13 +64,164 @@ List<String> bumpVersionSweepAlignmentViolations(String bumpScript) {
     violations.add('tool/bump_version.sh has no bare-minor stale-check grep');
   } else {
     final grep = _shellPathTokens(grepMatch.group(1)!);
-    for (final path in expected) {
+    for (final path in expected.toList()..sort()) {
       if (!grep.contains(path)) {
         violations.add(
           'tool/bump_version.sh stale-minor grep omits $path '
           '(checked by check_docs_consistency.dart)',
         );
       }
+    }
+    for (final path in grep.toList()..sort()) {
+      if (!expected.contains(path)) {
+        violations.add(
+          'tool/check_docs_consistency.dart omits $path '
+          '(checked by tool/bump_version.sh stale-minor grep)',
+        );
+      }
+    }
+  }
+  return violations;
+}
+
+/// Checks that `tool/bump_version.sh`'s `DOC_CARET_SED` passes and stale-caret
+/// `grep`s match [caretMinorDocFiles] plus
+/// `website/src/content/docs/docs/providers/*.md` in both directions.
+List<String> bumpVersionCaretAlignmentViolations(
+  String bumpScript,
+  List<WrapLane> lanes,
+) {
+  final violations = <String>[];
+  final checked = {
+    ...caretMinorDocFiles(lanes),
+    'website/src/content/docs/docs/providers/*.md',
+  };
+
+  final loopMatch = RegExp(
+    r'for f in ([^;]+); do\s*\n\s*\[ -f "\$f" \] \|\| continue\s*\n\s*sed_inplace "\$DOC_CARET_SED"',
+    multiLine: true,
+  ).firstMatch(bumpScript);
+  final standalone = {
+    for (final m in RegExp(
+      r'^\s*sed_inplace "\$DOC_CARET_SED" ([^\s"$]+)\s*$',
+      multiLine: true,
+    ).allMatches(bumpScript))
+      m.group(1)!,
+  };
+
+  if (loopMatch == null) {
+    violations.add('tool/bump_version.sh has no DOC_CARET_SED loop');
+  } else {
+    final bumped = {..._shellPathTokens(loopMatch.group(1)!), ...standalone};
+    for (final path in checked.toList()..sort()) {
+      if (!bumped.contains(path)) {
+        violations.add(
+          'tool/bump_version.sh DOC_CARET_SED omits $path '
+          '(checked by check_docs_consistency.dart)',
+        );
+      }
+    }
+    for (final path in bumped.toList()..sort()) {
+      if (!checked.contains(path)) {
+        violations.add(
+          'tool/check_docs_consistency.dart omits $path '
+          '(bumped by tool/bump_version.sh DOC_CARET_SED)',
+        );
+      }
+    }
+  }
+
+  final grepMatches = RegExp(
+    r'grep -nE "\\\\\^\$\{OLD_MINOR_RE\}\\\\\.\(0\|x\)[^"]*"((?:[^\n]*\\\n)*[^\n]*)',
+    multiLine: true,
+  ).allMatches(bumpScript).toList();
+  if (grepMatches.isEmpty) {
+    violations.add('tool/bump_version.sh has no stale-caret grep');
+  } else {
+    final grepped = {
+      for (final m in grepMatches) ..._shellPathTokens(m.group(1)!),
+    };
+    final allowedGrepped = {...checked, ...kNoStaleVersionLineFiles};
+    for (final path in checked.toList()..sort()) {
+      if (!grepped.contains(path)) {
+        violations.add(
+          'tool/bump_version.sh stale-caret grep omits $path '
+          '(checked by check_docs_consistency.dart)',
+        );
+      }
+    }
+    for (final path in grepped.toList()..sort()) {
+      if (!allowedGrepped.contains(path)) {
+        violations.add(
+          'tool/check_docs_consistency.dart omits $path '
+          '(checked by tool/bump_version.sh stale-caret grep)',
+        );
+      }
+    }
+  }
+  return violations;
+}
+
+bool _matchesSegmentGlob(String glob, String path) => RegExp(
+  '^${RegExp.escape(glob).replaceAll(r'\*', '[^/]+')}\$',
+).hasMatch(path);
+
+bool _hasTerradartDependency(String pubspecYaml) {
+  final doc = loadYaml(pubspecYaml);
+  if (doc is! YamlMap) return false;
+  for (final section in const ['dependencies', 'dev_dependencies']) {
+    final deps = doc[section];
+    if (deps is! YamlMap) continue;
+    if (deps.keys.any((k) => k is String && k.startsWith('terradart_'))) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/// Checks that `tool/bump_version.sh`'s cookbook pubspec loop (`3b`) and
+/// stale-caret `grep` (`5`) agree and match every [terradartCookbookPubspecs]
+/// file.
+List<String> bumpVersionCookbookPubspecAlignmentViolations(
+  String bumpScript,
+  List<String> terradartCookbookPubspecs,
+) {
+  final violations = <String>[];
+  final loopMatch = RegExp(
+    r'for f in (cookbook/[^;]+); do\s*\n\s*\[ -f "\$f" \] \|\| continue\s*\n\s*sed_inplace "\$STACK_CARET_SED"',
+    multiLine: true,
+  ).firstMatch(bumpScript);
+  final grepMatch = RegExp(
+    r'grep -nE "terradart_\([^"]*\): \\\\\^\$\{OLD_RE\}[^"]*"((?:[^\n]*\\\n)*[^\n]*)',
+    multiLine: true,
+  ).firstMatch(bumpScript);
+
+  if (loopMatch == null) {
+    violations.add('tool/bump_version.sh has no cookbook pubspec loop (3b)');
+    return violations;
+  }
+  final loopGlobs = _shellPathTokens(loopMatch.group(1)!);
+  if (grepMatch == null) {
+    violations.add('tool/bump_version.sh has no pubspec stale-caret grep');
+  } else {
+    final grepGlobs = _shellPathTokens(
+      grepMatch.group(1)!,
+    ).where((t) => t.startsWith('cookbook/')).toSet();
+    for (final glob in loopGlobs.difference(grepGlobs).toList()..sort()) {
+      violations.add(
+        'tool/bump_version.sh pubspec stale-caret grep omits $glob',
+      );
+    }
+    for (final glob in grepGlobs.difference(loopGlobs).toList()..sort()) {
+      violations.add('tool/bump_version.sh cookbook loop (3b) omits $glob');
+    }
+  }
+
+  for (final path in terradartCookbookPubspecs) {
+    if (!loopGlobs.any((g) => _matchesSegmentGlob(g, path))) {
+      violations.add(
+        'tool/bump_version.sh cookbook loop (3b) does not match $path',
+      );
     }
   }
   return violations;
@@ -98,20 +263,202 @@ void main() {
     );
   });
 
-  test('bump_version.sh sweep covers check_docs_consistency file set', () {
-    final script = File('tool/bump_version.sh').readAsStringSync();
-    expect(bumpVersionSweepAlignmentViolations(script), isEmpty);
+  test('caretMinorDocFiles derives provider package READMEs from lanes', () {
+    const fakeYaml = '''
+providers:
+  fake:
+    source: example/fake
+    schemaDir: fixtures/fake
+    outputPackage: packages/terradart_fake
+    overridesRoot: overrides/fake
+    barrelsManifest: barrels_fake.yaml
+    migrateManifest: manifest/fake.g.dart
+''';
+    expect(
+      caretMinorDocFiles(parseWrapLanes(fakeYaml)),
+      contains('packages/terradart_fake/README.md'),
+    );
+  });
 
-    // Dropping root README.md is caught even though cookbook/*/README.md remains.
-    final withoutRootReadme = script.replaceAll(
-      RegExp(r'(?<= )README\.md(?= )'),
-      '',
+  test('pubspecTerradartCaretViolations validates only terradart_* deps', () {
+    expect(
+      pubspecTerradartCaretViolations('cookbook/a/pubspec.yaml', '''
+name: a
+dependencies:
+  terradart_core: ^0.38.1
+  terradart_google: ^0.38.0
+  genkit: ^0.14.1
+  flutter:
+    sdk: flutter
+''', 38),
+      isEmpty,
     );
     expect(
-      bumpVersionSweepAlignmentViolations(withoutRootReadme),
+      pubspecTerradartCaretViolations('cookbook/a/pubspec.yaml', '''
+name: a
+dependencies:
+  terradart_core: ^0.38.1
+  terradart_google: ^0.37.0
+dev_dependencies:
+  terradart_codegen: ^0.38.0-dev
+''', 38),
+      [
+        contains('dependencies.terradart_google constraint "^0.37.0"'),
+        contains('dev_dependencies.terradart_codegen constraint "^0.38.0-dev"'),
+      ],
+    );
+    expect(
+      pubspecTerradartCaretViolations(
+        'cookbook/a/pubspec.yaml',
+        '''
+name: a
+dependencies:
+  terradart_core: ^0.38.0-dev
+''',
+        38,
+        allowPrerelease: true,
+      ),
+      isEmpty,
+    );
+  });
+
+  test('betaCatalogCountViolations catches missing or stale beta counts', () {
+    expect(
+      betaCatalogCountViolations(
+        'README.md',
+        '1422 curated resource factories; beta (**99 resource factories**)',
+        99,
+      ),
+      isEmpty,
+    );
+    expect(
+      betaCatalogCountViolations(
+        'packages/terradart_google_beta/README.md',
+        'First: 99 resource factories. Second: 98 resource factories.',
+        99,
+      ),
+      [contains('stale terradart_google_beta count "98 resource factories"')],
+    );
+    expect(
+      betaCatalogCountViolations(
+        'README.md',
+        '1422 curated resource factories only',
+        99,
+      ),
+      [contains('expected "99 resource factories"')],
+    );
+  });
+
+  test(
+    'bump_version.sh sweep matches check_docs_consistency bidirectionally',
+    () {
+      final script = File('tool/bump_version.sh').readAsStringSync();
+      expect(bumpVersionSweepAlignmentViolations(script), isEmpty);
+
+      // Dropping root README.md is caught even though cookbook/*/README.md remains.
+      final withoutRootReadme = script.replaceAll(
+        RegExp(r'(?<= )README\.md(?= )'),
+        '',
+      );
+      expect(
+        bumpVersionSweepAlignmentViolations(withoutRootReadme),
+        containsAll([
+          contains('bare-minor sweep (4c) omits README.md'),
+          contains('stale-minor grep omits README.md'),
+        ]),
+      );
+
+      // Adding an extra file to 4c without checking it in Dart is caught.
+      final withExtraSwept = script.replaceFirst(
+        'cookbook/*/README.md; do',
+        'cookbook/*/README.md docs/extra.md; do',
+      );
+      expect(
+        bumpVersionSweepAlignmentViolations(withExtraSwept),
+        contains(contains('check_docs_consistency.dart omits docs/extra.md')),
+      );
+    },
+  );
+
+  test('bump_version.sh carets match check_docs_consistency bidirectionally', () {
+    final script = File('tool/bump_version.sh').readAsStringSync();
+    final lanes = parseWrapLanes(File(providersPath).readAsStringSync());
+    expect(bumpVersionCaretAlignmentViolations(script, lanes), isEmpty);
+
+    // A new lane in providers.yaml that bump_version.sh omits is caught.
+    final extraLanes = [
+      ...lanes,
+      const WrapLane(
+        name: 'fake',
+        source: 'example/fake',
+        schemaDir: 'fixtures/fake',
+        outputPackage: 'packages/terradart_fake',
+        overridesRoot: 'overrides/fake',
+        barrelsManifest: 'barrels_fake.yaml',
+        resourceProvider: null,
+        migrateManifest: 'manifest/fake.g.dart',
+      ),
+    ];
+    expect(
+      bumpVersionCaretAlignmentViolations(script, extraLanes),
       containsAll([
-        contains('bare-minor sweep (4c) omits README.md'),
-        contains('stale-minor grep omits README.md'),
+        contains('DOC_CARET_SED omits packages/terradart_fake/README.md'),
+        contains('stale-caret grep omits packages/terradart_fake/README.md'),
+      ]),
+    );
+
+    // A file added to bump_version.sh's DOC_CARET_SED loop without Dart checks is caught.
+    final withExtraCaret = script.replaceFirst(
+      'packages/terradart_codegen/example/main.dart; do',
+      'packages/terradart_codegen/example/main.dart packages/terradart_cli/README.md; do',
+    );
+    expect(
+      bumpVersionCaretAlignmentViolations(withExtraCaret, lanes),
+      contains(
+        contains(
+          'check_docs_consistency.dart omits packages/terradart_cli/README.md',
+        ),
+      ),
+    );
+  });
+
+  test('bump_version.sh cookbook pubspecs match repo layout', () {
+    final script = File('tool/bump_version.sh').readAsStringSync();
+    final cookbookPubspecs = [
+      for (final f in Directory(
+        'cookbook',
+      ).listSync(recursive: true).whereType<File>())
+        if (!f.path.contains('/.dart_tool/') &&
+            !f.path.contains('/build/') &&
+            f.path.endsWith('/pubspec.yaml') &&
+            _hasTerradartDependency(f.readAsStringSync()))
+          f.path,
+    ]..sort();
+    expect(cookbookPubspecs, isNotEmpty);
+    expect(
+      bumpVersionCookbookPubspecAlignmentViolations(script, cookbookPubspecs),
+      isEmpty,
+    );
+    expect(
+      bumpVersionCookbookPubspecAlignmentViolations(script, [
+        ...cookbookPubspecs,
+        'cookbook/a/b/c/pubspec.yaml',
+      ]),
+      [contains('does not match cookbook/a/b/c/pubspec.yaml')],
+    );
+
+    final withoutNestedCookbook = script.replaceFirst(
+      'cookbook/*/*/pubspec.yaml; do',
+      '; do',
+    );
+    expect(
+      bumpVersionCookbookPubspecAlignmentViolations(
+        withoutNestedCookbook,
+        cookbookPubspecs,
+      ),
+      containsAll([
+        contains('cookbook loop (3b) omits cookbook/*/*/pubspec.yaml'),
+        contains('does not match cookbook/lunch-concierge/infra/pubspec.yaml'),
       ]),
     );
   });
