@@ -1,0 +1,89 @@
+name: Publish Dart package to pub.dev
+description: >-
+  Shared publish sequence for workspace packages: optional pub.dev index
+  propagation wait, Dart setup, optional wrap gate, pre-publish pubspec
+  mutation, idempotency check, and `dart pub publish --force`.
+
+inputs:
+  package:
+    description: Workspace package directory name under packages/ (e.g. terradart_google).
+    required: true
+  tag:
+    description: Release tag being published (e.g. v0.38.1).
+    required: true
+  lane:
+    description: Optional tool/providers.yaml lane name to verify with wrap_lanes.dart before publishing.
+    required: false
+    default: ''
+  wait-seconds:
+    description: Optional seconds to sleep before publishing so pub.dev indexes upstream packages.
+    required: false
+    default: '0'
+  wait-reason:
+    description: Human-readable label for what upstream packages are being indexed during wait-seconds.
+    required: false
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - name: Wait for pub.dev index propagation
+      if: inputs.wait-seconds != '0' && inputs.wait-seconds != ''
+      shell: bash
+      env:
+        WAIT_SECONDS: ${{ inputs.wait-seconds }}
+        WAIT_REASON: ${{ inputs.wait-reason }}
+        PACKAGE: ${{ inputs.package }}
+      run: |
+        if [[ ! "$WAIT_SECONDS" =~ ^[0-9]+$ ]]; then
+          echo "::error::wait-seconds must be a non-negative integer (got: $WAIT_SECONDS)"
+          exit 1
+        fi
+        if [[ -n "$WAIT_REASON" ]]; then
+          echo "Waiting ${WAIT_SECONDS}s for pub.dev to index ${WAIT_REASON} before publishing ${PACKAGE}..."
+        else
+          echo "Waiting ${WAIT_SECONDS}s for pub.dev index propagation before publishing ${PACKAGE}..."
+        fi
+        sleep "$WAIT_SECONDS"
+
+    - uses: dart-lang/setup-dart@v1
+      with:
+        sdk: stable
+
+    - name: Workspace pub get
+      shell: bash
+      run: dart pub get
+
+    - name: Verify generated wrapper files
+      if: inputs.lane != ''
+      shell: bash
+      env:
+        LANE: ${{ inputs.lane }}
+      run: dart tool/wrap_lanes.dart --gate wrap --lane "$LANE"
+
+    - name: Pre-publish pubspec mutations
+      shell: bash
+      env:
+        TAG: ${{ inputs.tag }}
+        PACKAGE: ${{ inputs.package }}
+      run: tool/prepare_publish.sh "$TAG" "$PACKAGE"
+
+    - name: Check if already on pub.dev
+      id: pub
+      shell: bash
+      env:
+        TAG: ${{ inputs.tag }}
+        PACKAGE: ${{ inputs.package }}
+      run: |
+        VERSION="${TAG#v}"
+        if tool/skip_if_published.sh "$PACKAGE" "$VERSION"; then
+          echo "skip=true" >> "$GITHUB_OUTPUT"
+        else
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+        fi
+
+    - name: Publish to pub.dev
+      if: steps.pub.outputs.skip != 'true'
+      shell: bash
+      working-directory: packages/${{ inputs.package }}
+      run: dart pub publish --force
