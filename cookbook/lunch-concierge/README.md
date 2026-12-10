@@ -69,7 +69,7 @@ Access connector or its baseline compute cost.
 ### What the Stack provisions
 
 `LunchStack` composes one file per concern (see `infra/lib/src/`), spanning
-eight `terradart_google` barrels:
+nine `terradart_google` barrels:
 
 - **`apis.dart`** — enables the required Google APIs (one
   `GoogleProjectService` each, then a `TimeSleep` propagation wait) and
@@ -305,10 +305,8 @@ separate console "JWT audience" field):
 
 `/health` and static Flutter assets are not gated by the JWT middleware.
 
-The `google_iap_web_cloud_run_service_iam_member` grant uses a hand-rolled
-`Resource` subclass (`infra/lib/src/iap_access.dart`) because the
-`terradart_google` catalog has not curated IAP resources yet — it doubles as
-an example of expressing an **uncurated** resource without leaving Dart.
+The `google_iap_web_cloud_run_service_iam_member` grant uses
+`GoogleIapWebCloudRunServiceIamMember` from `package:terradart_google/iap.dart`.
 
 ## Database bootstrap
 
