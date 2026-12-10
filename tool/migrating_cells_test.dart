@@ -476,4 +476,29 @@ void main() {
       reason: failures.join('\n'),
     );
   });
+
+  test('checkMigratingAfterCells checks only After cells and reports failing '
+      'lines', () async {
+    const seeded = '''
+# Migrating terradart
+
+## Unreleased
+
+| Before | After |
+|---|---|
+| `NonExistentBefore()` | `GooglePubsubTopic('t', name: name)` |
+| `AlsoNonExistent()` | `NoSuchAfterType` |
+| `AnotherBefore()` | `warmType: .literal('x')` |
+''';
+    final result = await checkMigratingAfterCells(
+      Directory.current.path,
+      migrating: seeded,
+    );
+    expect(result.failingLines, {8, 9});
+    expect(result.failures, hasLength(2));
+    expect(result.failures, [
+      contains('MIGRATING.md:9:'),
+      contains("Undefined class 'NoSuchAfterType'"),
+    ]);
+  });
 }

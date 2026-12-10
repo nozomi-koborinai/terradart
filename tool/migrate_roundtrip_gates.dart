@@ -10,6 +10,7 @@ import 'json_diff.dart';
 import 'lane_surface.dart';
 import 'migrate_shape_fixtures.dart';
 import 'quickstart_slugs.dart';
+import 'sandbox_pub.dart' show pubGetOfflineFirst;
 import 'wrap_lanes.dart';
 
 const _ledgerPath = 'tool/migrate_roundtrip_debt.yaml';
@@ -251,17 +252,7 @@ analyzer:
     ..createSync(recursive: true)
     ..writeAsStringSync(synthAll.toString());
 
-  var pubGet = await Process.run('dart', [
-    'pub',
-    'get',
-    '--offline',
-  ], workingDirectory: temp.path);
-  if (pubGet.exitCode != 0) {
-    pubGet = await Process.run('dart', [
-      'pub',
-      'get',
-    ], workingDirectory: temp.path);
-  }
+  final pubGet = await pubGetOfflineFirst(temp.path);
   if (pubGet.exitCode != 0) {
     errors.add('dart pub get failed in ${temp.path}:\n${pubGet.stderr}');
     return null;

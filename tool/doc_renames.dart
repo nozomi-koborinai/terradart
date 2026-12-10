@@ -9,9 +9,11 @@ import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
 
 import 'code_spans.dart';
+import 'dart_exports.dart' show entrypointNamespaces, packageEntrypoints;
 import 'doc_snippets.dart' show docCommentPackages, snippetDocuments;
 import 'migrating_cells.dart'
     show PublishedVersionsLookup, previousRelease, publishedVersions;
+import 'sandbox_pub.dart' show pubGetOfflineFirst;
 
 const migratingPath = 'MIGRATING.md';
 const allowPath = 'tool/doc_renames_allow.yaml';
@@ -52,15 +54,6 @@ final _prefix = RegExp(r'(?<![\w$.])[a-z][a-z0-9_]*\.(?=[A-Za-z])');
 final _lowercase = RegExp(r'(?<![\w$.])[a-z][a-z0-9_]*(?![\w$])');
 final _splitMember = RegExp(r'\.\s+(?=[a-z])');
 
-List<String> _cells(String row) {
-  final inner = row.trim();
-  return inner
-      .substring(1, inner.endsWith('|') ? inner.length - 1 : inner.length)
-      .split('|')
-      .map((c) => c.trim())
-      .toList();
-}
-
 (int, int?)? renameColumns(List<String> header) {
   for (var i = 0; i < header.length; i++) {
     final cell = header[i];
@@ -92,7 +85,7 @@ Map<int, int> beforeColumns(String md) {
       continue;
     }
     column = i + 1 < lines.length && _separator.hasMatch(lines[i + 1])
-        ? renameColumns(_cells(line))?.$1
+        ? renameColumns(markdownTableCells(line))?.$1
         : null;
   }
   return out;
@@ -245,17 +238,7 @@ final class PublicApi {
           ],
         ].join('\n'),
       );
-      var get = Process.runSync('dart', [
-        'pub',
-        'get',
-        '--offline',
-      ], workingDirectory: dir.path);
-      if (get.exitCode != 0) {
-        get = Process.runSync('dart', [
-          'pub',
-          'get',
-        ], workingDirectory: dir.path);
-      }
+      final get = await pubGetOfflineFirst(dir.path);
       if (get.exitCode != 0) {
         throw StateError(
           'dart pub get of ${release.version} failed:\n'
@@ -378,177 +361,6 @@ List<String> _sdkLibraries() {
   ];
 }
 
-Iterable<String> _entrypoints(String package) sync* {
-  final lib = Directory(p.join(package, 'lib'));
-  if (!lib.existsSync()) return;
-  for (final f in lib.listSync(recursive: true).whereType<File>()) {
-    if (!f.path.endsWith('.dart')) continue;
-    if (p.split(p.relative(f.path, from: lib.path)).first == 'src') continue;
-    yield p.normalize(p.absolute(f.path));
-  }
-}
-
-Map<String, String> _packageRoots(String contextRoot) {
-  final cfgFile = File(
-    p.join(contextRoot, '.dart_tool', 'package_config.json'),
-  );
-  if (!cfgFile.existsSync()) return const {};
-  final cfg = jsonDecode(cfgFile.readAsStringSync()) as Map<String, dynamic>;
-  final cfgDir = p.join(contextRoot, '.dart_tool');
-  final out = <String, String>{};
-  for (final pkg in cfg['packages'] as List) {
-    final m = pkg as Map<String, dynamic>;
-    final name = m['name'] as String;
-    final rootUri = m['rootUri'] as String;
-    final pkgUri = (m['packageUri'] as String?) ?? '';
-    final base = Uri.directory(cfgDir).resolve(rootUri);
-    final resolved = pkgUri.isEmpty ? base : base.resolve(pkgUri);
-    out[name] = p.normalize(resolved.toFilePath());
-  }
-  return out;
-}
-
-String? _resolveDartUri(
-  String fromFile,
-  String uriStr,
-  Map<String, String> pkgRoots,
-) {
-  if (uriStr.startsWith('dart:')) return null;
-  if (uriStr.startsWith('package:')) {
-    final rest = uriStr.substring('package:'.length);
-    final slash = rest.indexOf('/');
-    if (slash < 0) return null;
-    final root = pkgRoots[rest.substring(0, slash)];
-    if (root == null) return null;
-    return p.normalize(p.join(root, rest.substring(slash + 1)));
-  }
-  return p.normalize(p.join(p.dirname(fromFile), uriStr));
-}
-
-CompilationUnit _parseCached(
-  String path,
-  Map<String, CompilationUnit> parsedUnits,
-) => parsedUnits.putIfAbsent(
-  path,
-  () => parseString(
-    content: File(path).readAsStringSync(),
-    throwIfDiagnostics: false,
-  ).unit,
-);
-
-Map<String, String> _exportNamespace(
-  String file,
-  Map<String, String> pkgRoots,
-  Map<String, CompilationUnit> parsedUnits,
-  Map<String, Map<String, String>> cache,
-  Set<String> visiting,
-) {
-  final norm = p.normalize(p.absolute(file));
-  if (cache.containsKey(norm)) return cache[norm]!;
-  if (!visiting.add(norm)) return const {};
-  if (!File(norm).existsSync()) {
-    visiting.remove(norm);
-    return const {};
-  }
-  final unit = _parseCached(norm, parsedUnits);
-  final own = <String, String>{};
-  void collectUnit(CompilationUnit u, String uPath) {
-    for (final d in u.declarations) {
-      switch (d) {
-        case ClassDeclaration(:final namePart):
-          final n = namePart.typeName.lexeme;
-          if (!n.startsWith('_')) own[n] = uPath;
-        case MixinDeclaration(:final name):
-          if (!name.lexeme.startsWith('_')) own[name.lexeme] = uPath;
-        case EnumDeclaration(:final namePart):
-          final n = namePart.typeName.lexeme;
-          if (!n.startsWith('_')) own[n] = uPath;
-        case ExtensionTypeDeclaration(:final namePart):
-          final n = namePart.typeName.lexeme;
-          if (!n.startsWith('_')) own[n] = uPath;
-        case ExtensionDeclaration(:final name):
-          if (name != null && !name.lexeme.startsWith('_')) {
-            own[name.lexeme] = uPath;
-          }
-        case ClassTypeAlias(:final name):
-          if (!name.lexeme.startsWith('_')) own[name.lexeme] = uPath;
-        case GenericTypeAlias(:final name):
-          if (!name.lexeme.startsWith('_')) own[name.lexeme] = uPath;
-        case FunctionTypeAlias(:final name):
-          if (!name.lexeme.startsWith('_')) own[name.lexeme] = uPath;
-        case FunctionDeclaration(:final name):
-          if (!name.lexeme.startsWith('_')) own[name.lexeme] = uPath;
-        case TopLevelVariableDeclaration(:final variables):
-          for (final v in variables.variables) {
-            if (!v.name.lexeme.startsWith('_')) own[v.name.lexeme] = uPath;
-          }
-        default:
-          break;
-      }
-    }
-  }
-
-  collectUnit(unit, norm);
-  for (final dir in unit.directives) {
-    if (dir is PartDirective) {
-      final uri = dir.uri.stringValue;
-      if (uri == null) continue;
-      final partPath = _resolveDartUri(norm, uri, pkgRoots);
-      if (partPath != null && File(partPath).existsSync()) {
-        collectUnit(_parseCached(partPath, parsedUnits), partPath);
-      }
-    }
-  }
-
-  final out = <String, String>{};
-  for (final dir in unit.directives) {
-    if (dir is ExportDirective) {
-      final uri = dir.uri.stringValue;
-      if (uri == null) continue;
-      final target = _resolveDartUri(norm, uri, pkgRoots);
-      if (target == null) continue;
-      final exported = _exportNamespace(
-        target,
-        pkgRoots,
-        parsedUnits,
-        cache,
-        visiting,
-      );
-      for (final e in exported.entries) {
-        var keep = true;
-        for (final c in dir.combinators) {
-          if (c is ShowCombinator) {
-            if (!c.shownNames.any((id) => id.name == e.key)) keep = false;
-          } else if (c is HideCombinator) {
-            if (c.hiddenNames.any((id) => id.name == e.key)) keep = false;
-          }
-        }
-        if (keep) out[e.key] = e.value;
-      }
-    }
-  }
-  out.addAll(own);
-  visiting.remove(norm);
-  return cache[norm] = out;
-}
-
-/// Entrypoint path → public name → the file declaring it, for every public
-/// library of [packages].
-Map<String, Map<String, String>> entrypointNamespaces(
-  String contextRoot,
-  List<String> packages, [
-  Map<String, CompilationUnit>? parsedUnits,
-]) {
-  final pkgRoots = _packageRoots(p.normalize(p.absolute(contextRoot)));
-  final units = parsedUnits ?? {};
-  final cache = <String, Map<String, String>>{};
-  return {
-    for (final package in packages)
-      for (final path in _entrypoints(package))
-        path: _exportNamespace(path, pkgRoots, units, cache, {}),
-  };
-}
-
 Set<(String, String)> _exported(
   String contextRoot,
   List<String> packages,
@@ -607,7 +419,7 @@ final class _Declarations extends RecursiveAstVisitor<void> {
 
   void readPackages(List<String> packages, Set<(String, String)> exported) {
     _exported = exported;
-    _entrypointFiles = {for (final pkg in packages) ..._entrypoints(pkg)};
+    _entrypointFiles = {for (final pkg in packages) ...packageEntrypoints(pkg)};
     for (final pkg in packages) {
       final lib = Directory(p.join(pkg, 'lib'));
       if (!lib.existsSync()) continue;
@@ -964,7 +776,9 @@ List<StaleMention> staleMentions(
       : text.split('\n');
   if (!inDartComment) {
     for (final MapEntry(key: n, value: column) in beforeColumns(text).entries) {
-      lines[n - 1] = (_cells(lines[n - 1]!)..removeAt(column)).join(' | ');
+      final cells = markdownTableCells(lines[n - 1]!);
+      if (column < cells.length) cells.removeAt(column);
+      lines[n - 1] = cells.join(' | ');
     }
   }
   final scan = scanMarkdown(lines);

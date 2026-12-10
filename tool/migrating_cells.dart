@@ -3,9 +3,11 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
+import 'code_spans.dart' show markdownTableCells;
 import 'doc_snippets.dart' show AnalyzerDiagnostic, analyzeDiagnostics;
 import 'http_retry.dart';
 import 'lane_surface.dart';
+import 'sandbox_pub.dart' show pubGetOfflineFirst;
 import 'wrap_lanes.dart';
 
 const migratingPath = 'MIGRATING.md';
@@ -45,7 +47,7 @@ List<MigratingCell> extractMigratingCells(String text) {
       if (line.trim().isEmpty) header = null;
       continue;
     }
-    final cells = _cells(line);
+    final cells = markdownTableCells(line);
     if (header == null) {
       header = cells;
       continue;
@@ -64,23 +66,6 @@ List<MigratingCell> extractMigratingCells(String text) {
           code: code,
         ));
       }
-    }
-  }
-  return out;
-}
-
-List<String> _cells(String row) {
-  final out = <String>[];
-  final buf = StringBuffer();
-  var inCode = false;
-  for (var i = 1; i < row.length; i++) {
-    final c = row[i];
-    if (c == '`') inCode = !inCode;
-    if (c == '|' && !inCode && row[i - 1] != r'\') {
-      out.add(buf.toString().trim());
-      buf.clear();
-    } else {
-      buf.write(c);
     }
   }
   return out;
@@ -341,6 +326,143 @@ const _undefinedNameCodes = {
   'UNDEFINED_IDENTIFIER',
 };
 
+typedef _CellGroup = ({
+  String name,
+  List<MigratingCell> cells,
+  List<String> imports,
+  String pubspec,
+});
+
+typedef _CompileCellsResult = ({
+  List<String> failures,
+  Set<int> failingLines,
+  Set<MigratingCell> failedBefore,
+  bool pubGetFailed,
+});
+
+Future<_CompileCellsResult> _compileCellGroups(
+  List<_CellGroup> groups, {
+  String notBelonging = '',
+}) async {
+  final active = [
+    for (final g in groups)
+      if (g.cells.isNotEmpty) g,
+  ];
+  if (active.isEmpty) {
+    return (
+      failures: const <String>[],
+      failingLines: const <int>{},
+      failedBefore: const <MigratingCell>{},
+      pubGetFailed: false,
+    );
+  }
+  final failures = <String>[];
+  final failingLines = <int>{};
+  final failedBefore = <MigratingCell>{};
+  final sandbox = await Directory.systemTemp.createTemp('migrating_cells_');
+  try {
+    final rendered = <String, RenderedCells>{};
+    final dirs = <String>[];
+    for (final group in active) {
+      final dir = p.join(sandbox.path, group.name);
+      dirs.add(dir);
+      Directory(p.join(dir, 'lib')).createSync(recursive: true);
+      File(p.join(dir, 'pubspec.yaml')).writeAsStringSync(group.pubspec);
+      for (final r in renderCells(group.cells, group.imports)) {
+        final file = p.canonicalize(p.join(dir, 'lib', r.name));
+        File(file).writeAsStringSync(r.contents);
+        rendered[file] = r;
+      }
+    }
+    final pubResults = await Future.wait([
+      for (final dir in dirs)
+        pubGetOfflineFirst(dir).then((result) => (dir: dir, result: result)),
+    ]);
+    for (final (:dir, :result) in pubResults) {
+      if (result.exitCode != 0) {
+        return (
+          failures: ['dart pub get failed in $dir:\n${result.stderr}'],
+          failingLines: failingLines,
+          failedBefore: failedBefore,
+          pubGetFailed: true,
+        );
+      }
+    }
+
+    Future<Map<String, List<AnalyzerDiagnostic>>> analyzeMany(
+      List<String> targetDirs,
+    ) async {
+      final results = await Future.wait([
+        for (final dir in targetDirs)
+          analyzeDiagnostics(dir).then((d) => MapEntry(dir, d)),
+      ]);
+      return Map.fromEntries(results);
+    }
+
+    final diagByDir = await analyzeMany(dirs);
+    var diagnostics = [for (final d in dirs) ...?diagByDir[d]];
+    final undefined = <String, Set<String>>{};
+    for (final d in diagnostics) {
+      if (!(rendered[d.file]?.standIns ?? false)) continue;
+      if (d.code != 'UNDEFINED_IDENTIFIER' && d.code != 'UNDEFINED_FUNCTION') {
+        continue;
+      }
+      final name = RegExp(r"'([a-z]\w*)'").firstMatch(d.message)?.group(1);
+      if (name != null) undefined.putIfAbsent(d.file, () => {}).add(name);
+    }
+    if (undefined.isNotEmpty) {
+      final dirtyDirs = <String>[];
+      for (final MapEntry(key: path, value: names) in undefined.entries) {
+        final lines = File(path).readAsStringSync().split('\n');
+        lines.add('dynamic ${(names.toList()..sort()).join(', ')};');
+        File(path).writeAsStringSync(lines.join('\n'));
+        final dir = p.dirname(p.dirname(path));
+        if (dirs.contains(dir) && !dirtyDirs.contains(dir)) {
+          dirtyDirs.add(dir);
+        }
+      }
+      final updated = await analyzeMany(dirtyDirs.isEmpty ? dirs : dirtyDirs);
+      diagByDir.addAll(updated);
+      diagnostics = [for (final d in dirs) ...?diagByDir[d]];
+    }
+
+    for (final d in diagnostics) {
+      if (d.severity != 'ERROR' && d.severity != 'WARNING') continue;
+      final r = rendered[d.file];
+      final inCell = r != null && d.line <= r.cells.length;
+      final cell = inCell ? r.cells[d.line - 1] : null;
+      if (cell != null &&
+          elisionCodes.contains(d.code) &&
+          resolveElisions(cell.code).elided) {
+        continue;
+      }
+      if (cell != null &&
+          d.code == 'STATIC_ACCESS_TO_INSTANCE_MEMBER' &&
+          _memberSpan.hasMatch(cellImports(cell.code).code)) {
+        continue;
+      }
+      if (cell != null && cell.before) failedBefore.add(cell);
+      final docLine = inCell ? r.docLines[d.line - 1] : null;
+      if (docLine != null) failingLines.add(docLine);
+      failures.add(
+        docLine == null || cell == null
+            ? '${d.file}:${d.line}: ${d.message} (${d.code})'
+            : '$migratingPath:$docLine: ${cell.before ? 'Before' : 'After'} '
+                  '`${cell.code}`: ${d.message} (${d.code})'
+                  '${cell.before && _undefinedNameCodes.contains(d.code) ? notBelonging : ''}',
+      );
+    }
+  } finally {
+    sandbox.deleteSync(recursive: true);
+  }
+  return (
+    failures: failures,
+    failingLines: failingLines,
+    failedBefore: failedBefore,
+    pubGetFailed: false,
+  );
+}
+
 Future<MigratingReport> checkMigratingCells(
   String root, {
   String? migrating,
@@ -402,121 +524,23 @@ Future<MigratingReport> checkMigratingCells(
     }
   }
 
-  final sandbox = await Directory.systemTemp.createTemp('migrating_cells_');
-  try {
-    final rendered = <String, RenderedCells>{};
-    final dirs = <String>[];
-    for (final (name, group, imports, pubspec) in [
-      ('after', after, barrels, _workspacePubspec(root, packages)),
-      (
-        'before',
-        before,
-        barrels.where(releasedImport).toList(),
-        _hostedPubspec(release, pathOverrides: beforePathOverrides),
-      ),
-    ]) {
-      if (group.isEmpty) continue;
-      final dir = p.join(sandbox.path, name);
-      dirs.add(dir);
-      Directory(p.join(dir, 'lib')).createSync(recursive: true);
-      File(p.join(dir, 'pubspec.yaml')).writeAsStringSync(pubspec);
-      for (final r in renderCells(group, imports)) {
-        final file = p.canonicalize(p.join(dir, 'lib', r.name));
-        File(file).writeAsStringSync(r.contents);
-        rendered[file] = r;
-      }
-    }
-    final pubResults = await Future.wait([
-      for (final dir in dirs)
-        () async {
-          var get = await Process.run('dart', [
-            'pub',
-            'get',
-            '--offline',
-          ], workingDirectory: dir);
-          if (get.exitCode != 0) {
-            get = await Process.run('dart', [
-              'pub',
-              'get',
-            ], workingDirectory: dir);
-          }
-          return (dir: dir, result: get);
-        }(),
-    ]);
-    for (final (:dir, :result) in pubResults) {
-      if (result.exitCode != 0) {
-        return failed([
-          ...failures,
-          'dart pub get failed in $dir:\n${result.stderr}',
-        ]);
-      }
-    }
-
-    Future<Map<String, List<AnalyzerDiagnostic>>> analyzeMany(
-      List<String> targetDirs,
-    ) async {
-      final results = await Future.wait([
-        for (final dir in targetDirs)
-          analyzeDiagnostics(dir).then((d) => MapEntry(dir, d)),
-      ]);
-      return Map.fromEntries(results);
-    }
-
-    final diagByDir = await analyzeMany(dirs);
-    var diagnostics = [for (final d in dirs) ...?diagByDir[d]];
-    final undefined = <String, Set<String>>{};
-    for (final d in diagnostics) {
-      if (!(rendered[d.file]?.standIns ?? false)) continue;
-      if (d.code != 'UNDEFINED_IDENTIFIER' && d.code != 'UNDEFINED_FUNCTION') {
-        continue;
-      }
-      final name = RegExp(r"'([a-z]\w*)'").firstMatch(d.message)?.group(1);
-      if (name != null) undefined.putIfAbsent(d.file, () => {}).add(name);
-    }
-    if (undefined.isNotEmpty) {
-      final dirtyDirs = <String>[];
-      for (final MapEntry(key: path, value: names) in undefined.entries) {
-        final lines = File(path).readAsStringSync().split('\n');
-        lines.add('dynamic ${(names.toList()..sort()).join(', ')};');
-        File(path).writeAsStringSync(lines.join('\n'));
-        final dir = p.dirname(p.dirname(path));
-        if (dirs.contains(dir) && !dirtyDirs.contains(dir)) {
-          dirtyDirs.add(dir);
-        }
-      }
-      final updated = await analyzeMany(dirtyDirs.isEmpty ? dirs : dirtyDirs);
-      diagByDir.addAll(updated);
-      diagnostics = [for (final d in dirs) ...?diagByDir[d]];
-    }
-
-    for (final d in diagnostics) {
-      if (d.severity != 'ERROR' && d.severity != 'WARNING') continue;
-      final r = rendered[d.file];
-      final inCell = r != null && d.line <= r.cells.length;
-      final cell = inCell ? r.cells[d.line - 1] : null;
-      if (cell != null &&
-          elisionCodes.contains(d.code) &&
-          resolveElisions(cell.code).elided) {
-        continue;
-      }
-      if (cell != null &&
-          d.code == 'STATIC_ACCESS_TO_INSTANCE_MEMBER' &&
-          _memberSpan.hasMatch(cellImports(cell.code).code)) {
-        continue;
-      }
-      if (cell != null && cell.before) failedBefore.add(cell);
-      final docLine = inCell ? r.docLines[d.line - 1] : null;
-      failures.add(
-        docLine == null || cell == null
-            ? '${d.file}:${d.line}: ${d.message} (${d.code})'
-            : '$migratingPath:$docLine: ${cell.before ? 'Before' : 'After'} '
-                  '`${cell.code}`: ${d.message} (${d.code})'
-                  '${cell.before && _undefinedNameCodes.contains(d.code) ? notBelonging : ''}',
-      );
-    }
-  } finally {
-    sandbox.deleteSync(recursive: true);
-  }
+  final compiled = await _compileCellGroups([
+    (
+      name: 'after',
+      cells: after,
+      imports: barrels,
+      pubspec: _workspacePubspec(root, packages),
+    ),
+    (
+      name: 'before',
+      cells: before,
+      imports: barrels.where(releasedImport).toList(),
+      pubspec: _hostedPubspec(release, pathOverrides: beforePathOverrides),
+    ),
+  ], notBelonging: notBelonging);
+  failures.addAll(compiled.failures);
+  if (compiled.pubGetFailed) return failed(failures);
+  failedBefore.addAll(compiled.failedBefore);
   return (
     failures: failures,
     before: release,
@@ -536,8 +560,6 @@ checkMigratingAfterCells(String root, {String? migrating}) async {
   if (cells.isEmpty) {
     return (failures: const <String>[], failingLines: const <int>{});
   }
-  final packages = cellPackages(root);
-  final barrels = cellBarrels(root);
   final failures = <String>[];
   final failingLines = <int>{};
   final after = <MigratingCell>[];
@@ -551,83 +573,16 @@ checkMigratingAfterCells(String root, {String? migrating}) async {
       after.add(cell);
     }
   }
-  if (after.isEmpty) return (failures: failures, failingLines: failingLines);
-
-  final sandbox = await Directory.systemTemp.createTemp('migrating_after_');
-  try {
-    final dir = p.join(sandbox.path, 'after');
-    Directory(p.join(dir, 'lib')).createSync(recursive: true);
-    File(
-      p.join(dir, 'pubspec.yaml'),
-    ).writeAsStringSync(_workspacePubspec(root, packages));
-    final rendered = {
-      for (final r in renderCells(after, barrels))
-        p.canonicalize(p.join(dir, 'lib', r.name)): r,
-    };
-    for (final MapEntry(key: file, value: r) in rendered.entries) {
-      File(file).writeAsStringSync(r.contents);
-    }
-    var get = await Process.run('dart', [
-      'pub',
-      'get',
-      '--offline',
-    ], workingDirectory: dir);
-    if (get.exitCode != 0) {
-      get = await Process.run('dart', ['pub', 'get'], workingDirectory: dir);
-    }
-    if (get.exitCode != 0) {
-      return (
-        failures: [...failures, 'dart pub get failed in $dir:\n${get.stderr}'],
-        failingLines: failingLines,
-      );
-    }
-
-    var diagnostics = await analyzeDiagnostics(dir);
-    final undefined = <String, Set<String>>{};
-    for (final d in diagnostics) {
-      if (!(rendered[d.file]?.standIns ?? false)) continue;
-      if (d.code != 'UNDEFINED_IDENTIFIER' && d.code != 'UNDEFINED_FUNCTION') {
-        continue;
-      }
-      final name = RegExp(r"'([a-z]\w*)'").firstMatch(d.message)?.group(1);
-      if (name != null) undefined.putIfAbsent(d.file, () => {}).add(name);
-    }
-    if (undefined.isNotEmpty) {
-      for (final MapEntry(key: file, value: names) in undefined.entries) {
-        final lines = File(file).readAsStringSync().split('\n');
-        lines.add('dynamic ${(names.toList()..sort()).join(', ')};');
-        File(file).writeAsStringSync(lines.join('\n'));
-      }
-      diagnostics = await analyzeDiagnostics(dir);
-    }
-
-    for (final d in diagnostics) {
-      if (d.severity != 'ERROR' && d.severity != 'WARNING') continue;
-      final r = rendered[d.file];
-      final inCell = r != null && d.line <= r.cells.length;
-      final cell = inCell ? r.cells[d.line - 1] : null;
-      if (cell != null &&
-          elisionCodes.contains(d.code) &&
-          resolveElisions(cell.code).elided) {
-        continue;
-      }
-      if (cell != null &&
-          d.code == 'STATIC_ACCESS_TO_INSTANCE_MEMBER' &&
-          _memberSpan.hasMatch(cellImports(cell.code).code)) {
-        continue;
-      }
-      final docLine = inCell ? r.docLines[d.line - 1] : null;
-      if (docLine != null) failingLines.add(docLine);
-      failures.add(
-        docLine == null || cell == null
-            ? '${d.file}:${d.line}: ${d.message} (${d.code})'
-            : '$migratingPath:$docLine: After `${cell.code}`: '
-                  '${d.message} (${d.code})',
-      );
-    }
-  } finally {
-    sandbox.deleteSync(recursive: true);
-  }
+  final compiled = await _compileCellGroups([
+    (
+      name: 'after',
+      cells: after,
+      imports: cellBarrels(root),
+      pubspec: _workspacePubspec(root, cellPackages(root)),
+    ),
+  ]);
+  failures.addAll(compiled.failures);
+  failingLines.addAll(compiled.failingLines);
   return (failures: failures, failingLines: failingLines);
 }
 

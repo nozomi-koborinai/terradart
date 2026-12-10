@@ -93,6 +93,24 @@ values:`
         {3: 1, 7: 0, 11: 0},
       );
     });
+
+    test(
+      'preserves pipes inside backtick spans when dropping before cells',
+      () {
+        expect(
+          staleMentions(
+            'guide.md',
+            '''
+| Before | After |
+|---|---|
+| `OldType('|')` | `NewType('|')` |
+''',
+            {'OldType': 'gone'},
+          ),
+          isEmpty,
+        );
+      },
+    );
   });
 
   group('PublicApi', () {
