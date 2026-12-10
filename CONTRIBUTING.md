@@ -49,10 +49,8 @@ which can drift from the SDK-bundled CLI, so `dart format .` rewrites many of
 them into a shape `terradart-codegen wrap --check` then rejects. Regenerate
 wrappers with `terradart-codegen wrap`; that is the authoritative format for
 generated code. `tool/format_check.sh --fix` formats exactly the hand-written
-files CI checks.
-
-`examples/` is outside the format check too, so nothing verifies it either
-way — leave it to `dart analyze`, which does cover it.
+files CI checks (hand-written packages, provider packages' hand-written files,
+`tool/`, and `examples/`).
 
 **Agent skills (optional):** TerraDart maintainer workflows are committed under [`.agents/skills/`](.agents/skills/). Compatible agents discover them automatically. For generic Dart analyze/test workflows you may also install [dart-lang/skills](https://github.com/dart-lang/skills) with Node.js: `npx skills add dart-lang/skills --skill '*' --agent universal --yes`.
 

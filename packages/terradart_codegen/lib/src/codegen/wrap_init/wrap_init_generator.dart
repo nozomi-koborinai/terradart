@@ -59,15 +59,15 @@ class WrapInitGenerator {
     final authoritativeIam = kind == WrapperOverrideKind.resource
         ? authoritativeIamCuratedDoc(terraformType)
         : null;
-    axes.add(
-      authoritativeIam == null
-          ? const TodoAxis('curatedDoc', todoMessage: todoCuratedDoc)
-          : TodoAxis(
-              'curatedDoc',
-              todoMessage: todoCuratedDocAuthoritativeIam,
-              seed: authoritativeIam,
-            ),
-    );
+    if (authoritativeIam != null) {
+      axes.add(
+        TodoAxis(
+          'curatedDoc',
+          todoMessage: todoCuratedDocAuthoritativeIam,
+          seed: authoritativeIam,
+        ),
+      );
+    }
 
     if (fillParamOrder) {
       axes.add(
@@ -89,7 +89,9 @@ class WrapInitGenerator {
       );
     }
 
-    axes.add(_buildExtraGettersAxis(def));
+    if (!providerRules.typedNestedDefaults) {
+      axes.add(_buildExtraGettersAxis(def));
+    }
 
     final depAxis = _buildDeprecatedParamsAxis(mm);
     if (depAxis != null) axes.add(depAxis);

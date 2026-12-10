@@ -203,22 +203,73 @@ providers:
     },
   );
 
-  test(
-    'hook_format_scope includes tool/ alongside hand-written packages',
-    () async {
-      final result = await Process.run('bash', [
-        '-c',
-        'source tool/hook_lib.sh && hook_format_scope',
-      ]);
-      expect(result.exitCode, 0, reason: result.stderr.toString());
-      final paths = (result.stdout as String)
-          .split('\n')
-          .where((line) => line.isNotEmpty)
-          .toList();
-      expect(paths, contains('tool'));
-      expect(paths, contains('packages/terradart_core'));
-    },
-  );
+  test('hook_format_scope covers tool/, examples/, and hand-written packages, '
+      'matching hook_is_handwritten_dart', () async {
+    final result = await Process.run('bash', [
+      '-c',
+      'source tool/hook_lib.sh && hook_format_scope',
+    ]);
+    expect(result.exitCode, 0, reason: result.stderr.toString());
+    final paths = (result.stdout as String)
+        .split('\n')
+        .where((line) => line.isNotEmpty)
+        .toList();
+    expect(
+      paths,
+      containsAll(['tool', 'examples', 'packages/terradart_core']),
+      reason:
+          'Add missing hand-written directories to HOOK_HANDWRITTEN_DIRS / '
+          'HOOK_HANDWRITTEN_PACKAGES in tool/hook_lib.sh so CI '
+          'tool/format_check.sh covers them.',
+    );
+
+    final topDirs =
+        Directory('.')
+            .listSync()
+            .whereType<Directory>()
+            .map((d) => d.uri.pathSegments.where((s) => s.isNotEmpty).last)
+            .where((name) => !name.startsWith('.') && name != 'packages')
+            .toList()
+          ..sort();
+    final hookCheck = await Process.run('bash', [
+      '-c',
+      '''
+source tool/hook_lib.sh
+for d in "\$@"; do
+  if hook_is_handwritten_dart "\$d/probe.dart" "."; then
+    printf '%s\\n' "\$d"
+  fi
+done
+''',
+      'bash',
+      ...topDirs,
+    ]);
+    expect(hookCheck.exitCode, 0, reason: hookCheck.stderr.toString());
+    final hookDirs = (hookCheck.stdout as String)
+        .split('\n')
+        .where((line) => line.isNotEmpty)
+        .toList();
+    final scopeTopDirs = [
+      for (final path in paths)
+        if (!path.contains('/')) path,
+    ];
+    expect(
+      scopeTopDirs,
+      unorderedEquals(hookDirs),
+      reason:
+          'hook_format_scope ($scopeTopDirs) and hook_is_handwritten_dart '
+          '($hookDirs) disagree on top-level directories; share '
+          'HOOK_HANDWRITTEN_DIRS in tool/hook_lib.sh.',
+    );
+
+    final listResult = await Process.run('tool/format_check.sh', ['--list']);
+    expect(listResult.exitCode, 0, reason: listResult.stderr.toString());
+    final listed = (listResult.stdout as String)
+        .split('\n')
+        .where((line) => line.isNotEmpty)
+        .toList();
+    expect(listed, containsAll(['tool', 'examples']));
+  });
 
   test('committed catalogs parse one entry per CatalogEntry', () {
     final lanes = parseWrapLanes(File(providersPath).readAsStringSync());
