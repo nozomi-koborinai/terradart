@@ -10,6 +10,7 @@ import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
 import 'doc_snippets.dart' show analyzeDiagnostics;
+import 'sandbox_pub.dart' show pubGetOfflineFirst;
 
 const _packages = ['terradart_core', 'terradart_google', 'terradart_time'];
 
@@ -53,17 +54,7 @@ final condition = GoogleApigeeSecurityMonitoringCondition(
   scope: .literal('demo-env'),
 );
 ''');
-    var get = await Process.run('dart', [
-      'pub',
-      'get',
-      '--offline',
-    ], workingDirectory: sandbox.path);
-    if (get.exitCode != 0) {
-      get = await Process.run('dart', [
-        'pub',
-        'get',
-      ], workingDirectory: sandbox.path);
-    }
+    final get = await pubGetOfflineFirst(sandbox.path);
     expect(get.exitCode, 0, reason: '${get.stdout}${get.stderr}');
 
     final errors = [

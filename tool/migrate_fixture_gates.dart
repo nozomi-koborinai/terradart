@@ -9,6 +9,7 @@ import 'package:terradart_migrate/terradart_migrate.dart';
 import 'json_diff.dart';
 import 'lane_surface.dart';
 import 'migrate_fixture_pins.dart';
+import 'sandbox_pub.dart' show pubGetOfflineFirst;
 import 'validate_engine.dart' show kPluginCacheEnv;
 import 'wrap_lanes.dart';
 
@@ -406,18 +407,22 @@ Future<bool> _build(
   File(
     p.join(temp.path, 'pubspec.yaml'),
   ).writeAsStringSync(overrides.toString(), mode: FileMode.append);
+  final pubGet = await pubGetOfflineFirst(
+    temp.path,
+    environment: kPluginCacheEnv,
+  );
+  if (pubGet.exitCode != 0) {
+    errors.add(
+      '${p.basename(temp.path)}: dart pub get exited ${pubGet.exitCode}:\n'
+      '${pubGet.stdout}${pubGet.stderr}',
+    );
+    return false;
+  }
   for (final step in const [
-    ['dart', 'pub', 'get', '--offline'],
     ['dart', 'analyze', '--fatal-infos', '--fatal-warnings', 'lib', 'bin'],
     ['dart', 'run', 'bin/infra.dart'],
   ]) {
-    final before = errors.length;
-    var passed = await _run(step, temp, errors);
-    if (!passed && step[1] == 'pub') {
-      errors.removeRange(before, errors.length);
-      passed = await _run(['dart', 'pub', 'get'], temp, errors);
-    }
-    if (!passed) return false;
+    if (!await _run(step, temp, errors)) return false;
   }
   return true;
 }
@@ -449,29 +454,8 @@ Future<({bool ok, String out, String err})> _gate(
       }
     }
 
-    final overrides = StringBuffer('\ndependency_overrides:\n');
-    for (final pkg in _workspacePackages) {
-      overrides
-        ..writeln('  $pkg:')
-        ..writeln('    path: ${p.join(repoRoot, 'packages', pkg)}');
-    }
-    File(
-      p.join(temp.path, 'pubspec.yaml'),
-    ).writeAsStringSync(overrides.toString(), mode: FileMode.append);
-
-    final steps = <List<String>>[
-      ['dart', 'pub', 'get', '--offline'],
-      ['dart', 'analyze', '--fatal-infos', '--fatal-warnings', 'lib', 'bin'],
-      ['dart', 'run', 'bin/infra.dart'],
-    ];
-    for (final step in steps) {
-      final before = errors.length;
-      var passed = await _run(step, temp, errors);
-      if (!passed && step[1] == 'pub') {
-        errors.removeRange(before, errors.length);
-        passed = await _run(['dart', 'pub', 'get'], temp, errors);
-      }
-      if (!passed) return _finish(fixture, temp, errors, out, keep: keep);
+    if (!await _build(temp, repoRoot, errors)) {
+      return _finish(fixture, temp, errors, out, keep: keep);
     }
     final dirs = [for (final m in project.modules) m.terraformDir];
     for (final d in dirs) {

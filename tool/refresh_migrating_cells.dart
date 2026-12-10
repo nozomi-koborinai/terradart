@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
+import 'code_spans.dart' show markdownTableCellSlices;
 import 'migrating_cells.dart';
 
 typedef SlotTypeSig = ({String kind, String typeName, String flags});
@@ -237,7 +238,7 @@ MigratingRefreshResult refreshMigratingAfterCells(
       if (line.trim().isEmpty) header = null;
       continue;
     }
-    final slices = _tableCellSlices(line);
+    final slices = markdownTableCellSlices(line);
     if (header == null) {
       header = [for (final s in slices) s.text.trim()];
       continue;
@@ -557,21 +558,6 @@ bool _isInsideString(String src, int index) {
     }
   }
   return quote != null;
-}
-
-List<({int start, int end, String text})> _tableCellSlices(String row) {
-  final out = <({int start, int end, String text})>[];
-  var start = 1;
-  var inCode = false;
-  for (var i = 1; i < row.length; i++) {
-    final c = row[i];
-    if (c == '`') inCode = !inCode;
-    if (c == '|' && !inCode && row[i - 1] != r'\') {
-      out.add((start: start, end: i, text: row.substring(start, i)));
-      start = i + 1;
-    }
-  }
-  return out;
 }
 
 String? _stringField(String body, String field) =>

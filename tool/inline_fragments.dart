@@ -44,9 +44,9 @@ List<({int line, String fragment})> inlineFragments(
   final lines = dart ? docCommentLines(text) : <String?>[...text.split('\n')];
   final before = beforeColumns([for (final l in lines) l ?? ''].join('\n'));
   for (final MapEntry(key: n, value: column) in before.entries) {
-    final cells = lines[n - 1]!.split('|');
-    if (column + 1 < cells.length) cells[column + 1] = '';
-    lines[n - 1] = cells.join('|');
+    final cells = markdownTableCells(lines[n - 1]!);
+    if (column < cells.length) cells[column] = '';
+    lines[n - 1] = '| ${cells.join(' | ')} |';
   }
   return [
     for (final (:code, :line) in scanMarkdown(lines).spans)

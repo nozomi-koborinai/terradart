@@ -5,6 +5,7 @@ import 'package:path/path.dart' as p;
 import 'package:terradart_migrate/terradart_migrate.dart';
 
 import 'lane_surface.dart';
+import 'sandbox_pub.dart' show pubGetOfflineFirst;
 import 'validate_engine.dart' show kPluginCacheEnv;
 import 'wrap_lanes.dart';
 
@@ -73,19 +74,24 @@ Future<bool> _gate({required String repoRoot, required bool keep}) async {
       p.join(temp.path, 'pubspec.yaml'),
     ).writeAsStringSync(overrides.toString(), mode: FileMode.append);
 
-    final steps = <List<String>>[
-      ['dart', 'pub', 'get', '--offline'],
+    final pubGet = await pubGetOfflineFirst(
+      temp.path,
+      environment: kPluginCacheEnv,
+    );
+    if (pubGet.exitCode != 0) {
+      errors.add(
+        '${p.basename(temp.path)}: dart pub get exited ${pubGet.exitCode}:\n'
+        '${pubGet.stdout}${pubGet.stderr}',
+      );
+      return _finish(temp, errors, keep: keep);
+    }
+    for (final step in const [
       ['dart', 'analyze', '--fatal-infos', '--fatal-warnings', 'lib', 'bin'],
       ['dart', 'run', 'bin/infra.dart'],
-    ];
-    for (final step in steps) {
-      final before = errors.length;
-      var passed = await _run(step, temp, errors);
-      if (!passed && step[1] == 'pub') {
-        errors.removeRange(before, errors.length);
-        passed = await _run(['dart', 'pub', 'get'], temp, errors);
+    ]) {
+      if (!await _run(step, temp, errors)) {
+        return _finish(temp, errors, keep: keep);
       }
-      if (!passed) return _finish(temp, errors, keep: keep);
     }
 
     final dir = Directory(p.join(temp.path, module.terraformDir));
