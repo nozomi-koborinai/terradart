@@ -57,18 +57,14 @@ git tag v0.X.Y
 git push origin v0.X.Y
 ```
 
-Watch `publish.yml` on GitHub Actions. The workflow ships the 12 packages in 10 phases; a phase whose dependencies were published by the phase just before it waits 5 minutes for pub.dev index propagation first:
+Watch `publish.yml` on GitHub Actions. The workflow ships the 12 packages in 6 phases via `.github/actions/publish-package`; every phase with upstream dependencies waits 5 minutes for pub.dev index propagation first:
 
-1. **`publish-no-deps`** job: `terradart_core`, in parallel with the **`publish-hcl`** job: `terradart_hcl` (neither has terradart_* dependencies; `terradart_hcl` has a job of its own so a failure there holds back only `terradart_migrate`).
-2. **`publish-codegen`** job: `terradart_codegen` (depends on `terradart_core`), in parallel with the **`publish-time`** job: `terradart_time` (depends on `terradart_core`).
-3. **`publish-google`** job: `terradart_google` (depends on `terradart_core` + `terradart_time`, dev-depends on `terradart_codegen`).
-4. **`publish-google-beta`** job: `terradart_google_beta` (depends on `terradart_core` + `terradart_google`, whose GA types its reference inputs name).
-5. **`publish-appwrite`** job: `terradart_appwrite` (depends on `terradart_core`).
-6. **`publish-cloudflare`** job: `terradart_cloudflare` (depends on `terradart_core`).
-7. **`publish-aws`** job: `terradart_aws` (depends on `terradart_core`).
-8. **`publish-azure`** job: `terradart_azure` (depends on `terradart_core`).
-9. **`publish-migrate`** job: `terradart_migrate` (depends on `terradart_hcl`, `terradart_time` and every provider package; waits for both `publish-hcl` and `publish-azure`).
-10. **`publish-cli`** job: `terradart_cli` (depends on `terradart_migrate`, which `terradart migrate` calls).
+1. **`publish-no-deps`** (`terradart_core`) and **`publish-hcl`** (`terradart_hcl`) in parallel — neither has `terradart_*` dependencies (`terradart_hcl` has a job of its own so a failure there holds back only `terradart_migrate`).
+2. **`publish-codegen`** (`terradart_codegen`), **`publish-time`** (`terradart_time`), **`publish-appwrite`** (`terradart_appwrite`), **`publish-cloudflare`** (`terradart_cloudflare`), and **`publish-aws`** (`terradart_aws`) in parallel — all depend only on `terradart_core`.
+3. **`publish-google`** (`terradart_google`, depends on `terradart_core` and dev-depends on `terradart_codegen`, waiting on `publish-codegen` and `publish-time`) and **`publish-azure`** (`terradart_azure`, depends on `terradart_core` and dev-depends on `terradart_cloudflare`, waiting on `publish-cloudflare`) in parallel.
+4. **`publish-google-beta`** (`terradart_google_beta`, depends on `terradart_core` and `terradart_google`, whose GA types its reference inputs name).
+5. **`publish-migrate`** (`terradart_migrate`, depends on `terradart_hcl`, `terradart_time`, and every provider package).
+6. **`publish-cli`** (`terradart_cli`, depends on `terradart_hcl` and `terradart_migrate`, which `terradart migrate` calls).
 
 `prepare_publish.sh` runs in CI and:
 

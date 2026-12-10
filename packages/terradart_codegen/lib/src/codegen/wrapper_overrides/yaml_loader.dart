@@ -8,11 +8,20 @@ import 'loader_errors.dart';
 import 'wrapper_override.dart';
 
 class LoadedOverrides {
-  const LoadedOverrides({required this.resources, required this.dataSources});
+  const LoadedOverrides({
+    required this.resources,
+    required this.dataSources,
+    this.resourceSources = const {},
+    this.dataSourceSources = const {},
+  });
 
   final Map<String, WrapperOverride> resources;
 
   final Map<String, WrapperOverride> dataSources;
+
+  final Map<String, String> resourceSources;
+
+  final Map<String, String> dataSourceSources;
 
   Map<String, WrapperOverride> get all {
     final overlap = resources.keys.toSet().intersection(
@@ -49,6 +58,12 @@ class LoadedOverrides {
   Map<String, WrapperOverride> asLintMap() => {
     ...resources,
     for (final e in dataSources.entries)
+      lintKey(e.key, WrapperOverrideKind.dataSource): e.value,
+  };
+
+  Map<String, String> rawSourcesAsLintMap() => {
+    ...resourceSources,
+    for (final e in dataSourceSources.entries)
       lintKey(e.key, WrapperOverrideKind.dataSource): e.value,
   };
 }
@@ -146,6 +161,8 @@ class YamlOverrideLoader {
     final errors = <LoaderError>[];
     final resources = <String, WrapperOverride>{};
     final dataSources = <String, WrapperOverride>{};
+    final resourceSources = <String, String>{};
+    final dataSourceSources = <String, String>{};
 
     for (final file in yamlFiles) {
       final stem = p.basenameWithoutExtension(file.path);
@@ -192,6 +209,9 @@ class YamlOverrideLoader {
       final target = override.kind == WrapperOverrideKind.dataSource
           ? dataSources
           : resources;
+      final targetSources = override.kind == WrapperOverrideKind.dataSource
+          ? dataSourceSources
+          : resourceSources;
       if (target.containsKey(terraformType)) {
         throw FormatException(
           'YamlOverrideLoader: duplicate ${override.kind.name} override '
@@ -199,13 +219,19 @@ class YamlOverrideLoader {
         );
       }
       target[terraformType] = override;
+      targetSources[terraformType] = src;
     }
 
     if (errors.isNotEmpty) {
       LoaderErrorReport(errors: errors).fatal();
     }
 
-    return LoadedOverrides(resources: resources, dataSources: dataSources);
+    return LoadedOverrides(
+      resources: resources,
+      dataSources: dataSources,
+      resourceSources: resourceSources,
+      dataSourceSources: dataSourceSources,
+    );
   }
 
   List<File> _resolveOnlyFiles(String only) {
