@@ -639,21 +639,21 @@ void main() {
     test(
       'scans prose and markdown fences, skips non-markdown fences and inline code',
       () {
-        const md = '''
-See [Guide](guide.md) and [`code`](sub/dir/).
-Ignore `[not a link](missing.md)` and `https://terradart.dev/docs/nope/`.
-[![badge](https://img.shields.io/badge/a-b.svg)](https://terradart.dev/docs/cli/)
-Bare: https://terradart.dev/docs/status/.
-
-```dart
-// [fake](missing.dart) https://terradart.dev/docs/fake/
-```
-
-```markdown
-Template link: [Waves](https://terradart.dev/docs/waves/)
-Example: [`foo`](examples/foo_quickstart/)
-```
-''';
+        final md = [
+          'See [Guide](guide.md) and [`code`](sub/dir/).',
+          'Ignore `[not a link](missing.md)` and `https://terradart.dev/docs/nope/`.',
+          '[![badge](https://img.shields.io/badge/a-b.svg)](https://terradart.dev/docs/cli/)',
+          'Bare: https://terradart.dev/docs/status/.',
+          '',
+          '```dart',
+          '// [fake](missing.dart) https://terradart.dev/docs/fake/',
+          '```',
+          '',
+          '```markdown',
+          'Template link: [Waves](https://terradart.dev/docs/waves/)',
+          'Example: [`foo`](examples/foo_quickstart/)',
+          '```',
+        ].join('\n');
         expect(extractMarkdownLinks(md).map((l) => (l.line, l.target)), [
           (1, 'guide.md'),
           (1, 'sub/dir/'),
@@ -684,29 +684,33 @@ Example: [`foo`](examples/foo_quickstart/)
     tearDown(() => tmp.deleteSync(recursive: true));
 
     test('passes on valid local paths, anchors, and site URLs', () {
-      File(p.join(tmp.path, 'doc.md')).writeAsStringSync('''
-# Top
-
-## Real section
-
-- [Local](exists.md#exists)
-- [Anchor](#real-section)
-- [Site](https://terradart.dev/docs/cli/#install)
-- [External](https://github.com/nozomi-koborinai/terradart)
-''');
+      File(p.join(tmp.path, 'doc.md')).writeAsStringSync(
+        [
+          '# Top',
+          '',
+          '## Real section',
+          '',
+          '- [Local](exists.md#exists)',
+          '- [Anchor](#real-section)',
+          '- [Site](https://terradart.dev/docs/cli/#install)',
+          '- [External](https://github.com/nozomi-koborinai/terradart)',
+        ].join('\n'),
+      );
       expect(checkDocLinks(tmp.path, docs: ['doc.md']), isEmpty);
     });
 
     test('flags dead local links, dead site URLs, and broken anchors', () {
-      File(p.join(tmp.path, 'doc.md')).writeAsStringSync('''
-# Top
-
-- [Missing](nope.md)
-- [Dead site](https://terradart.dev/docs/waves/)
-- [Bad site anchor](https://terradart.dev/docs/cli/#missing-heading)
-- [Bad local anchor](#no-such-heading)
-- [Bad cross-file anchor](exists.md#missing)
-''');
+      File(p.join(tmp.path, 'doc.md')).writeAsStringSync(
+        [
+          '# Top',
+          '',
+          '- [Missing](nope.md)',
+          '- [Dead site](https://terradart.dev/docs/waves/)',
+          '- [Bad site anchor](https://terradart.dev/docs/cli/#missing-heading)',
+          '- [Bad local anchor](#no-such-heading)',
+          '- [Bad cross-file anchor](exists.md#missing)',
+        ].join('\n'),
+      );
       final violations = checkDocLinks(tmp.path, docs: ['doc.md']);
       expect(violations, [
         contains('doc.md:3: broken local link `nope.md`'),
@@ -731,15 +735,17 @@ Example: [`foo`](examples/foo_quickstart/)
         ..writeAsStringSync(File(providersPath).readAsStringSync());
       File(p.join(tmp.path, '.agents', 'skills', 's', 'SKILL.md'))
         ..createSync(recursive: true)
-        ..writeAsStringSync(r'''
-```bash
-cd packages/terradart_codegen && dart run bin/terradart.dart wrap \
-  --provider hashicorp/google \
-  --source test/fixtures/wrap/source \
-  --output ../terradart_google/lib/src \
-  --check
-```
-''');
+        ..writeAsStringSync(
+          [
+            '```bash',
+            r'cd packages/terradart_codegen && dart run bin/terradart.dart wrap \',
+            r'  --provider hashicorp/google \',
+            r'  --source test/fixtures/wrap/source \',
+            r'  --output ../terradart_google/lib/src \',
+            '  --check',
+            '```',
+          ].join('\n'),
+        );
       final violations = checkSkillWrapCommands(
         tmp.path,
         skills: ['.agents/skills/s/SKILL.md'],
