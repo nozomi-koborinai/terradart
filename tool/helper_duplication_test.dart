@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:analyzer/dart/analysis/features.dart';
 import 'package:analyzer/dart/analysis/utilities.dart';
 import 'package:analyzer/dart/ast/ast.dart';
+import 'package:analyzer/dart/ast/visitor.dart';
 import 'package:test/test.dart';
 
 const _canonicalFunctions = <String, ({String owner, Set<String> aliases})>{
@@ -68,65 +69,133 @@ List<String> canonicalHelperViolations(Map<String, String> dartSources) {
   return violations;
 }
 
+typedef _HelperGroup = ({String canonical, Set<String> names, String fix});
+
+const List<_HelperGroup> _guardedHelpers = [
+  (
+    canonical: 'closingQuote',
+    names: {'closingQuote', '_closingQuote'},
+    fix: 'package:terradart_core/internal.dart',
+  ),
+  (
+    canonical: 'compareVersions',
+    names: {'compareVersions', '_compareVersions'},
+    fix: 'packages/terradart_cli/lib/src/semver.dart',
+  ),
+  (
+    canonical: 'dartReservedWords',
+    names: {'dartReservedWords', '_dartReservedWords'},
+    fix: 'package:terradart_core/internal.dart',
+  ),
+  (
+    canonical: 'isDartIdentifier',
+    names: {'isDartIdentifier', '_isDartIdentifier'},
+    fix: 'package:terradart_core/internal.dart',
+  ),
+  (
+    canonical: 'escapeDartStringBody',
+    names: {
+      'escapeDartStringBody',
+      '_escapeDartStringBody',
+      'dartSingleQuotedBody',
+      '_dartSingleQuotedBody',
+    },
+    fix: 'package:terradart_core/internal.dart',
+  ),
+  (
+    canonical: 'snakeToCamel',
+    names: {'snakeToCamel', '_snakeToCamel'},
+    fix: 'packages/terradart_codegen/lib/src/codegen/naming.dart',
+  ),
+  (
+    canonical: 'snakeToPascal',
+    names: {'snakeToPascal', '_snakeToPascal'},
+    fix: 'packages/terradart_codegen/lib/src/codegen/naming.dart',
+  ),
+];
+
+final class _WatchedDeclarationVisitor extends RecursiveAstVisitor<void> {
+  _WatchedDeclarationVisitor(this.watched);
+
+  final Set<String> watched;
+  final List<String> found = [];
+
+  @override
+  void visitFunctionDeclaration(FunctionDeclaration node) {
+    final name = node.name.lexeme;
+    if (watched.contains(name)) found.add(name);
+    super.visitFunctionDeclaration(node);
+  }
+
+  @override
+  void visitMethodDeclaration(MethodDeclaration node) {
+    final name = node.name.lexeme;
+    if (watched.contains(name)) found.add(name);
+    super.visitMethodDeclaration(node);
+  }
+
+  @override
+  void visitTopLevelVariableDeclaration(TopLevelVariableDeclaration node) {
+    for (final v in node.variables.variables) {
+      final name = v.name.lexeme;
+      if (watched.contains(name)) found.add(name);
+    }
+    super.visitTopLevelVariableDeclaration(node);
+  }
+
+  @override
+  void visitFieldDeclaration(FieldDeclaration node) {
+    for (final v in node.fields.variables) {
+      final name = v.name.lexeme;
+      if (watched.contains(name)) found.add(name);
+    }
+    super.visitFieldDeclaration(node);
+  }
+}
+
 /// Enforces single definitions for shared internal helpers that previously
 /// drifted into duplicated copies across packages.
 List<String> helperDuplicationViolations(Map<String, String> dartSources) {
-  final declarations = <String, List<String>>{};
-  const watched = {
-    'compareVersions',
-    'dartReservedWords',
-    'isDartIdentifier',
-    'escapeDartStringBody',
-    'closingQuote',
-    '_closingQuote',
+  final groupByName = <String, _HelperGroup>{
+    for (final group in _guardedHelpers)
+      for (final name in group.names) name: group,
   };
+  final watched = groupByName.keys.toSet();
+  final declarations = <String, List<({String path, String name})>>{};
 
   for (final MapEntry(key: rawPath, value: source) in dartSources.entries) {
     final path = rawPath.replaceAll(r'\', '/');
-    final unit = parseString(content: source).unit;
-    for (final decl in unit.declarations) {
-      if (decl is FunctionDeclaration) {
-        final name = decl.name.lexeme;
-        if (watched.contains(name)) {
-          (declarations[name] ??= []).add(path);
-        }
-      } else if (decl is TopLevelVariableDeclaration) {
-        for (final v in decl.variables.variables) {
-          final name = v.name.lexeme;
-          if (watched.contains(name)) {
-            (declarations[name] ??= []).add(path);
-          }
-        }
-      }
+    final unit = parseString(
+      content: source,
+      featureSet: FeatureSet.latestLanguageVersion(),
+      throwIfDiagnostics: false,
+    ).unit;
+    final visitor = _WatchedDeclarationVisitor(watched);
+    unit.accept(visitor);
+    for (final name in visitor.found) {
+      final group = groupByName[name]!;
+      (declarations[group.canonical] ??= []).add((path: path, name: name));
     }
   }
 
   final violations = <String>[];
-  final closingQuotes = [
-    ...?declarations['closingQuote'],
-    ...?declarations['_closingQuote'],
-  ];
-  if (closingQuotes.length > 1) {
-    violations.add(
-      'closingQuote/_closingQuote declared in multiple files: '
-      '${closingQuotes.join(', ')} — reuse closingQuote from '
-      'package:terradart_core/internal.dart',
-    );
-  }
-  for (final name in [
-    'compareVersions',
-    'dartReservedWords',
-    'isDartIdentifier',
-    'escapeDartStringBody',
-  ]) {
-    final files = declarations[name] ?? const [];
-    if (files.length > 1) {
-      final fix = name == 'compareVersions'
-          ? 'packages/terradart_cli/lib/src/semver.dart'
-          : 'package:terradart_core/internal.dart';
+  for (final group in _guardedHelpers) {
+    final hits = declarations[group.canonical] ?? const [];
+    if (hits.length > 1) {
+      final locations = hits
+          .map(
+            (h) => h.name == group.canonical ? h.path : '${h.path} (${h.name})',
+          )
+          .join(', ');
       violations.add(
-        '$name declared in multiple files: ${files.join(', ')} — reuse the '
-        'single implementation in $fix',
+        '${group.canonical} declared in multiple files: $locations — reuse '
+        '${group.canonical} from ${group.fix}',
+      );
+    } else if (hits.length == 1 && hits.single.name != group.canonical) {
+      final h = hits.single;
+      violations.add(
+        '${h.path} declares ${h.name} — reuse ${group.canonical} from '
+        '${group.fix}',
       );
     }
   }
@@ -151,28 +220,60 @@ void main() {
   });
 
   test(
-    'shared helpers have a single definition across cli, core, and migrate',
+    'helperDuplicationViolations catches private, static, and alias copies',
     () {
-      final sources = <String, String>{};
-      for (final pkg in [
-        'packages/terradart_cli/lib',
-        'packages/terradart_core/lib',
-        'packages/terradart_migrate/lib',
-      ]) {
-        final files =
-            Directory(pkg)
-                .listSync(recursive: true)
-                .whereType<File>()
-                .where((f) => f.path.endsWith('.dart'))
-                .toList()
-              ..sort((a, b) => a.path.compareTo(b.path));
-        for (final f in files) {
-          sources[f.path.replaceAll(r'\', '/')] = f.readAsStringSync();
-        }
-      }
-      expect(helperDuplicationViolations(sources), isEmpty);
+      final violations = helperDuplicationViolations({
+        'packages/terradart_core/lib/src/dart_source.dart': '''
+const Set<String> dartReservedWords = {'class'};
+String escapeDartStringBody(String s) => s;
+''',
+        'packages/terradart_codegen/lib/src/codegen/naming.dart': '''
+String snakeToCamel(String s) => s;
+String snakeToPascal(String s) => s;
+String dartSingleQuotedBody(String s) => s;
+const Set<String> _dartReservedWords = {'class'};
+''',
+        'packages/terradart_codegen/lib/src/codegen/wrap_promote/valid_values_emitter.dart':
+            '''
+class ValidValuesEmitter {
+  static const Set<String> _dartReservedWords = {'class'};
+  String _snakeToCamel(String s) => s;
+  String _snakeToPascal(String s) => s;
+}
+''',
+      });
+      expect(violations, hasLength(4));
+      expect(violations, [
+        contains('dartReservedWords'),
+        contains('escapeDartStringBody'),
+        contains('snakeToCamel'),
+        contains('snakeToPascal'),
+      ]);
     },
   );
+
+  test('shared helpers have a single definition across cli, core, migrate, and '
+      'codegen', () {
+    final sources = <String, String>{};
+    for (final pkg in [
+      'packages/terradart_cli/lib',
+      'packages/terradart_core/lib',
+      'packages/terradart_migrate/lib',
+      'packages/terradart_codegen/lib',
+    ]) {
+      final files =
+          Directory(pkg)
+              .listSync(recursive: true)
+              .whereType<File>()
+              .where((f) => f.path.endsWith('.dart'))
+              .toList()
+            ..sort((a, b) => a.path.compareTo(b.path));
+      for (final f in files) {
+        sources[f.path.replaceAll(r'\', '/')] = f.readAsStringSync();
+      }
+    }
+    expect(helperDuplicationViolations(sources), isEmpty);
+  });
 
   test(
     'canonicalHelperViolations catches redefined helpers and ignores methods',
