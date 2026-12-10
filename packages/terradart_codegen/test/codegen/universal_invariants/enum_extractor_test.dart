@@ -104,14 +104,18 @@ extension type const A._(TfArg<String> _) implements TfArg<String> {
 
   static const thresholdsKey = A._(TfArgLiteral('thresholds.\$key'));
   static const quote = A._(TfArgLiteral('it\'s'));
+  static const whitespace = A._(TfArgLiteral('a\tb\nc\rd'));
+  static const control = A._(TfArgLiteral('\u{1}\\t'));
 
-  static const List<A> values = [thresholdsKey, quote];
+  static const List<A> values = [thresholdsKey, quote, whitespace, control];
 }
 ''';
       final enums = const EnumExtractor().extract(src);
       expect(enums.single.members, {
         'thresholdsKey': r'thresholds.$key',
         'quote': "it's",
+        'whitespace': 'a\tb\nc\rd',
+        'control': '\x01\\t',
       });
     });
   });

@@ -16,12 +16,19 @@ class EnumExtractor {
     r"static\s+const\s+([a-z][a-zA-Z0-9_]*)\s*=\s*([A-Z][A-Za-z0-9_]*)\._\(\s*TfArgLiteral\(\s*'((?:[^'\\]|\\.)*)'\s*,?\s*\)\s*,?\s*\)\s*;",
   );
 
-  static final RegExp _escape = RegExp(r'\\(.)');
+  static final RegExp _escape = RegExp(r'\\(?:u\{([0-9a-fA-F]+)\}|(.))');
 
-  static String _unescape(String body) => body.replaceAllMapped(
-    _escape,
-    (m) => m.group(1) == 'n' ? '\n' : m.group(1)!,
-  );
+  static String _unescape(String body) => body.replaceAllMapped(_escape, (m) {
+    if (m.group(1) case final hex?) {
+      return String.fromCharCode(int.parse(hex, radix: 16));
+    }
+    return switch (m.group(2)!) {
+      'n' => '\n',
+      'r' => '\r',
+      't' => '\t',
+      final other => other,
+    };
+  });
 
   List<EmittedEnum> extract(String dartSource) {
     final result = <EmittedEnum>[];

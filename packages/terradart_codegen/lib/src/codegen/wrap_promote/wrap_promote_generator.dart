@@ -1,5 +1,6 @@
 import '../../ir/resource_def.dart';
 import '../../parser/mm_yaml_parser.dart';
+import '../naming.dart';
 import '../wrap_init/clock.dart';
 import 'exactly_one_of_emitter.dart';
 import 'min_items_assert_emitter.dart';
@@ -17,7 +18,7 @@ class WrapPromoteGenerator {
     required ResourceDef def,
     required MmResourceOverrides mm,
   }) {
-    final resourcePascal = _snakeToPascal(terraformType);
+    final resourcePascal = snakeToPascal(terraformType);
     const exactlyEmitter = ExactlyOneOfEmitter();
     const validEmitter = ValidValuesEmitter();
 
@@ -83,12 +84,5 @@ class WrapPromoteGenerator {
 
     if (body.isEmpty) return '';
     return WrapPromoteMarker.wrapWithMarkers(body.toString(), clock.now());
-  }
-
-  String _snakeToPascal(String snake) {
-    final parts = snake.split('_');
-    return parts
-        .map((s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1))
-        .join();
   }
 }

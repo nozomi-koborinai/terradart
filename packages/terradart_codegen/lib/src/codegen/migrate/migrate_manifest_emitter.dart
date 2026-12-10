@@ -1,3 +1,5 @@
+import 'package:terradart_core/internal.dart' show escapeDartStringBody;
+
 import 'migrate_manifest_data.dart';
 
 class MigrateManifestEmitter {
@@ -166,12 +168,5 @@ class MigrateManifestEmitter {
     return 'MigrateSlot(${args.join(', ')})';
   }
 
-  static String _str(String s) {
-    final escaped = s
-        .replaceAll(r'\', r'\\')
-        .replaceAll("'", r"\'")
-        .replaceAll(r'$', r'\$')
-        .replaceAll('\n', r'\n');
-    return "'$escaped'";
-  }
+  static String _str(String s) => "'${escapeDartStringBody(s)}'";
 }

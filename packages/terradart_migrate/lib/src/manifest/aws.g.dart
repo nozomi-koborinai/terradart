@@ -419338,7 +419338,7 @@ const MigrateManifest awsMigrateManifest = MigrateManifest(
         '?': 'value16',
         '/': 'value17',
         ' ': 'value18',
-        '	': 'value19',
+        '\t': 'value19',
       },
     ),
     'ComprehendDocumentClassifierLanguageCode': MigrateEnum(

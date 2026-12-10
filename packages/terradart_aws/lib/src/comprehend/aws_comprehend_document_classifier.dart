@@ -330,7 +330,7 @@ extension type const ComprehendDocumentClassifierLabelDelimiter._(
     TfArgLiteral(' '),
   );
   static const value19 = ComprehendDocumentClassifierLabelDelimiter._(
-    TfArgLiteral('	'),
+    TfArgLiteral('\t'),
   );
 
   static const List<ComprehendDocumentClassifierLabelDelimiter> values = [

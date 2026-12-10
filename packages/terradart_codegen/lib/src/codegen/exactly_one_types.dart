@@ -1,3 +1,5 @@
+import 'package:terradart_core/internal.dart' show escapeDartStringBody;
+
 import 'constructor_slots.dart';
 import 'exactly_one_placement.dart';
 import 'naming.dart';
@@ -529,7 +531,7 @@ String renderExactlyOneTypes({
           ..writeln('  /// Sets `${v.tfName}`.');
         if (v.deprecation != null) {
           buf.writeln(
-            "  @Deprecated('${dartSingleQuotedBody(v.deprecation!)}')",
+            "  @Deprecated('${escapeDartStringBody(v.deprecation!)}')",
           );
         }
         final parameters = ConstructorSlots.variantConstructor((
@@ -582,7 +584,7 @@ String renderExactlyOneTypes({
           ..writeln()
           ..writeln('/// The [$sealed.${v.ident}] choice: sets `${v.tfName}`.');
         if (v.deprecation != null) {
-          buf.writeln("@Deprecated('${dartSingleQuotedBody(v.deprecation!)}')");
+          buf.writeln("@Deprecated('${escapeDartStringBody(v.deprecation!)}')");
         }
         final parameters = ConstructorSlots.variantConstructor((
           fieldType: v.fieldType,
@@ -724,7 +726,7 @@ List<({String factoryParameter, String variantParameter})> _jointParameters(
   String? deprecation,
 ) {
   if (deprecation == null) return parameter;
-  final annotation = "@Deprecated('${dartSingleQuotedBody(deprecation)}') ";
+  final annotation = "@Deprecated('${escapeDartStringBody(deprecation)}') ";
   return (
     factoryParameter: '$annotation${parameter.factoryParameter}',
     variantParameter: '$annotation${parameter.variantParameter}',

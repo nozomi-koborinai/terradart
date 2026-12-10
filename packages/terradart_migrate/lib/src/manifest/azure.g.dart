@@ -248687,7 +248687,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         ' ': 'value',
         ',': 'value2',
-        '	': 'value3',
+        '\t': 'value3',
         '|': 'value4',
         ';': 'value5',
       },
@@ -248735,7 +248735,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         ' ': 'value',
         ',': 'value2',
-        '	': 'value3',
+        '\t': 'value3',
         '|': 'value4',
         ';': 'value5',
       },
@@ -248779,7 +248779,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         ' ': 'value',
         ',': 'value2',
-        '	': 'value3',
+        '\t': 'value3',
         '|': 'value4',
         ';': 'value5',
       },
@@ -248816,7 +248816,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         ' ': 'value',
         ',': 'value2',
-        '	': 'value3',
+        '\t': 'value3',
         '|': 'value4',
         ';': 'value5',
       },
@@ -248853,7 +248853,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         ' ': 'value',
         ',': 'value2',
-        '	': 'value3',
+        '\t': 'value3',
         '|': 'value4',
         ';': 'value5',
       },
@@ -248886,7 +248886,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         ' ': 'value',
         ',': 'value2',
-        '	': 'value3',
+        '\t': 'value3',
         '|': 'value4',
         ';': 'value5',
       },
@@ -248911,7 +248911,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         ' ': 'value',
         ',': 'value2',
-        '	': 'value3',
+        '\t': 'value3',
         '|': 'value4',
         ';': 'value5',
       },
@@ -248936,7 +248936,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         ' ': 'value',
         ',': 'value2',
-        '	': 'value3',
+        '\t': 'value3',
         '|': 'value4',
         ';': 'value5',
       },
@@ -248954,7 +248954,7 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       members: <String, String>{
         ' ': 'value',
         ',': 'value2',
-        '	': 'value3',
+        '\t': 'value3',
         '|': 'value4',
         ';': 'value5',
       },

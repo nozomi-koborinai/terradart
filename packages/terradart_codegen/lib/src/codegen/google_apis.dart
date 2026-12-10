@@ -1,3 +1,4 @@
+import 'package:terradart_core/internal.dart' show escapeDartStringBody;
 import 'package:yaml/yaml.dart';
 
 import 'naming.dart';
@@ -85,7 +86,7 @@ String googleApiSource(RequiredApis ledger) {
     )
     ..write(_constructors);
   for (final a in ledger.apis) {
-    final literal = dartSingleQuotedBody(a.service);
+    final literal = escapeDartStringBody(a.service);
     buf
       ..writeln('  /// `$literal`')
       ..writeln(
@@ -108,7 +109,7 @@ String googleApiSource(RequiredApis ledger) {
     ..writeln('const Map<String, GoogleApi?> _apiByTypePrefix = {');
   for (final MapEntry(key: prefix, value: service) in ledger.rules.entries) {
     final api = service == null ? 'null' : 'GoogleApi.${dartName[service]}';
-    buf.writeln("  '${dartSingleQuotedBody(prefix)}': $api,");
+    buf.writeln("  '${escapeDartStringBody(prefix)}': $api,");
   }
   buf
     ..writeln('};')

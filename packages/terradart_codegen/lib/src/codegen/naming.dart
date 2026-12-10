@@ -1,3 +1,5 @@
+import 'package:terradart_core/internal.dart' show dartReservedWords;
+
 import 'providers/provider_registry.dart';
 import 'wrapper_overrides/wrapper_override.dart';
 
@@ -180,8 +182,7 @@ String _fallbackMemberName(String value) {
   }
   var name = buf.toString();
   if (_isDigit(name[0])) name = 'v$name';
-  if (_dartReservedWords.contains(name) ||
-      _enumReservedMembers.contains(name)) {
+  if (dartReservedWords.contains(name) || _enumReservedMembers.contains(name)) {
     name = '${name}Case';
   }
   return name;
@@ -192,50 +193,8 @@ bool _isDigit(String ch) {
   return c >= 0x30 && c <= 0x39;
 }
 
-String dartSingleQuotedBody(String raw) => raw
-    .replaceAll(r'\', r'\\')
-    .replaceAll("'", r"\'")
-    .replaceAll(r'$', r'\$')
-    .replaceAll('\n', r'\n');
-
 String snakeToDartIdent(String snake) =>
     safeDartIdentifier(snakeToCamel(snake));
 
 String safeDartIdentifier(String ident) =>
-    _dartReservedWords.contains(ident) ? '${ident}Case' : ident;
-
-const Set<String> _dartReservedWords = {
-  'assert',
-  'break',
-  'case',
-  'catch',
-  'class',
-  'const',
-  'continue',
-  'default',
-  'do',
-  'else',
-  'enum',
-  'extends',
-  'false',
-  'final',
-  'finally',
-  'for',
-  'if',
-  'in',
-  'is',
-  'new',
-  'null',
-  'rethrow',
-  'return',
-  'super',
-  'switch',
-  'this',
-  'throw',
-  'true',
-  'try',
-  'var',
-  'void',
-  'while',
-  'with',
-};
+    dartReservedWords.contains(ident) ? '${ident}Case' : ident;

@@ -1,3 +1,5 @@
+import 'package:terradart_core/internal.dart' show escapeDartStringBody;
+
 import 'naming.dart';
 
 String emitEnumDeclaration(EnumName name) {
@@ -37,7 +39,7 @@ String renderTerraformEnum({
   for (var i = 0; i < members.length; i++) {
     buf.writeln(
       "  static const ${members[i]} = "
-      "$name._(TfArgLiteral('${dartSingleQuotedBody(rawValues[i])}'));",
+      "$name._(TfArgLiteral('${escapeDartStringBody(rawValues[i])}'));",
     );
   }
   buf
