@@ -21,7 +21,7 @@ final class _FakeNetworkData extends Data {
   @override
   Set<String> get sensitiveFields => const {};
 
-  RefTo<_FakeNetwork> get ref => RefTo.read(this);
+  RefTo<_FakeNetwork> get ref => refAs<_FakeNetwork>();
 }
 
 final class _FakeSubnet extends Resource {

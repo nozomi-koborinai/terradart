@@ -1,3 +1,6 @@
+import 'package:meta/meta.dart';
+
+import 'ref_to.dart';
 import 'resource.dart';
 
 /// Base of every user-instantiable Terraform `data` block.
@@ -21,4 +24,12 @@ abstract base class Data extends Resource {
 
   @override
   String get tfAddress => 'data.$terraformType.$localName';
+
+  /// Builds a typed [RefTo] referencing this data source.
+  ///
+  /// `@protected`: intended only for generated [Data] subclasses implementing
+  /// their `ref` getter (`RefTo<Foo> get ref => refAs<Foo>();`), not for
+  /// external callers (who should use the data source's `.ref` getter).
+  @protected
+  RefTo<R> refAs<R extends Resource>() => RefTo<R>.read(this);
 }
