@@ -8,6 +8,17 @@ import '../references/reference_targets.dart';
 import 'nested_type_names.dart';
 
 final class NestedAttrSpec {
+  const NestedAttrSpec({
+    required this.tfName,
+    required this.dartName,
+    required this.dartType,
+    required this.required,
+    this.enumValues,
+    this.repeated = false,
+    this.reference,
+    this.sensitive = false,
+  });
+
   final String tfName;
   final String dartName;
   final String dartType;
@@ -19,20 +30,26 @@ final class NestedAttrSpec {
   final ResolvedReference? reference;
 
   final bool sensitive;
-
-  const NestedAttrSpec({
-    required this.tfName,
-    required this.dartName,
-    required this.dartType,
-    required this.required,
-    this.enumValues,
-    this.repeated = false,
-    this.reference,
-    this.sensitive = false,
-  });
 }
 
 final class NestedBlockSpec {
+  const NestedBlockSpec({
+    required this.tfName,
+    required this.path,
+    required this.className,
+    required this.repeated,
+    required this.required,
+    required this.attrs,
+    required this.children,
+    required this.excludedChildren,
+    this.keyed = false,
+    this.shared = false,
+    this.exactlyOne = const [],
+    this.atMostOne = const [],
+    this.sealedNames = const {},
+    this.sealedTypeNames = const {},
+  }) : assert(!(repeated && keyed));
+
   final String tfName;
   final List<String> path;
   final String className;
@@ -53,37 +70,20 @@ final class NestedBlockSpec {
   final Map<String, String> sealedNames;
 
   final Map<String, String> sealedTypeNames;
-
-  const NestedBlockSpec({
-    required this.tfName,
-    required this.path,
-    required this.className,
-    required this.repeated,
-    required this.required,
-    required this.attrs,
-    required this.children,
-    required this.excludedChildren,
-    this.keyed = false,
-    this.shared = false,
-    this.exactlyOne = const [],
-    this.atMostOne = const [],
-    this.sealedNames = const {},
-    this.sealedTypeNames = const {},
-  }) : assert(!(repeated && keyed));
 }
 
 final class ExcludedNestedBlock {
-  final String tfName;
-  final bool repeated;
-  final bool keyed;
-  final bool required;
-
   const ExcludedNestedBlock({
     required this.tfName,
     required this.repeated,
     required this.required,
     this.keyed = false,
   }) : assert(!(repeated && keyed));
+
+  final String tfName;
+  final bool repeated;
+  final bool keyed;
+  final bool required;
 }
 
 typedef EnumValuesResolver =

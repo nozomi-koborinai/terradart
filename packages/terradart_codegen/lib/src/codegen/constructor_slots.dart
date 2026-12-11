@@ -26,8 +26,6 @@ typedef VariantParameter = ({
 final class ConstructorSlots {
   ConstructorSlots._(this._byName);
 
-  final Map<String, WrapperSlot> _byName;
-
   factory ConstructorSlots.wrapper({
     required ResourceDef def,
     required WrapperOverrideKind kind,
@@ -131,6 +129,8 @@ final class ConstructorSlots {
 
     return ConstructorSlots._(byName);
   }
+
+  final Map<String, WrapperSlot> _byName;
 
   String? parameter(String tfName) => _byName[tfName]?.param;
 

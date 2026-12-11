@@ -49,16 +49,6 @@ extension type const IamPrincipal._(TfArg<String> _arg)
   /// Identity domain.
   IamPrincipal.domain(String domain) : _arg = TfArg.literal('domain:$domain');
 
-  /// Everyone on the internet, signed in or not.
-  static const IamPrincipal allUsers = IamPrincipal._(
-    TfArgLiteral<String>('allUsers'),
-  );
-
-  /// Every signed-in Google account and service account.
-  static const IamPrincipal allAuthenticatedUsers = IamPrincipal._(
-    TfArgLiteral<String>('allAuthenticatedUsers'),
-  );
-
   /// The Workload Identity Federation identities of [pool] that share
   /// [attribute] (`attribute.repository/org/repo`, `group/admins`):
   /// `principalSet://iam.googleapis.com/<pool name>/<attribute>`.
@@ -84,6 +74,16 @@ extension type const IamPrincipal._(TfArg<String> _arg)
   /// Any string argument as a principal, unchecked: a variable, a module
   /// output (`.arg(sa.output('member'))`), an attribute of another block.
   const IamPrincipal.arg(TfArg<String> arg) : this._(arg);
+
+  /// Everyone on the internet, signed in or not.
+  static const IamPrincipal allUsers = IamPrincipal._(
+    TfArgLiteral<String>('allUsers'),
+  );
+
+  /// Every signed-in Google account and service account.
+  static const IamPrincipal allAuthenticatedUsers = IamPrincipal._(
+    TfArgLiteral<String>('allAuthenticatedUsers'),
+  );
 }
 
 TfArg<String> _prefixed(

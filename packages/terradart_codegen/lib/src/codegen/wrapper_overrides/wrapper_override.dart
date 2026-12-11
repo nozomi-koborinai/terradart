@@ -19,6 +19,73 @@ extension ByKindOf<T> on ByKind<T> {
 enum SchemaStubBodyMode { nosuchmethod, bare }
 
 final class WrapperOverride {
+  const WrapperOverride({
+    required this.outputDir,
+    this.kind = WrapperOverrideKind.resource,
+    this.schemaStubBodyMode = SchemaStubBodyMode.nosuchmethod,
+    this.fileLeadingComment,
+    this.paramOrder,
+    this.argMapOrder,
+    this.extraGetters,
+    this.requiredParams,
+    this.dartTypeOverrides,
+    this.deprecatedParams,
+    this.extraImports,
+    this.extraSensitiveFields,
+    this.prelude,
+    this.customSlots,
+    this.deriveEnums = false,
+    this.deriveOutputGetters = false,
+    this.deriveClassDoc = false,
+    this.curatedDoc,
+    this.deriveNestedTypes = false,
+    this.nestedTypeExcludes,
+    this.dedupeNestedTypes = false,
+    this.deriveExactlyOne = false,
+    this.sealedNames,
+    this.typeNames,
+    this.enumValues,
+    this.exactlyOneOf,
+    this.atMostOneOf,
+    this.unsealedGroups,
+  }) : sealedArguments = const [];
+
+  WrapperOverride._copy(
+    WrapperOverride base, {
+    List<String>? paramOrder,
+    List<String>? argMapOrder,
+    Map<String, String>? dartTypeOverrides,
+    List<SealedArgument>? sealedArguments,
+  }) : outputDir = base.outputDir,
+       kind = base.kind,
+       schemaStubBodyMode = base.schemaStubBodyMode,
+       fileLeadingComment = base.fileLeadingComment,
+       paramOrder = paramOrder ?? base.paramOrder,
+       argMapOrder = argMapOrder ?? base.argMapOrder,
+       extraGetters = base.extraGetters,
+       requiredParams = base.requiredParams,
+       dartTypeOverrides = dartTypeOverrides ?? base.dartTypeOverrides,
+       deprecatedParams = base.deprecatedParams,
+       extraImports = base.extraImports,
+       extraSensitiveFields = base.extraSensitiveFields,
+       prelude = base.prelude,
+       customSlots = base.customSlots,
+       sealedArguments = sealedArguments ?? base.sealedArguments,
+       deriveEnums = base.deriveEnums,
+       deriveOutputGetters = base.deriveOutputGetters,
+       deriveClassDoc = base.deriveClassDoc,
+       curatedDoc = base.curatedDoc,
+       deriveNestedTypes = base.deriveNestedTypes,
+       nestedTypeExcludes = base.nestedTypeExcludes,
+       dedupeNestedTypes = base.dedupeNestedTypes,
+       deriveExactlyOne = base.deriveExactlyOne,
+       sealedNames = base.sealedNames,
+       typeNames = base.typeNames,
+       enumValues = base.enumValues,
+       exactlyOneOf = base.exactlyOneOf,
+       atMostOneOf = base.atMostOneOf,
+       unsealedGroups = base.unsealedGroups;
+
   final List<String>? paramOrder;
 
   final List<String>? argMapOrder;
@@ -93,73 +160,6 @@ final class WrapperOverride {
 
   final String? fileLeadingComment;
 
-  const WrapperOverride({
-    required this.outputDir,
-    this.kind = WrapperOverrideKind.resource,
-    this.schemaStubBodyMode = SchemaStubBodyMode.nosuchmethod,
-    this.fileLeadingComment,
-    this.paramOrder,
-    this.argMapOrder,
-    this.extraGetters,
-    this.requiredParams,
-    this.dartTypeOverrides,
-    this.deprecatedParams,
-    this.extraImports,
-    this.extraSensitiveFields,
-    this.prelude,
-    this.customSlots,
-    this.deriveEnums = false,
-    this.deriveOutputGetters = false,
-    this.deriveClassDoc = false,
-    this.curatedDoc,
-    this.deriveNestedTypes = false,
-    this.nestedTypeExcludes,
-    this.dedupeNestedTypes = false,
-    this.deriveExactlyOne = false,
-    this.sealedNames,
-    this.typeNames,
-    this.enumValues,
-    this.exactlyOneOf,
-    this.atMostOneOf,
-    this.unsealedGroups,
-  }) : sealedArguments = const [];
-
-  WrapperOverride._copy(
-    WrapperOverride base, {
-    List<String>? paramOrder,
-    List<String>? argMapOrder,
-    Map<String, String>? dartTypeOverrides,
-    List<SealedArgument>? sealedArguments,
-  }) : outputDir = base.outputDir,
-       kind = base.kind,
-       schemaStubBodyMode = base.schemaStubBodyMode,
-       fileLeadingComment = base.fileLeadingComment,
-       paramOrder = paramOrder ?? base.paramOrder,
-       argMapOrder = argMapOrder ?? base.argMapOrder,
-       extraGetters = base.extraGetters,
-       requiredParams = base.requiredParams,
-       dartTypeOverrides = dartTypeOverrides ?? base.dartTypeOverrides,
-       deprecatedParams = base.deprecatedParams,
-       extraImports = base.extraImports,
-       extraSensitiveFields = base.extraSensitiveFields,
-       prelude = base.prelude,
-       customSlots = base.customSlots,
-       sealedArguments = sealedArguments ?? base.sealedArguments,
-       deriveEnums = base.deriveEnums,
-       deriveOutputGetters = base.deriveOutputGetters,
-       deriveClassDoc = base.deriveClassDoc,
-       curatedDoc = base.curatedDoc,
-       deriveNestedTypes = base.deriveNestedTypes,
-       nestedTypeExcludes = base.nestedTypeExcludes,
-       dedupeNestedTypes = base.dedupeNestedTypes,
-       deriveExactlyOne = base.deriveExactlyOne,
-       sealedNames = base.sealedNames,
-       typeNames = base.typeNames,
-       enumValues = base.enumValues,
-       exactlyOneOf = base.exactlyOneOf,
-       atMostOneOf = base.atMostOneOf,
-       unsealedGroups = base.unsealedGroups;
-
   WrapperOverride withDartTypeOverrides(
     Map<String, String> dartTypeOverrides,
   ) => WrapperOverride._copy(this, dartTypeOverrides: dartTypeOverrides);
@@ -181,23 +181,23 @@ sealed class OverrideSlot {
 }
 
 final class CustomSlot extends OverrideSlot {
-  final String paramDeclaration;
-
-  final String argMapEntry;
-
-  final MigrateHint? migrate;
-
   const CustomSlot({
     required this.paramDeclaration,
     required this.argMapEntry,
     this.migrate,
   });
+
+  final String paramDeclaration;
+
+  final String argMapEntry;
+
+  final MigrateHint? migrate;
 }
 
 final class MigrateHint {
-  final String reason;
-
   const MigrateHint.manual({required this.reason}) : assert(reason != '');
+
+  final String reason;
 
   String get kind => 'manual';
 }

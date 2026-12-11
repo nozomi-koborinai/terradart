@@ -4,9 +4,9 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 
 import 'cli_exception.dart';
-import 'output/exit_codes.dart';
 import 'host.dart';
 import 'opentofu.dart';
+import 'output/exit_codes.dart';
 import 'process_runner.dart';
 import 'semver.dart';
 

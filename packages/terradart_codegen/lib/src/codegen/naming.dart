@@ -34,16 +34,17 @@ String nestedAbstractClassName(String nestedName) =>
 String resourceFileName(String terraformType) => '$terraformType.dart';
 
 class EnumName {
-  final String dartName;
-  final List<String> dartMembers;
-  final List<String> rawValues;
-  final String fieldPath;
   const EnumName({
     required this.dartName,
     required this.dartMembers,
     required this.rawValues,
     required this.fieldPath,
   });
+
+  final String dartName;
+  final List<String> dartMembers;
+  final List<String> rawValues;
+  final String fieldPath;
 }
 
 String shortResourcePascal(String terraformType, {Iterable<String>? prefixes}) {

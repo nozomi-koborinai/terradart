@@ -1,7 +1,1 @@
 include: ../analysis_options.yaml
-
-# Hand-written package (no wrap-generated wrappers, which emit static metadata
-# fields before constructors).
-linter:
-  rules:
-    - sort_constructors_first

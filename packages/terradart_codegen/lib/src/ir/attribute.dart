@@ -7,12 +7,6 @@ import 'type_def.dart';
 /// rendering happens at emit time and is the responsibility of the
 /// `naming.dart` utility.
 final class Attribute {
-  final String name;
-  final TypeDef type;
-  final Constraints constraints;
-  final String? description;
-  final Object? defaultValue;
-
   const Attribute({
     required this.name,
     required this.type,
@@ -20,4 +14,10 @@ final class Attribute {
     this.description,
     this.defaultValue,
   });
+
+  final String name;
+  final TypeDef type;
+  final Constraints constraints;
+  final String? description;
+  final Object? defaultValue;
 }

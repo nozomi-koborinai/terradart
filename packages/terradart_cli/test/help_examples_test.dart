@@ -1,5 +1,5 @@
-import 'dart:convert';
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:terradart_cli/src/assets/help_topics.g.dart';
 import 'package:terradart_cli/src/cli.dart';

@@ -11,6 +11,22 @@ import '../ir/constraints.dart';
 /// - `enumValues` (from `enum_values`)
 /// - `deprecationMessage` (from `deprecation_message`)
 class MmResourceOverrides {
+  const MmResourceOverrides({
+    required this.fieldOverrides,
+    this.description,
+    this.product,
+    this.name,
+    this.apiResource,
+    this.restPathsByPath = const {},
+    this.exactlyOneOfGroups = const [],
+    this.exactlyOneOfPaths = const [],
+    this.atMostOneOfPaths = const [],
+    this.enumValuesByPath = const {},
+    this.outputPaths = const {},
+    this.betaPaths = const {},
+    this.resourceRefs = const {},
+  });
+
   /// Top-level YAML `description`, if any.
   final String? description;
 
@@ -76,22 +92,6 @@ class MmResourceOverrides {
   /// `google_compute_address` is `[purpose]`, a `flatten_object` child is
   /// `[parentApiName, childApiName]` at its lifted Terraform path.
   final Map<String, List<String>> restPathsByPath;
-
-  const MmResourceOverrides({
-    required this.fieldOverrides,
-    this.description,
-    this.product,
-    this.name,
-    this.apiResource,
-    this.restPathsByPath = const {},
-    this.exactlyOneOfGroups = const [],
-    this.exactlyOneOfPaths = const [],
-    this.atMostOneOfPaths = const [],
-    this.enumValuesByPath = const {},
-    this.outputPaths = const {},
-    this.betaPaths = const {},
-    this.resourceRefs = const {},
-  });
 }
 
 typedef MmResourceRef = ({String resource, String imports});

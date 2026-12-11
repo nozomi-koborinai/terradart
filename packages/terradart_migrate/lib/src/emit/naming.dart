@@ -1,9 +1,8 @@
 /// Dart identifiers for Terraform names.
 library;
 
-import 'dart:math' as math;
-
 import 'dart:core';
+import 'dart:math' as math;
 
 import 'dart_literal.dart';
 

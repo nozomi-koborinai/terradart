@@ -54,6 +54,7 @@ export 'src/tf_arg.dart'
         TfRef;
 export 'src/tf_moved.dart' show TfMoved;
 export 'src/tf_output.dart' show DartDefineOutput, OutputEnvironment, TfOutput;
+export 'src/tf_timeouts.dart' show TfTimeouts;
 export 'src/tf_variable.dart'
     show
         TfCollectionType,
@@ -63,4 +64,3 @@ export 'src/tf_variable.dart'
         TfTupleType,
         TfType,
         TfVariable;
-export 'src/tf_timeouts.dart' show TfTimeouts;

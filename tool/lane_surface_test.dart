@@ -200,6 +200,43 @@ providers:
         await protect('packages/terradart_fake/lib/src/widget/note.dart'),
         1,
       );
+
+      final handWritten = File(
+        '${dir.path}/packages/terradart_fake/lib/src/widget/fake_hand.dart',
+      )..createSync(recursive: true);
+      handWritten.writeAsStringSync('// Hand-written helper.\n');
+      final generated = File(
+        '${dir.path}/packages/terradart_fake/lib/src/widget/fake_gen.dart',
+      )..createSync(recursive: true);
+      generated.writeAsStringSync('// GENERATED FILE - DO NOT EDIT\n');
+
+      Future<int> protectInDir(String rel) async {
+        final result = await Process.run('bash', [
+          '-c',
+          '''
+        export HOOK_PROVIDERS_FILE=${yaml.path}
+        source tool/hook_lib.sh
+        hook_is_protected_write_path "\$1" "\$2"
+        ''',
+          'bash',
+          rel,
+          dir.path,
+        ]);
+        return result.exitCode;
+      }
+
+      expect(
+        await protectInDir(
+          'packages/terradart_fake/lib/src/widget/fake_hand.dart',
+        ),
+        1,
+      );
+      expect(
+        await protectInDir(
+          'packages/terradart_fake/lib/src/widget/fake_gen.dart',
+        ),
+        0,
+      );
     },
   );
 

@@ -124,13 +124,13 @@ hook_format_scope() {
 }
 
 hook_is_protected_write_path() {
-  local rel="$1"
+  local rel="$1" root="${2:-.}"
   # Only the generated surface is protected. Per-service wrappers match
   # the lane's typePrefix from tool/providers.yaml (lib/src/*/<prefix>*.dart),
   # plus the catalog, the provider pin (_provider_version.g.dart) and the
   # migration manifests (terradart_migrate/lib/src/manifest/*.g.dart).
   # Hand-written files under lib/src (google_provider.dart,
-  # iam/iam_principal.dart) stay editable.
+  # iam/iam_principal.dart, auth/appwrite_permission.dart) stay editable.
   case "$rel" in
     packages/*/lib/src/_provider_version.g.dart) return 0 ;;
     packages/terradart_migrate/lib/src/manifest/*.g.dart) return 0 ;;
@@ -144,6 +144,9 @@ hook_is_protected_write_path() {
     prefix="${HOOK_TYPE_PREFIXES[$i]}"
     [[ "$rel" == "$pkg/lib/src/_catalog.g.dart" ]] && return 0
     if [[ -n "$prefix" && "$rel" == "$pkg/lib/src/"*"/${prefix}"*.dart ]]; then
+      if [[ -f "$root/$rel" ]] && ! hook_is_generated_dart "$root/$rel"; then
+        return 1
+      fi
       return 0
     fi
   done

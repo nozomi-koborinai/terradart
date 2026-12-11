@@ -53,14 +53,6 @@ extension type const AppwritePermission._(TfArg<String> _arg)
 /// Who an [AppwritePermission] is for: `any`, `guests`, `users`, one user,
 /// a team, a membership or a label.
 extension type const AppwriteRole._(TfArg<String> _arg) {
-  /// Anyone, signed in or not.
-  static const AppwriteRole any = AppwriteRole._(TfArgLiteral<String>('any'));
-
-  /// Anyone not signed in.
-  static const AppwriteRole guests = AppwriteRole._(
-    TfArgLiteral<String>('guests'),
-  );
-
   /// Every signed-in user: `users`, or `users/verified` /
   /// `users/unverified` when [verified] is set.
   AppwriteRole.users({bool? verified})
@@ -88,6 +80,14 @@ extension type const AppwriteRole._(TfArg<String> _arg) {
 
   /// Any string argument as a role, unchecked.
   const AppwriteRole.arg(TfArg<String> arg) : this._(arg);
+
+  /// Anyone, signed in or not.
+  static const AppwriteRole any = AppwriteRole._(TfArgLiteral<String>('any'));
+
+  /// Anyone not signed in.
+  static const AppwriteRole guests = AppwriteRole._(
+    TfArgLiteral<String>('guests'),
+  );
 
   TfArg<String> _grant(String action) => switch (_arg) {
     TfArgLiteral(:final value) => TfArg.literal('$action("$value")'),

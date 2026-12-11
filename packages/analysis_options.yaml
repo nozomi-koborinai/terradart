@@ -17,12 +17,14 @@ linter:
     - always_declare_return_types
     - avoid_dynamic_calls
     - avoid_print
+    - directives_ordering
     - prefer_const_constructors
     - prefer_const_constructors_in_immutables
     - prefer_const_declarations
     - prefer_final_locals
     - prefer_relative_imports
     - require_trailing_commas
+    - sort_constructors_first
     - unawaited_futures
     - unnecessary_ignore
     - use_super_parameters
