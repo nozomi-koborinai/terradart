@@ -545,20 +545,20 @@ refs/tags/v0.9.0
   test(
     'stalePlaceholderViolations catches placeholders and missing branches',
     () {
-      const sample = '''
-# Historical log
-
-Resolved in v0.9.0 (link TBD post-tag). Migrated on branch `migrate/v0.9`.
-Also see the `stale/branch` branch and branch `origin/gone`.
-See issue TBD and URL TBD.
-
-```markdown
-**Tracked:** terradart#XXX (added after issue is filed).
-Also #TBD and #TODO.
-```
-
-(filled in during the D1b apply cycle.)
-''';
+      final sample = [
+        '# Historical log',
+        '',
+        'Resolved in v0.9.0 (link TBD post-tag). Migrated on branch `migrate/v0.9`.',
+        'Also see the `stale/branch` branch and branch `origin/gone`.',
+        'See issue TBD and URL TBD.',
+        '',
+        '```markdown',
+        '**Tracked:** terradart#XXX (added after issue is filed).',
+        'Also #TBD and #TODO.',
+        '```',
+        '',
+        '(filled in during the D1b apply cycle.)',
+      ].join('\n');
       final violations = stalePlaceholderViolations(
         'cookbook/demo/FRICTIONS.md',
         sample,
