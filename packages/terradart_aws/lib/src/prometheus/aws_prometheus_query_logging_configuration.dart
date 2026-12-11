@@ -61,8 +61,6 @@ final class PrometheusQueryLoggingConfigurationFilters {
 
 /// Factory wrapper for `aws_prometheus_query_logging_configuration`.
 final class AwsPrometheusQueryLoggingConfiguration extends Resource {
-  static const String tfType = 'aws_prometheus_query_logging_configuration';
-
   AwsPrometheusQueryLoggingConfiguration(
     super.localName, {
     TfArg<String>? region,
@@ -83,6 +81,8 @@ final class AwsPrometheusQueryLoggingConfiguration extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_prometheus_query_logging_configuration';
 
   @override
   Set<String> get sensitiveFields =>

@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_nginx_api_key.dart' show DataAzurermNginxApiKey;
 export 'src/data/azurerm_nginx_certificate.dart'
     show DataAzurermNginxCertificate;

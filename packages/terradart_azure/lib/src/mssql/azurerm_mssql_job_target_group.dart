@@ -62,8 +62,6 @@ extension type const MssqlJobTargetGroupMembershipType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_mssql_job_target_group`.
 final class AzurermMssqlJobTargetGroup extends Resource {
-  static const String tfType = 'azurerm_mssql_job_target_group';
-
   AzurermMssqlJobTargetGroup(
     super.localName, {
     required TfArg<String> jobAgentId,
@@ -84,6 +82,8 @@ final class AzurermMssqlJobTargetGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_mssql_job_target_group';
 
   @override
   Set<String> get sensitiveFields => _azurermMssqlJobTargetGroupSensitive;

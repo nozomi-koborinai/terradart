@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_moq_relays`.
@@ -8,8 +9,6 @@ const Set<String> _cloudflareMoqRelaysSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_moq_relays`.
 final class DataCloudflareMoqRelays extends Data {
-  static const String tfType = 'cloudflare_moq_relays';
-
   DataCloudflareMoqRelays(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -32,6 +31,8 @@ final class DataCloudflareMoqRelays extends Data {
            'per_page': ?perPage,
          },
        );
+
+  static const String tfType = 'cloudflare_moq_relays';
 
   @override
   Set<String> get sensitiveFields => _cloudflareMoqRelaysSensitive;

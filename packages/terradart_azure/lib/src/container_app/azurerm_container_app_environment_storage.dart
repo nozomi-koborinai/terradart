@@ -104,8 +104,6 @@ final class ContainerAppEnvironmentStorageBackendNfsServerUrl
 
 /// Factory wrapper for `azurerm_container_app_environment_storage`.
 final class AzurermContainerAppEnvironmentStorage extends Resource {
-  static const String tfType = 'azurerm_container_app_environment_storage';
-
   AzurermContainerAppEnvironmentStorage(
     super.localName, {
     Sensitive<String>? accessKey,
@@ -129,6 +127,8 @@ final class AzurermContainerAppEnvironmentStorage extends Resource {
            'share_name': shareName,
          },
        );
+
+  static const String tfType = 'azurerm_container_app_environment_storage';
 
   @override
   Set<String> get sensitiveFields =>

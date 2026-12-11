@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart';
 
 /// Sensitive field paths for `cloudflare_account`.
@@ -61,8 +62,6 @@ extension type const DataAccountDirection._(TfArg<String> _)
 /// `Workers Scripts Read` - `Workers Scripts Write` - `Workers Tail Read` -
 /// `Zero Trust: PII Read`
 final class DataCloudflareAccount extends Data {
-  static const String tfType = 'cloudflare_account';
-
   DataCloudflareAccount(
     super.localName, {
     TfArg<String>? accountId,
@@ -78,13 +77,14 @@ final class DataCloudflareAccount extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_account';
+
   @override
   Set<String> get sensitiveFields => _cloudflareAccountSensitive;
 
   /// A reference to the `cloudflare_account` this data source reads, for
   /// arguments typed `RefTo<CloudflareAccount>`.
-  RefTo<CloudflareAccount> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareAccount> get ref => refAs<CloudflareAccount>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

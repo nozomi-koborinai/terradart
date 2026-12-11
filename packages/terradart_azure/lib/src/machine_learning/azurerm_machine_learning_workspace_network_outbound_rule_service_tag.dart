@@ -447,9 +447,6 @@ extension type const MachineLearningWorkspaceNetworkOutboundRuleServiceTag._(
 /// Factory wrapper for `azurerm_machine_learning_workspace_network_outbound_rule_service_tag`.
 final class AzurermMachineLearningWorkspaceNetworkOutboundRuleServiceTag
     extends Resource {
-  static const String tfType =
-      'azurerm_machine_learning_workspace_network_outbound_rule_service_tag';
-
   AzurermMachineLearningWorkspaceNetworkOutboundRuleServiceTag(
     super.localName, {
     required TfArg<String> name,
@@ -472,6 +469,9 @@ final class AzurermMachineLearningWorkspaceNetworkOutboundRuleServiceTag
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_machine_learning_workspace_network_outbound_rule_service_tag';
 
   @override
   Set<String> get sensitiveFields =>

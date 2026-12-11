@@ -11,9 +11,6 @@ const Set<String> _googleStorageControlProjectIntelligenceFindingsSensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleStorageControlProjectIntelligenceFindings extends Data {
-  static const String tfType =
-      'google_storage_control_project_intelligence_findings';
-
   DataGoogleStorageControlProjectIntelligenceFindings(
     super.localName, {
     TfArg<String>? filter,
@@ -32,6 +29,9 @@ final class DataGoogleStorageControlProjectIntelligenceFindings extends Data {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_storage_control_project_intelligence_findings';
 
   @override
   Set<String> get sensitiveFields =>

@@ -33,8 +33,6 @@ const Set<String> _googleKmsKeyHandleSensitive = <String>{};
 /// );
 /// ```
 final class GoogleKmsKeyHandle extends Resource {
-  static const String tfType = 'google_kms_key_handle';
-
   GoogleKmsKeyHandle(
     super.localName, {
     required TfArg<String> name,
@@ -54,6 +52,8 @@ final class GoogleKmsKeyHandle extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_kms_key_handle';
 
   @override
   Set<String> get sensitiveFields => _googleKmsKeyHandleSensitive;

@@ -10,8 +10,6 @@ const Set<String> _azurermLighthouseAssignmentSensitive = <String>{};
 /// Manages a [Lighthouse](https://learn.microsoft.com/azure/lighthouse)
 /// Assignment to a subscription, or to a Resource Group.
 final class AzurermLighthouseAssignment extends Resource {
-  static const String tfType = 'azurerm_lighthouse_assignment';
-
   AzurermLighthouseAssignment(
     super.localName, {
     required TfArg<String> lighthouseDefinitionId,
@@ -29,6 +27,8 @@ final class AzurermLighthouseAssignment extends Resource {
            'scope': scope,
          },
        );
+
+  static const String tfType = 'azurerm_lighthouse_assignment';
 
   @override
   Set<String> get sensitiveFields => _azurermLighthouseAssignmentSensitive;

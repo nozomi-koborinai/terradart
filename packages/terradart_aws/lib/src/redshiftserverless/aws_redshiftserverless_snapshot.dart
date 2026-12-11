@@ -7,8 +7,6 @@ const Set<String> _awsRedshiftserverlessSnapshotSensitive = <String>{};
 
 /// Factory wrapper for `aws_redshiftserverless_snapshot`.
 final class AwsRedshiftserverlessSnapshot extends Resource {
-  static const String tfType = 'aws_redshiftserverless_snapshot';
-
   AwsRedshiftserverlessSnapshot(
     super.localName, {
     required TfArg<String> namespaceName,
@@ -28,6 +26,8 @@ final class AwsRedshiftserverlessSnapshot extends Resource {
            'snapshot_name': snapshotName,
          },
        );
+
+  static const String tfType = 'aws_redshiftserverless_snapshot';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftserverlessSnapshotSensitive;

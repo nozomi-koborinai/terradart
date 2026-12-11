@@ -47,8 +47,6 @@ final class ContinuumCollectorKubernetesClusterRole {
 
 /// Factory wrapper for `aws_continuum_collector`.
 final class AwsContinuumCollector extends Resource {
-  static const String tfType = 'aws_continuum_collector';
-
   AwsContinuumCollector(
     super.localName, {
     TfArg<String>? region,
@@ -69,6 +67,8 @@ final class AwsContinuumCollector extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_continuum_collector';
 
   @override
   Set<String> get sensitiveFields => _awsContinuumCollectorSensitive;

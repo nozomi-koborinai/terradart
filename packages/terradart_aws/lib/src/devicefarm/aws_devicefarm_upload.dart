@@ -142,8 +142,6 @@ extension type const DevicefarmUploadType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_devicefarm_upload`.
 final class AwsDevicefarmUpload extends Resource {
-  static const String tfType = 'aws_devicefarm_upload';
-
   AwsDevicefarmUpload(
     super.localName, {
     TfArg<String>? contentType,
@@ -165,6 +163,8 @@ final class AwsDevicefarmUpload extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'aws_devicefarm_upload';
 
   @override
   Set<String> get sensitiveFields => _awsDevicefarmUploadSensitive;

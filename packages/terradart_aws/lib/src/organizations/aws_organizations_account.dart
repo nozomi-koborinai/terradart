@@ -32,8 +32,6 @@ extension type const OrganizationsAccountIamUserAccessToBilling._(
 
 /// Factory wrapper for `aws_organizations_account`.
 final class AwsOrganizationsAccount extends Resource {
-  static const String tfType = 'aws_organizations_account';
-
   AwsOrganizationsAccount(
     super.localName, {
     TfArg<bool>? closeOnDeletion,
@@ -61,6 +59,8 @@ final class AwsOrganizationsAccount extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_organizations_account';
 
   @override
   Set<String> get sensitiveFields => _awsOrganizationsAccountSensitive;

@@ -8,9 +8,6 @@ const Set<String> _awsNetworkmanagerAttachmentRoutingPolicyLabelSensitive =
 
 /// Factory wrapper for `aws_networkmanager_attachment_routing_policy_label`.
 final class AwsNetworkmanagerAttachmentRoutingPolicyLabel extends Resource {
-  static const String tfType =
-      'aws_networkmanager_attachment_routing_policy_label';
-
   AwsNetworkmanagerAttachmentRoutingPolicyLabel(
     super.localName, {
     required TfArg<String> attachmentId,
@@ -28,6 +25,9 @@ final class AwsNetworkmanagerAttachmentRoutingPolicyLabel extends Resource {
            'routing_policy_label': routingPolicyLabel,
          },
        );
+
+  static const String tfType =
+      'aws_networkmanager_attachment_routing_policy_label';
 
   @override
   Set<String> get sensitiveFields =>

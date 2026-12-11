@@ -36,8 +36,6 @@ final class Cloudbuildv2ConnectionIamMemberCondition {
 
 /// Factory wrapper for `google_cloudbuildv2_connection_iam_member`.
 final class GoogleCloudbuildv2ConnectionIamMember extends Resource {
-  static const String tfType = 'google_cloudbuildv2_connection_iam_member';
-
   GoogleCloudbuildv2ConnectionIamMember(
     super.localName, {
     required RefTo<GoogleCloudbuildv2Connection> connection,
@@ -62,6 +60,8 @@ final class GoogleCloudbuildv2ConnectionIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_cloudbuildv2_connection_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

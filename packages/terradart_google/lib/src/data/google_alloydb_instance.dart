@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../alloydb/google_alloydb_instance.dart';
 
 /// Sensitive field paths for `google_alloydb_instance`.
@@ -11,8 +12,6 @@ const Set<String> _googleAlloydbInstanceSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleAlloydbInstance extends Data {
-  static const String tfType = 'google_alloydb_instance';
-
   DataGoogleAlloydbInstance(
     super.localName, {
     required TfArg<String> clusterId,
@@ -32,13 +31,14 @@ final class DataGoogleAlloydbInstance extends Data {
          },
        );
 
+  static const String tfType = 'google_alloydb_instance';
+
   @override
   Set<String> get sensitiveFields => _googleAlloydbInstanceSensitive;
 
   /// A reference to the `google_alloydb_instance` this data source reads, for
   /// arguments typed `RefTo<GoogleAlloydbInstance>`.
-  RefTo<GoogleAlloydbInstance> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleAlloydbInstance> get ref => refAs<GoogleAlloydbInstance>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

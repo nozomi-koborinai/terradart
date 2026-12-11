@@ -12,8 +12,6 @@ const Set<String> _googleDataprocMetastoreTableIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleDataprocMetastoreTableIamMember] for single-principal grants.
 final class GoogleDataprocMetastoreTableIamPolicy extends Resource {
-  static const String tfType = 'google_dataproc_metastore_table_iam_policy';
-
   GoogleDataprocMetastoreTableIamPolicy(
     super.localName, {
     required TfArg<String> serviceId,
@@ -37,6 +35,8 @@ final class GoogleDataprocMetastoreTableIamPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataproc_metastore_table_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

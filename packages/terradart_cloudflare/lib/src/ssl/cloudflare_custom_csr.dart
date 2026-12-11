@@ -29,8 +29,6 @@ extension type const CustomCsrKeyType._(TfArg<String> _)
 /// - `Account: SSL and Certificates Read` - `Account: SSL and Certificates
 /// Write`
 final class CloudflareCustomCsr extends Resource {
-  static const String tfType = 'cloudflare_custom_csr';
-
   CloudflareCustomCsr(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -66,6 +64,8 @@ final class CloudflareCustomCsr extends Resource {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_custom_csr';
 
   @override
   Set<String> get sensitiveFields => _cloudflareCustomCsrSensitive;

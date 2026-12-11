@@ -13,8 +13,6 @@ const Set<String> _cloudflareCloudforceOneRequestAssetSensitive = <String>{};
 ///
 /// - `Cloudforce One Read` - `Cloudforce One Write`
 final class CloudflareCloudforceOneRequestAsset extends Resource {
-  static const String tfType = 'cloudflare_cloudforce_one_request_asset';
-
   CloudflareCloudforceOneRequestAsset(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -36,6 +34,8 @@ final class CloudflareCloudforceOneRequestAsset extends Resource {
            'source': ?source,
          },
        );
+
+  static const String tfType = 'cloudflare_cloudforce_one_request_asset';
 
   @override
   Set<String> get sensitiveFields =>

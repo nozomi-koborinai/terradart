@@ -7,8 +7,6 @@ const Set<String> _awsVpclatticeAuthPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_vpclattice_auth_policy`.
 final class AwsVpclatticeAuthPolicy extends Resource {
-  static const String tfType = 'aws_vpclattice_auth_policy';
-
   AwsVpclatticeAuthPolicy(
     super.localName, {
     required TfArg<String> policy,
@@ -28,6 +26,8 @@ final class AwsVpclatticeAuthPolicy extends Resource {
            'state': ?state,
          },
        );
+
+  static const String tfType = 'aws_vpclattice_auth_policy';
 
   @override
   Set<String> get sensitiveFields => _awsVpclatticeAuthPolicySensitive;

@@ -2633,8 +2633,6 @@ extension type const WindowsFunctionAppSlotStorageAccountType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_windows_function_app_slot`.
 final class AzurermWindowsFunctionAppSlot extends Resource {
-  static const String tfType = 'azurerm_windows_function_app_slot';
-
   AzurermWindowsFunctionAppSlot(
     super.localName, {
     TfArg<Map<String, String>>? appSettings,
@@ -2720,6 +2718,8 @@ final class AzurermWindowsFunctionAppSlot extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_windows_function_app_slot';
 
   @override
   Set<String> get sensitiveFields => _azurermWindowsFunctionAppSlotSensitive;

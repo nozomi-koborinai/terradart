@@ -11,8 +11,6 @@ const Set<String> _azurermExpressRouteGatewaySensitive = <String>{};
 ///
 /// Manages an ExpressRoute gateway.
 final class AzurermExpressRouteGateway extends Resource {
-  static const String tfType = 'azurerm_express_route_gateway';
-
   AzurermExpressRouteGateway(
     super.localName, {
     TfArg<bool>? allowNonVirtualWanTraffic,
@@ -38,6 +36,8 @@ final class AzurermExpressRouteGateway extends Resource {
            'virtual_hub_id': virtualHubId,
          },
        );
+
+  static const String tfType = 'azurerm_express_route_gateway';
 
   @override
   Set<String> get sensitiveFields => _azurermExpressRouteGatewaySensitive;

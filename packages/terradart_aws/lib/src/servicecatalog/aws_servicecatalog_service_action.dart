@@ -85,8 +85,6 @@ extension type const ServicecatalogServiceActionType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_servicecatalog_service_action`.
 final class AwsServicecatalogServiceAction extends Resource {
-  static const String tfType = 'aws_servicecatalog_service_action';
-
   AwsServicecatalogServiceAction(
     super.localName, {
     ServicecatalogServiceActionAcceptLanguage? acceptLanguage,
@@ -108,6 +106,8 @@ final class AwsServicecatalogServiceAction extends Resource {
            'definition': TfArg.literal(definition.encode()),
          },
        );
+
+  static const String tfType = 'aws_servicecatalog_service_action';
 
   @override
   Set<String> get sensitiveFields => _awsServicecatalogServiceActionSensitive;

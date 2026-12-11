@@ -64,8 +64,6 @@ extension type const CloudwatchLogSubscriptionFilterEmitSystemFields._(
 
 /// Factory wrapper for `aws_cloudwatch_log_subscription_filter`.
 final class AwsCloudwatchLogSubscriptionFilter extends Resource {
-  static const String tfType = 'aws_cloudwatch_log_subscription_filter';
-
   AwsCloudwatchLogSubscriptionFilter(
     super.localName, {
     TfArg<bool>? applyOnTransformedLogs,
@@ -95,6 +93,8 @@ final class AwsCloudwatchLogSubscriptionFilter extends Resource {
            'role_arn': ?roleArn?.encodeAs('arn'),
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_log_subscription_filter';
 
   @override
   Set<String> get sensitiveFields =>

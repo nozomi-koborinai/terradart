@@ -11,8 +11,6 @@ const Set<String> _googleDataplexGlossarySensitive = <String>{};
 /// Glossary is a top level resource and is the GCP parent resource of all the
 /// categories and terms within it.
 final class GoogleDataplexGlossary extends Resource {
-  static const String tfType = 'google_dataplex_glossary';
-
   GoogleDataplexGlossary(
     super.localName, {
     required TfArg<String> glossaryId,
@@ -38,6 +36,8 @@ final class GoogleDataplexGlossary extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataplex_glossary';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexGlossarySensitive;

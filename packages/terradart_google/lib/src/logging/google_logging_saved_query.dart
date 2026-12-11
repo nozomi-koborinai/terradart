@@ -234,8 +234,6 @@ final class LoggingSavedQueryOpsAnalyticsQuery {
 /// );
 /// ```
 final class GoogleLoggingSavedQuery extends Resource {
-  static const String tfType = 'google_logging_saved_query';
-
   GoogleLoggingSavedQuery(
     super.localName, {
     required TfArg<String> name,
@@ -261,6 +259,8 @@ final class GoogleLoggingSavedQuery extends Resource {
            ...definition.argMap,
          },
        );
+
+  static const String tfType = 'google_logging_saved_query';
 
   @override
   Set<String> get sensitiveFields => _googleLoggingSavedQuerySensitive;

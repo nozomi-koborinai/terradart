@@ -16,8 +16,6 @@ const Set<String> _googleBillingProjectInfoSensitive = <String>{};
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleBillingProjectInfo extends Resource {
-  static const String tfType = 'google_billing_project_info';
-
   GoogleBillingProjectInfo(
     super.localName, {
     required TfArg<String> billingAccount,
@@ -35,6 +33,8 @@ final class GoogleBillingProjectInfo extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_billing_project_info';
 
   @override
   Set<String> get sensitiveFields => _googleBillingProjectInfoSensitive;

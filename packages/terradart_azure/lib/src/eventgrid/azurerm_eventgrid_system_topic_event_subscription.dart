@@ -808,9 +808,6 @@ final class EventgridSystemTopicEventSubscriptionWebhookEndpoint {
 ///
 /// Manages an EventGrid System Topic Event Subscription.
 final class AzurermEventgridSystemTopicEventSubscription extends Resource {
-  static const String tfType =
-      'azurerm_eventgrid_system_topic_event_subscription';
-
   AzurermEventgridSystemTopicEventSubscription(
     super.localName, {
     TfArg<bool>? advancedFilteringOnArraysEnabled,
@@ -890,6 +887,9 @@ final class AzurermEventgridSystemTopicEventSubscription extends Resource {
              'webhook_endpoint': TfArg.literal(webhookEndpoint.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_eventgrid_system_topic_event_subscription';
 
   @override
   Set<String> get sensitiveFields =>

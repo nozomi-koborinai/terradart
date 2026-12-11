@@ -25,8 +25,6 @@ const Set<String> _googleChronicleSoarNetworkSensitive = <String>{};
 /// Chronicle instance ID in [location] (e.g. `us`); applying needs a real
 /// Google SecOps instance, which no Terraform resource creates.
 final class GoogleChronicleSoarNetwork extends Resource {
-  static const String tfType = 'google_chronicle_soar_network';
-
   GoogleChronicleSoarNetwork(
     super.localName, {
     required TfArg<String> displayName,
@@ -54,6 +52,8 @@ final class GoogleChronicleSoarNetwork extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_soar_network';
 
   @override
   Set<String> get sensitiveFields => _googleChronicleSoarNetworkSensitive;

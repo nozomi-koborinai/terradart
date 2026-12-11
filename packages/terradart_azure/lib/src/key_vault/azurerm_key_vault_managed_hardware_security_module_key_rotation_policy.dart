@@ -93,9 +93,6 @@ final class KeyVaultManagedHardwareSecurityModuleKeyRotationPolicyTimeBeforeExpi
 /// Factory wrapper for `azurerm_key_vault_managed_hardware_security_module_key_rotation_policy`.
 final class AzurermKeyVaultManagedHardwareSecurityModuleKeyRotationPolicy
     extends Resource {
-  static const String tfType =
-      'azurerm_key_vault_managed_hardware_security_module_key_rotation_policy';
-
   AzurermKeyVaultManagedHardwareSecurityModuleKeyRotationPolicy(
     super.localName, {
     required TfArg<String> expireAfter,
@@ -113,6 +110,9 @@ final class AzurermKeyVaultManagedHardwareSecurityModuleKeyRotationPolicy
            ...time.argMap,
          },
        );
+
+  static const String tfType =
+      'azurerm_key_vault_managed_hardware_security_module_key_rotation_policy';
 
   @override
   Set<String> get sensitiveFields =>

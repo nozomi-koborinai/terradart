@@ -209,8 +209,6 @@ final class NetworkSecurityServerTlsPolicyServerCertificate {
 /// );
 /// ```
 final class GoogleNetworkSecurityServerTlsPolicy extends Resource {
-  static const String tfType = 'google_network_security_server_tls_policy';
-
   GoogleNetworkSecurityServerTlsPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -242,6 +240,8 @@ final class GoogleNetworkSecurityServerTlsPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_security_server_tls_policy';
 
   @override
   Set<String> get sensitiveFields =>

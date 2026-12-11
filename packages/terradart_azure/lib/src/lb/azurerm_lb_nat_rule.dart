@@ -26,8 +26,6 @@ extension type const LbNatRuleProtocol._(TfArg<String> _)
 ///
 /// Manages a Load Balancer NAT Rule.
 final class AzurermLbNatRule extends Resource {
-  static const String tfType = 'azurerm_lb_nat_rule';
-
   AzurermLbNatRule(
     super.localName, {
     TfArg<String>? backendAddressPoolId,
@@ -65,6 +63,8 @@ final class AzurermLbNatRule extends Resource {
            'tcp_reset_enabled': ?tcpResetEnabled,
          },
        );
+
+  static const String tfType = 'azurerm_lb_nat_rule';
 
   @override
   Set<String> get sensitiveFields => _azurermLbNatRuleSensitive;

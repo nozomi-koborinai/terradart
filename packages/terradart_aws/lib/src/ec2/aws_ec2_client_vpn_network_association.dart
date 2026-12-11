@@ -9,8 +9,6 @@ const Set<String> _awsEc2ClientVpnNetworkAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_ec2_client_vpn_network_association`.
 final class AwsEc2ClientVpnNetworkAssociation extends Resource {
-  static const String tfType = 'aws_ec2_client_vpn_network_association';
-
   AwsEc2ClientVpnNetworkAssociation(
     super.localName, {
     required TfArg<String> clientVpnEndpointId,
@@ -28,6 +26,8 @@ final class AwsEc2ClientVpnNetworkAssociation extends Resource {
            'subnet_id': subnetId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_ec2_client_vpn_network_association';
 
   @override
   Set<String> get sensitiveFields =>

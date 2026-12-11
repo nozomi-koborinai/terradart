@@ -226,8 +226,6 @@ final class DeveloperConnectAccountConnectorProxyConfig {
 /// );
 /// ```
 final class GoogleDeveloperConnectAccountConnector extends Resource {
-  static const String tfType = 'google_developer_connect_account_connector';
-
   GoogleDeveloperConnectAccountConnector(
     super.localName, {
     required TfArg<String> location,
@@ -264,6 +262,8 @@ final class GoogleDeveloperConnectAccountConnector extends Resource {
              'proxy_config': TfArg.literal(proxyConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_developer_connect_account_connector';
 
   @override
   Set<String> get sensitiveFields =>

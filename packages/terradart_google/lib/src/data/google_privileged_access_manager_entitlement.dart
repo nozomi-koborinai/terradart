@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../privileged_access_manager/google_privileged_access_manager_entitlement.dart';
 
 /// Sensitive field paths for `google_privileged_access_manager_entitlement`.
@@ -12,8 +13,6 @@ const Set<String> _googlePrivilegedAccessManagerEntitlementSensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGooglePrivilegedAccessManagerEntitlement extends Data {
-  static const String tfType = 'google_privileged_access_manager_entitlement';
-
   DataGooglePrivilegedAccessManagerEntitlement(
     super.localName, {
     TfArg<String>? entitlementId,
@@ -31,6 +30,8 @@ final class DataGooglePrivilegedAccessManagerEntitlement extends Data {
          },
        );
 
+  static const String tfType = 'google_privileged_access_manager_entitlement';
+
   @override
   Set<String> get sensitiveFields =>
       _googlePrivilegedAccessManagerEntitlementSensitive;
@@ -38,7 +39,7 @@ final class DataGooglePrivilegedAccessManagerEntitlement extends Data {
   /// A reference to the `google_privileged_access_manager_entitlement` this data source reads, for
   /// arguments typed `RefTo<GooglePrivilegedAccessManagerEntitlement>`.
   RefTo<GooglePrivilegedAccessManagerEntitlement> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GooglePrivilegedAccessManagerEntitlement>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

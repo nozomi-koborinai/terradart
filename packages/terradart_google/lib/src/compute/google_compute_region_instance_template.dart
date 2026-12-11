@@ -1149,8 +1149,6 @@ final class ComputeRegionInstanceTemplateWorkloadIdentityConfig {
 /// least one `disk` block. Prefer [namePrefix] over [name] so Terraform
 /// can rotate unique names; do not set both.
 final class GoogleComputeRegionInstanceTemplate extends Resource {
-  static const String tfType = 'google_compute_region_instance_template';
-
   GoogleComputeRegionInstanceTemplate(
     super.localName, {
     TfArg<String>? name,
@@ -1248,6 +1246,8 @@ final class GoogleComputeRegionInstanceTemplate extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_compute_region_instance_template';
 
   @override
   Set<String> get sensitiveFields =>

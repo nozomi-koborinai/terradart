@@ -63,8 +63,6 @@ extension type const GeminiReleaseChannelSettingBindingProduct._(
 /// );
 /// ```
 final class GoogleGeminiReleaseChannelSettingBinding extends Resource {
-  static const String tfType = 'google_gemini_release_channel_setting_binding';
-
   GoogleGeminiReleaseChannelSettingBinding(
     super.localName, {
     required RefTo<GoogleGeminiReleaseChannelSetting> releaseChannelSettingId,
@@ -94,6 +92,8 @@ final class GoogleGeminiReleaseChannelSettingBinding extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_gemini_release_channel_setting_binding';
 
   @override
   Set<String> get sensitiveFields =>

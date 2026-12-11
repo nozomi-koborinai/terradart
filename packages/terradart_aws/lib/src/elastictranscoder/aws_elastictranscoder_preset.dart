@@ -843,8 +843,6 @@ extension type const ElastictranscoderPresetVerticalAlign._(TfArg<String> _)
 
 /// Factory wrapper for `aws_elastictranscoder_preset`.
 final class AwsElastictranscoderPreset extends Resource {
-  static const String tfType = 'aws_elastictranscoder_preset';
-
   AwsElastictranscoderPreset(
     super.localName, {
     required ElastictranscoderPresetContainer container,
@@ -883,6 +881,8 @@ final class AwsElastictranscoderPreset extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_elastictranscoder_preset';
 
   @override
   Set<String> get sensitiveFields => _awsElastictranscoderPresetSensitive;

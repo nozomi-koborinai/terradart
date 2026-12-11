@@ -461,8 +461,6 @@ final class VertexAiTrainingPipelineExplanationSpec {
 ///
 /// The TrainingPipeline orchestrates tasks associated with training a Model.
 final class GoogleVertexAiTrainingPipeline extends Resource {
-  static const String tfType = 'google_vertex_ai_training_pipeline';
-
   GoogleVertexAiTrainingPipeline(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -501,6 +499,8 @@ final class GoogleVertexAiTrainingPipeline extends Resource {
              'model_to_upload': TfArg.literal(modelToUpload.encode()),
          },
        );
+
+  static const String tfType = 'google_vertex_ai_training_pipeline';
 
   @override
   Set<String> get sensitiveFields => _googleVertexAiTrainingPipelineSensitive;

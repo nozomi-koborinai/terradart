@@ -100,9 +100,6 @@ class NetworkSecurityUllMirroringCollectorRuleMatch {
 /// Set [ullMirroringCollector] to `collector.name`. Requires a
 /// [NetworkSecurityUllMirroringCollectorRuleMatch] block.
 final class GoogleNetworkSecurityUllMirroringCollectorRule extends Resource {
-  static const String tfType =
-      'google_network_security_ull_mirroring_collector_rule';
-
   GoogleNetworkSecurityUllMirroringCollectorRule(
     super.localName, {
     required TfArg<String> location,
@@ -129,6 +126,9 @@ final class GoogleNetworkSecurityUllMirroringCollectorRule extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_network_security_ull_mirroring_collector_rule';
 
   @override
   Set<String> get sensitiveFields =>

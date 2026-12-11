@@ -102,8 +102,6 @@ extension type const DataFactoryDatasetPostgresqlType._(TfArg<String> _)
 ///
 /// Manages a PostgreSQL Dataset inside an Azure Data Factory.
 final class AzurermDataFactoryDatasetPostgresql extends Resource {
-  static const String tfType = 'azurerm_data_factory_dataset_postgresql';
-
   AzurermDataFactoryDatasetPostgresql(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -138,6 +136,8 @@ final class AzurermDataFactoryDatasetPostgresql extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_dataset_postgresql';
 
   @override
   Set<String> get sensitiveFields =>

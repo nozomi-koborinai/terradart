@@ -12,8 +12,6 @@ const Set<String> _azurermLogicAppIntegrationAccountSessionSensitive =
 ///
 /// Manages a Logic App Integration Account Session.
 final class AzurermLogicAppIntegrationAccountSession extends Resource {
-  static const String tfType = 'azurerm_logic_app_integration_account_session';
-
   AzurermLogicAppIntegrationAccountSession(
     super.localName, {
     required TfArg<String> content,
@@ -33,6 +31,8 @@ final class AzurermLogicAppIntegrationAccountSession extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_logic_app_integration_account_session';
 
   @override
   Set<String> get sensitiveFields =>

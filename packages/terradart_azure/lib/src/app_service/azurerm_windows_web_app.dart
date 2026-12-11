@@ -2816,8 +2816,6 @@ extension type const WindowsWebAppStorageAccountType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_windows_web_app`.
 final class AzurermWindowsWebApp extends Resource {
-  static const String tfType = 'azurerm_windows_web_app';
-
   AzurermWindowsWebApp(
     super.localName, {
     TfArg<Map<String, String>>? appSettings,
@@ -2903,6 +2901,8 @@ final class AzurermWindowsWebApp extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_windows_web_app';
 
   @override
   Set<String> get sensitiveFields => _azurermWindowsWebAppSensitive;

@@ -25,8 +25,6 @@ final class DataVpcIpamPoolCidrsFilter {
 
 /// Factory wrapper for `aws_vpc_ipam_pool_cidrs`.
 final class DataAwsVpcIpamPoolCidrs extends Data {
-  static const String tfType = 'aws_vpc_ipam_pool_cidrs';
-
   DataAwsVpcIpamPoolCidrs(
     super.localName, {
     required TfArg<String> ipamPoolId,
@@ -44,6 +42,8 @@ final class DataAwsVpcIpamPoolCidrs extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_vpc_ipam_pool_cidrs';
 
   @override
   Set<String> get sensitiveFields => _awsVpcIpamPoolCidrsSensitive;

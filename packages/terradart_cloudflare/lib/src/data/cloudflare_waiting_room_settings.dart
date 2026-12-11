@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../waiting_room/cloudflare_waiting_room_settings.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -13,8 +14,6 @@ const Set<String> _cloudflareWaitingRoomSettingsSensitive = <String>{};
 ///
 /// - `Waiting Rooms Read` - `Waiting Rooms Write`
 final class DataCloudflareWaitingRoomSettings extends Data {
-  static const String tfType = 'cloudflare_waiting_room_settings';
-
   DataCloudflareWaitingRoomSettings(
     super.localName, {
     RefTo<CloudflareZone>? zoneId,
@@ -26,13 +25,15 @@ final class DataCloudflareWaitingRoomSettings extends Data {
          argMap: {'zone_id': ?zoneId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_waiting_room_settings';
+
   @override
   Set<String> get sensitiveFields => _cloudflareWaitingRoomSettingsSensitive;
 
   /// A reference to the `cloudflare_waiting_room_settings` this data source reads, for
   /// arguments typed `RefTo<CloudflareWaitingRoomSettings>`.
   RefTo<CloudflareWaitingRoomSettings> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareWaitingRoomSettings>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

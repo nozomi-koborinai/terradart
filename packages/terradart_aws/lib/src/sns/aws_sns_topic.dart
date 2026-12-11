@@ -9,8 +9,6 @@ const Set<String> _awsSnsTopicSensitive = <String>{};
 
 /// Factory wrapper for `aws_sns_topic`.
 final class AwsSnsTopic extends Resource {
-  static const String tfType = 'aws_sns_topic';
-
   AwsSnsTopic(
     super.localName, {
     TfArg<String>? applicationFailureFeedbackRoleArn,
@@ -89,6 +87,8 @@ final class AwsSnsTopic extends Resource {
            'tracing_config': ?tracingConfig,
          },
        );
+
+  static const String tfType = 'aws_sns_topic';
 
   @override
   Set<String> get sensitiveFields => _awsSnsTopicSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../private_dns/azurerm_private_dns_aaaa_record.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermPrivateDnsAaaaRecordSensitive = <String>{};
 /// Use this data source to access information about an existing Private DNS
 /// AAAA Record within Azure DNS.
 final class DataAzurermPrivateDnsAaaaRecord extends Data {
-  static const String tfType = 'azurerm_private_dns_aaaa_record';
-
   DataAzurermPrivateDnsAaaaRecord(
     super.localName, {
     required TfArg<String> name,
@@ -31,13 +30,15 @@ final class DataAzurermPrivateDnsAaaaRecord extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_private_dns_aaaa_record';
+
   @override
   Set<String> get sensitiveFields => _azurermPrivateDnsAaaaRecordSensitive;
 
   /// A reference to the `azurerm_private_dns_aaaa_record` this data source reads, for
   /// arguments typed `RefTo<AzurermPrivateDnsAaaaRecord>`.
   RefTo<AzurermPrivateDnsAaaaRecord> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermPrivateDnsAaaaRecord>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -7,8 +7,6 @@ const Set<String> _awsNeptuneOrderableDbInstanceSensitive = <String>{};
 
 /// Factory wrapper for `aws_neptune_orderable_db_instance`.
 final class DataAwsNeptuneOrderableDbInstance extends Data {
-  static const String tfType = 'aws_neptune_orderable_db_instance';
-
   DataAwsNeptuneOrderableDbInstance(
     super.localName, {
     TfArg<String>? engine,
@@ -33,6 +31,8 @@ final class DataAwsNeptuneOrderableDbInstance extends Data {
            'vpc': ?vpc,
          },
        );
+
+  static const String tfType = 'aws_neptune_orderable_db_instance';
 
   @override
   Set<String> get sensitiveFields => _awsNeptuneOrderableDbInstanceSensitive;

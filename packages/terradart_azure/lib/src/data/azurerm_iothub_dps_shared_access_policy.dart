@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../iothub/azurerm_iothub_dps_shared_access_policy.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -17,8 +18,6 @@ const Set<String> _azurermIothubDpsSharedAccessPolicySensitive = <String>{
 /// Use this data source to access information about an existing IotHub Device
 /// Provisioning Service Shared Access Policy.
 final class DataAzurermIothubDpsSharedAccessPolicy extends Data {
-  static const String tfType = 'azurerm_iothub_dps_shared_access_policy';
-
   DataAzurermIothubDpsSharedAccessPolicy(
     super.localName, {
     required TfArg<String> iothubDpsName,
@@ -36,6 +35,8 @@ final class DataAzurermIothubDpsSharedAccessPolicy extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_iothub_dps_shared_access_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermIothubDpsSharedAccessPolicySensitive;
@@ -43,7 +44,7 @@ final class DataAzurermIothubDpsSharedAccessPolicy extends Data {
   /// A reference to the `azurerm_iothub_dps_shared_access_policy` this data source reads, for
   /// arguments typed `RefTo<AzurermIothubDpsSharedAccessPolicy>`.
   RefTo<AzurermIothubDpsSharedAccessPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermIothubDpsSharedAccessPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

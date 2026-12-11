@@ -39,8 +39,6 @@ extension type const LicensemanagerLicenseConfigurationLicenseCountingType._(
 
 /// Factory wrapper for `aws_licensemanager_license_configuration`.
 final class AwsLicensemanagerLicenseConfiguration extends Resource {
-  static const String tfType = 'aws_licensemanager_license_configuration';
-
   AwsLicensemanagerLicenseConfiguration(
     super.localName, {
     TfArg<String>? description,
@@ -69,6 +67,8 @@ final class AwsLicensemanagerLicenseConfiguration extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_licensemanager_license_configuration';
 
   @override
   Set<String> get sensitiveFields =>

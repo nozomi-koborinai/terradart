@@ -30,8 +30,6 @@ final class DataFactoryTriggerCustomEventPipeline {
 ///
 /// Manages a Custom Event Trigger inside an Azure Data Factory.
 final class AzurermDataFactoryTriggerCustomEvent extends Resource {
-  static const String tfType = 'azurerm_data_factory_trigger_custom_event';
-
   AzurermDataFactoryTriggerCustomEvent(
     super.localName, {
     TfArg<bool>? activated,
@@ -65,6 +63,8 @@ final class AzurermDataFactoryTriggerCustomEvent extends Resource {
            'pipeline': TfArg.literal([for (final e in pipeline) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_trigger_custom_event';
 
   @override
   Set<String> get sensitiveFields =>

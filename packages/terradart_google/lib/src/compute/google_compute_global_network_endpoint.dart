@@ -14,8 +14,6 @@ const Set<String> _googleComputeGlobalNetworkEndpointSensitive = <String>{};
 /// exists outside of GCP. **NOTE**: Global network endpoints cannot be created
 /// outside of a global network endpoint group.
 final class GoogleComputeGlobalNetworkEndpoint extends Resource {
-  static const String tfType = 'google_compute_global_network_endpoint';
-
   GoogleComputeGlobalNetworkEndpoint(
     super.localName, {
     TfArg<String>? fqdn,
@@ -40,6 +38,8 @@ final class GoogleComputeGlobalNetworkEndpoint extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_global_network_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

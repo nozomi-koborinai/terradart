@@ -7,8 +7,6 @@ const Set<String> _awsEksClusterVersionsSensitive = <String>{};
 
 /// Factory wrapper for `aws_eks_cluster_versions`.
 final class DataAwsEksClusterVersions extends Data {
-  static const String tfType = 'aws_eks_cluster_versions';
-
   DataAwsEksClusterVersions(
     super.localName, {
     TfArg<String>? clusterType,
@@ -31,6 +29,8 @@ final class DataAwsEksClusterVersions extends Data {
            'version_status': ?versionStatus,
          },
        );
+
+  static const String tfType = 'aws_eks_cluster_versions';
 
   @override
   Set<String> get sensitiveFields => _awsEksClusterVersionsSensitive;

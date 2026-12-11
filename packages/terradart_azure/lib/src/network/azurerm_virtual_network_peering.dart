@@ -12,8 +12,6 @@ const Set<String> _azurermVirtualNetworkPeeringSensitive = <String>{};
 /// Manages a Virtual Network peering which allows resources to access other
 /// resources in the linked Virtual Network.
 final class AzurermVirtualNetworkPeering extends Resource {
-  static const String tfType = 'azurerm_virtual_network_peering';
-
   AzurermVirtualNetworkPeering(
     super.localName, {
     TfArg<bool>? allowForwardedTraffic,
@@ -52,6 +50,8 @@ final class AzurermVirtualNetworkPeering extends Resource {
            'virtual_network_name': virtualNetworkName,
          },
        );
+
+  static const String tfType = 'azurerm_virtual_network_peering';
 
   @override
   Set<String> get sensitiveFields => _azurermVirtualNetworkPeeringSensitive;

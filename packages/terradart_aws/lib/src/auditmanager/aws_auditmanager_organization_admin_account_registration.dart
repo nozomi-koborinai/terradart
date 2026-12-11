@@ -9,9 +9,6 @@ _awsAuditmanagerOrganizationAdminAccountRegistrationSensitive = <String>{};
 /// Factory wrapper for `aws_auditmanager_organization_admin_account_registration`.
 final class AwsAuditmanagerOrganizationAdminAccountRegistration
     extends Resource {
-  static const String tfType =
-      'aws_auditmanager_organization_admin_account_registration';
-
   AwsAuditmanagerOrganizationAdminAccountRegistration(
     super.localName, {
     required TfArg<String> adminAccountId,
@@ -24,6 +21,9 @@ final class AwsAuditmanagerOrganizationAdminAccountRegistration
          terraformType: tfType,
          argMap: {'admin_account_id': adminAccountId, 'region': ?region},
        );
+
+  static const String tfType =
+      'aws_auditmanager_organization_admin_account_registration';
 
   @override
   Set<String> get sensitiveFields =>

@@ -35,9 +35,6 @@ final class IapWebRegionForwardingRuleServiceIamMemberCondition {
 
 /// Factory wrapper for `google_iap_web_region_forwarding_rule_service_iam_member`.
 final class GoogleIapWebRegionForwardingRuleServiceIamMember extends Resource {
-  static const String tfType =
-      'google_iap_web_region_forwarding_rule_service_iam_member';
-
   GoogleIapWebRegionForwardingRuleServiceIamMember(
     super.localName, {
     required TfArg<String> forwardingRuleRegionServiceName,
@@ -63,6 +60,9 @@ final class GoogleIapWebRegionForwardingRuleServiceIamMember extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_iap_web_region_forwarding_rule_service_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

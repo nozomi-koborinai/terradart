@@ -21,8 +21,6 @@ extension type const AppsyncTypeFormat._(TfArg<String> _)
 
 /// Factory wrapper for `aws_appsync_type`.
 final class AwsAppsyncType extends Resource {
-  static const String tfType = 'aws_appsync_type';
-
   AwsAppsyncType(
     super.localName, {
     required TfArg<String> apiId,
@@ -42,6 +40,8 @@ final class AwsAppsyncType extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_appsync_type';
 
   @override
   Set<String> get sensitiveFields => _awsAppsyncTypeSensitive;

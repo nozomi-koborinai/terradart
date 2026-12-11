@@ -13,8 +13,6 @@ const Set<String> _cloudflareZeroTrustGatewayCertificateSensitive = <String>{};
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustGatewayCertificate extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_gateway_certificate';
-
   CloudflareZeroTrustGatewayCertificate(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -34,6 +32,8 @@ final class CloudflareZeroTrustGatewayCertificate extends Resource {
            'validity_period_days': ?validityPeriodDays,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_gateway_certificate';
 
   @override
   Set<String> get sensitiveFields =>

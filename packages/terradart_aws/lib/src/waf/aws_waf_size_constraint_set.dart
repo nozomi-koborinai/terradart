@@ -53,8 +53,6 @@ final class WafSizeConstraintSetFieldToMatch {
 
 /// Factory wrapper for `aws_waf_size_constraint_set`.
 final class AwsWafSizeConstraintSet extends Resource {
-  static const String tfType = 'aws_waf_size_constraint_set';
-
   AwsWafSizeConstraintSet(
     super.localName, {
     required TfArg<String> name,
@@ -73,6 +71,8 @@ final class AwsWafSizeConstraintSet extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_waf_size_constraint_set';
 
   @override
   Set<String> get sensitiveFields => _awsWafSizeConstraintSetSensitive;

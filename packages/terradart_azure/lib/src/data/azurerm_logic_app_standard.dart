@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../logic/azurerm_logic_app_standard.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -14,8 +15,6 @@ const Set<String> _azurermLogicAppStandardSensitive = <String>{
 /// Use this data source to access information about an existing Logic App
 /// Standard instance.
 final class DataAzurermLogicAppStandard extends Data {
-  static const String tfType = 'azurerm_logic_app_standard';
-
   DataAzurermLogicAppStandard(
     super.localName, {
     required TfArg<String> name,
@@ -31,13 +30,14 @@ final class DataAzurermLogicAppStandard extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_logic_app_standard';
+
   @override
   Set<String> get sensitiveFields => _azurermLogicAppStandardSensitive;
 
   /// A reference to the `azurerm_logic_app_standard` this data source reads, for
   /// arguments typed `RefTo<AzurermLogicAppStandard>`.
-  RefTo<AzurermLogicAppStandard> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermLogicAppStandard> get ref => refAs<AzurermLogicAppStandard>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

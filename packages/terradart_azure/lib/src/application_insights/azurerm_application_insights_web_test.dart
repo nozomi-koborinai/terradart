@@ -28,8 +28,6 @@ extension type const ApplicationInsightsWebTestKind._(TfArg<String> _)
 ///
 /// Manages an Application Insights WebTest.
 final class AzurermApplicationInsightsWebTest extends Resource {
-  static const String tfType = 'azurerm_application_insights_web_test';
-
   AzurermApplicationInsightsWebTest(
     super.localName, {
     required TfArg<String> applicationInsightsId,
@@ -67,6 +65,8 @@ final class AzurermApplicationInsightsWebTest extends Resource {
            'timeout': ?timeout,
          },
        );
+
+  static const String tfType = 'azurerm_application_insights_web_test';
 
   @override
   Set<String> get sensitiveFields =>

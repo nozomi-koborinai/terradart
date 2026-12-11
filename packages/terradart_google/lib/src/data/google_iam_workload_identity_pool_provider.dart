@@ -1,9 +1,10 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../iam/google_iam_workload_identity_pool_provider.dart';
+
 import '../iam/google_iam_workload_identity_pool.dart'
     show GoogleIamWorkloadIdentityPool;
+import '../iam/google_iam_workload_identity_pool_provider.dart';
 
 /// Sensitive field paths for `google_iam_workload_identity_pool_provider`.
 const Set<String> _googleIamWorkloadIdentityPoolProviderSensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _googleIamWorkloadIdentityPoolProviderSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleIamWorkloadIdentityPoolProvider extends Data {
-  static const String tfType = 'google_iam_workload_identity_pool_provider';
-
   DataGoogleIamWorkloadIdentityPoolProvider(
     super.localName, {
     TfArg<String>? project,
@@ -34,6 +33,8 @@ final class DataGoogleIamWorkloadIdentityPoolProvider extends Data {
          },
        );
 
+  static const String tfType = 'google_iam_workload_identity_pool_provider';
+
   @override
   Set<String> get sensitiveFields =>
       _googleIamWorkloadIdentityPoolProviderSensitive;
@@ -41,7 +42,7 @@ final class DataGoogleIamWorkloadIdentityPoolProvider extends Data {
   /// A reference to the `google_iam_workload_identity_pool_provider` this data source reads, for
   /// arguments typed `RefTo<GoogleIamWorkloadIdentityPoolProvider>`.
   RefTo<GoogleIamWorkloadIdentityPoolProvider> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleIamWorkloadIdentityPoolProvider>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

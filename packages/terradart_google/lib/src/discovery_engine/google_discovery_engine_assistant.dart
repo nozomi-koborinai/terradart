@@ -218,8 +218,6 @@ final class DiscoveryEngineAssistantSystemInstruction {
 /// not applyable without that subscription on `terradart-validate`.
 /// **Never** wire into apply-smoke.
 final class GoogleDiscoveryEngineAssistant extends Resource {
-  static const String tfType = 'google_discovery_engine_assistant';
-
   GoogleDiscoveryEngineAssistant(
     super.localName, {
     required DiscoveryEngineAssistantLocation location,
@@ -255,6 +253,8 @@ final class GoogleDiscoveryEngineAssistant extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_discovery_engine_assistant';
 
   @override
   Set<String> get sensitiveFields => _googleDiscoveryEngineAssistantSensitive;

@@ -113,8 +113,6 @@ extension type const LogicAppTriggerRecurrenceOnTheseDays._(TfArg<String> _)
 ///
 /// Manages a Recurrence Trigger within a Logic App Workflow.
 final class AzurermLogicAppTriggerRecurrence extends Resource {
-  static const String tfType = 'azurerm_logic_app_trigger_recurrence';
-
   AzurermLogicAppTriggerRecurrence(
     super.localName, {
     required LogicAppTriggerRecurrenceFrequency frequency,
@@ -140,6 +138,8 @@ final class AzurermLogicAppTriggerRecurrence extends Resource {
            if (schedule != null) 'schedule': TfArg.literal(schedule.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_logic_app_trigger_recurrence';
 
   @override
   Set<String> get sensitiveFields => _azurermLogicAppTriggerRecurrenceSensitive;

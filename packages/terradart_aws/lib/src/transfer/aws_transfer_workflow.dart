@@ -356,8 +356,6 @@ final class TransferWorkflowSteps {
 
 /// Factory wrapper for `aws_transfer_workflow`.
 final class AwsTransferWorkflow extends Resource {
-  static const String tfType = 'aws_transfer_workflow';
-
   AwsTransferWorkflow(
     super.localName, {
     TfArg<String>? description,
@@ -382,6 +380,8 @@ final class AwsTransferWorkflow extends Resource {
            'steps': TfArg.literal([for (final e in steps) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_transfer_workflow';
 
   @override
   Set<String> get sensitiveFields => _awsTransferWorkflowSensitive;

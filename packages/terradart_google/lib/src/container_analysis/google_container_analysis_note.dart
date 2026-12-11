@@ -74,8 +74,6 @@ final class ContainerAnalysisNoteRelatedUrl {
 /// );
 /// ```
 final class GoogleContainerAnalysisNote extends Resource {
-  static const String tfType = 'google_container_analysis_note';
-
   GoogleContainerAnalysisNote(
     super.localName, {
     required TfArg<String> name,
@@ -110,6 +108,8 @@ final class GoogleContainerAnalysisNote extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_container_analysis_note';
 
   @override
   Set<String> get sensitiveFields => _googleContainerAnalysisNoteSensitive;

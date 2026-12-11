@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../argo/cloudflare_argo_tiered_caching.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -9,8 +10,6 @@ const Set<String> _cloudflareArgoTieredCachingSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_argo_tiered_caching`.
 final class DataCloudflareArgoTieredCaching extends Data {
-  static const String tfType = 'cloudflare_argo_tiered_caching';
-
   DataCloudflareArgoTieredCaching(
     super.localName, {
     RefTo<CloudflareZone>? zoneId,
@@ -22,13 +21,15 @@ final class DataCloudflareArgoTieredCaching extends Data {
          argMap: {'zone_id': ?zoneId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_argo_tiered_caching';
+
   @override
   Set<String> get sensitiveFields => _cloudflareArgoTieredCachingSensitive;
 
   /// A reference to the `cloudflare_argo_tiered_caching` this data source reads, for
   /// arguments typed `RefTo<CloudflareArgoTieredCaching>`.
   RefTo<CloudflareArgoTieredCaching> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareArgoTieredCaching>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -35,8 +35,6 @@ final class KmsKeyRingIamMemberCondition {
 
 /// Factory wrapper for `google_kms_key_ring_iam_member`.
 final class GoogleKmsKeyRingIamMember extends Resource {
-  static const String tfType = 'google_kms_key_ring_iam_member';
-
   GoogleKmsKeyRingIamMember(
     super.localName, {
     required RefTo<GoogleKmsKeyRing> keyRing,
@@ -57,6 +55,8 @@ final class GoogleKmsKeyRingIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_kms_key_ring_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleKmsKeyRingIamMemberSensitive;

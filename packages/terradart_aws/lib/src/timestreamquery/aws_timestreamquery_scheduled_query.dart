@@ -575,8 +575,6 @@ final class TimestreamqueryScheduledQueryMultiMeasureMappings {
 
 /// Factory wrapper for `aws_timestreamquery_scheduled_query`.
 final class AwsTimestreamqueryScheduledQuery extends Resource {
-  static const String tfType = 'aws_timestreamquery_scheduled_query';
-
   AwsTimestreamqueryScheduledQuery(
     super.localName, {
     required RefTo<AwsIamRole> executionRoleArn,
@@ -633,6 +631,8 @@ final class AwsTimestreamqueryScheduledQuery extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_timestreamquery_scheduled_query';
 
   @override
   Set<String> get sensitiveFields => _awsTimestreamqueryScheduledQuerySensitive;

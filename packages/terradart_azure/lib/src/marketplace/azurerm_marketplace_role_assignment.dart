@@ -112,8 +112,6 @@ final class MarketplaceRoleAssignmentRoleDefinitionName
 
 /// Factory wrapper for `azurerm_marketplace_role_assignment`.
 final class AzurermMarketplaceRoleAssignment extends Resource {
-  static const String tfType = 'azurerm_marketplace_role_assignment';
-
   AzurermMarketplaceRoleAssignment(
     super.localName, {
     TfArg<String>? condition,
@@ -142,6 +140,8 @@ final class AzurermMarketplaceRoleAssignment extends Resource {
            'skip_service_principal_aad_check': ?skipServicePrincipalAadCheck,
          },
        );
+
+  static const String tfType = 'azurerm_marketplace_role_assignment';
 
   @override
   Set<String> get sensitiveFields => _azurermMarketplaceRoleAssignmentSensitive;

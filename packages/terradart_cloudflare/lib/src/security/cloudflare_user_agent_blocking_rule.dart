@@ -77,8 +77,6 @@ extension type const UserAgentBlockingRuleTarget._(TfArg<String> _)
 ///
 /// - `Firewall Services Read` - `Firewall Services Write`
 final class CloudflareUserAgentBlockingRule extends Resource {
-  static const String tfType = 'cloudflare_user_agent_blocking_rule';
-
   CloudflareUserAgentBlockingRule(
     super.localName, {
     TfArg<String>? description,
@@ -100,6 +98,8 @@ final class CloudflareUserAgentBlockingRule extends Resource {
            'configuration': TfArg.literal(configuration.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_user_agent_blocking_rule';
 
   @override
   Set<String> get sensitiveFields => _cloudflareUserAgentBlockingRuleSensitive;

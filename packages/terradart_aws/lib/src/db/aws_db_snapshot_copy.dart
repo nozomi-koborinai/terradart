@@ -9,8 +9,6 @@ const Set<String> _awsDbSnapshotCopySensitive = <String>{};
 
 /// Factory wrapper for `aws_db_snapshot_copy`.
 final class AwsDbSnapshotCopy extends Resource {
-  static const String tfType = 'aws_db_snapshot_copy';
-
   AwsDbSnapshotCopy(
     super.localName, {
     TfArg<bool>? copyTags,
@@ -44,6 +42,8 @@ final class AwsDbSnapshotCopy extends Resource {
            'target_db_snapshot_identifier': targetDbSnapshotIdentifier,
          },
        );
+
+  static const String tfType = 'aws_db_snapshot_copy';
 
   @override
   Set<String> get sensitiveFields => _awsDbSnapshotCopySensitive;

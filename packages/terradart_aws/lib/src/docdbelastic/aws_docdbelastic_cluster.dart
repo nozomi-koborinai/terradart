@@ -35,8 +35,6 @@ extension type const DocdbelasticClusterAuthType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_docdbelastic_cluster`.
 final class AwsDocdbelasticCluster extends Resource {
-  static const String tfType = 'aws_docdbelastic_cluster';
-
   AwsDocdbelasticCluster(
     super.localName, {
     required TfArg<String> adminUserName,
@@ -78,6 +76,8 @@ final class AwsDocdbelasticCluster extends Resource {
            'vpc_security_group_ids': ?vpcSecurityGroupIds?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_docdbelastic_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsDocdbelasticClusterSensitive;

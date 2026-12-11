@@ -130,8 +130,6 @@ final class ExpressRoutePortLink2 {
 ///
 /// Manages an Express Route Port.
 final class AzurermExpressRoutePort extends Resource {
-  static const String tfType = 'azurerm_express_route_port';
-
   AzurermExpressRoutePort(
     super.localName, {
     required TfArg<num> bandwidthInGbps,
@@ -165,6 +163,8 @@ final class AzurermExpressRoutePort extends Resource {
            if (link2 != null) 'link2': TfArg.literal(link2.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_express_route_port';
 
   @override
   Set<String> get sensitiveFields => _azurermExpressRoutePortSensitive;

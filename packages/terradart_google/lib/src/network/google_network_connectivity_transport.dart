@@ -152,8 +152,6 @@ extension type const NetworkConnectivityTransportStackType._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleNetworkConnectivityTransport extends Resource {
-  static const String tfType = 'google_network_connectivity_transport';
-
   GoogleNetworkConnectivityTransport(
     super.localName, {
     required TfArg<String> name,
@@ -193,6 +191,8 @@ final class GoogleNetworkConnectivityTransport extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_connectivity_transport';
 
   @override
   Set<String> get sensitiveFields =>

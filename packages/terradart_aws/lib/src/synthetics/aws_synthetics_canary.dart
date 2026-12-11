@@ -152,8 +152,6 @@ final class SyntheticsCanaryVpcConfig {
 
 /// Factory wrapper for `aws_synthetics_canary`.
 final class AwsSyntheticsCanary extends Resource {
-  static const String tfType = 'aws_synthetics_canary';
-
   AwsSyntheticsCanary(
     super.localName, {
     required TfArg<String> artifactS3Location,
@@ -208,6 +206,8 @@ final class AwsSyntheticsCanary extends Resource {
              'vpc_config': TfArg.literal(vpcConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_synthetics_canary';
 
   @override
   Set<String> get sensitiveFields => _awsSyntheticsCanarySensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../lb/azurerm_lb_backend_address_pool.dart';
 
 /// Sensitive field paths for `azurerm_lb_backend_address_pool`.
@@ -11,8 +12,6 @@ const Set<String> _azurermLbBackendAddressPoolSensitive = <String>{};
 /// Use this data source to access information about an existing Load Balancer's
 /// Backend Address Pool.
 final class DataAzurermLbBackendAddressPool extends Data {
-  static const String tfType = 'azurerm_lb_backend_address_pool';
-
   DataAzurermLbBackendAddressPool(
     super.localName, {
     required TfArg<String> loadbalancerId,
@@ -25,13 +24,15 @@ final class DataAzurermLbBackendAddressPool extends Data {
          argMap: {'loadbalancer_id': loadbalancerId, 'name': name},
        );
 
+  static const String tfType = 'azurerm_lb_backend_address_pool';
+
   @override
   Set<String> get sensitiveFields => _azurermLbBackendAddressPoolSensitive;
 
   /// A reference to the `azurerm_lb_backend_address_pool` this data source reads, for
   /// arguments typed `RefTo<AzurermLbBackendAddressPool>`.
   RefTo<AzurermLbBackendAddressPool> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermLbBackendAddressPool>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

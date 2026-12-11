@@ -13,8 +13,6 @@ const Set<String> _cloudflareCloudforceOneRequestMessageSensitive = <String>{};
 ///
 /// - `Cloudforce One Write`
 final class CloudflareCloudforceOneRequestMessage extends Resource {
-  static const String tfType = 'cloudflare_cloudforce_one_request_message';
-
   CloudflareCloudforceOneRequestMessage(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -32,6 +30,8 @@ final class CloudflareCloudforceOneRequestMessage extends Resource {
            'request_id': requestId,
          },
        );
+
+  static const String tfType = 'cloudflare_cloudforce_one_request_message';
 
   @override
   Set<String> get sensitiveFields =>

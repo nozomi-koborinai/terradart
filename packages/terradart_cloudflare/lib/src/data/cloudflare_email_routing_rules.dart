@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_email_routing_rules`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareEmailRoutingRulesSensitive = <String>{};
 ///
 /// - `Email Routing Rules Read` - `Email Routing Rules Write`
 final class DataCloudflareEmailRoutingRules extends Data {
-  static const String tfType = 'cloudflare_email_routing_rules';
-
   DataCloudflareEmailRoutingRules(
     super.localName, {
     TfArg<bool>? enabled,
@@ -30,6 +29,8 @@ final class DataCloudflareEmailRoutingRules extends Data {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_email_routing_rules';
 
   @override
   Set<String> get sensitiveFields => _cloudflareEmailRoutingRulesSensitive;

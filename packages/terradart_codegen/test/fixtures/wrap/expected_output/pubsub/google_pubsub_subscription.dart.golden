@@ -477,8 +477,6 @@ final class PubsubSubscriptionRetryPolicy {
 /// );
 /// ```
 final class GooglePubsubSubscription extends Resource {
-  static const String tfType = 'google_pubsub_subscription';
-
   GooglePubsubSubscription(
     super.localName, {
     required TfArg<String> name,
@@ -538,6 +536,8 @@ final class GooglePubsubSubscription extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_pubsub_subscription';
 
   @override
   Set<String> get sensitiveFields => _googlePubsubSubscriptionSensitive;

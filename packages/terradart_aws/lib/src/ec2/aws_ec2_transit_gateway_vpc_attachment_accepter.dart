@@ -8,9 +8,6 @@ const Set<String> _awsEc2TransitGatewayVpcAttachmentAccepterSensitive =
 
 /// Factory wrapper for `aws_ec2_transit_gateway_vpc_attachment_accepter`.
 final class AwsEc2TransitGatewayVpcAttachmentAccepter extends Resource {
-  static const String tfType =
-      'aws_ec2_transit_gateway_vpc_attachment_accepter';
-
   AwsEc2TransitGatewayVpcAttachmentAccepter(
     super.localName, {
     TfArg<String>? region,
@@ -34,6 +31,9 @@ final class AwsEc2TransitGatewayVpcAttachmentAccepter extends Resource {
                ?transitGatewayDefaultRouteTablePropagation,
          },
        );
+
+  static const String tfType =
+      'aws_ec2_transit_gateway_vpc_attachment_accepter';
 
   @override
   Set<String> get sensitiveFields =>

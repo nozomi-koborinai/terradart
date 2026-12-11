@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../discovery_engine/google_discovery_engine_search_engine_iam_policy.dart';
 
 /// Sensitive field paths for `google_discovery_engine_search_engine_iam_policy`.
@@ -12,9 +13,6 @@ const Set<String> _googleDiscoveryEngineSearchEngineIamPolicySensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleDiscoveryEngineSearchEngineIamPolicy extends Data {
-  static const String tfType =
-      'google_discovery_engine_search_engine_iam_policy';
-
   DataGoogleDiscoveryEngineSearchEngineIamPolicy(
     super.localName, {
     required TfArg<String> collectionId,
@@ -34,6 +32,9 @@ final class DataGoogleDiscoveryEngineSearchEngineIamPolicy extends Data {
          },
        );
 
+  static const String tfType =
+      'google_discovery_engine_search_engine_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleDiscoveryEngineSearchEngineIamPolicySensitive;
@@ -41,7 +42,7 @@ final class DataGoogleDiscoveryEngineSearchEngineIamPolicy extends Data {
   /// A reference to the `google_discovery_engine_search_engine_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleDiscoveryEngineSearchEngineIamPolicy>`.
   RefTo<GoogleDiscoveryEngineSearchEngineIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleDiscoveryEngineSearchEngineIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

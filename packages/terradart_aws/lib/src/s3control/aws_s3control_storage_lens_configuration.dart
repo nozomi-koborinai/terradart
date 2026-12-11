@@ -478,8 +478,6 @@ final class S3controlStorageLensConfigurationInclude {
 
 /// Factory wrapper for `aws_s3control_storage_lens_configuration`.
 final class AwsS3controlStorageLensConfiguration extends Resource {
-  static const String tfType = 'aws_s3control_storage_lens_configuration';
-
   AwsS3controlStorageLensConfiguration(
     super.localName, {
     TfArg<String>? accountId,
@@ -503,6 +501,8 @@ final class AwsS3controlStorageLensConfiguration extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'aws_s3control_storage_lens_configuration';
 
   @override
   Set<String> get sensitiveFields =>

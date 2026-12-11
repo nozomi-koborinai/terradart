@@ -867,8 +867,6 @@ extension type const SagemakerAppInstanceType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_sagemaker_app`.
 final class AwsSagemakerApp extends Resource {
-  static const String tfType = 'aws_sagemaker_app';
-
   AwsSagemakerApp(
     super.localName, {
     required TfArg<String> appName,
@@ -895,6 +893,8 @@ final class AwsSagemakerApp extends Resource {
              'resource_spec': TfArg.literal(resourceSpec.encode()),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_app';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerAppSensitive;

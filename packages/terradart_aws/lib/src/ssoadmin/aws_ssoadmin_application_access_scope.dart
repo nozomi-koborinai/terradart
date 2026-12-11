@@ -7,8 +7,6 @@ const Set<String> _awsSsoadminApplicationAccessScopeSensitive = <String>{};
 
 /// Factory wrapper for `aws_ssoadmin_application_access_scope`.
 final class AwsSsoadminApplicationAccessScope extends Resource {
-  static const String tfType = 'aws_ssoadmin_application_access_scope';
-
   AwsSsoadminApplicationAccessScope(
     super.localName, {
     required TfArg<String> applicationArn,
@@ -28,6 +26,8 @@ final class AwsSsoadminApplicationAccessScope extends Resource {
            'scope': scope,
          },
        );
+
+  static const String tfType = 'aws_ssoadmin_application_access_scope';
 
   @override
   Set<String> get sensitiveFields =>

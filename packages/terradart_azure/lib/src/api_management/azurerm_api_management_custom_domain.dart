@@ -205,8 +205,6 @@ final class ApiManagementCustomDomainScm {
 ///
 /// Manages an API Management Custom Domain.
 final class AzurermApiManagementCustomDomain extends Resource {
-  static const String tfType = 'azurerm_api_management_custom_domain';
-
   AzurermApiManagementCustomDomain(
     super.localName, {
     required TfArg<String> apiManagementId,
@@ -239,6 +237,8 @@ final class AzurermApiManagementCustomDomain extends Resource {
              'scm': TfArg.literal([for (final e in scm) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_api_management_custom_domain';
 
   @override
   Set<String> get sensitiveFields => _azurermApiManagementCustomDomainSensitive;

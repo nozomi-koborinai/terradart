@@ -7,8 +7,6 @@ const Set<String> _awsEc2TrafficMirrorSessionSensitive = <String>{};
 
 /// Factory wrapper for `aws_ec2_traffic_mirror_session`.
 final class AwsEc2TrafficMirrorSession extends Resource {
-  static const String tfType = 'aws_ec2_traffic_mirror_session';
-
   AwsEc2TrafficMirrorSession(
     super.localName, {
     TfArg<String>? description,
@@ -38,6 +36,8 @@ final class AwsEc2TrafficMirrorSession extends Resource {
            'virtual_network_id': ?virtualNetworkId,
          },
        );
+
+  static const String tfType = 'aws_ec2_traffic_mirror_session';
 
   @override
   Set<String> get sensitiveFields => _awsEc2TrafficMirrorSessionSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../oracle/azurerm_oracle_autonomous_database_clone_from_database.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -10,9 +11,6 @@ const Set<String> _azurermOracleAutonomousDatabaseCloneFromDatabaseSensitive =
 
 /// Factory wrapper for `azurerm_oracle_autonomous_database_clone_from_database`.
 final class DataAzurermOracleAutonomousDatabaseCloneFromDatabase extends Data {
-  static const String tfType =
-      'azurerm_oracle_autonomous_database_clone_from_database';
-
   DataAzurermOracleAutonomousDatabaseCloneFromDatabase(
     super.localName, {
     required TfArg<String> name,
@@ -28,6 +26,9 @@ final class DataAzurermOracleAutonomousDatabaseCloneFromDatabase extends Data {
          },
        );
 
+  static const String tfType =
+      'azurerm_oracle_autonomous_database_clone_from_database';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermOracleAutonomousDatabaseCloneFromDatabaseSensitive;
@@ -35,7 +36,7 @@ final class DataAzurermOracleAutonomousDatabaseCloneFromDatabase extends Data {
   /// A reference to the `azurerm_oracle_autonomous_database_clone_from_database` this data source reads, for
   /// arguments typed `RefTo<AzurermOracleAutonomousDatabaseCloneFromDatabase>`.
   RefTo<AzurermOracleAutonomousDatabaseCloneFromDatabase> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermOracleAutonomousDatabaseCloneFromDatabase>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

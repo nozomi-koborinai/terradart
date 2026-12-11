@@ -13,8 +13,6 @@ const Set<String> _appwriteProjectEmailTemplateSensitive = <String>{};
 /// locale. Appwrite uses custom templates only while the project's custom SMTP
 /// is enabled.
 final class AppwriteProjectEmailTemplate extends Resource {
-  static const String tfType = 'appwrite_project_email_template';
-
   AppwriteProjectEmailTemplate(
     super.localName, {
     required TfArg<String> locale,
@@ -44,6 +42,8 @@ final class AppwriteProjectEmailTemplate extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'appwrite_project_email_template';
 
   @override
   Set<String> get sensitiveFields => _appwriteProjectEmailTemplateSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsIamUserLoginProfileSensitive = <String>{'password'};
 
 /// Factory wrapper for `aws_iam_user_login_profile`.
 final class AwsIamUserLoginProfile extends Resource {
-  static const String tfType = 'aws_iam_user_login_profile';
-
   AwsIamUserLoginProfile(
     super.localName, {
     TfArg<num>? passwordLength,
@@ -28,6 +26,8 @@ final class AwsIamUserLoginProfile extends Resource {
            'user': user,
          },
        );
+
+  static const String tfType = 'aws_iam_user_login_profile';
 
   @override
   Set<String> get sensitiveFields => _awsIamUserLoginProfileSensitive;

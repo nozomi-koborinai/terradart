@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_ec2_client_vpn_endpoint.dart';
 
 /// Sensitive field paths for `aws_ec2_client_vpn_endpoint`.
@@ -29,8 +30,6 @@ final class DataEc2ClientVpnEndpointFilter {
 
 /// Factory wrapper for `aws_ec2_client_vpn_endpoint`.
 final class DataAwsEc2ClientVpnEndpoint extends Data {
-  static const String tfType = 'aws_ec2_client_vpn_endpoint';
-
   DataAwsEc2ClientVpnEndpoint(
     super.localName, {
     TfArg<String>? clientVpnEndpointId,
@@ -51,13 +50,14 @@ final class DataAwsEc2ClientVpnEndpoint extends Data {
          },
        );
 
+  static const String tfType = 'aws_ec2_client_vpn_endpoint';
+
   @override
   Set<String> get sensitiveFields => _awsEc2ClientVpnEndpointSensitive;
 
   /// A reference to the `aws_ec2_client_vpn_endpoint` this data source reads, for
   /// arguments typed `RefTo<AwsEc2ClientVpnEndpoint>`.
-  RefTo<AwsEc2ClientVpnEndpoint> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsEc2ClientVpnEndpoint> get ref => refAs<AwsEc2ClientVpnEndpoint>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

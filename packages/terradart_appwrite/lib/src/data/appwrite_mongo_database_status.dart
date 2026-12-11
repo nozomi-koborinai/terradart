@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../mongo/appwrite_mongo_database.dart' show AppwriteMongoDatabase;
 import '../project/appwrite_project.dart' show AppwriteProject;
 
@@ -16,8 +17,6 @@ const Set<String> _appwriteMongoDatabaseStatusSensitive = <String>{};
 /// they change between runs on their own. Use them for outputs and checks, not
 /// to drive resource arguments.
 final class DataAppwriteMongoDatabaseStatus extends Data {
-  static const String tfType = 'appwrite_mongo_database_status';
-
   DataAppwriteMongoDatabaseStatus(
     super.localName, {
     required RefTo<AppwriteMongoDatabase> databaseId,
@@ -32,6 +31,8 @@ final class DataAppwriteMongoDatabaseStatus extends Data {
            'project_id': ?projectId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'appwrite_mongo_database_status';
 
   @override
   Set<String> get sensitiveFields => _appwriteMongoDatabaseStatusSensitive;

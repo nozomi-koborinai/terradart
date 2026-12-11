@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_elastic_beanstalk_application.dart'
     show DataAwsElasticBeanstalkApplication;
 export 'src/data/aws_elastic_beanstalk_hosted_zone.dart'

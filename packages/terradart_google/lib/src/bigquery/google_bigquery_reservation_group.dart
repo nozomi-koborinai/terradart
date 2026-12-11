@@ -25,8 +25,6 @@ const Set<String> _googleBigqueryReservationGroupSensitive = <String>{};
 /// );
 /// ```
 final class GoogleBigqueryReservationGroup extends Resource {
-  static const String tfType = 'google_bigquery_reservation_group';
-
   GoogleBigqueryReservationGroup(
     super.localName, {
     required TfArg<String> name,
@@ -46,6 +44,8 @@ final class GoogleBigqueryReservationGroup extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_bigquery_reservation_group';
 
   @override
   Set<String> get sensitiveFields => _googleBigqueryReservationGroupSensitive;

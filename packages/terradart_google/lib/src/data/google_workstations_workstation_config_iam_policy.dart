@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../workstations/google_workstations_workstation_config_iam_policy.dart';
 
 /// Sensitive field paths for `google_workstations_workstation_config_iam_policy`.
@@ -12,9 +13,6 @@ const Set<String> _googleWorkstationsWorkstationConfigIamPolicySensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleWorkstationsWorkstationConfigIamPolicy extends Data {
-  static const String tfType =
-      'google_workstations_workstation_config_iam_policy';
-
   DataGoogleWorkstationsWorkstationConfigIamPolicy(
     super.localName, {
     TfArg<String>? location,
@@ -34,6 +32,9 @@ final class DataGoogleWorkstationsWorkstationConfigIamPolicy extends Data {
          },
        );
 
+  static const String tfType =
+      'google_workstations_workstation_config_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleWorkstationsWorkstationConfigIamPolicySensitive;
@@ -41,7 +42,7 @@ final class DataGoogleWorkstationsWorkstationConfigIamPolicy extends Data {
   /// A reference to the `google_workstations_workstation_config_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleWorkstationsWorkstationConfigIamPolicy>`.
   RefTo<GoogleWorkstationsWorkstationConfigIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleWorkstationsWorkstationConfigIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

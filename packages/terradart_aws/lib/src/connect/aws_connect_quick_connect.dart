@@ -114,8 +114,6 @@ final class ConnectQuickConnectUserConfig {
 
 /// Factory wrapper for `aws_connect_quick_connect`.
 final class AwsConnectQuickConnect extends Resource {
-  static const String tfType = 'aws_connect_quick_connect';
-
   AwsConnectQuickConnect(
     super.localName, {
     TfArg<String>? description,
@@ -139,6 +137,8 @@ final class AwsConnectQuickConnect extends Resource {
            'quick_connect_config': TfArg.literal(quickConnectConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_connect_quick_connect';
 
   @override
   Set<String> get sensitiveFields => _awsConnectQuickConnectSensitive;

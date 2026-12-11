@@ -55,8 +55,6 @@ extension type const GlueSchemaDataFormat._(TfArg<String> _)
 
 /// Factory wrapper for `aws_glue_schema`.
 final class AwsGlueSchema extends Resource {
-  static const String tfType = 'aws_glue_schema';
-
   AwsGlueSchema(
     super.localName, {
     required GlueSchemaCompatibility compatibility,
@@ -84,6 +82,8 @@ final class AwsGlueSchema extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_glue_schema';
 
   @override
   Set<String> get sensitiveFields => _awsGlueSchemaSensitive;

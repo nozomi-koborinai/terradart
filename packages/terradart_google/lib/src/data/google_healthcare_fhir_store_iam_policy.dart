@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../healthcare/google_healthcare_fhir_store_iam_policy.dart';
 
 /// Sensitive field paths for `google_healthcare_fhir_store_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleHealthcareFhirStoreIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleHealthcareFhirStoreIamPolicy extends Data {
-  static const String tfType = 'google_healthcare_fhir_store_iam_policy';
-
   DataGoogleHealthcareFhirStoreIamPolicy(
     super.localName, {
     required TfArg<String> fhirStoreId,
@@ -21,6 +20,8 @@ final class DataGoogleHealthcareFhirStoreIamPolicy extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'fhir_store_id': fhirStoreId});
 
+  static const String tfType = 'google_healthcare_fhir_store_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleHealthcareFhirStoreIamPolicySensitive;
@@ -28,7 +29,7 @@ final class DataGoogleHealthcareFhirStoreIamPolicy extends Data {
   /// A reference to the `google_healthcare_fhir_store_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleHealthcareFhirStoreIamPolicy>`.
   RefTo<GoogleHealthcareFhirStoreIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleHealthcareFhirStoreIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

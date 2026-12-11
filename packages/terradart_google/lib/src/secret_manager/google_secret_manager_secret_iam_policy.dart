@@ -15,8 +15,6 @@ const Set<String> _googleSecretManagerSecretIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleSecretManagerSecretIamMember] for single-principal grants.
 final class GoogleSecretManagerSecretIamPolicy extends Resource {
-  static const String tfType = 'google_secret_manager_secret_iam_policy';
-
   GoogleSecretManagerSecretIamPolicy(
     super.localName, {
     required RefTo<GoogleSecretManagerSecret> secret,
@@ -34,6 +32,8 @@ final class GoogleSecretManagerSecretIamPolicy extends Resource {
            'project': ?(project ?? secret.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_secret_manager_secret_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

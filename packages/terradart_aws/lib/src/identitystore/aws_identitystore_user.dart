@@ -128,8 +128,6 @@ final class IdentitystoreUserPhoneNumbers {
 
 /// Factory wrapper for `aws_identitystore_user`.
 final class AwsIdentitystoreUser extends Resource {
-  static const String tfType = 'aws_identitystore_user';
-
   AwsIdentitystoreUser(
     super.localName, {
     required TfArg<String> displayName,
@@ -173,6 +171,8 @@ final class AwsIdentitystoreUser extends Resource {
              'phone_numbers': TfArg.literal(phoneNumbers.encode()),
          },
        );
+
+  static const String tfType = 'aws_identitystore_user';
 
   @override
   Set<String> get sensitiveFields => _awsIdentitystoreUserSensitive;

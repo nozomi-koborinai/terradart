@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../storage/azurerm_storage_blob.dart';
 
 /// Sensitive field paths for `azurerm_storage_blob`.
@@ -10,8 +11,6 @@ const Set<String> _azurermStorageBlobSensitive = <String>{};
 ///
 /// Use this data source to access information about an existing Storage Blob.
 final class DataAzurermStorageBlob extends Data {
-  static const String tfType = 'azurerm_storage_blob';
-
   DataAzurermStorageBlob(
     super.localName, {
     TfArg<Map<String, String>>? metadata,
@@ -29,13 +28,14 @@ final class DataAzurermStorageBlob extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_storage_blob';
+
   @override
   Set<String> get sensitiveFields => _azurermStorageBlobSensitive;
 
   /// A reference to the `azurerm_storage_blob` this data source reads, for
   /// arguments typed `RefTo<AzurermStorageBlob>`.
-  RefTo<AzurermStorageBlob> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermStorageBlob> get ref => refAs<AzurermStorageBlob>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

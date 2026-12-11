@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../verifiedpermissions/aws_verifiedpermissions_policy_store.dart';
 
 /// Sensitive field paths for `aws_verifiedpermissions_policy_store`.
@@ -8,8 +9,6 @@ const Set<String> _awsVerifiedpermissionsPolicyStoreSensitive = <String>{};
 
 /// Factory wrapper for `aws_verifiedpermissions_policy_store`.
 final class DataAwsVerifiedpermissionsPolicyStore extends Data {
-  static const String tfType = 'aws_verifiedpermissions_policy_store';
-
   DataAwsVerifiedpermissionsPolicyStore(
     super.localName, {
     required TfArg<String> id,
@@ -19,6 +18,8 @@ final class DataAwsVerifiedpermissionsPolicyStore extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'id': id, 'region': ?region});
 
+  static const String tfType = 'aws_verifiedpermissions_policy_store';
+
   @override
   Set<String> get sensitiveFields =>
       _awsVerifiedpermissionsPolicyStoreSensitive;
@@ -26,7 +27,7 @@ final class DataAwsVerifiedpermissionsPolicyStore extends Data {
   /// A reference to the `aws_verifiedpermissions_policy_store` this data source reads, for
   /// arguments typed `RefTo<AwsVerifiedpermissionsPolicyStore>`.
   RefTo<AwsVerifiedpermissionsPolicyStore> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsVerifiedpermissionsPolicyStore>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

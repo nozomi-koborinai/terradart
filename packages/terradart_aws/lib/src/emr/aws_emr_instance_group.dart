@@ -36,8 +36,6 @@ final class EmrInstanceGroupEbsConfig {
 
 /// Factory wrapper for `aws_emr_instance_group`.
 final class AwsEmrInstanceGroup extends Resource {
-  static const String tfType = 'aws_emr_instance_group';
-
   AwsEmrInstanceGroup(
     super.localName, {
     TfArg<String>? autoscalingPolicy,
@@ -72,6 +70,8 @@ final class AwsEmrInstanceGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_emr_instance_group';
 
   @override
   Set<String> get sensitiveFields => _awsEmrInstanceGroupSensitive;

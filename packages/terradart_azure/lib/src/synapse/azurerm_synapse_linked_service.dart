@@ -30,8 +30,6 @@ final class SynapseLinkedServiceIntegrationRuntime {
 ///
 /// Manages a Synapse Linked Service.
 final class AzurermSynapseLinkedService extends Resource {
-  static const String tfType = 'azurerm_synapse_linked_service';
-
   AzurermSynapseLinkedService(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -62,6 +60,8 @@ final class AzurermSynapseLinkedService extends Resource {
              'integration_runtime': TfArg.literal(integrationRuntime.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_synapse_linked_service';
 
   @override
   Set<String> get sensitiveFields => _azurermSynapseLinkedServiceSensitive;

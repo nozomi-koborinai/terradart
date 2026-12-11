@@ -7,8 +7,6 @@ const Set<String> _awsNetworkmanagerPrefixListAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_networkmanager_prefix_list_association`.
 final class AwsNetworkmanagerPrefixListAssociation extends Resource {
-  static const String tfType = 'aws_networkmanager_prefix_list_association';
-
   AwsNetworkmanagerPrefixListAssociation(
     super.localName, {
     required TfArg<String> coreNetworkId,
@@ -26,6 +24,8 @@ final class AwsNetworkmanagerPrefixListAssociation extends Resource {
            'prefix_list_arn': prefixListArn,
          },
        );
+
+  static const String tfType = 'aws_networkmanager_prefix_list_association';
 
   @override
   Set<String> get sensitiveFields =>

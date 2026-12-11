@@ -20,8 +20,6 @@ extension type const AppfabricIngestionType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_appfabric_ingestion`.
 final class AwsAppfabricIngestion extends Resource {
-  static const String tfType = 'aws_appfabric_ingestion';
-
   AwsAppfabricIngestion(
     super.localName, {
     required TfArg<String> app,
@@ -45,6 +43,8 @@ final class AwsAppfabricIngestion extends Resource {
            'tenant_id': tenantId,
          },
        );
+
+  static const String tfType = 'aws_appfabric_ingestion';
 
   @override
   Set<String> get sensitiveFields => _awsAppfabricIngestionSensitive;

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_vpc_endpoint_service.dart';
 
 /// Sensitive field paths for `aws_vpc_endpoint_service`.
@@ -29,8 +30,6 @@ final class DataVpcEndpointServiceFilter {
 
 /// Factory wrapper for `aws_vpc_endpoint_service`.
 final class DataAwsVpcEndpointService extends Data {
-  static const String tfType = 'aws_vpc_endpoint_service';
-
   DataAwsVpcEndpointService(
     super.localName, {
     TfArg<String>? service,
@@ -55,13 +54,14 @@ final class DataAwsVpcEndpointService extends Data {
          },
        );
 
+  static const String tfType = 'aws_vpc_endpoint_service';
+
   @override
   Set<String> get sensitiveFields => _awsVpcEndpointServiceSensitive;
 
   /// A reference to the `aws_vpc_endpoint_service` this data source reads, for
   /// arguments typed `RefTo<AwsVpcEndpointService>`.
-  RefTo<AwsVpcEndpointService> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsVpcEndpointService> get ref => refAs<AwsVpcEndpointService>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

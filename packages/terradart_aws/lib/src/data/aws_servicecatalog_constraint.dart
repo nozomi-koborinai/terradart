@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../servicecatalog/aws_servicecatalog_constraint.dart';
 
 /// Sensitive field paths for `aws_servicecatalog_constraint`.
@@ -8,8 +9,6 @@ const Set<String> _awsServicecatalogConstraintSensitive = <String>{};
 
 /// Factory wrapper for `aws_servicecatalog_constraint`.
 final class DataAwsServicecatalogConstraint extends Data {
-  static const String tfType = 'aws_servicecatalog_constraint';
-
   DataAwsServicecatalogConstraint(
     super.localName, {
     TfArg<String>? acceptLanguage,
@@ -29,13 +28,15 @@ final class DataAwsServicecatalogConstraint extends Data {
          },
        );
 
+  static const String tfType = 'aws_servicecatalog_constraint';
+
   @override
   Set<String> get sensitiveFields => _awsServicecatalogConstraintSensitive;
 
   /// A reference to the `aws_servicecatalog_constraint` this data source reads, for
   /// arguments typed `RefTo<AwsServicecatalogConstraint>`.
   RefTo<AwsServicecatalogConstraint> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsServicecatalogConstraint>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

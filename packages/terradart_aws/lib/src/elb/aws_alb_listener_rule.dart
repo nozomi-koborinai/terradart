@@ -714,8 +714,6 @@ final class AlbListenerRuleUrlRewriteConfig {
 
 /// Factory wrapper for `aws_alb_listener_rule`.
 final class AwsAlbListenerRule extends Resource {
-  static const String tfType = 'aws_alb_listener_rule';
-
   AwsAlbListenerRule(
     super.localName, {
     required TfArg<String> listenerArn,
@@ -744,6 +742,8 @@ final class AwsAlbListenerRule extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_alb_listener_rule';
 
   @override
   Set<String> get sensitiveFields => _awsAlbListenerRuleSensitive;

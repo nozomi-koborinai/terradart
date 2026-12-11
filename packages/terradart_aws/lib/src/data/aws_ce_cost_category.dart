@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ce/aws_ce_cost_category.dart';
 
 /// Sensitive field paths for `aws_ce_cost_category`.
@@ -8,8 +9,6 @@ const Set<String> _awsCeCostCategorySensitive = <String>{};
 
 /// Factory wrapper for `aws_ce_cost_category`.
 final class DataAwsCeCostCategory extends Data {
-  static const String tfType = 'aws_ce_cost_category';
-
   DataAwsCeCostCategory(
     super.localName, {
     required TfArg<String> costCategoryArn,
@@ -22,13 +21,14 @@ final class DataAwsCeCostCategory extends Data {
          argMap: {'cost_category_arn': costCategoryArn, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_ce_cost_category';
+
   @override
   Set<String> get sensitiveFields => _awsCeCostCategorySensitive;
 
   /// A reference to the `aws_ce_cost_category` this data source reads, for
   /// arguments typed `RefTo<AwsCeCostCategory>`.
-  RefTo<AwsCeCostCategory> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsCeCostCategory> get ref => refAs<AwsCeCostCategory>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

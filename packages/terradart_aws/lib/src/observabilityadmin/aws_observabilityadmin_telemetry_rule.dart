@@ -917,8 +917,6 @@ final class ObservabilityadminTelemetryRuleSingleHeader {
 
 /// Factory wrapper for `aws_observabilityadmin_telemetry_rule`.
 final class AwsObservabilityadminTelemetryRule extends Resource {
-  static const String tfType = 'aws_observabilityadmin_telemetry_rule';
-
   AwsObservabilityadminTelemetryRule(
     super.localName, {
     TfArg<String>? region,
@@ -939,6 +937,8 @@ final class AwsObservabilityadminTelemetryRule extends Resource {
              'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_observabilityadmin_telemetry_rule';
 
   @override
   Set<String> get sensitiveFields =>

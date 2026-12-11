@@ -8,8 +8,6 @@ const Set<String> _awsRamResourceShareAssociationsExclusiveSensitive =
 
 /// Factory wrapper for `aws_ram_resource_share_associations_exclusive`.
 final class AwsRamResourceShareAssociationsExclusive extends Resource {
-  static const String tfType = 'aws_ram_resource_share_associations_exclusive';
-
   AwsRamResourceShareAssociationsExclusive(
     super.localName, {
     TfArg<List<String>>? principals,
@@ -31,6 +29,8 @@ final class AwsRamResourceShareAssociationsExclusive extends Resource {
            'sources': ?sources,
          },
        );
+
+  static const String tfType = 'aws_ram_resource_share_associations_exclusive';
 
   @override
   Set<String> get sensitiveFields =>

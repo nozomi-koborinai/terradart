@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/google_compute_target_https_proxy.dart';
 
 /// Sensitive field paths for `google_compute_target_https_proxy`.
@@ -11,8 +12,6 @@ const Set<String> _googleComputeTargetHttpsProxySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeTargetHttpsProxy extends Data {
-  static const String tfType = 'google_compute_target_https_proxy';
-
   DataGoogleComputeTargetHttpsProxy(
     super.localName, {
     required TfArg<String> name,
@@ -25,13 +24,15 @@ final class DataGoogleComputeTargetHttpsProxy extends Data {
          argMap: {'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_compute_target_https_proxy';
+
   @override
   Set<String> get sensitiveFields => _googleComputeTargetHttpsProxySensitive;
 
   /// A reference to the `google_compute_target_https_proxy` this data source reads, for
   /// arguments typed `RefTo<GoogleComputeTargetHttpsProxy>`.
   RefTo<GoogleComputeTargetHttpsProxy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleComputeTargetHttpsProxy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

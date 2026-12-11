@@ -305,8 +305,6 @@ extension type const StorageManagementPolicyOperation._(TfArg<String> _)
 ///
 /// Manages an Azure Storage Account Management Policy.
 final class AzurermStorageManagementPolicy extends Resource {
-  static const String tfType = 'azurerm_storage_management_policy';
-
   AzurermStorageManagementPolicy(
     super.localName, {
     required RefTo<AzurermStorageAccount> storageAccountId,
@@ -323,6 +321,8 @@ final class AzurermStorageManagementPolicy extends Resource {
              'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_storage_management_policy';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageManagementPolicySensitive;

@@ -17,8 +17,6 @@ const Set<String> _appwriteStorageFileSensitive = <String>{};
 ///
 /// [filePath] is resolved at apply time on the machine running Terraform.
 final class AppwriteStorageFile extends Resource {
-  static const String tfType = 'appwrite_storage_file';
-
   AppwriteStorageFile(
     super.localName, {
     required RefTo<AppwriteStorageBucket> bucketId,
@@ -40,6 +38,8 @@ final class AppwriteStorageFile extends Resource {
            'project_id': ?projectId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'appwrite_storage_file';
 
   @override
   Set<String> get sensitiveFields => _appwriteStorageFileSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_zero_trust_gateway_proxy_endpoints`.
@@ -67,8 +68,6 @@ extension type const DataZeroTrustGatewayProxyEndpointsOrderBy._(
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustGatewayProxyEndpoints extends Data {
-  static const String tfType = 'cloudflare_zero_trust_gateway_proxy_endpoints';
-
   DataCloudflareZeroTrustGatewayProxyEndpoints(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -91,6 +90,8 @@ final class DataCloudflareZeroTrustGatewayProxyEndpoints extends Data {
            'search': ?search,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_gateway_proxy_endpoints';
 
   @override
   Set<String> get sensitiveFields =>

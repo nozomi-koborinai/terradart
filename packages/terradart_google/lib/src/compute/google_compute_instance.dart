@@ -1234,8 +1234,6 @@ final class ComputeInstanceWorkloadIdentityConfig {
 /// );
 /// ```
 final class GoogleComputeInstance extends Resource {
-  static const String tfType = 'google_compute_instance';
-
   GoogleComputeInstance(
     super.localName, {
     required TfArg<String> name,
@@ -1347,6 +1345,8 @@ final class GoogleComputeInstance extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_compute_instance';
 
   @override
   Set<String> get sensitiveFields => _googleComputeInstanceSensitive;

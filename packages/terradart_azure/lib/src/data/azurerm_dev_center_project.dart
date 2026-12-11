@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dev_center/azurerm_dev_center_project.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermDevCenterProjectSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_dev_center_project`.
 final class DataAzurermDevCenterProject extends Data {
-  static const String tfType = 'azurerm_dev_center_project';
-
   DataAzurermDevCenterProject(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,14 @@ final class DataAzurermDevCenterProject extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_dev_center_project';
+
   @override
   Set<String> get sensitiveFields => _azurermDevCenterProjectSensitive;
 
   /// A reference to the `azurerm_dev_center_project` this data source reads, for
   /// arguments typed `RefTo<AzurermDevCenterProject>`.
-  RefTo<AzurermDevCenterProject> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermDevCenterProject> get ref => refAs<AzurermDevCenterProject>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

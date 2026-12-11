@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_d1_databases`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareD1DatabasesSensitive = <String>{};
 ///
 /// - `AI Search Index Engine` - `D1 Metadata Read` - `D1 Read` - `D1 Write`
 final class DataCloudflareD1Databases extends Data {
-  static const String tfType = 'cloudflare_d1_databases';
-
   DataCloudflareD1Databases(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -32,6 +31,8 @@ final class DataCloudflareD1Databases extends Data {
            'name': ?name,
          },
        );
+
+  static const String tfType = 'cloudflare_d1_databases';
 
   @override
   Set<String> get sensitiveFields => _cloudflareD1DatabasesSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsQuicksightAccountSettingsSensitive = <String>{};
 
 /// Factory wrapper for `aws_quicksight_account_settings`.
 final class AwsQuicksightAccountSettings extends Resource {
-  static const String tfType = 'aws_quicksight_account_settings';
-
   AwsQuicksightAccountSettings(
     super.localName, {
     TfArg<String>? awsAccountId,
@@ -28,6 +26,8 @@ final class AwsQuicksightAccountSettings extends Resource {
            'termination_protection_enabled': ?terminationProtectionEnabled,
          },
        );
+
+  static const String tfType = 'aws_quicksight_account_settings';
 
   @override
   Set<String> get sensitiveFields => _awsQuicksightAccountSettingsSensitive;

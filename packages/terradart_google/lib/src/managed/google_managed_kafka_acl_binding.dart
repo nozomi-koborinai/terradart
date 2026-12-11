@@ -89,8 +89,6 @@ extension type const ManagedKafkaAclBindingPermissionType._(TfArg<String> _)
 /// each other's entries on `apply`. Apache Kafka is a trademark owned by the
 /// Apache Software Foundation.
 final class GoogleManagedKafkaAclBinding extends Resource {
-  static const String tfType = 'google_managed_kafka_acl_binding';
-
   GoogleManagedKafkaAclBinding(
     super.localName, {
     required TfArg<String> aclId,
@@ -120,6 +118,8 @@ final class GoogleManagedKafkaAclBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_managed_kafka_acl_binding';
 
   @override
   Set<String> get sensitiveFields => _googleManagedKafkaAclBindingSensitive;

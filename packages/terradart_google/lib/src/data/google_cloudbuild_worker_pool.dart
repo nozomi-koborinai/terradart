@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloud_build/google_cloudbuild_worker_pool.dart';
 
 /// Sensitive field paths for `google_cloudbuild_worker_pool`.
@@ -11,8 +12,6 @@ const Set<String> _googleCloudbuildWorkerPoolSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleCloudbuildWorkerPool extends Data {
-  static const String tfType = 'google_cloudbuild_worker_pool';
-
   DataGoogleCloudbuildWorkerPool(
     super.localName, {
     required TfArg<String> location,
@@ -26,13 +25,15 @@ final class DataGoogleCloudbuildWorkerPool extends Data {
          argMap: {'location': location, 'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_cloudbuild_worker_pool';
+
   @override
   Set<String> get sensitiveFields => _googleCloudbuildWorkerPoolSensitive;
 
   /// A reference to the `google_cloudbuild_worker_pool` this data source reads, for
   /// arguments typed `RefTo<GoogleCloudbuildWorkerPool>`.
   RefTo<GoogleCloudbuildWorkerPool> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleCloudbuildWorkerPool>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_dns_firewalls`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareDnsFirewallsSensitive = <String>{};
 ///
 /// - `DNS Firewall Read` - `DNS Firewall Write`
 final class DataCloudflareDnsFirewalls extends Data {
-  static const String tfType = 'cloudflare_dns_firewalls';
-
   DataCloudflareDnsFirewalls(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -28,6 +27,8 @@ final class DataCloudflareDnsFirewalls extends Data {
            'max_items': ?maxItems,
          },
        );
+
+  static const String tfType = 'cloudflare_dns_firewalls';
 
   @override
   Set<String> get sensitiveFields => _cloudflareDnsFirewallsSensitive;

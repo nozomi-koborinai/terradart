@@ -1,9 +1,10 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../user/cloudflare_user_group_members.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../user/cloudflare_user_group.dart' show CloudflareUserGroup;
+import '../user/cloudflare_user_group_members.dart';
 
 /// Sensitive field paths for `cloudflare_user_group_members`.
 const Set<String> _cloudflareUserGroupMembersSensitive = <String>{};
@@ -29,8 +30,6 @@ extension type const DataUserGroupMembersDirection._(TfArg<String> _)
 ///
 /// - `Account Settings Read` - `Account Settings Write` - `SCIM Provisioning`
 final class DataCloudflareUserGroupMembers extends Data {
-  static const String tfType = 'cloudflare_user_group_members';
-
   DataCloudflareUserGroupMembers(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -50,13 +49,15 @@ final class DataCloudflareUserGroupMembers extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_user_group_members';
+
   @override
   Set<String> get sensitiveFields => _cloudflareUserGroupMembersSensitive;
 
   /// A reference to the `cloudflare_user_group_members` this data source reads, for
   /// arguments typed `RefTo<CloudflareUserGroupMembers>`.
   RefTo<CloudflareUserGroupMembers> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareUserGroupMembers>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

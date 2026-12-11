@@ -159,8 +159,6 @@ final class VertexAiRagEngineConfigUnprovisioned {
 /// );
 /// ```
 final class GoogleVertexAiRagEngineConfig extends Resource {
-  static const String tfType = 'google_vertex_ai_rag_engine_config';
-
   GoogleVertexAiRagEngineConfig(
     super.localName, {
     required TfArg<String> region,
@@ -180,6 +178,8 @@ final class GoogleVertexAiRagEngineConfig extends Resource {
            'rag_managed_db_config': TfArg.literal(ragManagedDbConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_vertex_ai_rag_engine_config';
 
   @override
   Set<String> get sensitiveFields => _googleVertexAiRagEngineConfigSensitive;

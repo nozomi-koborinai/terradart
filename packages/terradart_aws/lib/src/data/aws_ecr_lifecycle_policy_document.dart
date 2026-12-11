@@ -97,8 +97,6 @@ final class DataEcrLifecyclePolicyDocumentSelection {
 
 /// Factory wrapper for `aws_ecr_lifecycle_policy_document`.
 final class DataAwsEcrLifecyclePolicyDocument extends Data {
-  static const String tfType = 'aws_ecr_lifecycle_policy_document';
-
   DataAwsEcrLifecyclePolicyDocument(
     super.localName, {
     List<DataEcrLifecyclePolicyDocumentRule>? rule,
@@ -112,6 +110,8 @@ final class DataAwsEcrLifecyclePolicyDocument extends Data {
              'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ecr_lifecycle_policy_document';
 
   @override
   Set<String> get sensitiveFields => _awsEcrLifecyclePolicyDocumentSensitive;

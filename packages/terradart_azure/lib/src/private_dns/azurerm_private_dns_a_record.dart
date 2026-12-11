@@ -9,8 +9,6 @@ const Set<String> _azurermPrivateDnsARecordSensitive = <String>{};
 ///
 /// Enables you to manage DNS A Records within Azure Private DNS.
 final class AzurermPrivateDnsARecord extends Resource {
-  static const String tfType = 'azurerm_private_dns_a_record';
-
   AzurermPrivateDnsARecord(
     super.localName, {
     required TfArg<String> name,
@@ -32,6 +30,8 @@ final class AzurermPrivateDnsARecord extends Resource {
            'ttl': ttl,
          },
        );
+
+  static const String tfType = 'azurerm_private_dns_a_record';
 
   @override
   Set<String> get sensitiveFields => _azurermPrivateDnsARecordSensitive;

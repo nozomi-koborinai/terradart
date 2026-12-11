@@ -206,8 +206,6 @@ final class ComputeTargetHttpsProxySslCertificates
 /// Composition pattern: extends `Resource`
 /// for runtime behavior.
 final class GoogleComputeTargetHttpsProxy extends Resource {
-  static const String tfType = 'google_compute_target_https_proxy';
-
   GoogleComputeTargetHttpsProxy(
     super.localName, {
     required TfArg<String> name,
@@ -243,6 +241,8 @@ final class GoogleComputeTargetHttpsProxy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_target_https_proxy';
 
   @override
   Set<String> get sensitiveFields => _googleComputeTargetHttpsProxySensitive;

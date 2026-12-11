@@ -32,9 +32,6 @@ const Set<String> _googleAccessContextManagerServicePerimeterResourceSensitive =
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleAccessContextManagerServicePerimeterResource
     extends Resource {
-  static const String tfType =
-      'google_access_context_manager_service_perimeter_resource';
-
   GoogleAccessContextManagerServicePerimeterResource(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -52,6 +49,9 @@ final class GoogleAccessContextManagerServicePerimeterResource
            'resource': resource,
          },
        );
+
+  static const String tfType =
+      'google_access_context_manager_service_perimeter_resource';
 
   @override
   Set<String> get sensitiveFields =>

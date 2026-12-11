@@ -45,8 +45,6 @@ final class KendraFaqS3Path {
 
 /// Factory wrapper for `aws_kendra_faq`.
 final class AwsKendraFaq extends Resource {
-  static const String tfType = 'aws_kendra_faq';
-
   AwsKendraFaq(
     super.localName, {
     TfArg<String>? description,
@@ -76,6 +74,8 @@ final class AwsKendraFaq extends Resource {
            's3_path': TfArg.literal(s3Path.encode()),
          },
        );
+
+  static const String tfType = 'aws_kendra_faq';
 
   @override
   Set<String> get sensitiveFields => _awsKendraFaqSensitive;

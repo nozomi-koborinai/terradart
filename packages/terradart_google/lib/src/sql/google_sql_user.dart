@@ -161,8 +161,6 @@ final class SqlUserPasswordPolicy {
 /// );
 /// ```
 final class GoogleSqlUser extends Resource {
-  static const String tfType = 'google_sql_user';
-
   GoogleSqlUser(
     super.localName, {
     required TfArg<String> name,
@@ -197,6 +195,8 @@ final class GoogleSqlUser extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_sql_user';
 
   @override
   Set<String> get sensitiveFields => _googleSqlUserSensitive;

@@ -37,8 +37,6 @@ final class AgentIdentityAuthProviderIamMemberCondition {
 
 /// Factory wrapper for `google_agent_identity_auth_provider_iam_member`.
 final class GoogleAgentIdentityAuthProviderIamMember extends Resource {
-  static const String tfType = 'google_agent_identity_auth_provider_iam_member';
-
   GoogleAgentIdentityAuthProviderIamMember(
     super.localName, {
     required RefTo<GoogleAgentIdentityAuthProvider> authProvider,
@@ -63,6 +61,8 @@ final class GoogleAgentIdentityAuthProviderIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_agent_identity_auth_provider_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

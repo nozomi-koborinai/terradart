@@ -110,8 +110,6 @@ final class SpringCloudAppPersistentDisk {
 ///
 /// Manage an Azure Spring Cloud Application.
 final class AzurermSpringCloudApp extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_app';
-
   AzurermSpringCloudApp(
     super.localName, {
     TfArg<String>? addonJson,
@@ -152,6 +150,8 @@ final class AzurermSpringCloudApp extends Resource {
              'persistent_disk': TfArg.literal(persistentDisk.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_app';
 
   @override
   Set<String> get sensitiveFields => _azurermSpringCloudAppSensitive;

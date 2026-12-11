@@ -29,8 +29,6 @@ extension type const IamSigningCertificateStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_iam_signing_certificate`.
 final class AwsIamSigningCertificate extends Resource {
-  static const String tfType = 'aws_iam_signing_certificate';
-
   AwsIamSigningCertificate(
     super.localName, {
     required TfArg<String> certificateBody,
@@ -48,6 +46,8 @@ final class AwsIamSigningCertificate extends Resource {
            'user_name': userName,
          },
        );
+
+  static const String tfType = 'aws_iam_signing_certificate';
 
   @override
   Set<String> get sensitiveFields => _awsIamSigningCertificateSensitive;

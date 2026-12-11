@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../kendra/aws_kendra_index.dart';
 
 /// Sensitive field paths for `aws_kendra_index`.
@@ -8,8 +9,6 @@ const Set<String> _awsKendraIndexSensitive = <String>{};
 
 /// Factory wrapper for `aws_kendra_index`.
 final class DataAwsKendraIndex extends Data {
-  static const String tfType = 'aws_kendra_index';
-
   DataAwsKendraIndex(
     super.localName, {
     required TfArg<String> id,
@@ -23,13 +22,14 @@ final class DataAwsKendraIndex extends Data {
          argMap: {'id': id, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_kendra_index';
+
   @override
   Set<String> get sensitiveFields => _awsKendraIndexSensitive;
 
   /// A reference to the `aws_kendra_index` this data source reads, for
   /// arguments typed `RefTo<AwsKendraIndex>`.
-  RefTo<AwsKendraIndex> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsKendraIndex> get ref => refAs<AwsKendraIndex>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -55,9 +55,6 @@ extension type const VirtualMachineImplicitDataDiskFromSourceCreateOption._(
 
 /// Factory wrapper for `azurerm_virtual_machine_implicit_data_disk_from_source`.
 final class AzurermVirtualMachineImplicitDataDiskFromSource extends Resource {
-  static const String tfType =
-      'azurerm_virtual_machine_implicit_data_disk_from_source';
-
   AzurermVirtualMachineImplicitDataDiskFromSource(
     super.localName, {
     VirtualMachineImplicitDataDiskFromSourceCaching? caching,
@@ -85,6 +82,9 @@ final class AzurermVirtualMachineImplicitDataDiskFromSource extends Resource {
            'write_accelerator_enabled': ?writeAcceleratorEnabled,
          },
        );
+
+  static const String tfType =
+      'azurerm_virtual_machine_implicit_data_disk_from_source';
 
   @override
   Set<String> get sensitiveFields =>

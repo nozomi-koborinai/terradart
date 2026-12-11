@@ -202,8 +202,6 @@ extension type const MachineLearningRegistryReplicationRegionSystemCreatedStorag
 
 /// Factory wrapper for `azurerm_machine_learning_registry`.
 final class AzurermMachineLearningRegistry extends Resource {
-  static const String tfType = 'azurerm_machine_learning_registry';
-
   AzurermMachineLearningRegistry(
     super.localName, {
     required TfArg<String> location,
@@ -239,6 +237,8 @@ final class AzurermMachineLearningRegistry extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_machine_learning_registry';
 
   @override
   Set<String> get sensitiveFields => _azurermMachineLearningRegistrySensitive;

@@ -57,8 +57,6 @@ final class ColabRuntimeNotebookRuntimeTemplateRef {
 /// Enable `aiplatform.googleapis.com` via [GoogleProjectService] before
 /// apply. Pair [notebookRuntimeTemplateRef] with an in-stack template.
 final class GoogleColabRuntime extends Resource {
-  static const String tfType = 'google_colab_runtime';
-
   GoogleColabRuntime(
     super.localName, {
     required TfArg<String> location,
@@ -93,6 +91,8 @@ final class GoogleColabRuntime extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_colab_runtime';
 
   @override
   Set<String> get sensitiveFields => _googleColabRuntimeSensitive;

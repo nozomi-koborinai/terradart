@@ -57,8 +57,6 @@ extension type const ObservabilityadminS3TableIntegrationSseAlgorithm._(
 
 /// Factory wrapper for `aws_observabilityadmin_s3_table_integration`.
 final class AwsObservabilityadminS3TableIntegration extends Resource {
-  static const String tfType = 'aws_observabilityadmin_s3_table_integration';
-
   AwsObservabilityadminS3TableIntegration(
     super.localName, {
     TfArg<String>? region,
@@ -81,6 +79,8 @@ final class AwsObservabilityadminS3TableIntegration extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_observabilityadmin_s3_table_integration';
 
   @override
   Set<String> get sensitiveFields =>

@@ -225,8 +225,6 @@ final class KubernetesFleetUpdateRunGroup {
 
 /// Factory wrapper for `azurerm_kubernetes_fleet_update_run`.
 final class AzurermKubernetesFleetUpdateRun extends Resource {
-  static const String tfType = 'azurerm_kubernetes_fleet_update_run';
-
   AzurermKubernetesFleetUpdateRun(
     super.localName, {
     KubernetesFleetUpdateRunStrategy? strategy,
@@ -248,6 +246,8 @@ final class AzurermKubernetesFleetUpdateRun extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'azurerm_kubernetes_fleet_update_run';
 
   @override
   Set<String> get sensitiveFields => _azurermKubernetesFleetUpdateRunSensitive;

@@ -608,8 +608,6 @@ final class VertexAiCustomJobPythonPackageSpec {
 /// pool can have its own machine and input spec. A CustomJob will be cleaned up
 /// once the job enters terminal state (failed or succeeded).
 final class GoogleVertexAiCustomJob extends Resource {
-  static const String tfType = 'google_vertex_ai_custom_job';
-
   GoogleVertexAiCustomJob(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -636,6 +634,8 @@ final class GoogleVertexAiCustomJob extends Resource {
            'job_spec': TfArg.literal(jobSpec.encode()),
          },
        );
+
+  static const String tfType = 'google_vertex_ai_custom_job';
 
   @override
   Set<String> get sensitiveFields => _googleVertexAiCustomJobSensitive;

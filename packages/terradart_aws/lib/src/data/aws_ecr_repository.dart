@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ecr/aws_ecr_repository.dart';
 
 /// Sensitive field paths for `aws_ecr_repository`.
@@ -8,8 +9,6 @@ const Set<String> _awsEcrRepositorySensitive = <String>{};
 
 /// Factory wrapper for `aws_ecr_repository`.
 final class DataAwsEcrRepository extends Data {
-  static const String tfType = 'aws_ecr_repository';
-
   DataAwsEcrRepository(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,14 @@ final class DataAwsEcrRepository extends Data {
          },
        );
 
+  static const String tfType = 'aws_ecr_repository';
+
   @override
   Set<String> get sensitiveFields => _awsEcrRepositorySensitive;
 
   /// A reference to the `aws_ecr_repository` this data source reads, for
   /// arguments typed `RefTo<AwsEcrRepository>`.
-  RefTo<AwsEcrRepository> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsEcrRepository> get ref => refAs<AwsEcrRepository>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

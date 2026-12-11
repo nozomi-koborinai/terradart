@@ -119,8 +119,6 @@ final class IamFolderAccessPolicyOperation {
 /// based on principals and conditions. See the Cloud IAM documentation for more
 /// details on Access Policies.
 final class GoogleIamFolderAccessPolicy extends Resource {
-  static const String tfType = 'google_iam_folder_access_policy';
-
   GoogleIamFolderAccessPolicy(
     super.localName, {
     required TfArg<String> accessPolicyId,
@@ -146,6 +144,8 @@ final class GoogleIamFolderAccessPolicy extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_iam_folder_access_policy';
 
   @override
   Set<String> get sensitiveFields => _googleIamFolderAccessPolicySensitive;

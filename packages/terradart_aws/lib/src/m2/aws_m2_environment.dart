@@ -143,8 +143,6 @@ final class M2EnvironmentFsx {
 
 /// Factory wrapper for `aws_m2_environment`.
 final class AwsM2Environment extends Resource {
-  static const String tfType = 'aws_m2_environment';
-
   AwsM2Environment(
     super.localName, {
     TfArg<bool>? applyChangesDuringMaintenanceWindow,
@@ -195,6 +193,8 @@ final class AwsM2Environment extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_m2_environment';
 
   @override
   Set<String> get sensitiveFields => _awsM2EnvironmentSensitive;

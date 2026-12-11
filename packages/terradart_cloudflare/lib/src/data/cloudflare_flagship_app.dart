@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../flagship/cloudflare_flagship_app.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../flagship/cloudflare_flagship_app.dart';
 
 /// Sensitive field paths for `cloudflare_flagship_app`.
 const Set<String> _cloudflareFlagshipAppSensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _cloudflareFlagshipAppSensitive = <String>{};
 ///
 /// - `Flagship Read`
 final class DataCloudflareFlagshipApp extends Data {
-  static const String tfType = 'cloudflare_flagship_app';
-
   DataCloudflareFlagshipApp(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -27,13 +26,14 @@ final class DataCloudflareFlagshipApp extends Data {
          argMap: {'account_id': accountId.encodeAs('id'), 'app_id': appId},
        );
 
+  static const String tfType = 'cloudflare_flagship_app';
+
   @override
   Set<String> get sensitiveFields => _cloudflareFlagshipAppSensitive;
 
   /// A reference to the `cloudflare_flagship_app` this data source reads, for
   /// arguments typed `RefTo<CloudflareFlagshipApp>`.
-  RefTo<CloudflareFlagshipApp> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareFlagshipApp> get ref => refAs<CloudflareFlagshipApp>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

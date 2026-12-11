@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../moq/cloudflare_moq_relay.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../moq/cloudflare_moq_relay.dart';
 
 /// Sensitive field paths for `cloudflare_moq_relay`.
 const Set<String> _cloudflareMoqRelaySensitive = <String>{};
@@ -38,8 +39,6 @@ final class DataMoqRelayFilter {
 
 /// Factory wrapper for `cloudflare_moq_relay`.
 final class DataCloudflareMoqRelay extends Data {
-  static const String tfType = 'cloudflare_moq_relay';
-
   DataCloudflareMoqRelay(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -57,13 +56,14 @@ final class DataCloudflareMoqRelay extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_moq_relay';
+
   @override
   Set<String> get sensitiveFields => _cloudflareMoqRelaySensitive;
 
   /// A reference to the `cloudflare_moq_relay` this data source reads, for
   /// arguments typed `RefTo<CloudflareMoqRelay>`.
-  RefTo<CloudflareMoqRelay> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareMoqRelay> get ref => refAs<CloudflareMoqRelay>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

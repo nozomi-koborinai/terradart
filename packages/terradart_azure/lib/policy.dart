@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_policy_assignment.dart'
     show DataAzurermPolicyAssignment;
 export 'src/data/azurerm_policy_definition.dart'

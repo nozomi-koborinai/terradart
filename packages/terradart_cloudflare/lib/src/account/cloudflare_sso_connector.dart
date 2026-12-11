@@ -13,8 +13,6 @@ const Set<String> _cloudflareSsoConnectorSensitive = <String>{};
 ///
 /// - `SSO Connector Read` - `SSO Connector Write`
 final class CloudflareSsoConnector extends Resource {
-  static const String tfType = 'cloudflare_sso_connector';
-
   CloudflareSsoConnector(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -36,6 +34,8 @@ final class CloudflareSsoConnector extends Resource {
            'use_fedramp_language': ?useFedrampLanguage,
          },
        );
+
+  static const String tfType = 'cloudflare_sso_connector';
 
   @override
   Set<String> get sensitiveFields => _cloudflareSsoConnectorSensitive;

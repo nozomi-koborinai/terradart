@@ -7,8 +7,6 @@ const Set<String> _awsGlueRegistrySensitive = <String>{};
 
 /// Factory wrapper for `aws_glue_registry`.
 final class AwsGlueRegistry extends Resource {
-  static const String tfType = 'aws_glue_registry';
-
   AwsGlueRegistry(
     super.localName, {
     TfArg<String>? description,
@@ -28,6 +26,8 @@ final class AwsGlueRegistry extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_glue_registry';
 
   @override
   Set<String> get sensitiveFields => _awsGlueRegistrySensitive;

@@ -17,8 +17,6 @@ const Set<String> _cloudflareNotificationPolicyWebhooksSensitive = <String>{
 /// - `Notifications Write` - `Observability Read` - `Observability Write` -
 /// `Zero Trust: PII Read`
 final class CloudflareNotificationPolicyWebhooks extends Resource {
-  static const String tfType = 'cloudflare_notification_policy_webhooks';
-
   CloudflareNotificationPolicyWebhooks(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -38,6 +36,8 @@ final class CloudflareNotificationPolicyWebhooks extends Resource {
            'url': url,
          },
        );
+
+  static const String tfType = 'cloudflare_notification_policy_webhooks';
 
   @override
   Set<String> get sensitiveFields =>

@@ -31,8 +31,6 @@ extension type const DmsEventSubscriptionSourceType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_dms_event_subscription`.
 final class AwsDmsEventSubscription extends Resource {
-  static const String tfType = 'aws_dms_event_subscription';
-
   AwsDmsEventSubscription(
     super.localName, {
     TfArg<bool>? enabled,
@@ -60,6 +58,8 @@ final class AwsDmsEventSubscription extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_dms_event_subscription';
 
   @override
   Set<String> get sensitiveFields => _awsDmsEventSubscriptionSensitive;

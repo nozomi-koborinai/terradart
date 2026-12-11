@@ -9,8 +9,6 @@ const Set<String> _googleFirebaseAiLogicPromptTemplateSensitive = <String>{};
 ///
 /// The PromptTemplate resource for Firebase AI Logic.
 final class GoogleFirebaseAiLogicPromptTemplate extends Resource {
-  static const String tfType = 'google_firebase_ai_logic_prompt_template';
-
   GoogleFirebaseAiLogicPromptTemplate(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -36,6 +34,8 @@ final class GoogleFirebaseAiLogicPromptTemplate extends Resource {
            'template_string': templateString,
          },
        );
+
+  static const String tfType = 'google_firebase_ai_logic_prompt_template';
 
   @override
   Set<String> get sensitiveFields =>

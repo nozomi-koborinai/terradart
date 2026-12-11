@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/azurerm_disk_encryption_set.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermDiskEncryptionSetSensitive = <String>{};
 /// Use this data source to access information about an existing Disk Encryption
 /// Set.
 final class DataAzurermDiskEncryptionSet extends Data {
-  static const String tfType = 'azurerm_disk_encryption_set';
-
   DataAzurermDiskEncryptionSet(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,14 @@ final class DataAzurermDiskEncryptionSet extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_disk_encryption_set';
+
   @override
   Set<String> get sensitiveFields => _azurermDiskEncryptionSetSensitive;
 
   /// A reference to the `azurerm_disk_encryption_set` this data source reads, for
   /// arguments typed `RefTo<AzurermDiskEncryptionSet>`.
-  RefTo<AzurermDiskEncryptionSet> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermDiskEncryptionSet> get ref => refAs<AzurermDiskEncryptionSet>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

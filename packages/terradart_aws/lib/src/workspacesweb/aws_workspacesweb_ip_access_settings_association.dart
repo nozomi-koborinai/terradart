@@ -8,9 +8,6 @@ const Set<String> _awsWorkspaceswebIpAccessSettingsAssociationSensitive =
 
 /// Factory wrapper for `aws_workspacesweb_ip_access_settings_association`.
 final class AwsWorkspaceswebIpAccessSettingsAssociation extends Resource {
-  static const String tfType =
-      'aws_workspacesweb_ip_access_settings_association';
-
   AwsWorkspaceswebIpAccessSettingsAssociation(
     super.localName, {
     required TfArg<String> ipAccessSettingsArn,
@@ -28,6 +25,9 @@ final class AwsWorkspaceswebIpAccessSettingsAssociation extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType =
+      'aws_workspacesweb_ip_access_settings_association';
 
   @override
   Set<String> get sensitiveFields =>

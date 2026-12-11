@@ -13,8 +13,6 @@ const Set<String> _azurermExpressRouteCircuitAuthorizationSensitive = <String>{
 ///
 /// Manages an ExpressRoute Circuit Authorization.
 final class AzurermExpressRouteCircuitAuthorization extends Resource {
-  static const String tfType = 'azurerm_express_route_circuit_authorization';
-
   AzurermExpressRouteCircuitAuthorization(
     super.localName, {
     required TfArg<String> expressRouteCircuitName,
@@ -32,6 +30,8 @@ final class AzurermExpressRouteCircuitAuthorization extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_express_route_circuit_authorization';
 
   @override
   Set<String> get sensitiveFields =>

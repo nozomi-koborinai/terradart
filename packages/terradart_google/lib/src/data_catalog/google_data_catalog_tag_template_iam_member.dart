@@ -36,8 +36,6 @@ final class DataCatalogTagTemplateIamMemberCondition {
 
 /// Factory wrapper for `google_data_catalog_tag_template_iam_member`.
 final class GoogleDataCatalogTagTemplateIamMember extends Resource {
-  static const String tfType = 'google_data_catalog_tag_template_iam_member';
-
   GoogleDataCatalogTagTemplateIamMember(
     super.localName, {
     required RefTo<GoogleDataCatalogTagTemplate> tagTemplate,
@@ -62,6 +60,8 @@ final class GoogleDataCatalogTagTemplateIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_data_catalog_tag_template_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

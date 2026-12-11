@@ -21,8 +21,6 @@ const Set<String> _appwriteMongoBranchSensitive = <String>{
 /// it expires; the next refresh then drops it from state and the following plan
 /// recreates it.
 final class AppwriteMongoBranch extends Resource {
-  static const String tfType = 'appwrite_mongo_branch';
-
   AppwriteMongoBranch(
     super.localName, {
     TfArg<String>? branchId,
@@ -42,6 +40,8 @@ final class AppwriteMongoBranch extends Resource {
            'ttl': ?ttl,
          },
        );
+
+  static const String tfType = 'appwrite_mongo_branch';
 
   @override
   Set<String> get sensitiveFields => _appwriteMongoBranchSensitive;

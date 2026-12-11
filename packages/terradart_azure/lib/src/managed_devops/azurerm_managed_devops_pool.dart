@@ -751,8 +751,6 @@ extension type const ManagedDevopsPoolStorageAccountType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_managed_devops_pool`.
 final class AzurermManagedDevopsPool extends Resource {
-  static const String tfType = 'azurerm_managed_devops_pool';
-
   AzurermManagedDevopsPool(
     super.localName, {
     required TfArg<String> devCenterProjectId,
@@ -791,6 +789,8 @@ final class AzurermManagedDevopsPool extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'azurerm_managed_devops_pool';
 
   @override
   Set<String> get sensitiveFields => _azurermManagedDevopsPoolSensitive;

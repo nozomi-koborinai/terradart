@@ -25,8 +25,6 @@ final class DataVpcIpamPoolsFilter {
 
 /// Factory wrapper for `aws_vpc_ipam_pools`.
 final class DataAwsVpcIpamPools extends Data {
-  static const String tfType = 'aws_vpc_ipam_pools';
-
   DataAwsVpcIpamPools(
     super.localName, {
     TfArg<String>? region,
@@ -42,6 +40,8 @@ final class DataAwsVpcIpamPools extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_vpc_ipam_pools';
 
   @override
   Set<String> get sensitiveFields => _awsVpcIpamPoolsSensitive;

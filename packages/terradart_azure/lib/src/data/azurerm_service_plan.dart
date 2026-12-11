@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../app_service/azurerm_service_plan.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermServicePlanSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_service_plan`.
 final class DataAzurermServicePlan extends Data {
-  static const String tfType = 'azurerm_service_plan';
-
   DataAzurermServicePlan(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,14 @@ final class DataAzurermServicePlan extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_service_plan';
+
   @override
   Set<String> get sensitiveFields => _azurermServicePlanSensitive;
 
   /// A reference to the `azurerm_service_plan` this data source reads, for
   /// arguments typed `RefTo<AzurermServicePlan>`.
-  RefTo<AzurermServicePlan> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermServicePlan> get ref => refAs<AzurermServicePlan>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

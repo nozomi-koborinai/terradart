@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_streams`.
@@ -44,8 +45,6 @@ extension type const DataStreamsStatus._(TfArg<String> _)
 /// - `AI Search Index Engine` - `Stream Metadata Read` - `Stream Read` -
 /// `Stream Write`
 final class DataCloudflareStreams extends Data {
-  static const String tfType = 'cloudflare_streams';
-
   DataCloudflareStreams(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -88,6 +87,8 @@ final class DataCloudflareStreams extends Data {
            'video_name': ?videoName,
          },
        );
+
+  static const String tfType = 'cloudflare_streams';
 
   @override
   Set<String> get sensitiveFields => _cloudflareStreamsSensitive;

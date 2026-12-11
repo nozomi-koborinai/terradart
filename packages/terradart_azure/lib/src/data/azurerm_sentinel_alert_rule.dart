@@ -10,8 +10,6 @@ const Set<String> _azurermSentinelAlertRuleSensitive = <String>{};
 /// Use this data source to access information about an existing Sentinel Alert
 /// Rule.
 final class DataAzurermSentinelAlertRule extends Data {
-  static const String tfType = 'azurerm_sentinel_alert_rule';
-
   DataAzurermSentinelAlertRule(
     super.localName, {
     required TfArg<String> logAnalyticsWorkspaceId,
@@ -26,6 +24,8 @@ final class DataAzurermSentinelAlertRule extends Data {
            'name': name,
          },
        );
+
+  static const String tfType = 'azurerm_sentinel_alert_rule';
 
   @override
   Set<String> get sensitiveFields => _azurermSentinelAlertRuleSensitive;

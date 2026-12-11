@@ -229,8 +229,6 @@ extension type const AmplifyAppBuildComputeType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_amplify_app`.
 final class AwsAmplifyApp extends Resource {
-  static const String tfType = 'aws_amplify_app';
-
   AwsAmplifyApp(
     super.localName, {
     Sensitive<String>? accessToken,
@@ -296,6 +294,8 @@ final class AwsAmplifyApp extends Resource {
              'job_config': TfArg.literal(jobConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_amplify_app';
 
   @override
   Set<String> get sensitiveFields => _awsAmplifyAppSensitive;

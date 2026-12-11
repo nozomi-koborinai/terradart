@@ -87,8 +87,6 @@ final class NetworkmanagerCoreNetworkBasePolicyRegions
 
 /// Factory wrapper for `aws_networkmanager_core_network`.
 final class AwsNetworkmanagerCoreNetwork extends Resource {
-  static const String tfType = 'aws_networkmanager_core_network';
-
   AwsNetworkmanagerCoreNetwork(
     super.localName, {
     NetworkmanagerCoreNetworkBasePolicy? basePolicy,
@@ -110,6 +108,8 @@ final class AwsNetworkmanagerCoreNetwork extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_networkmanager_core_network';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkmanagerCoreNetworkSensitive;

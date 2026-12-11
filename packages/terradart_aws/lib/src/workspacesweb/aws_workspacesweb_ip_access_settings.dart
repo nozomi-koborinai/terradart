@@ -28,8 +28,6 @@ final class WorkspaceswebIpAccessSettingsIpRule {
 
 /// Factory wrapper for `aws_workspacesweb_ip_access_settings`.
 final class AwsWorkspaceswebIpAccessSettings extends Resource {
-  static const String tfType = 'aws_workspacesweb_ip_access_settings';
-
   AwsWorkspaceswebIpAccessSettings(
     super.localName, {
     TfArg<Map<String, String>>? additionalEncryptionContext,
@@ -56,6 +54,8 @@ final class AwsWorkspaceswebIpAccessSettings extends Resource {
              'ip_rule': TfArg.literal([for (final e in ipRule) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_workspacesweb_ip_access_settings';
 
   @override
   Set<String> get sensitiveFields => _awsWorkspaceswebIpAccessSettingsSensitive;

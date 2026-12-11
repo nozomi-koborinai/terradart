@@ -63,8 +63,6 @@ final class DevopsagentAssetFileContentText
 
 /// Factory wrapper for `aws_devopsagent_asset_file`.
 final class AwsDevopsagentAssetFile extends Resource {
-  static const String tfType = 'aws_devopsagent_asset_file';
-
   AwsDevopsagentAssetFile(
     super.localName, {
     required TfArg<String> agentSpaceId,
@@ -89,6 +87,8 @@ final class AwsDevopsagentAssetFile extends Resource {
              'content': TfArg.literal([for (final e in content) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_devopsagent_asset_file';
 
   @override
   Set<String> get sensitiveFields => _awsDevopsagentAssetFileSensitive;

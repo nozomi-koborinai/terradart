@@ -484,8 +484,6 @@ final class NetworkConnectionMonitorTestGroup {
 ///
 /// Manages a Network Connection Monitor.
 final class AzurermNetworkConnectionMonitor extends Resource {
-  static const String tfType = 'azurerm_network_connection_monitor';
-
   AzurermNetworkConnectionMonitor(
     super.localName, {
     required TfArg<String> location,
@@ -517,6 +515,8 @@ final class AzurermNetworkConnectionMonitor extends Resource {
            'test_group': TfArg.literal([for (final e in testGroup) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_network_connection_monitor';
 
   @override
   Set<String> get sensitiveFields => _azurermNetworkConnectionMonitorSensitive;

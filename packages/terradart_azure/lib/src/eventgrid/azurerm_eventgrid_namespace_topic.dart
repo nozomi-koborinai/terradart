@@ -7,8 +7,6 @@ const Set<String> _azurermEventgridNamespaceTopicSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_eventgrid_namespace_topic`.
 final class AzurermEventgridNamespaceTopic extends Resource {
-  static const String tfType = 'azurerm_eventgrid_namespace_topic';
-
   AzurermEventgridNamespaceTopic(
     super.localName, {
     TfArg<num>? eventRetentionInDays,
@@ -26,6 +24,8 @@ final class AzurermEventgridNamespaceTopic extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType = 'azurerm_eventgrid_namespace_topic';
 
   @override
   Set<String> get sensitiveFields => _azurermEventgridNamespaceTopicSensitive;

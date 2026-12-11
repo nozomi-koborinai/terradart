@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../elasticsearch/aws_elasticsearch_domain.dart';
 
 /// Sensitive field paths for `aws_elasticsearch_domain`.
@@ -8,8 +9,6 @@ const Set<String> _awsElasticsearchDomainSensitive = <String>{};
 
 /// Factory wrapper for `aws_elasticsearch_domain`.
 final class DataAwsElasticsearchDomain extends Data {
-  static const String tfType = 'aws_elasticsearch_domain';
-
   DataAwsElasticsearchDomain(
     super.localName, {
     required TfArg<String> domainName,
@@ -23,13 +22,14 @@ final class DataAwsElasticsearchDomain extends Data {
          argMap: {'domain_name': domainName, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_elasticsearch_domain';
+
   @override
   Set<String> get sensitiveFields => _awsElasticsearchDomainSensitive;
 
   /// A reference to the `aws_elasticsearch_domain` this data source reads, for
   /// arguments typed `RefTo<AwsElasticsearchDomain>`.
-  RefTo<AwsElasticsearchDomain> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsElasticsearchDomain> get ref => refAs<AwsElasticsearchDomain>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

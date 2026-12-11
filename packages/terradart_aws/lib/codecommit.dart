@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/codecommit/aws_codecommit_approval_rule_template.dart'
     show AwsCodecommitApprovalRuleTemplate;
 export 'src/codecommit/aws_codecommit_approval_rule_template_association.dart'

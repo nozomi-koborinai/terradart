@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../transfer/aws_transfer_server.dart';
 
 /// Sensitive field paths for `aws_transfer_server`.
@@ -8,8 +9,6 @@ const Set<String> _awsTransferServerSensitive = <String>{};
 
 /// Factory wrapper for `aws_transfer_server`.
 final class DataAwsTransferServer extends Data {
-  static const String tfType = 'aws_transfer_server';
-
   DataAwsTransferServer(
     super.localName, {
     TfArg<String>? region,
@@ -23,13 +22,14 @@ final class DataAwsTransferServer extends Data {
          argMap: {'region': ?region, 'server_id': serverId, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_transfer_server';
+
   @override
   Set<String> get sensitiveFields => _awsTransferServerSensitive;
 
   /// A reference to the `aws_transfer_server` this data source reads, for
   /// arguments typed `RefTo<AwsTransferServer>`.
-  RefTo<AwsTransferServer> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsTransferServer> get ref => refAs<AwsTransferServer>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

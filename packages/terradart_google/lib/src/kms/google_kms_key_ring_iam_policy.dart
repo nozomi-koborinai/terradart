@@ -14,8 +14,6 @@ const Set<String> _googleKmsKeyRingIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleKmsKeyRingIamMember] for single-principal grants.
 final class GoogleKmsKeyRingIamPolicy extends Resource {
-  static const String tfType = 'google_kms_key_ring_iam_policy';
-
   GoogleKmsKeyRingIamPolicy(
     super.localName, {
     required RefTo<GoogleKmsKeyRing> keyRing,
@@ -31,6 +29,8 @@ final class GoogleKmsKeyRingIamPolicy extends Resource {
            'policy_data': policyData,
          },
        );
+
+  static const String tfType = 'google_kms_key_ring_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleKmsKeyRingIamPolicySensitive;

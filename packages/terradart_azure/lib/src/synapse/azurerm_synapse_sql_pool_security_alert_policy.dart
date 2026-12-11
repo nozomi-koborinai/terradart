@@ -51,8 +51,6 @@ extension type const SynapseSqlPoolSecurityAlertPolicyDisabledAlerts._(
 ///
 /// Manages a Security Alert Policy for a Synapse SQL Pool.
 final class AzurermSynapseSqlPoolSecurityAlertPolicy extends Resource {
-  static const String tfType = 'azurerm_synapse_sql_pool_security_alert_policy';
-
   AzurermSynapseSqlPoolSecurityAlertPolicy(
     super.localName, {
     EnumList<SynapseSqlPoolSecurityAlertPolicyDisabledAlerts>? disabledAlerts,
@@ -80,6 +78,8 @@ final class AzurermSynapseSqlPoolSecurityAlertPolicy extends Resource {
            'storage_endpoint': ?storageEndpoint,
          },
        );
+
+  static const String tfType = 'azurerm_synapse_sql_pool_security_alert_policy';
 
   @override
   Set<String> get sensitiveFields =>

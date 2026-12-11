@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../route/azurerm_route_filter.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../route/azurerm_route_filter.dart';
 
 /// Sensitive field paths for `azurerm_route_filter`.
 const Set<String> _azurermRouteFilterSensitive = <String>{};
@@ -11,8 +12,6 @@ const Set<String> _azurermRouteFilterSensitive = <String>{};
 ///
 /// Use this data source to access information about an existing Route Filter.
 final class DataAzurermRouteFilter extends Data {
-  static const String tfType = 'azurerm_route_filter';
-
   DataAzurermRouteFilter(
     super.localName, {
     required TfArg<String> name,
@@ -28,13 +27,14 @@ final class DataAzurermRouteFilter extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_route_filter';
+
   @override
   Set<String> get sensitiveFields => _azurermRouteFilterSensitive;
 
   /// A reference to the `azurerm_route_filter` this data source reads, for
   /// arguments typed `RefTo<AzurermRouteFilter>`.
-  RefTo<AzurermRouteFilter> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermRouteFilter> get ref => refAs<AzurermRouteFilter>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

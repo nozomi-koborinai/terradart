@@ -101,9 +101,6 @@ extension type const KeyVaultManagedHardwareSecurityModuleDefaultAction._(
 
 /// Factory wrapper for `azurerm_key_vault_managed_hardware_security_module`.
 final class AzurermKeyVaultManagedHardwareSecurityModule extends Resource {
-  static const String tfType =
-      'azurerm_key_vault_managed_hardware_security_module';
-
   AzurermKeyVaultManagedHardwareSecurityModule(
     super.localName, {
     required TfArg<List<String>> adminObjectIds,
@@ -143,6 +140,9 @@ final class AzurermKeyVaultManagedHardwareSecurityModule extends Resource {
              'network_acls': TfArg.literal(networkAcls.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_key_vault_managed_hardware_security_module';
 
   @override
   Set<String> get sensitiveFields =>

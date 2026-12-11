@@ -7,8 +7,6 @@ const Set<String> _azurermHorizondbFirewallRuleSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_horizondb_firewall_rule`.
 final class AzurermHorizondbFirewallRule extends Resource {
-  static const String tfType = 'azurerm_horizondb_firewall_rule';
-
   AzurermHorizondbFirewallRule(
     super.localName, {
     required TfArg<String> endIpAddress,
@@ -28,6 +26,8 @@ final class AzurermHorizondbFirewallRule extends Resource {
            'start_ip_address': startIpAddress,
          },
        );
+
+  static const String tfType = 'azurerm_horizondb_firewall_rule';
 
   @override
   Set<String> get sensitiveFields => _azurermHorizondbFirewallRuleSensitive;

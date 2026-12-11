@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_dev_test_lab.dart' show DataAzurermDevTestLab;
 export 'src/data/azurerm_dev_test_virtual_network.dart'
     show DataAzurermDevTestVirtualNetwork;

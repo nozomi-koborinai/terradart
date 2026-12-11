@@ -33,8 +33,6 @@ final class DataFactoryLinkedServiceOdataBasicAuthentication {
 /// Manages a Linked Service (connection) between a Database and Azure Data
 /// Factory through OData protocol.
 final class AzurermDataFactoryLinkedServiceOdata extends Resource {
-  static const String tfType = 'azurerm_data_factory_linked_service_odata';
-
   AzurermDataFactoryLinkedServiceOdata(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -67,6 +65,8 @@ final class AzurermDataFactoryLinkedServiceOdata extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_linked_service_odata';
 
   @override
   Set<String> get sensitiveFields =>

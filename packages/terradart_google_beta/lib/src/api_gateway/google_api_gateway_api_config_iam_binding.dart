@@ -2,8 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart' show IamPrincipal;
+
 import '../api_gateway/google_api_gateway_api_config.dart'
     show GoogleApiGatewayApiConfig;
 
@@ -41,8 +41,6 @@ final class ApiGatewayApiConfigIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleApiGatewayApiConfigIamMember] for additive grants.
 final class GoogleApiGatewayApiConfigIamBinding extends Resource {
-  static const String tfType = 'google_api_gateway_api_config_iam_binding';
-
   GoogleApiGatewayApiConfigIamBinding(
     super.localName, {
     TfArg<String>? api,
@@ -67,6 +65,8 @@ final class GoogleApiGatewayApiConfigIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_api_gateway_api_config_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

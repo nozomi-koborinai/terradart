@@ -10,8 +10,6 @@ const Set<String> _googleVmwareengineAnnouncementsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleVmwareengineAnnouncements extends Data {
-  static const String tfType = 'google_vmwareengine_announcements';
-
   DataGoogleVmwareengineAnnouncements(
     super.localName, {
     TfArg<String>? name,
@@ -20,6 +18,8 @@ final class DataGoogleVmwareengineAnnouncements extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': ?name, 'parent': parent});
+
+  static const String tfType = 'google_vmwareengine_announcements';
 
   @override
   Set<String> get sensitiveFields => _googleVmwareengineAnnouncementsSensitive;

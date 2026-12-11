@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../compute/google_compute_router.dart';
+
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_router.dart';
 
 /// Sensitive field paths for `google_compute_router`.
 const Set<String> _googleComputeRouterSensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _googleComputeRouterSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeRouter extends Data {
-  static const String tfType = 'google_compute_router';
-
   DataGoogleComputeRouter(
     super.localName, {
     required TfArg<String> name,
@@ -33,13 +32,14 @@ final class DataGoogleComputeRouter extends Data {
          },
        );
 
+  static const String tfType = 'google_compute_router';
+
   @override
   Set<String> get sensitiveFields => _googleComputeRouterSensitive;
 
   /// A reference to the `google_compute_router` this data source reads, for
   /// arguments typed `RefTo<GoogleComputeRouter>`.
-  RefTo<GoogleComputeRouter> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleComputeRouter> get ref => refAs<GoogleComputeRouter>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

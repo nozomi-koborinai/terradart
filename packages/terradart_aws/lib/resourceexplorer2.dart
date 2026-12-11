@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_resourceexplorer2_search.dart'
     show DataAwsResourceexplorer2Search;
 export 'src/resourceexplorer2/aws_resourceexplorer2_index.dart'

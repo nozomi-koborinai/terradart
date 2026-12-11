@@ -43,8 +43,6 @@ final class StreamPublicDetails {
 /// - `AI Search Index Engine` - `Stream Metadata Read` - `Stream Read` -
 /// `Stream Write`
 final class CloudflareStream extends Resource {
-  static const String tfType = 'cloudflare_stream';
-
   CloudflareStream(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -83,6 +81,8 @@ final class CloudflareStream extends Resource {
              'public_details': TfArg.literal(publicDetails.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_stream';
 
   @override
   Set<String> get sensitiveFields => _cloudflareStreamSensitive;

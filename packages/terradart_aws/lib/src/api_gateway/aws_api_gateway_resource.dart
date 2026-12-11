@@ -7,8 +7,6 @@ const Set<String> _awsApiGatewayResourceSensitive = <String>{};
 
 /// Factory wrapper for `aws_api_gateway_resource`.
 final class AwsApiGatewayResource extends Resource {
-  static const String tfType = 'aws_api_gateway_resource';
-
   AwsApiGatewayResource(
     super.localName, {
     required TfArg<String> parentId,
@@ -28,6 +26,8 @@ final class AwsApiGatewayResource extends Resource {
            'rest_api_id': restApiId,
          },
        );
+
+  static const String tfType = 'aws_api_gateway_resource';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewayResourceSensitive;

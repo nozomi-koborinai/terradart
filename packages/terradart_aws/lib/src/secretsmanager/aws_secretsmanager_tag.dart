@@ -7,8 +7,6 @@ const Set<String> _awsSecretsmanagerTagSensitive = <String>{};
 
 /// Factory wrapper for `aws_secretsmanager_tag`.
 final class AwsSecretsmanagerTag extends Resource {
-  static const String tfType = 'aws_secretsmanager_tag';
-
   AwsSecretsmanagerTag(
     super.localName, {
     required TfArg<String> key,
@@ -28,6 +26,8 @@ final class AwsSecretsmanagerTag extends Resource {
            'value': value,
          },
        );
+
+  static const String tfType = 'aws_secretsmanager_tag';
 
   @override
   Set<String> get sensitiveFields => _awsSecretsmanagerTagSensitive;

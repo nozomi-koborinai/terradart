@@ -1125,8 +1125,6 @@ final class CloudfrontDistributionTrustStoreConfig {
 
 /// Factory wrapper for `aws_cloudfront_distribution`.
 final class AwsCloudfrontDistribution extends Resource {
-  static const String tfType = 'aws_cloudfront_distribution';
-
   AwsCloudfrontDistribution(
     super.localName, {
     TfArg<List<String>>? aliases,
@@ -1206,6 +1204,8 @@ final class AwsCloudfrontDistribution extends Resource {
              'viewer_mtls_config': TfArg.literal(viewerMtlsConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_cloudfront_distribution';
 
   @override
   Set<String> get sensitiveFields => _awsCloudfrontDistributionSensitive;

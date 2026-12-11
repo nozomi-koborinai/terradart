@@ -66,8 +66,6 @@ extension type const SubnetServiceEndpointStoragePolicyService._(
 ///
 /// Manages a Subnet Service Endpoint Storage Policy.
 final class AzurermSubnetServiceEndpointStoragePolicy extends Resource {
-  static const String tfType = 'azurerm_subnet_service_endpoint_storage_policy';
-
   AzurermSubnetServiceEndpointStoragePolicy(
     super.localName, {
     required TfArg<String> location,
@@ -92,6 +90,8 @@ final class AzurermSubnetServiceEndpointStoragePolicy extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_subnet_service_endpoint_storage_policy';
 
   @override
   Set<String> get sensitiveFields =>

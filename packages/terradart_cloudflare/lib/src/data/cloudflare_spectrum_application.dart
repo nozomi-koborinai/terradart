@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../spectrum/cloudflare_spectrum_application.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -76,8 +77,6 @@ extension type const DataSpectrumApplicationOrder._(TfArg<String> _)
 ///
 /// - `Zone Settings Read` - `Zone Settings Write`
 final class DataCloudflareSpectrumApplication extends Data {
-  static const String tfType = 'cloudflare_spectrum_application';
-
   DataCloudflareSpectrumApplication(
     super.localName, {
     TfArg<String>? appId,
@@ -95,13 +94,15 @@ final class DataCloudflareSpectrumApplication extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_spectrum_application';
+
   @override
   Set<String> get sensitiveFields => _cloudflareSpectrumApplicationSensitive;
 
   /// A reference to the `cloudflare_spectrum_application` this data source reads, for
   /// arguments typed `RefTo<CloudflareSpectrumApplication>`.
   RefTo<CloudflareSpectrumApplication> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareSpectrumApplication>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

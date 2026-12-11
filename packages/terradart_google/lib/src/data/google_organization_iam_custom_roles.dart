@@ -10,8 +10,6 @@ const Set<String> _googleOrganizationIamCustomRolesSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleOrganizationIamCustomRoles extends Data {
-  static const String tfType = 'google_organization_iam_custom_roles';
-
   DataGoogleOrganizationIamCustomRoles(
     super.localName, {
     TfArg<String>? orgId,
@@ -28,6 +26,8 @@ final class DataGoogleOrganizationIamCustomRoles extends Data {
            'view': ?view,
          },
        );
+
+  static const String tfType = 'google_organization_iam_custom_roles';
 
   @override
   Set<String> get sensitiveFields => _googleOrganizationIamCustomRolesSensitive;

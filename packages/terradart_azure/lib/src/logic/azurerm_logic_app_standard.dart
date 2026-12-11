@@ -634,8 +634,6 @@ final class LogicAppStandardScmIpRestriction {
 
 /// Factory wrapper for `azurerm_logic_app_standard`.
 final class AzurermLogicAppStandard extends Resource {
-  static const String tfType = 'azurerm_logic_app_standard';
-
   AzurermLogicAppStandard(
     super.localName, {
     required TfArg<String> appServicePlanId,
@@ -703,6 +701,8 @@ final class AzurermLogicAppStandard extends Resource {
              'site_config': TfArg.literal(siteConfig.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_logic_app_standard';
 
   @override
   Set<String> get sensitiveFields => _azurermLogicAppStandardSensitive;

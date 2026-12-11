@@ -10,9 +10,6 @@ _azurermSpringCloudDynatraceApplicationPerformanceMonitoringSensitive =
 /// Factory wrapper for `azurerm_spring_cloud_dynatrace_application_performance_monitoring`.
 final class AzurermSpringCloudDynatraceApplicationPerformanceMonitoring
     extends Resource {
-  static const String tfType =
-      'azurerm_spring_cloud_dynatrace_application_performance_monitoring';
-
   AzurermSpringCloudDynatraceApplicationPerformanceMonitoring(
     super.localName, {
     Sensitive<String>? apiToken,
@@ -42,6 +39,9 @@ final class AzurermSpringCloudDynatraceApplicationPerformanceMonitoring
            'tenant_token': tenantToken,
          },
        );
+
+  static const String tfType =
+      'azurerm_spring_cloud_dynatrace_application_performance_monitoring';
 
   @override
   Set<String> get sensitiveFields =>

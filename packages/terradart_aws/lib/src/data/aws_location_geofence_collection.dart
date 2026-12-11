@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../location/aws_location_geofence_collection.dart';
+
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
+import '../location/aws_location_geofence_collection.dart';
 
 /// Sensitive field paths for `aws_location_geofence_collection`.
 const Set<String> _awsLocationGeofenceCollectionSensitive = <String>{};
 
 /// Factory wrapper for `aws_location_geofence_collection`.
 final class DataAwsLocationGeofenceCollection extends Data {
-  static const String tfType = 'aws_location_geofence_collection';
-
   DataAwsLocationGeofenceCollection(
     super.localName, {
     required TfArg<String> collectionName,
@@ -30,13 +29,15 @@ final class DataAwsLocationGeofenceCollection extends Data {
          },
        );
 
+  static const String tfType = 'aws_location_geofence_collection';
+
   @override
   Set<String> get sensitiveFields => _awsLocationGeofenceCollectionSensitive;
 
   /// A reference to the `aws_location_geofence_collection` this data source reads, for
   /// arguments typed `RefTo<AwsLocationGeofenceCollection>`.
   RefTo<AwsLocationGeofenceCollection> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsLocationGeofenceCollection>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

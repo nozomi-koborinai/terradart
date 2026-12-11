@@ -12,9 +12,6 @@ _azurermSentinelDataConnectorAzureAdvancedThreatProtectionSensitive =
 /// Manages an Azure Advanced Threat Protection Data Connector.
 final class AzurermSentinelDataConnectorAzureAdvancedThreatProtection
     extends Resource {
-  static const String tfType =
-      'azurerm_sentinel_data_connector_azure_advanced_threat_protection';
-
   AzurermSentinelDataConnectorAzureAdvancedThreatProtection(
     super.localName, {
     required TfArg<String> logAnalyticsWorkspaceId,
@@ -32,6 +29,9 @@ final class AzurermSentinelDataConnectorAzureAdvancedThreatProtection
            'tenant_id': ?tenantId,
          },
        );
+
+  static const String tfType =
+      'azurerm_sentinel_data_connector_azure_advanced_threat_protection';
 
   @override
   Set<String> get sensitiveFields =>

@@ -163,8 +163,6 @@ extension type const BackupVaultNotificationsBackupVaultEvents._(
 
 /// Factory wrapper for `aws_backup_vault_notifications`.
 final class AwsBackupVaultNotifications extends Resource {
-  static const String tfType = 'aws_backup_vault_notifications';
-
   AwsBackupVaultNotifications(
     super.localName, {
     required EnumList<BackupVaultNotificationsBackupVaultEvents>
@@ -185,6 +183,8 @@ final class AwsBackupVaultNotifications extends Resource {
            'sns_topic_arn': snsTopicArn.encodeAs('arn'),
          },
        );
+
+  static const String tfType = 'aws_backup_vault_notifications';
 
   @override
   Set<String> get sensitiveFields => _awsBackupVaultNotificationsSensitive;

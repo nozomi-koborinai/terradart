@@ -7,8 +7,6 @@ const Set<String> _awsSesv2TenantResourceAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_sesv2_tenant_resource_association`.
 final class AwsSesv2TenantResourceAssociation extends Resource {
-  static const String tfType = 'aws_sesv2_tenant_resource_association';
-
   AwsSesv2TenantResourceAssociation(
     super.localName, {
     TfArg<String>? region,
@@ -26,6 +24,8 @@ final class AwsSesv2TenantResourceAssociation extends Resource {
            'tenant_name': tenantName,
          },
        );
+
+  static const String tfType = 'aws_sesv2_tenant_resource_association';
 
   @override
   Set<String> get sensitiveFields =>

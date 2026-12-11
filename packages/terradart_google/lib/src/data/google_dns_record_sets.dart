@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dns/google_dns_managed_zone.dart' show GoogleDnsManagedZone;
 
 /// Sensitive field paths for `google_dns_record_sets`.
@@ -11,8 +12,6 @@ const Set<String> _googleDnsRecordSetsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleDnsRecordSets extends Data {
-  static const String tfType = 'google_dns_record_sets';
-
   DataGoogleDnsRecordSets(
     super.localName, {
     required RefTo<GoogleDnsManagedZone> managedZone,
@@ -31,6 +30,8 @@ final class DataGoogleDnsRecordSets extends Data {
            'type': ?type,
          },
        );
+
+  static const String tfType = 'google_dns_record_sets';
 
   @override
   Set<String> get sensitiveFields => _googleDnsRecordSetsSensitive;

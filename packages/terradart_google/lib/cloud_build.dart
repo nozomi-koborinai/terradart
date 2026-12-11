@@ -11,6 +11,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/cloud_build/google_cloudbuild_bitbucket_server_config.dart'
     show
         CloudbuildBitbucketServerConfigConnectedRepositories,

@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/blueprint/azurerm_blueprint_assignment.dart'
     show
         AzurermBlueprintAssignment,

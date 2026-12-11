@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../web_analytics/cloudflare_web_analytics_site.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../web_analytics/cloudflare_web_analytics_site.dart';
 
 /// Sensitive field paths for `cloudflare_web_analytics_site`.
 const Set<String> _cloudflareWebAnalyticsSiteSensitive = <String>{};
@@ -41,8 +42,6 @@ extension type const DataWebAnalyticsSiteOrderBy._(TfArg<String> _)
 ///
 /// - `Account Settings Read`
 final class DataCloudflareWebAnalyticsSite extends Data {
-  static const String tfType = 'cloudflare_web_analytics_site';
-
   DataCloudflareWebAnalyticsSite(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -60,13 +59,15 @@ final class DataCloudflareWebAnalyticsSite extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_web_analytics_site';
+
   @override
   Set<String> get sensitiveFields => _cloudflareWebAnalyticsSiteSensitive;
 
   /// A reference to the `cloudflare_web_analytics_site` this data source reads, for
   /// arguments typed `RefTo<CloudflareWebAnalyticsSite>`.
   RefTo<CloudflareWebAnalyticsSite> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareWebAnalyticsSite>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

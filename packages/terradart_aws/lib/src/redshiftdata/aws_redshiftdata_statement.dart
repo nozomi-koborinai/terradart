@@ -28,8 +28,6 @@ final class RedshiftdataStatementParameters {
 
 /// Factory wrapper for `aws_redshiftdata_statement`.
 final class AwsRedshiftdataStatement extends Resource {
-  static const String tfType = 'aws_redshiftdata_statement';
-
   AwsRedshiftdataStatement(
     super.localName, {
     TfArg<String>? clusterIdentifier,
@@ -64,6 +62,8 @@ final class AwsRedshiftdataStatement extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_redshiftdata_statement';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftdataStatementSensitive;

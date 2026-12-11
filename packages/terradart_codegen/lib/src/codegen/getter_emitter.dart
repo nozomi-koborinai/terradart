@@ -69,6 +69,7 @@ const Set<String> _wrapperMembers = {
   'localName',
   'provider',
   'ref',
+  'refAs',
   'sensitiveFields',
   'terraformType',
   'tfAddress',
@@ -102,5 +103,4 @@ String emitPrincipalGetter() =>
 String emitDataSourceRefGetter(String resourceType, String className) =>
     '  /// A reference to the `$resourceType` this data source reads, for\n'
     '  /// arguments typed `RefTo<$className>`.\n'
-    '  RefTo<$className> get ref =>\n'
-    '      RefTo.read(this); // ignore: invalid_use_of_internal_member\n';
+    '  RefTo<$className> get ref => refAs<$className>();\n';

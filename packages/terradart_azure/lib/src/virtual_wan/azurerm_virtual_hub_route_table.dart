@@ -85,8 +85,6 @@ extension type const VirtualHubRouteTableNextHopType._(TfArg<String> _)
 ///
 /// Manages a Virtual Hub Route Table.
 final class AzurermVirtualHubRouteTable extends Resource {
-  static const String tfType = 'azurerm_virtual_hub_route_table';
-
   AzurermVirtualHubRouteTable(
     super.localName, {
     TfArg<List<String>>? labels,
@@ -107,6 +105,8 @@ final class AzurermVirtualHubRouteTable extends Resource {
              'route': TfArg.literal([for (final e in route) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_virtual_hub_route_table';
 
   @override
   Set<String> get sensitiveFields => _azurermVirtualHubRouteTableSensitive;

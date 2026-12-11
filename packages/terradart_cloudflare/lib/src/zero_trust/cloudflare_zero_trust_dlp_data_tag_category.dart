@@ -13,8 +13,6 @@ const Set<String> _cloudflareZeroTrustDlpDataTagCategorySensitive = <String>{};
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustDlpDataTagCategory extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_dlp_data_tag_category';
-
   CloudflareZeroTrustDlpDataTagCategory(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -32,6 +30,8 @@ final class CloudflareZeroTrustDlpDataTagCategory extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_dlp_data_tag_category';
 
   @override
   Set<String> get sensitiveFields =>

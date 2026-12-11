@@ -307,9 +307,6 @@ final class DataFactoryLinkedServiceAzureBlobStorageServicePrincipalLinkedKeyVau
 /// Manages a Linked Service (connection) between an Azure Blob Storage Account
 /// and Azure Data Factory.
 final class AzurermDataFactoryLinkedServiceAzureBlobStorage extends Resource {
-  static const String tfType =
-      'azurerm_data_factory_linked_service_azure_blob_storage';
-
   AzurermDataFactoryLinkedServiceAzureBlobStorage(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -357,6 +354,9 @@ final class AzurermDataFactoryLinkedServiceAzureBlobStorage extends Resource {
              ),
          },
        );
+
+  static const String tfType =
+      'azurerm_data_factory_linked_service_azure_blob_storage';
 
   @override
   Set<String> get sensitiveFields =>

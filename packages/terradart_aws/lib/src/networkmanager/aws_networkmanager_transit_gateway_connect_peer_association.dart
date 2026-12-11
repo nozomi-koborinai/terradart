@@ -9,9 +9,6 @@ _awsNetworkmanagerTransitGatewayConnectPeerAssociationSensitive = <String>{};
 /// Factory wrapper for `aws_networkmanager_transit_gateway_connect_peer_association`.
 final class AwsNetworkmanagerTransitGatewayConnectPeerAssociation
     extends Resource {
-  static const String tfType =
-      'aws_networkmanager_transit_gateway_connect_peer_association';
-
   AwsNetworkmanagerTransitGatewayConnectPeerAssociation(
     super.localName, {
     required TfArg<String> deviceId,
@@ -31,6 +28,9 @@ final class AwsNetworkmanagerTransitGatewayConnectPeerAssociation
            'transit_gateway_connect_peer_arn': transitGatewayConnectPeerArn,
          },
        );
+
+  static const String tfType =
+      'aws_networkmanager_transit_gateway_connect_peer_association';
 
   @override
   Set<String> get sensitiveFields =>

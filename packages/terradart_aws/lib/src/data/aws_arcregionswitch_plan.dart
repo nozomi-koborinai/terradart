@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../arcregionswitch/aws_arcregionswitch_plan.dart';
 
 /// Sensitive field paths for `aws_arcregionswitch_plan`.
@@ -8,8 +9,6 @@ const Set<String> _awsArcregionswitchPlanSensitive = <String>{};
 
 /// Factory wrapper for `aws_arcregionswitch_plan`.
 final class DataAwsArcregionswitchPlan extends Data {
-  static const String tfType = 'aws_arcregionswitch_plan';
-
   DataAwsArcregionswitchPlan(
     super.localName, {
     required TfArg<String> arn,
@@ -19,13 +18,14 @@ final class DataAwsArcregionswitchPlan extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'arn': arn, 'region': ?region});
 
+  static const String tfType = 'aws_arcregionswitch_plan';
+
   @override
   Set<String> get sensitiveFields => _awsArcregionswitchPlanSensitive;
 
   /// A reference to the `aws_arcregionswitch_plan` this data source reads, for
   /// arguments typed `RefTo<AwsArcregionswitchPlan>`.
-  RefTo<AwsArcregionswitchPlan> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsArcregionswitchPlan> get ref => refAs<AwsArcregionswitchPlan>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

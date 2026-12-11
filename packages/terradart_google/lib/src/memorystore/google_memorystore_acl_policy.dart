@@ -27,8 +27,6 @@ final class MemorystoreAclPolicyRules {
 ///
 /// A Google Cloud Memorystore ACL policy.
 final class GoogleMemorystoreAclPolicy extends Resource {
-  static const String tfType = 'google_memorystore_acl_policy';
-
   GoogleMemorystoreAclPolicy(
     super.localName, {
     required TfArg<String> aclPolicyId,
@@ -50,6 +48,8 @@ final class GoogleMemorystoreAclPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_memorystore_acl_policy';
 
   @override
   Set<String> get sensitiveFields => _googleMemorystoreAclPolicySensitive;

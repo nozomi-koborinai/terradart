@@ -75,8 +75,6 @@ final class LightsailKeyPairNamePrefix extends LightsailKeyPairName {
 
 /// Factory wrapper for `aws_lightsail_key_pair`.
 final class AwsLightsailKeyPair extends Resource {
-  static const String tfType = 'aws_lightsail_key_pair';
-
   AwsLightsailKeyPair(
     super.localName, {
     LightsailKeyPairName? name,
@@ -98,6 +96,8 @@ final class AwsLightsailKeyPair extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_lightsail_key_pair';
 
   @override
   Set<String> get sensitiveFields => _awsLightsailKeyPairSensitive;

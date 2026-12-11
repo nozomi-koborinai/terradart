@@ -23,8 +23,6 @@ extension type const LightsailLbIpAddressType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_lightsail_lb`.
 final class AwsLightsailLb extends Resource {
-  static const String tfType = 'aws_lightsail_lb';
-
   AwsLightsailLb(
     super.localName, {
     TfArg<String>? healthCheckPath,
@@ -48,6 +46,8 @@ final class AwsLightsailLb extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_lightsail_lb';
 
   @override
   Set<String> get sensitiveFields => _awsLightsailLbSensitive;

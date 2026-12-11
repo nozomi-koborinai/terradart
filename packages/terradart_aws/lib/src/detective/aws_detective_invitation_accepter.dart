@@ -7,8 +7,6 @@ const Set<String> _awsDetectiveInvitationAccepterSensitive = <String>{};
 
 /// Factory wrapper for `aws_detective_invitation_accepter`.
 final class AwsDetectiveInvitationAccepter extends Resource {
-  static const String tfType = 'aws_detective_invitation_accepter';
-
   AwsDetectiveInvitationAccepter(
     super.localName, {
     required TfArg<String> graphArn,
@@ -21,6 +19,8 @@ final class AwsDetectiveInvitationAccepter extends Resource {
          terraformType: tfType,
          argMap: {'graph_arn': graphArn, 'region': ?region},
        );
+
+  static const String tfType = 'aws_detective_invitation_accepter';
 
   @override
   Set<String> get sensitiveFields => _awsDetectiveInvitationAccepterSensitive;

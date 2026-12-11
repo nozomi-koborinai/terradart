@@ -12,9 +12,6 @@ _azurermMssqlManagedInstanceTransparentDataEncryptionSensitive = <String>{};
 /// Instance.
 final class AzurermMssqlManagedInstanceTransparentDataEncryption
     extends Resource {
-  static const String tfType =
-      'azurerm_mssql_managed_instance_transparent_data_encryption';
-
   AzurermMssqlManagedInstanceTransparentDataEncryption(
     super.localName, {
     TfArg<bool>? autoRotationEnabled,
@@ -32,6 +29,9 @@ final class AzurermMssqlManagedInstanceTransparentDataEncryption
            'managed_instance_id': managedInstanceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_mssql_managed_instance_transparent_data_encryption';
 
   @override
   Set<String> get sensitiveFields =>

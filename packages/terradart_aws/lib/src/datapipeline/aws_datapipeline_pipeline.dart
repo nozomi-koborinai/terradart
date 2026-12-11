@@ -7,8 +7,6 @@ const Set<String> _awsDatapipelinePipelineSensitive = <String>{};
 
 /// Factory wrapper for `aws_datapipeline_pipeline`.
 final class AwsDatapipelinePipeline extends Resource {
-  static const String tfType = 'aws_datapipeline_pipeline';
-
   AwsDatapipelinePipeline(
     super.localName, {
     TfArg<String>? description,
@@ -28,6 +26,8 @@ final class AwsDatapipelinePipeline extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_datapipeline_pipeline';
 
   @override
   Set<String> get sensitiveFields => _awsDatapipelinePipelineSensitive;

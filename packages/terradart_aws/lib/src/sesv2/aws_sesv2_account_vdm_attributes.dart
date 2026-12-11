@@ -112,8 +112,6 @@ extension type const Sesv2AccountVdmAttributesOptimizedSharedDelivery._(
 
 /// Factory wrapper for `aws_sesv2_account_vdm_attributes`.
 final class AwsSesv2AccountVdmAttributes extends Resource {
-  static const String tfType = 'aws_sesv2_account_vdm_attributes';
-
   AwsSesv2AccountVdmAttributes(
     super.localName, {
     TfArg<String>? region,
@@ -137,6 +135,8 @@ final class AwsSesv2AccountVdmAttributes extends Resource {
              'guardian_attributes': TfArg.literal(guardianAttributes.encode()),
          },
        );
+
+  static const String tfType = 'aws_sesv2_account_vdm_attributes';
 
   @override
   Set<String> get sensitiveFields => _awsSesv2AccountVdmAttributesSensitive;

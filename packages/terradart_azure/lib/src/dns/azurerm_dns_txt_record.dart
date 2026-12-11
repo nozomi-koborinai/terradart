@@ -24,8 +24,6 @@ final class DnsTxtRecord {
 ///
 /// Enables you to manage DNS TXT Records within Azure DNS.
 final class AzurermDnsTxtRecord extends Resource {
-  static const String tfType = 'azurerm_dns_txt_record';
-
   AzurermDnsTxtRecord(
     super.localName, {
     required TfArg<String> name,
@@ -49,6 +47,8 @@ final class AzurermDnsTxtRecord extends Resource {
            'record': TfArg.literal([for (final e in record) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_dns_txt_record';
 
   @override
   Set<String> get sensitiveFields => _azurermDnsTxtRecordSensitive;

@@ -28,9 +28,6 @@ _googleNetworkSecurityMirroringEndpointGroupAssociationSensitive = <String>{};
 /// path. **Never** wire into apply-smoke.
 final class GoogleNetworkSecurityMirroringEndpointGroupAssociation
     extends Resource {
-  static const String tfType =
-      'google_network_security_mirroring_endpoint_group_association';
-
   GoogleNetworkSecurityMirroringEndpointGroupAssociation(
     super.localName, {
     required TfArg<String> location,
@@ -57,6 +54,9 @@ final class GoogleNetworkSecurityMirroringEndpointGroupAssociation
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType =
+      'google_network_security_mirroring_endpoint_group_association';
 
   @override
   Set<String> get sensitiveFields =>

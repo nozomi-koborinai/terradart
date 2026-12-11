@@ -20,8 +20,6 @@ final class BedrockInferenceProfileModelSource {
 
 /// Factory wrapper for `aws_bedrock_inference_profile`.
 final class AwsBedrockInferenceProfile extends Resource {
-  static const String tfType = 'aws_bedrock_inference_profile';
-
   AwsBedrockInferenceProfile(
     super.localName, {
     TfArg<String>? description,
@@ -46,6 +44,8 @@ final class AwsBedrockInferenceProfile extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrock_inference_profile';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockInferenceProfileSensitive;

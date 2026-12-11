@@ -10,8 +10,6 @@ const Set<String> _googleMonitoringAppEngineServiceSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleMonitoringAppEngineService extends Data {
-  static const String tfType = 'google_monitoring_app_engine_service';
-
   DataGoogleMonitoringAppEngineService(
     super.localName, {
     required TfArg<String> moduleId,
@@ -23,6 +21,8 @@ final class DataGoogleMonitoringAppEngineService extends Data {
          terraformType: tfType,
          argMap: {'module_id': moduleId, 'project': ?project},
        );
+
+  static const String tfType = 'google_monitoring_app_engine_service';
 
   @override
   Set<String> get sensitiveFields => _googleMonitoringAppEngineServiceSensitive;

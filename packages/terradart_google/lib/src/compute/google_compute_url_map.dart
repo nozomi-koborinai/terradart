@@ -2285,8 +2285,6 @@ final class ComputeUrlMapHeaders {
 /// Composition pattern: extends `Resource` for
 /// runtime behavior.
 final class GoogleComputeUrlMap extends Resource {
-  static const String tfType = 'google_compute_url_map';
-
   GoogleComputeUrlMap(
     super.localName, {
     required TfArg<String> name,
@@ -2328,6 +2326,8 @@ final class GoogleComputeUrlMap extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_compute_url_map';
 
   @override
   Set<String> get sensitiveFields => _googleComputeUrlMapSensitive;

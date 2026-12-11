@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_traffic_manager_geographical_location.dart'
     show DataAzurermTrafficManagerGeographicalLocation;
 export 'src/data/azurerm_traffic_manager_profile.dart'

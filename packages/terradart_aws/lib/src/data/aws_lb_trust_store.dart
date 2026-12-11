@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../elb/aws_lb_trust_store.dart';
 
 /// Sensitive field paths for `aws_lb_trust_store`.
@@ -8,8 +9,6 @@ const Set<String> _awsLbTrustStoreSensitive = <String>{};
 
 /// Factory wrapper for `aws_lb_trust_store`.
 final class DataAwsLbTrustStore extends Data {
-  static const String tfType = 'aws_lb_trust_store';
-
   DataAwsLbTrustStore(
     super.localName, {
     TfArg<String>? arn,
@@ -23,13 +22,14 @@ final class DataAwsLbTrustStore extends Data {
          argMap: {'arn': ?arn, 'name': ?name, 'region': ?region},
        );
 
+  static const String tfType = 'aws_lb_trust_store';
+
   @override
   Set<String> get sensitiveFields => _awsLbTrustStoreSensitive;
 
   /// A reference to the `aws_lb_trust_store` this data source reads, for
   /// arguments typed `RefTo<AwsLbTrustStore>`.
-  RefTo<AwsLbTrustStore> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsLbTrustStore> get ref => refAs<AwsLbTrustStore>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

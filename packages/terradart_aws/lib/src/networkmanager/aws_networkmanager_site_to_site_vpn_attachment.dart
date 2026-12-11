@@ -8,8 +8,6 @@ const Set<String> _awsNetworkmanagerSiteToSiteVpnAttachmentSensitive =
 
 /// Factory wrapper for `aws_networkmanager_site_to_site_vpn_attachment`.
 final class AwsNetworkmanagerSiteToSiteVpnAttachment extends Resource {
-  static const String tfType = 'aws_networkmanager_site_to_site_vpn_attachment';
-
   AwsNetworkmanagerSiteToSiteVpnAttachment(
     super.localName, {
     required TfArg<String> coreNetworkId,
@@ -29,6 +27,8 @@ final class AwsNetworkmanagerSiteToSiteVpnAttachment extends Resource {
            'vpn_connection_arn': vpnConnectionArn,
          },
        );
+
+  static const String tfType = 'aws_networkmanager_site_to_site_vpn_attachment';
 
   @override
   Set<String> get sensitiveFields =>

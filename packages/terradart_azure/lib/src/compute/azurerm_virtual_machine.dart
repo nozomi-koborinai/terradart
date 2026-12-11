@@ -728,8 +728,6 @@ extension type const VirtualMachineOsType._(TfArg<String> _)
 ///
 /// Manages a Virtual Machine.
 final class AzurermVirtualMachine extends Resource {
-  static const String tfType = 'azurerm_virtual_machine';
-
   AzurermVirtualMachine(
     super.localName, {
     VirtualMachinePlacement? placement,
@@ -799,6 +797,8 @@ final class AzurermVirtualMachine extends Resource {
            'storage_os_disk': TfArg.literal(storageOsDisk.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_virtual_machine';
 
   @override
   Set<String> get sensitiveFields => _azurermVirtualMachineSensitive;

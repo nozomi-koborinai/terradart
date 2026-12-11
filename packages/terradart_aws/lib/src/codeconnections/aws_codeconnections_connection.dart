@@ -117,8 +117,6 @@ final class CodeconnectionsConnectionHostProviderType
 
 /// Factory wrapper for `aws_codeconnections_connection`.
 final class AwsCodeconnectionsConnection extends Resource {
-  static const String tfType = 'aws_codeconnections_connection';
-
   AwsCodeconnectionsConnection(
     super.localName, {
     CodeconnectionsConnectionHost? host,
@@ -138,6 +136,8 @@ final class AwsCodeconnectionsConnection extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_codeconnections_connection';
 
   @override
   Set<String> get sensitiveFields => _awsCodeconnectionsConnectionSensitive;

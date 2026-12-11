@@ -32,8 +32,6 @@ extension type const NetworksecuritymanagerTemplateFirewallType._(
 
 /// Factory wrapper for `aws_networksecuritymanager_template`.
 final class AwsNetworksecuritymanagerTemplate extends Resource {
-  static const String tfType = 'aws_networksecuritymanager_template';
-
   AwsNetworksecuritymanagerTemplate(
     super.localName, {
     TfArg<String>? description,
@@ -59,6 +57,8 @@ final class AwsNetworksecuritymanagerTemplate extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_networksecuritymanager_template';
 
   @override
   Set<String> get sensitiveFields =>

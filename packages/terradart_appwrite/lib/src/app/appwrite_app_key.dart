@@ -14,8 +14,6 @@ const Set<String> _appwriteAppKeySensitive = <String>{'secret'};
 /// X-Appwrite-App, to list the app's installations and create installation
 /// access tokens. Destroying it revokes it.
 final class AppwriteAppKey extends Resource {
-  static const String tfType = 'appwrite_app_key';
-
   AppwriteAppKey(
     super.localName, {
     required TfArg<String> appId,
@@ -28,6 +26,8 @@ final class AppwriteAppKey extends Resource {
          terraformType: tfType,
          argMap: {'app_id': appId, 'project_id': ?projectId?.encodeAs('id')},
        );
+
+  static const String tfType = 'appwrite_app_key';
 
   @override
   Set<String> get sensitiveFields => _appwriteAppKeySensitive;

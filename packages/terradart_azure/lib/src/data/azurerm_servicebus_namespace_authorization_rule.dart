@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../servicebus/azurerm_servicebus_namespace_authorization_rule.dart';
 
 /// Sensitive field paths for `azurerm_servicebus_namespace_authorization_rule`.
@@ -19,9 +20,6 @@ const Set<String> _azurermServicebusNamespaceAuthorizationRuleSensitive =
 /// Use this data source to access information about an existing ServiceBus
 /// Namespace Authorization Rule.
 final class DataAzurermServicebusNamespaceAuthorizationRule extends Data {
-  static const String tfType =
-      'azurerm_servicebus_namespace_authorization_rule';
-
   DataAzurermServicebusNamespaceAuthorizationRule(
     super.localName, {
     required TfArg<String> name,
@@ -34,6 +32,9 @@ final class DataAzurermServicebusNamespaceAuthorizationRule extends Data {
          argMap: {'name': name, 'namespace_id': namespaceId},
        );
 
+  static const String tfType =
+      'azurerm_servicebus_namespace_authorization_rule';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermServicebusNamespaceAuthorizationRuleSensitive;
@@ -41,7 +42,7 @@ final class DataAzurermServicebusNamespaceAuthorizationRule extends Data {
   /// A reference to the `azurerm_servicebus_namespace_authorization_rule` this data source reads, for
   /// arguments typed `RefTo<AzurermServicebusNamespaceAuthorizationRule>`.
   RefTo<AzurermServicebusNamespaceAuthorizationRule> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermServicebusNamespaceAuthorizationRule>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

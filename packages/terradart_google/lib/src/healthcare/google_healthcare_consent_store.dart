@@ -13,8 +13,6 @@ const Set<String> _googleHealthcareConsentStoreSensitive = <String>{};
 /// The Consent Management API is a tool for tracking user consents and the
 /// documentation associated with the consents.
 final class GoogleHealthcareConsentStore extends Resource {
-  static const String tfType = 'google_healthcare_consent_store';
-
   GoogleHealthcareConsentStore(
     super.localName, {
     required TfArg<String> name,
@@ -36,6 +34,8 @@ final class GoogleHealthcareConsentStore extends Resource {
            'labels': ?labels,
          },
        );
+
+  static const String tfType = 'google_healthcare_consent_store';
 
   @override
   Set<String> get sensitiveFields => _googleHealthcareConsentStoreSensitive;

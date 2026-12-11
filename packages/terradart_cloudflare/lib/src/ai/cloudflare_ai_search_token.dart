@@ -14,8 +14,6 @@ const Set<String> _cloudflareAiSearchTokenSensitive = <String>{'cf_api_key'};
 /// - `AI Search Metadata Read` - `AI Search Read` - `AI Search Write` - `Auto
 /// Rag Read` - `Auto Rag Write`
 final class CloudflareAiSearchToken extends Resource {
-  static const String tfType = 'cloudflare_ai_search_token';
-
   CloudflareAiSearchToken(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -37,6 +35,8 @@ final class CloudflareAiSearchToken extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType = 'cloudflare_ai_search_token';
 
   @override
   Set<String> get sensitiveFields => _cloudflareAiSearchTokenSensitive;

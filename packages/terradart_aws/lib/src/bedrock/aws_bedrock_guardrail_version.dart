@@ -7,8 +7,6 @@ const Set<String> _awsBedrockGuardrailVersionSensitive = <String>{};
 
 /// Factory wrapper for `aws_bedrock_guardrail_version`.
 final class AwsBedrockGuardrailVersion extends Resource {
-  static const String tfType = 'aws_bedrock_guardrail_version';
-
   AwsBedrockGuardrailVersion(
     super.localName, {
     TfArg<String>? description,
@@ -28,6 +26,8 @@ final class AwsBedrockGuardrailVersion extends Resource {
            'skip_destroy': ?skipDestroy,
          },
        );
+
+  static const String tfType = 'aws_bedrock_guardrail_version';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockGuardrailVersionSensitive;

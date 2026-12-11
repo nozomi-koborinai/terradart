@@ -143,8 +143,6 @@ final class VertexAiIndexEndpointDeployedIndexAuthProvider {
 /// );
 /// ```
 final class GoogleVertexAiIndexEndpointDeployedIndex extends Resource {
-  static const String tfType = 'google_vertex_ai_index_endpoint_deployed_index';
-
   GoogleVertexAiIndexEndpointDeployedIndex(
     super.localName, {
     required TfArg<String> deployedIndexId,
@@ -185,6 +183,8 @@ final class GoogleVertexAiIndexEndpointDeployedIndex extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_vertex_ai_index_endpoint_deployed_index';
 
   @override
   Set<String> get sensitiveFields =>

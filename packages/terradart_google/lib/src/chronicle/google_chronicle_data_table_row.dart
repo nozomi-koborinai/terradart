@@ -20,8 +20,6 @@ const Set<String> _googleChronicleDataTableRowSensitive = <String>{};
 ///
 /// Enable `chronicle.googleapis.com` before apply. [values] is required.
 final class GoogleChronicleDataTableRow extends Resource {
-  static const String tfType = 'google_chronicle_data_table_row';
-
   GoogleChronicleDataTableRow(
     super.localName, {
     required TfArg<String> dataTableId,
@@ -47,6 +45,8 @@ final class GoogleChronicleDataTableRow extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_data_table_row';
 
   @override
   Set<String> get sensitiveFields => _googleChronicleDataTableRowSensitive;

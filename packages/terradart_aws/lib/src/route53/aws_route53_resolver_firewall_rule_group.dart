@@ -7,8 +7,6 @@ const Set<String> _awsRoute53ResolverFirewallRuleGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53_resolver_firewall_rule_group`.
 final class AwsRoute53ResolverFirewallRuleGroup extends Resource {
-  static const String tfType = 'aws_route53_resolver_firewall_rule_group';
-
   AwsRoute53ResolverFirewallRuleGroup(
     super.localName, {
     required TfArg<String> name,
@@ -22,6 +20,8 @@ final class AwsRoute53ResolverFirewallRuleGroup extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
+
+  static const String tfType = 'aws_route53_resolver_firewall_rule_group';
 
   @override
   Set<String> get sensitiveFields =>

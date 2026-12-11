@@ -116,8 +116,6 @@ final class SentinelAlertRuleAnomalyDuplicateThresholdObservation {
 
 /// Factory wrapper for `azurerm_sentinel_alert_rule_anomaly_duplicate`.
 final class AzurermSentinelAlertRuleAnomalyDuplicate extends Resource {
-  static const String tfType = 'azurerm_sentinel_alert_rule_anomaly_duplicate';
-
   AzurermSentinelAlertRuleAnomalyDuplicate(
     super.localName, {
     required TfArg<String> builtInRuleId,
@@ -163,6 +161,8 @@ final class AzurermSentinelAlertRuleAnomalyDuplicate extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_sentinel_alert_rule_anomaly_duplicate';
 
   @override
   Set<String> get sensitiveFields =>

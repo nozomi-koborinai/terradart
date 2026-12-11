@@ -2,7 +2,6 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show
         GoogleComputeNetwork,
@@ -1095,8 +1094,6 @@ final class ComputeInstanceFromMachineImageWorkloadIdentityConfig {
 
 /// Factory wrapper for `google_compute_instance_from_machine_image`.
 final class GoogleComputeInstanceFromMachineImage extends Resource {
-  static const String tfType = 'google_compute_instance_from_machine_image';
-
   GoogleComputeInstanceFromMachineImage(
     super.localName, {
     TfArg<bool>? allowStoppingForUpdate,
@@ -1217,6 +1214,8 @@ final class GoogleComputeInstanceFromMachineImage extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_compute_instance_from_machine_image';
 
   @override
   Set<String> get sensitiveFields =>

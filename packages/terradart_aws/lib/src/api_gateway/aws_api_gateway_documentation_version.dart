@@ -7,8 +7,6 @@ const Set<String> _awsApiGatewayDocumentationVersionSensitive = <String>{};
 
 /// Factory wrapper for `aws_api_gateway_documentation_version`.
 final class AwsApiGatewayDocumentationVersion extends Resource {
-  static const String tfType = 'aws_api_gateway_documentation_version';
-
   AwsApiGatewayDocumentationVersion(
     super.localName, {
     TfArg<String>? description,
@@ -28,6 +26,8 @@ final class AwsApiGatewayDocumentationVersion extends Resource {
            'version': version,
          },
        );
+
+  static const String tfType = 'aws_api_gateway_documentation_version';
 
   @override
   Set<String> get sensitiveFields =>

@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_access_service_token.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_access_service_token.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_zero_trust_access_service_token`.
@@ -34,8 +35,6 @@ final class DataZeroTrustAccessServiceTokenFilter {
 /// `Individual Access Service Token Admin` - `Individual Access Service Token
 /// Read` - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustAccessServiceToken extends Data {
-  static const String tfType = 'cloudflare_zero_trust_access_service_token';
-
   DataCloudflareZeroTrustAccessServiceToken(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -55,6 +54,8 @@ final class DataCloudflareZeroTrustAccessServiceToken extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_zero_trust_access_service_token';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustAccessServiceTokenSensitive;
@@ -62,7 +63,7 @@ final class DataCloudflareZeroTrustAccessServiceToken extends Data {
   /// A reference to the `cloudflare_zero_trust_access_service_token` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustAccessServiceToken>`.
   RefTo<CloudflareZeroTrustAccessServiceToken> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustAccessServiceToken>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

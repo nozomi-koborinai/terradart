@@ -192,8 +192,6 @@ final class LightsailDistributionOrigin {
 
 /// Factory wrapper for `aws_lightsail_distribution`.
 final class AwsLightsailDistribution extends Resource {
-  static const String tfType = 'aws_lightsail_distribution';
-
   AwsLightsailDistribution(
     super.localName, {
     required TfArg<String> bundleId,
@@ -235,6 +233,8 @@ final class AwsLightsailDistribution extends Resource {
            'origin': TfArg.literal(origin.encode()),
          },
        );
+
+  static const String tfType = 'aws_lightsail_distribution';
 
   @override
   Set<String> get sensitiveFields => _awsLightsailDistributionSensitive;

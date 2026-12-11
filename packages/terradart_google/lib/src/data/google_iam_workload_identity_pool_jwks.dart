@@ -10,8 +10,6 @@ const Set<String> _googleIamWorkloadIdentityPoolJwksSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleIamWorkloadIdentityPoolJwks extends Data {
-  static const String tfType = 'google_iam_workload_identity_pool_jwks';
-
   DataGoogleIamWorkloadIdentityPoolJwks(
     super.localName, {
     required TfArg<String> resourceName,
@@ -19,6 +17,8 @@ final class DataGoogleIamWorkloadIdentityPoolJwks extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'resource_name': resourceName});
+
+  static const String tfType = 'google_iam_workload_identity_pool_jwks';
 
   @override
   Set<String> get sensitiveFields =>

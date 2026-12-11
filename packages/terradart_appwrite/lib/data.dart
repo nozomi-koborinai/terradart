@@ -7,6 +7,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/appwrite_analytics_property.dart'
     show DataAppwriteAnalyticsProperty;
 export 'src/data/appwrite_auth_team.dart' show DataAppwriteAuthTeam;

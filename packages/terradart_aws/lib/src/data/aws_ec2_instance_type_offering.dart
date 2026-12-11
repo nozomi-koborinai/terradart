@@ -28,8 +28,6 @@ final class DataEc2InstanceTypeOfferingFilter {
 
 /// Factory wrapper for `aws_ec2_instance_type_offering`.
 final class DataAwsEc2InstanceTypeOffering extends Data {
-  static const String tfType = 'aws_ec2_instance_type_offering';
-
   DataAwsEc2InstanceTypeOffering(
     super.localName, {
     TfArg<String>? locationType,
@@ -49,6 +47,8 @@ final class DataAwsEc2InstanceTypeOffering extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ec2_instance_type_offering';
 
   @override
   Set<String> get sensitiveFields => _awsEc2InstanceTypeOfferingSensitive;

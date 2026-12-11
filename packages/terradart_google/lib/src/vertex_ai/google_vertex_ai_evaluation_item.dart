@@ -508,8 +508,6 @@ final class VertexAiEvaluationItemProperty {
 /// An evaluation item represents a single prompt and optional model/candidate
 /// responses, ground truth, and rubrics for evaluation in Vertex AI.
 final class GoogleVertexAiEvaluationItem extends Resource {
-  static const String tfType = 'google_vertex_ai_evaluation_item';
-
   GoogleVertexAiEvaluationItem(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -537,6 +535,8 @@ final class GoogleVertexAiEvaluationItem extends Resource {
            'region': region,
          },
        );
+
+  static const String tfType = 'google_vertex_ai_evaluation_item';
 
   @override
   Set<String> get sensitiveFields => _googleVertexAiEvaluationItemSensitive;

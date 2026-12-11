@@ -21,8 +21,6 @@ const Set<String> _googleVmwareengineExternalAddressSensitive = <String>{};
 /// Enable `vmwareengine.googleapis.com` via [GoogleProjectService] before
 /// apply.
 final class GoogleVmwareengineExternalAddress extends Resource {
-  static const String tfType = 'google_vmwareengine_external_address';
-
   GoogleVmwareengineExternalAddress(
     super.localName, {
     required TfArg<String> name,
@@ -42,6 +40,8 @@ final class GoogleVmwareengineExternalAddress extends Resource {
            'description': ?description,
          },
        );
+
+  static const String tfType = 'google_vmwareengine_external_address';
 
   @override
   Set<String> get sensitiveFields =>

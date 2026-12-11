@@ -42,8 +42,6 @@ final class ContainerAnalysisNoteIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleContainerAnalysisNoteIamMember] for additive grants.
 final class GoogleContainerAnalysisNoteIamBinding extends Resource {
-  static const String tfType = 'google_container_analysis_note_iam_binding';
-
   GoogleContainerAnalysisNoteIamBinding(
     super.localName, {
     required RefTo<GoogleContainerAnalysisNote> note,
@@ -66,6 +64,8 @@ final class GoogleContainerAnalysisNoteIamBinding extends Resource {
            'project': ?(project ?? note.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_container_analysis_note_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

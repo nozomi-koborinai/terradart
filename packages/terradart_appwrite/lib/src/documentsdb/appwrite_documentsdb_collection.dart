@@ -13,8 +13,6 @@ const Set<String> _appwriteDocumentsdbCollectionSensitive = <String>{};
 /// Manages a collection in an Appwrite DocumentsDB database. A DocumentsDB
 /// collection stores schemaless JSON documents.
 final class AppwriteDocumentsdbCollection extends Resource {
-  static const String tfType = 'appwrite_documentsdb_collection';
-
   AppwriteDocumentsdbCollection(
     super.localName, {
     TfArg<String>? attributes,
@@ -40,6 +38,8 @@ final class AppwriteDocumentsdbCollection extends Resource {
            'project_id': ?projectId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'appwrite_documentsdb_collection';
 
   @override
   Set<String> get sensitiveFields => _appwriteDocumentsdbCollectionSensitive;

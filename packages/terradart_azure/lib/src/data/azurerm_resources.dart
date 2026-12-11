@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_resources`.
@@ -10,8 +11,6 @@ const Set<String> _azurermResourcesSensitive = <String>{};
 ///
 /// Use this data source to access information about existing resources.
 final class DataAzurermResources extends Data {
-  static const String tfType = 'azurerm_resources';
-
   DataAzurermResources(
     super.localName, {
     TfArg<String>? name,
@@ -30,6 +29,8 @@ final class DataAzurermResources extends Data {
            'type': ?type,
          },
        );
+
+  static const String tfType = 'azurerm_resources';
 
   @override
   Set<String> get sensitiveFields => _azurermResourcesSensitive;

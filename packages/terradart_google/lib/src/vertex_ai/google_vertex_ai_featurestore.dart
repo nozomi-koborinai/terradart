@@ -134,8 +134,6 @@ final class VertexAiFeaturestoreScaling {
 /// );
 /// ```
 final class GoogleVertexAiFeaturestore extends Resource {
-  static const String tfType = 'google_vertex_ai_featurestore';
-
   GoogleVertexAiFeaturestore(
     super.localName, {
     TfArg<String>? name,
@@ -165,6 +163,8 @@ final class GoogleVertexAiFeaturestore extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_vertex_ai_featurestore';
 
   @override
   Set<String> get sensitiveFields => _googleVertexAiFeaturestoreSensitive;

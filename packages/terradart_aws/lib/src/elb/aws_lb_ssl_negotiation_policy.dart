@@ -28,8 +28,6 @@ final class LbSslNegotiationPolicyAttribute {
 
 /// Factory wrapper for `aws_lb_ssl_negotiation_policy`.
 final class AwsLbSslNegotiationPolicy extends Resource {
-  static const String tfType = 'aws_lb_ssl_negotiation_policy';
-
   AwsLbSslNegotiationPolicy(
     super.localName, {
     required TfArg<num> lbPort,
@@ -56,6 +54,8 @@ final class AwsLbSslNegotiationPolicy extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_lb_ssl_negotiation_policy';
 
   @override
   Set<String> get sensitiveFields => _awsLbSslNegotiationPolicySensitive;

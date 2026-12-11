@@ -10,8 +10,6 @@ const Set<String> _googleComputeReservationSubBlockSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeReservationSubBlock extends Data {
-  static const String tfType = 'google_compute_reservation_sub_block';
-
   DataGoogleComputeReservationSubBlock(
     super.localName, {
     required TfArg<String> name,
@@ -32,6 +30,8 @@ final class DataGoogleComputeReservationSubBlock extends Data {
            'zone': ?zone,
          },
        );
+
+  static const String tfType = 'google_compute_reservation_sub_block';
 
   @override
   Set<String> get sensitiveFields => _googleComputeReservationSubBlockSensitive;

@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../account/cloudflare_sso_connector.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../account/cloudflare_sso_connector.dart';
 
 /// Sensitive field paths for `cloudflare_sso_connector`.
 const Set<String> _cloudflareSsoConnectorSensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _cloudflareSsoConnectorSensitive = <String>{};
 ///
 /// - `SSO Connector Read`
 final class DataCloudflareSsoConnector extends Data {
-  static const String tfType = 'cloudflare_sso_connector';
-
   DataCloudflareSsoConnector(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -30,13 +29,14 @@ final class DataCloudflareSsoConnector extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_sso_connector';
+
   @override
   Set<String> get sensitiveFields => _cloudflareSsoConnectorSensitive;
 
   /// A reference to the `cloudflare_sso_connector` this data source reads, for
   /// arguments typed `RefTo<CloudflareSsoConnector>`.
-  RefTo<CloudflareSsoConnector> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareSsoConnector> get ref => refAs<CloudflareSsoConnector>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

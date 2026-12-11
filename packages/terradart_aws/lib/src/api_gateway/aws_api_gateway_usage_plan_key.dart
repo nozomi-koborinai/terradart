@@ -7,8 +7,6 @@ const Set<String> _awsApiGatewayUsagePlanKeySensitive = <String>{};
 
 /// Factory wrapper for `aws_api_gateway_usage_plan_key`.
 final class AwsApiGatewayUsagePlanKey extends Resource {
-  static const String tfType = 'aws_api_gateway_usage_plan_key';
-
   AwsApiGatewayUsagePlanKey(
     super.localName, {
     required TfArg<String> keyId,
@@ -28,6 +26,8 @@ final class AwsApiGatewayUsagePlanKey extends Resource {
            'usage_plan_id': usagePlanId,
          },
        );
+
+  static const String tfType = 'aws_api_gateway_usage_plan_key';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewayUsagePlanKeySensitive;

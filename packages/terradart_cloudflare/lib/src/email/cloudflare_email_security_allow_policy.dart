@@ -53,8 +53,6 @@ extension type const EmailSecurityAllowPolicyPatternType._(TfArg<String> _)
 /// `is_sender`, `is_spoof` and `is_recipient` inputs (end of life
 /// 2026-07-01) are not exposed.
 final class CloudflareEmailSecurityAllowPolicy extends Resource {
-  static const String tfType = 'cloudflare_email_security_allow_policy';
-
   CloudflareEmailSecurityAllowPolicy(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -84,6 +82,8 @@ final class CloudflareEmailSecurityAllowPolicy extends Resource {
            'comments': ?comments,
          },
        );
+
+  static const String tfType = 'cloudflare_email_security_allow_policy';
 
   @override
   Set<String> get sensitiveFields =>

@@ -384,8 +384,6 @@ final class ApigeeApiProductOperationGroupOperations {
 /// `0136-18C1-DD41` **$1.025/h**). Debt-only on `terradart-validate`.
 /// **Never** wire into apply-smoke.
 final class GoogleApigeeApiProduct extends Resource {
-  static const String tfType = 'google_apigee_api_product';
-
   GoogleApigeeApiProduct(
     super.localName, {
     required TfArg<String> name,
@@ -441,6 +439,8 @@ final class GoogleApigeeApiProduct extends Resource {
              'grpc_operation_group': TfArg.literal(grpcOperationGroup.encode()),
          },
        );
+
+  static const String tfType = 'google_apigee_api_product';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeApiProductSensitive;

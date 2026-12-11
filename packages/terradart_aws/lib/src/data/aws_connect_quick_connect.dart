@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../connect/aws_connect_quick_connect.dart';
 
 /// Sensitive field paths for `aws_connect_quick_connect`.
@@ -8,8 +9,6 @@ const Set<String> _awsConnectQuickConnectSensitive = <String>{};
 
 /// Factory wrapper for `aws_connect_quick_connect`.
 final class DataAwsConnectQuickConnect extends Data {
-  static const String tfType = 'aws_connect_quick_connect';
-
   DataAwsConnectQuickConnect(
     super.localName, {
     required TfArg<String> instanceId,
@@ -31,13 +30,14 @@ final class DataAwsConnectQuickConnect extends Data {
          },
        );
 
+  static const String tfType = 'aws_connect_quick_connect';
+
   @override
   Set<String> get sensitiveFields => _awsConnectQuickConnectSensitive;
 
   /// A reference to the `aws_connect_quick_connect` this data source reads, for
   /// arguments typed `RefTo<AwsConnectQuickConnect>`.
-  RefTo<AwsConnectQuickConnect> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsConnectQuickConnect> get ref => refAs<AwsConnectQuickConnect>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

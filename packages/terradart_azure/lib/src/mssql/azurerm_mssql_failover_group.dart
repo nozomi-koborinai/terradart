@@ -54,8 +54,6 @@ extension type const MssqlFailoverGroupMode._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_mssql_failover_group`.
 final class AzurermMssqlFailoverGroup extends Resource {
-  static const String tfType = 'azurerm_mssql_failover_group';
-
   AzurermMssqlFailoverGroup(
     super.localName, {
     TfArg<List<String>>? databases,
@@ -87,6 +85,8 @@ final class AzurermMssqlFailoverGroup extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'azurerm_mssql_failover_group';
 
   @override
   Set<String> get sensitiveFields => _azurermMssqlFailoverGroupSensitive;

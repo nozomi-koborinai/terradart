@@ -7,8 +7,6 @@ const Set<String> _awsS3vectorsVectorBucketPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_s3vectors_vector_bucket_policy`.
 final class AwsS3vectorsVectorBucketPolicy extends Resource {
-  static const String tfType = 'aws_s3vectors_vector_bucket_policy';
-
   AwsS3vectorsVectorBucketPolicy(
     super.localName, {
     required TfArg<String> policy,
@@ -26,6 +24,8 @@ final class AwsS3vectorsVectorBucketPolicy extends Resource {
            'vector_bucket_arn': vectorBucketArn,
          },
        );
+
+  static const String tfType = 'aws_s3vectors_vector_bucket_policy';
 
   @override
   Set<String> get sensitiveFields => _awsS3vectorsVectorBucketPolicySensitive;

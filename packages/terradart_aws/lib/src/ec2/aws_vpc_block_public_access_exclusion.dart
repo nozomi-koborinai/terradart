@@ -112,8 +112,6 @@ final class VpcBlockPublicAccessExclusionTargetVpcId
 
 /// Factory wrapper for `aws_vpc_block_public_access_exclusion`.
 final class AwsVpcBlockPublicAccessExclusion extends Resource {
-  static const String tfType = 'aws_vpc_block_public_access_exclusion';
-
   AwsVpcBlockPublicAccessExclusion(
     super.localName, {
     required VpcBlockPublicAccessExclusionInternetGatewayExclusionMode
@@ -134,6 +132,8 @@ final class AwsVpcBlockPublicAccessExclusion extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_vpc_block_public_access_exclusion';
 
   @override
   Set<String> get sensitiveFields => _awsVpcBlockPublicAccessExclusionSensitive;

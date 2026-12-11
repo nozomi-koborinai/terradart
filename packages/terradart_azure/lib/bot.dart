@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/bot/azurerm_bot_channel_alexa.dart' show AzurermBotChannelAlexa;
 export 'src/bot/azurerm_bot_channel_direct_line_speech.dart'
     show AzurermBotChannelDirectLineSpeech;

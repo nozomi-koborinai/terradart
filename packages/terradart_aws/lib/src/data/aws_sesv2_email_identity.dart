@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../sesv2/aws_sesv2_email_identity.dart';
 
 /// Sensitive field paths for `aws_sesv2_email_identity`.
@@ -8,8 +9,6 @@ const Set<String> _awsSesv2EmailIdentitySensitive = <String>{};
 
 /// Factory wrapper for `aws_sesv2_email_identity`.
 final class DataAwsSesv2EmailIdentity extends Data {
-  static const String tfType = 'aws_sesv2_email_identity';
-
   DataAwsSesv2EmailIdentity(
     super.localName, {
     required TfArg<String> emailIdentity,
@@ -27,13 +26,14 @@ final class DataAwsSesv2EmailIdentity extends Data {
          },
        );
 
+  static const String tfType = 'aws_sesv2_email_identity';
+
   @override
   Set<String> get sensitiveFields => _awsSesv2EmailIdentitySensitive;
 
   /// A reference to the `aws_sesv2_email_identity` this data source reads, for
   /// arguments typed `RefTo<AwsSesv2EmailIdentity>`.
-  RefTo<AwsSesv2EmailIdentity> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsSesv2EmailIdentity> get ref => refAs<AwsSesv2EmailIdentity>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

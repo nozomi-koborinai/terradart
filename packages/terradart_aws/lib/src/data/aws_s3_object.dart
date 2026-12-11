@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../s3/aws_s3_object.dart';
+
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3/aws_s3_object.dart';
 
 /// Sensitive field paths for `aws_s3_object`.
 const Set<String> _awsS3ObjectSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3_object`.
 final class DataAwsS3Object extends Data {
-  static const String tfType = 'aws_s3_object';
-
   DataAwsS3Object(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -38,13 +37,14 @@ final class DataAwsS3Object extends Data {
          },
        );
 
+  static const String tfType = 'aws_s3_object';
+
   @override
   Set<String> get sensitiveFields => _awsS3ObjectSensitive;
 
   /// A reference to the `aws_s3_object` this data source reads, for
   /// arguments typed `RefTo<AwsS3Object>`.
-  RefTo<AwsS3Object> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsS3Object> get ref => refAs<AwsS3Object>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

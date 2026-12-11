@@ -7,8 +7,6 @@ const Set<String> _awsQuicksightUserCustomPermissionSensitive = <String>{};
 
 /// Factory wrapper for `aws_quicksight_user_custom_permission`.
 final class AwsQuicksightUserCustomPermission extends Resource {
-  static const String tfType = 'aws_quicksight_user_custom_permission';
-
   AwsQuicksightUserCustomPermission(
     super.localName, {
     TfArg<String>? awsAccountId,
@@ -30,6 +28,8 @@ final class AwsQuicksightUserCustomPermission extends Resource {
            'user_name': userName,
          },
        );
+
+  static const String tfType = 'aws_quicksight_user_custom_permission';
 
   @override
   Set<String> get sensitiveFields =>

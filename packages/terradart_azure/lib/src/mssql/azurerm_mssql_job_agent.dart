@@ -43,8 +43,6 @@ final class MssqlJobAgentIdentity {
 ///
 /// Manages an Elastic Job Agent.
 final class AzurermMssqlJobAgent extends Resource {
-  static const String tfType = 'azurerm_mssql_job_agent';
-
   AzurermMssqlJobAgent(
     super.localName, {
     required TfArg<String> databaseId,
@@ -68,6 +66,8 @@ final class AzurermMssqlJobAgent extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_mssql_job_agent';
 
   @override
   Set<String> get sensitiveFields => _azurermMssqlJobAgentSensitive;

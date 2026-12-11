@@ -350,8 +350,6 @@ final class ZeroTrustCasbIntegrationChatgptStandardApiKey {
 /// Creates and manages a CASB integration. Exactly one vendor and exactly one
 /// authentication method must be configured.
 final class CloudflareZeroTrustCasbIntegration extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_casb_integration';
-
   CloudflareZeroTrustCasbIntegration(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -392,6 +390,8 @@ final class CloudflareZeroTrustCasbIntegration extends Resource {
            if (openai != null) 'openai': TfArg.literal(openai.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_casb_integration';
 
   @override
   Set<String> get sensitiveFields =>

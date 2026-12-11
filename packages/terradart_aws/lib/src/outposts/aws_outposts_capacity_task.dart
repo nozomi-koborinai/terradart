@@ -66,8 +66,6 @@ final class OutpostsCapacityTaskInstancesToExclude {
 
 /// Factory wrapper for `aws_outposts_capacity_task`.
 final class AwsOutpostsCapacityTask extends Resource {
-  static const String tfType = 'aws_outposts_capacity_task';
-
   AwsOutpostsCapacityTask(
     super.localName, {
     TfArg<String>? assetId,
@@ -100,6 +98,8 @@ final class AwsOutpostsCapacityTask extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_outposts_capacity_task';
 
   @override
   Set<String> get sensitiveFields => _awsOutpostsCapacityTaskSensitive;

@@ -192,8 +192,6 @@ final class NetworkServicesAgentGatewayEgress {
 /// Enable `networkservices.googleapis.com` (and Agent Registry) before
 /// apply.
 final class GoogleNetworkServicesAgentGateway extends Resource {
-  static const String tfType = 'google_network_services_agent_gateway';
-
   GoogleNetworkServicesAgentGateway(
     super.localName, {
     required TfArg<String> name,
@@ -226,6 +224,8 @@ final class GoogleNetworkServicesAgentGateway extends Resource {
            deployment.blockKey: TfArg.literal([deployment.encode()]),
          },
        );
+
+  static const String tfType = 'google_network_services_agent_gateway';
 
   @override
   Set<String> get sensitiveFields =>

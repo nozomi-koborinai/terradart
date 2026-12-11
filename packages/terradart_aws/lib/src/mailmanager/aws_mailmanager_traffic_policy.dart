@@ -592,8 +592,6 @@ extension type const MailmanagerTrafficPolicyTlsExpressionAttribute._(
 
 /// Factory wrapper for `aws_mailmanager_traffic_policy`.
 final class AwsMailmanagerTrafficPolicy extends Resource {
-  static const String tfType = 'aws_mailmanager_traffic_policy';
-
   AwsMailmanagerTrafficPolicy(
     super.localName, {
     required MailmanagerTrafficPolicyDefaultAction defaultAction,
@@ -620,6 +618,8 @@ final class AwsMailmanagerTrafficPolicy extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_mailmanager_traffic_policy';
 
   @override
   Set<String> get sensitiveFields => _awsMailmanagerTrafficPolicySensitive;

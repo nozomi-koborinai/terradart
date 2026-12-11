@@ -599,8 +599,6 @@ final class KendraDataSourcePreExtractionHookConfiguration {
 
 /// Factory wrapper for `aws_kendra_data_source`.
 final class AwsKendraDataSource extends Resource {
-  static const String tfType = 'aws_kendra_data_source';
-
   AwsKendraDataSource(
     super.localName, {
     TfArg<String>? description,
@@ -639,6 +637,8 @@ final class AwsKendraDataSource extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_kendra_data_source';
 
   @override
   Set<String> get sensitiveFields => _awsKendraDataSourceSensitive;

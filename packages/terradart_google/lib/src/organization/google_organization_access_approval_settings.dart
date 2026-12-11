@@ -683,8 +683,6 @@ extension type const OrganizationAccessApprovalSettingsEnrollmentLevel._(
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleOrganizationAccessApprovalSettings extends Resource {
-  static const String tfType = 'google_organization_access_approval_settings';
-
   GoogleOrganizationAccessApprovalSettings(
     super.localName, {
     TfArg<String>? activeKeyVersion,
@@ -709,6 +707,8 @@ final class GoogleOrganizationAccessApprovalSettings extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'google_organization_access_approval_settings';
 
   @override
   Set<String> get sensitiveFields =>

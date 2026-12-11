@@ -7,8 +7,6 @@ const Set<String> _awsEcrPullThroughCacheRuleSensitive = <String>{};
 
 /// Factory wrapper for `aws_ecr_pull_through_cache_rule`.
 final class AwsEcrPullThroughCacheRule extends Resource {
-  static const String tfType = 'aws_ecr_pull_through_cache_rule';
-
   AwsEcrPullThroughCacheRule(
     super.localName, {
     TfArg<String>? credentialArn,
@@ -32,6 +30,8 @@ final class AwsEcrPullThroughCacheRule extends Resource {
            'upstream_repository_prefix': ?upstreamRepositoryPrefix,
          },
        );
+
+  static const String tfType = 'aws_ecr_pull_through_cache_rule';
 
   @override
   Set<String> get sensitiveFields => _awsEcrPullThroughCacheRuleSensitive;

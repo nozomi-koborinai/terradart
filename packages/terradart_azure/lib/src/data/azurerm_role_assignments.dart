@@ -7,8 +7,6 @@ const Set<String> _azurermRoleAssignmentsSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_role_assignments`.
 final class DataAzurermRoleAssignments extends Data {
-  static const String tfType = 'azurerm_role_assignments';
-
   DataAzurermRoleAssignments(
     super.localName, {
     TfArg<bool>? limitAtScope,
@@ -27,6 +25,8 @@ final class DataAzurermRoleAssignments extends Data {
            'tenant_id': ?tenantId,
          },
        );
+
+  static const String tfType = 'azurerm_role_assignments';
 
   @override
   Set<String> get sensitiveFields => _azurermRoleAssignmentsSensitive;

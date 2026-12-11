@@ -226,8 +226,6 @@ extension type const RedisCacheDataPersistenceAuthenticationMethod._(
 ///
 /// Manages a Redis Cache.
 final class AzurermRedisCache extends Resource {
-  static const String tfType = 'azurerm_redis_cache';
-
   AzurermRedisCache(
     super.localName, {
     TfArg<bool>? accessKeysAuthenticationEnabled,
@@ -288,6 +286,8 @@ final class AzurermRedisCache extends Resource {
              'redis_configuration': TfArg.literal(redisConfiguration.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_redis_cache';
 
   @override
   Set<String> get sensitiveFields => _azurermRedisCacheSensitive;

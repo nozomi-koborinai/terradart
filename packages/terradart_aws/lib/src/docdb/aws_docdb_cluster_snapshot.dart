@@ -7,8 +7,6 @@ const Set<String> _awsDocdbClusterSnapshotSensitive = <String>{};
 
 /// Factory wrapper for `aws_docdb_cluster_snapshot`.
 final class AwsDocdbClusterSnapshot extends Resource {
-  static const String tfType = 'aws_docdb_cluster_snapshot';
-
   AwsDocdbClusterSnapshot(
     super.localName, {
     required TfArg<String> dbClusterIdentifier,
@@ -26,6 +24,8 @@ final class AwsDocdbClusterSnapshot extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_docdb_cluster_snapshot';
 
   @override
   Set<String> get sensitiveFields => _awsDocdbClusterSnapshotSensitive;

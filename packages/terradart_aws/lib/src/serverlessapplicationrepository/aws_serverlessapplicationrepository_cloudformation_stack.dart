@@ -52,9 +52,6 @@ extension type const ServerlessapplicationrepositoryCloudformationStackCapabilit
 /// Factory wrapper for `aws_serverlessapplicationrepository_cloudformation_stack`.
 final class AwsServerlessapplicationrepositoryCloudformationStack
     extends Resource {
-  static const String tfType =
-      'aws_serverlessapplicationrepository_cloudformation_stack';
-
   AwsServerlessapplicationrepositoryCloudformationStack(
     super.localName, {
     required TfArg<String> applicationId,
@@ -81,6 +78,9 @@ final class AwsServerlessapplicationrepositoryCloudformationStack
            'tags': ?tags,
          },
        );
+
+  static const String tfType =
+      'aws_serverlessapplicationrepository_cloudformation_stack';
 
   @override
   Set<String> get sensitiveFields =>

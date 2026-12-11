@@ -338,8 +338,6 @@ final class BedrockagentcoreEvaluatorNumerical {
 
 /// Factory wrapper for `aws_bedrockagentcore_evaluator`.
 final class AwsBedrockagentcoreEvaluator extends Resource {
-  static const String tfType = 'aws_bedrockagentcore_evaluator';
-
   AwsBedrockagentcoreEvaluator(
     super.localName, {
     TfArg<String>? description,
@@ -368,6 +366,8 @@ final class AwsBedrockagentcoreEvaluator extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrockagentcore_evaluator';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockagentcoreEvaluatorSensitive;

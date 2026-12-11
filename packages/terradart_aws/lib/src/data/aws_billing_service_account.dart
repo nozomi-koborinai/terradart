@@ -7,14 +7,14 @@ const Set<String> _awsBillingServiceAccountSensitive = <String>{};
 
 /// Factory wrapper for `aws_billing_service_account`.
 final class DataAwsBillingServiceAccount extends Data {
-  static const String tfType = 'aws_billing_service_account';
-
   DataAwsBillingServiceAccount(
     super.localName, {
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {});
+
+  static const String tfType = 'aws_billing_service_account';
 
   @override
   Set<String> get sensitiveFields => _awsBillingServiceAccountSensitive;

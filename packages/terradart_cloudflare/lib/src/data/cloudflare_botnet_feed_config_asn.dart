@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_botnet_feed_config_asn`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareBotnetFeedConfigAsnSensitive = <String>{};
 ///
 /// - `DDoS Botnet Feed Read` - `DDoS Botnet Feed Write`
 final class DataCloudflareBotnetFeedConfigAsn extends Data {
-  static const String tfType = 'cloudflare_botnet_feed_config_asn';
-
   DataCloudflareBotnetFeedConfigAsn(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -24,6 +23,8 @@ final class DataCloudflareBotnetFeedConfigAsn extends Data {
          terraformType: tfType,
          argMap: {'account_id': ?accountId?.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_botnet_feed_config_asn';
 
   @override
   Set<String> get sensitiveFields => _cloudflareBotnetFeedConfigAsnSensitive;

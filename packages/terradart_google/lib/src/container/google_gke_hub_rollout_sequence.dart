@@ -116,8 +116,6 @@ final class GkeHubRolloutSequenceClusterSelector {
 ///
 /// RolloutSequence defines the desired order of upgrades.
 final class GoogleGkeHubRolloutSequence extends Resource {
-  static const String tfType = 'google_gke_hub_rollout_sequence';
-
   GoogleGkeHubRolloutSequence(
     super.localName, {
     required TfArg<String> rolloutSequenceId,
@@ -149,6 +147,8 @@ final class GoogleGkeHubRolloutSequence extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gke_hub_rollout_sequence';
 
   @override
   Set<String> get sensitiveFields => _googleGkeHubRolloutSequenceSensitive;

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_accountaccess_entitlements`.
@@ -84,8 +85,6 @@ final class DataAccountaccessEntitlementsIdentityCenter {
 
 /// Factory wrapper for `aws_accountaccess_entitlements`.
 final class DataAwsAccountaccessEntitlements extends Data {
-  static const String tfType = 'aws_accountaccess_entitlements';
-
   DataAwsAccountaccessEntitlements(
     super.localName, {
     required TfArg<String> applicationArn,
@@ -103,6 +102,8 @@ final class DataAwsAccountaccessEntitlements extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_accountaccess_entitlements';
 
   @override
   Set<String> get sensitiveFields => _awsAccountaccessEntitlementsSensitive;

@@ -735,8 +735,6 @@ extension type const NetappVolumeTierAction._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleNetappVolume extends Resource {
-  static const String tfType = 'google_netapp_volume';
-
   GoogleNetappVolume(
     super.localName, {
     required TfArg<String> name,
@@ -819,6 +817,8 @@ final class GoogleNetappVolume extends Resource {
              'tiering_policy': TfArg.literal(tieringPolicy.encode()),
          },
        );
+
+  static const String tfType = 'google_netapp_volume';
 
   @override
   Set<String> get sensitiveFields => _googleNetappVolumeSensitive;

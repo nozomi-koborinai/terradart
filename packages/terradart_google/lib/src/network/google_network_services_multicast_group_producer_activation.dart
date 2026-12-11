@@ -24,9 +24,6 @@ _googleNetworkServicesMulticastGroupProducerActivationSensitive = <String>{};
 /// billed from activation. **Never** wire into apply-smoke.
 final class GoogleNetworkServicesMulticastGroupProducerActivation
     extends Resource {
-  static const String tfType =
-      'google_network_services_multicast_group_producer_activation';
-
   GoogleNetworkServicesMulticastGroupProducerActivation(
     super.localName, {
     required TfArg<String> location,
@@ -55,6 +52,9 @@ final class GoogleNetworkServicesMulticastGroupProducerActivation
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType =
+      'google_network_services_multicast_group_producer_activation';
 
   @override
   Set<String> get sensitiveFields =>

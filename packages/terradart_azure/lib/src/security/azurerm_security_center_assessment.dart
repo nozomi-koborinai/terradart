@@ -34,8 +34,6 @@ final class SecurityCenterAssessmentStatus {
 ///
 /// Manages the Security Center Assessment for Azure Security Center.
 final class AzurermSecurityCenterAssessment extends Resource {
-  static const String tfType = 'azurerm_security_center_assessment';
-
   AzurermSecurityCenterAssessment(
     super.localName, {
     TfArg<Map<String, String>>? additionalData,
@@ -55,6 +53,8 @@ final class AzurermSecurityCenterAssessment extends Resource {
            'status': TfArg.literal(status.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_security_center_assessment';
 
   @override
   Set<String> get sensitiveFields => _azurermSecurityCenterAssessmentSensitive;

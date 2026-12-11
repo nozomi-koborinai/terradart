@@ -35,8 +35,6 @@ final class KmsCryptoKeyIamMemberCondition {
 
 /// Factory wrapper for `google_kms_crypto_key_iam_member`.
 final class GoogleKmsCryptoKeyIamMember extends Resource {
-  static const String tfType = 'google_kms_crypto_key_iam_member';
-
   GoogleKmsCryptoKeyIamMember(
     super.localName, {
     required RefTo<GoogleKmsCryptoKey> cryptoKey,
@@ -57,6 +55,8 @@ final class GoogleKmsCryptoKeyIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_kms_crypto_key_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleKmsCryptoKeyIamMemberSensitive;

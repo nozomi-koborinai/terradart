@@ -7,8 +7,6 @@ const Set<String> _awsSsmPatchGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_ssm_patch_group`.
 final class AwsSsmPatchGroup extends Resource {
-  static const String tfType = 'aws_ssm_patch_group';
-
   AwsSsmPatchGroup(
     super.localName, {
     required TfArg<String> baselineId,
@@ -26,6 +24,8 @@ final class AwsSsmPatchGroup extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_ssm_patch_group';
 
   @override
   Set<String> get sensitiveFields => _awsSsmPatchGroupSensitive;

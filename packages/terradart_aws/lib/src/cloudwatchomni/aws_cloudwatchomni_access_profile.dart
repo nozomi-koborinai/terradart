@@ -7,8 +7,6 @@ const Set<String> _awsCloudwatchomniAccessProfileSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudwatchomni_access_profile`.
 final class AwsCloudwatchomniAccessProfile extends Resource {
-  static const String tfType = 'aws_cloudwatchomni_access_profile';
-
   AwsCloudwatchomniAccessProfile(
     super.localName, {
     TfArg<String>? description,
@@ -28,6 +26,8 @@ final class AwsCloudwatchomniAccessProfile extends Resource {
            'space_id': spaceId,
          },
        );
+
+  static const String tfType = 'aws_cloudwatchomni_access_profile';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchomniAccessProfileSensitive;

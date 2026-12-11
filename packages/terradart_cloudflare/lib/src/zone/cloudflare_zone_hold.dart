@@ -32,8 +32,6 @@ const Set<String> _cloudflareZoneHoldSensitive = <String>{};
 /// Security Center Insights Write` - `Zone Security Insights Partner Assets
 /// Read` - `Zone Settings Read` - `Zone Settings Write` - `Zone Write`
 final class CloudflareZoneHold extends Resource {
-  static const String tfType = 'cloudflare_zone_hold';
-
   CloudflareZoneHold(
     super.localName, {
     TfArg<String>? holdAfter,
@@ -51,6 +49,8 @@ final class CloudflareZoneHold extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_zone_hold';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZoneHoldSensitive;

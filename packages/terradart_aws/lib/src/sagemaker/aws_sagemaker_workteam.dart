@@ -195,8 +195,6 @@ extension type const SagemakerWorkteamVpcSourceIp._(TfArg<String> _)
 
 /// Factory wrapper for `aws_sagemaker_workteam`.
 final class AwsSagemakerWorkteam extends Resource {
-  static const String tfType = 'aws_sagemaker_workteam';
-
   AwsSagemakerWorkteam(
     super.localName, {
     required TfArg<String> description,
@@ -232,6 +230,8 @@ final class AwsSagemakerWorkteam extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_workteam';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerWorkteamSensitive;

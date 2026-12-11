@@ -34,8 +34,6 @@ extension type const EksAccessEntryType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_eks_access_entry`.
 final class AwsEksAccessEntry extends Resource {
-  static const String tfType = 'aws_eks_access_entry';
-
   AwsEksAccessEntry(
     super.localName, {
     required TfArg<String> clusterName,
@@ -61,6 +59,8 @@ final class AwsEksAccessEntry extends Resource {
            'user_name': ?userName,
          },
        );
+
+  static const String tfType = 'aws_eks_access_entry';
 
   @override
   Set<String> get sensitiveFields => _awsEksAccessEntrySensitive;

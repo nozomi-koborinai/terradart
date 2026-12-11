@@ -23,8 +23,6 @@ extension type const VpcEncryptionControlMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_vpc_encryption_control`.
 final class AwsVpcEncryptionControl extends Resource {
-  static const String tfType = 'aws_vpc_encryption_control';
-
   AwsVpcEncryptionControl(
     super.localName, {
     TfArg<String>? egressOnlyInternetGatewayExclusion,
@@ -61,6 +59,8 @@ final class AwsVpcEncryptionControl extends Resource {
            'vpc_peering_exclusion': ?vpcPeeringExclusion,
          },
        );
+
+  static const String tfType = 'aws_vpc_encryption_control';
 
   @override
   Set<String> get sensitiveFields => _awsVpcEncryptionControlSensitive;

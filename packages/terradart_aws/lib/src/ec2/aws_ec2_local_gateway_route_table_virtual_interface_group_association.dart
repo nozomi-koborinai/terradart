@@ -10,9 +10,6 @@ _awsEc2LocalGatewayRouteTableVirtualInterfaceGroupAssociationSensitive =
 /// Factory wrapper for `aws_ec2_local_gateway_route_table_virtual_interface_group_association`.
 final class AwsEc2LocalGatewayRouteTableVirtualInterfaceGroupAssociation
     extends Resource {
-  static const String tfType =
-      'aws_ec2_local_gateway_route_table_virtual_interface_group_association';
-
   AwsEc2LocalGatewayRouteTableVirtualInterfaceGroupAssociation(
     super.localName, {
     required TfArg<String> localGatewayRouteTableId,
@@ -33,6 +30,9 @@ final class AwsEc2LocalGatewayRouteTableVirtualInterfaceGroupAssociation
            'tags': ?tags,
          },
        );
+
+  static const String tfType =
+      'aws_ec2_local_gateway_route_table_virtual_interface_group_association';
 
   @override
   Set<String> get sensitiveFields =>

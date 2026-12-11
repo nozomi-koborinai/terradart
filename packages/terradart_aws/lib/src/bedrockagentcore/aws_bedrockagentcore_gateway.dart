@@ -663,8 +663,6 @@ final class BedrockagentcoreGatewayStreamingConfiguration {
 
 /// Factory wrapper for `aws_bedrockagentcore_gateway`.
 final class AwsBedrockagentcoreGateway extends Resource {
-  static const String tfType = 'aws_bedrockagentcore_gateway';
-
   AwsBedrockagentcoreGateway(
     super.localName, {
     required BedrockagentcoreGatewayAuthorizerType authorizerType,
@@ -717,6 +715,8 @@ final class AwsBedrockagentcoreGateway extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrockagentcore_gateway';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockagentcoreGatewaySensitive;

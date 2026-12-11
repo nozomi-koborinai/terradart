@@ -32,8 +32,6 @@ extension type const TransferCertificateUsage._(TfArg<String> _)
 
 /// Factory wrapper for `aws_transfer_certificate`.
 final class AwsTransferCertificate extends Resource {
-  static const String tfType = 'aws_transfer_certificate';
-
   AwsTransferCertificate(
     super.localName, {
     required Sensitive<String> certificate,
@@ -59,6 +57,8 @@ final class AwsTransferCertificate extends Resource {
            'usage': usage,
          },
        );
+
+  static const String tfType = 'aws_transfer_certificate';
 
   @override
   Set<String> get sensitiveFields => _awsTransferCertificateSensitive;

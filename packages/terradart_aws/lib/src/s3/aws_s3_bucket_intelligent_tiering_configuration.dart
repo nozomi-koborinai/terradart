@@ -98,9 +98,6 @@ extension type const S3BucketIntelligentTieringConfigurationAccessTier._(
 
 /// Factory wrapper for `aws_s3_bucket_intelligent_tiering_configuration`.
 final class AwsS3BucketIntelligentTieringConfiguration extends Resource {
-  static const String tfType =
-      'aws_s3_bucket_intelligent_tiering_configuration';
-
   AwsS3BucketIntelligentTieringConfiguration(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -124,6 +121,9 @@ final class AwsS3BucketIntelligentTieringConfiguration extends Resource {
            'tiering': TfArg.literal([for (final e in tiering) e.encode()]),
          },
        );
+
+  static const String tfType =
+      'aws_s3_bucket_intelligent_tiering_configuration';
 
   @override
   Set<String> get sensitiveFields =>

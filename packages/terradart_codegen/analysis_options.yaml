@@ -3,12 +3,4 @@ include: ../analysis_options.yaml
 analyzer:
   exclude:
     # Golden files are expected emitter output, consumed by string equality.
-    # They contain `# ignore` directives and other stylistic markers that the
-    # analyser would otherwise flag.
     - 'test/golden/**'
-
-# Hand-written package (no wrap-generated wrappers, which emit directive
-# sections in emitter order).
-linter:
-  rules:
-    - directives_ordering

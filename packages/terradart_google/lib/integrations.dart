@@ -6,6 +6,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/integrations/google_integrations_auth_config.dart'
     show
         GoogleIntegrationsAuthConfig,

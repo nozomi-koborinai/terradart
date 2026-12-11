@@ -25,8 +25,6 @@ final class ConnectBotAssociationLexBot {
 
 /// Factory wrapper for `aws_connect_bot_association`.
 final class AwsConnectBotAssociation extends Resource {
-  static const String tfType = 'aws_connect_bot_association';
-
   AwsConnectBotAssociation(
     super.localName, {
     required TfArg<String> instanceId,
@@ -44,6 +42,8 @@ final class AwsConnectBotAssociation extends Resource {
            'lex_bot': TfArg.literal(lexBot.encode()),
          },
        );
+
+  static const String tfType = 'aws_connect_bot_association';
 
   @override
   Set<String> get sensitiveFields => _awsConnectBotAssociationSensitive;

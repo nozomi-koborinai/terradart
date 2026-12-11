@@ -8,8 +8,6 @@ const Set<String> _awsBedrockagentcoreAgentRuntimeEndpointSensitive =
 
 /// Factory wrapper for `aws_bedrockagentcore_agent_runtime_endpoint`.
 final class AwsBedrockagentcoreAgentRuntimeEndpoint extends Resource {
-  static const String tfType = 'aws_bedrockagentcore_agent_runtime_endpoint';
-
   AwsBedrockagentcoreAgentRuntimeEndpoint(
     super.localName, {
     required TfArg<String> agentRuntimeId,
@@ -33,6 +31,8 @@ final class AwsBedrockagentcoreAgentRuntimeEndpoint extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_bedrockagentcore_agent_runtime_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

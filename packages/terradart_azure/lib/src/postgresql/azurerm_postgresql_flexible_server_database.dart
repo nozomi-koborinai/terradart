@@ -10,8 +10,6 @@ const Set<String> _azurermPostgresqlFlexibleServerDatabaseSensitive =
 ///
 /// Manages a PostgreSQL Flexible Server Database.
 final class AzurermPostgresqlFlexibleServerDatabase extends Resource {
-  static const String tfType = 'azurerm_postgresql_flexible_server_database';
-
   AzurermPostgresqlFlexibleServerDatabase(
     super.localName, {
     TfArg<String>? charset,
@@ -31,6 +29,8 @@ final class AzurermPostgresqlFlexibleServerDatabase extends Resource {
            'server_id': serverId,
          },
        );
+
+  static const String tfType = 'azurerm_postgresql_flexible_server_database';
 
   @override
   Set<String> get sensitiveFields =>

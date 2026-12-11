@@ -25,8 +25,6 @@ extension type const TagsTagKeyPurpose._(TfArg<String> _)
 ///
 /// A TagKey, used to group a set of TagValues.
 final class GoogleTagsTagKey extends Resource {
-  static const String tfType = 'google_tags_tag_key';
-
   GoogleTagsTagKey(
     super.localName, {
     required TfArg<String> shortName,
@@ -52,6 +50,8 @@ final class GoogleTagsTagKey extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_tags_tag_key';
 
   @override
   Set<String> get sensitiveFields => _googleTagsTagKeySensitive;

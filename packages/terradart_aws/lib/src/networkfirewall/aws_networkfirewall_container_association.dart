@@ -73,8 +73,6 @@ final class NetworkfirewallContainerAssociationAttributeFilter {
 
 /// Factory wrapper for `aws_networkfirewall_container_association`.
 final class AwsNetworkfirewallContainerAssociation extends Resource {
-  static const String tfType = 'aws_networkfirewall_container_association';
-
   AwsNetworkfirewallContainerAssociation(
     super.localName, {
     required TfArg<String> containerAssociationName,
@@ -102,6 +100,8 @@ final class AwsNetworkfirewallContainerAssociation extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_networkfirewall_container_association';
 
   @override
   Set<String> get sensitiveFields =>

@@ -159,8 +159,6 @@ final class SpringCloudConnectionSecretStore {
 
 /// Factory wrapper for `azurerm_spring_cloud_connection`.
 final class AzurermSpringCloudConnection extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_connection';
-
   AzurermSpringCloudConnection(
     super.localName, {
     SpringCloudConnectionClientType? clientType,
@@ -187,6 +185,8 @@ final class AzurermSpringCloudConnection extends Resource {
              'secret_store': TfArg.literal(secretStore.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_connection';
 
   @override
   Set<String> get sensitiveFields => _azurermSpringCloudConnectionSensitive;

@@ -766,8 +766,6 @@ extension type const CdnFrontdoorFirewallPolicyRuleAction._(TfArg<String> _)
 ///
 /// Manages a Front Door (standard/premium) Firewall Policy instance.
 final class AzurermCdnFrontdoorFirewallPolicy extends Resource {
-  static const String tfType = 'azurerm_cdn_frontdoor_firewall_policy';
-
   AzurermCdnFrontdoorFirewallPolicy(
     super.localName, {
     TfArg<num>? captchaCookieExpirationInMinutes,
@@ -818,6 +816,8 @@ final class AzurermCdnFrontdoorFirewallPolicy extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_cdn_frontdoor_firewall_policy';
 
   @override
   Set<String> get sensitiveFields =>

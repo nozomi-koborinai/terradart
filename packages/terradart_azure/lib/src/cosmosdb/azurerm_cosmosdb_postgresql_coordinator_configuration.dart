@@ -8,9 +8,6 @@ const Set<String> _azurermCosmosdbPostgresqlCoordinatorConfigurationSensitive =
 
 /// Factory wrapper for `azurerm_cosmosdb_postgresql_coordinator_configuration`.
 final class AzurermCosmosdbPostgresqlCoordinatorConfiguration extends Resource {
-  static const String tfType =
-      'azurerm_cosmosdb_postgresql_coordinator_configuration';
-
   AzurermCosmosdbPostgresqlCoordinatorConfiguration(
     super.localName, {
     required TfArg<String> clusterId,
@@ -24,6 +21,9 @@ final class AzurermCosmosdbPostgresqlCoordinatorConfiguration extends Resource {
          terraformType: tfType,
          argMap: {'cluster_id': clusterId, 'name': name, 'value': value},
        );
+
+  static const String tfType =
+      'azurerm_cosmosdb_postgresql_coordinator_configuration';
 
   @override
   Set<String> get sensitiveFields =>

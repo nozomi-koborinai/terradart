@@ -25,8 +25,6 @@ final class DataEc2CoipPoolFilter {
 
 /// Factory wrapper for `aws_ec2_coip_pool`.
 final class DataAwsEc2CoipPool extends Data {
-  static const String tfType = 'aws_ec2_coip_pool';
-
   DataAwsEc2CoipPool(
     super.localName, {
     TfArg<String>? localGatewayRouteTableId,
@@ -48,6 +46,8 @@ final class DataAwsEc2CoipPool extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ec2_coip_pool';
 
   @override
   Set<String> get sensitiveFields => _awsEc2CoipPoolSensitive;

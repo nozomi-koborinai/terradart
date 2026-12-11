@@ -103,8 +103,6 @@ final class MedialiveMultiplexProgramStatmuxSettings {
 
 /// Factory wrapper for `aws_medialive_multiplex_program`.
 final class AwsMedialiveMultiplexProgram extends Resource {
-  static const String tfType = 'aws_medialive_multiplex_program';
-
   AwsMedialiveMultiplexProgram(
     super.localName, {
     required TfArg<String> multiplexId,
@@ -127,6 +125,8 @@ final class AwsMedialiveMultiplexProgram extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_medialive_multiplex_program';
 
   @override
   Set<String> get sensitiveFields => _awsMedialiveMultiplexProgramSensitive;

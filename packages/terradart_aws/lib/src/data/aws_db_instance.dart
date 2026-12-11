@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../db/aws_db_instance.dart';
 
 /// Sensitive field paths for `aws_db_instance`.
@@ -8,8 +9,6 @@ const Set<String> _awsDbInstanceSensitive = <String>{};
 
 /// Factory wrapper for `aws_db_instance`.
 final class DataAwsDbInstance extends Data {
-  static const String tfType = 'aws_db_instance';
-
   DataAwsDbInstance(
     super.localName, {
     TfArg<String>? dbInstanceIdentifier,
@@ -27,13 +26,14 @@ final class DataAwsDbInstance extends Data {
          },
        );
 
+  static const String tfType = 'aws_db_instance';
+
   @override
   Set<String> get sensitiveFields => _awsDbInstanceSensitive;
 
   /// A reference to the `aws_db_instance` this data source reads, for
   /// arguments typed `RefTo<AwsDbInstance>`.
-  RefTo<AwsDbInstance> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsDbInstance> get ref => refAs<AwsDbInstance>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

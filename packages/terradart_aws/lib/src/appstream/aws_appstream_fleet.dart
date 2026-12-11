@@ -99,8 +99,6 @@ final class AppstreamFleetVpcConfig {
 
 /// Factory wrapper for `aws_appstream_fleet`.
 final class AwsAppstreamFleet extends Resource {
-  static const String tfType = 'aws_appstream_fleet';
-
   AwsAppstreamFleet(
     super.localName, {
     TfArg<String>? description,
@@ -153,6 +151,8 @@ final class AwsAppstreamFleet extends Resource {
              'vpc_config': TfArg.literal(vpcConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_appstream_fleet';
 
   @override
   Set<String> get sensitiveFields => _awsAppstreamFleetSensitive;

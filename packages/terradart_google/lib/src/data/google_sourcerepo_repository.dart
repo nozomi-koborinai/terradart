@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../sourcerepo/google_sourcerepo_repository.dart';
 
 /// Sensitive field paths for `google_sourcerepo_repository`.
@@ -11,8 +12,6 @@ const Set<String> _googleSourcerepoRepositorySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleSourcerepoRepository extends Data {
-  static const String tfType = 'google_sourcerepo_repository';
-
   DataGoogleSourcerepoRepository(
     super.localName, {
     required TfArg<String> name,
@@ -25,13 +24,15 @@ final class DataGoogleSourcerepoRepository extends Data {
          argMap: {'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_sourcerepo_repository';
+
   @override
   Set<String> get sensitiveFields => _googleSourcerepoRepositorySensitive;
 
   /// A reference to the `google_sourcerepo_repository` this data source reads, for
   /// arguments typed `RefTo<GoogleSourcerepoRepository>`.
   RefTo<GoogleSourcerepoRepository> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleSourcerepoRepository>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

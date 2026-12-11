@@ -120,8 +120,6 @@ extension type const NetworkEndpointGroupType._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleComputeNetworkEndpointGroup extends Resource {
-  static const String tfType = 'google_compute_network_endpoint_group';
-
   GoogleComputeNetworkEndpointGroup(
     super.localName, {
     required TfArg<String> name,
@@ -149,6 +147,8 @@ final class GoogleComputeNetworkEndpointGroup extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_network_endpoint_group';
 
   @override
   Set<String> get sensitiveFields =>

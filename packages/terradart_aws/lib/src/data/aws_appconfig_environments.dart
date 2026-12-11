@@ -7,8 +7,6 @@ const Set<String> _awsAppconfigEnvironmentsSensitive = <String>{};
 
 /// Factory wrapper for `aws_appconfig_environments`.
 final class DataAwsAppconfigEnvironments extends Data {
-  static const String tfType = 'aws_appconfig_environments';
-
   DataAwsAppconfigEnvironments(
     super.localName, {
     required TfArg<String> applicationId,
@@ -20,6 +18,8 @@ final class DataAwsAppconfigEnvironments extends Data {
          terraformType: tfType,
          argMap: {'application_id': applicationId, 'region': ?region},
        );
+
+  static const String tfType = 'aws_appconfig_environments';
 
   @override
   Set<String> get sensitiveFields => _awsAppconfigEnvironmentsSensitive;

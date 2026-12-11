@@ -35,8 +35,6 @@ final class TagsTagKeyIamMemberCondition {
 
 /// Factory wrapper for `google_tags_tag_key_iam_member`.
 final class GoogleTagsTagKeyIamMember extends Resource {
-  static const String tfType = 'google_tags_tag_key_iam_member';
-
   GoogleTagsTagKeyIamMember(
     super.localName, {
     required RefTo<GoogleTagsTagKey> tagKey,
@@ -57,6 +55,8 @@ final class GoogleTagsTagKeyIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_tags_tag_key_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleTagsTagKeyIamMemberSensitive;

@@ -651,8 +651,6 @@ final class Cloudfunctions2FunctionVersions {
 /// );
 /// ```
 final class GoogleCloudfunctions2Function extends Resource {
-  static const String tfType = 'google_cloudfunctions2_function';
-
   GoogleCloudfunctions2Function(
     super.localName, {
     required TfArg<String> name,
@@ -685,6 +683,8 @@ final class GoogleCloudfunctions2Function extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_cloudfunctions2_function';
 
   @override
   Set<String> get sensitiveFields => _googleCloudfunctions2FunctionSensitive;

@@ -111,8 +111,6 @@ extension type const GlobalAddressIpVersion._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleComputeGlobalAddress extends Resource {
-  static const String tfType = 'google_compute_global_address';
-
   GoogleComputeGlobalAddress(
     super.localName, {
     required TfArg<String> name,
@@ -144,6 +142,8 @@ final class GoogleComputeGlobalAddress extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_global_address';
 
   @override
   Set<String> get sensitiveFields => _googleComputeGlobalAddressSensitive;

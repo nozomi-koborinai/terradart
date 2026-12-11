@@ -7,8 +7,6 @@ const Set<String> _awsDxConnectionAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_dx_connection_association`.
 final class AwsDxConnectionAssociation extends Resource {
-  static const String tfType = 'aws_dx_connection_association';
-
   AwsDxConnectionAssociation(
     super.localName, {
     required TfArg<String> connectionId,
@@ -26,6 +24,8 @@ final class AwsDxConnectionAssociation extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_dx_connection_association';
 
   @override
   Set<String> get sensitiveFields => _awsDxConnectionAssociationSensitive;

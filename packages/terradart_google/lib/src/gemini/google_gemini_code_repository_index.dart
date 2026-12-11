@@ -24,8 +24,6 @@ const Set<String> _googleGeminiCodeRepositoryIndexSensitive = <String>{};
 ///
 /// Enable `cloudaicompanion.googleapis.com` before apply.
 final class GoogleGeminiCodeRepositoryIndex extends Resource {
-  static const String tfType = 'google_gemini_code_repository_index';
-
   GoogleGeminiCodeRepositoryIndex(
     super.localName, {
     required TfArg<String> codeRepositoryIndexId,
@@ -51,6 +49,8 @@ final class GoogleGeminiCodeRepositoryIndex extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gemini_code_repository_index';
 
   @override
   Set<String> get sensitiveFields => _googleGeminiCodeRepositoryIndexSensitive;

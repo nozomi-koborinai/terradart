@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../accountaccess/aws_accountaccess_application.dart';
 
 /// Sensitive field paths for `aws_accountaccess_application`.
@@ -8,8 +9,6 @@ const Set<String> _awsAccountaccessApplicationSensitive = <String>{};
 
 /// Factory wrapper for `aws_accountaccess_application`.
 final class DataAwsAccountaccessApplication extends Data {
-  static const String tfType = 'aws_accountaccess_application';
-
   DataAwsAccountaccessApplication(
     super.localName, {
     TfArg<String>? arn,
@@ -27,13 +26,15 @@ final class DataAwsAccountaccessApplication extends Data {
          },
        );
 
+  static const String tfType = 'aws_accountaccess_application';
+
   @override
   Set<String> get sensitiveFields => _awsAccountaccessApplicationSensitive;
 
   /// A reference to the `aws_accountaccess_application` this data source reads, for
   /// arguments typed `RefTo<AwsAccountaccessApplication>`.
   RefTo<AwsAccountaccessApplication> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsAccountaccessApplication>();
 
   /// Reference to `created_at` attribute.
   TfRef<String> get createdAt => TfRef.attribute<String>(this, 'created_at');

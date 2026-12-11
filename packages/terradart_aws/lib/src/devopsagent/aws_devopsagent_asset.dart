@@ -184,8 +184,6 @@ final class DevopsagentAssetZip {
 
 /// Factory wrapper for `aws_devopsagent_asset`.
 final class AwsDevopsagentAsset extends Resource {
-  static const String tfType = 'aws_devopsagent_asset';
-
   AwsDevopsagentAsset(
     super.localName, {
     required TfArg<String> agentSpaceId,
@@ -208,6 +206,8 @@ final class AwsDevopsagentAsset extends Resource {
              'content': TfArg.literal([for (final e in content) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_devopsagent_asset';
 
   @override
   Set<String> get sensitiveFields => _awsDevopsagentAssetSensitive;

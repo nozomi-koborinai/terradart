@@ -2,7 +2,6 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show GoogleComputeBackendBucket, IamPrincipal;
 
@@ -40,8 +39,6 @@ final class ComputeBackendBucketIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleComputeBackendBucketIamMember] for additive grants.
 final class GoogleComputeBackendBucketIamBinding extends Resource {
-  static const String tfType = 'google_compute_backend_bucket_iam_binding';
-
   GoogleComputeBackendBucketIamBinding(
     super.localName, {
     required TfArg<List<IamPrincipal>> members,
@@ -64,6 +61,8 @@ final class GoogleComputeBackendBucketIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_compute_backend_bucket_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

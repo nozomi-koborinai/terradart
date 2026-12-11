@@ -476,9 +476,6 @@ extension type const WorkloadsSapSingleNodeVirtualInstanceDataDiskVolumeName._(
 
 /// Factory wrapper for `azurerm_workloads_sap_single_node_virtual_instance`.
 final class AzurermWorkloadsSapSingleNodeVirtualInstance extends Resource {
-  static const String tfType =
-      'azurerm_workloads_sap_single_node_virtual_instance';
-
   AzurermWorkloadsSapSingleNodeVirtualInstance(
     super.localName, {
     required TfArg<String> appLocation,
@@ -519,6 +516,9 @@ final class AzurermWorkloadsSapSingleNodeVirtualInstance extends Resource {
            ),
          },
        );
+
+  static const String tfType =
+      'azurerm_workloads_sap_single_node_virtual_instance';
 
   @override
   Set<String> get sensitiveFields =>

@@ -85,8 +85,6 @@ extension type const DatabaseMigrationProjectTargetPlatform._(TfArg<String> _)
 ///
 /// Manages an Azure Database Migration Project.
 final class AzurermDatabaseMigrationProject extends Resource {
-  static const String tfType = 'azurerm_database_migration_project';
-
   AzurermDatabaseMigrationProject(
     super.localName, {
     required TfArg<String> location,
@@ -112,6 +110,8 @@ final class AzurermDatabaseMigrationProject extends Resource {
            'target_platform': targetPlatform,
          },
        );
+
+  static const String tfType = 'azurerm_database_migration_project';
 
   @override
   Set<String> get sensitiveFields => _azurermDatabaseMigrationProjectSensitive;

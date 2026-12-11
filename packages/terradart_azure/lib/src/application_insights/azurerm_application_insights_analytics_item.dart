@@ -64,8 +64,6 @@ extension type const ApplicationInsightsAnalyticsItemType._(TfArg<String> _)
 ///
 /// Manages an Application Insights Analytics Item component.
 final class AzurermApplicationInsightsAnalyticsItem extends Resource {
-  static const String tfType = 'azurerm_application_insights_analytics_item';
-
   AzurermApplicationInsightsAnalyticsItem(
     super.localName, {
     required TfArg<String> applicationInsightsId,
@@ -89,6 +87,8 @@ final class AzurermApplicationInsightsAnalyticsItem extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'azurerm_application_insights_analytics_item';
 
   @override
   Set<String> get sensitiveFields =>

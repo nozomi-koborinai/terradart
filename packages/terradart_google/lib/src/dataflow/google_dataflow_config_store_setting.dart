@@ -68,8 +68,6 @@ final class DataflowConfigStoreSettingBoolValue
 /// A regional Dataflow Config Store setting on a project, folder, or
 /// organization.
 final class GoogleDataflowConfigStoreSetting extends Resource {
-  static const String tfType = 'google_dataflow_config_store_setting';
-
   GoogleDataflowConfigStoreSetting(
     super.localName, {
     required TfArg<String> configStoreSettingId,
@@ -91,6 +89,8 @@ final class GoogleDataflowConfigStoreSetting extends Resource {
            'value': TfArg.literal(value.encode()),
          },
        );
+
+  static const String tfType = 'google_dataflow_config_store_setting';
 
   @override
   Set<String> get sensitiveFields => _googleDataflowConfigStoreSettingSensitive;

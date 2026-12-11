@@ -7,8 +7,6 @@ const Set<String> _awsLightsailDiskSensitive = <String>{};
 
 /// Factory wrapper for `aws_lightsail_disk`.
 final class AwsLightsailDisk extends Resource {
-  static const String tfType = 'aws_lightsail_disk';
-
   AwsLightsailDisk(
     super.localName, {
     required TfArg<String> availabilityZone,
@@ -30,6 +28,8 @@ final class AwsLightsailDisk extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_lightsail_disk';
 
   @override
   Set<String> get sensitiveFields => _awsLightsailDiskSensitive;

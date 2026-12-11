@@ -16,9 +16,6 @@ const Set<String> _googleNetworkSecurityAddressGroupIamPolicySensitive =
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleNetworkSecurityAddressGroupIamMember] for single-principal grants.
 final class GoogleNetworkSecurityAddressGroupIamPolicy extends Resource {
-  static const String tfType =
-      'google_network_security_address_group_iam_policy';
-
   GoogleNetworkSecurityAddressGroupIamPolicy(
     super.localName, {
     required RefTo<GoogleNetworkSecurityAddressGroup> addressGroup,
@@ -38,6 +35,9 @@ final class GoogleNetworkSecurityAddressGroupIamPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_network_security_address_group_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

@@ -183,8 +183,6 @@ final class SubnetIpv6NetmaskLength extends SubnetIpv6 {
 
 /// Factory wrapper for `aws_subnet`.
 final class AwsSubnet extends Resource {
-  static const String tfType = 'aws_subnet';
-
   AwsSubnet(
     super.localName, {
     TfArg<bool>? assignIpv6AddressOnCreation,
@@ -239,6 +237,8 @@ final class AwsSubnet extends Resource {
            'vpc_id': vpcId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_subnet';
 
   @override
   Set<String> get sensitiveFields => _awsSubnetSensitive;

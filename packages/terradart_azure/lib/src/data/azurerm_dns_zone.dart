@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dns/azurerm_dns_zone.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermDnsZoneSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_dns_zone`.
 final class DataAzurermDnsZone extends Data {
-  static const String tfType = 'azurerm_dns_zone';
-
   DataAzurermDnsZone(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,14 @@ final class DataAzurermDnsZone extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_dns_zone';
+
   @override
   Set<String> get sensitiveFields => _azurermDnsZoneSensitive;
 
   /// A reference to the `azurerm_dns_zone` this data source reads, for
   /// arguments typed `RefTo<AzurermDnsZone>`.
-  RefTo<AzurermDnsZone> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermDnsZone> get ref => refAs<AzurermDnsZone>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

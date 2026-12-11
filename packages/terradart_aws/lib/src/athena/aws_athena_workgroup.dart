@@ -445,8 +445,6 @@ extension type const AthenaWorkgroupEncryptionOption._(TfArg<String> _)
 
 /// Factory wrapper for `aws_athena_workgroup`.
 final class AwsAthenaWorkgroup extends Resource {
-  static const String tfType = 'aws_athena_workgroup';
-
   AwsAthenaWorkgroup(
     super.localName, {
     TfArg<String>? description,
@@ -473,6 +471,8 @@ final class AwsAthenaWorkgroup extends Resource {
              'configuration': TfArg.literal(configuration.encode()),
          },
        );
+
+  static const String tfType = 'aws_athena_workgroup';
 
   @override
   Set<String> get sensitiveFields => _awsAthenaWorkgroupSensitive;

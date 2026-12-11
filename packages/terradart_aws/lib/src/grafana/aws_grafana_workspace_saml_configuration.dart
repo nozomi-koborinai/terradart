@@ -7,8 +7,6 @@ const Set<String> _awsGrafanaWorkspaceSamlConfigurationSensitive = <String>{};
 
 /// Factory wrapper for `aws_grafana_workspace_saml_configuration`.
 final class AwsGrafanaWorkspaceSamlConfiguration extends Resource {
-  static const String tfType = 'aws_grafana_workspace_saml_configuration';
-
   AwsGrafanaWorkspaceSamlConfiguration(
     super.localName, {
     TfArg<List<String>>? adminRoleValues,
@@ -48,6 +46,8 @@ final class AwsGrafanaWorkspaceSamlConfiguration extends Resource {
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType = 'aws_grafana_workspace_saml_configuration';
 
   @override
   Set<String> get sensitiveFields =>

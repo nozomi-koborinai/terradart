@@ -129,8 +129,6 @@ final class DbOptionGroupOptionSettings {
 
 /// Factory wrapper for `aws_db_option_group`.
 final class AwsDbOptionGroup extends Resource {
-  static const String tfType = 'aws_db_option_group';
-
   AwsDbOptionGroup(
     super.localName, {
     required TfArg<String> engineName,
@@ -159,6 +157,8 @@ final class AwsDbOptionGroup extends Resource {
              'option': TfArg.literal([for (final e in option) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_db_option_group';
 
   @override
   Set<String> get sensitiveFields => _awsDbOptionGroupSensitive;

@@ -281,8 +281,6 @@ final class ClouddeployCustomTargetTypeRender {
 /// be referenced in a Cloud Deploy `Target` in order to facilitate deploying to
 /// other systems besides the supported runtimes.
 final class GoogleClouddeployCustomTargetType extends Resource {
-  static const String tfType = 'google_clouddeploy_custom_target_type';
-
   GoogleClouddeployCustomTargetType(
     super.localName, {
     required TfArg<String> name,
@@ -310,6 +308,8 @@ final class GoogleClouddeployCustomTargetType extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_clouddeploy_custom_target_type';
 
   @override
   Set<String> get sensitiveFields =>

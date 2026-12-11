@@ -134,8 +134,6 @@ extension type const GkeonpremBareMetalNodePoolEffect._(TfArg<String> _)
 /// Enable `gkeonprem.googleapis.com` before apply. [nodePoolConfig] is
 /// required.
 final class GoogleGkeonpremBareMetalNodePool extends Resource {
-  static const String tfType = 'google_gkeonprem_bare_metal_node_pool';
-
   GoogleGkeonpremBareMetalNodePool(
     super.localName, {
     required TfArg<String> name,
@@ -163,6 +161,8 @@ final class GoogleGkeonpremBareMetalNodePool extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gkeonprem_bare_metal_node_pool';
 
   @override
   Set<String> get sensitiveFields => _googleGkeonpremBareMetalNodePoolSensitive;

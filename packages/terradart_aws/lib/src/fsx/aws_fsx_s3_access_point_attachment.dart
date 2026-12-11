@@ -386,8 +386,6 @@ final class FsxS3AccessPointAttachmentVpcConfiguration {
 
 /// Factory wrapper for `aws_fsx_s3_access_point_attachment`.
 final class AwsFsxS3AccessPointAttachment extends Resource {
-  static const String tfType = 'aws_fsx_s3_access_point_attachment';
-
   AwsFsxS3AccessPointAttachment(
     super.localName, {
     required TfArg<String> name,
@@ -412,6 +410,8 @@ final class AwsFsxS3AccessPointAttachment extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_fsx_s3_access_point_attachment';
 
   @override
   Set<String> get sensitiveFields => _awsFsxS3AccessPointAttachmentSensitive;

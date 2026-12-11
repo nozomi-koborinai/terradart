@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../key_vault/azurerm_key_vault_key.dart';
+
 import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+import '../key_vault/azurerm_key_vault_key.dart';
 
 /// Sensitive field paths for `azurerm_key_vault_key`.
 const Set<String> _azurermKeyVaultKeySensitive = <String>{};
@@ -11,8 +12,6 @@ const Set<String> _azurermKeyVaultKeySensitive = <String>{};
 ///
 /// Use this data source to access information about an existing Key Vault Key.
 final class DataAzurermKeyVaultKey extends Data {
-  static const String tfType = 'azurerm_key_vault_key';
-
   DataAzurermKeyVaultKey(
     super.localName, {
     required RefTo<AzurermKeyVault> keyVaultId,
@@ -25,13 +24,14 @@ final class DataAzurermKeyVaultKey extends Data {
          argMap: {'key_vault_id': keyVaultId.encodeAs('id'), 'name': name},
        );
 
+  static const String tfType = 'azurerm_key_vault_key';
+
   @override
   Set<String> get sensitiveFields => _azurermKeyVaultKeySensitive;
 
   /// A reference to the `azurerm_key_vault_key` this data source reads, for
   /// arguments typed `RefTo<AzurermKeyVaultKey>`.
-  RefTo<AzurermKeyVaultKey> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermKeyVaultKey> get ref => refAs<AzurermKeyVaultKey>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

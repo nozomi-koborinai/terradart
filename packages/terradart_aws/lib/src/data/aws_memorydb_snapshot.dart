@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../memorydb/aws_memorydb_snapshot.dart';
 
 /// Sensitive field paths for `aws_memorydb_snapshot`.
@@ -8,8 +9,6 @@ const Set<String> _awsMemorydbSnapshotSensitive = <String>{};
 
 /// Factory wrapper for `aws_memorydb_snapshot`.
 final class DataAwsMemorydbSnapshot extends Data {
-  static const String tfType = 'aws_memorydb_snapshot';
-
   DataAwsMemorydbSnapshot(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsMemorydbSnapshot extends Data {
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_memorydb_snapshot';
+
   @override
   Set<String> get sensitiveFields => _awsMemorydbSnapshotSensitive;
 
   /// A reference to the `aws_memorydb_snapshot` this data source reads, for
   /// arguments typed `RefTo<AwsMemorydbSnapshot>`.
-  RefTo<AwsMemorydbSnapshot> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsMemorydbSnapshot> get ref => refAs<AwsMemorydbSnapshot>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

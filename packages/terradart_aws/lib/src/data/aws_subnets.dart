@@ -25,8 +25,6 @@ final class DataSubnetsFilter {
 
 /// Factory wrapper for `aws_subnets`.
 final class DataAwsSubnets extends Data {
-  static const String tfType = 'aws_subnets';
-
   DataAwsSubnets(
     super.localName, {
     TfArg<String>? region,
@@ -44,6 +42,8 @@ final class DataAwsSubnets extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_subnets';
 
   @override
   Set<String> get sensitiveFields => _awsSubnetsSensitive;

@@ -31,8 +31,6 @@ extension type const IamOrganizationsFeaturesEnabledFeatures._(TfArg<String> _)
 
 /// Factory wrapper for `aws_iam_organizations_features`.
 final class AwsIamOrganizationsFeatures extends Resource {
-  static const String tfType = 'aws_iam_organizations_features';
-
   AwsIamOrganizationsFeatures(
     super.localName, {
     required EnumList<IamOrganizationsFeaturesEnabledFeatures> enabledFeatures,
@@ -44,6 +42,8 @@ final class AwsIamOrganizationsFeatures extends Resource {
          terraformType: tfType,
          argMap: {'enabled_features': enabledFeatures},
        );
+
+  static const String tfType = 'aws_iam_organizations_features';
 
   @override
   Set<String> get sensitiveFields => _awsIamOrganizationsFeaturesSensitive;

@@ -13,8 +13,6 @@ const Set<String> _azurermBotChannelDirectLineSpeechSensitive = <String>{
 ///
 /// Manages a Direct Line Speech integration for a Bot Channel.
 final class AzurermBotChannelDirectLineSpeech extends Resource {
-  static const String tfType = 'azurerm_bot_channel_direct_line_speech';
-
   AzurermBotChannelDirectLineSpeech(
     super.localName, {
     required TfArg<String> botName,
@@ -42,6 +40,8 @@ final class AzurermBotChannelDirectLineSpeech extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_bot_channel_direct_line_speech';
 
   @override
   Set<String> get sensitiveFields =>

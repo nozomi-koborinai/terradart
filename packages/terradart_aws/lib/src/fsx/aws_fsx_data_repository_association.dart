@@ -78,8 +78,6 @@ final class FsxDataRepositoryAssociationAutoImportPolicy {
 
 /// Factory wrapper for `aws_fsx_data_repository_association`.
 final class AwsFsxDataRepositoryAssociation extends Resource {
-  static const String tfType = 'aws_fsx_data_repository_association';
-
   AwsFsxDataRepositoryAssociation(
     super.localName, {
     TfArg<bool>? batchImportMetaDataOnCreate,
@@ -109,6 +107,8 @@ final class AwsFsxDataRepositoryAssociation extends Resource {
            if (s3 != null) 's3': TfArg.literal(s3.encode()),
          },
        );
+
+  static const String tfType = 'aws_fsx_data_repository_association';
 
   @override
   Set<String> get sensitiveFields => _awsFsxDataRepositoryAssociationSensitive;

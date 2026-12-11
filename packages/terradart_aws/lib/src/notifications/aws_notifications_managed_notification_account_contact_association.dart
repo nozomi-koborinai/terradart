@@ -53,9 +53,6 @@ extension type const NotificationsManagedNotificationAccountContactAssociationCo
 /// Factory wrapper for `aws_notifications_managed_notification_account_contact_association`.
 final class AwsNotificationsManagedNotificationAccountContactAssociation
     extends Resource {
-  static const String tfType =
-      'aws_notifications_managed_notification_account_contact_association';
-
   AwsNotificationsManagedNotificationAccountContactAssociation(
     super.localName, {
     required NotificationsManagedNotificationAccountContactAssociationContactIdentifier
@@ -73,6 +70,9 @@ final class AwsNotificationsManagedNotificationAccountContactAssociation
                managedNotificationConfigurationArn,
          },
        );
+
+  static const String tfType =
+      'aws_notifications_managed_notification_account_contact_association';
 
   @override
   Set<String> get sensitiveFields =>

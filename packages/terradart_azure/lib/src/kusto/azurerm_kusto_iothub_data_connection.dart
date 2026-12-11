@@ -103,8 +103,6 @@ extension type const KustoIothubDataConnectionDatabaseRoutingType._(
 ///
 /// Manages a Kusto (also known as Azure Data Explorer) IotHub Data Connection.
 final class AzurermKustoIothubDataConnection extends Resource {
-  static const String tfType = 'azurerm_kusto_iothub_data_connection';
-
   AzurermKustoIothubDataConnection(
     super.localName, {
     required TfArg<String> clusterName,
@@ -144,6 +142,8 @@ final class AzurermKustoIothubDataConnection extends Resource {
            'table_name': ?tableName,
          },
        );
+
+  static const String tfType = 'azurerm_kusto_iothub_data_connection';
 
   @override
   Set<String> get sensitiveFields => _azurermKustoIothubDataConnectionSensitive;

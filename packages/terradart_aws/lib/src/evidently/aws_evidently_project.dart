@@ -100,8 +100,6 @@ final class EvidentlyProjectS3Destination {
 
 /// Factory wrapper for `aws_evidently_project`.
 final class AwsEvidentlyProject extends Resource {
-  static const String tfType = 'aws_evidently_project';
-
   AwsEvidentlyProject(
     super.localName, {
     TfArg<String>? description,
@@ -124,6 +122,8 @@ final class AwsEvidentlyProject extends Resource {
              'data_delivery': TfArg.literal(dataDelivery.encode()),
          },
        );
+
+  static const String tfType = 'aws_evidently_project';
 
   @override
   Set<String> get sensitiveFields => _awsEvidentlyProjectSensitive;

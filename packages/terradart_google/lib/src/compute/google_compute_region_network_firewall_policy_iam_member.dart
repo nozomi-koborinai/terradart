@@ -37,9 +37,6 @@ final class ComputeRegionNetworkFirewallPolicyIamMemberCondition {
 
 /// Factory wrapper for `google_compute_region_network_firewall_policy_iam_member`.
 final class GoogleComputeRegionNetworkFirewallPolicyIamMember extends Resource {
-  static const String tfType =
-      'google_compute_region_network_firewall_policy_iam_member';
-
   GoogleComputeRegionNetworkFirewallPolicyIamMember(
     super.localName, {
     required RefTo<GoogleComputeRegionNetworkFirewallPolicy> firewallPolicy,
@@ -64,6 +61,9 @@ final class GoogleComputeRegionNetworkFirewallPolicyIamMember extends Resource {
            'project': ?(project ?? firewallPolicy.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_compute_region_network_firewall_policy_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

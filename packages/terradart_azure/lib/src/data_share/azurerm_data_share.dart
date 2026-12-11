@@ -61,8 +61,6 @@ extension type const DataShareRecurrence._(TfArg<String> _)
 ///
 /// Manages a Data Share.
 final class AzurermDataShare extends Resource {
-  static const String tfType = 'azurerm_data_share';
-
   AzurermDataShare(
     super.localName, {
     required TfArg<String> accountId,
@@ -87,6 +85,8 @@ final class AzurermDataShare extends Resource {
              'snapshot_schedule': TfArg.literal(snapshotSchedule.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_data_share';
 
   @override
   Set<String> get sensitiveFields => _azurermDataShareSensitive;

@@ -1043,8 +1043,6 @@ extension type const CloudfrontMultitenantDistributionSslSupportMethod._(
 
 /// Factory wrapper for `aws_cloudfront_multitenant_distribution`.
 final class AwsCloudfrontMultitenantDistribution extends Resource {
-  static const String tfType = 'aws_cloudfront_multitenant_distribution';
-
   AwsCloudfrontMultitenantDistribution(
     super.localName, {
     required TfArg<String> comment,
@@ -1114,6 +1112,8 @@ final class AwsCloudfrontMultitenantDistribution extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cloudfront_multitenant_distribution';
 
   @override
   Set<String> get sensitiveFields =>

@@ -10,8 +10,6 @@ const Set<String> _googleContainerRegistryImageSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleContainerRegistryImage extends Data {
-  static const String tfType = 'google_container_registry_image';
-
   DataGoogleContainerRegistryImage(
     super.localName, {
     TfArg<String>? digest,
@@ -32,6 +30,8 @@ final class DataGoogleContainerRegistryImage extends Data {
            'tag': ?tag,
          },
        );
+
+  static const String tfType = 'google_container_registry_image';
 
   @override
   Set<String> get sensitiveFields => _googleContainerRegistryImageSensitive;

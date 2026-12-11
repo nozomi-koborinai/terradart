@@ -27,8 +27,6 @@ final class OracleExascaleDatabaseStorageVaultHighCapacityDatabaseStorage {
 
 /// Factory wrapper for `azurerm_oracle_exascale_database_storage_vault`.
 final class AzurermOracleExascaleDatabaseStorageVault extends Resource {
-  static const String tfType = 'azurerm_oracle_exascale_database_storage_vault';
-
   AzurermOracleExascaleDatabaseStorageVault(
     super.localName, {
     required TfArg<num> additionalFlashCachePercentage,
@@ -63,6 +61,8 @@ final class AzurermOracleExascaleDatabaseStorageVault extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'azurerm_oracle_exascale_database_storage_vault';
 
   @override
   Set<String> get sensitiveFields =>

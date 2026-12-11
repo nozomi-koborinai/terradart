@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_pipeline_sinks`.
@@ -43,8 +44,6 @@ extension type const DataPipelineSinksOrderBy._(TfArg<String> _)
 ///
 /// - `Pipelines Read` - `Pipelines Write`
 final class DataCloudflarePipelineSinks extends Data {
-  static const String tfType = 'cloudflare_pipeline_sinks';
-
   DataCloudflarePipelineSinks(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -67,6 +66,8 @@ final class DataCloudflarePipelineSinks extends Data {
            'pipeline_id': ?pipelineId,
          },
        );
+
+  static const String tfType = 'cloudflare_pipeline_sinks';
 
   @override
   Set<String> get sensitiveFields => _cloudflarePipelineSinksSensitive;

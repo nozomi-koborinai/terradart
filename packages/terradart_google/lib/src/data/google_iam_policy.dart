@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../iam/iam_principal.dart' show IamPrincipal;
 
 /// Sensitive field paths for `google_iam_policy`.
@@ -100,8 +101,6 @@ final class DataIamPolicyCondition {
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleIamPolicy extends Data {
-  static const String tfType = 'google_iam_policy';
-
   DataGoogleIamPolicy(
     super.localName, {
     List<DataIamPolicyAuditConfig>? auditConfig,
@@ -120,6 +119,8 @@ final class DataGoogleIamPolicy extends Data {
              'binding': TfArg.literal([for (final e in binding) e.encode()]),
          },
        );
+
+  static const String tfType = 'google_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleIamPolicySensitive;

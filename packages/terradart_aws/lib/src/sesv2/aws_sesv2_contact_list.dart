@@ -61,8 +61,6 @@ extension type const Sesv2ContactListDefaultSubscriptionStatus._(
 
 /// Factory wrapper for `aws_sesv2_contact_list`.
 final class AwsSesv2ContactList extends Resource {
-  static const String tfType = 'aws_sesv2_contact_list';
-
   AwsSesv2ContactList(
     super.localName, {
     required TfArg<String> contactListName,
@@ -85,6 +83,8 @@ final class AwsSesv2ContactList extends Resource {
              'topic': TfArg.literal([for (final e in topic) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_sesv2_contact_list';
 
   @override
   Set<String> get sensitiveFields => _awsSesv2ContactListSensitive;

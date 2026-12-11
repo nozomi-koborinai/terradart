@@ -32,8 +32,6 @@ extension type const GuarddutyIpsetFormat._(TfArg<String> _)
 
 /// Factory wrapper for `aws_guardduty_ipset`.
 final class AwsGuarddutyIpset extends Resource {
-  static const String tfType = 'aws_guardduty_ipset';
-
   AwsGuarddutyIpset(
     super.localName, {
     required TfArg<bool> activate,
@@ -59,6 +57,8 @@ final class AwsGuarddutyIpset extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_guardduty_ipset';
 
   @override
   Set<String> get sensitiveFields => _awsGuarddutyIpsetSensitive;

@@ -42,8 +42,6 @@ final class SsmquicksetupConfigurationManagerConfigurationDefinition {
 
 /// Factory wrapper for `aws_ssmquicksetup_configuration_manager`.
 final class AwsSsmquicksetupConfigurationManager extends Resource {
-  static const String tfType = 'aws_ssmquicksetup_configuration_manager';
-
   AwsSsmquicksetupConfigurationManager(
     super.localName, {
     TfArg<String>? description,
@@ -69,6 +67,8 @@ final class AwsSsmquicksetupConfigurationManager extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_ssmquicksetup_configuration_manager';
 
   @override
   Set<String> get sensitiveFields =>

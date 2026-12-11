@@ -9,8 +9,6 @@ const Set<String> _azurermCosmosdbMongoUserDefinitionSensitive = <String>{
 
 /// Factory wrapper for `azurerm_cosmosdb_mongo_user_definition`.
 final class AzurermCosmosdbMongoUserDefinition extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_mongo_user_definition';
-
   AzurermCosmosdbMongoUserDefinition(
     super.localName, {
     required TfArg<String> cosmosMongoDatabaseId,
@@ -30,6 +28,8 @@ final class AzurermCosmosdbMongoUserDefinition extends Resource {
            'username': username,
          },
        );
+
+  static const String tfType = 'azurerm_cosmosdb_mongo_user_definition';
 
   @override
   Set<String> get sensitiveFields =>

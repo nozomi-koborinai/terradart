@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../ai/cloudflare_ai_search_token.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../ai/cloudflare_ai_search_token.dart';
 
 /// Sensitive field paths for `cloudflare_ai_search_token`.
 const Set<String> _cloudflareAiSearchTokenSensitive = <String>{};
@@ -27,8 +28,6 @@ final class DataAiSearchTokenFilter {
 /// - `AI Search Metadata Read` - `AI Search Read` - `AI Search Write` - `Auto
 /// Rag Read` - `Auto Rag Write`
 final class DataCloudflareAiSearchToken extends Data {
-  static const String tfType = 'cloudflare_ai_search_token';
-
   DataCloudflareAiSearchToken(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -44,13 +43,14 @@ final class DataCloudflareAiSearchToken extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_ai_search_token';
+
   @override
   Set<String> get sensitiveFields => _cloudflareAiSearchTokenSensitive;
 
   /// A reference to the `cloudflare_ai_search_token` this data source reads, for
   /// arguments typed `RefTo<CloudflareAiSearchToken>`.
-  RefTo<CloudflareAiSearchToken> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareAiSearchToken> get ref => refAs<CloudflareAiSearchToken>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

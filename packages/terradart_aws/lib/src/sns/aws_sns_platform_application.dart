@@ -10,8 +10,6 @@ const Set<String> _awsSnsPlatformApplicationSensitive = <String>{
 
 /// Factory wrapper for `aws_sns_platform_application`.
 final class AwsSnsPlatformApplication extends Resource {
-  static const String tfType = 'aws_sns_platform_application';
-
   AwsSnsPlatformApplication(
     super.localName, {
     TfArg<String>? applePlatformBundleId,
@@ -51,6 +49,8 @@ final class AwsSnsPlatformApplication extends Resource {
            'success_feedback_sample_rate': ?successFeedbackSampleRate,
          },
        );
+
+  static const String tfType = 'aws_sns_platform_application';
 
   @override
   Set<String> get sensitiveFields => _awsSnsPlatformApplicationSensitive;

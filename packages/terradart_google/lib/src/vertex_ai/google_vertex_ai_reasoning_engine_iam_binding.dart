@@ -42,8 +42,6 @@ final class VertexAiReasoningEngineIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleVertexAiReasoningEngineIamMember] for additive grants.
 final class GoogleVertexAiReasoningEngineIamBinding extends Resource {
-  static const String tfType = 'google_vertex_ai_reasoning_engine_iam_binding';
-
   GoogleVertexAiReasoningEngineIamBinding(
     super.localName, {
     required RefTo<GoogleVertexAiReasoningEngine> reasoningEngine,
@@ -68,6 +66,8 @@ final class GoogleVertexAiReasoningEngineIamBinding extends Resource {
            'project': ?(project ?? reasoningEngine.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_vertex_ai_reasoning_engine_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

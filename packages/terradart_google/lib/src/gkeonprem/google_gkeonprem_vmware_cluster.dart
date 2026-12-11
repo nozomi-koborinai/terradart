@@ -803,8 +803,6 @@ final class GkeonpremVmwareClusterVcenter {
 /// Enable `gkeonprem.googleapis.com` before apply. [adminClusterMembership]
 /// and [controlPlaneNode] are required by the provider.
 final class GoogleGkeonpremVmwareCluster extends Resource {
-  static const String tfType = 'google_gkeonprem_vmware_cluster';
-
   GoogleGkeonpremVmwareCluster(
     super.localName, {
     required TfArg<String> name,
@@ -869,6 +867,8 @@ final class GoogleGkeonpremVmwareCluster extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gkeonprem_vmware_cluster';
 
   @override
   Set<String> get sensitiveFields => _googleGkeonpremVmwareClusterSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsInspectorAssessmentTargetSensitive = <String>{};
 
 /// Factory wrapper for `aws_inspector_assessment_target`.
 final class AwsInspectorAssessmentTarget extends Resource {
-  static const String tfType = 'aws_inspector_assessment_target';
-
   AwsInspectorAssessmentTarget(
     super.localName, {
     required TfArg<String> name,
@@ -26,6 +24,8 @@ final class AwsInspectorAssessmentTarget extends Resource {
            'resource_group_arn': ?resourceGroupArn,
          },
        );
+
+  static const String tfType = 'aws_inspector_assessment_target';
 
   @override
   Set<String> get sensitiveFields => _awsInspectorAssessmentTargetSensitive;

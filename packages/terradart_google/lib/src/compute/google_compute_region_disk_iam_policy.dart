@@ -15,8 +15,6 @@ const Set<String> _googleComputeRegionDiskIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleComputeRegionDiskIamMember] for single-principal grants.
 final class GoogleComputeRegionDiskIamPolicy extends Resource {
-  static const String tfType = 'google_compute_region_disk_iam_policy';
-
   GoogleComputeRegionDiskIamPolicy(
     super.localName, {
     required RefTo<GoogleComputeRegionDisk> disk,
@@ -36,6 +34,8 @@ final class GoogleComputeRegionDiskIamPolicy extends Resource {
            'project': ?(project ?? disk.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_compute_region_disk_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleComputeRegionDiskIamPolicySensitive;

@@ -108,8 +108,6 @@ extension type const ApigeeSecurityFeedbackAttribute._(TfArg<String> _)
 /// [GoogleApigeeOrganization] plus Advanced API Security entitlement.
 /// Debt-only on `terradart-validate`. **Never** wire into apply-smoke.
 final class GoogleApigeeSecurityFeedback extends Resource {
-  static const String tfType = 'google_apigee_security_feedback';
-
   GoogleApigeeSecurityFeedback(
     super.localName, {
     required TfArg<String> feedbackId,
@@ -137,6 +135,8 @@ final class GoogleApigeeSecurityFeedback extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'google_apigee_security_feedback';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeSecurityFeedbackSensitive;

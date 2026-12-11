@@ -32,8 +32,6 @@ extension type const QumuloFileSystemStorageSku._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_qumulo_file_system`.
 final class AzurermQumuloFileSystem extends Resource {
-  static const String tfType = 'azurerm_qumulo_file_system';
-
   AzurermQumuloFileSystem(
     super.localName, {
     required Sensitive<String> adminPassword,
@@ -69,6 +67,8 @@ final class AzurermQumuloFileSystem extends Resource {
            'zone': zone,
          },
        );
+
+  static const String tfType = 'azurerm_qumulo_file_system';
 
   @override
   Set<String> get sensitiveFields => _azurermQumuloFileSystemSensitive;

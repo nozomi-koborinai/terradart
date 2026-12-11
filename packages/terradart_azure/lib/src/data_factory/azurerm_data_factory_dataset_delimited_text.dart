@@ -408,8 +408,6 @@ extension type const DataFactoryDatasetDelimitedTextType._(TfArg<String> _)
 ///
 /// Manages an Azure Delimited Text Dataset inside an Azure Data Factory.
 final class AzurermDataFactoryDatasetDelimitedText extends Resource {
-  static const String tfType = 'azurerm_data_factory_dataset_delimited_text';
-
   AzurermDataFactoryDatasetDelimitedText(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -462,6 +460,8 @@ final class AzurermDataFactoryDatasetDelimitedText extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_dataset_delimited_text';
 
   @override
   Set<String> get sensitiveFields =>

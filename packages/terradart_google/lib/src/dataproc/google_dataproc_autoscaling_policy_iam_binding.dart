@@ -42,8 +42,6 @@ final class DataprocAutoscalingPolicyIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleDataprocAutoscalingPolicyIamMember] for additive grants.
 final class GoogleDataprocAutoscalingPolicyIamBinding extends Resource {
-  static const String tfType = 'google_dataproc_autoscaling_policy_iam_binding';
-
   GoogleDataprocAutoscalingPolicyIamBinding(
     super.localName, {
     required RefTo<GoogleDataprocAutoscalingPolicy> autoscalingPolicy,
@@ -68,6 +66,8 @@ final class GoogleDataprocAutoscalingPolicyIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_dataproc_autoscaling_policy_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

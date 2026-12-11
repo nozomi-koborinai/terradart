@@ -36,8 +36,6 @@ final class GkeHubMembershipIamMemberCondition {
 
 /// Factory wrapper for `google_gke_hub_membership_iam_member`.
 final class GoogleGkeHubMembershipIamMember extends Resource {
-  static const String tfType = 'google_gke_hub_membership_iam_member';
-
   GoogleGkeHubMembershipIamMember(
     super.localName, {
     required RefTo<GoogleGkeHubMembership> membership,
@@ -62,6 +60,8 @@ final class GoogleGkeHubMembershipIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_gke_hub_membership_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleGkeHubMembershipIamMemberSensitive;

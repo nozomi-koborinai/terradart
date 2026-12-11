@@ -724,8 +724,6 @@ class ComputeInstanceGroupManagerResourcePolicies {
 ///
 /// Sensitive fields: none. The MIG carries no secrets in its schema.
 final class GoogleComputeInstanceGroupManager extends Resource {
-  static const String tfType = 'google_compute_instance_group_manager';
-
   GoogleComputeInstanceGroupManager(
     super.localName, {
     required TfArg<String> name,
@@ -813,6 +811,8 @@ final class GoogleComputeInstanceGroupManager extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_instance_group_manager';
 
   @override
   Set<String> get sensitiveFields =>

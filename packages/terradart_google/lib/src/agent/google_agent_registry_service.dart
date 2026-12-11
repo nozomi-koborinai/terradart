@@ -213,8 +213,6 @@ final class AgentRegistryServiceInterfaces {
 /// `terradart-validate` without Agent Identity scaffolding. **Never** wire
 /// into apply-smoke.
 final class GoogleAgentRegistryService extends Resource {
-  static const String tfType = 'google_agent_registry_service';
-
   GoogleAgentRegistryService(
     super.localName, {
     required TfArg<String> location,
@@ -245,6 +243,8 @@ final class GoogleAgentRegistryService extends Resource {
            spec.blockKey: TfArg.literal([spec.encode()]),
          },
        );
+
+  static const String tfType = 'google_agent_registry_service';
 
   @override
   Set<String> get sensitiveFields => _googleAgentRegistryServiceSensitive;

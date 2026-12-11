@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_casb_policy.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_casb_policy.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_casb_policy`.
 const Set<String> _cloudflareZeroTrustCasbPolicySensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _cloudflareZeroTrustCasbPolicySensitive = <String>{};
 ///
 /// - `CASB Read` - `CASB Write` - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustCasbPolicy extends Data {
-  static const String tfType = 'cloudflare_zero_trust_casb_policy';
-
   DataCloudflareZeroTrustCasbPolicy(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -30,13 +29,15 @@ final class DataCloudflareZeroTrustCasbPolicy extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_zero_trust_casb_policy';
+
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustCasbPolicySensitive;
 
   /// A reference to the `cloudflare_zero_trust_casb_policy` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustCasbPolicy>`.
   RefTo<CloudflareZeroTrustCasbPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustCasbPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

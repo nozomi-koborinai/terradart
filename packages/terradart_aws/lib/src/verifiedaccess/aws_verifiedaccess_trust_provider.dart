@@ -200,8 +200,6 @@ final class VerifiedaccessTrustProviderSseSpecification {
 
 /// Factory wrapper for `aws_verifiedaccess_trust_provider`.
 final class AwsVerifiedaccessTrustProvider extends Resource {
-  static const String tfType = 'aws_verifiedaccess_trust_provider';
-
   AwsVerifiedaccessTrustProvider(
     super.localName, {
     TfArg<String>? description,
@@ -242,6 +240,8 @@ final class AwsVerifiedaccessTrustProvider extends Resource {
              'sse_specification': TfArg.literal(sseSpecification.encode()),
          },
        );
+
+  static const String tfType = 'aws_verifiedaccess_trust_provider';
 
   @override
   Set<String> get sensitiveFields => _awsVerifiedaccessTrustProviderSensitive;

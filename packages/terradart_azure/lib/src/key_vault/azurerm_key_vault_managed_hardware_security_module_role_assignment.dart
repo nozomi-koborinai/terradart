@@ -10,9 +10,6 @@ _azurermKeyVaultManagedHardwareSecurityModuleRoleAssignmentSensitive =
 /// Factory wrapper for `azurerm_key_vault_managed_hardware_security_module_role_assignment`.
 final class AzurermKeyVaultManagedHardwareSecurityModuleRoleAssignment
     extends Resource {
-  static const String tfType =
-      'azurerm_key_vault_managed_hardware_security_module_role_assignment';
-
   AzurermKeyVaultManagedHardwareSecurityModuleRoleAssignment(
     super.localName, {
     required TfArg<String> managedHsmId,
@@ -34,6 +31,9 @@ final class AzurermKeyVaultManagedHardwareSecurityModuleRoleAssignment
            'scope': scope,
          },
        );
+
+  static const String tfType =
+      'azurerm_key_vault_managed_hardware_security_module_role_assignment';
 
   @override
   Set<String> get sensitiveFields =>

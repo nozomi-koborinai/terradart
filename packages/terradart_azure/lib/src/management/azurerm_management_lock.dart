@@ -26,8 +26,6 @@ extension type const ManagementLockLevel._(TfArg<String> _)
 /// Manages a Management Lock which is scoped to a Subscription, Resource Group
 /// or Resource.
 final class AzurermManagementLock extends Resource {
-  static const String tfType = 'azurerm_management_lock';
-
   AzurermManagementLock(
     super.localName, {
     required ManagementLockLevel lockLevel,
@@ -47,6 +45,8 @@ final class AzurermManagementLock extends Resource {
            'scope': scope,
          },
        );
+
+  static const String tfType = 'azurerm_management_lock';
 
   @override
   Set<String> get sensitiveFields => _azurermManagementLockSensitive;

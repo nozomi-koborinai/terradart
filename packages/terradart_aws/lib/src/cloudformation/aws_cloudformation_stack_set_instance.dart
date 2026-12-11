@@ -431,8 +431,6 @@ extension type const CloudformationStackSetInstanceRegionConcurrencyType._(
 
 /// Factory wrapper for `aws_cloudformation_stack_set_instance`.
 final class AwsCloudformationStackSetInstance extends Resource {
-  static const String tfType = 'aws_cloudformation_stack_set_instance';
-
   AwsCloudformationStackSetInstance(
     super.localName, {
     CloudformationStackSetInstanceTarget? target,
@@ -461,6 +459,8 @@ final class AwsCloudformationStackSetInstance extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_cloudformation_stack_set_instance';
 
   @override
   Set<String> get sensitiveFields =>

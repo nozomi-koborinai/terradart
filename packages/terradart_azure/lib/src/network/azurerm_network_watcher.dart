@@ -11,8 +11,6 @@ const Set<String> _azurermNetworkWatcherSensitive = <String>{};
 ///
 /// Manages a Network Watcher.
 final class AzurermNetworkWatcher extends Resource {
-  static const String tfType = 'azurerm_network_watcher';
-
   AzurermNetworkWatcher(
     super.localName, {
     required TfArg<String> location,
@@ -32,6 +30,8 @@ final class AzurermNetworkWatcher extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_network_watcher';
 
   @override
   Set<String> get sensitiveFields => _azurermNetworkWatcherSensitive;

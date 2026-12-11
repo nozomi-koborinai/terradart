@@ -830,8 +830,6 @@ final class KubernetesClusterNodePoolWindowsProfile {
 ///
 /// Manages a Node Pool within a Kubernetes Cluster.
 final class AzurermKubernetesClusterNodePool extends Resource {
-  static const String tfType = 'azurerm_kubernetes_cluster_node_pool';
-
   AzurermKubernetesClusterNodePool(
     super.localName, {
     TfArg<bool>? autoScalingEnabled,
@@ -936,6 +934,8 @@ final class AzurermKubernetesClusterNodePool extends Resource {
              'windows_profile': TfArg.literal(windowsProfile.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_kubernetes_cluster_node_pool';
 
   @override
   Set<String> get sensitiveFields => _azurermKubernetesClusterNodePoolSensitive;

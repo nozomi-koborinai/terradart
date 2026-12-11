@@ -53,8 +53,6 @@ final class BatchSchedulingPolicyShareDistribution {
 
 /// Factory wrapper for `aws_batch_scheduling_policy`.
 final class AwsBatchSchedulingPolicy extends Resource {
-  static const String tfType = 'aws_batch_scheduling_policy';
-
   AwsBatchSchedulingPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -75,6 +73,8 @@ final class AwsBatchSchedulingPolicy extends Resource {
              'fair_share_policy': TfArg.literal(fairSharePolicy.encode()),
          },
        );
+
+  static const String tfType = 'aws_batch_scheduling_policy';
 
   @override
   Set<String> get sensitiveFields => _awsBatchSchedulingPolicySensitive;

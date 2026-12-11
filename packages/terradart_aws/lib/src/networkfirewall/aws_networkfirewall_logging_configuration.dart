@@ -111,8 +111,6 @@ extension type const NetworkfirewallLoggingConfigurationLogType._(
 
 /// Factory wrapper for `aws_networkfirewall_logging_configuration`.
 final class AwsNetworkfirewallLoggingConfiguration extends Resource {
-  static const String tfType = 'aws_networkfirewall_logging_configuration';
-
   AwsNetworkfirewallLoggingConfiguration(
     super.localName, {
     TfArg<bool>? enableMonitoringDashboard,
@@ -134,6 +132,8 @@ final class AwsNetworkfirewallLoggingConfiguration extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'aws_networkfirewall_logging_configuration';
 
   @override
   Set<String> get sensitiveFields =>

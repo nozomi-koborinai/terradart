@@ -13,8 +13,6 @@ const Set<String> _cloudflareZeroTrustDeviceSettingsSensitive = <String>{};
 ///
 /// - `Zero Trust Write`
 final class CloudflareZeroTrustDeviceSettings extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_device_settings';
-
   CloudflareZeroTrustDeviceSettings(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -49,6 +47,8 @@ final class CloudflareZeroTrustDeviceSettings extends Resource {
            'use_zt_virtual_ip': ?useZtVirtualIp,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_device_settings';
 
   @override
   Set<String> get sensitiveFields =>

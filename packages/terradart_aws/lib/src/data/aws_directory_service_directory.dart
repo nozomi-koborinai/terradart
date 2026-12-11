@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../directory_service/aws_directory_service_directory.dart';
 
 /// Sensitive field paths for `aws_directory_service_directory`.
@@ -8,8 +9,6 @@ const Set<String> _awsDirectoryServiceDirectorySensitive = <String>{};
 
 /// Factory wrapper for `aws_directory_service_directory`.
 final class DataAwsDirectoryServiceDirectory extends Data {
-  static const String tfType = 'aws_directory_service_directory';
-
   DataAwsDirectoryServiceDirectory(
     super.localName, {
     required TfArg<String> directoryId,
@@ -27,13 +26,15 @@ final class DataAwsDirectoryServiceDirectory extends Data {
          },
        );
 
+  static const String tfType = 'aws_directory_service_directory';
+
   @override
   Set<String> get sensitiveFields => _awsDirectoryServiceDirectorySensitive;
 
   /// A reference to the `aws_directory_service_directory` this data source reads, for
   /// arguments typed `RefTo<AwsDirectoryServiceDirectory>`.
   RefTo<AwsDirectoryServiceDirectory> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsDirectoryServiceDirectory>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

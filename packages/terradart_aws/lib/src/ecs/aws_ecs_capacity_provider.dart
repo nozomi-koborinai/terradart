@@ -953,8 +953,6 @@ final class EcsCapacityProviderStorageConfiguration {
 
 /// Factory wrapper for `aws_ecs_capacity_provider`.
 final class AwsEcsCapacityProvider extends Resource {
-  static const String tfType = 'aws_ecs_capacity_provider';
-
   AwsEcsCapacityProvider(
     super.localName, {
     RefTo<AwsEcsCluster>? cluster,
@@ -984,6 +982,8 @@ final class AwsEcsCapacityProvider extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_ecs_capacity_provider';
 
   @override
   Set<String> get sensitiveFields => _awsEcsCapacityProviderSensitive;

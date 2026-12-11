@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_connectivity_directory_services`.
@@ -34,8 +35,6 @@ extension type const DataConnectivityDirectoryServicesType._(TfArg<String> _)
 /// - `Connectivity Directory Admin` - `Connectivity Directory Bind` -
 /// `Connectivity Directory Read`
 final class DataCloudflareConnectivityDirectoryServices extends Data {
-  static const String tfType = 'cloudflare_connectivity_directory_services';
-
   DataCloudflareConnectivityDirectoryServices(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -52,6 +51,8 @@ final class DataCloudflareConnectivityDirectoryServices extends Data {
            'type': ?type,
          },
        );
+
+  static const String tfType = 'cloudflare_connectivity_directory_services';
 
   @override
   Set<String> get sensitiveFields =>

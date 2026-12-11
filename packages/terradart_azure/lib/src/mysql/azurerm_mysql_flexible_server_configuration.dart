@@ -12,8 +12,6 @@ const Set<String> _azurermMysqlFlexibleServerConfigurationSensitive =
 ///
 /// Sets a MySQL Flexible Server Configuration value on a MySQL Flexible Server.
 final class AzurermMysqlFlexibleServerConfiguration extends Resource {
-  static const String tfType = 'azurerm_mysql_flexible_server_configuration';
-
   AzurermMysqlFlexibleServerConfiguration(
     super.localName, {
     required TfArg<String> name,
@@ -33,6 +31,8 @@ final class AzurermMysqlFlexibleServerConfiguration extends Resource {
            'value': value,
          },
        );
+
+  static const String tfType = 'azurerm_mysql_flexible_server_configuration';
 
   @override
   Set<String> get sensitiveFields =>

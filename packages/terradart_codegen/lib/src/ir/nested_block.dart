@@ -7,14 +7,6 @@ enum NestingMode { single, list, set, map, group }
 
 /// One nested block ("schema_settings { ... }") attached to a parent block.
 final class NestedBlockDef {
-  final String name;
-  final NestingMode nesting;
-  final int? minItems;
-  final int? maxItems;
-  final BlockDef block;
-  final Constraints constraints;
-  final String? description;
-
   const NestedBlockDef({
     required this.name,
     required this.nesting,
@@ -24,17 +16,25 @@ final class NestedBlockDef {
     this.maxItems,
     this.description,
   });
+
+  final String name;
+  final NestingMode nesting;
+  final int? minItems;
+  final int? maxItems;
+  final BlockDef block;
+  final Constraints constraints;
+  final String? description;
 }
 
 /// A block (root of a resource, or contents of a nested block).
 final class BlockDef {
-  final List<Attribute> attributes;
-  final List<NestedBlockDef> nestedBlocks;
-  final String? description;
-
   const BlockDef({
     this.attributes = const [],
     this.nestedBlocks = const [],
     this.description,
   });
+
+  final List<Attribute> attributes;
+  final List<NestedBlockDef> nestedBlocks;
+  final String? description;
 }

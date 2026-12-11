@@ -87,8 +87,6 @@ extension type const BackupRestoreTestingPlanRecoveryPointTypes._(
 
 /// Factory wrapper for `aws_backup_restore_testing_plan`.
 final class AwsBackupRestoreTestingPlan extends Resource {
-  static const String tfType = 'aws_backup_restore_testing_plan';
-
   AwsBackupRestoreTestingPlan(
     super.localName, {
     required TfArg<String> name,
@@ -118,6 +116,8 @@ final class AwsBackupRestoreTestingPlan extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_backup_restore_testing_plan';
 
   @override
   Set<String> get sensitiveFields => _awsBackupRestoreTestingPlanSensitive;

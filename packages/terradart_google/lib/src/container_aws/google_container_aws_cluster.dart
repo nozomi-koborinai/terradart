@@ -368,8 +368,6 @@ final class ContainerAwsClusterNetworking {
 /// apply. [authorization], [controlPlane], [fleet], and [networking] are
 /// required.
 final class GoogleContainerAwsCluster extends Resource {
-  static const String tfType = 'google_container_aws_cluster';
-
   GoogleContainerAwsCluster(
     super.localName, {
     required TfArg<String> name,
@@ -406,6 +404,8 @@ final class GoogleContainerAwsCluster extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_container_aws_cluster';
 
   @override
   Set<String> get sensitiveFields => _googleContainerAwsClusterSensitive;

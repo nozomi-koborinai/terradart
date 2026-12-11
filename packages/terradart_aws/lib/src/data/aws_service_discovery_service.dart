@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../service_discovery/aws_service_discovery_service.dart';
 
 /// Sensitive field paths for `aws_service_discovery_service`.
@@ -8,8 +9,6 @@ const Set<String> _awsServiceDiscoveryServiceSensitive = <String>{};
 
 /// Factory wrapper for `aws_service_discovery_service`.
 final class DataAwsServiceDiscoveryService extends Data {
-  static const String tfType = 'aws_service_discovery_service';
-
   DataAwsServiceDiscoveryService(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,15 @@ final class DataAwsServiceDiscoveryService extends Data {
          },
        );
 
+  static const String tfType = 'aws_service_discovery_service';
+
   @override
   Set<String> get sensitiveFields => _awsServiceDiscoveryServiceSensitive;
 
   /// A reference to the `aws_service_discovery_service` this data source reads, for
   /// arguments typed `RefTo<AwsServiceDiscoveryService>`.
   RefTo<AwsServiceDiscoveryService> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsServiceDiscoveryService>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

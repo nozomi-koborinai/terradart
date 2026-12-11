@@ -33,8 +33,6 @@ extension type const StorageEncryptionScopeSource._(TfArg<String> _)
 ///
 /// Manages a Storage Encryption Scope.
 final class AzurermStorageEncryptionScope extends Resource {
-  static const String tfType = 'azurerm_storage_encryption_scope';
-
   AzurermStorageEncryptionScope(
     super.localName, {
     TfArg<bool>? infrastructureEncryptionRequired,
@@ -57,6 +55,8 @@ final class AzurermStorageEncryptionScope extends Resource {
            'storage_account_id': storageAccountId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'azurerm_storage_encryption_scope';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageEncryptionScopeSensitive;

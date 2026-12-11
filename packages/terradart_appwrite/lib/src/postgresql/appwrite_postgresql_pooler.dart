@@ -32,8 +32,6 @@ extension type const PostgresqlPoolerMode._(TfArg<String> _)
 /// resource only ever updates its settings: destroying it leaves the pooler
 /// running with its last applied configuration.
 final class AppwritePostgresqlPooler extends Resource {
-  static const String tfType = 'appwrite_postgresql_pooler';
-
   AppwritePostgresqlPooler(
     super.localName, {
     required RefTo<AppwritePostgresqlDatabase> databaseId,
@@ -63,6 +61,8 @@ final class AppwritePostgresqlPooler extends Resource {
            'read_write_splitting': ?readWriteSplitting,
          },
        );
+
+  static const String tfType = 'appwrite_postgresql_pooler';
 
   @override
   Set<String> get sensitiveFields => _appwritePostgresqlPoolerSensitive;

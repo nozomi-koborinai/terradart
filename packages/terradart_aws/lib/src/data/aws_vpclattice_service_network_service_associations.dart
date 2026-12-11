@@ -8,9 +8,6 @@ const Set<String> _awsVpclatticeServiceNetworkServiceAssociationsSensitive =
 
 /// Factory wrapper for `aws_vpclattice_service_network_service_associations`.
 final class DataAwsVpclatticeServiceNetworkServiceAssociations extends Data {
-  static const String tfType =
-      'aws_vpclattice_service_network_service_associations';
-
   DataAwsVpclatticeServiceNetworkServiceAssociations(
     super.localName, {
     TfArg<String>? region,
@@ -27,6 +24,9 @@ final class DataAwsVpclatticeServiceNetworkServiceAssociations extends Data {
            'service_network_identifier': ?serviceNetworkIdentifier,
          },
        );
+
+  static const String tfType =
+      'aws_vpclattice_service_network_service_associations';
 
   @override
   Set<String> get sensitiveFields =>

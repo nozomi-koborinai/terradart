@@ -46,8 +46,6 @@ const Set<String> _googleFirebaseAppHostingDefaultDomainSensitive = <String>{};
 /// this resource just exposes the auto-created default endpoint so it can be
 /// disabled or referenced from other resources. There are no nested blocks.
 final class GoogleFirebaseAppHostingDefaultDomain extends Resource {
-  static const String tfType = 'google_firebase_app_hosting_default_domain';
-
   GoogleFirebaseAppHostingDefaultDomain(
     super.localName, {
     required RefTo<GoogleFirebaseAppHostingBackend> backend,
@@ -69,6 +67,8 @@ final class GoogleFirebaseAppHostingDefaultDomain extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_firebase_app_hosting_default_domain';
 
   @override
   Set<String> get sensitiveFields =>

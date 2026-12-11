@@ -165,8 +165,6 @@ final class S3controlObjectLambdaAccessPointAwsLambda {
 
 /// Factory wrapper for `aws_s3control_object_lambda_access_point`.
 final class AwsS3controlObjectLambdaAccessPoint extends Resource {
-  static const String tfType = 'aws_s3control_object_lambda_access_point';
-
   AwsS3controlObjectLambdaAccessPoint(
     super.localName, {
     TfArg<String>? accountId,
@@ -186,6 +184,8 @@ final class AwsS3controlObjectLambdaAccessPoint extends Resource {
            'configuration': TfArg.literal(configuration.encode()),
          },
        );
+
+  static const String tfType = 'aws_s3control_object_lambda_access_point';
 
   @override
   Set<String> get sensitiveFields =>

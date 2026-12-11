@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_vpc.dart' show AwsVpc;
 
 /// Sensitive field paths for `aws_network_acls`.
@@ -26,8 +27,6 @@ final class DataNetworkAclsFilter {
 
 /// Factory wrapper for `aws_network_acls`.
 final class DataAwsNetworkAcls extends Data {
-  static const String tfType = 'aws_network_acls';
-
   DataAwsNetworkAcls(
     super.localName, {
     TfArg<String>? region,
@@ -47,6 +46,8 @@ final class DataAwsNetworkAcls extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_network_acls';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkAclsSensitive;

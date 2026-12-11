@@ -586,8 +586,6 @@ extension type const AlbListenerMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_alb_listener`.
 final class AwsAlbListener extends Resource {
-  static const String tfType = 'aws_alb_listener';
-
   AwsAlbListener(
     super.localName, {
     AlbListenerAlpnPolicy? alpnPolicy,
@@ -683,6 +681,8 @@ final class AwsAlbListener extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_alb_listener';
 
   @override
   Set<String> get sensitiveFields => _awsAlbListenerSensitive;

@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/app_service/azurerm_app_service_certificate.dart'
     show
         AppServiceCertificateSource,

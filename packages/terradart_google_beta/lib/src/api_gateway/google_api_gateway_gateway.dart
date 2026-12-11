@@ -9,8 +9,6 @@ const Set<String> _googleApiGatewayGatewaySensitive = <String>{};
 ///
 /// A consumable API that can be used by multiple Gateways.
 final class GoogleApiGatewayGateway extends Resource {
-  static const String tfType = 'google_api_gateway_gateway';
-
   GoogleApiGatewayGateway(
     super.localName, {
     required TfArg<String> apiConfig,
@@ -36,6 +34,8 @@ final class GoogleApiGatewayGateway extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'google_api_gateway_gateway';
 
   @override
   Set<String> get sensitiveFields => _googleApiGatewayGatewaySensitive;

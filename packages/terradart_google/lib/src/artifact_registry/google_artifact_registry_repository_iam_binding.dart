@@ -43,9 +43,6 @@ final class ArtifactRegistryRepositoryIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleArtifactRegistryRepositoryIamMember] for additive grants.
 final class GoogleArtifactRegistryRepositoryIamBinding extends Resource {
-  static const String tfType =
-      'google_artifact_registry_repository_iam_binding';
-
   GoogleArtifactRegistryRepositoryIamBinding(
     super.localName, {
     required RefTo<GoogleArtifactRegistryRepository> repository,
@@ -70,6 +67,9 @@ final class GoogleArtifactRegistryRepositoryIamBinding extends Resource {
            'project': ?(project ?? repository.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_artifact_registry_repository_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

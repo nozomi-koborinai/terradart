@@ -101,8 +101,6 @@ final class IamRoleInlinePolicy {
 /// statements are typed Dart rather than a hand-written JSON string.
 /// Attach managed policies with [AwsIamRolePolicyAttachment].
 final class AwsIamRole extends Resource {
-  static const String tfType = 'aws_iam_role';
-
   AwsIamRole(
     super.localName, {
     required TfArg<String> assumeRolePolicy,
@@ -137,6 +135,8 @@ final class AwsIamRole extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_iam_role';
 
   @override
   Set<String> get sensitiveFields => _awsIamRoleSensitive;

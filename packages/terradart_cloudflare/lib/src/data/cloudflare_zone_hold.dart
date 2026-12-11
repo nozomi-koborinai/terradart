@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zone/cloudflare_zone_hold.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
+import '../zone/cloudflare_zone_hold.dart';
 
 /// Sensitive field paths for `cloudflare_zone_hold`.
 const Set<String> _cloudflareZoneHoldSensitive = <String>{};
@@ -32,8 +33,6 @@ const Set<String> _cloudflareZoneHoldSensitive = <String>{};
 /// Security Center Insights Write` - `Zone Security Insights Partner Assets
 /// Read` - `Zone Settings Read` - `Zone Settings Write` - `Zone Write`
 final class DataCloudflareZoneHold extends Data {
-  static const String tfType = 'cloudflare_zone_hold';
-
   DataCloudflareZoneHold(
     super.localName, {
     RefTo<CloudflareZone>? zoneId,
@@ -45,13 +44,14 @@ final class DataCloudflareZoneHold extends Data {
          argMap: {'zone_id': ?zoneId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_zone_hold';
+
   @override
   Set<String> get sensitiveFields => _cloudflareZoneHoldSensitive;
 
   /// A reference to the `cloudflare_zone_hold` this data source reads, for
   /// arguments typed `RefTo<CloudflareZoneHold>`.
-  RefTo<CloudflareZoneHold> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareZoneHold> get ref => refAs<CloudflareZoneHold>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

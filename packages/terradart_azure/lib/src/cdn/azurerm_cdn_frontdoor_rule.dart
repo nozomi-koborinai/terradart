@@ -1396,8 +1396,6 @@ extension type const CdnFrontdoorRuleSslProtocolValues._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_cdn_frontdoor_rule`.
 final class AzurermCdnFrontdoorRule extends Resource {
-  static const String tfType = 'azurerm_cdn_frontdoor_rule';
-
   AzurermCdnFrontdoorRule(
     super.localName, {
     CdnFrontdoorRuleBehaviourOnMatch? behaviourOnMatch,
@@ -1422,6 +1420,8 @@ final class AzurermCdnFrontdoorRule extends Resource {
              'conditions': TfArg.literal(conditions.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_cdn_frontdoor_rule';
 
   @override
   Set<String> get sensitiveFields => _azurermCdnFrontdoorRuleSensitive;

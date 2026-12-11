@@ -25,8 +25,6 @@ final class IotThingTypeProperties {
 
 /// Factory wrapper for `aws_iot_thing_type`.
 final class AwsIotThingType extends Resource {
-  static const String tfType = 'aws_iot_thing_type';
-
   AwsIotThingType(
     super.localName, {
     TfArg<bool>? deprecated,
@@ -49,6 +47,8 @@ final class AwsIotThingType extends Resource {
              'properties': TfArg.literal(properties.encode()),
          },
        );
+
+  static const String tfType = 'aws_iot_thing_type';
 
   @override
   Set<String> get sensitiveFields => _awsIotThingTypeSensitive;

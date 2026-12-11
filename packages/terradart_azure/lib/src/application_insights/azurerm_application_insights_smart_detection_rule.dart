@@ -76,9 +76,6 @@ extension type const ApplicationInsightsSmartDetectionRuleName._(
 ///
 /// Manages an Application Insights Smart Detection Rule.
 final class AzurermApplicationInsightsSmartDetectionRule extends Resource {
-  static const String tfType =
-      'azurerm_application_insights_smart_detection_rule';
-
   AzurermApplicationInsightsSmartDetectionRule(
     super.localName, {
     TfArg<List<String>>? additionalEmailRecipients,
@@ -101,6 +98,9 @@ final class AzurermApplicationInsightsSmartDetectionRule extends Resource {
                ?sendEmailsToSubscriptionOwners,
          },
        );
+
+  static const String tfType =
+      'azurerm_application_insights_smart_detection_rule';
 
   @override
   Set<String> get sensitiveFields =>

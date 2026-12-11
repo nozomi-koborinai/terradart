@@ -92,8 +92,6 @@ final class ProjectOauthProviderClientSecretWo
 /// exists in every project, so creating this resource sets the provider up and
 /// destroying it disables the provider and clears its credentials.
 final class AppwriteProjectOauthProvider extends Resource {
-  static const String tfType = 'appwrite_project_oauth_provider';
-
   AppwriteProjectOauthProvider(
     super.localName, {
     TfArg<String>? authorizationServerId,
@@ -147,6 +145,8 @@ final class AppwriteProjectOauthProvider extends Resource {
            'well_known_url': ?wellKnownUrl,
          },
        );
+
+  static const String tfType = 'appwrite_project_oauth_provider';
 
   @override
   Set<String> get sensitiveFields => _appwriteProjectOauthProviderSensitive;

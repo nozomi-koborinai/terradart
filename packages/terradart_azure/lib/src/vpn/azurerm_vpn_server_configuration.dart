@@ -514,8 +514,6 @@ final class VpnServerConfigurationServerRootCertificate {
 ///
 /// Manages a VPN Server Configuration.
 final class AzurermVpnServerConfiguration extends Resource {
-  static const String tfType = 'azurerm_vpn_server_configuration';
-
   AzurermVpnServerConfiguration(
     super.localName, {
     required TfArg<String> location,
@@ -562,6 +560,8 @@ final class AzurermVpnServerConfiguration extends Resource {
            if (radius != null) 'radius': TfArg.literal(radius.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_vpn_server_configuration';
 
   @override
   Set<String> get sensitiveFields => _azurermVpnServerConfigurationSensitive;

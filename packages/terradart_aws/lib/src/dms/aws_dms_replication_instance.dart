@@ -50,8 +50,6 @@ final class DmsReplicationInstanceKerberosAuthenticationSettings {
 
 /// Factory wrapper for `aws_dms_replication_instance`.
 final class AwsDmsReplicationInstance extends Resource {
-  static const String tfType = 'aws_dms_replication_instance';
-
   AwsDmsReplicationInstance(
     super.localName, {
     TfArg<num>? allocatedStorage,
@@ -105,6 +103,8 @@ final class AwsDmsReplicationInstance extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_dms_replication_instance';
 
   @override
   Set<String> get sensitiveFields => _awsDmsReplicationInstanceSensitive;

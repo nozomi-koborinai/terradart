@@ -179,8 +179,6 @@ final class ApphubWorkloadOperatorOwners {
 /// Requires a prior [GoogleApphubServiceProjectAttachment] and a
 /// `google_apphub_discovered_workload` data source URI (not curated here).
 final class GoogleApphubWorkload extends Resource {
-  static const String tfType = 'google_apphub_workload';
-
   GoogleApphubWorkload(
     super.localName, {
     required TfArg<String> location,
@@ -211,6 +209,8 @@ final class GoogleApphubWorkload extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_apphub_workload';
 
   @override
   Set<String> get sensitiveFields => _googleApphubWorkloadSensitive;

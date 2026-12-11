@@ -12,9 +12,6 @@ const Set<String> _googleBackupDrAutoProtectionPolicyBindingSensitive =
 /// such as a project. Once bound, the policy automatically protects the
 /// eligible resources in that scope that match its criteria.
 final class GoogleBackupDrAutoProtectionPolicyBinding extends Resource {
-  static const String tfType =
-      'google_backup_dr_auto_protection_policy_binding';
-
   GoogleBackupDrAutoProtectionPolicyBinding(
     super.localName, {
     required TfArg<String> autoProtectionPolicyBindingId,
@@ -40,6 +37,9 @@ final class GoogleBackupDrAutoProtectionPolicyBinding extends Resource {
            'wait_for_delete': ?waitForDelete,
          },
        );
+
+  static const String tfType =
+      'google_backup_dr_auto_protection_policy_binding';
 
   @override
   Set<String> get sensitiveFields =>

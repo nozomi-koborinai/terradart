@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../netapp/azurerm_netapp_volume_group_oracle.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermNetappVolumeGroupOracleSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_netapp_volume_group_oracle`.
 final class DataAzurermNetappVolumeGroupOracle extends Data {
-  static const String tfType = 'azurerm_netapp_volume_group_oracle';
-
   DataAzurermNetappVolumeGroupOracle(
     super.localName, {
     required TfArg<String> accountName,
@@ -28,13 +27,15 @@ final class DataAzurermNetappVolumeGroupOracle extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_netapp_volume_group_oracle';
+
   @override
   Set<String> get sensitiveFields => _azurermNetappVolumeGroupOracleSensitive;
 
   /// A reference to the `azurerm_netapp_volume_group_oracle` this data source reads, for
   /// arguments typed `RefTo<AzurermNetappVolumeGroupOracle>`.
   RefTo<AzurermNetappVolumeGroupOracle> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermNetappVolumeGroupOracle>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

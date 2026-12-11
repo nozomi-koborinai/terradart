@@ -27,8 +27,6 @@ extension type const RegionalTieredCacheValue._(TfArg<String> _)
 ///
 /// - `Zone Read` - `Zone Settings Read` - `Zone Settings Write` - `Zone Write`
 final class CloudflareRegionalTieredCache extends Resource {
-  static const String tfType = 'cloudflare_regional_tiered_cache';
-
   CloudflareRegionalTieredCache(
     super.localName, {
     RegionalTieredCacheValue? value,
@@ -41,6 +39,8 @@ final class CloudflareRegionalTieredCache extends Resource {
          terraformType: tfType,
          argMap: {'value': ?value, 'zone_id': zoneId.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_regional_tiered_cache';
 
   @override
   Set<String> get sensitiveFields => _cloudflareRegionalTieredCacheSensitive;

@@ -104,8 +104,6 @@ final class SecureSourceManagerInstanceWorkforceIdentityFederationConfig {
 /// );
 /// ```
 final class GoogleSecureSourceManagerInstance extends Resource {
-  static const String tfType = 'google_secure_source_manager_instance';
-
   GoogleSecureSourceManagerInstance(
     super.localName, {
     required TfArg<String> location,
@@ -138,6 +136,8 @@ final class GoogleSecureSourceManagerInstance extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_secure_source_manager_instance';
 
   @override
   Set<String> get sensitiveFields =>

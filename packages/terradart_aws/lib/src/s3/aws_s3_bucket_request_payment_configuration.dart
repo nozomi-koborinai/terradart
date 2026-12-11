@@ -32,8 +32,6 @@ extension type const S3BucketRequestPaymentConfigurationPayer._(TfArg<String> _)
 
 /// Factory wrapper for `aws_s3_bucket_request_payment_configuration`.
 final class AwsS3BucketRequestPaymentConfiguration extends Resource {
-  static const String tfType = 'aws_s3_bucket_request_payment_configuration';
-
   AwsS3BucketRequestPaymentConfiguration(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -53,6 +51,8 @@ final class AwsS3BucketRequestPaymentConfiguration extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_s3_bucket_request_payment_configuration';
 
   @override
   Set<String> get sensitiveFields =>

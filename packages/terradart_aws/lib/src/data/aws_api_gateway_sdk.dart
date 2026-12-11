@@ -7,8 +7,6 @@ const Set<String> _awsApiGatewaySdkSensitive = <String>{};
 
 /// Factory wrapper for `aws_api_gateway_sdk`.
 final class DataAwsApiGatewaySdk extends Data {
-  static const String tfType = 'aws_api_gateway_sdk';
-
   DataAwsApiGatewaySdk(
     super.localName, {
     TfArg<Map<String, String>>? parameters,
@@ -29,6 +27,8 @@ final class DataAwsApiGatewaySdk extends Data {
            'stage_name': stageName,
          },
        );
+
+  static const String tfType = 'aws_api_gateway_sdk';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewaySdkSensitive;

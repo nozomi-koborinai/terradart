@@ -9,8 +9,6 @@ const Set<String> _awsShieldDrtAccessRoleArnAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_shield_drt_access_role_arn_association`.
 final class AwsShieldDrtAccessRoleArnAssociation extends Resource {
-  static const String tfType = 'aws_shield_drt_access_role_arn_association';
-
   AwsShieldDrtAccessRoleArnAssociation(
     super.localName, {
     required RefTo<AwsIamRole> roleArn,
@@ -22,6 +20,8 @@ final class AwsShieldDrtAccessRoleArnAssociation extends Resource {
          terraformType: tfType,
          argMap: {'role_arn': roleArn.encodeAs('arn')},
        );
+
+  static const String tfType = 'aws_shield_drt_access_role_arn_association';
 
   @override
   Set<String> get sensitiveFields =>

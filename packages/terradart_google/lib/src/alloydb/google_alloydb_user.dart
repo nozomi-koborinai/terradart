@@ -123,8 +123,6 @@ final class AlloydbUserPasswordWo extends AlloydbUserPassword {
 /// );
 /// ```
 final class GoogleAlloydbUser extends Resource {
-  static const String tfType = 'google_alloydb_user';
-
   GoogleAlloydbUser(
     super.localName, {
     required RefTo<GoogleAlloydbCluster> cluster,
@@ -146,6 +144,8 @@ final class GoogleAlloydbUser extends Resource {
            'password_wo_version': ?passwordWoVersion,
          },
        );
+
+  static const String tfType = 'google_alloydb_user';
 
   @override
   Set<String> get sensitiveFields => _googleAlloydbUserSensitive;

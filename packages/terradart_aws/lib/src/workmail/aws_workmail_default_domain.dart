@@ -7,8 +7,6 @@ const Set<String> _awsWorkmailDefaultDomainSensitive = <String>{};
 
 /// Factory wrapper for `aws_workmail_default_domain`.
 final class AwsWorkmailDefaultDomain extends Resource {
-  static const String tfType = 'aws_workmail_default_domain';
-
   AwsWorkmailDefaultDomain(
     super.localName, {
     required TfArg<String> domainName,
@@ -26,6 +24,8 @@ final class AwsWorkmailDefaultDomain extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_workmail_default_domain';
 
   @override
   Set<String> get sensitiveFields => _awsWorkmailDefaultDomainSensitive;

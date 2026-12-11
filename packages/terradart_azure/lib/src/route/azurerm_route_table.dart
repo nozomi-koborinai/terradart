@@ -11,8 +11,6 @@ const Set<String> _azurermRouteTableSensitive = <String>{};
 ///
 /// Manages a Route Table.
 final class AzurermRouteTable extends Resource {
-  static const String tfType = 'azurerm_route_table';
-
   AzurermRouteTable(
     super.localName, {
     TfArg<bool>? bgpRoutePropagationEnabled,
@@ -36,6 +34,8 @@ final class AzurermRouteTable extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_route_table';
 
   @override
   Set<String> get sensitiveFields => _azurermRouteTableSensitive;

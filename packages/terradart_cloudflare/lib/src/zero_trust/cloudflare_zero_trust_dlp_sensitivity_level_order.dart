@@ -14,9 +14,6 @@ const Set<String> _cloudflareZeroTrustDlpSensitivityLevelOrderSensitive =
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustDlpSensitivityLevelOrder extends Resource {
-  static const String tfType =
-      'cloudflare_zero_trust_dlp_sensitivity_level_order';
-
   CloudflareZeroTrustDlpSensitivityLevelOrder(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -34,6 +31,9 @@ final class CloudflareZeroTrustDlpSensitivityLevelOrder extends Resource {
            'sensitivity_group_id': sensitivityGroupId,
          },
        );
+
+  static const String tfType =
+      'cloudflare_zero_trust_dlp_sensitivity_level_order';
 
   @override
   Set<String> get sensitiveFields =>

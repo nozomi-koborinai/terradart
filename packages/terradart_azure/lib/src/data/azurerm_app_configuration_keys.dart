@@ -7,8 +7,6 @@ const Set<String> _azurermAppConfigurationKeysSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_app_configuration_keys`.
 final class DataAzurermAppConfigurationKeys extends Data {
-  static const String tfType = 'azurerm_app_configuration_keys';
-
   DataAzurermAppConfigurationKeys(
     super.localName, {
     required TfArg<String> configurationStoreId,
@@ -25,6 +23,8 @@ final class DataAzurermAppConfigurationKeys extends Data {
            'label': ?label,
          },
        );
+
+  static const String tfType = 'azurerm_app_configuration_keys';
 
   @override
   Set<String> get sensitiveFields => _azurermAppConfigurationKeysSensitive;

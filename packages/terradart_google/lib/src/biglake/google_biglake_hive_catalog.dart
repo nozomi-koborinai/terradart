@@ -9,8 +9,6 @@ const Set<String> _googleBiglakeHiveCatalogSensitive = <String>{};
 ///
 /// Hive Catalogs in Biglake Metastore
 final class GoogleBiglakeHiveCatalog extends Resource {
-  static const String tfType = 'google_biglake_hive_catalog';
-
   GoogleBiglakeHiveCatalog(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -34,6 +32,8 @@ final class GoogleBiglakeHiveCatalog extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_biglake_hive_catalog';
 
   @override
   Set<String> get sensitiveFields => _googleBiglakeHiveCatalogSensitive;

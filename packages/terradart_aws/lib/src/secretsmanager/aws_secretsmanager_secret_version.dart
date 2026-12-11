@@ -112,8 +112,6 @@ final class SecretsmanagerSecretVersionSecretStringWo
 
 /// Factory wrapper for `aws_secretsmanager_secret_version`.
 final class AwsSecretsmanagerSecretVersion extends Resource {
-  static const String tfType = 'aws_secretsmanager_secret_version';
-
   AwsSecretsmanagerSecretVersion(
     super.localName, {
     TfArg<String>? region,
@@ -135,6 +133,8 @@ final class AwsSecretsmanagerSecretVersion extends Resource {
            'version_stages': ?versionStages,
          },
        );
+
+  static const String tfType = 'aws_secretsmanager_secret_version';
 
   @override
   Set<String> get sensitiveFields => _awsSecretsmanagerSecretVersionSensitive;

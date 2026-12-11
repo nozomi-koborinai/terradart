@@ -10,8 +10,6 @@ const Set<String> _googleLoggingSinkSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleLoggingSink extends Data {
-  static const String tfType = 'google_logging_sink';
-
   DataGoogleLoggingSink(
     super.localName, {
     required TfArg<String> id,
@@ -19,6 +17,8 @@ final class DataGoogleLoggingSink extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'id': id});
+
+  static const String tfType = 'google_logging_sink';
 
   @override
   Set<String> get sensitiveFields => _googleLoggingSinkSensitive;

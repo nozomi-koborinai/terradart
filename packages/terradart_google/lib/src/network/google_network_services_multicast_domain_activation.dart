@@ -56,9 +56,6 @@ final class NetworkServicesMulticastDomainActivationTrafficSpec {
 /// traffic). Allowlisted GA product. billing-behavior: existence / usage
 /// billed from activation. **Never** wire into apply-smoke.
 final class GoogleNetworkServicesMulticastDomainActivation extends Resource {
-  static const String tfType =
-      'google_network_services_multicast_domain_activation';
-
   GoogleNetworkServicesMulticastDomainActivation(
     super.localName, {
     required TfArg<String> location,
@@ -89,6 +86,9 @@ final class GoogleNetworkServicesMulticastDomainActivation extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType =
+      'google_network_services_multicast_domain_activation';
 
   @override
   Set<String> get sensitiveFields =>

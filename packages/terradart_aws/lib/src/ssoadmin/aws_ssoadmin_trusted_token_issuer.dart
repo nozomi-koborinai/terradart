@@ -92,8 +92,6 @@ extension type const SsoadminTrustedTokenIssuerJwksRetrievalOption._(
 
 /// Factory wrapper for `aws_ssoadmin_trusted_token_issuer`.
 final class AwsSsoadminTrustedTokenIssuer extends Resource {
-  static const String tfType = 'aws_ssoadmin_trusted_token_issuer';
-
   AwsSsoadminTrustedTokenIssuer(
     super.localName, {
     TfArg<String>? clientToken,
@@ -123,6 +121,8 @@ final class AwsSsoadminTrustedTokenIssuer extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_ssoadmin_trusted_token_issuer';
 
   @override
   Set<String> get sensitiveFields => _awsSsoadminTrustedTokenIssuerSensitive;

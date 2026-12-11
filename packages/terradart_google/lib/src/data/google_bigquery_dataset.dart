@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../bigquery/google_bigquery_dataset.dart';
 
 /// Sensitive field paths for `google_bigquery_dataset`.
@@ -11,8 +12,6 @@ const Set<String> _googleBigqueryDatasetSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleBigqueryDataset extends Data {
-  static const String tfType = 'google_bigquery_dataset';
-
   DataGoogleBigqueryDataset(
     super.localName, {
     required TfArg<String> datasetId,
@@ -25,13 +24,14 @@ final class DataGoogleBigqueryDataset extends Data {
          argMap: {'dataset_id': datasetId, 'project': ?project},
        );
 
+  static const String tfType = 'google_bigquery_dataset';
+
   @override
   Set<String> get sensitiveFields => _googleBigqueryDatasetSensitive;
 
   /// A reference to the `google_bigquery_dataset` this data source reads, for
   /// arguments typed `RefTo<GoogleBigqueryDataset>`.
-  RefTo<GoogleBigqueryDataset> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleBigqueryDataset> get ref => refAs<GoogleBigqueryDataset>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

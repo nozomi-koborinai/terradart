@@ -28,8 +28,6 @@ final class MachineLearningSynapseSparkIdentity {
 
 /// Factory wrapper for `azurerm_machine_learning_synapse_spark`.
 final class AzurermMachineLearningSynapseSpark extends Resource {
-  static const String tfType = 'azurerm_machine_learning_synapse_spark';
-
   AzurermMachineLearningSynapseSpark(
     super.localName, {
     TfArg<String>? description,
@@ -57,6 +55,8 @@ final class AzurermMachineLearningSynapseSpark extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_machine_learning_synapse_spark';
 
   @override
   Set<String> get sensitiveFields =>

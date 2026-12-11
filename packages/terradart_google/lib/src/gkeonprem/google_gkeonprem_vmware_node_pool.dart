@@ -190,8 +190,6 @@ final class GkeonpremVmwareNodePoolAutoscaling {
 ///
 /// Enable `gkeonprem.googleapis.com` before apply. [config] is required.
 final class GoogleGkeonpremVmwareNodePool extends Resource {
-  static const String tfType = 'google_gkeonprem_vmware_node_pool';
-
   GoogleGkeonpremVmwareNodePool(
     super.localName, {
     required TfArg<String> name,
@@ -226,6 +224,8 @@ final class GoogleGkeonpremVmwareNodePool extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gkeonprem_vmware_node_pool';
 
   @override
   Set<String> get sensitiveFields => _googleGkeonpremVmwareNodePoolSensitive;

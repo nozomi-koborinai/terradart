@@ -13,9 +13,6 @@ const Set<String> _azurermAppServiceVirtualNetworkSwiftConnectionSensitive =
 /// Manages an App Service Virtual Network Association for [Regional VNet
 /// Integration](https://learn.microsoft.com/azure/app-service/web-sites-integrate-with-vnet#regional-vnet-integration).
 final class AzurermAppServiceVirtualNetworkSwiftConnection extends Resource {
-  static const String tfType =
-      'azurerm_app_service_virtual_network_swift_connection';
-
   AzurermAppServiceVirtualNetworkSwiftConnection(
     super.localName, {
     required TfArg<String> appServiceId,
@@ -31,6 +28,9 @@ final class AzurermAppServiceVirtualNetworkSwiftConnection extends Resource {
            'subnet_id': subnetId.encodeAs('id'),
          },
        );
+
+  static const String tfType =
+      'azurerm_app_service_virtual_network_swift_connection';
 
   @override
   Set<String> get sensitiveFields =>

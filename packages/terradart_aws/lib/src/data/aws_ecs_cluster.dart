@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ecs/aws_ecs_cluster.dart';
 
 /// Sensitive field paths for `aws_ecs_cluster`.
@@ -8,8 +9,6 @@ const Set<String> _awsEcsClusterSensitive = <String>{};
 
 /// Factory wrapper for `aws_ecs_cluster`.
 final class DataAwsEcsCluster extends Data {
-  static const String tfType = 'aws_ecs_cluster';
-
   DataAwsEcsCluster(
     super.localName, {
     required TfArg<String> clusterName,
@@ -27,13 +26,14 @@ final class DataAwsEcsCluster extends Data {
          },
        );
 
+  static const String tfType = 'aws_ecs_cluster';
+
   @override
   Set<String> get sensitiveFields => _awsEcsClusterSensitive;
 
   /// A reference to the `aws_ecs_cluster` this data source reads, for
   /// arguments typed `RefTo<AwsEcsCluster>`.
-  RefTo<AwsEcsCluster> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsEcsCluster> get ref => refAs<AwsEcsCluster>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

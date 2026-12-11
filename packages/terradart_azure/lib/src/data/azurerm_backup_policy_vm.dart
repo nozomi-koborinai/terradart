@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../backup/azurerm_backup_policy_vm.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermBackupPolicyVmSensitive = <String>{};
 /// Use this data source to access information about an existing VM Backup
 /// Policy.
 final class DataAzurermBackupPolicyVm extends Data {
-  static const String tfType = 'azurerm_backup_policy_vm';
-
   DataAzurermBackupPolicyVm(
     super.localName, {
     required TfArg<String> name,
@@ -31,13 +30,14 @@ final class DataAzurermBackupPolicyVm extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_backup_policy_vm';
+
   @override
   Set<String> get sensitiveFields => _azurermBackupPolicyVmSensitive;
 
   /// A reference to the `azurerm_backup_policy_vm` this data source reads, for
   /// arguments typed `RefTo<AzurermBackupPolicyVm>`.
-  RefTo<AzurermBackupPolicyVm> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermBackupPolicyVm> get ref => refAs<AzurermBackupPolicyVm>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

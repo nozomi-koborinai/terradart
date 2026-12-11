@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../lakeformation/aws_lakeformation_resource.dart';
 
 /// Sensitive field paths for `aws_lakeformation_resource`.
@@ -8,8 +9,6 @@ const Set<String> _awsLakeformationResourceSensitive = <String>{};
 
 /// Factory wrapper for `aws_lakeformation_resource`.
 final class DataAwsLakeformationResource extends Data {
-  static const String tfType = 'aws_lakeformation_resource';
-
   DataAwsLakeformationResource(
     super.localName, {
     required TfArg<String> arn,
@@ -19,13 +18,14 @@ final class DataAwsLakeformationResource extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'arn': arn, 'region': ?region});
 
+  static const String tfType = 'aws_lakeformation_resource';
+
   @override
   Set<String> get sensitiveFields => _awsLakeformationResourceSensitive;
 
   /// A reference to the `aws_lakeformation_resource` this data source reads, for
   /// arguments typed `RefTo<AwsLakeformationResource>`.
-  RefTo<AwsLakeformationResource> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsLakeformationResource> get ref => refAs<AwsLakeformationResource>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

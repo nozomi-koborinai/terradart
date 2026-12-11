@@ -260,8 +260,6 @@ final class ApiManagementLoggerConnectionEndpointUri
 ///
 /// Manages a Logger within an API Management Service.
 final class AzurermApiManagementLogger extends Resource {
-  static const String tfType = 'azurerm_api_management_logger';
-
   AzurermApiManagementLogger(
     super.localName, {
     required TfArg<String> apiManagementName,
@@ -287,6 +285,8 @@ final class AzurermApiManagementLogger extends Resource {
            ...?target?.argMap,
          },
        );
+
+  static const String tfType = 'azurerm_api_management_logger';
 
   @override
   Set<String> get sensitiveFields => _azurermApiManagementLoggerSensitive;

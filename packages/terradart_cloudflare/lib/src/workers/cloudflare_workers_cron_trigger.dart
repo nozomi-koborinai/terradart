@@ -29,8 +29,6 @@ final class WorkersCronTriggerSchedules {
 /// `Workers Admin` - `Workers Content Read-Only` - `Workers Editor` - `Workers
 /// Metadata Read-Only` - `Workers Scripts Read` - `Workers Scripts Write`
 final class CloudflareWorkersCronTrigger extends Resource {
-  static const String tfType = 'cloudflare_workers_cron_trigger';
-
   CloudflareWorkersCronTrigger(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -48,6 +46,8 @@ final class CloudflareWorkersCronTrigger extends Resource {
            'schedules': TfArg.literal([for (final e in schedules) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_workers_cron_trigger';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWorkersCronTriggerSensitive;

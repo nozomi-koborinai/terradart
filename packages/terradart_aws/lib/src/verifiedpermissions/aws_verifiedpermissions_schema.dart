@@ -20,8 +20,6 @@ final class VerifiedpermissionsSchemaDefinition {
 
 /// Factory wrapper for `aws_verifiedpermissions_schema`.
 final class AwsVerifiedpermissionsSchema extends Resource {
-  static const String tfType = 'aws_verifiedpermissions_schema';
-
   AwsVerifiedpermissionsSchema(
     super.localName, {
     required TfArg<String> policyStoreId,
@@ -42,6 +40,8 @@ final class AwsVerifiedpermissionsSchema extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_verifiedpermissions_schema';
 
   @override
   Set<String> get sensitiveFields => _awsVerifiedpermissionsSchemaSensitive;

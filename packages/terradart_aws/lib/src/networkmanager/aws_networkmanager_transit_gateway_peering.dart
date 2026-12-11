@@ -7,8 +7,6 @@ const Set<String> _awsNetworkmanagerTransitGatewayPeeringSensitive = <String>{};
 
 /// Factory wrapper for `aws_networkmanager_transit_gateway_peering`.
 final class AwsNetworkmanagerTransitGatewayPeering extends Resource {
-  static const String tfType = 'aws_networkmanager_transit_gateway_peering';
-
   AwsNetworkmanagerTransitGatewayPeering(
     super.localName, {
     required TfArg<String> coreNetworkId,
@@ -26,6 +24,8 @@ final class AwsNetworkmanagerTransitGatewayPeering extends Resource {
            'transit_gateway_arn': transitGatewayArn,
          },
        );
+
+  static const String tfType = 'aws_networkmanager_transit_gateway_peering';
 
   @override
   Set<String> get sensitiveFields =>

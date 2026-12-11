@@ -8,9 +8,6 @@ const Set<String> _awsRoute53ResolverQueryLogConfigAssociationSensitive =
 
 /// Factory wrapper for `aws_route53_resolver_query_log_config_association`.
 final class AwsRoute53ResolverQueryLogConfigAssociation extends Resource {
-  static const String tfType =
-      'aws_route53_resolver_query_log_config_association';
-
   AwsRoute53ResolverQueryLogConfigAssociation(
     super.localName, {
     TfArg<String>? region,
@@ -28,6 +25,9 @@ final class AwsRoute53ResolverQueryLogConfigAssociation extends Resource {
            'resource_id': resourceId,
          },
        );
+
+  static const String tfType =
+      'aws_route53_resolver_query_log_config_association';
 
   @override
   Set<String> get sensitiveFields =>

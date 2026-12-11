@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../automation/azurerm_automation_variable_bool.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermAutomationVariableBoolSensitive = <String>{};
 /// Use this data source to access information about an existing Automation Bool
 /// Variable.
 final class DataAzurermAutomationVariableBool extends Data {
-  static const String tfType = 'azurerm_automation_variable_bool';
-
   DataAzurermAutomationVariableBool(
     super.localName, {
     required TfArg<String> automationAccountName,
@@ -31,13 +30,15 @@ final class DataAzurermAutomationVariableBool extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_automation_variable_bool';
+
   @override
   Set<String> get sensitiveFields => _azurermAutomationVariableBoolSensitive;
 
   /// A reference to the `azurerm_automation_variable_bool` this data source reads, for
   /// arguments typed `RefTo<AzurermAutomationVariableBool>`.
   RefTo<AzurermAutomationVariableBool> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermAutomationVariableBool>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

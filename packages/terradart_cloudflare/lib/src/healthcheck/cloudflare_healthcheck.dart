@@ -151,8 +151,6 @@ extension type const HealthcheckTcpConfigMethod._(TfArg<String> _)
 ///
 /// - `Health Checks Read` - `Health Checks Write`
 final class CloudflareHealthcheck extends Resource {
-  static const String tfType = 'cloudflare_healthcheck';
-
   CloudflareHealthcheck(
     super.localName, {
     required TfArg<String> address,
@@ -194,6 +192,8 @@ final class CloudflareHealthcheck extends Resource {
              'tcp_config': TfArg.literal(tcpConfig.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_healthcheck';
 
   @override
   Set<String> get sensitiveFields => _cloudflareHealthcheckSensitive;

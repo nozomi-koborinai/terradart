@@ -35,8 +35,6 @@ final class CloudRunV2JobIamMemberCondition {
 
 /// Factory wrapper for `google_cloud_run_v2_job_iam_member`.
 final class GoogleCloudRunV2JobIamMember extends Resource {
-  static const String tfType = 'google_cloud_run_v2_job_iam_member';
-
   GoogleCloudRunV2JobIamMember(
     super.localName, {
     required RefTo<GoogleCloudRunV2Job> job,
@@ -61,6 +59,8 @@ final class GoogleCloudRunV2JobIamMember extends Resource {
            'project': ?(project ?? job.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_cloud_run_v2_job_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleCloudRunV2JobIamMemberSensitive;

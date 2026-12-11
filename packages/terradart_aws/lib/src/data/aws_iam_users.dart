@@ -7,8 +7,6 @@ const Set<String> _awsIamUsersSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_users`.
 final class DataAwsIamUsers extends Data {
-  static const String tfType = 'aws_iam_users';
-
   DataAwsIamUsers(
     super.localName, {
     TfArg<String>? nameRegex,
@@ -20,6 +18,8 @@ final class DataAwsIamUsers extends Data {
          terraformType: tfType,
          argMap: {'name_regex': ?nameRegex, 'path_prefix': ?pathPrefix},
        );
+
+  static const String tfType = 'aws_iam_users';
 
   @override
   Set<String> get sensitiveFields => _awsIamUsersSensitive;

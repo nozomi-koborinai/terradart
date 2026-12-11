@@ -10,9 +10,6 @@ const Set<String> _azurermMssqlServerTransparentDataEncryptionSensitive =
 ///
 /// Manages the transparent data encryption configuration for an MSSQL Server.
 final class AzurermMssqlServerTransparentDataEncryption extends Resource {
-  static const String tfType =
-      'azurerm_mssql_server_transparent_data_encryption';
-
   AzurermMssqlServerTransparentDataEncryption(
     super.localName, {
     TfArg<bool>? autoRotationEnabled,
@@ -30,6 +27,9 @@ final class AzurermMssqlServerTransparentDataEncryption extends Resource {
            'server_id': serverId,
          },
        );
+
+  static const String tfType =
+      'azurerm_mssql_server_transparent_data_encryption';
 
   @override
   Set<String> get sensitiveFields =>

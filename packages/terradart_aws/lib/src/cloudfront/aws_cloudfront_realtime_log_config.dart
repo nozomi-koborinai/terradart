@@ -67,8 +67,6 @@ final class CloudfrontRealtimeLogConfigKinesisStreamConfig {
 
 /// Factory wrapper for `aws_cloudfront_realtime_log_config`.
 final class AwsCloudfrontRealtimeLogConfig extends Resource {
-  static const String tfType = 'aws_cloudfront_realtime_log_config';
-
   AwsCloudfrontRealtimeLogConfig(
     super.localName, {
     required TfArg<List<String>> fields,
@@ -88,6 +86,8 @@ final class AwsCloudfrontRealtimeLogConfig extends Resource {
            'endpoint': TfArg.literal(endpoint.encode()),
          },
        );
+
+  static const String tfType = 'aws_cloudfront_realtime_log_config';
 
   @override
   Set<String> get sensitiveFields => _awsCloudfrontRealtimeLogConfigSensitive;

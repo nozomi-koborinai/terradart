@@ -2483,8 +2483,6 @@ final class SecurityhubInsightWorkflowStatus {
 
 /// Factory wrapper for `aws_securityhub_insight`.
 final class AwsSecurityhubInsight extends Resource {
-  static const String tfType = 'aws_securityhub_insight';
-
   AwsSecurityhubInsight(
     super.localName, {
     required TfArg<String> groupByAttribute,
@@ -2504,6 +2502,8 @@ final class AwsSecurityhubInsight extends Resource {
            'filters': TfArg.literal(filters.encode()),
          },
        );
+
+  static const String tfType = 'aws_securityhub_insight';
 
   @override
   Set<String> get sensitiveFields => _awsSecurityhubInsightSensitive;

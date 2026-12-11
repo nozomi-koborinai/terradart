@@ -57,8 +57,6 @@ final class ComputeRegionResizeRequestRequestedRunDuration {
 /// Requires [name], [instanceGroupManager], and [resizeBy]. Enable
 /// `compute.googleapis.com` via [GoogleProjectService] before apply.
 final class GoogleComputeRegionResizeRequest extends Resource {
-  static const String tfType = 'google_compute_region_resize_request';
-
   GoogleComputeRegionResizeRequest(
     super.localName, {
     required TfArg<String> name,
@@ -89,6 +87,8 @@ final class GoogleComputeRegionResizeRequest extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_region_resize_request';
 
   @override
   Set<String> get sensitiveFields => _googleComputeRegionResizeRequestSensitive;

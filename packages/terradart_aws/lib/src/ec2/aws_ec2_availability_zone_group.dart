@@ -30,8 +30,6 @@ extension type const Ec2AvailabilityZoneGroupOptInStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ec2_availability_zone_group`.
 final class AwsEc2AvailabilityZoneGroup extends Resource {
-  static const String tfType = 'aws_ec2_availability_zone_group';
-
   AwsEc2AvailabilityZoneGroup(
     super.localName, {
     required TfArg<String> groupName,
@@ -49,6 +47,8 @@ final class AwsEc2AvailabilityZoneGroup extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_ec2_availability_zone_group';
 
   @override
   Set<String> get sensitiveFields => _awsEc2AvailabilityZoneGroupSensitive;

@@ -177,9 +177,6 @@ extension type const StreamAnalyticsOutputServicebusTopicType._(TfArg<String> _)
 ///
 /// Manages a Stream Analytics Output to a ServiceBus Topic.
 final class AzurermStreamAnalyticsOutputServicebusTopic extends Resource {
-  static const String tfType =
-      'azurerm_stream_analytics_output_servicebus_topic';
-
   AzurermStreamAnalyticsOutputServicebusTopic(
     super.localName, {
     StreamAnalyticsOutputServicebusTopicAuthenticationMode? authenticationMode,
@@ -213,6 +210,9 @@ final class AzurermStreamAnalyticsOutputServicebusTopic extends Resource {
            'serialization': TfArg.literal(serialization.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_stream_analytics_output_servicebus_topic';
 
   @override
   Set<String> get sensitiveFields =>

@@ -10,8 +10,6 @@ const Set<String> _googleSqlTiersSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleSqlTiers extends Data {
-  static const String tfType = 'google_sql_tiers';
-
   DataGoogleSqlTiers(
     super.localName, {
     TfArg<String>? project,
@@ -19,6 +17,8 @@ final class DataGoogleSqlTiers extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'project': ?project});
+
+  static const String tfType = 'google_sql_tiers';
 
   @override
   Set<String> get sensitiveFields => _googleSqlTiersSensitive;

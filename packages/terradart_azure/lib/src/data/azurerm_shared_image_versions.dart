@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_shared_image_versions`.
@@ -11,8 +12,6 @@ const Set<String> _azurermSharedImageVersionsSensitive = <String>{};
 /// Use this data source to access information about existing Versions of a
 /// Shared Image within a Shared Image Gallery.
 final class DataAzurermSharedImageVersions extends Data {
-  static const String tfType = 'azurerm_shared_image_versions';
-
   DataAzurermSharedImageVersions(
     super.localName, {
     required TfArg<String> galleryName,
@@ -31,6 +30,8 @@ final class DataAzurermSharedImageVersions extends Data {
            'tags_filter': ?tagsFilter,
          },
        );
+
+  static const String tfType = 'azurerm_shared_image_versions';
 
   @override
   Set<String> get sensitiveFields => _azurermSharedImageVersionsSensitive;

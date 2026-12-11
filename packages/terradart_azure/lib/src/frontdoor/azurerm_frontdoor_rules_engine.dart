@@ -323,8 +323,6 @@ extension type const FrontdoorRulesEngineVariable._(TfArg<String> _)
 ///
 /// Manages an Azure Front Door (classic) Rules Engine configuration and rules.
 final class AzurermFrontdoorRulesEngine extends Resource {
-  static const String tfType = 'azurerm_frontdoor_rules_engine';
-
   AzurermFrontdoorRulesEngine(
     super.localName, {
     TfArg<bool>? enabled,
@@ -347,6 +345,8 @@ final class AzurermFrontdoorRulesEngine extends Resource {
              'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_frontdoor_rules_engine';
 
   @override
   Set<String> get sensitiveFields => _azurermFrontdoorRulesEngineSensitive;

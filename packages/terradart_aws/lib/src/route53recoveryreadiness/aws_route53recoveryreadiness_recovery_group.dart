@@ -8,8 +8,6 @@ const Set<String> _awsRoute53recoveryreadinessRecoveryGroupSensitive =
 
 /// Factory wrapper for `aws_route53recoveryreadiness_recovery_group`.
 final class AwsRoute53recoveryreadinessRecoveryGroup extends Resource {
-  static const String tfType = 'aws_route53recoveryreadiness_recovery_group';
-
   AwsRoute53recoveryreadinessRecoveryGroup(
     super.localName, {
     TfArg<List<String>>? cells,
@@ -27,6 +25,8 @@ final class AwsRoute53recoveryreadinessRecoveryGroup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_route53recoveryreadiness_recovery_group';
 
   @override
   Set<String> get sensitiveFields =>

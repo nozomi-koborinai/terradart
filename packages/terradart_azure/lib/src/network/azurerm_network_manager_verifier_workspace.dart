@@ -7,8 +7,6 @@ const Set<String> _azurermNetworkManagerVerifierWorkspaceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_network_manager_verifier_workspace`.
 final class AzurermNetworkManagerVerifierWorkspace extends Resource {
-  static const String tfType = 'azurerm_network_manager_verifier_workspace';
-
   AzurermNetworkManagerVerifierWorkspace(
     super.localName, {
     TfArg<String>? description,
@@ -30,6 +28,8 @@ final class AzurermNetworkManagerVerifierWorkspace extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_network_manager_verifier_workspace';
 
   @override
   Set<String> get sensitiveFields =>

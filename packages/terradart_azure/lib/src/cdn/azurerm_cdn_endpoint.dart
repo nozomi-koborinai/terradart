@@ -793,8 +793,6 @@ final class CdnEndpointOrigin {
 /// configuration information regarding caching behaviours and origins. The CDN
 /// Endpoint is exposed using the URL format `<endpointname>.azureedge.net`.
 final class AzurermCdnEndpoint extends Resource {
-  static const String tfType = 'azurerm_cdn_endpoint';
-
   AzurermCdnEndpoint(
     super.localName, {
     TfArg<List<String>>? contentTypesToCompress,
@@ -849,6 +847,8 @@ final class AzurermCdnEndpoint extends Resource {
            'origin': TfArg.literal([for (final e in origin) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_cdn_endpoint';
 
   @override
   Set<String> get sensitiveFields => _azurermCdnEndpointSensitive;

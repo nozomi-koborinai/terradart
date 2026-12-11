@@ -10,9 +10,6 @@ const Set<String> _azurermEventhubNamespaceCustomerManagedKeySensitive =
 ///
 /// Manages a Customer Managed Key for an EventHub Namespace.
 final class AzurermEventhubNamespaceCustomerManagedKey extends Resource {
-  static const String tfType =
-      'azurerm_eventhub_namespace_customer_managed_key';
-
   AzurermEventhubNamespaceCustomerManagedKey(
     super.localName, {
     required TfArg<String> eventhubNamespaceId,
@@ -33,6 +30,9 @@ final class AzurermEventhubNamespaceCustomerManagedKey extends Resource {
            'user_assigned_identity_id': ?userAssignedIdentityId,
          },
        );
+
+  static const String tfType =
+      'azurerm_eventhub_namespace_customer_managed_key';
 
   @override
   Set<String> get sensitiveFields =>

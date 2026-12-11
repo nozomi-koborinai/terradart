@@ -7,8 +7,6 @@ const Set<String> _awsAccountRegionSensitive = <String>{};
 
 /// Factory wrapper for `aws_account_region`.
 final class AwsAccountRegion extends Resource {
-  static const String tfType = 'aws_account_region';
-
   AwsAccountRegion(
     super.localName, {
     TfArg<String>? accountId,
@@ -26,6 +24,8 @@ final class AwsAccountRegion extends Resource {
            'region_name': regionName,
          },
        );
+
+  static const String tfType = 'aws_account_region';
 
   @override
   Set<String> get sensitiveFields => _awsAccountRegionSensitive;

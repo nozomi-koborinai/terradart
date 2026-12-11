@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ssmcontacts/aws_ssmcontacts_rotation.dart';
 
 /// Sensitive field paths for `aws_ssmcontacts_rotation`.
@@ -8,8 +9,6 @@ const Set<String> _awsSsmcontactsRotationSensitive = <String>{};
 
 /// Factory wrapper for `aws_ssmcontacts_rotation`.
 final class DataAwsSsmcontactsRotation extends Data {
-  static const String tfType = 'aws_ssmcontacts_rotation';
-
   DataAwsSsmcontactsRotation(
     super.localName, {
     required TfArg<String> arn,
@@ -19,13 +18,14 @@ final class DataAwsSsmcontactsRotation extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'arn': arn, 'region': ?region});
 
+  static const String tfType = 'aws_ssmcontacts_rotation';
+
   @override
   Set<String> get sensitiveFields => _awsSsmcontactsRotationSensitive;
 
   /// A reference to the `aws_ssmcontacts_rotation` this data source reads, for
   /// arguments typed `RefTo<AwsSsmcontactsRotation>`.
-  RefTo<AwsSsmcontactsRotation> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsSsmcontactsRotation> get ref => refAs<AwsSsmcontactsRotation>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -145,8 +145,6 @@ extension type const PrivateLinkServicePrivateIpAddressVersion._(
 ///
 /// Manages a Private Link Service.
 final class AzurermPrivateLinkService extends Resource {
-  static const String tfType = 'azurerm_private_link_service';
-
   AzurermPrivateLinkService(
     super.localName, {
     TfArg<List<String>>? autoApprovalSubscriptionIds,
@@ -180,6 +178,8 @@ final class AzurermPrivateLinkService extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'azurerm_private_link_service';
 
   @override
   Set<String> get sensitiveFields => _azurermPrivateLinkServiceSensitive;

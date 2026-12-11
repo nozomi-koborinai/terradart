@@ -36,8 +36,6 @@ final class RoleDefinitionPermissions {
 
 /// Factory wrapper for `azurerm_role_definition`.
 final class AzurermRoleDefinition extends Resource {
-  static const String tfType = 'azurerm_role_definition';
-
   AzurermRoleDefinition(
     super.localName, {
     TfArg<List<String>>? assignableScopes,
@@ -64,6 +62,8 @@ final class AzurermRoleDefinition extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_role_definition';
 
   @override
   Set<String> get sensitiveFields => _azurermRoleDefinitionSensitive;

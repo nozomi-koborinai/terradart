@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../workers/cloudflare_workers_kv.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../workers/cloudflare_workers_kv.dart';
 
 /// Sensitive field paths for `cloudflare_workers_kv`.
 const Set<String> _cloudflareWorkersKvSensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _cloudflareWorkersKvSensitive = <String>{};
 ///
 /// - `Workers KV Storage Read` - `Workers KV Storage Write`
 final class DataCloudflareWorkersKv extends Data {
-  static const String tfType = 'cloudflare_workers_kv';
-
   DataCloudflareWorkersKv(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -32,13 +31,14 @@ final class DataCloudflareWorkersKv extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_workers_kv';
+
   @override
   Set<String> get sensitiveFields => _cloudflareWorkersKvSensitive;
 
   /// A reference to the `cloudflare_workers_kv` this data source reads, for
   /// arguments typed `RefTo<CloudflareWorkersKv>`.
-  RefTo<CloudflareWorkersKv> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareWorkersKv> get ref => refAs<CloudflareWorkersKv>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -89,8 +89,6 @@ final class AppServiceCertificateSourcePfxBlob
 ///
 /// Manages an App Service certificate.
 final class AzurermAppServiceCertificate extends Resource {
-  static const String tfType = 'azurerm_app_service_certificate';
-
   AzurermAppServiceCertificate(
     super.localName, {
     TfArg<String>? appServicePlanId,
@@ -118,6 +116,8 @@ final class AzurermAppServiceCertificate extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_app_service_certificate';
 
   @override
   Set<String> get sensitiveFields => _azurermAppServiceCertificateSensitive;

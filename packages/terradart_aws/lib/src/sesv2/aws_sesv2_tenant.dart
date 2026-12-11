@@ -7,8 +7,6 @@ const Set<String> _awsSesv2TenantSensitive = <String>{};
 
 /// Factory wrapper for `aws_sesv2_tenant`.
 final class AwsSesv2Tenant extends Resource {
-  static const String tfType = 'aws_sesv2_tenant';
-
   AwsSesv2Tenant(
     super.localName, {
     TfArg<String>? region,
@@ -22,6 +20,8 @@ final class AwsSesv2Tenant extends Resource {
          terraformType: tfType,
          argMap: {'region': ?region, 'tags': ?tags, 'tenant_name': tenantName},
        );
+
+  static const String tfType = 'aws_sesv2_tenant';
 
   @override
   Set<String> get sensitiveFields => _awsSesv2TenantSensitive;

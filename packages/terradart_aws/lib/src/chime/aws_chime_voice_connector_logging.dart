@@ -7,8 +7,6 @@ const Set<String> _awsChimeVoiceConnectorLoggingSensitive = <String>{};
 
 /// Factory wrapper for `aws_chime_voice_connector_logging`.
 final class AwsChimeVoiceConnectorLogging extends Resource {
-  static const String tfType = 'aws_chime_voice_connector_logging';
-
   AwsChimeVoiceConnectorLogging(
     super.localName, {
     TfArg<bool>? enableMediaMetricLogs,
@@ -28,6 +26,8 @@ final class AwsChimeVoiceConnectorLogging extends Resource {
            'voice_connector_id': voiceConnectorId,
          },
        );
+
+  static const String tfType = 'aws_chime_voice_connector_logging';
 
   @override
   Set<String> get sensitiveFields => _awsChimeVoiceConnectorLoggingSensitive;

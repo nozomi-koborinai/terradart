@@ -143,9 +143,6 @@ final class NetworkManagerConnectivityConfigurationHub {
 
 /// Factory wrapper for `azurerm_network_manager_connectivity_configuration`.
 final class AzurermNetworkManagerConnectivityConfiguration extends Resource {
-  static const String tfType =
-      'azurerm_network_manager_connectivity_configuration';
-
   AzurermNetworkManagerConnectivityConfiguration(
     super.localName, {
     TfArg<bool>? connectedGroupAddressOverlapEnabled,
@@ -186,6 +183,9 @@ final class AzurermNetworkManagerConnectivityConfiguration extends Resource {
            if (hub != null) 'hub': TfArg.literal(hub.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_network_manager_connectivity_configuration';
 
   @override
   Set<String> get sensitiveFields =>

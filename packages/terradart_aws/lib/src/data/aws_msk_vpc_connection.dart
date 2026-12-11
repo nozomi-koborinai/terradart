@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../msk/aws_msk_vpc_connection.dart';
 
 /// Sensitive field paths for `aws_msk_vpc_connection`.
@@ -8,8 +9,6 @@ const Set<String> _awsMskVpcConnectionSensitive = <String>{};
 
 /// Factory wrapper for `aws_msk_vpc_connection`.
 final class DataAwsMskVpcConnection extends Data {
-  static const String tfType = 'aws_msk_vpc_connection';
-
   DataAwsMskVpcConnection(
     super.localName, {
     required TfArg<String> arn,
@@ -23,13 +22,14 @@ final class DataAwsMskVpcConnection extends Data {
          argMap: {'arn': arn, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_msk_vpc_connection';
+
   @override
   Set<String> get sensitiveFields => _awsMskVpcConnectionSensitive;
 
   /// A reference to the `aws_msk_vpc_connection` this data source reads, for
   /// arguments typed `RefTo<AwsMskVpcConnection>`.
-  RefTo<AwsMskVpcConnection> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsMskVpcConnection> get ref => refAs<AwsMskVpcConnection>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

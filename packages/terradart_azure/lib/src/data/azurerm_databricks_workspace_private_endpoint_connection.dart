@@ -12,9 +12,6 @@ _azurermDatabricksWorkspacePrivateEndpointConnectionSensitive = <String>{};
 /// Workspace Private Endpoint connection state.
 final class DataAzurermDatabricksWorkspacePrivateEndpointConnection
     extends Data {
-  static const String tfType =
-      'azurerm_databricks_workspace_private_endpoint_connection';
-
   DataAzurermDatabricksWorkspacePrivateEndpointConnection(
     super.localName, {
     required TfArg<String> privateEndpointId,
@@ -29,6 +26,9 @@ final class DataAzurermDatabricksWorkspacePrivateEndpointConnection
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_databricks_workspace_private_endpoint_connection';
 
   @override
   Set<String> get sensitiveFields =>

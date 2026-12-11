@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../sesv2/aws_sesv2_dedicated_ip_pool.dart';
 
 /// Sensitive field paths for `aws_sesv2_dedicated_ip_pool`.
@@ -8,8 +9,6 @@ const Set<String> _awsSesv2DedicatedIpPoolSensitive = <String>{};
 
 /// Factory wrapper for `aws_sesv2_dedicated_ip_pool`.
 final class DataAwsSesv2DedicatedIpPool extends Data {
-  static const String tfType = 'aws_sesv2_dedicated_ip_pool';
-
   DataAwsSesv2DedicatedIpPool(
     super.localName, {
     required TfArg<String> poolName,
@@ -23,13 +22,14 @@ final class DataAwsSesv2DedicatedIpPool extends Data {
          argMap: {'pool_name': poolName, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_sesv2_dedicated_ip_pool';
+
   @override
   Set<String> get sensitiveFields => _awsSesv2DedicatedIpPoolSensitive;
 
   /// A reference to the `aws_sesv2_dedicated_ip_pool` this data source reads, for
   /// arguments typed `RefTo<AwsSesv2DedicatedIpPool>`.
-  RefTo<AwsSesv2DedicatedIpPool> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsSesv2DedicatedIpPool> get ref => refAs<AwsSesv2DedicatedIpPool>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

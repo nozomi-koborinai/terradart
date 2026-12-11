@@ -152,8 +152,6 @@ extension type const StreamAnalyticsReferenceInputBlobType._(TfArg<String> _)
 /// Learn more
 /// [here](https://learn.microsoft.com/azure/stream-analytics/stream-analytics-use-reference-data#azure-blob-storage).
 final class AzurermStreamAnalyticsReferenceInputBlob extends Resource {
-  static const String tfType = 'azurerm_stream_analytics_reference_input_blob';
-
   AzurermStreamAnalyticsReferenceInputBlob(
     super.localName, {
     StreamAnalyticsReferenceInputBlobAuthenticationMode? authenticationMode,
@@ -187,6 +185,8 @@ final class AzurermStreamAnalyticsReferenceInputBlob extends Resource {
            'serialization': TfArg.literal(serialization.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_stream_analytics_reference_input_blob';
 
   @override
   Set<String> get sensitiveFields =>

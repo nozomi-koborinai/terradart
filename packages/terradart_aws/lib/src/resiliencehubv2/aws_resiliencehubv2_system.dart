@@ -9,8 +9,6 @@ const Set<String> _awsResiliencehubv2SystemSensitive = <String>{};
 
 /// Factory wrapper for `aws_resiliencehubv2_system`.
 final class AwsResiliencehubv2System extends Resource {
-  static const String tfType = 'aws_resiliencehubv2_system';
-
   AwsResiliencehubv2System(
     super.localName, {
     TfArg<String>? description,
@@ -34,6 +32,8 @@ final class AwsResiliencehubv2System extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_resiliencehubv2_system';
 
   @override
   Set<String> get sensitiveFields => _awsResiliencehubv2SystemSensitive;

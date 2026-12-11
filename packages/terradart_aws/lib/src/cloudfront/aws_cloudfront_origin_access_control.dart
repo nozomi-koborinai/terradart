@@ -96,8 +96,6 @@ extension type const CloudfrontOriginAccessControlSigningProtocol._(
 
 /// Factory wrapper for `aws_cloudfront_origin_access_control`.
 final class AwsCloudfrontOriginAccessControl extends Resource {
-  static const String tfType = 'aws_cloudfront_origin_access_control';
-
   AwsCloudfrontOriginAccessControl(
     super.localName, {
     TfArg<String>? description,
@@ -120,6 +118,8 @@ final class AwsCloudfrontOriginAccessControl extends Resource {
            'signing_protocol': signingProtocol,
          },
        );
+
+  static const String tfType = 'aws_cloudfront_origin_access_control';
 
   @override
   Set<String> get sensitiveFields => _awsCloudfrontOriginAccessControlSensitive;

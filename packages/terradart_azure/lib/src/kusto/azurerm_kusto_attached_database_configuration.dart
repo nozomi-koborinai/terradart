@@ -175,8 +175,6 @@ final class KustoAttachedDatabaseConfigurationSharing {
 /// Manages a Kusto (also known as Azure Data Explorer) Attached Database
 /// Configuration.
 final class AzurermKustoAttachedDatabaseConfiguration extends Resource {
-  static const String tfType = 'azurerm_kusto_attached_database_configuration';
-
   AzurermKustoAttachedDatabaseConfiguration(
     super.localName, {
     required TfArg<String> clusterId,
@@ -208,6 +206,8 @@ final class AzurermKustoAttachedDatabaseConfiguration extends Resource {
            if (sharing != null) 'sharing': TfArg.literal(sharing.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_kusto_attached_database_configuration';
 
   @override
   Set<String> get sensitiveFields =>

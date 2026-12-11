@@ -56,8 +56,6 @@ extension type const WorkspaceswebPortalInstanceType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_workspacesweb_portal`.
 final class AwsWorkspaceswebPortal extends Resource {
-  static const String tfType = 'aws_workspacesweb_portal';
-
   AwsWorkspaceswebPortal(
     super.localName, {
     TfArg<Map<String, String>>? additionalEncryptionContext,
@@ -87,6 +85,8 @@ final class AwsWorkspaceswebPortal extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_workspacesweb_portal';
 
   @override
   Set<String> get sensitiveFields => _awsWorkspaceswebPortalSensitive;

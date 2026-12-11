@@ -32,8 +32,6 @@ final class AutoscalingGroupTagTag {
 
 /// Factory wrapper for `aws_autoscaling_group_tag`.
 final class AwsAutoscalingGroupTag extends Resource {
-  static const String tfType = 'aws_autoscaling_group_tag';
-
   AwsAutoscalingGroupTag(
     super.localName, {
     required TfArg<String> autoscalingGroupName,
@@ -51,6 +49,8 @@ final class AwsAutoscalingGroupTag extends Resource {
            'tag': TfArg.literal(tag.encode()),
          },
        );
+
+  static const String tfType = 'aws_autoscaling_group_tag';
 
   @override
   Set<String> get sensitiveFields => _awsAutoscalingGroupTagSensitive;

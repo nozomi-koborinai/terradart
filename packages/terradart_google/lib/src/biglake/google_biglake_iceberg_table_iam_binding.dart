@@ -43,8 +43,6 @@ final class BiglakeIcebergTableIamBindingCondition {
 /// outside Terraform. Prefer [GoogleBiglakeIcebergTableIamMember] for
 /// additive grants.
 final class GoogleBiglakeIcebergTableIamBinding extends Resource {
-  static const String tfType = 'google_biglake_iceberg_table_iam_binding';
-
   GoogleBiglakeIcebergTableIamBinding(
     super.localName, {
     TfArg<String>? catalog,
@@ -71,6 +69,8 @@ final class GoogleBiglakeIcebergTableIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_biglake_iceberg_table_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

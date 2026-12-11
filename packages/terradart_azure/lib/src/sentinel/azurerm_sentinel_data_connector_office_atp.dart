@@ -9,8 +9,6 @@ const Set<String> _azurermSentinelDataConnectorOfficeAtpSensitive = <String>{};
 ///
 /// Manages an Office ATP Data Connector.
 final class AzurermSentinelDataConnectorOfficeAtp extends Resource {
-  static const String tfType = 'azurerm_sentinel_data_connector_office_atp';
-
   AzurermSentinelDataConnectorOfficeAtp(
     super.localName, {
     required TfArg<String> logAnalyticsWorkspaceId,
@@ -28,6 +26,8 @@ final class AzurermSentinelDataConnectorOfficeAtp extends Resource {
            'tenant_id': ?tenantId,
          },
        );
+
+  static const String tfType = 'azurerm_sentinel_data_connector_office_atp';
 
   @override
   Set<String> get sensitiveFields =>

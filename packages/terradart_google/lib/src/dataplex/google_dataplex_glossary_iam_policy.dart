@@ -14,8 +14,6 @@ const Set<String> _googleDataplexGlossaryIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleDataplexGlossaryIamMember] for single-principal grants.
 final class GoogleDataplexGlossaryIamPolicy extends Resource {
-  static const String tfType = 'google_dataplex_glossary_iam_policy';
-
   GoogleDataplexGlossaryIamPolicy(
     super.localName, {
     required RefTo<GoogleDataplexGlossary> glossary,
@@ -35,6 +33,8 @@ final class GoogleDataplexGlossaryIamPolicy extends Resource {
            'project': ?(project ?? glossary.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataplex_glossary_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexGlossaryIamPolicySensitive;

@@ -49,8 +49,6 @@ final class LambdaCapacityProviderVpcConfig {
 
 /// Factory wrapper for `aws_lambda_capacity_provider`.
 final class AwsLambdaCapacityProvider extends Resource {
-  static const String tfType = 'aws_lambda_capacity_provider';
-
   AwsLambdaCapacityProvider(
     super.localName, {
     TfArg<List<Map<String, Object?>>>? capacityProviderScalingConfig,
@@ -84,6 +82,8 @@ final class AwsLambdaCapacityProvider extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_lambda_capacity_provider';
 
   @override
   Set<String> get sensitiveFields => _awsLambdaCapacityProviderSensitive;

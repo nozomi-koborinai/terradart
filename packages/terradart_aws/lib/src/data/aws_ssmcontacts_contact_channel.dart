@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ssmcontacts/aws_ssmcontacts_contact_channel.dart';
 
 /// Sensitive field paths for `aws_ssmcontacts_contact_channel`.
@@ -8,8 +9,6 @@ const Set<String> _awsSsmcontactsContactChannelSensitive = <String>{};
 
 /// Factory wrapper for `aws_ssmcontacts_contact_channel`.
 final class DataAwsSsmcontactsContactChannel extends Data {
-  static const String tfType = 'aws_ssmcontacts_contact_channel';
-
   DataAwsSsmcontactsContactChannel(
     super.localName, {
     required TfArg<String> arn,
@@ -19,13 +18,15 @@ final class DataAwsSsmcontactsContactChannel extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'arn': arn, 'region': ?region});
 
+  static const String tfType = 'aws_ssmcontacts_contact_channel';
+
   @override
   Set<String> get sensitiveFields => _awsSsmcontactsContactChannelSensitive;
 
   /// A reference to the `aws_ssmcontacts_contact_channel` this data source reads, for
   /// arguments typed `RefTo<AwsSsmcontactsContactChannel>`.
   RefTo<AwsSsmcontactsContactChannel> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsSsmcontactsContactChannel>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

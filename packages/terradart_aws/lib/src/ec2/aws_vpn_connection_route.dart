@@ -7,8 +7,6 @@ const Set<String> _awsVpnConnectionRouteSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpn_connection_route`.
 final class AwsVpnConnectionRoute extends Resource {
-  static const String tfType = 'aws_vpn_connection_route';
-
   AwsVpnConnectionRoute(
     super.localName, {
     required TfArg<String> destinationCidrBlock,
@@ -26,6 +24,8 @@ final class AwsVpnConnectionRoute extends Resource {
            'vpn_connection_id': vpnConnectionId,
          },
        );
+
+  static const String tfType = 'aws_vpn_connection_route';
 
   @override
   Set<String> get sensitiveFields => _awsVpnConnectionRouteSensitive;

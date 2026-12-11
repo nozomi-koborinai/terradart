@@ -1011,8 +1011,6 @@ extension type const SpotInstanceRequestInterfaceType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_spot_instance_request`.
 final class AwsSpotInstanceRequest extends Resource {
-  static const String tfType = 'aws_spot_instance_request';
-
   AwsSpotInstanceRequest(
     super.localName, {
     TfArg<String>? ami,
@@ -1158,6 +1156,8 @@ final class AwsSpotInstanceRequest extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_spot_instance_request';
 
   @override
   Set<String> get sensitiveFields => _awsSpotInstanceRequestSensitive;

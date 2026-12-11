@@ -58,8 +58,6 @@ final class DatasyncLocationNfsOnPremConfig {
 
 /// Factory wrapper for `aws_datasync_location_nfs`.
 final class AwsDatasyncLocationNfs extends Resource {
-  static const String tfType = 'aws_datasync_location_nfs';
-
   AwsDatasyncLocationNfs(
     super.localName, {
     TfArg<String>? region,
@@ -84,6 +82,8 @@ final class AwsDatasyncLocationNfs extends Resource {
            'on_prem_config': TfArg.literal(onPremConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_datasync_location_nfs';
 
   @override
   Set<String> get sensitiveFields => _awsDatasyncLocationNfsSensitive;

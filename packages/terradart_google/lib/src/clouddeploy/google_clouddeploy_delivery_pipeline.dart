@@ -622,8 +622,6 @@ final class ClouddeployDeliveryPipelinePredeploy {
 /// A DeliveryPipeline defines a pipeline through which a Skaffold configuration
 /// can progress.
 final class GoogleClouddeployDeliveryPipeline extends Resource {
-  static const String tfType = 'google_clouddeploy_delivery_pipeline';
-
   GoogleClouddeployDeliveryPipeline(
     super.localName, {
     required TfArg<String> name,
@@ -654,6 +652,8 @@ final class GoogleClouddeployDeliveryPipeline extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_clouddeploy_delivery_pipeline';
 
   @override
   Set<String> get sensitiveFields =>

@@ -42,8 +42,6 @@ final class VertexAiFeatureGroupBigQuerySource {
 ///
 /// Vertex AI Feature Group.
 final class GoogleVertexAiFeatureGroup extends Resource {
-  static const String tfType = 'google_vertex_ai_feature_group';
-
   GoogleVertexAiFeatureGroup(
     super.localName, {
     TfArg<String>? name,
@@ -67,6 +65,8 @@ final class GoogleVertexAiFeatureGroup extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_vertex_ai_feature_group';
 
   @override
   Set<String> get sensitiveFields => _googleVertexAiFeatureGroupSensitive;

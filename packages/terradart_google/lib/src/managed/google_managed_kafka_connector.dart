@@ -67,8 +67,6 @@ final class ManagedKafkaConnectorTaskRestartPolicy {
 /// );
 /// ```
 final class GoogleManagedKafkaConnector extends Resource {
-  static const String tfType = 'google_managed_kafka_connector';
-
   GoogleManagedKafkaConnector(
     super.localName, {
     required TfArg<String> connectorId,
@@ -95,6 +93,8 @@ final class GoogleManagedKafkaConnector extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_managed_kafka_connector';
 
   @override
   Set<String> get sensitiveFields => _googleManagedKafkaConnectorSensitive;

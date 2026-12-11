@@ -74,8 +74,6 @@ final class KmsAliasNamePrefix extends KmsAliasName {
 
 /// Factory wrapper for `aws_kms_alias`.
 final class AwsKmsAlias extends Resource {
-  static const String tfType = 'aws_kms_alias';
-
   AwsKmsAlias(
     super.localName, {
     KmsAliasName? name,
@@ -93,6 +91,8 @@ final class AwsKmsAlias extends Resource {
            'target_key_id': targetKeyId,
          },
        );
+
+  static const String tfType = 'aws_kms_alias';
 
   @override
   Set<String> get sensitiveFields => _awsKmsAliasSensitive;

@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_eks_access_entry.dart' show DataAwsEksAccessEntry;
 export 'src/data/aws_eks_access_policies.dart' show DataAwsEksAccessPolicies;
 export 'src/data/aws_eks_addon.dart' show DataAwsEksAddon;

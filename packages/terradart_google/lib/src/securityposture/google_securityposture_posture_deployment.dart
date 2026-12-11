@@ -22,8 +22,6 @@ const Set<String> _googleSecurityposturePostureDeploymentSensitive = <String>{};
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleSecurityposturePostureDeployment extends Resource {
-  static const String tfType = 'google_securityposture_posture_deployment';
-
   GoogleSecurityposturePostureDeployment(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -51,6 +49,8 @@ final class GoogleSecurityposturePostureDeployment extends Resource {
            'target_resource': targetResource,
          },
        );
+
+  static const String tfType = 'google_securityposture_posture_deployment';
 
   @override
   Set<String> get sensitiveFields =>

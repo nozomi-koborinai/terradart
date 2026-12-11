@@ -102,8 +102,6 @@ extension type const MailmanagerArchiveRetentionPeriod._(TfArg<String> _)
 
 /// Factory wrapper for `aws_mailmanager_archive`.
 final class AwsMailmanagerArchive extends Resource {
-  static const String tfType = 'aws_mailmanager_archive';
-
   AwsMailmanagerArchive(
     super.localName, {
     RefTo<AwsKmsKey>? kmsKeyArn,
@@ -128,6 +126,8 @@ final class AwsMailmanagerArchive extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_mailmanager_archive';
 
   @override
   Set<String> get sensitiveFields => _awsMailmanagerArchiveSensitive;

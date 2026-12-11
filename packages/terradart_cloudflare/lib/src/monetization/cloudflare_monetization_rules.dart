@@ -71,8 +71,6 @@ extension type const MonetizationRulesScheme._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_monetization_rules`.
 final class CloudflareMonetizationRules extends Resource {
-  static const String tfType = 'cloudflare_monetization_rules';
-
   CloudflareMonetizationRules(
     super.localName, {
     required RefTo<CloudflareZone> zoneId,
@@ -88,6 +86,8 @@ final class CloudflareMonetizationRules extends Resource {
            'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_monetization_rules';
 
   @override
   Set<String> get sensitiveFields => _cloudflareMonetizationRulesSensitive;

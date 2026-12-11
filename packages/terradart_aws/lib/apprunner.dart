@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/apprunner/aws_apprunner_auto_scaling_configuration_version.dart'
     show AwsApprunnerAutoScalingConfigurationVersion;
 export 'src/apprunner/aws_apprunner_connection.dart'

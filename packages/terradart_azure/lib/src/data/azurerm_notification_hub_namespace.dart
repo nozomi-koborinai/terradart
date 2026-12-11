@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../notification/azurerm_notification_hub_namespace.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermNotificationHubNamespaceSensitive = <String>{};
 /// Use this data source to access information about an existing Notification
 /// Hub Namespace.
 final class DataAzurermNotificationHubNamespace extends Data {
-  static const String tfType = 'azurerm_notification_hub_namespace';
-
   DataAzurermNotificationHubNamespace(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,15 @@ final class DataAzurermNotificationHubNamespace extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_notification_hub_namespace';
+
   @override
   Set<String> get sensitiveFields => _azurermNotificationHubNamespaceSensitive;
 
   /// A reference to the `azurerm_notification_hub_namespace` this data source reads, for
   /// arguments typed `RefTo<AzurermNotificationHubNamespace>`.
   RefTo<AzurermNotificationHubNamespace> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermNotificationHubNamespace>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

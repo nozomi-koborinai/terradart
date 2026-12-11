@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_s3_objects`.
@@ -8,8 +9,6 @@ const Set<String> _awsS3ObjectsSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3_objects`.
 final class DataAwsS3Objects extends Data {
-  static const String tfType = 'aws_s3_objects';
-
   DataAwsS3Objects(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -38,6 +37,8 @@ final class DataAwsS3Objects extends Data {
            'start_after': ?startAfter,
          },
        );
+
+  static const String tfType = 'aws_s3_objects';
 
   @override
   Set<String> get sensitiveFields => _awsS3ObjectsSensitive;

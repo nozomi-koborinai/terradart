@@ -7,8 +7,6 @@ const Set<String> _awsPrometheusWorkspacesSensitive = <String>{};
 
 /// Factory wrapper for `aws_prometheus_workspaces`.
 final class DataAwsPrometheusWorkspaces extends Data {
-  static const String tfType = 'aws_prometheus_workspaces';
-
   DataAwsPrometheusWorkspaces(
     super.localName, {
     TfArg<String>? aliasPrefix,
@@ -20,6 +18,8 @@ final class DataAwsPrometheusWorkspaces extends Data {
          terraformType: tfType,
          argMap: {'alias_prefix': ?aliasPrefix, 'region': ?region},
        );
+
+  static const String tfType = 'aws_prometheus_workspaces';
 
   @override
   Set<String> get sensitiveFields => _awsPrometheusWorkspacesSensitive;

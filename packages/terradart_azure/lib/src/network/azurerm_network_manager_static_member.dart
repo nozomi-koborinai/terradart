@@ -7,8 +7,6 @@ const Set<String> _azurermNetworkManagerStaticMemberSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_network_manager_static_member`.
 final class AzurermNetworkManagerStaticMember extends Resource {
-  static const String tfType = 'azurerm_network_manager_static_member';
-
   AzurermNetworkManagerStaticMember(
     super.localName, {
     required TfArg<String> name,
@@ -26,6 +24,8 @@ final class AzurermNetworkManagerStaticMember extends Resource {
            'target_virtual_network_id': targetVirtualNetworkId,
          },
        );
+
+  static const String tfType = 'azurerm_network_manager_static_member';
 
   @override
   Set<String> get sensitiveFields =>

@@ -102,8 +102,6 @@ final class WorkersDeploymentVersions {
 /// Metadata Read-Only` - `Workers Scripts Read` - `Workers Scripts Write` -
 /// `Workers Tail Read`
 final class CloudflareWorkersDeployment extends Resource {
-  static const String tfType = 'cloudflare_workers_deployment';
-
   CloudflareWorkersDeployment(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -131,6 +129,8 @@ final class CloudflareWorkersDeployment extends Resource {
            'versions': TfArg.literal([for (final e in versions) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_workers_deployment';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWorkersDeploymentSensitive;

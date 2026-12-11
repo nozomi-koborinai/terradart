@@ -256,9 +256,6 @@ final class VertexAiFeatureOnlineStoreFeatureviewSyncConfigContinuous
 /// );
 /// ```
 final class GoogleVertexAiFeatureOnlineStoreFeatureview extends Resource {
-  static const String tfType =
-      'google_vertex_ai_feature_online_store_featureview';
-
   GoogleVertexAiFeatureOnlineStoreFeatureview(
     super.localName, {
     required TfArg<String> featureOnlineStore,
@@ -287,6 +284,9 @@ final class GoogleVertexAiFeatureOnlineStoreFeatureview extends Resource {
            ...source.argMap,
          },
        );
+
+  static const String tfType =
+      'google_vertex_ai_feature_online_store_featureview';
 
   @override
   Set<String> get sensitiveFields =>

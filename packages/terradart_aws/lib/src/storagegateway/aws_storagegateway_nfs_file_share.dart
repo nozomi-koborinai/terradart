@@ -158,8 +158,6 @@ final class StoragegatewayNfsFileShareDefaults {
 
 /// Factory wrapper for `aws_storagegateway_nfs_file_share`.
 final class AwsStoragegatewayNfsFileShare extends Resource {
-  static const String tfType = 'aws_storagegateway_nfs_file_share';
-
   AwsStoragegatewayNfsFileShare(
     super.localName, {
     TfArg<String>? auditDestinationArn,
@@ -217,6 +215,8 @@ final class AwsStoragegatewayNfsFileShare extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_storagegateway_nfs_file_share';
 
   @override
   Set<String> get sensitiveFields => _awsStoragegatewayNfsFileShareSensitive;

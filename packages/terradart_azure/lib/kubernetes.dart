@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_kubernetes_automatic_cluster.dart'
     show DataAzurermKubernetesAutomaticCluster;
 export 'src/data/azurerm_kubernetes_cluster.dart'

@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_vpn_gateway.dart' show DataAzurermVpnGateway;
 export 'src/data/azurerm_vpn_server_configuration.dart'
     show DataAzurermVpnServerConfiguration;

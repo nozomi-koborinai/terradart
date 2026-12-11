@@ -884,8 +884,6 @@ extension type const NetworkfirewallRuleGroupRuleOrder._(TfArg<String> _)
 
 /// Factory wrapper for `aws_networkfirewall_rule_group`.
 final class AwsNetworkfirewallRuleGroup extends Resource {
-  static const String tfType = 'aws_networkfirewall_rule_group';
-
   AwsNetworkfirewallRuleGroup(
     super.localName, {
     required TfArg<num> capacity,
@@ -919,6 +917,8 @@ final class AwsNetworkfirewallRuleGroup extends Resource {
              'rule_group': TfArg.literal(ruleGroup.encode()),
          },
        );
+
+  static const String tfType = 'aws_networkfirewall_rule_group';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkfirewallRuleGroupSensitive;

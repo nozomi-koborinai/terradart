@@ -1771,8 +1771,6 @@ final class Lexv2modelsIntentSlotPriority {
 
 /// Factory wrapper for `aws_lexv2models_intent`.
 final class AwsLexv2modelsIntent extends Resource {
-  static const String tfType = 'aws_lexv2models_intent';
-
   AwsLexv2modelsIntent(
     super.localName, {
     required TfArg<String> botId,
@@ -1853,6 +1851,8 @@ final class AwsLexv2modelsIntent extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_lexv2models_intent';
 
   @override
   Set<String> get sensitiveFields => _awsLexv2modelsIntentSensitive;

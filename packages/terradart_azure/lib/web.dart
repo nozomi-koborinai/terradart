@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/web/azurerm_web_app_active_slot.dart' show AzurermWebAppActiveSlot;
 export 'src/web/azurerm_web_app_hybrid_connection.dart'
     show AzurermWebAppHybridConnection;

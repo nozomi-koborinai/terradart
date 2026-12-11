@@ -40,8 +40,6 @@ const Set<String> _googleNetappVolumeSnapshotSensitive = <String>{};
 /// );
 /// ```
 final class GoogleNetappVolumeSnapshot extends Resource {
-  static const String tfType = 'google_netapp_volume_snapshot';
-
   GoogleNetappVolumeSnapshot(
     super.localName, {
     required TfArg<String> name,
@@ -67,6 +65,8 @@ final class GoogleNetappVolumeSnapshot extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_netapp_volume_snapshot';
 
   @override
   Set<String> get sensitiveFields => _googleNetappVolumeSnapshotSensitive;

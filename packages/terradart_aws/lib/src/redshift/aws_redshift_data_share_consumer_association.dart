@@ -112,8 +112,6 @@ final class RedshiftDataShareConsumerAssociationConsumerRegion
 
 /// Factory wrapper for `aws_redshift_data_share_consumer_association`.
 final class AwsRedshiftDataShareConsumerAssociation extends Resource {
-  static const String tfType = 'aws_redshift_data_share_consumer_association';
-
   AwsRedshiftDataShareConsumerAssociation(
     super.localName, {
     TfArg<bool>? allowWrites,
@@ -133,6 +131,8 @@ final class AwsRedshiftDataShareConsumerAssociation extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_redshift_data_share_consumer_association';
 
   @override
   Set<String> get sensitiveFields =>

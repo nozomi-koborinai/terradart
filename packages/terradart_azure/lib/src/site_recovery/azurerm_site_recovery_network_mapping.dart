@@ -13,8 +13,6 @@ const Set<String> _azurermSiteRecoveryNetworkMappingSensitive = <String>{};
 /// how to translate connected networks when a VM is migrated from one region to
 /// another.
 final class AzurermSiteRecoveryNetworkMapping extends Resource {
-  static const String tfType = 'azurerm_site_recovery_network_mapping';
-
   AzurermSiteRecoveryNetworkMapping(
     super.localName, {
     required TfArg<String> name,
@@ -40,6 +38,8 @@ final class AzurermSiteRecoveryNetworkMapping extends Resource {
            'target_recovery_fabric_name': targetRecoveryFabricName,
          },
        );
+
+  static const String tfType = 'azurerm_site_recovery_network_mapping';
 
   @override
   Set<String> get sensitiveFields =>

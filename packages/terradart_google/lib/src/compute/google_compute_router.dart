@@ -196,8 +196,6 @@ final class ComputeRouterParams {
 ///
 /// Represents a Router resource.
 final class GoogleComputeRouter extends Resource {
-  static const String tfType = 'google_compute_router';
-
   GoogleComputeRouter(
     super.localName, {
     required TfArg<String> name,
@@ -230,6 +228,8 @@ final class GoogleComputeRouter extends Resource {
            if (params != null) 'params': TfArg.literal(params.encode()),
          },
        );
+
+  static const String tfType = 'google_compute_router';
 
   @override
   Set<String> get sensitiveFields => _googleComputeRouterSensitive;

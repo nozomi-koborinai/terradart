@@ -28,8 +28,6 @@ final class ChimeVoiceConnectorGroupConnector {
 
 /// Factory wrapper for `aws_chime_voice_connector_group`.
 final class AwsChimeVoiceConnectorGroup extends Resource {
-  static const String tfType = 'aws_chime_voice_connector_group';
-
   AwsChimeVoiceConnectorGroup(
     super.localName, {
     required TfArg<String> name,
@@ -50,6 +48,8 @@ final class AwsChimeVoiceConnectorGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_chime_voice_connector_group';
 
   @override
   Set<String> get sensitiveFields => _awsChimeVoiceConnectorGroupSensitive;

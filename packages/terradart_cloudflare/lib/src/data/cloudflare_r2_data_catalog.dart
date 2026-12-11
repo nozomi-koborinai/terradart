@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../r2/cloudflare_r2_data_catalog.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../r2/cloudflare_r2_data_catalog.dart';
 
 /// Sensitive field paths for `cloudflare_r2_data_catalog`.
 const Set<String> _cloudflareR2DataCatalogSensitive = <String>{};
@@ -14,8 +15,6 @@ const Set<String> _cloudflareR2DataCatalogSensitive = <String>{};
 /// - `Workers R2 Data Catalog Read` - `Workers R2 Data Catalog Write` -
 /// `Workers R2 SQL Read`
 final class DataCloudflareR2DataCatalog extends Data {
-  static const String tfType = 'cloudflare_r2_data_catalog';
-
   DataCloudflareR2DataCatalog(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -31,13 +30,14 @@ final class DataCloudflareR2DataCatalog extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_r2_data_catalog';
+
   @override
   Set<String> get sensitiveFields => _cloudflareR2DataCatalogSensitive;
 
   /// A reference to the `cloudflare_r2_data_catalog` this data source reads, for
   /// arguments typed `RefTo<CloudflareR2DataCatalog>`.
-  RefTo<CloudflareR2DataCatalog> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareR2DataCatalog> get ref => refAs<CloudflareR2DataCatalog>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

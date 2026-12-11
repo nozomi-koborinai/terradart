@@ -35,8 +35,6 @@ final class SpannerInstanceIamMemberCondition {
 
 /// Factory wrapper for `google_spanner_instance_iam_member`.
 final class GoogleSpannerInstanceIamMember extends Resource {
-  static const String tfType = 'google_spanner_instance_iam_member';
-
   GoogleSpannerInstanceIamMember(
     super.localName, {
     required RefTo<GoogleSpannerInstance> instance,
@@ -59,6 +57,8 @@ final class GoogleSpannerInstanceIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_spanner_instance_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleSpannerInstanceIamMemberSensitive;

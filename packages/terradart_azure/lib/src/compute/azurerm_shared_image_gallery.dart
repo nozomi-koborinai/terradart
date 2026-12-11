@@ -84,8 +84,6 @@ final class SharedImageGalleryCommunityGallery {
 ///
 /// Manages a Shared Image Gallery.
 final class AzurermSharedImageGallery extends Resource {
-  static const String tfType = 'azurerm_shared_image_gallery';
-
   AzurermSharedImageGallery(
     super.localName, {
     TfArg<String>? description,
@@ -109,6 +107,8 @@ final class AzurermSharedImageGallery extends Resource {
            if (sharing != null) 'sharing': TfArg.literal(sharing.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_shared_image_gallery';
 
   @override
   Set<String> get sensitiveFields => _azurermSharedImageGallerySensitive;

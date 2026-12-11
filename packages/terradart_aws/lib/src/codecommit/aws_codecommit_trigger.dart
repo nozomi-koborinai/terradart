@@ -67,8 +67,6 @@ extension type const CodecommitTriggerEvents._(TfArg<String> _)
 
 /// Factory wrapper for `aws_codecommit_trigger`.
 final class AwsCodecommitTrigger extends Resource {
-  static const String tfType = 'aws_codecommit_trigger';
-
   AwsCodecommitTrigger(
     super.localName, {
     TfArg<String>? region,
@@ -86,6 +84,8 @@ final class AwsCodecommitTrigger extends Resource {
            'trigger': TfArg.literal([for (final e in trigger) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_codecommit_trigger';
 
   @override
   Set<String> get sensitiveFields => _awsCodecommitTriggerSensitive;

@@ -51,8 +51,6 @@ extension type const KeyspacesKeyspaceReplicationStrategy._(TfArg<String> _)
 
 /// Factory wrapper for `aws_keyspaces_keyspace`.
 final class AwsKeyspacesKeyspace extends Resource {
-  static const String tfType = 'aws_keyspaces_keyspace';
-
   AwsKeyspacesKeyspace(
     super.localName, {
     required TfArg<String> name,
@@ -75,6 +73,8 @@ final class AwsKeyspacesKeyspace extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_keyspaces_keyspace';
 
   @override
   Set<String> get sensitiveFields => _awsKeyspacesKeyspaceSensitive;

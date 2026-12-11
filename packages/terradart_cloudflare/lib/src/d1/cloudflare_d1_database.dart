@@ -116,8 +116,6 @@ extension type const D1DatabaseMode._(TfArg<String> _)
 ///
 /// - `AI Search Index Engine` - `D1 Metadata Read` - `D1 Read` - `D1 Write`
 final class CloudflareD1Database extends Resource {
-  static const String tfType = 'cloudflare_d1_database';
-
   CloudflareD1Database(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -142,6 +140,8 @@ final class CloudflareD1Database extends Resource {
              'read_replication': TfArg.literal(readReplication.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_d1_database';
 
   @override
   Set<String> get sensitiveFields => _cloudflareD1DatabaseSensitive;

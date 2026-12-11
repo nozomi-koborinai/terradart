@@ -237,8 +237,6 @@ final class BedrockagentcoreBrowserS3Location {
 
 /// Factory wrapper for `aws_bedrockagentcore_browser`.
 final class AwsBedrockagentcoreBrowser extends Resource {
-  static const String tfType = 'aws_bedrockagentcore_browser';
-
   AwsBedrockagentcoreBrowser(
     super.localName, {
     TfArg<String>? description,
@@ -285,6 +283,8 @@ final class AwsBedrockagentcoreBrowser extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrockagentcore_browser';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockagentcoreBrowserSensitive;

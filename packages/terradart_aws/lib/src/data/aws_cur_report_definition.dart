@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cur/aws_cur_report_definition.dart';
 
 /// Sensitive field paths for `aws_cur_report_definition`.
@@ -8,8 +9,6 @@ const Set<String> _awsCurReportDefinitionSensitive = <String>{};
 
 /// Factory wrapper for `aws_cur_report_definition`.
 final class DataAwsCurReportDefinition extends Data {
-  static const String tfType = 'aws_cur_report_definition';
-
   DataAwsCurReportDefinition(
     super.localName, {
     required TfArg<String> reportName,
@@ -22,13 +21,14 @@ final class DataAwsCurReportDefinition extends Data {
          argMap: {'report_name': reportName, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_cur_report_definition';
+
   @override
   Set<String> get sensitiveFields => _awsCurReportDefinitionSensitive;
 
   /// A reference to the `aws_cur_report_definition` this data source reads, for
   /// arguments typed `RefTo<AwsCurReportDefinition>`.
-  RefTo<AwsCurReportDefinition> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsCurReportDefinition> get ref => refAs<AwsCurReportDefinition>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -29,8 +29,6 @@ final class ComputeDiskAsyncReplicationSecondaryDisk {
 /// - [secondaryDisk]: nested block with the secondary disk self-link
 ///   (`disk`) and optional `customer_encryption_key`.
 final class GoogleComputeDiskAsyncReplication extends Resource {
-  static const String tfType = 'google_compute_disk_async_replication';
-
   GoogleComputeDiskAsyncReplication(
     super.localName, {
     required TfArg<String> primaryDisk,
@@ -48,6 +46,8 @@ final class GoogleComputeDiskAsyncReplication extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_compute_disk_async_replication';
 
   @override
   Set<String> get sensitiveFields =>

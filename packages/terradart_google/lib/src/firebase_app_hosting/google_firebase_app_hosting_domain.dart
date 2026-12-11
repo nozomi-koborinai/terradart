@@ -123,8 +123,6 @@ class FirebaseAppHostingDomainRedirect {
 /// add additional serve modes -- the helper is shaped to absorb them
 /// without breaking callers.
 final class GoogleFirebaseAppHostingDomain extends Resource {
-  static const String tfType = 'google_firebase_app_hosting_domain';
-
   GoogleFirebaseAppHostingDomain(
     super.localName, {
     required RefTo<GoogleFirebaseAppHostingBackend> backend,
@@ -148,6 +146,8 @@ final class GoogleFirebaseAppHostingDomain extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_firebase_app_hosting_domain';
 
   @override
   Set<String> get sensitiveFields => _googleFirebaseAppHostingDomainSensitive;

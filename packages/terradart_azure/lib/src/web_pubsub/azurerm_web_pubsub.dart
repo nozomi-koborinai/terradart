@@ -81,8 +81,6 @@ final class WebPubsubLiveTrace {
 ///
 /// Manages an Azure Web PubSub Service.
 final class AzurermWebPubsub extends Resource {
-  static const String tfType = 'azurerm_web_pubsub';
-
   AzurermWebPubsub(
     super.localName, {
     TfArg<bool>? aadAuthEnabled,
@@ -119,6 +117,8 @@ final class AzurermWebPubsub extends Resource {
              'live_trace': TfArg.literal(liveTrace.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_web_pubsub';
 
   @override
   Set<String> get sensitiveFields => _azurermWebPubsubSensitive;

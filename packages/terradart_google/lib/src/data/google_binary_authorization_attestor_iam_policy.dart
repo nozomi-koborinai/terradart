@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../binary_authorization/google_binary_authorization_attestor_iam_policy.dart';
 
 /// Sensitive field paths for `google_binary_authorization_attestor_iam_policy`.
@@ -12,9 +13,6 @@ const Set<String> _googleBinaryAuthorizationAttestorIamPolicySensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleBinaryAuthorizationAttestorIamPolicy extends Data {
-  static const String tfType =
-      'google_binary_authorization_attestor_iam_policy';
-
   DataGoogleBinaryAuthorizationAttestorIamPolicy(
     super.localName, {
     required TfArg<String> attestor,
@@ -27,6 +25,9 @@ final class DataGoogleBinaryAuthorizationAttestorIamPolicy extends Data {
          argMap: {'attestor': attestor, 'project': ?project},
        );
 
+  static const String tfType =
+      'google_binary_authorization_attestor_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleBinaryAuthorizationAttestorIamPolicySensitive;
@@ -34,7 +35,7 @@ final class DataGoogleBinaryAuthorizationAttestorIamPolicy extends Data {
   /// A reference to the `google_binary_authorization_attestor_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleBinaryAuthorizationAttestorIamPolicy>`.
   RefTo<GoogleBinaryAuthorizationAttestorIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleBinaryAuthorizationAttestorIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

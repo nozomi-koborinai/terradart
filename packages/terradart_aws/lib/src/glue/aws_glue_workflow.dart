@@ -7,8 +7,6 @@ const Set<String> _awsGlueWorkflowSensitive = <String>{};
 
 /// Factory wrapper for `aws_glue_workflow`.
 final class AwsGlueWorkflow extends Resource {
-  static const String tfType = 'aws_glue_workflow';
-
   AwsGlueWorkflow(
     super.localName, {
     TfArg<Map<String, String>>? defaultRunProperties,
@@ -32,6 +30,8 @@ final class AwsGlueWorkflow extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_glue_workflow';
 
   @override
   Set<String> get sensitiveFields => _awsGlueWorkflowSensitive;

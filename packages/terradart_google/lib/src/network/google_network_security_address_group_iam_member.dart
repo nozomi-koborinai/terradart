@@ -37,9 +37,6 @@ final class NetworkSecurityAddressGroupIamMemberCondition {
 
 /// Factory wrapper for `google_network_security_address_group_iam_member`.
 final class GoogleNetworkSecurityAddressGroupIamMember extends Resource {
-  static const String tfType =
-      'google_network_security_address_group_iam_member';
-
   GoogleNetworkSecurityAddressGroupIamMember(
     super.localName, {
     required RefTo<GoogleNetworkSecurityAddressGroup> addressGroup,
@@ -64,6 +61,9 @@ final class GoogleNetworkSecurityAddressGroupIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType =
+      'google_network_security_address_group_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

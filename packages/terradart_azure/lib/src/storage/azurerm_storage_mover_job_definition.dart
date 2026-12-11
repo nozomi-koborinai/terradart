@@ -29,8 +29,6 @@ extension type const StorageMoverJobDefinitionCopyMode._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_storage_mover_job_definition`.
 final class AzurermStorageMoverJobDefinition extends Resource {
-  static const String tfType = 'azurerm_storage_mover_job_definition';
-
   AzurermStorageMoverJobDefinition(
     super.localName, {
     TfArg<String>? agentName,
@@ -60,6 +58,8 @@ final class AzurermStorageMoverJobDefinition extends Resource {
            'target_sub_path': ?targetSubPath,
          },
        );
+
+  static const String tfType = 'azurerm_storage_mover_job_definition';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageMoverJobDefinitionSensitive;

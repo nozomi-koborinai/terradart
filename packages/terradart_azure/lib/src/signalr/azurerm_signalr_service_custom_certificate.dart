@@ -7,8 +7,6 @@ const Set<String> _azurermSignalrServiceCustomCertificateSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_signalr_service_custom_certificate`.
 final class AzurermSignalrServiceCustomCertificate extends Resource {
-  static const String tfType = 'azurerm_signalr_service_custom_certificate';
-
   AzurermSignalrServiceCustomCertificate(
     super.localName, {
     required TfArg<String> customCertificateId,
@@ -26,6 +24,8 @@ final class AzurermSignalrServiceCustomCertificate extends Resource {
            'signalr_service_id': signalrServiceId,
          },
        );
+
+  static const String tfType = 'azurerm_signalr_service_custom_certificate';
 
   @override
   Set<String> get sensitiveFields =>

@@ -35,9 +35,6 @@ final class AppEngineApplicationUrlDispatchRules {
 ///
 /// Rules to match an HTTP request and dispatch that request to a service.
 final class GoogleAppEngineApplicationUrlDispatchRules extends Resource {
-  static const String tfType =
-      'google_app_engine_application_url_dispatch_rules';
-
   GoogleAppEngineApplicationUrlDispatchRules(
     super.localName, {
     required List<AppEngineApplicationUrlDispatchRules> dispatchRules,
@@ -57,6 +54,9 @@ final class GoogleAppEngineApplicationUrlDispatchRules extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_app_engine_application_url_dispatch_rules';
 
   @override
   Set<String> get sensitiveFields =>

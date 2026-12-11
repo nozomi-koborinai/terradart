@@ -793,8 +793,6 @@ final class EventgridEventSubscriptionWebhookEndpoint {
 ///
 /// Manages an EventGrid Event Subscription.
 final class AzurermEventgridEventSubscription extends Resource {
-  static const String tfType = 'azurerm_eventgrid_event_subscription';
-
   AzurermEventgridEventSubscription(
     super.localName, {
     TfArg<bool>? advancedFilteringOnArraysEnabled,
@@ -868,6 +866,8 @@ final class AzurermEventgridEventSubscription extends Resource {
              'webhook_endpoint': TfArg.literal(webhookEndpoint.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_eventgrid_event_subscription';
 
   @override
   Set<String> get sensitiveFields =>

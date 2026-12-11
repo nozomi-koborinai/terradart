@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -15,8 +16,6 @@ const Set<String> _cloudflareLogpushJobsSensitive = <String>{
 ///
 /// - `Logs Write`
 final class DataCloudflareLogpushJobs extends Data {
-  static const String tfType = 'cloudflare_logpush_jobs';
-
   DataCloudflareLogpushJobs(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -33,6 +32,8 @@ final class DataCloudflareLogpushJobs extends Data {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_logpush_jobs';
 
   @override
   Set<String> get sensitiveFields => _cloudflareLogpushJobsSensitive;

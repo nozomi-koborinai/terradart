@@ -28,8 +28,6 @@ final class DataEc2PublicIpv4PoolsFilter {
 
 /// Factory wrapper for `aws_ec2_public_ipv4_pools`.
 final class DataAwsEc2PublicIpv4Pools extends Data {
-  static const String tfType = 'aws_ec2_public_ipv4_pools';
-
   DataAwsEc2PublicIpv4Pools(
     super.localName, {
     TfArg<String>? region,
@@ -47,6 +45,8 @@ final class DataAwsEc2PublicIpv4Pools extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ec2_public_ipv4_pools';
 
   @override
   Set<String> get sensitiveFields => _awsEc2PublicIpv4PoolsSensitive;

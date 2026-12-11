@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/active_directory/azurerm_active_directory_domain_service.dart'
     show
         ActiveDirectoryDomainServiceDomainConfigurationType,

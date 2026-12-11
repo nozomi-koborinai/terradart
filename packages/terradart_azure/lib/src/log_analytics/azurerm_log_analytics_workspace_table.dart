@@ -24,8 +24,6 @@ extension type const LogAnalyticsWorkspaceTablePlan._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_log_analytics_workspace_table`.
 final class AzurermLogAnalyticsWorkspaceTable extends Resource {
-  static const String tfType = 'azurerm_log_analytics_workspace_table';
-
   AzurermLogAnalyticsWorkspaceTable(
     super.localName, {
     required TfArg<String> name,
@@ -47,6 +45,8 @@ final class AzurermLogAnalyticsWorkspaceTable extends Resource {
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType = 'azurerm_log_analytics_workspace_table';
 
   @override
   Set<String> get sensitiveFields =>

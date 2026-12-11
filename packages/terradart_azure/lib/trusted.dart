@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_trusted_signing_account.dart'
     show DataAzurermTrustedSigningAccount;
 export 'src/trusted/azurerm_trusted_signing_account.dart'

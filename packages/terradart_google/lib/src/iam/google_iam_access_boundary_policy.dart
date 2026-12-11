@@ -87,8 +87,6 @@ final class IamAccessBoundaryPolicyAvailabilityCondition {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleIamAccessBoundaryPolicy extends Resource {
-  static const String tfType = 'google_iam_access_boundary_policy';
-
   GoogleIamAccessBoundaryPolicy(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -110,6 +108,8 @@ final class GoogleIamAccessBoundaryPolicy extends Resource {
            'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },
        );
+
+  static const String tfType = 'google_iam_access_boundary_policy';
 
   @override
   Set<String> get sensitiveFields => _googleIamAccessBoundaryPolicySensitive;

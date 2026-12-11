@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../search/azurerm_search_service.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../search/azurerm_search_service.dart';
 
 /// Sensitive field paths for `azurerm_search_service`.
 const Set<String> _azurermSearchServiceSensitive = <String>{
@@ -14,8 +15,6 @@ const Set<String> _azurermSearchServiceSensitive = <String>{
 ///
 /// Manages a Search Service.
 final class DataAzurermSearchService extends Data {
-  static const String tfType = 'azurerm_search_service';
-
   DataAzurermSearchService(
     super.localName, {
     required TfArg<String> name,
@@ -31,13 +30,14 @@ final class DataAzurermSearchService extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_search_service';
+
   @override
   Set<String> get sensitiveFields => _azurermSearchServiceSensitive;
 
   /// A reference to the `azurerm_search_service` this data source reads, for
   /// arguments typed `RefTo<AzurermSearchService>`.
-  RefTo<AzurermSearchService> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermSearchService> get ref => refAs<AzurermSearchService>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

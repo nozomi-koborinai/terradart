@@ -43,8 +43,6 @@ final class ChronicleRetrohuntProcessInterval {
 /// Enable `chronicle.googleapis.com` before apply. [rule] is the rule
 /// resource name; [processInterval] is required.
 final class GoogleChronicleRetrohunt extends Resource {
-  static const String tfType = 'google_chronicle_retrohunt';
-
   GoogleChronicleRetrohunt(
     super.localName, {
     required TfArg<String> rule,
@@ -68,6 +66,8 @@ final class GoogleChronicleRetrohunt extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_retrohunt';
 
   @override
   Set<String> get sensitiveFields => _googleChronicleRetrohuntSensitive;

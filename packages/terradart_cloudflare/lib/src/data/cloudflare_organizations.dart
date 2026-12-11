@@ -119,8 +119,6 @@ final class DataOrganizationsParent {
 /// section lists its supported authentication methods, with **Accepted
 /// Permissions** where applicable.
 final class DataCloudflareOrganizations extends Data {
-  static const String tfType = 'cloudflare_organizations';
-
   DataCloudflareOrganizations(
     super.localName, {
     DataOrganizationsDirection? direction,
@@ -150,6 +148,8 @@ final class DataCloudflareOrganizations extends Data {
            if (parent != null) 'parent': TfArg.literal(parent.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_organizations';
 
   @override
   Set<String> get sensitiveFields => _cloudflareOrganizationsSensitive;

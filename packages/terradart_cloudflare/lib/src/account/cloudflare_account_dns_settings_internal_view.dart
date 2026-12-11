@@ -14,8 +14,6 @@ const Set<String> _cloudflareAccountDnsSettingsInternalViewSensitive =
 ///
 /// - `DNS View Read` - `DNS View Write`
 final class CloudflareAccountDnsSettingsInternalView extends Resource {
-  static const String tfType = 'cloudflare_account_dns_settings_internal_view';
-
   CloudflareAccountDnsSettingsInternalView(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -33,6 +31,8 @@ final class CloudflareAccountDnsSettingsInternalView extends Resource {
            'zones': zones,
          },
        );
+
+  static const String tfType = 'cloudflare_account_dns_settings_internal_view';
 
   @override
   Set<String> get sensitiveFields =>

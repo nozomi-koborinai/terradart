@@ -30,8 +30,6 @@ const Set<String> _googleGeminiDataSharingWithGoogleSettingSensitive =
 /// );
 /// ```
 final class GoogleGeminiDataSharingWithGoogleSetting extends Resource {
-  static const String tfType = 'google_gemini_data_sharing_with_google_setting';
-
   GoogleGeminiDataSharingWithGoogleSetting(
     super.localName, {
     required TfArg<String> dataSharingWithGoogleSettingId,
@@ -56,6 +54,8 @@ final class GoogleGeminiDataSharingWithGoogleSetting extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gemini_data_sharing_with_google_setting';
 
   @override
   Set<String> get sensitiveFields =>

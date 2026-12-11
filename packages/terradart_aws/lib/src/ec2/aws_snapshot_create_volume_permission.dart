@@ -7,8 +7,6 @@ const Set<String> _awsSnapshotCreateVolumePermissionSensitive = <String>{};
 
 /// Factory wrapper for `aws_snapshot_create_volume_permission`.
 final class AwsSnapshotCreateVolumePermission extends Resource {
-  static const String tfType = 'aws_snapshot_create_volume_permission';
-
   AwsSnapshotCreateVolumePermission(
     super.localName, {
     required TfArg<String> accountId,
@@ -26,6 +24,8 @@ final class AwsSnapshotCreateVolumePermission extends Resource {
            'snapshot_id': snapshotId,
          },
        );
+
+  static const String tfType = 'aws_snapshot_create_volume_permission';
 
   @override
   Set<String> get sensitiveFields =>

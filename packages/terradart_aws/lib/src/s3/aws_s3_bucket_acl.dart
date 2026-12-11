@@ -205,8 +205,6 @@ final class S3BucketAclOwner {
 
 /// Factory wrapper for `aws_s3_bucket_acl`.
 final class AwsS3BucketAcl extends Resource {
-  static const String tfType = 'aws_s3_bucket_acl';
-
   AwsS3BucketAcl(
     super.localName, {
     required S3BucketAclPolicy policy,
@@ -226,6 +224,8 @@ final class AwsS3BucketAcl extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_s3_bucket_acl';
 
   @override
   Set<String> get sensitiveFields => _awsS3BucketAclSensitive;

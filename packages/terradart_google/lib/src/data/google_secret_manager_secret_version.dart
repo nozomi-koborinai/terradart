@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../secret_manager/google_secret_manager_secret_version.dart';
 
 /// Sensitive field paths for `google_secret_manager_secret_version`.
@@ -13,8 +14,6 @@ const Set<String> _googleSecretManagerSecretVersionSensitive = <String>{
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleSecretManagerSecretVersion extends Data {
-  static const String tfType = 'google_secret_manager_secret_version';
-
   DataGoogleSecretManagerSecretVersion(
     super.localName, {
     TfArg<bool>? fetchSecretData,
@@ -36,13 +35,15 @@ final class DataGoogleSecretManagerSecretVersion extends Data {
          },
        );
 
+  static const String tfType = 'google_secret_manager_secret_version';
+
   @override
   Set<String> get sensitiveFields => _googleSecretManagerSecretVersionSensitive;
 
   /// A reference to the `google_secret_manager_secret_version` this data source reads, for
   /// arguments typed `RefTo<GoogleSecretManagerSecretVersion>`.
   RefTo<GoogleSecretManagerSecretVersion> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleSecretManagerSecretVersion>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

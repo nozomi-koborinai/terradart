@@ -54,8 +54,6 @@ final class LoggingBillingAccountBucketConfigIndexConfigs {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleLoggingBillingAccountBucketConfig extends Resource {
-  static const String tfType = 'google_logging_billing_account_bucket_config';
-
   GoogleLoggingBillingAccountBucketConfig(
     super.localName, {
     required TfArg<String> billingAccount,
@@ -87,6 +85,8 @@ final class GoogleLoggingBillingAccountBucketConfig extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_logging_billing_account_bucket_config';
 
   @override
   Set<String> get sensitiveFields =>

@@ -36,8 +36,6 @@ final class BigqueryBiReservationPreferredTables {
 ///
 /// Represents a BI Reservation.
 final class GoogleBigqueryBiReservation extends Resource {
-  static const String tfType = 'google_bigquery_bi_reservation';
-
   GoogleBigqueryBiReservation(
     super.localName, {
     required TfArg<String> location,
@@ -60,6 +58,8 @@ final class GoogleBigqueryBiReservation extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_bigquery_bi_reservation';
 
   @override
   Set<String> get sensitiveFields => _googleBigqueryBiReservationSensitive;

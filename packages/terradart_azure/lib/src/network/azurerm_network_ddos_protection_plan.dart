@@ -11,8 +11,6 @@ const Set<String> _azurermNetworkDdosProtectionPlanSensitive = <String>{};
 ///
 /// Manages an AzureNetwork DDoS Protection Plan.
 final class AzurermNetworkDdosProtectionPlan extends Resource {
-  static const String tfType = 'azurerm_network_ddos_protection_plan';
-
   AzurermNetworkDdosProtectionPlan(
     super.localName, {
     required TfArg<String> location,
@@ -32,6 +30,8 @@ final class AzurermNetworkDdosProtectionPlan extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_network_ddos_protection_plan';
 
   @override
   Set<String> get sensitiveFields => _azurermNetworkDdosProtectionPlanSensitive;

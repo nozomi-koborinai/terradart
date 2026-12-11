@@ -10,8 +10,6 @@ const Set<String> _azurermPrivateDnsResolverSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_private_dns_resolver`.
 final class AzurermPrivateDnsResolver extends Resource {
-  static const String tfType = 'azurerm_private_dns_resolver';
-
   AzurermPrivateDnsResolver(
     super.localName, {
     required TfArg<String> location,
@@ -33,6 +31,8 @@ final class AzurermPrivateDnsResolver extends Resource {
            'virtual_network_id': virtualNetworkId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'azurerm_private_dns_resolver';
 
   @override
   Set<String> get sensitiveFields => _azurermPrivateDnsResolverSensitive;

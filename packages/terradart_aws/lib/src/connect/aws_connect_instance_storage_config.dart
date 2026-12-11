@@ -262,8 +262,6 @@ final class ConnectInstanceStorageConfigS3Config {
 
 /// Factory wrapper for `aws_connect_instance_storage_config`.
 final class AwsConnectInstanceStorageConfig extends Resource {
-  static const String tfType = 'aws_connect_instance_storage_config';
-
   AwsConnectInstanceStorageConfig(
     super.localName, {
     required TfArg<String> instanceId,
@@ -283,6 +281,8 @@ final class AwsConnectInstanceStorageConfig extends Resource {
            'storage_config': TfArg.literal(storageConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_connect_instance_storage_config';
 
   @override
   Set<String> get sensitiveFields => _awsConnectInstanceStorageConfigSensitive;

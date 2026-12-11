@@ -75,8 +75,6 @@ final class DataformRepositoryWorkflowConfigIncludedTargets {
 ///
 /// A resource represents a Dataform workflow configuration
 final class GoogleDataformRepositoryWorkflowConfig extends Resource {
-  static const String tfType = 'google_dataform_repository_workflow_config';
-
   GoogleDataformRepositoryWorkflowConfig(
     super.localName, {
     TfArg<String>? cronSchedule,
@@ -109,6 +107,8 @@ final class GoogleDataformRepositoryWorkflowConfig extends Resource {
              'invocation_config': TfArg.literal(invocationConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_dataform_repository_workflow_config';
 
   @override
   Set<String> get sensitiveFields =>

@@ -7,8 +7,6 @@ const Set<String> _awsBackupRegionSettingsSensitive = <String>{};
 
 /// Factory wrapper for `aws_backup_region_settings`.
 final class AwsBackupRegionSettings extends Resource {
-  static const String tfType = 'aws_backup_region_settings';
-
   AwsBackupRegionSettings(
     super.localName, {
     TfArg<String>? region,
@@ -27,6 +25,8 @@ final class AwsBackupRegionSettings extends Resource {
            'resource_type_opt_in_preference': resourceTypeOptInPreference,
          },
        );
+
+  static const String tfType = 'aws_backup_region_settings';
 
   @override
   Set<String> get sensitiveFields => _awsBackupRegionSettingsSensitive;

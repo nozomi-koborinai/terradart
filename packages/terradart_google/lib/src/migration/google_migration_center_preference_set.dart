@@ -503,8 +503,6 @@ extension type const MigrationCenterPreferenceSetVmwareEnginePreferencesCommitme
 /// Optional `virtual_machine_preferences` nested blocks are omitted from this
 /// curated surface; extend the override when a Wave needs typed VM prefs.
 final class GoogleMigrationCenterPreferenceSet extends Resource {
-  static const String tfType = 'google_migration_center_preference_set';
-
   GoogleMigrationCenterPreferenceSet(
     super.localName, {
     required TfArg<String> location,
@@ -534,6 +532,8 @@ final class GoogleMigrationCenterPreferenceSet extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_migration_center_preference_set';
 
   @override
   Set<String> get sensitiveFields =>

@@ -47,9 +47,6 @@ extension type const DataSystemCenterVirtualMachineManagerInventoryItemsInventor
 /// Factory wrapper for `azurerm_system_center_virtual_machine_manager_inventory_items`.
 final class DataAzurermSystemCenterVirtualMachineManagerInventoryItems
     extends Data {
-  static const String tfType =
-      'azurerm_system_center_virtual_machine_manager_inventory_items';
-
   DataAzurermSystemCenterVirtualMachineManagerInventoryItems(
     super.localName, {
     required DataSystemCenterVirtualMachineManagerInventoryItemsInventoryType
@@ -66,6 +63,9 @@ final class DataAzurermSystemCenterVirtualMachineManagerInventoryItems
                systemCenterVirtualMachineManagerServerId,
          },
        );
+
+  static const String tfType =
+      'azurerm_system_center_virtual_machine_manager_inventory_items';
 
   @override
   Set<String> get sensitiveFields =>

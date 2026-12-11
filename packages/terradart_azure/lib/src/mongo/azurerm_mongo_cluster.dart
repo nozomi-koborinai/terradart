@@ -229,8 +229,6 @@ final class MongoClusterRestore {
 
 /// Factory wrapper for `azurerm_mongo_cluster`.
 final class AzurermMongoCluster extends Resource {
-  static const String tfType = 'azurerm_mongo_cluster';
-
   AzurermMongoCluster(
     super.localName, {
     Sensitive<String>? administratorPassword,
@@ -289,6 +287,8 @@ final class AzurermMongoCluster extends Resource {
            if (restore != null) 'restore': TfArg.literal(restore.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_mongo_cluster';
 
   @override
   Set<String> get sensitiveFields => _azurermMongoClusterSensitive;

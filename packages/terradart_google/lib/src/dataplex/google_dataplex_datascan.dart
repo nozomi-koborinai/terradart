@@ -1229,8 +1229,6 @@ final class DataplexDatascanSchedule {
 /// Choose exactly one scan type via [scanSpec]; [data] names the entity or
 /// resource to scan and [executionSpec] its trigger.
 final class GoogleDataplexDatascan extends Resource {
-  static const String tfType = 'google_dataplex_datascan';
-
   GoogleDataplexDatascan(
     super.localName, {
     required TfArg<String> dataScanId,
@@ -1265,6 +1263,8 @@ final class GoogleDataplexDatascan extends Resource {
            ...scanSpec.argMap,
          },
        );
+
+  static const String tfType = 'google_dataplex_datascan';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexDatascanSensitive;

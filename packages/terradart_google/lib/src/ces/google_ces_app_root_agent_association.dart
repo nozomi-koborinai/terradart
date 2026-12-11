@@ -57,8 +57,6 @@ const Set<String> _googleCesAppRootAgentAssociationSensitive = <String>{};
 /// );
 /// ```
 final class GoogleCesAppRootAgentAssociation extends Resource {
-  static const String tfType = 'google_ces_app_root_agent_association';
-
   GoogleCesAppRootAgentAssociation(
     super.localName, {
     TfArg<String>? location,
@@ -80,6 +78,8 @@ final class GoogleCesAppRootAgentAssociation extends Resource {
            'project': ?(project ?? appId.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_ces_app_root_agent_association';
 
   @override
   Set<String> get sensitiveFields => _googleCesAppRootAgentAssociationSensitive;

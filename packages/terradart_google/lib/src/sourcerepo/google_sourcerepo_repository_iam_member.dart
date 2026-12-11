@@ -40,8 +40,6 @@ final class SourcerepoRepositoryIamMemberCondition {
 /// [GoogleSourcerepoRepository]. Prefer an in-stack service account for
 /// apply-smoke (placeholder identities fail at apply).
 final class GoogleSourcerepoRepositoryIamMember extends Resource {
-  static const String tfType = 'google_sourcerepo_repository_iam_member';
-
   GoogleSourcerepoRepositoryIamMember(
     super.localName, {
     required RefTo<GoogleSourcerepoRepository> repository,
@@ -64,6 +62,8 @@ final class GoogleSourcerepoRepositoryIamMember extends Resource {
            'project': ?(project ?? repository.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_sourcerepo_repository_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

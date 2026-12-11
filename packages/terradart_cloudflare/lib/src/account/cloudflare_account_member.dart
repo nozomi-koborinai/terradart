@@ -162,8 +162,6 @@ final class AccountMemberResourceGroups {
 ///
 /// - `Account Settings Read` - `Account Settings Write` - `SCIM Provisioning`
 final class CloudflareAccountMember extends Resource {
-  static const String tfType = 'cloudflare_account_member';
-
   CloudflareAccountMember(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -183,6 +181,8 @@ final class CloudflareAccountMember extends Resource {
            'status': ?status,
          },
        );
+
+  static const String tfType = 'cloudflare_account_member';
 
   @override
   Set<String> get sensitiveFields => _cloudflareAccountMemberSensitive;

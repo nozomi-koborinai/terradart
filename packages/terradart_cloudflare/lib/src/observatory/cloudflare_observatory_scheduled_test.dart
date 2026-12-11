@@ -130,8 +130,6 @@ extension type const ObservatoryScheduledTestRegion._(TfArg<String> _)
 ///
 /// - `Zone Settings Read` - `Zone Settings Write`
 final class CloudflareObservatoryScheduledTest extends Resource {
-  static const String tfType = 'cloudflare_observatory_scheduled_test';
-
   CloudflareObservatoryScheduledTest(
     super.localName, {
     ObservatoryScheduledTestFrequency? frequency,
@@ -151,6 +149,8 @@ final class CloudflareObservatoryScheduledTest extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_observatory_scheduled_test';
 
   @override
   Set<String> get sensitiveFields =>

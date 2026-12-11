@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_hdinsight_cluster.dart'
     show DataAzurermHdinsightCluster;
 export 'src/hdinsight/azurerm_hdinsight_hadoop_cluster.dart'

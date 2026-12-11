@@ -7,8 +7,6 @@ const Set<String> _azurermDataFactoryCustomerManagedKeySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_data_factory_customer_managed_key`.
 final class AzurermDataFactoryCustomerManagedKey extends Resource {
-  static const String tfType = 'azurerm_data_factory_customer_managed_key';
-
   AzurermDataFactoryCustomerManagedKey(
     super.localName, {
     required TfArg<String> customerManagedKeyId,
@@ -26,6 +24,8 @@ final class AzurermDataFactoryCustomerManagedKey extends Resource {
            'user_assigned_identity_id': ?userAssignedIdentityId,
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_customer_managed_key';
 
   @override
   Set<String> get sensitiveFields =>

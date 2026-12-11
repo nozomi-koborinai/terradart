@@ -9,9 +9,6 @@ _awsServicecatalogappregistryAttributeGroupAssociationsSensitive = <String>{};
 /// Factory wrapper for `aws_servicecatalogappregistry_attribute_group_associations`.
 final class DataAwsServicecatalogappregistryAttributeGroupAssociations
     extends Data {
-  static const String tfType =
-      'aws_servicecatalogappregistry_attribute_group_associations';
-
   DataAwsServicecatalogappregistryAttributeGroupAssociations(
     super.localName, {
     TfArg<String>? name,
@@ -20,6 +17,9 @@ final class DataAwsServicecatalogappregistryAttributeGroupAssociations
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': ?name, 'region': ?region});
+
+  static const String tfType =
+      'aws_servicecatalogappregistry_attribute_group_associations';
 
   @override
   Set<String> get sensitiveFields =>

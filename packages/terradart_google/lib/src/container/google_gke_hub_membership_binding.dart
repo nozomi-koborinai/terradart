@@ -19,8 +19,6 @@ const Set<String> _googleGkeHubMembershipBindingSensitive = <String>{};
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleGkeHubMembershipBinding extends Resource {
-  static const String tfType = 'google_gke_hub_membership_binding';
-
   GoogleGkeHubMembershipBinding(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -46,6 +44,8 @@ final class GoogleGkeHubMembershipBinding extends Resource {
            'scope': scope.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'google_gke_hub_membership_binding';
 
   @override
   Set<String> get sensitiveFields => _googleGkeHubMembershipBindingSensitive;

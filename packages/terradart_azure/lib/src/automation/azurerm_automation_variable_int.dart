@@ -11,8 +11,6 @@ const Set<String> _azurermAutomationVariableIntSensitive = <String>{};
 ///
 /// Manages an integer variable in Azure Automation.
 final class AzurermAutomationVariableInt extends Resource {
-  static const String tfType = 'azurerm_automation_variable_int';
-
   AzurermAutomationVariableInt(
     super.localName, {
     required TfArg<String> automationAccountName,
@@ -36,6 +34,8 @@ final class AzurermAutomationVariableInt extends Resource {
            'value': ?value,
          },
        );
+
+  static const String tfType = 'azurerm_automation_variable_int';
 
   @override
   Set<String> get sensitiveFields => _azurermAutomationVariableIntSensitive;

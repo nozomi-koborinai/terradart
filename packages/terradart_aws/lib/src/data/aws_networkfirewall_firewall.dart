@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../networkfirewall/aws_networkfirewall_firewall.dart';
 
 /// Sensitive field paths for `aws_networkfirewall_firewall`.
@@ -8,8 +9,6 @@ const Set<String> _awsNetworkfirewallFirewallSensitive = <String>{};
 
 /// Factory wrapper for `aws_networkfirewall_firewall`.
 final class DataAwsNetworkfirewallFirewall extends Data {
-  static const String tfType = 'aws_networkfirewall_firewall';
-
   DataAwsNetworkfirewallFirewall(
     super.localName, {
     TfArg<String>? arn,
@@ -31,13 +30,15 @@ final class DataAwsNetworkfirewallFirewall extends Data {
          },
        );
 
+  static const String tfType = 'aws_networkfirewall_firewall';
+
   @override
   Set<String> get sensitiveFields => _awsNetworkfirewallFirewallSensitive;
 
   /// A reference to the `aws_networkfirewall_firewall` this data source reads, for
   /// arguments typed `RefTo<AwsNetworkfirewallFirewall>`.
   RefTo<AwsNetworkfirewallFirewall> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsNetworkfirewallFirewall>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

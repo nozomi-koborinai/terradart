@@ -39,8 +39,6 @@ final class ProjectIamBindingCondition {
 /// Replaces the entire member list for that role on the project. Prefer
 /// [GoogleProjectIamMember] for additive grants.
 final class GoogleProjectIamBinding extends Resource {
-  static const String tfType = 'google_project_iam_binding';
-
   GoogleProjectIamBinding(
     super.localName, {
     required TfArg<String> project,
@@ -61,6 +59,8 @@ final class GoogleProjectIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_project_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleProjectIamBindingSensitive;

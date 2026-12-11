@@ -79,9 +79,6 @@ extension type const ApiShieldSchemaValidationSettingsValidationOverrideMitigati
 /// - `Account API Gateway` - `Account API Gateway Read` - `Domain API Gateway`
 /// - `Domain API Gateway Read`
 final class CloudflareApiShieldSchemaValidationSettings extends Resource {
-  static const String tfType =
-      'cloudflare_api_shield_schema_validation_settings';
-
   CloudflareApiShieldSchemaValidationSettings(
     super.localName, {
     required ApiShieldSchemaValidationSettingsValidationDefaultMitigationAction
@@ -103,6 +100,9 @@ final class CloudflareApiShieldSchemaValidationSettings extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType =
+      'cloudflare_api_shield_schema_validation_settings';
 
   @override
   Set<String> get sensitiveFields =>

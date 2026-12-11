@@ -33,9 +33,6 @@ extension type const ApiManagementWorkspacePolicyFragmentXmlFormat._(
 
 /// Factory wrapper for `azurerm_api_management_workspace_policy_fragment`.
 final class AzurermApiManagementWorkspacePolicyFragment extends Resource {
-  static const String tfType =
-      'azurerm_api_management_workspace_policy_fragment';
-
   AzurermApiManagementWorkspacePolicyFragment(
     super.localName, {
     required TfArg<String> apiManagementWorkspaceId,
@@ -57,6 +54,9 @@ final class AzurermApiManagementWorkspacePolicyFragment extends Resource {
            'xml_format': ?xmlFormat,
          },
        );
+
+  static const String tfType =
+      'azurerm_api_management_workspace_policy_fragment';
 
   @override
   Set<String> get sensitiveFields =>

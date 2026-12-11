@@ -12,8 +12,6 @@ const Set<String> _googleDesignCenterSpaceSensitive = <String>{};
 /// Space is a top level resource for managing teams building applications
 /// through Application Design Center.
 final class GoogleDesignCenterSpace extends Resource {
-  static const String tfType = 'google_design_center_space';
-
   GoogleDesignCenterSpace(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -43,6 +41,8 @@ final class GoogleDesignCenterSpace extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'google_design_center_space';
 
   @override
   Set<String> get sensitiveFields => _googleDesignCenterSpaceSensitive;

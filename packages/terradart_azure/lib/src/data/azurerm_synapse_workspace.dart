@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../synapse/azurerm_synapse_workspace.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../synapse/azurerm_synapse_workspace.dart';
 
 /// Sensitive field paths for `azurerm_synapse_workspace`.
 const Set<String> _azurermSynapseWorkspaceSensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _azurermSynapseWorkspaceSensitive = <String>{};
 /// Use this data source to access information about an existing Synapse
 /// Workspace.
 final class DataAzurermSynapseWorkspace extends Data {
-  static const String tfType = 'azurerm_synapse_workspace';
-
   DataAzurermSynapseWorkspace(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,14 @@ final class DataAzurermSynapseWorkspace extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_synapse_workspace';
+
   @override
   Set<String> get sensitiveFields => _azurermSynapseWorkspaceSensitive;
 
   /// A reference to the `azurerm_synapse_workspace` this data source reads, for
   /// arguments typed `RefTo<AzurermSynapseWorkspace>`.
-  RefTo<AzurermSynapseWorkspace> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermSynapseWorkspace> get ref => refAs<AzurermSynapseWorkspace>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

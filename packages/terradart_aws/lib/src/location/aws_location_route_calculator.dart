@@ -7,8 +7,6 @@ const Set<String> _awsLocationRouteCalculatorSensitive = <String>{};
 
 /// Factory wrapper for `aws_location_route_calculator`.
 final class AwsLocationRouteCalculator extends Resource {
-  static const String tfType = 'aws_location_route_calculator';
-
   AwsLocationRouteCalculator(
     super.localName, {
     required TfArg<String> calculatorName,
@@ -30,6 +28,8 @@ final class AwsLocationRouteCalculator extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_location_route_calculator';
 
   @override
   Set<String> get sensitiveFields => _awsLocationRouteCalculatorSensitive;

@@ -252,8 +252,6 @@ extension type const CloudsearchDomainDesiredInstanceType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_cloudsearch_domain`.
 final class AwsCloudsearchDomain extends Resource {
-  static const String tfType = 'aws_cloudsearch_domain';
-
   AwsCloudsearchDomain(
     super.localName, {
     TfArg<bool>? multiAz,
@@ -282,6 +280,8 @@ final class AwsCloudsearchDomain extends Resource {
              'scaling_parameters': TfArg.literal(scalingParameters.encode()),
          },
        );
+
+  static const String tfType = 'aws_cloudsearch_domain';
 
   @override
   Set<String> get sensitiveFields => _awsCloudsearchDomainSensitive;

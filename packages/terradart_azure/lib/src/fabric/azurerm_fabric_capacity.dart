@@ -81,8 +81,6 @@ extension type const FabricCapacityTier._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_fabric_capacity`.
 final class AzurermFabricCapacity extends Resource {
-  static const String tfType = 'azurerm_fabric_capacity';
-
   AzurermFabricCapacity(
     super.localName, {
     TfArg<List<String>>? administrationMembers,
@@ -106,6 +104,8 @@ final class AzurermFabricCapacity extends Resource {
            'sku': TfArg.literal(sku.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_fabric_capacity';
 
   @override
   Set<String> get sensitiveFields => _azurermFabricCapacitySensitive;

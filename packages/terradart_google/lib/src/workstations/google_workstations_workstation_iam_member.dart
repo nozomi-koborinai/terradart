@@ -41,8 +41,6 @@ final class WorkstationsWorkstationIamMemberCondition {
 /// Deferred with the never_apply workstation cluster (no apply-smoke
 /// quickstart).
 final class GoogleWorkstationsWorkstationIamMember extends Resource {
-  static const String tfType = 'google_workstations_workstation_iam_member';
-
   GoogleWorkstationsWorkstationIamMember(
     super.localName, {
     TfArg<String>? workstationClusterId,
@@ -75,6 +73,8 @@ final class GoogleWorkstationsWorkstationIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_workstations_workstation_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

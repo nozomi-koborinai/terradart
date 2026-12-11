@@ -10,8 +10,6 @@ const Set<String> _awsPinpointBaiduChannelSensitive = <String>{
 
 /// Factory wrapper for `aws_pinpoint_baidu_channel`.
 final class AwsPinpointBaiduChannel extends Resource {
-  static const String tfType = 'aws_pinpoint_baidu_channel';
-
   AwsPinpointBaiduChannel(
     super.localName, {
     required Sensitive<String> apiKey,
@@ -33,6 +31,8 @@ final class AwsPinpointBaiduChannel extends Resource {
            'secret_key': secretKey,
          },
        );
+
+  static const String tfType = 'aws_pinpoint_baidu_channel';
 
   @override
   Set<String> get sensitiveFields => _awsPinpointBaiduChannelSensitive;

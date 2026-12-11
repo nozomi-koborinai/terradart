@@ -942,8 +942,6 @@ final class LinuxVirtualMachineTerminationNotification {
 ///
 /// Manages a Linux Virtual Machine.
 final class AzurermLinuxVirtualMachine extends Resource {
-  static const String tfType = 'azurerm_linux_virtual_machine';
-
   AzurermLinuxVirtualMachine(
     super.localName, {
     Sensitive<String>? adminPassword,
@@ -1063,6 +1061,8 @@ final class AzurermLinuxVirtualMachine extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'azurerm_linux_virtual_machine';
 
   @override
   Set<String> get sensitiveFields => _azurermLinuxVirtualMachineSensitive;

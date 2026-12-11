@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../organizations/aws_organizations_policy.dart';
 
 /// Sensitive field paths for `aws_organizations_policy`.
@@ -8,8 +9,6 @@ const Set<String> _awsOrganizationsPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_organizations_policy`.
 final class DataAwsOrganizationsPolicy extends Data {
-  static const String tfType = 'aws_organizations_policy';
-
   DataAwsOrganizationsPolicy(
     super.localName, {
     required TfArg<String> policyId,
@@ -18,13 +17,14 @@ final class DataAwsOrganizationsPolicy extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'policy_id': policyId});
 
+  static const String tfType = 'aws_organizations_policy';
+
   @override
   Set<String> get sensitiveFields => _awsOrganizationsPolicySensitive;
 
   /// A reference to the `aws_organizations_policy` this data source reads, for
   /// arguments typed `RefTo<AwsOrganizationsPolicy>`.
-  RefTo<AwsOrganizationsPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsOrganizationsPolicy> get ref => refAs<AwsOrganizationsPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

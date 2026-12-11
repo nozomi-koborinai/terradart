@@ -41,8 +41,6 @@ final class EventarcPipelineIamBindingCondition {
 /// made outside this stack. Prefer [GoogleEventarcPipelineIamMember] for
 /// additive grants.
 final class GoogleEventarcPipelineIamBinding extends Resource {
-  static const String tfType = 'google_eventarc_pipeline_iam_binding';
-
   GoogleEventarcPipelineIamBinding(
     super.localName, {
     required RefTo<GoogleEventarcPipeline> pipeline,
@@ -67,6 +65,8 @@ final class GoogleEventarcPipelineIamBinding extends Resource {
            'project': ?(project ?? pipeline.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_eventarc_pipeline_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleEventarcPipelineIamBindingSensitive;

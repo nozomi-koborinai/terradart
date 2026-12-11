@@ -12,8 +12,6 @@ const Set<String> _azurermLogicAppIntegrationAccountSchemaSensitive =
 ///
 /// Manages a Logic App Integration Account Schema.
 final class AzurermLogicAppIntegrationAccountSchema extends Resource {
-  static const String tfType = 'azurerm_logic_app_integration_account_schema';
-
   AzurermLogicAppIntegrationAccountSchema(
     super.localName, {
     required TfArg<String> content,
@@ -37,6 +35,8 @@ final class AzurermLogicAppIntegrationAccountSchema extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_logic_app_integration_account_schema';
 
   @override
   Set<String> get sensitiveFields =>

@@ -11,8 +11,6 @@ const Set<String> _azurermAutomationDscConfigurationSensitive = <String>{};
 ///
 /// Manages an Automation DSC Configuration.
 final class AzurermAutomationDscConfiguration extends Resource {
-  static const String tfType = 'azurerm_automation_dsc_configuration';
-
   AzurermAutomationDscConfiguration(
     super.localName, {
     required TfArg<String> automationAccountName,
@@ -40,6 +38,8 @@ final class AzurermAutomationDscConfiguration extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_automation_dsc_configuration';
 
   @override
   Set<String> get sensitiveFields =>

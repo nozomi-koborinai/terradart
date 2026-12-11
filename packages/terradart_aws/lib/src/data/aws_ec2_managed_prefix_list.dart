@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_ec2_managed_prefix_list.dart';
 
 /// Sensitive field paths for `aws_ec2_managed_prefix_list`.
@@ -29,8 +30,6 @@ final class DataEc2ManagedPrefixListFilter {
 
 /// Factory wrapper for `aws_ec2_managed_prefix_list`.
 final class DataAwsEc2ManagedPrefixList extends Data {
-  static const String tfType = 'aws_ec2_managed_prefix_list';
-
   DataAwsEc2ManagedPrefixList(
     super.localName, {
     TfArg<String>? name,
@@ -51,13 +50,14 @@ final class DataAwsEc2ManagedPrefixList extends Data {
          },
        );
 
+  static const String tfType = 'aws_ec2_managed_prefix_list';
+
   @override
   Set<String> get sensitiveFields => _awsEc2ManagedPrefixListSensitive;
 
   /// A reference to the `aws_ec2_managed_prefix_list` this data source reads, for
   /// arguments typed `RefTo<AwsEc2ManagedPrefixList>`.
-  RefTo<AwsEc2ManagedPrefixList> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsEc2ManagedPrefixList> get ref => refAs<AwsEc2ManagedPrefixList>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

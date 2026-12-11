@@ -40,8 +40,6 @@ final class EndpointsServiceIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleEndpointsServiceIamMember] for additive grants.
 final class GoogleEndpointsServiceIamBinding extends Resource {
-  static const String tfType = 'google_endpoints_service_iam_binding';
-
   GoogleEndpointsServiceIamBinding(
     super.localName, {
     required RefTo<GoogleEndpointsService> service,
@@ -62,6 +60,8 @@ final class GoogleEndpointsServiceIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_endpoints_service_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleEndpointsServiceIamBindingSensitive;

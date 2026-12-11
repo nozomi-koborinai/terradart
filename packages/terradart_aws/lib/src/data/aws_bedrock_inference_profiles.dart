@@ -7,8 +7,6 @@ const Set<String> _awsBedrockInferenceProfilesSensitive = <String>{};
 
 /// Factory wrapper for `aws_bedrock_inference_profiles`.
 final class DataAwsBedrockInferenceProfiles extends Data {
-  static const String tfType = 'aws_bedrock_inference_profiles';
-
   DataAwsBedrockInferenceProfiles(
     super.localName, {
     TfArg<String>? region,
@@ -17,6 +15,8 @@ final class DataAwsBedrockInferenceProfiles extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region, 'type': ?type});
+
+  static const String tfType = 'aws_bedrock_inference_profiles';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockInferenceProfilesSensitive;

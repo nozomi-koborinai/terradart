@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_spectrum_protocols`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareSpectrumProtocolsSensitive = <String>{};
 ///
 /// - `Zone Settings Read` - `Zone Settings Write`
 final class DataCloudflareSpectrumProtocols extends Data {
-  static const String tfType = 'cloudflare_spectrum_protocols';
-
   DataCloudflareSpectrumProtocols(
     super.localName, {
     TfArg<num>? maxItems,
@@ -25,6 +24,8 @@ final class DataCloudflareSpectrumProtocols extends Data {
          terraformType: tfType,
          argMap: {'max_items': ?maxItems, 'zone_id': zoneId.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_spectrum_protocols';
 
   @override
   Set<String> get sensitiveFields => _cloudflareSpectrumProtocolsSensitive;

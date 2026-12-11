@@ -10,9 +10,6 @@ const Set<String> _azurermNetworkFunctionAzureTrafficCollectorSensitive =
 
 /// Factory wrapper for `azurerm_network_function_azure_traffic_collector`.
 final class AzurermNetworkFunctionAzureTrafficCollector extends Resource {
-  static const String tfType =
-      'azurerm_network_function_azure_traffic_collector';
-
   AzurermNetworkFunctionAzureTrafficCollector(
     super.localName, {
     required TfArg<String> location,
@@ -32,6 +29,9 @@ final class AzurermNetworkFunctionAzureTrafficCollector extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType =
+      'azurerm_network_function_azure_traffic_collector';
 
   @override
   Set<String> get sensitiveFields =>

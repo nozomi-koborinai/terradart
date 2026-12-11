@@ -90,8 +90,6 @@ final class RdsTenantDatabaseMasterUserPasswordWo
 
 /// Factory wrapper for `aws_rds_tenant_database`.
 final class AwsRdsTenantDatabase extends Resource {
-  static const String tfType = 'aws_rds_tenant_database';
-
   AwsRdsTenantDatabase(
     super.localName, {
     TfArg<String>? characterSetName,
@@ -129,6 +127,8 @@ final class AwsRdsTenantDatabase extends Resource {
            'tenant_db_name': tenantDbName,
          },
        );
+
+  static const String tfType = 'aws_rds_tenant_database';
 
   @override
   Set<String> get sensitiveFields => _awsRdsTenantDatabaseSensitive;

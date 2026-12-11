@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_snippet_list`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareSnippetListSensitive = <String>{};
 ///
 /// - `Snippets Read` - `Snippets Write`
 final class DataCloudflareSnippetList extends Data {
-  static const String tfType = 'cloudflare_snippet_list';
-
   DataCloudflareSnippetList(
     super.localName, {
     TfArg<num>? maxItems,
@@ -25,6 +24,8 @@ final class DataCloudflareSnippetList extends Data {
          terraformType: tfType,
          argMap: {'max_items': ?maxItems, 'zone_id': ?zoneId?.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_snippet_list';
 
   @override
   Set<String> get sensitiveFields => _cloudflareSnippetListSensitive;

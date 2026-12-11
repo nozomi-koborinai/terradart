@@ -63,8 +63,6 @@ extension type const OdbNetworkZeroEtlAccess._(TfArg<String> _)
 
 /// Factory wrapper for `aws_odb_network`.
 final class AwsOdbNetwork extends Resource {
-  static const String tfType = 'aws_odb_network';
-
   AwsOdbNetwork(
     super.localName, {
     TfArg<String>? availabilityZone,
@@ -113,6 +111,8 @@ final class AwsOdbNetwork extends Resource {
            'zero_etl_access': zeroEtlAccess,
          },
        );
+
+  static const String tfType = 'aws_odb_network';
 
   @override
   Set<String> get sensitiveFields => _awsOdbNetworkSensitive;

@@ -189,9 +189,6 @@ extension type const GuarddutyOrganizationConfigurationFeatureAdditionalConfigur
 
 /// Factory wrapper for `aws_guardduty_organization_configuration_feature`.
 final class AwsGuarddutyOrganizationConfigurationFeature extends Resource {
-  static const String tfType =
-      'aws_guardduty_organization_configuration_feature';
-
   AwsGuarddutyOrganizationConfigurationFeature(
     super.localName, {
     required GuarddutyOrganizationConfigurationFeatureAutoEnable autoEnable,
@@ -217,6 +214,9 @@ final class AwsGuarddutyOrganizationConfigurationFeature extends Resource {
              ]),
          },
        );
+
+  static const String tfType =
+      'aws_guardduty_organization_configuration_feature';
 
   @override
   Set<String> get sensitiveFields =>

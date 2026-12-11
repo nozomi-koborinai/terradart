@@ -32,8 +32,6 @@ extension type const ZeroTrustCwsTenantStructureApplication._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_zero_trust_cws_tenant_structure`.
 final class CloudflareZeroTrustCwsTenantStructure extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_cws_tenant_structure';
-
   CloudflareZeroTrustCwsTenantStructure(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -53,6 +51,8 @@ final class CloudflareZeroTrustCwsTenantStructure extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_cws_tenant_structure';
 
   @override
   Set<String> get sensitiveFields =>

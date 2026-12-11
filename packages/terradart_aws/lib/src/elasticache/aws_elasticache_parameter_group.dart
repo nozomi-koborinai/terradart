@@ -28,8 +28,6 @@ final class ElasticacheParameterGroupParameter {
 
 /// Factory wrapper for `aws_elasticache_parameter_group`.
 final class AwsElasticacheParameterGroup extends Resource {
-  static const String tfType = 'aws_elasticache_parameter_group';
-
   AwsElasticacheParameterGroup(
     super.localName, {
     TfArg<String>? description,
@@ -56,6 +54,8 @@ final class AwsElasticacheParameterGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_elasticache_parameter_group';
 
   @override
   Set<String> get sensitiveFields => _awsElasticacheParameterGroupSensitive;

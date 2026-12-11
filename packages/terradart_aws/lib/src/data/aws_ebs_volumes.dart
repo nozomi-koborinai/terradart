@@ -25,8 +25,6 @@ final class DataEbsVolumesFilter {
 
 /// Factory wrapper for `aws_ebs_volumes`.
 final class DataAwsEbsVolumes extends Data {
-  static const String tfType = 'aws_ebs_volumes';
-
   DataAwsEbsVolumes(
     super.localName, {
     TfArg<String>? region,
@@ -44,6 +42,8 @@ final class DataAwsEbsVolumes extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ebs_volumes';
 
   @override
   Set<String> get sensitiveFields => _awsEbsVolumesSensitive;

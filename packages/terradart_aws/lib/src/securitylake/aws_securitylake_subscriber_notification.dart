@@ -105,8 +105,6 @@ final class SecuritylakeSubscriberNotificationSqsNotificationConfiguration {
 
 /// Factory wrapper for `aws_securitylake_subscriber_notification`.
 final class AwsSecuritylakeSubscriberNotification extends Resource {
-  static const String tfType = 'aws_securitylake_subscriber_notification';
-
   AwsSecuritylakeSubscriberNotification(
     super.localName, {
     TfArg<String>? region,
@@ -127,6 +125,8 @@ final class AwsSecuritylakeSubscriberNotification extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_securitylake_subscriber_notification';
 
   @override
   Set<String> get sensitiveFields =>

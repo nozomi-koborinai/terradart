@@ -291,8 +291,6 @@ extension type const SentinelMetadataTier._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_sentinel_metadata`.
 final class AzurermSentinelMetadata extends Resource {
-  static const String tfType = 'azurerm_sentinel_metadata';
-
   AzurermSentinelMetadata(
     super.localName, {
     required TfArg<String> contentId,
@@ -346,6 +344,8 @@ final class AzurermSentinelMetadata extends Resource {
            if (support != null) 'support': TfArg.literal(support.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_sentinel_metadata';
 
   @override
   Set<String> get sensitiveFields => _azurermSentinelMetadataSensitive;

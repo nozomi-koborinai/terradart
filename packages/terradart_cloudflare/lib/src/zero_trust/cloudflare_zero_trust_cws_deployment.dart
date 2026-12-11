@@ -48,8 +48,6 @@ extension type const ZeroTrustCwsDeploymentOnErrorAction._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_zero_trust_cws_deployment`.
 final class CloudflareZeroTrustCwsDeployment extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_cws_deployment';
-
   CloudflareZeroTrustCwsDeployment(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -81,6 +79,8 @@ final class CloudflareZeroTrustCwsDeployment extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_cws_deployment';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustCwsDeploymentSensitive;

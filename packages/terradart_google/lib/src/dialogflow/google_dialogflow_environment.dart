@@ -281,8 +281,6 @@ extension type const DialogflowEnvironmentSsmlGender._(TfArg<String> _)
 /// `B82E-CE31-1AB6`). Enable `dialogflow.googleapis.com` before apply.
 /// Create [GoogleDialogflowAgent] and [GoogleDialogflowVersion] first.
 final class GoogleDialogflowEnvironment extends Resource {
-  static const String tfType = 'google_dialogflow_environment';
-
   GoogleDialogflowEnvironment(
     super.localName, {
     required TfArg<String> environmentid,
@@ -314,6 +312,8 @@ final class GoogleDialogflowEnvironment extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dialogflow_environment';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowEnvironmentSensitive;

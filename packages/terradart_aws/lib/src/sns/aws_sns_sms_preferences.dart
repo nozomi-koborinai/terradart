@@ -7,8 +7,6 @@ const Set<String> _awsSnsSmsPreferencesSensitive = <String>{};
 
 /// Factory wrapper for `aws_sns_sms_preferences`.
 final class AwsSnsSmsPreferences extends Resource {
-  static const String tfType = 'aws_sns_sms_preferences';
-
   AwsSnsSmsPreferences(
     super.localName, {
     TfArg<String>? defaultSenderId,
@@ -35,6 +33,8 @@ final class AwsSnsSmsPreferences extends Resource {
            'usage_report_s3_bucket': ?usageReportS3Bucket,
          },
        );
+
+  static const String tfType = 'aws_sns_sms_preferences';
 
   @override
   Set<String> get sensitiveFields => _awsSnsSmsPreferencesSensitive;

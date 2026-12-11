@@ -375,8 +375,6 @@ final class IapSettingsCsmSettings {
 /// );
 /// ```
 final class GoogleIapSettings extends Resource {
-  static const String tfType = 'google_iap_settings';
-
   GoogleIapSettings(
     super.localName, {
     required TfArg<String> name,
@@ -400,6 +398,8 @@ final class GoogleIapSettings extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_iap_settings';
 
   @override
   Set<String> get sensitiveFields => _googleIapSettingsSensitive;

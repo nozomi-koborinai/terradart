@@ -29,9 +29,6 @@ final class ChimeVoiceConnectorTerminationCredentials {
 
 /// Factory wrapper for `aws_chime_voice_connector_termination_credentials`.
 final class AwsChimeVoiceConnectorTerminationCredentials extends Resource {
-  static const String tfType =
-      'aws_chime_voice_connector_termination_credentials';
-
   AwsChimeVoiceConnectorTerminationCredentials(
     super.localName, {
     TfArg<String>? region,
@@ -51,6 +48,9 @@ final class AwsChimeVoiceConnectorTerminationCredentials extends Resource {
            ]),
          },
        );
+
+  static const String tfType =
+      'aws_chime_voice_connector_termination_credentials';
 
   @override
   Set<String> get sensitiveFields =>

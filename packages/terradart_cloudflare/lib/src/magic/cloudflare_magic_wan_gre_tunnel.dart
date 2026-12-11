@@ -137,8 +137,6 @@ final class MagicWanGreTunnelTarget {
 
 /// Factory wrapper for `cloudflare_magic_wan_gre_tunnel`.
 final class CloudflareMagicWanGreTunnel extends Resource {
-  static const String tfType = 'cloudflare_magic_wan_gre_tunnel';
-
   CloudflareMagicWanGreTunnel(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -175,6 +173,8 @@ final class CloudflareMagicWanGreTunnel extends Resource {
              'health_check': TfArg.literal(healthCheck.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_magic_wan_gre_tunnel';
 
   @override
   Set<String> get sensitiveFields => _cloudflareMagicWanGreTunnelSensitive;

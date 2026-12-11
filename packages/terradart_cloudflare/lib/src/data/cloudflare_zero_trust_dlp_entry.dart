@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_dlp_entry.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_dlp_entry.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_dlp_entry`.
 const Set<String> _cloudflareZeroTrustDlpEntrySensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _cloudflareZeroTrustDlpEntrySensitive = <String>{};
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustDlpEntry extends Data {
-  static const String tfType = 'cloudflare_zero_trust_dlp_entry';
-
   DataCloudflareZeroTrustDlpEntry(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -30,13 +29,15 @@ final class DataCloudflareZeroTrustDlpEntry extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_zero_trust_dlp_entry';
+
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustDlpEntrySensitive;
 
   /// A reference to the `cloudflare_zero_trust_dlp_entry` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustDlpEntry>`.
   RefTo<CloudflareZeroTrustDlpEntry> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustDlpEntry>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

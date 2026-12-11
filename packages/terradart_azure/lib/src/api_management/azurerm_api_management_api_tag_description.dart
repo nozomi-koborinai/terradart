@@ -9,8 +9,6 @@ const Set<String> _azurermApiManagementApiTagDescriptionSensitive = <String>{};
 ///
 /// Manages an API Tag Description within an API Management Service.
 final class AzurermApiManagementApiTagDescription extends Resource {
-  static const String tfType = 'azurerm_api_management_api_tag_description';
-
   AzurermApiManagementApiTagDescription(
     super.localName, {
     required TfArg<String> apiTagId,
@@ -31,6 +29,8 @@ final class AzurermApiManagementApiTagDescription extends Resource {
            'external_documentation_url': ?externalDocumentationUrl,
          },
        );
+
+  static const String tfType = 'azurerm_api_management_api_tag_description';
 
   @override
   Set<String> get sensitiveFields =>

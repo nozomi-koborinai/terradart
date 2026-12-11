@@ -221,9 +221,6 @@ final class DataFactoryLinkedServiceAzureSqlDatabaseKeyVaultPassword {
 /// Manages a Linked Service (connection) between Azure SQL Database and Azure
 /// Data Factory.
 final class AzurermDataFactoryLinkedServiceAzureSqlDatabase extends Resource {
-  static const String tfType =
-      'azurerm_data_factory_linked_service_azure_sql_database';
-
   AzurermDataFactoryLinkedServiceAzureSqlDatabase(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -262,6 +259,9 @@ final class AzurermDataFactoryLinkedServiceAzureSqlDatabase extends Resource {
              'key_vault_password': TfArg.literal(keyVaultPassword.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_data_factory_linked_service_azure_sql_database';
 
   @override
   Set<String> get sensitiveFields =>

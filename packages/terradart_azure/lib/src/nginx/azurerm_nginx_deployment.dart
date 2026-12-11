@@ -310,8 +310,6 @@ final class NginxDeploymentWebApplicationFirewall {
 
 /// Factory wrapper for `azurerm_nginx_deployment`.
 final class AzurermNginxDeployment extends Resource {
-  static const String tfType = 'azurerm_nginx_deployment';
-
   AzurermNginxDeployment(
     super.localName, {
     NginxDeploymentAutomaticUpgradeChannel? automaticUpgradeChannel,
@@ -353,6 +351,8 @@ final class AzurermNginxDeployment extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'azurerm_nginx_deployment';
 
   @override
   Set<String> get sensitiveFields => _azurermNginxDeploymentSensitive;

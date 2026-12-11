@@ -8,9 +8,6 @@ const Set<String> _azurermNetworkManagerRoutingRuleCollectionSensitive =
 
 /// Factory wrapper for `azurerm_network_manager_routing_rule_collection`.
 final class AzurermNetworkManagerRoutingRuleCollection extends Resource {
-  static const String tfType =
-      'azurerm_network_manager_routing_rule_collection';
-
   AzurermNetworkManagerRoutingRuleCollection(
     super.localName, {
     TfArg<bool>? bgpRoutePropagationEnabled,
@@ -32,6 +29,9 @@ final class AzurermNetworkManagerRoutingRuleCollection extends Resource {
            'routing_configuration_id': routingConfigurationId,
          },
        );
+
+  static const String tfType =
+      'azurerm_network_manager_routing_rule_collection';
 
   @override
   Set<String> get sensitiveFields =>

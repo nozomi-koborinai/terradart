@@ -11,8 +11,6 @@ const Set<String> _azurermSynapsePrivateLinkHubSensitive = <String>{};
 ///
 /// Manages a Synapse Private Link Hub.
 final class AzurermSynapsePrivateLinkHub extends Resource {
-  static const String tfType = 'azurerm_synapse_private_link_hub';
-
   AzurermSynapsePrivateLinkHub(
     super.localName, {
     required TfArg<String> location,
@@ -32,6 +30,8 @@ final class AzurermSynapsePrivateLinkHub extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_synapse_private_link_hub';
 
   @override
   Set<String> get sensitiveFields => _azurermSynapsePrivateLinkHubSensitive;

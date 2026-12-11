@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../security/cloudflare_security_txt.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -17,8 +18,6 @@ const Set<String> _cloudflareSecurityTxtSensitive = <String>{};
 /// contacts, disclosure policies, and other information published at
 /// `/.well-known/security.txt` when enabled.
 final class DataCloudflareSecurityTxt extends Data {
-  static const String tfType = 'cloudflare_security_txt';
-
   DataCloudflareSecurityTxt(
     super.localName, {
     required RefTo<CloudflareZone> zoneId,
@@ -27,13 +26,14 @@ final class DataCloudflareSecurityTxt extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'zone_id': zoneId.encodeAs('id')});
 
+  static const String tfType = 'cloudflare_security_txt';
+
   @override
   Set<String> get sensitiveFields => _cloudflareSecurityTxtSensitive;
 
   /// A reference to the `cloudflare_security_txt` this data source reads, for
   /// arguments typed `RefTo<CloudflareSecurityTxt>`.
-  RefTo<CloudflareSecurityTxt> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareSecurityTxt> get ref => refAs<CloudflareSecurityTxt>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

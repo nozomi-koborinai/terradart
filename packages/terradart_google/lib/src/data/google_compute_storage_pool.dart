@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/google_compute_storage_pool.dart';
 
 /// Sensitive field paths for `google_compute_storage_pool`.
@@ -11,8 +12,6 @@ const Set<String> _googleComputeStoragePoolSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeStoragePool extends Data {
-  static const String tfType = 'google_compute_storage_pool';
-
   DataGoogleComputeStoragePool(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,14 @@ final class DataGoogleComputeStoragePool extends Data {
          argMap: {'name': name, 'project': ?project, 'zone': zone},
        );
 
+  static const String tfType = 'google_compute_storage_pool';
+
   @override
   Set<String> get sensitiveFields => _googleComputeStoragePoolSensitive;
 
   /// A reference to the `google_compute_storage_pool` this data source reads, for
   /// arguments typed `RefTo<GoogleComputeStoragePool>`.
-  RefTo<GoogleComputeStoragePool> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleComputeStoragePool> get ref => refAs<GoogleComputeStoragePool>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

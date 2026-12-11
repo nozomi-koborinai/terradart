@@ -238,8 +238,6 @@ final class LakeformationResourceLfTagColumnWildcard {
 
 /// Factory wrapper for `aws_lakeformation_resource_lf_tag`.
 final class AwsLakeformationResourceLfTag extends Resource {
-  static const String tfType = 'aws_lakeformation_resource_lf_tag';
-
   AwsLakeformationResourceLfTag(
     super.localName, {
     TfArg<String>? catalogId,
@@ -260,6 +258,8 @@ final class AwsLakeformationResourceLfTag extends Resource {
              'lf_tag': TfArg.literal([for (final e in lfTag) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_lakeformation_resource_lf_tag';
 
   @override
   Set<String> get sensitiveFields => _awsLakeformationResourceLfTagSensitive;

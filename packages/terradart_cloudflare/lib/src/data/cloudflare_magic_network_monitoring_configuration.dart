@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../magic/cloudflare_magic_network_monitoring_configuration.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../magic/cloudflare_magic_network_monitoring_configuration.dart';
 
 /// Sensitive field paths for `cloudflare_magic_network_monitoring_configuration`.
 const Set<String> _cloudflareMagicNetworkMonitoringConfigurationSensitive =
@@ -15,9 +16,6 @@ const Set<String> _cloudflareMagicNetworkMonitoringConfigurationSensitive =
 /// - `Magic Network Monitoring Admin` - `Magic Network Monitoring Config Read`
 /// - `Magic Network Monitoring Config Write`
 final class DataCloudflareMagicNetworkMonitoringConfiguration extends Data {
-  static const String tfType =
-      'cloudflare_magic_network_monitoring_configuration';
-
   DataCloudflareMagicNetworkMonitoringConfiguration(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -29,6 +27,9 @@ final class DataCloudflareMagicNetworkMonitoringConfiguration extends Data {
          argMap: {'account_id': ?accountId?.encodeAs('id')},
        );
 
+  static const String tfType =
+      'cloudflare_magic_network_monitoring_configuration';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareMagicNetworkMonitoringConfigurationSensitive;
@@ -36,7 +37,7 @@ final class DataCloudflareMagicNetworkMonitoringConfiguration extends Data {
   /// A reference to the `cloudflare_magic_network_monitoring_configuration` this data source reads, for
   /// arguments typed `RefTo<CloudflareMagicNetworkMonitoringConfiguration>`.
   RefTo<CloudflareMagicNetworkMonitoringConfiguration> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareMagicNetworkMonitoringConfiguration>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

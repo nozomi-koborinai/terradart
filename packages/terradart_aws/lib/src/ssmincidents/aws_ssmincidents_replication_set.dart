@@ -44,8 +44,6 @@ final class SsmincidentsReplicationSetRegions {
 
 /// Factory wrapper for `aws_ssmincidents_replication_set`.
 final class AwsSsmincidentsReplicationSet extends Resource {
-  static const String tfType = 'aws_ssmincidents_replication_set';
-
   AwsSsmincidentsReplicationSet(
     super.localName, {
     TfArg<Map<String, String>>? tags,
@@ -65,6 +63,8 @@ final class AwsSsmincidentsReplicationSet extends Resource {
              'regions': TfArg.literal([for (final e in regions) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ssmincidents_replication_set';
 
   @override
   Set<String> get sensitiveFields => _awsSsmincidentsReplicationSetSensitive;

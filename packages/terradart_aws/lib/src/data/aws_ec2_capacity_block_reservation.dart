@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_ec2_capacity_block_reservation.dart';
 
 /// Sensitive field paths for `aws_ec2_capacity_block_reservation`.
@@ -29,8 +30,6 @@ final class DataEc2CapacityBlockReservationFilter {
 
 /// Factory wrapper for `aws_ec2_capacity_block_reservation`.
 final class DataAwsEc2CapacityBlockReservation extends Data {
-  static const String tfType = 'aws_ec2_capacity_block_reservation';
-
   DataAwsEc2CapacityBlockReservation(
     super.localName, {
     TfArg<String>? region,
@@ -47,13 +46,15 @@ final class DataAwsEc2CapacityBlockReservation extends Data {
          },
        );
 
+  static const String tfType = 'aws_ec2_capacity_block_reservation';
+
   @override
   Set<String> get sensitiveFields => _awsEc2CapacityBlockReservationSensitive;
 
   /// A reference to the `aws_ec2_capacity_block_reservation` this data source reads, for
   /// arguments typed `RefTo<AwsEc2CapacityBlockReservation>`.
   RefTo<AwsEc2CapacityBlockReservation> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsEc2CapacityBlockReservation>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

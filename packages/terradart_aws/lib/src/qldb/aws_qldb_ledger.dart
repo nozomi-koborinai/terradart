@@ -26,8 +26,6 @@ extension type const QldbLedgerPermissionsMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_qldb_ledger`.
 final class AwsQldbLedger extends Resource {
-  static const String tfType = 'aws_qldb_ledger';
-
   AwsQldbLedger(
     super.localName, {
     TfArg<bool>? deletionProtection,
@@ -51,6 +49,8 @@ final class AwsQldbLedger extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_qldb_ledger';
 
   @override
   Set<String> get sensitiveFields => _awsQldbLedgerSensitive;

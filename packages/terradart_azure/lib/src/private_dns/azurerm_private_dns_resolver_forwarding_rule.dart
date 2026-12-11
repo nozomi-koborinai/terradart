@@ -29,8 +29,6 @@ final class PrivateDnsResolverForwardingRuleTargetDnsServers {
 
 /// Factory wrapper for `azurerm_private_dns_resolver_forwarding_rule`.
 final class AzurermPrivateDnsResolverForwardingRule extends Resource {
-  static const String tfType = 'azurerm_private_dns_resolver_forwarding_rule';
-
   AzurermPrivateDnsResolverForwardingRule(
     super.localName, {
     required TfArg<String> dnsForwardingRulesetId,
@@ -57,6 +55,8 @@ final class AzurermPrivateDnsResolverForwardingRule extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'azurerm_private_dns_resolver_forwarding_rule';
 
   @override
   Set<String> get sensitiveFields =>

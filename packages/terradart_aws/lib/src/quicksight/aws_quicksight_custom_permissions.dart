@@ -176,8 +176,6 @@ final class QuicksightCustomPermissionsCapabilities {
 
 /// Factory wrapper for `aws_quicksight_custom_permissions`.
 final class AwsQuicksightCustomPermissions extends Resource {
-  static const String tfType = 'aws_quicksight_custom_permissions';
-
   AwsQuicksightCustomPermissions(
     super.localName, {
     TfArg<String>? awsAccountId,
@@ -202,6 +200,8 @@ final class AwsQuicksightCustomPermissions extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_quicksight_custom_permissions';
 
   @override
   Set<String> get sensitiveFields => _awsQuicksightCustomPermissionsSensitive;

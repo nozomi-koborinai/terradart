@@ -7,8 +7,6 @@ const Set<String> _awsVerifiedaccessInstanceSensitive = <String>{};
 
 /// Factory wrapper for `aws_verifiedaccess_instance`.
 final class AwsVerifiedaccessInstance extends Resource {
-  static const String tfType = 'aws_verifiedaccess_instance';
-
   AwsVerifiedaccessInstance(
     super.localName, {
     TfArg<String>? cidrEndpointsCustomSubdomain,
@@ -30,6 +28,8 @@ final class AwsVerifiedaccessInstance extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_verifiedaccess_instance';
 
   @override
   Set<String> get sensitiveFields => _awsVerifiedaccessInstanceSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../kusto/azurerm_kusto_database.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -11,8 +12,6 @@ const Set<String> _azurermKustoDatabaseSensitive = <String>{};
 ///
 /// Use this data source to access information about an existing Kusto Database.
 final class DataAzurermKustoDatabase extends Data {
-  static const String tfType = 'azurerm_kusto_database';
-
   DataAzurermKustoDatabase(
     super.localName, {
     required TfArg<String> clusterName,
@@ -30,13 +29,14 @@ final class DataAzurermKustoDatabase extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_kusto_database';
+
   @override
   Set<String> get sensitiveFields => _azurermKustoDatabaseSensitive;
 
   /// A reference to the `azurerm_kusto_database` this data source reads, for
   /// arguments typed `RefTo<AzurermKustoDatabase>`.
-  RefTo<AzurermKustoDatabase> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermKustoDatabase> get ref => refAs<AzurermKustoDatabase>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

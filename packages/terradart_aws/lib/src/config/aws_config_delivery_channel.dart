@@ -62,8 +62,6 @@ extension type const ConfigDeliveryChannelDeliveryFrequency._(TfArg<String> _)
 
 /// Factory wrapper for `aws_config_delivery_channel`.
 final class AwsConfigDeliveryChannel extends Resource {
-  static const String tfType = 'aws_config_delivery_channel';
-
   AwsConfigDeliveryChannel(
     super.localName, {
     TfArg<String>? name,
@@ -92,6 +90,8 @@ final class AwsConfigDeliveryChannel extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_config_delivery_channel';
 
   @override
   Set<String> get sensitiveFields => _awsConfigDeliveryChannelSensitive;

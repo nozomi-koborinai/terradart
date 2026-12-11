@@ -10,8 +10,6 @@ const Set<String> _awsOdbNetworkPeeringConnectionSensitive = <String>{};
 /// A peering connection between an ODB network and either another ODB network
 /// or a customer-owned VPC.
 final class AwsOdbNetworkPeeringConnection extends Resource {
-  static const String tfType = 'aws_odb_network_peering_connection';
-
   AwsOdbNetworkPeeringConnection(
     super.localName, {
     required TfArg<String> displayName,
@@ -37,6 +35,8 @@ final class AwsOdbNetworkPeeringConnection extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_odb_network_peering_connection';
 
   @override
   Set<String> get sensitiveFields => _awsOdbNetworkPeeringConnectionSensitive;

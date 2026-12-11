@@ -40,8 +40,6 @@ final class SpannerDatabaseIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleSpannerDatabaseIamMember] for additive grants.
 final class GoogleSpannerDatabaseIamBinding extends Resource {
-  static const String tfType = 'google_spanner_database_iam_binding';
-
   GoogleSpannerDatabaseIamBinding(
     super.localName, {
     TfArg<String>? instance,
@@ -66,6 +64,8 @@ final class GoogleSpannerDatabaseIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_spanner_database_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleSpannerDatabaseIamBindingSensitive;

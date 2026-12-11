@@ -11,8 +11,6 @@ const Set<String> _cloudflareZeroTrustCwsBasicAuthSecretSensitive = <String>{
 
 /// Factory wrapper for `cloudflare_zero_trust_cws_basic_auth_secret`.
 final class CloudflareZeroTrustCwsBasicAuthSecret extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_cws_basic_auth_secret';
-
   CloudflareZeroTrustCwsBasicAuthSecret(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -32,6 +30,8 @@ final class CloudflareZeroTrustCwsBasicAuthSecret extends Resource {
            'password': ?password,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_cws_basic_auth_secret';
 
   @override
   Set<String> get sensitiveFields =>

@@ -7,8 +7,6 @@ const Set<String> _awsAuditmanagerAssessmentReportSensitive = <String>{};
 
 /// Factory wrapper for `aws_auditmanager_assessment_report`.
 final class AwsAuditmanagerAssessmentReport extends Resource {
-  static const String tfType = 'aws_auditmanager_assessment_report';
-
   AwsAuditmanagerAssessmentReport(
     super.localName, {
     required TfArg<String> assessmentId,
@@ -28,6 +26,8 @@ final class AwsAuditmanagerAssessmentReport extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_auditmanager_assessment_report';
 
   @override
   Set<String> get sensitiveFields => _awsAuditmanagerAssessmentReportSensitive;

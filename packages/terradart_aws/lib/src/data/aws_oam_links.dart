@@ -7,8 +7,6 @@ const Set<String> _awsOamLinksSensitive = <String>{};
 
 /// Factory wrapper for `aws_oam_links`.
 final class DataAwsOamLinks extends Data {
-  static const String tfType = 'aws_oam_links';
-
   DataAwsOamLinks(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsOamLinks extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_oam_links';
 
   @override
   Set<String> get sensitiveFields => _awsOamLinksSensitive;

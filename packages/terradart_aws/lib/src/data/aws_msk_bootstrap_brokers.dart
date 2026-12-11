@@ -7,8 +7,6 @@ const Set<String> _awsMskBootstrapBrokersSensitive = <String>{};
 
 /// Factory wrapper for `aws_msk_bootstrap_brokers`.
 final class DataAwsMskBootstrapBrokers extends Data {
-  static const String tfType = 'aws_msk_bootstrap_brokers';
-
   DataAwsMskBootstrapBrokers(
     super.localName, {
     required TfArg<String> clusterArn,
@@ -20,6 +18,8 @@ final class DataAwsMskBootstrapBrokers extends Data {
          terraformType: tfType,
          argMap: {'cluster_arn': clusterArn, 'region': ?region},
        );
+
+  static const String tfType = 'aws_msk_bootstrap_brokers';
 
   @override
   Set<String> get sensitiveFields => _awsMskBootstrapBrokersSensitive;

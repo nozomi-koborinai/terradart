@@ -51,8 +51,6 @@ final class SsmMaintenanceWindowTargetTargets {
 
 /// Factory wrapper for `aws_ssm_maintenance_window_target`.
 final class AwsSsmMaintenanceWindowTarget extends Resource {
-  static const String tfType = 'aws_ssm_maintenance_window_target';
-
   AwsSsmMaintenanceWindowTarget(
     super.localName, {
     TfArg<String>? description,
@@ -78,6 +76,8 @@ final class AwsSsmMaintenanceWindowTarget extends Resource {
            'targets': TfArg.literal([for (final e in targets) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ssm_maintenance_window_target';
 
   @override
   Set<String> get sensitiveFields => _awsSsmMaintenanceWindowTargetSensitive;

@@ -911,8 +911,6 @@ final class AutoscalingPolicyPredefinedMetricSpecification {
 
 /// Factory wrapper for `aws_autoscaling_policy`.
 final class AwsAutoscalingPolicy extends Resource {
-  static const String tfType = 'aws_autoscaling_policy';
-
   AwsAutoscalingPolicy(
     super.localName, {
     TfArg<String>? adjustmentType,
@@ -957,6 +955,8 @@ final class AwsAutoscalingPolicy extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_autoscaling_policy';
 
   @override
   Set<String> get sensitiveFields => _awsAutoscalingPolicySensitive;

@@ -626,8 +626,6 @@ final class IntegrationsAuthConfigUsernameAndPassword {
 /// );
 /// ```
 final class GoogleIntegrationsAuthConfig extends Resource {
-  static const String tfType = 'google_integrations_auth_config';
-
   GoogleIntegrationsAuthConfig(
     super.localName, {
     required TfArg<String> displayName,
@@ -663,6 +661,8 @@ final class GoogleIntegrationsAuthConfig extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_integrations_auth_config';
 
   @override
   Set<String> get sensitiveFields => _googleIntegrationsAuthConfigSensitive;

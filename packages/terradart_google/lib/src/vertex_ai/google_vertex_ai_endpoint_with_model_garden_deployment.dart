@@ -901,9 +901,6 @@ final class VertexAiEndpointWithModelGardenDeploymentStartupProbe {
 /// );
 /// ```
 final class GoogleVertexAiEndpointWithModelGardenDeployment extends Resource {
-  static const String tfType =
-      'google_vertex_ai_endpoint_with_model_garden_deployment';
-
   GoogleVertexAiEndpointWithModelGardenDeployment(
     super.localName, {
     required TfArg<String> location,
@@ -932,6 +929,9 @@ final class GoogleVertexAiEndpointWithModelGardenDeployment extends Resource {
            model.blockKey: model.value,
          },
        );
+
+  static const String tfType =
+      'google_vertex_ai_endpoint_with_model_garden_deployment';
 
   @override
   Set<String> get sensitiveFields =>

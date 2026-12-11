@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/bedrockdataautomation/aws_bedrockdataautomation_blueprint.dart'
     show
         AwsBedrockdataautomationBlueprint,

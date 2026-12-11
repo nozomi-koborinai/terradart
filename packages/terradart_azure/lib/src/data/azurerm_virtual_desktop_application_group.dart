@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../virtual_desktop/azurerm_virtual_desktop_application_group.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../virtual_desktop/azurerm_virtual_desktop_application_group.dart';
 
 /// Sensitive field paths for `azurerm_virtual_desktop_application_group`.
 const Set<String> _azurermVirtualDesktopApplicationGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_virtual_desktop_application_group`.
 final class DataAzurermVirtualDesktopApplicationGroup extends Data {
-  static const String tfType = 'azurerm_virtual_desktop_application_group';
-
   DataAzurermVirtualDesktopApplicationGroup(
     super.localName, {
     required TfArg<String> name,
@@ -26,6 +25,8 @@ final class DataAzurermVirtualDesktopApplicationGroup extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_virtual_desktop_application_group';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermVirtualDesktopApplicationGroupSensitive;
@@ -33,7 +34,7 @@ final class DataAzurermVirtualDesktopApplicationGroup extends Data {
   /// A reference to the `azurerm_virtual_desktop_application_group` this data source reads, for
   /// arguments typed `RefTo<AzurermVirtualDesktopApplicationGroup>`.
   RefTo<AzurermVirtualDesktopApplicationGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermVirtualDesktopApplicationGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -7,8 +7,6 @@ const Set<String> _awsSesv2DedicatedIpAssignmentSensitive = <String>{};
 
 /// Factory wrapper for `aws_sesv2_dedicated_ip_assignment`.
 final class AwsSesv2DedicatedIpAssignment extends Resource {
-  static const String tfType = 'aws_sesv2_dedicated_ip_assignment';
-
   AwsSesv2DedicatedIpAssignment(
     super.localName, {
     required TfArg<String> destinationPoolName,
@@ -26,6 +24,8 @@ final class AwsSesv2DedicatedIpAssignment extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_sesv2_dedicated_ip_assignment';
 
   @override
   Set<String> get sensitiveFields => _awsSesv2DedicatedIpAssignmentSensitive;

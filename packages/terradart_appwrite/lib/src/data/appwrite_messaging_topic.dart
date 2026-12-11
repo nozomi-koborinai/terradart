@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../messaging/appwrite_messaging_topic.dart';
 import '../project/appwrite_project.dart' show AppwriteProject;
 
@@ -11,8 +12,6 @@ const Set<String> _appwriteMessagingTopicSensitive = <String>{};
 ///
 /// Fetches an Appwrite messaging topic by ID.
 final class DataAppwriteMessagingTopic extends Data {
-  static const String tfType = 'appwrite_messaging_topic';
-
   DataAppwriteMessagingTopic(
     super.localName, {
     required TfArg<String> id,
@@ -25,13 +24,14 @@ final class DataAppwriteMessagingTopic extends Data {
          argMap: {'id': id, 'project_id': ?projectId?.encodeAs('id')},
        );
 
+  static const String tfType = 'appwrite_messaging_topic';
+
   @override
   Set<String> get sensitiveFields => _appwriteMessagingTopicSensitive;
 
   /// A reference to the `appwrite_messaging_topic` this data source reads, for
   /// arguments typed `RefTo<AppwriteMessagingTopic>`.
-  RefTo<AppwriteMessagingTopic> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AppwriteMessagingTopic> get ref => refAs<AppwriteMessagingTopic>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

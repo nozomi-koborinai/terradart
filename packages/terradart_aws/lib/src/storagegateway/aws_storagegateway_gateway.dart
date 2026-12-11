@@ -256,8 +256,6 @@ final class StoragegatewayGatewaySmbActiveDirectorySettings {
 
 /// Factory wrapper for `aws_storagegateway_gateway`.
 final class AwsStoragegatewayGateway extends Resource {
-  static const String tfType = 'aws_storagegateway_gateway';
-
   AwsStoragegatewayGateway(
     super.localName, {
     required StoragegatewayGatewayActivation activation,
@@ -311,6 +309,8 @@ final class AwsStoragegatewayGateway extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_storagegateway_gateway';
 
   @override
   Set<String> get sensitiveFields => _awsStoragegatewayGatewaySensitive;

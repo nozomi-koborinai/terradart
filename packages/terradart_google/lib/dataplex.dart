@@ -6,6 +6,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/google_data_lineage_config.dart'
     show DataGoogleDataLineageConfig;
 export 'src/data/google_dataplex_aspect_type_iam_policy.dart'

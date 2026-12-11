@@ -362,8 +362,6 @@ class ComputeBackendBucketParams {
 /// Composition pattern: extends `Resource`
 /// for runtime behavior.
 final class GoogleComputeBackendBucket extends Resource {
-  static const String tfType = 'google_compute_backend_bucket';
-
   GoogleComputeBackendBucket(
     super.localName, {
     required TfArg<String> name,
@@ -398,6 +396,8 @@ final class GoogleComputeBackendBucket extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_backend_bucket';
 
   @override
   Set<String> get sensitiveFields => _googleComputeBackendBucketSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsSfnStateMachineVersionsSensitive = <String>{};
 
 /// Factory wrapper for `aws_sfn_state_machine_versions`.
 final class DataAwsSfnStateMachineVersions extends Data {
-  static const String tfType = 'aws_sfn_state_machine_versions';
-
   DataAwsSfnStateMachineVersions(
     super.localName, {
     TfArg<String>? region,
@@ -20,6 +18,8 @@ final class DataAwsSfnStateMachineVersions extends Data {
          terraformType: tfType,
          argMap: {'region': ?region, 'statemachine_arn': statemachineArn},
        );
+
+  static const String tfType = 'aws_sfn_state_machine_versions';
 
   @override
   Set<String> get sensitiveFields => _awsSfnStateMachineVersionsSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsCognitoUserInGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_cognito_user_in_group`.
 final class AwsCognitoUserInGroup extends Resource {
-  static const String tfType = 'aws_cognito_user_in_group';
-
   AwsCognitoUserInGroup(
     super.localName, {
     required TfArg<String> groupName,
@@ -28,6 +26,8 @@ final class AwsCognitoUserInGroup extends Resource {
            'username': username,
          },
        );
+
+  static const String tfType = 'aws_cognito_user_in_group';
 
   @override
   Set<String> get sensitiveFields => _awsCognitoUserInGroupSensitive;

@@ -11,9 +11,6 @@ _azurermSentinelDataConnectorMicrosoftCloudAppSecuritySensitive = <String>{};
 /// Manages a Microsoft Cloud App Security Data Connector.
 final class AzurermSentinelDataConnectorMicrosoftCloudAppSecurity
     extends Resource {
-  static const String tfType =
-      'azurerm_sentinel_data_connector_microsoft_cloud_app_security';
-
   AzurermSentinelDataConnectorMicrosoftCloudAppSecurity(
     super.localName, {
     TfArg<bool>? alertsEnabled,
@@ -35,6 +32,9 @@ final class AzurermSentinelDataConnectorMicrosoftCloudAppSecurity
            'tenant_id': ?tenantId,
          },
        );
+
+  static const String tfType =
+      'azurerm_sentinel_data_connector_microsoft_cloud_app_security';
 
   @override
   Set<String> get sensitiveFields =>

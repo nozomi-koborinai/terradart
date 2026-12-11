@@ -7,8 +7,6 @@ const Set<String> _awsApiGatewayDeploymentSensitive = <String>{};
 
 /// Factory wrapper for `aws_api_gateway_deployment`.
 final class AwsApiGatewayDeployment extends Resource {
-  static const String tfType = 'aws_api_gateway_deployment';
-
   AwsApiGatewayDeployment(
     super.localName, {
     TfArg<String>? description,
@@ -30,6 +28,8 @@ final class AwsApiGatewayDeployment extends Resource {
            'variables': ?variables,
          },
        );
+
+  static const String tfType = 'aws_api_gateway_deployment';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewayDeploymentSensitive;

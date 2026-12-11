@@ -172,8 +172,6 @@ final class SynapseRoleAssignmentSynapseWorkspaceId
 ///
 /// Manages a Synapse Role Assignment.
 final class AzurermSynapseRoleAssignment extends Resource {
-  static const String tfType = 'azurerm_synapse_role_assignment';
-
   AzurermSynapseRoleAssignment(
     super.localName, {
     required TfArg<String> principalId,
@@ -193,6 +191,8 @@ final class AzurermSynapseRoleAssignment extends Resource {
            ...synapse.argMap,
          },
        );
+
+  static const String tfType = 'azurerm_synapse_role_assignment';
 
   @override
   Set<String> get sensitiveFields => _azurermSynapseRoleAssignmentSensitive;

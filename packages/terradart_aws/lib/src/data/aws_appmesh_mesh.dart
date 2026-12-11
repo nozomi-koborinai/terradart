@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../appmesh/aws_appmesh_mesh.dart';
 
 /// Sensitive field paths for `aws_appmesh_mesh`.
@@ -8,8 +9,6 @@ const Set<String> _awsAppmeshMeshSensitive = <String>{};
 
 /// Factory wrapper for `aws_appmesh_mesh`.
 final class DataAwsAppmeshMesh extends Data {
-  static const String tfType = 'aws_appmesh_mesh';
-
   DataAwsAppmeshMesh(
     super.localName, {
     TfArg<String>? meshOwner,
@@ -29,13 +28,14 @@ final class DataAwsAppmeshMesh extends Data {
          },
        );
 
+  static const String tfType = 'aws_appmesh_mesh';
+
   @override
   Set<String> get sensitiveFields => _awsAppmeshMeshSensitive;
 
   /// A reference to the `aws_appmesh_mesh` this data source reads, for
   /// arguments typed `RefTo<AwsAppmeshMesh>`.
-  RefTo<AwsAppmeshMesh> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsAppmeshMesh> get ref => refAs<AwsAppmeshMesh>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -9,8 +9,6 @@ const Set<String> _awsS3BucketPublicAccessBlockSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3_bucket_public_access_block`.
 final class AwsS3BucketPublicAccessBlock extends Resource {
-  static const String tfType = 'aws_s3_bucket_public_access_block';
-
   AwsS3BucketPublicAccessBlock(
     super.localName, {
     TfArg<bool>? blockPublicAcls,
@@ -36,6 +34,8 @@ final class AwsS3BucketPublicAccessBlock extends Resource {
            'skip_destroy': ?skipDestroy,
          },
        );
+
+  static const String tfType = 'aws_s3_bucket_public_access_block';
 
   @override
   Set<String> get sensitiveFields => _awsS3BucketPublicAccessBlockSensitive;

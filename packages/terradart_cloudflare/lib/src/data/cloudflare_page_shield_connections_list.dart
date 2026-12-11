@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_page_shield_connections_list`.
@@ -101,8 +102,6 @@ extension type const DataPageShieldConnectionsListStatus._(TfArg<String> _)
 /// - `Domain Page Shield` - `Domain Page Shield Read` - `Page Shield` - `Page
 /// Shield Read` - `Zone Settings Read` - `Zone Settings Write`
 final class DataCloudflarePageShieldConnectionsList extends Data {
-  static const String tfType = 'cloudflare_page_shield_connections_list';
-
   DataCloudflarePageShieldConnectionsList(
     super.localName, {
     DataPageShieldConnectionsListDirection? direction,
@@ -141,6 +140,8 @@ final class DataCloudflarePageShieldConnectionsList extends Data {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_page_shield_connections_list';
 
   @override
   Set<String> get sensitiveFields =>

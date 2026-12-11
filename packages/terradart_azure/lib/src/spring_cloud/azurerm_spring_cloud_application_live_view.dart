@@ -23,8 +23,6 @@ extension type const SpringCloudApplicationLiveViewName._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_spring_cloud_application_live_view`.
 final class AzurermSpringCloudApplicationLiveView extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_application_live_view';
-
   AzurermSpringCloudApplicationLiveView(
     super.localName, {
     required SpringCloudApplicationLiveViewName name,
@@ -40,6 +38,8 @@ final class AzurermSpringCloudApplicationLiveView extends Resource {
            'spring_cloud_service_id': springCloudServiceId,
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_application_live_view';
 
   @override
   Set<String> get sensitiveFields =>

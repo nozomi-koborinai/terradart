@@ -24,8 +24,6 @@ extension type const LbRuleProtocol._(TfArg<String> _)
 ///
 /// Manages a Load Balancer Rule.
 final class AzurermLbRule extends Resource {
-  static const String tfType = 'azurerm_lb_rule';
-
   AzurermLbRule(
     super.localName, {
     TfArg<List<String>>? backendAddressPoolIds,
@@ -63,6 +61,8 @@ final class AzurermLbRule extends Resource {
            'tcp_reset_enabled': ?tcpResetEnabled,
          },
        );
+
+  static const String tfType = 'azurerm_lb_rule';
 
   @override
   Set<String> get sensitiveFields => _azurermLbRuleSensitive;

@@ -51,8 +51,6 @@ final class BlueprintAssignmentIdentity {
 ///
 /// Manages a Blueprint Assignment resource.
 final class AzurermBlueprintAssignment extends Resource {
-  static const String tfType = 'azurerm_blueprint_assignment';
-
   AzurermBlueprintAssignment(
     super.localName, {
     required TfArg<String> location,
@@ -84,6 +82,8 @@ final class AzurermBlueprintAssignment extends Resource {
            'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_blueprint_assignment';
 
   @override
   Set<String> get sensitiveFields => _azurermBlueprintAssignmentSensitive;

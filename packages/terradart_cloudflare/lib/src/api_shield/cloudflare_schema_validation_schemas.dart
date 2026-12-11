@@ -30,8 +30,6 @@ extension type const SchemaValidationSchemasKind._(TfArg<String> _)
 /// - `Account API Gateway` - `Account API Gateway Read` - `Domain API Gateway`
 /// - `Domain API Gateway Read`
 final class CloudflareSchemaValidationSchemas extends Resource {
-  static const String tfType = 'cloudflare_schema_validation_schemas';
-
   CloudflareSchemaValidationSchemas(
     super.localName, {
     required SchemaValidationSchemasKind kind,
@@ -55,6 +53,8 @@ final class CloudflareSchemaValidationSchemas extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_schema_validation_schemas';
 
   @override
   Set<String> get sensitiveFields =>

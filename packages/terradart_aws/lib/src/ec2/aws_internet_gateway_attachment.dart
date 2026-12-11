@@ -9,8 +9,6 @@ const Set<String> _awsInternetGatewayAttachmentSensitive = <String>{};
 
 /// Factory wrapper for `aws_internet_gateway_attachment`.
 final class AwsInternetGatewayAttachment extends Resource {
-  static const String tfType = 'aws_internet_gateway_attachment';
-
   AwsInternetGatewayAttachment(
     super.localName, {
     required TfArg<String> internetGatewayId,
@@ -28,6 +26,8 @@ final class AwsInternetGatewayAttachment extends Resource {
            'vpc_id': vpcId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_internet_gateway_attachment';
 
   @override
   Set<String> get sensitiveFields => _awsInternetGatewayAttachmentSensitive;

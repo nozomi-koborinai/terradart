@@ -58,8 +58,6 @@ final class ExpressRouteConnectionPropagatedRouteTable {
 ///
 /// Manages an Express Route Connection.
 final class AzurermExpressRouteConnection extends Resource {
-  static const String tfType = 'azurerm_express_route_connection';
-
   AzurermExpressRouteConnection(
     super.localName, {
     TfArg<String>? authorizationKey,
@@ -88,6 +86,8 @@ final class AzurermExpressRouteConnection extends Resource {
            if (routing != null) 'routing': TfArg.literal(routing.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_express_route_connection';
 
   @override
   Set<String> get sensitiveFields => _azurermExpressRouteConnectionSensitive;

@@ -311,8 +311,6 @@ extension type const Route53HealthCheckType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_route53_health_check`.
 final class AwsRoute53HealthCheck extends Resource {
-  static const String tfType = 'aws_route53_health_check';
-
   AwsRoute53HealthCheck(
     super.localName, {
     TfArg<num>? childHealthThreshold,
@@ -369,6 +367,8 @@ final class AwsRoute53HealthCheck extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'aws_route53_health_check';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53HealthCheckSensitive;

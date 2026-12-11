@@ -10,8 +10,6 @@ const Set<String> _azurermCognitiveAccountCustomerManagedKeySensitive =
 ///
 /// Manages a Customer Managed Key for a Cognitive Services Account.
 final class AzurermCognitiveAccountCustomerManagedKey extends Resource {
-  static const String tfType = 'azurerm_cognitive_account_customer_managed_key';
-
   AzurermCognitiveAccountCustomerManagedKey(
     super.localName, {
     required TfArg<String> cognitiveAccountId,
@@ -29,6 +27,8 @@ final class AzurermCognitiveAccountCustomerManagedKey extends Resource {
            'key_vault_key_id': keyVaultKeyId,
          },
        );
+
+  static const String tfType = 'azurerm_cognitive_account_customer_managed_key';
 
   @override
   Set<String> get sensitiveFields =>

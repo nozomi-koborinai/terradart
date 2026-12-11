@@ -22,8 +22,6 @@ final class S3BucketAbacStatus {
 
 /// Factory wrapper for `aws_s3_bucket_abac`.
 final class AwsS3BucketAbac extends Resource {
-  static const String tfType = 'aws_s3_bucket_abac';
-
   AwsS3BucketAbac(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -46,6 +44,8 @@ final class AwsS3BucketAbac extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_s3_bucket_abac';
 
   @override
   Set<String> get sensitiveFields => _awsS3BucketAbacSensitive;

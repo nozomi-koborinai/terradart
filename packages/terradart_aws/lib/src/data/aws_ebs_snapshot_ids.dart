@@ -25,8 +25,6 @@ final class DataEbsSnapshotIdsFilter {
 
 /// Factory wrapper for `aws_ebs_snapshot_ids`.
 final class DataAwsEbsSnapshotIds extends Data {
-  static const String tfType = 'aws_ebs_snapshot_ids';
-
   DataAwsEbsSnapshotIds(
     super.localName, {
     TfArg<List<String>>? owners,
@@ -46,6 +44,8 @@ final class DataAwsEbsSnapshotIds extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ebs_snapshot_ids';
 
   @override
   Set<String> get sensitiveFields => _awsEbsSnapshotIdsSensitive;

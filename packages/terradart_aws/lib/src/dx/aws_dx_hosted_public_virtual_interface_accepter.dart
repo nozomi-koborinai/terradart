@@ -8,9 +8,6 @@ const Set<String> _awsDxHostedPublicVirtualInterfaceAccepterSensitive =
 
 /// Factory wrapper for `aws_dx_hosted_public_virtual_interface_accepter`.
 final class AwsDxHostedPublicVirtualInterfaceAccepter extends Resource {
-  static const String tfType =
-      'aws_dx_hosted_public_virtual_interface_accepter';
-
   AwsDxHostedPublicVirtualInterfaceAccepter(
     super.localName, {
     TfArg<String>? region,
@@ -28,6 +25,9 @@ final class AwsDxHostedPublicVirtualInterfaceAccepter extends Resource {
            'virtual_interface_id': virtualInterfaceId,
          },
        );
+
+  static const String tfType =
+      'aws_dx_hosted_public_virtual_interface_accepter';
 
   @override
   Set<String> get sensitiveFields =>

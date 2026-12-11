@@ -197,8 +197,6 @@ final class SecretManagerSecretTopics {
 ///
 /// A Secret is a logical secret whose value and versions can be accessed.
 final class GoogleSecretManagerSecret extends Resource {
-  static const String tfType = 'google_secret_manager_secret';
-
   GoogleSecretManagerSecret(
     super.localName, {
     required TfArg<String> secretId,
@@ -239,6 +237,8 @@ final class GoogleSecretManagerSecret extends Resource {
            'secret_type': ?secretType,
          },
        );
+
+  static const String tfType = 'google_secret_manager_secret';
 
   @override
   Set<String> get sensitiveFields => _googleSecretManagerSecretSensitive;

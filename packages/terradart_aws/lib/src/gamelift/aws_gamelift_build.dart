@@ -77,8 +77,6 @@ final class GameliftBuildStorageLocation {
 
 /// Factory wrapper for `aws_gamelift_build`.
 final class AwsGameliftBuild extends Resource {
-  static const String tfType = 'aws_gamelift_build';
-
   AwsGameliftBuild(
     super.localName, {
     required TfArg<String> name,
@@ -102,6 +100,8 @@ final class AwsGameliftBuild extends Resource {
            'storage_location': TfArg.literal(storageLocation.encode()),
          },
        );
+
+  static const String tfType = 'aws_gamelift_build';
 
   @override
   Set<String> get sensitiveFields => _awsGameliftBuildSensitive;

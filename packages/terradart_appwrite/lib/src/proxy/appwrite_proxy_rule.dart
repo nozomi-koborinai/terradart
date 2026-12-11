@@ -13,8 +13,6 @@ const Set<String> _appwriteProxyRuleSensitive = <String>{};
 /// the Appwrite API on a domain, redirecting a domain to a URL, or executing a
 /// function for email the domain receives.
 final class AppwriteProxyRule extends Resource {
-  static const String tfType = 'appwrite_proxy_rule';
-
   AppwriteProxyRule(
     super.localName, {
     TfArg<String>? branch,
@@ -42,6 +40,8 @@ final class AppwriteProxyRule extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'appwrite_proxy_rule';
 
   @override
   Set<String> get sensitiveFields => _appwriteProxyRuleSensitive;

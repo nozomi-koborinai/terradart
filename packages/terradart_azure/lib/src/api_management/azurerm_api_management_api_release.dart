@@ -9,8 +9,6 @@ const Set<String> _azurermApiManagementApiReleaseSensitive = <String>{};
 ///
 /// Manages an API Management API Release.
 final class AzurermApiManagementApiRelease extends Resource {
-  static const String tfType = 'azurerm_api_management_api_release';
-
   AzurermApiManagementApiRelease(
     super.localName, {
     required TfArg<String> apiId,
@@ -24,6 +22,8 @@ final class AzurermApiManagementApiRelease extends Resource {
          terraformType: tfType,
          argMap: {'api_id': apiId, 'name': name, 'notes': ?notes},
        );
+
+  static const String tfType = 'azurerm_api_management_api_release';
 
   @override
   Set<String> get sensitiveFields => _azurermApiManagementApiReleaseSensitive;

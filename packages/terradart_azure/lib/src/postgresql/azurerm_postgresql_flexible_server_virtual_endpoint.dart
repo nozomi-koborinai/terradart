@@ -29,9 +29,6 @@ extension type const PostgresqlFlexibleServerVirtualEndpointType._(
 
 /// Factory wrapper for `azurerm_postgresql_flexible_server_virtual_endpoint`.
 final class AzurermPostgresqlFlexibleServerVirtualEndpoint extends Resource {
-  static const String tfType =
-      'azurerm_postgresql_flexible_server_virtual_endpoint';
-
   AzurermPostgresqlFlexibleServerVirtualEndpoint(
     super.localName, {
     required TfArg<String> name,
@@ -51,6 +48,9 @@ final class AzurermPostgresqlFlexibleServerVirtualEndpoint extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType =
+      'azurerm_postgresql_flexible_server_virtual_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

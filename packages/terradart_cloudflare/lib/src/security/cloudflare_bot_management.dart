@@ -372,8 +372,6 @@ extension type const BotManagementOpenaiAgent._(TfArg<String> _)
 ///
 /// - `Bot Management Read` - `Bot Management Write`
 final class CloudflareBotManagement extends Resource {
-  static const String tfType = 'cloudflare_bot_management';
-
   CloudflareBotManagement(
     super.localName, {
     TfArg<bool>? aiBotsMigrationOptOut,
@@ -431,6 +429,8 @@ final class CloudflareBotManagement extends Resource {
            if (aiAgents != null) 'ai_agents': TfArg.literal(aiAgents.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_bot_management';
 
   @override
   Set<String> get sensitiveFields => _cloudflareBotManagementSensitive;

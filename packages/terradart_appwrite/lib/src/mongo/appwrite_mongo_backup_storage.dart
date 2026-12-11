@@ -43,8 +43,6 @@ extension type const MongoBackupStorageProvider._(TfArg<String> _)
 /// [accessKey] / [secretKey] take a [Sensitive] value (for example, a
 /// handle returned by [Stack.variable]).
 final class AppwriteMongoBackupStorage extends Resource {
-  static const String tfType = 'appwrite_mongo_backup_storage';
-
   AppwriteMongoBackupStorage(
     super.localName, {
     required Sensitive<String> accessKey,
@@ -74,6 +72,8 @@ final class AppwriteMongoBackupStorage extends Resource {
            'storage_provider': storageProvider,
          },
        );
+
+  static const String tfType = 'appwrite_mongo_backup_storage';
 
   @override
   Set<String> get sensitiveFields => _appwriteMongoBackupStorageSensitive;

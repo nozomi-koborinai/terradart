@@ -220,8 +220,6 @@ extension type const AppstreamStackPermission._(TfArg<String> _)
 
 /// Factory wrapper for `aws_appstream_stack`.
 final class AwsAppstreamStack extends Resource {
-  static const String tfType = 'aws_appstream_stack';
-
   AwsAppstreamStack(
     super.localName, {
     TfArg<String>? description,
@@ -274,6 +272,8 @@ final class AwsAppstreamStack extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_appstream_stack';
 
   @override
   Set<String> get sensitiveFields => _awsAppstreamStackSensitive;

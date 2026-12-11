@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/pricingplanmanager/aws_pricingplanmanager_subscription.dart'
     show
         AwsPricingplanmanagerSubscription,

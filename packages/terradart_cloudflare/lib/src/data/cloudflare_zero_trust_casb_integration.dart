@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_casb_integration.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_casb_integration.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_casb_integration`.
 const Set<String> _cloudflareZeroTrustCasbIntegrationSensitive = <String>{};
@@ -137,8 +138,6 @@ extension type const DataZeroTrustCasbIntegrationFilterStatus._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_zero_trust_casb_integration`.
 final class DataCloudflareZeroTrustCasbIntegration extends Data {
-  static const String tfType = 'cloudflare_zero_trust_casb_integration';
-
   DataCloudflareZeroTrustCasbIntegration(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -154,6 +153,8 @@ final class DataCloudflareZeroTrustCasbIntegration extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_zero_trust_casb_integration';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustCasbIntegrationSensitive;
@@ -161,7 +162,7 @@ final class DataCloudflareZeroTrustCasbIntegration extends Data {
   /// A reference to the `cloudflare_zero_trust_casb_integration` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustCasbIntegration>`.
   RefTo<CloudflareZeroTrustCasbIntegration> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustCasbIntegration>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

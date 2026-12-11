@@ -84,8 +84,6 @@ extension type const DataFactoryDatasetHttpType._(TfArg<String> _)
 ///
 /// Manages an Azure HTTP Dataset inside an Azure Data Factory.
 final class AzurermDataFactoryDatasetHttp extends Resource {
-  static const String tfType = 'azurerm_data_factory_dataset_http';
-
   AzurermDataFactoryDatasetHttp(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -124,6 +122,8 @@ final class AzurermDataFactoryDatasetHttp extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_dataset_http';
 
   @override
   Set<String> get sensitiveFields => _azurermDataFactoryDatasetHttpSensitive;

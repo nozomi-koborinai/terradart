@@ -118,8 +118,6 @@ final class VirtualMachineExtensionProtectedSettingsFromKeyVault {
 /// Manages a Virtual Machine Extension to provide post deployment configuration
 /// and run automated tasks.
 final class AzurermVirtualMachineExtension extends Resource {
-  static const String tfType = 'azurerm_virtual_machine_extension';
-
   AzurermVirtualMachineExtension(
     super.localName, {
     TfArg<bool>? autoUpgradeMinorVersion,
@@ -155,6 +153,8 @@ final class AzurermVirtualMachineExtension extends Resource {
            'virtual_machine_id': virtualMachineId,
          },
        );
+
+  static const String tfType = 'azurerm_virtual_machine_extension';
 
   @override
   Set<String> get sensitiveFields => _azurermVirtualMachineExtensionSensitive;

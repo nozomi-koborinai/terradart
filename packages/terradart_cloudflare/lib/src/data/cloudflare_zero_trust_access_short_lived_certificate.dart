@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_access_short_lived_certificate.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_access_short_lived_certificate.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_zero_trust_access_short_lived_certificate`.
@@ -17,9 +18,6 @@ const Set<String> _cloudflareZeroTrustAccessShortLivedCertificateSensitive =
 /// Read` - `Access: Apps and Policies Write` - `Individual Access App Admin` -
 /// `Individual Access App Read` - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustAccessShortLivedCertificate extends Data {
-  static const String tfType =
-      'cloudflare_zero_trust_access_short_lived_certificate';
-
   DataCloudflareZeroTrustAccessShortLivedCertificate(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -37,6 +35,9 @@ final class DataCloudflareZeroTrustAccessShortLivedCertificate extends Data {
          },
        );
 
+  static const String tfType =
+      'cloudflare_zero_trust_access_short_lived_certificate';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustAccessShortLivedCertificateSensitive;
@@ -44,7 +45,7 @@ final class DataCloudflareZeroTrustAccessShortLivedCertificate extends Data {
   /// A reference to the `cloudflare_zero_trust_access_short_lived_certificate` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustAccessShortLivedCertificate>`.
   RefTo<CloudflareZeroTrustAccessShortLivedCertificate> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustAccessShortLivedCertificate>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -29,8 +29,6 @@ extension type const GlueResourcePolicyEnableHybrid._(TfArg<String> _)
 
 /// Factory wrapper for `aws_glue_resource_policy`.
 final class AwsGlueResourcePolicy extends Resource {
-  static const String tfType = 'aws_glue_resource_policy';
-
   AwsGlueResourcePolicy(
     super.localName, {
     GlueResourcePolicyEnableHybrid? enableHybrid,
@@ -48,6 +46,8 @@ final class AwsGlueResourcePolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_glue_resource_policy';
 
   @override
   Set<String> get sensitiveFields => _awsGlueResourcePolicySensitive;

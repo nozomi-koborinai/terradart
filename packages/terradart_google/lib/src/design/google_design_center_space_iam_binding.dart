@@ -41,8 +41,6 @@ final class DesignCenterSpaceIamBindingCondition {
 /// made outside this stack. Prefer the additive
 /// `google_design_center_space_iam_member` for single grants.
 final class GoogleDesignCenterSpaceIamBinding extends Resource {
-  static const String tfType = 'google_design_center_space_iam_binding';
-
   GoogleDesignCenterSpaceIamBinding(
     super.localName, {
     TfArg<String>? location,
@@ -67,6 +65,8 @@ final class GoogleDesignCenterSpaceIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_design_center_space_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

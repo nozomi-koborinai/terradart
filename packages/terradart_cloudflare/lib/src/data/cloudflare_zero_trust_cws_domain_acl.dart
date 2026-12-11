@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_cws_domain_acl.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_cws_domain_acl.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_cws_domain_acl`.
 const Set<String> _cloudflareZeroTrustCwsDomainAclSensitive = <String>{};
@@ -79,8 +80,6 @@ extension type const DataZeroTrustCwsDomainAclOrder._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_zero_trust_cws_domain_acl`.
 final class DataCloudflareZeroTrustCwsDomainAcl extends Data {
-  static const String tfType = 'cloudflare_zero_trust_cws_domain_acl';
-
   DataCloudflareZeroTrustCwsDomainAcl(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -98,13 +97,15 @@ final class DataCloudflareZeroTrustCwsDomainAcl extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_zero_trust_cws_domain_acl';
+
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustCwsDomainAclSensitive;
 
   /// A reference to the `cloudflare_zero_trust_cws_domain_acl` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustCwsDomainAcl>`.
   RefTo<CloudflareZeroTrustCwsDomainAcl> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustCwsDomainAcl>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

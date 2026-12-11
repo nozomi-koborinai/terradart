@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../sql/google_sql_database_instance.dart'
     show GoogleSqlDatabaseInstance;
 
@@ -12,8 +13,6 @@ const Set<String> _googleSqlDatabasesSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleSqlDatabases extends Data {
-  static const String tfType = 'google_sql_databases';
-
   DataGoogleSqlDatabases(
     super.localName, {
     required RefTo<GoogleSqlDatabaseInstance> instance,
@@ -25,6 +24,8 @@ final class DataGoogleSqlDatabases extends Data {
          terraformType: tfType,
          argMap: {'instance': instance.encodeAs('name'), 'project': ?project},
        );
+
+  static const String tfType = 'google_sql_databases';
 
   @override
   Set<String> get sensitiveFields => _googleSqlDatabasesSensitive;

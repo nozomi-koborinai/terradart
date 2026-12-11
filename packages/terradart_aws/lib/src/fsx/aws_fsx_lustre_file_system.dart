@@ -278,8 +278,6 @@ final class FsxLustreFileSystemRootSquashConfiguration {
 
 /// Factory wrapper for `aws_fsx_lustre_file_system`.
 final class AwsFsxLustreFileSystem extends Resource {
-  static const String tfType = 'aws_fsx_lustre_file_system';
-
   AwsFsxLustreFileSystem(
     super.localName, {
     FsxLustreFileSystemAutoImportPolicy? autoImportPolicy,
@@ -359,6 +357,8 @@ final class AwsFsxLustreFileSystem extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_fsx_lustre_file_system';
 
   @override
   Set<String> get sensitiveFields => _awsFsxLustreFileSystemSensitive;

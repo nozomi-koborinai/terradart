@@ -72,10 +72,6 @@ final class ExtractedHelper {
 final class HelperExtraction {
   const HelperExtraction({required this.helpers, required this.sealedClasses});
 
-  final Map<String, ExtractedHelper> helpers;
-
-  final Set<String> sealedClasses;
-
   factory HelperExtraction.merge(Iterable<HelperExtraction> parts) {
     final helpers = <String, ExtractedHelper>{};
     final sealed = <String>{};
@@ -90,6 +86,10 @@ final class HelperExtraction {
       sealedClasses: Set.unmodifiable(sealed),
     );
   }
+
+  final Map<String, ExtractedHelper> helpers;
+
+  final Set<String> sealedClasses;
 
   Map<String, String>? variantsOf(String sealedName) {
     final out = <String, String>{};

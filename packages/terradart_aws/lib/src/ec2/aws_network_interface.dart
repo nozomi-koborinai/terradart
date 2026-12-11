@@ -366,8 +366,6 @@ final class NetworkInterfaceEnaSrdUdpSpecification {
 
 /// Factory wrapper for `aws_network_interface`.
 final class AwsNetworkInterface extends Resource {
-  static const String tfType = 'aws_network_interface';
-
   AwsNetworkInterface(
     super.localName, {
     TfArg<String>? description,
@@ -429,6 +427,8 @@ final class AwsNetworkInterface extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_network_interface';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkInterfaceSensitive;

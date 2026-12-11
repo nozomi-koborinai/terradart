@@ -21,8 +21,6 @@ const Set<String> _appwriteMysqlBranchSensitive = <String>{
 /// it expires; the next refresh then drops it from state and the following plan
 /// recreates it.
 final class AppwriteMysqlBranch extends Resource {
-  static const String tfType = 'appwrite_mysql_branch';
-
   AppwriteMysqlBranch(
     super.localName, {
     TfArg<String>? branchId,
@@ -42,6 +40,8 @@ final class AppwriteMysqlBranch extends Resource {
            'ttl': ?ttl,
          },
        );
+
+  static const String tfType = 'appwrite_mysql_branch';
 
   @override
   Set<String> get sensitiveFields => _appwriteMysqlBranchSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsServiceDiscoveryInstanceSensitive = <String>{};
 
 /// Factory wrapper for `aws_service_discovery_instance`.
 final class AwsServiceDiscoveryInstance extends Resource {
-  static const String tfType = 'aws_service_discovery_instance';
-
   AwsServiceDiscoveryInstance(
     super.localName, {
     required TfArg<Map<String, String>> attributes,
@@ -28,6 +26,8 @@ final class AwsServiceDiscoveryInstance extends Resource {
            'service_id': serviceId,
          },
        );
+
+  static const String tfType = 'aws_service_discovery_instance';
 
   @override
   Set<String> get sensitiveFields => _awsServiceDiscoveryInstanceSensitive;

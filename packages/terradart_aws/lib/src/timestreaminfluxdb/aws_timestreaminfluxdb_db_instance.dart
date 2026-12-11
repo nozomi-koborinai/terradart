@@ -313,8 +313,6 @@ extension type const TimestreaminfluxdbDbInstanceRestoreMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_timestreaminfluxdb_db_instance`.
 final class AwsTimestreaminfluxdbDbInstance extends Resource {
-  static const String tfType = 'aws_timestreaminfluxdb_db_instance';
-
   AwsTimestreaminfluxdbDbInstance(
     super.localName, {
     TfArg<num>? allocatedStorage,
@@ -380,6 +378,8 @@ final class AwsTimestreaminfluxdbDbInstance extends Resource {
              'restore': TfArg.literal([for (final e in restore) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_timestreaminfluxdb_db_instance';
 
   @override
   Set<String> get sensitiveFields => _awsTimestreaminfluxdbDbInstanceSensitive;

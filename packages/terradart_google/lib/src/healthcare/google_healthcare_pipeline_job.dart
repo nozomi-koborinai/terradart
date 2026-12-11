@@ -278,8 +278,6 @@ final class HealthcarePipelineJobMergeConfig {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleHealthcarePipelineJob extends Resource {
-  static const String tfType = 'google_healthcare_pipeline_job';
-
   GoogleHealthcarePipelineJob(
     super.localName, {
     required TfArg<String> dataset,
@@ -305,6 +303,8 @@ final class GoogleHealthcarePipelineJob extends Resource {
            ...?task?.argMap,
          },
        );
+
+  static const String tfType = 'google_healthcare_pipeline_job';
 
   @override
   Set<String> get sensitiveFields => _googleHealthcarePipelineJobSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsGrafanaRoleAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_grafana_role_association`.
 final class AwsGrafanaRoleAssociation extends Resource {
-  static const String tfType = 'aws_grafana_role_association';
-
   AwsGrafanaRoleAssociation(
     super.localName, {
     TfArg<List<String>>? groupIds,
@@ -30,6 +28,8 @@ final class AwsGrafanaRoleAssociation extends Resource {
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType = 'aws_grafana_role_association';
 
   @override
   Set<String> get sensitiveFields => _awsGrafanaRoleAssociationSensitive;

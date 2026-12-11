@@ -144,8 +144,6 @@ final class AppEngineApplicationIap {
 /// );
 /// ```
 final class GoogleAppEngineApplication extends Resource {
-  static const String tfType = 'google_app_engine_application';
-
   GoogleAppEngineApplication(
     super.localName, {
     required TfArg<String> locationId,
@@ -174,6 +172,8 @@ final class GoogleAppEngineApplication extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_app_engine_application';
 
   @override
   Set<String> get sensitiveFields => _googleAppEngineApplicationSensitive;

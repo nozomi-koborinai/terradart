@@ -9,8 +9,6 @@ const Set<String> _awsKmsKeyPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_kms_key_policy`.
 final class AwsKmsKeyPolicy extends Resource {
-  static const String tfType = 'aws_kms_key_policy';
-
   AwsKmsKeyPolicy(
     super.localName, {
     TfArg<bool>? bypassPolicyLockoutSafetyCheck,
@@ -31,6 +29,8 @@ final class AwsKmsKeyPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_kms_key_policy';
 
   @override
   Set<String> get sensitiveFields => _awsKmsKeyPolicySensitive;

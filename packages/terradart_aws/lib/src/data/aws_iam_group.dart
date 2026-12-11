@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../iam/aws_iam_group.dart';
 
 /// Sensitive field paths for `aws_iam_group`.
@@ -8,8 +9,6 @@ const Set<String> _awsIamGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_group`.
 final class DataAwsIamGroup extends Data {
-  static const String tfType = 'aws_iam_group';
-
   DataAwsIamGroup(
     super.localName, {
     required TfArg<String> groupName,
@@ -18,13 +17,14 @@ final class DataAwsIamGroup extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'group_name': groupName});
 
+  static const String tfType = 'aws_iam_group';
+
   @override
   Set<String> get sensitiveFields => _awsIamGroupSensitive;
 
   /// A reference to the `aws_iam_group` this data source reads, for
   /// arguments typed `RefTo<AwsIamGroup>`.
-  RefTo<AwsIamGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsIamGroup> get ref => refAs<AwsIamGroup>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

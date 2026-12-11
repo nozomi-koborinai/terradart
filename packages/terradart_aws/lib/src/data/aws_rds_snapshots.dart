@@ -25,8 +25,6 @@ final class DataRdsSnapshotsFilter {
 
 /// Factory wrapper for `aws_rds_snapshots`.
 final class DataAwsRdsSnapshots extends Data {
-  static const String tfType = 'aws_rds_snapshots';
-
   DataAwsRdsSnapshots(
     super.localName, {
     TfArg<String>? dbInstanceIdentifier,
@@ -52,6 +50,8 @@ final class DataAwsRdsSnapshots extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_rds_snapshots';
 
   @override
   Set<String> get sensitiveFields => _awsRdsSnapshotsSensitive;

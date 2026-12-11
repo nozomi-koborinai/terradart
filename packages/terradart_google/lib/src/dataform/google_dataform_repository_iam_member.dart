@@ -44,8 +44,6 @@ final class DataformRepositoryIamMemberCondition {
 /// [GoogleDataformRepositoryIamPolicy] unless you need authoritative
 /// updates.
 final class GoogleDataformRepositoryIamMember extends Resource {
-  static const String tfType = 'google_dataform_repository_iam_member';
-
   GoogleDataformRepositoryIamMember(
     super.localName, {
     required RefTo<GoogleDataformRepository> repository,
@@ -70,6 +68,8 @@ final class GoogleDataformRepositoryIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_dataform_repository_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

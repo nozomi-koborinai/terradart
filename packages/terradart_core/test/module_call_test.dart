@@ -1,6 +1,6 @@
 import 'package:terradart_core/src/module_call.dart';
-import 'package:terradart_core/src/synth/synth_issue.dart';
 import 'package:terradart_core/src/synth/json_encoder.dart';
+import 'package:terradart_core/src/synth/synth_issue.dart';
 import 'package:terradart_core/src/tf_arg.dart';
 import 'package:test/test.dart';
 

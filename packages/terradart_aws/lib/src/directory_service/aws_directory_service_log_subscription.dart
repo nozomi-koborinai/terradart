@@ -9,8 +9,6 @@ const Set<String> _awsDirectoryServiceLogSubscriptionSensitive = <String>{};
 
 /// Factory wrapper for `aws_directory_service_log_subscription`.
 final class AwsDirectoryServiceLogSubscription extends Resource {
-  static const String tfType = 'aws_directory_service_log_subscription';
-
   AwsDirectoryServiceLogSubscription(
     super.localName, {
     required TfArg<String> directoryId,
@@ -28,6 +26,8 @@ final class AwsDirectoryServiceLogSubscription extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_directory_service_log_subscription';
 
   @override
   Set<String> get sensitiveFields =>

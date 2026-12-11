@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_tunnel_cloudflared_route.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_tunnel_cloudflared_route.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_tunnel_cloudflared_route`.
 const Set<String> _cloudflareZeroTrustTunnelCloudflaredRouteSensitive =
@@ -60,8 +61,6 @@ final class DataZeroTrustTunnelCloudflaredRouteFilter {
 /// - `Cloudflare One Networks Read` - `Cloudflare One Networks Write` -
 /// `Cloudflare Tunnel Read` - `Cloudflare Tunnel Write`
 final class DataCloudflareZeroTrustTunnelCloudflaredRoute extends Data {
-  static const String tfType = 'cloudflare_zero_trust_tunnel_cloudflared_route';
-
   DataCloudflareZeroTrustTunnelCloudflaredRoute(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -79,6 +78,8 @@ final class DataCloudflareZeroTrustTunnelCloudflaredRoute extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_zero_trust_tunnel_cloudflared_route';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustTunnelCloudflaredRouteSensitive;
@@ -86,7 +87,7 @@ final class DataCloudflareZeroTrustTunnelCloudflaredRoute extends Data {
   /// A reference to the `cloudflare_zero_trust_tunnel_cloudflared_route` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustTunnelCloudflaredRoute>`.
   RefTo<CloudflareZeroTrustTunnelCloudflaredRoute> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustTunnelCloudflaredRoute>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

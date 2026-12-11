@@ -635,8 +635,6 @@ final class SagemakerMonitoringScheduleScheduleConfig {
 
 /// Factory wrapper for `aws_sagemaker_monitoring_schedule`.
 final class AwsSagemakerMonitoringSchedule extends Resource {
-  static const String tfType = 'aws_sagemaker_monitoring_schedule';
-
   AwsSagemakerMonitoringSchedule(
     super.localName, {
     TfArg<String>? name,
@@ -658,6 +656,8 @@ final class AwsSagemakerMonitoringSchedule extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_monitoring_schedule';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerMonitoringScheduleSensitive;

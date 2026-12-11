@@ -63,9 +63,6 @@ extension type const ServicecatalogPrincipalPortfolioAssociationPrincipalType._(
 
 /// Factory wrapper for `aws_servicecatalog_principal_portfolio_association`.
 final class AwsServicecatalogPrincipalPortfolioAssociation extends Resource {
-  static const String tfType =
-      'aws_servicecatalog_principal_portfolio_association';
-
   AwsServicecatalogPrincipalPortfolioAssociation(
     super.localName, {
     ServicecatalogPrincipalPortfolioAssociationAcceptLanguage? acceptLanguage,
@@ -87,6 +84,9 @@ final class AwsServicecatalogPrincipalPortfolioAssociation extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType =
+      'aws_servicecatalog_principal_portfolio_association';
 
   @override
   Set<String> get sensitiveFields =>

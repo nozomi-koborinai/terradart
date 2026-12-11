@@ -59,8 +59,6 @@ final class IapWebBackendServiceIamBindingCondition {
 /// Pair with IAP enabled on the backend service itself via
 /// [GoogleComputeBackendService]'s `iap` block (OAuth client ID/secret).
 final class GoogleIapWebBackendServiceIamBinding extends Resource {
-  static const String tfType = 'google_iap_web_backend_service_iam_binding';
-
   GoogleIapWebBackendServiceIamBinding(
     super.localName, {
     required TfArg<String> webBackendService,
@@ -83,6 +81,8 @@ final class GoogleIapWebBackendServiceIamBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iap_web_backend_service_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

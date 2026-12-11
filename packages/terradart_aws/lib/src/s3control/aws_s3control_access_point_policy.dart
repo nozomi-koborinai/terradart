@@ -7,8 +7,6 @@ const Set<String> _awsS3controlAccessPointPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_s3control_access_point_policy`.
 final class AwsS3controlAccessPointPolicy extends Resource {
-  static const String tfType = 'aws_s3control_access_point_policy';
-
   AwsS3controlAccessPointPolicy(
     super.localName, {
     required TfArg<String> accessPointArn,
@@ -26,6 +24,8 @@ final class AwsS3controlAccessPointPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_s3control_access_point_policy';
 
   @override
   Set<String> get sensitiveFields => _awsS3controlAccessPointPolicySensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsRdsEventsSensitive = <String>{};
 
 /// Factory wrapper for `aws_rds_events`.
 final class DataAwsRdsEvents extends Data {
-  static const String tfType = 'aws_rds_events';
-
   DataAwsRdsEvents(
     super.localName, {
     TfArg<num>? duration,
@@ -33,6 +31,8 @@ final class DataAwsRdsEvents extends Data {
            'start_time': ?startTime,
          },
        );
+
+  static const String tfType = 'aws_rds_events';
 
   @override
   Set<String> get sensitiveFields => _awsRdsEventsSensitive;

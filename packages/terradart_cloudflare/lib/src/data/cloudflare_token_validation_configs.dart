@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_token_validation_configs`.
@@ -13,8 +14,6 @@ const Set<String> _cloudflareTokenValidationConfigsSensitive = <String>{};
 /// - `Account API Gateway` - `Account API Gateway Read` - `Domain API Gateway`
 /// - `Domain API Gateway Read`
 final class DataCloudflareTokenValidationConfigs extends Data {
-  static const String tfType = 'cloudflare_token_validation_configs';
-
   DataCloudflareTokenValidationConfigs(
     super.localName, {
     TfArg<num>? maxItems,
@@ -26,6 +25,8 @@ final class DataCloudflareTokenValidationConfigs extends Data {
          terraformType: tfType,
          argMap: {'max_items': ?maxItems, 'zone_id': ?zoneId?.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_token_validation_configs';
 
   @override
   Set<String> get sensitiveFields => _cloudflareTokenValidationConfigsSensitive;

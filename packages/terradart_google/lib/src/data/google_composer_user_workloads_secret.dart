@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../composer/google_composer_user_workloads_secret.dart';
 
 /// Sensitive field paths for `google_composer_user_workloads_secret`.
@@ -11,8 +12,6 @@ const Set<String> _googleComposerUserWorkloadsSecretSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComposerUserWorkloadsSecret extends Data {
-  static const String tfType = 'google_composer_user_workloads_secret';
-
   DataGoogleComposerUserWorkloadsSecret(
     super.localName, {
     required TfArg<String> environment,
@@ -32,6 +31,8 @@ final class DataGoogleComposerUserWorkloadsSecret extends Data {
          },
        );
 
+  static const String tfType = 'google_composer_user_workloads_secret';
+
   @override
   Set<String> get sensitiveFields =>
       _googleComposerUserWorkloadsSecretSensitive;
@@ -39,7 +40,7 @@ final class DataGoogleComposerUserWorkloadsSecret extends Data {
   /// A reference to the `google_composer_user_workloads_secret` this data source reads, for
   /// arguments typed `RefTo<GoogleComposerUserWorkloadsSecret>`.
   RefTo<GoogleComposerUserWorkloadsSecret> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleComposerUserWorkloadsSecret>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -39,8 +39,6 @@ extension type const StreamAnalyticsOutputMssqlAuthenticationMode._(
 ///
 /// Manages a Stream Analytics Output to Microsoft SQL Server Database.
 final class AzurermStreamAnalyticsOutputMssql extends Resource {
-  static const String tfType = 'azurerm_stream_analytics_output_mssql';
-
   AzurermStreamAnalyticsOutputMssql(
     super.localName, {
     StreamAnalyticsOutputMssqlAuthenticationMode? authenticationMode,
@@ -74,6 +72,8 @@ final class AzurermStreamAnalyticsOutputMssql extends Resource {
            'user': ?user,
          },
        );
+
+  static const String tfType = 'azurerm_stream_analytics_output_mssql';
 
   @override
   Set<String> get sensitiveFields =>

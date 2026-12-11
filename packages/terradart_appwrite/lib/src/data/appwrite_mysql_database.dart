@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../mysql/appwrite_mysql_database.dart';
 import '../project/appwrite_project.dart' show AppwriteProject;
 
@@ -14,8 +15,6 @@ const Set<String> _appwriteMysqlDatabaseSensitive = <String>{
 ///
 /// Fetches a dedicated Appwrite MySQL database by ID.
 final class DataAppwriteMysqlDatabase extends Data {
-  static const String tfType = 'appwrite_mysql_database';
-
   DataAppwriteMysqlDatabase(
     super.localName, {
     required TfArg<String> id,
@@ -28,13 +27,14 @@ final class DataAppwriteMysqlDatabase extends Data {
          argMap: {'id': id, 'project_id': ?projectId?.encodeAs('id')},
        );
 
+  static const String tfType = 'appwrite_mysql_database';
+
   @override
   Set<String> get sensitiveFields => _appwriteMysqlDatabaseSensitive;
 
   /// A reference to the `appwrite_mysql_database` this data source reads, for
   /// arguments typed `RefTo<AppwriteMysqlDatabase>`.
-  RefTo<AppwriteMysqlDatabase> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AppwriteMysqlDatabase> get ref => refAs<AppwriteMysqlDatabase>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

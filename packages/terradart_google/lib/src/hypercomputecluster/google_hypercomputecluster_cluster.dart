@@ -865,8 +865,6 @@ extension type const HypercomputeclusterClusterPerUnitStorageThroughput._(
 /// Enable `hypercomputecluster.googleapis.com` via [GoogleProjectService]
 /// before apply. [networkResources] is required.
 final class GoogleHypercomputeclusterCluster extends Resource {
-  static const String tfType = 'google_hypercomputecluster_cluster';
-
   GoogleHypercomputeclusterCluster(
     super.localName, {
     required TfArg<String> clusterId,
@@ -905,6 +903,8 @@ final class GoogleHypercomputeclusterCluster extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_hypercomputecluster_cluster';
 
   @override
   Set<String> get sensitiveFields => _googleHypercomputeclusterClusterSensitive;

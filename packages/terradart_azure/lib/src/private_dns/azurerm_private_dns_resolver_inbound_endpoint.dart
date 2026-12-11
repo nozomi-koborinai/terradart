@@ -62,8 +62,6 @@ extension type const PrivateDnsResolverInboundEndpointPrivateIpAllocationMethod.
 
 /// Factory wrapper for `azurerm_private_dns_resolver_inbound_endpoint`.
 final class AzurermPrivateDnsResolverInboundEndpoint extends Resource {
-  static const String tfType = 'azurerm_private_dns_resolver_inbound_endpoint';
-
   AzurermPrivateDnsResolverInboundEndpoint(
     super.localName, {
     required TfArg<String> location,
@@ -85,6 +83,8 @@ final class AzurermPrivateDnsResolverInboundEndpoint extends Resource {
            'ip_configurations': TfArg.literal(ipConfigurations.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_private_dns_resolver_inbound_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

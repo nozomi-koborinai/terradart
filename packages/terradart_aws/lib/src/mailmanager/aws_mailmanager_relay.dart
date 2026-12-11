@@ -77,8 +77,6 @@ final class MailmanagerRelayNoAuthentication {
 
 /// Factory wrapper for `aws_mailmanager_relay`.
 final class AwsMailmanagerRelay extends Resource {
-  static const String tfType = 'aws_mailmanager_relay';
-
   AwsMailmanagerRelay(
     super.localName, {
     required TfArg<String> name,
@@ -105,6 +103,8 @@ final class AwsMailmanagerRelay extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_mailmanager_relay';
 
   @override
   Set<String> get sensitiveFields => _awsMailmanagerRelaySensitive;

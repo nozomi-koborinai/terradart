@@ -9,8 +9,6 @@ const Set<String> _googleObservabilityTraceScopeSensitive = <String>{};
 ///
 /// A trace scope is a collection of resources whose traces are queried together
 final class GoogleObservabilityTraceScope extends Resource {
-  static const String tfType = 'google_observability_trace_scope';
-
   GoogleObservabilityTraceScope(
     super.localName, {
     required TfArg<String> traceScopeId,
@@ -32,6 +30,8 @@ final class GoogleObservabilityTraceScope extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_observability_trace_scope';
 
   @override
   Set<String> get sensitiveFields => _googleObservabilityTraceScopeSensitive;

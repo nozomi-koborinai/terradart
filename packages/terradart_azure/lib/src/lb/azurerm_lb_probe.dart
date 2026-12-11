@@ -46,8 +46,6 @@ extension type const LbProbeProtocol._(TfArg<String> _)
 ///
 /// Manages a LoadBalancer Probe Resource.
 final class AzurermLbProbe extends Resource {
-  static const String tfType = 'azurerm_lb_probe';
-
   AzurermLbProbe(
     super.localName, {
     TfArg<num>? intervalInSeconds,
@@ -77,6 +75,8 @@ final class AzurermLbProbe extends Resource {
            'request_path': ?requestPath,
          },
        );
+
+  static const String tfType = 'azurerm_lb_probe';
 
   @override
   Set<String> get sensitiveFields => _azurermLbProbeSensitive;

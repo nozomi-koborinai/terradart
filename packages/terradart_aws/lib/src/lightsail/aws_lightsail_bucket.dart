@@ -7,8 +7,6 @@ const Set<String> _awsLightsailBucketSensitive = <String>{};
 
 /// Factory wrapper for `aws_lightsail_bucket`.
 final class AwsLightsailBucket extends Resource {
-  static const String tfType = 'aws_lightsail_bucket';
-
   AwsLightsailBucket(
     super.localName, {
     required TfArg<String> bundleId,
@@ -30,6 +28,8 @@ final class AwsLightsailBucket extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_lightsail_bucket';
 
   @override
   Set<String> get sensitiveFields => _awsLightsailBucketSensitive;

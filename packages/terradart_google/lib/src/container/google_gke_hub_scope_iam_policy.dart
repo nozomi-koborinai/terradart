@@ -14,8 +14,6 @@ const Set<String> _googleGkeHubScopeIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleGkeHubScopeIamMember] for single-principal grants.
 final class GoogleGkeHubScopeIamPolicy extends Resource {
-  static const String tfType = 'google_gke_hub_scope_iam_policy';
-
   GoogleGkeHubScopeIamPolicy(
     super.localName, {
     required RefTo<GoogleGkeHubScope> scope,
@@ -33,6 +31,8 @@ final class GoogleGkeHubScopeIamPolicy extends Resource {
            'project': ?(project ?? scope.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_gke_hub_scope_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleGkeHubScopeIamPolicySensitive;

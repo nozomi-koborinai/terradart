@@ -25,8 +25,6 @@ final class DataRegionsFilter {
 
 /// Factory wrapper for `aws_regions`.
 final class DataAwsRegions extends Data {
-  static const String tfType = 'aws_regions';
-
   DataAwsRegions(
     super.localName, {
     TfArg<bool>? allRegions,
@@ -42,6 +40,8 @@ final class DataAwsRegions extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_regions';
 
   @override
   Set<String> get sensitiveFields => _awsRegionsSensitive;

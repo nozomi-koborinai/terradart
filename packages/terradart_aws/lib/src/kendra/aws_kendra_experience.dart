@@ -70,8 +70,6 @@ final class KendraExperienceUserIdentityConfiguration {
 
 /// Factory wrapper for `aws_kendra_experience`.
 final class AwsKendraExperience extends Resource {
-  static const String tfType = 'aws_kendra_experience';
-
   AwsKendraExperience(
     super.localName, {
     TfArg<String>? description,
@@ -96,6 +94,8 @@ final class AwsKendraExperience extends Resource {
              'configuration': TfArg.literal(configuration.encode()),
          },
        );
+
+  static const String tfType = 'aws_kendra_experience';
 
   @override
   Set<String> get sensitiveFields => _awsKendraExperienceSensitive;

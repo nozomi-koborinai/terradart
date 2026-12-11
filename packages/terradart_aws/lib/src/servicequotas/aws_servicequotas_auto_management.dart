@@ -47,8 +47,6 @@ extension type const ServicequotasAutoManagementOptInType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_servicequotas_auto_management`.
 final class AwsServicequotasAutoManagement extends Resource {
-  static const String tfType = 'aws_servicequotas_auto_management';
-
   AwsServicequotasAutoManagement(
     super.localName, {
     TfArg<Map<String, List<String>>>? exclusionList,
@@ -70,6 +68,8 @@ final class AwsServicequotasAutoManagement extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_servicequotas_auto_management';
 
   @override
   Set<String> get sensitiveFields => _awsServicequotasAutoManagementSensitive;

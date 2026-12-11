@@ -59,8 +59,6 @@ extension type const ComputeTargetPoolSessionAffinity._(TfArg<String> _)
 /// only a legacy [GoogleComputeHttpHealthCheck] (not the newer health-check
 /// resources). Prefer backend services for new HTTP(S) load balancers.
 final class GoogleComputeTargetPool extends Resource {
-  static const String tfType = 'google_compute_target_pool';
-
   GoogleComputeTargetPool(
     super.localName, {
     required TfArg<String> name,
@@ -92,6 +90,8 @@ final class GoogleComputeTargetPool extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_target_pool';
 
   @override
   Set<String> get sensitiveFields => _googleComputeTargetPoolSensitive;

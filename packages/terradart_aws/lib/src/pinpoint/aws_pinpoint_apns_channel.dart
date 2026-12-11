@@ -14,8 +14,6 @@ const Set<String> _awsPinpointApnsChannelSensitive = <String>{
 
 /// Factory wrapper for `aws_pinpoint_apns_channel`.
 final class AwsPinpointApnsChannel extends Resource {
-  static const String tfType = 'aws_pinpoint_apns_channel';
-
   AwsPinpointApnsChannel(
     super.localName, {
     required TfArg<String> applicationId,
@@ -47,6 +45,8 @@ final class AwsPinpointApnsChannel extends Resource {
            'token_key_id': ?tokenKeyId,
          },
        );
+
+  static const String tfType = 'aws_pinpoint_apns_channel';
 
   @override
   Set<String> get sensitiveFields => _awsPinpointApnsChannelSensitive;

@@ -40,8 +40,6 @@ final class IapWebIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleIapWebIamMember] for additive grants.
 final class GoogleIapWebIamBinding extends Resource {
-  static const String tfType = 'google_iap_web_iam_binding';
-
   GoogleIapWebIamBinding(
     super.localName, {
     required TfArg<String> role,
@@ -62,6 +60,8 @@ final class GoogleIapWebIamBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iap_web_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleIapWebIamBindingSensitive;

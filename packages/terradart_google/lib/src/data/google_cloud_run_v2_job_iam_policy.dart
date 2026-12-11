@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloud_run/google_cloud_run_v2_job_iam_policy.dart';
 
 /// Sensitive field paths for `google_cloud_run_v2_job_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleCloudRunV2JobIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleCloudRunV2JobIamPolicy extends Data {
-  static const String tfType = 'google_cloud_run_v2_job_iam_policy';
-
   DataGoogleCloudRunV2JobIamPolicy(
     super.localName, {
     TfArg<String>? location,
@@ -26,13 +25,15 @@ final class DataGoogleCloudRunV2JobIamPolicy extends Data {
          argMap: {'location': ?location, 'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_cloud_run_v2_job_iam_policy';
+
   @override
   Set<String> get sensitiveFields => _googleCloudRunV2JobIamPolicySensitive;
 
   /// A reference to the `google_cloud_run_v2_job_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleCloudRunV2JobIamPolicy>`.
   RefTo<GoogleCloudRunV2JobIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleCloudRunV2JobIamPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

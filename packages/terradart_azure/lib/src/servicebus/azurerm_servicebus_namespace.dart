@@ -165,8 +165,6 @@ final class ServicebusNamespaceNetworkRules {
 ///
 /// Manages a ServiceBus Namespace.
 final class AzurermServicebusNamespace extends Resource {
-  static const String tfType = 'azurerm_servicebus_namespace';
-
   AzurermServicebusNamespace(
     super.localName, {
     TfArg<num>? capacity,
@@ -206,6 +204,8 @@ final class AzurermServicebusNamespace extends Resource {
              'network_rule_set': TfArg.literal(networkRuleSet.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_servicebus_namespace';
 
   @override
   Set<String> get sensitiveFields => _azurermServicebusNamespaceSensitive;

@@ -35,8 +35,6 @@ final class ComputeImageIamMemberCondition {
 
 /// Factory wrapper for `google_compute_image_iam_member`.
 final class GoogleComputeImageIamMember extends Resource {
-  static const String tfType = 'google_compute_image_iam_member';
-
   GoogleComputeImageIamMember(
     super.localName, {
     required RefTo<GoogleComputeImage> image,
@@ -59,6 +57,8 @@ final class GoogleComputeImageIamMember extends Resource {
            'project': ?(project ?? image.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_compute_image_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleComputeImageIamMemberSensitive;

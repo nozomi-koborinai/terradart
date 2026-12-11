@@ -67,8 +67,6 @@ final class ServiceAccountIamMemberCondition {
 /// Optional `condition` is a single IAM Condition block (CEL
 /// `expression`, `title`, optional `description`).
 final class GoogleServiceAccountIamMember extends Resource {
-  static const String tfType = 'google_service_account_iam_member';
-
   GoogleServiceAccountIamMember(
     super.localName, {
     required RefTo<GoogleServiceAccount> serviceAccount,
@@ -89,6 +87,8 @@ final class GoogleServiceAccountIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_service_account_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleServiceAccountIamMemberSensitive;

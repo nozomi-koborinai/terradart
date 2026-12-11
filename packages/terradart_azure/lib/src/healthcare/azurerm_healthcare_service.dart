@@ -129,8 +129,6 @@ final class HealthcareServiceIdentity {
 ///
 /// Manages a Healthcare Service.
 final class AzurermHealthcareService extends Resource {
-  static const String tfType = 'azurerm_healthcare_service';
-
   AzurermHealthcareService(
     super.localName, {
     TfArg<List<String>>? accessPolicyObjectIds,
@@ -174,6 +172,8 @@ final class AzurermHealthcareService extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_healthcare_service';
 
   @override
   Set<String> get sensitiveFields => _azurermHealthcareServiceSensitive;

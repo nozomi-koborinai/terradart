@@ -52,8 +52,6 @@ final class NetworkProfileIpConfiguration {
 ///
 /// Manages a Network Profile.
 final class AzurermNetworkProfile extends Resource {
-  static const String tfType = 'azurerm_network_profile';
-
   AzurermNetworkProfile(
     super.localName, {
     required TfArg<String> location,
@@ -77,6 +75,8 @@ final class AzurermNetworkProfile extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'azurerm_network_profile';
 
   @override
   Set<String> get sensitiveFields => _azurermNetworkProfileSensitive;

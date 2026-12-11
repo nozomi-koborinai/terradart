@@ -8,9 +8,6 @@ const Set<String> _awsSecurityhubConfigurationPolicyAssociationSensitive =
 
 /// Factory wrapper for `aws_securityhub_configuration_policy_association`.
 final class AwsSecurityhubConfigurationPolicyAssociation extends Resource {
-  static const String tfType =
-      'aws_securityhub_configuration_policy_association';
-
   AwsSecurityhubConfigurationPolicyAssociation(
     super.localName, {
     required TfArg<String> policyId,
@@ -28,6 +25,9 @@ final class AwsSecurityhubConfigurationPolicyAssociation extends Resource {
            'target_id': targetId,
          },
        );
+
+  static const String tfType =
+      'aws_securityhub_configuration_policy_association';
 
   @override
   Set<String> get sensitiveFields =>

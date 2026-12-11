@@ -23,8 +23,6 @@ const Set<String> _googleApihubRuntimeProjectAttachmentSensitive = <String>{};
 /// not standalone-project applyable on `terradart-validate`. **Never**
 /// wire into apply-smoke.
 final class GoogleApihubRuntimeProjectAttachment extends Resource {
-  static const String tfType = 'google_apihub_runtime_project_attachment';
-
   GoogleApihubRuntimeProjectAttachment(
     super.localName, {
     required TfArg<String> location,
@@ -46,6 +44,8 @@ final class GoogleApihubRuntimeProjectAttachment extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_apihub_runtime_project_attachment';
 
   @override
   Set<String> get sensitiveFields =>

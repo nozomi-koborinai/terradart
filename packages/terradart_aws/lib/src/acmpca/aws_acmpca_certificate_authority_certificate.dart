@@ -8,8 +8,6 @@ const Set<String> _awsAcmpcaCertificateAuthorityCertificateSensitive =
 
 /// Factory wrapper for `aws_acmpca_certificate_authority_certificate`.
 final class AwsAcmpcaCertificateAuthorityCertificate extends Resource {
-  static const String tfType = 'aws_acmpca_certificate_authority_certificate';
-
   AwsAcmpcaCertificateAuthorityCertificate(
     super.localName, {
     required TfArg<String> certificate,
@@ -29,6 +27,8 @@ final class AwsAcmpcaCertificateAuthorityCertificate extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_acmpca_certificate_authority_certificate';
 
   @override
   Set<String> get sensitiveFields =>

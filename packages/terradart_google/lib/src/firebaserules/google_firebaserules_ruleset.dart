@@ -107,8 +107,6 @@ final class FirebaserulesRulesetFiles {
 /// );
 /// ```
 final class GoogleFirebaserulesRuleset extends Resource {
-  static const String tfType = 'google_firebaserules_ruleset';
-
   GoogleFirebaserulesRuleset(
     super.localName, {
     required FirebaserulesRulesetSource source,
@@ -126,6 +124,8 @@ final class GoogleFirebaserulesRuleset extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_firebaserules_ruleset';
 
   @override
   Set<String> get sensitiveFields => _googleFirebaserulesRulesetSensitive;

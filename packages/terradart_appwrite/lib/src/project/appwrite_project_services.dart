@@ -14,8 +14,6 @@ const Set<String> _appwriteProjectServicesSensitive = <String>{};
 /// provider's own, are not blocked by a disabled service; it applies to
 /// requests from users and guests.
 final class AppwriteProjectServices extends Resource {
-  static const String tfType = 'appwrite_project_services';
-
   AppwriteProjectServices(
     super.localName, {
     TfArg<bool>? account,
@@ -65,6 +63,8 @@ final class AppwriteProjectServices extends Resource {
            'vcs': ?vcs,
          },
        );
+
+  static const String tfType = 'appwrite_project_services';
 
   @override
   Set<String> get sensitiveFields => _appwriteProjectServicesSensitive;

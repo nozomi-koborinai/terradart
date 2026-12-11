@@ -15,8 +15,6 @@ const Set<String> _googleServiceDirectoryServiceIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleServiceDirectoryServiceIamMember] for single-principal grants.
 final class GoogleServiceDirectoryServiceIamPolicy extends Resource {
-  static const String tfType = 'google_service_directory_service_iam_policy';
-
   GoogleServiceDirectoryServiceIamPolicy(
     super.localName, {
     required RefTo<GoogleServiceDirectoryService> service,
@@ -29,6 +27,8 @@ final class GoogleServiceDirectoryServiceIamPolicy extends Resource {
          terraformType: tfType,
          argMap: {'name': service.encodeAs('id'), 'policy_data': policyData},
        );
+
+  static const String tfType = 'google_service_directory_service_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

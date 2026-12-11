@@ -40,8 +40,6 @@ final class BotChannelWebChatSite {
 ///
 /// Manages a Web Chat integration for a Bot Channel.
 final class AzurermBotChannelWebChat extends Resource {
-  static const String tfType = 'azurerm_bot_channel_web_chat';
-
   AzurermBotChannelWebChat(
     super.localName, {
     required TfArg<String> botName,
@@ -62,6 +60,8 @@ final class AzurermBotChannelWebChat extends Resource {
              'site': TfArg.literal([for (final e in site) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_bot_channel_web_chat';
 
   @override
   Set<String> get sensitiveFields => _azurermBotChannelWebChatSensitive;

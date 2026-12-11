@@ -57,8 +57,6 @@ extension type const EcrAccountSettingValue._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ecr_account_setting`.
 final class AwsEcrAccountSetting extends Resource {
-  static const String tfType = 'aws_ecr_account_setting';
-
   AwsEcrAccountSetting(
     super.localName, {
     required EcrAccountSettingName name,
@@ -72,6 +70,8 @@ final class AwsEcrAccountSetting extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'region': ?region, 'value': value},
        );
+
+  static const String tfType = 'aws_ecr_account_setting';
 
   @override
   Set<String> get sensitiveFields => _awsEcrAccountSettingSensitive;

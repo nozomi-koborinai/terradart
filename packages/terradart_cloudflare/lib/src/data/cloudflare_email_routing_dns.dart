@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../email/cloudflare_email_routing_dns.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -13,8 +14,6 @@ const Set<String> _cloudflareEmailRoutingDnsSensitive = <String>{};
 ///
 /// - `Zone Settings Read` - `Zone Settings Write`
 final class DataCloudflareEmailRoutingDns extends Data {
-  static const String tfType = 'cloudflare_email_routing_dns';
-
   DataCloudflareEmailRoutingDns(
     super.localName, {
     TfArg<String>? subdomain,
@@ -27,13 +26,15 @@ final class DataCloudflareEmailRoutingDns extends Data {
          argMap: {'subdomain': ?subdomain, 'zone_id': zoneId.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_email_routing_dns';
+
   @override
   Set<String> get sensitiveFields => _cloudflareEmailRoutingDnsSensitive;
 
   /// A reference to the `cloudflare_email_routing_dns` this data source reads, for
   /// arguments typed `RefTo<CloudflareEmailRoutingDns>`.
   RefTo<CloudflareEmailRoutingDns> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareEmailRoutingDns>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

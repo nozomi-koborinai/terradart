@@ -20,14 +20,14 @@ const Set<String> _googleClientOpenidUserinfoSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleClientOpenidUserinfo extends Data {
-  static const String tfType = 'google_client_openid_userinfo';
-
   DataGoogleClientOpenidUserinfo(
     super.localName, {
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {});
+
+  static const String tfType = 'google_client_openid_userinfo';
 
   @override
   Set<String> get sensitiveFields => _googleClientOpenidUserinfoSensitive;

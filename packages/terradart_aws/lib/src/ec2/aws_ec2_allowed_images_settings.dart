@@ -102,8 +102,6 @@ final class Ec2AllowedImagesSettingsDeprecationTimeCondition {
 
 /// Factory wrapper for `aws_ec2_allowed_images_settings`.
 final class AwsEc2AllowedImagesSettings extends Resource {
-  static const String tfType = 'aws_ec2_allowed_images_settings';
-
   AwsEc2AllowedImagesSettings(
     super.localName, {
     TfArg<String>? region,
@@ -124,6 +122,8 @@ final class AwsEc2AllowedImagesSettings extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_ec2_allowed_images_settings';
 
   @override
   Set<String> get sensitiveFields => _awsEc2AllowedImagesSettingsSensitive;

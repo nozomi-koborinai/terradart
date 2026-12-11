@@ -49,8 +49,6 @@ extension type const LogAnalyticsLinkedStorageAccountDataSourceType._(
 ///
 /// Manages a Log Analytics Linked Storage Account.
 final class AzurermLogAnalyticsLinkedStorageAccount extends Resource {
-  static const String tfType = 'azurerm_log_analytics_linked_storage_account';
-
   AzurermLogAnalyticsLinkedStorageAccount(
     super.localName, {
     required LogAnalyticsLinkedStorageAccountDataSourceType dataSourceType,
@@ -70,6 +68,8 @@ final class AzurermLogAnalyticsLinkedStorageAccount extends Resource {
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType = 'azurerm_log_analytics_linked_storage_account';
 
   @override
   Set<String> get sensitiveFields =>

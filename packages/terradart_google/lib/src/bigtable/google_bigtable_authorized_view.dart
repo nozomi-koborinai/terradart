@@ -53,8 +53,6 @@ class BigtableAuthorizedViewSubsetView {
 /// );
 /// ```
 final class GoogleBigtableAuthorizedView extends Resource {
-  static const String tfType = 'google_bigtable_authorized_view';
-
   GoogleBigtableAuthorizedView(
     super.localName, {
     required RefTo<GoogleBigtableInstance> instanceName,
@@ -81,6 +79,8 @@ final class GoogleBigtableAuthorizedView extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_bigtable_authorized_view';
 
   @override
   Set<String> get sensitiveFields => _googleBigtableAuthorizedViewSensitive;

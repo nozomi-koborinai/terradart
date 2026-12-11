@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../opensearchserverless/aws_opensearchserverless_collection_group.dart';
 
 /// Sensitive field paths for `aws_opensearchserverless_collection_group`.
@@ -8,8 +9,6 @@ const Set<String> _awsOpensearchserverlessCollectionGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_opensearchserverless_collection_group`.
 final class DataAwsOpensearchserverlessCollectionGroup extends Data {
-  static const String tfType = 'aws_opensearchserverless_collection_group';
-
   DataAwsOpensearchserverlessCollectionGroup(
     super.localName, {
     TfArg<String>? name,
@@ -19,6 +18,8 @@ final class DataAwsOpensearchserverlessCollectionGroup extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': ?name, 'region': ?region});
 
+  static const String tfType = 'aws_opensearchserverless_collection_group';
+
   @override
   Set<String> get sensitiveFields =>
       _awsOpensearchserverlessCollectionGroupSensitive;
@@ -26,7 +27,7 @@ final class DataAwsOpensearchserverlessCollectionGroup extends Data {
   /// A reference to the `aws_opensearchserverless_collection_group` this data source reads, for
   /// arguments typed `RefTo<AwsOpensearchserverlessCollectionGroup>`.
   RefTo<AwsOpensearchserverlessCollectionGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsOpensearchserverlessCollectionGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

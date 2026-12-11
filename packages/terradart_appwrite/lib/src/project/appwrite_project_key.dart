@@ -17,8 +17,6 @@ const Set<String> _appwriteProjectKeySensitive = <String>{'secret'};
 /// `terraform import` it. Read / update / delete still work. Synth output
 /// never contains the secret — see [AppwriteProvider].
 final class AppwriteProjectKey extends Resource {
-  static const String tfType = 'appwrite_project_key';
-
   AppwriteProjectKey(
     super.localName, {
     TfArg<String>? expire,
@@ -40,6 +38,8 @@ final class AppwriteProjectKey extends Resource {
            'scopes': scopes,
          },
        );
+
+  static const String tfType = 'appwrite_project_key';
 
   @override
   Set<String> get sensitiveFields => _appwriteProjectKeySensitive;

@@ -9,8 +9,6 @@ const Set<String> _awsIamUserSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_user`.
 final class AwsIamUser extends Resource {
-  static const String tfType = 'aws_iam_user';
-
   AwsIamUser(
     super.localName, {
     TfArg<bool>? forceDestroy,
@@ -32,6 +30,8 @@ final class AwsIamUser extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_iam_user';
 
   @override
   Set<String> get sensitiveFields => _awsIamUserSensitive;

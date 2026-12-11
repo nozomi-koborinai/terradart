@@ -82,8 +82,6 @@ extension type const WorkflowsWorkflowExecutionHistoryLevel._(TfArg<String> _)
 ///
 /// Workflow program to be executed by Workflows.
 final class GoogleWorkflowsWorkflow extends Resource {
-  static const String tfType = 'google_workflows_workflow';
-
   GoogleWorkflowsWorkflow(
     super.localName, {
     TfArg<String>? name,
@@ -119,6 +117,8 @@ final class GoogleWorkflowsWorkflow extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_workflows_workflow';
 
   @override
   Set<String> get sensitiveFields => _googleWorkflowsWorkflowSensitive;

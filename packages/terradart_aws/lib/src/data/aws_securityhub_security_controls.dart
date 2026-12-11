@@ -7,8 +7,6 @@ const Set<String> _awsSecurityhubSecurityControlsSensitive = <String>{};
 
 /// Factory wrapper for `aws_securityhub_security_controls`.
 final class DataAwsSecurityhubSecurityControls extends Data {
-  static const String tfType = 'aws_securityhub_security_controls';
-
   DataAwsSecurityhubSecurityControls(
     super.localName, {
     TfArg<String>? region,
@@ -20,6 +18,8 @@ final class DataAwsSecurityhubSecurityControls extends Data {
          terraformType: tfType,
          argMap: {'region': ?region, 'standards_arn': ?standardsArn},
        );
+
+  static const String tfType = 'aws_securityhub_security_controls';
 
   @override
   Set<String> get sensitiveFields => _awsSecurityhubSecurityControlsSensitive;

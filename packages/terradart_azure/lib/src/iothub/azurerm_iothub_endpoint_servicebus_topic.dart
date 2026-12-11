@@ -88,8 +88,6 @@ final class IothubEndpointServicebusTopicConnectionEndpointUri
 ///
 /// Manages an IotHub ServiceBus Topic Endpoint.
 final class AzurermIothubEndpointServicebusTopic extends Resource {
-  static const String tfType = 'azurerm_iothub_endpoint_servicebus_topic';
-
   AzurermIothubEndpointServicebusTopic(
     super.localName, {
     TfArg<String>? authenticationType,
@@ -117,6 +115,8 @@ final class AzurermIothubEndpointServicebusTopic extends Resource {
            'subscription_id': ?subscriptionId,
          },
        );
+
+  static const String tfType = 'azurerm_iothub_endpoint_servicebus_topic';
 
   @override
   Set<String> get sensitiveFields =>

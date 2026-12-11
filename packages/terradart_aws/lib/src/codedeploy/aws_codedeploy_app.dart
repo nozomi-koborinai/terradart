@@ -27,8 +27,6 @@ extension type const CodedeployAppComputePlatform._(TfArg<String> _)
 
 /// Factory wrapper for `aws_codedeploy_app`.
 final class AwsCodedeployApp extends Resource {
-  static const String tfType = 'aws_codedeploy_app';
-
   AwsCodedeployApp(
     super.localName, {
     CodedeployAppComputePlatform? computePlatform,
@@ -48,6 +46,8 @@ final class AwsCodedeployApp extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_codedeploy_app';
 
   @override
   Set<String> get sensitiveFields => _awsCodedeployAppSensitive;

@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../address_map/cloudflare_address_map.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../address_map/cloudflare_address_map.dart';
 
 /// Sensitive field paths for `cloudflare_address_map`.
 const Set<String> _cloudflareAddressMapSensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _cloudflareAddressMapSensitive = <String>{};
 ///
 /// - `Address Maps Read` - `Address Maps Write`
 final class DataCloudflareAddressMap extends Data {
-  static const String tfType = 'cloudflare_address_map';
-
   DataCloudflareAddressMap(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -30,13 +29,14 @@ final class DataCloudflareAddressMap extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_address_map';
+
   @override
   Set<String> get sensitiveFields => _cloudflareAddressMapSensitive;
 
   /// A reference to the `cloudflare_address_map` this data source reads, for
   /// arguments typed `RefTo<CloudflareAddressMap>`.
-  RefTo<CloudflareAddressMap> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareAddressMap> get ref => refAs<CloudflareAddressMap>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

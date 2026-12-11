@@ -362,9 +362,6 @@ extension type const DataProtectionBackupPolicyPostgresqlFlexibleServerWeeksOfMo
 /// Factory wrapper for `azurerm_data_protection_backup_policy_postgresql_flexible_server`.
 final class AzurermDataProtectionBackupPolicyPostgresqlFlexibleServer
     extends Resource {
-  static const String tfType =
-      'azurerm_data_protection_backup_policy_postgresql_flexible_server';
-
   AzurermDataProtectionBackupPolicyPostgresqlFlexibleServer(
     super.localName, {
     required TfArg<List<String>> backupRepeatingTimeIntervals,
@@ -395,6 +392,9 @@ final class AzurermDataProtectionBackupPolicyPostgresqlFlexibleServer
              ]),
          },
        );
+
+  static const String tfType =
+      'azurerm_data_protection_backup_policy_postgresql_flexible_server';
 
   @override
   Set<String> get sensitiveFields =>

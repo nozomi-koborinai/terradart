@@ -10,8 +10,6 @@ const Set<String> _awsObservabilityadminDatasetIntegrationSensitive =
 
 /// Factory wrapper for `aws_observabilityadmin_dataset_integration`.
 final class AwsObservabilityadminDatasetIntegration extends Resource {
-  static const String tfType = 'aws_observabilityadmin_dataset_integration';
-
   AwsObservabilityadminDatasetIntegration(
     super.localName, {
     TfArg<String>? region,
@@ -29,6 +27,8 @@ final class AwsObservabilityadminDatasetIntegration extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_observabilityadmin_dataset_integration';
 
   @override
   Set<String> get sensitiveFields =>

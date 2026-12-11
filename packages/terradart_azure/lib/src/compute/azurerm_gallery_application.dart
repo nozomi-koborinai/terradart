@@ -29,8 +29,6 @@ extension type const GalleryApplicationSupportedOsType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_gallery_application`.
 final class AzurermGalleryApplication extends Resource {
-  static const String tfType = 'azurerm_gallery_application';
-
   AzurermGalleryApplication(
     super.localName, {
     TfArg<String>? description,
@@ -62,6 +60,8 @@ final class AzurermGalleryApplication extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_gallery_application';
 
   @override
   Set<String> get sensitiveFields => _azurermGalleryApplicationSensitive;

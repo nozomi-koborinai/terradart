@@ -31,8 +31,6 @@ final class EscalationSteps {
 /// Manages an escalation of an Appwrite organization: who a monitor's firing
 /// alert notifies, step by step, until a member acknowledges it.
 final class AppwriteEscalation extends Resource {
-  static const String tfType = 'appwrite_escalation';
-
   AppwriteEscalation(
     super.localName, {
     required TfArg<String> name,
@@ -52,6 +50,8 @@ final class AppwriteEscalation extends Resource {
            'steps': TfArg.literal([for (final e in steps) e.encode()]),
          },
        );
+
+  static const String tfType = 'appwrite_escalation';
 
   @override
   Set<String> get sensitiveFields => _appwriteEscalationSensitive;

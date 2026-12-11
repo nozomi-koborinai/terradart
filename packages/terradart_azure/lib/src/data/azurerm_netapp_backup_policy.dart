@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../netapp/azurerm_netapp_backup_policy.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermNetappBackupPolicySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_netapp_backup_policy`.
 final class DataAzurermNetappBackupPolicy extends Data {
-  static const String tfType = 'azurerm_netapp_backup_policy';
-
   DataAzurermNetappBackupPolicy(
     super.localName, {
     required TfArg<String> accountName,
@@ -28,13 +27,15 @@ final class DataAzurermNetappBackupPolicy extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_netapp_backup_policy';
+
   @override
   Set<String> get sensitiveFields => _azurermNetappBackupPolicySensitive;
 
   /// A reference to the `azurerm_netapp_backup_policy` this data source reads, for
   /// arguments typed `RefTo<AzurermNetappBackupPolicy>`.
   RefTo<AzurermNetappBackupPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermNetappBackupPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

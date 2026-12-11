@@ -94,8 +94,6 @@ extension type const VpcIpamPoolResourceType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_vpc_ipam_pool`.
 final class AwsVpcIpamPool extends Resource {
-  static const String tfType = 'aws_vpc_ipam_pool';
-
   AwsVpcIpamPool(
     super.localName, {
     required VpcIpamPoolAddressFamily addressFamily,
@@ -142,6 +140,8 @@ final class AwsVpcIpamPool extends Resource {
              'source_resource': TfArg.literal(sourceResource.encode()),
          },
        );
+
+  static const String tfType = 'aws_vpc_ipam_pool';
 
   @override
   Set<String> get sensitiveFields => _awsVpcIpamPoolSensitive;

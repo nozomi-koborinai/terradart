@@ -85,8 +85,6 @@ final class SaasRuntimeReleaseRequirements {
 /// version of a Blueprint that can be applied to Units, for example, via a
 /// Rollout.
 final class GoogleSaasRuntimeRelease extends Resource {
-  static const String tfType = 'google_saas_runtime_release';
-
   GoogleSaasRuntimeRelease(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
@@ -125,6 +123,8 @@ final class GoogleSaasRuntimeRelease extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_saas_runtime_release';
 
   @override
   Set<String> get sensitiveFields => _googleSaasRuntimeReleaseSensitive;

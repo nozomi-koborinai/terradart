@@ -61,8 +61,6 @@ extension type const WaitingRoomEventTurnstileMode._(TfArg<String> _)
 ///
 /// - `Waiting Rooms Read` - `Waiting Rooms Write`
 final class CloudflareWaitingRoomEvent extends Resource {
-  static const String tfType = 'cloudflare_waiting_room_event';
-
   CloudflareWaitingRoomEvent(
     super.localName, {
     TfArg<String>? customPageHtml,
@@ -108,6 +106,8 @@ final class CloudflareWaitingRoomEvent extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_waiting_room_event';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWaitingRoomEventSensitive;

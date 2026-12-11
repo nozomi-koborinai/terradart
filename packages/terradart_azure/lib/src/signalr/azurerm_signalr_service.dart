@@ -167,8 +167,6 @@ final class SignalrServiceUpstreamEndpoint {
 ///
 /// Manages an Azure SignalR service.
 final class AzurermSignalrService extends Resource {
-  static const String tfType = 'azurerm_signalr_service';
-
   AzurermSignalrService(
     super.localName, {
     TfArg<bool>? aadAuthEnabled,
@@ -224,6 +222,8 @@ final class AzurermSignalrService extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_signalr_service';
 
   @override
   Set<String> get sensitiveFields => _azurermSignalrServiceSensitive;

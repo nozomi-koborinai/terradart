@@ -7,8 +7,6 @@ const Set<String> _awsDynamodbResourcePolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_dynamodb_resource_policy`.
 final class AwsDynamodbResourcePolicy extends Resource {
-  static const String tfType = 'aws_dynamodb_resource_policy';
-
   AwsDynamodbResourcePolicy(
     super.localName, {
     TfArg<bool>? confirmRemoveSelfResourceAccess,
@@ -29,6 +27,8 @@ final class AwsDynamodbResourcePolicy extends Resource {
            'resource_arn': resourceArn,
          },
        );
+
+  static const String tfType = 'aws_dynamodb_resource_policy';
 
   @override
   Set<String> get sensitiveFields => _awsDynamodbResourcePolicySensitive;

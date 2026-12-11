@@ -31,8 +31,6 @@ extension type const DataOracleGiVersionsShape._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_oracle_gi_versions`.
 final class DataAzurermOracleGiVersions extends Data {
-  static const String tfType = 'azurerm_oracle_gi_versions';
-
   DataAzurermOracleGiVersions(
     super.localName, {
     required TfArg<String> location,
@@ -45,6 +43,8 @@ final class DataAzurermOracleGiVersions extends Data {
          terraformType: tfType,
          argMap: {'location': location, 'shape': ?shape, 'zone': ?zone},
        );
+
+  static const String tfType = 'azurerm_oracle_gi_versions';
 
   @override
   Set<String> get sensitiveFields => _azurermOracleGiVersionsSensitive;

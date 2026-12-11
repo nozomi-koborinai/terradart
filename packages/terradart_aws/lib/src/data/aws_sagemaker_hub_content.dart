@@ -7,8 +7,6 @@ const Set<String> _awsSagemakerHubContentSensitive = <String>{};
 
 /// Factory wrapper for `aws_sagemaker_hub_content`.
 final class DataAwsSagemakerHubContent extends Data {
-  static const String tfType = 'aws_sagemaker_hub_content';
-
   DataAwsSagemakerHubContent(
     super.localName, {
     required TfArg<String> hubContentName,
@@ -29,6 +27,8 @@ final class DataAwsSagemakerHubContent extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_sagemaker_hub_content';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerHubContentSensitive;

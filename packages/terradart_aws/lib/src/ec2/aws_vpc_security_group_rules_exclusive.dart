@@ -9,8 +9,6 @@ const Set<String> _awsVpcSecurityGroupRulesExclusiveSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpc_security_group_rules_exclusive`.
 final class AwsVpcSecurityGroupRulesExclusive extends Resource {
-  static const String tfType = 'aws_vpc_security_group_rules_exclusive';
-
   AwsVpcSecurityGroupRulesExclusive(
     super.localName, {
     required TfArg<List<String>> egressRuleIds,
@@ -30,6 +28,8 @@ final class AwsVpcSecurityGroupRulesExclusive extends Resource {
            'security_group_id': securityGroupId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_vpc_security_group_rules_exclusive';
 
   @override
   Set<String> get sensitiveFields =>

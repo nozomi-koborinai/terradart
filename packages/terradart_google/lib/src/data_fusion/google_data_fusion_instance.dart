@@ -289,8 +289,6 @@ final class DataFusionInstancePrivateServiceConnectConfig {
 /// apply. Prefer Developer for sandboxes; Enterprise enables streaming
 /// and higher concurrency.
 final class GoogleDataFusionInstance extends Resource {
-  static const String tfType = 'google_data_fusion_instance';
-
   GoogleDataFusionInstance(
     super.localName, {
     required TfArg<String> name,
@@ -355,6 +353,8 @@ final class GoogleDataFusionInstance extends Resource {
            'patch_revision': ?patchRevision,
          },
        );
+
+  static const String tfType = 'google_data_fusion_instance';
 
   @override
   Set<String> get sensitiveFields => _googleDataFusionInstanceSensitive;

@@ -10,8 +10,6 @@ const Set<String> _googleActiveFolderSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleActiveFolder extends Data {
-  static const String tfType = 'google_active_folder';
-
   DataGoogleActiveFolder(
     super.localName, {
     TfArg<String>? apiMethod,
@@ -28,6 +26,8 @@ final class DataGoogleActiveFolder extends Data {
            'parent': parent,
          },
        );
+
+  static const String tfType = 'google_active_folder';
 
   @override
   Set<String> get sensitiveFields => _googleActiveFolderSensitive;

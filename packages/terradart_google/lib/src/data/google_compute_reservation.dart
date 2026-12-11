@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/google_compute_reservation.dart';
 
 /// Sensitive field paths for `google_compute_reservation`.
@@ -11,8 +12,6 @@ const Set<String> _googleComputeReservationSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeReservation extends Data {
-  static const String tfType = 'google_compute_reservation';
-
   DataGoogleComputeReservation(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,14 @@ final class DataGoogleComputeReservation extends Data {
          argMap: {'name': name, 'project': ?project, 'zone': zone},
        );
 
+  static const String tfType = 'google_compute_reservation';
+
   @override
   Set<String> get sensitiveFields => _googleComputeReservationSensitive;
 
   /// A reference to the `google_compute_reservation` this data source reads, for
   /// arguments typed `RefTo<GoogleComputeReservation>`.
-  RefTo<GoogleComputeReservation> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleComputeReservation> get ref => refAs<GoogleComputeReservation>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

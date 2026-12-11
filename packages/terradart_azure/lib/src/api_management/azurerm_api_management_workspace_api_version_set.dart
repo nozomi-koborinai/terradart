@@ -120,9 +120,6 @@ final class ApiManagementWorkspaceApiVersionSetVersionQueryName
 
 /// Factory wrapper for `azurerm_api_management_workspace_api_version_set`.
 final class AzurermApiManagementWorkspaceApiVersionSet extends Resource {
-  static const String tfType =
-      'azurerm_api_management_workspace_api_version_set';
-
   AzurermApiManagementWorkspaceApiVersionSet(
     super.localName, {
     required TfArg<String> apiManagementWorkspaceId,
@@ -147,6 +144,9 @@ final class AzurermApiManagementWorkspaceApiVersionSet extends Resource {
            'versioning_scheme': versioningScheme,
          },
        );
+
+  static const String tfType =
+      'azurerm_api_management_workspace_api_version_set';
 
   @override
   Set<String> get sensitiveFields =>

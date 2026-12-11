@@ -125,8 +125,6 @@ final class ManagementGroupTemplateDeploymentTemplateSpecVersionId
 ///
 /// Manages a Template Deployment at a Management Group Scope.
 final class AzurermManagementGroupTemplateDeployment extends Resource {
-  static const String tfType = 'azurerm_management_group_template_deployment';
-
   AzurermManagementGroupTemplateDeployment(
     super.localName, {
     ManagementGroupTemplateDeploymentDebugLevel? debugLevel,
@@ -152,6 +150,8 @@ final class AzurermManagementGroupTemplateDeployment extends Resource {
            ...template.argMap,
          },
        );
+
+  static const String tfType = 'azurerm_management_group_template_deployment';
 
   @override
   Set<String> get sensitiveFields =>

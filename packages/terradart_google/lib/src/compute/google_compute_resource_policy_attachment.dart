@@ -23,8 +23,6 @@ const Set<String> _googleComputeResourcePolicyAttachmentSensitive = <String>{};
 /// instance. The policy itself (snapshot schedule, instance schedule, …)
 /// is curated separately.
 final class GoogleComputeResourcePolicyAttachment extends Resource {
-  static const String tfType = 'google_compute_resource_policy_attachment';
-
   GoogleComputeResourcePolicyAttachment(
     super.localName, {
     required RefTo<GoogleComputeInstance> instance,
@@ -46,6 +44,8 @@ final class GoogleComputeResourcePolicyAttachment extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_resource_policy_attachment';
 
   @override
   Set<String> get sensitiveFields =>

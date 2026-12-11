@@ -38,8 +38,6 @@ final class GeminiGibqObservabilitySettingConversationalAnalyticsSetting {
 ///
 /// A setting that controls observability features for Gemini in BigQuery.
 final class GoogleGeminiGibqObservabilitySetting extends Resource {
-  static const String tfType = 'google_gemini_gibq_observability_setting';
-
   GoogleGeminiGibqObservabilitySetting(
     super.localName, {
     required TfArg<String> gibqObservabilitySettingId,
@@ -67,6 +65,8 @@ final class GoogleGeminiGibqObservabilitySetting extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gemini_gibq_observability_setting';
 
   @override
   Set<String> get sensitiveFields =>

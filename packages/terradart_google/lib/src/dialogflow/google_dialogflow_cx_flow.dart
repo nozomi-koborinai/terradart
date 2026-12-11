@@ -778,8 +778,6 @@ final class DialogflowCxFlowTransitionRoutesTriggerFulfillment {
 /// [GoogleDialogflowCxAgent] session path. **Never** wire into
 /// apply-smoke.
 final class GoogleDialogflowCxFlow extends Resource {
-  static const String tfType = 'google_dialogflow_cx_flow';
-
   GoogleDialogflowCxFlow(
     super.localName, {
     required TfArg<String> displayName,
@@ -826,6 +824,8 @@ final class GoogleDialogflowCxFlow extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_dialogflow_cx_flow';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowCxFlowSensitive;

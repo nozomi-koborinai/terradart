@@ -72,8 +72,6 @@ extension type const StorageBucketAccessControlRole._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleStorageBucketAccessControl extends Resource {
-  static const String tfType = 'google_storage_bucket_access_control';
-
   GoogleStorageBucketAccessControl(
     super.localName, {
     required RefTo<GoogleStorageBucket> bucket,
@@ -93,6 +91,8 @@ final class GoogleStorageBucketAccessControl extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_storage_bucket_access_control';
 
   @override
   Set<String> get sensitiveFields => _googleStorageBucketAccessControlSensitive;

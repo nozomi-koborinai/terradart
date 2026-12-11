@@ -10,9 +10,6 @@ const Set<String> _cloudflareZeroTrustCwsBasicAuthCredentialSensitive =
 
 /// Factory wrapper for `cloudflare_zero_trust_cws_basic_auth_credential`.
 final class CloudflareZeroTrustCwsBasicAuthCredential extends Resource {
-  static const String tfType =
-      'cloudflare_zero_trust_cws_basic_auth_credential';
-
   CloudflareZeroTrustCwsBasicAuthCredential(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -25,6 +22,9 @@ final class CloudflareZeroTrustCwsBasicAuthCredential extends Resource {
          terraformType: tfType,
          argMap: {'account_id': accountId.encodeAs('id'), 'username': username},
        );
+
+  static const String tfType =
+      'cloudflare_zero_trust_cws_basic_auth_credential';
 
   @override
   Set<String> get sensitiveFields =>

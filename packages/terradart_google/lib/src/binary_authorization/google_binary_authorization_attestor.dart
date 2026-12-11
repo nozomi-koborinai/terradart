@@ -211,8 +211,6 @@ extension type const BinaryAuthorizationAttestorSignatureAlgorithm._(
 /// );
 /// ```
 final class GoogleBinaryAuthorizationAttestor extends Resource {
-  static const String tfType = 'google_binary_authorization_attestor';
-
   GoogleBinaryAuthorizationAttestor(
     super.localName, {
     required TfArg<String> name,
@@ -237,6 +235,8 @@ final class GoogleBinaryAuthorizationAttestor extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_binary_authorization_attestor';
 
   @override
   Set<String> get sensitiveFields =>

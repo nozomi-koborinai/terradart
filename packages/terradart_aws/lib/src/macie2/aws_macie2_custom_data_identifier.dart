@@ -78,8 +78,6 @@ final class Macie2CustomDataIdentifierNamePrefix
 
 /// Factory wrapper for `aws_macie2_custom_data_identifier`.
 final class AwsMacie2CustomDataIdentifier extends Resource {
-  static const String tfType = 'aws_macie2_custom_data_identifier';
-
   AwsMacie2CustomDataIdentifier(
     super.localName, {
     TfArg<String>? description,
@@ -107,6 +105,8 @@ final class AwsMacie2CustomDataIdentifier extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_macie2_custom_data_identifier';
 
   @override
   Set<String> get sensitiveFields => _awsMacie2CustomDataIdentifierSensitive;

@@ -15,8 +15,6 @@ const Set<String> _googleBigqueryConnectionIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleBigqueryConnectionIamMember] for single-principal grants.
 final class GoogleBigqueryConnectionIamPolicy extends Resource {
-  static const String tfType = 'google_bigquery_connection_iam_policy';
-
   GoogleBigqueryConnectionIamPolicy(
     super.localName, {
     required RefTo<GoogleBigqueryConnection> connection,
@@ -36,6 +34,8 @@ final class GoogleBigqueryConnectionIamPolicy extends Resource {
            'project': ?(project ?? connection.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_bigquery_connection_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

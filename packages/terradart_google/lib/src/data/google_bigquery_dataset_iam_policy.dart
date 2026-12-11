@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../bigquery/google_bigquery_dataset_iam_policy.dart';
+
 import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
+import '../bigquery/google_bigquery_dataset_iam_policy.dart';
 
 /// Sensitive field paths for `google_bigquery_dataset_iam_policy`.
 const Set<String> _googleBigqueryDatasetIamPolicySensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _googleBigqueryDatasetIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleBigqueryDatasetIamPolicy extends Data {
-  static const String tfType = 'google_bigquery_dataset_iam_policy';
-
   DataGoogleBigqueryDatasetIamPolicy(
     super.localName, {
     required RefTo<GoogleBigqueryDataset> datasetId,
@@ -29,13 +28,15 @@ final class DataGoogleBigqueryDatasetIamPolicy extends Data {
          },
        );
 
+  static const String tfType = 'google_bigquery_dataset_iam_policy';
+
   @override
   Set<String> get sensitiveFields => _googleBigqueryDatasetIamPolicySensitive;
 
   /// A reference to the `google_bigquery_dataset_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleBigqueryDatasetIamPolicy>`.
   RefTo<GoogleBigqueryDatasetIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleBigqueryDatasetIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

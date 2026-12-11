@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -118,8 +119,6 @@ final class DataAccountDnsSettingsInternalViewsName {
 ///
 /// - `DNS View Read` - `DNS View Write`
 final class DataCloudflareAccountDnsSettingsInternalViews extends Data {
-  static const String tfType = 'cloudflare_account_dns_settings_internal_views';
-
   DataCloudflareAccountDnsSettingsInternalViews(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -146,6 +145,8 @@ final class DataCloudflareAccountDnsSettingsInternalViews extends Data {
            if (name != null) 'name': TfArg.literal(name.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_account_dns_settings_internal_views';
 
   @override
   Set<String> get sensitiveFields =>

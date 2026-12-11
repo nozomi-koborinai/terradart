@@ -199,8 +199,6 @@ extension type const TimestreamwriteTableType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_timestreamwrite_table`.
 final class AwsTimestreamwriteTable extends Resource {
-  static const String tfType = 'aws_timestreamwrite_table';
-
   AwsTimestreamwriteTable(
     super.localName, {
     required TfArg<String> databaseName,
@@ -233,6 +231,8 @@ final class AwsTimestreamwriteTable extends Resource {
            if (schema != null) 'schema': TfArg.literal(schema.encode()),
          },
        );
+
+  static const String tfType = 'aws_timestreamwrite_table';
 
   @override
   Set<String> get sensitiveFields => _awsTimestreamwriteTableSensitive;

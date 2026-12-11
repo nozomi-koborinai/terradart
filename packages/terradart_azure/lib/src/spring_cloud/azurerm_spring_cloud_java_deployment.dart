@@ -54,8 +54,6 @@ final class SpringCloudJavaDeploymentQuota {
 ///
 /// Manages an Azure Spring Cloud Deployment with a Java runtime.
 final class AzurermSpringCloudJavaDeployment extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_java_deployment';
-
   AzurermSpringCloudJavaDeployment(
     super.localName, {
     TfArg<Map<String, String>>? environmentVariables,
@@ -81,6 +79,8 @@ final class AzurermSpringCloudJavaDeployment extends Resource {
            if (quota != null) 'quota': TfArg.literal(quota.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_java_deployment';
 
   @override
   Set<String> get sensitiveFields => _azurermSpringCloudJavaDeploymentSensitive;

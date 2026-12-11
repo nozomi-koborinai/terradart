@@ -23,8 +23,6 @@ final class ComputeBulkPerInstanceConfigInstances {
 
 /// Factory wrapper for `google_compute_bulk_per_instance_config`.
 final class GoogleComputeBulkPerInstanceConfig extends Resource {
-  static const String tfType = 'google_compute_bulk_per_instance_config';
-
   GoogleComputeBulkPerInstanceConfig(
     super.localName, {
     required RefTo<GoogleComputeInstanceGroupManager> instanceGroupManager,
@@ -49,6 +47,8 @@ final class GoogleComputeBulkPerInstanceConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_bulk_per_instance_config';
 
   @override
   Set<String> get sensitiveFields =>

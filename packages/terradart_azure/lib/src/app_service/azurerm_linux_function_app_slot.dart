@@ -2739,8 +2739,6 @@ extension type const LinuxFunctionAppSlotStorageAccountType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_linux_function_app_slot`.
 final class AzurermLinuxFunctionAppSlot extends Resource {
-  static const String tfType = 'azurerm_linux_function_app_slot';
-
   AzurermLinuxFunctionAppSlot(
     super.localName, {
     TfArg<Map<String, String>>? appSettings,
@@ -2826,6 +2824,8 @@ final class AzurermLinuxFunctionAppSlot extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_linux_function_app_slot';
 
   @override
   Set<String> get sensitiveFields => _azurermLinuxFunctionAppSlotSensitive;

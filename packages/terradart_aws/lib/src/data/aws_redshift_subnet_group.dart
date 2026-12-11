@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../redshift/aws_redshift_subnet_group.dart';
 
 /// Sensitive field paths for `aws_redshift_subnet_group`.
@@ -8,8 +9,6 @@ const Set<String> _awsRedshiftSubnetGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_redshift_subnet_group`.
 final class DataAwsRedshiftSubnetGroup extends Data {
-  static const String tfType = 'aws_redshift_subnet_group';
-
   DataAwsRedshiftSubnetGroup(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsRedshiftSubnetGroup extends Data {
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_redshift_subnet_group';
+
   @override
   Set<String> get sensitiveFields => _awsRedshiftSubnetGroupSensitive;
 
   /// A reference to the `aws_redshift_subnet_group` this data source reads, for
   /// arguments typed `RefTo<AwsRedshiftSubnetGroup>`.
-  RefTo<AwsRedshiftSubnetGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsRedshiftSubnetGroup> get ref => refAs<AwsRedshiftSubnetGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

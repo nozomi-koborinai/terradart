@@ -32,8 +32,6 @@ extension type const PostgresqlBackupPolicyType._(TfArg<String> _)
 /// database. Use `appwrite_backup_policy` instead for databases running on
 /// Appwrite's shared infrastructure.
 final class AppwritePostgresqlBackupPolicy extends Resource {
-  static const String tfType = 'appwrite_postgresql_backup_policy';
-
   AppwritePostgresqlBackupPolicy(
     super.localName, {
     required RefTo<AppwritePostgresqlDatabase> databaseId,
@@ -59,6 +57,8 @@ final class AppwritePostgresqlBackupPolicy extends Resource {
            'type': ?type,
          },
        );
+
+  static const String tfType = 'appwrite_postgresql_backup_policy';
 
   @override
   Set<String> get sensitiveFields => _appwritePostgresqlBackupPolicySensitive;

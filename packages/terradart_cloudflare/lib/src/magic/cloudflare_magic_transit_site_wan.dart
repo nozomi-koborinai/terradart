@@ -65,8 +65,6 @@ final class MagicTransitSiteWanStaticAddressing {
 /// - `Magic Transit Read` - `Magic Transit Write` - `Magic WAN Read` - `Magic
 /// WAN Write`
 final class CloudflareMagicTransitSiteWan extends Resource {
-  static const String tfType = 'cloudflare_magic_transit_site_wan';
-
   CloudflareMagicTransitSiteWan(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -101,6 +99,8 @@ final class CloudflareMagicTransitSiteWan extends Resource {
              'static_addressing': TfArg.literal(staticAddressing.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_magic_transit_site_wan';
 
   @override
   Set<String> get sensitiveFields => _cloudflareMagicTransitSiteWanSensitive;

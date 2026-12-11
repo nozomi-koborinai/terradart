@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../ai/cloudflare_ai_search_namespace.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../ai/cloudflare_ai_search_namespace.dart';
 
 /// Sensitive field paths for `cloudflare_ai_search_namespace`.
 const Set<String> _cloudflareAiSearchNamespaceSensitive = <String>{};
@@ -27,8 +28,6 @@ final class DataAiSearchNamespaceFilter {
 /// - `AI Search Metadata Read` - `AI Search Read` - `AI Search Write` - `Auto
 /// Rag Read` - `Auto Rag Write`
 final class DataCloudflareAiSearchNamespace extends Data {
-  static const String tfType = 'cloudflare_ai_search_namespace';
-
   DataCloudflareAiSearchNamespace(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -46,13 +45,15 @@ final class DataCloudflareAiSearchNamespace extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_ai_search_namespace';
+
   @override
   Set<String> get sensitiveFields => _cloudflareAiSearchNamespaceSensitive;
 
   /// A reference to the `cloudflare_ai_search_namespace` this data source reads, for
   /// arguments typed `RefTo<CloudflareAiSearchNamespace>`.
   RefTo<CloudflareAiSearchNamespace> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareAiSearchNamespace>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -810,8 +810,6 @@ extension type const GlueCatalogTableDialect._(TfArg<String> _)
 
 /// Factory wrapper for `aws_glue_catalog_table`.
 final class AwsGlueCatalogTable extends Resource {
-  static const String tfType = 'aws_glue_catalog_table';
-
   AwsGlueCatalogTable(
     super.localName, {
     TfArg<String>? catalogId,
@@ -869,6 +867,8 @@ final class AwsGlueCatalogTable extends Resource {
              'view_definition': TfArg.literal(viewDefinition.encode()),
          },
        );
+
+  static const String tfType = 'aws_glue_catalog_table';
 
   @override
   Set<String> get sensitiveFields => _awsGlueCatalogTableSensitive;

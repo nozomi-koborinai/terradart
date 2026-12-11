@@ -13,8 +13,6 @@ const Set<String> _appwriteMonitorSensitive = <String>{'headers'};
 /// a target, or a check of the project's usage, that opens an alert when its
 /// rules match.
 final class AppwriteMonitor extends Resource {
-  static const String tfType = 'appwrite_monitor';
-
   AppwriteMonitor(
     super.localName, {
     TfArg<String>? body,
@@ -70,6 +68,8 @@ final class AppwriteMonitor extends Resource {
            'window': ?window,
          },
        );
+
+  static const String tfType = 'appwrite_monitor';
 
   @override
   Set<String> get sensitiveFields => _appwriteMonitorSensitive;

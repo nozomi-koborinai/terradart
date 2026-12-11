@@ -11,8 +11,6 @@ const Set<String> _azurermLogAnalyticsDataExportRuleSensitive = <String>{};
 ///
 /// Manages a Log Analytics Data Export Rule.
 final class AzurermLogAnalyticsDataExportRule extends Resource {
-  static const String tfType = 'azurerm_log_analytics_data_export_rule';
-
   AzurermLogAnalyticsDataExportRule(
     super.localName, {
     required TfArg<String> destinationResourceId,
@@ -36,6 +34,8 @@ final class AzurermLogAnalyticsDataExportRule extends Resource {
            'workspace_resource_id': workspaceResourceId,
          },
        );
+
+  static const String tfType = 'azurerm_log_analytics_data_export_rule';
 
   @override
   Set<String> get sensitiveFields =>

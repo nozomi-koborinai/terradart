@@ -10878,8 +10878,6 @@ final class QuicksightAnalysisDataSetReferences {
 
 /// Factory wrapper for `aws_quicksight_analysis`.
 final class AwsQuicksightAnalysis extends Resource {
-  static const String tfType = 'aws_quicksight_analysis';
-
   AwsQuicksightAnalysis(
     super.localName, {
     required TfArg<String> analysisId,
@@ -10919,6 +10917,8 @@ final class AwsQuicksightAnalysis extends Resource {
              'source_entity': TfArg.literal(sourceEntity.encode()),
          },
        );
+
+  static const String tfType = 'aws_quicksight_analysis';
 
   @override
   Set<String> get sensitiveFields => _awsQuicksightAnalysisSensitive;

@@ -11,8 +11,6 @@ const Set<String> _appwriteOrganizationInstallationSensitive = <String>{};
 /// on an organization, which lets the app act for the organization with the
 /// scopes it asks for.
 final class AppwriteOrganizationInstallation extends Resource {
-  static const String tfType = 'appwrite_organization_installation';
-
   AppwriteOrganizationInstallation(
     super.localName, {
     required TfArg<String> appId,
@@ -30,6 +28,8 @@ final class AppwriteOrganizationInstallation extends Resource {
            'organization_id': ?organizationId,
          },
        );
+
+  static const String tfType = 'appwrite_organization_installation';
 
   @override
   Set<String> get sensitiveFields => _appwriteOrganizationInstallationSensitive;

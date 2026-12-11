@@ -348,8 +348,6 @@ final class ContainerAwsNodePoolSurgeSettings {
 /// AWS EC2 for nodes. Requires never_apply parent cluster / AWS account —
 /// debt-only. **Never** wire into apply-smoke.
 final class GoogleContainerAwsNodePool extends Resource {
-  static const String tfType = 'google_container_aws_node_pool';
-
   GoogleContainerAwsNodePool(
     super.localName, {
     required TfArg<String> name,
@@ -390,6 +388,8 @@ final class GoogleContainerAwsNodePool extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_container_aws_node_pool';
 
   @override
   Set<String> get sensitiveFields => _googleContainerAwsNodePoolSensitive;

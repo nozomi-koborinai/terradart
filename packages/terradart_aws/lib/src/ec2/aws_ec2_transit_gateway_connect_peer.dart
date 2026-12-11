@@ -7,8 +7,6 @@ const Set<String> _awsEc2TransitGatewayConnectPeerSensitive = <String>{};
 
 /// Factory wrapper for `aws_ec2_transit_gateway_connect_peer`.
 final class AwsEc2TransitGatewayConnectPeer extends Resource {
-  static const String tfType = 'aws_ec2_transit_gateway_connect_peer';
-
   AwsEc2TransitGatewayConnectPeer(
     super.localName, {
     TfArg<String>? bgpAsn,
@@ -34,6 +32,8 @@ final class AwsEc2TransitGatewayConnectPeer extends Resource {
            'transit_gateway_attachment_id': transitGatewayAttachmentId,
          },
        );
+
+  static const String tfType = 'aws_ec2_transit_gateway_connect_peer';
 
   @override
   Set<String> get sensitiveFields => _awsEc2TransitGatewayConnectPeerSensitive;

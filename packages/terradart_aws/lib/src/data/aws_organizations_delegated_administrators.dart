@@ -8,8 +8,6 @@ const Set<String> _awsOrganizationsDelegatedAdministratorsSensitive =
 
 /// Factory wrapper for `aws_organizations_delegated_administrators`.
 final class DataAwsOrganizationsDelegatedAdministrators extends Data {
-  static const String tfType = 'aws_organizations_delegated_administrators';
-
   DataAwsOrganizationsDelegatedAdministrators(
     super.localName, {
     TfArg<String>? servicePrincipal,
@@ -20,6 +18,8 @@ final class DataAwsOrganizationsDelegatedAdministrators extends Data {
          terraformType: tfType,
          argMap: {'service_principal': ?servicePrincipal},
        );
+
+  static const String tfType = 'aws_organizations_delegated_administrators';
 
   @override
   Set<String> get sensitiveFields =>

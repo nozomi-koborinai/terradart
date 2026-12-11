@@ -35,8 +35,6 @@ final class BigqueryDatasetIamMemberCondition {
 
 /// Factory wrapper for `google_bigquery_dataset_iam_member`.
 final class GoogleBigqueryDatasetIamMember extends Resource {
-  static const String tfType = 'google_bigquery_dataset_iam_member';
-
   GoogleBigqueryDatasetIamMember(
     super.localName, {
     required RefTo<GoogleBigqueryDataset> dataset,
@@ -59,6 +57,8 @@ final class GoogleBigqueryDatasetIamMember extends Resource {
            'project': ?(project ?? dataset.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_bigquery_dataset_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleBigqueryDatasetIamMemberSensitive;

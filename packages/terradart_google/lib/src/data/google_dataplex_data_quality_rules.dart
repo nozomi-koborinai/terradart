@@ -10,8 +10,6 @@ const Set<String> _googleDataplexDataQualityRulesSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleDataplexDataQualityRules extends Data {
-  static const String tfType = 'google_dataplex_data_quality_rules';
-
   DataGoogleDataplexDataQualityRules(
     super.localName, {
     required TfArg<String> dataScanId,
@@ -28,6 +26,8 @@ final class DataGoogleDataplexDataQualityRules extends Data {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataplex_data_quality_rules';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexDataQualityRulesSensitive;

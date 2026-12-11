@@ -8,8 +8,6 @@ const Set<String> _awsBedrockFoundationModelAgreementOffersSensitive =
 
 /// Factory wrapper for `aws_bedrock_foundation_model_agreement_offers`.
 final class DataAwsBedrockFoundationModelAgreementOffers extends Data {
-  static const String tfType = 'aws_bedrock_foundation_model_agreement_offers';
-
   DataAwsBedrockFoundationModelAgreementOffers(
     super.localName, {
     required TfArg<String> modelId,
@@ -26,6 +24,8 @@ final class DataAwsBedrockFoundationModelAgreementOffers extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_bedrock_foundation_model_agreement_offers';
 
   @override
   Set<String> get sensitiveFields =>

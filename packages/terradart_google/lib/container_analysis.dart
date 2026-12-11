@@ -5,6 +5,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/container_analysis/google_container_analysis_note.dart'
     show
         ContainerAnalysisNoteAttestationAuthority,

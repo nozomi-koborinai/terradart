@@ -8,9 +8,6 @@ const Set<String> _awsCloudwatchContributorManagedInsightRulesSensitive =
 
 /// Factory wrapper for `aws_cloudwatch_contributor_managed_insight_rules`.
 final class DataAwsCloudwatchContributorManagedInsightRules extends Data {
-  static const String tfType =
-      'aws_cloudwatch_contributor_managed_insight_rules';
-
   DataAwsCloudwatchContributorManagedInsightRules(
     super.localName, {
     TfArg<String>? region,
@@ -22,6 +19,9 @@ final class DataAwsCloudwatchContributorManagedInsightRules extends Data {
          terraformType: tfType,
          argMap: {'region': ?region, 'resource_arn': resourceArn},
        );
+
+  static const String tfType =
+      'aws_cloudwatch_contributor_managed_insight_rules';
 
   @override
   Set<String> get sensitiveFields =>

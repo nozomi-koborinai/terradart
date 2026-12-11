@@ -15,8 +15,6 @@ const Set<String> _appwritePostgresqlExtensionSensitive = <String>{};
 /// the installable names from the `available` list of the corresponding
 /// extensions data source.
 final class AppwritePostgresqlExtension extends Resource {
-  static const String tfType = 'appwrite_postgresql_extension';
-
   AppwritePostgresqlExtension(
     super.localName, {
     required RefTo<AppwritePostgresqlDatabase> databaseId,
@@ -34,6 +32,8 @@ final class AppwritePostgresqlExtension extends Resource {
            'project_id': ?projectId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'appwrite_postgresql_extension';
 
   @override
   Set<String> get sensitiveFields => _appwritePostgresqlExtensionSensitive;

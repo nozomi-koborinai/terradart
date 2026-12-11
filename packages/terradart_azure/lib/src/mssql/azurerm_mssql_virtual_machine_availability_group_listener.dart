@@ -305,9 +305,6 @@ extension type const MssqlVirtualMachineAvailabilityGroupListenerRole._(
 /// Factory wrapper for `azurerm_mssql_virtual_machine_availability_group_listener`.
 final class AzurermMssqlVirtualMachineAvailabilityGroupListener
     extends Resource {
-  static const String tfType =
-      'azurerm_mssql_virtual_machine_availability_group_listener';
-
   AzurermMssqlVirtualMachineAvailabilityGroupListener(
     super.localName, {
     TfArg<String>? availabilityGroupName,
@@ -331,6 +328,9 @@ final class AzurermMssqlVirtualMachineAvailabilityGroupListener
            'replica': TfArg.literal([for (final e in replica) e.encode()]),
          },
        );
+
+  static const String tfType =
+      'azurerm_mssql_virtual_machine_availability_group_listener';
 
   @override
   Set<String> get sensitiveFields =>

@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_access_mtls_hostname_settings.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_access_mtls_hostname_settings.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_zero_trust_access_mtls_hostname_settings`.
@@ -16,9 +17,6 @@ const Set<String> _cloudflareZeroTrustAccessMtlsHostnameSettingsSensitive =
 /// - `Access: Mutual TLS Certificates Read` - `Access: Mutual TLS Certificates
 /// Write` - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustAccessMtlsHostnameSettings extends Data {
-  static const String tfType =
-      'cloudflare_zero_trust_access_mtls_hostname_settings';
-
   DataCloudflareZeroTrustAccessMtlsHostnameSettings(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -34,6 +32,9 @@ final class DataCloudflareZeroTrustAccessMtlsHostnameSettings extends Data {
          },
        );
 
+  static const String tfType =
+      'cloudflare_zero_trust_access_mtls_hostname_settings';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustAccessMtlsHostnameSettingsSensitive;
@@ -41,7 +42,7 @@ final class DataCloudflareZeroTrustAccessMtlsHostnameSettings extends Data {
   /// A reference to the `cloudflare_zero_trust_access_mtls_hostname_settings` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustAccessMtlsHostnameSettings>`.
   RefTo<CloudflareZeroTrustAccessMtlsHostnameSettings> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustAccessMtlsHostnameSettings>();
 
   /// Reference to `china_network` attribute.
   TfRef<bool> get chinaNetwork => TfRef.attribute<bool>(this, 'china_network');

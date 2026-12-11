@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../rds/aws_rds_cluster_parameter_group.dart';
 
 /// Sensitive field paths for `aws_rds_cluster_parameter_group`.
@@ -8,8 +9,6 @@ const Set<String> _awsRdsClusterParameterGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_rds_cluster_parameter_group`.
 final class DataAwsRdsClusterParameterGroup extends Data {
-  static const String tfType = 'aws_rds_cluster_parameter_group';
-
   DataAwsRdsClusterParameterGroup(
     super.localName, {
     required TfArg<String> name,
@@ -19,13 +18,15 @@ final class DataAwsRdsClusterParameterGroup extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name, 'region': ?region});
 
+  static const String tfType = 'aws_rds_cluster_parameter_group';
+
   @override
   Set<String> get sensitiveFields => _awsRdsClusterParameterGroupSensitive;
 
   /// A reference to the `aws_rds_cluster_parameter_group` this data source reads, for
   /// arguments typed `RefTo<AwsRdsClusterParameterGroup>`.
   RefTo<AwsRdsClusterParameterGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsRdsClusterParameterGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

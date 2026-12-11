@@ -7,8 +7,6 @@ const Set<String> _awsS3vectorsVectorBucketSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3vectors_vector_bucket`.
 final class AwsS3vectorsVectorBucket extends Resource {
-  static const String tfType = 'aws_s3vectors_vector_bucket';
-
   AwsS3vectorsVectorBucket(
     super.localName, {
     TfArg<List<Map<String, Object?>>>? encryptionConfiguration,
@@ -30,6 +28,8 @@ final class AwsS3vectorsVectorBucket extends Resource {
            'vector_bucket_name': vectorBucketName,
          },
        );
+
+  static const String tfType = 'aws_s3vectors_vector_bucket';
 
   @override
   Set<String> get sensitiveFields => _awsS3vectorsVectorBucketSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsIamVirtualMfaDeviceSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_virtual_mfa_device`.
 final class AwsIamVirtualMfaDevice extends Resource {
-  static const String tfType = 'aws_iam_virtual_mfa_device';
-
   AwsIamVirtualMfaDevice(
     super.localName, {
     TfArg<String>? path,
@@ -26,6 +24,8 @@ final class AwsIamVirtualMfaDevice extends Resource {
            'virtual_mfa_device_name': virtualMfaDeviceName,
          },
        );
+
+  static const String tfType = 'aws_iam_virtual_mfa_device';
 
   @override
   Set<String> get sensitiveFields => _awsIamVirtualMfaDeviceSensitive;

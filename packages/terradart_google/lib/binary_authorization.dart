@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/binary_authorization/google_binary_authorization_attestor.dart'
     show
         BinaryAuthorizationAttestorAttestationAuthorityNote,

@@ -181,8 +181,6 @@ final class VectorSearchCollectionSparseVector {
 /// );
 /// ```
 final class GoogleVectorSearchCollection extends Resource {
-  static const String tfType = 'google_vector_search_collection';
-
   GoogleVectorSearchCollection(
     super.localName, {
     required TfArg<String> location,
@@ -218,6 +216,8 @@ final class GoogleVectorSearchCollection extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_vector_search_collection';
 
   @override
   Set<String> get sensitiveFields => _googleVectorSearchCollectionSensitive;

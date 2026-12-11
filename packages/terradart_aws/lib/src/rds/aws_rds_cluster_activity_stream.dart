@@ -24,8 +24,6 @@ extension type const RdsClusterActivityStreamMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_rds_cluster_activity_stream`.
 final class AwsRdsClusterActivityStream extends Resource {
-  static const String tfType = 'aws_rds_cluster_activity_stream';
-
   AwsRdsClusterActivityStream(
     super.localName, {
     TfArg<bool>? engineNativeAuditFieldsIncluded,
@@ -48,6 +46,8 @@ final class AwsRdsClusterActivityStream extends Resource {
            'resource_arn': resourceArn,
          },
        );
+
+  static const String tfType = 'aws_rds_cluster_activity_stream';
 
   @override
   Set<String> get sensitiveFields => _awsRdsClusterActivityStreamSensitive;

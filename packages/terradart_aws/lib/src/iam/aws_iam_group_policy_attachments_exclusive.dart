@@ -9,8 +9,6 @@ const Set<String> _awsIamGroupPolicyAttachmentsExclusiveSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_group_policy_attachments_exclusive`.
 final class AwsIamGroupPolicyAttachmentsExclusive extends Resource {
-  static const String tfType = 'aws_iam_group_policy_attachments_exclusive';
-
   AwsIamGroupPolicyAttachmentsExclusive(
     super.localName, {
     required TfArg<String> groupName,
@@ -26,6 +24,8 @@ final class AwsIamGroupPolicyAttachmentsExclusive extends Resource {
            'policy_arns': policyArns.encodeAs('arn'),
          },
        );
+
+  static const String tfType = 'aws_iam_group_policy_attachments_exclusive';
 
   @override
   Set<String> get sensitiveFields =>

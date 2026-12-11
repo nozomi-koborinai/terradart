@@ -12,9 +12,6 @@ const Set<String> _azurermAutomationConnectionClassicCertificateSensitive =
 ///
 /// Manages an Automation Connection with type `AzureClassicCertificate`.
 final class AzurermAutomationConnectionClassicCertificate extends Resource {
-  static const String tfType =
-      'azurerm_automation_connection_classic_certificate';
-
   AzurermAutomationConnectionClassicCertificate(
     super.localName, {
     required TfArg<String> automationAccountName,
@@ -40,6 +37,9 @@ final class AzurermAutomationConnectionClassicCertificate extends Resource {
            'subscription_name': subscriptionName,
          },
        );
+
+  static const String tfType =
+      'azurerm_automation_connection_classic_certificate';
 
   @override
   Set<String> get sensitiveFields =>

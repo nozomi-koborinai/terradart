@@ -774,8 +774,6 @@ extension type const GkeBackupRestorePlanVolumeType._(TfArg<String> _)
 /// - `backupPlan`: source plan — `backupPlan.name`.
 /// - `cluster`: target cluster — `cluster.id`.
 final class GoogleGkeBackupRestorePlan extends Resource {
-  static const String tfType = 'google_gke_backup_restore_plan';
-
   GoogleGkeBackupRestorePlan(
     super.localName, {
     required TfArg<String> name,
@@ -803,6 +801,8 @@ final class GoogleGkeBackupRestorePlan extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gke_backup_restore_plan';
 
   @override
   Set<String> get sensitiveFields => _googleGkeBackupRestorePlanSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../appconfig/aws_appconfig_configuration_profile.dart';
 
 /// Sensitive field paths for `aws_appconfig_configuration_profile`.
@@ -8,8 +9,6 @@ const Set<String> _awsAppconfigConfigurationProfileSensitive = <String>{};
 
 /// Factory wrapper for `aws_appconfig_configuration_profile`.
 final class DataAwsAppconfigConfigurationProfile extends Data {
-  static const String tfType = 'aws_appconfig_configuration_profile';
-
   DataAwsAppconfigConfigurationProfile(
     super.localName, {
     required TfArg<String> applicationId,
@@ -29,13 +28,15 @@ final class DataAwsAppconfigConfigurationProfile extends Data {
          },
        );
 
+  static const String tfType = 'aws_appconfig_configuration_profile';
+
   @override
   Set<String> get sensitiveFields => _awsAppconfigConfigurationProfileSensitive;
 
   /// A reference to the `aws_appconfig_configuration_profile` this data source reads, for
   /// arguments typed `RefTo<AwsAppconfigConfigurationProfile>`.
   RefTo<AwsAppconfigConfigurationProfile> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsAppconfigConfigurationProfile>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

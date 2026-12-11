@@ -7,8 +7,6 @@ const Set<String> _awsRamPermissionSensitive = <String>{};
 
 /// Factory wrapper for `aws_ram_permission`.
 final class AwsRamPermission extends Resource {
-  static const String tfType = 'aws_ram_permission';
-
   AwsRamPermission(
     super.localName, {
     required TfArg<String> name,
@@ -30,6 +28,8 @@ final class AwsRamPermission extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_ram_permission';
 
   @override
   Set<String> get sensitiveFields => _awsRamPermissionSensitive;

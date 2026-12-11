@@ -195,8 +195,6 @@ final class SfnStateMachineTracingConfiguration {
 
 /// Factory wrapper for `aws_sfn_state_machine`.
 final class AwsSfnStateMachine extends Resource {
-  static const String tfType = 'aws_sfn_state_machine';
-
   AwsSfnStateMachine(
     super.localName, {
     required TfArg<String> definition,
@@ -237,6 +235,8 @@ final class AwsSfnStateMachine extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_sfn_state_machine';
 
   @override
   Set<String> get sensitiveFields => _awsSfnStateMachineSensitive;

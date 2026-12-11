@@ -46,8 +46,6 @@ const Set<String> _googleWorkstationsWorkstationSensitive = <String>{};
 /// );
 /// ```
 final class GoogleWorkstationsWorkstation extends Resource {
-  static const String tfType = 'google_workstations_workstation';
-
   GoogleWorkstationsWorkstation(
     super.localName, {
     required TfArg<String> workstationId,
@@ -81,6 +79,8 @@ final class GoogleWorkstationsWorkstation extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_workstations_workstation';
 
   @override
   Set<String> get sensitiveFields => _googleWorkstationsWorkstationSensitive;

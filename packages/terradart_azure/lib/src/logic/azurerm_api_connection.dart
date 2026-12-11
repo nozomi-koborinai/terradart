@@ -11,8 +11,6 @@ const Set<String> _azurermApiConnectionSensitive = <String>{};
 ///
 /// Manages an API Connection.
 final class AzurermApiConnection extends Resource {
-  static const String tfType = 'azurerm_api_connection';
-
   AzurermApiConnection(
     super.localName, {
     TfArg<String>? displayName,
@@ -36,6 +34,8 @@ final class AzurermApiConnection extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_api_connection';
 
   @override
   Set<String> get sensitiveFields => _azurermApiConnectionSensitive;

@@ -16,8 +16,6 @@ const Set<String> _googleBiglakeIcebergTableIamPolicySensitive = <String>{};
 /// outside Terraform. Prefer [GoogleBiglakeIcebergTableIamMember] for
 /// single-principal grants.
 final class GoogleBiglakeIcebergTableIamPolicy extends Resource {
-  static const String tfType = 'google_biglake_iceberg_table_iam_policy';
-
   GoogleBiglakeIcebergTableIamPolicy(
     super.localName, {
     TfArg<String>? catalog,
@@ -39,6 +37,8 @@ final class GoogleBiglakeIcebergTableIamPolicy extends Resource {
            'project': ?(project ?? table.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_biglake_iceberg_table_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

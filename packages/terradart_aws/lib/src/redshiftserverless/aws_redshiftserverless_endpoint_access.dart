@@ -10,8 +10,6 @@ const Set<String> _awsRedshiftserverlessEndpointAccessSensitive = <String>{};
 
 /// Factory wrapper for `aws_redshiftserverless_endpoint_access`.
 final class AwsRedshiftserverlessEndpointAccess extends Resource {
-  static const String tfType = 'aws_redshiftserverless_endpoint_access';
-
   AwsRedshiftserverlessEndpointAccess(
     super.localName, {
     required TfArg<String> endpointName,
@@ -35,6 +33,8 @@ final class AwsRedshiftserverlessEndpointAccess extends Resource {
            'workgroup_name': workgroupName,
          },
        );
+
+  static const String tfType = 'aws_redshiftserverless_endpoint_access';
 
   @override
   Set<String> get sensitiveFields =>

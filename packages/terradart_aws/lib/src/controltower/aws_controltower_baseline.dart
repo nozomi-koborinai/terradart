@@ -28,8 +28,6 @@ final class ControltowerBaselineParameters {
 
 /// Factory wrapper for `aws_controltower_baseline`.
 final class AwsControltowerBaseline extends Resource {
-  static const String tfType = 'aws_controltower_baseline';
-
   AwsControltowerBaseline(
     super.localName, {
     required TfArg<String> baselineIdentifier,
@@ -56,6 +54,8 @@ final class AwsControltowerBaseline extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_controltower_baseline';
 
   @override
   Set<String> get sensitiveFields => _awsControltowerBaselineSensitive;

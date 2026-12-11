@@ -46,9 +46,6 @@ extension type const SentinelDataConnectorThreatIntelligenceTaxiiPollingFrequenc
 /// Factory wrapper for `azurerm_sentinel_data_connector_threat_intelligence_taxii`.
 final class AzurermSentinelDataConnectorThreatIntelligenceTaxii
     extends Resource {
-  static const String tfType =
-      'azurerm_sentinel_data_connector_threat_intelligence_taxii';
-
   AzurermSentinelDataConnectorThreatIntelligenceTaxii(
     super.localName, {
     required TfArg<String> apiRootUrl,
@@ -81,6 +78,9 @@ final class AzurermSentinelDataConnectorThreatIntelligenceTaxii
            'user_name': ?userName,
          },
        );
+
+  static const String tfType =
+      'azurerm_sentinel_data_connector_threat_intelligence_taxii';
 
   @override
   Set<String> get sensitiveFields =>

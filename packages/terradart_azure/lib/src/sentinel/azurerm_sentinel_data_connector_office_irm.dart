@@ -7,8 +7,6 @@ const Set<String> _azurermSentinelDataConnectorOfficeIrmSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_sentinel_data_connector_office_irm`.
 final class AzurermSentinelDataConnectorOfficeIrm extends Resource {
-  static const String tfType = 'azurerm_sentinel_data_connector_office_irm';
-
   AzurermSentinelDataConnectorOfficeIrm(
     super.localName, {
     required TfArg<String> logAnalyticsWorkspaceId,
@@ -26,6 +24,8 @@ final class AzurermSentinelDataConnectorOfficeIrm extends Resource {
            'tenant_id': ?tenantId,
          },
        );
+
+  static const String tfType = 'azurerm_sentinel_data_connector_office_irm';
 
   @override
   Set<String> get sensitiveFields =>

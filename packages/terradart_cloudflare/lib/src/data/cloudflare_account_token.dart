@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../account/cloudflare_account_token.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../account/cloudflare_account_token.dart';
 
 /// Sensitive field paths for `cloudflare_account_token`.
 const Set<String> _cloudflareAccountTokenSensitive = <String>{};
@@ -46,8 +47,6 @@ extension type const DataAccountTokenDirection._(TfArg<String> _)
 ///
 /// - `Account API Tokens Read` - `Account API Tokens Write`
 final class DataCloudflareAccountToken extends Data {
-  static const String tfType = 'cloudflare_account_token';
-
   DataCloudflareAccountToken(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -65,13 +64,14 @@ final class DataCloudflareAccountToken extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_account_token';
+
   @override
   Set<String> get sensitiveFields => _cloudflareAccountTokenSensitive;
 
   /// A reference to the `cloudflare_account_token` this data source reads, for
   /// arguments typed `RefTo<CloudflareAccountToken>`.
-  RefTo<CloudflareAccountToken> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareAccountToken> get ref => refAs<CloudflareAccountToken>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

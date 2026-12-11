@@ -67,8 +67,6 @@ extension type const DataflowFlexTemplateJobIpConfiguration._(TfArg<String> _)
 
 /// Factory wrapper for `google_dataflow_flex_template_job`.
 final class GoogleDataflowFlexTemplateJob extends Resource {
-  static const String tfType = 'google_dataflow_flex_template_job';
-
   GoogleDataflowFlexTemplateJob(
     super.localName, {
     TfArg<List<String>>? additionalExperiments,
@@ -134,6 +132,8 @@ final class GoogleDataflowFlexTemplateJob extends Resource {
            'transform_name_mapping': ?transformNameMapping,
          },
        );
+
+  static const String tfType = 'google_dataflow_flex_template_job';
 
   @override
   Set<String> get sensitiveFields => _googleDataflowFlexTemplateJobSensitive;

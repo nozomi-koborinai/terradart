@@ -170,8 +170,6 @@ final class BinaryAuthorizationPolicyDefaultAdmissionRule {
 /// );
 /// ```
 final class GoogleBinaryAuthorizationPolicy extends Resource {
-  static const String tfType = 'google_binary_authorization_policy';
-
   GoogleBinaryAuthorizationPolicy(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -207,6 +205,8 @@ final class GoogleBinaryAuthorizationPolicy extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'google_binary_authorization_policy';
 
   @override
   Set<String> get sensitiveFields => _googleBinaryAuthorizationPolicySensitive;

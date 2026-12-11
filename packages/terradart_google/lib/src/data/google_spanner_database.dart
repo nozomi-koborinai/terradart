@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../spanner/google_spanner_database.dart';
 
 /// Sensitive field paths for `google_spanner_database`.
@@ -11,8 +12,6 @@ const Set<String> _googleSpannerDatabaseSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleSpannerDatabase extends Data {
-  static const String tfType = 'google_spanner_database';
-
   DataGoogleSpannerDatabase(
     super.localName, {
     required TfArg<String> instance,
@@ -26,13 +25,14 @@ final class DataGoogleSpannerDatabase extends Data {
          argMap: {'instance': instance, 'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_spanner_database';
+
   @override
   Set<String> get sensitiveFields => _googleSpannerDatabaseSensitive;
 
   /// A reference to the `google_spanner_database` this data source reads, for
   /// arguments typed `RefTo<GoogleSpannerDatabase>`.
-  RefTo<GoogleSpannerDatabase> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleSpannerDatabase> get ref => refAs<GoogleSpannerDatabase>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

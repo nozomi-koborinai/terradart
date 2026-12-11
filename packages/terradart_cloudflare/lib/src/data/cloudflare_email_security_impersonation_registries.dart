@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_email_security_impersonation_registries`.
@@ -104,9 +105,6 @@ extension type const DataEmailSecurityImpersonationRegistriesProvenance._(
 ///
 /// - `Cloud Email Security: Read` - `Cloud Email Security: Write`
 final class DataCloudflareEmailSecurityImpersonationRegistries extends Data {
-  static const String tfType =
-      'cloudflare_email_security_impersonation_registries';
-
   DataCloudflareEmailSecurityImpersonationRegistries(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -129,6 +127,9 @@ final class DataCloudflareEmailSecurityImpersonationRegistries extends Data {
            'search': ?search,
          },
        );
+
+  static const String tfType =
+      'cloudflare_email_security_impersonation_registries';
 
   @override
   Set<String> get sensitiveFields =>

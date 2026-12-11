@@ -10,8 +10,6 @@ const Set<String> _googleContainerRegistryRepositorySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleContainerRegistryRepository extends Data {
-  static const String tfType = 'google_container_registry_repository';
-
   DataGoogleContainerRegistryRepository(
     super.localName, {
     TfArg<String>? project,
@@ -23,6 +21,8 @@ final class DataGoogleContainerRegistryRepository extends Data {
          terraformType: tfType,
          argMap: {'project': ?project, 'region': ?region},
        );
+
+  static const String tfType = 'google_container_registry_repository';
 
   @override
   Set<String> get sensitiveFields =>

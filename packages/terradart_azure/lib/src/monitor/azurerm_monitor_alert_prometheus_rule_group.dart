@@ -102,8 +102,6 @@ final class MonitorAlertPrometheusRuleGroupAlertResolution {
 
 /// Factory wrapper for `azurerm_monitor_alert_prometheus_rule_group`.
 final class AzurermMonitorAlertPrometheusRuleGroup extends Resource {
-  static const String tfType = 'azurerm_monitor_alert_prometheus_rule_group';
-
   AzurermMonitorAlertPrometheusRuleGroup(
     super.localName, {
     TfArg<String>? clusterName,
@@ -135,6 +133,8 @@ final class AzurermMonitorAlertPrometheusRuleGroup extends Resource {
            'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_monitor_alert_prometheus_rule_group';
 
   @override
   Set<String> get sensitiveFields =>

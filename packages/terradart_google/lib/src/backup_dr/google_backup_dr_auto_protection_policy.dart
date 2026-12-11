@@ -84,8 +84,6 @@ final class BackupDrAutoProtectionPolicyLabelCondition {
 /// is attached to a scope, such as a project, with a
 /// `google_backup_dr_auto_protection_policy_binding`.
 final class GoogleBackupDrAutoProtectionPolicy extends Resource {
-  static const String tfType = 'google_backup_dr_auto_protection_policy';
-
   GoogleBackupDrAutoProtectionPolicy(
     super.localName, {
     required TfArg<String> autoProtectionPolicyId,
@@ -114,6 +112,8 @@ final class GoogleBackupDrAutoProtectionPolicy extends Resource {
            'criteria': TfArg.literal(criteria.encode()),
          },
        );
+
+  static const String tfType = 'google_backup_dr_auto_protection_policy';
 
   @override
   Set<String> get sensitiveFields =>

@@ -542,8 +542,6 @@ final class ElasticsearchDomainVpcOptions {
 
 /// Factory wrapper for `aws_elasticsearch_domain`.
 final class AwsElasticsearchDomain extends Resource {
-  static const String tfType = 'aws_elasticsearch_domain';
-
   AwsElasticsearchDomain(
     super.localName, {
     TfArg<String>? accessPolicies,
@@ -608,6 +606,8 @@ final class AwsElasticsearchDomain extends Resource {
              'vpc_options': TfArg.literal(vpcOptions.encode()),
          },
        );
+
+  static const String tfType = 'aws_elasticsearch_domain';
 
   @override
   Set<String> get sensitiveFields => _awsElasticsearchDomainSensitive;

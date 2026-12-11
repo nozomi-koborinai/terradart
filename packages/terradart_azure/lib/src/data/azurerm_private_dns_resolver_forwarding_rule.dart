@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../private_dns/azurerm_private_dns_resolver_forwarding_rule.dart';
 
 /// Sensitive field paths for `azurerm_private_dns_resolver_forwarding_rule`.
@@ -9,8 +10,6 @@ const Set<String> _azurermPrivateDnsResolverForwardingRuleSensitive =
 
 /// Factory wrapper for `azurerm_private_dns_resolver_forwarding_rule`.
 final class DataAzurermPrivateDnsResolverForwardingRule extends Data {
-  static const String tfType = 'azurerm_private_dns_resolver_forwarding_rule';
-
   DataAzurermPrivateDnsResolverForwardingRule(
     super.localName, {
     required TfArg<String> dnsForwardingRulesetId,
@@ -26,6 +25,8 @@ final class DataAzurermPrivateDnsResolverForwardingRule extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_private_dns_resolver_forwarding_rule';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermPrivateDnsResolverForwardingRuleSensitive;
@@ -33,7 +34,7 @@ final class DataAzurermPrivateDnsResolverForwardingRule extends Data {
   /// A reference to the `azurerm_private_dns_resolver_forwarding_rule` this data source reads, for
   /// arguments typed `RefTo<AzurermPrivateDnsResolverForwardingRule>`.
   RefTo<AzurermPrivateDnsResolverForwardingRule> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermPrivateDnsResolverForwardingRule>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

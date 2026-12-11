@@ -345,8 +345,6 @@ final class ComputeDiskSourceSnapshotEncryptionKey {
 /// Add a persistent disk to your instance when you need reliable and affordable
 /// storage with consistent performance characteristics.
 final class GoogleComputeDisk extends Resource {
-  static const String tfType = 'google_compute_disk';
-
   GoogleComputeDisk(
     super.localName, {
     required TfArg<String> name,
@@ -399,6 +397,8 @@ final class GoogleComputeDisk extends Resource {
            if (params != null) 'params': TfArg.literal(params.encode()),
          },
        );
+
+  static const String tfType = 'google_compute_disk';
 
   @override
   Set<String> get sensitiveFields => _googleComputeDiskSensitive;

@@ -1,12 +1,12 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
-import 'google_eventarc_message_bus.dart' show EventarcMessageBusLoggingConfig;
 import 'package:terradart_core/terradart_core.dart';
 
 import '../eventarc/google_eventarc_message_bus.dart'
     show GoogleEventarcMessageBus;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import 'google_eventarc_message_bus.dart' show EventarcMessageBusLoggingConfig;
 
 /// Sensitive field paths for `google_eventarc_google_api_source`.
 const Set<String> _googleEventarcGoogleApiSourceSensitive = <String>{};
@@ -127,8 +127,6 @@ final class EventarcGoogleApiSourceProjectSubscriptions {
 ///
 /// The Eventarc GoogleApiSource resource
 final class GoogleEventarcGoogleApiSource extends Resource {
-  static const String tfType = 'google_eventarc_google_api_source';
-
   GoogleEventarcGoogleApiSource(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
@@ -161,6 +159,8 @@ final class GoogleEventarcGoogleApiSource extends Resource {
            ...?subscriptions?.argMap,
          },
        );
+
+  static const String tfType = 'google_eventarc_google_api_source';
 
   @override
   Set<String> get sensitiveFields => _googleEventarcGoogleApiSourceSensitive;

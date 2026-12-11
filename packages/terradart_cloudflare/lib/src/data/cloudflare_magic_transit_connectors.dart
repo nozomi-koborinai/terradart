@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_magic_transit_connectors`.
@@ -35,8 +36,6 @@ extension type const DataMagicTransitConnectorsDeviceType._(TfArg<String> _)
 ///
 /// - `Magic WAN Read` - `Magic WAN Write`
 final class DataCloudflareMagicTransitConnectors extends Data {
-  static const String tfType = 'cloudflare_magic_transit_connectors';
-
   DataCloudflareMagicTransitConnectors(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -53,6 +52,8 @@ final class DataCloudflareMagicTransitConnectors extends Data {
            'max_items': ?maxItems,
          },
        );
+
+  static const String tfType = 'cloudflare_magic_transit_connectors';
 
   @override
   Set<String> get sensitiveFields => _cloudflareMagicTransitConnectorsSensitive;

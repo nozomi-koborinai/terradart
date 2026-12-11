@@ -928,8 +928,6 @@ extension type const GkeonpremBareMetalClusterPolicy._(TfArg<String> _)
 /// [controlPlane], [loadBalancer], [networkConfig], and [storage] are
 /// required by the provider.
 final class GoogleGkeonpremBareMetalCluster extends Resource {
-  static const String tfType = 'google_gkeonprem_bare_metal_cluster';
-
   GoogleGkeonpremBareMetalCluster(
     super.localName, {
     required TfArg<String> name,
@@ -995,6 +993,8 @@ final class GoogleGkeonpremBareMetalCluster extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gkeonprem_bare_metal_cluster';
 
   @override
   Set<String> get sensitiveFields => _googleGkeonpremBareMetalClusterSensitive;

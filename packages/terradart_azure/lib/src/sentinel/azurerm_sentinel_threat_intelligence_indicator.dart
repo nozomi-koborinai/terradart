@@ -110,8 +110,6 @@ final class SentinelThreatIntelligenceIndicatorKillChainPhase {
 
 /// Factory wrapper for `azurerm_sentinel_threat_intelligence_indicator`.
 final class AzurermSentinelThreatIntelligenceIndicator extends Resource {
-  static const String tfType = 'azurerm_sentinel_threat_intelligence_indicator';
-
   AzurermSentinelThreatIntelligenceIndicator(
     super.localName, {
     TfArg<num>? confidence,
@@ -173,6 +171,8 @@ final class AzurermSentinelThreatIntelligenceIndicator extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_sentinel_threat_intelligence_indicator';
 
   @override
   Set<String> get sensitiveFields =>

@@ -145,8 +145,6 @@ final class FsxFileCacheMetadataConfiguration {
 
 /// Factory wrapper for `aws_fsx_file_cache`.
 final class AwsFsxFileCache extends Resource {
-  static const String tfType = 'aws_fsx_file_cache';
-
   AwsFsxFileCache(
     super.localName, {
     TfArg<bool>? copyTagsToDataRepositoryAssociations,
@@ -187,6 +185,8 @@ final class AwsFsxFileCache extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_fsx_file_cache';
 
   @override
   Set<String> get sensitiveFields => _awsFsxFileCacheSensitive;

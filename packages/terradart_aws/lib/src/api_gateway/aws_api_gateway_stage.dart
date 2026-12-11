@@ -86,8 +86,6 @@ final class ApiGatewayStageCanarySettings {
 
 /// Factory wrapper for `aws_api_gateway_stage`.
 final class AwsApiGatewayStage extends Resource {
-  static const String tfType = 'aws_api_gateway_stage';
-
   AwsApiGatewayStage(
     super.localName, {
     TfArg<bool>? cacheClusterEnabled,
@@ -129,6 +127,8 @@ final class AwsApiGatewayStage extends Resource {
              'canary_settings': TfArg.literal(canarySettings.encode()),
          },
        );
+
+  static const String tfType = 'aws_api_gateway_stage';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewayStageSensitive;

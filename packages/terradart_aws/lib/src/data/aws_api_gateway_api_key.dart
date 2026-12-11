@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../api_gateway/aws_api_gateway_api_key.dart';
 
 /// Sensitive field paths for `aws_api_gateway_api_key`.
@@ -8,8 +9,6 @@ const Set<String> _awsApiGatewayApiKeySensitive = <String>{'value'};
 
 /// Factory wrapper for `aws_api_gateway_api_key`.
 final class DataAwsApiGatewayApiKey extends Data {
-  static const String tfType = 'aws_api_gateway_api_key';
-
   DataAwsApiGatewayApiKey(
     super.localName, {
     required TfArg<String> id,
@@ -23,13 +22,14 @@ final class DataAwsApiGatewayApiKey extends Data {
          argMap: {'id': id, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_api_gateway_api_key';
+
   @override
   Set<String> get sensitiveFields => _awsApiGatewayApiKeySensitive;
 
   /// A reference to the `aws_api_gateway_api_key` this data source reads, for
   /// arguments typed `RefTo<AwsApiGatewayApiKey>`.
-  RefTo<AwsApiGatewayApiKey> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsApiGatewayApiKey> get ref => refAs<AwsApiGatewayApiKey>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

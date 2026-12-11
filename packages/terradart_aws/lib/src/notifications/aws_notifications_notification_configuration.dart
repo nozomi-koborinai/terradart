@@ -40,8 +40,6 @@ extension type const NotificationsNotificationConfigurationAggregationDuration._
 
 /// Factory wrapper for `aws_notifications_notification_configuration`.
 final class AwsNotificationsNotificationConfiguration extends Resource {
-  static const String tfType = 'aws_notifications_notification_configuration';
-
   AwsNotificationsNotificationConfiguration(
     super.localName, {
     NotificationsNotificationConfigurationAggregationDuration?
@@ -62,6 +60,8 @@ final class AwsNotificationsNotificationConfiguration extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_notifications_notification_configuration';
 
   @override
   Set<String> get sensitiveFields =>

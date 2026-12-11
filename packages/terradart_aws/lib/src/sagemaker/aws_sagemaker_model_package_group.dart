@@ -7,8 +7,6 @@ const Set<String> _awsSagemakerModelPackageGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_sagemaker_model_package_group`.
 final class AwsSagemakerModelPackageGroup extends Resource {
-  static const String tfType = 'aws_sagemaker_model_package_group';
-
   AwsSagemakerModelPackageGroup(
     super.localName, {
     TfArg<String>? modelPackageGroupDescription,
@@ -28,6 +26,8 @@ final class AwsSagemakerModelPackageGroup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_sagemaker_model_package_group';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerModelPackageGroupSensitive;

@@ -26,8 +26,6 @@ final class SnippetMetadata {
 ///
 /// - `Snippets Read` - `Snippets Write`
 final class CloudflareSnippet extends Resource {
-  static const String tfType = 'cloudflare_snippet';
-
   CloudflareSnippet(
     super.localName, {
     required TfArg<List<Map<String, Object?>>> files,
@@ -47,6 +45,8 @@ final class CloudflareSnippet extends Resource {
            'metadata': TfArg.literal(metadata.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_snippet';
 
   @override
   Set<String> get sensitiveFields => _cloudflareSnippetSensitive;

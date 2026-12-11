@@ -74,8 +74,6 @@ final class CodepipelineWebhookFilter {
 
 /// Factory wrapper for `aws_codepipeline_webhook`.
 final class AwsCodepipelineWebhook extends Resource {
-  static const String tfType = 'aws_codepipeline_webhook';
-
   AwsCodepipelineWebhook(
     super.localName, {
     required CodepipelineWebhookAuthentication authentication,
@@ -106,6 +104,8 @@ final class AwsCodepipelineWebhook extends Resource {
            'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_codepipeline_webhook';
 
   @override
   Set<String> get sensitiveFields => _awsCodepipelineWebhookSensitive;

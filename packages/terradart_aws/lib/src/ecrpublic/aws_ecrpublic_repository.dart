@@ -44,8 +44,6 @@ final class EcrpublicRepositoryCatalogData {
 
 /// Factory wrapper for `aws_ecrpublic_repository`.
 final class AwsEcrpublicRepository extends Resource {
-  static const String tfType = 'aws_ecrpublic_repository';
-
   AwsEcrpublicRepository(
     super.localName, {
     TfArg<bool>? forceDestroy,
@@ -68,6 +66,8 @@ final class AwsEcrpublicRepository extends Resource {
              'catalog_data': TfArg.literal(catalogData.encode()),
          },
        );
+
+  static const String tfType = 'aws_ecrpublic_repository';
 
   @override
   Set<String> get sensitiveFields => _awsEcrpublicRepositorySensitive;

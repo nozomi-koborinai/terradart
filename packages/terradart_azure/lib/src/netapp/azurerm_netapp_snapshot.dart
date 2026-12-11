@@ -11,8 +11,6 @@ const Set<String> _azurermNetappSnapshotSensitive = <String>{};
 ///
 /// Manages a NetApp Snapshot.
 final class AzurermNetappSnapshot extends Resource {
-  static const String tfType = 'azurerm_netapp_snapshot';
-
   AzurermNetappSnapshot(
     super.localName, {
     required TfArg<String> accountName,
@@ -36,6 +34,8 @@ final class AzurermNetappSnapshot extends Resource {
            'volume_name': volumeName,
          },
        );
+
+  static const String tfType = 'azurerm_netapp_snapshot';
 
   @override
   Set<String> get sensitiveFields => _azurermNetappSnapshotSensitive;

@@ -75,8 +75,6 @@ extension type const Route53ResolverRuleProtocol._(TfArg<String> _)
 
 /// Factory wrapper for `aws_route53_resolver_rule`.
 final class AwsRoute53ResolverRule extends Resource {
-  static const String tfType = 'aws_route53_resolver_rule';
-
   AwsRoute53ResolverRule(
     super.localName, {
     required TfArg<String> domainName,
@@ -103,6 +101,8 @@ final class AwsRoute53ResolverRule extends Resource {
              'target_ip': TfArg.literal([for (final e in targetIp) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_route53_resolver_rule';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53ResolverRuleSensitive;

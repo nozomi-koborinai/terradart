@@ -780,8 +780,6 @@ final class CloudwatchLogTransformerUpperCaseString {
 
 /// Factory wrapper for `aws_cloudwatch_log_transformer`.
 final class AwsCloudwatchLogTransformer extends Resource {
-  static const String tfType = 'aws_cloudwatch_log_transformer';
-
   AwsCloudwatchLogTransformer(
     super.localName, {
     required RefTo<AwsCloudwatchLogGroup> logGroupArn,
@@ -802,6 +800,8 @@ final class AwsCloudwatchLogTransformer extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_log_transformer';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchLogTransformerSensitive;

@@ -403,8 +403,6 @@ extension type const PipelineSinkUnit._(TfArg<String> _)
 ///
 /// - `Pipelines Read` - `Pipelines Write`
 final class CloudflarePipelineSink extends Resource {
-  static const String tfType = 'cloudflare_pipeline_sink';
-
   CloudflarePipelineSink(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -428,6 +426,8 @@ final class CloudflarePipelineSink extends Resource {
            if (schema != null) 'schema': TfArg.literal(schema.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_pipeline_sink';
 
   @override
   Set<String> get sensitiveFields => _cloudflarePipelineSinkSensitive;

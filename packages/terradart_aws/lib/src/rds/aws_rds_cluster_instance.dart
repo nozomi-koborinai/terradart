@@ -85,8 +85,6 @@ final class RdsClusterInstanceIdentifierPrefix
 
 /// Factory wrapper for `aws_rds_cluster_instance`.
 final class AwsRdsClusterInstance extends Resource {
-  static const String tfType = 'aws_rds_cluster_instance';
-
   AwsRdsClusterInstance(
     super.localName, {
     TfArg<bool>? applyImmediately,
@@ -152,6 +150,8 @@ final class AwsRdsClusterInstance extends Resource {
            'warning_event_categories': ?warningEventCategories,
          },
        );
+
+  static const String tfType = 'aws_rds_cluster_instance';
 
   @override
   Set<String> get sensitiveFields => _awsRdsClusterInstanceSensitive;

@@ -106,8 +106,6 @@ final class StackHciLogicalNetworkRoute {
 
 /// Factory wrapper for `azurerm_stack_hci_logical_network`.
 final class AzurermStackHciLogicalNetwork extends Resource {
-  static const String tfType = 'azurerm_stack_hci_logical_network';
-
   AzurermStackHciLogicalNetwork(
     super.localName, {
     required TfArg<String> customLocationId,
@@ -135,6 +133,8 @@ final class AzurermStackHciLogicalNetwork extends Resource {
            'subnet': TfArg.literal(subnet.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_stack_hci_logical_network';
 
   @override
   Set<String> get sensitiveFields => _azurermStackHciLogicalNetworkSensitive;

@@ -65,8 +65,6 @@ final class PinpointEmailTemplateHeader {
 
 /// Factory wrapper for `aws_pinpoint_email_template`.
 final class AwsPinpointEmailTemplate extends Resource {
-  static const String tfType = 'aws_pinpoint_email_template';
-
   AwsPinpointEmailTemplate(
     super.localName, {
     TfArg<String>? region,
@@ -89,6 +87,8 @@ final class AwsPinpointEmailTemplate extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_pinpoint_email_template';
 
   @override
   Set<String> get sensitiveFields => _awsPinpointEmailTemplateSensitive;

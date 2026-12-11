@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_custom_origin_trust_stores`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareCustomOriginTrustStoresSensitive = <String>{};
 ///
 /// - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class DataCloudflareCustomOriginTrustStores extends Data {
-  static const String tfType = 'cloudflare_custom_origin_trust_stores';
-
   DataCloudflareCustomOriginTrustStores(
     super.localName, {
     TfArg<num>? limit,
@@ -32,6 +31,8 @@ final class DataCloudflareCustomOriginTrustStores extends Data {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_custom_origin_trust_stores';
 
   @override
   Set<String> get sensitiveFields =>

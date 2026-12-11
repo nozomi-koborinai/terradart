@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../queues/cloudflare_queue.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../queues/cloudflare_queue.dart';
 
 /// Sensitive field paths for `cloudflare_queue`.
 const Set<String> _cloudflareQueueSensitive = <String>{};
@@ -15,8 +16,6 @@ const Set<String> _cloudflareQueueSensitive = <String>{};
 /// - `Workers Content Read-Only` - `Workers Editor` - `Workers Metadata
 /// Read-Only` - `Workers Scripts Read` - `Workers Scripts Write`
 final class DataCloudflareQueue extends Data {
-  static const String tfType = 'cloudflare_queue';
-
   DataCloudflareQueue(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -32,13 +31,14 @@ final class DataCloudflareQueue extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_queue';
+
   @override
   Set<String> get sensitiveFields => _cloudflareQueueSensitive;
 
   /// A reference to the `cloudflare_queue` this data source reads, for
   /// arguments typed `RefTo<CloudflareQueue>`.
-  RefTo<CloudflareQueue> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareQueue> get ref => refAs<CloudflareQueue>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

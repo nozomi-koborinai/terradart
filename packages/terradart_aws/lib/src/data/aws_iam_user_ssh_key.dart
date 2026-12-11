@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../iam/aws_iam_user_ssh_key.dart';
 
 /// Sensitive field paths for `aws_iam_user_ssh_key`.
@@ -8,8 +9,6 @@ const Set<String> _awsIamUserSshKeySensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_user_ssh_key`.
 final class DataAwsIamUserSshKey extends Data {
-  static const String tfType = 'aws_iam_user_ssh_key';
-
   DataAwsIamUserSshKey(
     super.localName, {
     required TfArg<String> encoding,
@@ -27,13 +26,14 @@ final class DataAwsIamUserSshKey extends Data {
          },
        );
 
+  static const String tfType = 'aws_iam_user_ssh_key';
+
   @override
   Set<String> get sensitiveFields => _awsIamUserSshKeySensitive;
 
   /// A reference to the `aws_iam_user_ssh_key` this data source reads, for
   /// arguments typed `RefTo<AwsIamUserSshKey>`.
-  RefTo<AwsIamUserSshKey> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsIamUserSshKey> get ref => refAs<AwsIamUserSshKey>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -42,8 +42,6 @@ final class GkeBackupBackupPlanIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleGkeBackupBackupPlanIamMember] for additive grants.
 final class GoogleGkeBackupBackupPlanIamBinding extends Resource {
-  static const String tfType = 'google_gke_backup_backup_plan_iam_binding';
-
   GoogleGkeBackupBackupPlanIamBinding(
     super.localName, {
     required RefTo<GoogleGkeBackupBackupPlan> backupPlan,
@@ -68,6 +66,8 @@ final class GoogleGkeBackupBackupPlanIamBinding extends Resource {
            'project': ?(project ?? backupPlan.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_gke_backup_backup_plan_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

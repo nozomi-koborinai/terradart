@@ -1454,8 +1454,6 @@ final class Inspector2FilterVersion {
 
 /// Factory wrapper for `aws_inspector2_filter`.
 final class AwsInspector2Filter extends Resource {
-  static const String tfType = 'aws_inspector2_filter';
-
   AwsInspector2Filter(
     super.localName, {
     required Inspector2FilterAction action,
@@ -1484,6 +1482,8 @@ final class AwsInspector2Filter extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_inspector2_filter';
 
   @override
   Set<String> get sensitiveFields => _awsInspector2FilterSensitive;

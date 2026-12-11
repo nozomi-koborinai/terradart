@@ -7,8 +7,6 @@ const Set<String> _awsEmrSupportedInstanceTypesSensitive = <String>{};
 
 /// Factory wrapper for `aws_emr_supported_instance_types`.
 final class DataAwsEmrSupportedInstanceTypes extends Data {
-  static const String tfType = 'aws_emr_supported_instance_types';
-
   DataAwsEmrSupportedInstanceTypes(
     super.localName, {
     TfArg<String>? region,
@@ -20,6 +18,8 @@ final class DataAwsEmrSupportedInstanceTypes extends Data {
          terraformType: tfType,
          argMap: {'region': ?region, 'release_label': releaseLabel},
        );
+
+  static const String tfType = 'aws_emr_supported_instance_types';
 
   @override
   Set<String> get sensitiveFields => _awsEmrSupportedInstanceTypesSensitive;

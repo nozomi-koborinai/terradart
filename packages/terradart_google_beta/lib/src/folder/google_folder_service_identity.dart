@@ -1,7 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart' show IamPrincipal;
 
 /// Sensitive field paths for `google_folder_service_identity`.
@@ -16,8 +15,6 @@ const Set<String> _googleFolderServiceIdentitySensitive = <String>{};
 /// Pass [principal] as the `member` of an IAM grant such as
 /// [GoogleFolderIamMember]; [email] is the agent's bare address.
 final class GoogleFolderServiceIdentity extends Resource {
-  static const String tfType = 'google_folder_service_identity';
-
   GoogleFolderServiceIdentity(
     super.localName, {
     required TfArg<String> service,
@@ -30,6 +27,8 @@ final class GoogleFolderServiceIdentity extends Resource {
          terraformType: tfType,
          argMap: {'service': service, 'folder': folder},
        );
+
+  static const String tfType = 'google_folder_service_identity';
 
   @override
   Set<String> get sensitiveFields => _googleFolderServiceIdentitySensitive;

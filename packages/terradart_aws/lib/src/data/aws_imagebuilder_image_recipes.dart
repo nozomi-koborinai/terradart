@@ -28,8 +28,6 @@ final class DataImagebuilderImageRecipesFilter {
 
 /// Factory wrapper for `aws_imagebuilder_image_recipes`.
 final class DataAwsImagebuilderImageRecipes extends Data {
-  static const String tfType = 'aws_imagebuilder_image_recipes';
-
   DataAwsImagebuilderImageRecipes(
     super.localName, {
     TfArg<String>? owner,
@@ -47,6 +45,8 @@ final class DataAwsImagebuilderImageRecipes extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_imagebuilder_image_recipes';
 
   @override
   Set<String> get sensitiveFields => _awsImagebuilderImageRecipesSensitive;

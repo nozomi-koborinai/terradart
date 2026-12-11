@@ -9,8 +9,6 @@ const Set<String> _awsEbsSnapshotCopySensitive = <String>{};
 
 /// Factory wrapper for `aws_ebs_snapshot_copy`.
 final class AwsEbsSnapshotCopy extends Resource {
-  static const String tfType = 'aws_ebs_snapshot_copy';
-
   AwsEbsSnapshotCopy(
     super.localName, {
     TfArg<num>? completionDurationMinutes,
@@ -44,6 +42,8 @@ final class AwsEbsSnapshotCopy extends Resource {
            'temporary_restore_days': ?temporaryRestoreDays,
          },
        );
+
+  static const String tfType = 'aws_ebs_snapshot_copy';
 
   @override
   Set<String> get sensitiveFields => _awsEbsSnapshotCopySensitive;

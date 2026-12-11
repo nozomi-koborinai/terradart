@@ -12,8 +12,6 @@ const Set<String> _azurermStorageAccountCustomerManagedKeySensitive =
 ///
 /// Manages a Customer Managed Key for a Storage Account.
 final class AzurermStorageAccountCustomerManagedKey extends Resource {
-  static const String tfType = 'azurerm_storage_account_customer_managed_key';
-
   AzurermStorageAccountCustomerManagedKey(
     super.localName, {
     TfArg<String>? federatedIdentityClientId,
@@ -33,6 +31,8 @@ final class AzurermStorageAccountCustomerManagedKey extends Resource {
            'user_assigned_identity_id': ?userAssignedIdentityId,
          },
        );
+
+  static const String tfType = 'azurerm_storage_account_customer_managed_key';
 
   @override
   Set<String> get sensitiveFields =>

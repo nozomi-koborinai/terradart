@@ -52,8 +52,6 @@ final class SpringCloudDevToolPortalSso {
 
 /// Factory wrapper for `azurerm_spring_cloud_dev_tool_portal`.
 final class AzurermSpringCloudDevToolPortal extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_dev_tool_portal';
-
   AzurermSpringCloudDevToolPortal(
     super.localName, {
     TfArg<bool>? applicationAcceleratorEnabled,
@@ -77,6 +75,8 @@ final class AzurermSpringCloudDevToolPortal extends Resource {
            if (sso != null) 'sso': TfArg.literal(sso.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_dev_tool_portal';
 
   @override
   Set<String> get sensitiveFields => _azurermSpringCloudDevToolPortalSensitive;

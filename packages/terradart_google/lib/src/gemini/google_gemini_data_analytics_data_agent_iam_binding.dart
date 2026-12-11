@@ -18,9 +18,6 @@ const Set<String> _googleGeminiDataAnalyticsDataAgentIamBindingSensitive =
 /// made outside this stack. Prefer the additive
 /// `google_gemini_data_analytics_data_agent_iam_member` for single grants.
 final class GoogleGeminiDataAnalyticsDataAgentIamBinding extends Resource {
-  static const String tfType =
-      'google_gemini_data_analytics_data_agent_iam_binding';
-
   GoogleGeminiDataAnalyticsDataAgentIamBinding(
     super.localName, {
     required RefTo<GoogleGeminiDataAnalyticsDataAgent> dataAgent,
@@ -44,6 +41,9 @@ final class GoogleGeminiDataAnalyticsDataAgentIamBinding extends Resource {
            'condition': ?condition,
          },
        );
+
+  static const String tfType =
+      'google_gemini_data_analytics_data_agent_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

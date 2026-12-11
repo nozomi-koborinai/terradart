@@ -57,8 +57,6 @@ extension type const DataConnectDeletionPolicy._(TfArg<String> _)
 /// schemas / connectors still exist; the default leaves the service in
 /// place if any are present.
 final class GoogleFirebaseDataConnectService extends Resource {
-  static const String tfType = 'google_firebase_data_connect_service';
-
   GoogleFirebaseDataConnectService(
     super.localName, {
     required TfArg<String> serviceId,
@@ -84,6 +82,8 @@ final class GoogleFirebaseDataConnectService extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_firebase_data_connect_service';
 
   @override
   Set<String> get sensitiveFields => _googleFirebaseDataConnectServiceSensitive;

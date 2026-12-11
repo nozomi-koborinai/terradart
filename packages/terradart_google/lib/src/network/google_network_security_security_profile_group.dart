@@ -24,8 +24,6 @@ const Set<String> _googleNetworkSecuritySecurityProfileGroupSensitive =
 /// Enable `networksecurity.googleapis.com` before apply. Profile fields are
 /// resource names of sibling security profiles.
 final class GoogleNetworkSecuritySecurityProfileGroup extends Resource {
-  static const String tfType = 'google_network_security_security_profile_group';
-
   GoogleNetworkSecuritySecurityProfileGroup(
     super.localName, {
     required TfArg<String> name,
@@ -57,6 +55,8 @@ final class GoogleNetworkSecuritySecurityProfileGroup extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_network_security_security_profile_group';
 
   @override
   Set<String> get sensitiveFields =>

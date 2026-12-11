@@ -228,8 +228,6 @@ extension type const ContactCenterInsightsQaQuestionDatasetValidationWarnings._(
 /// resource names). Pair with [GoogleContactCenterInsightsQaScorecardRevision]
 /// for a runnable scorecard → revision → question chain.
 final class GoogleContactCenterInsightsQaQuestion extends Resource {
-  static const String tfType = 'google_contact_center_insights_qa_question';
-
   GoogleContactCenterInsightsQaQuestion(
     super.localName, {
     required TfArg<String> location,
@@ -282,6 +280,8 @@ final class GoogleContactCenterInsightsQaQuestion extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_contact_center_insights_qa_question';
 
   @override
   Set<String> get sensitiveFields =>

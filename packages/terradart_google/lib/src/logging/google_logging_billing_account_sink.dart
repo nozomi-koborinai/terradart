@@ -59,8 +59,6 @@ final class LoggingBillingAccountSinkExclusions {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleLoggingBillingAccountSink extends Resource {
-  static const String tfType = 'google_logging_billing_account_sink';
-
   GoogleLoggingBillingAccountSink(
     super.localName, {
     required TfArg<String> billingAccount,
@@ -94,6 +92,8 @@ final class GoogleLoggingBillingAccountSink extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_logging_billing_account_sink';
 
   @override
   Set<String> get sensitiveFields => _googleLoggingBillingAccountSinkSensitive;

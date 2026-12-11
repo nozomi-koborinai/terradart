@@ -7,8 +7,6 @@ const Set<String> _awsSsoadminApplicationProvidersSensitive = <String>{};
 
 /// Factory wrapper for `aws_ssoadmin_application_providers`.
 final class DataAwsSsoadminApplicationProviders extends Data {
-  static const String tfType = 'aws_ssoadmin_application_providers';
-
   DataAwsSsoadminApplicationProviders(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsSsoadminApplicationProviders extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_ssoadmin_application_providers';
 
   @override
   Set<String> get sensitiveFields => _awsSsoadminApplicationProvidersSensitive;

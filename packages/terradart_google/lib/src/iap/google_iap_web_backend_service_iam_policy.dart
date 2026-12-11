@@ -13,8 +13,6 @@ const Set<String> _googleIapWebBackendServiceIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleIapWebBackendServiceIamMember] for single-principal grants.
 final class GoogleIapWebBackendServiceIamPolicy extends Resource {
-  static const String tfType = 'google_iap_web_backend_service_iam_policy';
-
   GoogleIapWebBackendServiceIamPolicy(
     super.localName, {
     required TfArg<String> webBackendService,
@@ -32,6 +30,8 @@ final class GoogleIapWebBackendServiceIamPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iap_web_backend_service_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

@@ -77,8 +77,6 @@ extension type const MssqlManagedInstanceFailoverGroupMode._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_mssql_managed_instance_failover_group`.
 final class AzurermMssqlManagedInstanceFailoverGroup extends Resource {
-  static const String tfType = 'azurerm_mssql_managed_instance_failover_group';
-
   AzurermMssqlManagedInstanceFailoverGroup(
     super.localName, {
     required TfArg<String> location,
@@ -108,6 +106,8 @@ final class AzurermMssqlManagedInstanceFailoverGroup extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'azurerm_mssql_managed_instance_failover_group';
 
   @override
   Set<String> get sensitiveFields =>

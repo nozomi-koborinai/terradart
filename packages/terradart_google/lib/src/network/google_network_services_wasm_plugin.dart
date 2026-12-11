@@ -120,8 +120,6 @@ final class NetworkServicesWasmPluginVersions {
 /// Needs an organization / folder / external artifact that
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleNetworkServicesWasmPlugin extends Resource {
-  static const String tfType = 'google_network_services_wasm_plugin';
-
   GoogleNetworkServicesWasmPlugin(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -152,6 +150,8 @@ final class GoogleNetworkServicesWasmPlugin extends Resource {
            'versions': TfArg.literal([for (final e in versions) e.encode()]),
          },
        );
+
+  static const String tfType = 'google_network_services_wasm_plugin';
 
   @override
   Set<String> get sensitiveFields => _googleNetworkServicesWasmPluginSensitive;

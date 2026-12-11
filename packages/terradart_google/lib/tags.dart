@@ -5,6 +5,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/google_tags_tag_key.dart' show DataGoogleTagsTagKey;
 export 'src/data/google_tags_tag_key_iam_policy.dart'
     show DataGoogleTagsTagKeyIamPolicy;

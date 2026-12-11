@@ -22,8 +22,6 @@ final class DataplexLakeMetastore {
 ///
 /// Only used to generate IAM resources
 final class GoogleDataplexLake extends Resource {
-  static const String tfType = 'google_dataplex_lake';
-
   GoogleDataplexLake(
     super.localName, {
     required TfArg<String> name,
@@ -52,6 +50,8 @@ final class GoogleDataplexLake extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataplex_lake';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexLakeSensitive;

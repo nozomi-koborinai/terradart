@@ -46,8 +46,6 @@ extension type const GameliftAliasType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_gamelift_alias`.
 final class AwsGameliftAlias extends Resource {
-  static const String tfType = 'aws_gamelift_alias';
-
   AwsGameliftAlias(
     super.localName, {
     TfArg<String>? description,
@@ -69,6 +67,8 @@ final class AwsGameliftAlias extends Resource {
            'routing_strategy': TfArg.literal(routingStrategy.encode()),
          },
        );
+
+  static const String tfType = 'aws_gamelift_alias';
 
   @override
   Set<String> get sensitiveFields => _awsGameliftAliasSensitive;

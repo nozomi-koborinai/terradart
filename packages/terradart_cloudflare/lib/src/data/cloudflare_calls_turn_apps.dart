@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_calls_turn_apps`.
@@ -13,8 +14,6 @@ const Set<String> _cloudflareCallsTurnAppsSensitive = <String>{};
 /// - `Calls Read` - `Calls Write` - `Realtime` - `Realtime Admin` - `Realtime
 /// Read`
 final class DataCloudflareCallsTurnApps extends Data {
-  static const String tfType = 'cloudflare_calls_turn_apps';
-
   DataCloudflareCallsTurnApps(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -29,6 +28,8 @@ final class DataCloudflareCallsTurnApps extends Data {
            'max_items': ?maxItems,
          },
        );
+
+  static const String tfType = 'cloudflare_calls_turn_apps';
 
   @override
   Set<String> get sensitiveFields => _cloudflareCallsTurnAppsSensitive;

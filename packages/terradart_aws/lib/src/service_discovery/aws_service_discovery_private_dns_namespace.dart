@@ -7,8 +7,6 @@ const Set<String> _awsServiceDiscoveryPrivateDnsNamespaceSensitive = <String>{};
 
 /// Factory wrapper for `aws_service_discovery_private_dns_namespace`.
 final class AwsServiceDiscoveryPrivateDnsNamespace extends Resource {
-  static const String tfType = 'aws_service_discovery_private_dns_namespace';
-
   AwsServiceDiscoveryPrivateDnsNamespace(
     super.localName, {
     TfArg<String>? description,
@@ -30,6 +28,8 @@ final class AwsServiceDiscoveryPrivateDnsNamespace extends Resource {
            'vpc': vpc,
          },
        );
+
+  static const String tfType = 'aws_service_discovery_private_dns_namespace';
 
   @override
   Set<String> get sensitiveFields =>

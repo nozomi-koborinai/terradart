@@ -7,8 +7,6 @@ const Set<String> _awsWorkmailGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_workmail_group`.
 final class AwsWorkmailGroup extends Resource {
-  static const String tfType = 'aws_workmail_group';
-
   AwsWorkmailGroup(
     super.localName, {
     required TfArg<String> email,
@@ -30,6 +28,8 @@ final class AwsWorkmailGroup extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_workmail_group';
 
   @override
   Set<String> get sensitiveFields => _awsWorkmailGroupSensitive;

@@ -9,8 +9,6 @@ const Set<String> _azurermSynapseFirewallRuleSensitive = <String>{};
 ///
 /// Manages a Synapse Firewall Rule.
 final class AzurermSynapseFirewallRule extends Resource {
-  static const String tfType = 'azurerm_synapse_firewall_rule';
-
   AzurermSynapseFirewallRule(
     super.localName, {
     required TfArg<String> endIpAddress,
@@ -30,6 +28,8 @@ final class AzurermSynapseFirewallRule extends Resource {
            'synapse_workspace_id': synapseWorkspaceId,
          },
        );
+
+  static const String tfType = 'azurerm_synapse_firewall_rule';
 
   @override
   Set<String> get sensitiveFields => _azurermSynapseFirewallRuleSensitive;

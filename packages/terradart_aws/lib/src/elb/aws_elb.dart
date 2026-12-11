@@ -188,8 +188,6 @@ final class ElbListener {
 
 /// Factory wrapper for `aws_elb`.
 final class AwsElb extends Resource {
-  static const String tfType = 'aws_elb';
-
   AwsElb(
     super.localName, {
     TfArg<List<String>>? availabilityZones,
@@ -237,6 +235,8 @@ final class AwsElb extends Resource {
            'listener': TfArg.literal([for (final e in listener) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_elb';
 
   @override
   Set<String> get sensitiveFields => _awsElbSensitive;

@@ -7,8 +7,6 @@ const Set<String> _azurermDevCenterDevBoxDefinitionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_dev_center_dev_box_definition`.
 final class AzurermDevCenterDevBoxDefinition extends Resource {
-  static const String tfType = 'azurerm_dev_center_dev_box_definition';
-
   AzurermDevCenterDevBoxDefinition(
     super.localName, {
     required TfArg<String> devCenterId,
@@ -34,6 +32,8 @@ final class AzurermDevCenterDevBoxDefinition extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_dev_center_dev_box_definition';
 
   @override
   Set<String> get sensitiveFields => _azurermDevCenterDevBoxDefinitionSensitive;

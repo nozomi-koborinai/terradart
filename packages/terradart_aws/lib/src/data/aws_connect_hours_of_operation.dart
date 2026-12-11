@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../connect/aws_connect_hours_of_operation.dart';
 
 /// Sensitive field paths for `aws_connect_hours_of_operation`.
@@ -8,8 +9,6 @@ const Set<String> _awsConnectHoursOfOperationSensitive = <String>{};
 
 /// Factory wrapper for `aws_connect_hours_of_operation`.
 final class DataAwsConnectHoursOfOperation extends Data {
-  static const String tfType = 'aws_connect_hours_of_operation';
-
   DataAwsConnectHoursOfOperation(
     super.localName, {
     TfArg<String>? hoursOfOperationId,
@@ -31,13 +30,15 @@ final class DataAwsConnectHoursOfOperation extends Data {
          },
        );
 
+  static const String tfType = 'aws_connect_hours_of_operation';
+
   @override
   Set<String> get sensitiveFields => _awsConnectHoursOfOperationSensitive;
 
   /// A reference to the `aws_connect_hours_of_operation` this data source reads, for
   /// arguments typed `RefTo<AwsConnectHoursOfOperation>`.
   RefTo<AwsConnectHoursOfOperation> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsConnectHoursOfOperation>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

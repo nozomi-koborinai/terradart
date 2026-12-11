@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_origin_cloud_regions`.
@@ -8,8 +9,6 @@ const Set<String> _cloudflareOriginCloudRegionsSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_origin_cloud_regions`.
 final class DataCloudflareOriginCloudRegions extends Data {
-  static const String tfType = 'cloudflare_origin_cloud_regions';
-
   DataCloudflareOriginCloudRegions(
     super.localName, {
     TfArg<num>? maxItems,
@@ -21,6 +20,8 @@ final class DataCloudflareOriginCloudRegions extends Data {
          terraformType: tfType,
          argMap: {'max_items': ?maxItems, 'zone_id': zoneId.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_origin_cloud_regions';
 
   @override
   Set<String> get sensitiveFields => _cloudflareOriginCloudRegionsSensitive;

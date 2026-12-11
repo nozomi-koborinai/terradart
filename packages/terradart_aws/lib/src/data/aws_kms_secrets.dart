@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_kms_secrets`.
@@ -45,8 +46,6 @@ final class DataKmsSecretsSecret {
 
 /// Factory wrapper for `aws_kms_secrets`.
 final class DataAwsKmsSecrets extends Data {
-  static const String tfType = 'aws_kms_secrets';
-
   DataAwsKmsSecrets(
     super.localName, {
     TfArg<String>? region,
@@ -61,6 +60,8 @@ final class DataAwsKmsSecrets extends Data {
            'secret': TfArg.literal([for (final e in secret) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_kms_secrets';
 
   @override
   Set<String> get sensitiveFields => _awsKmsSecretsSensitive;

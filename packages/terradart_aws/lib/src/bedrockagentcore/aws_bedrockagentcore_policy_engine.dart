@@ -9,8 +9,6 @@ const Set<String> _awsBedrockagentcorePolicyEngineSensitive = <String>{};
 
 /// Factory wrapper for `aws_bedrockagentcore_policy_engine`.
 final class AwsBedrockagentcorePolicyEngine extends Resource {
-  static const String tfType = 'aws_bedrockagentcore_policy_engine';
-
   AwsBedrockagentcorePolicyEngine(
     super.localName, {
     TfArg<String>? description,
@@ -32,6 +30,8 @@ final class AwsBedrockagentcorePolicyEngine extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_bedrockagentcore_policy_engine';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockagentcorePolicyEngineSensitive;

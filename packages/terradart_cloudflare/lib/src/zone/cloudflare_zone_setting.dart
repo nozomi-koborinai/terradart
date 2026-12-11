@@ -15,8 +15,6 @@ const Set<String> _cloudflareZoneSettingSensitive = <String>{};
 /// `Workers Metadata Read-Only` - `Workers Routes Read` - `Workers Routes
 /// Write` - `Zone Settings Read` - `Zone Settings Write`
 final class CloudflareZoneSetting extends Resource {
-  static const String tfType = 'cloudflare_zone_setting';
-
   CloudflareZoneSetting(
     super.localName, {
     TfArg<bool>? enabled,
@@ -36,6 +34,8 @@ final class CloudflareZoneSetting extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_zone_setting';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZoneSettingSensitive;

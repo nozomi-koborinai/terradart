@@ -147,8 +147,6 @@ extension type const ServicePlanSkuName._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_service_plan`.
 final class AzurermServicePlan extends Resource {
-  static const String tfType = 'azurerm_service_plan';
-
   AzurermServicePlan(
     super.localName, {
     TfArg<String>? appServiceEnvironmentId,
@@ -184,6 +182,8 @@ final class AzurermServicePlan extends Resource {
            'zone_balancing_enabled': ?zoneBalancingEnabled,
          },
        );
+
+  static const String tfType = 'azurerm_service_plan';
 
   @override
   Set<String> get sensitiveFields => _azurermServicePlanSensitive;

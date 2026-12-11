@@ -386,8 +386,6 @@ final class FisExperimentTemplateResourceTag {
 
 /// Factory wrapper for `aws_fis_experiment_template`.
 final class AwsFisExperimentTemplate extends Resource {
-  static const String tfType = 'aws_fis_experiment_template';
-
   AwsFisExperimentTemplate(
     super.localName, {
     required TfArg<String> description,
@@ -428,6 +426,8 @@ final class AwsFisExperimentTemplate extends Resource {
              'target': TfArg.literal([for (final e in target) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_fis_experiment_template';
 
   @override
   Set<String> get sensitiveFields => _awsFisExperimentTemplateSensitive;

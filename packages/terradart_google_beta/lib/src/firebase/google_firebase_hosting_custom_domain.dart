@@ -40,8 +40,6 @@ extension type const FirebaseHostingCustomDomainCertPreference._(
 /// names with Firebase Hosting sites, allowing Hosting to serve content on
 /// those domain names.
 final class GoogleFirebaseHostingCustomDomain extends Resource {
-  static const String tfType = 'google_firebase_hosting_custom_domain';
-
   GoogleFirebaseHostingCustomDomain(
     super.localName, {
     FirebaseHostingCustomDomainCertPreference? certPreference,
@@ -67,6 +65,8 @@ final class GoogleFirebaseHostingCustomDomain extends Resource {
            'wait_dns_verification': ?waitDnsVerification,
          },
        );
+
+  static const String tfType = 'google_firebase_hosting_custom_domain';
 
   @override
   Set<String> get sensitiveFields =>

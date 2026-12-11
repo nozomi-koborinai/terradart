@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_db_cluster_snapshot.dart' show DataAwsDbClusterSnapshot;
 export 'src/data/aws_db_event_categories.dart' show DataAwsDbEventCategories;
 export 'src/data/aws_db_instance.dart' show DataAwsDbInstance;

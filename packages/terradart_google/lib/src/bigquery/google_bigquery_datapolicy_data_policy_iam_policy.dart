@@ -16,9 +16,6 @@ const Set<String> _googleBigqueryDatapolicyDataPolicyIamPolicySensitive =
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleBigqueryDatapolicyDataPolicyIamMember] for single-principal grants.
 final class GoogleBigqueryDatapolicyDataPolicyIamPolicy extends Resource {
-  static const String tfType =
-      'google_bigquery_datapolicy_data_policy_iam_policy';
-
   GoogleBigqueryDatapolicyDataPolicyIamPolicy(
     super.localName, {
     required RefTo<GoogleBigqueryDatapolicyDataPolicy> dataPolicy,
@@ -38,6 +35,9 @@ final class GoogleBigqueryDatapolicyDataPolicyIamPolicy extends Resource {
            'project': ?(project ?? dataPolicy.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_bigquery_datapolicy_data_policy_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

@@ -349,8 +349,6 @@ final class ApiManagementApiSubscriptionKeyParameterNames {
 ///
 /// Manages an API within an API Management Service.
 final class AzurermApiManagementApi extends Resource {
-  static const String tfType = 'azurerm_api_management_api';
-
   AzurermApiManagementApi(
     super.localName, {
     required TfArg<String> apiManagementName,
@@ -410,6 +408,8 @@ final class AzurermApiManagementApi extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'azurerm_api_management_api';
 
   @override
   Set<String> get sensitiveFields => _azurermApiManagementApiSensitive;

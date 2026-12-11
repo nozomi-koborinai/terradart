@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/automanage/azurerm_automanage_configuration.dart'
     show
         AutomanageConfigurationAntimalware,

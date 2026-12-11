@@ -11,8 +11,6 @@ const Set<String> _appwriteBackupPolicySensitive = <String>{};
 ///
 /// Manages an Appwrite backup policy.
 final class AppwriteBackupPolicy extends Resource {
-  static const String tfType = 'appwrite_backup_policy';
-
   AppwriteBackupPolicy(
     super.localName, {
     TfArg<bool>? enabled,
@@ -38,6 +36,8 @@ final class AppwriteBackupPolicy extends Resource {
            'services': services,
          },
        );
+
+  static const String tfType = 'appwrite_backup_policy';
 
   @override
   Set<String> get sensitiveFields => _appwriteBackupPolicySensitive;

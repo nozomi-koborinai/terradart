@@ -151,8 +151,6 @@ extension type const IotSecurityDeviceGroupType._(TfArg<String> _)
 ///
 /// Manages an Iot Security Device Group.
 final class AzurermIotSecurityDeviceGroup extends Resource {
-  static const String tfType = 'azurerm_iot_security_device_group';
-
   AzurermIotSecurityDeviceGroup(
     super.localName, {
     required TfArg<String> iothubId,
@@ -176,6 +174,8 @@ final class AzurermIotSecurityDeviceGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_iot_security_device_group';
 
   @override
   Set<String> get sensitiveFields => _azurermIotSecurityDeviceGroupSensitive;

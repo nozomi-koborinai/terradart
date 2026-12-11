@@ -10,8 +10,6 @@ const Set<String> _googleStorageBucketsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleStorageBuckets extends Data {
-  static const String tfType = 'google_storage_buckets';
-
   DataGoogleStorageBuckets(
     super.localName, {
     TfArg<String>? prefix,
@@ -23,6 +21,8 @@ final class DataGoogleStorageBuckets extends Data {
          terraformType: tfType,
          argMap: {'prefix': ?prefix, 'project': ?project},
        );
+
+  static const String tfType = 'google_storage_buckets';
 
   @override
   Set<String> get sensitiveFields => _googleStorageBucketsSensitive;

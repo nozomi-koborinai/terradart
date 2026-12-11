@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_opensearchserverless_access_policy.dart'
     show DataAwsOpensearchserverlessAccessPolicy;
 export 'src/data/aws_opensearchserverless_collection.dart'

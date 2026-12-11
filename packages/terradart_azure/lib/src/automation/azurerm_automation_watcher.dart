@@ -7,8 +7,6 @@ const Set<String> _azurermAutomationWatcherSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_automation_watcher`.
 final class AzurermAutomationWatcher extends Resource {
-  static const String tfType = 'azurerm_automation_watcher';
-
   AzurermAutomationWatcher(
     super.localName, {
     required TfArg<String> automationAccountId,
@@ -40,6 +38,8 @@ final class AzurermAutomationWatcher extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_automation_watcher';
 
   @override
   Set<String> get sensitiveFields => _azurermAutomationWatcherSensitive;

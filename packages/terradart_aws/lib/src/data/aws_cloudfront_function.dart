@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloudfront/aws_cloudfront_function.dart';
 
 /// Sensitive field paths for `aws_cloudfront_function`.
@@ -8,8 +9,6 @@ const Set<String> _awsCloudfrontFunctionSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudfront_function`.
 final class DataAwsCloudfrontFunction extends Data {
-  static const String tfType = 'aws_cloudfront_function';
-
   DataAwsCloudfrontFunction(
     super.localName, {
     required TfArg<String> name,
@@ -19,13 +18,14 @@ final class DataAwsCloudfrontFunction extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name, 'stage': stage});
 
+  static const String tfType = 'aws_cloudfront_function';
+
   @override
   Set<String> get sensitiveFields => _awsCloudfrontFunctionSensitive;
 
   /// A reference to the `aws_cloudfront_function` this data source reads, for
   /// arguments typed `RefTo<AwsCloudfrontFunction>`.
-  RefTo<AwsCloudfrontFunction> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsCloudfrontFunction> get ref => refAs<AwsCloudfrontFunction>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

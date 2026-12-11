@@ -1225,8 +1225,6 @@ final class HdinsightKafkaClusterStorageAccountGen2 {
 ///
 /// Manages an HDInsight Kafka Cluster.
 final class AzurermHdinsightKafkaCluster extends Resource {
-  static const String tfType = 'azurerm_hdinsight_kafka_cluster';
-
   AzurermHdinsightKafkaCluster(
     super.localName, {
     required TfArg<String> clusterVersion,
@@ -1297,6 +1295,8 @@ final class AzurermHdinsightKafkaCluster extends Resource {
              'storage_account_gen2': TfArg.literal(storageAccountGen2.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_hdinsight_kafka_cluster';
 
   @override
   Set<String> get sensitiveFields => _azurermHdinsightKafkaClusterSensitive;

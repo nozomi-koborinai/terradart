@@ -8,9 +8,6 @@ const Set<String> _azurermDigitalTwinsTimeSeriesDatabaseConnectionSensitive =
 
 /// Factory wrapper for `azurerm_digital_twins_time_series_database_connection`.
 final class AzurermDigitalTwinsTimeSeriesDatabaseConnection extends Resource {
-  static const String tfType =
-      'azurerm_digital_twins_time_series_database_connection';
-
   AzurermDigitalTwinsTimeSeriesDatabaseConnection(
     super.localName, {
     required TfArg<String> digitalTwinsId,
@@ -42,6 +39,9 @@ final class AzurermDigitalTwinsTimeSeriesDatabaseConnection extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType =
+      'azurerm_digital_twins_time_series_database_connection';
 
   @override
   Set<String> get sensitiveFields =>

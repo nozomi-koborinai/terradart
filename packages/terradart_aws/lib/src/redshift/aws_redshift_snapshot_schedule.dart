@@ -83,8 +83,6 @@ final class RedshiftSnapshotScheduleIdentifierPrefix
 
 /// Factory wrapper for `aws_redshift_snapshot_schedule`.
 final class AwsRedshiftSnapshotSchedule extends Resource {
-  static const String tfType = 'aws_redshift_snapshot_schedule';
-
   AwsRedshiftSnapshotSchedule(
     super.localName, {
     required TfArg<List<String>> definitions,
@@ -108,6 +106,8 @@ final class AwsRedshiftSnapshotSchedule extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_redshift_snapshot_schedule';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftSnapshotScheduleSensitive;

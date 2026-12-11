@@ -9,8 +9,6 @@ const Set<String> _azurermCosmosdbSqlFunctionSensitive = <String>{};
 ///
 /// Manages an SQL User Defined Function.
 final class AzurermCosmosdbSqlFunction extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_sql_function';
-
   AzurermCosmosdbSqlFunction(
     super.localName, {
     required TfArg<String> body,
@@ -24,6 +22,8 @@ final class AzurermCosmosdbSqlFunction extends Resource {
          terraformType: tfType,
          argMap: {'body': body, 'container_id': containerId, 'name': name},
        );
+
+  static const String tfType = 'azurerm_cosmosdb_sql_function';
 
   @override
   Set<String> get sensitiveFields => _azurermCosmosdbSqlFunctionSensitive;

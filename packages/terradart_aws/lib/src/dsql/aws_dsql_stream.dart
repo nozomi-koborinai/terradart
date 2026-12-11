@@ -67,8 +67,6 @@ final class DsqlStreamKinesis {
 
 /// Factory wrapper for `aws_dsql_stream`.
 final class AwsDsqlStream extends Resource {
-  static const String tfType = 'aws_dsql_stream';
-
   AwsDsqlStream(
     super.localName, {
     required TfArg<String> clusterIdentifier,
@@ -95,6 +93,8 @@ final class AwsDsqlStream extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_dsql_stream';
 
   @override
   Set<String> get sensitiveFields => _awsDsqlStreamSensitive;

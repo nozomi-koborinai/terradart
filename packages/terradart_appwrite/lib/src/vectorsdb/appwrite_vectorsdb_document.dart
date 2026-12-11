@@ -16,8 +16,6 @@ const Set<String> _appwriteVectorsdbDocumentSensitive = <String>{};
 /// records. Documents written by an application at runtime should not be
 /// managed here.
 final class AppwriteVectorsdbDocument extends Resource {
-  static const String tfType = 'appwrite_vectorsdb_document';
-
   AppwriteVectorsdbDocument(
     super.localName, {
     required TfArg<String> collectionId,
@@ -39,6 +37,8 @@ final class AppwriteVectorsdbDocument extends Resource {
            'project_id': ?projectId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'appwrite_vectorsdb_document';
 
   @override
   Set<String> get sensitiveFields => _appwriteVectorsdbDocumentSensitive;

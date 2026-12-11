@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_private_endpoint_connection`.
@@ -11,8 +12,6 @@ const Set<String> _azurermPrivateEndpointConnectionSensitive = <String>{};
 /// Use this data source to access the connection status information about an
 /// existing Private Endpoint Connection.
 final class DataAzurermPrivateEndpointConnection extends Data {
-  static const String tfType = 'azurerm_private_endpoint_connection';
-
   DataAzurermPrivateEndpointConnection(
     super.localName, {
     required TfArg<String> name,
@@ -27,6 +26,8 @@ final class DataAzurermPrivateEndpointConnection extends Data {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_private_endpoint_connection';
 
   @override
   Set<String> get sensitiveFields => _azurermPrivateEndpointConnectionSensitive;

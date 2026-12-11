@@ -395,8 +395,6 @@ final class DeveloperConnectConnectionBearerTokenAuthentication {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleDeveloperConnectConnection extends Resource {
-  static const String tfType = 'google_developer_connect_connection';
-
   GoogleDeveloperConnectConnection(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
@@ -457,6 +455,8 @@ final class GoogleDeveloperConnectConnection extends Resource {
              'http_config': TfArg.literal(httpConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_developer_connect_connection';
 
   @override
   Set<String> get sensitiveFields => _googleDeveloperConnectConnectionSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_zero_trust_dlp_custom_prompt_topic`.
@@ -13,8 +14,6 @@ const Set<String> _cloudflareZeroTrustDlpCustomPromptTopicSensitive =
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustDlpCustomPromptTopic extends Data {
-  static const String tfType = 'cloudflare_zero_trust_dlp_custom_prompt_topic';
-
   DataCloudflareZeroTrustDlpCustomPromptTopic(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -26,6 +25,8 @@ final class DataCloudflareZeroTrustDlpCustomPromptTopic extends Data {
          terraformType: tfType,
          argMap: {'account_id': accountId.encodeAs('id'), 'entry_id': entryId},
        );
+
+  static const String tfType = 'cloudflare_zero_trust_dlp_custom_prompt_topic';
 
   @override
   Set<String> get sensitiveFields =>

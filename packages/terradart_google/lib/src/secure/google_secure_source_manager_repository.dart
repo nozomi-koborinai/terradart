@@ -103,8 +103,6 @@ final class SecureSourceManagerRepositorySecretScanConfig {
 /// Enable `securesourcemanager.googleapis.com` before apply. Prefer
 /// [deletionPolicy] `DELETE` for disposable stacks.
 final class GoogleSecureSourceManagerRepository extends Resource {
-  static const String tfType = 'google_secure_source_manager_repository';
-
   GoogleSecureSourceManagerRepository(
     super.localName, {
     required TfArg<String> location,
@@ -136,6 +134,8 @@ final class GoogleSecureSourceManagerRepository extends Resource {
              'scan_config': TfArg.literal(scanConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_secure_source_manager_repository';
 
   @override
   Set<String> get sensitiveFields =>

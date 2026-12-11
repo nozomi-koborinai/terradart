@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/cloudwatch/aws_cloudwatch_alarm_mute_rule.dart'
     show
         AwsCloudwatchAlarmMuteRule,

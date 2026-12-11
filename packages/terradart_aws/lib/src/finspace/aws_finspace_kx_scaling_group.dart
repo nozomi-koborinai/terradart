@@ -7,8 +7,6 @@ const Set<String> _awsFinspaceKxScalingGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_finspace_kx_scaling_group`.
 final class AwsFinspaceKxScalingGroup extends Resource {
-  static const String tfType = 'aws_finspace_kx_scaling_group';
-
   AwsFinspaceKxScalingGroup(
     super.localName, {
     required TfArg<String> availabilityZoneId,
@@ -32,6 +30,8 @@ final class AwsFinspaceKxScalingGroup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_finspace_kx_scaling_group';
 
   @override
   Set<String> get sensitiveFields => _awsFinspaceKxScalingGroupSensitive;

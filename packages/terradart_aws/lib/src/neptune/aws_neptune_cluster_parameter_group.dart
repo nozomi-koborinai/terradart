@@ -125,8 +125,6 @@ extension type const NeptuneClusterParameterGroupApplyMethod._(TfArg<String> _)
 
 /// Factory wrapper for `aws_neptune_cluster_parameter_group`.
 final class AwsNeptuneClusterParameterGroup extends Resource {
-  static const String tfType = 'aws_neptune_cluster_parameter_group';
-
   AwsNeptuneClusterParameterGroup(
     super.localName, {
     TfArg<String>? description,
@@ -153,6 +151,8 @@ final class AwsNeptuneClusterParameterGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_neptune_cluster_parameter_group';
 
   @override
   Set<String> get sensitiveFields => _awsNeptuneClusterParameterGroupSensitive;

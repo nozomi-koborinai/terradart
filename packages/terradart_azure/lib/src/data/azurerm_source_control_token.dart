@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../source_control/azurerm_source_control_token.dart';
 
 /// Sensitive field paths for `azurerm_source_control_token`.
@@ -37,8 +38,6 @@ extension type const DataSourceControlTokenType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_source_control_token`.
 final class DataAzurermSourceControlToken extends Data {
-  static const String tfType = 'azurerm_source_control_token';
-
   DataAzurermSourceControlToken(
     super.localName, {
     required DataSourceControlTokenType type,
@@ -47,13 +46,15 @@ final class DataAzurermSourceControlToken extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'type': type});
 
+  static const String tfType = 'azurerm_source_control_token';
+
   @override
   Set<String> get sensitiveFields => _azurermSourceControlTokenSensitive;
 
   /// A reference to the `azurerm_source_control_token` this data source reads, for
   /// arguments typed `RefTo<AzurermSourceControlToken>`.
   RefTo<AzurermSourceControlToken> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermSourceControlToken>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

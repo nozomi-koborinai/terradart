@@ -70,8 +70,6 @@ final class DatasyncLocationS3Config {
 
 /// Factory wrapper for `aws_datasync_location_s3`.
 final class AwsDatasyncLocationS3 extends Resource {
-  static const String tfType = 'aws_datasync_location_s3';
-
   AwsDatasyncLocationS3(
     super.localName, {
     TfArg<List<String>>? agentArns,
@@ -97,6 +95,8 @@ final class AwsDatasyncLocationS3 extends Resource {
            's3_config': TfArg.literal(s3Config.encode()),
          },
        );
+
+  static const String tfType = 'aws_datasync_location_s3';
 
   @override
   Set<String> get sensitiveFields => _awsDatasyncLocationS3Sensitive;

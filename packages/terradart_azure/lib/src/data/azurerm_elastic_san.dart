@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../elastic/azurerm_elastic_san.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermElasticSanSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_elastic_san`.
 final class DataAzurermElasticSan extends Data {
-  static const String tfType = 'azurerm_elastic_san';
-
   DataAzurermElasticSan(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,14 @@ final class DataAzurermElasticSan extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_elastic_san';
+
   @override
   Set<String> get sensitiveFields => _azurermElasticSanSensitive;
 
   /// A reference to the `azurerm_elastic_san` this data source reads, for
   /// arguments typed `RefTo<AzurermElasticSan>`.
-  RefTo<AzurermElasticSan> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermElasticSan> get ref => refAs<AzurermElasticSan>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

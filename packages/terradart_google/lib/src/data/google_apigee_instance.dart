@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../apigee/google_apigee_instance.dart';
 
 /// Sensitive field paths for `google_apigee_instance`.
@@ -11,8 +12,6 @@ const Set<String> _googleApigeeInstanceSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleApigeeInstance extends Data {
-  static const String tfType = 'google_apigee_instance';
-
   DataGoogleApigeeInstance(
     super.localName, {
     required TfArg<String> name,
@@ -22,13 +21,14 @@ final class DataGoogleApigeeInstance extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name, 'org_id': orgId});
 
+  static const String tfType = 'google_apigee_instance';
+
   @override
   Set<String> get sensitiveFields => _googleApigeeInstanceSensitive;
 
   /// A reference to the `google_apigee_instance` this data source reads, for
   /// arguments typed `RefTo<GoogleApigeeInstance>`.
-  RefTo<GoogleApigeeInstance> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleApigeeInstance> get ref => refAs<GoogleApigeeInstance>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

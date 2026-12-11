@@ -17,8 +17,6 @@ const Set<String> _googleWorkbenchInstanceIamPolicySensitive = <String>{};
 /// Deferred with the never_apply Workbench instance (no apply-smoke
 /// quickstart).
 final class GoogleWorkbenchInstanceIamPolicy extends Resource {
-  static const String tfType = 'google_workbench_instance_iam_policy';
-
   GoogleWorkbenchInstanceIamPolicy(
     super.localName, {
     required RefTo<GoogleWorkbenchInstance> instance,
@@ -38,6 +36,8 @@ final class GoogleWorkbenchInstanceIamPolicy extends Resource {
            'project': ?(project ?? instance.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_workbench_instance_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleWorkbenchInstanceIamPolicySensitive;

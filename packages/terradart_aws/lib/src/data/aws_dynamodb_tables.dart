@@ -7,8 +7,6 @@ const Set<String> _awsDynamodbTablesSensitive = <String>{};
 
 /// Factory wrapper for `aws_dynamodb_tables`.
 final class DataAwsDynamodbTables extends Data {
-  static const String tfType = 'aws_dynamodb_tables';
-
   DataAwsDynamodbTables(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsDynamodbTables extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_dynamodb_tables';
 
   @override
   Set<String> get sensitiveFields => _awsDynamodbTablesSensitive;

@@ -61,8 +61,6 @@ extension type const DataflowJobOnDelete._(TfArg<String> _)
 /// Enable `dataflow.googleapis.com` before apply. [tempGcsLocation] and
 /// [templateGcsPath] must be GCS URLs the job can read/write.
 final class GoogleDataflowJob extends Resource {
-  static const String tfType = 'google_dataflow_job';
-
   GoogleDataflowJob(
     super.localName, {
     required TfArg<String> name,
@@ -116,6 +114,8 @@ final class GoogleDataflowJob extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataflow_job';
 
   @override
   Set<String> get sensitiveFields => _googleDataflowJobSensitive;

@@ -165,8 +165,6 @@ extension type const BackupDayOfWeek._(TfArg<String> _)
 /// `retention` is a Google `Duration` string (seconds-suffixed, up to
 /// nine fractional digits, e.g. `"86400s"`). Maximum 14 weeks.
 final class GoogleFirestoreBackupSchedule extends Resource {
-  static const String tfType = 'google_firestore_backup_schedule';
-
   GoogleFirestoreBackupSchedule(
     super.localName, {
     RefTo<GoogleFirestoreDatabase>? database,
@@ -186,6 +184,8 @@ final class GoogleFirestoreBackupSchedule extends Resource {
            recurrence.blockKey: TfArg.literal(recurrence.encode()),
          },
        );
+
+  static const String tfType = 'google_firestore_backup_schedule';
 
   @override
   Set<String> get sensitiveFields => _googleFirestoreBackupScheduleSensitive;

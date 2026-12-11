@@ -11,8 +11,6 @@ const Set<String> _azurermMysqlFlexibleDatabaseSensitive = <String>{};
 ///
 /// Manages a MySQL Database within a MySQL Flexible Server.
 final class AzurermMysqlFlexibleDatabase extends Resource {
-  static const String tfType = 'azurerm_mysql_flexible_database';
-
   AzurermMysqlFlexibleDatabase(
     super.localName, {
     required TfArg<String> charset,
@@ -34,6 +32,8 @@ final class AzurermMysqlFlexibleDatabase extends Resource {
            'server_name': serverName,
          },
        );
+
+  static const String tfType = 'azurerm_mysql_flexible_database';
 
   @override
   Set<String> get sensitiveFields => _azurermMysqlFlexibleDatabaseSensitive;

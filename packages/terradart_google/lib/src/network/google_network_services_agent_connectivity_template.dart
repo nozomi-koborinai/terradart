@@ -245,9 +245,6 @@ extension type const NetworkServicesAgentConnectivityTemplateAdditionalRoots._(
 ///
 /// AgentConnectivityTemplate represents a reusable network configuration.
 final class GoogleNetworkServicesAgentConnectivityTemplate extends Resource {
-  static const String tfType =
-      'google_network_services_agent_connectivity_template';
-
   GoogleNetworkServicesAgentConnectivityTemplate(
     super.localName, {
     required TfArg<String> agentConnectivityTemplateId,
@@ -281,6 +278,9 @@ final class GoogleNetworkServicesAgentConnectivityTemplate extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_network_services_agent_connectivity_template';
 
   @override
   Set<String> get sensitiveFields =>

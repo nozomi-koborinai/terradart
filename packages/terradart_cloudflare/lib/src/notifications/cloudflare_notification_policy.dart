@@ -804,8 +804,6 @@ final class NotificationPolicyWebhooks {
 /// - `Notifications Write` - `Observability Read` - `Observability Write` -
 /// `Zero Trust: PII Read`
 final class CloudflareNotificationPolicy extends Resource {
-  static const String tfType = 'cloudflare_notification_policy';
-
   CloudflareNotificationPolicy(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -833,6 +831,8 @@ final class CloudflareNotificationPolicy extends Resource {
            'mechanisms': TfArg.literal(mechanisms.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_notification_policy';
 
   @override
   Set<String> get sensitiveFields => _cloudflareNotificationPolicySensitive;

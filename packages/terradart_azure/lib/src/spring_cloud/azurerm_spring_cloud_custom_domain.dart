@@ -9,8 +9,6 @@ const Set<String> _azurermSpringCloudCustomDomainSensitive = <String>{};
 ///
 /// Manages an Azure Spring Cloud Custom Domain.
 final class AzurermSpringCloudCustomDomain extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_custom_domain';
-
   AzurermSpringCloudCustomDomain(
     super.localName, {
     TfArg<String>? certificateName,
@@ -30,6 +28,8 @@ final class AzurermSpringCloudCustomDomain extends Resource {
            'thumbprint': ?thumbprint,
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_custom_domain';
 
   @override
   Set<String> get sensitiveFields => _azurermSpringCloudCustomDomainSensitive;

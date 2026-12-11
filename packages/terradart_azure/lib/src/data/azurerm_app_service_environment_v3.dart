@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../app_service/azurerm_app_service_environment_v3.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermAppServiceEnvironmentV3Sensitive = <String>{};
 
 /// Factory wrapper for `azurerm_app_service_environment_v3`.
 final class DataAzurermAppServiceEnvironmentV3 extends Data {
-  static const String tfType = 'azurerm_app_service_environment_v3';
-
   DataAzurermAppServiceEnvironmentV3(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataAzurermAppServiceEnvironmentV3 extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_app_service_environment_v3';
+
   @override
   Set<String> get sensitiveFields => _azurermAppServiceEnvironmentV3Sensitive;
 
   /// A reference to the `azurerm_app_service_environment_v3` this data source reads, for
   /// arguments typed `RefTo<AzurermAppServiceEnvironmentV3>`.
   RefTo<AzurermAppServiceEnvironmentV3> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermAppServiceEnvironmentV3>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

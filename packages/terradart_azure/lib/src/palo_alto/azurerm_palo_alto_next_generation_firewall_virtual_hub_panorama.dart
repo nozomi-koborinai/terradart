@@ -201,9 +201,6 @@ final class PaloAltoNextGenerationFirewallVirtualHubPanoramaNetworkProfile {
 /// Factory wrapper for `azurerm_palo_alto_next_generation_firewall_virtual_hub_panorama`.
 final class AzurermPaloAltoNextGenerationFirewallVirtualHubPanorama
     extends Resource {
-  static const String tfType =
-      'azurerm_palo_alto_next_generation_firewall_virtual_hub_panorama';
-
   AzurermPaloAltoNextGenerationFirewallVirtualHubPanorama(
     super.localName, {
     required TfArg<String> location,
@@ -241,6 +238,9 @@ final class AzurermPaloAltoNextGenerationFirewallVirtualHubPanorama
            'network_profile': TfArg.literal(networkProfile.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_palo_alto_next_generation_firewall_virtual_hub_panorama';
 
   @override
   Set<String> get sensitiveFields =>

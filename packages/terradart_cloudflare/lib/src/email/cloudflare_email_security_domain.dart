@@ -28,8 +28,6 @@ extension type const EmailSecurityDomainFolder._(TfArg<String> _)
 ///
 /// - `Cloud Email Security: Read` - `Cloud Email Security: Write`
 final class CloudflareEmailSecurityDomain extends Resource {
-  static const String tfType = 'cloudflare_email_security_domain';
-
   CloudflareEmailSecurityDomain(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -65,6 +63,8 @@ final class CloudflareEmailSecurityDomain extends Resource {
            'transport': ?transport,
          },
        );
+
+  static const String tfType = 'cloudflare_email_security_domain';
 
   @override
   Set<String> get sensitiveFields => _cloudflareEmailSecurityDomainSensitive;

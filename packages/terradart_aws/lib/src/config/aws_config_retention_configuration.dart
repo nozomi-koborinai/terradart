@@ -7,8 +7,6 @@ const Set<String> _awsConfigRetentionConfigurationSensitive = <String>{};
 
 /// Factory wrapper for `aws_config_retention_configuration`.
 final class AwsConfigRetentionConfiguration extends Resource {
-  static const String tfType = 'aws_config_retention_configuration';
-
   AwsConfigRetentionConfiguration(
     super.localName, {
     TfArg<String>? region,
@@ -24,6 +22,8 @@ final class AwsConfigRetentionConfiguration extends Resource {
            'retention_period_in_days': retentionPeriodInDays,
          },
        );
+
+  static const String tfType = 'aws_config_retention_configuration';
 
   @override
   Set<String> get sensitiveFields => _awsConfigRetentionConfigurationSensitive;

@@ -228,8 +228,6 @@ extension type const ApphubApplicationType._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleApphubApplication extends Resource {
-  static const String tfType = 'google_apphub_application';
-
   GoogleApphubApplication(
     super.localName, {
     required TfArg<String> location,
@@ -258,6 +256,8 @@ final class GoogleApphubApplication extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_apphub_application';
 
   @override
   Set<String> get sensitiveFields => _googleApphubApplicationSensitive;

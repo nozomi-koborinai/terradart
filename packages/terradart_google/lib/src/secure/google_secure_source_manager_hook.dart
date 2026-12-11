@@ -57,8 +57,6 @@ final class SecureSourceManagerHookPushOption {
 /// [GoogleSecureSourceManagerInstance] (+ repository). Debt-only on
 /// `terradart-validate`. **Never** wire into apply-smoke.
 final class GoogleSecureSourceManagerHook extends Resource {
-  static const String tfType = 'google_secure_source_manager_hook';
-
   GoogleSecureSourceManagerHook(
     super.localName, {
     required TfArg<String> hookId,
@@ -91,6 +89,8 @@ final class GoogleSecureSourceManagerHook extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_secure_source_manager_hook';
 
   @override
   Set<String> get sensitiveFields => _googleSecureSourceManagerHookSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloud_build/google_cloudbuildv2_connection_iam_policy.dart';
 
 /// Sensitive field paths for `google_cloudbuildv2_connection_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleCloudbuildv2ConnectionIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleCloudbuildv2ConnectionIamPolicy extends Data {
-  static const String tfType = 'google_cloudbuildv2_connection_iam_policy';
-
   DataGoogleCloudbuildv2ConnectionIamPolicy(
     super.localName, {
     TfArg<String>? location,
@@ -26,6 +25,8 @@ final class DataGoogleCloudbuildv2ConnectionIamPolicy extends Data {
          argMap: {'location': ?location, 'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_cloudbuildv2_connection_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleCloudbuildv2ConnectionIamPolicySensitive;
@@ -33,7 +34,7 @@ final class DataGoogleCloudbuildv2ConnectionIamPolicy extends Data {
   /// A reference to the `google_cloudbuildv2_connection_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleCloudbuildv2ConnectionIamPolicy>`.
   RefTo<GoogleCloudbuildv2ConnectionIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleCloudbuildv2ConnectionIamPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -154,8 +154,6 @@ final class ProjectAuthPoliciesPasswordStrength {
 /// the configuration is set to its default too. Use one per project: two would
 /// overwrite each other.
 final class AppwriteProjectAuthPolicies extends Resource {
-  static const String tfType = 'appwrite_project_auth_policies';
-
   AppwriteProjectAuthPolicies(
     super.localName, {
     TfArg<bool>? denyAliasedEmail,
@@ -212,6 +210,8 @@ final class AppwriteProjectAuthPolicies extends Resource {
              'password_strength': TfArg.literal(passwordStrength.encode()),
          },
        );
+
+  static const String tfType = 'appwrite_project_auth_policies';
 
   @override
   Set<String> get sensitiveFields => _appwriteProjectAuthPoliciesSensitive;

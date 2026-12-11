@@ -100,9 +100,6 @@ final class SecretManagerRegionalSecretManagedRotationPasswordWo
 /// Secret Manager adds a new secret version containing the credentials and
 /// updates the password of the Cloud SQL database user.
 final class GoogleSecretManagerRegionalSecretManagedRotation extends Resource {
-  static const String tfType =
-      'google_secret_manager_regional_secret_managed_rotation';
-
   GoogleSecretManagerRegionalSecretManagedRotation(
     super.localName, {
     required TfArg<String> location,
@@ -125,6 +122,9 @@ final class GoogleSecretManagerRegionalSecretManagedRotation extends Resource {
            ),
          },
        );
+
+  static const String tfType =
+      'google_secret_manager_regional_secret_managed_rotation';
 
   @override
   Set<String> get sensitiveFields =>

@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_quicksight_analysis.dart' show DataAwsQuicksightAnalysis;
 export 'src/data/aws_quicksight_data_set.dart' show DataAwsQuicksightDataSet;
 export 'src/data/aws_quicksight_group.dart' show DataAwsQuicksightGroup;

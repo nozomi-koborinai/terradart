@@ -9,8 +9,6 @@ const Set<String> _awsTimestreamwriteDatabaseSensitive = <String>{};
 
 /// Factory wrapper for `aws_timestreamwrite_database`.
 final class AwsTimestreamwriteDatabase extends Resource {
-  static const String tfType = 'aws_timestreamwrite_database';
-
   AwsTimestreamwriteDatabase(
     super.localName, {
     required TfArg<String> databaseName,
@@ -30,6 +28,8 @@ final class AwsTimestreamwriteDatabase extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_timestreamwrite_database';
 
   @override
   Set<String> get sensitiveFields => _awsTimestreamwriteDatabaseSensitive;

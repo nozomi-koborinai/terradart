@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../security/cloudflare_user_agent_blocking_rule.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -38,8 +39,6 @@ final class DataUserAgentBlockingRuleFilter {
 ///
 /// - `Firewall Services Read` - `Firewall Services Write`
 final class DataCloudflareUserAgentBlockingRule extends Data {
-  static const String tfType = 'cloudflare_user_agent_blocking_rule';
-
   DataCloudflareUserAgentBlockingRule(
     super.localName, {
     TfArg<String>? uaRuleId,
@@ -57,13 +56,15 @@ final class DataCloudflareUserAgentBlockingRule extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_user_agent_blocking_rule';
+
   @override
   Set<String> get sensitiveFields => _cloudflareUserAgentBlockingRuleSensitive;
 
   /// A reference to the `cloudflare_user_agent_blocking_rule` this data source reads, for
   /// arguments typed `RefTo<CloudflareUserAgentBlockingRule>`.
   RefTo<CloudflareUserAgentBlockingRule> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareUserAgentBlockingRule>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -249,8 +249,6 @@ final class SesEventDestinationSnsDestination {
 
 /// Factory wrapper for `aws_ses_event_destination`.
 final class AwsSesEventDestination extends Resource {
-  static const String tfType = 'aws_ses_event_destination';
-
   AwsSesEventDestination(
     super.localName, {
     required TfArg<String> configurationSetName,
@@ -274,6 +272,8 @@ final class AwsSesEventDestination extends Resource {
            ...?target?.argMap,
          },
        );
+
+  static const String tfType = 'aws_ses_event_destination';
 
   @override
   Set<String> get sensitiveFields => _awsSesEventDestinationSensitive;

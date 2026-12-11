@@ -159,9 +159,6 @@ final class VirtualMachineScaleSetPacketCaptureStorageLocation {
 /// Configures Network Packet Capturing against a Virtual Machine Scale Set
 /// using a Network Watcher.
 final class AzurermVirtualMachineScaleSetPacketCapture extends Resource {
-  static const String tfType =
-      'azurerm_virtual_machine_scale_set_packet_capture';
-
   AzurermVirtualMachineScaleSetPacketCapture(
     super.localName, {
     TfArg<num>? maximumBytesPerPacket,
@@ -194,6 +191,9 @@ final class AzurermVirtualMachineScaleSetPacketCapture extends Resource {
            'storage_location': TfArg.literal(storageLocation.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_virtual_machine_scale_set_packet_capture';
 
   @override
   Set<String> get sensitiveFields =>

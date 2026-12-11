@@ -7,8 +7,6 @@ const Set<String> _awsIvsPlaybackKeyPairSensitive = <String>{};
 
 /// Factory wrapper for `aws_ivs_playback_key_pair`.
 final class AwsIvsPlaybackKeyPair extends Resource {
-  static const String tfType = 'aws_ivs_playback_key_pair';
-
   AwsIvsPlaybackKeyPair(
     super.localName, {
     TfArg<String>? name,
@@ -28,6 +26,8 @@ final class AwsIvsPlaybackKeyPair extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_ivs_playback_key_pair';
 
   @override
   Set<String> get sensitiveFields => _awsIvsPlaybackKeyPairSensitive;

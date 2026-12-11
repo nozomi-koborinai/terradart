@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../glue/aws_glue_registry.dart';
 
 /// Sensitive field paths for `aws_glue_registry`.
@@ -8,8 +9,6 @@ const Set<String> _awsGlueRegistrySensitive = <String>{};
 
 /// Factory wrapper for `aws_glue_registry`.
 final class DataAwsGlueRegistry extends Data {
-  static const String tfType = 'aws_glue_registry';
-
   DataAwsGlueRegistry(
     super.localName, {
     required TfArg<String> name,
@@ -19,13 +18,14 @@ final class DataAwsGlueRegistry extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name, 'region': ?region});
 
+  static const String tfType = 'aws_glue_registry';
+
   @override
   Set<String> get sensitiveFields => _awsGlueRegistrySensitive;
 
   /// A reference to the `aws_glue_registry` this data source reads, for
   /// arguments typed `RefTo<AwsGlueRegistry>`.
-  RefTo<AwsGlueRegistry> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsGlueRegistry> get ref => refAs<AwsGlueRegistry>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

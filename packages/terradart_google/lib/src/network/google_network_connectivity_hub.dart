@@ -55,8 +55,6 @@ extension type const NetworkConnectivityHubPresetTopology._(TfArg<String> _)
 ///
 /// The NetworkConnectivity Hub resource
 final class GoogleNetworkConnectivityHub extends Resource {
-  static const String tfType = 'google_network_connectivity_hub';
-
   GoogleNetworkConnectivityHub(
     super.localName, {
     TfArg<String>? name,
@@ -82,6 +80,8 @@ final class GoogleNetworkConnectivityHub extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_connectivity_hub';
 
   @override
   Set<String> get sensitiveFields => _googleNetworkConnectivityHubSensitive;

@@ -238,8 +238,6 @@ final class DataLineageOpenLineageJobFieldInput {
 
 /// Factory wrapper for `google_data_lineage_open_lineage_job`.
 final class GoogleDataLineageOpenLineageJob extends Resource {
-  static const String tfType = 'google_data_lineage_open_lineage_job';
-
   GoogleDataLineageOpenLineageJob(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -265,6 +263,8 @@ final class GoogleDataLineageOpenLineageJob extends Resource {
              'output': TfArg.literal([for (final e in output) e.encode()]),
          },
        );
+
+  static const String tfType = 'google_data_lineage_open_lineage_job';
 
   @override
   Set<String> get sensitiveFields => _googleDataLineageOpenLineageJobSensitive;

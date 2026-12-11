@@ -10,8 +10,6 @@ const Set<String> _azurermManagementGroupPolicyRemediationSensitive =
 ///
 /// Manages an Azure Management Group Policy Remediation.
 final class AzurermManagementGroupPolicyRemediation extends Resource {
-  static const String tfType = 'azurerm_management_group_policy_remediation';
-
   AzurermManagementGroupPolicyRemediation(
     super.localName, {
     TfArg<num>? failurePercentage,
@@ -39,6 +37,8 @@ final class AzurermManagementGroupPolicyRemediation extends Resource {
            'resource_count': ?resourceCount,
          },
        );
+
+  static const String tfType = 'azurerm_management_group_policy_remediation';
 
   @override
   Set<String> get sensitiveFields =>

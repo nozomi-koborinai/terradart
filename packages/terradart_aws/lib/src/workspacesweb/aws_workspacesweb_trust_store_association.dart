@@ -7,8 +7,6 @@ const Set<String> _awsWorkspaceswebTrustStoreAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_workspacesweb_trust_store_association`.
 final class AwsWorkspaceswebTrustStoreAssociation extends Resource {
-  static const String tfType = 'aws_workspacesweb_trust_store_association';
-
   AwsWorkspaceswebTrustStoreAssociation(
     super.localName, {
     required TfArg<String> portalArn,
@@ -26,6 +24,8 @@ final class AwsWorkspaceswebTrustStoreAssociation extends Resource {
            'trust_store_arn': trustStoreArn,
          },
        );
+
+  static const String tfType = 'aws_workspacesweb_trust_store_association';
 
   @override
   Set<String> get sensitiveFields =>

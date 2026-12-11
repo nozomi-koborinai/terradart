@@ -1,7 +1,8 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
-import '../project/google_api.dart' show GoogleApi;
 import 'package:terradart_core/terradart_core.dart';
+
+import '../project/google_api.dart' show GoogleApi;
 import '../project/google_project_service.dart';
 
 /// Sensitive field paths for `google_project_service`.
@@ -12,8 +13,6 @@ const Set<String> _googleProjectServiceSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleProjectService extends Data {
-  static const String tfType = 'google_project_service';
-
   DataGoogleProjectService(
     super.localName, {
     TfArg<String>? project,
@@ -26,13 +25,14 @@ final class DataGoogleProjectService extends Data {
          argMap: {'project': ?project, 'service': service},
        );
 
+  static const String tfType = 'google_project_service';
+
   @override
   Set<String> get sensitiveFields => _googleProjectServiceSensitive;
 
   /// A reference to the `google_project_service` this data source reads, for
   /// arguments typed `RefTo<GoogleProjectService>`.
-  RefTo<GoogleProjectService> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleProjectService> get ref => refAs<GoogleProjectService>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

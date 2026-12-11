@@ -7,8 +7,6 @@ const Set<String> _awsArcregionswitchRoute53HealthChecksSensitive = <String>{};
 
 /// Factory wrapper for `aws_arcregionswitch_route53_health_checks`.
 final class DataAwsArcregionswitchRoute53HealthChecks extends Data {
-  static const String tfType = 'aws_arcregionswitch_route53_health_checks';
-
   DataAwsArcregionswitchRoute53HealthChecks(
     super.localName, {
     required TfArg<String> planArn,
@@ -20,6 +18,8 @@ final class DataAwsArcregionswitchRoute53HealthChecks extends Data {
          terraformType: tfType,
          argMap: {'plan_arn': planArn, 'region': ?region},
        );
+
+  static const String tfType = 'aws_arcregionswitch_route53_health_checks';
 
   @override
   Set<String> get sensitiveFields =>

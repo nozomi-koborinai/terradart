@@ -12,9 +12,6 @@ _azurermSystemCenterVirtualMachineManagerVirtualMachineTemplateSensitive =
 /// Factory wrapper for `azurerm_system_center_virtual_machine_manager_virtual_machine_template`.
 final class AzurermSystemCenterVirtualMachineManagerVirtualMachineTemplate
     extends Resource {
-  static const String tfType =
-      'azurerm_system_center_virtual_machine_manager_virtual_machine_template';
-
   AzurermSystemCenterVirtualMachineManagerVirtualMachineTemplate(
     super.localName, {
     required TfArg<String> customLocationId,
@@ -40,6 +37,9 @@ final class AzurermSystemCenterVirtualMachineManagerVirtualMachineTemplate
            'tags': ?tags,
          },
        );
+
+  static const String tfType =
+      'azurerm_system_center_virtual_machine_manager_virtual_machine_template';
 
   @override
   Set<String> get sensitiveFields =>

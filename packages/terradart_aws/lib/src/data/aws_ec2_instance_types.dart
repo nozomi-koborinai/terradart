@@ -25,8 +25,6 @@ final class DataEc2InstanceTypesFilter {
 
 /// Factory wrapper for `aws_ec2_instance_types`.
 final class DataAwsEc2InstanceTypes extends Data {
-  static const String tfType = 'aws_ec2_instance_types';
-
   DataAwsEc2InstanceTypes(
     super.localName, {
     TfArg<String>? region,
@@ -42,6 +40,8 @@ final class DataAwsEc2InstanceTypes extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ec2_instance_types';
 
   @override
   Set<String> get sensitiveFields => _awsEc2InstanceTypesSensitive;

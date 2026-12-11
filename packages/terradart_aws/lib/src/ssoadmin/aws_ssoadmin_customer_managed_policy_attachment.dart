@@ -29,9 +29,6 @@ final class SsoadminCustomerManagedPolicyAttachmentCustomerManagedPolicyReferenc
 
 /// Factory wrapper for `aws_ssoadmin_customer_managed_policy_attachment`.
 final class AwsSsoadminCustomerManagedPolicyAttachment extends Resource {
-  static const String tfType =
-      'aws_ssoadmin_customer_managed_policy_attachment';
-
   AwsSsoadminCustomerManagedPolicyAttachment(
     super.localName, {
     required TfArg<String> instanceArn,
@@ -54,6 +51,9 @@ final class AwsSsoadminCustomerManagedPolicyAttachment extends Resource {
            ),
          },
        );
+
+  static const String tfType =
+      'aws_ssoadmin_customer_managed_policy_attachment';
 
   @override
   Set<String> get sensitiveFields =>

@@ -551,8 +551,6 @@ final class WorkspacesDirectoryWorkspaceCreationProperties {
 
 /// Factory wrapper for `aws_workspaces_directory`.
 final class AwsWorkspacesDirectory extends Resource {
-  static const String tfType = 'aws_workspaces_directory';
-
   AwsWorkspacesDirectory(
     super.localName, {
     TfArg<String>? directoryId,
@@ -613,6 +611,8 @@ final class AwsWorkspacesDirectory extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_workspaces_directory';
 
   @override
   Set<String> get sensitiveFields => _awsWorkspacesDirectorySensitive;

@@ -49,8 +49,6 @@ extension type const MemorydbMultiRegionClusterUpdateStrategy._(TfArg<String> _)
 
 /// Factory wrapper for `aws_memorydb_multi_region_cluster`.
 final class AwsMemorydbMultiRegionCluster extends Resource {
-  static const String tfType = 'aws_memorydb_multi_region_cluster';
-
   AwsMemorydbMultiRegionCluster(
     super.localName, {
     TfArg<String>? description,
@@ -84,6 +82,8 @@ final class AwsMemorydbMultiRegionCluster extends Resource {
            'update_strategy': ?updateStrategy,
          },
        );
+
+  static const String tfType = 'aws_memorydb_multi_region_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsMemorydbMultiRegionClusterSensitive;

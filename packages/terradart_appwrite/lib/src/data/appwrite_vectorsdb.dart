@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../vectorsdb/appwrite_vectorsdb.dart';
+
 import '../project/appwrite_project.dart' show AppwriteProject;
+import '../vectorsdb/appwrite_vectorsdb.dart';
 
 /// Sensitive field paths for `appwrite_vectorsdb`.
 const Set<String> _appwriteVectorsdbSensitive = <String>{};
@@ -11,8 +12,6 @@ const Set<String> _appwriteVectorsdbSensitive = <String>{};
 ///
 /// Fetches an Appwrite VectorsDB database by ID.
 final class DataAppwriteVectorsdb extends Data {
-  static const String tfType = 'appwrite_vectorsdb';
-
   DataAppwriteVectorsdb(
     super.localName, {
     required TfArg<String> id,
@@ -25,13 +24,14 @@ final class DataAppwriteVectorsdb extends Data {
          argMap: {'id': id, 'project_id': ?projectId?.encodeAs('id')},
        );
 
+  static const String tfType = 'appwrite_vectorsdb';
+
   @override
   Set<String> get sensitiveFields => _appwriteVectorsdbSensitive;
 
   /// A reference to the `appwrite_vectorsdb` this data source reads, for
   /// arguments typed `RefTo<AppwriteVectorsdb>`.
-  RefTo<AppwriteVectorsdb> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AppwriteVectorsdb> get ref => refAs<AppwriteVectorsdb>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

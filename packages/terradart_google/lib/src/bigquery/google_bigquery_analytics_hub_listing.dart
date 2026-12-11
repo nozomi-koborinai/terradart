@@ -337,8 +337,6 @@ final class BigqueryAnalyticsHubListingRestrictedExportConfig {
 ///
 /// A Bigquery Analytics Hub data exchange listing
 final class GoogleBigqueryAnalyticsHubListing extends Resource {
-  static const String tfType = 'google_bigquery_analytics_hub_listing';
-
   GoogleBigqueryAnalyticsHubListing(
     super.localName, {
     TfArg<bool>? allowOnlyMetadataSharing,
@@ -394,6 +392,8 @@ final class GoogleBigqueryAnalyticsHubListing extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_bigquery_analytics_hub_listing';
 
   @override
   Set<String> get sensitiveFields =>

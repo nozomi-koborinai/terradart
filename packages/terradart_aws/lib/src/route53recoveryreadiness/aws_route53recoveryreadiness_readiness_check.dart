@@ -8,8 +8,6 @@ const Set<String> _awsRoute53recoveryreadinessReadinessCheckSensitive =
 
 /// Factory wrapper for `aws_route53recoveryreadiness_readiness_check`.
 final class AwsRoute53recoveryreadinessReadinessCheck extends Resource {
-  static const String tfType = 'aws_route53recoveryreadiness_readiness_check';
-
   AwsRoute53recoveryreadinessReadinessCheck(
     super.localName, {
     required TfArg<String> readinessCheckName,
@@ -27,6 +25,8 @@ final class AwsRoute53recoveryreadinessReadinessCheck extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_route53recoveryreadiness_readiness_check';
 
   @override
   Set<String> get sensitiveFields =>

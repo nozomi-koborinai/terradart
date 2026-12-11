@@ -7,8 +7,6 @@ const Set<String> _awsFisExperimentTemplatesSensitive = <String>{};
 
 /// Factory wrapper for `aws_fis_experiment_templates`.
 final class DataAwsFisExperimentTemplates extends Data {
-  static const String tfType = 'aws_fis_experiment_templates';
-
   DataAwsFisExperimentTemplates(
     super.localName, {
     TfArg<String>? region,
@@ -17,6 +15,8 @@ final class DataAwsFisExperimentTemplates extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region, 'tags': ?tags});
+
+  static const String tfType = 'aws_fis_experiment_templates';
 
   @override
   Set<String> get sensitiveFields => _awsFisExperimentTemplatesSensitive;

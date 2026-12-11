@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../beyondcorp/google_beyondcorp_security_gateway_application_iam_policy.dart';
 
 /// Sensitive field paths for `google_beyondcorp_security_gateway_application_iam_policy`.
@@ -13,9 +14,6 @@ _googleBeyondcorpSecurityGatewayApplicationIamPolicySensitive = <String>{};
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleBeyondcorpSecurityGatewayApplicationIamPolicy
     extends Data {
-  static const String tfType =
-      'google_beyondcorp_security_gateway_application_iam_policy';
-
   DataGoogleBeyondcorpSecurityGatewayApplicationIamPolicy(
     super.localName, {
     required TfArg<String> applicationId,
@@ -33,6 +31,9 @@ final class DataGoogleBeyondcorpSecurityGatewayApplicationIamPolicy
          },
        );
 
+  static const String tfType =
+      'google_beyondcorp_security_gateway_application_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleBeyondcorpSecurityGatewayApplicationIamPolicySensitive;
@@ -40,7 +41,7 @@ final class DataGoogleBeyondcorpSecurityGatewayApplicationIamPolicy
   /// A reference to the `google_beyondcorp_security_gateway_application_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleBeyondcorpSecurityGatewayApplicationIamPolicy>`.
   RefTo<GoogleBeyondcorpSecurityGatewayApplicationIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleBeyondcorpSecurityGatewayApplicationIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

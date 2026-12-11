@@ -37,9 +37,6 @@ final class PrivatecaCertificateTemplateIamMemberCondition {
 
 /// Factory wrapper for `google_privateca_certificate_template_iam_member`.
 final class GooglePrivatecaCertificateTemplateIamMember extends Resource {
-  static const String tfType =
-      'google_privateca_certificate_template_iam_member';
-
   GooglePrivatecaCertificateTemplateIamMember(
     super.localName, {
     required RefTo<GooglePrivatecaCertificateTemplate> certificateTemplate,
@@ -64,6 +61,9 @@ final class GooglePrivatecaCertificateTemplateIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType =
+      'google_privateca_certificate_template_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

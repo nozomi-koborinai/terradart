@@ -34,8 +34,6 @@ extension type const StorageMoverSourceEndpointNfsVersion._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_storage_mover_source_endpoint`.
 final class AzurermStorageMoverSourceEndpoint extends Resource {
-  static const String tfType = 'azurerm_storage_mover_source_endpoint';
-
   AzurermStorageMoverSourceEndpoint(
     super.localName, {
     TfArg<String>? description,
@@ -59,6 +57,8 @@ final class AzurermStorageMoverSourceEndpoint extends Resource {
            'storage_mover_id': storageMoverId,
          },
        );
+
+  static const String tfType = 'azurerm_storage_mover_source_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

@@ -28,8 +28,6 @@ final class EmrBlockPublicAccessConfigurationPermittedPublicSecurityGroupRuleRan
 
 /// Factory wrapper for `aws_emr_block_public_access_configuration`.
 final class AwsEmrBlockPublicAccessConfiguration extends Resource {
-  static const String tfType = 'aws_emr_block_public_access_configuration';
-
   AwsEmrBlockPublicAccessConfiguration(
     super.localName, {
     required TfArg<bool> blockPublicSecurityGroupRules,
@@ -54,6 +52,8 @@ final class AwsEmrBlockPublicAccessConfiguration extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_emr_block_public_access_configuration';
 
   @override
   Set<String> get sensitiveFields =>

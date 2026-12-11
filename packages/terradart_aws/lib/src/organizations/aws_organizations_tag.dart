@@ -7,8 +7,6 @@ const Set<String> _awsOrganizationsTagSensitive = <String>{};
 
 /// Factory wrapper for `aws_organizations_tag`.
 final class AwsOrganizationsTag extends Resource {
-  static const String tfType = 'aws_organizations_tag';
-
   AwsOrganizationsTag(
     super.localName, {
     required TfArg<String> key,
@@ -22,6 +20,8 @@ final class AwsOrganizationsTag extends Resource {
          terraformType: tfType,
          argMap: {'key': key, 'resource_id': resourceId, 'value': value},
        );
+
+  static const String tfType = 'aws_organizations_tag';
 
   @override
   Set<String> get sensitiveFields => _awsOrganizationsTagSensitive;

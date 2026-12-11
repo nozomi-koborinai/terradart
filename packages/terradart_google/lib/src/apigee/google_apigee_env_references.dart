@@ -39,8 +39,6 @@ extension type const ApigeeEnvReferencesResourceType._(TfArg<String> _)
 /// requires a never_apply [GoogleApigeeEnvironment]. Debt-only on
 /// `terradart-validate`. **Never** wire into apply-smoke.
 final class GoogleApigeeEnvReferences extends Resource {
-  static const String tfType = 'google_apigee_env_references';
-
   GoogleApigeeEnvReferences(
     super.localName, {
     required TfArg<String> name,
@@ -62,6 +60,8 @@ final class GoogleApigeeEnvReferences extends Resource {
            'description': ?description,
          },
        );
+
+  static const String tfType = 'google_apigee_env_references';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeEnvReferencesSensitive;

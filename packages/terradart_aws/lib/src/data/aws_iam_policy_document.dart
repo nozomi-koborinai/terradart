@@ -130,8 +130,6 @@ final class DataIamPolicyDocumentPrincipals {
 /// Each [DataIamPolicyDocumentStatement] carries `actions`, `resources`,
 /// `effect`, and typed `principals` / `condition` blocks.
 final class DataAwsIamPolicyDocument extends Data {
-  static const String tfType = 'aws_iam_policy_document';
-
   DataAwsIamPolicyDocument(
     super.localName, {
     TfArg<String>? overrideJson,
@@ -159,6 +157,8 @@ final class DataAwsIamPolicyDocument extends Data {
              ]),
          },
        );
+
+  static const String tfType = 'aws_iam_policy_document';
 
   @override
   Set<String> get sensitiveFields => _awsIamPolicyDocumentSensitive;

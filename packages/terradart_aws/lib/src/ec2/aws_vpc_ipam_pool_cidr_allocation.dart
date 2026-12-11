@@ -78,8 +78,6 @@ final class VpcIpamPoolCidrAllocationCidrNetmaskLength
 
 /// Factory wrapper for `aws_vpc_ipam_pool_cidr_allocation`.
 final class AwsVpcIpamPoolCidrAllocation extends Resource {
-  static const String tfType = 'aws_vpc_ipam_pool_cidr_allocation';
-
   AwsVpcIpamPoolCidrAllocation(
     super.localName, {
     VpcIpamPoolCidrAllocationCidr? cidr,
@@ -103,6 +101,8 @@ final class AwsVpcIpamPoolCidrAllocation extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_vpc_ipam_pool_cidr_allocation';
 
   @override
   Set<String> get sensitiveFields => _awsVpcIpamPoolCidrAllocationSensitive;

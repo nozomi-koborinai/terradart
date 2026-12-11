@@ -20,9 +20,6 @@ const Set<String> _googleComputeOrganizationSecurityPolicyAssociationSensitive =
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleComputeOrganizationSecurityPolicyAssociation
     extends Resource {
-  static const String tfType =
-      'google_compute_organization_security_policy_association';
-
   GoogleComputeOrganizationSecurityPolicyAssociation(
     super.localName, {
     required TfArg<String> attachmentId,
@@ -46,6 +43,9 @@ final class GoogleComputeOrganizationSecurityPolicyAssociation
            'policy_id': policyId.encodeAs('id'),
          },
        );
+
+  static const String tfType =
+      'google_compute_organization_security_policy_association';
 
   @override
   Set<String> get sensitiveFields =>

@@ -35,8 +35,6 @@ extension type const LocationTrackerPositionFiltering._(TfArg<String> _)
 
 /// Factory wrapper for `aws_location_tracker`.
 final class AwsLocationTracker extends Resource {
-  static const String tfType = 'aws_location_tracker';
-
   AwsLocationTracker(
     super.localName, {
     TfArg<String>? description,
@@ -60,6 +58,8 @@ final class AwsLocationTracker extends Resource {
            'tracker_name': trackerName,
          },
        );
+
+  static const String tfType = 'aws_location_tracker';
 
   @override
   Set<String> get sensitiveFields => _awsLocationTrackerSensitive;

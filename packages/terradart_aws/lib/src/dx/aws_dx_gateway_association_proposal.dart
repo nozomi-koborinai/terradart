@@ -7,8 +7,6 @@ const Set<String> _awsDxGatewayAssociationProposalSensitive = <String>{};
 
 /// Factory wrapper for `aws_dx_gateway_association_proposal`.
 final class AwsDxGatewayAssociationProposal extends Resource {
-  static const String tfType = 'aws_dx_gateway_association_proposal';
-
   AwsDxGatewayAssociationProposal(
     super.localName, {
     TfArg<List<String>>? allowedPrefixes,
@@ -30,6 +28,8 @@ final class AwsDxGatewayAssociationProposal extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_dx_gateway_association_proposal';
 
   @override
   Set<String> get sensitiveFields => _awsDxGatewayAssociationProposalSensitive;

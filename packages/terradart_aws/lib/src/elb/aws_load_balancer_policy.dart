@@ -25,8 +25,6 @@ final class LoadBalancerPolicyAttribute {
 
 /// Factory wrapper for `aws_load_balancer_policy`.
 final class AwsLoadBalancerPolicy extends Resource {
-  static const String tfType = 'aws_load_balancer_policy';
-
   AwsLoadBalancerPolicy(
     super.localName, {
     required TfArg<String> loadBalancerName,
@@ -51,6 +49,8 @@ final class AwsLoadBalancerPolicy extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_load_balancer_policy';
 
   @override
   Set<String> get sensitiveFields => _awsLoadBalancerPolicySensitive;

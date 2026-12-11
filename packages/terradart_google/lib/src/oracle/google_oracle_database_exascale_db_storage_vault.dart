@@ -99,9 +99,6 @@ final class OracleDatabaseExascaleDbStorageVaultTimeZone {
 /// Enable `oracledatabase.googleapis.com` before apply. Pair with
 /// [GoogleOracleDatabaseExadbVmCluster] via `properties.exascale_db_storage_vault`.
 final class GoogleOracleDatabaseExascaleDbStorageVault extends Resource {
-  static const String tfType =
-      'google_oracle_database_exascale_db_storage_vault';
-
   GoogleOracleDatabaseExascaleDbStorageVault(
     super.localName, {
     required TfArg<String> location,
@@ -129,6 +126,9 @@ final class GoogleOracleDatabaseExascaleDbStorageVault extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_oracle_database_exascale_db_storage_vault';
 
   @override
   Set<String> get sensitiveFields =>

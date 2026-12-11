@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../dns/cloudflare_dns_firewall.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../dns/cloudflare_dns_firewall.dart';
 
 /// Sensitive field paths for `cloudflare_dns_firewall`.
 const Set<String> _cloudflareDnsFirewallSensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _cloudflareDnsFirewallSensitive = <String>{};
 ///
 /// - `DNS Firewall Read` - `DNS Firewall Write`
 final class DataCloudflareDnsFirewall extends Data {
-  static const String tfType = 'cloudflare_dns_firewall';
-
   DataCloudflareDnsFirewall(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -30,13 +29,14 @@ final class DataCloudflareDnsFirewall extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_dns_firewall';
+
   @override
   Set<String> get sensitiveFields => _cloudflareDnsFirewallSensitive;
 
   /// A reference to the `cloudflare_dns_firewall` this data source reads, for
   /// arguments typed `RefTo<CloudflareDnsFirewall>`.
-  RefTo<CloudflareDnsFirewall> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareDnsFirewall> get ref => refAs<CloudflareDnsFirewall>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

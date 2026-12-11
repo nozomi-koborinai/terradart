@@ -10,9 +10,6 @@ const Set<String> _awsEc2LocalGatewayRouteTableVpcAssociationSensitive =
 
 /// Factory wrapper for `aws_ec2_local_gateway_route_table_vpc_association`.
 final class AwsEc2LocalGatewayRouteTableVpcAssociation extends Resource {
-  static const String tfType =
-      'aws_ec2_local_gateway_route_table_vpc_association';
-
   AwsEc2LocalGatewayRouteTableVpcAssociation(
     super.localName, {
     required TfArg<String> localGatewayRouteTableId,
@@ -32,6 +29,9 @@ final class AwsEc2LocalGatewayRouteTableVpcAssociation extends Resource {
            'vpc_id': vpcId.encodeAs('id'),
          },
        );
+
+  static const String tfType =
+      'aws_ec2_local_gateway_route_table_vpc_association';
 
   @override
   Set<String> get sensitiveFields =>

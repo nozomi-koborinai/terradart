@@ -11,9 +11,6 @@ _azurermSentinelAlertRuleMachineLearningBehaviorAnalyticsSensitive = <String>{};
 /// Manages a Sentinel Machine Learning Behavior Analytics Alert Rule.
 final class AzurermSentinelAlertRuleMachineLearningBehaviorAnalytics
     extends Resource {
-  static const String tfType =
-      'azurerm_sentinel_alert_rule_machine_learning_behavior_analytics';
-
   AzurermSentinelAlertRuleMachineLearningBehaviorAnalytics(
     super.localName, {
     required TfArg<String> alertRuleTemplateGuid,
@@ -33,6 +30,9 @@ final class AzurermSentinelAlertRuleMachineLearningBehaviorAnalytics
            'name': name,
          },
        );
+
+  static const String tfType =
+      'azurerm_sentinel_alert_rule_machine_learning_behavior_analytics';
 
   @override
   Set<String> get sensitiveFields =>

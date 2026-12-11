@@ -409,9 +409,6 @@ final class MonitorAlertProcessingRuleSuppressionWeekly {
 
 /// Factory wrapper for `azurerm_monitor_alert_processing_rule_suppression`.
 final class AzurermMonitorAlertProcessingRuleSuppression extends Resource {
-  static const String tfType =
-      'azurerm_monitor_alert_processing_rule_suppression';
-
   AzurermMonitorAlertProcessingRuleSuppression(
     super.localName, {
     TfArg<String>? description,
@@ -440,6 +437,9 @@ final class AzurermMonitorAlertProcessingRuleSuppression extends Resource {
            if (schedule != null) 'schedule': TfArg.literal(schedule.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_monitor_alert_processing_rule_suppression';
 
   @override
   Set<String> get sensitiveFields =>

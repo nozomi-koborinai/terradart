@@ -11,8 +11,6 @@ const Set<String> _azurermDnsPtrRecordSensitive = <String>{};
 ///
 /// Enables you to manage DNS PTR Records within Azure DNS.
 final class AzurermDnsPtrRecord extends Resource {
-  static const String tfType = 'azurerm_dns_ptr_record';
-
   AzurermDnsPtrRecord(
     super.localName, {
     required TfArg<String> name,
@@ -36,6 +34,8 @@ final class AzurermDnsPtrRecord extends Resource {
            'zone_name': zoneName,
          },
        );
+
+  static const String tfType = 'azurerm_dns_ptr_record';
 
   @override
   Set<String> get sensitiveFields => _azurermDnsPtrRecordSensitive;

@@ -147,8 +147,6 @@ extension type const DedicatedHostSkuName._(TfArg<String> _)
 ///
 /// Manage a Dedicated Host within a Dedicated Host Group.
 final class AzurermDedicatedHost extends Resource {
-  static const String tfType = 'azurerm_dedicated_host';
-
   AzurermDedicatedHost(
     super.localName, {
     TfArg<bool>? autoReplaceOnFailure,
@@ -176,6 +174,8 @@ final class AzurermDedicatedHost extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_dedicated_host';
 
   @override
   Set<String> get sensitiveFields => _azurermDedicatedHostSensitive;

@@ -47,8 +47,6 @@ extension type const CosmosdbSqlTriggerType._(TfArg<String> _)
 ///
 /// Manages an SQL Trigger.
 final class AzurermCosmosdbSqlTrigger extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_sql_trigger';
-
   AzurermCosmosdbSqlTrigger(
     super.localName, {
     required TfArg<String> body,
@@ -70,6 +68,8 @@ final class AzurermCosmosdbSqlTrigger extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'azurerm_cosmosdb_sql_trigger';
 
   @override
   Set<String> get sensitiveFields => _azurermCosmosdbSqlTriggerSensitive;

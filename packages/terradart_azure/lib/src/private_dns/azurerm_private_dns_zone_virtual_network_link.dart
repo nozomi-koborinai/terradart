@@ -40,8 +40,6 @@ extension type const PrivateDnsZoneVirtualNetworkLinkResolutionPolicy._(
 /// enable DNS resolution and registration inside Azure Virtual Networks using
 /// Azure Private DNS.
 final class AzurermPrivateDnsZoneVirtualNetworkLink extends Resource {
-  static const String tfType = 'azurerm_private_dns_zone_virtual_network_link';
-
   AzurermPrivateDnsZoneVirtualNetworkLink(
     super.localName, {
     required TfArg<String> name,
@@ -65,6 +63,8 @@ final class AzurermPrivateDnsZoneVirtualNetworkLink extends Resource {
            'virtual_network_id': virtualNetworkId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'azurerm_private_dns_zone_virtual_network_link';
 
   @override
   Set<String> get sensitiveFields =>

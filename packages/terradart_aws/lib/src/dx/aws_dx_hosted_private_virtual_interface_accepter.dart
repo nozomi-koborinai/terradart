@@ -79,9 +79,6 @@ final class DxHostedPrivateVirtualInterfaceAccepterVpnGatewayId
 
 /// Factory wrapper for `aws_dx_hosted_private_virtual_interface_accepter`.
 final class AwsDxHostedPrivateVirtualInterfaceAccepter extends Resource {
-  static const String tfType =
-      'aws_dx_hosted_private_virtual_interface_accepter';
-
   AwsDxHostedPrivateVirtualInterfaceAccepter(
     super.localName, {
     required DxHostedPrivateVirtualInterfaceAccepterGatewayId gatewayId,
@@ -105,6 +102,9 @@ final class AwsDxHostedPrivateVirtualInterfaceAccepter extends Resource {
            'virtual_interface_id': virtualInterfaceId,
          },
        );
+
+  static const String tfType =
+      'aws_dx_hosted_private_virtual_interface_accepter';
 
   @override
   Set<String> get sensitiveFields =>

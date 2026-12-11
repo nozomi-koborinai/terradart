@@ -7,8 +7,6 @@ const Set<String> _awsLicensemanagerAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_licensemanager_association`.
 final class AwsLicensemanagerAssociation extends Resource {
-  static const String tfType = 'aws_licensemanager_association';
-
   AwsLicensemanagerAssociation(
     super.localName, {
     required TfArg<String> licenseConfigurationArn,
@@ -26,6 +24,8 @@ final class AwsLicensemanagerAssociation extends Resource {
            'resource_arn': resourceArn,
          },
        );
+
+  static const String tfType = 'aws_licensemanager_association';
 
   @override
   Set<String> get sensitiveFields => _awsLicensemanagerAssociationSensitive;

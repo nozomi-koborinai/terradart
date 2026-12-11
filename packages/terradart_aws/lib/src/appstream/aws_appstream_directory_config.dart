@@ -77,8 +77,6 @@ final class AppstreamDirectoryConfigServiceAccountCredentials {
 
 /// Factory wrapper for `aws_appstream_directory_config`.
 final class AwsAppstreamDirectoryConfig extends Resource {
-  static const String tfType = 'aws_appstream_directory_config';
-
   AwsAppstreamDirectoryConfig(
     super.localName, {
     required TfArg<String> directoryName,
@@ -108,6 +106,8 @@ final class AwsAppstreamDirectoryConfig extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'aws_appstream_directory_config';
 
   @override
   Set<String> get sensitiveFields => _awsAppstreamDirectoryConfigSensitive;

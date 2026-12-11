@@ -39,8 +39,6 @@ extension type const DiscoveryEngineSchemaLocation._(TfArg<String> _)
 /// config; query SKUs fire only on Search API requests and Data Index
 /// bills indexed GiB. This factory never queries or ingests documents.
 final class GoogleDiscoveryEngineSchema extends Resource {
-  static const String tfType = 'google_discovery_engine_schema';
-
   GoogleDiscoveryEngineSchema(
     super.localName, {
     required DiscoveryEngineSchemaLocation location,
@@ -64,6 +62,8 @@ final class GoogleDiscoveryEngineSchema extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_discovery_engine_schema';
 
   @override
   Set<String> get sensitiveFields => _googleDiscoveryEngineSchemaSensitive;

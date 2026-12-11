@@ -96,8 +96,6 @@ final class ApigeeInstanceAccessLoggingConfig {
 /// );
 /// ```
 final class GoogleApigeeInstance extends Resource {
-  static const String tfType = 'google_apigee_instance';
-
   GoogleApigeeInstance(
     super.localName, {
     required TfArg<String> name,
@@ -134,6 +132,8 @@ final class GoogleApigeeInstance extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_apigee_instance';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeInstanceSensitive;

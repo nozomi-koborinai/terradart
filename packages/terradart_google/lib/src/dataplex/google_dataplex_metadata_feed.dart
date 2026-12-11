@@ -87,8 +87,6 @@ final class DataplexMetadataFeedScope {
 /// A Dataplex Metadata Feed monitors Dataplex metadata entries in a specified
 /// scope and publishes notifications of changes to a Cloud Pub/Sub topic.
 final class GoogleDataplexMetadataFeed extends Resource {
-  static const String tfType = 'google_dataplex_metadata_feed';
-
   GoogleDataplexMetadataFeed(
     super.localName, {
     required TfArg<String> metadataFeedId,
@@ -116,6 +114,8 @@ final class GoogleDataplexMetadataFeed extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataplex_metadata_feed';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexMetadataFeedSensitive;

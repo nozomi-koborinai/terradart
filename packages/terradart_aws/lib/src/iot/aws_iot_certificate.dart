@@ -12,8 +12,6 @@ const Set<String> _awsIotCertificateSensitive = <String>{
 
 /// Factory wrapper for `aws_iot_certificate`.
 final class AwsIotCertificate extends Resource {
-  static const String tfType = 'aws_iot_certificate';
-
   AwsIotCertificate(
     super.localName, {
     required TfArg<bool> active,
@@ -35,6 +33,8 @@ final class AwsIotCertificate extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_iot_certificate';
 
   @override
   Set<String> get sensitiveFields => _awsIotCertificateSensitive;

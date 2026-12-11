@@ -176,8 +176,6 @@ final class NewRelicMonitorUser {
 
 /// Factory wrapper for `azurerm_new_relic_monitor`.
 final class AzurermNewRelicMonitor extends Resource {
-  static const String tfType = 'azurerm_new_relic_monitor';
-
   AzurermNewRelicMonitor(
     super.localName, {
     NewRelicMonitorAccountCreationSource? accountCreationSource,
@@ -213,6 +211,8 @@ final class AzurermNewRelicMonitor extends Resource {
            'user': TfArg.literal(user.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_new_relic_monitor';
 
   @override
   Set<String> get sensitiveFields => _azurermNewRelicMonitorSensitive;

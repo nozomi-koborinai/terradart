@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ai/cloudflare_ai_security_custom_topics.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -9,8 +10,6 @@ const Set<String> _cloudflareAiSecurityCustomTopicsSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_ai_security_custom_topics`.
 final class DataCloudflareAiSecurityCustomTopics extends Data {
-  static const String tfType = 'cloudflare_ai_security_custom_topics';
-
   DataCloudflareAiSecurityCustomTopics(
     super.localName, {
     required RefTo<CloudflareZone> zoneId,
@@ -19,13 +18,15 @@ final class DataCloudflareAiSecurityCustomTopics extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'zone_id': zoneId.encodeAs('id')});
 
+  static const String tfType = 'cloudflare_ai_security_custom_topics';
+
   @override
   Set<String> get sensitiveFields => _cloudflareAiSecurityCustomTopicsSensitive;
 
   /// A reference to the `cloudflare_ai_security_custom_topics` this data source reads, for
   /// arguments typed `RefTo<CloudflareAiSecurityCustomTopics>`.
   RefTo<CloudflareAiSecurityCustomTopics> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareAiSecurityCustomTopics>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

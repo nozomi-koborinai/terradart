@@ -9,8 +9,6 @@ const Set<String> _azurermCosmosdbPostgresqlRoleSensitive = <String>{
 
 /// Factory wrapper for `azurerm_cosmosdb_postgresql_role`.
 final class AzurermCosmosdbPostgresqlRole extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_postgresql_role';
-
   AzurermCosmosdbPostgresqlRole(
     super.localName, {
     required TfArg<String> clusterId,
@@ -24,6 +22,8 @@ final class AzurermCosmosdbPostgresqlRole extends Resource {
          terraformType: tfType,
          argMap: {'cluster_id': clusterId, 'name': name, 'password': password},
        );
+
+  static const String tfType = 'azurerm_cosmosdb_postgresql_role';
 
   @override
   Set<String> get sensitiveFields => _azurermCosmosdbPostgresqlRoleSensitive;

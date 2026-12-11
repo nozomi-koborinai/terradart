@@ -34,8 +34,6 @@ extension type const Pinpointsmsvoicev2ConfigurationSetDefaultMessageType._(
 
 /// Factory wrapper for `aws_pinpointsmsvoicev2_configuration_set`.
 final class AwsPinpointsmsvoicev2ConfigurationSet extends Resource {
-  static const String tfType = 'aws_pinpointsmsvoicev2_configuration_set';
-
   AwsPinpointsmsvoicev2ConfigurationSet(
     super.localName, {
     Pinpointsmsvoicev2ConfigurationSetDefaultMessageType? defaultMessageType,
@@ -57,6 +55,8 @@ final class AwsPinpointsmsvoicev2ConfigurationSet extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_pinpointsmsvoicev2_configuration_set';
 
   @override
   Set<String> get sensitiveFields =>

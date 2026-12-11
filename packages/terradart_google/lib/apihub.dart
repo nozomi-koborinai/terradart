@@ -6,6 +6,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/apihub/google_apihub_addon.dart'
     show
         ApihubAddonAllDataAddonConfig,

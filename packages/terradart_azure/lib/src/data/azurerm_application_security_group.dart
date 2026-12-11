@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../network/azurerm_application_security_group.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermApplicationSecurityGroupSensitive = <String>{};
 /// Use this data source to access information about an existing Application
 /// Security Group.
 final class DataAzurermApplicationSecurityGroup extends Data {
-  static const String tfType = 'azurerm_application_security_group';
-
   DataAzurermApplicationSecurityGroup(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,15 @@ final class DataAzurermApplicationSecurityGroup extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_application_security_group';
+
   @override
   Set<String> get sensitiveFields => _azurermApplicationSecurityGroupSensitive;
 
   /// A reference to the `azurerm_application_security_group` this data source reads, for
   /// arguments typed `RefTo<AzurermApplicationSecurityGroup>`.
   RefTo<AzurermApplicationSecurityGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermApplicationSecurityGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

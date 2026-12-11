@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../backup/aws_backup_selection.dart';
 
 /// Sensitive field paths for `aws_backup_selection`.
@@ -8,8 +9,6 @@ const Set<String> _awsBackupSelectionSensitive = <String>{};
 
 /// Factory wrapper for `aws_backup_selection`.
 final class DataAwsBackupSelection extends Data {
-  static const String tfType = 'aws_backup_selection';
-
   DataAwsBackupSelection(
     super.localName, {
     required TfArg<String> planId,
@@ -27,13 +26,14 @@ final class DataAwsBackupSelection extends Data {
          },
        );
 
+  static const String tfType = 'aws_backup_selection';
+
   @override
   Set<String> get sensitiveFields => _awsBackupSelectionSensitive;
 
   /// A reference to the `aws_backup_selection` this data source reads, for
   /// arguments typed `RefTo<AwsBackupSelection>`.
-  RefTo<AwsBackupSelection> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsBackupSelection> get ref => refAs<AwsBackupSelection>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

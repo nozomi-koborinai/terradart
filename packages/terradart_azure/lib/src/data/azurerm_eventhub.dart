@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../eventhub/azurerm_eventhub.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -11,8 +12,6 @@ const Set<String> _azurermEventhubSensitive = <String>{};
 ///
 /// Use this data source to access information about an existing EventHub.
 final class DataAzurermEventhub extends Data {
-  static const String tfType = 'azurerm_eventhub';
-
   DataAzurermEventhub(
     super.localName, {
     required TfArg<String> name,
@@ -30,13 +29,14 @@ final class DataAzurermEventhub extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_eventhub';
+
   @override
   Set<String> get sensitiveFields => _azurermEventhubSensitive;
 
   /// A reference to the `azurerm_eventhub` this data source reads, for
   /// arguments typed `RefTo<AzurermEventhub>`.
-  RefTo<AzurermEventhub> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermEventhub> get ref => refAs<AzurermEventhub>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

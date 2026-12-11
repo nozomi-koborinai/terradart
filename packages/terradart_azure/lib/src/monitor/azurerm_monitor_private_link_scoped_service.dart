@@ -11,8 +11,6 @@ const Set<String> _azurermMonitorPrivateLinkScopedServiceSensitive = <String>{};
 ///
 /// Manages an Azure Monitor Private Link Scoped Service.
 final class AzurermMonitorPrivateLinkScopedService extends Resource {
-  static const String tfType = 'azurerm_monitor_private_link_scoped_service';
-
   AzurermMonitorPrivateLinkScopedService(
     super.localName, {
     required TfArg<String> linkedResourceId,
@@ -32,6 +30,8 @@ final class AzurermMonitorPrivateLinkScopedService extends Resource {
            'scope_name': scopeName,
          },
        );
+
+  static const String tfType = 'azurerm_monitor_private_link_scoped_service';
 
   @override
   Set<String> get sensitiveFields =>

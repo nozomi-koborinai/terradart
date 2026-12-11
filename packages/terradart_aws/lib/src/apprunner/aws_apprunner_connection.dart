@@ -29,8 +29,6 @@ extension type const ApprunnerConnectionProviderType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_apprunner_connection`.
 final class AwsApprunnerConnection extends Resource {
-  static const String tfType = 'aws_apprunner_connection';
-
   AwsApprunnerConnection(
     super.localName, {
     required TfArg<String> connectionName,
@@ -50,6 +48,8 @@ final class AwsApprunnerConnection extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_apprunner_connection';
 
   @override
   Set<String> get sensitiveFields => _awsApprunnerConnectionSensitive;

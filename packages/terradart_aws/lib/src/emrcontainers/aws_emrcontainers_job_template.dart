@@ -305,8 +305,6 @@ final class EmrcontainersJobTemplateSparkSubmitJobDriver {
 
 /// Factory wrapper for `aws_emrcontainers_job_template`.
 final class AwsEmrcontainersJobTemplate extends Resource {
-  static const String tfType = 'aws_emrcontainers_job_template';
-
   AwsEmrcontainersJobTemplate(
     super.localName, {
     RefTo<AwsKmsKey>? kmsKeyArn,
@@ -328,6 +326,8 @@ final class AwsEmrcontainersJobTemplate extends Resource {
            'job_template_data': TfArg.literal(jobTemplateData.encode()),
          },
        );
+
+  static const String tfType = 'aws_emrcontainers_job_template';
 
   @override
   Set<String> get sensitiveFields => _awsEmrcontainersJobTemplateSensitive;

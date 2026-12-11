@@ -76,8 +76,6 @@ final class LoadTestIdentity {
 
 /// Factory wrapper for `azurerm_load_test`.
 final class AzurermLoadTest extends Resource {
-  static const String tfType = 'azurerm_load_test';
-
   AzurermLoadTest(
     super.localName, {
     TfArg<String>? description,
@@ -104,6 +102,8 @@ final class AzurermLoadTest extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_load_test';
 
   @override
   Set<String> get sensitiveFields => _azurermLoadTestSensitive;

@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../magic/cloudflare_magic_wan_ipsec_tunnel.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../magic/cloudflare_magic_wan_ipsec_tunnel.dart';
 
 /// Sensitive field paths for `cloudflare_magic_wan_ipsec_tunnel`.
 const Set<String> _cloudflareMagicWanIpsecTunnelSensitive = <String>{};
@@ -14,8 +15,6 @@ const Set<String> _cloudflareMagicWanIpsecTunnelSensitive = <String>{};
 /// - `Magic Transit Read` - `Magic Transit Write` - `Magic WAN Read` - `Magic
 /// WAN Write`
 final class DataCloudflareMagicWanIpsecTunnel extends Data {
-  static const String tfType = 'cloudflare_magic_wan_ipsec_tunnel';
-
   DataCloudflareMagicWanIpsecTunnel(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -31,13 +30,15 @@ final class DataCloudflareMagicWanIpsecTunnel extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_magic_wan_ipsec_tunnel';
+
   @override
   Set<String> get sensitiveFields => _cloudflareMagicWanIpsecTunnelSensitive;
 
   /// A reference to the `cloudflare_magic_wan_ipsec_tunnel` this data source reads, for
   /// arguments typed `RefTo<CloudflareMagicWanIpsecTunnel>`.
   RefTo<CloudflareMagicWanIpsecTunnel> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareMagicWanIpsecTunnel>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -1,10 +1,10 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
-import 'google_dns_managed_zone.dart' show ForwardingPath;
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import 'google_dns_managed_zone.dart' show ForwardingPath;
 
 /// Sensitive field paths for `google_dns_policy`.
 const Set<String> _googleDnsPolicySensitive = <String>{};
@@ -80,8 +80,6 @@ final class DnsPolicyNetworks {
 /// A policy is a collection of DNS rules applied to one or more Virtual Private
 /// Cloud resources.
 final class GoogleDnsPolicy extends Resource {
-  static const String tfType = 'google_dns_policy';
-
   GoogleDnsPolicy(
     super.localName, {
     TfArg<String>? description,
@@ -114,6 +112,8 @@ final class GoogleDnsPolicy extends Resource {
              'networks': TfArg.literal([for (final e in networks) e.encode()]),
          },
        );
+
+  static const String tfType = 'google_dns_policy';
 
   @override
   Set<String> get sensitiveFields => _googleDnsPolicySensitive;

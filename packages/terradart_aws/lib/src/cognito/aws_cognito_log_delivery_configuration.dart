@@ -142,8 +142,6 @@ final class CognitoLogDeliveryConfigurationS3Configuration {
 
 /// Factory wrapper for `aws_cognito_log_delivery_configuration`.
 final class AwsCognitoLogDeliveryConfiguration extends Resource {
-  static const String tfType = 'aws_cognito_log_delivery_configuration';
-
   AwsCognitoLogDeliveryConfiguration(
     super.localName, {
     TfArg<String>? region,
@@ -164,6 +162,8 @@ final class AwsCognitoLogDeliveryConfiguration extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cognito_log_delivery_configuration';
 
   @override
   Set<String> get sensitiveFields =>

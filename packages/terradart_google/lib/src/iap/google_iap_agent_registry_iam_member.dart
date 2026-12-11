@@ -54,8 +54,6 @@ final class IapAgentRegistryIamMemberCondition {
 /// );
 /// ```
 final class GoogleIapAgentRegistryIamMember extends Resource {
-  static const String tfType = 'google_iap_agent_registry_iam_member';
-
   GoogleIapAgentRegistryIamMember(
     super.localName, {
     required TfArg<String> location,
@@ -78,6 +76,8 @@ final class GoogleIapAgentRegistryIamMember extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iap_agent_registry_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleIapAgentRegistryIamMemberSensitive;

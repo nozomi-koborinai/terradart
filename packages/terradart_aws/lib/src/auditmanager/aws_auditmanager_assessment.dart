@@ -130,8 +130,6 @@ final class AuditmanagerAssessmentAwsServices {
 
 /// Factory wrapper for `aws_auditmanager_assessment`.
 final class AwsAuditmanagerAssessment extends Resource {
-  static const String tfType = 'aws_auditmanager_assessment';
-
   AwsAuditmanagerAssessment(
     super.localName, {
     TfArg<String>? description,
@@ -165,6 +163,8 @@ final class AwsAuditmanagerAssessment extends Resource {
              'scope': TfArg.literal([for (final e in scope) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_auditmanager_assessment';
 
   @override
   Set<String> get sensitiveFields => _awsAuditmanagerAssessmentSensitive;

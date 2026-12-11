@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_dlp_sensitivity_level.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_dlp_sensitivity_level.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_dlp_sensitivity_level`.
 const Set<String> _cloudflareZeroTrustDlpSensitivityLevelSensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _cloudflareZeroTrustDlpSensitivityLevelSensitive = <String>{};
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustDlpSensitivityLevel extends Data {
-  static const String tfType = 'cloudflare_zero_trust_dlp_sensitivity_level';
-
   DataCloudflareZeroTrustDlpSensitivityLevel(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -32,6 +31,8 @@ final class DataCloudflareZeroTrustDlpSensitivityLevel extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_zero_trust_dlp_sensitivity_level';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustDlpSensitivityLevelSensitive;
@@ -39,7 +40,7 @@ final class DataCloudflareZeroTrustDlpSensitivityLevel extends Data {
   /// A reference to the `cloudflare_zero_trust_dlp_sensitivity_level` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustDlpSensitivityLevel>`.
   RefTo<CloudflareZeroTrustDlpSensitivityLevel> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustDlpSensitivityLevel>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

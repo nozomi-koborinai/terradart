@@ -41,8 +41,6 @@ final class ComputeFirewallPolicyIamMemberCondition {
 /// Requires an org/folder [GoogleComputeFirewallPolicy] parent — deferred
 /// with the org-scoped policy (no apply-smoke quickstart).
 final class GoogleComputeFirewallPolicyIamMember extends Resource {
-  static const String tfType = 'google_compute_firewall_policy_iam_member';
-
   GoogleComputeFirewallPolicyIamMember(
     super.localName, {
     required RefTo<GoogleComputeFirewallPolicy> firewallPolicy,
@@ -63,6 +61,8 @@ final class GoogleComputeFirewallPolicyIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_compute_firewall_policy_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

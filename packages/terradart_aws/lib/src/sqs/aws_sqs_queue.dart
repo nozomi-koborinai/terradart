@@ -9,8 +9,6 @@ const Set<String> _awsSqsQueueSensitive = <String>{};
 
 /// Factory wrapper for `aws_sqs_queue`.
 final class AwsSqsQueue extends Resource {
-  static const String tfType = 'aws_sqs_queue';
-
   AwsSqsQueue(
     super.localName, {
     TfArg<bool>? contentBasedDeduplication,
@@ -60,6 +58,8 @@ final class AwsSqsQueue extends Resource {
            'visibility_timeout_seconds': ?visibilityTimeoutSeconds,
          },
        );
+
+  static const String tfType = 'aws_sqs_queue';
 
   @override
   Set<String> get sensitiveFields => _awsSqsQueueSensitive;

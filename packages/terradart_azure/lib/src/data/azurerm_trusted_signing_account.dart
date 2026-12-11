@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../trusted/azurerm_trusted_signing_account.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../trusted/azurerm_trusted_signing_account.dart';
 
 /// Sensitive field paths for `azurerm_trusted_signing_account`.
 const Set<String> _azurermTrustedSigningAccountSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_trusted_signing_account`.
 final class DataAzurermTrustedSigningAccount extends Data {
-  static const String tfType = 'azurerm_trusted_signing_account';
-
   DataAzurermTrustedSigningAccount(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataAzurermTrustedSigningAccount extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_trusted_signing_account';
+
   @override
   Set<String> get sensitiveFields => _azurermTrustedSigningAccountSensitive;
 
   /// A reference to the `azurerm_trusted_signing_account` this data source reads, for
   /// arguments typed `RefTo<AzurermTrustedSigningAccount>`.
   RefTo<AzurermTrustedSigningAccount> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermTrustedSigningAccount>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -42,8 +42,6 @@ extension type const ParameterManagerRegionalParameterFormat._(TfArg<String> _)
 /// via Cloud KMS, and resource manager tags for fine-grained access control,
 /// organization, and regional compliance.
 final class GoogleParameterManagerRegionalParameter extends Resource {
-  static const String tfType = 'google_parameter_manager_regional_parameter';
-
   GoogleParameterManagerRegionalParameter(
     super.localName, {
     required TfArg<String> parameterId,
@@ -69,6 +67,8 @@ final class GoogleParameterManagerRegionalParameter extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_parameter_manager_regional_parameter';
 
   @override
   Set<String> get sensitiveFields =>

@@ -27,8 +27,6 @@ extension type const RelayNamespaceSkuName._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_relay_namespace`.
 final class AzurermRelayNamespace extends Resource {
-  static const String tfType = 'azurerm_relay_namespace';
-
   AzurermRelayNamespace(
     super.localName, {
     required TfArg<String> location,
@@ -50,6 +48,8 @@ final class AzurermRelayNamespace extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_relay_namespace';
 
   @override
   Set<String> get sensitiveFields => _azurermRelayNamespaceSensitive;

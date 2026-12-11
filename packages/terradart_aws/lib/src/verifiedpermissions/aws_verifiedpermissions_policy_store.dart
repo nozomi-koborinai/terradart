@@ -62,8 +62,6 @@ extension type const VerifiedpermissionsPolicyStoreMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_verifiedpermissions_policy_store`.
 final class AwsVerifiedpermissionsPolicyStore extends Resource {
-  static const String tfType = 'aws_verifiedpermissions_policy_store';
-
   AwsVerifiedpermissionsPolicyStore(
     super.localName, {
     VerifiedpermissionsPolicyStoreDeletionProtection? deletionProtection,
@@ -88,6 +86,8 @@ final class AwsVerifiedpermissionsPolicyStore extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_verifiedpermissions_policy_store';
 
   @override
   Set<String> get sensitiveFields =>

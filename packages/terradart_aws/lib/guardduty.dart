@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_guardduty_detector.dart' show DataAwsGuarddutyDetector;
 export 'src/data/aws_guardduty_finding_ids.dart'
     show DataAwsGuarddutyFindingIds;

@@ -80,8 +80,6 @@ final class EipAssociationTargetNetworkInterfaceId
 
 /// Factory wrapper for `aws_eip_association`.
 final class AwsEipAssociation extends Resource {
-  static const String tfType = 'aws_eip_association';
-
   AwsEipAssociation(
     super.localName, {
     TfArg<String>? allocationId,
@@ -105,6 +103,8 @@ final class AwsEipAssociation extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_eip_association';
 
   @override
   Set<String> get sensitiveFields => _awsEipAssociationSensitive;

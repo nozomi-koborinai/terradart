@@ -111,8 +111,6 @@ final class SecretsmanagerSecretRotationScheduleExpression
 
 /// Factory wrapper for `aws_secretsmanager_secret_rotation`.
 final class AwsSecretsmanagerSecretRotation extends Resource {
-  static const String tfType = 'aws_secretsmanager_secret_rotation';
-
   AwsSecretsmanagerSecretRotation(
     super.localName, {
     TfArg<String>? externalSecretRotationRoleArn,
@@ -145,6 +143,8 @@ final class AwsSecretsmanagerSecretRotation extends Resource {
              'rotation_rules': TfArg.literal(rotationRules.encode()),
          },
        );
+
+  static const String tfType = 'aws_secretsmanager_secret_rotation';
 
   @override
   Set<String> get sensitiveFields => _awsSecretsmanagerSecretRotationSensitive;

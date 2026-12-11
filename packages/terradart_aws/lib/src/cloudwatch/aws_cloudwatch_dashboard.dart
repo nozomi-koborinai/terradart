@@ -7,8 +7,6 @@ const Set<String> _awsCloudwatchDashboardSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudwatch_dashboard`.
 final class AwsCloudwatchDashboard extends Resource {
-  static const String tfType = 'aws_cloudwatch_dashboard';
-
   AwsCloudwatchDashboard(
     super.localName, {
     required TfArg<String> dashboardBody,
@@ -26,6 +24,8 @@ final class AwsCloudwatchDashboard extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_dashboard';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchDashboardSensitive;

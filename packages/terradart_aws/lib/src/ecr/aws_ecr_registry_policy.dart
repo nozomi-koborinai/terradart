@@ -7,8 +7,6 @@ const Set<String> _awsEcrRegistryPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_ecr_registry_policy`.
 final class AwsEcrRegistryPolicy extends Resource {
-  static const String tfType = 'aws_ecr_registry_policy';
-
   AwsEcrRegistryPolicy(
     super.localName, {
     required TfArg<String> policy,
@@ -21,6 +19,8 @@ final class AwsEcrRegistryPolicy extends Resource {
          terraformType: tfType,
          argMap: {'policy': policy, 'region': ?region},
        );
+
+  static const String tfType = 'aws_ecr_registry_policy';
 
   @override
   Set<String> get sensitiveFields => _awsEcrRegistryPolicySensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsIamOpenidConnectProviderSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_openid_connect_provider`.
 final class AwsIamOpenidConnectProvider extends Resource {
-  static const String tfType = 'aws_iam_openid_connect_provider';
-
   AwsIamOpenidConnectProvider(
     super.localName, {
     required TfArg<List<String>> clientIdList,
@@ -28,6 +26,8 @@ final class AwsIamOpenidConnectProvider extends Resource {
            'url': url,
          },
        );
+
+  static const String tfType = 'aws_iam_openid_connect_provider';
 
   @override
   Set<String> get sensitiveFields => _awsIamOpenidConnectProviderSensitive;

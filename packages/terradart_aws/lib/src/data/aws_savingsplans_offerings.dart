@@ -28,8 +28,6 @@ final class DataSavingsplansOfferingsFilter {
 
 /// Factory wrapper for `aws_savingsplans_offerings`.
 final class DataAwsSavingsplansOfferings extends Data {
-  static const String tfType = 'aws_savingsplans_offerings';
-
   DataAwsSavingsplansOfferings(
     super.localName, {
     TfArg<List<String>>? currencies,
@@ -63,6 +61,8 @@ final class DataAwsSavingsplansOfferings extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_savingsplans_offerings';
 
   @override
   Set<String> get sensitiveFields => _awsSavingsplansOfferingsSensitive;

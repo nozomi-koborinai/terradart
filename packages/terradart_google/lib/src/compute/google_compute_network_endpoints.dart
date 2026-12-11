@@ -59,8 +59,6 @@ final class ComputeNetworkEndpoints {
 /// destroy syncs the NEG membership list). Prefer this over many
 /// single-endpoint resources when the set is small and owned by one stack.
 final class GoogleComputeNetworkEndpoints extends Resource {
-  static const String tfType = 'google_compute_network_endpoints';
-
   GoogleComputeNetworkEndpoints(
     super.localName, {
     required RefTo<GoogleComputeNetworkEndpointGroup> networkEndpointGroup,
@@ -85,6 +83,8 @@ final class GoogleComputeNetworkEndpoints extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_network_endpoints';
 
   @override
   Set<String> get sensitiveFields => _googleComputeNetworkEndpointsSensitive;

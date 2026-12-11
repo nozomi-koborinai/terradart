@@ -7,8 +7,6 @@ const Set<String> _awsOdbNetworksSensitive = <String>{};
 
 /// Factory wrapper for `aws_odb_networks`.
 final class DataAwsOdbNetworks extends Data {
-  static const String tfType = 'aws_odb_networks';
-
   DataAwsOdbNetworks(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsOdbNetworks extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_odb_networks';
 
   @override
   Set<String> get sensitiveFields => _awsOdbNetworksSensitive;

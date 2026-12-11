@@ -28,8 +28,6 @@ extension type const ContainerRegistryAgentPoolTier._(TfArg<String> _)
 ///
 /// Manages an Azure Container Registry Agent Pool.
 final class AzurermContainerRegistryAgentPool extends Resource {
-  static const String tfType = 'azurerm_container_registry_agent_pool';
-
   AzurermContainerRegistryAgentPool(
     super.localName, {
     required TfArg<String> containerRegistryName,
@@ -57,6 +55,8 @@ final class AzurermContainerRegistryAgentPool extends Resource {
            'virtual_network_subnet_id': ?virtualNetworkSubnetId,
          },
        );
+
+  static const String tfType = 'azurerm_container_registry_agent_pool';
 
   @override
   Set<String> get sensitiveFields =>

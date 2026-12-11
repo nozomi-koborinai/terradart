@@ -7,8 +7,6 @@ const Set<String> _awsApiGatewayClientCertificateSensitive = <String>{};
 
 /// Factory wrapper for `aws_api_gateway_client_certificate`.
 final class AwsApiGatewayClientCertificate extends Resource {
-  static const String tfType = 'aws_api_gateway_client_certificate';
-
   AwsApiGatewayClientCertificate(
     super.localName, {
     TfArg<String>? description,
@@ -26,6 +24,8 @@ final class AwsApiGatewayClientCertificate extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_api_gateway_client_certificate';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewayClientCertificateSensitive;

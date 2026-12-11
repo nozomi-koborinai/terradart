@@ -43,9 +43,6 @@ final class AgentIdentityAuthProviderIamBindingCondition {
 /// made outside this stack. Prefer the additive
 /// `google_agent_identity_auth_provider_iam_member` for single grants.
 final class GoogleAgentIdentityAuthProviderIamBinding extends Resource {
-  static const String tfType =
-      'google_agent_identity_auth_provider_iam_binding';
-
   GoogleAgentIdentityAuthProviderIamBinding(
     super.localName, {
     required RefTo<GoogleAgentIdentityAuthProvider> authProvider,
@@ -70,6 +67,9 @@ final class GoogleAgentIdentityAuthProviderIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType =
+      'google_agent_identity_auth_provider_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

@@ -32,8 +32,6 @@ extension type const AppServiceCertificateBindingSslState._(TfArg<String> _)
 ///
 /// Manages an App Service Certificate Binding.
 final class AzurermAppServiceCertificateBinding extends Resource {
-  static const String tfType = 'azurerm_app_service_certificate_binding';
-
   AzurermAppServiceCertificateBinding(
     super.localName, {
     required TfArg<String> certificateId,
@@ -51,6 +49,8 @@ final class AzurermAppServiceCertificateBinding extends Resource {
            'ssl_state': sslState,
          },
        );
+
+  static const String tfType = 'azurerm_app_service_certificate_binding';
 
   @override
   Set<String> get sensitiveFields =>

@@ -7,8 +7,6 @@ const Set<String> _azurermPolicyAssignmentSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_policy_assignment`.
 final class DataAzurermPolicyAssignment extends Data {
-  static const String tfType = 'azurerm_policy_assignment';
-
   DataAzurermPolicyAssignment(
     super.localName, {
     required TfArg<String> name,
@@ -20,6 +18,8 @@ final class DataAzurermPolicyAssignment extends Data {
          terraformType: tfType,
          argMap: {'name': name, 'scope_id': scopeId},
        );
+
+  static const String tfType = 'azurerm_policy_assignment';
 
   @override
   Set<String> get sensitiveFields => _azurermPolicyAssignmentSensitive;

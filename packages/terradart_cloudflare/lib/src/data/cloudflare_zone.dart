@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart';
 
 /// Sensitive field paths for `cloudflare_zone`.
@@ -162,8 +163,6 @@ final class DataZoneAccount {
 /// Read` - `Zone Settings Read` - `Zone Settings Write` - `Zone Write` - `Zone
 /// Zone Read`
 final class DataCloudflareZone extends Data {
-  static const String tfType = 'cloudflare_zone';
-
   DataCloudflareZone(
     super.localName, {
     TfArg<String>? zoneId,
@@ -179,13 +178,14 @@ final class DataCloudflareZone extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_zone';
+
   @override
   Set<String> get sensitiveFields => _cloudflareZoneSensitive;
 
   /// A reference to the `cloudflare_zone` this data source reads, for
   /// arguments typed `RefTo<CloudflareZone>`.
-  RefTo<CloudflareZone> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareZone> get ref => refAs<CloudflareZone>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

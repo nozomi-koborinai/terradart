@@ -37,9 +37,6 @@ final class ClouddeployCustomTargetTypeIamMemberCondition {
 
 /// Factory wrapper for `google_clouddeploy_custom_target_type_iam_member`.
 final class GoogleClouddeployCustomTargetTypeIamMember extends Resource {
-  static const String tfType =
-      'google_clouddeploy_custom_target_type_iam_member';
-
   GoogleClouddeployCustomTargetTypeIamMember(
     super.localName, {
     required RefTo<GoogleClouddeployCustomTargetType> customTargetType,
@@ -64,6 +61,9 @@ final class GoogleClouddeployCustomTargetTypeIamMember extends Resource {
            'project': ?(project ?? customTargetType.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_clouddeploy_custom_target_type_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

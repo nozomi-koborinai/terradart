@@ -15,8 +15,6 @@ const Set<String> _googleDataCatalogTaxonomyIamPolicySensitive = <String>{};
 /// Replaces the taxonomy's whole IAM policy. Prefer
 /// [GoogleDataCatalogTaxonomyIamMember] when an additive grant is enough.
 final class GoogleDataCatalogTaxonomyIamPolicy extends Resource {
-  static const String tfType = 'google_data_catalog_taxonomy_iam_policy';
-
   GoogleDataCatalogTaxonomyIamPolicy(
     super.localName, {
     required RefTo<GoogleDataCatalogTaxonomy> taxonomy,
@@ -36,6 +34,8 @@ final class GoogleDataCatalogTaxonomyIamPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_data_catalog_taxonomy_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

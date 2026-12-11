@@ -202,8 +202,6 @@ extension type const ApiGatewayRestApiTypes._(TfArg<String> _)
 
 /// Factory wrapper for `aws_api_gateway_rest_api`.
 final class AwsApiGatewayRestApi extends Resource {
-  static const String tfType = 'aws_api_gateway_rest_api';
-
   AwsApiGatewayRestApi(
     super.localName, {
     ApiGatewayRestApiKeySource? apiKeySource,
@@ -250,6 +248,8 @@ final class AwsApiGatewayRestApi extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_api_gateway_rest_api';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewayRestApiSensitive;

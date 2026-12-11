@@ -110,8 +110,6 @@ extension type const ComputePreviewFeaturePredefinedRolloutPlan._(
 /// );
 /// ```
 final class GoogleComputePreviewFeature extends Resource {
-  static const String tfType = 'google_compute_preview_feature';
-
   GoogleComputePreviewFeature(
     super.localName, {
     required TfArg<String> name,
@@ -132,6 +130,8 @@ final class GoogleComputePreviewFeature extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_preview_feature';
 
   @override
   Set<String> get sensitiveFields => _googleComputePreviewFeatureSensitive;

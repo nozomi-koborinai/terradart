@@ -78,8 +78,6 @@ extension type const MysqlDatabaseSyncMode._(TfArg<String> _)
 /// Dedicated MySQL database (reserved compute, billed while it exists).
 /// Provisioning takes several minutes; apply waits for settle.
 final class AppwriteMysqlDatabase extends Resource {
-  static const String tfType = 'appwrite_mysql_database';
-
   AppwriteMysqlDatabase(
     super.localName, {
     TfArg<num>? idleTimeoutMinutes,
@@ -136,6 +134,8 @@ final class AppwriteMysqlDatabase extends Resource {
            'version': ?version,
          },
        );
+
+  static const String tfType = 'appwrite_mysql_database';
 
   @override
   Set<String> get sensitiveFields => _appwriteMysqlDatabaseSensitive;

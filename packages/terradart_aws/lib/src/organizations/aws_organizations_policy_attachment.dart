@@ -7,8 +7,6 @@ const Set<String> _awsOrganizationsPolicyAttachmentSensitive = <String>{};
 
 /// Factory wrapper for `aws_organizations_policy_attachment`.
 final class AwsOrganizationsPolicyAttachment extends Resource {
-  static const String tfType = 'aws_organizations_policy_attachment';
-
   AwsOrganizationsPolicyAttachment(
     super.localName, {
     required TfArg<String> policyId,
@@ -26,6 +24,8 @@ final class AwsOrganizationsPolicyAttachment extends Resource {
            'target_id': targetId,
          },
        );
+
+  static const String tfType = 'aws_organizations_policy_attachment';
 
   @override
   Set<String> get sensitiveFields => _awsOrganizationsPolicyAttachmentSensitive;

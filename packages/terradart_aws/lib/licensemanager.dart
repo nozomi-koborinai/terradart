@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_licensemanager_grants.dart'
     show DataAwsLicensemanagerGrants, DataLicensemanagerGrantsFilter;
 export 'src/data/aws_licensemanager_received_license.dart'

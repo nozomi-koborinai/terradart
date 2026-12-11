@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../rds/aws_rds_certificate.dart';
 
 /// Sensitive field paths for `aws_rds_certificate`.
@@ -8,8 +9,6 @@ const Set<String> _awsRdsCertificateSensitive = <String>{};
 
 /// Factory wrapper for `aws_rds_certificate`.
 final class DataAwsRdsCertificate extends Data {
-  static const String tfType = 'aws_rds_certificate';
-
   DataAwsRdsCertificate(
     super.localName, {
     TfArg<bool>? defaultForNewLaunches,
@@ -27,13 +26,14 @@ final class DataAwsRdsCertificate extends Data {
          },
        );
 
+  static const String tfType = 'aws_rds_certificate';
+
   @override
   Set<String> get sensitiveFields => _awsRdsCertificateSensitive;
 
   /// A reference to the `aws_rds_certificate` this data source reads, for
   /// arguments typed `RefTo<AwsRdsCertificate>`.
-  RefTo<AwsRdsCertificate> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsRdsCertificate> get ref => refAs<AwsRdsCertificate>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -82,8 +82,6 @@ final class NetappVolumeBucketWithServer {
 
 /// Factory wrapper for `azurerm_netapp_volume_bucket_with_server`.
 final class AzurermNetappVolumeBucketWithServer extends Resource {
-  static const String tfType = 'azurerm_netapp_volume_bucket_with_server';
-
   AzurermNetappVolumeBucketWithServer(
     super.localName, {
     TfArg<String>? fileSystemCifsUsername,
@@ -112,6 +110,8 @@ final class AzurermNetappVolumeBucketWithServer extends Resource {
            'server': TfArg.literal(server.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_netapp_volume_bucket_with_server';
 
   @override
   Set<String> get sensitiveFields =>

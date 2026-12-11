@@ -652,8 +652,6 @@ final class PageRuleForwardingUrl {
 /// Security Center Insights Write` - `Zone Security Insights Partner Assets
 /// Read` - `Zone Settings Read` - `Zone Settings Write` - `Zone Write`
 final class CloudflarePageRule extends Resource {
-  static const String tfType = 'cloudflare_page_rule';
-
   CloudflarePageRule(
     super.localName, {
     TfArg<num>? priority,
@@ -675,6 +673,8 @@ final class CloudflarePageRule extends Resource {
            'actions': TfArg.literal(actions.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_page_rule';
 
   @override
   Set<String> get sensitiveFields => _cloudflarePageRuleSensitive;

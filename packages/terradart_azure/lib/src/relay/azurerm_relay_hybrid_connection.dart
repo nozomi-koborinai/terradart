@@ -9,8 +9,6 @@ const Set<String> _azurermRelayHybridConnectionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_relay_hybrid_connection`.
 final class AzurermRelayHybridConnection extends Resource {
-  static const String tfType = 'azurerm_relay_hybrid_connection';
-
   AzurermRelayHybridConnection(
     super.localName, {
     required TfArg<String> name,
@@ -32,6 +30,8 @@ final class AzurermRelayHybridConnection extends Resource {
            'user_metadata': ?userMetadata,
          },
        );
+
+  static const String tfType = 'azurerm_relay_hybrid_connection';
 
   @override
   Set<String> get sensitiveFields => _azurermRelayHybridConnectionSensitive;

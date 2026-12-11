@@ -10,8 +10,6 @@ const Set<String> _googleBackupDrDataSourceReferenceSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleBackupDrDataSourceReference extends Data {
-  static const String tfType = 'google_backup_dr_data_source_reference';
-
   DataGoogleBackupDrDataSourceReference(
     super.localName, {
     required TfArg<String> dataSourceReferenceId,
@@ -28,6 +26,8 @@ final class DataGoogleBackupDrDataSourceReference extends Data {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_backup_dr_data_source_reference';
 
   @override
   Set<String> get sensitiveFields =>

@@ -10,8 +10,6 @@ const Set<String> _googleDatastreamStaticIpsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleDatastreamStaticIps extends Data {
-  static const String tfType = 'google_datastream_static_ips';
-
   DataGoogleDatastreamStaticIps(
     super.localName, {
     required TfArg<String> location,
@@ -23,6 +21,8 @@ final class DataGoogleDatastreamStaticIps extends Data {
          terraformType: tfType,
          argMap: {'location': location, 'project': ?project},
        );
+
+  static const String tfType = 'google_datastream_static_ips';
 
   @override
   Set<String> get sensitiveFields => _googleDatastreamStaticIpsSensitive;

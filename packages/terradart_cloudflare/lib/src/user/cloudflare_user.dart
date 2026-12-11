@@ -11,8 +11,6 @@ const Set<String> _cloudflareUserSensitive = <String>{};
 ///
 /// - `User Details Read` - `User Details Write`
 final class CloudflareUser extends Resource {
-  static const String tfType = 'cloudflare_user';
-
   CloudflareUser(
     super.localName, {
     TfArg<String>? country,
@@ -34,6 +32,8 @@ final class CloudflareUser extends Resource {
            'zipcode': ?zipcode,
          },
        );
+
+  static const String tfType = 'cloudflare_user';
 
   @override
   Set<String> get sensitiveFields => _cloudflareUserSensitive;

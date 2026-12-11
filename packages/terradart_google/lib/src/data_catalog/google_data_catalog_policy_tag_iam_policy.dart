@@ -15,8 +15,6 @@ const Set<String> _googleDataCatalogPolicyTagIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleDataCatalogPolicyTagIamMember] for single-principal grants.
 final class GoogleDataCatalogPolicyTagIamPolicy extends Resource {
-  static const String tfType = 'google_data_catalog_policy_tag_iam_policy';
-
   GoogleDataCatalogPolicyTagIamPolicy(
     super.localName, {
     required RefTo<GoogleDataCatalogPolicyTag> policyTag,
@@ -32,6 +30,8 @@ final class GoogleDataCatalogPolicyTagIamPolicy extends Resource {
            'policy_data': policyData,
          },
        );
+
+  static const String tfType = 'google_data_catalog_policy_tag_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

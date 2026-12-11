@@ -7,8 +7,6 @@ const Set<String> _azurermNetworkSecurityPerimeterProfileSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_network_security_perimeter_profile`.
 final class AzurermNetworkSecurityPerimeterProfile extends Resource {
-  static const String tfType = 'azurerm_network_security_perimeter_profile';
-
   AzurermNetworkSecurityPerimeterProfile(
     super.localName, {
     required TfArg<String> name,
@@ -24,6 +22,8 @@ final class AzurermNetworkSecurityPerimeterProfile extends Resource {
            'network_security_perimeter_id': networkSecurityPerimeterId,
          },
        );
+
+  static const String tfType = 'azurerm_network_security_perimeter_profile';
 
   @override
   Set<String> get sensitiveFields =>

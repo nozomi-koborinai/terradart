@@ -9,8 +9,6 @@ const Set<String> _googleComputeRegionNetworkPolicySensitive = <String>{};
 ///
 /// The Compute NetworkFirewallPolicy resource
 final class GoogleComputeRegionNetworkPolicy extends Resource {
-  static const String tfType = 'google_compute_region_network_policy';
-
   GoogleComputeRegionNetworkPolicy(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -32,6 +30,8 @@ final class GoogleComputeRegionNetworkPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'google_compute_region_network_policy';
 
   @override
   Set<String> get sensitiveFields => _googleComputeRegionNetworkPolicySensitive;

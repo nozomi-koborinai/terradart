@@ -136,8 +136,6 @@ final class DatastreamPrivateConnectionVpcPeeringConfig {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleDatastreamPrivateConnection extends Resource {
-  static const String tfType = 'google_datastream_private_connection';
-
   GoogleDatastreamPrivateConnection(
     super.localName, {
     TfArg<bool>? createWithoutValidation,
@@ -165,6 +163,8 @@ final class GoogleDatastreamPrivateConnection extends Resource {
            ...connectivity.argMap,
          },
        );
+
+  static const String tfType = 'google_datastream_private_connection';
 
   @override
   Set<String> get sensitiveFields =>

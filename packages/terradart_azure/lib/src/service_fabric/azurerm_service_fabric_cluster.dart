@@ -742,8 +742,6 @@ final class ServiceFabricClusterHealthPolicy {
 ///
 /// Manages a Service Fabric Cluster.
 final class AzurermServiceFabricCluster extends Resource {
-  static const String tfType = 'azurerm_service_fabric_cluster';
-
   AzurermServiceFabricCluster(
     super.localName, {
     TfArg<List<String>>? addOnFeatures,
@@ -814,6 +812,8 @@ final class AzurermServiceFabricCluster extends Resource {
              'upgrade_policy': TfArg.literal(upgradePolicy.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_service_fabric_cluster';
 
   @override
   Set<String> get sensitiveFields => _azurermServiceFabricClusterSensitive;

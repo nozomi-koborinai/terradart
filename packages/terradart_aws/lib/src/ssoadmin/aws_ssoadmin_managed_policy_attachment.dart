@@ -7,8 +7,6 @@ const Set<String> _awsSsoadminManagedPolicyAttachmentSensitive = <String>{};
 
 /// Factory wrapper for `aws_ssoadmin_managed_policy_attachment`.
 final class AwsSsoadminManagedPolicyAttachment extends Resource {
-  static const String tfType = 'aws_ssoadmin_managed_policy_attachment';
-
   AwsSsoadminManagedPolicyAttachment(
     super.localName, {
     required TfArg<String> instanceArn,
@@ -28,6 +26,8 @@ final class AwsSsoadminManagedPolicyAttachment extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_ssoadmin_managed_policy_attachment';
 
   @override
   Set<String> get sensitiveFields =>

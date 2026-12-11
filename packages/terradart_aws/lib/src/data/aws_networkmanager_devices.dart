@@ -7,8 +7,6 @@ const Set<String> _awsNetworkmanagerDevicesSensitive = <String>{};
 
 /// Factory wrapper for `aws_networkmanager_devices`.
 final class DataAwsNetworkmanagerDevices extends Data {
-  static const String tfType = 'aws_networkmanager_devices';
-
   DataAwsNetworkmanagerDevices(
     super.localName, {
     required TfArg<String> globalNetworkId,
@@ -25,6 +23,8 @@ final class DataAwsNetworkmanagerDevices extends Data {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_networkmanager_devices';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkmanagerDevicesSensitive;

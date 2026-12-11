@@ -9,8 +9,6 @@ const Set<String> _awsDaxSubnetGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_dax_subnet_group`.
 final class AwsDaxSubnetGroup extends Resource {
-  static const String tfType = 'aws_dax_subnet_group';
-
   AwsDaxSubnetGroup(
     super.localName, {
     TfArg<String>? description,
@@ -30,6 +28,8 @@ final class AwsDaxSubnetGroup extends Resource {
            'subnet_ids': subnetIds.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_dax_subnet_group';
 
   @override
   Set<String> get sensitiveFields => _awsDaxSubnetGroupSensitive;

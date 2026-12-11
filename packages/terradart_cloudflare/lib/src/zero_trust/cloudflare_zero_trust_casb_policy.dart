@@ -71,8 +71,6 @@ final class ZeroTrustCasbPolicyWebhookConfigs {
 /// with `integrationIds` — the provider requires the list when the flag
 /// is false.
 final class CloudflareZeroTrustCasbPolicy extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_casb_policy';
-
   CloudflareZeroTrustCasbPolicy(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -100,6 +98,8 @@ final class CloudflareZeroTrustCasbPolicy extends Resource {
            'description': ?description,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_casb_policy';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustCasbPolicySensitive;

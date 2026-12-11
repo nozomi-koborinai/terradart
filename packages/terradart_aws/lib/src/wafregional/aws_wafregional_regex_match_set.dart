@@ -49,8 +49,6 @@ final class WafregionalRegexMatchSetFieldToMatch {
 
 /// Factory wrapper for `aws_wafregional_regex_match_set`.
 final class AwsWafregionalRegexMatchSet extends Resource {
-  static const String tfType = 'aws_wafregional_regex_match_set';
-
   AwsWafregionalRegexMatchSet(
     super.localName, {
     required TfArg<String> name,
@@ -71,6 +69,8 @@ final class AwsWafregionalRegexMatchSet extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_wafregional_regex_match_set';
 
   @override
   Set<String> get sensitiveFields => _awsWafregionalRegexMatchSetSensitive;

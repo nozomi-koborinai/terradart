@@ -115,8 +115,6 @@ extension type const EmailRoutingRuleMatchersType._(TfArg<String> _)
 ///
 /// - `Email Routing Rules Read` - `Email Routing Rules Write`
 final class CloudflareEmailRoutingRule extends Resource {
-  static const String tfType = 'cloudflare_email_routing_rule';
-
   CloudflareEmailRoutingRule(
     super.localName, {
     TfArg<bool>? enabled,
@@ -144,6 +142,8 @@ final class CloudflareEmailRoutingRule extends Resource {
            'matchers': TfArg.literal([for (final e in matchers) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_email_routing_rule';
 
   @override
   Set<String> get sensitiveFields => _cloudflareEmailRoutingRuleSensitive;

@@ -6,6 +6,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/app/google_app_engine_application.dart'
     show
         AppEngineApplicationFeatureSettings,

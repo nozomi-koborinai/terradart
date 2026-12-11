@@ -206,8 +206,6 @@ final class SynapseWorkspaceIdentity {
 ///
 /// Manages a Synapse Workspace.
 final class AzurermSynapseWorkspace extends Resource {
-  static const String tfType = 'azurerm_synapse_workspace';
-
   AzurermSynapseWorkspace(
     super.localName, {
     TfArg<bool>? azureadAuthenticationOnly,
@@ -260,6 +258,8 @@ final class AzurermSynapseWorkspace extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_synapse_workspace';
 
   @override
   Set<String> get sensitiveFields => _azurermSynapseWorkspaceSensitive;

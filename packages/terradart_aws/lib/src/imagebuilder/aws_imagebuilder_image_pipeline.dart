@@ -312,8 +312,6 @@ final class ImagebuilderImagePipelineParameter {
 
 /// Factory wrapper for `aws_imagebuilder_image_pipeline`.
 final class AwsImagebuilderImagePipeline extends Resource {
-  static const String tfType = 'aws_imagebuilder_image_pipeline';
-
   AwsImagebuilderImagePipeline(
     super.localName, {
     required ImagebuilderImagePipelineRecipeArn recipeArn,
@@ -366,6 +364,8 @@ final class AwsImagebuilderImagePipeline extends Resource {
              'workflow': TfArg.literal([for (final e in workflow) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_imagebuilder_image_pipeline';
 
   @override
   Set<String> get sensitiveFields => _awsImagebuilderImagePipelineSensitive;

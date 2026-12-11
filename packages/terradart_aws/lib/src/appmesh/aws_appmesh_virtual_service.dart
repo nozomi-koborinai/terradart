@@ -106,8 +106,6 @@ final class AppmeshVirtualServiceVirtualRouter {
 
 /// Factory wrapper for `aws_appmesh_virtual_service`.
 final class AwsAppmeshVirtualService extends Resource {
-  static const String tfType = 'aws_appmesh_virtual_service';
-
   AwsAppmeshVirtualService(
     super.localName, {
     required TfArg<String> meshName,
@@ -131,6 +129,8 @@ final class AwsAppmeshVirtualService extends Resource {
            'spec': TfArg.literal(spec.encode()),
          },
        );
+
+  static const String tfType = 'aws_appmesh_virtual_service';
 
   @override
   Set<String> get sensitiveFields => _awsAppmeshVirtualServiceSensitive;

@@ -1044,8 +1044,6 @@ extension type const NetworkSecurityAuthzPolicyLoadBalancingScheme._(
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleNetworkSecurityAuthzPolicy extends Resource {
-  static const String tfType = 'google_network_security_authz_policy';
-
   GoogleNetworkSecurityAuthzPolicy(
     super.localName, {
     required NetworkSecurityAuthzPolicyAction action,
@@ -1088,6 +1086,8 @@ final class GoogleNetworkSecurityAuthzPolicy extends Resource {
            'target': TfArg.literal(target.encode()),
          },
        );
+
+  static const String tfType = 'google_network_security_authz_policy';
 
   @override
   Set<String> get sensitiveFields => _googleNetworkSecurityAuthzPolicySensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../route53/aws_route53_resolver_rule.dart';
 
 /// Sensitive field paths for `aws_route53_resolver_rule`.
@@ -8,8 +9,6 @@ const Set<String> _awsRoute53ResolverRuleSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53_resolver_rule`.
 final class DataAwsRoute53ResolverRule extends Data {
-  static const String tfType = 'aws_route53_resolver_rule';
-
   DataAwsRoute53ResolverRule(
     super.localName, {
     TfArg<String>? domainName,
@@ -35,13 +34,14 @@ final class DataAwsRoute53ResolverRule extends Data {
          },
        );
 
+  static const String tfType = 'aws_route53_resolver_rule';
+
   @override
   Set<String> get sensitiveFields => _awsRoute53ResolverRuleSensitive;
 
   /// A reference to the `aws_route53_resolver_rule` this data source reads, for
   /// arguments typed `RefTo<AwsRoute53ResolverRule>`.
-  RefTo<AwsRoute53ResolverRule> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsRoute53ResolverRule> get ref => refAs<AwsRoute53ResolverRule>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

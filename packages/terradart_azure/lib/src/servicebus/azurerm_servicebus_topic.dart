@@ -23,8 +23,6 @@ extension type const ServicebusTopicStatus._(TfArg<String> _)
 ///
 /// Manages a ServiceBus Topic.
 final class AzurermServicebusTopic extends Resource {
-  static const String tfType = 'azurerm_servicebus_topic';
-
   AzurermServicebusTopic(
     super.localName, {
     TfArg<String>? autoDeleteOnIdle,
@@ -63,6 +61,8 @@ final class AzurermServicebusTopic extends Resource {
            'support_ordering': ?supportOrdering,
          },
        );
+
+  static const String tfType = 'azurerm_servicebus_topic';
 
   @override
   Set<String> get sensitiveFields => _azurermServicebusTopicSensitive;

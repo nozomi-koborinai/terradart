@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../subscription/azurerm_subscription.dart';
 
 /// Sensitive field paths for `azurerm_subscription`.
@@ -10,8 +11,6 @@ const Set<String> _azurermSubscriptionSensitive = <String>{};
 ///
 /// Use this data source to access information about an existing Subscription.
 final class DataAzurermSubscription extends Data {
-  static const String tfType = 'azurerm_subscription';
-
   DataAzurermSubscription(
     super.localName, {
     TfArg<String>? subscriptionId,
@@ -23,13 +22,14 @@ final class DataAzurermSubscription extends Data {
          argMap: {'subscription_id': ?subscriptionId},
        );
 
+  static const String tfType = 'azurerm_subscription';
+
   @override
   Set<String> get sensitiveFields => _azurermSubscriptionSensitive;
 
   /// A reference to the `azurerm_subscription` this data source reads, for
   /// arguments typed `RefTo<AzurermSubscription>`.
-  RefTo<AzurermSubscription> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermSubscription> get ref => refAs<AzurermSubscription>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/google_compute_region_instant_snapshot_iam_policy.dart';
 
 /// Sensitive field paths for `google_compute_region_instant_snapshot_iam_policy`.
@@ -12,9 +13,6 @@ const Set<String> _googleComputeRegionInstantSnapshotIamPolicySensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeRegionInstantSnapshotIamPolicy extends Data {
-  static const String tfType =
-      'google_compute_region_instant_snapshot_iam_policy';
-
   DataGoogleComputeRegionInstantSnapshotIamPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -28,6 +26,9 @@ final class DataGoogleComputeRegionInstantSnapshotIamPolicy extends Data {
          argMap: {'name': name, 'project': ?project, 'region': ?region},
        );
 
+  static const String tfType =
+      'google_compute_region_instant_snapshot_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleComputeRegionInstantSnapshotIamPolicySensitive;
@@ -35,7 +36,7 @@ final class DataGoogleComputeRegionInstantSnapshotIamPolicy extends Data {
   /// A reference to the `google_compute_region_instant_snapshot_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleComputeRegionInstantSnapshotIamPolicy>`.
   RefTo<GoogleComputeRegionInstantSnapshotIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleComputeRegionInstantSnapshotIamPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -17,9 +17,6 @@ const Set<String> _googleContactCenterInsightsQaScorecardRevisionSensitive =
 /// full resource name). When [qaScorecardRevisionId] is omitted, the
 /// provider adopts the scorecard's latest revision.
 final class GoogleContactCenterInsightsQaScorecardRevision extends Resource {
-  static const String tfType =
-      'google_contact_center_insights_qa_scorecard_revision';
-
   GoogleContactCenterInsightsQaScorecardRevision(
     super.localName, {
     required TfArg<String> location,
@@ -39,6 +36,9 @@ final class GoogleContactCenterInsightsQaScorecardRevision extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_contact_center_insights_qa_scorecard_revision';
 
   @override
   Set<String> get sensitiveFields =>

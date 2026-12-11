@@ -135,8 +135,6 @@ final class MssqlManagedDatabasePointInTimeRestore {
 
 /// Factory wrapper for `azurerm_mssql_managed_database`.
 final class AzurermMssqlManagedDatabase extends Resource {
-  static const String tfType = 'azurerm_mssql_managed_database';
-
   AzurermMssqlManagedDatabase(
     super.localName, {
     required TfArg<String> managedInstanceId,
@@ -163,6 +161,8 @@ final class AzurermMssqlManagedDatabase extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'azurerm_mssql_managed_database';
 
   @override
   Set<String> get sensitiveFields => _azurermMssqlManagedDatabaseSensitive;

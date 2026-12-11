@@ -25,8 +25,6 @@ final class RamResourceShareConfiguration {
 
 /// Factory wrapper for `aws_ram_resource_share`.
 final class AwsRamResourceShare extends Resource {
-  static const String tfType = 'aws_ram_resource_share';
-
   AwsRamResourceShare(
     super.localName, {
     TfArg<bool>? allowExternalPrincipals,
@@ -53,6 +51,8 @@ final class AwsRamResourceShare extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_ram_resource_share';
 
   @override
   Set<String> get sensitiveFields => _awsRamResourceShareSensitive;

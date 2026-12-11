@@ -18,9 +18,6 @@ const Set<String> _azurermServicebusNamespaceAuthorizationRuleSensitive =
 /// Manages a ServiceBus Namespace authorization Rule within a ServiceBus
 /// Namespace.
 final class AzurermServicebusNamespaceAuthorizationRule extends Resource {
-  static const String tfType =
-      'azurerm_servicebus_namespace_authorization_rule';
-
   AzurermServicebusNamespaceAuthorizationRule(
     super.localName, {
     TfArg<bool>? listen,
@@ -42,6 +39,9 @@ final class AzurermServicebusNamespaceAuthorizationRule extends Resource {
            'send': ?send,
          },
        );
+
+  static const String tfType =
+      'azurerm_servicebus_namespace_authorization_rule';
 
   @override
   Set<String> get sensitiveFields =>

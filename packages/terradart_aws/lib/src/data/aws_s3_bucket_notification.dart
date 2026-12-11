@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../s3/aws_s3_bucket_notification.dart';
+
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3/aws_s3_bucket_notification.dart';
 
 /// Sensitive field paths for `aws_s3_bucket_notification`.
 const Set<String> _awsS3BucketNotificationSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3_bucket_notification`.
 final class DataAwsS3BucketNotification extends Data {
-  static const String tfType = 'aws_s3_bucket_notification';
-
   DataAwsS3BucketNotification(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -23,13 +22,14 @@ final class DataAwsS3BucketNotification extends Data {
          argMap: {'bucket': bucket.encodeAs('id'), 'region': ?region},
        );
 
+  static const String tfType = 'aws_s3_bucket_notification';
+
   @override
   Set<String> get sensitiveFields => _awsS3BucketNotificationSensitive;
 
   /// A reference to the `aws_s3_bucket_notification` this data source reads, for
   /// arguments typed `RefTo<AwsS3BucketNotification>`.
-  RefTo<AwsS3BucketNotification> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsS3BucketNotification> get ref => refAs<AwsS3BucketNotification>();
 
   /// Reference to `eventbridge` attribute.
   TfRef<bool> get eventbridge => TfRef.attribute<bool>(this, 'eventbridge');

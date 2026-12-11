@@ -1327,8 +1327,6 @@ final class ComputeRegionBackendServiceSubjectAltNames {
 /// present on the regional resource — `security_settings` has no
 /// regional analog.
 final class GoogleComputeRegionBackendService extends Resource {
-  static const String tfType = 'google_compute_region_backend_service';
-
   GoogleComputeRegionBackendService(
     super.localName, {
     required TfArg<String> name,
@@ -1427,6 +1425,8 @@ final class GoogleComputeRegionBackendService extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_region_backend_service';
 
   @override
   Set<String> get sensitiveFields =>

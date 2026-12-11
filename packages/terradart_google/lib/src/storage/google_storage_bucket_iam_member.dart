@@ -35,8 +35,6 @@ final class StorageBucketIamMemberCondition {
 
 /// Factory wrapper for `google_storage_bucket_iam_member`.
 final class GoogleStorageBucketIamMember extends Resource {
-  static const String tfType = 'google_storage_bucket_iam_member';
-
   GoogleStorageBucketIamMember(
     super.localName, {
     required RefTo<GoogleStorageBucket> bucket,
@@ -57,6 +55,8 @@ final class GoogleStorageBucketIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_storage_bucket_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleStorageBucketIamMemberSensitive;

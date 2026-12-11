@@ -16,9 +16,6 @@ const Set<String> _googleClouddeployCustomTargetTypeIamPolicySensitive =
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleClouddeployCustomTargetTypeIamMember] for single-principal grants.
 final class GoogleClouddeployCustomTargetTypeIamPolicy extends Resource {
-  static const String tfType =
-      'google_clouddeploy_custom_target_type_iam_policy';
-
   GoogleClouddeployCustomTargetTypeIamPolicy(
     super.localName, {
     required RefTo<GoogleClouddeployCustomTargetType> customTargetType,
@@ -38,6 +35,9 @@ final class GoogleClouddeployCustomTargetTypeIamPolicy extends Resource {
            'project': ?(project ?? customTargetType.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_clouddeploy_custom_target_type_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

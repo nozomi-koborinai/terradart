@@ -84,8 +84,6 @@ final class DialogflowCxIntentParts {
 /// [GoogleDialogflowCxAgent] session path. **Never** wire into
 /// apply-smoke.
 final class GoogleDialogflowCxIntent extends Resource {
-  static const String tfType = 'google_dialogflow_cx_intent';
-
   GoogleDialogflowCxIntent(
     super.localName, {
     required TfArg<String> displayName,
@@ -127,6 +125,8 @@ final class GoogleDialogflowCxIntent extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_dialogflow_cx_intent';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowCxIntentSensitive;

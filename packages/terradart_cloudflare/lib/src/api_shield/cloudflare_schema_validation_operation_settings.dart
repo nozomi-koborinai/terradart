@@ -41,9 +41,6 @@ extension type const SchemaValidationOperationSettingsMitigationAction._(
 /// - `Account API Gateway` - `Account API Gateway Read` - `Domain API Gateway`
 /// - `Domain API Gateway Read`
 final class CloudflareSchemaValidationOperationSettings extends Resource {
-  static const String tfType =
-      'cloudflare_schema_validation_operation_settings';
-
   CloudflareSchemaValidationOperationSettings(
     super.localName, {
     required SchemaValidationOperationSettingsMitigationAction mitigationAction,
@@ -61,6 +58,9 @@ final class CloudflareSchemaValidationOperationSettings extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType =
+      'cloudflare_schema_validation_operation_settings';
 
   @override
   Set<String> get sensitiveFields =>

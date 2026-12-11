@@ -44,8 +44,6 @@ extension type const CloudhsmV2ClusterMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_cloudhsm_v2_cluster`.
 final class AwsCloudhsmV2Cluster extends Resource {
-  static const String tfType = 'aws_cloudhsm_v2_cluster';
-
   AwsCloudhsmV2Cluster(
     super.localName, {
     required CloudhsmV2ClusterHsmType hsmType,
@@ -69,6 +67,8 @@ final class AwsCloudhsmV2Cluster extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_cloudhsm_v2_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsCloudhsmV2ClusterSensitive;

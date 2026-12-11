@@ -7,8 +7,6 @@ const Set<String> _awsIdentitystoreGroupMembershipsSensitive = <String>{};
 
 /// Factory wrapper for `aws_identitystore_group_memberships`.
 final class DataAwsIdentitystoreGroupMemberships extends Data {
-  static const String tfType = 'aws_identitystore_group_memberships';
-
   DataAwsIdentitystoreGroupMemberships(
     super.localName, {
     required TfArg<String> groupId,
@@ -25,6 +23,8 @@ final class DataAwsIdentitystoreGroupMemberships extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_identitystore_group_memberships';
 
   @override
   Set<String> get sensitiveFields => _awsIdentitystoreGroupMembershipsSensitive;

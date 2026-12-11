@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_log_analytics_workspace.dart'
     show DataAzurermLogAnalyticsWorkspace;
 export 'src/data/azurerm_log_analytics_workspace_table.dart'

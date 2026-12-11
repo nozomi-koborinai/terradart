@@ -10,8 +10,6 @@ const Set<String> _googleComputeInstanceSerialPortSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeInstanceSerialPort extends Data {
-  static const String tfType = 'google_compute_instance_serial_port';
-
   DataGoogleComputeInstanceSerialPort(
     super.localName, {
     required TfArg<String> instance,
@@ -30,6 +28,8 @@ final class DataGoogleComputeInstanceSerialPort extends Data {
            'zone': ?zone,
          },
        );
+
+  static const String tfType = 'google_compute_instance_serial_port';
 
   @override
   Set<String> get sensitiveFields => _googleComputeInstanceSerialPortSensitive;

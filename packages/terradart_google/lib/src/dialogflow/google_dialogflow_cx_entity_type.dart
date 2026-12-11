@@ -100,8 +100,6 @@ final class DialogflowCxEntityTypeExcludedPhrases {
 /// never_apply [GoogleDialogflowCxAgent] session path. **Never** wire
 /// into apply-smoke.
 final class GoogleDialogflowCxEntityType extends Resource {
-  static const String tfType = 'google_dialogflow_cx_entity_type';
-
   GoogleDialogflowCxEntityType(
     super.localName, {
     required TfArg<String> displayName,
@@ -136,6 +134,8 @@ final class GoogleDialogflowCxEntityType extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_dialogflow_cx_entity_type';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowCxEntityTypeSensitive;

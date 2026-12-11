@@ -7,8 +7,6 @@ const Set<String> _awsNotificationscontactsEmailContactSensitive = <String>{};
 
 /// Factory wrapper for `aws_notificationscontacts_email_contact`.
 final class AwsNotificationscontactsEmailContact extends Resource {
-  static const String tfType = 'aws_notificationscontacts_email_contact';
-
   AwsNotificationscontactsEmailContact(
     super.localName, {
     required TfArg<String> emailAddress,
@@ -22,6 +20,8 @@ final class AwsNotificationscontactsEmailContact extends Resource {
          terraformType: tfType,
          argMap: {'email_address': emailAddress, 'name': name, 'tags': ?tags},
        );
+
+  static const String tfType = 'aws_notificationscontacts_email_contact';
 
   @override
   Set<String> get sensitiveFields =>

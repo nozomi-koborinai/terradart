@@ -48,8 +48,6 @@ final class DevCenterProjectEnvironmentTypeUserRoleAssignment {
 
 /// Factory wrapper for `azurerm_dev_center_project_environment_type`.
 final class AzurermDevCenterProjectEnvironmentType extends Resource {
-  static const String tfType = 'azurerm_dev_center_project_environment_type';
-
   AzurermDevCenterProjectEnvironmentType(
     super.localName, {
     TfArg<List<String>>? creatorRoleAssignmentRoles,
@@ -80,6 +78,8 @@ final class AzurermDevCenterProjectEnvironmentType extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_dev_center_project_environment_type';
 
   @override
   Set<String> get sensitiveFields =>

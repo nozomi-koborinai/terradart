@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_cws_rego_module.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_cws_rego_module.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_cws_rego_module`.
 const Set<String> _cloudflareZeroTrustCwsRegoModuleSensitive = <String>{};
@@ -80,8 +81,6 @@ extension type const DataZeroTrustCwsRegoModuleOrder._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_zero_trust_cws_rego_module`.
 final class DataCloudflareZeroTrustCwsRegoModule extends Data {
-  static const String tfType = 'cloudflare_zero_trust_cws_rego_module';
-
   DataCloudflareZeroTrustCwsRegoModule(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -99,13 +98,15 @@ final class DataCloudflareZeroTrustCwsRegoModule extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_zero_trust_cws_rego_module';
+
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustCwsRegoModuleSensitive;
 
   /// A reference to the `cloudflare_zero_trust_cws_rego_module` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustCwsRegoModule>`.
   RefTo<CloudflareZeroTrustCwsRegoModule> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustCwsRegoModule>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

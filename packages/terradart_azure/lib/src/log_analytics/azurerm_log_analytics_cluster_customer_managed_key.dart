@@ -10,9 +10,6 @@ const Set<String> _azurermLogAnalyticsClusterCustomerManagedKeySensitive =
 ///
 /// Manages a Log Analytics Cluster Customer Managed Key.
 final class AzurermLogAnalyticsClusterCustomerManagedKey extends Resource {
-  static const String tfType =
-      'azurerm_log_analytics_cluster_customer_managed_key';
-
   AzurermLogAnalyticsClusterCustomerManagedKey(
     super.localName, {
     required TfArg<String> keyVaultKeyId,
@@ -28,6 +25,9 @@ final class AzurermLogAnalyticsClusterCustomerManagedKey extends Resource {
            'log_analytics_cluster_id': logAnalyticsClusterId,
          },
        );
+
+  static const String tfType =
+      'azurerm_log_analytics_cluster_customer_managed_key';
 
   @override
   Set<String> get sensitiveFields =>

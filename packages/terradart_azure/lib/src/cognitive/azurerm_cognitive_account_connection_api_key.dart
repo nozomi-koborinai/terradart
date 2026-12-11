@@ -90,8 +90,6 @@ extension type const CognitiveAccountConnectionApiKeyCategory._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_cognitive_account_connection_api_key`.
 final class AzurermCognitiveAccountConnectionApiKey extends Resource {
-  static const String tfType = 'azurerm_cognitive_account_connection_api_key';
-
   AzurermCognitiveAccountConnectionApiKey(
     super.localName, {
     required Sensitive<String> apiKey,
@@ -115,6 +113,8 @@ final class AzurermCognitiveAccountConnectionApiKey extends Resource {
            'target': ?target,
          },
        );
+
+  static const String tfType = 'azurerm_cognitive_account_connection_api_key';
 
   @override
   Set<String> get sensitiveFields =>

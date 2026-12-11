@@ -14,8 +14,6 @@ const Set<String> _googleComputeInstanceIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleComputeInstanceIamMember] for single-principal grants.
 final class GoogleComputeInstanceIamPolicy extends Resource {
-  static const String tfType = 'google_compute_instance_iam_policy';
-
   GoogleComputeInstanceIamPolicy(
     super.localName, {
     required RefTo<GoogleComputeInstance> instance,
@@ -35,6 +33,8 @@ final class GoogleComputeInstanceIamPolicy extends Resource {
            'project': ?(project ?? instance.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_compute_instance_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleComputeInstanceIamPolicySensitive;

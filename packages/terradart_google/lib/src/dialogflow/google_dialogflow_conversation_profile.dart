@@ -1072,8 +1072,6 @@ extension type const DialogflowConversationProfileSsmlGender._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleDialogflowConversationProfile extends Resource {
-  static const String tfType = 'google_dialogflow_conversation_profile';
-
   GoogleDialogflowConversationProfile(
     super.localName, {
     required TfArg<String> displayName,
@@ -1140,6 +1138,8 @@ final class GoogleDialogflowConversationProfile extends Resource {
              'tts_config': TfArg.literal(ttsConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_dialogflow_conversation_profile';
 
   @override
   Set<String> get sensitiveFields =>

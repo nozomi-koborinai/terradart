@@ -7,8 +7,6 @@ const Set<String> _azurermSentinelWatchlistItemSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_sentinel_watchlist_item`.
 final class AzurermSentinelWatchlistItem extends Resource {
-  static const String tfType = 'azurerm_sentinel_watchlist_item';
-
   AzurermSentinelWatchlistItem(
     super.localName, {
     TfArg<String>? name,
@@ -26,6 +24,8 @@ final class AzurermSentinelWatchlistItem extends Resource {
            'watchlist_id': watchlistId,
          },
        );
+
+  static const String tfType = 'azurerm_sentinel_watchlist_item';
 
   @override
   Set<String> get sensitiveFields => _azurermSentinelWatchlistItemSensitive;

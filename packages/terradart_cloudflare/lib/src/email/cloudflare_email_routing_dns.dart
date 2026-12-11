@@ -13,8 +13,6 @@ const Set<String> _cloudflareEmailRoutingDnsSensitive = <String>{};
 ///
 /// - `Zone Settings Read` - `Zone Settings Write`
 final class CloudflareEmailRoutingDns extends Resource {
-  static const String tfType = 'cloudflare_email_routing_dns';
-
   CloudflareEmailRoutingDns(
     super.localName, {
     TfArg<String>? name,
@@ -32,6 +30,8 @@ final class CloudflareEmailRoutingDns extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_email_routing_dns';
 
   @override
   Set<String> get sensitiveFields => _cloudflareEmailRoutingDnsSensitive;

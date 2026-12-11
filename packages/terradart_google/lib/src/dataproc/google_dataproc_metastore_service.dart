@@ -650,8 +650,6 @@ extension type const DataprocMetastoreServiceLogFormat._(TfArg<String> _)
 /// `DEVELOPER` for smoke stacks (`ENTERPRISE` and scaling configs bill more).
 /// Set [hiveMetastoreConfig] with a Hive schema [version] (e.g. `3.1.2`).
 final class GoogleDataprocMetastoreService extends Resource {
-  static const String tfType = 'google_dataproc_metastore_service';
-
   GoogleDataprocMetastoreService(
     super.localName, {
     required TfArg<String> serviceId,
@@ -712,6 +710,8 @@ final class GoogleDataprocMetastoreService extends Resource {
              'telemetry_config': TfArg.literal(telemetryConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_dataproc_metastore_service';
 
   @override
   Set<String> get sensitiveFields => _googleDataprocMetastoreServiceSensitive;

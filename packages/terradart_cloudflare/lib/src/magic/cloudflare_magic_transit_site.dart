@@ -32,8 +32,6 @@ final class MagicTransitSiteLocation {
 /// - `Magic Transit Read` - `Magic Transit Write` - `Magic WAN Read` - `Magic
 /// WAN Write`
 final class CloudflareMagicTransitSite extends Resource {
-  static const String tfType = 'cloudflare_magic_transit_site';
-
   CloudflareMagicTransitSite(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -59,6 +57,8 @@ final class CloudflareMagicTransitSite extends Resource {
            if (location != null) 'location': TfArg.literal(location.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_magic_transit_site';
 
   @override
   Set<String> get sensitiveFields => _cloudflareMagicTransitSiteSensitive;

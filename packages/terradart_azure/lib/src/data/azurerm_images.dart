@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_images`.
@@ -11,8 +12,6 @@ const Set<String> _azurermImagesSensitive = <String>{};
 /// Use this data source to access information about existing Images within a
 /// Resource Group.
 final class DataAzurermImages extends Data {
-  static const String tfType = 'azurerm_images';
-
   DataAzurermImages(
     super.localName, {
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -27,6 +26,8 @@ final class DataAzurermImages extends Data {
            'tags_filter': ?tagsFilter,
          },
        );
+
+  static const String tfType = 'azurerm_images';
 
   @override
   Set<String> get sensitiveFields => _azurermImagesSensitive;

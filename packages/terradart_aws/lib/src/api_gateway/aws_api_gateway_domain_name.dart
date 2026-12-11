@@ -222,8 +222,6 @@ final class ApiGatewayDomainNameMutualTlsAuthentication {
 
 /// Factory wrapper for `aws_api_gateway_domain_name`.
 final class AwsApiGatewayDomainName extends Resource {
-  static const String tfType = 'aws_api_gateway_domain_name';
-
   AwsApiGatewayDomainName(
     super.localName, {
     TfArg<String>? certificateArn,
@@ -276,6 +274,8 @@ final class AwsApiGatewayDomainName extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_api_gateway_domain_name';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewayDomainNameSensitive;

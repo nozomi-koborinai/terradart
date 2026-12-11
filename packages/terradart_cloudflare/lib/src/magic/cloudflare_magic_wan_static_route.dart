@@ -27,8 +27,6 @@ final class MagicWanStaticRouteScope {
 
 /// Factory wrapper for `cloudflare_magic_wan_static_route`.
 final class CloudflareMagicWanStaticRoute extends Resource {
-  static const String tfType = 'cloudflare_magic_wan_static_route';
-
   CloudflareMagicWanStaticRoute(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -54,6 +52,8 @@ final class CloudflareMagicWanStaticRoute extends Resource {
            if (scope != null) 'scope': TfArg.literal(scope.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_magic_wan_static_route';
 
   @override
   Set<String> get sensitiveFields => _cloudflareMagicWanStaticRouteSensitive;

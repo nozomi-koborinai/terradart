@@ -1198,8 +1198,6 @@ extension type const NetworkSecuritySecurityProfileWildfireThreatOverridesAction
 /// Enable `networksecurity.googleapis.com` before apply. [type] selects the
 /// profile kind (`THREAT_PREVENTION`, `URL_FILTERING`, …).
 final class GoogleNetworkSecuritySecurityProfile extends Resource {
-  static const String tfType = 'google_network_security_security_profile';
-
   GoogleNetworkSecuritySecurityProfile(
     super.localName, {
     required TfArg<String> name,
@@ -1227,6 +1225,8 @@ final class GoogleNetworkSecuritySecurityProfile extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_network_security_security_profile';
 
   @override
   Set<String> get sensitiveFields =>

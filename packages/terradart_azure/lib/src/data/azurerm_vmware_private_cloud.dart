@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../vmware/azurerm_vmware_private_cloud.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../vmware/azurerm_vmware_private_cloud.dart';
 
 /// Sensitive field paths for `azurerm_vmware_private_cloud`.
 const Set<String> _azurermVmwarePrivateCloudSensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _azurermVmwarePrivateCloudSensitive = <String>{};
 /// Use this data source to access information about an existing Azure VMware
 /// Solution Private Cloud.
 final class DataAzurermVmwarePrivateCloud extends Data {
-  static const String tfType = 'azurerm_vmware_private_cloud';
-
   DataAzurermVmwarePrivateCloud(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,15 @@ final class DataAzurermVmwarePrivateCloud extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_vmware_private_cloud';
+
   @override
   Set<String> get sensitiveFields => _azurermVmwarePrivateCloudSensitive;
 
   /// A reference to the `azurerm_vmware_private_cloud` this data source reads, for
   /// arguments typed `RefTo<AzurermVmwarePrivateCloud>`.
   RefTo<AzurermVmwarePrivateCloud> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermVmwarePrivateCloud>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

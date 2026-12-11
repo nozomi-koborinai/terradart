@@ -121,8 +121,6 @@ final class GlueDevEndpointPublicKeyPublicKeys
 
 /// Factory wrapper for `aws_glue_dev_endpoint`.
 final class AwsGlueDevEndpoint extends Resource {
-  static const String tfType = 'aws_glue_dev_endpoint';
-
   AwsGlueDevEndpoint(
     super.localName, {
     TfArg<Map<String, String>>? arguments,
@@ -164,6 +162,8 @@ final class AwsGlueDevEndpoint extends Resource {
            'worker_type': ?workerType,
          },
        );
+
+  static const String tfType = 'aws_glue_dev_endpoint';
 
   @override
   Set<String> get sensitiveFields => _awsGlueDevEndpointSensitive;

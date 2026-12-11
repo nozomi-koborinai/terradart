@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloudcontrolapi/aws_cloudcontrolapi_resource.dart';
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
@@ -9,8 +10,6 @@ const Set<String> _awsCloudcontrolapiResourceSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudcontrolapi_resource`.
 final class DataAwsCloudcontrolapiResource extends Data {
-  static const String tfType = 'aws_cloudcontrolapi_resource';
-
   DataAwsCloudcontrolapiResource(
     super.localName, {
     required TfArg<String> identifier,
@@ -32,13 +31,15 @@ final class DataAwsCloudcontrolapiResource extends Data {
          },
        );
 
+  static const String tfType = 'aws_cloudcontrolapi_resource';
+
   @override
   Set<String> get sensitiveFields => _awsCloudcontrolapiResourceSensitive;
 
   /// A reference to the `aws_cloudcontrolapi_resource` this data source reads, for
   /// arguments typed `RefTo<AwsCloudcontrolapiResource>`.
   RefTo<AwsCloudcontrolapiResource> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsCloudcontrolapiResource>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

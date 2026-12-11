@@ -7,8 +7,6 @@ const Set<String> _azurermDataFactoryTriggerSchedulesSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_data_factory_trigger_schedules`.
 final class DataAzurermDataFactoryTriggerSchedules extends Data {
-  static const String tfType = 'azurerm_data_factory_trigger_schedules';
-
   DataAzurermDataFactoryTriggerSchedules(
     super.localName, {
     required TfArg<String> dataFactoryId,
@@ -16,6 +14,8 @@ final class DataAzurermDataFactoryTriggerSchedules extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'data_factory_id': dataFactoryId});
+
+  static const String tfType = 'azurerm_data_factory_trigger_schedules';
 
   @override
   Set<String> get sensitiveFields =>

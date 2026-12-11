@@ -37,8 +37,6 @@ final class ServiceDirectoryNamespaceIamMemberCondition {
 
 /// Factory wrapper for `google_service_directory_namespace_iam_member`.
 final class GoogleServiceDirectoryNamespaceIamMember extends Resource {
-  static const String tfType = 'google_service_directory_namespace_iam_member';
-
   GoogleServiceDirectoryNamespaceIamMember(
     super.localName, {
     required RefTo<GoogleServiceDirectoryNamespace> namespace,
@@ -59,6 +57,8 @@ final class GoogleServiceDirectoryNamespaceIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_service_directory_namespace_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

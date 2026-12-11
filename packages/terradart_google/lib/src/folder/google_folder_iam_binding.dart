@@ -40,8 +40,6 @@ final class FolderIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleFolderIamMember] for additive grants.
 final class GoogleFolderIamBinding extends Resource {
-  static const String tfType = 'google_folder_iam_binding';
-
   GoogleFolderIamBinding(
     super.localName, {
     required RefTo<GoogleFolder> folder,
@@ -62,6 +60,8 @@ final class GoogleFolderIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_folder_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleFolderIamBindingSensitive;

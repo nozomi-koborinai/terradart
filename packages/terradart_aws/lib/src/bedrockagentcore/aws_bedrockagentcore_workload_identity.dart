@@ -7,8 +7,6 @@ const Set<String> _awsBedrockagentcoreWorkloadIdentitySensitive = <String>{};
 
 /// Factory wrapper for `aws_bedrockagentcore_workload_identity`.
 final class AwsBedrockagentcoreWorkloadIdentity extends Resource {
-  static const String tfType = 'aws_bedrockagentcore_workload_identity';
-
   AwsBedrockagentcoreWorkloadIdentity(
     super.localName, {
     TfArg<List<String>>? allowedResourceOauth2ReturnUrls,
@@ -29,6 +27,8 @@ final class AwsBedrockagentcoreWorkloadIdentity extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_bedrockagentcore_workload_identity';
 
   @override
   Set<String> get sensitiveFields =>

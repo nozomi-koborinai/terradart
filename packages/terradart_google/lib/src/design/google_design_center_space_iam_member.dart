@@ -35,8 +35,6 @@ final class DesignCenterSpaceIamMemberCondition {
 
 /// Factory wrapper for `google_design_center_space_iam_member`.
 final class GoogleDesignCenterSpaceIamMember extends Resource {
-  static const String tfType = 'google_design_center_space_iam_member';
-
   GoogleDesignCenterSpaceIamMember(
     super.localName, {
     TfArg<String>? location,
@@ -61,6 +59,8 @@ final class GoogleDesignCenterSpaceIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_design_center_space_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleDesignCenterSpaceIamMemberSensitive;

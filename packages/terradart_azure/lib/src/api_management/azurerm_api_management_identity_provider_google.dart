@@ -12,9 +12,6 @@ const Set<String> _azurermApiManagementIdentityProviderGoogleSensitive =
 ///
 /// Manages an API Management Google Identity Provider.
 final class AzurermApiManagementIdentityProviderGoogle extends Resource {
-  static const String tfType =
-      'azurerm_api_management_identity_provider_google';
-
   AzurermApiManagementIdentityProviderGoogle(
     super.localName, {
     required TfArg<String> apiManagementName,
@@ -34,6 +31,9 @@ final class AzurermApiManagementIdentityProviderGoogle extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType =
+      'azurerm_api_management_identity_provider_google';
 
   @override
   Set<String> get sensitiveFields =>

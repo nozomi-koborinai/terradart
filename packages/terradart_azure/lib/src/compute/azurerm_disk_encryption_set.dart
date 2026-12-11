@@ -58,8 +58,6 @@ final class DiskEncryptionSetIdentity {
 ///
 /// Manages a Disk Encryption Set.
 final class AzurermDiskEncryptionSet extends Resource {
-  static const String tfType = 'azurerm_disk_encryption_set';
-
   AzurermDiskEncryptionSet(
     super.localName, {
     TfArg<bool>? autoKeyRotationEnabled,
@@ -89,6 +87,8 @@ final class AzurermDiskEncryptionSet extends Resource {
            'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_disk_encryption_set';
 
   @override
   Set<String> get sensitiveFields => _azurermDiskEncryptionSetSensitive;

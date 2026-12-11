@@ -161,8 +161,6 @@ final class Resiliencehubv2InputSourceResourceTag {
 
 /// Factory wrapper for `aws_resiliencehubv2_input_source`.
 final class AwsResiliencehubv2InputSource extends Resource {
-  static const String tfType = 'aws_resiliencehubv2_input_source';
-
   AwsResiliencehubv2InputSource(
     super.localName, {
     TfArg<String>? region,
@@ -184,6 +182,8 @@ final class AwsResiliencehubv2InputSource extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_resiliencehubv2_input_source';
 
   @override
   Set<String> get sensitiveFields => _awsResiliencehubv2InputSourceSensitive;

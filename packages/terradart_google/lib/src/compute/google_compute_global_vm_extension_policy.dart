@@ -202,8 +202,6 @@ extension type const ComputeGlobalVmExtensionPolicyPredefinedRolloutPlan._(
 /// Requires [name], [extensionPolicies], and [rolloutOperation]. Enable
 /// `compute.googleapis.com` via [GoogleProjectService] before apply.
 final class GoogleComputeGlobalVmExtensionPolicy extends Resource {
-  static const String tfType = 'google_compute_global_vm_extension_policy';
-
   GoogleComputeGlobalVmExtensionPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -237,6 +235,8 @@ final class GoogleComputeGlobalVmExtensionPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_global_vm_extension_policy';
 
   @override
   Set<String> get sensitiveFields =>

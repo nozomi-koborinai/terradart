@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../certificate_manager/google_certificate_manager_certificate_map.dart';
 
 /// Sensitive field paths for `google_certificate_manager_certificate_map`.
@@ -11,8 +12,6 @@ const Set<String> _googleCertificateManagerCertificateMapSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleCertificateManagerCertificateMap extends Data {
-  static const String tfType = 'google_certificate_manager_certificate_map';
-
   DataGoogleCertificateManagerCertificateMap(
     super.localName, {
     required TfArg<String> name,
@@ -25,6 +24,8 @@ final class DataGoogleCertificateManagerCertificateMap extends Data {
          argMap: {'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_certificate_manager_certificate_map';
+
   @override
   Set<String> get sensitiveFields =>
       _googleCertificateManagerCertificateMapSensitive;
@@ -32,7 +33,7 @@ final class DataGoogleCertificateManagerCertificateMap extends Data {
   /// A reference to the `google_certificate_manager_certificate_map` this data source reads, for
   /// arguments typed `RefTo<GoogleCertificateManagerCertificateMap>`.
   RefTo<GoogleCertificateManagerCertificateMap> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleCertificateManagerCertificateMap>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -1130,8 +1130,6 @@ final class WorkerVersionTarget {
 /// - `Workers Editor` - `Workers Scripts Read` - `Workers Scripts Write` -
 /// `Workers Tail Read`
 final class CloudflareWorkerVersion extends Resource {
-  static const String tfType = 'cloudflare_worker_version';
-
   CloudflareWorkerVersion(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -1196,6 +1194,8 @@ final class CloudflareWorkerVersion extends Resource {
              'placement': TfArg.literal(placement.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_worker_version';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWorkerVersionSensitive;

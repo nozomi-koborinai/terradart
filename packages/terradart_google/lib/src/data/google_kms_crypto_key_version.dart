@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../kms/google_kms_crypto_key_version.dart';
+
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../kms/google_kms_crypto_key_version.dart';
 
 /// Sensitive field paths for `google_kms_crypto_key_version`.
 const Set<String> _googleKmsCryptoKeyVersionSensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _googleKmsCryptoKeyVersionSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleKmsCryptoKeyVersion extends Data {
-  static const String tfType = 'google_kms_crypto_key_version';
-
   DataGoogleKmsCryptoKeyVersion(
     super.localName, {
     required RefTo<GoogleKmsCryptoKey> cryptoKey,
@@ -26,13 +25,15 @@ final class DataGoogleKmsCryptoKeyVersion extends Data {
          argMap: {'crypto_key': cryptoKey.encodeAs('id'), 'version': ?version},
        );
 
+  static const String tfType = 'google_kms_crypto_key_version';
+
   @override
   Set<String> get sensitiveFields => _googleKmsCryptoKeyVersionSensitive;
 
   /// A reference to the `google_kms_crypto_key_version` this data source reads, for
   /// arguments typed `RefTo<GoogleKmsCryptoKeyVersion>`.
   RefTo<GoogleKmsCryptoKeyVersion> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleKmsCryptoKeyVersion>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

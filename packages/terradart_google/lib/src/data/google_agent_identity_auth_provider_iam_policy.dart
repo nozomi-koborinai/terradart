@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../agent/google_agent_identity_auth_provider_iam_policy.dart';
 
 /// Sensitive field paths for `google_agent_identity_auth_provider_iam_policy`.
@@ -12,8 +13,6 @@ const Set<String> _googleAgentIdentityAuthProviderIamPolicySensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleAgentIdentityAuthProviderIamPolicy extends Data {
-  static const String tfType = 'google_agent_identity_auth_provider_iam_policy';
-
   DataGoogleAgentIdentityAuthProviderIamPolicy(
     super.localName, {
     required TfArg<String> authProviderId,
@@ -31,6 +30,8 @@ final class DataGoogleAgentIdentityAuthProviderIamPolicy extends Data {
          },
        );
 
+  static const String tfType = 'google_agent_identity_auth_provider_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleAgentIdentityAuthProviderIamPolicySensitive;
@@ -38,7 +39,7 @@ final class DataGoogleAgentIdentityAuthProviderIamPolicy extends Data {
   /// A reference to the `google_agent_identity_auth_provider_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleAgentIdentityAuthProviderIamPolicy>`.
   RefTo<GoogleAgentIdentityAuthProviderIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleAgentIdentityAuthProviderIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -42,9 +42,6 @@ final class PrivatecaCertificateTemplateIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GooglePrivatecaCertificateTemplateIamMember] for additive grants.
 final class GooglePrivatecaCertificateTemplateIamBinding extends Resource {
-  static const String tfType =
-      'google_privateca_certificate_template_iam_binding';
-
   GooglePrivatecaCertificateTemplateIamBinding(
     super.localName, {
     required RefTo<GooglePrivatecaCertificateTemplate> certificateTemplate,
@@ -69,6 +66,9 @@ final class GooglePrivatecaCertificateTemplateIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType =
+      'google_privateca_certificate_template_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

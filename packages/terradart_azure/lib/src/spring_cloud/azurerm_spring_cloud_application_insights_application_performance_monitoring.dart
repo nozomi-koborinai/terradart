@@ -10,9 +10,6 @@ _azurermSpringCloudApplicationInsightsApplicationPerformanceMonitoringSensitive 
 /// Factory wrapper for `azurerm_spring_cloud_application_insights_application_performance_monitoring`.
 final class AzurermSpringCloudApplicationInsightsApplicationPerformanceMonitoring
     extends Resource {
-  static const String tfType =
-      'azurerm_spring_cloud_application_insights_application_performance_monitoring';
-
   AzurermSpringCloudApplicationInsightsApplicationPerformanceMonitoring(
     super.localName, {
     TfArg<String>? connectionString,
@@ -40,6 +37,9 @@ final class AzurermSpringCloudApplicationInsightsApplicationPerformanceMonitorin
            'spring_cloud_service_id': springCloudServiceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_spring_cloud_application_insights_application_performance_monitoring';
 
   @override
   Set<String> get sensitiveFields =>

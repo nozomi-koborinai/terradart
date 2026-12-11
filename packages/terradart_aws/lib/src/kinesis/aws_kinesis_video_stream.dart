@@ -9,8 +9,6 @@ const Set<String> _awsKinesisVideoStreamSensitive = <String>{};
 
 /// Factory wrapper for `aws_kinesis_video_stream`.
 final class AwsKinesisVideoStream extends Resource {
-  static const String tfType = 'aws_kinesis_video_stream';
-
   AwsKinesisVideoStream(
     super.localName, {
     TfArg<num>? dataRetentionInHours,
@@ -36,6 +34,8 @@ final class AwsKinesisVideoStream extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_kinesis_video_stream';
 
   @override
   Set<String> get sensitiveFields => _awsKinesisVideoStreamSensitive;

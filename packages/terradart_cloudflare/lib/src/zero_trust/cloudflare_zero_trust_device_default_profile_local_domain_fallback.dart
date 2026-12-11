@@ -41,9 +41,6 @@ final class ZeroTrustDeviceDefaultProfileLocalDomainFallbackDomains {
 /// - `Zero Trust Write`
 final class CloudflareZeroTrustDeviceDefaultProfileLocalDomainFallback
     extends Resource {
-  static const String tfType =
-      'cloudflare_zero_trust_device_default_profile_local_domain_fallback';
-
   CloudflareZeroTrustDeviceDefaultProfileLocalDomainFallback(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -60,6 +57,9 @@ final class CloudflareZeroTrustDeviceDefaultProfileLocalDomainFallback
            'domains': TfArg.literal([for (final e in domains) e.encode()]),
          },
        );
+
+  static const String tfType =
+      'cloudflare_zero_trust_device_default_profile_local_domain_fallback';
 
   @override
   Set<String> get sensitiveFields =>

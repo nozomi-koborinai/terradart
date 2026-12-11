@@ -125,8 +125,6 @@ final class VirtualHubConnectionStaticVnetRoute {
 ///
 /// Manages a Connection for a Virtual Hub.
 final class AzurermVirtualHubConnection extends Resource {
-  static const String tfType = 'azurerm_virtual_hub_connection';
-
   AzurermVirtualHubConnection(
     super.localName, {
     TfArg<bool>? internetSecurityEnabled,
@@ -148,6 +146,8 @@ final class AzurermVirtualHubConnection extends Resource {
            if (routing != null) 'routing': TfArg.literal(routing.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_virtual_hub_connection';
 
   @override
   Set<String> get sensitiveFields => _azurermVirtualHubConnectionSensitive;

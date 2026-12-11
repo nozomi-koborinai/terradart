@@ -48,8 +48,6 @@ final class ComputeInstanceSettingsMetadata {
 /// );
 /// ```
 final class GoogleComputeInstanceSettings extends Resource {
-  static const String tfType = 'google_compute_instance_settings';
-
   GoogleComputeInstanceSettings(
     super.localName, {
     required TfArg<String> zone,
@@ -69,6 +67,8 @@ final class GoogleComputeInstanceSettings extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_instance_settings';
 
   @override
   Set<String> get sensitiveFields => _googleComputeInstanceSettingsSensitive;

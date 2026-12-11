@@ -80,9 +80,6 @@ final class LogicAppIntegrationAccountAgreementHostIdentity {
 ///
 /// Manages a Logic App Integration Account Agreement.
 final class AzurermLogicAppIntegrationAccountAgreement extends Resource {
-  static const String tfType =
-      'azurerm_logic_app_integration_account_agreement';
-
   AzurermLogicAppIntegrationAccountAgreement(
     super.localName, {
     required LogicAppIntegrationAccountAgreementType agreementType,
@@ -114,6 +111,9 @@ final class AzurermLogicAppIntegrationAccountAgreement extends Resource {
            'host_identity': TfArg.literal(hostIdentity.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_logic_app_integration_account_agreement';
 
   @override
   Set<String> get sensitiveFields =>

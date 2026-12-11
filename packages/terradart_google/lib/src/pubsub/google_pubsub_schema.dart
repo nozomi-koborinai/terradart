@@ -64,8 +64,6 @@ extension type const PubsubSchemaType._(TfArg<String> _)
 /// );
 /// ```
 final class GooglePubsubSchema extends Resource {
-  static const String tfType = 'google_pubsub_schema';
-
   GooglePubsubSchema(
     super.localName, {
     required TfArg<String> name,
@@ -85,6 +83,8 @@ final class GooglePubsubSchema extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_pubsub_schema';
 
   @override
   Set<String> get sensitiveFields => _googlePubsubSchemaSensitive;

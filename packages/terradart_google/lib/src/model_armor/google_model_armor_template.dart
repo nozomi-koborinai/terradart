@@ -665,8 +665,6 @@ final class ModelArmorTemplateMultiLanguageDetection {
 /// );
 /// ```
 final class GoogleModelArmorTemplate extends Resource {
-  static const String tfType = 'google_model_armor_template';
-
   GoogleModelArmorTemplate(
     super.localName, {
     required TfArg<String> location,
@@ -693,6 +691,8 @@ final class GoogleModelArmorTemplate extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_model_armor_template';
 
   @override
   Set<String> get sensitiveFields => _googleModelArmorTemplateSensitive;

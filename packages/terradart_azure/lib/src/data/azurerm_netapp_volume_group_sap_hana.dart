@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../netapp/azurerm_netapp_volume_group_sap_hana.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermNetappVolumeGroupSapHanaSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_netapp_volume_group_sap_hana`.
 final class DataAzurermNetappVolumeGroupSapHana extends Data {
-  static const String tfType = 'azurerm_netapp_volume_group_sap_hana';
-
   DataAzurermNetappVolumeGroupSapHana(
     super.localName, {
     required TfArg<String> accountName,
@@ -28,13 +27,15 @@ final class DataAzurermNetappVolumeGroupSapHana extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_netapp_volume_group_sap_hana';
+
   @override
   Set<String> get sensitiveFields => _azurermNetappVolumeGroupSapHanaSensitive;
 
   /// A reference to the `azurerm_netapp_volume_group_sap_hana` this data source reads, for
   /// arguments typed `RefTo<AzurermNetappVolumeGroupSapHana>`.
   RefTo<AzurermNetappVolumeGroupSapHana> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermNetappVolumeGroupSapHana>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

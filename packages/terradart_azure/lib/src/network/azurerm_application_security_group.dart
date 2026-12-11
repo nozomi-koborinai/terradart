@@ -11,8 +11,6 @@ const Set<String> _azurermApplicationSecurityGroupSensitive = <String>{};
 ///
 /// Manages an Application Security Group.
 final class AzurermApplicationSecurityGroup extends Resource {
-  static const String tfType = 'azurerm_application_security_group';
-
   AzurermApplicationSecurityGroup(
     super.localName, {
     required TfArg<String> location,
@@ -32,6 +30,8 @@ final class AzurermApplicationSecurityGroup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_application_security_group';
 
   @override
   Set<String> get sensitiveFields => _azurermApplicationSecurityGroupSensitive;

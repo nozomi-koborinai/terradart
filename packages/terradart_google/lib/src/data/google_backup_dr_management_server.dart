@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../backup_dr/google_backup_dr_management_server.dart';
 
 /// Sensitive field paths for `google_backup_dr_management_server`.
@@ -11,8 +12,6 @@ const Set<String> _googleBackupDrManagementServerSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleBackupDrManagementServer extends Data {
-  static const String tfType = 'google_backup_dr_management_server';
-
   DataGoogleBackupDrManagementServer(
     super.localName, {
     required TfArg<String> location,
@@ -21,13 +20,15 @@ final class DataGoogleBackupDrManagementServer extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'location': location});
 
+  static const String tfType = 'google_backup_dr_management_server';
+
   @override
   Set<String> get sensitiveFields => _googleBackupDrManagementServerSensitive;
 
   /// A reference to the `google_backup_dr_management_server` this data source reads, for
   /// arguments typed `RefTo<GoogleBackupDrManagementServer>`.
   RefTo<GoogleBackupDrManagementServer> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleBackupDrManagementServer>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

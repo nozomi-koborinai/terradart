@@ -333,8 +333,6 @@ extension type const WaitingRoomSecure._(TfArg<String> _)
 ///
 /// - `Waiting Rooms Read` - `Waiting Rooms Write`
 final class CloudflareWaitingRoom extends Resource {
-  static const String tfType = 'cloudflare_waiting_room';
-
   CloudflareWaitingRoom(
     super.localName, {
     TfArg<String>? cookieSuffix,
@@ -394,6 +392,8 @@ final class CloudflareWaitingRoom extends Resource {
              'cookie_attributes': TfArg.literal(cookieAttributes.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_waiting_room';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWaitingRoomSensitive;

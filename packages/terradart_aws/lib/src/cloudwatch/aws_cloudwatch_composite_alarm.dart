@@ -32,8 +32,6 @@ final class CloudwatchCompositeAlarmActionsSuppressor {
 
 /// Factory wrapper for `aws_cloudwatch_composite_alarm`.
 final class AwsCloudwatchCompositeAlarm extends Resource {
-  static const String tfType = 'aws_cloudwatch_composite_alarm';
-
   AwsCloudwatchCompositeAlarm(
     super.localName, {
     TfArg<bool>? actionsEnabled,
@@ -66,6 +64,8 @@ final class AwsCloudwatchCompositeAlarm extends Resource {
              'actions_suppressor': TfArg.literal(actionsSuppressor.encode()),
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_composite_alarm';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchCompositeAlarmSensitive;

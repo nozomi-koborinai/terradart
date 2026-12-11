@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../container/google_gke_hub_membership.dart';
 
 /// Sensitive field paths for `google_gke_hub_membership`.
@@ -11,8 +12,6 @@ const Set<String> _googleGkeHubMembershipSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleGkeHubMembership extends Data {
-  static const String tfType = 'google_gke_hub_membership';
-
   DataGoogleGkeHubMembership(
     super.localName, {
     required TfArg<String> location,
@@ -30,13 +29,14 @@ final class DataGoogleGkeHubMembership extends Data {
          },
        );
 
+  static const String tfType = 'google_gke_hub_membership';
+
   @override
   Set<String> get sensitiveFields => _googleGkeHubMembershipSensitive;
 
   /// A reference to the `google_gke_hub_membership` this data source reads, for
   /// arguments typed `RefTo<GoogleGkeHubMembership>`.
-  RefTo<GoogleGkeHubMembership> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleGkeHubMembership> get ref => refAs<GoogleGkeHubMembership>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

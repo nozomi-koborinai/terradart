@@ -42,8 +42,6 @@ final class ComputeInstanceTemplateIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleComputeInstanceTemplateIamMember] for additive grants.
 final class GoogleComputeInstanceTemplateIamBinding extends Resource {
-  static const String tfType = 'google_compute_instance_template_iam_binding';
-
   GoogleComputeInstanceTemplateIamBinding(
     super.localName, {
     required RefTo<GoogleComputeInstanceTemplate> instanceTemplate,
@@ -66,6 +64,8 @@ final class GoogleComputeInstanceTemplateIamBinding extends Resource {
            'project': ?(project ?? instanceTemplate.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_compute_instance_template_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

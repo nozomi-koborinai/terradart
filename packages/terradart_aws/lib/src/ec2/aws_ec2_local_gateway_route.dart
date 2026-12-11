@@ -7,8 +7,6 @@ const Set<String> _awsEc2LocalGatewayRouteSensitive = <String>{};
 
 /// Factory wrapper for `aws_ec2_local_gateway_route`.
 final class AwsEc2LocalGatewayRoute extends Resource {
-  static const String tfType = 'aws_ec2_local_gateway_route';
-
   AwsEc2LocalGatewayRoute(
     super.localName, {
     required TfArg<String> destinationCidrBlock,
@@ -29,6 +27,8 @@ final class AwsEc2LocalGatewayRoute extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_ec2_local_gateway_route';
 
   @override
   Set<String> get sensitiveFields => _awsEc2LocalGatewayRouteSensitive;

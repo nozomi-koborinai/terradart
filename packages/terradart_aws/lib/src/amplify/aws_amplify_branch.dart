@@ -34,8 +34,6 @@ extension type const AmplifyBranchStage._(TfArg<String> _)
 
 /// Factory wrapper for `aws_amplify_branch`.
 final class AwsAmplifyBranch extends Resource {
-  static const String tfType = 'aws_amplify_branch';
-
   AwsAmplifyBranch(
     super.localName, {
     required TfArg<String> appId,
@@ -85,6 +83,8 @@ final class AwsAmplifyBranch extends Resource {
            'ttl': ?ttl,
          },
        );
+
+  static const String tfType = 'aws_amplify_branch';
 
   @override
   Set<String> get sensitiveFields => _awsAmplifyBranchSensitive;

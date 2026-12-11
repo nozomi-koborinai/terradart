@@ -9,8 +9,6 @@ const Set<String> _azurermApiManagementApiOperationTagSensitive = <String>{};
 ///
 /// Manages an API Management API Operation Tag.
 final class AzurermApiManagementApiOperationTag extends Resource {
-  static const String tfType = 'azurerm_api_management_api_operation_tag';
-
   AzurermApiManagementApiOperationTag(
     super.localName, {
     required TfArg<String> apiOperationId,
@@ -28,6 +26,8 @@ final class AzurermApiManagementApiOperationTag extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType = 'azurerm_api_management_api_operation_tag';
 
   @override
   Set<String> get sensitiveFields =>

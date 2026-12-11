@@ -28,8 +28,6 @@ final class DataLicensemanagerReceivedLicensesFilter {
 
 /// Factory wrapper for `aws_licensemanager_received_licenses`.
 final class DataAwsLicensemanagerReceivedLicenses extends Data {
-  static const String tfType = 'aws_licensemanager_received_licenses';
-
   DataAwsLicensemanagerReceivedLicenses(
     super.localName, {
     TfArg<String>? region,
@@ -45,6 +43,8 @@ final class DataAwsLicensemanagerReceivedLicenses extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_licensemanager_received_licenses';
 
   @override
   Set<String> get sensitiveFields =>

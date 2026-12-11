@@ -826,8 +826,6 @@ final class AppEngineFlexibleAppVersionVpcAccessConnector {
 /// It should have the App Engine Flexible Environment Service Agent role, which
 /// will be applied when the `appengineflex.googleapis.com` service is enabled.
 final class GoogleAppEngineFlexibleAppVersion extends Resource {
-  static const String tfType = 'google_app_engine_flexible_app_version';
-
   GoogleAppEngineFlexibleAppVersion(
     super.localName, {
     required TfArg<String> service,
@@ -911,6 +909,8 @@ final class GoogleAppEngineFlexibleAppVersion extends Resource {
              'resources': TfArg.literal(resources.encode()),
          },
        );
+
+  static const String tfType = 'google_app_engine_flexible_app_version';
 
   @override
   Set<String> get sensitiveFields =>

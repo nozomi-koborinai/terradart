@@ -203,9 +203,6 @@ final class OracleAutonomousDatabaseCloneFromDatabaseNetworkAccessVirtualNetwork
 
 /// Factory wrapper for `azurerm_oracle_autonomous_database_clone_from_database`.
 final class AzurermOracleAutonomousDatabaseCloneFromDatabase extends Resource {
-  static const String tfType =
-      'azurerm_oracle_autonomous_database_clone_from_database';
-
   AzurermOracleAutonomousDatabaseCloneFromDatabase(
     super.localName, {
     required Sensitive<String> adminPassword,
@@ -266,6 +263,9 @@ final class AzurermOracleAutonomousDatabaseCloneFromDatabase extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType =
+      'azurerm_oracle_autonomous_database_clone_from_database';
 
   @override
   Set<String> get sensitiveFields =>

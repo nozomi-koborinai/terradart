@@ -159,8 +159,6 @@ final class SignerSigningProfileSigningMaterial {
 
 /// Factory wrapper for `aws_signer_signing_profile`.
 final class AwsSignerSigningProfile extends Resource {
-  static const String tfType = 'aws_signer_signing_profile';
-
   AwsSignerSigningProfile(
     super.localName, {
     SignerSigningProfileName? name,
@@ -190,6 +188,8 @@ final class AwsSignerSigningProfile extends Resource {
              'signing_material': TfArg.literal(signingMaterial.encode()),
          },
        );
+
+  static const String tfType = 'aws_signer_signing_profile';
 
   @override
   Set<String> get sensitiveFields => _awsSignerSigningProfileSensitive;

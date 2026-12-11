@@ -405,8 +405,6 @@ final class EmrserverlessApplicationSchedulerConfiguration {
 
 /// Factory wrapper for `aws_emrserverless_application`.
 final class AwsEmrserverlessApplication extends Resource {
-  static const String tfType = 'aws_emrserverless_application';
-
   AwsEmrserverlessApplication(
     super.localName, {
     EmrserverlessApplicationArchitecture? architecture,
@@ -482,6 +480,8 @@ final class AwsEmrserverlessApplication extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_emrserverless_application';
 
   @override
   Set<String> get sensitiveFields => _awsEmrserverlessApplicationSensitive;

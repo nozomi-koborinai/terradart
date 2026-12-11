@@ -32,8 +32,6 @@ final class DataIamPrincipalPolicySimulationContext {
 
 /// Factory wrapper for `aws_iam_principal_policy_simulation`.
 final class DataAwsIamPrincipalPolicySimulation extends Data {
-  static const String tfType = 'aws_iam_principal_policy_simulation';
-
   DataAwsIamPrincipalPolicySimulation(
     super.localName, {
     required TfArg<List<String>> actionNames,
@@ -66,6 +64,8 @@ final class DataAwsIamPrincipalPolicySimulation extends Data {
              'context': TfArg.literal([for (final e in context) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_iam_principal_policy_simulation';
 
   @override
   Set<String> get sensitiveFields => _awsIamPrincipalPolicySimulationSensitive;

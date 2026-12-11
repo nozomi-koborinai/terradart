@@ -9,8 +9,6 @@ const Set<String> _awsS3controlAccessGrantsLocationSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3control_access_grants_location`.
 final class AwsS3controlAccessGrantsLocation extends Resource {
-  static const String tfType = 'aws_s3control_access_grants_location';
-
   AwsS3controlAccessGrantsLocation(
     super.localName, {
     TfArg<String>? accountId,
@@ -32,6 +30,8 @@ final class AwsS3controlAccessGrantsLocation extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_s3control_access_grants_location';
 
   @override
   Set<String> get sensitiveFields => _awsS3controlAccessGrantsLocationSensitive;

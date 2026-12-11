@@ -338,8 +338,6 @@ final class BackupDrBackupPlanDiskBackupPlanProperties {
 ///
 /// Enable `backupdr.googleapis.com` via [GoogleProjectService] before apply.
 final class GoogleBackupDrBackupPlan extends Resource {
-  static const String tfType = 'google_backup_dr_backup_plan';
-
   GoogleBackupDrBackupPlan(
     super.localName, {
     required TfArg<String> backupPlanId,
@@ -386,6 +384,8 @@ final class GoogleBackupDrBackupPlan extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_backup_dr_backup_plan';
 
   @override
   Set<String> get sensitiveFields => _googleBackupDrBackupPlanSensitive;

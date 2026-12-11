@@ -32,8 +32,6 @@ final class ShieldProactiveEngagementEmergencyContact {
 
 /// Factory wrapper for `aws_shield_proactive_engagement`.
 final class AwsShieldProactiveEngagement extends Resource {
-  static const String tfType = 'aws_shield_proactive_engagement';
-
   AwsShieldProactiveEngagement(
     super.localName, {
     required TfArg<bool> enabled,
@@ -52,6 +50,8 @@ final class AwsShieldProactiveEngagement extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_shield_proactive_engagement';
 
   @override
   Set<String> get sensitiveFields => _awsShieldProactiveEngagementSensitive;

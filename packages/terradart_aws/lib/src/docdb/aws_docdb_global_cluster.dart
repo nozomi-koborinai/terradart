@@ -96,8 +96,6 @@ final class DocdbGlobalClusterSourceDbClusterIdentifier
 
 /// Factory wrapper for `aws_docdb_global_cluster`.
 final class AwsDocdbGlobalCluster extends Resource {
-  static const String tfType = 'aws_docdb_global_cluster';
-
   AwsDocdbGlobalCluster(
     super.localName, {
     TfArg<String>? databaseName,
@@ -123,6 +121,8 @@ final class AwsDocdbGlobalCluster extends Resource {
            'storage_encrypted': ?storageEncrypted,
          },
        );
+
+  static const String tfType = 'aws_docdb_global_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsDocdbGlobalClusterSensitive;

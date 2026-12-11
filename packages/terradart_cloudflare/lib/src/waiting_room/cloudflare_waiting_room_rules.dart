@@ -57,8 +57,6 @@ extension type const WaitingRoomRulesAction._(TfArg<String> _)
 ///
 /// - `Waiting Rooms Read` - `Waiting Rooms Write`
 final class CloudflareWaitingRoomRules extends Resource {
-  static const String tfType = 'cloudflare_waiting_room_rules';
-
   CloudflareWaitingRoomRules(
     super.localName, {
     required TfArg<String> waitingRoomId,
@@ -76,6 +74,8 @@ final class CloudflareWaitingRoomRules extends Resource {
            'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_waiting_room_rules';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWaitingRoomRulesSensitive;

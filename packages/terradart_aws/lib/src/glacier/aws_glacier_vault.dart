@@ -51,8 +51,6 @@ extension type const GlacierVaultEvents._(TfArg<String> _)
 
 /// Factory wrapper for `aws_glacier_vault`.
 final class AwsGlacierVault extends Resource {
-  static const String tfType = 'aws_glacier_vault';
-
   AwsGlacierVault(
     super.localName, {
     TfArg<String>? accessPolicy,
@@ -75,6 +73,8 @@ final class AwsGlacierVault extends Resource {
              'notification': TfArg.literal(notification.encode()),
          },
        );
+
+  static const String tfType = 'aws_glacier_vault';
 
   @override
   Set<String> get sensitiveFields => _awsGlacierVaultSensitive;

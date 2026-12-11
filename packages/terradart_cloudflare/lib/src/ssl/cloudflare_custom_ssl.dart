@@ -90,8 +90,6 @@ extension type const CustomSslLabel._(TfArg<String> _)
 /// - `Access: Mutual TLS Certificates Read` - `Access: Mutual TLS Certificates
 /// Write` - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class CloudflareCustomSsl extends Resource {
-  static const String tfType = 'cloudflare_custom_ssl';
-
   CloudflareCustomSsl(
     super.localName, {
     CustomSslBundleMethod? bundleMethod,
@@ -122,6 +120,8 @@ final class CloudflareCustomSsl extends Resource {
              'geo_restrictions': TfArg.literal(geoRestrictions.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_custom_ssl';
 
   @override
   Set<String> get sensitiveFields => _cloudflareCustomSslSensitive;

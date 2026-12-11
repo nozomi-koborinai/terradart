@@ -7,8 +7,6 @@ const Set<String> _awsLightsailStaticIpSensitive = <String>{};
 
 /// Factory wrapper for `aws_lightsail_static_ip`.
 final class AwsLightsailStaticIp extends Resource {
-  static const String tfType = 'aws_lightsail_static_ip';
-
   AwsLightsailStaticIp(
     super.localName, {
     required TfArg<String> name,
@@ -18,6 +16,8 @@ final class AwsLightsailStaticIp extends Resource {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name, 'region': ?region});
+
+  static const String tfType = 'aws_lightsail_static_ip';
 
   @override
   Set<String> get sensitiveFields => _awsLightsailStaticIpSensitive;

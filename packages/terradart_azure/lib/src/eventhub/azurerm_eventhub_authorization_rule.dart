@@ -18,8 +18,6 @@ const Set<String> _azurermEventhubAuthorizationRuleSensitive = <String>{
 ///
 /// Manages an Event Hubs authorization Rule within an Event Hub.
 final class AzurermEventhubAuthorizationRule extends Resource {
-  static const String tfType = 'azurerm_eventhub_authorization_rule';
-
   AzurermEventhubAuthorizationRule(
     super.localName, {
     required TfArg<String> eventhubName,
@@ -45,6 +43,8 @@ final class AzurermEventhubAuthorizationRule extends Resource {
            'send': ?send,
          },
        );
+
+  static const String tfType = 'azurerm_eventhub_authorization_rule';
 
   @override
   Set<String> get sensitiveFields => _azurermEventhubAuthorizationRuleSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../mssql/azurerm_mssql_failover_group.dart';
 
 /// Sensitive field paths for `azurerm_mssql_failover_group`.
@@ -8,8 +9,6 @@ const Set<String> _azurermMssqlFailoverGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_mssql_failover_group`.
 final class DataAzurermMssqlFailoverGroup extends Data {
-  static const String tfType = 'azurerm_mssql_failover_group';
-
   DataAzurermMssqlFailoverGroup(
     super.localName, {
     required TfArg<String> name,
@@ -22,13 +21,15 @@ final class DataAzurermMssqlFailoverGroup extends Data {
          argMap: {'name': name, 'server_id': serverId},
        );
 
+  static const String tfType = 'azurerm_mssql_failover_group';
+
   @override
   Set<String> get sensitiveFields => _azurermMssqlFailoverGroupSensitive;
 
   /// A reference to the `azurerm_mssql_failover_group` this data source reads, for
   /// arguments typed `RefTo<AzurermMssqlFailoverGroup>`.
   RefTo<AzurermMssqlFailoverGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermMssqlFailoverGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

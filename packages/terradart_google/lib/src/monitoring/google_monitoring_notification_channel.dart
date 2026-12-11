@@ -280,8 +280,6 @@ final class MonitoringNotificationChannelCredentialServiceKeyWo
 /// );
 /// ```
 final class GoogleMonitoringNotificationChannel extends Resource {
-  static const String tfType = 'google_monitoring_notification_channel';
-
   GoogleMonitoringNotificationChannel(
     super.localName, {
     TfArg<String>? displayName,
@@ -312,6 +310,8 @@ final class GoogleMonitoringNotificationChannel extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_monitoring_notification_channel';
 
   @override
   Set<String> get sensitiveFields =>

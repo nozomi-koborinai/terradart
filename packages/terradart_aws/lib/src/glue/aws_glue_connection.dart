@@ -212,8 +212,6 @@ final class GlueConnectionPhysicalConnectionRequirements {
 
 /// Factory wrapper for `aws_glue_connection`.
 final class AwsGlueConnection extends Resource {
-  static const String tfType = 'aws_glue_connection';
-
   AwsGlueConnection(
     super.localName, {
     Sensitive<Map<String, String>>? athenaProperties,
@@ -254,6 +252,8 @@ final class AwsGlueConnection extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_glue_connection';
 
   @override
   Set<String> get sensitiveFields => _awsGlueConnectionSensitive;

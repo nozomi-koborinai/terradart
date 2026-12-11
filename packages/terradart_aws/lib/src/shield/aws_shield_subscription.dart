@@ -24,8 +24,6 @@ extension type const ShieldSubscriptionAutoRenew._(TfArg<String> _)
 
 /// Factory wrapper for `aws_shield_subscription`.
 final class AwsShieldSubscription extends Resource {
-  static const String tfType = 'aws_shield_subscription';
-
   AwsShieldSubscription(
     super.localName, {
     ShieldSubscriptionAutoRenew? autoRenew,
@@ -38,6 +36,8 @@ final class AwsShieldSubscription extends Resource {
          terraformType: tfType,
          argMap: {'auto_renew': ?autoRenew, 'skip_destroy': ?skipDestroy},
        );
+
+  static const String tfType = 'aws_shield_subscription';
 
   @override
   Set<String> get sensitiveFields => _awsShieldSubscriptionSensitive;

@@ -947,8 +947,6 @@ final class ComposerEnvironmentStorageConfig {
 /// );
 /// ```
 final class GoogleComposerEnvironment extends Resource {
-  static const String tfType = 'google_composer_environment';
-
   GoogleComposerEnvironment(
     super.localName, {
     required TfArg<String> name,
@@ -975,6 +973,8 @@ final class GoogleComposerEnvironment extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_composer_environment';
 
   @override
   Set<String> get sensitiveFields => _googleComposerEnvironmentSensitive;

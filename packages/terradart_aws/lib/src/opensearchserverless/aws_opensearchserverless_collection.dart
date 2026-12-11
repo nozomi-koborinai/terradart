@@ -58,8 +58,6 @@ extension type const OpensearchserverlessCollectionType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_opensearchserverless_collection`.
 final class AwsOpensearchserverlessCollection extends Resource {
-  static const String tfType = 'aws_opensearchserverless_collection';
-
   AwsOpensearchserverlessCollection(
     super.localName, {
     TfArg<String>? collectionGroupName,
@@ -89,6 +87,8 @@ final class AwsOpensearchserverlessCollection extends Resource {
            'vector_options': ?vectorOptions,
          },
        );
+
+  static const String tfType = 'aws_opensearchserverless_collection';
 
   @override
   Set<String> get sensitiveFields =>

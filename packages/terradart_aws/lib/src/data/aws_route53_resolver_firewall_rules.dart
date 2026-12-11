@@ -7,8 +7,6 @@ const Set<String> _awsRoute53ResolverFirewallRulesSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53_resolver_firewall_rules`.
 final class DataAwsRoute53ResolverFirewallRules extends Data {
-  static const String tfType = 'aws_route53_resolver_firewall_rules';
-
   DataAwsRoute53ResolverFirewallRules(
     super.localName, {
     TfArg<String>? action,
@@ -27,6 +25,8 @@ final class DataAwsRoute53ResolverFirewallRules extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_route53_resolver_firewall_rules';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53ResolverFirewallRulesSensitive;

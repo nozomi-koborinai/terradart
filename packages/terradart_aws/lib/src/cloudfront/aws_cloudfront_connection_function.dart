@@ -75,8 +75,6 @@ final class CloudfrontConnectionFunctionKeyValueStoreAssociation {
 
 /// Factory wrapper for `aws_cloudfront_connection_function`.
 final class AwsCloudfrontConnectionFunction extends Resource {
-  static const String tfType = 'aws_cloudfront_connection_function';
-
   AwsCloudfrontConnectionFunction(
     super.localName, {
     required TfArg<String> connectionFunctionCode,
@@ -101,6 +99,8 @@ final class AwsCloudfrontConnectionFunction extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cloudfront_connection_function';
 
   @override
   Set<String> get sensitiveFields => _awsCloudfrontConnectionFunctionSensitive;

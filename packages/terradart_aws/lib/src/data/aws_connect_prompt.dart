@@ -7,8 +7,6 @@ const Set<String> _awsConnectPromptSensitive = <String>{};
 
 /// Factory wrapper for `aws_connect_prompt`.
 final class DataAwsConnectPrompt extends Data {
-  static const String tfType = 'aws_connect_prompt';
-
   DataAwsConnectPrompt(
     super.localName, {
     required TfArg<String> instanceId,
@@ -21,6 +19,8 @@ final class DataAwsConnectPrompt extends Data {
          terraformType: tfType,
          argMap: {'instance_id': instanceId, 'name': name, 'region': ?region},
        );
+
+  static const String tfType = 'aws_connect_prompt';
 
   @override
   Set<String> get sensitiveFields => _awsConnectPromptSensitive;

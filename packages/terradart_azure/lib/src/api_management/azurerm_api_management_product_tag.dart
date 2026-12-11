@@ -11,8 +11,6 @@ const Set<String> _azurermApiManagementProductTagSensitive = <String>{};
 ///
 /// Manages an API Management Product tag.
 final class AzurermApiManagementProductTag extends Resource {
-  static const String tfType = 'azurerm_api_management_product_tag';
-
   AzurermApiManagementProductTag(
     super.localName, {
     required TfArg<String> apiManagementName,
@@ -32,6 +30,8 @@ final class AzurermApiManagementProductTag extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_api_management_product_tag';
 
   @override
   Set<String> get sensitiveFields => _azurermApiManagementProductTagSensitive;

@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../stream/cloudflare_stream_key.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../stream/cloudflare_stream_key.dart';
 
 /// Sensitive field paths for `cloudflare_stream_key`.
 const Set<String> _cloudflareStreamKeySensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _cloudflareStreamKeySensitive = <String>{};
 ///
 /// - `Stream Metadata Read` - `Stream Read` - `Stream Write`
 final class DataCloudflareStreamKey extends Data {
-  static const String tfType = 'cloudflare_stream_key';
-
   DataCloudflareStreamKey(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -27,13 +26,14 @@ final class DataCloudflareStreamKey extends Data {
          argMap: {'account_id': ?accountId?.encodeAs('id'), 'key_id': ?keyId},
        );
 
+  static const String tfType = 'cloudflare_stream_key';
+
   @override
   Set<String> get sensitiveFields => _cloudflareStreamKeySensitive;
 
   /// A reference to the `cloudflare_stream_key` this data source reads, for
   /// arguments typed `RefTo<CloudflareStreamKey>`.
-  RefTo<CloudflareStreamKey> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareStreamKey> get ref => refAs<CloudflareStreamKey>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

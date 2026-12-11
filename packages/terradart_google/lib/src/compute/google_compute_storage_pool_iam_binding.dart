@@ -41,8 +41,6 @@ final class ComputeStoragePoolIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleComputeStoragePoolIamMember] for additive grants.
 final class GoogleComputeStoragePoolIamBinding extends Resource {
-  static const String tfType = 'google_compute_storage_pool_iam_binding';
-
   GoogleComputeStoragePoolIamBinding(
     super.localName, {
     required RefTo<GoogleComputeStoragePool> storagePool,
@@ -67,6 +65,8 @@ final class GoogleComputeStoragePoolIamBinding extends Resource {
            'project': ?(project ?? storagePool.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_compute_storage_pool_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

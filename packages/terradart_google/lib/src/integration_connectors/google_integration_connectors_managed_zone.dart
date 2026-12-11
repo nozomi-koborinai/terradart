@@ -21,8 +21,6 @@ const Set<String> _googleIntegrationConnectorsManagedZoneSensitive = <String>{};
 ///
 /// Enable `connectors.googleapis.com` before apply.
 final class GoogleIntegrationConnectorsManagedZone extends Resource {
-  static const String tfType = 'google_integration_connectors_managed_zone';
-
   GoogleIntegrationConnectorsManagedZone(
     super.localName, {
     required TfArg<String> name,
@@ -50,6 +48,8 @@ final class GoogleIntegrationConnectorsManagedZone extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_integration_connectors_managed_zone';
 
   @override
   Set<String> get sensitiveFields =>

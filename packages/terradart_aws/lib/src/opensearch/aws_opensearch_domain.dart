@@ -893,8 +893,6 @@ final class OpensearchDomainVpcOptions {
 
 /// Factory wrapper for `aws_opensearch_domain`.
 final class AwsOpensearchDomain extends Resource {
-  static const String tfType = 'aws_opensearch_domain';
-
   AwsOpensearchDomain(
     super.localName, {
     TfArg<String>? accessPolicies,
@@ -984,6 +982,8 @@ final class AwsOpensearchDomain extends Resource {
              'vpc_options': TfArg.literal(vpcOptions.encode()),
          },
        );
+
+  static const String tfType = 'aws_opensearch_domain';
 
   @override
   Set<String> get sensitiveFields => _awsOpensearchDomainSensitive;

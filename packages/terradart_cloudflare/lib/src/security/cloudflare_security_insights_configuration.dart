@@ -13,8 +13,6 @@ const Set<String> _cloudflareSecurityInsightsConfigurationSensitive =
 /// Account-level Security Insights configuration for enabling or disabling
 /// scheduled security scans.
 final class CloudflareSecurityInsightsConfiguration extends Resource {
-  static const String tfType = 'cloudflare_security_insights_configuration';
-
   CloudflareSecurityInsightsConfiguration(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -30,6 +28,8 @@ final class CloudflareSecurityInsightsConfiguration extends Resource {
            'scans_enabled': scansEnabled,
          },
        );
+
+  static const String tfType = 'cloudflare_security_insights_configuration';
 
   @override
   Set<String> get sensitiveFields =>

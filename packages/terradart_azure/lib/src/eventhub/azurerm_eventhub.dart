@@ -327,8 +327,6 @@ extension type const EventhubCleanupPolicy._(TfArg<String> _)
 ///
 /// Manages an Event Hub as a nested resource within an Event Hubs namespace.
 final class AzurermEventhub extends Resource {
-  static const String tfType = 'azurerm_eventhub';
-
   AzurermEventhub(
     super.localName, {
     required EventhubRetention retention,
@@ -353,6 +351,8 @@ final class AzurermEventhub extends Resource {
              'capture_description': TfArg.literal(captureDescription.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_eventhub';
 
   @override
   Set<String> get sensitiveFields => _azurermEventhubSensitive;

@@ -10,9 +10,6 @@ const Set<String> _azurermVirtualMachineRestorePointCollectionSensitive =
 
 /// Factory wrapper for `azurerm_virtual_machine_restore_point_collection`.
 final class AzurermVirtualMachineRestorePointCollection extends Resource {
-  static const String tfType =
-      'azurerm_virtual_machine_restore_point_collection';
-
   AzurermVirtualMachineRestorePointCollection(
     super.localName, {
     required TfArg<String> location,
@@ -34,6 +31,9 @@ final class AzurermVirtualMachineRestorePointCollection extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType =
+      'azurerm_virtual_machine_restore_point_collection';
 
   @override
   Set<String> get sensitiveFields =>

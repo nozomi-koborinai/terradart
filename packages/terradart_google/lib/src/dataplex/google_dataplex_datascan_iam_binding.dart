@@ -40,8 +40,6 @@ final class DataplexDatascanIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleDataplexDatascanIamMember] for additive grants.
 final class GoogleDataplexDatascanIamBinding extends Resource {
-  static const String tfType = 'google_dataplex_datascan_iam_binding';
-
   GoogleDataplexDatascanIamBinding(
     super.localName, {
     required RefTo<GoogleDataplexDatascan> dataScan,
@@ -66,6 +64,8 @@ final class GoogleDataplexDatascanIamBinding extends Resource {
            'project': ?(project ?? dataScan.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataplex_datascan_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexDatascanIamBindingSensitive;

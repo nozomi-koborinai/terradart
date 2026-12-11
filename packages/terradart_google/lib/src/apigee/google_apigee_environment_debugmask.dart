@@ -16,8 +16,6 @@ const Set<String> _googleApigeeEnvironmentDebugmaskSensitive = <String>{};
 /// Usage Hours `C112-9373-5FC4` **$0.50/h**+). Debt-only on
 /// `terradart-validate`. **Never** wire into apply-smoke.
 final class GoogleApigeeEnvironmentDebugmask extends Resource {
-  static const String tfType = 'google_apigee_environment_debugmask';
-
   GoogleApigeeEnvironmentDebugmask(
     super.localName, {
     required TfArg<String> envId,
@@ -45,6 +43,8 @@ final class GoogleApigeeEnvironmentDebugmask extends Resource {
            'variables': ?variables,
          },
        );
+
+  static const String tfType = 'google_apigee_environment_debugmask';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeEnvironmentDebugmaskSensitive;

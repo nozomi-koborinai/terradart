@@ -7,8 +7,6 @@ const Set<String> _awsRoute53CidrLocationSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53_cidr_location`.
 final class AwsRoute53CidrLocation extends Resource {
-  static const String tfType = 'aws_route53_cidr_location';
-
   AwsRoute53CidrLocation(
     super.localName, {
     required TfArg<List<String>> cidrBlocks,
@@ -26,6 +24,8 @@ final class AwsRoute53CidrLocation extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType = 'aws_route53_cidr_location';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53CidrLocationSensitive;

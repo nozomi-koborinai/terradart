@@ -16,8 +16,6 @@ const Set<String> _googleDataprocAutoscalingPolicyIamPolicySensitive =
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleDataprocAutoscalingPolicyIamMember] for single-principal grants.
 final class GoogleDataprocAutoscalingPolicyIamPolicy extends Resource {
-  static const String tfType = 'google_dataproc_autoscaling_policy_iam_policy';
-
   GoogleDataprocAutoscalingPolicyIamPolicy(
     super.localName, {
     required RefTo<GoogleDataprocAutoscalingPolicy> autoscalingPolicy,
@@ -37,6 +35,8 @@ final class GoogleDataprocAutoscalingPolicyIamPolicy extends Resource {
            'project': ?(project ?? autoscalingPolicy.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataproc_autoscaling_policy_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

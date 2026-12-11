@@ -7,8 +7,6 @@ const Set<String> _awsInspector2DelegatedAdminAccountSensitive = <String>{};
 
 /// Factory wrapper for `aws_inspector2_delegated_admin_account`.
 final class AwsInspector2DelegatedAdminAccount extends Resource {
-  static const String tfType = 'aws_inspector2_delegated_admin_account';
-
   AwsInspector2DelegatedAdminAccount(
     super.localName, {
     required TfArg<String> accountId,
@@ -21,6 +19,8 @@ final class AwsInspector2DelegatedAdminAccount extends Resource {
          terraformType: tfType,
          argMap: {'account_id': accountId, 'region': ?region},
        );
+
+  static const String tfType = 'aws_inspector2_delegated_admin_account';
 
   @override
   Set<String> get sensitiveFields =>

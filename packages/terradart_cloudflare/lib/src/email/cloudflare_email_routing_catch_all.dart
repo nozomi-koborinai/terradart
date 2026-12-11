@@ -98,8 +98,6 @@ extension type const EmailRoutingCatchAllMatchersType._(TfArg<String> _)
 ///
 /// - `Email Routing Rules Read` - `Email Routing Rules Write`
 final class CloudflareEmailRoutingCatchAll extends Resource {
-  static const String tfType = 'cloudflare_email_routing_catch_all';
-
   CloudflareEmailRoutingCatchAll(
     super.localName, {
     TfArg<bool>? enabled,
@@ -125,6 +123,8 @@ final class CloudflareEmailRoutingCatchAll extends Resource {
            'matchers': TfArg.literal([for (final e in matchers) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_email_routing_catch_all';
 
   @override
   Set<String> get sensitiveFields => _cloudflareEmailRoutingCatchAllSensitive;

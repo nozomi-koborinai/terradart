@@ -15,8 +15,6 @@ const Set<String> _googleEventarcPipelineIamPolicySensitive = <String>{};
 /// outside this stack. Prefer [GoogleEventarcPipelineIamMember] for
 /// single-principal grants.
 final class GoogleEventarcPipelineIamPolicy extends Resource {
-  static const String tfType = 'google_eventarc_pipeline_iam_policy';
-
   GoogleEventarcPipelineIamPolicy(
     super.localName, {
     required RefTo<GoogleEventarcPipeline> pipeline,
@@ -36,6 +34,8 @@ final class GoogleEventarcPipelineIamPolicy extends Resource {
            'project': ?(project ?? pipeline.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_eventarc_pipeline_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleEventarcPipelineIamPolicySensitive;

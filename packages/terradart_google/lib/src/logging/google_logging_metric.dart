@@ -269,8 +269,6 @@ class LoggingMetricBucketOptions {
 /// );
 /// ```
 final class GoogleLoggingMetric extends Resource {
-  static const String tfType = 'google_logging_metric';
-
   GoogleLoggingMetric(
     super.localName, {
     required TfArg<String> name,
@@ -304,6 +302,8 @@ final class GoogleLoggingMetric extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_logging_metric';
 
   @override
   Set<String> get sensitiveFields => _googleLoggingMetricSensitive;

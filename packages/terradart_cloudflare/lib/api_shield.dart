@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/api_shield/cloudflare_api_shield.dart'
     show ApiShieldAuthIdCharacteristics, ApiShieldType, CloudflareApiShield;
 export 'src/api_shield/cloudflare_api_shield_discovery_operation.dart'

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../sql/google_sql_database_instance.dart'
     show GoogleSqlDatabaseInstance;
 
@@ -12,8 +13,6 @@ const Set<String> _googleSqlBackupRunSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleSqlBackupRun extends Data {
-  static const String tfType = 'google_sql_backup_run';
-
   DataGoogleSqlBackupRun(
     super.localName, {
     TfArg<num>? backupId,
@@ -32,6 +31,8 @@ final class DataGoogleSqlBackupRun extends Data {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_sql_backup_run';
 
   @override
   Set<String> get sensitiveFields => _googleSqlBackupRunSensitive;

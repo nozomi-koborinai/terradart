@@ -31,8 +31,6 @@ const Set<String> _googleIapTunnelDestGroupSensitive = <String>{};
 /// );
 /// ```
 final class GoogleIapTunnelDestGroup extends Resource {
-  static const String tfType = 'google_iap_tunnel_dest_group';
-
   GoogleIapTunnelDestGroup(
     super.localName, {
     required TfArg<String> groupName,
@@ -56,6 +54,8 @@ final class GoogleIapTunnelDestGroup extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iap_tunnel_dest_group';
 
   @override
   Set<String> get sensitiveFields => _googleIapTunnelDestGroupSensitive;

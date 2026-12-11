@@ -8,8 +8,6 @@ const Set<String> _awsServicecatalogBudgetResourceAssociationSensitive =
 
 /// Factory wrapper for `aws_servicecatalog_budget_resource_association`.
 final class AwsServicecatalogBudgetResourceAssociation extends Resource {
-  static const String tfType = 'aws_servicecatalog_budget_resource_association';
-
   AwsServicecatalogBudgetResourceAssociation(
     super.localName, {
     required TfArg<String> budgetName,
@@ -27,6 +25,8 @@ final class AwsServicecatalogBudgetResourceAssociation extends Resource {
            'resource_id': resourceId,
          },
        );
+
+  static const String tfType = 'aws_servicecatalog_budget_resource_association';
 
   @override
   Set<String> get sensitiveFields =>

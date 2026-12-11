@@ -34,8 +34,6 @@ final class OrganizationIamMemberCondition {
 
 /// Factory wrapper for `google_organization_iam_member`.
 final class GoogleOrganizationIamMember extends Resource {
-  static const String tfType = 'google_organization_iam_member';
-
   GoogleOrganizationIamMember(
     super.localName, {
     required TfArg<String> orgId,
@@ -56,6 +54,8 @@ final class GoogleOrganizationIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_organization_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleOrganizationIamMemberSensitive;

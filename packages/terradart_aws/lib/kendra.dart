@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_kendra_experience.dart' show DataAwsKendraExperience;
 export 'src/data/aws_kendra_faq.dart' show DataAwsKendraFaq;
 export 'src/data/aws_kendra_index.dart' show DataAwsKendraIndex;

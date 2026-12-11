@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../s3/aws_s3_bucket_object_lock_configuration.dart';
+
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3/aws_s3_bucket_object_lock_configuration.dart';
 
 /// Sensitive field paths for `aws_s3_bucket_object_lock_configuration`.
 const Set<String> _awsS3BucketObjectLockConfigurationSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3_bucket_object_lock_configuration`.
 final class DataAwsS3BucketObjectLockConfiguration extends Data {
-  static const String tfType = 'aws_s3_bucket_object_lock_configuration';
-
   DataAwsS3BucketObjectLockConfiguration(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -28,6 +27,8 @@ final class DataAwsS3BucketObjectLockConfiguration extends Data {
          },
        );
 
+  static const String tfType = 'aws_s3_bucket_object_lock_configuration';
+
   @override
   Set<String> get sensitiveFields =>
       _awsS3BucketObjectLockConfigurationSensitive;
@@ -35,7 +36,7 @@ final class DataAwsS3BucketObjectLockConfiguration extends Data {
   /// A reference to the `aws_s3_bucket_object_lock_configuration` this data source reads, for
   /// arguments typed `RefTo<AwsS3BucketObjectLockConfiguration>`.
   RefTo<AwsS3BucketObjectLockConfiguration> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsS3BucketObjectLockConfiguration>();
 
   /// Reference to `object_lock_enabled` attribute.
   TfRef<String> get objectLockEnabled =>

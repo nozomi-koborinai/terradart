@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../workspaces/aws_workspaces_workspace.dart';
 
 /// Sensitive field paths for `aws_workspaces_workspace`.
@@ -8,8 +9,6 @@ const Set<String> _awsWorkspacesWorkspaceSensitive = <String>{};
 
 /// Factory wrapper for `aws_workspaces_workspace`.
 final class DataAwsWorkspacesWorkspace extends Data {
-  static const String tfType = 'aws_workspaces_workspace';
-
   DataAwsWorkspacesWorkspace(
     super.localName, {
     TfArg<String>? directoryId,
@@ -31,13 +30,14 @@ final class DataAwsWorkspacesWorkspace extends Data {
          },
        );
 
+  static const String tfType = 'aws_workspaces_workspace';
+
   @override
   Set<String> get sensitiveFields => _awsWorkspacesWorkspaceSensitive;
 
   /// A reference to the `aws_workspaces_workspace` this data source reads, for
   /// arguments typed `RefTo<AwsWorkspacesWorkspace>`.
-  RefTo<AwsWorkspacesWorkspace> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsWorkspacesWorkspace> get ref => refAs<AwsWorkspacesWorkspace>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

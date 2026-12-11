@@ -39,8 +39,6 @@ extension type const SecurityCenterSettingName._(TfArg<String> _)
 ///
 /// Manages the Data Access Settings for Azure Security Center.
 final class AzurermSecurityCenterSetting extends Resource {
-  static const String tfType = 'azurerm_security_center_setting';
-
   AzurermSecurityCenterSetting(
     super.localName, {
     required TfArg<bool> enabled,
@@ -53,6 +51,8 @@ final class AzurermSecurityCenterSetting extends Resource {
          terraformType: tfType,
          argMap: {'enabled': enabled, 'setting_name': settingName},
        );
+
+  static const String tfType = 'azurerm_security_center_setting';
 
   @override
   Set<String> get sensitiveFields => _azurermSecurityCenterSettingSensitive;

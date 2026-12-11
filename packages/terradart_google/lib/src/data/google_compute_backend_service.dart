@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/google_compute_backend_service.dart';
 
 /// Sensitive field paths for `google_compute_backend_service`.
@@ -11,8 +12,6 @@ const Set<String> _googleComputeBackendServiceSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeBackendService extends Data {
-  static const String tfType = 'google_compute_backend_service';
-
   DataGoogleComputeBackendService(
     super.localName, {
     required TfArg<String> name,
@@ -25,13 +24,15 @@ final class DataGoogleComputeBackendService extends Data {
          argMap: {'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_compute_backend_service';
+
   @override
   Set<String> get sensitiveFields => _googleComputeBackendServiceSensitive;
 
   /// A reference to the `google_compute_backend_service` this data source reads, for
   /// arguments typed `RefTo<GoogleComputeBackendService>`.
   RefTo<GoogleComputeBackendService> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleComputeBackendService>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

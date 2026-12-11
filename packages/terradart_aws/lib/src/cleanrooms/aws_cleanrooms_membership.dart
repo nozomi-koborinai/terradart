@@ -121,8 +121,6 @@ final class CleanroomsMembershipQueryCompute {
 
 /// Factory wrapper for `aws_cleanrooms_membership`.
 final class AwsCleanroomsMembership extends Resource {
-  static const String tfType = 'aws_cleanrooms_membership';
-
   AwsCleanroomsMembership(
     super.localName, {
     required TfArg<String> collaborationId,
@@ -153,6 +151,8 @@ final class AwsCleanroomsMembership extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cleanrooms_membership';
 
   @override
   Set<String> get sensitiveFields => _awsCleanroomsMembershipSensitive;

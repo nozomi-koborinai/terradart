@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_zero_trust_cws_tenant_structure_nodes`.
@@ -63,9 +64,6 @@ extension type const DataZeroTrustCwsTenantStructureNodesOrder._(
 
 /// Factory wrapper for `cloudflare_zero_trust_cws_tenant_structure_nodes`.
 final class DataCloudflareZeroTrustCwsTenantStructureNodes extends Data {
-  static const String tfType =
-      'cloudflare_zero_trust_cws_tenant_structure_nodes';
-
   DataCloudflareZeroTrustCwsTenantStructureNodes(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -94,6 +92,9 @@ final class DataCloudflareZeroTrustCwsTenantStructureNodes extends Data {
            'structure_id': structureId,
          },
        );
+
+  static const String tfType =
+      'cloudflare_zero_trust_cws_tenant_structure_nodes';
 
   @override
   Set<String> get sensitiveFields =>

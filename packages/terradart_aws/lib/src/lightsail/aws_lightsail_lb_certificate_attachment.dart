@@ -7,8 +7,6 @@ const Set<String> _awsLightsailLbCertificateAttachmentSensitive = <String>{};
 
 /// Factory wrapper for `aws_lightsail_lb_certificate_attachment`.
 final class AwsLightsailLbCertificateAttachment extends Resource {
-  static const String tfType = 'aws_lightsail_lb_certificate_attachment';
-
   AwsLightsailLbCertificateAttachment(
     super.localName, {
     required TfArg<String> certificateName,
@@ -26,6 +24,8 @@ final class AwsLightsailLbCertificateAttachment extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_lightsail_lb_certificate_attachment';
 
   @override
   Set<String> get sensitiveFields =>

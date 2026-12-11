@@ -187,9 +187,6 @@ final class DatabaseMigrationServicePrivateConnectionVpcPeeringConfig {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleDatabaseMigrationServicePrivateConnection extends Resource {
-  static const String tfType =
-      'google_database_migration_service_private_connection';
-
   GoogleDatabaseMigrationServicePrivateConnection(
     super.localName, {
     TfArg<bool>? createWithoutValidation,
@@ -217,6 +214,9 @@ final class GoogleDatabaseMigrationServicePrivateConnection extends Resource {
            ...connectivity.argMap,
          },
        );
+
+  static const String tfType =
+      'google_database_migration_service_private_connection';
 
   @override
   Set<String> get sensitiveFields =>

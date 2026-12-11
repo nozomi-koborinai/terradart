@@ -185,8 +185,6 @@ extension type const WorkspacesWorkspaceRunningMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_workspaces_workspace`.
 final class AwsWorkspacesWorkspace extends Resource {
-  static const String tfType = 'aws_workspaces_workspace';
-
   AwsWorkspacesWorkspace(
     super.localName, {
     required TfArg<String> bundleId,
@@ -219,6 +217,8 @@ final class AwsWorkspacesWorkspace extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_workspaces_workspace';
 
   @override
   Set<String> get sensitiveFields => _awsWorkspacesWorkspaceSensitive;

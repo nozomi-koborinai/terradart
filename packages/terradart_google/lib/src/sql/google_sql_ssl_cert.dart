@@ -14,8 +14,6 @@ const Set<String> _googleSqlSslCertSensitive = <String>{
 
 /// Factory wrapper for `google_sql_ssl_cert`.
 final class GoogleSqlSslCert extends Resource {
-  static const String tfType = 'google_sql_ssl_cert';
-
   GoogleSqlSslCert(
     super.localName, {
     required TfArg<String> commonName,
@@ -33,6 +31,8 @@ final class GoogleSqlSslCert extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_sql_ssl_cert';
 
   @override
   Set<String> get sensitiveFields => _googleSqlSslCertSensitive;

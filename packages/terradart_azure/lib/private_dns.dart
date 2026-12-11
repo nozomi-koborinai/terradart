@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_private_dns_a_record.dart'
     show DataAzurermPrivateDnsARecord;
 export 'src/data/azurerm_private_dns_aaaa_record.dart'

@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
+import 'package:terradart_core/terradart_core.dart';
+
 import 'google_firebase_app_check_service_config.dart'
     show AppCheckEnforcementMode;
-import 'package:terradart_core/terradart_core.dart';
 
 /// Sensitive field paths for `google_firebase_app_check_resource_policy`.
 const Set<String> _googleFirebaseAppCheckResourcePolicySensitive = <String>{};
@@ -62,8 +63,6 @@ const Set<String> _googleFirebaseAppCheckResourcePolicySensitive = <String>{};
 ///
 /// No nested blocks aside from the meta-arg `timeouts`.
 final class GoogleFirebaseAppCheckResourcePolicy extends Resource {
-  static const String tfType = 'google_firebase_app_check_resource_policy';
-
   GoogleFirebaseAppCheckResourcePolicy(
     super.localName, {
     required TfArg<String> serviceId,
@@ -85,6 +84,8 @@ final class GoogleFirebaseAppCheckResourcePolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_firebase_app_check_resource_policy';
 
   @override
   Set<String> get sensitiveFields =>

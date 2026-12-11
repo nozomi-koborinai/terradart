@@ -134,8 +134,6 @@ final class ManagedKafkaConnectClusterNetworkConfigs {
 /// );
 /// ```
 final class GoogleManagedKafkaConnectCluster extends Resource {
-  static const String tfType = 'google_managed_kafka_connect_cluster';
-
   GoogleManagedKafkaConnectCluster(
     super.localName, {
     required TfArg<String> connectClusterId,
@@ -163,6 +161,8 @@ final class GoogleManagedKafkaConnectCluster extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_managed_kafka_connect_cluster';
 
   @override
   Set<String> get sensitiveFields => _googleManagedKafkaConnectClusterSensitive;

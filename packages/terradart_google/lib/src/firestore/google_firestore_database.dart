@@ -260,8 +260,6 @@ final class FirestoreDatabaseCmekConfig {
 /// (via `terraform import`) is often the right move before placing it
 /// under Terraform control.
 final class GoogleFirestoreDatabase extends Resource {
-  static const String tfType = 'google_firestore_database';
-
   GoogleFirestoreDatabase(
     super.localName, {
     required TfArg<String> name,
@@ -305,6 +303,8 @@ final class GoogleFirestoreDatabase extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_firestore_database';
 
   @override
   Set<String> get sensitiveFields => _googleFirestoreDatabaseSensitive;

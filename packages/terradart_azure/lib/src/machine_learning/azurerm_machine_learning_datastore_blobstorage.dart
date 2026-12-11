@@ -44,8 +44,6 @@ extension type const MachineLearningDatastoreBlobstorageServiceDataAuthIdentity.
 
 /// Factory wrapper for `azurerm_machine_learning_datastore_blobstorage`.
 final class AzurermMachineLearningDatastoreBlobstorage extends Resource {
-  static const String tfType = 'azurerm_machine_learning_datastore_blobstorage';
-
   AzurermMachineLearningDatastoreBlobstorage(
     super.localName, {
     Sensitive<String>? accountKey,
@@ -76,6 +74,8 @@ final class AzurermMachineLearningDatastoreBlobstorage extends Resource {
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType = 'azurerm_machine_learning_datastore_blobstorage';
 
   @override
   Set<String> get sensitiveFields =>

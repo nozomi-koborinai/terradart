@@ -414,8 +414,6 @@ extension type const AssuredWorkloadsWorkloadKajEnrollmentType._(
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleAssuredWorkloadsWorkload extends Resource {
-  static const String tfType = 'google_assured_workloads_workload';
-
   GoogleAssuredWorkloadsWorkload(
     super.localName, {
     TfArg<String>? billingAccount,
@@ -465,6 +463,8 @@ final class GoogleAssuredWorkloadsWorkload extends Resource {
              'workload_options': TfArg.literal(workloadOptions.encode()),
          },
        );
+
+  static const String tfType = 'google_assured_workloads_workload';
 
   @override
   Set<String> get sensitiveFields => _googleAssuredWorkloadsWorkloadSensitive;

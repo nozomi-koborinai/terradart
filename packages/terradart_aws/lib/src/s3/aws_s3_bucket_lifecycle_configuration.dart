@@ -355,8 +355,6 @@ final class S3BucketLifecycleConfigurationTransition {
 
 /// Factory wrapper for `aws_s3_bucket_lifecycle_configuration`.
 final class AwsS3BucketLifecycleConfiguration extends Resource {
-  static const String tfType = 'aws_s3_bucket_lifecycle_configuration';
-
   AwsS3BucketLifecycleConfiguration(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -381,6 +379,8 @@ final class AwsS3BucketLifecycleConfiguration extends Resource {
              'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_s3_bucket_lifecycle_configuration';
 
   @override
   Set<String> get sensitiveFields =>

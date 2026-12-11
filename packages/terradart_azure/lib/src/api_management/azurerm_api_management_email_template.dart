@@ -88,8 +88,6 @@ extension type const ApiManagementEmailTemplateName._(TfArg<String> _)
 ///
 /// Manages an API Management Email Template.
 final class AzurermApiManagementEmailTemplate extends Resource {
-  static const String tfType = 'azurerm_api_management_email_template';
-
   AzurermApiManagementEmailTemplate(
     super.localName, {
     required TfArg<String> apiManagementName,
@@ -111,6 +109,8 @@ final class AzurermApiManagementEmailTemplate extends Resource {
            'template_name': templateName,
          },
        );
+
+  static const String tfType = 'azurerm_api_management_email_template';
 
   @override
   Set<String> get sensitiveFields =>

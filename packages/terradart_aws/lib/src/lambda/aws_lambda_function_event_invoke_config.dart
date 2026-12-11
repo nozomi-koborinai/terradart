@@ -54,8 +54,6 @@ final class LambdaFunctionEventInvokeConfigOnSuccess {
 
 /// Factory wrapper for `aws_lambda_function_event_invoke_config`.
 final class AwsLambdaFunctionEventInvokeConfig extends Resource {
-  static const String tfType = 'aws_lambda_function_event_invoke_config';
-
   AwsLambdaFunctionEventInvokeConfig(
     super.localName, {
     required RefTo<AwsLambdaFunction> functionName,
@@ -80,6 +78,8 @@ final class AwsLambdaFunctionEventInvokeConfig extends Resource {
              'destination_config': TfArg.literal(destinationConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_lambda_function_event_invoke_config';
 
   @override
   Set<String> get sensitiveFields =>

@@ -238,8 +238,6 @@ final class TransferConnectorSftpConfig {
 
 /// Factory wrapper for `aws_transfer_connector`.
 final class AwsTransferConnector extends Resource {
-  static const String tfType = 'aws_transfer_connector';
-
   AwsTransferConnector(
     super.localName, {
     required TfArg<String> accessRole,
@@ -272,6 +270,8 @@ final class AwsTransferConnector extends Resource {
              'sftp_config': TfArg.literal(sftpConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_transfer_connector';
 
   @override
   Set<String> get sensitiveFields => _awsTransferConnectorSensitive;

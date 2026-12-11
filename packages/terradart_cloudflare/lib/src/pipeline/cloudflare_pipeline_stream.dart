@@ -287,8 +287,6 @@ final class PipelineStreamWorkerBinding {
 ///
 /// - `Pipelines Read` - `Pipelines Write`
 final class CloudflarePipelineStream extends Resource {
-  static const String tfType = 'cloudflare_pipeline_stream';
-
   CloudflarePipelineStream(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -313,6 +311,8 @@ final class CloudflarePipelineStream extends Resource {
              'worker_binding': TfArg.literal(workerBinding.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_pipeline_stream';
 
   @override
   Set<String> get sensitiveFields => _cloudflarePipelineStreamSensitive;

@@ -39,8 +39,6 @@ final class OrganizationIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleOrganizationIamMember] for additive grants.
 final class GoogleOrganizationIamBinding extends Resource {
-  static const String tfType = 'google_organization_iam_binding';
-
   GoogleOrganizationIamBinding(
     super.localName, {
     required TfArg<String> orgId,
@@ -61,6 +59,8 @@ final class GoogleOrganizationIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_organization_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleOrganizationIamBindingSensitive;

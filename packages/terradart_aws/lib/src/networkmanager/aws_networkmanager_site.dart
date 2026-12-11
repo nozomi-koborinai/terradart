@@ -32,8 +32,6 @@ final class NetworkmanagerSiteLocation {
 
 /// Factory wrapper for `aws_networkmanager_site`.
 final class AwsNetworkmanagerSite extends Resource {
-  static const String tfType = 'aws_networkmanager_site';
-
   AwsNetworkmanagerSite(
     super.localName, {
     TfArg<String>? description,
@@ -53,6 +51,8 @@ final class AwsNetworkmanagerSite extends Resource {
            if (location != null) 'location': TfArg.literal(location.encode()),
          },
        );
+
+  static const String tfType = 'aws_networkmanager_site';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkmanagerSiteSensitive;

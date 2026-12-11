@@ -28,8 +28,6 @@ final class ConfigConformancePackInputParameter {
 
 /// Factory wrapper for `aws_config_conformance_pack`.
 final class AwsConfigConformancePack extends Resource {
-  static const String tfType = 'aws_config_conformance_pack';
-
   AwsConfigConformancePack(
     super.localName, {
     TfArg<String>? deliveryS3Bucket,
@@ -58,6 +56,8 @@ final class AwsConfigConformancePack extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_config_conformance_pack';
 
   @override
   Set<String> get sensitiveFields => _awsConfigConformancePackSensitive;

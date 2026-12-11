@@ -93,8 +93,6 @@ final class VpcIpv4CidrIpv4NetmaskLength extends VpcIpv4Cidr {
 
 /// Factory wrapper for `aws_vpc`.
 final class AwsVpc extends Resource {
-  static const String tfType = 'aws_vpc';
-
   AwsVpc(
     super.localName, {
     TfArg<bool>? assignGeneratedIpv6CidrBlock,
@@ -134,6 +132,8 @@ final class AwsVpc extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_vpc';
 
   @override
   Set<String> get sensitiveFields => _awsVpcSensitive;

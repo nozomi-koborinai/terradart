@@ -55,8 +55,6 @@ extension type const MessagingProviderType._(TfArg<String> _)
 ///
 /// Manages an Appwrite messaging provider.
 final class AppwriteMessagingProvider extends Resource {
-  static const String tfType = 'appwrite_messaging_provider';
-
   AppwriteMessagingProvider(
     super.localName, {
     Sensitive<String>? accessKey,
@@ -138,6 +136,8 @@ final class AppwriteMessagingProvider extends Resource {
            'username': ?username,
          },
        );
+
+  static const String tfType = 'appwrite_messaging_provider';
 
   @override
   Set<String> get sensitiveFields => _appwriteMessagingProviderSensitive;

@@ -8,9 +8,6 @@ const Set<String> _awsRedshiftserverlessCustomDomainAssociationSensitive =
 
 /// Factory wrapper for `aws_redshiftserverless_custom_domain_association`.
 final class AwsRedshiftserverlessCustomDomainAssociation extends Resource {
-  static const String tfType =
-      'aws_redshiftserverless_custom_domain_association';
-
   AwsRedshiftserverlessCustomDomainAssociation(
     super.localName, {
     required TfArg<String> customDomainCertificateArn,
@@ -30,6 +27,9 @@ final class AwsRedshiftserverlessCustomDomainAssociation extends Resource {
            'workgroup_name': workgroupName,
          },
        );
+
+  static const String tfType =
+      'aws_redshiftserverless_custom_domain_association';
 
   @override
   Set<String> get sensitiveFields =>

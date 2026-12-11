@@ -729,8 +729,6 @@ final class Macie2ClassificationJobScheduleFrequencyWeeklySchedule
 
 /// Factory wrapper for `aws_macie2_classification_job`.
 final class AwsMacie2ClassificationJob extends Resource {
-  static const String tfType = 'aws_macie2_classification_job';
-
   AwsMacie2ClassificationJob(
     super.localName, {
     TfArg<List<String>>? customDataIdentifierIds,
@@ -765,6 +763,8 @@ final class AwsMacie2ClassificationJob extends Resource {
              'schedule_frequency': TfArg.literal(scheduleFrequency.encode()),
          },
        );
+
+  static const String tfType = 'aws_macie2_classification_job';
 
   @override
   Set<String> get sensitiveFields => _awsMacie2ClassificationJobSensitive;

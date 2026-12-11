@@ -2,7 +2,6 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show GoogleComputeNetworkFirewallPolicy;
 
@@ -103,9 +102,6 @@ final class ComputeNetworkFirewallPolicyPacketMirroringRuleTargetSecureTags {
 /// condition (mirror or do_not_mirror).
 final class GoogleComputeNetworkFirewallPolicyPacketMirroringRule
     extends Resource {
-  static const String tfType =
-      'google_compute_network_firewall_policy_packet_mirroring_rule';
-
   GoogleComputeNetworkFirewallPolicyPacketMirroringRule(
     super.localName, {
     required TfArg<String> action,
@@ -147,6 +143,9 @@ final class GoogleComputeNetworkFirewallPolicyPacketMirroringRule
              ]),
          },
        );
+
+  static const String tfType =
+      'google_compute_network_firewall_policy_packet_mirroring_rule';
 
   @override
   Set<String> get sensitiveFields =>

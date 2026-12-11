@@ -9,8 +9,6 @@ const Set<String> _awsRdsClusterSnapshotCopySensitive = <String>{};
 
 /// Factory wrapper for `aws_rds_cluster_snapshot_copy`.
 final class AwsRdsClusterSnapshotCopy extends Resource {
-  static const String tfType = 'aws_rds_cluster_snapshot_copy';
-
   AwsRdsClusterSnapshotCopy(
     super.localName, {
     TfArg<bool>? copyTags,
@@ -42,6 +40,8 @@ final class AwsRdsClusterSnapshotCopy extends Resource {
                targetDbClusterSnapshotIdentifier,
          },
        );
+
+  static const String tfType = 'aws_rds_cluster_snapshot_copy';
 
   @override
   Set<String> get sensitiveFields => _awsRdsClusterSnapshotCopySensitive;

@@ -9,9 +9,6 @@ _azurermVirtualMachineAutomanageConfigurationAssignmentSensitive = <String>{};
 /// Factory wrapper for `azurerm_virtual_machine_automanage_configuration_assignment`.
 final class AzurermVirtualMachineAutomanageConfigurationAssignment
     extends Resource {
-  static const String tfType =
-      'azurerm_virtual_machine_automanage_configuration_assignment';
-
   AzurermVirtualMachineAutomanageConfigurationAssignment(
     super.localName, {
     required TfArg<String> configurationId,
@@ -27,6 +24,9 @@ final class AzurermVirtualMachineAutomanageConfigurationAssignment
            'virtual_machine_id': virtualMachineId,
          },
        );
+
+  static const String tfType =
+      'azurerm_virtual_machine_automanage_configuration_assignment';
 
   @override
   Set<String> get sensitiveFields =>

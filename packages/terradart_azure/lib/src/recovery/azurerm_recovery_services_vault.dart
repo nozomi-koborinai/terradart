@@ -162,8 +162,6 @@ final class RecoveryServicesVaultMonitoring {
 ///
 /// Manages a Recovery Services Vault.
 final class AzurermRecoveryServicesVault extends Resource {
-  static const String tfType = 'azurerm_recovery_services_vault';
-
   AzurermRecoveryServicesVault(
     super.localName, {
     TfArg<bool>? classicVmwareReplicationEnabled,
@@ -204,6 +202,8 @@ final class AzurermRecoveryServicesVault extends Resource {
              'monitoring': TfArg.literal(monitoring.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_recovery_services_vault';
 
   @override
   Set<String> get sensitiveFields => _azurermRecoveryServicesVaultSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../elasticache/aws_elasticache_subnet_group.dart';
 
 /// Sensitive field paths for `aws_elasticache_subnet_group`.
@@ -8,8 +9,6 @@ const Set<String> _awsElasticacheSubnetGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_elasticache_subnet_group`.
 final class DataAwsElasticacheSubnetGroup extends Data {
-  static const String tfType = 'aws_elasticache_subnet_group';
-
   DataAwsElasticacheSubnetGroup(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,15 @@ final class DataAwsElasticacheSubnetGroup extends Data {
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_elasticache_subnet_group';
+
   @override
   Set<String> get sensitiveFields => _awsElasticacheSubnetGroupSensitive;
 
   /// A reference to the `aws_elasticache_subnet_group` this data source reads, for
   /// arguments typed `RefTo<AwsElasticacheSubnetGroup>`.
   RefTo<AwsElasticacheSubnetGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsElasticacheSubnetGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

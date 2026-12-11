@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ssl/cloudflare_certificate_authorities_hostname_associations.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -15,9 +16,6 @@ _cloudflareCertificateAuthoritiesHostnameAssociationsSensitive = <String>{};
 /// - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class DataCloudflareCertificateAuthoritiesHostnameAssociations
     extends Data {
-  static const String tfType =
-      'cloudflare_certificate_authorities_hostname_associations';
-
   DataCloudflareCertificateAuthoritiesHostnameAssociations(
     super.localName, {
     TfArg<String>? mtlsCertificateId,
@@ -33,6 +31,9 @@ final class DataCloudflareCertificateAuthoritiesHostnameAssociations
          },
        );
 
+  static const String tfType =
+      'cloudflare_certificate_authorities_hostname_associations';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareCertificateAuthoritiesHostnameAssociationsSensitive;
@@ -40,7 +41,7 @@ final class DataCloudflareCertificateAuthoritiesHostnameAssociations
   /// A reference to the `cloudflare_certificate_authorities_hostname_associations` this data source reads, for
   /// arguments typed `RefTo<CloudflareCertificateAuthoritiesHostnameAssociations>`.
   RefTo<CloudflareCertificateAuthoritiesHostnameAssociations> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareCertificateAuthoritiesHostnameAssociations>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

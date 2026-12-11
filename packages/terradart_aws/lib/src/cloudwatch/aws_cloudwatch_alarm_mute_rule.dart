@@ -58,8 +58,6 @@ final class CloudwatchAlarmMuteRuleSchedule {
 
 /// Factory wrapper for `aws_cloudwatch_alarm_mute_rule`.
 final class AwsCloudwatchAlarmMuteRule extends Resource {
-  static const String tfType = 'aws_cloudwatch_alarm_mute_rule';
-
   AwsCloudwatchAlarmMuteRule(
     super.localName, {
     TfArg<String>? description,
@@ -91,6 +89,8 @@ final class AwsCloudwatchAlarmMuteRule extends Resource {
              'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_alarm_mute_rule';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchAlarmMuteRuleSensitive;

@@ -95,8 +95,6 @@ final class CdnFrontdoorSecurityPolicyDomain {
 ///
 /// Manages a Front Door (standard/premium) Security Policy.
 final class AzurermCdnFrontdoorSecurityPolicy extends Resource {
-  static const String tfType = 'azurerm_cdn_frontdoor_security_policy';
-
   AzurermCdnFrontdoorSecurityPolicy(
     super.localName, {
     required TfArg<String> cdnFrontdoorProfileId,
@@ -114,6 +112,8 @@ final class AzurermCdnFrontdoorSecurityPolicy extends Resource {
            'security_policies': TfArg.literal(securityPolicies.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_cdn_frontdoor_security_policy';
 
   @override
   Set<String> get sensitiveFields =>

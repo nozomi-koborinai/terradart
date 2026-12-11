@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_organization_trust_settings.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_organization_trust_settings.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_organization_trust_settings`.
 const Set<String> _cloudflareZeroTrustOrganizationTrustSettingsSensitive =
@@ -18,9 +19,6 @@ const Set<String> _cloudflareZeroTrustOrganizationTrustSettingsSensitive =
 /// Revoke` - `Access: Organizations, Identity Providers, and Groups Write` -
 /// `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustOrganizationTrustSettings extends Data {
-  static const String tfType =
-      'cloudflare_zero_trust_organization_trust_settings';
-
   DataCloudflareZeroTrustOrganizationTrustSettings(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -32,6 +30,9 @@ final class DataCloudflareZeroTrustOrganizationTrustSettings extends Data {
          argMap: {'account_id': accountId.encodeAs('id')},
        );
 
+  static const String tfType =
+      'cloudflare_zero_trust_organization_trust_settings';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustOrganizationTrustSettingsSensitive;
@@ -39,7 +40,7 @@ final class DataCloudflareZeroTrustOrganizationTrustSettings extends Data {
   /// A reference to the `cloudflare_zero_trust_organization_trust_settings` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustOrganizationTrustSettings>`.
   RefTo<CloudflareZeroTrustOrganizationTrustSettings> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustOrganizationTrustSettings>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

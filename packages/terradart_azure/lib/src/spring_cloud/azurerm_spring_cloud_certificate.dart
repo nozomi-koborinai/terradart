@@ -11,8 +11,6 @@ const Set<String> _azurermSpringCloudCertificateSensitive = <String>{};
 ///
 /// Manages an Azure Spring Cloud Certificate.
 final class AzurermSpringCloudCertificate extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_certificate';
-
   AzurermSpringCloudCertificate(
     super.localName, {
     TfArg<String>? certificateContent,
@@ -36,6 +34,8 @@ final class AzurermSpringCloudCertificate extends Resource {
            'service_name': serviceName,
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_certificate';
 
   @override
   Set<String> get sensitiveFields => _azurermSpringCloudCertificateSensitive;

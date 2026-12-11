@@ -30,8 +30,6 @@ final class QldbStreamKinesisConfiguration {
 
 /// Factory wrapper for `aws_qldb_stream`.
 final class AwsQldbStream extends Resource {
-  static const String tfType = 'aws_qldb_stream';
-
   AwsQldbStream(
     super.localName, {
     TfArg<String>? exclusiveEndTime,
@@ -61,6 +59,8 @@ final class AwsQldbStream extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'aws_qldb_stream';
 
   @override
   Set<String> get sensitiveFields => _awsQldbStreamSensitive;

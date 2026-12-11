@@ -119,8 +119,6 @@ final class KustoScriptContentUrl extends KustoScriptContent {
 ///
 /// Manages a Kusto Script.
 final class AzurermKustoScript extends Resource {
-  static const String tfType = 'azurerm_kusto_script';
-
   AzurermKustoScript(
     super.localName, {
     TfArg<bool>? continueOnErrorsEnabled,
@@ -148,6 +146,8 @@ final class AzurermKustoScript extends Resource {
            'script_level': ?scriptLevel,
          },
        );
+
+  static const String tfType = 'azurerm_kusto_script';
 
   @override
   Set<String> get sensitiveFields => _azurermKustoScriptSensitive;

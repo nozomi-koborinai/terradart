@@ -107,8 +107,6 @@ final class ManagementGroupPolicySetDefinitionPolicyDefinitionReference {
 
 /// Factory wrapper for `azurerm_management_group_policy_set_definition`.
 final class AzurermManagementGroupPolicySetDefinition extends Resource {
-  static const String tfType = 'azurerm_management_group_policy_set_definition';
-
   AzurermManagementGroupPolicySetDefinition(
     super.localName, {
     TfArg<String>? description,
@@ -145,6 +143,8 @@ final class AzurermManagementGroupPolicySetDefinition extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'azurerm_management_group_policy_set_definition';
 
   @override
   Set<String> get sensitiveFields =>

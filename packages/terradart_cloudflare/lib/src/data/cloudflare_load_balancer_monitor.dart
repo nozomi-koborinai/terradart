@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../load_balancer/cloudflare_load_balancer_monitor.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../load_balancer/cloudflare_load_balancer_monitor.dart';
 
 /// Sensitive field paths for `cloudflare_load_balancer_monitor`.
 const Set<String> _cloudflareLoadBalancerMonitorSensitive = <String>{};
@@ -14,8 +15,6 @@ const Set<String> _cloudflareLoadBalancerMonitorSensitive = <String>{};
 /// - `Load Balancing: Monitors and Pools Read` - `Load Balancing: Monitors and
 /// Pools Write`
 final class DataCloudflareLoadBalancerMonitor extends Data {
-  static const String tfType = 'cloudflare_load_balancer_monitor';
-
   DataCloudflareLoadBalancerMonitor(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -31,13 +30,15 @@ final class DataCloudflareLoadBalancerMonitor extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_load_balancer_monitor';
+
   @override
   Set<String> get sensitiveFields => _cloudflareLoadBalancerMonitorSensitive;
 
   /// A reference to the `cloudflare_load_balancer_monitor` this data source reads, for
   /// arguments typed `RefTo<CloudflareLoadBalancerMonitor>`.
   RefTo<CloudflareLoadBalancerMonitor> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareLoadBalancerMonitor>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

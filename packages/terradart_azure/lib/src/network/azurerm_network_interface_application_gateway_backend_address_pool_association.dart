@@ -13,9 +13,6 @@ _azurermNetworkInterfaceApplicationGatewayBackendAddressPoolAssociationSensitive
 /// Gateway's Backend Address Pool.
 final class AzurermNetworkInterfaceApplicationGatewayBackendAddressPoolAssociation
     extends Resource {
-  static const String tfType =
-      'azurerm_network_interface_application_gateway_backend_address_pool_association';
-
   AzurermNetworkInterfaceApplicationGatewayBackendAddressPoolAssociation(
     super.localName, {
     required TfArg<String> backendAddressPoolId,
@@ -33,6 +30,9 @@ final class AzurermNetworkInterfaceApplicationGatewayBackendAddressPoolAssociati
            'network_interface_id': networkInterfaceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_network_interface_application_gateway_backend_address_pool_association';
 
   @override
   Set<String> get sensitiveFields =>

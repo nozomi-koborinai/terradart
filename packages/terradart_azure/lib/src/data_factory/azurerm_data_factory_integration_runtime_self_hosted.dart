@@ -25,9 +25,6 @@ final class DataFactoryIntegrationRuntimeSelfHostedRbacAuthorization {
 ///
 /// Manages a Data Factory Self-hosted Integration Runtime.
 final class AzurermDataFactoryIntegrationRuntimeSelfHosted extends Resource {
-  static const String tfType =
-      'azurerm_data_factory_integration_runtime_self_hosted';
-
   AzurermDataFactoryIntegrationRuntimeSelfHosted(
     super.localName, {
     required TfArg<String> dataFactoryId,
@@ -54,6 +51,9 @@ final class AzurermDataFactoryIntegrationRuntimeSelfHosted extends Resource {
              ]),
          },
        );
+
+  static const String tfType =
+      'azurerm_data_factory_integration_runtime_self_hosted';
 
   @override
   Set<String> get sensitiveFields =>

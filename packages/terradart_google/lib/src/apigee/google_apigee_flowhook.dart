@@ -47,8 +47,6 @@ extension type const ApigeeFlowhookFlowHookPoint._(TfArg<String> _)
 /// [GoogleApigeeEnvironment] / [GoogleApigeeSharedflow]. Debt-only on
 /// `terradart-validate`. **Never** wire into apply-smoke.
 final class GoogleApigeeFlowhook extends Resource {
-  static const String tfType = 'google_apigee_flowhook';
-
   GoogleApigeeFlowhook(
     super.localName, {
     required TfArg<String> orgId,
@@ -74,6 +72,8 @@ final class GoogleApigeeFlowhook extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_apigee_flowhook';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeFlowhookSensitive;

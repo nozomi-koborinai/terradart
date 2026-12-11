@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../glue/aws_glue_data_catalog_encryption_settings.dart';
 
 /// Sensitive field paths for `aws_glue_data_catalog_encryption_settings`.
@@ -8,8 +9,6 @@ const Set<String> _awsGlueDataCatalogEncryptionSettingsSensitive = <String>{};
 
 /// Factory wrapper for `aws_glue_data_catalog_encryption_settings`.
 final class DataAwsGlueDataCatalogEncryptionSettings extends Data {
-  static const String tfType = 'aws_glue_data_catalog_encryption_settings';
-
   DataAwsGlueDataCatalogEncryptionSettings(
     super.localName, {
     required TfArg<String> catalogId,
@@ -22,6 +21,8 @@ final class DataAwsGlueDataCatalogEncryptionSettings extends Data {
          argMap: {'catalog_id': catalogId, 'region': ?region},
        );
 
+  static const String tfType = 'aws_glue_data_catalog_encryption_settings';
+
   @override
   Set<String> get sensitiveFields =>
       _awsGlueDataCatalogEncryptionSettingsSensitive;
@@ -29,7 +30,7 @@ final class DataAwsGlueDataCatalogEncryptionSettings extends Data {
   /// A reference to the `aws_glue_data_catalog_encryption_settings` this data source reads, for
   /// arguments typed `RefTo<AwsGlueDataCatalogEncryptionSettings>`.
   RefTo<AwsGlueDataCatalogEncryptionSettings> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsGlueDataCatalogEncryptionSettings>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

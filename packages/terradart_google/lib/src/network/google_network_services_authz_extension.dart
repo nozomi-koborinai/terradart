@@ -81,8 +81,6 @@ extension type const NetworkServicesAuthzExtensionWireFormat._(TfArg<String> _)
 /// traffic invokes it. Enable `networkservices.googleapis.com` before
 /// apply.
 final class GoogleNetworkServicesAuthzExtension extends Resource {
-  static const String tfType = 'google_network_services_authz_extension';
-
   GoogleNetworkServicesAuthzExtension(
     super.localName, {
     required TfArg<String> name,
@@ -122,6 +120,8 @@ final class GoogleNetworkServicesAuthzExtension extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_services_authz_extension';
 
   @override
   Set<String> get sensitiveFields =>

@@ -244,8 +244,6 @@ extension type const DmsS3EndpointSslMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_dms_s3_endpoint`.
 final class AwsDmsS3Endpoint extends Resource {
-  static const String tfType = 'aws_dms_s3_endpoint';
-
   AwsDmsS3Endpoint(
     super.localName, {
     TfArg<bool>? addColumnName,
@@ -357,6 +355,8 @@ final class AwsDmsS3Endpoint extends Resource {
                ?useTaskStartTimeForFullLoadTimestamp,
          },
        );
+
+  static const String tfType = 'aws_dms_s3_endpoint';
 
   @override
   Set<String> get sensitiveFields => _awsDmsS3EndpointSensitive;

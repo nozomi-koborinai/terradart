@@ -9,8 +9,6 @@ const Set<String> _awsRouteTableSensitive = <String>{};
 
 /// Factory wrapper for `aws_route_table`.
 final class AwsRouteTable extends Resource {
-  static const String tfType = 'aws_route_table';
-
   AwsRouteTable(
     super.localName, {
     TfArg<List<String>>? propagatingVgws,
@@ -32,6 +30,8 @@ final class AwsRouteTable extends Resource {
            'vpc_id': vpcId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_route_table';
 
   @override
   Set<String> get sensitiveFields => _awsRouteTableSensitive;

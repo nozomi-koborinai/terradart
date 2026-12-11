@@ -7,8 +7,6 @@ const Set<String> _azurermContainerRegistryCacheRuleSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_container_registry_cache_rule`.
 final class AzurermContainerRegistryCacheRule extends Resource {
-  static const String tfType = 'azurerm_container_registry_cache_rule';
-
   AzurermContainerRegistryCacheRule(
     super.localName, {
     required TfArg<String> containerRegistryId,
@@ -30,6 +28,8 @@ final class AzurermContainerRegistryCacheRule extends Resource {
            'target_repo': targetRepo,
          },
        );
+
+  static const String tfType = 'azurerm_container_registry_cache_rule';
 
   @override
   Set<String> get sensitiveFields =>

@@ -15,8 +15,6 @@ const Set<String> _googleBigtableMemoryLayerSensitive = <String>{};
 /// (`ENTERPRISE_PLUS` and `SSD` storage type required). Destruction of this
 /// resource disables the memory layer on the cluster.
 final class GoogleBigtableMemoryLayer extends Resource {
-  static const String tfType = 'google_bigtable_memory_layer';
-
   GoogleBigtableMemoryLayer(
     super.localName, {
     required TfArg<String> cluster,
@@ -36,6 +34,8 @@ final class GoogleBigtableMemoryLayer extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_bigtable_memory_layer';
 
   @override
   Set<String> get sensitiveFields => _googleBigtableMemoryLayerSensitive;

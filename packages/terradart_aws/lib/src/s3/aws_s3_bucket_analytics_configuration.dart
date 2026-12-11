@@ -142,8 +142,6 @@ extension type const S3BucketAnalyticsConfigurationFormat._(TfArg<String> _)
 
 /// Factory wrapper for `aws_s3_bucket_analytics_configuration`.
 final class AwsS3BucketAnalyticsConfiguration extends Resource {
-  static const String tfType = 'aws_s3_bucket_analytics_configuration';
-
   AwsS3BucketAnalyticsConfiguration(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -168,6 +166,8 @@ final class AwsS3BucketAnalyticsConfiguration extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_s3_bucket_analytics_configuration';
 
   @override
   Set<String> get sensitiveFields =>

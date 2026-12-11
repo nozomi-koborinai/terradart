@@ -64,8 +64,6 @@ extension type const CostoptimizationhubPreferencesSavingsEstimationMode._(
 
 /// Factory wrapper for `aws_costoptimizationhub_preferences`.
 final class AwsCostoptimizationhubPreferences extends Resource {
-  static const String tfType = 'aws_costoptimizationhub_preferences';
-
   AwsCostoptimizationhubPreferences(
     super.localName, {
     CostoptimizationhubPreferencesMemberAccountDiscountVisibility?
@@ -83,6 +81,8 @@ final class AwsCostoptimizationhubPreferences extends Resource {
            'savings_estimation_mode': ?savingsEstimationMode,
          },
        );
+
+  static const String tfType = 'aws_costoptimizationhub_preferences';
 
   @override
   Set<String> get sensitiveFields =>

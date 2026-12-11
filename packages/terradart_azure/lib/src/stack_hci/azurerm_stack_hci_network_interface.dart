@@ -30,8 +30,6 @@ final class StackHciNetworkInterfaceIpConfiguration {
 
 /// Factory wrapper for `azurerm_stack_hci_network_interface`.
 final class AzurermStackHciNetworkInterface extends Resource {
-  static const String tfType = 'azurerm_stack_hci_network_interface';
-
   AzurermStackHciNetworkInterface(
     super.localName, {
     required TfArg<String> customLocationId,
@@ -59,6 +57,8 @@ final class AzurermStackHciNetworkInterface extends Resource {
            'ip_configuration': TfArg.literal(ipConfiguration.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_stack_hci_network_interface';
 
   @override
   Set<String> get sensitiveFields => _azurermStackHciNetworkInterfaceSensitive;

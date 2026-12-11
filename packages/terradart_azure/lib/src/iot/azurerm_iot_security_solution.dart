@@ -126,8 +126,6 @@ final class IotSecuritySolutionRecommendations {
 ///
 /// Manages an iot security solution.
 final class AzurermIotSecuritySolution extends Resource {
-  static const String tfType = 'azurerm_iot_security_solution';
-
   AzurermIotSecuritySolution(
     super.localName, {
     TfArg<List<String>>? disabledDataSources,
@@ -173,6 +171,8 @@ final class AzurermIotSecuritySolution extends Resource {
              'recommendations': TfArg.literal(recommendations.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_iot_security_solution';
 
   @override
   Set<String> get sensitiveFields => _azurermIotSecuritySolutionSensitive;

@@ -112,8 +112,6 @@ final class ApigeeAddonsConfigMonetizationConfig {
 /// [GoogleApigeeOrganization]. Deferred with the org Wave.
 /// **Never** wire into apply-smoke.
 final class GoogleApigeeAddonsConfig extends Resource {
-  static const String tfType = 'google_apigee_addons_config';
-
   GoogleApigeeAddonsConfig(
     super.localName, {
     required TfArg<String> org,
@@ -132,6 +130,8 @@ final class GoogleApigeeAddonsConfig extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_apigee_addons_config';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeAddonsConfigSensitive;

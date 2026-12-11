@@ -74,8 +74,6 @@ extension type const OrganizationsPolicyType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_organizations_policy`.
 final class AwsOrganizationsPolicy extends Resource {
-  static const String tfType = 'aws_organizations_policy';
-
   AwsOrganizationsPolicy(
     super.localName, {
     required TfArg<String> content,
@@ -99,6 +97,8 @@ final class AwsOrganizationsPolicy extends Resource {
            'type': ?type,
          },
        );
+
+  static const String tfType = 'aws_organizations_policy';
 
   @override
   Set<String> get sensitiveFields => _awsOrganizationsPolicySensitive;

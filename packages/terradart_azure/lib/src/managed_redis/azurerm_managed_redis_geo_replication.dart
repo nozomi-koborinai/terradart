@@ -7,8 +7,6 @@ const Set<String> _azurermManagedRedisGeoReplicationSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_managed_redis_geo_replication`.
 final class AzurermManagedRedisGeoReplication extends Resource {
-  static const String tfType = 'azurerm_managed_redis_geo_replication';
-
   AzurermManagedRedisGeoReplication(
     super.localName, {
     required TfArg<List<String>> linkedManagedRedisIds,
@@ -24,6 +22,8 @@ final class AzurermManagedRedisGeoReplication extends Resource {
            'managed_redis_id': managedRedisId,
          },
        );
+
+  static const String tfType = 'azurerm_managed_redis_geo_replication';
 
   @override
   Set<String> get sensitiveFields =>

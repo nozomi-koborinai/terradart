@@ -10,8 +10,6 @@ const Set<String> _azurermSubscriptionsSensitive = <String>{};
 /// Use this data source to access information about all the Subscriptions
 /// currently available.
 final class DataAzurermSubscriptions extends Data {
-  static const String tfType = 'azurerm_subscriptions';
-
   DataAzurermSubscriptions(
     super.localName, {
     TfArg<String>? displayNameContains,
@@ -26,6 +24,8 @@ final class DataAzurermSubscriptions extends Data {
            'display_name_prefix': ?displayNamePrefix,
          },
        );
+
+  static const String tfType = 'azurerm_subscriptions';
 
   @override
   Set<String> get sensitiveFields => _azurermSubscriptionsSensitive;

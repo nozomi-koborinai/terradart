@@ -7,8 +7,6 @@ const Set<String> _azurermApiManagementWorkspaceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_api_management_workspace`.
 final class AzurermApiManagementWorkspace extends Resource {
-  static const String tfType = 'azurerm_api_management_workspace';
-
   AzurermApiManagementWorkspace(
     super.localName, {
     required TfArg<String> apiManagementId,
@@ -28,6 +26,8 @@ final class AzurermApiManagementWorkspace extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType = 'azurerm_api_management_workspace';
 
   @override
   Set<String> get sensitiveFields => _azurermApiManagementWorkspaceSensitive;

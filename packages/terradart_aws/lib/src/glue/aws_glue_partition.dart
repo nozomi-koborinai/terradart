@@ -162,8 +162,6 @@ final class GluePartitionSortColumns {
 
 /// Factory wrapper for `aws_glue_partition`.
 final class AwsGluePartition extends Resource {
-  static const String tfType = 'aws_glue_partition';
-
   AwsGluePartition(
     super.localName, {
     TfArg<String>? catalogId,
@@ -190,6 +188,8 @@ final class AwsGluePartition extends Resource {
              'storage_descriptor': TfArg.literal(storageDescriptor.encode()),
          },
        );
+
+  static const String tfType = 'aws_glue_partition';
 
   @override
   Set<String> get sensitiveFields => _awsGluePartitionSensitive;

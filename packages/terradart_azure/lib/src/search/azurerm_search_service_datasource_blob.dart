@@ -34,8 +34,6 @@ final class SearchServiceDatasourceBlobEncryptionKey {
 
 /// Factory wrapper for `azurerm_search_service_datasource_blob`.
 final class AzurermSearchServiceDatasourceBlob extends Resource {
-  static const String tfType = 'azurerm_search_service_datasource_blob';
-
   AzurermSearchServiceDatasourceBlob(
     super.localName, {
     required TfArg<String> connectionStringWo,
@@ -68,6 +66,8 @@ final class AzurermSearchServiceDatasourceBlob extends Resource {
              'encryption_key': TfArg.literal(encryptionKey.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_search_service_datasource_blob';
 
   @override
   Set<String> get sensitiveFields =>

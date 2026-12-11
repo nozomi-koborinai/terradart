@@ -7,8 +7,6 @@ const Set<String> _awsLexv2modelsBotVersionSensitive = <String>{};
 
 /// Factory wrapper for `aws_lexv2models_bot_version`.
 final class AwsLexv2modelsBotVersion extends Resource {
-  static const String tfType = 'aws_lexv2models_bot_version';
-
   AwsLexv2modelsBotVersion(
     super.localName, {
     required TfArg<String> botId,
@@ -30,6 +28,8 @@ final class AwsLexv2modelsBotVersion extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_lexv2models_bot_version';
 
   @override
   Set<String> get sensitiveFields => _awsLexv2modelsBotVersionSensitive;

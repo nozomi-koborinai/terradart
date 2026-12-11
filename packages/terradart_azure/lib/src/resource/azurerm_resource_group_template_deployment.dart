@@ -126,8 +126,6 @@ final class ResourceGroupTemplateDeploymentTemplateSpecVersionId
 ///
 /// Manages a Resource Group Template Deployment.
 final class AzurermResourceGroupTemplateDeployment extends Resource {
-  static const String tfType = 'azurerm_resource_group_template_deployment';
-
   AzurermResourceGroupTemplateDeployment(
     super.localName, {
     ResourceGroupTemplateDeploymentDebugLevel? debugLevel,
@@ -153,6 +151,8 @@ final class AzurermResourceGroupTemplateDeployment extends Resource {
            ...template.argMap,
          },
        );
+
+  static const String tfType = 'azurerm_resource_group_template_deployment';
 
   @override
   Set<String> get sensitiveFields =>

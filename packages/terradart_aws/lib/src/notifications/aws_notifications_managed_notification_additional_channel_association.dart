@@ -10,9 +10,6 @@ _awsNotificationsManagedNotificationAdditionalChannelAssociationSensitive =
 /// Factory wrapper for `aws_notifications_managed_notification_additional_channel_association`.
 final class AwsNotificationsManagedNotificationAdditionalChannelAssociation
     extends Resource {
-  static const String tfType =
-      'aws_notifications_managed_notification_additional_channel_association';
-
   AwsNotificationsManagedNotificationAdditionalChannelAssociation(
     super.localName, {
     required TfArg<String> channelArn,
@@ -28,6 +25,9 @@ final class AwsNotificationsManagedNotificationAdditionalChannelAssociation
            'managed_notification_arn': managedNotificationArn,
          },
        );
+
+  static const String tfType =
+      'aws_notifications_managed_notification_additional_channel_association';
 
   @override
   Set<String> get sensitiveFields =>

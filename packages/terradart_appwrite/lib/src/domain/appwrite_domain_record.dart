@@ -9,8 +9,6 @@ const Set<String> _appwriteDomainRecordSensitive = <String>{};
 ///
 /// Manages a DNS record in the zone Appwrite hosts for an organization domain.
 final class AppwriteDomainRecord extends Resource {
-  static const String tfType = 'appwrite_domain_record';
-
   AppwriteDomainRecord(
     super.localName, {
     TfArg<String>? comment,
@@ -42,6 +40,8 @@ final class AppwriteDomainRecord extends Resource {
            'weight': ?weight,
          },
        );
+
+  static const String tfType = 'appwrite_domain_record';
 
   @override
   Set<String> get sensitiveFields => _appwriteDomainRecordSensitive;

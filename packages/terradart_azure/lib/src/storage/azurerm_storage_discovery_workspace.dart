@@ -75,8 +75,6 @@ extension type const StorageDiscoveryWorkspaceResourceTypes._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_storage_discovery_workspace`.
 final class AzurermStorageDiscoveryWorkspace extends Resource {
-  static const String tfType = 'azurerm_storage_discovery_workspace';
-
   AzurermStorageDiscoveryWorkspace(
     super.localName, {
     TfArg<String>? description,
@@ -104,6 +102,8 @@ final class AzurermStorageDiscoveryWorkspace extends Resource {
            'scope': TfArg.literal([for (final e in scope) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_storage_discovery_workspace';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageDiscoveryWorkspaceSensitive;

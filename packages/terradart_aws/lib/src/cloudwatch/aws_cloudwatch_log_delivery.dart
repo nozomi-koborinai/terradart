@@ -7,8 +7,6 @@ const Set<String> _awsCloudwatchLogDeliverySensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudwatch_log_delivery`.
 final class AwsCloudwatchLogDelivery extends Resource {
-  static const String tfType = 'aws_cloudwatch_log_delivery';
-
   AwsCloudwatchLogDelivery(
     super.localName, {
     required TfArg<String> deliveryDestinationArn,
@@ -34,6 +32,8 @@ final class AwsCloudwatchLogDelivery extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_log_delivery';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchLogDeliverySensitive;

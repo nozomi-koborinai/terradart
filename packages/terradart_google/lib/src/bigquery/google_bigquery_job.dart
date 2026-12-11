@@ -1040,8 +1040,6 @@ final class BigqueryJobUserDefinedFunctionResources {
 /// Sensitive fields: none. Authorization is via the service account
 /// running Terraform — no in-schema secrets on this resource.
 final class GoogleBigqueryJob extends Resource {
-  static const String tfType = 'google_bigquery_job';
-
   GoogleBigqueryJob(
     super.localName, {
     required TfArg<String> jobId,
@@ -1065,6 +1063,8 @@ final class GoogleBigqueryJob extends Resource {
            ...configuration.argMap,
          },
        );
+
+  static const String tfType = 'google_bigquery_job';
 
   @override
   Set<String> get sensitiveFields => _googleBigqueryJobSensitive;

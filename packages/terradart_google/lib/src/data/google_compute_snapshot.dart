@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/google_compute_snapshot.dart';
 
 /// Sensitive field paths for `google_compute_snapshot`.
@@ -11,8 +12,6 @@ const Set<String> _googleComputeSnapshotSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeSnapshot extends Data {
-  static const String tfType = 'google_compute_snapshot';
-
   DataGoogleComputeSnapshot(
     super.localName, {
     TfArg<String>? filter,
@@ -32,13 +31,14 @@ final class DataGoogleComputeSnapshot extends Data {
          },
        );
 
+  static const String tfType = 'google_compute_snapshot';
+
   @override
   Set<String> get sensitiveFields => _googleComputeSnapshotSensitive;
 
   /// A reference to the `google_compute_snapshot` this data source reads, for
   /// arguments typed `RefTo<GoogleComputeSnapshot>`.
-  RefTo<GoogleComputeSnapshot> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleComputeSnapshot> get ref => refAs<GoogleComputeSnapshot>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

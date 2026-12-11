@@ -26,8 +26,6 @@ extension type const DevicefarmNetworkProfileType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_devicefarm_network_profile`.
 final class AwsDevicefarmNetworkProfile extends Resource {
-  static const String tfType = 'aws_devicefarm_network_profile';
-
   AwsDevicefarmNetworkProfile(
     super.localName, {
     TfArg<String>? description,
@@ -67,6 +65,8 @@ final class AwsDevicefarmNetworkProfile extends Resource {
            'uplink_loss_percent': ?uplinkLossPercent,
          },
        );
+
+  static const String tfType = 'aws_devicefarm_network_profile';
 
   @override
   Set<String> get sensitiveFields => _awsDevicefarmNetworkProfileSensitive;

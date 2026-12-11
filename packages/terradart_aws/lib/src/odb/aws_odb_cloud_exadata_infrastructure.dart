@@ -104,8 +104,6 @@ extension type const OdbCloudExadataInfrastructurePreference._(TfArg<String> _)
 
 /// Factory wrapper for `aws_odb_cloud_exadata_infrastructure`.
 final class AwsOdbCloudExadataInfrastructure extends Resource {
-  static const String tfType = 'aws_odb_cloud_exadata_infrastructure';
-
   AwsOdbCloudExadataInfrastructure(
     super.localName, {
     TfArg<String>? availabilityZone,
@@ -144,6 +142,8 @@ final class AwsOdbCloudExadataInfrastructure extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_odb_cloud_exadata_infrastructure';
 
   @override
   Set<String> get sensitiveFields => _awsOdbCloudExadataInfrastructureSensitive;

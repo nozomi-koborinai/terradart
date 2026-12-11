@@ -13,8 +13,6 @@ const Set<String> _cloudflareWaitingRoomSettingsSensitive = <String>{};
 ///
 /// - `Waiting Rooms Read` - `Waiting Rooms Write`
 final class CloudflareWaitingRoomSettings extends Resource {
-  static const String tfType = 'cloudflare_waiting_room_settings';
-
   CloudflareWaitingRoomSettings(
     super.localName, {
     TfArg<bool>? searchEngineCrawlerBypass,
@@ -30,6 +28,8 @@ final class CloudflareWaitingRoomSettings extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_waiting_room_settings';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWaitingRoomSettingsSensitive;

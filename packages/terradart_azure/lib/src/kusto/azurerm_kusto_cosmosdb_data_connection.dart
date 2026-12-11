@@ -7,8 +7,6 @@ const Set<String> _azurermKustoCosmosdbDataConnectionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_kusto_cosmosdb_data_connection`.
 final class AzurermKustoCosmosdbDataConnection extends Resource {
-  static const String tfType = 'azurerm_kusto_cosmosdb_data_connection';
-
   AzurermKustoCosmosdbDataConnection(
     super.localName, {
     required TfArg<String> cosmosdbContainerId,
@@ -36,6 +34,8 @@ final class AzurermKustoCosmosdbDataConnection extends Resource {
            'table_name': tableName,
          },
        );
+
+  static const String tfType = 'azurerm_kusto_cosmosdb_data_connection';
 
   @override
   Set<String> get sensitiveFields =>

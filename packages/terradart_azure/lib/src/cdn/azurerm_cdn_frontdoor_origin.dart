@@ -74,8 +74,6 @@ extension type const CdnFrontdoorOriginTargetType._(TfArg<String> _)
 ///
 /// Manages a Front Door (standard/premium) Origin.
 final class AzurermCdnFrontdoorOrigin extends Resource {
-  static const String tfType = 'azurerm_cdn_frontdoor_origin';
-
   AzurermCdnFrontdoorOrigin(
     super.localName, {
     required TfArg<String> cdnFrontdoorOriginGroupId,
@@ -110,6 +108,8 @@ final class AzurermCdnFrontdoorOrigin extends Resource {
              'private_link': TfArg.literal(privateLink.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_cdn_frontdoor_origin';
 
   @override
   Set<String> get sensitiveFields => _azurermCdnFrontdoorOriginSensitive;

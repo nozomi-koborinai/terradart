@@ -16,8 +16,6 @@ const Set<String> _azurermIothubSharedAccessPolicySensitive = <String>{
 ///
 /// Manages an IotHub Shared Access Policy.
 final class AzurermIothubSharedAccessPolicy extends Resource {
-  static const String tfType = 'azurerm_iothub_shared_access_policy';
-
   AzurermIothubSharedAccessPolicy(
     super.localName, {
     TfArg<bool>? deviceConnect,
@@ -43,6 +41,8 @@ final class AzurermIothubSharedAccessPolicy extends Resource {
            'service_connect': ?serviceConnect,
          },
        );
+
+  static const String tfType = 'azurerm_iothub_shared_access_policy';
 
   @override
   Set<String> get sensitiveFields => _azurermIothubSharedAccessPolicySensitive;

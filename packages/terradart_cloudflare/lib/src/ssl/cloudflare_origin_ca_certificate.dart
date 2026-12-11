@@ -35,8 +35,6 @@ extension type const OriginCaCertificateRequestType._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_origin_ca_certificate`.
 final class CloudflareOriginCaCertificate extends Resource {
-  static const String tfType = 'cloudflare_origin_ca_certificate';
-
   CloudflareOriginCaCertificate(
     super.localName, {
     required TfArg<String> csr,
@@ -58,6 +56,8 @@ final class CloudflareOriginCaCertificate extends Resource {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_origin_ca_certificate';
 
   @override
   Set<String> get sensitiveFields => _cloudflareOriginCaCertificateSensitive;

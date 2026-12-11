@@ -24,8 +24,6 @@ const Set<String> _googleChronicleEnvironmentGroupSensitive = <String>{};
 /// Enable `chronicle.googleapis.com` before apply. [instance] is the
 /// Chronicle instance ID in [location] (e.g. `us`).
 final class GoogleChronicleEnvironmentGroup extends Resource {
-  static const String tfType = 'google_chronicle_environment_group';
-
   GoogleChronicleEnvironmentGroup(
     super.localName, {
     required TfArg<String> displayName,
@@ -51,6 +49,8 @@ final class GoogleChronicleEnvironmentGroup extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_environment_group';
 
   @override
   Set<String> get sensitiveFields => _googleChronicleEnvironmentGroupSensitive;

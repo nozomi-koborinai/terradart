@@ -20,8 +20,6 @@ extension type const VpnConcentratorType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_vpn_concentrator`.
 final class AwsVpnConcentrator extends Resource {
-  static const String tfType = 'aws_vpn_concentrator';
-
   AwsVpnConcentrator(
     super.localName, {
     TfArg<String>? region,
@@ -41,6 +39,8 @@ final class AwsVpnConcentrator extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'aws_vpn_concentrator';
 
   @override
   Set<String> get sensitiveFields => _awsVpnConcentratorSensitive;

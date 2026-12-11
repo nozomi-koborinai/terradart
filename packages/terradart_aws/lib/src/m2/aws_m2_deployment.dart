@@ -7,8 +7,6 @@ const Set<String> _awsM2DeploymentSensitive = <String>{};
 
 /// Factory wrapper for `aws_m2_deployment`.
 final class AwsM2Deployment extends Resource {
-  static const String tfType = 'aws_m2_deployment';
-
   AwsM2Deployment(
     super.localName, {
     required TfArg<String> applicationId,
@@ -32,6 +30,8 @@ final class AwsM2Deployment extends Resource {
            'start': start,
          },
        );
+
+  static const String tfType = 'aws_m2_deployment';
 
   @override
   Set<String> get sensitiveFields => _awsM2DeploymentSensitive;

@@ -47,8 +47,6 @@ final class BedrockagentAgentCollaboratorAgentDescriptor {
 
 /// Factory wrapper for `aws_bedrockagent_agent_collaborator`.
 final class AwsBedrockagentAgentCollaborator extends Resource {
-  static const String tfType = 'aws_bedrockagent_agent_collaborator';
-
   AwsBedrockagentAgentCollaborator(
     super.localName, {
     required TfArg<String> agentId,
@@ -80,6 +78,8 @@ final class AwsBedrockagentAgentCollaborator extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrockagent_agent_collaborator';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockagentAgentCollaboratorSensitive;

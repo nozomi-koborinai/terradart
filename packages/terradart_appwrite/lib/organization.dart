@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/organization/appwrite_organization_installation.dart'
     show AppwriteOrganizationInstallation;
 export 'src/organization/appwrite_organization_membership.dart'

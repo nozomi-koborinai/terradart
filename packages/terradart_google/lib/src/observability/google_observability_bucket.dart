@@ -26,8 +26,6 @@ final class ObservabilityBucketCmekSettings {
 ///
 /// Bucket configuration for storing observability data.
 final class GoogleObservabilityBucket extends Resource {
-  static const String tfType = 'google_observability_bucket';
-
   GoogleObservabilityBucket(
     super.localName, {
     required TfArg<String> bucketId,
@@ -52,6 +50,8 @@ final class GoogleObservabilityBucket extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_observability_bucket';
 
   @override
   Set<String> get sensitiveFields => _googleObservabilityBucketSensitive;

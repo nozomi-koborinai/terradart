@@ -9,8 +9,6 @@ const Set<String> _googleDataplexEntryGroupSensitive = <String>{};
 ///
 /// An Entry Group represents a logical grouping of one or more Entries.
 final class GoogleDataplexEntryGroup extends Resource {
-  static const String tfType = 'google_dataplex_entry_group';
-
   GoogleDataplexEntryGroup(
     super.localName, {
     TfArg<String>? entryGroupId,
@@ -34,6 +32,8 @@ final class GoogleDataplexEntryGroup extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataplex_entry_group';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexEntryGroupSensitive;

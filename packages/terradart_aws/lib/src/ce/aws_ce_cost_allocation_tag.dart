@@ -22,8 +22,6 @@ extension type const CeCostAllocationTagStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ce_cost_allocation_tag`.
 final class AwsCeCostAllocationTag extends Resource {
-  static const String tfType = 'aws_ce_cost_allocation_tag';
-
   AwsCeCostAllocationTag(
     super.localName, {
     required CeCostAllocationTagStatus status,
@@ -36,6 +34,8 @@ final class AwsCeCostAllocationTag extends Resource {
          terraformType: tfType,
          argMap: {'status': status, 'tag_key': tagKey},
        );
+
+  static const String tfType = 'aws_ce_cost_allocation_tag';
 
   @override
   Set<String> get sensitiveFields => _awsCeCostAllocationTagSensitive;

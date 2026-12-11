@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../efs/aws_efs_mount_target.dart';
 
 /// Sensitive field paths for `aws_efs_mount_target`.
@@ -8,8 +9,6 @@ const Set<String> _awsEfsMountTargetSensitive = <String>{};
 
 /// Factory wrapper for `aws_efs_mount_target`.
 final class DataAwsEfsMountTarget extends Data {
-  static const String tfType = 'aws_efs_mount_target';
-
   DataAwsEfsMountTarget(
     super.localName, {
     TfArg<String>? accessPointId,
@@ -29,13 +28,14 @@ final class DataAwsEfsMountTarget extends Data {
          },
        );
 
+  static const String tfType = 'aws_efs_mount_target';
+
   @override
   Set<String> get sensitiveFields => _awsEfsMountTargetSensitive;
 
   /// A reference to the `aws_efs_mount_target` this data source reads, for
   /// arguments typed `RefTo<AwsEfsMountTarget>`.
-  RefTo<AwsEfsMountTarget> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsEfsMountTarget> get ref => refAs<AwsEfsMountTarget>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

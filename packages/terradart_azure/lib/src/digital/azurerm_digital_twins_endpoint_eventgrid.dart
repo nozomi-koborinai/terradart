@@ -9,8 +9,6 @@ const Set<String> _azurermDigitalTwinsEndpointEventgridSensitive = <String>{};
 ///
 /// Manages a Digital Twins Event Grid Endpoint.
 final class AzurermDigitalTwinsEndpointEventgrid extends Resource {
-  static const String tfType = 'azurerm_digital_twins_endpoint_eventgrid';
-
   AzurermDigitalTwinsEndpointEventgrid(
     super.localName, {
     TfArg<String>? deadLetterStorageSecret,
@@ -35,6 +33,8 @@ final class AzurermDigitalTwinsEndpointEventgrid extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType = 'azurerm_digital_twins_endpoint_eventgrid';
 
   @override
   Set<String> get sensitiveFields =>

@@ -43,8 +43,6 @@ final class LoadBalancerMonitorGroupMembers {
 /// - `Load Balancing: Monitors and Pools Read` - `Load Balancing: Monitors and
 /// Pools Write`
 final class CloudflareLoadBalancerMonitorGroup extends Resource {
-  static const String tfType = 'cloudflare_load_balancer_monitor_group';
-
   CloudflareLoadBalancerMonitorGroup(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -62,6 +60,8 @@ final class CloudflareLoadBalancerMonitorGroup extends Resource {
            'members': TfArg.literal([for (final e in members) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_load_balancer_monitor_group';
 
   @override
   Set<String> get sensitiveFields =>

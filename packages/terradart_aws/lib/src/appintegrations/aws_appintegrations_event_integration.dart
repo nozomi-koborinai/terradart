@@ -20,8 +20,6 @@ final class AppintegrationsEventIntegrationEventFilter {
 
 /// Factory wrapper for `aws_appintegrations_event_integration`.
 final class AwsAppintegrationsEventIntegration extends Resource {
-  static const String tfType = 'aws_appintegrations_event_integration';
-
   AwsAppintegrationsEventIntegration(
     super.localName, {
     TfArg<String>? description,
@@ -45,6 +43,8 @@ final class AwsAppintegrationsEventIntegration extends Resource {
            'event_filter': TfArg.literal(eventFilter.encode()),
          },
        );
+
+  static const String tfType = 'aws_appintegrations_event_integration';
 
   @override
   Set<String> get sensitiveFields =>

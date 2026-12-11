@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../healthcare/google_healthcare_dataset_iam_policy.dart';
 
 /// Sensitive field paths for `google_healthcare_dataset_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleHealthcareDatasetIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleHealthcareDatasetIamPolicy extends Data {
-  static const String tfType = 'google_healthcare_dataset_iam_policy';
-
   DataGoogleHealthcareDatasetIamPolicy(
     super.localName, {
     required TfArg<String> datasetId,
@@ -21,13 +20,15 @@ final class DataGoogleHealthcareDatasetIamPolicy extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'dataset_id': datasetId});
 
+  static const String tfType = 'google_healthcare_dataset_iam_policy';
+
   @override
   Set<String> get sensitiveFields => _googleHealthcareDatasetIamPolicySensitive;
 
   /// A reference to the `google_healthcare_dataset_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleHealthcareDatasetIamPolicy>`.
   RefTo<GoogleHealthcareDatasetIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleHealthcareDatasetIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

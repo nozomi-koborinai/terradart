@@ -77,8 +77,6 @@ final class ApiManagementWorkspacePolicyXmlLink
 
 /// Factory wrapper for `azurerm_api_management_workspace_policy`.
 final class AzurermApiManagementWorkspacePolicy extends Resource {
-  static const String tfType = 'azurerm_api_management_workspace_policy';
-
   AzurermApiManagementWorkspacePolicy(
     super.localName, {
     required TfArg<String> apiManagementWorkspaceId,
@@ -94,6 +92,8 @@ final class AzurermApiManagementWorkspacePolicy extends Resource {
            ...xml.argMap,
          },
        );
+
+  static const String tfType = 'azurerm_api_management_workspace_policy';
 
   @override
   Set<String> get sensitiveFields =>

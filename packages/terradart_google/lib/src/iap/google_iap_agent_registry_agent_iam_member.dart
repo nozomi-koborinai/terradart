@@ -41,8 +41,6 @@ final class IapAgentRegistryAgentIamMemberCondition {
 /// (`google_agent_registry_*` — skip-noted); not standalone-project
 /// applyable on terradart-validate.
 final class GoogleIapAgentRegistryAgentIamMember extends Resource {
-  static const String tfType = 'google_iap_agent_registry_agent_iam_member';
-
   GoogleIapAgentRegistryAgentIamMember(
     super.localName, {
     required TfArg<String> agentId,
@@ -67,6 +65,8 @@ final class GoogleIapAgentRegistryAgentIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_iap_agent_registry_agent_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

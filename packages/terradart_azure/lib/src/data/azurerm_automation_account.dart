@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../automation/azurerm_automation_account.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -15,8 +16,6 @@ const Set<String> _azurermAutomationAccountSensitive = <String>{
 /// Use this data source to access information about an existing Automation
 /// Account.
 final class DataAzurermAutomationAccount extends Data {
-  static const String tfType = 'azurerm_automation_account';
-
   DataAzurermAutomationAccount(
     super.localName, {
     required TfArg<String> name,
@@ -32,13 +31,14 @@ final class DataAzurermAutomationAccount extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_automation_account';
+
   @override
   Set<String> get sensitiveFields => _azurermAutomationAccountSensitive;
 
   /// A reference to the `azurerm_automation_account` this data source reads, for
   /// arguments typed `RefTo<AzurermAutomationAccount>`.
-  RefTo<AzurermAutomationAccount> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermAutomationAccount> get ref => refAs<AzurermAutomationAccount>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -280,8 +280,6 @@ final class DialogflowCompanionAgentToolsetTools {
 ///
 /// A Companion Agent in Dialogflow.
 final class GoogleDialogflowCompanionAgent extends Resource {
-  static const String tfType = 'google_dialogflow_companion_agent';
-
   GoogleDialogflowCompanionAgent(
     super.localName, {
     required TfArg<String> companionAgentId,
@@ -320,6 +318,8 @@ final class GoogleDialogflowCompanionAgent extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_dialogflow_companion_agent';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowCompanionAgentSensitive;

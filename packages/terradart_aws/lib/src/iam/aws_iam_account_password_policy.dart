@@ -7,8 +7,6 @@ const Set<String> _awsIamAccountPasswordPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_account_password_policy`.
 final class AwsIamAccountPasswordPolicy extends Resource {
-  static const String tfType = 'aws_iam_account_password_policy';
-
   AwsIamAccountPasswordPolicy(
     super.localName, {
     TfArg<bool>? allowUsersToChangePassword,
@@ -38,6 +36,8 @@ final class AwsIamAccountPasswordPolicy extends Resource {
            'require_uppercase_characters': ?requireUppercaseCharacters,
          },
        );
+
+  static const String tfType = 'aws_iam_account_password_policy';
 
   @override
   Set<String> get sensitiveFields => _awsIamAccountPasswordPolicySensitive;

@@ -9,8 +9,6 @@ const Set<String> _awsDmsReplicationSubnetGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_dms_replication_subnet_group`.
 final class AwsDmsReplicationSubnetGroup extends Resource {
-  static const String tfType = 'aws_dms_replication_subnet_group';
-
   AwsDmsReplicationSubnetGroup(
     super.localName, {
     TfArg<String>? region,
@@ -33,6 +31,8 @@ final class AwsDmsReplicationSubnetGroup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_dms_replication_subnet_group';
 
   @override
   Set<String> get sensitiveFields => _awsDmsReplicationSubnetGroupSensitive;

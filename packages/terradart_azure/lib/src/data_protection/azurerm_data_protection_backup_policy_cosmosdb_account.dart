@@ -263,9 +263,6 @@ extension type const DataProtectionBackupPolicyCosmosdbAccountMonthsOfYear._(
 
 /// Factory wrapper for `azurerm_data_protection_backup_policy_cosmosdb_account`.
 final class AzurermDataProtectionBackupPolicyCosmosdbAccount extends Resource {
-  static const String tfType =
-      'azurerm_data_protection_backup_policy_cosmosdb_account';
-
   AzurermDataProtectionBackupPolicyCosmosdbAccount(
     super.localName, {
     DataProtectionBackupPolicyCosmosdbAccountBackupFrequency? backupFrequency,
@@ -305,6 +302,9 @@ final class AzurermDataProtectionBackupPolicyCosmosdbAccount extends Resource {
              ),
          },
        );
+
+  static const String tfType =
+      'azurerm_data_protection_backup_policy_cosmosdb_account';
 
   @override
   Set<String> get sensitiveFields =>

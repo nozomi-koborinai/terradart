@@ -22,8 +22,6 @@ extension type const ElasticacheUserGroupEngine._(TfArg<String> _)
 
 /// Factory wrapper for `aws_elasticache_user_group`.
 final class AwsElasticacheUserGroup extends Resource {
-  static const String tfType = 'aws_elasticache_user_group';
-
   AwsElasticacheUserGroup(
     super.localName, {
     required ElasticacheUserGroupEngine engine,
@@ -45,6 +43,8 @@ final class AwsElasticacheUserGroup extends Resource {
            'user_ids': ?userIds,
          },
        );
+
+  static const String tfType = 'aws_elasticache_user_group';
 
   @override
   Set<String> get sensitiveFields => _awsElasticacheUserGroupSensitive;

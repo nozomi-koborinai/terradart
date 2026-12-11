@@ -863,8 +863,6 @@ final class OsConfigOsPolicyAssignmentDisruptionBudget {
 /// );
 /// ```
 final class GoogleOsConfigOsPolicyAssignment extends Resource {
-  static const String tfType = 'google_os_config_os_policy_assignment';
-
   GoogleOsConfigOsPolicyAssignment(
     super.localName, {
     required TfArg<String> name,
@@ -896,6 +894,8 @@ final class GoogleOsConfigOsPolicyAssignment extends Resource {
            'skip_await_rollout': ?skipAwaitRollout,
          },
        );
+
+  static const String tfType = 'google_os_config_os_policy_assignment';
 
   @override
   Set<String> get sensitiveFields => _googleOsConfigOsPolicyAssignmentSensitive;

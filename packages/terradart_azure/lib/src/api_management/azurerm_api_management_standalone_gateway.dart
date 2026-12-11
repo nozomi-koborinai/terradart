@@ -72,8 +72,6 @@ extension type const ApiManagementStandaloneGatewaySkuName._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_api_management_standalone_gateway`.
 final class AzurermApiManagementStandaloneGateway extends Resource {
-  static const String tfType = 'azurerm_api_management_standalone_gateway';
-
   AzurermApiManagementStandaloneGateway(
     super.localName, {
     TfArg<String>? backendSubnetId,
@@ -99,6 +97,8 @@ final class AzurermApiManagementStandaloneGateway extends Resource {
            'sku': TfArg.literal(sku.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_api_management_standalone_gateway';
 
   @override
   Set<String> get sensitiveFields =>

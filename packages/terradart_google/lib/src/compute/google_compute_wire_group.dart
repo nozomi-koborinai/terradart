@@ -133,8 +133,6 @@ extension type const ComputeWireGroupFaultResponse._(TfArg<String> _)
 /// Interconnect managed transport; working stacks imply those circuit-hour
 /// charges. **Never** wire into apply-smoke.
 final class GoogleComputeWireGroup extends Resource {
-  static const String tfType = 'google_compute_wire_group';
-
   GoogleComputeWireGroup(
     super.localName, {
     required TfArg<String> name,
@@ -166,6 +164,8 @@ final class GoogleComputeWireGroup extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_compute_wire_group';
 
   @override
   Set<String> get sensitiveFields => _googleComputeWireGroupSensitive;

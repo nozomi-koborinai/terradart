@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../grafana/aws_grafana_workspace.dart';
 
 /// Sensitive field paths for `aws_grafana_workspace`.
@@ -8,8 +9,6 @@ const Set<String> _awsGrafanaWorkspaceSensitive = <String>{};
 
 /// Factory wrapper for `aws_grafana_workspace`.
 final class DataAwsGrafanaWorkspace extends Data {
-  static const String tfType = 'aws_grafana_workspace';
-
   DataAwsGrafanaWorkspace(
     super.localName, {
     TfArg<String>? region,
@@ -27,13 +26,14 @@ final class DataAwsGrafanaWorkspace extends Data {
          },
        );
 
+  static const String tfType = 'aws_grafana_workspace';
+
   @override
   Set<String> get sensitiveFields => _awsGrafanaWorkspaceSensitive;
 
   /// A reference to the `aws_grafana_workspace` this data source reads, for
   /// arguments typed `RefTo<AwsGrafanaWorkspace>`.
-  RefTo<AwsGrafanaWorkspace> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsGrafanaWorkspace> get ref => refAs<AwsGrafanaWorkspace>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

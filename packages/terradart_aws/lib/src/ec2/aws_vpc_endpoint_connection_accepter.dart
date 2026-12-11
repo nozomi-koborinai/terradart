@@ -7,8 +7,6 @@ const Set<String> _awsVpcEndpointConnectionAccepterSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpc_endpoint_connection_accepter`.
 final class AwsVpcEndpointConnectionAccepter extends Resource {
-  static const String tfType = 'aws_vpc_endpoint_connection_accepter';
-
   AwsVpcEndpointConnectionAccepter(
     super.localName, {
     TfArg<String>? region,
@@ -26,6 +24,8 @@ final class AwsVpcEndpointConnectionAccepter extends Resource {
            'vpc_endpoint_service_id': vpcEndpointServiceId,
          },
        );
+
+  static const String tfType = 'aws_vpc_endpoint_connection_accepter';
 
   @override
   Set<String> get sensitiveFields => _awsVpcEndpointConnectionAccepterSensitive;

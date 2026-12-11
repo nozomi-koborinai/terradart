@@ -7,8 +7,6 @@ const Set<String> _awsVpcDhcpOptionsSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpc_dhcp_options`.
 final class AwsVpcDhcpOptions extends Resource {
-  static const String tfType = 'aws_vpc_dhcp_options';
-
   AwsVpcDhcpOptions(
     super.localName, {
     TfArg<String>? domainName,
@@ -36,6 +34,8 @@ final class AwsVpcDhcpOptions extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_vpc_dhcp_options';
 
   @override
   Set<String> get sensitiveFields => _awsVpcDhcpOptionsSensitive;

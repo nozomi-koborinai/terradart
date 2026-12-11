@@ -15,8 +15,6 @@ const Set<String> _googleCloudbuildv2ConnectionIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleCloudbuildv2ConnectionIamMember] for single-principal grants.
 final class GoogleCloudbuildv2ConnectionIamPolicy extends Resource {
-  static const String tfType = 'google_cloudbuildv2_connection_iam_policy';
-
   GoogleCloudbuildv2ConnectionIamPolicy(
     super.localName, {
     required RefTo<GoogleCloudbuildv2Connection> connection,
@@ -36,6 +34,8 @@ final class GoogleCloudbuildv2ConnectionIamPolicy extends Resource {
            'project': ?(project ?? connection.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_cloudbuildv2_connection_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

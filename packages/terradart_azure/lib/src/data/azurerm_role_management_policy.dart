@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../role/azurerm_role_management_policy.dart';
 
 /// Sensitive field paths for `azurerm_role_management_policy`.
@@ -8,8 +9,6 @@ const Set<String> _azurermRoleManagementPolicySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_role_management_policy`.
 final class DataAzurermRoleManagementPolicy extends Data {
-  static const String tfType = 'azurerm_role_management_policy';
-
   DataAzurermRoleManagementPolicy(
     super.localName, {
     required TfArg<String> roleDefinitionId,
@@ -22,13 +21,15 @@ final class DataAzurermRoleManagementPolicy extends Data {
          argMap: {'role_definition_id': roleDefinitionId, 'scope': scope},
        );
 
+  static const String tfType = 'azurerm_role_management_policy';
+
   @override
   Set<String> get sensitiveFields => _azurermRoleManagementPolicySensitive;
 
   /// A reference to the `azurerm_role_management_policy` this data source reads, for
   /// arguments typed `RefTo<AzurermRoleManagementPolicy>`.
   RefTo<AzurermRoleManagementPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermRoleManagementPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

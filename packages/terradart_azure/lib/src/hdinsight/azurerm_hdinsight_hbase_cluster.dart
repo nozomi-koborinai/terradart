@@ -1219,8 +1219,6 @@ final class HdinsightHbaseClusterStorageAccountGen2 {
 ///
 /// Manages an HDInsight HBase Cluster.
 final class AzurermHdinsightHbaseCluster extends Resource {
-  static const String tfType = 'azurerm_hdinsight_hbase_cluster';
-
   AzurermHdinsightHbaseCluster(
     super.localName, {
     required TfArg<String> clusterVersion,
@@ -1286,6 +1284,8 @@ final class AzurermHdinsightHbaseCluster extends Resource {
              'storage_account_gen2': TfArg.literal(storageAccountGen2.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_hdinsight_hbase_cluster';
 
   @override
   Set<String> get sensitiveFields => _azurermHdinsightHbaseClusterSensitive;

@@ -32,8 +32,6 @@ extension type const Route53recoverycontrolconfigClusterNetworkType._(
 
 /// Factory wrapper for `aws_route53recoverycontrolconfig_cluster`.
 final class AwsRoute53recoverycontrolconfigCluster extends Resource {
-  static const String tfType = 'aws_route53recoverycontrolconfig_cluster';
-
   AwsRoute53recoverycontrolconfigCluster(
     super.localName, {
     required TfArg<String> name,
@@ -47,6 +45,8 @@ final class AwsRoute53recoverycontrolconfigCluster extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'network_type': ?networkType, 'tags': ?tags},
        );
+
+  static const String tfType = 'aws_route53recoverycontrolconfig_cluster';
 
   @override
   Set<String> get sensitiveFields =>

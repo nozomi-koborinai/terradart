@@ -30,8 +30,6 @@ final class BedrockdataautomationLibraryEncryptionConfiguration {
 
 /// Factory wrapper for `aws_bedrockdataautomation_library`.
 final class AwsBedrockdataautomationLibrary extends Resource {
-  static const String tfType = 'aws_bedrockdataautomation_library';
-
   AwsBedrockdataautomationLibrary(
     super.localName, {
     TfArg<String>? description,
@@ -57,6 +55,8 @@ final class AwsBedrockdataautomationLibrary extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrockdataautomation_library';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockdataautomationLibrarySensitive;

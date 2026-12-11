@@ -7,8 +7,6 @@ const Set<String> _awsBedrockUseCaseForModelAccessSensitive = <String>{};
 
 /// Factory wrapper for `aws_bedrock_use_case_for_model_access`.
 final class AwsBedrockUseCaseForModelAccess extends Resource {
-  static const String tfType = 'aws_bedrock_use_case_for_model_access';
-
   AwsBedrockUseCaseForModelAccess(
     super.localName, {
     required TfArg<String> formData,
@@ -17,6 +15,8 @@ final class AwsBedrockUseCaseForModelAccess extends Resource {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'form_data': formData});
+
+  static const String tfType = 'aws_bedrock_use_case_for_model_access';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockUseCaseForModelAccessSensitive;

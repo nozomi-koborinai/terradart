@@ -7,8 +7,6 @@ const Set<String> _awsSecretsmanagerSecretVersionsSensitive = <String>{};
 
 /// Factory wrapper for `aws_secretsmanager_secret_versions`.
 final class DataAwsSecretsmanagerSecretVersions extends Data {
-  static const String tfType = 'aws_secretsmanager_secret_versions';
-
   DataAwsSecretsmanagerSecretVersions(
     super.localName, {
     TfArg<bool>? includeDeprecated,
@@ -25,6 +23,8 @@ final class DataAwsSecretsmanagerSecretVersions extends Data {
            'secret_id': secretId,
          },
        );
+
+  static const String tfType = 'aws_secretsmanager_secret_versions';
 
   @override
   Set<String> get sensitiveFields => _awsSecretsmanagerSecretVersionsSensitive;

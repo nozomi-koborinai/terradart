@@ -54,8 +54,6 @@ extension type const R2CustomDomainMinTls._(TfArg<String> _)
 /// Storage Metadata Read` - `Workers R2 Storage Read` - `Workers R2 Storage
 /// Write`
 final class CloudflareR2CustomDomain extends Resource {
-  static const String tfType = 'cloudflare_r2_custom_domain';
-
   CloudflareR2CustomDomain(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -83,6 +81,8 @@ final class CloudflareR2CustomDomain extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_r2_custom_domain';
 
   @override
   Set<String> get sensitiveFields => _cloudflareR2CustomDomainSensitive;

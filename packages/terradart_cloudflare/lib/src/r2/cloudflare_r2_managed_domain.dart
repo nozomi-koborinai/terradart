@@ -31,8 +31,6 @@ extension type const R2ManagedDomainJurisdiction._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_r2_managed_domain`.
 final class CloudflareR2ManagedDomain extends Resource {
-  static const String tfType = 'cloudflare_r2_managed_domain';
-
   CloudflareR2ManagedDomain(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -52,6 +50,8 @@ final class CloudflareR2ManagedDomain extends Resource {
            'jurisdiction': ?jurisdiction,
          },
        );
+
+  static const String tfType = 'cloudflare_r2_managed_domain';
 
   @override
   Set<String> get sensitiveFields => _cloudflareR2ManagedDomainSensitive;

@@ -167,8 +167,6 @@ final class StorageAccountTablePropertiesMinuteMetrics {
 
 /// Factory wrapper for `azurerm_storage_account_table_properties`.
 final class AzurermStorageAccountTableProperties extends Resource {
-  static const String tfType = 'azurerm_storage_account_table_properties';
-
   AzurermStorageAccountTableProperties(
     super.localName, {
     required RefTo<AzurermStorageAccount> storageAccountId,
@@ -193,6 +191,8 @@ final class AzurermStorageAccountTableProperties extends Resource {
              'minute_metrics': TfArg.literal(minuteMetrics.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_storage_account_table_properties';
 
   @override
   Set<String> get sensitiveFields =>

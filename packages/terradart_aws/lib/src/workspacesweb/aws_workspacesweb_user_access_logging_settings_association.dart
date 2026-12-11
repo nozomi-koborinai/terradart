@@ -9,9 +9,6 @@ _awsWorkspaceswebUserAccessLoggingSettingsAssociationSensitive = <String>{};
 /// Factory wrapper for `aws_workspacesweb_user_access_logging_settings_association`.
 final class AwsWorkspaceswebUserAccessLoggingSettingsAssociation
     extends Resource {
-  static const String tfType =
-      'aws_workspacesweb_user_access_logging_settings_association';
-
   AwsWorkspaceswebUserAccessLoggingSettingsAssociation(
     super.localName, {
     required TfArg<String> portalArn,
@@ -29,6 +26,9 @@ final class AwsWorkspaceswebUserAccessLoggingSettingsAssociation
            'user_access_logging_settings_arn': userAccessLoggingSettingsArn,
          },
        );
+
+  static const String tfType =
+      'aws_workspacesweb_user_access_logging_settings_association';
 
   @override
   Set<String> get sensitiveFields =>

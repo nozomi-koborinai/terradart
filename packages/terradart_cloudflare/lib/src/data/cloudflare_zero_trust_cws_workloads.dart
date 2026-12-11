@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_zero_trust_cws_workloads`.
@@ -49,8 +50,6 @@ extension type const DataZeroTrustCwsWorkloadsOrder._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_zero_trust_cws_workloads`.
 final class DataCloudflareZeroTrustCwsWorkloads extends Data {
-  static const String tfType = 'cloudflare_zero_trust_cws_workloads';
-
   DataCloudflareZeroTrustCwsWorkloads(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -73,6 +72,8 @@ final class DataCloudflareZeroTrustCwsWorkloads extends Data {
            'policy_set_id': ?policySetId,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_cws_workloads';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustCwsWorkloadsSensitive;

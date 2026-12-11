@@ -317,8 +317,6 @@ final class ComputeRegionDiskSourceSnapshotEncryptionKey {
 /// Add a persistent disk to your instance when you need reliable and affordable
 /// storage with consistent performance characteristics.
 final class GoogleComputeRegionDisk extends Resource {
-  static const String tfType = 'google_compute_region_disk';
-
   GoogleComputeRegionDisk(
     super.localName, {
     required TfArg<String> name,
@@ -369,6 +367,8 @@ final class GoogleComputeRegionDisk extends Resource {
              'async_primary_disk': TfArg.literal(asyncPrimaryDisk.encode()),
          },
        );
+
+  static const String tfType = 'google_compute_region_disk';
 
   @override
   Set<String> get sensitiveFields => _googleComputeRegionDiskSensitive;

@@ -14,8 +14,6 @@ const Set<String> _googleIapTunnelDestGroupIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleIapTunnelDestGroupIamMember] for single-principal grants.
 final class GoogleIapTunnelDestGroupIamPolicy extends Resource {
-  static const String tfType = 'google_iap_tunnel_dest_group_iam_policy';
-
   GoogleIapTunnelDestGroupIamPolicy(
     super.localName, {
     required RefTo<GoogleIapTunnelDestGroup> destGroup,
@@ -35,6 +33,8 @@ final class GoogleIapTunnelDestGroupIamPolicy extends Resource {
            'project': ?(project ?? destGroup.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_iap_tunnel_dest_group_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

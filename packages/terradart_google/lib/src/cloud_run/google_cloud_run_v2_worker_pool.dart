@@ -1,7 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
-import 'google_cloud_run_v2_service.dart' show EmptyDirMedium, ScalingMode;
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
@@ -10,6 +9,7 @@ import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../secret_manager/google_secret_manager_secret.dart'
     show GoogleSecretManagerSecret;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
+import 'google_cloud_run_v2_service.dart' show EmptyDirMedium, ScalingMode;
 
 /// Sensitive field paths for `google_cloud_run_v2_worker_pool`.
 const Set<String> _googleCloudRunV2WorkerPoolSensitive = <String>{};
@@ -1023,8 +1023,6 @@ final class CloudRunV2WorkerPoolNetworkInterfaces {
 /// controlled, reasoned about, and which encapsulates software lifecycle
 /// decisions such as rollout policy and team resource ownership.
 final class GoogleCloudRunV2WorkerPool extends Resource {
-  static const String tfType = 'google_cloud_run_v2_worker_pool';
-
   GoogleCloudRunV2WorkerPool(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
@@ -1070,6 +1068,8 @@ final class GoogleCloudRunV2WorkerPool extends Resource {
            'template': TfArg.literal(template.encode()),
          },
        );
+
+  static const String tfType = 'google_cloud_run_v2_worker_pool';
 
   @override
   Set<String> get sensitiveFields => _googleCloudRunV2WorkerPoolSensitive;

@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../email/cloudflare_email_security_block_sender.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../email/cloudflare_email_security_block_sender.dart';
 
 /// Sensitive field paths for `cloudflare_email_security_block_sender`.
 const Set<String> _cloudflareEmailSecurityBlockSenderSensitive = <String>{};
@@ -125,8 +126,6 @@ extension type const DataEmailSecurityBlockSenderFilterPatternType._(
 ///
 /// - `Cloud Email Security: Read` - `Cloud Email Security: Write`
 final class DataCloudflareEmailSecurityBlockSender extends Data {
-  static const String tfType = 'cloudflare_email_security_block_sender';
-
   DataCloudflareEmailSecurityBlockSender(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -144,6 +143,8 @@ final class DataCloudflareEmailSecurityBlockSender extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_email_security_block_sender';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareEmailSecurityBlockSenderSensitive;
@@ -151,7 +152,7 @@ final class DataCloudflareEmailSecurityBlockSender extends Data {
   /// A reference to the `cloudflare_email_security_block_sender` this data source reads, for
   /// arguments typed `RefTo<CloudflareEmailSecurityBlockSender>`.
   RefTo<CloudflareEmailSecurityBlockSender> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareEmailSecurityBlockSender>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

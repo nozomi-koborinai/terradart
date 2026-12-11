@@ -11,8 +11,6 @@ const Set<String> _azurermDevTestLabSensitive = <String>{};
 ///
 /// Manages a Dev Test Lab.
 final class AzurermDevTestLab extends Resource {
-  static const String tfType = 'azurerm_dev_test_lab';
-
   AzurermDevTestLab(
     super.localName, {
     required TfArg<String> location,
@@ -32,6 +30,8 @@ final class AzurermDevTestLab extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_dev_test_lab';
 
   @override
   Set<String> get sensitiveFields => _azurermDevTestLabSensitive;

@@ -7,8 +7,6 @@ const Set<String> _azurermMssqlServerDnsAliasSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_mssql_server_dns_alias`.
 final class AzurermMssqlServerDnsAlias extends Resource {
-  static const String tfType = 'azurerm_mssql_server_dns_alias';
-
   AzurermMssqlServerDnsAlias(
     super.localName, {
     required TfArg<String> mssqlServerId,
@@ -21,6 +19,8 @@ final class AzurermMssqlServerDnsAlias extends Resource {
          terraformType: tfType,
          argMap: {'mssql_server_id': mssqlServerId, 'name': name},
        );
+
+  static const String tfType = 'azurerm_mssql_server_dns_alias';
 
   @override
   Set<String> get sensitiveFields => _azurermMssqlServerDnsAliasSensitive;

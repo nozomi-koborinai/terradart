@@ -24,8 +24,6 @@ extension type const OpensearchserverlessAccessPolicyType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_opensearchserverless_access_policy`.
 final class AwsOpensearchserverlessAccessPolicy extends Resource {
-  static const String tfType = 'aws_opensearchserverless_access_policy';
-
   AwsOpensearchserverlessAccessPolicy(
     super.localName, {
     TfArg<String>? description,
@@ -47,6 +45,8 @@ final class AwsOpensearchserverlessAccessPolicy extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'aws_opensearchserverless_access_policy';
 
   @override
   Set<String> get sensitiveFields =>

@@ -17,8 +17,6 @@ const Set<String> _googleDeveloperConnectGitRepositoryLinkSensitive =
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleDeveloperConnectGitRepositoryLink extends Resource {
-  static const String tfType = 'google_developer_connect_git_repository_link';
-
   GoogleDeveloperConnectGitRepositoryLink(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
@@ -48,6 +46,8 @@ final class GoogleDeveloperConnectGitRepositoryLink extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_developer_connect_git_repository_link';
 
   @override
   Set<String> get sensitiveFields =>

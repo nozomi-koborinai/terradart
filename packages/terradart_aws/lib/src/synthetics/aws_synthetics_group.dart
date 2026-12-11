@@ -7,8 +7,6 @@ const Set<String> _awsSyntheticsGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_synthetics_group`.
 final class AwsSyntheticsGroup extends Resource {
-  static const String tfType = 'aws_synthetics_group';
-
   AwsSyntheticsGroup(
     super.localName, {
     required TfArg<String> name,
@@ -22,6 +20,8 @@ final class AwsSyntheticsGroup extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
+
+  static const String tfType = 'aws_synthetics_group';
 
   @override
   Set<String> get sensitiveFields => _awsSyntheticsGroupSensitive;

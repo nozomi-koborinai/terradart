@@ -80,8 +80,6 @@ final class AccountUnit {
 /// `Workers Scripts Read` - `Workers Scripts Write` - `Workers Tail Read` -
 /// `Zero Trust: PII Read`
 final class CloudflareAccount extends Resource {
-  static const String tfType = 'cloudflare_account';
-
   CloudflareAccount(
     super.localName, {
     required TfArg<String> name,
@@ -106,6 +104,8 @@ final class CloudflareAccount extends Resource {
            if (unit != null) 'unit': TfArg.literal(unit.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_account';
 
   @override
   Set<String> get sensitiveFields => _cloudflareAccountSensitive;

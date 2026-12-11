@@ -34,8 +34,6 @@ final class LogAnalyticsSolutionPlan {
 
 /// Factory wrapper for `azurerm_log_analytics_solution`.
 final class AzurermLogAnalyticsSolution extends Resource {
-  static const String tfType = 'azurerm_log_analytics_solution';
-
   AzurermLogAnalyticsSolution(
     super.localName, {
     required TfArg<String> location,
@@ -61,6 +59,8 @@ final class AzurermLogAnalyticsSolution extends Resource {
            'plan': TfArg.literal(plan.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_log_analytics_solution';
 
   @override
   Set<String> get sensitiveFields => _azurermLogAnalyticsSolutionSensitive;

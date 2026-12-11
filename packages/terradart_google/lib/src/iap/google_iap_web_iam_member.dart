@@ -34,8 +34,6 @@ final class IapWebIamMemberCondition {
 
 /// Factory wrapper for `google_iap_web_iam_member`.
 final class GoogleIapWebIamMember extends Resource {
-  static const String tfType = 'google_iap_web_iam_member';
-
   GoogleIapWebIamMember(
     super.localName, {
     required TfArg<String> role,
@@ -56,6 +54,8 @@ final class GoogleIapWebIamMember extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iap_web_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleIapWebIamMemberSensitive;

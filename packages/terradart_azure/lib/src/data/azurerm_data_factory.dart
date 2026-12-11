@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../data_factory/azurerm_data_factory.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermDataFactorySensitive = <String>{};
 /// Use this data source to access information about an existing Azure Data
 /// Factory (Version 2).
 final class DataAzurermDataFactory extends Data {
-  static const String tfType = 'azurerm_data_factory';
-
   DataAzurermDataFactory(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,14 @@ final class DataAzurermDataFactory extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_data_factory';
+
   @override
   Set<String> get sensitiveFields => _azurermDataFactorySensitive;
 
   /// A reference to the `azurerm_data_factory` this data source reads, for
   /// arguments typed `RefTo<AzurermDataFactory>`.
-  RefTo<AzurermDataFactory> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermDataFactory> get ref => refAs<AzurermDataFactory>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -460,8 +460,6 @@ final class DocdbClusterServerlessV2ScalingConfiguration {
 
 /// Factory wrapper for `aws_docdb_cluster`.
 final class AwsDocdbCluster extends Resource {
-  static const String tfType = 'aws_docdb_cluster';
-
   AwsDocdbCluster(
     super.localName, {
     TfArg<bool>? allowMajorVersionUpgrade,
@@ -538,6 +536,8 @@ final class AwsDocdbCluster extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_docdb_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsDocdbClusterSensitive;

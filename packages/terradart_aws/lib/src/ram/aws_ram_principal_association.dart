@@ -7,8 +7,6 @@ const Set<String> _awsRamPrincipalAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_ram_principal_association`.
 final class AwsRamPrincipalAssociation extends Resource {
-  static const String tfType = 'aws_ram_principal_association';
-
   AwsRamPrincipalAssociation(
     super.localName, {
     required TfArg<String> principal,
@@ -26,6 +24,8 @@ final class AwsRamPrincipalAssociation extends Resource {
            'resource_share_arn': resourceShareArn,
          },
        );
+
+  static const String tfType = 'aws_ram_principal_association';
 
   @override
   Set<String> get sensitiveFields => _awsRamPrincipalAssociationSensitive;

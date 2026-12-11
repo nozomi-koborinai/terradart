@@ -77,8 +77,6 @@ final class IamInstanceProfileNamePrefix extends IamInstanceProfileName {
 
 /// Factory wrapper for `aws_iam_instance_profile`.
 final class AwsIamInstanceProfile extends Resource {
-  static const String tfType = 'aws_iam_instance_profile';
-
   AwsIamInstanceProfile(
     super.localName, {
     IamInstanceProfileName? name,
@@ -98,6 +96,8 @@ final class AwsIamInstanceProfile extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_iam_instance_profile';
 
   @override
   Set<String> get sensitiveFields => _awsIamInstanceProfileSensitive;

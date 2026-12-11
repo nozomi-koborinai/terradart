@@ -54,8 +54,6 @@ extension type const ChronicleCustomListDeletionPolicy._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleChronicleCustomList extends Resource {
-  static const String tfType = 'google_chronicle_custom_list';
-
   GoogleChronicleCustomList(
     super.localName, {
     required TfArg<String> location,
@@ -81,6 +79,8 @@ final class GoogleChronicleCustomList extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_custom_list';
 
   @override
   Set<String> get sensitiveFields => _googleChronicleCustomListSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../connect/aws_connect_user_hierarchy_group.dart';
 
 /// Sensitive field paths for `aws_connect_user_hierarchy_group`.
@@ -8,8 +9,6 @@ const Set<String> _awsConnectUserHierarchyGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_connect_user_hierarchy_group`.
 final class DataAwsConnectUserHierarchyGroup extends Data {
-  static const String tfType = 'aws_connect_user_hierarchy_group';
-
   DataAwsConnectUserHierarchyGroup(
     super.localName, {
     TfArg<String>? hierarchyGroupId,
@@ -31,13 +30,15 @@ final class DataAwsConnectUserHierarchyGroup extends Data {
          },
        );
 
+  static const String tfType = 'aws_connect_user_hierarchy_group';
+
   @override
   Set<String> get sensitiveFields => _awsConnectUserHierarchyGroupSensitive;
 
   /// A reference to the `aws_connect_user_hierarchy_group` this data source reads, for
   /// arguments typed `RefTo<AwsConnectUserHierarchyGroup>`.
   RefTo<AwsConnectUserHierarchyGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsConnectUserHierarchyGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -11,9 +11,6 @@ const Set<String> _azurermDataFactoryLinkedServiceAzureSearchSensitive =
 /// Manages a Linked Service (connection) between Azure Search Service and Azure
 /// Data Factory.
 final class AzurermDataFactoryLinkedServiceAzureSearch extends Resource {
-  static const String tfType =
-      'azurerm_data_factory_linked_service_azure_search';
-
   AzurermDataFactoryLinkedServiceAzureSearch(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -43,6 +40,9 @@ final class AzurermDataFactoryLinkedServiceAzureSearch extends Resource {
            'url': url,
          },
        );
+
+  static const String tfType =
+      'azurerm_data_factory_linked_service_azure_search';
 
   @override
   Set<String> get sensitiveFields =>

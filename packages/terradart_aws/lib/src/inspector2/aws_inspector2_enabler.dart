@@ -37,8 +37,6 @@ extension type const Inspector2EnablerResourceTypes._(TfArg<String> _)
 
 /// Factory wrapper for `aws_inspector2_enabler`.
 final class AwsInspector2Enabler extends Resource {
-  static const String tfType = 'aws_inspector2_enabler';
-
   AwsInspector2Enabler(
     super.localName, {
     required TfArg<List<String>> accountIds,
@@ -56,6 +54,8 @@ final class AwsInspector2Enabler extends Resource {
            'resource_types': resourceTypes,
          },
        );
+
+  static const String tfType = 'aws_inspector2_enabler';
 
   @override
   Set<String> get sensitiveFields => _awsInspector2EnablerSensitive;

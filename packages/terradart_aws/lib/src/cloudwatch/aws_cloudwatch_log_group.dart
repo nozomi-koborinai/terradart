@@ -103,8 +103,6 @@ final class CloudwatchLogGroupNamePrefix extends CloudwatchLogGroupName {
 /// `retentionInDays`; otherwise Lambda creates it on first invocation
 /// with no expiry, outside Terraform.
 final class AwsCloudwatchLogGroup extends Resource {
-  static const String tfType = 'aws_cloudwatch_log_group';
-
   AwsCloudwatchLogGroup(
     super.localName, {
     TfArg<bool>? deletionProtectionEnabled,
@@ -132,6 +130,8 @@ final class AwsCloudwatchLogGroup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_log_group';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchLogGroupSensitive;

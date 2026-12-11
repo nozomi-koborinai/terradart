@@ -70,8 +70,6 @@ final class NewRelicTagRuleMetricTagFilter {
 
 /// Factory wrapper for `azurerm_new_relic_tag_rule`.
 final class AzurermNewRelicTagRule extends Resource {
-  static const String tfType = 'azurerm_new_relic_tag_rule';
-
   AzurermNewRelicTagRule(
     super.localName, {
     TfArg<bool>? activityLogEnabled,
@@ -104,6 +102,8 @@ final class AzurermNewRelicTagRule extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_new_relic_tag_rule';
 
   @override
   Set<String> get sensitiveFields => _azurermNewRelicTagRuleSensitive;

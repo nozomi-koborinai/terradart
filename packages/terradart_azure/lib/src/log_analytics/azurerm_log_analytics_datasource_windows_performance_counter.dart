@@ -14,9 +14,6 @@ _azurermLogAnalyticsDatasourceWindowsPerformanceCounterSensitive = <String>{};
 /// Counter DataSource.
 final class AzurermLogAnalyticsDatasourceWindowsPerformanceCounter
     extends Resource {
-  static const String tfType =
-      'azurerm_log_analytics_datasource_windows_performance_counter';
-
   AzurermLogAnalyticsDatasourceWindowsPerformanceCounter(
     super.localName, {
     required TfArg<String> counterName,
@@ -42,6 +39,9 @@ final class AzurermLogAnalyticsDatasourceWindowsPerformanceCounter
            'workspace_name': workspaceName,
          },
        );
+
+  static const String tfType =
+      'azurerm_log_analytics_datasource_windows_performance_counter';
 
   @override
   Set<String> get sensitiveFields =>

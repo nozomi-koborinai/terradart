@@ -86,12 +86,6 @@ final class ProviderEnums {
     this._mm = const {},
   });
 
-  static const ProviderEnums off = ProviderEnums._(
-    enabled: false,
-    tables: (resources: KindHints.empty, dataSources: KindHints.empty),
-    hasGroupSource: false,
-  );
-
   const ProviderEnums.on({
     KindHints resources = KindHints.empty,
     KindHints dataSources = KindHints.empty,
@@ -189,6 +183,12 @@ final class ProviderEnums {
       dataSources: read(WrapperOverrideKind.dataSource),
     );
   }
+
+  static const ProviderEnums off = ProviderEnums._(
+    enabled: false,
+    tables: (resources: KindHints.empty, dataSources: KindHints.empty),
+    hasGroupSource: false,
+  );
 
   final bool enabled;
   final bool caseInsensitive;

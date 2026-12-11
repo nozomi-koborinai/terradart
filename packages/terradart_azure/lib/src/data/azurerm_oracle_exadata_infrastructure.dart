@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../oracle/azurerm_oracle_exadata_infrastructure.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermOracleExadataInfrastructureSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_oracle_exadata_infrastructure`.
 final class DataAzurermOracleExadataInfrastructure extends Data {
-  static const String tfType = 'azurerm_oracle_exadata_infrastructure';
-
   DataAzurermOracleExadataInfrastructure(
     super.localName, {
     required TfArg<String> name,
@@ -26,6 +25,8 @@ final class DataAzurermOracleExadataInfrastructure extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_oracle_exadata_infrastructure';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermOracleExadataInfrastructureSensitive;
@@ -33,7 +34,7 @@ final class DataAzurermOracleExadataInfrastructure extends Data {
   /// A reference to the `azurerm_oracle_exadata_infrastructure` this data source reads, for
   /// arguments typed `RefTo<AzurermOracleExadataInfrastructure>`.
   RefTo<AzurermOracleExadataInfrastructure> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermOracleExadataInfrastructure>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

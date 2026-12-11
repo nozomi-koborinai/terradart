@@ -82,8 +82,6 @@ extension type const ProjectIamAuditConfigAuditLogConfigLogType._(
 /// );
 /// ```
 final class GoogleProjectIamAuditConfig extends Resource {
-  static const String tfType = 'google_project_iam_audit_config';
-
   GoogleProjectIamAuditConfig(
     super.localName, {
     required TfArg<String> project,
@@ -103,6 +101,8 @@ final class GoogleProjectIamAuditConfig extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'google_project_iam_audit_config';
 
   @override
   Set<String> get sensitiveFields => _googleProjectIamAuditConfigSensitive;

@@ -105,8 +105,6 @@ final class ApiManagementNamedValueFromKeyVault {
 ///
 /// Manages an API Management Named Value.
 final class AzurermApiManagementNamedValue extends Resource {
-  static const String tfType = 'azurerm_api_management_named_value';
-
   AzurermApiManagementNamedValue(
     super.localName, {
     required TfArg<String> apiManagementName,
@@ -132,6 +130,8 @@ final class AzurermApiManagementNamedValue extends Resource {
            ...source.argMap,
          },
        );
+
+  static const String tfType = 'azurerm_api_management_named_value';
 
   @override
   Set<String> get sensitiveFields => _azurermApiManagementNamedValueSensitive;

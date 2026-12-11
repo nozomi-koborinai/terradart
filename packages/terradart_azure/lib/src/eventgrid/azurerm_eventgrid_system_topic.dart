@@ -29,8 +29,6 @@ final class EventgridSystemTopicIdentity {
 ///
 /// Manages an Event Grid System Topic.
 final class AzurermEventgridSystemTopic extends Resource {
-  static const String tfType = 'azurerm_eventgrid_system_topic';
-
   AzurermEventgridSystemTopic(
     super.localName, {
     required TfArg<String> location,
@@ -56,6 +54,8 @@ final class AzurermEventgridSystemTopic extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_eventgrid_system_topic';
 
   @override
   Set<String> get sensitiveFields => _azurermEventgridSystemTopicSensitive;

@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_dynatrace_monitor.dart'
     show DataAzurermDynatraceMonitor;
 export 'src/dynatrace/azurerm_dynatrace_monitor.dart'

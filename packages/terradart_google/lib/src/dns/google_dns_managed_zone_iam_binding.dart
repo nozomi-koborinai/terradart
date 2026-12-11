@@ -41,8 +41,6 @@ final class DnsManagedZoneIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleDnsManagedZoneIamMember] for additive grants.
 final class GoogleDnsManagedZoneIamBinding extends Resource {
-  static const String tfType = 'google_dns_managed_zone_iam_binding';
-
   GoogleDnsManagedZoneIamBinding(
     super.localName, {
     required RefTo<GoogleDnsManagedZone> managedZone,
@@ -65,6 +63,8 @@ final class GoogleDnsManagedZoneIamBinding extends Resource {
            'project': ?(project ?? managedZone.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dns_managed_zone_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleDnsManagedZoneIamBindingSensitive;

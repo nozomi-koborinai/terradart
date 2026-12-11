@@ -48,8 +48,6 @@ extension type const Macie2AccountStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_macie2_account`.
 final class AwsMacie2Account extends Resource {
-  static const String tfType = 'aws_macie2_account';
-
   AwsMacie2Account(
     super.localName, {
     Macie2AccountFindingPublishingFrequency? findingPublishingFrequency,
@@ -67,6 +65,8 @@ final class AwsMacie2Account extends Resource {
            'status': ?status,
          },
        );
+
+  static const String tfType = 'aws_macie2_account';
 
   @override
   Set<String> get sensitiveFields => _awsMacie2AccountSensitive;

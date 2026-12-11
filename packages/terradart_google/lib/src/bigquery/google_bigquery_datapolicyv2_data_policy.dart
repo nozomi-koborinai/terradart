@@ -163,8 +163,6 @@ class BigqueryDatapolicyv2DataPolicyDataGovernanceTag {
 /// );
 /// ```
 final class GoogleBigqueryDatapolicyv2DataPolicy extends Resource {
-  static const String tfType = 'google_bigquery_datapolicyv2_data_policy';
-
   GoogleBigqueryDatapolicyv2DataPolicy(
     super.localName, {
     required TfArg<String> dataPolicyId,
@@ -194,6 +192,8 @@ final class GoogleBigqueryDatapolicyv2DataPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_bigquery_datapolicyv2_data_policy';
 
   @override
   Set<String> get sensitiveFields =>

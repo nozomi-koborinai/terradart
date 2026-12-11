@@ -28,8 +28,6 @@ final class VertexAiTensorboardEncryptionSpec {
 /// default Tensorboard is provided in each region of a GCP project. If needed
 /// users can also create extra Tensorboards in their projects.
 final class GoogleVertexAiTensorboard extends Resource {
-  static const String tfType = 'google_vertex_ai_tensorboard';
-
   GoogleVertexAiTensorboard(
     super.localName, {
     required TfArg<String> displayName,
@@ -56,6 +54,8 @@ final class GoogleVertexAiTensorboard extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_vertex_ai_tensorboard';
 
   @override
   Set<String> get sensitiveFields => _googleVertexAiTensorboardSensitive;

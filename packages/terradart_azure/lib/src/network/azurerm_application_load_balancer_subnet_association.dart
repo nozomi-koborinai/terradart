@@ -10,9 +10,6 @@ const Set<String> _azurermApplicationLoadBalancerSubnetAssociationSensitive =
 
 /// Factory wrapper for `azurerm_application_load_balancer_subnet_association`.
 final class AzurermApplicationLoadBalancerSubnetAssociation extends Resource {
-  static const String tfType =
-      'azurerm_application_load_balancer_subnet_association';
-
   AzurermApplicationLoadBalancerSubnetAssociation(
     super.localName, {
     required TfArg<String> applicationLoadBalancerId,
@@ -32,6 +29,9 @@ final class AzurermApplicationLoadBalancerSubnetAssociation extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType =
+      'azurerm_application_load_balancer_subnet_association';
 
   @override
   Set<String> get sensitiveFields =>

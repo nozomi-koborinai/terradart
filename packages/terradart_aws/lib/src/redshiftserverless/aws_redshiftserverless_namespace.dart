@@ -154,8 +154,6 @@ final class RedshiftserverlessNamespaceManageAdminPassword
 
 /// Factory wrapper for `aws_redshiftserverless_namespace`.
 final class AwsRedshiftserverlessNamespace extends Resource {
-  static const String tfType = 'aws_redshiftserverless_namespace';
-
   AwsRedshiftserverlessNamespace(
     super.localName, {
     TfArg<String>? adminPasswordSecretKmsKeyId,
@@ -191,6 +189,8 @@ final class AwsRedshiftserverlessNamespace extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_redshiftserverless_namespace';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftserverlessNamespaceSensitive;

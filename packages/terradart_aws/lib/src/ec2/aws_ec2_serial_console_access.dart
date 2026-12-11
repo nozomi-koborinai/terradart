@@ -7,8 +7,6 @@ const Set<String> _awsEc2SerialConsoleAccessSensitive = <String>{};
 
 /// Factory wrapper for `aws_ec2_serial_console_access`.
 final class AwsEc2SerialConsoleAccess extends Resource {
-  static const String tfType = 'aws_ec2_serial_console_access';
-
   AwsEc2SerialConsoleAccess(
     super.localName, {
     TfArg<bool>? enabled,
@@ -21,6 +19,8 @@ final class AwsEc2SerialConsoleAccess extends Resource {
          terraformType: tfType,
          argMap: {'enabled': ?enabled, 'region': ?region},
        );
+
+  static const String tfType = 'aws_ec2_serial_console_access';
 
   @override
   Set<String> get sensitiveFields => _awsEc2SerialConsoleAccessSensitive;

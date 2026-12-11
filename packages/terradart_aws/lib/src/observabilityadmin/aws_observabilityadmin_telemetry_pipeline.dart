@@ -20,8 +20,6 @@ final class ObservabilityadminTelemetryPipelineConfiguration {
 
 /// Factory wrapper for `aws_observabilityadmin_telemetry_pipeline`.
 final class AwsObservabilityadminTelemetryPipeline extends Resource {
-  static const String tfType = 'aws_observabilityadmin_telemetry_pipeline';
-
   AwsObservabilityadminTelemetryPipeline(
     super.localName, {
     required TfArg<String> name,
@@ -44,6 +42,8 @@ final class AwsObservabilityadminTelemetryPipeline extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_observabilityadmin_telemetry_pipeline';
 
   @override
   Set<String> get sensitiveFields =>

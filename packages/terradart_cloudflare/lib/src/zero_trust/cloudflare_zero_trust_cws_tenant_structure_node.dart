@@ -10,9 +10,6 @@ const Set<String> _cloudflareZeroTrustCwsTenantStructureNodeSensitive =
 
 /// Factory wrapper for `cloudflare_zero_trust_cws_tenant_structure_node`.
 final class CloudflareZeroTrustCwsTenantStructureNode extends Resource {
-  static const String tfType =
-      'cloudflare_zero_trust_cws_tenant_structure_node';
-
   CloudflareZeroTrustCwsTenantStructureNode(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -36,6 +33,9 @@ final class CloudflareZeroTrustCwsTenantStructureNode extends Resource {
            'structure_id': structureId,
          },
        );
+
+  static const String tfType =
+      'cloudflare_zero_trust_cws_tenant_structure_node';
 
   @override
   Set<String> get sensitiveFields =>

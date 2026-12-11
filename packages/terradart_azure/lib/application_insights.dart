@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/application_insights/azurerm_application_insights.dart'
     show ApplicationInsightsApplicationType, AzurermApplicationInsights;
 export 'src/application_insights/azurerm_application_insights_analytics_item.dart'

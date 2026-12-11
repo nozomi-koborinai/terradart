@@ -73,8 +73,6 @@ final class ZoneTracingRulesActionParameters {
 ///
 /// - `Zone Observability Read` - `Zone Observability Write`
 final class CloudflareZoneTracingRules extends Resource {
-  static const String tfType = 'cloudflare_zone_tracing_rules';
-
   CloudflareZoneTracingRules(
     super.localName, {
     required RefTo<CloudflareZone> zoneId,
@@ -90,6 +88,8 @@ final class CloudflareZoneTracingRules extends Resource {
            'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_zone_tracing_rules';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZoneTracingRulesSensitive;

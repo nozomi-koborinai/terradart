@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_risk_scoring_integration.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_risk_scoring_integration.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_risk_scoring_integration`.
 const Set<String> _cloudflareZeroTrustRiskScoringIntegrationSensitive =
@@ -14,8 +15,6 @@ const Set<String> _cloudflareZeroTrustRiskScoringIntegrationSensitive =
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustRiskScoringIntegration extends Data {
-  static const String tfType = 'cloudflare_zero_trust_risk_scoring_integration';
-
   DataCloudflareZeroTrustRiskScoringIntegration(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -31,6 +30,8 @@ final class DataCloudflareZeroTrustRiskScoringIntegration extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_zero_trust_risk_scoring_integration';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustRiskScoringIntegrationSensitive;
@@ -38,7 +39,7 @@ final class DataCloudflareZeroTrustRiskScoringIntegration extends Data {
   /// A reference to the `cloudflare_zero_trust_risk_scoring_integration` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustRiskScoringIntegration>`.
   RefTo<CloudflareZeroTrustRiskScoringIntegration> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustRiskScoringIntegration>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

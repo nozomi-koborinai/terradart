@@ -114,8 +114,6 @@ final class CognitoUserTemporaryPassword extends CognitoUserPassword {
 
 /// Factory wrapper for `aws_cognito_user`.
 final class AwsCognitoUser extends Resource {
-  static const String tfType = 'aws_cognito_user';
-
   AwsCognitoUser(
     super.localName, {
     TfArg<Map<String, String>>? attributes,
@@ -149,6 +147,8 @@ final class AwsCognitoUser extends Resource {
            'validation_data': ?validationData,
          },
        );
+
+  static const String tfType = 'aws_cognito_user';
 
   @override
   Set<String> get sensitiveFields => _awsCognitoUserSensitive;

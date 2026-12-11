@@ -85,8 +85,6 @@ final class BotChannelEmailCredentialMagicCode
 ///
 /// Manages an Email integration for a Bot Channel.
 final class AzurermBotChannelEmail extends Resource {
-  static const String tfType = 'azurerm_bot_channel_email';
-
   AzurermBotChannelEmail(
     super.localName, {
     required TfArg<String> botName,
@@ -108,6 +106,8 @@ final class AzurermBotChannelEmail extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_bot_channel_email';
 
   @override
   Set<String> get sensitiveFields => _azurermBotChannelEmailSensitive;

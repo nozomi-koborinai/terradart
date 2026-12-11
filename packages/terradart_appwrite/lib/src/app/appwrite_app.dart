@@ -12,8 +12,6 @@ const Set<String> _appwriteAppSensitive = <String>{};
 /// Manages an app on an Appwrite Cloud project: an OAuth2 client the project's
 /// users can sign in to, and that teams can install.
 final class AppwriteApp extends Resource {
-  static const String tfType = 'appwrite_app';
-
   AppwriteApp(
     super.localName, {
     TfArg<String>? clientUri,
@@ -69,6 +67,8 @@ final class AppwriteApp extends Resource {
            'type': ?type,
          },
        );
+
+  static const String tfType = 'appwrite_app';
 
   @override
   Set<String> get sensitiveFields => _appwriteAppSensitive;

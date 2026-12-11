@@ -226,8 +226,6 @@ final class ApiGatewayApiConfigDocument {
 /// An API Configuration is an association of an API Controller Config and a
 /// Gateway Config
 final class GoogleApiGatewayApiConfig extends Resource {
-  static const String tfType = 'google_api_gateway_api_config';
-
   GoogleApiGatewayApiConfig(
     super.localName, {
     required TfArg<String> api,
@@ -263,6 +261,8 @@ final class GoogleApiGatewayApiConfig extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_api_gateway_api_config';
 
   @override
   Set<String> get sensitiveFields => _googleApiGatewayApiConfigSensitive;

@@ -12,8 +12,6 @@ const Set<String> _azurermDataFactoryLinkedServiceWebSensitive = <String>{
 /// Manages a Linked Service (connection) between a Web Server and Azure Data
 /// Factory.
 final class AzurermDataFactoryLinkedServiceWeb extends Resource {
-  static const String tfType = 'azurerm_data_factory_linked_service_web';
-
   AzurermDataFactoryLinkedServiceWeb(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -47,6 +45,8 @@ final class AzurermDataFactoryLinkedServiceWeb extends Resource {
            'username': ?username,
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_linked_service_web';
 
   @override
   Set<String> get sensitiveFields =>

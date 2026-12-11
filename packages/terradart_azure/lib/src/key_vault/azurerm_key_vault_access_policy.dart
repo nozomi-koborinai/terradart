@@ -302,8 +302,6 @@ extension type const KeyVaultAccessPolicyStoragePermissions._(TfArg<String> _)
 ///
 /// Manages a Key Vault Access Policy.
 final class AzurermKeyVaultAccessPolicy extends Resource {
-  static const String tfType = 'azurerm_key_vault_access_policy';
-
   AzurermKeyVaultAccessPolicy(
     super.localName, {
     TfArg<String>? applicationId,
@@ -332,6 +330,8 @@ final class AzurermKeyVaultAccessPolicy extends Resource {
            'tenant_id': tenantId,
          },
        );
+
+  static const String tfType = 'azurerm_key_vault_access_policy';
 
   @override
   Set<String> get sensitiveFields => _azurermKeyVaultAccessPolicySensitive;

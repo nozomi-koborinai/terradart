@@ -7,8 +7,6 @@ const Set<String> _cloudflareIpRangesSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_ip_ranges`.
 final class DataCloudflareIpRanges extends Data {
-  static const String tfType = 'cloudflare_ip_ranges';
-
   DataCloudflareIpRanges(
     super.localName, {
     TfArg<String>? networks,
@@ -16,6 +14,8 @@ final class DataCloudflareIpRanges extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'networks': ?networks});
+
+  static const String tfType = 'cloudflare_ip_ranges';
 
   @override
   Set<String> get sensitiveFields => _cloudflareIpRangesSensitive;

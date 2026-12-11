@@ -65,8 +65,6 @@ final class Apigatewayv2AuthorizerJwtConfiguration {
 
 /// Factory wrapper for `aws_apigatewayv2_authorizer`.
 final class AwsApigatewayv2Authorizer extends Resource {
-  static const String tfType = 'aws_apigatewayv2_authorizer';
-
   AwsApigatewayv2Authorizer(
     super.localName, {
     required TfArg<String> apiId,
@@ -101,6 +99,8 @@ final class AwsApigatewayv2Authorizer extends Resource {
              'jwt_configuration': TfArg.literal(jwtConfiguration.encode()),
          },
        );
+
+  static const String tfType = 'aws_apigatewayv2_authorizer';
 
   @override
   Set<String> get sensitiveFields => _awsApigatewayv2AuthorizerSensitive;

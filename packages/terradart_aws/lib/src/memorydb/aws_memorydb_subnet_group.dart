@@ -77,8 +77,6 @@ final class MemorydbSubnetGroupNamePrefix extends MemorydbSubnetGroupName {
 
 /// Factory wrapper for `aws_memorydb_subnet_group`.
 final class AwsMemorydbSubnetGroup extends Resource {
-  static const String tfType = 'aws_memorydb_subnet_group';
-
   AwsMemorydbSubnetGroup(
     super.localName, {
     TfArg<String>? description,
@@ -100,6 +98,8 @@ final class AwsMemorydbSubnetGroup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_memorydb_subnet_group';
 
   @override
   Set<String> get sensitiveFields => _awsMemorydbSubnetGroupSensitive;

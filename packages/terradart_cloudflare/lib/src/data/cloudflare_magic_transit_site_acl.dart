@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../magic/cloudflare_magic_transit_site_acl.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../magic/cloudflare_magic_transit_site_acl.dart';
 
 /// Sensitive field paths for `cloudflare_magic_transit_site_acl`.
 const Set<String> _cloudflareMagicTransitSiteAclSensitive = <String>{};
@@ -14,8 +15,6 @@ const Set<String> _cloudflareMagicTransitSiteAclSensitive = <String>{};
 /// - `Magic Transit Read` - `Magic Transit Write` - `Magic WAN Read` - `Magic
 /// WAN Write`
 final class DataCloudflareMagicTransitSiteAcl extends Data {
-  static const String tfType = 'cloudflare_magic_transit_site_acl';
-
   DataCloudflareMagicTransitSiteAcl(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -33,13 +32,15 @@ final class DataCloudflareMagicTransitSiteAcl extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_magic_transit_site_acl';
+
   @override
   Set<String> get sensitiveFields => _cloudflareMagicTransitSiteAclSensitive;
 
   /// A reference to the `cloudflare_magic_transit_site_acl` this data source reads, for
   /// arguments typed `RefTo<CloudflareMagicTransitSiteAcl>`.
   RefTo<CloudflareMagicTransitSiteAcl> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareMagicTransitSiteAcl>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

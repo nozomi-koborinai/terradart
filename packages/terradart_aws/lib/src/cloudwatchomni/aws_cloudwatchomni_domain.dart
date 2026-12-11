@@ -64,8 +64,6 @@ final class CloudwatchomniDomainIdentityCenterConfiguration {
 
 /// Factory wrapper for `aws_cloudwatchomni_domain`.
 final class AwsCloudwatchomniDomain extends Resource {
-  static const String tfType = 'aws_cloudwatchomni_domain';
-
   AwsCloudwatchomniDomain(
     super.localName, {
     required EnumList<CloudwatchomniDomainIdentityProviders> identityProviders,
@@ -89,6 +87,8 @@ final class AwsCloudwatchomniDomain extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cloudwatchomni_domain';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchomniDomainSensitive;

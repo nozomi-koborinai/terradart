@@ -36,8 +36,6 @@ final class DataCatalogPolicyTagIamMemberCondition {
 
 /// Factory wrapper for `google_data_catalog_policy_tag_iam_member`.
 final class GoogleDataCatalogPolicyTagIamMember extends Resource {
-  static const String tfType = 'google_data_catalog_policy_tag_iam_member';
-
   GoogleDataCatalogPolicyTagIamMember(
     super.localName, {
     required RefTo<GoogleDataCatalogPolicyTag> policyTag,
@@ -58,6 +56,8 @@ final class GoogleDataCatalogPolicyTagIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_data_catalog_policy_tag_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

@@ -21,8 +21,6 @@ extension type const DatazoneGlossaryStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_datazone_glossary`.
 final class AwsDatazoneGlossary extends Resource {
-  static const String tfType = 'aws_datazone_glossary';
-
   AwsDatazoneGlossary(
     super.localName, {
     TfArg<String>? description,
@@ -46,6 +44,8 @@ final class AwsDatazoneGlossary extends Resource {
            'status': ?status,
          },
        );
+
+  static const String tfType = 'aws_datazone_glossary';
 
   @override
   Set<String> get sensitiveFields => _awsDatazoneGlossarySensitive;

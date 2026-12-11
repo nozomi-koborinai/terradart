@@ -303,8 +303,6 @@ final class VpclatticeResourceConfigurationIpResource {
 
 /// Factory wrapper for `aws_vpclattice_resource_configuration`.
 final class AwsVpclatticeResourceConfiguration extends Resource {
-  static const String tfType = 'aws_vpclattice_resource_configuration';
-
   AwsVpclatticeResourceConfiguration(
     super.localName, {
     TfArg<bool>? allowAssociationToShareableServiceNetwork,
@@ -343,6 +341,8 @@ final class AwsVpclatticeResourceConfiguration extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_vpclattice_resource_configuration';
 
   @override
   Set<String> get sensitiveFields =>

@@ -116,8 +116,6 @@ final class Route53recoveryreadinessResourceSetR53Resource {
 
 /// Factory wrapper for `aws_route53recoveryreadiness_resource_set`.
 final class AwsRoute53recoveryreadinessResourceSet extends Resource {
-  static const String tfType = 'aws_route53recoveryreadiness_resource_set';
-
   AwsRoute53recoveryreadinessResourceSet(
     super.localName, {
     required TfArg<String> resourceSetName,
@@ -137,6 +135,8 @@ final class AwsRoute53recoveryreadinessResourceSet extends Resource {
            'resources': TfArg.literal([for (final e in resources) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_route53recoveryreadiness_resource_set';
 
   @override
   Set<String> get sensitiveFields =>

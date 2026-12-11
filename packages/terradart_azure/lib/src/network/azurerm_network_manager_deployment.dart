@@ -34,8 +34,6 @@ extension type const NetworkManagerDeploymentScopeAccess._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_network_manager_deployment`.
 final class AzurermNetworkManagerDeployment extends Resource {
-  static const String tfType = 'azurerm_network_manager_deployment';
-
   AzurermNetworkManagerDeployment(
     super.localName, {
     required TfArg<List<String>> configurationIds,
@@ -57,6 +55,8 @@ final class AzurermNetworkManagerDeployment extends Resource {
            'triggers': ?triggers,
          },
        );
+
+  static const String tfType = 'azurerm_network_manager_deployment';
 
   @override
   Set<String> get sensitiveFields => _azurermNetworkManagerDeploymentSensitive;

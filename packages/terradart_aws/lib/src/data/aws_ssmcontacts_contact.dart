@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ssmcontacts/aws_ssmcontacts_contact.dart';
 
 /// Sensitive field paths for `aws_ssmcontacts_contact`.
@@ -8,8 +9,6 @@ const Set<String> _awsSsmcontactsContactSensitive = <String>{};
 
 /// Factory wrapper for `aws_ssmcontacts_contact`.
 final class DataAwsSsmcontactsContact extends Data {
-  static const String tfType = 'aws_ssmcontacts_contact';
-
   DataAwsSsmcontactsContact(
     super.localName, {
     required TfArg<String> arn,
@@ -23,13 +22,14 @@ final class DataAwsSsmcontactsContact extends Data {
          argMap: {'arn': arn, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_ssmcontacts_contact';
+
   @override
   Set<String> get sensitiveFields => _awsSsmcontactsContactSensitive;
 
   /// A reference to the `aws_ssmcontacts_contact` this data source reads, for
   /// arguments typed `RefTo<AwsSsmcontactsContact>`.
-  RefTo<AwsSsmcontactsContact> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsSsmcontactsContact> get ref => refAs<AwsSsmcontactsContact>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

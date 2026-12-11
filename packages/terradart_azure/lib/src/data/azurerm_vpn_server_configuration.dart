@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../vpn/azurerm_vpn_server_configuration.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../vpn/azurerm_vpn_server_configuration.dart';
 
 /// Sensitive field paths for `azurerm_vpn_server_configuration`.
 const Set<String> _azurermVpnServerConfigurationSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_vpn_server_configuration`.
 final class DataAzurermVpnServerConfiguration extends Data {
-  static const String tfType = 'azurerm_vpn_server_configuration';
-
   DataAzurermVpnServerConfiguration(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataAzurermVpnServerConfiguration extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_vpn_server_configuration';
+
   @override
   Set<String> get sensitiveFields => _azurermVpnServerConfigurationSensitive;
 
   /// A reference to the `azurerm_vpn_server_configuration` this data source reads, for
   /// arguments typed `RefTo<AzurermVpnServerConfiguration>`.
   RefTo<AzurermVpnServerConfiguration> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermVpnServerConfiguration>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -1355,8 +1355,6 @@ final class AppflowConnectorProfilePropertiesZendesk {
 
 /// Factory wrapper for `aws_appflow_connector_profile`.
 final class AwsAppflowConnectorProfile extends Resource {
-  static const String tfType = 'aws_appflow_connector_profile';
-
   AwsAppflowConnectorProfile(
     super.localName, {
     required AppflowConnectorProfileConnectionMode connectionMode,
@@ -1384,6 +1382,8 @@ final class AwsAppflowConnectorProfile extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'aws_appflow_connector_profile';
 
   @override
   Set<String> get sensitiveFields => _awsAppflowConnectorProfileSensitive;

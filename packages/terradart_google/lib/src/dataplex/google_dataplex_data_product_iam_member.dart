@@ -36,8 +36,6 @@ final class DataplexDataProductIamMemberCondition {
 
 /// Factory wrapper for `google_dataplex_data_product_iam_member`.
 final class GoogleDataplexDataProductIamMember extends Resource {
-  static const String tfType = 'google_dataplex_data_product_iam_member';
-
   GoogleDataplexDataProductIamMember(
     super.localName, {
     required RefTo<GoogleDataplexDataProduct> dataProduct,
@@ -62,6 +60,8 @@ final class GoogleDataplexDataProductIamMember extends Resource {
            'project': ?(project ?? dataProduct.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataplex_data_product_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

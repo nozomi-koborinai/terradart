@@ -59,8 +59,6 @@ final class FunctionAppFunctionFile {
 
 /// Factory wrapper for `azurerm_function_app_function`.
 final class AzurermFunctionAppFunction extends Resource {
-  static const String tfType = 'azurerm_function_app_function';
-
   AzurermFunctionAppFunction(
     super.localName, {
     required TfArg<String> configJson,
@@ -87,6 +85,8 @@ final class AzurermFunctionAppFunction extends Resource {
              'file': TfArg.literal([for (final e in file) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_function_app_function';
 
   @override
   Set<String> get sensitiveFields => _azurermFunctionAppFunctionSensitive;

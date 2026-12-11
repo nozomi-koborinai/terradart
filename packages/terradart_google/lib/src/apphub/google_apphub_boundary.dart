@@ -22,8 +22,6 @@ const Set<String> _googleApphubBoundarySensitive = <String>{};
 /// );
 /// ```
 final class GoogleApphubBoundary extends Resource {
-  static const String tfType = 'google_apphub_boundary';
-
   GoogleApphubBoundary(
     super.localName, {
     required TfArg<String> location,
@@ -41,6 +39,8 @@ final class GoogleApphubBoundary extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_apphub_boundary';
 
   @override
   Set<String> get sensitiveFields => _googleApphubBoundarySensitive;

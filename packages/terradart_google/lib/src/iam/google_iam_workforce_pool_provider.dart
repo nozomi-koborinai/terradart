@@ -564,8 +564,6 @@ final class IamWorkforcePoolProviderSaml {
 /// );
 /// ```
 final class GoogleIamWorkforcePoolProvider extends Resource {
-  static const String tfType = 'google_iam_workforce_pool_provider';
-
   GoogleIamWorkforcePoolProvider(
     super.localName, {
     required TfArg<String> location,
@@ -607,6 +605,8 @@ final class GoogleIamWorkforcePoolProvider extends Resource {
            'detailed_audit_logging': ?detailedAuditLogging,
          },
        );
+
+  static const String tfType = 'google_iam_workforce_pool_provider';
 
   @override
   Set<String> get sensitiveFields => _googleIamWorkforcePoolProviderSensitive;

@@ -34,8 +34,6 @@ extension type const VirtualHubIpPrivateIpAllocationMethod._(TfArg<String> _)
 ///
 /// Manages a Virtual Hub IP. This resource is also known as a Route Server.
 final class AzurermVirtualHubIp extends Resource {
-  static const String tfType = 'azurerm_virtual_hub_ip';
-
   AzurermVirtualHubIp(
     super.localName, {
     required TfArg<String> name,
@@ -59,6 +57,8 @@ final class AzurermVirtualHubIp extends Resource {
            'virtual_hub_id': virtualHubId,
          },
        );
+
+  static const String tfType = 'azurerm_virtual_hub_ip';
 
   @override
   Set<String> get sensitiveFields => _azurermVirtualHubIpSensitive;

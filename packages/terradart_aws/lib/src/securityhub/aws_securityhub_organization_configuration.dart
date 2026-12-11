@@ -72,8 +72,6 @@ extension type const SecurityhubOrganizationConfigurationType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_securityhub_organization_configuration`.
 final class AwsSecurityhubOrganizationConfiguration extends Resource {
-  static const String tfType = 'aws_securityhub_organization_configuration';
-
   AwsSecurityhubOrganizationConfiguration(
     super.localName, {
     required TfArg<bool> autoEnable,
@@ -97,6 +95,8 @@ final class AwsSecurityhubOrganizationConfiguration extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_securityhub_organization_configuration';
 
   @override
   Set<String> get sensitiveFields =>

@@ -114,8 +114,6 @@ final class SignerSigningProfilePermissionStatementIdPrefix
 
 /// Factory wrapper for `aws_signer_signing_profile_permission`.
 final class AwsSignerSigningProfilePermission extends Resource {
-  static const String tfType = 'aws_signer_signing_profile_permission';
-
   AwsSignerSigningProfilePermission(
     super.localName, {
     required SignerSigningProfilePermissionAction action,
@@ -139,6 +137,8 @@ final class AwsSignerSigningProfilePermission extends Resource {
            ...?statementId?.argMap,
          },
        );
+
+  static const String tfType = 'aws_signer_signing_profile_permission';
 
   @override
   Set<String> get sensitiveFields =>

@@ -7,8 +7,6 @@ const Set<String> _awsWorkspacesImageSensitive = <String>{};
 
 /// Factory wrapper for `aws_workspaces_image`.
 final class DataAwsWorkspacesImage extends Data {
-  static const String tfType = 'aws_workspaces_image';
-
   DataAwsWorkspacesImage(
     super.localName, {
     required TfArg<String> imageId,
@@ -20,6 +18,8 @@ final class DataAwsWorkspacesImage extends Data {
          terraformType: tfType,
          argMap: {'image_id': imageId, 'region': ?region},
        );
+
+  static const String tfType = 'aws_workspaces_image';
 
   @override
   Set<String> get sensitiveFields => _awsWorkspacesImageSensitive;

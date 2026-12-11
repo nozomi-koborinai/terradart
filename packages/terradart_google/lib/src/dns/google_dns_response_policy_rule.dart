@@ -106,8 +106,6 @@ class DnsResponsePolicyRuleLocalData {
 /// one ResponsePolicyRule, as identified by the dns_name field with the longest
 /// matching suffix.
 final class GoogleDnsResponsePolicyRule extends Resource {
-  static const String tfType = 'google_dns_response_policy_rule';
-
   GoogleDnsResponsePolicyRule(
     super.localName, {
     required RefTo<GoogleDnsResponsePolicy> responsePolicy,
@@ -130,6 +128,8 @@ final class GoogleDnsResponsePolicyRule extends Resource {
              'local_data': TfArg.literal([localData.encode()]),
          },
        );
+
+  static const String tfType = 'google_dns_response_policy_rule';
 
   @override
   Set<String> get sensitiveFields => _googleDnsResponsePolicyRuleSensitive;

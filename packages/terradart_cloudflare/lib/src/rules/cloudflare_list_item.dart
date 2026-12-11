@@ -74,8 +74,6 @@ final class ListItemRedirect {
 ///
 /// - `Account Filter Lists Edit` - `Account Filter Lists Read`
 final class CloudflareListItem extends Resource {
-  static const String tfType = 'cloudflare_list_item';
-
   CloudflareListItem(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -101,6 +99,8 @@ final class CloudflareListItem extends Resource {
            if (redirect != null) 'redirect': TfArg.literal(redirect.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_list_item';
 
   @override
   Set<String> get sensitiveFields => _cloudflareListItemSensitive;

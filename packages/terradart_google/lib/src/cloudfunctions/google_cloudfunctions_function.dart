@@ -241,8 +241,6 @@ final class CloudfunctionsFunctionSourceRepository {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleCloudfunctionsFunction extends Resource {
-  static const String tfType = 'google_cloudfunctions_function';
-
   GoogleCloudfunctionsFunction(
     super.localName, {
     TfArg<num>? availableMemoryMb,
@@ -338,6 +336,8 @@ final class GoogleCloudfunctionsFunction extends Resource {
              'source_repository': TfArg.literal(sourceRepository.encode()),
          },
        );
+
+  static const String tfType = 'google_cloudfunctions_function';
 
   @override
   Set<String> get sensitiveFields => _googleCloudfunctionsFunctionSensitive;

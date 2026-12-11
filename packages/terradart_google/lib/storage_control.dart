@@ -6,6 +6,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/google_storage_control_folder_intelligence_config.dart'
     show DataGoogleStorageControlFolderIntelligenceConfig;
 export 'src/data/google_storage_control_folder_intelligence_findings_summary.dart'

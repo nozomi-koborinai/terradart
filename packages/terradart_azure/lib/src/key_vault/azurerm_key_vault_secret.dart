@@ -78,8 +78,6 @@ final class KeyVaultSecretValueWo extends KeyVaultSecretValue {
 ///
 /// Manages a Key Vault Secret.
 final class AzurermKeyVaultSecret extends Resource {
-  static const String tfType = 'azurerm_key_vault_secret';
-
   AzurermKeyVaultSecret(
     super.localName, {
     TfArg<String>? contentType,
@@ -107,6 +105,8 @@ final class AzurermKeyVaultSecret extends Resource {
            'value_wo_version': ?valueWoVersion,
          },
        );
+
+  static const String tfType = 'azurerm_key_vault_secret';
 
   @override
   Set<String> get sensitiveFields => _azurermKeyVaultSecretSensitive;

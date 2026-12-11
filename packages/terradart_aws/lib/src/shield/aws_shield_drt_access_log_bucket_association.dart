@@ -9,8 +9,6 @@ const Set<String> _awsShieldDrtAccessLogBucketAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_shield_drt_access_log_bucket_association`.
 final class AwsShieldDrtAccessLogBucketAssociation extends Resource {
-  static const String tfType = 'aws_shield_drt_access_log_bucket_association';
-
   AwsShieldDrtAccessLogBucketAssociation(
     super.localName, {
     required RefTo<AwsS3Bucket> logBucket,
@@ -26,6 +24,8 @@ final class AwsShieldDrtAccessLogBucketAssociation extends Resource {
            'role_arn_association_id': roleArnAssociationId,
          },
        );
+
+  static const String tfType = 'aws_shield_drt_access_log_bucket_association';
 
   @override
   Set<String> get sensitiveFields =>

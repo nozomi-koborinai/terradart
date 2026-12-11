@@ -63,8 +63,6 @@ extension type const WafRateBasedRuleType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_waf_rate_based_rule`.
 final class AwsWafRateBasedRule extends Resource {
-  static const String tfType = 'aws_waf_rate_based_rule';
-
   AwsWafRateBasedRule(
     super.localName, {
     required TfArg<String> metricName,
@@ -91,6 +89,8 @@ final class AwsWafRateBasedRule extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_waf_rate_based_rule';
 
   @override
   Set<String> get sensitiveFields => _awsWafRateBasedRuleSensitive;

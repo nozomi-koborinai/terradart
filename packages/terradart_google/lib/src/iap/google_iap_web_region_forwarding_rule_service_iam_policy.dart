@@ -14,9 +14,6 @@ const Set<String> _googleIapWebRegionForwardingRuleServiceIamPolicySensitive =
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleIapWebRegionForwardingRuleServiceIamMember] for single-principal grants.
 final class GoogleIapWebRegionForwardingRuleServiceIamPolicy extends Resource {
-  static const String tfType =
-      'google_iap_web_region_forwarding_rule_service_iam_policy';
-
   GoogleIapWebRegionForwardingRuleServiceIamPolicy(
     super.localName, {
     required TfArg<String> forwardingRuleRegionServiceName,
@@ -37,6 +34,9 @@ final class GoogleIapWebRegionForwardingRuleServiceIamPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_iap_web_region_forwarding_rule_service_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

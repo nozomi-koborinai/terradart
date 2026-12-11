@@ -7,8 +7,6 @@ const Set<String> _awsMacie2InvitationAccepterSensitive = <String>{};
 
 /// Factory wrapper for `aws_macie2_invitation_accepter`.
 final class AwsMacie2InvitationAccepter extends Resource {
-  static const String tfType = 'aws_macie2_invitation_accepter';
-
   AwsMacie2InvitationAccepter(
     super.localName, {
     required TfArg<String> administratorAccountId,
@@ -24,6 +22,8 @@ final class AwsMacie2InvitationAccepter extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_macie2_invitation_accepter';
 
   @override
   Set<String> get sensitiveFields => _awsMacie2InvitationAccepterSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsSsmServiceSettingSensitive = <String>{};
 
 /// Factory wrapper for `aws_ssm_service_setting`.
 final class AwsSsmServiceSetting extends Resource {
-  static const String tfType = 'aws_ssm_service_setting';
-
   AwsSsmServiceSetting(
     super.localName, {
     TfArg<String>? region,
@@ -26,6 +24,8 @@ final class AwsSsmServiceSetting extends Resource {
            'setting_value': settingValue,
          },
        );
+
+  static const String tfType = 'aws_ssm_service_setting';
 
   @override
   Set<String> get sensitiveFields => _awsSsmServiceSettingSensitive;

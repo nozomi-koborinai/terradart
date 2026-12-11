@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../logging/google_logging_folder_settings.dart';
 
 /// Sensitive field paths for `google_logging_folder_settings`.
@@ -11,8 +12,6 @@ const Set<String> _googleLoggingFolderSettingsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleLoggingFolderSettings extends Data {
-  static const String tfType = 'google_logging_folder_settings';
-
   DataGoogleLoggingFolderSettings(
     super.localName, {
     required TfArg<String> folder,
@@ -21,13 +20,15 @@ final class DataGoogleLoggingFolderSettings extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'folder': folder});
 
+  static const String tfType = 'google_logging_folder_settings';
+
   @override
   Set<String> get sensitiveFields => _googleLoggingFolderSettingsSensitive;
 
   /// A reference to the `google_logging_folder_settings` this data source reads, for
   /// arguments typed `RefTo<GoogleLoggingFolderSettings>`.
   RefTo<GoogleLoggingFolderSettings> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleLoggingFolderSettings>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

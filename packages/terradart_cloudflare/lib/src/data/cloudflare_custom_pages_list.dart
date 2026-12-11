@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -14,8 +15,6 @@ const Set<String> _cloudflareCustomPagesListSensitive = <String>{};
 /// - `Account Custom Pages Read` - `Account Custom Pages Write` - `Account
 /// Settings Read` - `Account Settings Write` - `Zero Trust: PII Read`
 final class DataCloudflareCustomPagesList extends Data {
-  static const String tfType = 'cloudflare_custom_pages_list';
-
   DataCloudflareCustomPagesList(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -32,6 +31,8 @@ final class DataCloudflareCustomPagesList extends Data {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_custom_pages_list';
 
   @override
   Set<String> get sensitiveFields => _cloudflareCustomPagesListSensitive;

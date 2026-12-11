@@ -372,8 +372,6 @@ extension type const SagemakerFeatureGroupThroughputMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_sagemaker_feature_group`.
 final class AwsSagemakerFeatureGroup extends Resource {
-  static const String tfType = 'aws_sagemaker_feature_group';
-
   AwsSagemakerFeatureGroup(
     super.localName, {
     TfArg<String>? description,
@@ -412,6 +410,8 @@ final class AwsSagemakerFeatureGroup extends Resource {
              'throughput_config': TfArg.literal(throughputConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_feature_group';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerFeatureGroupSensitive;

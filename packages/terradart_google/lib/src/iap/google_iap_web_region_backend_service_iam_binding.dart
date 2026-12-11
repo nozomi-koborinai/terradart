@@ -41,9 +41,6 @@ final class IapWebRegionBackendServiceIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleIapWebRegionBackendServiceIamMember] for additive grants.
 final class GoogleIapWebRegionBackendServiceIamBinding extends Resource {
-  static const String tfType =
-      'google_iap_web_region_backend_service_iam_binding';
-
   GoogleIapWebRegionBackendServiceIamBinding(
     super.localName, {
     required TfArg<String> webRegionBackendService,
@@ -68,6 +65,9 @@ final class GoogleIapWebRegionBackendServiceIamBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_iap_web_region_backend_service_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

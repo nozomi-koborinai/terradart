@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../stream/cloudflare_stream_caption_language.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../stream/cloudflare_stream_caption_language.dart';
 
 /// Sensitive field paths for `cloudflare_stream_caption_language`.
 const Set<String> _cloudflareStreamCaptionLanguageSensitive = <String>{};
@@ -14,8 +15,6 @@ const Set<String> _cloudflareStreamCaptionLanguageSensitive = <String>{};
 /// - `AI Search Index Engine` - `Stream Metadata Read` - `Stream Read` -
 /// `Stream Write`
 final class DataCloudflareStreamCaptionLanguage extends Data {
-  static const String tfType = 'cloudflare_stream_caption_language';
-
   DataCloudflareStreamCaptionLanguage(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -33,13 +32,15 @@ final class DataCloudflareStreamCaptionLanguage extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_stream_caption_language';
+
   @override
   Set<String> get sensitiveFields => _cloudflareStreamCaptionLanguageSensitive;
 
   /// A reference to the `cloudflare_stream_caption_language` this data source reads, for
   /// arguments typed `RefTo<CloudflareStreamCaptionLanguage>`.
   RefTo<CloudflareStreamCaptionLanguage> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareStreamCaptionLanguage>();
 
   /// Reference to `generated` attribute.
   TfRef<bool> get generated => TfRef.attribute<bool>(this, 'generated');

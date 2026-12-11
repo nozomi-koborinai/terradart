@@ -421,8 +421,6 @@ extension type const KustoClusterSkuName._(TfArg<String> _)
 ///
 /// Manages a Kusto (also known as Azure Data Explorer) Cluster.
 final class AzurermKustoCluster extends Resource {
-  static const String tfType = 'azurerm_kusto_cluster';
-
   AzurermKustoCluster(
     super.localName, {
     TfArg<List<String>>? allowedFqdns,
@@ -479,6 +477,8 @@ final class AzurermKustoCluster extends Resource {
            'sku': TfArg.literal(sku.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_kusto_cluster';
 
   @override
   Set<String> get sensitiveFields => _azurermKustoClusterSensitive;

@@ -16,9 +16,6 @@ const Set<String> _azurermAppServiceSlotVirtualNetworkSwiftConnectionSensitive =
 /// which is still in preview).
 final class AzurermAppServiceSlotVirtualNetworkSwiftConnection
     extends Resource {
-  static const String tfType =
-      'azurerm_app_service_slot_virtual_network_swift_connection';
-
   AzurermAppServiceSlotVirtualNetworkSwiftConnection(
     super.localName, {
     required TfArg<String> appServiceId,
@@ -36,6 +33,9 @@ final class AzurermAppServiceSlotVirtualNetworkSwiftConnection
            'subnet_id': subnetId.encodeAs('id'),
          },
        );
+
+  static const String tfType =
+      'azurerm_app_service_slot_virtual_network_swift_connection';
 
   @override
   Set<String> get sensitiveFields =>

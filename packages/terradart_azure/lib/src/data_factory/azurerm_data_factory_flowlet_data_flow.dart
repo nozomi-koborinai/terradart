@@ -231,8 +231,6 @@ final class DataFactoryFlowletDataFlowTransformation {
 ///
 /// Manages a Flowlet Data Flow inside an Azure Data Factory.
 final class AzurermDataFactoryFlowletDataFlow extends Resource {
-  static const String tfType = 'azurerm_data_factory_flowlet_data_flow';
-
   AzurermDataFactoryFlowletDataFlow(
     super.localName, {
     TfArg<List<String>>? annotations,
@@ -269,6 +267,8 @@ final class AzurermDataFactoryFlowletDataFlow extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_flowlet_data_flow';
 
   @override
   Set<String> get sensitiveFields =>

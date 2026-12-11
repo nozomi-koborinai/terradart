@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ssm/aws_ssm_parameter.dart';
 
 /// Sensitive field paths for `aws_ssm_parameter`.
@@ -8,8 +9,6 @@ const Set<String> _awsSsmParameterSensitive = <String>{'value'};
 
 /// Factory wrapper for `aws_ssm_parameter`.
 final class DataAwsSsmParameter extends Data {
-  static const String tfType = 'aws_ssm_parameter';
-
   DataAwsSsmParameter(
     super.localName, {
     required TfArg<String> name,
@@ -27,13 +26,14 @@ final class DataAwsSsmParameter extends Data {
          },
        );
 
+  static const String tfType = 'aws_ssm_parameter';
+
   @override
   Set<String> get sensitiveFields => _awsSsmParameterSensitive;
 
   /// A reference to the `aws_ssm_parameter` this data source reads, for
   /// arguments typed `RefTo<AwsSsmParameter>`.
-  RefTo<AwsSsmParameter> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsSsmParameter> get ref => refAs<AwsSsmParameter>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

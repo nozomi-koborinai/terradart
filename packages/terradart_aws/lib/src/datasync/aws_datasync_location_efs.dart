@@ -51,8 +51,6 @@ final class DatasyncLocationEfsEc2Config {
 
 /// Factory wrapper for `aws_datasync_location_efs`.
 final class AwsDatasyncLocationEfs extends Resource {
-  static const String tfType = 'aws_datasync_location_efs';
-
   AwsDatasyncLocationEfs(
     super.localName, {
     TfArg<String>? accessPointArn,
@@ -80,6 +78,8 @@ final class AwsDatasyncLocationEfs extends Resource {
            'ec2_config': TfArg.literal(ec2Config.encode()),
          },
        );
+
+  static const String tfType = 'aws_datasync_location_efs';
 
   @override
   Set<String> get sensitiveFields => _awsDatasyncLocationEfsSensitive;

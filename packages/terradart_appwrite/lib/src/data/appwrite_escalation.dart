@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../escalation/appwrite_escalation.dart';
 
 /// Sensitive field paths for `appwrite_escalation`.
@@ -11,8 +12,6 @@ const Set<String> _appwriteEscalationSensitive = <String>{};
 /// Fetches an escalation of an Appwrite organization by ID: who a monitor's
 /// firing alert notifies, step by step, until a member acknowledges it.
 final class DataAppwriteEscalation extends Data {
-  static const String tfType = 'appwrite_escalation';
-
   DataAppwriteEscalation(
     super.localName, {
     required TfArg<String> id,
@@ -25,13 +24,14 @@ final class DataAppwriteEscalation extends Data {
          argMap: {'id': id, 'organization_id': ?organizationId},
        );
 
+  static const String tfType = 'appwrite_escalation';
+
   @override
   Set<String> get sensitiveFields => _appwriteEscalationSensitive;
 
   /// A reference to the `appwrite_escalation` this data source reads, for
   /// arguments typed `RefTo<AppwriteEscalation>`.
-  RefTo<AppwriteEscalation> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AppwriteEscalation> get ref => refAs<AppwriteEscalation>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

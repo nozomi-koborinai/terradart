@@ -7,8 +7,6 @@ const Set<String> _awsTimestreaminfluxdbDbBackupSensitive = <String>{};
 
 /// Factory wrapper for `aws_timestreaminfluxdb_db_backup`.
 final class AwsTimestreaminfluxdbDbBackup extends Resource {
-  static const String tfType = 'aws_timestreaminfluxdb_db_backup';
-
   AwsTimestreaminfluxdbDbBackup(
     super.localName, {
     required TfArg<String> dbResourceId,
@@ -30,6 +28,8 @@ final class AwsTimestreaminfluxdbDbBackup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_timestreaminfluxdb_db_backup';
 
   @override
   Set<String> get sensitiveFields => _awsTimestreaminfluxdbDbBackupSensitive;

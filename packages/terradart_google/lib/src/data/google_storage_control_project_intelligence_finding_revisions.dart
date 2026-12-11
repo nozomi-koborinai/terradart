@@ -12,9 +12,6 @@ _googleStorageControlProjectIntelligenceFindingRevisionsSensitive = <String>{};
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleStorageControlProjectIntelligenceFindingRevisions
     extends Data {
-  static const String tfType =
-      'google_storage_control_project_intelligence_finding_revisions';
-
   DataGoogleStorageControlProjectIntelligenceFindingRevisions(
     super.localName, {
     required TfArg<String> findingId,
@@ -33,6 +30,9 @@ final class DataGoogleStorageControlProjectIntelligenceFindingRevisions
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_storage_control_project_intelligence_finding_revisions';
 
   @override
   Set<String> get sensitiveFields =>

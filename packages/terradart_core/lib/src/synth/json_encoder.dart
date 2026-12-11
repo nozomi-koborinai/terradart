@@ -3,8 +3,8 @@ import '../lifecycle.dart';
 import '../module_call.dart';
 import '../resource.dart';
 import '../stack.dart';
-import 'synth_issue.dart';
 import '../tf_arg.dart';
+import 'synth_issue.dart';
 
 /// Synth-time JSON encoder: builds the JSON structure for `main.tf.json`.
 ///

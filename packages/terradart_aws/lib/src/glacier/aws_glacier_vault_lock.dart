@@ -7,8 +7,6 @@ const Set<String> _awsGlacierVaultLockSensitive = <String>{};
 
 /// Factory wrapper for `aws_glacier_vault_lock`.
 final class AwsGlacierVaultLock extends Resource {
-  static const String tfType = 'aws_glacier_vault_lock';
-
   AwsGlacierVaultLock(
     super.localName, {
     required TfArg<bool> completeLock,
@@ -30,6 +28,8 @@ final class AwsGlacierVaultLock extends Resource {
            'vault_name': vaultName,
          },
        );
+
+  static const String tfType = 'aws_glacier_vault_lock';
 
   @override
   Set<String> get sensitiveFields => _awsGlacierVaultLockSensitive;

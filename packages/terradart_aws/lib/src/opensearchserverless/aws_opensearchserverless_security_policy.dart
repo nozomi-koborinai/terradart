@@ -30,8 +30,6 @@ extension type const OpensearchserverlessSecurityPolicyType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_opensearchserverless_security_policy`.
 final class AwsOpensearchserverlessSecurityPolicy extends Resource {
-  static const String tfType = 'aws_opensearchserverless_security_policy';
-
   AwsOpensearchserverlessSecurityPolicy(
     super.localName, {
     TfArg<String>? description,
@@ -53,6 +51,8 @@ final class AwsOpensearchserverlessSecurityPolicy extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'aws_opensearchserverless_security_policy';
 
   @override
   Set<String> get sensitiveFields =>

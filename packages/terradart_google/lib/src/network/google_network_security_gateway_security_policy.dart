@@ -30,9 +30,6 @@ const Set<String> _googleNetworkSecurityGatewaySecurityPolicySensitive =
 /// );
 /// ```
 final class GoogleNetworkSecurityGatewaySecurityPolicy extends Resource {
-  static const String tfType =
-      'google_network_security_gateway_security_policy';
-
   GoogleNetworkSecurityGatewaySecurityPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -54,6 +51,9 @@ final class GoogleNetworkSecurityGatewaySecurityPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_network_security_gateway_security_policy';
 
   @override
   Set<String> get sensitiveFields =>

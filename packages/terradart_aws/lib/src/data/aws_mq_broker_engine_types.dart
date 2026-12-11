@@ -7,8 +7,6 @@ const Set<String> _awsMqBrokerEngineTypesSensitive = <String>{};
 
 /// Factory wrapper for `aws_mq_broker_engine_types`.
 final class DataAwsMqBrokerEngineTypes extends Data {
-  static const String tfType = 'aws_mq_broker_engine_types';
-
   DataAwsMqBrokerEngineTypes(
     super.localName, {
     TfArg<String>? engineType,
@@ -20,6 +18,8 @@ final class DataAwsMqBrokerEngineTypes extends Data {
          terraformType: tfType,
          argMap: {'engine_type': ?engineType, 'region': ?region},
        );
+
+  static const String tfType = 'aws_mq_broker_engine_types';
 
   @override
   Set<String> get sensitiveFields => _awsMqBrokerEngineTypesSensitive;

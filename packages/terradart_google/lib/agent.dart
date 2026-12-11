@@ -7,6 +7,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/agent/google_agent_identity_auth_provider.dart'
     show
         AgentIdentityAuthProviderApiKey,

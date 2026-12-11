@@ -11,8 +11,6 @@ const Set<String> _azurermAutomationCertificateSensitive = <String>{'base64'};
 ///
 /// Manages an Automation Certificate.
 final class AzurermAutomationCertificate extends Resource {
-  static const String tfType = 'azurerm_automation_certificate';
-
   AzurermAutomationCertificate(
     super.localName, {
     required TfArg<String> automationAccountName,
@@ -36,6 +34,8 @@ final class AzurermAutomationCertificate extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_automation_certificate';
 
   @override
   Set<String> get sensitiveFields => _azurermAutomationCertificateSensitive;

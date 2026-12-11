@@ -29,8 +29,6 @@ extension type const MysqlPoolerMode._(TfArg<String> _)
 /// updates its settings: destroying it leaves the pooler running with its last
 /// applied configuration.
 final class AppwriteMysqlPooler extends Resource {
-  static const String tfType = 'appwrite_mysql_pooler';
-
   AppwriteMysqlPooler(
     super.localName, {
     required RefTo<AppwriteMysqlDatabase> databaseId,
@@ -62,6 +60,8 @@ final class AppwriteMysqlPooler extends Resource {
            'read_write_splitting': ?readWriteSplitting,
          },
        );
+
+  static const String tfType = 'appwrite_mysql_pooler';
 
   @override
   Set<String> get sensitiveFields => _appwriteMysqlPoolerSensitive;

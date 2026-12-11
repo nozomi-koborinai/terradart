@@ -28,9 +28,6 @@ const Set<String> _googleNetworkSecurityFirewallEndpointAssociationSensitive =
 ///
 /// Enable `networksecurity.googleapis.com` before apply.
 final class GoogleNetworkSecurityFirewallEndpointAssociation extends Resource {
-  static const String tfType =
-      'google_network_security_firewall_endpoint_association';
-
   GoogleNetworkSecurityFirewallEndpointAssociation(
     super.localName, {
     required TfArg<String> name,
@@ -60,6 +57,9 @@ final class GoogleNetworkSecurityFirewallEndpointAssociation extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType =
+      'google_network_security_firewall_endpoint_association';
 
   @override
   Set<String> get sensitiveFields =>

@@ -26,8 +26,6 @@ final class StoragegatewayFileSystemAssociationCacheAttributes {
 
 /// Factory wrapper for `aws_storagegateway_file_system_association`.
 final class AwsStoragegatewayFileSystemAssociation extends Resource {
-  static const String tfType = 'aws_storagegateway_file_system_association';
-
   AwsStoragegatewayFileSystemAssociation(
     super.localName, {
     TfArg<String>? auditDestinationArn,
@@ -56,6 +54,8 @@ final class AwsStoragegatewayFileSystemAssociation extends Resource {
              'cache_attributes': TfArg.literal(cacheAttributes.encode()),
          },
        );
+
+  static const String tfType = 'aws_storagegateway_file_system_association';
 
   @override
   Set<String> get sensitiveFields =>

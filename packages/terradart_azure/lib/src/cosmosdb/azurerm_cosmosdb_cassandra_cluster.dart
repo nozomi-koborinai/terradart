@@ -73,8 +73,6 @@ final class CosmosdbCassandraClusterIdentity {
 ///
 /// Manages a Cassandra Cluster.
 final class AzurermCosmosdbCassandraCluster extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_cassandra_cluster';
-
   AzurermCosmosdbCassandraCluster(
     super.localName, {
     CosmosdbCassandraClusterAuthenticationMethod? authenticationMethod,
@@ -114,6 +112,8 @@ final class AzurermCosmosdbCassandraCluster extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_cosmosdb_cassandra_cluster';
 
   @override
   Set<String> get sensitiveFields => _azurermCosmosdbCassandraClusterSensitive;

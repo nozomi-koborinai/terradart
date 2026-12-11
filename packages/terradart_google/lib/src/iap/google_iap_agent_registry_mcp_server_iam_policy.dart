@@ -14,9 +14,6 @@ const Set<String> _googleIapAgentRegistryMcpServerIamPolicySensitive =
 /// [GoogleIapAgentRegistryMcpServerIamMember] for single-principal grants.
 /// Deferred with the Agent Identity registry MCP server parent (skip-noted).
 final class GoogleIapAgentRegistryMcpServerIamPolicy extends Resource {
-  static const String tfType =
-      'google_iap_agent_registry_mcp_server_iam_policy';
-
   GoogleIapAgentRegistryMcpServerIamPolicy(
     super.localName, {
     required TfArg<String> mcpServerId,
@@ -36,6 +33,9 @@ final class GoogleIapAgentRegistryMcpServerIamPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_iap_agent_registry_mcp_server_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

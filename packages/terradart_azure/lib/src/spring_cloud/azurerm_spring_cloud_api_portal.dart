@@ -51,8 +51,6 @@ final class SpringCloudApiPortalSso {
 
 /// Factory wrapper for `azurerm_spring_cloud_api_portal`.
 final class AzurermSpringCloudApiPortal extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_api_portal';
-
   AzurermSpringCloudApiPortal(
     super.localName, {
     TfArg<bool>? apiTryOutEnabled,
@@ -80,6 +78,8 @@ final class AzurermSpringCloudApiPortal extends Resource {
            if (sso != null) 'sso': TfArg.literal(sso.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_api_portal';
 
   @override
   Set<String> get sensitiveFields => _azurermSpringCloudApiPortalSensitive;

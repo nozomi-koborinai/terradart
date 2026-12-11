@@ -91,8 +91,6 @@ final class BiglakeTableSerdeInfo {
 ///
 /// Represents a table.
 final class GoogleBiglakeTable extends Resource {
-  static const String tfType = 'google_biglake_table';
-
   GoogleBiglakeTable(
     super.localName, {
     required TfArg<String> name,
@@ -115,6 +113,8 @@ final class GoogleBiglakeTable extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_biglake_table';
 
   @override
   Set<String> get sensitiveFields => _googleBiglakeTableSensitive;

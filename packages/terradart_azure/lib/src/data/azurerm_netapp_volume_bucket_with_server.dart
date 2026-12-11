@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../netapp/azurerm_netapp_volume_bucket_with_server.dart';
 
 /// Sensitive field paths for `azurerm_netapp_volume_bucket_with_server`.
@@ -8,8 +9,6 @@ const Set<String> _azurermNetappVolumeBucketWithServerSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_netapp_volume_bucket_with_server`.
 final class DataAzurermNetappVolumeBucketWithServer extends Data {
-  static const String tfType = 'azurerm_netapp_volume_bucket_with_server';
-
   DataAzurermNetappVolumeBucketWithServer(
     super.localName, {
     required TfArg<String> name,
@@ -22,6 +21,8 @@ final class DataAzurermNetappVolumeBucketWithServer extends Data {
          argMap: {'name': name, 'netapp_volume_id': netappVolumeId},
        );
 
+  static const String tfType = 'azurerm_netapp_volume_bucket_with_server';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermNetappVolumeBucketWithServerSensitive;
@@ -29,7 +30,7 @@ final class DataAzurermNetappVolumeBucketWithServer extends Data {
   /// A reference to the `azurerm_netapp_volume_bucket_with_server` this data source reads, for
   /// arguments typed `RefTo<AzurermNetappVolumeBucketWithServer>`.
   RefTo<AzurermNetappVolumeBucketWithServer> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermNetappVolumeBucketWithServer>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

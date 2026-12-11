@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/codeartifact/aws_codeartifact_domain.dart'
     show AwsCodeartifactDomain;
 export 'src/codeartifact/aws_codeartifact_domain_permissions_policy.dart'

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../load_test/azurerm_load_test.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermLoadTestSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_load_test`.
 final class DataAzurermLoadTest extends Data {
-  static const String tfType = 'azurerm_load_test';
-
   DataAzurermLoadTest(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,14 @@ final class DataAzurermLoadTest extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_load_test';
+
   @override
   Set<String> get sensitiveFields => _azurermLoadTestSensitive;
 
   /// A reference to the `azurerm_load_test` this data source reads, for
   /// arguments typed `RefTo<AzurermLoadTest>`.
-  RefTo<AzurermLoadTest> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermLoadTest> get ref => refAs<AzurermLoadTest>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

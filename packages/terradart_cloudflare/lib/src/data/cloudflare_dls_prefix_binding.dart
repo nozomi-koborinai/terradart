@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../dls/cloudflare_dls_prefix_binding.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../dls/cloudflare_dls_prefix_binding.dart';
 
 /// Sensitive field paths for `cloudflare_dls_prefix_binding`.
 const Set<String> _cloudflareDlsPrefixBindingSensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _cloudflareDlsPrefixBindingSensitive = <String>{};
 ///
 /// - `DLS: Read` - `DLS: Write`
 final class DataCloudflareDlsPrefixBinding extends Data {
-  static const String tfType = 'cloudflare_dls_prefix_binding';
-
   DataCloudflareDlsPrefixBinding(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -30,13 +29,15 @@ final class DataCloudflareDlsPrefixBinding extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_dls_prefix_binding';
+
   @override
   Set<String> get sensitiveFields => _cloudflareDlsPrefixBindingSensitive;
 
   /// A reference to the `cloudflare_dls_prefix_binding` this data source reads, for
   /// arguments typed `RefTo<CloudflareDlsPrefixBinding>`.
   RefTo<CloudflareDlsPrefixBinding> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareDlsPrefixBinding>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -110,8 +110,6 @@ final class ArtifactRegistryRuleCondition {
 /// );
 /// ```
 final class GoogleArtifactRegistryRule extends Resource {
-  static const String tfType = 'google_artifact_registry_rule';
-
   GoogleArtifactRegistryRule(
     super.localName, {
     required RefTo<GoogleArtifactRegistryRepository> repositoryId,
@@ -142,6 +140,8 @@ final class GoogleArtifactRegistryRule extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_artifact_registry_rule';
 
   @override
   Set<String> get sensitiveFields => _googleArtifactRegistryRuleSensitive;

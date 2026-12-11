@@ -8,8 +8,6 @@ const Set<String> _azurermNetworkManagerAdminRuleCollectionSensitive =
 
 /// Factory wrapper for `azurerm_network_manager_admin_rule_collection`.
 final class AzurermNetworkManagerAdminRuleCollection extends Resource {
-  static const String tfType = 'azurerm_network_manager_admin_rule_collection';
-
   AzurermNetworkManagerAdminRuleCollection(
     super.localName, {
     TfArg<String>? description,
@@ -29,6 +27,8 @@ final class AzurermNetworkManagerAdminRuleCollection extends Resource {
            'security_admin_configuration_id': securityAdminConfigurationId,
          },
        );
+
+  static const String tfType = 'azurerm_network_manager_admin_rule_collection';
 
   @override
   Set<String> get sensitiveFields =>

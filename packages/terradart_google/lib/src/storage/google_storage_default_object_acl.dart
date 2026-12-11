@@ -35,8 +35,6 @@ const Set<String> _googleStorageDefaultObjectAclSensitive = <String>{};
 /// );
 /// ```
 final class GoogleStorageDefaultObjectAcl extends Resource {
-  static const String tfType = 'google_storage_default_object_acl';
-
   GoogleStorageDefaultObjectAcl(
     super.localName, {
     required RefTo<GoogleStorageBucket> bucket,
@@ -54,6 +52,8 @@ final class GoogleStorageDefaultObjectAcl extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_storage_default_object_acl';
 
   @override
   Set<String> get sensitiveFields => _googleStorageDefaultObjectAclSensitive;

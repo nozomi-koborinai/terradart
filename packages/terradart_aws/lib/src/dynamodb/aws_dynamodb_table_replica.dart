@@ -33,8 +33,6 @@ extension type const DynamodbTableReplicaTableClassOverride._(TfArg<String> _)
 
 /// Factory wrapper for `aws_dynamodb_table_replica`.
 final class AwsDynamodbTableReplica extends Resource {
-  static const String tfType = 'aws_dynamodb_table_replica';
-
   AwsDynamodbTableReplica(
     super.localName, {
     TfArg<bool>? deletionProtectionEnabled,
@@ -60,6 +58,8 @@ final class AwsDynamodbTableReplica extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_dynamodb_table_replica';
 
   @override
   Set<String> get sensitiveFields => _awsDynamodbTableReplicaSensitive;

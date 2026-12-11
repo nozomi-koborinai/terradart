@@ -339,8 +339,6 @@ extension type const DataplexTaskType._(TfArg<String> _)
 /// [triggerSpec] and optional [executionSpec] as literal maps matching the
 /// provider nested blocks (`trigger_spec`, `execution_spec`).
 final class GoogleDataplexTask extends Resource {
-  static const String tfType = 'google_dataplex_task';
-
   GoogleDataplexTask(
     super.localName, {
     TfArg<String>? taskId,
@@ -374,6 +372,8 @@ final class GoogleDataplexTask extends Resource {
            ...workload.argMap,
          },
        );
+
+  static const String tfType = 'google_dataplex_task';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexTaskSensitive;

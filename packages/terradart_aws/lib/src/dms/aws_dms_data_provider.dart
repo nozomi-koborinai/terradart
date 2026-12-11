@@ -607,8 +607,6 @@ final class DmsDataProviderSybaseAseSettings {
 
 /// Factory wrapper for `aws_dms_data_provider`.
 final class AwsDmsDataProvider extends Resource {
-  static const String tfType = 'aws_dms_data_provider';
-
   AwsDmsDataProvider(
     super.localName, {
     TfArg<String>? description,
@@ -635,6 +633,8 @@ final class AwsDmsDataProvider extends Resource {
              'settings': TfArg.literal([for (final e in settings) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_dms_data_provider';
 
   @override
   Set<String> get sensitiveFields => _awsDmsDataProviderSensitive;

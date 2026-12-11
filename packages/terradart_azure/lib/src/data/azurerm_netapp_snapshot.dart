@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../netapp/azurerm_netapp_snapshot.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermNetappSnapshotSensitive = <String>{};
 /// Use this data source to access information about an existing NetApp
 /// Snapshot.
 final class DataAzurermNetappSnapshot extends Data {
-  static const String tfType = 'azurerm_netapp_snapshot';
-
   DataAzurermNetappSnapshot(
     super.localName, {
     required TfArg<String> accountName,
@@ -35,13 +34,14 @@ final class DataAzurermNetappSnapshot extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_netapp_snapshot';
+
   @override
   Set<String> get sensitiveFields => _azurermNetappSnapshotSensitive;
 
   /// A reference to the `azurerm_netapp_snapshot` this data source reads, for
   /// arguments typed `RefTo<AzurermNetappSnapshot>`.
-  RefTo<AzurermNetappSnapshot> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermNetappSnapshot> get ref => refAs<AzurermNetappSnapshot>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

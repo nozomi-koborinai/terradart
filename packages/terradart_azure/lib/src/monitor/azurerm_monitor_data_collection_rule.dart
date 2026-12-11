@@ -1045,8 +1045,6 @@ extension type const MonitorDataCollectionRuleType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_monitor_data_collection_rule`.
 final class AzurermMonitorDataCollectionRule extends Resource {
-  static const String tfType = 'azurerm_monitor_data_collection_rule';
-
   AzurermMonitorDataCollectionRule(
     super.localName, {
     TfArg<String>? dataCollectionEndpointId,
@@ -1086,6 +1084,8 @@ final class AzurermMonitorDataCollectionRule extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_monitor_data_collection_rule';
 
   @override
   Set<String> get sensitiveFields => _azurermMonitorDataCollectionRuleSensitive;

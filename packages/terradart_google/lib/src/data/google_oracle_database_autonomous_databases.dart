@@ -11,8 +11,6 @@ const Set<String> _googleOracleDatabaseAutonomousDatabasesSensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleOracleDatabaseAutonomousDatabases extends Data {
-  static const String tfType = 'google_oracle_database_autonomous_databases';
-
   DataGoogleOracleDatabaseAutonomousDatabases(
     super.localName, {
     required TfArg<String> location,
@@ -24,6 +22,8 @@ final class DataGoogleOracleDatabaseAutonomousDatabases extends Data {
          terraformType: tfType,
          argMap: {'location': location, 'project': ?project},
        );
+
+  static const String tfType = 'google_oracle_database_autonomous_databases';
 
   @override
   Set<String> get sensitiveFields =>

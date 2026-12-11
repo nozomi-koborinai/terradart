@@ -250,8 +250,6 @@ final class NetworkManagementConnectivityTestCloudRunRevision {
 /// );
 /// ```
 final class GoogleNetworkManagementConnectivityTest extends Resource {
-  static const String tfType = 'google_network_management_connectivity_test';
-
   GoogleNetworkManagementConnectivityTest(
     super.localName, {
     required TfArg<String> name,
@@ -283,6 +281,8 @@ final class GoogleNetworkManagementConnectivityTest extends Resource {
            'round_trip': ?roundTrip,
          },
        );
+
+  static const String tfType = 'google_network_management_connectivity_test';
 
   @override
   Set<String> get sensitiveFields =>

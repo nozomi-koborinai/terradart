@@ -13,8 +13,6 @@ const Set<String> _googleIapWebTypeComputeIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleIapWebTypeComputeIamMember] for single-principal grants.
 final class GoogleIapWebTypeComputeIamPolicy extends Resource {
-  static const String tfType = 'google_iap_web_type_compute_iam_policy';
-
   GoogleIapWebTypeComputeIamPolicy(
     super.localName, {
     required TfArg<String> policyData,
@@ -27,6 +25,8 @@ final class GoogleIapWebTypeComputeIamPolicy extends Resource {
          terraformType: tfType,
          argMap: {'policy_data': policyData, 'project': ?project},
        );
+
+  static const String tfType = 'google_iap_web_type_compute_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleIapWebTypeComputeIamPolicySensitive;

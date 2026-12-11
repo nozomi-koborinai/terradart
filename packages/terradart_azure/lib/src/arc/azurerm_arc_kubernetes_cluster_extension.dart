@@ -99,8 +99,6 @@ final class ArcKubernetesClusterExtensionIdentity {
 
 /// Factory wrapper for `azurerm_arc_kubernetes_cluster_extension`.
 final class AzurermArcKubernetesClusterExtension extends Resource {
-  static const String tfType = 'azurerm_arc_kubernetes_cluster_extension';
-
   AzurermArcKubernetesClusterExtension(
     super.localName, {
     required TfArg<String> clusterId,
@@ -130,6 +128,8 @@ final class AzurermArcKubernetesClusterExtension extends Resource {
            'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_arc_kubernetes_cluster_extension';
 
   @override
   Set<String> get sensitiveFields =>

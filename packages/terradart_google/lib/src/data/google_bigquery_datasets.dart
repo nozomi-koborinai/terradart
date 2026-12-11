@@ -10,8 +10,6 @@ const Set<String> _googleBigqueryDatasetsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleBigqueryDatasets extends Data {
-  static const String tfType = 'google_bigquery_datasets';
-
   DataGoogleBigqueryDatasets(
     super.localName, {
     TfArg<String>? project,
@@ -19,6 +17,8 @@ final class DataGoogleBigqueryDatasets extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'project': ?project});
+
+  static const String tfType = 'google_bigquery_datasets';
 
   @override
   Set<String> get sensitiveFields => _googleBigqueryDatasetsSensitive;

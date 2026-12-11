@@ -118,8 +118,6 @@ final class BackupDrBackupVaultEncryptionConfig {
 /// );
 /// ```
 final class GoogleBackupDrBackupVault extends Resource {
-  static const String tfType = 'google_backup_dr_backup_vault';
-
   GoogleBackupDrBackupVault(
     super.localName, {
     required TfArg<String> backupVaultId,
@@ -167,6 +165,8 @@ final class GoogleBackupDrBackupVault extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_backup_dr_backup_vault';
 
   @override
   Set<String> get sensitiveFields => _googleBackupDrBackupVaultSensitive;

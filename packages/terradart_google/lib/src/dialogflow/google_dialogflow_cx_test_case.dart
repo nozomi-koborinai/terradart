@@ -274,8 +274,6 @@ final class DialogflowCxTestCaseStartPage extends DialogflowCxTestCaseStart {
 /// never_apply [GoogleDialogflowCxAgent] session path. **Never** wire
 /// into apply-smoke.
 final class GoogleDialogflowCxTestCase extends Resource {
-  static const String tfType = 'google_dialogflow_cx_test_case';
-
   GoogleDialogflowCxTestCase(
     super.localName, {
     required TfArg<String> displayName,
@@ -305,6 +303,8 @@ final class GoogleDialogflowCxTestCase extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_dialogflow_cx_test_case';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowCxTestCaseSensitive;

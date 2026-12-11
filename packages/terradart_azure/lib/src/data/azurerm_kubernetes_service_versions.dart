@@ -10,8 +10,6 @@ const Set<String> _azurermKubernetesServiceVersionsSensitive = <String>{};
 /// Use this data source to retrieve the version of Kubernetes supported by
 /// Azure Kubernetes Service.
 final class DataAzurermKubernetesServiceVersions extends Data {
-  static const String tfType = 'azurerm_kubernetes_service_versions';
-
   DataAzurermKubernetesServiceVersions(
     super.localName, {
     TfArg<bool>? includePreview,
@@ -28,6 +26,8 @@ final class DataAzurermKubernetesServiceVersions extends Data {
            'version_prefix': ?versionPrefix,
          },
        );
+
+  static const String tfType = 'azurerm_kubernetes_service_versions';
 
   @override
   Set<String> get sensitiveFields => _azurermKubernetesServiceVersionsSensitive;

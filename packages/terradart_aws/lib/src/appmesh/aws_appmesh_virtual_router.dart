@@ -76,8 +76,6 @@ extension type const AppmeshVirtualRouterProtocol._(TfArg<String> _)
 
 /// Factory wrapper for `aws_appmesh_virtual_router`.
 final class AwsAppmeshVirtualRouter extends Resource {
-  static const String tfType = 'aws_appmesh_virtual_router';
-
   AwsAppmeshVirtualRouter(
     super.localName, {
     required TfArg<String> meshName,
@@ -101,6 +99,8 @@ final class AwsAppmeshVirtualRouter extends Resource {
            'spec': TfArg.literal(spec.encode()),
          },
        );
+
+  static const String tfType = 'aws_appmesh_virtual_router';
 
   @override
   Set<String> get sensitiveFields => _awsAppmeshVirtualRouterSensitive;

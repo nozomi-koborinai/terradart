@@ -7,8 +7,6 @@ const Set<String> _awsStoragegatewayWorkingStorageSensitive = <String>{};
 
 /// Factory wrapper for `aws_storagegateway_working_storage`.
 final class AwsStoragegatewayWorkingStorage extends Resource {
-  static const String tfType = 'aws_storagegateway_working_storage';
-
   AwsStoragegatewayWorkingStorage(
     super.localName, {
     required TfArg<String> diskId,
@@ -26,6 +24,8 @@ final class AwsStoragegatewayWorkingStorage extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_storagegateway_working_storage';
 
   @override
   Set<String> get sensitiveFields => _awsStoragegatewayWorkingStorageSensitive;

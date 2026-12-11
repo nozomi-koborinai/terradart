@@ -8,9 +8,6 @@ const Set<String> _awsWorkspaceswebDataProtectionSettingsAssociationSensitive =
 
 /// Factory wrapper for `aws_workspacesweb_data_protection_settings_association`.
 final class AwsWorkspaceswebDataProtectionSettingsAssociation extends Resource {
-  static const String tfType =
-      'aws_workspacesweb_data_protection_settings_association';
-
   AwsWorkspaceswebDataProtectionSettingsAssociation(
     super.localName, {
     required TfArg<String> dataProtectionSettingsArn,
@@ -28,6 +25,9 @@ final class AwsWorkspaceswebDataProtectionSettingsAssociation extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType =
+      'aws_workspacesweb_data_protection_settings_association';
 
   @override
   Set<String> get sensitiveFields =>

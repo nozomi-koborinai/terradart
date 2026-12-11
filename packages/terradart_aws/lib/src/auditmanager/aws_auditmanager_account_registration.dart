@@ -9,8 +9,6 @@ const Set<String> _awsAuditmanagerAccountRegistrationSensitive = <String>{};
 
 /// Factory wrapper for `aws_auditmanager_account_registration`.
 final class AwsAuditmanagerAccountRegistration extends Resource {
-  static const String tfType = 'aws_auditmanager_account_registration';
-
   AwsAuditmanagerAccountRegistration(
     super.localName, {
     TfArg<String>? delegatedAdminAccount,
@@ -30,6 +28,8 @@ final class AwsAuditmanagerAccountRegistration extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_auditmanager_account_registration';
 
   @override
   Set<String> get sensitiveFields =>

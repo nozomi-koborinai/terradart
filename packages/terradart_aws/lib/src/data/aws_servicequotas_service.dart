@@ -7,8 +7,6 @@ const Set<String> _awsServicequotasServiceSensitive = <String>{};
 
 /// Factory wrapper for `aws_servicequotas_service`.
 final class DataAwsServicequotasService extends Data {
-  static const String tfType = 'aws_servicequotas_service';
-
   DataAwsServicequotasService(
     super.localName, {
     TfArg<String>? region,
@@ -20,6 +18,8 @@ final class DataAwsServicequotasService extends Data {
          terraformType: tfType,
          argMap: {'region': ?region, 'service_name': serviceName},
        );
+
+  static const String tfType = 'aws_servicequotas_service';
 
   @override
   Set<String> get sensitiveFields => _awsServicequotasServiceSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../tenant/azurerm_tenant_template_deployment.dart';
 
 /// Sensitive field paths for `azurerm_tenant_template_deployment`.
@@ -11,8 +12,6 @@ const Set<String> _azurermTenantTemplateDeploymentSensitive = <String>{};
 /// Use this data source to access information about an existing Tenant Template
 /// Deployment.
 final class DataAzurermTenantTemplateDeployment extends Data {
-  static const String tfType = 'azurerm_tenant_template_deployment';
-
   DataAzurermTenantTemplateDeployment(
     super.localName, {
     required TfArg<String> name,
@@ -21,13 +20,15 @@ final class DataAzurermTenantTemplateDeployment extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name});
 
+  static const String tfType = 'azurerm_tenant_template_deployment';
+
   @override
   Set<String> get sensitiveFields => _azurermTenantTemplateDeploymentSensitive;
 
   /// A reference to the `azurerm_tenant_template_deployment` this data source reads, for
   /// arguments typed `RefTo<AzurermTenantTemplateDeployment>`.
   RefTo<AzurermTenantTemplateDeployment> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermTenantTemplateDeployment>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

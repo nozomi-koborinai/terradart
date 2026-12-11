@@ -63,8 +63,6 @@ final class EcsDaemonAlarms {
 
 /// Factory wrapper for `aws_ecs_daemon`.
 final class AwsEcsDaemon extends Resource {
-  static const String tfType = 'aws_ecs_daemon';
-
   AwsEcsDaemon(
     super.localName, {
     required TfArg<List<String>> capacityProviderArns,
@@ -99,6 +97,8 @@ final class AwsEcsDaemon extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_ecs_daemon';
 
   @override
   Set<String> get sensitiveFields => _awsEcsDaemonSensitive;

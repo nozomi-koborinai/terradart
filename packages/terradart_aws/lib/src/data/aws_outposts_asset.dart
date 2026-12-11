@@ -7,8 +7,6 @@ const Set<String> _awsOutpostsAssetSensitive = <String>{};
 
 /// Factory wrapper for `aws_outposts_asset`.
 final class DataAwsOutpostsAsset extends Data {
-  static const String tfType = 'aws_outposts_asset';
-
   DataAwsOutpostsAsset(
     super.localName, {
     required TfArg<String> arn,
@@ -21,6 +19,8 @@ final class DataAwsOutpostsAsset extends Data {
          terraformType: tfType,
          argMap: {'arn': arn, 'asset_id': assetId, 'region': ?region},
        );
+
+  static const String tfType = 'aws_outposts_asset';
 
   @override
   Set<String> get sensitiveFields => _awsOutpostsAssetSensitive;

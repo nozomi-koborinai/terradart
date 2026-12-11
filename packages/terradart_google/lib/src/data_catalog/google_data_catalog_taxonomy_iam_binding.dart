@@ -42,8 +42,6 @@ final class DataCatalogTaxonomyIamBindingCondition {
 /// [GoogleDataCatalogTaxonomyIamMember] when adding one principal without
 /// touching existing bindings.
 final class GoogleDataCatalogTaxonomyIamBinding extends Resource {
-  static const String tfType = 'google_data_catalog_taxonomy_iam_binding';
-
   GoogleDataCatalogTaxonomyIamBinding(
     super.localName, {
     required RefTo<GoogleDataCatalogTaxonomy> taxonomy,
@@ -68,6 +66,8 @@ final class GoogleDataCatalogTaxonomyIamBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_data_catalog_taxonomy_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

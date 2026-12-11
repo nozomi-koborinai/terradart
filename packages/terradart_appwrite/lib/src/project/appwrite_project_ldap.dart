@@ -15,8 +15,6 @@ const Set<String> _appwriteProjectLdapSensitive = <String>{'bind_password_wo'};
 /// creating anything, and destroying it disables LDAP sign-in and clears the
 /// configuration. Use one per project: two would overwrite each other.
 final class AppwriteProjectLdap extends Resource {
-  static const String tfType = 'appwrite_project_ldap';
-
   AppwriteProjectLdap(
     super.localName, {
     required TfArg<String> baseDn,
@@ -64,6 +62,8 @@ final class AppwriteProjectLdap extends Resource {
            'verification': ?verification,
          },
        );
+
+  static const String tfType = 'appwrite_project_ldap';
 
   @override
   Set<String> get sensitiveFields => _appwriteProjectLdapSensitive;

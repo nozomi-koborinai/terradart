@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/container_registry/azurerm_container_connected_registry.dart'
     show
         AzurermContainerConnectedRegistry,

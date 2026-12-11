@@ -29,8 +29,6 @@ final class R2DataCatalogCredential {
 /// - `Workers R2 Data Catalog Read` - `Workers R2 Data Catalog Write` -
 /// `Workers R2 SQL Read`
 final class CloudflareR2DataCatalog extends Resource {
-  static const String tfType = 'cloudflare_r2_data_catalog';
-
   CloudflareR2DataCatalog(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -49,6 +47,8 @@ final class CloudflareR2DataCatalog extends Resource {
              'credential': TfArg.literal(credential.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_r2_data_catalog';
 
   @override
   Set<String> get sensitiveFields => _cloudflareR2DataCatalogSensitive;

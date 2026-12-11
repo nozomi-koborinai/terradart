@@ -280,8 +280,6 @@ final class HealthcareFhirStoreValidationConfig {
 /// - [dataset]: parent dataset id (`projects/…/locations/…/datasets/…`).
 /// - [version]: FHIR specification version ([HealthcareFhirStoreVersion]).
 final class GoogleHealthcareFhirStore extends Resource {
-  static const String tfType = 'google_healthcare_fhir_store';
-
   GoogleHealthcareFhirStore(
     super.localName, {
     required TfArg<String> name,
@@ -333,6 +331,8 @@ final class GoogleHealthcareFhirStore extends Resource {
              'validation_config': TfArg.literal(validationConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_healthcare_fhir_store';
 
   @override
   Set<String> get sensitiveFields => _googleHealthcareFhirStoreSensitive;

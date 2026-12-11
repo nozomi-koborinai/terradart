@@ -14,8 +14,6 @@ const Set<String> _googleComputeImageIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleComputeImageIamMember] for single-principal grants.
 final class GoogleComputeImageIamPolicy extends Resource {
-  static const String tfType = 'google_compute_image_iam_policy';
-
   GoogleComputeImageIamPolicy(
     super.localName, {
     required RefTo<GoogleComputeImage> image,
@@ -33,6 +31,8 @@ final class GoogleComputeImageIamPolicy extends Resource {
            'project': ?(project ?? image.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_compute_image_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleComputeImageIamPolicySensitive;

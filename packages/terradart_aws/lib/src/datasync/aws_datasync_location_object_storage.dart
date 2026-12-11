@@ -34,8 +34,6 @@ extension type const DatasyncLocationObjectStorageServerProtocol._(
 
 /// Factory wrapper for `aws_datasync_location_object_storage`.
 final class AwsDatasyncLocationObjectStorage extends Resource {
-  static const String tfType = 'aws_datasync_location_object_storage';
-
   AwsDatasyncLocationObjectStorage(
     super.localName, {
     TfArg<String>? accessKey,
@@ -69,6 +67,8 @@ final class AwsDatasyncLocationObjectStorage extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_datasync_location_object_storage';
 
   @override
   Set<String> get sensitiveFields => _awsDatasyncLocationObjectStorageSensitive;

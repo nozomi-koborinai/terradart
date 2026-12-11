@@ -7,8 +7,6 @@ const Set<String> _azurermCosmosdbPostgresqlFirewallRuleSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_cosmosdb_postgresql_firewall_rule`.
 final class AzurermCosmosdbPostgresqlFirewallRule extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_postgresql_firewall_rule';
-
   AzurermCosmosdbPostgresqlFirewallRule(
     super.localName, {
     required TfArg<String> clusterId,
@@ -28,6 +26,8 @@ final class AzurermCosmosdbPostgresqlFirewallRule extends Resource {
            'start_ip_address': startIpAddress,
          },
        );
+
+  static const String tfType = 'azurerm_cosmosdb_postgresql_firewall_rule';
 
   @override
   Set<String> get sensitiveFields =>

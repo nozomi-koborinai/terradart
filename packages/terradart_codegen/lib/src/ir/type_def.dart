@@ -28,26 +28,31 @@ final class DynamicType extends TypeDef {
 }
 
 final class ListType extends TypeDef {
-  final TypeDef element;
   const ListType(this.element);
+
+  final TypeDef element;
 }
 
 final class SetType extends TypeDef {
-  final TypeDef element;
   const SetType(this.element);
+
+  final TypeDef element;
 }
 
 final class MapType extends TypeDef {
-  final TypeDef value;
   const MapType(this.value);
+
+  final TypeDef value;
 }
 
 final class ObjectType extends TypeDef {
-  final Map<String, TypeDef> attrs;
   const ObjectType(this.attrs);
+
+  final Map<String, TypeDef> attrs;
 }
 
 final class TupleType extends TypeDef {
-  final List<TypeDef> elements;
   const TupleType(this.elements);
+
+  final List<TypeDef> elements;
 }

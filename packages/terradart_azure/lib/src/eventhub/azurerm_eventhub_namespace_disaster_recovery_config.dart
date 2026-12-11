@@ -12,9 +12,6 @@ const Set<String> _azurermEventhubNamespaceDisasterRecoveryConfigSensitive =
 ///
 /// Manages a Disaster Recovery Config for an Event Hub Namespace.
 final class AzurermEventhubNamespaceDisasterRecoveryConfig extends Resource {
-  static const String tfType =
-      'azurerm_eventhub_namespace_disaster_recovery_config';
-
   AzurermEventhubNamespaceDisasterRecoveryConfig(
     super.localName, {
     required TfArg<String> name,
@@ -34,6 +31,9 @@ final class AzurermEventhubNamespaceDisasterRecoveryConfig extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType =
+      'azurerm_eventhub_namespace_disaster_recovery_config';
 
   @override
   Set<String> get sensitiveFields =>

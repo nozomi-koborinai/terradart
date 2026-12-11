@@ -16,8 +16,6 @@ const Set<String> _azurermIothubDpsSharedAccessPolicySensitive = <String>{
 ///
 /// Manages an IotHub Device Provisioning Service Shared Access Policy.
 final class AzurermIothubDpsSharedAccessPolicy extends Resource {
-  static const String tfType = 'azurerm_iothub_dps_shared_access_policy';
-
   AzurermIothubDpsSharedAccessPolicy(
     super.localName, {
     TfArg<bool>? enrollmentRead,
@@ -45,6 +43,8 @@ final class AzurermIothubDpsSharedAccessPolicy extends Resource {
            'service_config': ?serviceConfig,
          },
        );
+
+  static const String tfType = 'azurerm_iothub_dps_shared_access_policy';
 
   @override
   Set<String> get sensitiveFields =>

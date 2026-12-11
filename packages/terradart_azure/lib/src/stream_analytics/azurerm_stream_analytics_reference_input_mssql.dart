@@ -47,8 +47,6 @@ extension type const StreamAnalyticsReferenceInputMssqlRefreshType._(
 /// stream. Learn more
 /// [here](https://learn.microsoft.com/azure/stream-analytics/stream-analytics-use-reference-data#azure-sql-database).
 final class AzurermStreamAnalyticsReferenceInputMssql extends Resource {
-  static const String tfType = 'azurerm_stream_analytics_reference_input_mssql';
-
   AzurermStreamAnalyticsReferenceInputMssql(
     super.localName, {
     required TfArg<String> database,
@@ -84,6 +82,8 @@ final class AzurermStreamAnalyticsReferenceInputMssql extends Resource {
            'username': username,
          },
        );
+
+  static const String tfType = 'azurerm_stream_analytics_reference_input_mssql';
 
   @override
   Set<String> get sensitiveFields =>

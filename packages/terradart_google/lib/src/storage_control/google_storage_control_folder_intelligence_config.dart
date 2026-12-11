@@ -275,9 +275,6 @@ final class StorageControlFolderIntelligenceConfigIncludedCloudStorageLocations 
 /// Needs an organization / folder / external artifact that
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleStorageControlFolderIntelligenceConfig extends Resource {
-  static const String tfType =
-      'google_storage_control_folder_intelligence_config';
-
   GoogleStorageControlFolderIntelligenceConfig(
     super.localName, {
     StorageControlFolderIntelligenceConfigEditionConfig? editionConfig,
@@ -295,6 +292,9 @@ final class GoogleStorageControlFolderIntelligenceConfig extends Resource {
            if (filter != null) 'filter': TfArg.literal(filter.encode()),
          },
        );
+
+  static const String tfType =
+      'google_storage_control_folder_intelligence_config';
 
   @override
   Set<String> get sensitiveFields =>

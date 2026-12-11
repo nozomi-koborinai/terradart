@@ -36,8 +36,6 @@ final class DataplexEntryTypeIamMemberCondition {
 
 /// Factory wrapper for `google_dataplex_entry_type_iam_member`.
 final class GoogleDataplexEntryTypeIamMember extends Resource {
-  static const String tfType = 'google_dataplex_entry_type_iam_member';
-
   GoogleDataplexEntryTypeIamMember(
     super.localName, {
     required RefTo<GoogleDataplexEntryType> entryType,
@@ -62,6 +60,8 @@ final class GoogleDataplexEntryTypeIamMember extends Resource {
            'project': ?(project ?? entryType.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataplex_entry_type_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexEntryTypeIamMemberSensitive;

@@ -11,8 +11,6 @@ const Set<String> _azurermAttestationProviderSensitive = <String>{};
 ///
 /// Manages an Attestation Provider.
 final class AzurermAttestationProvider extends Resource {
-  static const String tfType = 'azurerm_attestation_provider';
-
   AzurermAttestationProvider(
     super.localName, {
     required TfArg<String> location,
@@ -42,6 +40,8 @@ final class AzurermAttestationProvider extends Resource {
            'tpm_policy_base64': ?tpmPolicyBase64,
          },
        );
+
+  static const String tfType = 'azurerm_attestation_provider';
 
   @override
   Set<String> get sensitiveFields => _azurermAttestationProviderSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../network/azurerm_network_manager_network_group.dart';
 
 /// Sensitive field paths for `azurerm_network_manager_network_group`.
@@ -8,8 +9,6 @@ const Set<String> _azurermNetworkManagerNetworkGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_network_manager_network_group`.
 final class DataAzurermNetworkManagerNetworkGroup extends Data {
-  static const String tfType = 'azurerm_network_manager_network_group';
-
   DataAzurermNetworkManagerNetworkGroup(
     super.localName, {
     required TfArg<String> name,
@@ -22,6 +21,8 @@ final class DataAzurermNetworkManagerNetworkGroup extends Data {
          argMap: {'name': name, 'network_manager_id': networkManagerId},
        );
 
+  static const String tfType = 'azurerm_network_manager_network_group';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermNetworkManagerNetworkGroupSensitive;
@@ -29,7 +30,7 @@ final class DataAzurermNetworkManagerNetworkGroup extends Data {
   /// A reference to the `azurerm_network_manager_network_group` this data source reads, for
   /// arguments typed `RefTo<AzurermNetworkManagerNetworkGroup>`.
   RefTo<AzurermNetworkManagerNetworkGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermNetworkManagerNetworkGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

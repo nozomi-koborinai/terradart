@@ -52,8 +52,6 @@ final class EksIdentityProviderConfigOidc {
 
 /// Factory wrapper for `aws_eks_identity_provider_config`.
 final class AwsEksIdentityProviderConfig extends Resource {
-  static const String tfType = 'aws_eks_identity_provider_config';
-
   AwsEksIdentityProviderConfig(
     super.localName, {
     required TfArg<String> clusterName,
@@ -73,6 +71,8 @@ final class AwsEksIdentityProviderConfig extends Resource {
            'oidc': TfArg.literal(oidc.encode()),
          },
        );
+
+  static const String tfType = 'aws_eks_identity_provider_config';
 
   @override
   Set<String> get sensitiveFields => _awsEksIdentityProviderConfigSensitive;

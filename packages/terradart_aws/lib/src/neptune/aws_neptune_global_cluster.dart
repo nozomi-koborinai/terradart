@@ -98,8 +98,6 @@ final class NeptuneGlobalClusterSourceDbClusterIdentifier
 
 /// Factory wrapper for `aws_neptune_global_cluster`.
 final class AwsNeptuneGlobalCluster extends Resource {
-  static const String tfType = 'aws_neptune_global_cluster';
-
   AwsNeptuneGlobalCluster(
     super.localName, {
     TfArg<bool>? deletionProtection,
@@ -123,6 +121,8 @@ final class AwsNeptuneGlobalCluster extends Resource {
            'storage_encrypted': ?storageEncrypted,
          },
        );
+
+  static const String tfType = 'aws_neptune_global_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsNeptuneGlobalClusterSensitive;

@@ -35,8 +35,6 @@ extension type const SagemakerMlflowTrackingServerSize._(TfArg<String> _)
 
 /// Factory wrapper for `aws_sagemaker_mlflow_tracking_server`.
 final class AwsSagemakerMlflowTrackingServer extends Resource {
-  static const String tfType = 'aws_sagemaker_mlflow_tracking_server';
-
   AwsSagemakerMlflowTrackingServer(
     super.localName, {
     required TfArg<String> artifactStoreUri,
@@ -66,6 +64,8 @@ final class AwsSagemakerMlflowTrackingServer extends Resource {
            'weekly_maintenance_window_start': ?weeklyMaintenanceWindowStart,
          },
        );
+
+  static const String tfType = 'aws_sagemaker_mlflow_tracking_server';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerMlflowTrackingServerSensitive;

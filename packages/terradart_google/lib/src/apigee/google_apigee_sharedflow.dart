@@ -22,8 +22,6 @@ const Set<String> _googleApigeeSharedflowSensitive = <String>{};
 /// Enable `apigee.googleapis.com` before apply. [configBundle] is a local
 /// zip path Terraform uploads.
 final class GoogleApigeeSharedflow extends Resource {
-  static const String tfType = 'google_apigee_sharedflow';
-
   GoogleApigeeSharedflow(
     super.localName, {
     required TfArg<String> name,
@@ -45,6 +43,8 @@ final class GoogleApigeeSharedflow extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_apigee_sharedflow';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeSharedflowSensitive;

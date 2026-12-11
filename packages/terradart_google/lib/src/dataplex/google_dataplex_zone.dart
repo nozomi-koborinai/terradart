@@ -141,8 +141,6 @@ extension type const DataplexZoneLocationType._(TfArg<String> _)
 /// A zone within a [GoogleDataplexLake] — a logical partition for curated or
 /// raw data assets. Requires [discoverySpec] and [resourceSpec] blocks.
 final class GoogleDataplexZone extends Resource {
-  static const String tfType = 'google_dataplex_zone';
-
   GoogleDataplexZone(
     super.localName, {
     required TfArg<String> name,
@@ -176,6 +174,8 @@ final class GoogleDataplexZone extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataplex_zone';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexZoneSensitive;

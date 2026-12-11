@@ -27,8 +27,6 @@ extension type const ZoneDnssecStatus._(TfArg<String> _)
 ///
 /// - `DNS Read` - `DNS Write`
 final class CloudflareZoneDnssec extends Resource {
-  static const String tfType = 'cloudflare_zone_dnssec';
-
   CloudflareZoneDnssec(
     super.localName, {
     TfArg<bool>? dnssecMultiSigner,
@@ -50,6 +48,8 @@ final class CloudflareZoneDnssec extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_zone_dnssec';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZoneDnssecSensitive;

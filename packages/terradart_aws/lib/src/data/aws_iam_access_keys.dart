@@ -7,8 +7,6 @@ const Set<String> _awsIamAccessKeysSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_access_keys`.
 final class DataAwsIamAccessKeys extends Data {
-  static const String tfType = 'aws_iam_access_keys';
-
   DataAwsIamAccessKeys(
     super.localName, {
     required TfArg<String> user,
@@ -16,6 +14,8 @@ final class DataAwsIamAccessKeys extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'user': user});
+
+  static const String tfType = 'aws_iam_access_keys';
 
   @override
   Set<String> get sensitiveFields => _awsIamAccessKeysSensitive;

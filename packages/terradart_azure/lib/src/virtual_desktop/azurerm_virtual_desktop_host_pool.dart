@@ -240,8 +240,6 @@ extension type const VirtualDesktopHostPoolDayOfWeek._(TfArg<String> _)
 ///
 /// Manages a Virtual Desktop Host Pool.
 final class AzurermVirtualDesktopHostPool extends Resource {
-  static const String tfType = 'azurerm_virtual_desktop_host_pool';
-
   AzurermVirtualDesktopHostPool(
     super.localName, {
     TfArg<String>? customRdpProperties,
@@ -291,6 +289,8 @@ final class AzurermVirtualDesktopHostPool extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'azurerm_virtual_desktop_host_pool';
 
   @override
   Set<String> get sensitiveFields => _azurermVirtualDesktopHostPoolSensitive;

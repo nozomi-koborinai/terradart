@@ -70,8 +70,6 @@ final class ElasticsearchDomainSamlOptionsIdp {
 
 /// Factory wrapper for `aws_elasticsearch_domain_saml_options`.
 final class AwsElasticsearchDomainSamlOptions extends Resource {
-  static const String tfType = 'aws_elasticsearch_domain_saml_options';
-
   AwsElasticsearchDomainSamlOptions(
     super.localName, {
     required TfArg<String> domainName,
@@ -90,6 +88,8 @@ final class AwsElasticsearchDomainSamlOptions extends Resource {
              'saml_options': TfArg.literal(samlOptions.encode()),
          },
        );
+
+  static const String tfType = 'aws_elasticsearch_domain_saml_options';
 
   @override
   Set<String> get sensitiveFields =>

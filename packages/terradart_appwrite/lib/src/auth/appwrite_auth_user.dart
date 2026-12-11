@@ -138,8 +138,6 @@ final class AuthUserPasswordHash {
 ///
 /// Manages an Appwrite user.
 final class AppwriteAuthUser extends Resource {
-  static const String tfType = 'appwrite_auth_user';
-
   AppwriteAuthUser(
     super.localName, {
     TfArg<String>? email,
@@ -178,6 +176,8 @@ final class AppwriteAuthUser extends Resource {
              'password_hash': TfArg.literal(passwordHash.encode()),
          },
        );
+
+  static const String tfType = 'appwrite_auth_user';
 
   @override
   Set<String> get sensitiveFields => _appwriteAuthUserSensitive;

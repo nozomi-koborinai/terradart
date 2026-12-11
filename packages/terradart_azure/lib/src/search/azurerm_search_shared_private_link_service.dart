@@ -7,8 +7,6 @@ const Set<String> _azurermSearchSharedPrivateLinkServiceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_search_shared_private_link_service`.
 final class AzurermSearchSharedPrivateLinkService extends Resource {
-  static const String tfType = 'azurerm_search_shared_private_link_service';
-
   AzurermSearchSharedPrivateLinkService(
     super.localName, {
     required TfArg<String> name,
@@ -30,6 +28,8 @@ final class AzurermSearchSharedPrivateLinkService extends Resource {
            'target_resource_id': targetResourceId,
          },
        );
+
+  static const String tfType = 'azurerm_search_shared_private_link_service';
 
   @override
   Set<String> get sensitiveFields =>

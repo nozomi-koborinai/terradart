@@ -35,8 +35,6 @@ final class IapTunnelDestGroupIamMemberCondition {
 
 /// Factory wrapper for `google_iap_tunnel_dest_group_iam_member`.
 final class GoogleIapTunnelDestGroupIamMember extends Resource {
-  static const String tfType = 'google_iap_tunnel_dest_group_iam_member';
-
   GoogleIapTunnelDestGroupIamMember(
     super.localName, {
     required RefTo<GoogleIapTunnelDestGroup> destGroup,
@@ -61,6 +59,8 @@ final class GoogleIapTunnelDestGroupIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_iap_tunnel_dest_group_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

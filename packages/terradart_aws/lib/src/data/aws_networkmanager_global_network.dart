@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../networkmanager/aws_networkmanager_global_network.dart';
 
 /// Sensitive field paths for `aws_networkmanager_global_network`.
@@ -8,8 +9,6 @@ const Set<String> _awsNetworkmanagerGlobalNetworkSensitive = <String>{};
 
 /// Factory wrapper for `aws_networkmanager_global_network`.
 final class DataAwsNetworkmanagerGlobalNetwork extends Data {
-  static const String tfType = 'aws_networkmanager_global_network';
-
   DataAwsNetworkmanagerGlobalNetwork(
     super.localName, {
     required TfArg<String> globalNetworkId,
@@ -22,13 +21,15 @@ final class DataAwsNetworkmanagerGlobalNetwork extends Data {
          argMap: {'global_network_id': globalNetworkId, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_networkmanager_global_network';
+
   @override
   Set<String> get sensitiveFields => _awsNetworkmanagerGlobalNetworkSensitive;
 
   /// A reference to the `aws_networkmanager_global_network` this data source reads, for
   /// arguments typed `RefTo<AwsNetworkmanagerGlobalNetwork>`.
   RefTo<AwsNetworkmanagerGlobalNetwork> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsNetworkmanagerGlobalNetwork>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

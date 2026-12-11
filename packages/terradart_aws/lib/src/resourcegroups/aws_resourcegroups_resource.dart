@@ -7,8 +7,6 @@ const Set<String> _awsResourcegroupsResourceSensitive = <String>{};
 
 /// Factory wrapper for `aws_resourcegroups_resource`.
 final class AwsResourcegroupsResource extends Resource {
-  static const String tfType = 'aws_resourcegroups_resource';
-
   AwsResourcegroupsResource(
     super.localName, {
     required TfArg<String> groupArn,
@@ -26,6 +24,8 @@ final class AwsResourcegroupsResource extends Resource {
            'resource_arn': resourceArn,
          },
        );
+
+  static const String tfType = 'aws_resourcegroups_resource';
 
   @override
   Set<String> get sensitiveFields => _awsResourcegroupsResourceSensitive;

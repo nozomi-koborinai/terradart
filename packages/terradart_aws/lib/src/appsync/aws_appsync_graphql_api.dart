@@ -444,8 +444,6 @@ extension type const AppsyncGraphqlApiDefaultAction._(TfArg<String> _)
 
 /// Factory wrapper for `aws_appsync_graphql_api`.
 final class AwsAppsyncGraphqlApi extends Resource {
-  static const String tfType = 'aws_appsync_graphql_api';
-
   AwsAppsyncGraphqlApi(
     super.localName, {
     AppsyncGraphqlApiType? apiType,
@@ -508,6 +506,8 @@ final class AwsAppsyncGraphqlApi extends Resource {
              'user_pool_config': TfArg.literal(userPoolConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_appsync_graphql_api';
 
   @override
   Set<String> get sensitiveFields => _awsAppsyncGraphqlApiSensitive;

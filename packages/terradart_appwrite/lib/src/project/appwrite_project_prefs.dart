@@ -15,8 +15,6 @@ const Set<String> _appwriteProjectPrefsSensitive = <String>{};
 /// destroying it empties it. Use one per project: two would overwrite each
 /// other. Requires Appwrite 2.7.0 or later.
 final class AppwriteProjectPrefs extends Resource {
-  static const String tfType = 'appwrite_project_prefs';
-
   AppwriteProjectPrefs(
     super.localName, {
     required TfArg<String> prefs,
@@ -29,6 +27,8 @@ final class AppwriteProjectPrefs extends Resource {
          terraformType: tfType,
          argMap: {'prefs': prefs, 'project_id': ?projectId?.encodeAs('id')},
        );
+
+  static const String tfType = 'appwrite_project_prefs';
 
   @override
   Set<String> get sensitiveFields => _appwriteProjectPrefsSensitive;

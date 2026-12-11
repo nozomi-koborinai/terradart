@@ -250,9 +250,6 @@ final class AccessContextManagerServicePerimeterEgressPolicyMethodSelectors {
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleAccessContextManagerServicePerimeterEgressPolicy
     extends Resource {
-  static const String tfType =
-      'google_access_context_manager_service_perimeter_egress_policy';
-
   GoogleAccessContextManagerServicePerimeterEgressPolicy(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -275,6 +272,9 @@ final class GoogleAccessContextManagerServicePerimeterEgressPolicy
            if (egressTo != null) 'egress_to': TfArg.literal(egressTo.encode()),
          },
        );
+
+  static const String tfType =
+      'google_access_context_manager_service_perimeter_egress_policy';
 
   @override
   Set<String> get sensitiveFields =>

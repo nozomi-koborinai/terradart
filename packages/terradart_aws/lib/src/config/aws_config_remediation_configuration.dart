@@ -88,8 +88,6 @@ final class ConfigRemediationConfigurationParameter {
 
 /// Factory wrapper for `aws_config_remediation_configuration`.
 final class AwsConfigRemediationConfiguration extends Resource {
-  static const String tfType = 'aws_config_remediation_configuration';
-
   AwsConfigRemediationConfiguration(
     super.localName, {
     TfArg<bool>? automatic,
@@ -127,6 +125,8 @@ final class AwsConfigRemediationConfiguration extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_config_remediation_configuration';
 
   @override
   Set<String> get sensitiveFields =>

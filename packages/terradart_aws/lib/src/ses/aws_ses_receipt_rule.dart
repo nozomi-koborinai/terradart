@@ -271,8 +271,6 @@ final class SesReceiptRuleWorkmailAction {
 
 /// Factory wrapper for `aws_ses_receipt_rule`.
 final class AwsSesReceiptRule extends Resource {
-  static const String tfType = 'aws_ses_receipt_rule';
-
   AwsSesReceiptRule(
     super.localName, {
     TfArg<String>? after,
@@ -333,6 +331,8 @@ final class AwsSesReceiptRule extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_ses_receipt_rule';
 
   @override
   Set<String> get sensitiveFields => _awsSesReceiptRuleSensitive;

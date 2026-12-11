@@ -14,8 +14,6 @@ const Set<String> _googleTagsTagKeyIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleTagsTagKeyIamMember] for single-principal grants.
 final class GoogleTagsTagKeyIamPolicy extends Resource {
-  static const String tfType = 'google_tags_tag_key_iam_policy';
-
   GoogleTagsTagKeyIamPolicy(
     super.localName, {
     required RefTo<GoogleTagsTagKey> tagKey,
@@ -28,6 +26,8 @@ final class GoogleTagsTagKeyIamPolicy extends Resource {
          terraformType: tfType,
          argMap: {'tag_key': tagKey.encodeAs('id'), 'policy_data': policyData},
        );
+
+  static const String tfType = 'google_tags_tag_key_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleTagsTagKeyIamPolicySensitive;

@@ -46,8 +46,6 @@ final class FirebaseExtensionsInstanceConfig {
 ///
 /// An Instance is an installation of an Extension into a user's project.
 final class GoogleFirebaseExtensionsInstance extends Resource {
-  static const String tfType = 'google_firebase_extensions_instance';
-
   GoogleFirebaseExtensionsInstance(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -67,6 +65,8 @@ final class GoogleFirebaseExtensionsInstance extends Resource {
            'config': TfArg.literal(config.encode()),
          },
        );
+
+  static const String tfType = 'google_firebase_extensions_instance';
 
   @override
   Set<String> get sensitiveFields => _googleFirebaseExtensionsInstanceSensitive;

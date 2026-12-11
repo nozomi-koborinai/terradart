@@ -15,8 +15,6 @@ const Set<String> _googleDesignCenterSpaceIamPolicySensitive = <String>{};
 /// made outside this stack. Prefer the additive
 /// `google_design_center_space_iam_member` for single grants.
 final class GoogleDesignCenterSpaceIamPolicy extends Resource {
-  static const String tfType = 'google_design_center_space_iam_policy';
-
   GoogleDesignCenterSpaceIamPolicy(
     super.localName, {
     TfArg<String>? location,
@@ -36,6 +34,8 @@ final class GoogleDesignCenterSpaceIamPolicy extends Resource {
            'space_id': space.encodeAs('space_id'),
          },
        );
+
+  static const String tfType = 'google_design_center_space_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleDesignCenterSpaceIamPolicySensitive;

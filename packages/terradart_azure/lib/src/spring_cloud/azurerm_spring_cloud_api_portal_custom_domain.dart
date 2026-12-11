@@ -10,8 +10,6 @@ const Set<String> _azurermSpringCloudApiPortalCustomDomainSensitive =
 ///
 /// Manages a Spring Cloud API Portal Domain.
 final class AzurermSpringCloudApiPortalCustomDomain extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_api_portal_custom_domain';
-
   AzurermSpringCloudApiPortalCustomDomain(
     super.localName, {
     required TfArg<String> name,
@@ -29,6 +27,8 @@ final class AzurermSpringCloudApiPortalCustomDomain extends Resource {
            'thumbprint': ?thumbprint,
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_api_portal_custom_domain';
 
   @override
   Set<String> get sensitiveFields =>

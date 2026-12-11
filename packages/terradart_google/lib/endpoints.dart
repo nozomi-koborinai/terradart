@@ -7,6 +7,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/google_endpoints_service_consumers_iam_policy.dart'
     show DataGoogleEndpointsServiceConsumersIamPolicy;
 export 'src/data/google_endpoints_service_iam_policy.dart'

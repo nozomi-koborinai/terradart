@@ -23,8 +23,6 @@ extension type const OracleAutonomousDatabaseBackupType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_oracle_autonomous_database_backup`.
 final class AzurermOracleAutonomousDatabaseBackup extends Resource {
-  static const String tfType = 'azurerm_oracle_autonomous_database_backup';
-
   AzurermOracleAutonomousDatabaseBackup(
     super.localName, {
     required TfArg<String> autonomousDatabaseId,
@@ -44,6 +42,8 @@ final class AzurermOracleAutonomousDatabaseBackup extends Resource {
            'type': ?type,
          },
        );
+
+  static const String tfType = 'azurerm_oracle_autonomous_database_backup';
 
   @override
   Set<String> get sensitiveFields =>

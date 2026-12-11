@@ -394,8 +394,6 @@ extension type const NetappVolumeProtocol._(TfArg<String> _)
 ///
 /// Manages a NetApp Volume.
 final class AzurermNetappVolume extends Resource {
-  static const String tfType = 'azurerm_netapp_volume';
-
   AzurermNetappVolume(
     super.localName, {
     NetappVolumeAcceptGrowCapacityPoolForShortTermCloneSplit?
@@ -498,6 +496,8 @@ final class AzurermNetappVolume extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_netapp_volume';
 
   @override
   Set<String> get sensitiveFields => _azurermNetappVolumeSensitive;

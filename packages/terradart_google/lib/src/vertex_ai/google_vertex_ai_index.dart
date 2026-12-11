@@ -275,8 +275,6 @@ final class VertexAiIndexTreeAhConfig {
 /// );
 /// ```
 final class GoogleVertexAiIndex extends Resource {
-  static const String tfType = 'google_vertex_ai_index';
-
   GoogleVertexAiIndex(
     super.localName, {
     required TfArg<String> displayName,
@@ -307,6 +305,8 @@ final class GoogleVertexAiIndex extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_vertex_ai_index';
 
   @override
   Set<String> get sensitiveFields => _googleVertexAiIndexSensitive;

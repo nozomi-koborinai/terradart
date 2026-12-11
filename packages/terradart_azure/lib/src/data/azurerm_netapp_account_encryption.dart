@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../netapp/azurerm_netapp_account_encryption.dart';
 
 /// Sensitive field paths for `azurerm_netapp_account_encryption`.
@@ -8,8 +9,6 @@ const Set<String> _azurermNetappAccountEncryptionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_netapp_account_encryption`.
 final class DataAzurermNetappAccountEncryption extends Data {
-  static const String tfType = 'azurerm_netapp_account_encryption';
-
   DataAzurermNetappAccountEncryption(
     super.localName, {
     required TfArg<String> netappAccountId,
@@ -21,13 +20,15 @@ final class DataAzurermNetappAccountEncryption extends Data {
          argMap: {'netapp_account_id': netappAccountId},
        );
 
+  static const String tfType = 'azurerm_netapp_account_encryption';
+
   @override
   Set<String> get sensitiveFields => _azurermNetappAccountEncryptionSensitive;
 
   /// A reference to the `azurerm_netapp_account_encryption` this data source reads, for
   /// arguments typed `RefTo<AzurermNetappAccountEncryption>`.
   RefTo<AzurermNetappAccountEncryption> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermNetappAccountEncryption>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../vmwareengine/google_vmwareengine_network_policy.dart';
 
 /// Sensitive field paths for `google_vmwareengine_network_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleVmwareengineNetworkPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleVmwareengineNetworkPolicy extends Data {
-  static const String tfType = 'google_vmwareengine_network_policy';
-
   DataGoogleVmwareengineNetworkPolicy(
     super.localName, {
     required TfArg<String> location,
@@ -26,13 +25,15 @@ final class DataGoogleVmwareengineNetworkPolicy extends Data {
          argMap: {'location': location, 'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_vmwareengine_network_policy';
+
   @override
   Set<String> get sensitiveFields => _googleVmwareengineNetworkPolicySensitive;
 
   /// A reference to the `google_vmwareengine_network_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleVmwareengineNetworkPolicy>`.
   RefTo<GoogleVmwareengineNetworkPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleVmwareengineNetworkPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

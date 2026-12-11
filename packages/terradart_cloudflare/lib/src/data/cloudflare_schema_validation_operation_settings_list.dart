@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_schema_validation_operation_settings_list`.
@@ -14,9 +15,6 @@ const Set<String> _cloudflareSchemaValidationOperationSettingsListSensitive =
 /// - `Account API Gateway` - `Account API Gateway Read` - `Domain API Gateway`
 /// - `Domain API Gateway Read`
 final class DataCloudflareSchemaValidationOperationSettingsList extends Data {
-  static const String tfType =
-      'cloudflare_schema_validation_operation_settings_list';
-
   DataCloudflareSchemaValidationOperationSettingsList(
     super.localName, {
     TfArg<num>? maxItems,
@@ -28,6 +26,9 @@ final class DataCloudflareSchemaValidationOperationSettingsList extends Data {
          terraformType: tfType,
          argMap: {'max_items': ?maxItems, 'zone_id': ?zoneId?.encodeAs('id')},
        );
+
+  static const String tfType =
+      'cloudflare_schema_validation_operation_settings_list';
 
   @override
   Set<String> get sensitiveFields =>

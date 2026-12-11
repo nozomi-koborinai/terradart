@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../vmwareengine/google_vmwareengine_subnet.dart';
 
 /// Sensitive field paths for `google_vmwareengine_subnet`.
@@ -11,8 +12,6 @@ const Set<String> _googleVmwareengineSubnetSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleVmwareengineSubnet extends Data {
-  static const String tfType = 'google_vmwareengine_subnet';
-
   DataGoogleVmwareengineSubnet(
     super.localName, {
     required TfArg<String> name,
@@ -22,13 +21,14 @@ final class DataGoogleVmwareengineSubnet extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name, 'parent': parent});
 
+  static const String tfType = 'google_vmwareengine_subnet';
+
   @override
   Set<String> get sensitiveFields => _googleVmwareengineSubnetSensitive;
 
   /// A reference to the `google_vmwareengine_subnet` this data source reads, for
   /// arguments typed `RefTo<GoogleVmwareengineSubnet>`.
-  RefTo<GoogleVmwareengineSubnet> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleVmwareengineSubnet> get ref => refAs<GoogleVmwareengineSubnet>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

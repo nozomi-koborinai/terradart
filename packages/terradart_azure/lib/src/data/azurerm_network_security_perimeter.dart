@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../network/azurerm_network_security_perimeter.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermNetworkSecurityPerimeterSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_network_security_perimeter`.
 final class DataAzurermNetworkSecurityPerimeter extends Data {
-  static const String tfType = 'azurerm_network_security_perimeter';
-
   DataAzurermNetworkSecurityPerimeter(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataAzurermNetworkSecurityPerimeter extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_network_security_perimeter';
+
   @override
   Set<String> get sensitiveFields => _azurermNetworkSecurityPerimeterSensitive;
 
   /// A reference to the `azurerm_network_security_perimeter` this data source reads, for
   /// arguments typed `RefTo<AzurermNetworkSecurityPerimeter>`.
   RefTo<AzurermNetworkSecurityPerimeter> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermNetworkSecurityPerimeter>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../notifications/cloudflare_notification_policy.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../notifications/cloudflare_notification_policy.dart';
 
 /// Sensitive field paths for `cloudflare_notification_policy`.
 const Set<String> _cloudflareNotificationPolicySensitive = <String>{};
@@ -15,8 +16,6 @@ const Set<String> _cloudflareNotificationPolicySensitive = <String>{};
 /// - `Notifications Write` - `Observability Read` - `Observability Write` -
 /// `Zero Trust: PII Read`
 final class DataCloudflareNotificationPolicy extends Data {
-  static const String tfType = 'cloudflare_notification_policy';
-
   DataCloudflareNotificationPolicy(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -32,13 +31,15 @@ final class DataCloudflareNotificationPolicy extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_notification_policy';
+
   @override
   Set<String> get sensitiveFields => _cloudflareNotificationPolicySensitive;
 
   /// A reference to the `cloudflare_notification_policy` this data source reads, for
   /// arguments typed `RefTo<CloudflareNotificationPolicy>`.
   RefTo<CloudflareNotificationPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareNotificationPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

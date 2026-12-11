@@ -85,8 +85,6 @@ final class DnsManagedZoneIamMemberCondition {
 /// );
 /// ```
 final class GoogleDnsManagedZoneIamMember extends Resource {
-  static const String tfType = 'google_dns_managed_zone_iam_member';
-
   GoogleDnsManagedZoneIamMember(
     super.localName, {
     required RefTo<GoogleDnsManagedZone> managedZone,
@@ -109,6 +107,8 @@ final class GoogleDnsManagedZoneIamMember extends Resource {
            'project': ?(project ?? managedZone.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dns_managed_zone_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleDnsManagedZoneIamMemberSensitive;

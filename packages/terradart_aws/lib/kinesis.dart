@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_kinesis_firehose_delivery_stream.dart'
     show DataAwsKinesisFirehoseDeliveryStream;
 export 'src/data/aws_kinesis_stream.dart' show DataAwsKinesisStream;

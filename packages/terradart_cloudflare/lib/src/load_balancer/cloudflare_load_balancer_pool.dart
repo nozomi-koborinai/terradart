@@ -284,8 +284,6 @@ final class LoadBalancerPoolHeader {
 /// - `Load Balancing: Monitors and Pools Read` - `Load Balancing: Monitors and
 /// Pools Write`
 final class CloudflareLoadBalancerPool extends Resource {
-  static const String tfType = 'cloudflare_load_balancer_pool';
-
   CloudflareLoadBalancerPool(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -332,6 +330,8 @@ final class CloudflareLoadBalancerPool extends Resource {
            'origins': TfArg.literal([for (final e in origins) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_load_balancer_pool';
 
   @override
   Set<String> get sensitiveFields => _cloudflareLoadBalancerPoolSensitive;

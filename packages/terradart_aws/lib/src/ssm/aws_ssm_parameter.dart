@@ -162,8 +162,6 @@ final class SsmParameterValueWo extends SsmParameterValue {
 
 /// Factory wrapper for `aws_ssm_parameter`.
 final class AwsSsmParameter extends Resource {
-  static const String tfType = 'aws_ssm_parameter';
-
   AwsSsmParameter(
     super.localName, {
     TfArg<String>? allowedPattern,
@@ -201,6 +199,8 @@ final class AwsSsmParameter extends Resource {
            'value_wo_version': ?valueWoVersion,
          },
        );
+
+  static const String tfType = 'aws_ssm_parameter';
 
   @override
   Set<String> get sensitiveFields => _awsSsmParameterSensitive;

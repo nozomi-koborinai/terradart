@@ -136,8 +136,6 @@ final class VertexAiEndpointPscAutomationConfigs {
 /// );
 /// ```
 final class GoogleVertexAiEndpoint extends Resource {
-  static const String tfType = 'google_vertex_ai_endpoint';
-
   GoogleVertexAiEndpoint(
     super.localName, {
     required TfArg<String> name,
@@ -185,6 +183,8 @@ final class GoogleVertexAiEndpoint extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_vertex_ai_endpoint';
 
   @override
   Set<String> get sensitiveFields => _googleVertexAiEndpointSensitive;

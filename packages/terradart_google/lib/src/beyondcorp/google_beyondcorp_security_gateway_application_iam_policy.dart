@@ -17,9 +17,6 @@ _googleBeyondcorpSecurityGatewayApplicationIamPolicySensitive = <String>{};
 /// outside Terraform. Prefer [GoogleBeyondcorpSecurityGatewayApplicationIamMember] for single-principal grants.
 final class GoogleBeyondcorpSecurityGatewayApplicationIamPolicy
     extends Resource {
-  static const String tfType =
-      'google_beyondcorp_security_gateway_application_iam_policy';
-
   GoogleBeyondcorpSecurityGatewayApplicationIamPolicy(
     super.localName, {
     TfArg<String>? securityGatewayId,
@@ -41,6 +38,9 @@ final class GoogleBeyondcorpSecurityGatewayApplicationIamPolicy
            'project': ?(project ?? application.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_beyondcorp_security_gateway_application_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

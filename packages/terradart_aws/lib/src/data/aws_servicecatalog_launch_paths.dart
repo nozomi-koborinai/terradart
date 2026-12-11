@@ -7,8 +7,6 @@ const Set<String> _awsServicecatalogLaunchPathsSensitive = <String>{};
 
 /// Factory wrapper for `aws_servicecatalog_launch_paths`.
 final class DataAwsServicecatalogLaunchPaths extends Data {
-  static const String tfType = 'aws_servicecatalog_launch_paths';
-
   DataAwsServicecatalogLaunchPaths(
     super.localName, {
     TfArg<String>? acceptLanguage,
@@ -25,6 +23,8 @@ final class DataAwsServicecatalogLaunchPaths extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_servicecatalog_launch_paths';
 
   @override
   Set<String> get sensitiveFields => _awsServicecatalogLaunchPathsSensitive;

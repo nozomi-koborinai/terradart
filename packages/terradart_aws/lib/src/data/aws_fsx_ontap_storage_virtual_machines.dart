@@ -28,8 +28,6 @@ final class DataFsxOntapStorageVirtualMachinesFilter {
 
 /// Factory wrapper for `aws_fsx_ontap_storage_virtual_machines`.
 final class DataAwsFsxOntapStorageVirtualMachines extends Data {
-  static const String tfType = 'aws_fsx_ontap_storage_virtual_machines';
-
   DataAwsFsxOntapStorageVirtualMachines(
     super.localName, {
     TfArg<String>? region,
@@ -45,6 +43,8 @@ final class DataAwsFsxOntapStorageVirtualMachines extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_fsx_ontap_storage_virtual_machines';
 
   @override
   Set<String> get sensitiveFields =>

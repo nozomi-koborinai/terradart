@@ -121,8 +121,6 @@ final class FirewallVirtualHub {
 ///
 /// Manages an Azure Firewall.
 final class AzurermFirewall extends Resource {
-  static const String tfType = 'azurerm_firewall';
-
   AzurermFirewall(
     super.localName, {
     TfArg<bool>? dnsProxyEnabled,
@@ -171,6 +169,8 @@ final class AzurermFirewall extends Resource {
              'virtual_hub': TfArg.literal(virtualHub.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_firewall';
 
   @override
   Set<String> get sensitiveFields => _azurermFirewallSensitive;

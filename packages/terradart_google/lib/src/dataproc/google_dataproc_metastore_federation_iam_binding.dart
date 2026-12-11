@@ -43,9 +43,6 @@ final class DataprocMetastoreFederationIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleDataprocMetastoreFederationIamMember] for additive grants.
 final class GoogleDataprocMetastoreFederationIamBinding extends Resource {
-  static const String tfType =
-      'google_dataproc_metastore_federation_iam_binding';
-
   GoogleDataprocMetastoreFederationIamBinding(
     super.localName, {
     required RefTo<GoogleDataprocMetastoreFederation> federation,
@@ -70,6 +67,9 @@ final class GoogleDataprocMetastoreFederationIamBinding extends Resource {
            'project': ?(project ?? federation.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_dataproc_metastore_federation_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

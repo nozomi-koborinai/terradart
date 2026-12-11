@@ -248,8 +248,6 @@ final class GlueCatalogTableOptimizerRetentionConfigurationIcebergConfiguration 
 
 /// Factory wrapper for `aws_glue_catalog_table_optimizer`.
 final class AwsGlueCatalogTableOptimizer extends Resource {
-  static const String tfType = 'aws_glue_catalog_table_optimizer';
-
   AwsGlueCatalogTableOptimizer(
     super.localName, {
     required TfArg<String> catalogId,
@@ -276,6 +274,8 @@ final class AwsGlueCatalogTableOptimizer extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_glue_catalog_table_optimizer';
 
   @override
   Set<String> get sensitiveFields => _awsGlueCatalogTableOptimizerSensitive;

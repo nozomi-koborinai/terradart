@@ -28,8 +28,6 @@ extension type const ContentScanningValue._(TfArg<String> _)
 /// - `Account WAF Read` - `Account WAF Write` - `Zone WAF Read` - `Zone WAF
 /// Write`
 final class CloudflareContentScanning extends Resource {
-  static const String tfType = 'cloudflare_content_scanning';
-
   CloudflareContentScanning(
     super.localName, {
     required ContentScanningValue value,
@@ -42,6 +40,8 @@ final class CloudflareContentScanning extends Resource {
          terraformType: tfType,
          argMap: {'value': value, 'zone_id': zoneId.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_content_scanning';
 
   @override
   Set<String> get sensitiveFields => _cloudflareContentScanningSensitive;

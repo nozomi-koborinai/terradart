@@ -38,8 +38,6 @@ final class DataBedrockagentAgentVersionsGuardrailConfiguration {
 
 /// Factory wrapper for `aws_bedrockagent_agent_versions`.
 final class DataAwsBedrockagentAgentVersions extends Data {
-  static const String tfType = 'aws_bedrockagent_agent_versions';
-
   DataAwsBedrockagentAgentVersions(
     super.localName, {
     required TfArg<String> agentId,
@@ -60,6 +58,8 @@ final class DataAwsBedrockagentAgentVersions extends Data {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrockagent_agent_versions';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockagentAgentVersionsSensitive;

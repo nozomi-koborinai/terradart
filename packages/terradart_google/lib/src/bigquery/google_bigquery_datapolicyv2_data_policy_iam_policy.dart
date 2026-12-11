@@ -17,9 +17,6 @@ const Set<String> _googleBigqueryDatapolicyv2DataPolicyIamPolicySensitive =
 /// [GoogleBigqueryDatapolicyv2DataPolicyIamMember] when an additive grant is
 /// enough.
 final class GoogleBigqueryDatapolicyv2DataPolicyIamPolicy extends Resource {
-  static const String tfType =
-      'google_bigquery_datapolicyv2_data_policy_iam_policy';
-
   GoogleBigqueryDatapolicyv2DataPolicyIamPolicy(
     super.localName, {
     required RefTo<GoogleBigqueryDatapolicyv2DataPolicy> dataPolicy,
@@ -39,6 +36,9 @@ final class GoogleBigqueryDatapolicyv2DataPolicyIamPolicy extends Resource {
            'project': ?(project ?? dataPolicy.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_bigquery_datapolicyv2_data_policy_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

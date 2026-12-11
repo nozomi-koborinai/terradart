@@ -48,8 +48,6 @@ const Set<String> _googleTagsLocationTagBindingSensitive = <String>{};
 /// );
 /// ```
 final class GoogleTagsLocationTagBinding extends Resource {
-  static const String tfType = 'google_tags_location_tag_binding';
-
   GoogleTagsLocationTagBinding(
     super.localName, {
     required TfArg<String> parent,
@@ -69,6 +67,8 @@ final class GoogleTagsLocationTagBinding extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_tags_location_tag_binding';
 
   @override
   Set<String> get sensitiveFields => _googleTagsLocationTagBindingSensitive;

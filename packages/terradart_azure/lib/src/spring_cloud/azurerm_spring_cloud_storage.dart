@@ -11,8 +11,6 @@ const Set<String> _azurermSpringCloudStorageSensitive = <String>{};
 ///
 /// Manages a Spring Cloud Storage.
 final class AzurermSpringCloudStorage extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_storage';
-
   AzurermSpringCloudStorage(
     super.localName, {
     required TfArg<String> name,
@@ -32,6 +30,8 @@ final class AzurermSpringCloudStorage extends Resource {
            'storage_account_name': storageAccountName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_storage';
 
   @override
   Set<String> get sensitiveFields => _azurermSpringCloudStorageSensitive;

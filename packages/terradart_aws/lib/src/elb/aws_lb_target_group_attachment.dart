@@ -7,8 +7,6 @@ const Set<String> _awsLbTargetGroupAttachmentSensitive = <String>{};
 
 /// Factory wrapper for `aws_lb_target_group_attachment`.
 final class AwsLbTargetGroupAttachment extends Resource {
-  static const String tfType = 'aws_lb_target_group_attachment';
-
   AwsLbTargetGroupAttachment(
     super.localName, {
     TfArg<String>? availabilityZone,
@@ -32,6 +30,8 @@ final class AwsLbTargetGroupAttachment extends Resource {
            'target_id': targetId,
          },
        );
+
+  static const String tfType = 'aws_lb_target_group_attachment';
 
   @override
   Set<String> get sensitiveFields => _awsLbTargetGroupAttachmentSensitive;

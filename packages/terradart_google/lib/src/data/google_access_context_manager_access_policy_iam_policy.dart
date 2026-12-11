@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../access_context_manager/google_access_context_manager_access_policy_iam_policy.dart';
 
 /// Sensitive field paths for `google_access_context_manager_access_policy_iam_policy`.
@@ -12,9 +13,6 @@ const Set<String> _googleAccessContextManagerAccessPolicyIamPolicySensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleAccessContextManagerAccessPolicyIamPolicy extends Data {
-  static const String tfType =
-      'google_access_context_manager_access_policy_iam_policy';
-
   DataGoogleAccessContextManagerAccessPolicyIamPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -23,6 +21,9 @@ final class DataGoogleAccessContextManagerAccessPolicyIamPolicy extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name});
 
+  static const String tfType =
+      'google_access_context_manager_access_policy_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleAccessContextManagerAccessPolicyIamPolicySensitive;
@@ -30,7 +31,7 @@ final class DataGoogleAccessContextManagerAccessPolicyIamPolicy extends Data {
   /// A reference to the `google_access_context_manager_access_policy_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleAccessContextManagerAccessPolicyIamPolicy>`.
   RefTo<GoogleAccessContextManagerAccessPolicyIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleAccessContextManagerAccessPolicyIamPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

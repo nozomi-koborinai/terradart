@@ -7,8 +7,6 @@ const Set<String> _googleTagsTagBindingCollectionSensitive = <String>{};
 
 /// Factory wrapper for `google_tags_tag_binding_collection`.
 final class GoogleTagsTagBindingCollection extends Resource {
-  static const String tfType = 'google_tags_tag_binding_collection';
-
   GoogleTagsTagBindingCollection(
     super.localName, {
     required TfArg<String> fullResourceName,
@@ -26,6 +24,8 @@ final class GoogleTagsTagBindingCollection extends Resource {
            'tags': tags,
          },
        );
+
+  static const String tfType = 'google_tags_tag_binding_collection';
 
   @override
   Set<String> get sensitiveFields => _googleTagsTagBindingCollectionSensitive;

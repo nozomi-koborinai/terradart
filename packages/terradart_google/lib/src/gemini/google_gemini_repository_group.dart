@@ -40,8 +40,6 @@ final class GeminiRepositoryGroupRepositories {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleGeminiRepositoryGroup extends Resource {
-  static const String tfType = 'google_gemini_repository_group';
-
   GoogleGeminiRepositoryGroup(
     super.localName, {
     required RefTo<GoogleGeminiCodeRepositoryIndex> codeRepositoryIndex,
@@ -71,6 +69,8 @@ final class GoogleGeminiRepositoryGroup extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'google_gemini_repository_group';
 
   @override
   Set<String> get sensitiveFields => _googleGeminiRepositoryGroupSensitive;

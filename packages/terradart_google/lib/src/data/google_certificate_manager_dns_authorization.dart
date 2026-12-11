@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../certificate_manager/google_certificate_manager_dns_authorization.dart';
 
 /// Sensitive field paths for `google_certificate_manager_dns_authorization`.
@@ -12,8 +13,6 @@ const Set<String> _googleCertificateManagerDnsAuthorizationSensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleCertificateManagerDnsAuthorization extends Data {
-  static const String tfType = 'google_certificate_manager_dns_authorization';
-
   DataGoogleCertificateManagerDnsAuthorization(
     super.localName, {
     required TfArg<String> domain,
@@ -33,6 +32,8 @@ final class DataGoogleCertificateManagerDnsAuthorization extends Data {
          },
        );
 
+  static const String tfType = 'google_certificate_manager_dns_authorization';
+
   @override
   Set<String> get sensitiveFields =>
       _googleCertificateManagerDnsAuthorizationSensitive;
@@ -40,7 +41,7 @@ final class DataGoogleCertificateManagerDnsAuthorization extends Data {
   /// A reference to the `google_certificate_manager_dns_authorization` this data source reads, for
   /// arguments typed `RefTo<GoogleCertificateManagerDnsAuthorization>`.
   RefTo<GoogleCertificateManagerDnsAuthorization> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleCertificateManagerDnsAuthorization>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

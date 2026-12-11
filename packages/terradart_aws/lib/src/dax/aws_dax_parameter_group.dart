@@ -25,8 +25,6 @@ final class DaxParameterGroupParameters {
 
 /// Factory wrapper for `aws_dax_parameter_group`.
 final class AwsDaxParameterGroup extends Resource {
-  static const String tfType = 'aws_dax_parameter_group';
-
   AwsDaxParameterGroup(
     super.localName, {
     TfArg<String>? description,
@@ -49,6 +47,8 @@ final class AwsDaxParameterGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_dax_parameter_group';
 
   @override
   Set<String> get sensitiveFields => _awsDaxParameterGroupSensitive;

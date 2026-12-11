@@ -8,9 +8,6 @@ const Set<String> _awsNetworkmanagerCustomerGatewayAssociationSensitive =
 
 /// Factory wrapper for `aws_networkmanager_customer_gateway_association`.
 final class AwsNetworkmanagerCustomerGatewayAssociation extends Resource {
-  static const String tfType =
-      'aws_networkmanager_customer_gateway_association';
-
   AwsNetworkmanagerCustomerGatewayAssociation(
     super.localName, {
     required TfArg<String> customerGatewayArn,
@@ -30,6 +27,9 @@ final class AwsNetworkmanagerCustomerGatewayAssociation extends Resource {
            'link_id': ?linkId,
          },
        );
+
+  static const String tfType =
+      'aws_networkmanager_customer_gateway_association';
 
   @override
   Set<String> get sensitiveFields =>

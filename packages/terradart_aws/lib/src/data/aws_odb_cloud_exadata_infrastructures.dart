@@ -7,8 +7,6 @@ const Set<String> _awsOdbCloudExadataInfrastructuresSensitive = <String>{};
 
 /// Factory wrapper for `aws_odb_cloud_exadata_infrastructures`.
 final class DataAwsOdbCloudExadataInfrastructures extends Data {
-  static const String tfType = 'aws_odb_cloud_exadata_infrastructures';
-
   DataAwsOdbCloudExadataInfrastructures(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsOdbCloudExadataInfrastructures extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_odb_cloud_exadata_infrastructures';
 
   @override
   Set<String> get sensitiveFields =>

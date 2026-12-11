@@ -7,8 +7,6 @@ const Set<String> _azurermOracleAutonomousDatabaseBackupsSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_oracle_autonomous_database_backups`.
 final class DataAzurermOracleAutonomousDatabaseBackups extends Data {
-  static const String tfType = 'azurerm_oracle_autonomous_database_backups';
-
   DataAzurermOracleAutonomousDatabaseBackups(
     super.localName, {
     required TfArg<String> autonomousDatabaseId,
@@ -19,6 +17,8 @@ final class DataAzurermOracleAutonomousDatabaseBackups extends Data {
          terraformType: tfType,
          argMap: {'autonomous_database_id': autonomousDatabaseId},
        );
+
+  static const String tfType = 'azurerm_oracle_autonomous_database_backups';
 
   @override
   Set<String> get sensitiveFields =>

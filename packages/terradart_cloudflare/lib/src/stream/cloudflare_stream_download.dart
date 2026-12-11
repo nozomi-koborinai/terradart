@@ -14,8 +14,6 @@ const Set<String> _cloudflareStreamDownloadSensitive = <String>{};
 /// - `AI Search Index Engine` - `Stream Metadata Read` - `Stream Read` -
 /// `Stream Write`
 final class CloudflareStreamDownload extends Resource {
-  static const String tfType = 'cloudflare_stream_download';
-
   CloudflareStreamDownload(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -31,6 +29,8 @@ final class CloudflareStreamDownload extends Resource {
            'identifier': identifier,
          },
        );
+
+  static const String tfType = 'cloudflare_stream_download';
 
   @override
   Set<String> get sensitiveFields => _cloudflareStreamDownloadSensitive;

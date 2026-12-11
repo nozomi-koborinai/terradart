@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_internet_gateway.dart';
 
 /// Sensitive field paths for `aws_internet_gateway`.
@@ -26,8 +27,6 @@ final class DataInternetGatewayFilter {
 
 /// Factory wrapper for `aws_internet_gateway`.
 final class DataAwsInternetGateway extends Data {
-  static const String tfType = 'aws_internet_gateway';
-
   DataAwsInternetGateway(
     super.localName, {
     TfArg<String>? internetGatewayId,
@@ -48,13 +47,14 @@ final class DataAwsInternetGateway extends Data {
          },
        );
 
+  static const String tfType = 'aws_internet_gateway';
+
   @override
   Set<String> get sensitiveFields => _awsInternetGatewaySensitive;
 
   /// A reference to the `aws_internet_gateway` this data source reads, for
   /// arguments typed `RefTo<AwsInternetGateway>`.
-  RefTo<AwsInternetGateway> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsInternetGateway> get ref => refAs<AwsInternetGateway>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

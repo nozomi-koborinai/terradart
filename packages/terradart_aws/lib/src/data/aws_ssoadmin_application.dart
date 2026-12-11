@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ssoadmin/aws_ssoadmin_application.dart';
 
 /// Sensitive field paths for `aws_ssoadmin_application`.
@@ -8,8 +9,6 @@ const Set<String> _awsSsoadminApplicationSensitive = <String>{};
 
 /// Factory wrapper for `aws_ssoadmin_application`.
 final class DataAwsSsoadminApplication extends Data {
-  static const String tfType = 'aws_ssoadmin_application';
-
   DataAwsSsoadminApplication(
     super.localName, {
     required TfArg<String> applicationArn,
@@ -22,13 +21,14 @@ final class DataAwsSsoadminApplication extends Data {
          argMap: {'application_arn': applicationArn, 'region': ?region},
        );
 
+  static const String tfType = 'aws_ssoadmin_application';
+
   @override
   Set<String> get sensitiveFields => _awsSsoadminApplicationSensitive;
 
   /// A reference to the `aws_ssoadmin_application` this data source reads, for
   /// arguments typed `RefTo<AwsSsoadminApplication>`.
-  RefTo<AwsSsoadminApplication> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsSsoadminApplication> get ref => refAs<AwsSsoadminApplication>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

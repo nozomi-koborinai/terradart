@@ -78,8 +78,6 @@ final class CodeconnectionsHostVpcConfiguration {
 
 /// Factory wrapper for `aws_codeconnections_host`.
 final class AwsCodeconnectionsHost extends Resource {
-  static const String tfType = 'aws_codeconnections_host';
-
   AwsCodeconnectionsHost(
     super.localName, {
     required TfArg<String> name,
@@ -106,6 +104,8 @@ final class AwsCodeconnectionsHost extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_codeconnections_host';
 
   @override
   Set<String> get sensitiveFields => _awsCodeconnectionsHostSensitive;

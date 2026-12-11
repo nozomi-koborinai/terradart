@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../workbench/google_workbench_instance_iam_policy.dart';
 
 /// Sensitive field paths for `google_workbench_instance_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleWorkbenchInstanceIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleWorkbenchInstanceIamPolicy extends Data {
-  static const String tfType = 'google_workbench_instance_iam_policy';
-
   DataGoogleWorkbenchInstanceIamPolicy(
     super.localName, {
     TfArg<String>? location,
@@ -26,13 +25,15 @@ final class DataGoogleWorkbenchInstanceIamPolicy extends Data {
          argMap: {'location': ?location, 'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_workbench_instance_iam_policy';
+
   @override
   Set<String> get sensitiveFields => _googleWorkbenchInstanceIamPolicySensitive;
 
   /// A reference to the `google_workbench_instance_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleWorkbenchInstanceIamPolicy>`.
   RefTo<GoogleWorkbenchInstanceIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleWorkbenchInstanceIamPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

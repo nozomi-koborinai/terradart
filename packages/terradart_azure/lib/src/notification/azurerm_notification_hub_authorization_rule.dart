@@ -17,8 +17,6 @@ const Set<String> _azurermNotificationHubAuthorizationRuleSensitive = <String>{
 /// Manages an Authorization Rule associated with a Notification Hub within a
 /// Notification Hub Namespace.
 final class AzurermNotificationHubAuthorizationRule extends Resource {
-  static const String tfType = 'azurerm_notification_hub_authorization_rule';
-
   AzurermNotificationHubAuthorizationRule(
     super.localName, {
     TfArg<bool>? listen,
@@ -44,6 +42,8 @@ final class AzurermNotificationHubAuthorizationRule extends Resource {
            'send': ?send,
          },
        );
+
+  static const String tfType = 'azurerm_notification_hub_authorization_rule';
 
   @override
   Set<String> get sensitiveFields =>

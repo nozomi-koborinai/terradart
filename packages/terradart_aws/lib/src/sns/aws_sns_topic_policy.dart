@@ -7,8 +7,6 @@ const Set<String> _awsSnsTopicPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_sns_topic_policy`.
 final class AwsSnsTopicPolicy extends Resource {
-  static const String tfType = 'aws_sns_topic_policy';
-
   AwsSnsTopicPolicy(
     super.localName, {
     required TfArg<String> arn,
@@ -22,6 +20,8 @@ final class AwsSnsTopicPolicy extends Resource {
          terraformType: tfType,
          argMap: {'arn': arn, 'policy': policy, 'region': ?region},
        );
+
+  static const String tfType = 'aws_sns_topic_policy';
 
   @override
   Set<String> get sensitiveFields => _awsSnsTopicPolicySensitive;

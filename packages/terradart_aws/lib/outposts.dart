@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_outposts_asset.dart' show DataAwsOutpostsAsset;
 export 'src/data/aws_outposts_assets.dart' show DataAwsOutpostsAssets;
 export 'src/data/aws_outposts_outpost.dart' show DataAwsOutpostsOutpost;

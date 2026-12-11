@@ -67,8 +67,6 @@ final class FluidRelayServerIdentity {
 
 /// Factory wrapper for `azurerm_fluid_relay_server`.
 final class AzurermFluidRelayServer extends Resource {
-  static const String tfType = 'azurerm_fluid_relay_server';
-
   AzurermFluidRelayServer(
     super.localName, {
     required TfArg<String> location,
@@ -95,6 +93,8 @@ final class AzurermFluidRelayServer extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_fluid_relay_server';
 
   @override
   Set<String> get sensitiveFields => _azurermFluidRelayServerSensitive;

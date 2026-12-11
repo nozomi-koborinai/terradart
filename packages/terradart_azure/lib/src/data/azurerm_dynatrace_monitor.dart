@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dynatrace/azurerm_dynatrace_monitor.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermDynatraceMonitorSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_dynatrace_monitor`.
 final class DataAzurermDynatraceMonitor extends Data {
-  static const String tfType = 'azurerm_dynatrace_monitor';
-
   DataAzurermDynatraceMonitor(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,14 @@ final class DataAzurermDynatraceMonitor extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_dynatrace_monitor';
+
   @override
   Set<String> get sensitiveFields => _azurermDynatraceMonitorSensitive;
 
   /// A reference to the `azurerm_dynatrace_monitor` this data source reads, for
   /// arguments typed `RefTo<AzurermDynatraceMonitor>`.
-  RefTo<AzurermDynatraceMonitor> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermDynatraceMonitor> get ref => refAs<AzurermDynatraceMonitor>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

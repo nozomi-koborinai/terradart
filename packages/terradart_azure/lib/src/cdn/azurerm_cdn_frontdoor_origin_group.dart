@@ -95,8 +95,6 @@ final class CdnFrontdoorOriginGroupLoadBalancing {
 ///
 /// Manages a Front Door (standard/premium) Origin Group.
 final class AzurermCdnFrontdoorOriginGroup extends Resource {
-  static const String tfType = 'azurerm_cdn_frontdoor_origin_group';
-
   AzurermCdnFrontdoorOriginGroup(
     super.localName, {
     required TfArg<String> cdnFrontdoorProfileId,
@@ -122,6 +120,8 @@ final class AzurermCdnFrontdoorOriginGroup extends Resource {
            'load_balancing': TfArg.literal(loadBalancing.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_cdn_frontdoor_origin_group';
 
   @override
   Set<String> get sensitiveFields => _azurermCdnFrontdoorOriginGroupSensitive;

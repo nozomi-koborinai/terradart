@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_device_settings.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_device_settings.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_device_settings`.
 const Set<String> _cloudflareZeroTrustDeviceSettingsSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_zero_trust_device_settings`.
 final class DataCloudflareZeroTrustDeviceSettings extends Data {
-  static const String tfType = 'cloudflare_zero_trust_device_settings';
-
   DataCloudflareZeroTrustDeviceSettings(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -22,6 +21,8 @@ final class DataCloudflareZeroTrustDeviceSettings extends Data {
          argMap: {'account_id': ?accountId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_zero_trust_device_settings';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustDeviceSettingsSensitive;
@@ -29,7 +30,7 @@ final class DataCloudflareZeroTrustDeviceSettings extends Data {
   /// A reference to the `cloudflare_zero_trust_device_settings` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustDeviceSettings>`.
   RefTo<CloudflareZeroTrustDeviceSettings> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustDeviceSettings>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

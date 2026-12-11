@@ -75,8 +75,6 @@ extension type const CognitiveAccountConnectionEntraIdCategory._(
 
 /// Factory wrapper for `azurerm_cognitive_account_connection_entra_id`.
 final class AzurermCognitiveAccountConnectionEntraId extends Resource {
-  static const String tfType = 'azurerm_cognitive_account_connection_entra_id';
-
   AzurermCognitiveAccountConnectionEntraId(
     super.localName, {
     required CognitiveAccountConnectionEntraIdCategory category,
@@ -98,6 +96,8 @@ final class AzurermCognitiveAccountConnectionEntraId extends Resource {
            'target': target,
          },
        );
+
+  static const String tfType = 'azurerm_cognitive_account_connection_entra_id';
 
   @override
   Set<String> get sensitiveFields =>

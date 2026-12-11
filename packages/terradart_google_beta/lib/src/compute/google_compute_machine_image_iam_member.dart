@@ -2,8 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart' show IamPrincipal;
+
 import '../compute/google_compute_machine_image.dart'
     show GoogleComputeMachineImage;
 
@@ -36,8 +36,6 @@ final class ComputeMachineImageIamMemberCondition {
 
 /// Factory wrapper for `google_compute_machine_image_iam_member`.
 final class GoogleComputeMachineImageIamMember extends Resource {
-  static const String tfType = 'google_compute_machine_image_iam_member';
-
   GoogleComputeMachineImageIamMember(
     super.localName, {
     required RefTo<GoogleComputeMachineImage> machineImage,
@@ -60,6 +58,8 @@ final class GoogleComputeMachineImageIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_compute_machine_image_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

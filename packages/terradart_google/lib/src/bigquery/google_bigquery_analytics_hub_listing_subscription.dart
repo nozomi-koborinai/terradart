@@ -469,9 +469,6 @@ final class BigqueryAnalyticsHubListingSubscriptionRetryPolicy {
 ///
 /// A Bigquery Analytics Hub listing subscription
 final class GoogleBigqueryAnalyticsHubListingSubscription extends Resource {
-  static const String tfType =
-      'google_bigquery_analytics_hub_listing_subscription';
-
   GoogleBigqueryAnalyticsHubListingSubscription(
     super.localName, {
     required TfArg<String> dataExchangeId,
@@ -493,6 +490,9 @@ final class GoogleBigqueryAnalyticsHubListingSubscription extends Resource {
            ...destination.argMap,
          },
        );
+
+  static const String tfType =
+      'google_bigquery_analytics_hub_listing_subscription';
 
   @override
   Set<String> get sensitiveFields =>

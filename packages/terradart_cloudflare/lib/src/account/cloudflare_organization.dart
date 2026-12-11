@@ -67,8 +67,6 @@ final class OrganizationProfile {
 /// section lists its supported authentication methods, with **Accepted
 /// Permissions** where applicable.
 final class CloudflareOrganization extends Resource {
-  static const String tfType = 'cloudflare_organization';
-
   CloudflareOrganization(
     super.localName, {
     required TfArg<String> name,
@@ -88,6 +86,8 @@ final class CloudflareOrganization extends Resource {
            if (profile != null) 'profile': TfArg.literal(profile.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_organization';
 
   @override
   Set<String> get sensitiveFields => _cloudflareOrganizationSensitive;

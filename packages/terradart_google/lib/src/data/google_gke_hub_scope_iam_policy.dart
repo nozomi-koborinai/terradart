@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../container/google_gke_hub_scope_iam_policy.dart';
 
 /// Sensitive field paths for `google_gke_hub_scope_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleGkeHubScopeIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleGkeHubScopeIamPolicy extends Data {
-  static const String tfType = 'google_gke_hub_scope_iam_policy';
-
   DataGoogleGkeHubScopeIamPolicy(
     super.localName, {
     TfArg<String>? project,
@@ -25,13 +24,15 @@ final class DataGoogleGkeHubScopeIamPolicy extends Data {
          argMap: {'project': ?project, 'scope_id': scopeId},
        );
 
+  static const String tfType = 'google_gke_hub_scope_iam_policy';
+
   @override
   Set<String> get sensitiveFields => _googleGkeHubScopeIamPolicySensitive;
 
   /// A reference to the `google_gke_hub_scope_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleGkeHubScopeIamPolicy>`.
   RefTo<GoogleGkeHubScopeIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleGkeHubScopeIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

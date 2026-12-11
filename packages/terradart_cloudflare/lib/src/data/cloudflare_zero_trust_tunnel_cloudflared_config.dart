@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_tunnel_cloudflared_config.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_tunnel_cloudflared_config.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_tunnel_cloudflared_config`.
 const Set<String> _cloudflareZeroTrustTunnelCloudflaredConfigSensitive =
@@ -18,9 +19,6 @@ const Set<String> _cloudflareZeroTrustTunnelCloudflaredConfigSensitive =
 /// `Connectivity Directory Admin` - `Connectivity Directory Bind` -
 /// `Connectivity Directory Read`
 final class DataCloudflareZeroTrustTunnelCloudflaredConfig extends Data {
-  static const String tfType =
-      'cloudflare_zero_trust_tunnel_cloudflared_config';
-
   DataCloudflareZeroTrustTunnelCloudflaredConfig(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -36,6 +34,9 @@ final class DataCloudflareZeroTrustTunnelCloudflaredConfig extends Data {
          },
        );
 
+  static const String tfType =
+      'cloudflare_zero_trust_tunnel_cloudflared_config';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustTunnelCloudflaredConfigSensitive;
@@ -43,7 +44,7 @@ final class DataCloudflareZeroTrustTunnelCloudflaredConfig extends Data {
   /// A reference to the `cloudflare_zero_trust_tunnel_cloudflared_config` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustTunnelCloudflaredConfig>`.
   RefTo<CloudflareZeroTrustTunnelCloudflaredConfig> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustTunnelCloudflaredConfig>();
 
   /// Reference to `created_at` attribute.
   TfRef<String> get createdAt => TfRef.attribute<String>(this, 'created_at');

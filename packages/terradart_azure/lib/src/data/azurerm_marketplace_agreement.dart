@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../marketplace/azurerm_marketplace_agreement.dart';
 
 /// Sensitive field paths for `azurerm_marketplace_agreement`.
@@ -11,8 +12,6 @@ const Set<String> _azurermMarketplaceAgreementSensitive = <String>{};
 /// Uses this data source to access information about an existing Marketplace
 /// Agreement.
 final class DataAzurermMarketplaceAgreement extends Data {
-  static const String tfType = 'azurerm_marketplace_agreement';
-
   DataAzurermMarketplaceAgreement(
     super.localName, {
     required TfArg<String> offer,
@@ -26,13 +25,15 @@ final class DataAzurermMarketplaceAgreement extends Data {
          argMap: {'offer': offer, 'plan': plan, 'publisher': publisher},
        );
 
+  static const String tfType = 'azurerm_marketplace_agreement';
+
   @override
   Set<String> get sensitiveFields => _azurermMarketplaceAgreementSensitive;
 
   /// A reference to the `azurerm_marketplace_agreement` this data source reads, for
   /// arguments typed `RefTo<AzurermMarketplaceAgreement>`.
   RefTo<AzurermMarketplaceAgreement> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermMarketplaceAgreement>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

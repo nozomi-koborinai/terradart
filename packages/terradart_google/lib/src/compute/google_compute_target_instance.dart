@@ -35,8 +35,6 @@ extension type const ComputeTargetInstanceNatPolicy._(TfArg<String> _)
 /// forwarding rule) for traffic. [natPolicy] currently only supports
 /// `NO_NAT`.
 final class GoogleComputeTargetInstance extends Resource {
-  static const String tfType = 'google_compute_target_instance';
-
   GoogleComputeTargetInstance(
     super.localName, {
     required TfArg<String> name,
@@ -62,6 +60,8 @@ final class GoogleComputeTargetInstance extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_target_instance';
 
   @override
   Set<String> get sensitiveFields => _googleComputeTargetInstanceSensitive;

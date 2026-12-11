@@ -21,8 +21,6 @@ const Set<String> _googleBackupDrServiceConfigSensitive = <String>{};
 ///
 /// Enable `backupdr.googleapis.com` via [GoogleProjectService] before apply.
 final class GoogleBackupDrServiceConfig extends Resource {
-  static const String tfType = 'google_backup_dr_service_config';
-
   GoogleBackupDrServiceConfig(
     super.localName, {
     required TfArg<String> location,
@@ -40,6 +38,8 @@ final class GoogleBackupDrServiceConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_backup_dr_service_config';
 
   @override
   Set<String> get sensitiveFields => _googleBackupDrServiceConfigSensitive;

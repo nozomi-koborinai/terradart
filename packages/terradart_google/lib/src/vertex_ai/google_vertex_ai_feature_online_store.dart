@@ -208,8 +208,6 @@ final class VertexAiFeatureOnlineStoreEncryptionSpec {
 /// );
 /// ```
 final class GoogleVertexAiFeatureOnlineStore extends Resource {
-  static const String tfType = 'google_vertex_ai_feature_online_store';
-
   GoogleVertexAiFeatureOnlineStore(
     super.localName, {
     required TfArg<String> name,
@@ -244,6 +242,8 @@ final class GoogleVertexAiFeatureOnlineStore extends Resource {
              'encryption_spec': TfArg.literal(encryptionSpec.encode()),
          },
        );
+
+  static const String tfType = 'google_vertex_ai_feature_online_store';
 
   @override
   Set<String> get sensitiveFields => _googleVertexAiFeatureOnlineStoreSensitive;

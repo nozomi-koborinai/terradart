@@ -2,7 +2,6 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show GoogleVertexAiFeatureGroup, IamPrincipal;
 
@@ -35,8 +34,6 @@ final class VertexAiFeatureGroupIamMemberCondition {
 
 /// Factory wrapper for `google_vertex_ai_feature_group_iam_member`.
 final class GoogleVertexAiFeatureGroupIamMember extends Resource {
-  static const String tfType = 'google_vertex_ai_feature_group_iam_member';
-
   GoogleVertexAiFeatureGroupIamMember(
     super.localName, {
     required RefTo<GoogleVertexAiFeatureGroup> featureGroup,
@@ -61,6 +58,8 @@ final class GoogleVertexAiFeatureGroupIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_vertex_ai_feature_group_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

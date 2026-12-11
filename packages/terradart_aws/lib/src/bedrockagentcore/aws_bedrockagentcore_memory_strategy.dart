@@ -557,8 +557,6 @@ final class BedrockagentcoreMemoryStrategyReflectionConfiguration {
 
 /// Factory wrapper for `aws_bedrockagentcore_memory_strategy`.
 final class AwsBedrockagentcoreMemoryStrategy extends Resource {
-  static const String tfType = 'aws_bedrockagentcore_memory_strategy';
-
   AwsBedrockagentcoreMemoryStrategy(
     super.localName, {
     TfArg<String>? description,
@@ -602,6 +600,8 @@ final class AwsBedrockagentcoreMemoryStrategy extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrockagentcore_memory_strategy';
 
   @override
   Set<String> get sensitiveFields =>

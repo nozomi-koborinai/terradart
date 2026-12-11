@@ -10,8 +10,6 @@ const Set<String> _googleFirebaseStorageDefaultBucketSensitive = <String>{};
 /// A resource that manages the creation of the default Google Cloud Storage
 /// bucket for a Firebase project.
 final class GoogleFirebaseStorageDefaultBucket extends Resource {
-  static const String tfType = 'google_firebase_storage_default_bucket';
-
   GoogleFirebaseStorageDefaultBucket(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -29,6 +27,8 @@ final class GoogleFirebaseStorageDefaultBucket extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_firebase_storage_default_bucket';
 
   @override
   Set<String> get sensitiveFields =>

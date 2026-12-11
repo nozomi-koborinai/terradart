@@ -7,8 +7,6 @@ const Set<String> _awsNetworkmanagerGlobalNetworksSensitive = <String>{};
 
 /// Factory wrapper for `aws_networkmanager_global_networks`.
 final class DataAwsNetworkmanagerGlobalNetworks extends Data {
-  static const String tfType = 'aws_networkmanager_global_networks';
-
   DataAwsNetworkmanagerGlobalNetworks(
     super.localName, {
     TfArg<Map<String, String>>? tags,
@@ -16,6 +14,8 @@ final class DataAwsNetworkmanagerGlobalNetworks extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'tags': ?tags});
+
+  static const String tfType = 'aws_networkmanager_global_networks';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkmanagerGlobalNetworksSensitive;

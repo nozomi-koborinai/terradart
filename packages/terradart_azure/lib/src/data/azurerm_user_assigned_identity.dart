@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../identity/azurerm_user_assigned_identity.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermUserAssignedIdentitySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_user_assigned_identity`.
 final class DataAzurermUserAssignedIdentity extends Data {
-  static const String tfType = 'azurerm_user_assigned_identity';
-
   DataAzurermUserAssignedIdentity(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataAzurermUserAssignedIdentity extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_user_assigned_identity';
+
   @override
   Set<String> get sensitiveFields => _azurermUserAssignedIdentitySensitive;
 
   /// A reference to the `azurerm_user_assigned_identity` this data source reads, for
   /// arguments typed `RefTo<AzurermUserAssignedIdentity>`.
   RefTo<AzurermUserAssignedIdentity> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermUserAssignedIdentity>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

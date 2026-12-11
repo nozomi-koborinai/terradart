@@ -141,8 +141,6 @@ final class WafWebAclOverrideAction {
 
 /// Factory wrapper for `aws_waf_web_acl`.
 final class AwsWafWebAcl extends Resource {
-  static const String tfType = 'aws_waf_web_acl';
-
   AwsWafWebAcl(
     super.localName, {
     required TfArg<String> metricName,
@@ -170,6 +168,8 @@ final class AwsWafWebAcl extends Resource {
              'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_waf_web_acl';
 
   @override
   Set<String> get sensitiveFields => _awsWafWebAclSensitive;

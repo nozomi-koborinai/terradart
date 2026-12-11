@@ -7,8 +7,6 @@ const Set<String> _awsWafRegexPatternSetSensitive = <String>{};
 
 /// Factory wrapper for `aws_waf_regex_pattern_set`.
 final class AwsWafRegexPatternSet extends Resource {
-  static const String tfType = 'aws_waf_regex_pattern_set';
-
   AwsWafRegexPatternSet(
     super.localName, {
     required TfArg<String> name,
@@ -21,6 +19,8 @@ final class AwsWafRegexPatternSet extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'regex_pattern_strings': ?regexPatternStrings},
        );
+
+  static const String tfType = 'aws_waf_regex_pattern_set';
 
   @override
   Set<String> get sensitiveFields => _awsWafRegexPatternSetSensitive;

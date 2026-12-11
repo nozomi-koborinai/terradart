@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_custom_ssls`.
@@ -52,8 +53,6 @@ extension type const DataCustomSslsStatus._(TfArg<String> _)
 /// - `Access: Mutual TLS Certificates Read` - `Access: Mutual TLS Certificates
 /// Write` - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class DataCloudflareCustomSsls extends Data {
-  static const String tfType = 'cloudflare_custom_ssls';
-
   DataCloudflareCustomSsls(
     super.localName, {
     DataCustomSslsMatch? match,
@@ -72,6 +71,8 @@ final class DataCloudflareCustomSsls extends Data {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_custom_ssls';
 
   @override
   Set<String> get sensitiveFields => _cloudflareCustomSslsSensitive;

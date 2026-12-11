@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../s3/aws_s3_bucket_replication_configuration.dart';
+
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3/aws_s3_bucket_replication_configuration.dart';
 
 /// Sensitive field paths for `aws_s3_bucket_replication_configuration`.
 const Set<String> _awsS3BucketReplicationConfigurationSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3_bucket_replication_configuration`.
 final class DataAwsS3BucketReplicationConfiguration extends Data {
-  static const String tfType = 'aws_s3_bucket_replication_configuration';
-
   DataAwsS3BucketReplicationConfiguration(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -23,6 +22,8 @@ final class DataAwsS3BucketReplicationConfiguration extends Data {
          argMap: {'bucket': bucket.encodeAs('id'), 'region': ?region},
        );
 
+  static const String tfType = 'aws_s3_bucket_replication_configuration';
+
   @override
   Set<String> get sensitiveFields =>
       _awsS3BucketReplicationConfigurationSensitive;
@@ -30,7 +31,7 @@ final class DataAwsS3BucketReplicationConfiguration extends Data {
   /// A reference to the `aws_s3_bucket_replication_configuration` this data source reads, for
   /// arguments typed `RefTo<AwsS3BucketReplicationConfiguration>`.
   RefTo<AwsS3BucketReplicationConfiguration> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsS3BucketReplicationConfiguration>();
 
   /// Reference to `role` attribute.
   TfRef<String> get role => TfRef.attribute<String>(this, 'role');

@@ -39,9 +39,6 @@ final class NetworkServicesMulticastGroupConsumerActivationLogConfig {
 /// billed from activation. **Never** wire into apply-smoke.
 final class GoogleNetworkServicesMulticastGroupConsumerActivation
     extends Resource {
-  static const String tfType =
-      'google_network_services_multicast_group_consumer_activation';
-
   GoogleNetworkServicesMulticastGroupConsumerActivation(
     super.localName, {
     required TfArg<String> location,
@@ -73,6 +70,9 @@ final class GoogleNetworkServicesMulticastGroupConsumerActivation
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType =
+      'google_network_services_multicast_group_consumer_activation';
 
   @override
   Set<String> get sensitiveFields =>

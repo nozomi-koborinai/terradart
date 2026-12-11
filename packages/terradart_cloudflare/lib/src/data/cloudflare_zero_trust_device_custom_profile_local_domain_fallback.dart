@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_device_custom_profile_local_domain_fallback.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_device_custom_profile_local_domain_fallback.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_device_custom_profile_local_domain_fallback`.
 const Set<String>
@@ -12,9 +13,6 @@ _cloudflareZeroTrustDeviceCustomProfileLocalDomainFallbackSensitive =
 /// Factory wrapper for `cloudflare_zero_trust_device_custom_profile_local_domain_fallback`.
 final class DataCloudflareZeroTrustDeviceCustomProfileLocalDomainFallback
     extends Data {
-  static const String tfType =
-      'cloudflare_zero_trust_device_custom_profile_local_domain_fallback';
-
   DataCloudflareZeroTrustDeviceCustomProfileLocalDomainFallback(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -30,6 +28,9 @@ final class DataCloudflareZeroTrustDeviceCustomProfileLocalDomainFallback
          },
        );
 
+  static const String tfType =
+      'cloudflare_zero_trust_device_custom_profile_local_domain_fallback';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustDeviceCustomProfileLocalDomainFallbackSensitive;
@@ -37,7 +38,7 @@ final class DataCloudflareZeroTrustDeviceCustomProfileLocalDomainFallback
   /// A reference to the `cloudflare_zero_trust_device_custom_profile_local_domain_fallback` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustDeviceCustomProfileLocalDomainFallback>`.
   RefTo<CloudflareZeroTrustDeviceCustomProfileLocalDomainFallback> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustDeviceCustomProfileLocalDomainFallback>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

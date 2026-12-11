@@ -38,8 +38,6 @@ final class AutomationConnectionTypeField {
 
 /// Factory wrapper for `azurerm_automation_connection_type`.
 final class AzurermAutomationConnectionType extends Resource {
-  static const String tfType = 'azurerm_automation_connection_type';
-
   AzurermAutomationConnectionType(
     super.localName, {
     required TfArg<String> automationAccountName,
@@ -61,6 +59,8 @@ final class AzurermAutomationConnectionType extends Resource {
            'field': TfArg.literal([for (final e in field) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_automation_connection_type';
 
   @override
   Set<String> get sensitiveFields => _azurermAutomationConnectionTypeSensitive;

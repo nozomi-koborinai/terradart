@@ -1063,8 +1063,6 @@ final class OsConfigV2PolicyOrchestratorResourceHierarchySelector {
 /// );
 /// ```
 final class GoogleOsConfigV2PolicyOrchestrator extends Resource {
-  static const String tfType = 'google_os_config_v2_policy_orchestrator';
-
   GoogleOsConfigV2PolicyOrchestrator(
     super.localName, {
     required TfArg<String> policyOrchestratorId,
@@ -1098,6 +1096,8 @@ final class GoogleOsConfigV2PolicyOrchestrator extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_os_config_v2_policy_orchestrator';
 
   @override
   Set<String> get sensitiveFields =>

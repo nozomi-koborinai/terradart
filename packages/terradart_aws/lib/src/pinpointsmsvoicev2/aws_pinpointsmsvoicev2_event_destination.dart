@@ -470,8 +470,6 @@ final class Pinpointsmsvoicev2EventDestinationSnsDestination {
 
 /// Factory wrapper for `aws_pinpointsmsvoicev2_event_destination`.
 final class AwsPinpointsmsvoicev2EventDestination extends Resource {
-  static const String tfType = 'aws_pinpointsmsvoicev2_event_destination';
-
   AwsPinpointsmsvoicev2EventDestination(
     super.localName, {
     required TfArg<String> configurationSetName,
@@ -496,6 +494,8 @@ final class AwsPinpointsmsvoicev2EventDestination extends Resource {
            ...target.argMap,
          },
        );
+
+  static const String tfType = 'aws_pinpointsmsvoicev2_event_destination';
 
   @override
   Set<String> get sensitiveFields =>

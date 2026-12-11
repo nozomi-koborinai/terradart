@@ -84,8 +84,6 @@ final class LogAnalyticsLinkedServiceWriteAccessId
 ///
 /// Manages a Log Analytics Linked Service.
 final class AzurermLogAnalyticsLinkedService extends Resource {
-  static const String tfType = 'azurerm_log_analytics_linked_service';
-
   AzurermLogAnalyticsLinkedService(
     super.localName, {
     required LogAnalyticsLinkedServiceAccessId accessId,
@@ -103,6 +101,8 @@ final class AzurermLogAnalyticsLinkedService extends Resource {
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType = 'azurerm_log_analytics_linked_service';
 
   @override
   Set<String> get sensitiveFields => _azurermLogAnalyticsLinkedServiceSensitive;

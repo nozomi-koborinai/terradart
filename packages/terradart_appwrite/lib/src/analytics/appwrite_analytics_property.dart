@@ -12,8 +12,6 @@ const Set<String> _appwriteAnalyticsPropertySensitive = <String>{};
 /// Manages an analytics property on an Appwrite Cloud project: one website, app
 /// or agent whose events the project collects.
 final class AppwriteAnalyticsProperty extends Resource {
-  static const String tfType = 'appwrite_analytics_property';
-
   AppwriteAnalyticsProperty(
     super.localName, {
     TfArg<List<String>>? allowedOrigins,
@@ -39,6 +37,8 @@ final class AppwriteAnalyticsProperty extends Resource {
            'type': ?type,
          },
        );
+
+  static const String tfType = 'appwrite_analytics_property';
 
   @override
   Set<String> get sensitiveFields => _appwriteAnalyticsPropertySensitive;

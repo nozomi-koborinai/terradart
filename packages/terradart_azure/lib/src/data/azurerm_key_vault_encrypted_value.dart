@@ -38,8 +38,6 @@ extension type const DataKeyVaultEncryptedValueAlgorithm._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_key_vault_encrypted_value`.
 final class DataAzurermKeyVaultEncryptedValue extends Data {
-  static const String tfType = 'azurerm_key_vault_encrypted_value';
-
   DataAzurermKeyVaultEncryptedValue(
     super.localName, {
     required DataKeyVaultEncryptedValueAlgorithm algorithm,
@@ -58,6 +56,8 @@ final class DataAzurermKeyVaultEncryptedValue extends Data {
            'plain_text_value': ?plainTextValue,
          },
        );
+
+  static const String tfType = 'azurerm_key_vault_encrypted_value';
 
   @override
   Set<String> get sensitiveFields => _azurermKeyVaultEncryptedValueSensitive;

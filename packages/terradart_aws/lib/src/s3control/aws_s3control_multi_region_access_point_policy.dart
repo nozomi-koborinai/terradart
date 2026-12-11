@@ -29,8 +29,6 @@ final class S3controlMultiRegionAccessPointPolicyDetails {
 
 /// Factory wrapper for `aws_s3control_multi_region_access_point_policy`.
 final class AwsS3controlMultiRegionAccessPointPolicy extends Resource {
-  static const String tfType = 'aws_s3control_multi_region_access_point_policy';
-
   AwsS3controlMultiRegionAccessPointPolicy(
     super.localName, {
     TfArg<String>? accountId,
@@ -48,6 +46,8 @@ final class AwsS3controlMultiRegionAccessPointPolicy extends Resource {
            'details': TfArg.literal(details.encode()),
          },
        );
+
+  static const String tfType = 'aws_s3control_multi_region_access_point_policy';
 
   @override
   Set<String> get sensitiveFields =>

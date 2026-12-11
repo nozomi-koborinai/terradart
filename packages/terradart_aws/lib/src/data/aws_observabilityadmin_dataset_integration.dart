@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../observabilityadmin/aws_observabilityadmin_dataset_integration.dart';
 
 /// Sensitive field paths for `aws_observabilityadmin_dataset_integration`.
@@ -9,8 +10,6 @@ const Set<String> _awsObservabilityadminDatasetIntegrationSensitive =
 
 /// Factory wrapper for `aws_observabilityadmin_dataset_integration`.
 final class DataAwsObservabilityadminDatasetIntegration extends Data {
-  static const String tfType = 'aws_observabilityadmin_dataset_integration';
-
   DataAwsObservabilityadminDatasetIntegration(
     super.localName, {
     TfArg<String>? region,
@@ -19,6 +18,8 @@ final class DataAwsObservabilityadminDatasetIntegration extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
 
+  static const String tfType = 'aws_observabilityadmin_dataset_integration';
+
   @override
   Set<String> get sensitiveFields =>
       _awsObservabilityadminDatasetIntegrationSensitive;
@@ -26,7 +27,7 @@ final class DataAwsObservabilityadminDatasetIntegration extends Data {
   /// A reference to the `aws_observabilityadmin_dataset_integration` this data source reads, for
   /// arguments typed `RefTo<AwsObservabilityadminDatasetIntegration>`.
   RefTo<AwsObservabilityadminDatasetIntegration> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsObservabilityadminDatasetIntegration>();
 
   /// Reference to `arn` attribute.
   TfRef<String> get arn => TfRef.attribute<String>(this, 'arn');

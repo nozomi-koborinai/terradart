@@ -47,8 +47,6 @@ extension type const Ec2TransitGatewayPeeringAttachmentDynamicRouting._(
 
 /// Factory wrapper for `aws_ec2_transit_gateway_peering_attachment`.
 final class AwsEc2TransitGatewayPeeringAttachment extends Resource {
-  static const String tfType = 'aws_ec2_transit_gateway_peering_attachment';
-
   AwsEc2TransitGatewayPeeringAttachment(
     super.localName, {
     TfArg<String>? peerAccountId,
@@ -74,6 +72,8 @@ final class AwsEc2TransitGatewayPeeringAttachment extends Resource {
            if (options != null) 'options': TfArg.literal(options.encode()),
          },
        );
+
+  static const String tfType = 'aws_ec2_transit_gateway_peering_attachment';
 
   @override
   Set<String> get sensitiveFields =>

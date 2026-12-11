@@ -41,8 +41,6 @@ final class TagsTagKeyIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleTagsTagKeyIamMember] for additive grants.
 final class GoogleTagsTagKeyIamBinding extends Resource {
-  static const String tfType = 'google_tags_tag_key_iam_binding';
-
   GoogleTagsTagKeyIamBinding(
     super.localName, {
     required RefTo<GoogleTagsTagKey> tagKey,
@@ -63,6 +61,8 @@ final class GoogleTagsTagKeyIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_tags_tag_key_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleTagsTagKeyIamBindingSensitive;

@@ -90,8 +90,6 @@ final class ZeroTrustCasbWebhookHeaders {
 /// its data. `signingSecret` is used only with the `HMAC-Signing`
 /// authentication type; it and the header values are sensitive.
 final class CloudflareZeroTrustCasbWebhook extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_casb_webhook';
-
   CloudflareZeroTrustCasbWebhook(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -118,6 +116,8 @@ final class CloudflareZeroTrustCasbWebhook extends Resource {
            'status': ?status,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_casb_webhook';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustCasbWebhookSensitive;

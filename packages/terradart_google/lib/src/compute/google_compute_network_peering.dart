@@ -56,8 +56,6 @@ extension type const ComputeNetworkPeeringUpdateStrategy._(TfArg<String> _)
 
 /// Factory wrapper for `google_compute_network_peering`.
 final class GoogleComputeNetworkPeering extends Resource {
-  static const String tfType = 'google_compute_network_peering';
-
   GoogleComputeNetworkPeering(
     super.localName, {
     required TfArg<String> name,
@@ -91,6 +89,8 @@ final class GoogleComputeNetworkPeering extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_compute_network_peering';
 
   @override
   Set<String> get sensitiveFields => _googleComputeNetworkPeeringSensitive;

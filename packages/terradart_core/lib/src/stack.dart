@@ -9,14 +9,14 @@ import 'data.dart';
 import 'duplicate_resource_error.dart';
 import 'module_call.dart';
 import 'resource.dart';
-import 'tf_arg.dart';
-import 'tf_moved.dart';
-import 'tf_output.dart';
-import 'tf_variable.dart';
 import 'synth/app_exports_emitter.dart';
 import 'synth/stack_synth.dart';
 import 'synth/stack_validator.dart';
 import 'synth/synth_issue.dart';
+import 'tf_arg.dart';
+import 'tf_moved.dart';
+import 'tf_output.dart';
+import 'tf_variable.dart';
 
 /// Lightweight backend hook. Core ships `GcsBackend`, `S3Backend`,
 /// `AzurermBackend`, and `LocalBackend`; anything else implements this

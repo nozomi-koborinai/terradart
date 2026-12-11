@@ -43,8 +43,6 @@ extension type const VirtualHubSecurityPartnerProviderSecurityProviderName._(
 /// Manages a Security Partner Provider which could be associated with Virtual
 /// Hub.
 final class AzurermVirtualHubSecurityPartnerProvider extends Resource {
-  static const String tfType = 'azurerm_virtual_hub_security_partner_provider';
-
   AzurermVirtualHubSecurityPartnerProvider(
     super.localName, {
     required TfArg<String> location,
@@ -69,6 +67,8 @@ final class AzurermVirtualHubSecurityPartnerProvider extends Resource {
            'virtual_hub_id': ?virtualHubId,
          },
        );
+
+  static const String tfType = 'azurerm_virtual_hub_security_partner_provider';
 
   @override
   Set<String> get sensitiveFields =>

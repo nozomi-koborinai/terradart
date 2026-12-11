@@ -125,8 +125,6 @@ extension type const RdsClusterParameterGroupApplyMethod._(TfArg<String> _)
 
 /// Factory wrapper for `aws_rds_cluster_parameter_group`.
 final class AwsRdsClusterParameterGroup extends Resource {
-  static const String tfType = 'aws_rds_cluster_parameter_group';
-
   AwsRdsClusterParameterGroup(
     super.localName, {
     TfArg<String>? description,
@@ -153,6 +151,8 @@ final class AwsRdsClusterParameterGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_rds_cluster_parameter_group';
 
   @override
   Set<String> get sensitiveFields => _awsRdsClusterParameterGroupSensitive;

@@ -28,8 +28,6 @@ final class AppconfigEnvironmentMonitor {
 
 /// Factory wrapper for `aws_appconfig_environment`.
 final class AwsAppconfigEnvironment extends Resource {
-  static const String tfType = 'aws_appconfig_environment';
-
   AwsAppconfigEnvironment(
     super.localName, {
     required TfArg<String> applicationId,
@@ -54,6 +52,8 @@ final class AwsAppconfigEnvironment extends Resource {
              'monitor': TfArg.literal([for (final e in monitor) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_appconfig_environment';
 
   @override
   Set<String> get sensitiveFields => _awsAppconfigEnvironmentSensitive;

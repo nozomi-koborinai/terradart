@@ -71,8 +71,6 @@ extension type const ProjectDefaultServiceAccountsRestorePolicy._(
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleProjectDefaultServiceAccounts extends Resource {
-  static const String tfType = 'google_project_default_service_accounts';
-
   GoogleProjectDefaultServiceAccounts(
     super.localName, {
     required ProjectDefaultServiceAccountsAction action,
@@ -90,6 +88,8 @@ final class GoogleProjectDefaultServiceAccounts extends Resource {
            'restore_policy': ?restorePolicy,
          },
        );
+
+  static const String tfType = 'google_project_default_service_accounts';
 
   @override
   Set<String> get sensitiveFields =>

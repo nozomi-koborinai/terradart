@@ -104,8 +104,6 @@ extension type const KmsFolderKajPolicyConfigAllowedAccessReasons._(
 /// Platform. Destroying a Terraform-managed FolderKajPolicyConfigs will remove
 /// it from state but *will not delete the resource from Google Cloud Platform.*
 final class GoogleKmsFolderKajPolicyConfig extends Resource {
-  static const String tfType = 'google_kms_folder_kaj_policy_config';
-
   GoogleKmsFolderKajPolicyConfig(
     super.localName, {
     required TfArg<String> folder,
@@ -125,6 +123,8 @@ final class GoogleKmsFolderKajPolicyConfig extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_kms_folder_kaj_policy_config';
 
   @override
   Set<String> get sensitiveFields => _googleKmsFolderKajPolicyConfigSensitive;

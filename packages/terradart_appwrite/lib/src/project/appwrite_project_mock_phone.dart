@@ -13,8 +13,6 @@ const Set<String> _appwriteProjectMockPhoneSensitive = <String>{'otp'};
 /// for the number sends no SMS and accepts the fixed code set here, which lets
 /// test and app-review accounts sign in without a real phone.
 final class AppwriteProjectMockPhone extends Resource {
-  static const String tfType = 'appwrite_project_mock_phone';
-
   AppwriteProjectMockPhone(
     super.localName, {
     required TfArg<String> number,
@@ -32,6 +30,8 @@ final class AppwriteProjectMockPhone extends Resource {
            'project_id': ?projectId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'appwrite_project_mock_phone';
 
   @override
   Set<String> get sensitiveFields => _appwriteProjectMockPhoneSensitive;

@@ -104,8 +104,6 @@ extension type const NotificationHubNamespaceSkuName._(TfArg<String> _)
 ///
 /// Manages a Notification Hub Namespace.
 final class AzurermNotificationHubNamespace extends Resource {
-  static const String tfType = 'azurerm_notification_hub_namespace';
-
   AzurermNotificationHubNamespace(
     super.localName, {
     TfArg<bool>? enabled,
@@ -135,6 +133,8 @@ final class AzurermNotificationHubNamespace extends Resource {
            'zone_redundancy_enabled': ?zoneRedundancyEnabled,
          },
        );
+
+  static const String tfType = 'azurerm_notification_hub_namespace';
 
   @override
   Set<String> get sensitiveFields => _azurermNotificationHubNamespaceSensitive;

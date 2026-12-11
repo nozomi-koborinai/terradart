@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../healthcare/google_healthcare_consent_store_iam_policy.dart';
 
 /// Sensitive field paths for `google_healthcare_consent_store_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleHealthcareConsentStoreIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleHealthcareConsentStoreIamPolicy extends Data {
-  static const String tfType = 'google_healthcare_consent_store_iam_policy';
-
   DataGoogleHealthcareConsentStoreIamPolicy(
     super.localName, {
     required TfArg<String> consentStoreId,
@@ -25,6 +24,8 @@ final class DataGoogleHealthcareConsentStoreIamPolicy extends Data {
          argMap: {'consent_store_id': consentStoreId, 'dataset': dataset},
        );
 
+  static const String tfType = 'google_healthcare_consent_store_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleHealthcareConsentStoreIamPolicySensitive;
@@ -32,7 +33,7 @@ final class DataGoogleHealthcareConsentStoreIamPolicy extends Data {
   /// A reference to the `google_healthcare_consent_store_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleHealthcareConsentStoreIamPolicy>`.
   RefTo<GoogleHealthcareConsentStoreIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleHealthcareConsentStoreIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

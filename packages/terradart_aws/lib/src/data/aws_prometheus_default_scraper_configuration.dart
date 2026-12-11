@@ -8,8 +8,6 @@ const Set<String> _awsPrometheusDefaultScraperConfigurationSensitive =
 
 /// Factory wrapper for `aws_prometheus_default_scraper_configuration`.
 final class DataAwsPrometheusDefaultScraperConfiguration extends Data {
-  static const String tfType = 'aws_prometheus_default_scraper_configuration';
-
   DataAwsPrometheusDefaultScraperConfiguration(
     super.localName, {
     TfArg<String>? region,
@@ -17,6 +15,8 @@ final class DataAwsPrometheusDefaultScraperConfiguration extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_prometheus_default_scraper_configuration';
 
   @override
   Set<String> get sensitiveFields =>

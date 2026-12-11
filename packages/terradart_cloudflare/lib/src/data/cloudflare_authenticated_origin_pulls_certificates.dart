@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_authenticated_origin_pulls_certificates`.
@@ -9,9 +10,6 @@ const Set<String> _cloudflareAuthenticatedOriginPullsCertificatesSensitive =
 
 /// Factory wrapper for `cloudflare_authenticated_origin_pulls_certificates`.
 final class DataCloudflareAuthenticatedOriginPullsCertificates extends Data {
-  static const String tfType =
-      'cloudflare_authenticated_origin_pulls_certificates';
-
   DataCloudflareAuthenticatedOriginPullsCertificates(
     super.localName, {
     TfArg<num>? maxItems,
@@ -23,6 +21,9 @@ final class DataCloudflareAuthenticatedOriginPullsCertificates extends Data {
          terraformType: tfType,
          argMap: {'max_items': ?maxItems, 'zone_id': zoneId.encodeAs('id')},
        );
+
+  static const String tfType =
+      'cloudflare_authenticated_origin_pulls_certificates';
 
   @override
   Set<String> get sensitiveFields =>

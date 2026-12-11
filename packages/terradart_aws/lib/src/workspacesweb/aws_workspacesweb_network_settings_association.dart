@@ -8,8 +8,6 @@ const Set<String> _awsWorkspaceswebNetworkSettingsAssociationSensitive =
 
 /// Factory wrapper for `aws_workspacesweb_network_settings_association`.
 final class AwsWorkspaceswebNetworkSettingsAssociation extends Resource {
-  static const String tfType = 'aws_workspacesweb_network_settings_association';
-
   AwsWorkspaceswebNetworkSettingsAssociation(
     super.localName, {
     required TfArg<String> networkSettingsArn,
@@ -27,6 +25,8 @@ final class AwsWorkspaceswebNetworkSettingsAssociation extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_workspacesweb_network_settings_association';
 
   @override
   Set<String> get sensitiveFields =>

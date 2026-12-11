@@ -38,8 +38,6 @@ final class CodeartifactRepositoryUpstream {
 
 /// Factory wrapper for `aws_codeartifact_repository`.
 final class AwsCodeartifactRepository extends Resource {
-  static const String tfType = 'aws_codeartifact_repository';
-
   AwsCodeartifactRepository(
     super.localName, {
     TfArg<String>? description,
@@ -71,6 +69,8 @@ final class AwsCodeartifactRepository extends Resource {
              'upstream': TfArg.literal([for (final e in upstream) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_codeartifact_repository';
 
   @override
   Set<String> get sensitiveFields => _awsCodeartifactRepositorySensitive;

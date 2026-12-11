@@ -58,9 +58,6 @@ final class BinaryAuthorizationAttestorIamMemberCondition {
 /// );
 /// ```
 final class GoogleBinaryAuthorizationAttestorIamMember extends Resource {
-  static const String tfType =
-      'google_binary_authorization_attestor_iam_member';
-
   GoogleBinaryAuthorizationAttestorIamMember(
     super.localName, {
     required RefTo<GoogleBinaryAuthorizationAttestor> attestor,
@@ -83,6 +80,9 @@ final class GoogleBinaryAuthorizationAttestorIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType =
+      'google_binary_authorization_attestor_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

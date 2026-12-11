@@ -395,8 +395,6 @@ final class AcmpcaCertificateAuthorityOcspConfiguration {
 
 /// Factory wrapper for `aws_acmpca_certificate_authority`.
 final class AwsAcmpcaCertificateAuthority extends Resource {
-  static const String tfType = 'aws_acmpca_certificate_authority';
-
   AwsAcmpcaCertificateAuthority(
     super.localName, {
     TfArg<bool>? enabled,
@@ -433,6 +431,8 @@ final class AwsAcmpcaCertificateAuthority extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_acmpca_certificate_authority';
 
   @override
   Set<String> get sensitiveFields => _awsAcmpcaCertificateAuthoritySensitive;

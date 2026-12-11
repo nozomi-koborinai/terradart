@@ -40,8 +40,6 @@ final class DataprocClusterIamMemberCondition {
 /// Deferred with the never_apply Dataproc cluster (no apply-smoke
 /// quickstart).
 final class GoogleDataprocClusterIamMember extends Resource {
-  static const String tfType = 'google_dataproc_cluster_iam_member';
-
   GoogleDataprocClusterIamMember(
     super.localName, {
     required RefTo<GoogleDataprocCluster> cluster,
@@ -66,6 +64,8 @@ final class GoogleDataprocClusterIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_dataproc_cluster_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleDataprocClusterIamMemberSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../postgresql/appwrite_postgresql_database.dart'
     show AppwritePostgresqlDatabase;
 import '../project/appwrite_project.dart' show AppwriteProject;
@@ -17,8 +18,6 @@ const Set<String> _appwritePostgresqlDatabaseStatusSensitive = <String>{};
 /// they change between runs on their own. Use them for outputs and checks, not
 /// to drive resource arguments.
 final class DataAppwritePostgresqlDatabaseStatus extends Data {
-  static const String tfType = 'appwrite_postgresql_database_status';
-
   DataAppwritePostgresqlDatabaseStatus(
     super.localName, {
     required RefTo<AppwritePostgresqlDatabase> databaseId,
@@ -33,6 +32,8 @@ final class DataAppwritePostgresqlDatabaseStatus extends Data {
            'project_id': ?projectId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'appwrite_postgresql_database_status';
 
   @override
   Set<String> get sensitiveFields => _appwritePostgresqlDatabaseStatusSensitive;

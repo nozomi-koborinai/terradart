@@ -1135,8 +1135,6 @@ extension type const CesToolType._(TfArg<String> _) implements TfArg<String> {
 /// );
 /// ```
 final class GoogleCesTool extends Resource {
-  static const String tfType = 'google_ces_tool';
-
   GoogleCesTool(
     super.localName, {
     TfArg<String>? location,
@@ -1186,6 +1184,8 @@ final class GoogleCesTool extends Resource {
            'project': ?(project ?? app.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_ces_tool';
 
   @override
   Set<String> get sensitiveFields => _googleCesToolSensitive;

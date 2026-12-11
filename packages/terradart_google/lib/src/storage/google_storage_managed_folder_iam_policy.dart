@@ -15,8 +15,6 @@ const Set<String> _googleStorageManagedFolderIamPolicySensitive = <String>{};
 /// Replaces the managed folder's whole IAM policy. Prefer
 /// [GoogleStorageManagedFolderIamMember] when an additive grant is enough.
 final class GoogleStorageManagedFolderIamPolicy extends Resource {
-  static const String tfType = 'google_storage_managed_folder_iam_policy';
-
   GoogleStorageManagedFolderIamPolicy(
     super.localName, {
     TfArg<String>? bucket,
@@ -34,6 +32,8 @@ final class GoogleStorageManagedFolderIamPolicy extends Resource {
            'policy_data': policyData,
          },
        );
+
+  static const String tfType = 'google_storage_managed_folder_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

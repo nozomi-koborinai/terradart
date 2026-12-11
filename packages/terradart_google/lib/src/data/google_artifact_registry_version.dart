@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../artifact_registry/google_artifact_registry_repository.dart'
     show GoogleArtifactRegistryRepository;
 
@@ -12,8 +13,6 @@ const Set<String> _googleArtifactRegistryVersionSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleArtifactRegistryVersion extends Data {
-  static const String tfType = 'google_artifact_registry_version';
-
   DataGoogleArtifactRegistryVersion(
     super.localName, {
     required TfArg<String> location,
@@ -36,6 +35,8 @@ final class DataGoogleArtifactRegistryVersion extends Data {
            'view': ?view,
          },
        );
+
+  static const String tfType = 'google_artifact_registry_version';
 
   @override
   Set<String> get sensitiveFields => _googleArtifactRegistryVersionSensitive;

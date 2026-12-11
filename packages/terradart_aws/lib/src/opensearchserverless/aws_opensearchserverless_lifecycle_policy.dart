@@ -26,8 +26,6 @@ extension type const OpensearchserverlessLifecyclePolicyType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_opensearchserverless_lifecycle_policy`.
 final class AwsOpensearchserverlessLifecyclePolicy extends Resource {
-  static const String tfType = 'aws_opensearchserverless_lifecycle_policy';
-
   AwsOpensearchserverlessLifecyclePolicy(
     super.localName, {
     TfArg<String>? description,
@@ -49,6 +47,8 @@ final class AwsOpensearchserverlessLifecyclePolicy extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'aws_opensearchserverless_lifecycle_policy';
 
   @override
   Set<String> get sensitiveFields =>

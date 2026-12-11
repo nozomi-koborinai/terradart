@@ -73,8 +73,6 @@ extension type const ApihubApiHubInstanceEncryptionType._(TfArg<String> _)
 /// apply. [config] selects encryption (GMEK vs CMEK) and optional
 /// Vertex search location.
 final class GoogleApihubApiHubInstance extends Resource {
-  static const String tfType = 'google_apihub_api_hub_instance';
-
   GoogleApihubApiHubInstance(
     super.localName, {
     required TfArg<String> location,
@@ -98,6 +96,8 @@ final class GoogleApihubApiHubInstance extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_apihub_api_hub_instance';
 
   @override
   Set<String> get sensitiveFields => _googleApihubApiHubInstanceSensitive;

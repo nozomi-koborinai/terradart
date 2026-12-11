@@ -7,8 +7,6 @@ const Set<String> _awsLightsailDiskAttachmentSensitive = <String>{};
 
 /// Factory wrapper for `aws_lightsail_disk_attachment`.
 final class AwsLightsailDiskAttachment extends Resource {
-  static const String tfType = 'aws_lightsail_disk_attachment';
-
   AwsLightsailDiskAttachment(
     super.localName, {
     required TfArg<String> diskName,
@@ -28,6 +26,8 @@ final class AwsLightsailDiskAttachment extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_lightsail_disk_attachment';
 
   @override
   Set<String> get sensitiveFields => _awsLightsailDiskAttachmentSensitive;

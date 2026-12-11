@@ -59,8 +59,6 @@ extension type const PolicyDefinitionMode._(TfArg<String> _)
 /// Manages a policy rule definition on a Management Group or your provider
 /// subscription.
 final class AzurermPolicyDefinition extends Resource {
-  static const String tfType = 'azurerm_policy_definition';
-
   AzurermPolicyDefinition(
     super.localName, {
     TfArg<String>? description,
@@ -90,6 +88,8 @@ final class AzurermPolicyDefinition extends Resource {
            'policy_type': policyType,
          },
        );
+
+  static const String tfType = 'azurerm_policy_definition';
 
   @override
   Set<String> get sensitiveFields => _azurermPolicyDefinitionSensitive;

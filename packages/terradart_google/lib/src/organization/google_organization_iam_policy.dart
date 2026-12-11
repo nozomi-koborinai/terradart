@@ -12,8 +12,6 @@ const Set<String> _googleOrganizationIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleOrganizationIamMember] for single-principal grants.
 final class GoogleOrganizationIamPolicy extends Resource {
-  static const String tfType = 'google_organization_iam_policy';
-
   GoogleOrganizationIamPolicy(
     super.localName, {
     required TfArg<String> orgId,
@@ -26,6 +24,8 @@ final class GoogleOrganizationIamPolicy extends Resource {
          terraformType: tfType,
          argMap: {'org_id': orgId, 'policy_data': policyData},
        );
+
+  static const String tfType = 'google_organization_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleOrganizationIamPolicySensitive;

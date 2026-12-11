@@ -396,8 +396,6 @@ final class ServiceFabricManagedClusterCertificates {
 
 /// Factory wrapper for `azurerm_service_fabric_managed_cluster`.
 final class AzurermServiceFabricManagedCluster extends Resource {
-  static const String tfType = 'azurerm_service_fabric_managed_cluster';
-
   AzurermServiceFabricManagedCluster(
     super.localName, {
     TfArg<bool>? backupServiceEnabled,
@@ -450,6 +448,8 @@ final class AzurermServiceFabricManagedCluster extends Resource {
              'node_type': TfArg.literal([for (final e in nodeType) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_service_fabric_managed_cluster';
 
   @override
   Set<String> get sensitiveFields =>

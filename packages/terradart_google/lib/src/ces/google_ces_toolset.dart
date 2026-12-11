@@ -557,8 +557,6 @@ final class CesToolsetCodeBlock {
 /// );
 /// ```
 final class GoogleCesToolset extends Resource {
-  static const String tfType = 'google_ces_toolset';
-
   GoogleCesToolset(
     super.localName, {
     TfArg<String>? location,
@@ -600,6 +598,8 @@ final class GoogleCesToolset extends Resource {
              'connector_toolset': TfArg.literal(connectorToolset.encode()),
          },
        );
+
+  static const String tfType = 'google_ces_toolset';
 
   @override
   Set<String> get sensitiveFields => _googleCesToolsetSensitive;

@@ -10,8 +10,6 @@ const Set<String> _awsDbInstanceAutomatedBackupsReplicationSensitive =
 
 /// Factory wrapper for `aws_db_instance_automated_backups_replication`.
 final class AwsDbInstanceAutomatedBackupsReplication extends Resource {
-  static const String tfType = 'aws_db_instance_automated_backups_replication';
-
   AwsDbInstanceAutomatedBackupsReplication(
     super.localName, {
     RefTo<AwsKmsKey>? kmsKeyId,
@@ -33,6 +31,8 @@ final class AwsDbInstanceAutomatedBackupsReplication extends Resource {
            'source_db_instance_arn': sourceDbInstanceArn,
          },
        );
+
+  static const String tfType = 'aws_db_instance_automated_backups_replication';
 
   @override
   Set<String> get sensitiveFields =>

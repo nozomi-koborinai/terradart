@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_networkmanager_connection.dart'
     show DataAwsNetworkmanagerConnection;
 export 'src/data/aws_networkmanager_connections.dart'

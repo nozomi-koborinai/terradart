@@ -176,8 +176,6 @@ final class RedshiftIdcApplicationReadWriteAccess {
 
 /// Factory wrapper for `aws_redshift_idc_application`.
 final class AwsRedshiftIdcApplication extends Resource {
-  static const String tfType = 'aws_redshift_idc_application';
-
   AwsRedshiftIdcApplication(
     super.localName, {
     RedshiftIdcApplicationType? applicationType,
@@ -215,6 +213,8 @@ final class AwsRedshiftIdcApplication extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_redshift_idc_application';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftIdcApplicationSensitive;

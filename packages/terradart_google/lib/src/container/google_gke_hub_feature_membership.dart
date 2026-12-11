@@ -801,8 +801,6 @@ extension type const GkeHubFeatureMembershipInstallation._(TfArg<String> _)
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleGkeHubFeatureMembership extends Resource {
-  static const String tfType = 'google_gke_hub_feature_membership';
-
   GoogleGkeHubFeatureMembership(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -834,6 +832,8 @@ final class GoogleGkeHubFeatureMembership extends Resource {
              'policycontroller': TfArg.literal(policycontroller.encode()),
          },
        );
+
+  static const String tfType = 'google_gke_hub_feature_membership';
 
   @override
   Set<String> get sensitiveFields => _googleGkeHubFeatureMembershipSensitive;

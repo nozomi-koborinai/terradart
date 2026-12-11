@@ -6,6 +6,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/google_data_catalog_entry_group_iam_policy.dart'
     show DataGoogleDataCatalogEntryGroupIamPolicy;
 export 'src/data/google_data_catalog_policy_tag_iam_policy.dart'

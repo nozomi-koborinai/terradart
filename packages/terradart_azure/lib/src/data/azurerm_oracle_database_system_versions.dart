@@ -161,8 +161,6 @@ final class DataOracleDatabaseSystemVersionsShapeFamilyChoice
 
 /// Factory wrapper for `azurerm_oracle_database_system_versions`.
 final class DataAzurermOracleDatabaseSystemVersions extends Data {
-  static const String tfType = 'azurerm_oracle_database_system_versions';
-
   DataAzurermOracleDatabaseSystemVersions(
     super.localName, {
     TfArg<bool>? databaseSoftwareImageSupported,
@@ -183,6 +181,8 @@ final class DataAzurermOracleDatabaseSystemVersions extends Data {
            'upgrade_supported': ?upgradeSupported,
          },
        );
+
+  static const String tfType = 'azurerm_oracle_database_system_versions';
 
   @override
   Set<String> get sensitiveFields =>

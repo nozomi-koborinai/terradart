@@ -320,8 +320,6 @@ final class AppsyncDatasourceHttpEndpointConfig {
 
 /// Factory wrapper for `aws_appsync_datasource`.
 final class AwsAppsyncDatasource extends Resource {
-  static const String tfType = 'aws_appsync_datasource';
-
   AwsAppsyncDatasource(
     super.localName, {
     required TfArg<String> apiId,
@@ -372,6 +370,8 @@ final class AwsAppsyncDatasource extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_appsync_datasource';
 
   @override
   Set<String> get sensitiveFields => _awsAppsyncDatasourceSensitive;

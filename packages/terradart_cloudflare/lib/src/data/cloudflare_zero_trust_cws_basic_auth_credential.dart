@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_cws_basic_auth_credential.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_cws_basic_auth_credential.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_cws_basic_auth_credential`.
 const Set<String> _cloudflareZeroTrustCwsBasicAuthCredentialSensitive =
@@ -91,9 +92,6 @@ extension type const DataZeroTrustCwsBasicAuthCredentialOrder._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_zero_trust_cws_basic_auth_credential`.
 final class DataCloudflareZeroTrustCwsBasicAuthCredential extends Data {
-  static const String tfType =
-      'cloudflare_zero_trust_cws_basic_auth_credential';
-
   DataCloudflareZeroTrustCwsBasicAuthCredential(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -111,6 +109,9 @@ final class DataCloudflareZeroTrustCwsBasicAuthCredential extends Data {
          },
        );
 
+  static const String tfType =
+      'cloudflare_zero_trust_cws_basic_auth_credential';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustCwsBasicAuthCredentialSensitive;
@@ -118,7 +119,7 @@ final class DataCloudflareZeroTrustCwsBasicAuthCredential extends Data {
   /// A reference to the `cloudflare_zero_trust_cws_basic_auth_credential` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustCwsBasicAuthCredential>`.
   RefTo<CloudflareZeroTrustCwsBasicAuthCredential> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustCwsBasicAuthCredential>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ssm/aws_ssm_patch_baseline.dart';
 
 /// Sensitive field paths for `aws_ssm_patch_baseline`.
@@ -8,8 +9,6 @@ const Set<String> _awsSsmPatchBaselineSensitive = <String>{};
 
 /// Factory wrapper for `aws_ssm_patch_baseline`.
 final class DataAwsSsmPatchBaseline extends Data {
-  static const String tfType = 'aws_ssm_patch_baseline';
-
   DataAwsSsmPatchBaseline(
     super.localName, {
     TfArg<bool>? defaultBaseline,
@@ -31,13 +30,14 @@ final class DataAwsSsmPatchBaseline extends Data {
          },
        );
 
+  static const String tfType = 'aws_ssm_patch_baseline';
+
   @override
   Set<String> get sensitiveFields => _awsSsmPatchBaselineSensitive;
 
   /// A reference to the `aws_ssm_patch_baseline` this data source reads, for
   /// arguments typed `RefTo<AwsSsmPatchBaseline>`.
-  RefTo<AwsSsmPatchBaseline> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsSsmPatchBaseline> get ref => refAs<AwsSsmPatchBaseline>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

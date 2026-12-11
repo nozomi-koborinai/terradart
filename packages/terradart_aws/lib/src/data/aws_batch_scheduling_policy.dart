@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../batch/aws_batch_scheduling_policy.dart';
 
 /// Sensitive field paths for `aws_batch_scheduling_policy`.
@@ -8,8 +9,6 @@ const Set<String> _awsBatchSchedulingPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_batch_scheduling_policy`.
 final class DataAwsBatchSchedulingPolicy extends Data {
-  static const String tfType = 'aws_batch_scheduling_policy';
-
   DataAwsBatchSchedulingPolicy(
     super.localName, {
     required TfArg<String> arn,
@@ -23,13 +22,14 @@ final class DataAwsBatchSchedulingPolicy extends Data {
          argMap: {'arn': arn, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_batch_scheduling_policy';
+
   @override
   Set<String> get sensitiveFields => _awsBatchSchedulingPolicySensitive;
 
   /// A reference to the `aws_batch_scheduling_policy` this data source reads, for
   /// arguments typed `RefTo<AwsBatchSchedulingPolicy>`.
-  RefTo<AwsBatchSchedulingPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsBatchSchedulingPolicy> get ref => refAs<AwsBatchSchedulingPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

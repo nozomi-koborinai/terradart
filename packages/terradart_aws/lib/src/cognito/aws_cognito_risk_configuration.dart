@@ -359,8 +359,6 @@ final class CognitoRiskConfigurationRiskExceptionConfiguration {
 
 /// Factory wrapper for `aws_cognito_risk_configuration`.
 final class AwsCognitoRiskConfiguration extends Resource {
-  static const String tfType = 'aws_cognito_risk_configuration';
-
   AwsCognitoRiskConfiguration(
     super.localName, {
     TfArg<String>? clientId,
@@ -396,6 +394,8 @@ final class AwsCognitoRiskConfiguration extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_cognito_risk_configuration';
 
   @override
   Set<String> get sensitiveFields => _awsCognitoRiskConfigurationSensitive;

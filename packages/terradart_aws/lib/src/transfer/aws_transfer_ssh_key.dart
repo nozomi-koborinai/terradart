@@ -7,8 +7,6 @@ const Set<String> _awsTransferSshKeySensitive = <String>{};
 
 /// Factory wrapper for `aws_transfer_ssh_key`.
 final class AwsTransferSshKey extends Resource {
-  static const String tfType = 'aws_transfer_ssh_key';
-
   AwsTransferSshKey(
     super.localName, {
     required TfArg<String> body,
@@ -28,6 +26,8 @@ final class AwsTransferSshKey extends Resource {
            'user_name': userName,
          },
        );
+
+  static const String tfType = 'aws_transfer_ssh_key';
 
   @override
   Set<String> get sensitiveFields => _awsTransferSshKeySensitive;

@@ -341,8 +341,6 @@ final class DialogflowGeneratorInferenceParameter {
 /// );
 /// ```
 final class GoogleDialogflowGenerator extends Resource {
-  static const String tfType = 'google_dialogflow_generator';
-
   GoogleDialogflowGenerator(
     super.localName, {
     required TfArg<String> location,
@@ -373,6 +371,8 @@ final class GoogleDialogflowGenerator extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_dialogflow_generator';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowGeneratorSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloudhsm/aws_cloudhsm_v2_cluster.dart';
 
 /// Sensitive field paths for `aws_cloudhsm_v2_cluster`.
@@ -8,8 +9,6 @@ const Set<String> _awsCloudhsmV2ClusterSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudhsm_v2_cluster`.
 final class DataAwsCloudhsmV2Cluster extends Data {
-  static const String tfType = 'aws_cloudhsm_v2_cluster';
-
   DataAwsCloudhsmV2Cluster(
     super.localName, {
     required TfArg<String> clusterId,
@@ -27,13 +26,14 @@ final class DataAwsCloudhsmV2Cluster extends Data {
          },
        );
 
+  static const String tfType = 'aws_cloudhsm_v2_cluster';
+
   @override
   Set<String> get sensitiveFields => _awsCloudhsmV2ClusterSensitive;
 
   /// A reference to the `aws_cloudhsm_v2_cluster` this data source reads, for
   /// arguments typed `RefTo<AwsCloudhsmV2Cluster>`.
-  RefTo<AwsCloudhsmV2Cluster> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsCloudhsmV2Cluster> get ref => refAs<AwsCloudhsmV2Cluster>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

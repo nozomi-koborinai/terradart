@@ -20,8 +20,6 @@ final class MedialiveInputSecurityGroupWhitelistRules {
 
 /// Factory wrapper for `aws_medialive_input_security_group`.
 final class AwsMedialiveInputSecurityGroup extends Resource {
-  static const String tfType = 'aws_medialive_input_security_group';
-
   AwsMedialiveInputSecurityGroup(
     super.localName, {
     TfArg<String>? region,
@@ -41,6 +39,8 @@ final class AwsMedialiveInputSecurityGroup extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'aws_medialive_input_security_group';
 
   @override
   Set<String> get sensitiveFields => _awsMedialiveInputSecurityGroupSensitive;

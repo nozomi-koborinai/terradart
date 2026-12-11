@@ -36,8 +36,6 @@ final class SccProjectNotificationConfigStreamingConfig {
 /// Needs an organization / folder / external artifact that
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleSccProjectNotificationConfig extends Resource {
-  static const String tfType = 'google_scc_project_notification_config';
-
   GoogleSccProjectNotificationConfig(
     super.localName, {
     required TfArg<String> configId,
@@ -61,6 +59,8 @@ final class GoogleSccProjectNotificationConfig extends Resource {
            'streaming_config': TfArg.literal(streamingConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_scc_project_notification_config';
 
   @override
   Set<String> get sensitiveFields =>

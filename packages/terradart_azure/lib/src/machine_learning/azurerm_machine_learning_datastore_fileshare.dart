@@ -121,8 +121,6 @@ final class MachineLearningDatastoreFileshareCredentialsSharedAccessSignature
 
 /// Factory wrapper for `azurerm_machine_learning_datastore_fileshare`.
 final class AzurermMachineLearningDatastoreFileshare extends Resource {
-  static const String tfType = 'azurerm_machine_learning_datastore_fileshare';
-
   AzurermMachineLearningDatastoreFileshare(
     super.localName, {
     required MachineLearningDatastoreFileshareCredentials credentials,
@@ -148,6 +146,8 @@ final class AzurermMachineLearningDatastoreFileshare extends Resource {
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType = 'azurerm_machine_learning_datastore_fileshare';
 
   @override
   Set<String> get sensitiveFields =>

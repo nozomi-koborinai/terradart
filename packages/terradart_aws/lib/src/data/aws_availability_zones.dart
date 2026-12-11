@@ -25,8 +25,6 @@ final class DataAvailabilityZonesFilter {
 
 /// Factory wrapper for `aws_availability_zones`.
 final class DataAwsAvailabilityZones extends Data {
-  static const String tfType = 'aws_availability_zones';
-
   DataAwsAvailabilityZones(
     super.localName, {
     TfArg<bool>? allAvailabilityZones,
@@ -50,6 +48,8 @@ final class DataAwsAvailabilityZones extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_availability_zones';
 
   @override
   Set<String> get sensitiveFields => _awsAvailabilityZonesSensitive;

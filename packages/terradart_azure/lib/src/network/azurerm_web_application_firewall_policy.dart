@@ -1076,8 +1076,6 @@ extension type const WebApplicationFirewallPolicyRuleSelectorMatchOperator._(
 ///
 /// Manages an Azure Web Application Firewall Policy instance.
 final class AzurermWebApplicationFirewallPolicy extends Resource {
-  static const String tfType = 'azurerm_web_application_firewall_policy';
-
   AzurermWebApplicationFirewallPolicy(
     super.localName, {
     required TfArg<String> location,
@@ -1107,6 +1105,8 @@ final class AzurermWebApplicationFirewallPolicy extends Resource {
              'policy_settings': TfArg.literal(policySettings.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_web_application_firewall_policy';
 
   @override
   Set<String> get sensitiveFields =>

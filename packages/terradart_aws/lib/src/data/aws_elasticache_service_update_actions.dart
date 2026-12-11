@@ -7,8 +7,6 @@ const Set<String> _awsElasticacheServiceUpdateActionsSensitive = <String>{};
 
 /// Factory wrapper for `aws_elasticache_service_update_actions`.
 final class DataAwsElasticacheServiceUpdateActions extends Data {
-  static const String tfType = 'aws_elasticache_service_update_actions';
-
   DataAwsElasticacheServiceUpdateActions(
     super.localName, {
     TfArg<String>? cacheClusterId,
@@ -27,6 +25,8 @@ final class DataAwsElasticacheServiceUpdateActions extends Data {
            'service_update_status': ?serviceUpdateStatus,
          },
        );
+
+  static const String tfType = 'aws_elasticache_service_update_actions';
 
   @override
   Set<String> get sensitiveFields =>

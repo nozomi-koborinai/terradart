@@ -179,8 +179,6 @@ final class AmiEphemeralBlockDevice {
 
 /// Factory wrapper for `aws_ami`.
 final class AwsAmi extends Resource {
-  static const String tfType = 'aws_ami';
-
   AwsAmi(
     super.localName, {
     AmiArchitecture? architecture,
@@ -236,6 +234,8 @@ final class AwsAmi extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_ami';
 
   @override
   Set<String> get sensitiveFields => _awsAmiSensitive;

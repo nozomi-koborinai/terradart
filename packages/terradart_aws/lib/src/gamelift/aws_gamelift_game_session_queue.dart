@@ -29,8 +29,6 @@ final class GameliftGameSessionQueuePlayerLatencyPolicy {
 
 /// Factory wrapper for `aws_gamelift_game_session_queue`.
 final class AwsGameliftGameSessionQueue extends Resource {
-  static const String tfType = 'aws_gamelift_game_session_queue';
-
   AwsGameliftGameSessionQueue(
     super.localName, {
     TfArg<String>? customEventData,
@@ -61,6 +59,8 @@ final class AwsGameliftGameSessionQueue extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_gamelift_game_session_queue';
 
   @override
   Set<String> get sensitiveFields => _awsGameliftGameSessionQueueSensitive;

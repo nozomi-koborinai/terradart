@@ -10,8 +10,6 @@ const Set<String> _googleComputeNetworksSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeNetworks extends Data {
-  static const String tfType = 'google_compute_networks';
-
   DataGoogleComputeNetworks(
     super.localName, {
     TfArg<String>? project,
@@ -19,6 +17,8 @@ final class DataGoogleComputeNetworks extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'project': ?project});
+
+  static const String tfType = 'google_compute_networks';
 
   @override
   Set<String> get sensitiveFields => _googleComputeNetworksSensitive;

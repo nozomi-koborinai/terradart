@@ -40,8 +40,6 @@ final class ComputeDiskIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleComputeDiskIamMember] for additive grants.
 final class GoogleComputeDiskIamBinding extends Resource {
-  static const String tfType = 'google_compute_disk_iam_binding';
-
   GoogleComputeDiskIamBinding(
     super.localName, {
     required RefTo<GoogleComputeDisk> disk,
@@ -66,6 +64,8 @@ final class GoogleComputeDiskIamBinding extends Resource {
            'project': ?(project ?? disk.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_compute_disk_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleComputeDiskIamBindingSensitive;

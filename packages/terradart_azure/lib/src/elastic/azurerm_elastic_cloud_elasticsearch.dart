@@ -87,8 +87,6 @@ extension type const ElasticCloudElasticsearchAction._(TfArg<String> _)
 ///
 /// Manages an Elasticsearch in Elastic Cloud.
 final class AzurermElasticCloudElasticsearch extends Resource {
-  static const String tfType = 'azurerm_elastic_cloud_elasticsearch';
-
   AzurermElasticCloudElasticsearch(
     super.localName, {
     required TfArg<String> elasticCloudEmailAddress,
@@ -116,6 +114,8 @@ final class AzurermElasticCloudElasticsearch extends Resource {
            if (logs != null) 'logs': TfArg.literal(logs.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_elastic_cloud_elasticsearch';
 
   @override
   Set<String> get sensitiveFields => _azurermElasticCloudElasticsearchSensitive;

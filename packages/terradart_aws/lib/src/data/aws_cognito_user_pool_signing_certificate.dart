@@ -7,8 +7,6 @@ const Set<String> _awsCognitoUserPoolSigningCertificateSensitive = <String>{};
 
 /// Factory wrapper for `aws_cognito_user_pool_signing_certificate`.
 final class DataAwsCognitoUserPoolSigningCertificate extends Data {
-  static const String tfType = 'aws_cognito_user_pool_signing_certificate';
-
   DataAwsCognitoUserPoolSigningCertificate(
     super.localName, {
     TfArg<String>? region,
@@ -20,6 +18,8 @@ final class DataAwsCognitoUserPoolSigningCertificate extends Data {
          terraformType: tfType,
          argMap: {'region': ?region, 'user_pool_id': userPoolId},
        );
+
+  static const String tfType = 'aws_cognito_user_pool_signing_certificate';
 
   @override
   Set<String> get sensitiveFields =>

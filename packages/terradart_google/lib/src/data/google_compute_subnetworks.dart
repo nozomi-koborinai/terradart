@@ -10,8 +10,6 @@ const Set<String> _googleComputeSubnetworksSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeSubnetworks extends Data {
-  static const String tfType = 'google_compute_subnetworks';
-
   DataGoogleComputeSubnetworks(
     super.localName, {
     TfArg<String>? filter,
@@ -24,6 +22,8 @@ final class DataGoogleComputeSubnetworks extends Data {
          terraformType: tfType,
          argMap: {'filter': ?filter, 'project': ?project, 'region': ?region},
        );
+
+  static const String tfType = 'google_compute_subnetworks';
 
   @override
   Set<String> get sensitiveFields => _googleComputeSubnetworksSensitive;

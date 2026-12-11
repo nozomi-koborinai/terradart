@@ -305,8 +305,6 @@ final class MaintenanceConfigurationWindow {
 
 /// Factory wrapper for `azurerm_maintenance_configuration`.
 final class AzurermMaintenanceConfiguration extends Resource {
-  static const String tfType = 'azurerm_maintenance_configuration';
-
   AzurermMaintenanceConfiguration(
     super.localName, {
     MaintenanceConfigurationInGuestUserPatchMode? inGuestUserPatchMode,
@@ -339,6 +337,8 @@ final class AzurermMaintenanceConfiguration extends Resource {
            if (window != null) 'window': TfArg.literal(window.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_maintenance_configuration';
 
   @override
   Set<String> get sensitiveFields => _azurermMaintenanceConfigurationSensitive;

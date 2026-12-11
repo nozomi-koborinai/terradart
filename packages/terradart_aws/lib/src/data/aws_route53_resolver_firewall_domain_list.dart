@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../route53/aws_route53_resolver_firewall_domain_list.dart';
 
 /// Sensitive field paths for `aws_route53_resolver_firewall_domain_list`.
@@ -8,8 +9,6 @@ const Set<String> _awsRoute53ResolverFirewallDomainListSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53_resolver_firewall_domain_list`.
 final class DataAwsRoute53ResolverFirewallDomainList extends Data {
-  static const String tfType = 'aws_route53_resolver_firewall_domain_list';
-
   DataAwsRoute53ResolverFirewallDomainList(
     super.localName, {
     required TfArg<String> firewallDomainListId,
@@ -25,6 +24,8 @@ final class DataAwsRoute53ResolverFirewallDomainList extends Data {
          },
        );
 
+  static const String tfType = 'aws_route53_resolver_firewall_domain_list';
+
   @override
   Set<String> get sensitiveFields =>
       _awsRoute53ResolverFirewallDomainListSensitive;
@@ -32,7 +33,7 @@ final class DataAwsRoute53ResolverFirewallDomainList extends Data {
   /// A reference to the `aws_route53_resolver_firewall_domain_list` this data source reads, for
   /// arguments typed `RefTo<AwsRoute53ResolverFirewallDomainList>`.
   RefTo<AwsRoute53ResolverFirewallDomainList> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsRoute53ResolverFirewallDomainList>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

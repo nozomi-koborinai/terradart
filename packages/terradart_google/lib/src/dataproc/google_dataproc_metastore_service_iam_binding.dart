@@ -43,8 +43,6 @@ final class DataprocMetastoreServiceIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleDataprocMetastoreServiceIamMember] for additive grants.
 final class GoogleDataprocMetastoreServiceIamBinding extends Resource {
-  static const String tfType = 'google_dataproc_metastore_service_iam_binding';
-
   GoogleDataprocMetastoreServiceIamBinding(
     super.localName, {
     required RefTo<GoogleDataprocMetastoreService> service,
@@ -69,6 +67,8 @@ final class GoogleDataprocMetastoreServiceIamBinding extends Resource {
            'project': ?(project ?? service.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataproc_metastore_service_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

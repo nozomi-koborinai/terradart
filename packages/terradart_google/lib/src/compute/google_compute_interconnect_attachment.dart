@@ -325,8 +325,6 @@ final class ComputeInterconnectAttachmentParams {
 /// Represents an InterconnectAttachment (VLAN attachment) resource. For more
 /// information, see Creating VLAN Attachments.
 final class GoogleComputeInterconnectAttachment extends Resource {
-  static const String tfType = 'google_compute_interconnect_attachment';
-
   GoogleComputeInterconnectAttachment(
     super.localName, {
     required TfArg<String> name,
@@ -388,6 +386,8 @@ final class GoogleComputeInterconnectAttachment extends Resource {
            if (params != null) 'params': TfArg.literal(params.encode()),
          },
        );
+
+  static const String tfType = 'google_compute_interconnect_attachment';
 
   @override
   Set<String> get sensitiveFields =>

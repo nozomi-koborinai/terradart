@@ -329,8 +329,6 @@ extension type const TimestreaminfluxdbDbClusterRestoreMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_timestreaminfluxdb_db_cluster`.
 final class AwsTimestreaminfluxdbDbCluster extends Resource {
-  static const String tfType = 'aws_timestreaminfluxdb_db_cluster';
-
   AwsTimestreaminfluxdbDbCluster(
     super.localName, {
     TfArg<num>? allocatedStorage,
@@ -398,6 +396,8 @@ final class AwsTimestreaminfluxdbDbCluster extends Resource {
              'restore': TfArg.literal([for (final e in restore) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_timestreaminfluxdb_db_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsTimestreaminfluxdbDbClusterSensitive;

@@ -808,8 +808,6 @@ extension type const IotTopicRuleUnit._(TfArg<String> _)
 
 /// Factory wrapper for `aws_iot_topic_rule`.
 final class AwsIotTopicRule extends Resource {
-  static const String tfType = 'aws_iot_topic_rule';
-
   AwsIotTopicRule(
     super.localName, {
     TfArg<String>? description,
@@ -915,6 +913,8 @@ final class AwsIotTopicRule extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_iot_topic_rule';
 
   @override
   Set<String> get sensitiveFields => _awsIotTopicRuleSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../pubsub/google_pubsub_topic.dart';
 
 /// Sensitive field paths for `google_pubsub_topic`.
@@ -11,8 +12,6 @@ const Set<String> _googlePubsubTopicSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGooglePubsubTopic extends Data {
-  static const String tfType = 'google_pubsub_topic';
-
   DataGooglePubsubTopic(
     super.localName, {
     required TfArg<String> name,
@@ -25,13 +24,14 @@ final class DataGooglePubsubTopic extends Data {
          argMap: {'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_pubsub_topic';
+
   @override
   Set<String> get sensitiveFields => _googlePubsubTopicSensitive;
 
   /// A reference to the `google_pubsub_topic` this data source reads, for
   /// arguments typed `RefTo<GooglePubsubTopic>`.
-  RefTo<GooglePubsubTopic> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GooglePubsubTopic> get ref => refAs<GooglePubsubTopic>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -34,8 +34,6 @@ extension type const ConnectInstanceIdentityManagementType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_connect_instance`.
 final class AwsConnectInstance extends Resource {
-  static const String tfType = 'aws_connect_instance';
-
   AwsConnectInstance(
     super.localName, {
     TfArg<bool>? autoResolveBestVoicesEnabled,
@@ -71,6 +69,8 @@ final class AwsConnectInstance extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_connect_instance';
 
   @override
   Set<String> get sensitiveFields => _awsConnectInstanceSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../iam/aws_iam_server_certificate.dart';
 
 /// Sensitive field paths for `aws_iam_server_certificate`.
@@ -8,8 +9,6 @@ const Set<String> _awsIamServerCertificateSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_server_certificate`.
 final class DataAwsIamServerCertificate extends Data {
-  static const String tfType = 'aws_iam_server_certificate';
-
   DataAwsIamServerCertificate(
     super.localName, {
     TfArg<bool>? latest,
@@ -29,13 +28,14 @@ final class DataAwsIamServerCertificate extends Data {
          },
        );
 
+  static const String tfType = 'aws_iam_server_certificate';
+
   @override
   Set<String> get sensitiveFields => _awsIamServerCertificateSensitive;
 
   /// A reference to the `aws_iam_server_certificate` this data source reads, for
   /// arguments typed `RefTo<AwsIamServerCertificate>`.
-  RefTo<AwsIamServerCertificate> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsIamServerCertificate> get ref => refAs<AwsIamServerCertificate>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

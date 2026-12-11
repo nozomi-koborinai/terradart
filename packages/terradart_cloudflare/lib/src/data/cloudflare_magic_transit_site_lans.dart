@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_magic_transit_site_lans`.
@@ -13,8 +14,6 @@ const Set<String> _cloudflareMagicTransitSiteLansSensitive = <String>{};
 /// - `Magic Transit Read` - `Magic Transit Write` - `Magic WAN Read` - `Magic
 /// WAN Write`
 final class DataCloudflareMagicTransitSiteLans extends Data {
-  static const String tfType = 'cloudflare_magic_transit_site_lans';
-
   DataCloudflareMagicTransitSiteLans(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -31,6 +30,8 @@ final class DataCloudflareMagicTransitSiteLans extends Data {
            'site_id': siteId,
          },
        );
+
+  static const String tfType = 'cloudflare_magic_transit_site_lans';
 
   @override
   Set<String> get sensitiveFields => _cloudflareMagicTransitSiteLansSensitive;

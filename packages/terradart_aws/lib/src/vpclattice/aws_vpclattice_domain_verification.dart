@@ -7,8 +7,6 @@ const Set<String> _awsVpclatticeDomainVerificationSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpclattice_domain_verification`.
 final class AwsVpclatticeDomainVerification extends Resource {
-  static const String tfType = 'aws_vpclattice_domain_verification';
-
   AwsVpclatticeDomainVerification(
     super.localName, {
     required TfArg<String> domainName,
@@ -22,6 +20,8 @@ final class AwsVpclatticeDomainVerification extends Resource {
          terraformType: tfType,
          argMap: {'domain_name': domainName, 'region': ?region, 'tags': ?tags},
        );
+
+  static const String tfType = 'aws_vpclattice_domain_verification';
 
   @override
   Set<String> get sensitiveFields => _awsVpclatticeDomainVerificationSensitive;

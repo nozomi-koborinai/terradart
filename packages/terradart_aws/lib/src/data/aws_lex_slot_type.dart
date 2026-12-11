@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../lex/aws_lex_slot_type.dart';
 
 /// Sensitive field paths for `aws_lex_slot_type`.
@@ -8,8 +9,6 @@ const Set<String> _awsLexSlotTypeSensitive = <String>{};
 
 /// Factory wrapper for `aws_lex_slot_type`.
 final class DataAwsLexSlotType extends Data {
-  static const String tfType = 'aws_lex_slot_type';
-
   DataAwsLexSlotType(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsLexSlotType extends Data {
          argMap: {'name': name, 'region': ?region, 'version': ?version},
        );
 
+  static const String tfType = 'aws_lex_slot_type';
+
   @override
   Set<String> get sensitiveFields => _awsLexSlotTypeSensitive;
 
   /// A reference to the `aws_lex_slot_type` this data source reads, for
   /// arguments typed `RefTo<AwsLexSlotType>`.
-  RefTo<AwsLexSlotType> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsLexSlotType> get ref => refAs<AwsLexSlotType>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

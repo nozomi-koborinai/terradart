@@ -179,9 +179,6 @@ final class ArczonalshiftZonalAutoshiftConfigurationOutcomeAlarms {
 
 /// Factory wrapper for `aws_arczonalshift_zonal_autoshift_configuration`.
 final class AwsArczonalshiftZonalAutoshiftConfiguration extends Resource {
-  static const String tfType =
-      'aws_arczonalshift_zonal_autoshift_configuration';
-
   AwsArczonalshiftZonalAutoshiftConfiguration(
     super.localName, {
     ArczonalshiftZonalAutoshiftConfigurationWindows? windows,
@@ -215,6 +212,9 @@ final class AwsArczonalshiftZonalAutoshiftConfiguration extends Resource {
              ]),
          },
        );
+
+  static const String tfType =
+      'aws_arczonalshift_zonal_autoshift_configuration';
 
   @override
   Set<String> get sensitiveFields =>

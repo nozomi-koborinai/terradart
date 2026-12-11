@@ -35,8 +35,6 @@ final class S3controlMultiRegionAccessPointRoutesRoute {
 
 /// Factory wrapper for `aws_s3control_multi_region_access_point_routes`.
 final class AwsS3controlMultiRegionAccessPointRoutes extends Resource {
-  static const String tfType = 'aws_s3control_multi_region_access_point_routes';
-
   AwsS3controlMultiRegionAccessPointRoutes(
     super.localName, {
     TfArg<String>? accountId,
@@ -57,6 +55,8 @@ final class AwsS3controlMultiRegionAccessPointRoutes extends Resource {
              'route': TfArg.literal([for (final e in route) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_s3control_multi_region_access_point_routes';
 
   @override
   Set<String> get sensitiveFields =>

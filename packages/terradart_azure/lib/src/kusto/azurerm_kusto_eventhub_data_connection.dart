@@ -139,8 +139,6 @@ extension type const KustoEventhubDataConnectionDatabaseRoutingType._(
 /// Manages a Kusto (also known as Azure Data Explorer) EventHub Data
 /// Connection.
 final class AzurermKustoEventhubDataConnection extends Resource {
-  static const String tfType = 'azurerm_kusto_eventhub_data_connection';
-
   AzurermKustoEventhubDataConnection(
     super.localName, {
     required TfArg<String> clusterName,
@@ -182,6 +180,8 @@ final class AzurermKustoEventhubDataConnection extends Resource {
            'table_name': ?tableName,
          },
        );
+
+  static const String tfType = 'azurerm_kusto_eventhub_data_connection';
 
   @override
   Set<String> get sensitiveFields =>

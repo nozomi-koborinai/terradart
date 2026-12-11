@@ -98,8 +98,6 @@ final class MemorydbParameterGroupParameter {
 
 /// Factory wrapper for `aws_memorydb_parameter_group`.
 final class AwsMemorydbParameterGroup extends Resource {
-  static const String tfType = 'aws_memorydb_parameter_group';
-
   AwsMemorydbParameterGroup(
     super.localName, {
     TfArg<String>? description,
@@ -126,6 +124,8 @@ final class AwsMemorydbParameterGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_memorydb_parameter_group';
 
   @override
   Set<String> get sensitiveFields => _awsMemorydbParameterGroupSensitive;

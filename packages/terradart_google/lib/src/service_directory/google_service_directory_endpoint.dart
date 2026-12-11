@@ -12,8 +12,6 @@ const Set<String> _googleServiceDirectoryEndpointSensitive = <String>{};
 ///
 /// An individual endpoint that provides a service.
 final class GoogleServiceDirectoryEndpoint extends Resource {
-  static const String tfType = 'google_service_directory_endpoint';
-
   GoogleServiceDirectoryEndpoint(
     super.localName, {
     required TfArg<String> endpointId,
@@ -39,6 +37,8 @@ final class GoogleServiceDirectoryEndpoint extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_service_directory_endpoint';
 
   @override
   Set<String> get sensitiveFields => _googleServiceDirectoryEndpointSensitive;

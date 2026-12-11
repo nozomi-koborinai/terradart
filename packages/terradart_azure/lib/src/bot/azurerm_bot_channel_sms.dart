@@ -13,8 +13,6 @@ const Set<String> _azurermBotChannelSmsSensitive = <String>{
 ///
 /// Manages an SMS integration for a Bot Channel.
 final class AzurermBotChannelSms extends Resource {
-  static const String tfType = 'azurerm_bot_channel_sms';
-
   AzurermBotChannelSms(
     super.localName, {
     required TfArg<String> botName,
@@ -38,6 +36,8 @@ final class AzurermBotChannelSms extends Resource {
            'sms_channel_auth_token': smsChannelAuthToken,
          },
        );
+
+  static const String tfType = 'azurerm_bot_channel_sms';
 
   @override
   Set<String> get sensitiveFields => _azurermBotChannelSmsSensitive;

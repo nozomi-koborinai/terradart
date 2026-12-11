@@ -94,8 +94,6 @@ final class ComputeHaVpnGatewayVpnInterfaces {
 /// creation of VPN solutions with higher availability than classic Target VPN
 /// Gateways.
 final class GoogleComputeHaVpnGateway extends Resource {
-  static const String tfType = 'google_compute_ha_vpn_gateway';
-
   GoogleComputeHaVpnGateway(
     super.localName, {
     required TfArg<String> name,
@@ -132,6 +130,8 @@ final class GoogleComputeHaVpnGateway extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_ha_vpn_gateway';
 
   @override
   Set<String> get sensitiveFields => _googleComputeHaVpnGatewaySensitive;

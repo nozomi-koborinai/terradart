@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../vmwareengine/google_vmwareengine_cluster.dart';
 
 /// Sensitive field paths for `google_vmwareengine_cluster`.
@@ -11,8 +12,6 @@ const Set<String> _googleVmwareengineClusterSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleVmwareengineCluster extends Data {
-  static const String tfType = 'google_vmwareengine_cluster';
-
   DataGoogleVmwareengineCluster(
     super.localName, {
     required TfArg<String> name,
@@ -22,13 +21,15 @@ final class DataGoogleVmwareengineCluster extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name, 'parent': parent});
 
+  static const String tfType = 'google_vmwareengine_cluster';
+
   @override
   Set<String> get sensitiveFields => _googleVmwareengineClusterSensitive;
 
   /// A reference to the `google_vmwareengine_cluster` this data source reads, for
   /// arguments typed `RefTo<GoogleVmwareengineCluster>`.
   RefTo<GoogleVmwareengineCluster> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleVmwareengineCluster>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

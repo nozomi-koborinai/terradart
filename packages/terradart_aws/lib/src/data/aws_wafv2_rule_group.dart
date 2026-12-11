@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../wafv2/aws_wafv2_rule_group.dart';
 
 /// Sensitive field paths for `aws_wafv2_rule_group`.
@@ -8,8 +9,6 @@ const Set<String> _awsWafv2RuleGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_wafv2_rule_group`.
 final class DataAwsWafv2RuleGroup extends Data {
-  static const String tfType = 'aws_wafv2_rule_group';
-
   DataAwsWafv2RuleGroup(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsWafv2RuleGroup extends Data {
          argMap: {'name': name, 'region': ?region, 'scope': scope},
        );
 
+  static const String tfType = 'aws_wafv2_rule_group';
+
   @override
   Set<String> get sensitiveFields => _awsWafv2RuleGroupSensitive;
 
   /// A reference to the `aws_wafv2_rule_group` this data source reads, for
   /// arguments typed `RefTo<AwsWafv2RuleGroup>`.
-  RefTo<AwsWafv2RuleGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsWafv2RuleGroup> get ref => refAs<AwsWafv2RuleGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

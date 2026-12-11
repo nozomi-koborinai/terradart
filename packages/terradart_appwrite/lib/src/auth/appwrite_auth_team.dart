@@ -11,8 +11,6 @@ const Set<String> _appwriteAuthTeamSensitive = <String>{};
 ///
 /// Manages an Appwrite team.
 final class AppwriteAuthTeam extends Resource {
-  static const String tfType = 'appwrite_auth_team';
-
   AppwriteAuthTeam(
     super.localName, {
     required TfArg<String> name,
@@ -32,6 +30,8 @@ final class AppwriteAuthTeam extends Resource {
            'roles': ?roles,
          },
        );
+
+  static const String tfType = 'appwrite_auth_team';
 
   @override
   Set<String> get sensitiveFields => _appwriteAuthTeamSensitive;

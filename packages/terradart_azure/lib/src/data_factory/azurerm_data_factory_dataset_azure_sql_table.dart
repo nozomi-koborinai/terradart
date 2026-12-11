@@ -107,8 +107,6 @@ extension type const DataFactoryDatasetAzureSqlTableType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_data_factory_dataset_azure_sql_table`.
 final class AzurermDataFactoryDatasetAzureSqlTable extends Resource {
-  static const String tfType = 'azurerm_data_factory_dataset_azure_sql_table';
-
   AzurermDataFactoryDatasetAzureSqlTable(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -145,6 +143,8 @@ final class AzurermDataFactoryDatasetAzureSqlTable extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_dataset_azure_sql_table';
 
   @override
   Set<String> get sensitiveFields =>

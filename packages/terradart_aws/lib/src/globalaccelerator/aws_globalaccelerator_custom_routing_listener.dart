@@ -29,8 +29,6 @@ final class GlobalacceleratorCustomRoutingListenerPortRange {
 
 /// Factory wrapper for `aws_globalaccelerator_custom_routing_listener`.
 final class AwsGlobalacceleratorCustomRoutingListener extends Resource {
-  static const String tfType = 'aws_globalaccelerator_custom_routing_listener';
-
   AwsGlobalacceleratorCustomRoutingListener(
     super.localName, {
     required TfArg<String> acceleratorArn,
@@ -46,6 +44,8 @@ final class AwsGlobalacceleratorCustomRoutingListener extends Resource {
            'port_range': TfArg.literal([for (final e in portRange) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_globalaccelerator_custom_routing_listener';
 
   @override
   Set<String> get sensitiveFields =>

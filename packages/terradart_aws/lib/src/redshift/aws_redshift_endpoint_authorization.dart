@@ -7,8 +7,6 @@ const Set<String> _awsRedshiftEndpointAuthorizationSensitive = <String>{};
 
 /// Factory wrapper for `aws_redshift_endpoint_authorization`.
 final class AwsRedshiftEndpointAuthorization extends Resource {
-  static const String tfType = 'aws_redshift_endpoint_authorization';
-
   AwsRedshiftEndpointAuthorization(
     super.localName, {
     required TfArg<String> account,
@@ -30,6 +28,8 @@ final class AwsRedshiftEndpointAuthorization extends Resource {
            'vpc_ids': ?vpcIds,
          },
        );
+
+  static const String tfType = 'aws_redshift_endpoint_authorization';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftEndpointAuthorizationSensitive;

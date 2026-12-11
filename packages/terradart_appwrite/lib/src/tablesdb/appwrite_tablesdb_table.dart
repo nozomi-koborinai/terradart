@@ -13,8 +13,6 @@ const Set<String> _appwriteTablesdbTableSensitive = <String>{};
 ///
 /// Manages an Appwrite table within a database.
 final class AppwriteTablesdbTable extends Resource {
-  static const String tfType = 'appwrite_tablesdb_table';
-
   AppwriteTablesdbTable(
     super.localName, {
     required RefTo<AppwriteTablesdb> databaseId,
@@ -38,6 +36,8 @@ final class AppwriteTablesdbTable extends Resource {
            'row_security': ?rowSecurity,
          },
        );
+
+  static const String tfType = 'appwrite_tablesdb_table';
 
   @override
   Set<String> get sensitiveFields => _appwriteTablesdbTableSensitive;

@@ -160,8 +160,6 @@ extension type const SecretManagerSecretVersionDeletionPolicy._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleSecretManagerSecretVersion extends Resource {
-  static const String tfType = 'google_secret_manager_secret_version';
-
   GoogleSecretManagerSecretVersion(
     super.localName, {
     required RefTo<GoogleSecretManagerSecret> secret,
@@ -185,6 +183,8 @@ final class GoogleSecretManagerSecretVersion extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_secret_manager_secret_version';
 
   @override
   Set<String> get sensitiveFields => _googleSecretManagerSecretVersionSensitive;

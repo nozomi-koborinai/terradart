@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../netapp/azurerm_netapp_volume.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -11,8 +12,6 @@ const Set<String> _azurermNetappVolumeSensitive = <String>{};
 ///
 /// Use this data source to access information about an existing NetApp Volume.
 final class DataAzurermNetappVolume extends Data {
-  static const String tfType = 'azurerm_netapp_volume';
-
   DataAzurermNetappVolume(
     super.localName, {
     required TfArg<String> accountName,
@@ -34,13 +33,14 @@ final class DataAzurermNetappVolume extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_netapp_volume';
+
   @override
   Set<String> get sensitiveFields => _azurermNetappVolumeSensitive;
 
   /// A reference to the `azurerm_netapp_volume` this data source reads, for
   /// arguments typed `RefTo<AzurermNetappVolume>`.
-  RefTo<AzurermNetappVolume> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermNetappVolume> get ref => refAs<AzurermNetappVolume>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -46,8 +46,6 @@ final class ConnectQueueOutboundCallerConfig {
 
 /// Factory wrapper for `aws_connect_queue`.
 final class AwsConnectQueue extends Resource {
-  static const String tfType = 'aws_connect_queue';
-
   AwsConnectQueue(
     super.localName, {
     TfArg<String>? description,
@@ -82,6 +80,8 @@ final class AwsConnectQueue extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_connect_queue';
 
   @override
   Set<String> get sensitiveFields => _awsConnectQueueSensitive;

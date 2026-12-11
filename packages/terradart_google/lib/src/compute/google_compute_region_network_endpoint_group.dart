@@ -376,8 +376,6 @@ final class ComputeRegionNetworkEndpointGroupPscData {
 /// );
 /// ```
 final class GoogleComputeRegionNetworkEndpointGroup extends Resource {
-  static const String tfType = 'google_compute_region_network_endpoint_group';
-
   GoogleComputeRegionNetworkEndpointGroup(
     super.localName, {
     required TfArg<String> name,
@@ -409,6 +407,8 @@ final class GoogleComputeRegionNetworkEndpointGroup extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_region_network_endpoint_group';
 
   @override
   Set<String> get sensitiveFields =>

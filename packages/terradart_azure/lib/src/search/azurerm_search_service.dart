@@ -148,8 +148,6 @@ final class SearchServiceIdentity {
 ///
 /// Manages a Search Service.
 final class AzurermSearchService extends Resource {
-  static const String tfType = 'azurerm_search_service';
-
   AzurermSearchService(
     super.localName, {
     TfArg<List<String>>? allowedIps,
@@ -194,6 +192,8 @@ final class AzurermSearchService extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_search_service';
 
   @override
   Set<String> get sensitiveFields => _azurermSearchServiceSensitive;

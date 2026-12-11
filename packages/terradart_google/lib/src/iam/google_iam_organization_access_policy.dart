@@ -121,8 +121,6 @@ final class IamOrganizationAccessPolicyOperation {
 /// specified organization based on principals and conditions. See the Cloud IAM
 /// documentation for more details on Access Policies.
 final class GoogleIamOrganizationAccessPolicy extends Resource {
-  static const String tfType = 'google_iam_organization_access_policy';
-
   GoogleIamOrganizationAccessPolicy(
     super.localName, {
     required TfArg<String> accessPolicyId,
@@ -148,6 +146,8 @@ final class GoogleIamOrganizationAccessPolicy extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_iam_organization_access_policy';
 
   @override
   Set<String> get sensitiveFields =>

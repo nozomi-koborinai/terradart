@@ -39,8 +39,6 @@ const Set<String> _googleCesAppVersionSensitive = <String>{};
 /// );
 /// ```
 final class GoogleCesAppVersion extends Resource {
-  static const String tfType = 'google_ces_app_version';
-
   GoogleCesAppVersion(
     super.localName, {
     TfArg<String>? location,
@@ -66,6 +64,8 @@ final class GoogleCesAppVersion extends Resource {
            'project': ?(project ?? app.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_ces_app_version';
 
   @override
   Set<String> get sensitiveFields => _googleCesAppVersionSensitive;

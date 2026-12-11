@@ -10,8 +10,6 @@ const Set<String> _googleContainerAttachedInstallManifestSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleContainerAttachedInstallManifest extends Data {
-  static const String tfType = 'google_container_attached_install_manifest';
-
   DataGoogleContainerAttachedInstallManifest(
     super.localName, {
     required TfArg<String> clusterId,
@@ -30,6 +28,8 @@ final class DataGoogleContainerAttachedInstallManifest extends Data {
            'project': project,
          },
        );
+
+  static const String tfType = 'google_container_attached_install_manifest';
 
   @override
   Set<String> get sensitiveFields =>

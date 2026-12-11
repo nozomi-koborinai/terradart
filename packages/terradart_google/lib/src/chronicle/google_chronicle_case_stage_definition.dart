@@ -9,8 +9,6 @@ const Set<String> _googleChronicleCaseStageDefinitionSensitive = <String>{};
 ///
 /// CaseStageDefinition represents a stage in the lifecycle of a case.
 final class GoogleChronicleCaseStageDefinition extends Resource {
-  static const String tfType = 'google_chronicle_case_stage_definition';
-
   GoogleChronicleCaseStageDefinition(
     super.localName, {
     required TfArg<String> location,
@@ -34,6 +32,8 @@ final class GoogleChronicleCaseStageDefinition extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_case_stage_definition';
 
   @override
   Set<String> get sensitiveFields =>

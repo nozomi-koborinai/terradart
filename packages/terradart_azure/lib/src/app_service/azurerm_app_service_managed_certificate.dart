@@ -11,8 +11,6 @@ const Set<String> _azurermAppServiceManagedCertificateSensitive = <String>{};
 /// (Windows and Linux) hosted on an App Service Plan of Basic and above (free
 /// and shared tiers are not supported).
 final class AzurermAppServiceManagedCertificate extends Resource {
-  static const String tfType = 'azurerm_app_service_managed_certificate';
-
   AzurermAppServiceManagedCertificate(
     super.localName, {
     required TfArg<String> customHostnameBindingId,
@@ -28,6 +26,8 @@ final class AzurermAppServiceManagedCertificate extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_app_service_managed_certificate';
 
   @override
   Set<String> get sensitiveFields =>

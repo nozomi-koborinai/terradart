@@ -104,8 +104,6 @@ final class PointToSiteVpnGatewayVpnClientAddressPool {
 ///
 /// Manages a Point-to-Site VPN Gateway.
 final class AzurermPointToSiteVpnGateway extends Resource {
-  static const String tfType = 'azurerm_point_to_site_vpn_gateway';
-
   AzurermPointToSiteVpnGateway(
     super.localName, {
     TfArg<List<String>>? dnsServers,
@@ -141,6 +139,8 @@ final class AzurermPointToSiteVpnGateway extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'azurerm_point_to_site_vpn_gateway';
 
   @override
   Set<String> get sensitiveFields => _azurermPointToSiteVpnGatewaySensitive;

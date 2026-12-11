@@ -45,8 +45,6 @@ final class CosmosdbMongoRoleDefinitionResource {
 
 /// Factory wrapper for `azurerm_cosmosdb_mongo_role_definition`.
 final class AzurermCosmosdbMongoRoleDefinition extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_mongo_role_definition';
-
   AzurermCosmosdbMongoRoleDefinition(
     super.localName, {
     required TfArg<String> cosmosMongoDatabaseId,
@@ -69,6 +67,8 @@ final class AzurermCosmosdbMongoRoleDefinition extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_cosmosdb_mongo_role_definition';
 
   @override
   Set<String> get sensitiveFields =>

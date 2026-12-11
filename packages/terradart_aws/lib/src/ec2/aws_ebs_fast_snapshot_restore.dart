@@ -7,8 +7,6 @@ const Set<String> _awsEbsFastSnapshotRestoreSensitive = <String>{};
 
 /// Factory wrapper for `aws_ebs_fast_snapshot_restore`.
 final class AwsEbsFastSnapshotRestore extends Resource {
-  static const String tfType = 'aws_ebs_fast_snapshot_restore';
-
   AwsEbsFastSnapshotRestore(
     super.localName, {
     required TfArg<String> availabilityZone,
@@ -26,6 +24,8 @@ final class AwsEbsFastSnapshotRestore extends Resource {
            'snapshot_id': snapshotId,
          },
        );
+
+  static const String tfType = 'aws_ebs_fast_snapshot_restore';
 
   @override
   Set<String> get sensitiveFields => _awsEbsFastSnapshotRestoreSensitive;

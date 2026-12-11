@@ -196,8 +196,6 @@ final class ComputeOrganizationSecurityPolicyJsonCustomConfig {
 /// Needs an organization / folder / external artifact that
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleComputeOrganizationSecurityPolicy extends Resource {
-  static const String tfType = 'google_compute_organization_security_policy';
-
   GoogleComputeOrganizationSecurityPolicy(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -227,6 +225,8 @@ final class GoogleComputeOrganizationSecurityPolicy extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_compute_organization_security_policy';
 
   @override
   Set<String> get sensitiveFields =>

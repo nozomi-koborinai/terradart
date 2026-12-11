@@ -368,8 +368,6 @@ final class ApiManagementBackendTls {
 ///
 /// Manages a backend within an API Management Service.
 final class AzurermApiManagementBackend extends Resource {
-  static const String tfType = 'azurerm_api_management_backend';
-
   AzurermApiManagementBackend(
     super.localName, {
     required TfArg<String> apiManagementName,
@@ -412,6 +410,8 @@ final class AzurermApiManagementBackend extends Resource {
            if (tls != null) 'tls': TfArg.literal(tls.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_api_management_backend';
 
   @override
   Set<String> get sensitiveFields => _azurermApiManagementBackendSensitive;

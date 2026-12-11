@@ -30,8 +30,6 @@ final class S3BucketMetricFilter {
 
 /// Factory wrapper for `aws_s3_bucket_metric`.
 final class AwsS3BucketMetric extends Resource {
-  static const String tfType = 'aws_s3_bucket_metric';
-
   AwsS3BucketMetric(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -51,6 +49,8 @@ final class AwsS3BucketMetric extends Resource {
            if (filter != null) 'filter': TfArg.literal(filter.encode()),
          },
        );
+
+  static const String tfType = 'aws_s3_bucket_metric';
 
   @override
   Set<String> get sensitiveFields => _awsS3BucketMetricSensitive;

@@ -79,8 +79,6 @@ final class MssqlJobCredentialPasswordWo extends MssqlJobCredentialPassword {
 ///
 /// Manages an Elastic Job Credential.
 final class AzurermMssqlJobCredential extends Resource {
-  static const String tfType = 'azurerm_mssql_job_credential';
-
   AzurermMssqlJobCredential(
     super.localName, {
     required TfArg<String> jobAgentId,
@@ -102,6 +100,8 @@ final class AzurermMssqlJobCredential extends Resource {
            'username': username,
          },
        );
+
+  static const String tfType = 'azurerm_mssql_job_credential';
 
   @override
   Set<String> get sensitiveFields => _azurermMssqlJobCredentialSensitive;

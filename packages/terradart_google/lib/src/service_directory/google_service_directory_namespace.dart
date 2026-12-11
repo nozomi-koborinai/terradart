@@ -10,8 +10,6 @@ const Set<String> _googleServiceDirectoryNamespaceSensitive = <String>{};
 /// A container for `services`. Namespaces allow administrators to group
 /// services together and define permissions for a collection of services.
 final class GoogleServiceDirectoryNamespace extends Resource {
-  static const String tfType = 'google_service_directory_namespace';
-
   GoogleServiceDirectoryNamespace(
     super.localName, {
     required TfArg<String> namespaceId,
@@ -33,6 +31,8 @@ final class GoogleServiceDirectoryNamespace extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_service_directory_namespace';
 
   @override
   Set<String> get sensitiveFields => _googleServiceDirectoryNamespaceSensitive;

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_ec2_host.dart';
 
 /// Sensitive field paths for `aws_ec2_host`.
@@ -26,8 +27,6 @@ final class DataEc2HostFilter {
 
 /// Factory wrapper for `aws_ec2_host`.
 final class DataAwsEc2Host extends Data {
-  static const String tfType = 'aws_ec2_host';
-
   DataAwsEc2Host(
     super.localName, {
     TfArg<String>? hostId,
@@ -48,13 +47,14 @@ final class DataAwsEc2Host extends Data {
          },
        );
 
+  static const String tfType = 'aws_ec2_host';
+
   @override
   Set<String> get sensitiveFields => _awsEc2HostSensitive;
 
   /// A reference to the `aws_ec2_host` this data source reads, for
   /// arguments typed `RefTo<AwsEc2Host>`.
-  RefTo<AwsEc2Host> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsEc2Host> get ref => refAs<AwsEc2Host>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

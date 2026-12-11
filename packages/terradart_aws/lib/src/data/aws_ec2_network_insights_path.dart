@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_ec2_network_insights_path.dart';
 
 /// Sensitive field paths for `aws_ec2_network_insights_path`.
@@ -29,8 +30,6 @@ final class DataEc2NetworkInsightsPathFilter {
 
 /// Factory wrapper for `aws_ec2_network_insights_path`.
 final class DataAwsEc2NetworkInsightsPath extends Data {
-  static const String tfType = 'aws_ec2_network_insights_path';
-
   DataAwsEc2NetworkInsightsPath(
     super.localName, {
     TfArg<String>? networkInsightsPathId,
@@ -51,13 +50,15 @@ final class DataAwsEc2NetworkInsightsPath extends Data {
          },
        );
 
+  static const String tfType = 'aws_ec2_network_insights_path';
+
   @override
   Set<String> get sensitiveFields => _awsEc2NetworkInsightsPathSensitive;
 
   /// A reference to the `aws_ec2_network_insights_path` this data source reads, for
   /// arguments typed `RefTo<AwsEc2NetworkInsightsPath>`.
   RefTo<AwsEc2NetworkInsightsPath> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsEc2NetworkInsightsPath>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

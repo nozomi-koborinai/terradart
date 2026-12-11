@@ -7,8 +7,6 @@ const Set<String> _awsIotEndpointSensitive = <String>{};
 
 /// Factory wrapper for `aws_iot_endpoint`.
 final class DataAwsIotEndpoint extends Data {
-  static const String tfType = 'aws_iot_endpoint';
-
   DataAwsIotEndpoint(
     super.localName, {
     TfArg<String>? endpointType,
@@ -20,6 +18,8 @@ final class DataAwsIotEndpoint extends Data {
          terraformType: tfType,
          argMap: {'endpoint_type': ?endpointType, 'region': ?region},
        );
+
+  static const String tfType = 'aws_iot_endpoint';
 
   @override
   Set<String> get sensitiveFields => _awsIotEndpointSensitive;

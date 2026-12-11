@@ -130,8 +130,6 @@ final class DirectoryServiceDirectoryVpcSettings {
 
 /// Factory wrapper for `aws_directory_service_directory`.
 final class AwsDirectoryServiceDirectory extends Resource {
-  static const String tfType = 'aws_directory_service_directory';
-
   AwsDirectoryServiceDirectory(
     super.localName, {
     TfArg<String>? alias,
@@ -176,6 +174,8 @@ final class AwsDirectoryServiceDirectory extends Resource {
              'vpc_settings': TfArg.literal(vpcSettings.encode()),
          },
        );
+
+  static const String tfType = 'aws_directory_service_directory';
 
   @override
   Set<String> get sensitiveFields => _awsDirectoryServiceDirectorySensitive;

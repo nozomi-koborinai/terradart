@@ -1,4 +1,5 @@
 import '../catalog_metadata_emitter.dart';
+import '../directive_ordering.dart';
 import '../generated_file_header.dart';
 import 'barrel_manifest.dart';
 
@@ -80,17 +81,18 @@ String _emitBarrel({
   required BarrelSpec spec,
   required Map<String, Set<String>> files,
 }) {
+  final exports = orderDirectives([
+    coreExport,
+    for (final path in files.keys)
+      "export '$path' show ${(files[path]!.toList()..sort()).join(', ')};",
+    ...spec.extraExports,
+  ]);
   final buf = StringBuffer()
     ..writeln(spec.doc)
     ..writeln('library;')
-    ..writeln()
-    ..writeln(coreExport);
-  for (final path in files.keys.toList()..sort()) {
-    final names = files[path]!.toList()..sort();
-    buf.writeln("export '$path' show ${names.join(', ')};");
-  }
-  for (final extra in spec.extraExports) {
-    buf.writeln(extra);
+    ..writeln();
+  for (final line in exports) {
+    buf.writeln(line);
   }
   return buf.toString();
 }
@@ -99,19 +101,20 @@ String _emitUmbrella({
   required BarrelManifest manifest,
   required List<String> barrelFileStems,
 }) {
-  final directives = <String, String>{
+  final byTarget = <String, String>{
     for (final stem in barrelFileStems) '$stem.dart': "export '$stem.dart';",
   };
   for (final extra in manifest.umbrellaExtraExports) {
     final target = RegExp(r"'([^']+)'").firstMatch(extra)?.group(1) ?? extra;
-    directives[target] = extra;
+    byTarget[target] = extra;
   }
+  final exports = orderDirectives(byTarget.values);
   final buf = StringBuffer()
     ..writeln(manifest.umbrellaDoc)
     ..writeln('library;')
     ..writeln();
-  for (final target in directives.keys.toList()..sort()) {
-    buf.writeln(directives[target]);
+  for (final line in exports) {
+    buf.writeln(line);
   }
   return buf.toString();
 }

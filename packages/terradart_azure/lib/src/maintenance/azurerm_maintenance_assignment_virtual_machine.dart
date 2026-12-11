@@ -8,8 +8,6 @@ const Set<String> _azurermMaintenanceAssignmentVirtualMachineSensitive =
 
 /// Factory wrapper for `azurerm_maintenance_assignment_virtual_machine`.
 final class AzurermMaintenanceAssignmentVirtualMachine extends Resource {
-  static const String tfType = 'azurerm_maintenance_assignment_virtual_machine';
-
   AzurermMaintenanceAssignmentVirtualMachine(
     super.localName, {
     required TfArg<String> location,
@@ -27,6 +25,8 @@ final class AzurermMaintenanceAssignmentVirtualMachine extends Resource {
            'virtual_machine_id': virtualMachineId,
          },
        );
+
+  static const String tfType = 'azurerm_maintenance_assignment_virtual_machine';
 
   @override
   Set<String> get sensitiveFields =>

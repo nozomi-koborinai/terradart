@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../transfer/aws_transfer_connector.dart';
 
 /// Sensitive field paths for `aws_transfer_connector`.
@@ -8,8 +9,6 @@ const Set<String> _awsTransferConnectorSensitive = <String>{};
 
 /// Factory wrapper for `aws_transfer_connector`.
 final class DataAwsTransferConnector extends Data {
-  static const String tfType = 'aws_transfer_connector';
-
   DataAwsTransferConnector(
     super.localName, {
     required TfArg<String> id,
@@ -19,13 +18,14 @@ final class DataAwsTransferConnector extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'id': id, 'region': ?region});
 
+  static const String tfType = 'aws_transfer_connector';
+
   @override
   Set<String> get sensitiveFields => _awsTransferConnectorSensitive;
 
   /// A reference to the `aws_transfer_connector` this data source reads, for
   /// arguments typed `RefTo<AwsTransferConnector>`.
-  RefTo<AwsTransferConnector> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsTransferConnector> get ref => refAs<AwsTransferConnector>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

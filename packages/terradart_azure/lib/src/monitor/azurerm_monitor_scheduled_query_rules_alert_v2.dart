@@ -558,8 +558,6 @@ final class MonitorScheduledQueryRulesAlertV2Identity {
 
 /// Factory wrapper for `azurerm_monitor_scheduled_query_rules_alert_v2`.
 final class AzurermMonitorScheduledQueryRulesAlertV2 extends Resource {
-  static const String tfType = 'azurerm_monitor_scheduled_query_rules_alert_v2';
-
   AzurermMonitorScheduledQueryRulesAlertV2(
     super.localName, {
     TfArg<bool>? autoMitigationEnabled,
@@ -614,6 +612,8 @@ final class AzurermMonitorScheduledQueryRulesAlertV2 extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_monitor_scheduled_query_rules_alert_v2';
 
   @override
   Set<String> get sensitiveFields =>

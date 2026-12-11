@@ -181,8 +181,6 @@ final class ComputeRegionTargetHttpsProxySslCertificates
 /// `Resource` for runtime
 /// behavior.
 final class GoogleComputeRegionTargetHttpsProxy extends Resource {
-  static const String tfType = 'google_compute_region_target_https_proxy';
-
   GoogleComputeRegionTargetHttpsProxy(
     super.localName, {
     required TfArg<String> name,
@@ -212,6 +210,8 @@ final class GoogleComputeRegionTargetHttpsProxy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_region_target_https_proxy';
 
   @override
   Set<String> get sensitiveFields =>

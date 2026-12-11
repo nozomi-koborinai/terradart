@@ -7,8 +7,6 @@ const Set<String> _awsCloudwatchLogGroupsSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudwatch_log_groups`.
 final class DataAwsCloudwatchLogGroups extends Data {
-  static const String tfType = 'aws_cloudwatch_log_groups';
-
   DataAwsCloudwatchLogGroups(
     super.localName, {
     TfArg<String>? logGroupNamePrefix,
@@ -23,6 +21,8 @@ final class DataAwsCloudwatchLogGroups extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_log_groups';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchLogGroupsSensitive;

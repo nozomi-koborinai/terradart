@@ -150,8 +150,6 @@ final class ContinuumIntegrationS3 {
 
 /// Factory wrapper for `aws_continuum_integration`.
 final class AwsContinuumIntegration extends Resource {
-  static const String tfType = 'aws_continuum_integration';
-
   AwsContinuumIntegration(
     super.localName, {
     required TfArg<String> name,
@@ -172,6 +170,8 @@ final class AwsContinuumIntegration extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_continuum_integration';
 
   @override
   Set<String> get sensitiveFields => _awsContinuumIntegrationSensitive;

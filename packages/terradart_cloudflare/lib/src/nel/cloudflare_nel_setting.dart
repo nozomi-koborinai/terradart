@@ -30,8 +30,6 @@ final class NelSettingValue {
 /// browsers report network errors for the zone to Cloudflare's NEL
 /// endpoint.
 final class CloudflareNelSetting extends Resource {
-  static const String tfType = 'cloudflare_nel_setting';
-
   CloudflareNelSetting(
     super.localName, {
     required RefTo<CloudflareZone> zoneId,
@@ -47,6 +45,8 @@ final class CloudflareNelSetting extends Resource {
            'value': TfArg.literal(value.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_nel_setting';
 
   @override
   Set<String> get sensitiveFields => _cloudflareNelSettingSensitive;

@@ -43,8 +43,6 @@ final class ServiceDirectoryNamespaceIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleServiceDirectoryNamespaceIamMember] for additive grants.
 final class GoogleServiceDirectoryNamespaceIamBinding extends Resource {
-  static const String tfType = 'google_service_directory_namespace_iam_binding';
-
   GoogleServiceDirectoryNamespaceIamBinding(
     super.localName, {
     required RefTo<GoogleServiceDirectoryNamespace> namespace,
@@ -65,6 +63,8 @@ final class GoogleServiceDirectoryNamespaceIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_service_directory_namespace_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

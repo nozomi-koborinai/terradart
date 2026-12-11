@@ -7,8 +7,6 @@ const Set<String> _awsIamSamlProviderSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_saml_provider`.
 final class AwsIamSamlProvider extends Resource {
-  static const String tfType = 'aws_iam_saml_provider';
-
   AwsIamSamlProvider(
     super.localName, {
     required TfArg<String> name,
@@ -26,6 +24,8 @@ final class AwsIamSamlProvider extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_iam_saml_provider';
 
   @override
   Set<String> get sensitiveFields => _awsIamSamlProviderSensitive;

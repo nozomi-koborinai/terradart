@@ -35,8 +35,6 @@ final class EndpointsServiceConsumersIamMemberCondition {
 
 /// Factory wrapper for `google_endpoints_service_consumers_iam_member`.
 final class GoogleEndpointsServiceConsumersIamMember extends Resource {
-  static const String tfType = 'google_endpoints_service_consumers_iam_member';
-
   GoogleEndpointsServiceConsumersIamMember(
     super.localName, {
     required TfArg<String> serviceName,
@@ -59,6 +57,8 @@ final class GoogleEndpointsServiceConsumersIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_endpoints_service_consumers_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

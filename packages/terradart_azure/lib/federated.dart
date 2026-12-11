@@ -4,5 +4,6 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/federated/azurerm_federated_identity_credential.dart'
     show AzurermFederatedIdentityCredential;

@@ -155,8 +155,6 @@ extension type const TokenValidationConfigKty._(TfArg<String> _)
 /// - `Account API Gateway` - `Account API Gateway Read` - `Domain API Gateway`
 /// - `Domain API Gateway Read`
 final class CloudflareTokenValidationConfig extends Resource {
-  static const String tfType = 'cloudflare_token_validation_config';
-
   CloudflareTokenValidationConfig(
     super.localName, {
     required TfArg<String> description,
@@ -180,6 +178,8 @@ final class CloudflareTokenValidationConfig extends Resource {
            'credentials': TfArg.literal(credentials.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_token_validation_config';
 
   @override
   Set<String> get sensitiveFields => _cloudflareTokenValidationConfigSensitive;

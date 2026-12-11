@@ -28,8 +28,6 @@ extension type const AthenaDataCatalogType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_athena_data_catalog`.
 final class AwsAthenaDataCatalog extends Resource {
-  static const String tfType = 'aws_athena_data_catalog';
-
   AwsAthenaDataCatalog(
     super.localName, {
     required TfArg<String> description,
@@ -53,6 +51,8 @@ final class AwsAthenaDataCatalog extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'aws_athena_data_catalog';
 
   @override
   Set<String> get sensitiveFields => _awsAthenaDataCatalogSensitive;

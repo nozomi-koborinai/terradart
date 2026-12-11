@@ -9,8 +9,6 @@ const Set<String> _cloudflareShareRecipientSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_share_recipient`.
 final class CloudflareShareRecipient extends Resource {
-  static const String tfType = 'cloudflare_share_recipient';
-
   CloudflareShareRecipient(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -30,6 +28,8 @@ final class CloudflareShareRecipient extends Resource {
            'share_id': shareId,
          },
        );
+
+  static const String tfType = 'cloudflare_share_recipient';
 
   @override
   Set<String> get sensitiveFields => _cloudflareShareRecipientSensitive;

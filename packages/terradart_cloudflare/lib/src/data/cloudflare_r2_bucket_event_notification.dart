@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../r2/cloudflare_r2_bucket_event_notification.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../r2/cloudflare_r2_bucket_event_notification.dart';
 
 /// Sensitive field paths for `cloudflare_r2_bucket_event_notification`.
 const Set<String> _cloudflareR2BucketEventNotificationSensitive = <String>{};
@@ -15,8 +16,6 @@ const Set<String> _cloudflareR2BucketEventNotificationSensitive = <String>{};
 /// Storage Metadata Read` - `Workers R2 Storage Read` - `Workers R2 Storage
 /// Write`
 final class DataCloudflareR2BucketEventNotification extends Data {
-  static const String tfType = 'cloudflare_r2_bucket_event_notification';
-
   DataCloudflareR2BucketEventNotification(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -34,6 +33,8 @@ final class DataCloudflareR2BucketEventNotification extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_r2_bucket_event_notification';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareR2BucketEventNotificationSensitive;
@@ -41,7 +42,7 @@ final class DataCloudflareR2BucketEventNotification extends Data {
   /// A reference to the `cloudflare_r2_bucket_event_notification` this data source reads, for
   /// arguments typed `RefTo<CloudflareR2BucketEventNotification>`.
   RefTo<CloudflareR2BucketEventNotification> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareR2BucketEventNotification>();
 
   /// Reference to `queue_name` attribute.
   TfRef<String> get queueName => TfRef.attribute<String>(this, 'queue_name');

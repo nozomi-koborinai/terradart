@@ -84,8 +84,6 @@ extension type const DataFactoryDatasetMysqlType._(TfArg<String> _)
 ///
 /// Manages a MySQL Dataset inside an Azure Data Factory.
 final class AzurermDataFactoryDatasetMysql extends Resource {
-  static const String tfType = 'azurerm_data_factory_dataset_mysql';
-
   AzurermDataFactoryDatasetMysql(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -120,6 +118,8 @@ final class AzurermDataFactoryDatasetMysql extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_dataset_mysql';
 
   @override
   Set<String> get sensitiveFields => _azurermDataFactoryDatasetMysqlSensitive;

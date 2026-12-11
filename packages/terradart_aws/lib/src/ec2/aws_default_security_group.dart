@@ -9,8 +9,6 @@ const Set<String> _awsDefaultSecurityGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_default_security_group`.
 final class AwsDefaultSecurityGroup extends Resource {
-  static const String tfType = 'aws_default_security_group';
-
   AwsDefaultSecurityGroup(
     super.localName, {
     TfArg<List<Map<String, Object?>>>? egress,
@@ -34,6 +32,8 @@ final class AwsDefaultSecurityGroup extends Resource {
            'vpc_id': ?vpcId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_default_security_group';
 
   @override
   Set<String> get sensitiveFields => _awsDefaultSecurityGroupSensitive;

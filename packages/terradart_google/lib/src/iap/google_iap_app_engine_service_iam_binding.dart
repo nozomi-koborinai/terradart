@@ -40,8 +40,6 @@ final class IapAppEngineServiceIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleIapAppEngineServiceIamMember] for additive grants.
 final class GoogleIapAppEngineServiceIamBinding extends Resource {
-  static const String tfType = 'google_iap_app_engine_service_iam_binding';
-
   GoogleIapAppEngineServiceIamBinding(
     super.localName, {
     required TfArg<String> appId,
@@ -66,6 +64,8 @@ final class GoogleIapAppEngineServiceIamBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iap_app_engine_service_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

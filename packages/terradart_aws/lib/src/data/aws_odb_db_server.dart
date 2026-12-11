@@ -7,8 +7,6 @@ const Set<String> _awsOdbDbServerSensitive = <String>{};
 
 /// Factory wrapper for `aws_odb_db_server`.
 final class DataAwsOdbDbServer extends Data {
-  static const String tfType = 'aws_odb_db_server';
-
   DataAwsOdbDbServer(
     super.localName, {
     required TfArg<String> cloudExadataInfrastructureId,
@@ -25,6 +23,8 @@ final class DataAwsOdbDbServer extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_odb_db_server';
 
   @override
   Set<String> get sensitiveFields => _awsOdbDbServerSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsIamOutboundWebIdentityFederationSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_outbound_web_identity_federation`.
 final class AwsIamOutboundWebIdentityFederation extends Resource {
-  static const String tfType = 'aws_iam_outbound_web_identity_federation';
-
   AwsIamOutboundWebIdentityFederation(
     super.localName, {
     super.lifecycle,
@@ -16,6 +14,8 @@ final class AwsIamOutboundWebIdentityFederation extends Resource {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {});
+
+  static const String tfType = 'aws_iam_outbound_web_identity_federation';
 
   @override
   Set<String> get sensitiveFields =>

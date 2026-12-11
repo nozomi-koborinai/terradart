@@ -119,8 +119,6 @@ final class IamProjectAccessPolicyOperation {
 /// project based on principals and conditions. See the Cloud IAM documentation
 /// for more details on Access Policies.
 final class GoogleIamProjectAccessPolicy extends Resource {
-  static const String tfType = 'google_iam_project_access_policy';
-
   GoogleIamProjectAccessPolicy(
     super.localName, {
     required TfArg<String> accessPolicyId,
@@ -146,6 +144,8 @@ final class GoogleIamProjectAccessPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iam_project_access_policy';
 
   @override
   Set<String> get sensitiveFields => _googleIamProjectAccessPolicySensitive;

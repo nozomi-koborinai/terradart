@@ -679,8 +679,6 @@ extension type const CeCostCategoryParameterType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ce_cost_category`.
 final class AwsCeCostCategory extends Resource {
-  static const String tfType = 'aws_ce_cost_category';
-
   AwsCeCostCategory(
     super.localName, {
     TfArg<String>? defaultValue,
@@ -709,6 +707,8 @@ final class AwsCeCostCategory extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_ce_cost_category';
 
   @override
   Set<String> get sensitiveFields => _awsCeCostCategorySensitive;

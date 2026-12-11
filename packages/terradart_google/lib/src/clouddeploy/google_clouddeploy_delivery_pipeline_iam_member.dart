@@ -37,9 +37,6 @@ final class ClouddeployDeliveryPipelineIamMemberCondition {
 
 /// Factory wrapper for `google_clouddeploy_delivery_pipeline_iam_member`.
 final class GoogleClouddeployDeliveryPipelineIamMember extends Resource {
-  static const String tfType =
-      'google_clouddeploy_delivery_pipeline_iam_member';
-
   GoogleClouddeployDeliveryPipelineIamMember(
     super.localName, {
     required RefTo<GoogleClouddeployDeliveryPipeline> deliveryPipeline,
@@ -64,6 +61,9 @@ final class GoogleClouddeployDeliveryPipelineIamMember extends Resource {
            'project': ?(project ?? deliveryPipeline.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_clouddeploy_delivery_pipeline_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

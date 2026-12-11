@@ -7,8 +7,6 @@ const Set<String> _awsS3tablesNamespaceSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3tables_namespace`.
 final class AwsS3tablesNamespace extends Resource {
-  static const String tfType = 'aws_s3tables_namespace';
-
   AwsS3tablesNamespace(
     super.localName, {
     required TfArg<String> namespace,
@@ -26,6 +24,8 @@ final class AwsS3tablesNamespace extends Resource {
            'table_bucket_arn': tableBucketArn,
          },
        );
+
+  static const String tfType = 'aws_s3tables_namespace';
 
   @override
   Set<String> get sensitiveFields => _awsS3tablesNamespaceSensitive;

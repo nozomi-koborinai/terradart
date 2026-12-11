@@ -83,8 +83,6 @@ extension type const MigrationCenterImportDataFileFormat._(TfArg<String> _)
 /// Set [importJob] to `importJob.name` and pick a [format]
 /// matching the file you upload to the signed URI in [uploadFileInfo].
 final class GoogleMigrationCenterImportDataFile extends Resource {
-  static const String tfType = 'google_migration_center_import_data_file';
-
   GoogleMigrationCenterImportDataFile(
     super.localName, {
     required TfArg<String> location,
@@ -110,6 +108,8 @@ final class GoogleMigrationCenterImportDataFile extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_migration_center_import_data_file';
 
   @override
   Set<String> get sensitiveFields =>

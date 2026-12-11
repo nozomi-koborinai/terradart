@@ -84,8 +84,6 @@ final class NetappBackupVaultBackupRetentionPolicy {
 /// );
 /// ```
 final class GoogleNetappBackupVault extends Resource {
-  static const String tfType = 'google_netapp_backup_vault';
-
   GoogleNetappBackupVault(
     super.localName, {
     required TfArg<String> name,
@@ -118,6 +116,8 @@ final class GoogleNetappBackupVault extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_netapp_backup_vault';
 
   @override
   Set<String> get sensitiveFields => _googleNetappBackupVaultSensitive;

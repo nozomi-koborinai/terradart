@@ -267,8 +267,6 @@ extension type const SqlSourceRepresentationInstanceDatabaseVersion._(
 /// contains no data, requires no configuration or maintenance, and does not
 /// affect billing. You cannot update the source representation instance.
 final class GoogleSqlSourceRepresentationInstance extends Resource {
-  static const String tfType = 'google_sql_source_representation_instance';
-
   GoogleSqlSourceRepresentationInstance(
     super.localName, {
     TfArg<String>? caCertificate,
@@ -304,6 +302,8 @@ final class GoogleSqlSourceRepresentationInstance extends Resource {
            'username': ?username,
          },
        );
+
+  static const String tfType = 'google_sql_source_representation_instance';
 
   @override
   Set<String> get sensitiveFields =>

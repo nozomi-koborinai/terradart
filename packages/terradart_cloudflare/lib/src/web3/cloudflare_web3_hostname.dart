@@ -34,8 +34,6 @@ extension type const Web3HostnameTarget._(TfArg<String> _)
 ///
 /// - `Web3 Hostnames Read` - `Web3 Hostnames Write`
 final class CloudflareWeb3Hostname extends Resource {
-  static const String tfType = 'cloudflare_web3_hostname';
-
   CloudflareWeb3Hostname(
     super.localName, {
     TfArg<String>? description,
@@ -57,6 +55,8 @@ final class CloudflareWeb3Hostname extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_web3_hostname';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWeb3HostnameSensitive;

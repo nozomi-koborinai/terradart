@@ -84,8 +84,6 @@ final class CleanroomsCollaborationMember {
 
 /// Factory wrapper for `aws_cleanrooms_collaboration`.
 final class AwsCleanroomsCollaboration extends Resource {
-  static const String tfType = 'aws_cleanrooms_collaboration';
-
   AwsCleanroomsCollaboration(
     super.localName, {
     CleanroomsCollaborationAnalyticsEngine? analyticsEngine,
@@ -121,6 +119,8 @@ final class AwsCleanroomsCollaboration extends Resource {
              'member': TfArg.literal([for (final e in member) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_cleanrooms_collaboration';
 
   @override
   Set<String> get sensitiveFields => _awsCleanroomsCollaborationSensitive;

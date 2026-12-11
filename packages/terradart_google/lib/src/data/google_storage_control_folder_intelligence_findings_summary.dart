@@ -42,9 +42,6 @@ extension type const DataStorageControlFolderIntelligenceFindingsSummaryResource
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleStorageControlFolderIntelligenceFindingsSummary
     extends Data {
-  static const String tfType =
-      'google_storage_control_folder_intelligence_findings_summary';
-
   DataGoogleStorageControlFolderIntelligenceFindingsSummary(
     super.localName, {
     TfArg<String>? filter,
@@ -64,6 +61,9 @@ final class DataGoogleStorageControlFolderIntelligenceFindingsSummary
            'resource_scope': ?resourceScope,
          },
        );
+
+  static const String tfType =
+      'google_storage_control_folder_intelligence_findings_summary';
 
   @override
   Set<String> get sensitiveFields =>

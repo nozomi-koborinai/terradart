@@ -40,8 +40,6 @@ final class IapWebCloudRunServiceIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleIapWebCloudRunServiceIamMember] for additive grants.
 final class GoogleIapWebCloudRunServiceIamBinding extends Resource {
-  static const String tfType = 'google_iap_web_cloud_run_service_iam_binding';
-
   GoogleIapWebCloudRunServiceIamBinding(
     super.localName, {
     required TfArg<String> cloudRunServiceName,
@@ -66,6 +64,8 @@ final class GoogleIapWebCloudRunServiceIamBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iap_web_cloud_run_service_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

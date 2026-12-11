@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../prometheus/aws_prometheus_workspace.dart';
 
 /// Sensitive field paths for `aws_prometheus_workspace`.
@@ -8,8 +9,6 @@ const Set<String> _awsPrometheusWorkspaceSensitive = <String>{};
 
 /// Factory wrapper for `aws_prometheus_workspace`.
 final class DataAwsPrometheusWorkspace extends Data {
-  static const String tfType = 'aws_prometheus_workspace';
-
   DataAwsPrometheusWorkspace(
     super.localName, {
     TfArg<String>? region,
@@ -27,13 +26,14 @@ final class DataAwsPrometheusWorkspace extends Data {
          },
        );
 
+  static const String tfType = 'aws_prometheus_workspace';
+
   @override
   Set<String> get sensitiveFields => _awsPrometheusWorkspaceSensitive;
 
   /// A reference to the `aws_prometheus_workspace` this data source reads, for
   /// arguments typed `RefTo<AwsPrometheusWorkspace>`.
-  RefTo<AwsPrometheusWorkspace> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsPrometheusWorkspace> get ref => refAs<AwsPrometheusWorkspace>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

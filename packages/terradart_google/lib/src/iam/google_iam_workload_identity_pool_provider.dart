@@ -294,8 +294,6 @@ final class IamWorkloadIdentityPoolProviderTrustAnchors {
 /// );
 /// ```
 final class GoogleIamWorkloadIdentityPoolProvider extends Resource {
-  static const String tfType = 'google_iam_workload_identity_pool_provider';
-
   GoogleIamWorkloadIdentityPoolProvider(
     super.localName, {
     required RefTo<GoogleIamWorkloadIdentityPool> workloadIdentityPoolId,
@@ -327,6 +325,8 @@ final class GoogleIamWorkloadIdentityPoolProvider extends Resource {
            ...trustSource.argMap,
          },
        );
+
+  static const String tfType = 'google_iam_workload_identity_pool_provider';
 
   @override
   Set<String> get sensitiveFields =>

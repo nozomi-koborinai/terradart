@@ -9,8 +9,6 @@ const Set<String> _azurermCdnFrontdoorEndpointSensitive = <String>{};
 ///
 /// Manages a Front Door (standard/premium) Endpoint.
 final class AzurermCdnFrontdoorEndpoint extends Resource {
-  static const String tfType = 'azurerm_cdn_frontdoor_endpoint';
-
   AzurermCdnFrontdoorEndpoint(
     super.localName, {
     required TfArg<String> cdnFrontdoorProfileId,
@@ -30,6 +28,8 @@ final class AzurermCdnFrontdoorEndpoint extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_cdn_frontdoor_endpoint';
 
   @override
   Set<String> get sensitiveFields => _azurermCdnFrontdoorEndpointSensitive;

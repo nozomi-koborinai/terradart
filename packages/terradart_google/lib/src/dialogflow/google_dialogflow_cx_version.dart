@@ -21,8 +21,6 @@ const Set<String> _googleDialogflowCxVersionSensitive = <String>{};
 /// [GoogleDialogflowCxAgent] / flow session path. **Never** wire into
 /// apply-smoke.
 final class GoogleDialogflowCxVersion extends Resource {
-  static const String tfType = 'google_dialogflow_cx_version';
-
   GoogleDialogflowCxVersion(
     super.localName, {
     required TfArg<String> displayName,
@@ -42,6 +40,8 @@ final class GoogleDialogflowCxVersion extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_dialogflow_cx_version';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowCxVersionSensitive;

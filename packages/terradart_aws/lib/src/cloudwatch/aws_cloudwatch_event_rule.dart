@@ -168,8 +168,6 @@ final class CloudwatchEventRuleNamePrefix extends CloudwatchEventRuleName {
 
 /// Factory wrapper for `aws_cloudwatch_event_rule`.
 final class AwsCloudwatchEventRule extends Resource {
-  static const String tfType = 'aws_cloudwatch_event_rule';
-
   AwsCloudwatchEventRule(
     super.localName, {
     TfArg<String>? description,
@@ -201,6 +199,8 @@ final class AwsCloudwatchEventRule extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_event_rule';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchEventRuleSensitive;

@@ -9,8 +9,6 @@ const Set<String> _awsIotRoleAliasSensitive = <String>{};
 
 /// Factory wrapper for `aws_iot_role_alias`.
 final class AwsIotRoleAlias extends Resource {
-  static const String tfType = 'aws_iot_role_alias';
-
   AwsIotRoleAlias(
     super.localName, {
     required TfArg<String> alias,
@@ -32,6 +30,8 @@ final class AwsIotRoleAlias extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_iot_role_alias';
 
   @override
   Set<String> get sensitiveFields => _awsIotRoleAliasSensitive;

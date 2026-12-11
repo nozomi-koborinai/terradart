@@ -179,8 +179,6 @@ final class AccountDnsSettingsSoa {
 ///
 /// - `Account DNS Settings Read` - `Account DNS Settings Write`
 final class CloudflareAccountDnsSettings extends Resource {
-  static const String tfType = 'cloudflare_account_dns_settings';
-
   CloudflareAccountDnsSettings(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -199,6 +197,8 @@ final class CloudflareAccountDnsSettings extends Resource {
              'zone_defaults': TfArg.literal(zoneDefaults.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_account_dns_settings';
 
   @override
   Set<String> get sensitiveFields => _cloudflareAccountDnsSettingsSensitive;

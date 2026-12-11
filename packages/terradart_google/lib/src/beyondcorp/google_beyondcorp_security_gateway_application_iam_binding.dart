@@ -43,9 +43,6 @@ final class BeyondcorpSecurityGatewayApplicationIamBindingCondition {
 /// outside Terraform. Prefer [GoogleBeyondcorpSecurityGatewayApplicationIamMember] for additive grants.
 final class GoogleBeyondcorpSecurityGatewayApplicationIamBinding
     extends Resource {
-  static const String tfType =
-      'google_beyondcorp_security_gateway_application_iam_binding';
-
   GoogleBeyondcorpSecurityGatewayApplicationIamBinding(
     super.localName, {
     TfArg<String>? securityGatewayId,
@@ -72,6 +69,9 @@ final class GoogleBeyondcorpSecurityGatewayApplicationIamBinding
            'project': ?(project ?? application.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_beyondcorp_security_gateway_application_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

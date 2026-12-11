@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../load_balancer/cloudflare_load_balancer.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -13,8 +14,6 @@ const Set<String> _cloudflareLoadBalancerSensitive = <String>{};
 ///
 /// - `Load Balancers Read` - `Load Balancers Write`
 final class DataCloudflareLoadBalancer extends Data {
-  static const String tfType = 'cloudflare_load_balancer';
-
   DataCloudflareLoadBalancer(
     super.localName, {
     required TfArg<String> loadBalancerId,
@@ -34,13 +33,14 @@ final class DataCloudflareLoadBalancer extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_load_balancer';
+
   @override
   Set<String> get sensitiveFields => _cloudflareLoadBalancerSensitive;
 
   /// A reference to the `cloudflare_load_balancer` this data source reads, for
   /// arguments typed `RefTo<CloudflareLoadBalancer>`.
-  RefTo<CloudflareLoadBalancer> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareLoadBalancer> get ref => refAs<CloudflareLoadBalancer>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

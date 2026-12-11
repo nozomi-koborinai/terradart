@@ -7,8 +7,6 @@ const Set<String> _googleComputeSharedVpcServiceProjectSensitive = <String>{};
 
 /// Factory wrapper for `google_compute_shared_vpc_service_project`.
 final class GoogleComputeSharedVpcServiceProject extends Resource {
-  static const String tfType = 'google_compute_shared_vpc_service_project';
-
   GoogleComputeSharedVpcServiceProject(
     super.localName, {
     required TfArg<String> hostProject,
@@ -24,6 +22,8 @@ final class GoogleComputeSharedVpcServiceProject extends Resource {
            'service_project': serviceProject,
          },
        );
+
+  static const String tfType = 'google_compute_shared_vpc_service_project';
 
   @override
   Set<String> get sensitiveFields =>

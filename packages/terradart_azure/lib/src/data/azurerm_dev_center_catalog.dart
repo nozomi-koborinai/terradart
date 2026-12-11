@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dev_center/azurerm_dev_center_catalog.dart';
 
 /// Sensitive field paths for `azurerm_dev_center_catalog`.
@@ -8,8 +9,6 @@ const Set<String> _azurermDevCenterCatalogSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_dev_center_catalog`.
 final class DataAzurermDevCenterCatalog extends Data {
-  static const String tfType = 'azurerm_dev_center_catalog';
-
   DataAzurermDevCenterCatalog(
     super.localName, {
     required TfArg<String> devCenterId,
@@ -22,13 +21,14 @@ final class DataAzurermDevCenterCatalog extends Data {
          argMap: {'dev_center_id': devCenterId, 'name': name},
        );
 
+  static const String tfType = 'azurerm_dev_center_catalog';
+
   @override
   Set<String> get sensitiveFields => _azurermDevCenterCatalogSensitive;
 
   /// A reference to the `azurerm_dev_center_catalog` this data source reads, for
   /// arguments typed `RefTo<AzurermDevCenterCatalog>`.
-  RefTo<AzurermDevCenterCatalog> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermDevCenterCatalog> get ref => refAs<AzurermDevCenterCatalog>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../api_management/azurerm_api_management_workspace.dart';
 
 /// Sensitive field paths for `azurerm_api_management_workspace`.
@@ -8,8 +9,6 @@ const Set<String> _azurermApiManagementWorkspaceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_api_management_workspace`.
 final class DataAzurermApiManagementWorkspace extends Data {
-  static const String tfType = 'azurerm_api_management_workspace';
-
   DataAzurermApiManagementWorkspace(
     super.localName, {
     required TfArg<String> apiManagementId,
@@ -22,13 +21,15 @@ final class DataAzurermApiManagementWorkspace extends Data {
          argMap: {'api_management_id': apiManagementId, 'name': name},
        );
 
+  static const String tfType = 'azurerm_api_management_workspace';
+
   @override
   Set<String> get sensitiveFields => _azurermApiManagementWorkspaceSensitive;
 
   /// A reference to the `azurerm_api_management_workspace` this data source reads, for
   /// arguments typed `RefTo<AzurermApiManagementWorkspace>`.
   RefTo<AzurermApiManagementWorkspace> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermApiManagementWorkspace>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -11,8 +11,6 @@ const Set<String> _azurermDedicatedHostGroupSensitive = <String>{};
 ///
 /// Manage a Dedicated Host Group.
 final class AzurermDedicatedHostGroup extends Resource {
-  static const String tfType = 'azurerm_dedicated_host_group';
-
   AzurermDedicatedHostGroup(
     super.localName, {
     TfArg<bool>? automaticPlacementEnabled,
@@ -38,6 +36,8 @@ final class AzurermDedicatedHostGroup extends Resource {
            'zone': ?zone,
          },
        );
+
+  static const String tfType = 'azurerm_dedicated_host_group';
 
   @override
   Set<String> get sensitiveFields => _azurermDedicatedHostGroupSensitive;

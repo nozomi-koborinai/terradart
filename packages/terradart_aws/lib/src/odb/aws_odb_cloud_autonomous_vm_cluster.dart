@@ -90,8 +90,6 @@ extension type const OdbCloudAutonomousVmClusterPreference._(TfArg<String> _)
 
 /// Factory wrapper for `aws_odb_cloud_autonomous_vm_cluster`.
 final class AwsOdbCloudAutonomousVmCluster extends Resource {
-  static const String tfType = 'aws_odb_cloud_autonomous_vm_cluster';
-
   AwsOdbCloudAutonomousVmCluster(
     super.localName, {
     required TfArg<num> autonomousDataStorageSizeInTbs,
@@ -146,6 +144,8 @@ final class AwsOdbCloudAutonomousVmCluster extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_odb_cloud_autonomous_vm_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsOdbCloudAutonomousVmClusterSensitive;

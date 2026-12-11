@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_access_custom_page.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_access_custom_page.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_access_custom_page`.
 const Set<String> _cloudflareZeroTrustAccessCustomPageSensitive = <String>{};
@@ -14,8 +15,6 @@ const Set<String> _cloudflareZeroTrustAccessCustomPageSensitive = <String>{};
 /// - `Access: Custom Pages Read` - `Access: Custom Pages Write` - `Zero Trust
 /// Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustAccessCustomPage extends Data {
-  static const String tfType = 'cloudflare_zero_trust_access_custom_page';
-
   DataCloudflareZeroTrustAccessCustomPage(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -31,6 +30,8 @@ final class DataCloudflareZeroTrustAccessCustomPage extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_zero_trust_access_custom_page';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustAccessCustomPageSensitive;
@@ -38,7 +39,7 @@ final class DataCloudflareZeroTrustAccessCustomPage extends Data {
   /// A reference to the `cloudflare_zero_trust_access_custom_page` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustAccessCustomPage>`.
   RefTo<CloudflareZeroTrustAccessCustomPage> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustAccessCustomPage>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

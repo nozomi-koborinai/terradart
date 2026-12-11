@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../beyondcorp/google_beyondcorp_security_gateway.dart';
 
 /// Sensitive field paths for `google_beyondcorp_security_gateway`.
@@ -11,8 +12,6 @@ const Set<String> _googleBeyondcorpSecurityGatewaySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleBeyondcorpSecurityGateway extends Data {
-  static const String tfType = 'google_beyondcorp_security_gateway';
-
   DataGoogleBeyondcorpSecurityGateway(
     super.localName, {
     TfArg<String>? project,
@@ -28,13 +27,15 @@ final class DataGoogleBeyondcorpSecurityGateway extends Data {
          },
        );
 
+  static const String tfType = 'google_beyondcorp_security_gateway';
+
   @override
   Set<String> get sensitiveFields => _googleBeyondcorpSecurityGatewaySensitive;
 
   /// A reference to the `google_beyondcorp_security_gateway` this data source reads, for
   /// arguments typed `RefTo<GoogleBeyondcorpSecurityGateway>`.
   RefTo<GoogleBeyondcorpSecurityGateway> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleBeyondcorpSecurityGateway>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -63,8 +63,6 @@ extension type const VpclatticeResourceGatewayResourceConfigDnsResolution._(
 
 /// Factory wrapper for `aws_vpclattice_resource_gateway`.
 final class AwsVpclatticeResourceGateway extends Resource {
-  static const String tfType = 'aws_vpclattice_resource_gateway';
-
   AwsVpclatticeResourceGateway(
     super.localName, {
     VpclatticeResourceGatewayIpAddressType? ipAddressType,
@@ -95,6 +93,8 @@ final class AwsVpclatticeResourceGateway extends Resource {
            'vpc_id': vpcId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_vpclattice_resource_gateway';
 
   @override
   Set<String> get sensitiveFields => _awsVpclatticeResourceGatewaySensitive;

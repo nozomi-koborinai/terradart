@@ -51,9 +51,6 @@ extension type const VpcNetworkPerformanceMetricSubscriptionStatistic._(
 
 /// Factory wrapper for `aws_vpc_network_performance_metric_subscription`.
 final class AwsVpcNetworkPerformanceMetricSubscription extends Resource {
-  static const String tfType =
-      'aws_vpc_network_performance_metric_subscription';
-
   AwsVpcNetworkPerformanceMetricSubscription(
     super.localName, {
     required TfArg<String> destination,
@@ -75,6 +72,9 @@ final class AwsVpcNetworkPerformanceMetricSubscription extends Resource {
            'statistic': ?statistic,
          },
        );
+
+  static const String tfType =
+      'aws_vpc_network_performance_metric_subscription';
 
   @override
   Set<String> get sensitiveFields =>

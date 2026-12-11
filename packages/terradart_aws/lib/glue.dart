@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_glue_catalog.dart' show DataAwsGlueCatalog;
 export 'src/data/aws_glue_catalog_table.dart' show DataAwsGlueCatalogTable;
 export 'src/data/aws_glue_connection.dart' show DataAwsGlueConnection;

@@ -456,8 +456,6 @@ final class AgentregistryRegistryEncryptionConfiguration {
 
 /// Factory wrapper for `aws_agentregistry_registry`.
 final class AwsAgentregistryRegistry extends Resource {
-  static const String tfType = 'aws_agentregistry_registry';
-
   AwsAgentregistryRegistry(
     super.localName, {
     TfArg<String>? description,
@@ -498,6 +496,8 @@ final class AwsAgentregistryRegistry extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_agentregistry_registry';
 
   @override
   Set<String> get sensitiveFields => _awsAgentregistryRegistrySensitive;

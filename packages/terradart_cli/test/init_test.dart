@@ -3,10 +3,10 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 import 'package:terradart_cli/src/assets/skill_md.g.dart';
+import 'package:terradart_cli/src/cli.dart';
 import 'package:terradart_cli/src/config.dart';
 import 'package:terradart_cli/src/engine.dart';
 import 'package:terradart_cli/src/init_templates.dart';
-import 'package:terradart_cli/src/cli.dart';
 import 'package:terradart_cli/src/workflow.dart';
 import 'package:terradart_migrate/terradart_migrate.dart' show packageVersion;
 import 'package:test/test.dart';

@@ -190,8 +190,6 @@ final class KubernetesClusterExtensionPlan {
 
 /// Factory wrapper for `azurerm_kubernetes_cluster_extension`.
 final class AzurermKubernetesClusterExtension extends Resource {
-  static const String tfType = 'azurerm_kubernetes_cluster_extension';
-
   AzurermKubernetesClusterExtension(
     super.localName, {
     required TfArg<String> clusterId,
@@ -219,6 +217,8 @@ final class AzurermKubernetesClusterExtension extends Resource {
            if (plan != null) 'plan': TfArg.literal(plan.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_kubernetes_cluster_extension';
 
   @override
   Set<String> get sensitiveFields =>

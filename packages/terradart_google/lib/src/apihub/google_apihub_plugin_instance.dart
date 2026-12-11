@@ -323,8 +323,6 @@ final class ApihubPluginInstancePassword {
 /// never_apply); not standalone-project applyable on
 /// `terradart-validate`. **Never** wire into apply-smoke.
 final class GoogleApihubPluginInstance extends Resource {
-  static const String tfType = 'google_apihub_plugin_instance';
-
   GoogleApihubPluginInstance(
     super.localName, {
     required TfArg<String> location,
@@ -356,6 +354,8 @@ final class GoogleApihubPluginInstance extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_apihub_plugin_instance';
 
   @override
   Set<String> get sensitiveFields => _googleApihubPluginInstanceSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsCodeartifactRepositoryEndpointSensitive = <String>{};
 
 /// Factory wrapper for `aws_codeartifact_repository_endpoint`.
 final class DataAwsCodeartifactRepositoryEndpoint extends Data {
-  static const String tfType = 'aws_codeartifact_repository_endpoint';
-
   DataAwsCodeartifactRepositoryEndpoint(
     super.localName, {
     required TfArg<String> domain,
@@ -29,6 +27,8 @@ final class DataAwsCodeartifactRepositoryEndpoint extends Data {
            'repository': repository,
          },
        );
+
+  static const String tfType = 'aws_codeartifact_repository_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

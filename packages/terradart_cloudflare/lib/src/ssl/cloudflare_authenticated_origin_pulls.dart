@@ -36,8 +36,6 @@ final class AuthenticatedOriginPullsConfig {
 
 /// Factory wrapper for `cloudflare_authenticated_origin_pulls`.
 final class CloudflareAuthenticatedOriginPulls extends Resource {
-  static const String tfType = 'cloudflare_authenticated_origin_pulls';
-
   CloudflareAuthenticatedOriginPulls(
     super.localName, {
     required RefTo<CloudflareZone> zoneId,
@@ -53,6 +51,8 @@ final class CloudflareAuthenticatedOriginPulls extends Resource {
            'config': TfArg.literal([for (final e in config) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_authenticated_origin_pulls';
 
   @override
   Set<String> get sensitiveFields =>

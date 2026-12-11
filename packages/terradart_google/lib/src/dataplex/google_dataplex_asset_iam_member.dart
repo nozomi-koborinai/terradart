@@ -35,8 +35,6 @@ final class DataplexAssetIamMemberCondition {
 
 /// Factory wrapper for `google_dataplex_asset_iam_member`.
 final class GoogleDataplexAssetIamMember extends Resource {
-  static const String tfType = 'google_dataplex_asset_iam_member';
-
   GoogleDataplexAssetIamMember(
     super.localName, {
     required RefTo<GoogleDataplexAsset> asset,
@@ -65,6 +63,8 @@ final class GoogleDataplexAssetIamMember extends Resource {
            'project': ?(project ?? asset.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataplex_asset_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexAssetIamMemberSensitive;

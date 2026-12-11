@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../auth/appwrite_auth_user.dart';
 import '../project/appwrite_project.dart' show AppwriteProject;
 
@@ -11,8 +12,6 @@ const Set<String> _appwriteAuthUserSensitive = <String>{};
 ///
 /// Fetches an Appwrite user by ID.
 final class DataAppwriteAuthUser extends Data {
-  static const String tfType = 'appwrite_auth_user';
-
   DataAppwriteAuthUser(
     super.localName, {
     required TfArg<String> id,
@@ -25,13 +24,14 @@ final class DataAppwriteAuthUser extends Data {
          argMap: {'id': id, 'project_id': ?projectId?.encodeAs('id')},
        );
 
+  static const String tfType = 'appwrite_auth_user';
+
   @override
   Set<String> get sensitiveFields => _appwriteAuthUserSensitive;
 
   /// A reference to the `appwrite_auth_user` this data source reads, for
   /// arguments typed `RefTo<AppwriteAuthUser>`.
-  RefTo<AppwriteAuthUser> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AppwriteAuthUser> get ref => refAs<AppwriteAuthUser>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

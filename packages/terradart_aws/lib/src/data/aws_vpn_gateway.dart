@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_vpn_gateway.dart';
 
 /// Sensitive field paths for `aws_vpn_gateway`.
@@ -26,8 +27,6 @@ final class DataVpnGatewayFilter {
 
 /// Factory wrapper for `aws_vpn_gateway`.
 final class DataAwsVpnGateway extends Data {
-  static const String tfType = 'aws_vpn_gateway';
-
   DataAwsVpnGateway(
     super.localName, {
     TfArg<String>? amazonSideAsn,
@@ -54,13 +53,14 @@ final class DataAwsVpnGateway extends Data {
          },
        );
 
+  static const String tfType = 'aws_vpn_gateway';
+
   @override
   Set<String> get sensitiveFields => _awsVpnGatewaySensitive;
 
   /// A reference to the `aws_vpn_gateway` this data source reads, for
   /// arguments typed `RefTo<AwsVpnGateway>`.
-  RefTo<AwsVpnGateway> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsVpnGateway> get ref => refAs<AwsVpnGateway>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

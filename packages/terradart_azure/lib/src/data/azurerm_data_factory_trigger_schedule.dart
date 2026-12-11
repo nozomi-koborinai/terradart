@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../data_factory/azurerm_data_factory_trigger_schedule.dart';
 
 /// Sensitive field paths for `azurerm_data_factory_trigger_schedule`.
@@ -8,8 +9,6 @@ const Set<String> _azurermDataFactoryTriggerScheduleSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_data_factory_trigger_schedule`.
 final class DataAzurermDataFactoryTriggerSchedule extends Data {
-  static const String tfType = 'azurerm_data_factory_trigger_schedule';
-
   DataAzurermDataFactoryTriggerSchedule(
     super.localName, {
     required TfArg<String> dataFactoryId,
@@ -22,6 +21,8 @@ final class DataAzurermDataFactoryTriggerSchedule extends Data {
          argMap: {'data_factory_id': dataFactoryId, 'name': name},
        );
 
+  static const String tfType = 'azurerm_data_factory_trigger_schedule';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermDataFactoryTriggerScheduleSensitive;
@@ -29,7 +30,7 @@ final class DataAzurermDataFactoryTriggerSchedule extends Data {
   /// A reference to the `azurerm_data_factory_trigger_schedule` this data source reads, for
   /// arguments typed `RefTo<AzurermDataFactoryTriggerSchedule>`.
   RefTo<AzurermDataFactoryTriggerSchedule> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermDataFactoryTriggerSchedule>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

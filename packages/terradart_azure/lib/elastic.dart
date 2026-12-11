@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_elastic_cloud_elasticsearch.dart'
     show
         DataAzurermElasticCloudElasticsearch,

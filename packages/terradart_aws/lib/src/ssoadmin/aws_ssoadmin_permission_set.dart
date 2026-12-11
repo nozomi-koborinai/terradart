@@ -7,8 +7,6 @@ const Set<String> _awsSsoadminPermissionSetSensitive = <String>{};
 
 /// Factory wrapper for `aws_ssoadmin_permission_set`.
 final class AwsSsoadminPermissionSet extends Resource {
-  static const String tfType = 'aws_ssoadmin_permission_set';
-
   AwsSsoadminPermissionSet(
     super.localName, {
     TfArg<String>? description,
@@ -34,6 +32,8 @@ final class AwsSsoadminPermissionSet extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_ssoadmin_permission_set';
 
   @override
   Set<String> get sensitiveFields => _awsSsoadminPermissionSetSensitive;

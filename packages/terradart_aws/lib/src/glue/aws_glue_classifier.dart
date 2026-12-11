@@ -326,8 +326,6 @@ final class GlueClassifierXmlClassifier {
 
 /// Factory wrapper for `aws_glue_classifier`.
 final class AwsGlueClassifier extends Resource {
-  static const String tfType = 'aws_glue_classifier';
-
   AwsGlueClassifier(
     super.localName, {
     required TfArg<String> name,
@@ -341,6 +339,8 @@ final class AwsGlueClassifier extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'region': ?region, ...?format?.argMap},
        );
+
+  static const String tfType = 'aws_glue_classifier';
 
   @override
   Set<String> get sensitiveFields => _awsGlueClassifierSensitive;

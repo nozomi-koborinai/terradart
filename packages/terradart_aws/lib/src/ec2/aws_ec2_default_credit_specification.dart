@@ -71,8 +71,6 @@ extension type const Ec2DefaultCreditSpecificationInstanceFamily._(
 
 /// Factory wrapper for `aws_ec2_default_credit_specification`.
 final class AwsEc2DefaultCreditSpecification extends Resource {
-  static const String tfType = 'aws_ec2_default_credit_specification';
-
   AwsEc2DefaultCreditSpecification(
     super.localName, {
     required Ec2DefaultCreditSpecificationCpuCredits cpuCredits,
@@ -90,6 +88,8 @@ final class AwsEc2DefaultCreditSpecification extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_ec2_default_credit_specification';
 
   @override
   Set<String> get sensitiveFields => _awsEc2DefaultCreditSpecificationSensitive;

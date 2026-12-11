@@ -9,8 +9,6 @@ const Set<String> _azurermSynapseSqlPoolWorkloadGroupSensitive = <String>{};
 ///
 /// Manages a Synapse SQL Pool Workload Group.
 final class AzurermSynapseSqlPoolWorkloadGroup extends Resource {
-  static const String tfType = 'azurerm_synapse_sql_pool_workload_group';
-
   AzurermSynapseSqlPoolWorkloadGroup(
     super.localName, {
     TfArg<String>? importance,
@@ -39,6 +37,8 @@ final class AzurermSynapseSqlPoolWorkloadGroup extends Resource {
            'sql_pool_id': sqlPoolId,
          },
        );
+
+  static const String tfType = 'azurerm_synapse_sql_pool_workload_group';
 
   @override
   Set<String> get sensitiveFields =>

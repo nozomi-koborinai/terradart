@@ -87,8 +87,6 @@ extension type const ConnectVocabularyLanguageCode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_connect_vocabulary`.
 final class AwsConnectVocabulary extends Resource {
-  static const String tfType = 'aws_connect_vocabulary';
-
   AwsConnectVocabulary(
     super.localName, {
     required TfArg<String> content,
@@ -112,6 +110,8 @@ final class AwsConnectVocabulary extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_connect_vocabulary';
 
   @override
   Set<String> get sensitiveFields => _awsConnectVocabularySensitive;

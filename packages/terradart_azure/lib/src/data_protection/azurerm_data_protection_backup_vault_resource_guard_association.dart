@@ -9,9 +9,6 @@ _azurermDataProtectionBackupVaultResourceGuardAssociationSensitive = <String>{};
 /// Factory wrapper for `azurerm_data_protection_backup_vault_resource_guard_association`.
 final class AzurermDataProtectionBackupVaultResourceGuardAssociation
     extends Resource {
-  static const String tfType =
-      'azurerm_data_protection_backup_vault_resource_guard_association';
-
   AzurermDataProtectionBackupVaultResourceGuardAssociation(
     super.localName, {
     required TfArg<String> dataProtectionBackupVaultId,
@@ -27,6 +24,9 @@ final class AzurermDataProtectionBackupVaultResourceGuardAssociation
            'data_protection_resource_guard_id': dataProtectionResourceGuardId,
          },
        );
+
+  static const String tfType =
+      'azurerm_data_protection_backup_vault_resource_guard_association';
 
   @override
   Set<String> get sensitiveFields =>

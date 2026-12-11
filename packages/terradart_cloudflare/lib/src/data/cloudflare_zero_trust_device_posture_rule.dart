@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_device_posture_rule.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_device_posture_rule.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_device_posture_rule`.
 const Set<String> _cloudflareZeroTrustDevicePostureRuleSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_zero_trust_device_posture_rule`.
 final class DataCloudflareZeroTrustDevicePostureRule extends Data {
-  static const String tfType = 'cloudflare_zero_trust_device_posture_rule';
-
   DataCloudflareZeroTrustDevicePostureRule(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -23,6 +22,8 @@ final class DataCloudflareZeroTrustDevicePostureRule extends Data {
          argMap: {'account_id': ?accountId?.encodeAs('id'), 'rule_id': ruleId},
        );
 
+  static const String tfType = 'cloudflare_zero_trust_device_posture_rule';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustDevicePostureRuleSensitive;
@@ -30,7 +31,7 @@ final class DataCloudflareZeroTrustDevicePostureRule extends Data {
   /// A reference to the `cloudflare_zero_trust_device_posture_rule` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustDevicePostureRule>`.
   RefTo<CloudflareZeroTrustDevicePostureRule> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustDevicePostureRule>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

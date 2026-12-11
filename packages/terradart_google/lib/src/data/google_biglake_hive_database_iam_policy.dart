@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../biglake/google_biglake_hive_database_iam_policy.dart';
 
 /// Sensitive field paths for `google_biglake_hive_database_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleBiglakeHiveDatabaseIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleBiglakeHiveDatabaseIamPolicy extends Data {
-  static const String tfType = 'google_biglake_hive_database_iam_policy';
-
   DataGoogleBiglakeHiveDatabaseIamPolicy(
     super.localName, {
     required TfArg<String> catalog,
@@ -26,6 +25,8 @@ final class DataGoogleBiglakeHiveDatabaseIamPolicy extends Data {
          argMap: {'catalog': catalog, 'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_biglake_hive_database_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleBiglakeHiveDatabaseIamPolicySensitive;
@@ -33,7 +34,7 @@ final class DataGoogleBiglakeHiveDatabaseIamPolicy extends Data {
   /// A reference to the `google_biglake_hive_database_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleBiglakeHiveDatabaseIamPolicy>`.
   RefTo<GoogleBiglakeHiveDatabaseIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleBiglakeHiveDatabaseIamPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

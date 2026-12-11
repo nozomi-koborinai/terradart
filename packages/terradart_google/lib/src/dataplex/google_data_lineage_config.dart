@@ -124,8 +124,6 @@ final class DataLineageConfigLineageEnablement {
 /// );
 /// ```
 final class GoogleDataLineageConfig extends Resource {
-  static const String tfType = 'google_data_lineage_config';
-
   GoogleDataLineageConfig(
     super.localName, {
     required TfArg<String> parent,
@@ -145,6 +143,8 @@ final class GoogleDataLineageConfig extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_data_lineage_config';
 
   @override
   Set<String> get sensitiveFields => _googleDataLineageConfigSensitive;

@@ -92,8 +92,6 @@ final class StorageShareAccessPolicy {
 ///
 /// Manages a File Share within Azure Storage.
 final class AzurermStorageShare extends Resource {
-  static const String tfType = 'azurerm_storage_share';
-
   AzurermStorageShare(
     super.localName, {
     StorageShareAccessTier? accessTier,
@@ -120,6 +118,8 @@ final class AzurermStorageShare extends Resource {
              'acl': TfArg.literal([for (final e in acl) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_storage_share';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageShareSensitive;

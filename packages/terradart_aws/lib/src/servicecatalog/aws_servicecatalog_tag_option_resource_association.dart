@@ -8,9 +8,6 @@ const Set<String> _awsServicecatalogTagOptionResourceAssociationSensitive =
 
 /// Factory wrapper for `aws_servicecatalog_tag_option_resource_association`.
 final class AwsServicecatalogTagOptionResourceAssociation extends Resource {
-  static const String tfType =
-      'aws_servicecatalog_tag_option_resource_association';
-
   AwsServicecatalogTagOptionResourceAssociation(
     super.localName, {
     TfArg<String>? region,
@@ -28,6 +25,9 @@ final class AwsServicecatalogTagOptionResourceAssociation extends Resource {
            'tag_option_id': tagOptionId,
          },
        );
+
+  static const String tfType =
+      'aws_servicecatalog_tag_option_resource_association';
 
   @override
   Set<String> get sensitiveFields =>

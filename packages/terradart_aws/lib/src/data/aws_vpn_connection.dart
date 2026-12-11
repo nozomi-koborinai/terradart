@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_vpn_connection.dart';
 
 /// Sensitive field paths for `aws_vpn_connection`.
@@ -26,8 +27,6 @@ final class DataVpnConnectionFilter {
 
 /// Factory wrapper for `aws_vpn_connection`.
 final class DataAwsVpnConnection extends Data {
-  static const String tfType = 'aws_vpn_connection';
-
   DataAwsVpnConnection(
     super.localName, {
     TfArg<String>? region,
@@ -46,13 +45,14 @@ final class DataAwsVpnConnection extends Data {
          },
        );
 
+  static const String tfType = 'aws_vpn_connection';
+
   @override
   Set<String> get sensitiveFields => _awsVpnConnectionSensitive;
 
   /// A reference to the `aws_vpn_connection` this data source reads, for
   /// arguments typed `RefTo<AwsVpnConnection>`.
-  RefTo<AwsVpnConnection> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsVpnConnection> get ref => refAs<AwsVpnConnection>();
 
   /// Reference to `category` attribute.
   TfRef<String> get category => TfRef.attribute<String>(this, 'category');

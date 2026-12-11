@@ -46,8 +46,6 @@ extension type const LightsailInstanceStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_lightsail_instance`.
 final class AwsLightsailInstance extends Resource {
-  static const String tfType = 'aws_lightsail_instance';
-
   AwsLightsailInstance(
     super.localName, {
     required TfArg<String> availabilityZone,
@@ -79,6 +77,8 @@ final class AwsLightsailInstance extends Resource {
            if (addOn != null) 'add_on': TfArg.literal(addOn.encode()),
          },
        );
+
+  static const String tfType = 'aws_lightsail_instance';
 
   @override
   Set<String> get sensitiveFields => _awsLightsailInstanceSensitive;

@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/codecatalyst/aws_codecatalyst_dev_environment.dart'
     show
         AwsCodecatalystDevEnvironment,

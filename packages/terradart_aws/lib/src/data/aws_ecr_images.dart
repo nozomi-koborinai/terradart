@@ -7,8 +7,6 @@ const Set<String> _awsEcrImagesSensitive = <String>{};
 
 /// Factory wrapper for `aws_ecr_images`.
 final class DataAwsEcrImages extends Data {
-  static const String tfType = 'aws_ecr_images';
-
   DataAwsEcrImages(
     super.localName, {
     TfArg<String>? region,
@@ -25,6 +23,8 @@ final class DataAwsEcrImages extends Data {
            'repository_name': repositoryName,
          },
        );
+
+  static const String tfType = 'aws_ecr_images';
 
   @override
   Set<String> get sensitiveFields => _awsEcrImagesSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsOdbGiVersionsSensitive = <String>{};
 
 /// Factory wrapper for `aws_odb_gi_versions`.
 final class DataAwsOdbGiVersions extends Data {
-  static const String tfType = 'aws_odb_gi_versions';
-
   DataAwsOdbGiVersions(
     super.localName, {
     TfArg<String>? region,
@@ -20,6 +18,8 @@ final class DataAwsOdbGiVersions extends Data {
          terraformType: tfType,
          argMap: {'region': ?region, 'shape': ?shape},
        );
+
+  static const String tfType = 'aws_odb_gi_versions';
 
   @override
   Set<String> get sensitiveFields => _awsOdbGiVersionsSensitive;

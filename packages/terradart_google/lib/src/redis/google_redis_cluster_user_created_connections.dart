@@ -96,8 +96,6 @@ final class RedisClusterUserCreatedConnectionsPscConnection {
 /// );
 /// ```
 final class GoogleRedisClusterUserCreatedConnections extends Resource {
-  static const String tfType = 'google_redis_cluster_user_created_connections';
-
   GoogleRedisClusterUserCreatedConnections(
     super.localName, {
     required TfArg<String> name,
@@ -122,6 +120,8 @@ final class GoogleRedisClusterUserCreatedConnections extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_redis_cluster_user_created_connections';
 
   @override
   Set<String> get sensitiveFields =>

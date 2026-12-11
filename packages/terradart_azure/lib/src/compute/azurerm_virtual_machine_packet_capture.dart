@@ -84,8 +84,6 @@ final class VirtualMachinePacketCaptureStorageLocation {
 /// Configures Network Packet Capturing against a Virtual Machine using a
 /// Network Watcher.
 final class AzurermVirtualMachinePacketCapture extends Resource {
-  static const String tfType = 'azurerm_virtual_machine_packet_capture';
-
   AzurermVirtualMachinePacketCapture(
     super.localName, {
     TfArg<num>? maximumBytesPerPacket,
@@ -115,6 +113,8 @@ final class AzurermVirtualMachinePacketCapture extends Resource {
            'storage_location': TfArg.literal(storageLocation.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_virtual_machine_packet_capture';
 
   @override
   Set<String> get sensitiveFields =>

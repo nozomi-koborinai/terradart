@@ -9,8 +9,6 @@ const Set<String> _azurermSpringCloudActiveDeploymentSensitive = <String>{};
 ///
 /// Manages an Active Azure Spring Cloud Deployment.
 final class AzurermSpringCloudActiveDeployment extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_active_deployment';
-
   AzurermSpringCloudActiveDeployment(
     super.localName, {
     required TfArg<String> deploymentName,
@@ -26,6 +24,8 @@ final class AzurermSpringCloudActiveDeployment extends Resource {
            'spring_cloud_app_id': springCloudAppId,
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_active_deployment';
 
   @override
   Set<String> get sensitiveFields =>

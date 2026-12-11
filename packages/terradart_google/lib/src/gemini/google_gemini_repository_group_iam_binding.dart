@@ -41,8 +41,6 @@ final class GeminiRepositoryGroupIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleGeminiRepositoryGroupIamMember] for additive grants.
 final class GoogleGeminiRepositoryGroupIamBinding extends Resource {
-  static const String tfType = 'google_gemini_repository_group_iam_binding';
-
   GoogleGeminiRepositoryGroupIamBinding(
     super.localName, {
     required RefTo<GoogleGeminiRepositoryGroup> repositoryGroup,
@@ -73,6 +71,8 @@ final class GoogleGeminiRepositoryGroupIamBinding extends Resource {
            'project': ?(project ?? repositoryGroup.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_gemini_repository_group_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

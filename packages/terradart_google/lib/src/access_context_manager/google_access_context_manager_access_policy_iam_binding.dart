@@ -43,9 +43,6 @@ final class AccessContextManagerAccessPolicyIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleAccessContextManagerAccessPolicyIamMember] for additive grants.
 final class GoogleAccessContextManagerAccessPolicyIamBinding extends Resource {
-  static const String tfType =
-      'google_access_context_manager_access_policy_iam_binding';
-
   GoogleAccessContextManagerAccessPolicyIamBinding(
     super.localName, {
     required RefTo<GoogleAccessContextManagerAccessPolicy> accessPolicy,
@@ -66,6 +63,9 @@ final class GoogleAccessContextManagerAccessPolicyIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType =
+      'google_access_context_manager_access_policy_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

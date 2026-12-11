@@ -127,9 +127,6 @@ extension type const MssqlManagedInstanceStartStopScheduleStopDay._(
 
 /// Factory wrapper for `azurerm_mssql_managed_instance_start_stop_schedule`.
 final class AzurermMssqlManagedInstanceStartStopSchedule extends Resource {
-  static const String tfType =
-      'azurerm_mssql_managed_instance_start_stop_schedule';
-
   AzurermMssqlManagedInstanceStartStopSchedule(
     super.localName, {
     TfArg<String>? description,
@@ -149,6 +146,9 @@ final class AzurermMssqlManagedInstanceStartStopSchedule extends Resource {
            'schedule': TfArg.literal([for (final e in schedule) e.encode()]),
          },
        );
+
+  static const String tfType =
+      'azurerm_mssql_managed_instance_start_stop_schedule';
 
   @override
   Set<String> get sensitiveFields =>

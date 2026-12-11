@@ -14,8 +14,6 @@ const Set<String> _googleComputeDiskIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleComputeDiskIamMember] for single-principal grants.
 final class GoogleComputeDiskIamPolicy extends Resource {
-  static const String tfType = 'google_compute_disk_iam_policy';
-
   GoogleComputeDiskIamPolicy(
     super.localName, {
     required RefTo<GoogleComputeDisk> disk,
@@ -35,6 +33,8 @@ final class GoogleComputeDiskIamPolicy extends Resource {
            'project': ?(project ?? disk.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_compute_disk_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleComputeDiskIamPolicySensitive;

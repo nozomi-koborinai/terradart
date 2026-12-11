@@ -16,8 +16,6 @@ const Set<String> _googleBeyondcorpSecurityGatewayIamPolicySensitive =
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleBeyondcorpSecurityGatewayIamMember] for single-principal grants.
 final class GoogleBeyondcorpSecurityGatewayIamPolicy extends Resource {
-  static const String tfType = 'google_beyondcorp_security_gateway_iam_policy';
-
   GoogleBeyondcorpSecurityGatewayIamPolicy(
     super.localName, {
     required RefTo<GoogleBeyondcorpSecurityGateway> securityGateway,
@@ -39,6 +37,8 @@ final class GoogleBeyondcorpSecurityGatewayIamPolicy extends Resource {
            'project': ?(project ?? securityGateway.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_beyondcorp_security_gateway_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

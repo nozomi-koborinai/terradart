@@ -38,8 +38,6 @@ extension type const ComputeAttachedDiskMode._(TfArg<String> _)
 
 /// Factory wrapper for `google_compute_attached_disk`.
 final class GoogleComputeAttachedDisk extends Resource {
-  static const String tfType = 'google_compute_attached_disk';
-
   GoogleComputeAttachedDisk(
     super.localName, {
     required TfArg<String> disk,
@@ -67,6 +65,8 @@ final class GoogleComputeAttachedDisk extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_attached_disk';
 
   @override
   Set<String> get sensitiveFields => _googleComputeAttachedDiskSensitive;

@@ -40,8 +40,6 @@ final class SccSourceIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleSccSourceIamMember] for additive grants.
 final class GoogleSccSourceIamBinding extends Resource {
-  static const String tfType = 'google_scc_source_iam_binding';
-
   GoogleSccSourceIamBinding(
     super.localName, {
     required RefTo<GoogleSccSource> source,
@@ -64,6 +62,8 @@ final class GoogleSccSourceIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_scc_source_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleSccSourceIamBindingSensitive;

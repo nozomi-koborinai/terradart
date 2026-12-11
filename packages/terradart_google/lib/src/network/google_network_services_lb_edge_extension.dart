@@ -167,8 +167,6 @@ final class NetworkServicesLbEdgeExtensionMatchCondition {
 /// existence/hourly charge until attached LB traffic invokes it.
 /// Enable `networkservices.googleapis.com` before apply.
 final class GoogleNetworkServicesLbEdgeExtension extends Resource {
-  static const String tfType = 'google_network_services_lb_edge_extension';
-
   GoogleNetworkServicesLbEdgeExtension(
     super.localName, {
     required TfArg<String> name,
@@ -201,6 +199,8 @@ final class GoogleNetworkServicesLbEdgeExtension extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_services_lb_edge_extension';
 
   @override
   Set<String> get sensitiveFields =>

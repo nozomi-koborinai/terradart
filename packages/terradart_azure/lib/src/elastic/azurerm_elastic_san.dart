@@ -54,8 +54,6 @@ extension type const ElasticSanTier._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_elastic_san`.
 final class AzurermElasticSan extends Resource {
-  static const String tfType = 'azurerm_elastic_san';
-
   AzurermElasticSan(
     super.localName, {
     required TfArg<num> baseSizeInTib,
@@ -83,6 +81,8 @@ final class AzurermElasticSan extends Resource {
            'sku': TfArg.literal(sku.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_elastic_san';
 
   @override
   Set<String> get sensitiveFields => _azurermElasticSanSensitive;

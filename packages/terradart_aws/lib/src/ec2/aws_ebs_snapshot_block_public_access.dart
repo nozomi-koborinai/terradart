@@ -33,8 +33,6 @@ extension type const EbsSnapshotBlockPublicAccessState._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ebs_snapshot_block_public_access`.
 final class AwsEbsSnapshotBlockPublicAccess extends Resource {
-  static const String tfType = 'aws_ebs_snapshot_block_public_access';
-
   AwsEbsSnapshotBlockPublicAccess(
     super.localName, {
     TfArg<String>? region,
@@ -47,6 +45,8 @@ final class AwsEbsSnapshotBlockPublicAccess extends Resource {
          terraformType: tfType,
          argMap: {'region': ?region, 'state': state},
        );
+
+  static const String tfType = 'aws_ebs_snapshot_block_public_access';
 
   @override
   Set<String> get sensitiveFields => _awsEbsSnapshotBlockPublicAccessSensitive;

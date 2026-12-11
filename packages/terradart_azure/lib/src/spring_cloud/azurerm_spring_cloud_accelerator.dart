@@ -23,8 +23,6 @@ extension type const SpringCloudAcceleratorName._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_spring_cloud_accelerator`.
 final class AzurermSpringCloudAccelerator extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_accelerator';
-
   AzurermSpringCloudAccelerator(
     super.localName, {
     required SpringCloudAcceleratorName name,
@@ -40,6 +38,8 @@ final class AzurermSpringCloudAccelerator extends Resource {
            'spring_cloud_service_id': springCloudServiceId,
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_accelerator';
 
   @override
   Set<String> get sensitiveFields => _azurermSpringCloudAcceleratorSensitive;

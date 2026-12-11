@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
 
 /// Sensitive field paths for `azurerm_key_vault_secrets`.
@@ -11,8 +12,6 @@ const Set<String> _azurermKeyVaultSecretsSensitive = <String>{};
 /// Use this data source to retrieve a list of secret names from an existing Key
 /// Vault Secret.
 final class DataAzurermKeyVaultSecrets extends Data {
-  static const String tfType = 'azurerm_key_vault_secrets';
-
   DataAzurermKeyVaultSecrets(
     super.localName, {
     required RefTo<AzurermKeyVault> keyVaultId,
@@ -23,6 +22,8 @@ final class DataAzurermKeyVaultSecrets extends Data {
          terraformType: tfType,
          argMap: {'key_vault_id': keyVaultId.encodeAs('id')},
        );
+
+  static const String tfType = 'azurerm_key_vault_secrets';
 
   @override
   Set<String> get sensitiveFields => _azurermKeyVaultSecretsSensitive;

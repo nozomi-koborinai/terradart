@@ -16,9 +16,6 @@ const Set<String> _googleComputeRegionInstantSnapshotIamPolicySensitive =
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleComputeRegionInstantSnapshotIamMember] for single-principal grants.
 final class GoogleComputeRegionInstantSnapshotIamPolicy extends Resource {
-  static const String tfType =
-      'google_compute_region_instant_snapshot_iam_policy';
-
   GoogleComputeRegionInstantSnapshotIamPolicy(
     super.localName, {
     required RefTo<GoogleComputeRegionInstantSnapshot> instantSnapshot,
@@ -38,6 +35,9 @@ final class GoogleComputeRegionInstantSnapshotIamPolicy extends Resource {
            'project': ?(project ?? instantSnapshot.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_compute_region_instant_snapshot_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

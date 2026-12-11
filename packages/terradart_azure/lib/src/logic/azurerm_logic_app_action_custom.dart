@@ -9,8 +9,6 @@ const Set<String> _azurermLogicAppActionCustomSensitive = <String>{};
 ///
 /// Manages a Custom Action within a Logic App Workflow.
 final class AzurermLogicAppActionCustom extends Resource {
-  static const String tfType = 'azurerm_logic_app_action_custom';
-
   AzurermLogicAppActionCustom(
     super.localName, {
     required TfArg<String> body,
@@ -24,6 +22,8 @@ final class AzurermLogicAppActionCustom extends Resource {
          terraformType: tfType,
          argMap: {'body': body, 'logic_app_id': logicAppId, 'name': name},
        );
+
+  static const String tfType = 'azurerm_logic_app_action_custom';
 
   @override
   Set<String> get sensitiveFields => _azurermLogicAppActionCustomSensitive;

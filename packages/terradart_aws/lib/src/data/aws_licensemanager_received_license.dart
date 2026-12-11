@@ -7,8 +7,6 @@ const Set<String> _awsLicensemanagerReceivedLicenseSensitive = <String>{};
 
 /// Factory wrapper for `aws_licensemanager_received_license`.
 final class DataAwsLicensemanagerReceivedLicense extends Data {
-  static const String tfType = 'aws_licensemanager_received_license';
-
   DataAwsLicensemanagerReceivedLicense(
     super.localName, {
     required TfArg<String> licenseArn,
@@ -20,6 +18,8 @@ final class DataAwsLicensemanagerReceivedLicense extends Data {
          terraformType: tfType,
          argMap: {'license_arn': licenseArn, 'region': ?region},
        );
+
+  static const String tfType = 'aws_licensemanager_received_license';
 
   @override
   Set<String> get sensitiveFields => _awsLicensemanagerReceivedLicenseSensitive;

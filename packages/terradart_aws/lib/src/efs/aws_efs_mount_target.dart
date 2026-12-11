@@ -36,8 +36,6 @@ extension type const EfsMountTargetIpAddressType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_efs_mount_target`.
 final class AwsEfsMountTarget extends Resource {
-  static const String tfType = 'aws_efs_mount_target';
-
   AwsEfsMountTarget(
     super.localName, {
     required TfArg<String> fileSystemId,
@@ -63,6 +61,8 @@ final class AwsEfsMountTarget extends Resource {
            'subnet_id': subnetId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_efs_mount_target';
 
   @override
   Set<String> get sensitiveFields => _awsEfsMountTargetSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../mysql/appwrite_mysql_database.dart' show AppwriteMysqlDatabase;
 import '../project/appwrite_project.dart' show AppwriteProject;
 
@@ -16,8 +17,6 @@ const Set<String> _appwriteMysqlDatabaseStatusSensitive = <String>{};
 /// they change between runs on their own. Use them for outputs and checks, not
 /// to drive resource arguments.
 final class DataAppwriteMysqlDatabaseStatus extends Data {
-  static const String tfType = 'appwrite_mysql_database_status';
-
   DataAppwriteMysqlDatabaseStatus(
     super.localName, {
     required RefTo<AppwriteMysqlDatabase> databaseId,
@@ -32,6 +31,8 @@ final class DataAppwriteMysqlDatabaseStatus extends Data {
            'project_id': ?projectId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'appwrite_mysql_database_status';
 
   @override
   Set<String> get sensitiveFields => _appwriteMysqlDatabaseStatusSensitive;

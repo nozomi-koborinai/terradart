@@ -40,8 +40,6 @@ final class ComputeImageIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleComputeImageIamMember] for additive grants.
 final class GoogleComputeImageIamBinding extends Resource {
-  static const String tfType = 'google_compute_image_iam_binding';
-
   GoogleComputeImageIamBinding(
     super.localName, {
     required RefTo<GoogleComputeImage> image,
@@ -64,6 +62,8 @@ final class GoogleComputeImageIamBinding extends Resource {
            'project': ?(project ?? image.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_compute_image_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleComputeImageIamBindingSensitive;

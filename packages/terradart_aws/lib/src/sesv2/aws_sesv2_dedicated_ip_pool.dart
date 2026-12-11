@@ -29,8 +29,6 @@ extension type const Sesv2DedicatedIpPoolScalingMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_sesv2_dedicated_ip_pool`.
 final class AwsSesv2DedicatedIpPool extends Resource {
-  static const String tfType = 'aws_sesv2_dedicated_ip_pool';
-
   AwsSesv2DedicatedIpPool(
     super.localName, {
     required TfArg<String> poolName,
@@ -50,6 +48,8 @@ final class AwsSesv2DedicatedIpPool extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_sesv2_dedicated_ip_pool';
 
   @override
   Set<String> get sensitiveFields => _awsSesv2DedicatedIpPoolSensitive;

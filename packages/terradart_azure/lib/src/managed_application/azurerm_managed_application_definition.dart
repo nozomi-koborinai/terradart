@@ -57,8 +57,6 @@ final class ManagedApplicationDefinitionAuthorization {
 
 /// Factory wrapper for `azurerm_managed_application_definition`.
 final class AzurermManagedApplicationDefinition extends Resource {
-  static const String tfType = 'azurerm_managed_application_definition';
-
   AzurermManagedApplicationDefinition(
     super.localName, {
     TfArg<String>? createUiDefinition,
@@ -97,6 +95,8 @@ final class AzurermManagedApplicationDefinition extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_managed_application_definition';
 
   @override
   Set<String> get sensitiveFields =>

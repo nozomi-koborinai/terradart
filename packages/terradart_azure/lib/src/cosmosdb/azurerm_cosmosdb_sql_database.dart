@@ -26,8 +26,6 @@ final class CosmosdbSqlDatabaseAutoscaleSettings {
 ///
 /// Manages a SQL Database within a Cosmos DB Account.
 final class AzurermCosmosdbSqlDatabase extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_sql_database';
-
   AzurermCosmosdbSqlDatabase(
     super.localName, {
     required TfArg<String> accountName,
@@ -50,6 +48,8 @@ final class AzurermCosmosdbSqlDatabase extends Resource {
              'autoscale_settings': TfArg.literal(autoscaleSettings.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_cosmosdb_sql_database';
 
   @override
   Set<String> get sensitiveFields => _azurermCosmosdbSqlDatabaseSensitive;

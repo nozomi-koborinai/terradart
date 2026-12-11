@@ -78,8 +78,6 @@ final class StorageShareFileSourceContent extends StorageShareFileSource {
 ///
 /// Manages a File within an Azure Storage File Share.
 final class AzurermStorageShareFile extends Resource {
-  static const String tfType = 'azurerm_storage_share_file';
-
   AzurermStorageShareFile(
     super.localName, {
     TfArg<String>? contentDisposition,
@@ -109,6 +107,8 @@ final class AzurermStorageShareFile extends Resource {
            'storage_share_url': storageShareUrl,
          },
        );
+
+  static const String tfType = 'azurerm_storage_share_file';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageShareFileSensitive;

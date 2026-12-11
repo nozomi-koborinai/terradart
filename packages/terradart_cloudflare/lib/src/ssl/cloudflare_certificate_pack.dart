@@ -73,8 +73,6 @@ extension type const CertificatePackValidationMethod._(TfArg<String> _)
 ///
 /// - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class CloudflareCertificatePack extends Resource {
-  static const String tfType = 'cloudflare_certificate_pack';
-
   CloudflareCertificatePack(
     super.localName, {
     required CertificatePackCertificateAuthority certificateAuthority,
@@ -100,6 +98,8 @@ final class CloudflareCertificatePack extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_certificate_pack';
 
   @override
   Set<String> get sensitiveFields => _cloudflareCertificatePackSensitive;

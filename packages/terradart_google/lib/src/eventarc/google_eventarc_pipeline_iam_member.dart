@@ -35,8 +35,6 @@ final class EventarcPipelineIamMemberCondition {
 
 /// Factory wrapper for `google_eventarc_pipeline_iam_member`.
 final class GoogleEventarcPipelineIamMember extends Resource {
-  static const String tfType = 'google_eventarc_pipeline_iam_member';
-
   GoogleEventarcPipelineIamMember(
     super.localName, {
     required RefTo<GoogleEventarcPipeline> pipeline,
@@ -61,6 +59,8 @@ final class GoogleEventarcPipelineIamMember extends Resource {
            'project': ?(project ?? pipeline.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_eventarc_pipeline_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleEventarcPipelineIamMemberSensitive;

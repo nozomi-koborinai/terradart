@@ -7,8 +7,6 @@ const Set<String> _awsSyntheticsRuntimeVersionsSensitive = <String>{};
 
 /// Factory wrapper for `aws_synthetics_runtime_versions`.
 final class DataAwsSyntheticsRuntimeVersions extends Data {
-  static const String tfType = 'aws_synthetics_runtime_versions';
-
   DataAwsSyntheticsRuntimeVersions(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsSyntheticsRuntimeVersions extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_synthetics_runtime_versions';
 
   @override
   Set<String> get sensitiveFields => _awsSyntheticsRuntimeVersionsSensitive;

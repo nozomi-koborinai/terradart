@@ -13,8 +13,6 @@ const Set<String> _cloudflareDnsZoneTransfersTsigSensitive = <String>{'secret'};
 ///
 /// - `Account Settings Read` - `Account Settings Write`
 final class CloudflareDnsZoneTransfersTsig extends Resource {
-  static const String tfType = 'cloudflare_dns_zone_transfers_tsig';
-
   CloudflareDnsZoneTransfersTsig(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -34,6 +32,8 @@ final class CloudflareDnsZoneTransfersTsig extends Resource {
            'secret': secret,
          },
        );
+
+  static const String tfType = 'cloudflare_dns_zone_transfers_tsig';
 
   @override
   Set<String> get sensitiveFields => _cloudflareDnsZoneTransfersTsigSensitive;

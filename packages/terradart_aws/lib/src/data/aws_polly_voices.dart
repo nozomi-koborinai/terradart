@@ -18,8 +18,6 @@ final class DataPollyVoices {
 
 /// Factory wrapper for `aws_polly_voices`.
 final class DataAwsPollyVoices extends Data {
-  static const String tfType = 'aws_polly_voices';
-
   DataAwsPollyVoices(
     super.localName, {
     TfArg<String>? engine,
@@ -41,6 +39,8 @@ final class DataAwsPollyVoices extends Data {
              'voices': TfArg.literal([for (final e in voices) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_polly_voices';
 
   @override
   Set<String> get sensitiveFields => _awsPollyVoicesSensitive;

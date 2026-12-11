@@ -7,8 +7,6 @@ const Set<String> _awsIotPolicyAttachmentSensitive = <String>{};
 
 /// Factory wrapper for `aws_iot_policy_attachment`.
 final class AwsIotPolicyAttachment extends Resource {
-  static const String tfType = 'aws_iot_policy_attachment';
-
   AwsIotPolicyAttachment(
     super.localName, {
     required TfArg<String> policy,
@@ -22,6 +20,8 @@ final class AwsIotPolicyAttachment extends Resource {
          terraformType: tfType,
          argMap: {'policy': policy, 'region': ?region, 'target': target},
        );
+
+  static const String tfType = 'aws_iot_policy_attachment';
 
   @override
   Set<String> get sensitiveFields => _awsIotPolicyAttachmentSensitive;

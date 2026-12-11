@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../signer/aws_signer_signing_job.dart';
 
 /// Sensitive field paths for `aws_signer_signing_job`.
@@ -8,8 +9,6 @@ const Set<String> _awsSignerSigningJobSensitive = <String>{};
 
 /// Factory wrapper for `aws_signer_signing_job`.
 final class DataAwsSignerSigningJob extends Data {
-  static const String tfType = 'aws_signer_signing_job';
-
   DataAwsSignerSigningJob(
     super.localName, {
     required TfArg<String> jobId,
@@ -22,13 +21,14 @@ final class DataAwsSignerSigningJob extends Data {
          argMap: {'job_id': jobId, 'region': ?region},
        );
 
+  static const String tfType = 'aws_signer_signing_job';
+
   @override
   Set<String> get sensitiveFields => _awsSignerSigningJobSensitive;
 
   /// A reference to the `aws_signer_signing_job` this data source reads, for
   /// arguments typed `RefTo<AwsSignerSigningJob>`.
-  RefTo<AwsSignerSigningJob> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsSignerSigningJob> get ref => refAs<AwsSignerSigningJob>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -26,8 +26,6 @@ const Set<String> _googleMonitoringMonitoredProjectSensitive = <String>{};
 /// );
 /// ```
 final class GoogleMonitoringMonitoredProject extends Resource {
-  static const String tfType = 'google_monitoring_monitored_project';
-
   GoogleMonitoringMonitoredProject(
     super.localName, {
     required TfArg<String> metricsScope,
@@ -40,6 +38,8 @@ final class GoogleMonitoringMonitoredProject extends Resource {
          terraformType: tfType,
          argMap: {'metrics_scope': metricsScope, 'name': name},
        );
+
+  static const String tfType = 'google_monitoring_monitored_project';
 
   @override
   Set<String> get sensitiveFields => _googleMonitoringMonitoredProjectSensitive;

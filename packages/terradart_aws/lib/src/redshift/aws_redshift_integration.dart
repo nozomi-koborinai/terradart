@@ -9,8 +9,6 @@ const Set<String> _awsRedshiftIntegrationSensitive = <String>{};
 
 /// Factory wrapper for `aws_redshift_integration`.
 final class AwsRedshiftIntegration extends Resource {
-  static const String tfType = 'aws_redshift_integration';
-
   AwsRedshiftIntegration(
     super.localName, {
     TfArg<Map<String, String>>? additionalEncryptionContext,
@@ -38,6 +36,8 @@ final class AwsRedshiftIntegration extends Resource {
            'target_arn': targetArn,
          },
        );
+
+  static const String tfType = 'aws_redshift_integration';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftIntegrationSensitive;

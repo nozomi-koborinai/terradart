@@ -785,8 +785,6 @@ final class QuicksightDataSourceVpcConnectionProperties {
 
 /// Factory wrapper for `aws_quicksight_data_source`.
 final class AwsQuicksightDataSource extends Resource {
-  static const String tfType = 'aws_quicksight_data_source';
-
   AwsQuicksightDataSource(
     super.localName, {
     TfArg<String>? awsAccountId,
@@ -828,6 +826,8 @@ final class AwsQuicksightDataSource extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_quicksight_data_source';
 
   @override
   Set<String> get sensitiveFields => _awsQuicksightDataSourceSensitive;

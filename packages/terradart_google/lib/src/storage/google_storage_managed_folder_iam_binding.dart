@@ -43,8 +43,6 @@ final class StorageManagedFolderIamBindingCondition {
 /// Prefer [GoogleStorageManagedFolderIamMember] when adding one principal
 /// without touching existing bindings.
 final class GoogleStorageManagedFolderIamBinding extends Resource {
-  static const String tfType = 'google_storage_managed_folder_iam_binding';
-
   GoogleStorageManagedFolderIamBinding(
     super.localName, {
     TfArg<String>? bucket,
@@ -67,6 +65,8 @@ final class GoogleStorageManagedFolderIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_storage_managed_folder_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

@@ -190,8 +190,6 @@ final class ApihubAddonApigeeXHybridConfig {
 ///
 /// Addons are used to configure value-added services inside the API Hub.
 final class GoogleApihubAddon extends Resource {
-  static const String tfType = 'google_apihub_addon';
-
   GoogleApihubAddon(
     super.localName, {
     required TfArg<String> addonId,
@@ -211,6 +209,8 @@ final class GoogleApihubAddon extends Resource {
            'config': TfArg.literal(config.encode()),
          },
        );
+
+  static const String tfType = 'google_apihub_addon';
 
   @override
   Set<String> get sensitiveFields => _googleApihubAddonSensitive;

@@ -32,8 +32,6 @@ extension type const S3BucketAccelerateConfigurationStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_s3_bucket_accelerate_configuration`.
 final class AwsS3BucketAccelerateConfiguration extends Resource {
-  static const String tfType = 'aws_s3_bucket_accelerate_configuration';
-
   AwsS3BucketAccelerateConfiguration(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -53,6 +51,8 @@ final class AwsS3BucketAccelerateConfiguration extends Resource {
            'status': status,
          },
        );
+
+  static const String tfType = 'aws_s3_bucket_accelerate_configuration';
 
   @override
   Set<String> get sensitiveFields =>

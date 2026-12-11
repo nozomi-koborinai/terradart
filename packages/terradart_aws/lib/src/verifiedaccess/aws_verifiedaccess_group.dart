@@ -30,8 +30,6 @@ final class VerifiedaccessGroupSseConfiguration {
 
 /// Factory wrapper for `aws_verifiedaccess_group`.
 final class AwsVerifiedaccessGroup extends Resource {
-  static const String tfType = 'aws_verifiedaccess_group';
-
   AwsVerifiedaccessGroup(
     super.localName, {
     TfArg<String>? description,
@@ -56,6 +54,8 @@ final class AwsVerifiedaccessGroup extends Resource {
              'sse_configuration': TfArg.literal(sseConfiguration.encode()),
          },
        );
+
+  static const String tfType = 'aws_verifiedaccess_group';
 
   @override
   Set<String> get sensitiveFields => _awsVerifiedaccessGroupSensitive;

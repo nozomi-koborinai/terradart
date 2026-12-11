@@ -9,8 +9,6 @@ const Set<String> _awsVpcIpv4CidrBlockAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpc_ipv4_cidr_block_association`.
 final class AwsVpcIpv4CidrBlockAssociation extends Resource {
-  static const String tfType = 'aws_vpc_ipv4_cidr_block_association';
-
   AwsVpcIpv4CidrBlockAssociation(
     super.localName, {
     TfArg<String>? cidrBlock,
@@ -32,6 +30,8 @@ final class AwsVpcIpv4CidrBlockAssociation extends Resource {
            'vpc_id': vpcId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_vpc_ipv4_cidr_block_association';
 
   @override
   Set<String> get sensitiveFields => _awsVpcIpv4CidrBlockAssociationSensitive;

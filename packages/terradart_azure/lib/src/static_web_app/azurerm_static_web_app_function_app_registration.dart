@@ -8,9 +8,6 @@ const Set<String> _azurermStaticWebAppFunctionAppRegistrationSensitive =
 
 /// Factory wrapper for `azurerm_static_web_app_function_app_registration`.
 final class AzurermStaticWebAppFunctionAppRegistration extends Resource {
-  static const String tfType =
-      'azurerm_static_web_app_function_app_registration';
-
   AzurermStaticWebAppFunctionAppRegistration(
     super.localName, {
     required TfArg<String> functionAppId,
@@ -26,6 +23,9 @@ final class AzurermStaticWebAppFunctionAppRegistration extends Resource {
            'static_web_app_id': staticWebAppId,
          },
        );
+
+  static const String tfType =
+      'azurerm_static_web_app_function_app_registration';
 
   @override
   Set<String> get sensitiveFields =>

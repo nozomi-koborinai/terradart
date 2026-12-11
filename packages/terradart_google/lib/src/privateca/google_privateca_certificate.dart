@@ -583,8 +583,6 @@ final class PrivatecaCertificatePolicyIds {
 /// );
 /// ```
 final class GooglePrivatecaCertificate extends Resource {
-  static const String tfType = 'google_privateca_certificate';
-
   GooglePrivatecaCertificate(
     super.localName, {
     required TfArg<String> name,
@@ -616,6 +614,8 @@ final class GooglePrivatecaCertificate extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_privateca_certificate';
 
   @override
   Set<String> get sensitiveFields => _googlePrivatecaCertificateSensitive;

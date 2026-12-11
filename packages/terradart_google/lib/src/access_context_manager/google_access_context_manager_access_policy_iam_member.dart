@@ -37,9 +37,6 @@ final class AccessContextManagerAccessPolicyIamMemberCondition {
 
 /// Factory wrapper for `google_access_context_manager_access_policy_iam_member`.
 final class GoogleAccessContextManagerAccessPolicyIamMember extends Resource {
-  static const String tfType =
-      'google_access_context_manager_access_policy_iam_member';
-
   GoogleAccessContextManagerAccessPolicyIamMember(
     super.localName, {
     required RefTo<GoogleAccessContextManagerAccessPolicy> accessPolicy,
@@ -60,6 +57,9 @@ final class GoogleAccessContextManagerAccessPolicyIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType =
+      'google_access_context_manager_access_policy_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

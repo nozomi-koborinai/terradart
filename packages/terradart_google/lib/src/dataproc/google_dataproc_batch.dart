@@ -484,8 +484,6 @@ extension type const DataprocBatchScenarios._(TfArg<String> _)
 ///
 /// Enable `dataproc.googleapis.com` via [GoogleProjectService] before apply.
 final class GoogleDataprocBatch extends Resource {
-  static const String tfType = 'google_dataproc_batch';
-
   GoogleDataprocBatch(
     super.localName, {
     TfArg<String>? batchId,
@@ -515,6 +513,8 @@ final class GoogleDataprocBatch extends Resource {
            workload.blockKey: TfArg.literal(workload.encode()),
          },
        );
+
+  static const String tfType = 'google_dataproc_batch';
 
   @override
   Set<String> get sensitiveFields => _googleDataprocBatchSensitive;

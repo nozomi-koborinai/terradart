@@ -22,8 +22,6 @@ extension type const NetworkmonitorProbeProtocol._(TfArg<String> _)
 
 /// Factory wrapper for `aws_networkmonitor_probe`.
 final class AwsNetworkmonitorProbe extends Resource {
-  static const String tfType = 'aws_networkmonitor_probe';
-
   AwsNetworkmonitorProbe(
     super.localName, {
     required TfArg<String> destination,
@@ -51,6 +49,8 @@ final class AwsNetworkmonitorProbe extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_networkmonitor_probe';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkmonitorProbeSensitive;

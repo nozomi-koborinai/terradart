@@ -107,9 +107,6 @@ final class CertificateManagerCertificateIssuanceConfigCertificateAuthorityConfi
 /// );
 /// ```
 final class GoogleCertificateManagerCertificateIssuanceConfig extends Resource {
-  static const String tfType =
-      'google_certificate_manager_certificate_issuance_config';
-
   GoogleCertificateManagerCertificateIssuanceConfig(
     super.localName, {
     required TfArg<String> name,
@@ -141,6 +138,9 @@ final class GoogleCertificateManagerCertificateIssuanceConfig extends Resource {
            'labels': ?labels,
          },
        );
+
+  static const String tfType =
+      'google_certificate_manager_certificate_issuance_config';
 
   @override
   Set<String> get sensitiveFields =>

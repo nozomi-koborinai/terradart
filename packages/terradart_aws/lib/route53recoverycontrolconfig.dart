@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/route53recoverycontrolconfig/aws_route53recoverycontrolconfig_cluster.dart'
     show
         AwsRoute53recoverycontrolconfigCluster,

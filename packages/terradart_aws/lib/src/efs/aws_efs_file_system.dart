@@ -237,8 +237,6 @@ extension type const EfsFileSystemReplicationOverwrite._(TfArg<String> _)
 
 /// Factory wrapper for `aws_efs_file_system`.
 final class AwsEfsFileSystem extends Resource {
-  static const String tfType = 'aws_efs_file_system';
-
   AwsEfsFileSystem(
     super.localName, {
     TfArg<String>? availabilityZoneName,
@@ -276,6 +274,8 @@ final class AwsEfsFileSystem extends Resource {
              'protection': TfArg.literal(protection.encode()),
          },
        );
+
+  static const String tfType = 'aws_efs_file_system';
 
   @override
   Set<String> get sensitiveFields => _awsEfsFileSystemSensitive;

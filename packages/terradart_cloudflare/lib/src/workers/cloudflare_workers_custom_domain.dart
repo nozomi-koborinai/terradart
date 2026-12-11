@@ -16,8 +16,6 @@ const Set<String> _cloudflareWorkersCustomDomainSensitive = <String>{};
 /// `Workers Metadata Read-Only` - `Workers Scripts Read` - `Workers Scripts
 /// Write`
 final class CloudflareWorkersCustomDomain extends Resource {
-  static const String tfType = 'cloudflare_workers_custom_domain';
-
   CloudflareWorkersCustomDomain(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -45,6 +43,8 @@ final class CloudflareWorkersCustomDomain extends Resource {
            'zone_name': ?zoneName,
          },
        );
+
+  static const String tfType = 'cloudflare_workers_custom_domain';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWorkersCustomDomainSensitive;

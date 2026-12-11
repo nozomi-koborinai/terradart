@@ -268,8 +268,6 @@ final class SharedImagePurchasePlan {
 ///
 /// Manages a Shared Image within a Shared Image Gallery.
 final class AzurermSharedImage extends Resource {
-  static const String tfType = 'azurerm_shared_image';
-
   AzurermSharedImage(
     super.localName, {
     TfArg<bool>? acceleratedNetworkSupportEnabled,
@@ -333,6 +331,8 @@ final class AzurermSharedImage extends Resource {
              'purchase_plan': TfArg.literal(purchasePlan.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_shared_image';
 
   @override
   Set<String> get sensitiveFields => _azurermSharedImageSensitive;

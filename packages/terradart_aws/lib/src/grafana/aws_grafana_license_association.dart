@@ -30,8 +30,6 @@ extension type const GrafanaLicenseAssociationLicenseType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_grafana_license_association`.
 final class AwsGrafanaLicenseAssociation extends Resource {
-  static const String tfType = 'aws_grafana_license_association';
-
   AwsGrafanaLicenseAssociation(
     super.localName, {
     TfArg<String>? grafanaToken,
@@ -51,6 +49,8 @@ final class AwsGrafanaLicenseAssociation extends Resource {
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType = 'aws_grafana_license_association';
 
   @override
   Set<String> get sensitiveFields => _awsGrafanaLicenseAssociationSensitive;

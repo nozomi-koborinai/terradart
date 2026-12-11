@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_page_shield_policies`.
@@ -13,8 +14,6 @@ const Set<String> _cloudflarePageShieldPoliciesSensitive = <String>{};
 /// - `Domain Page Shield` - `Domain Page Shield Read` - `Page Shield` - `Page
 /// Shield Read` - `Zone Settings Read` - `Zone Settings Write`
 final class DataCloudflarePageShieldPolicies extends Data {
-  static const String tfType = 'cloudflare_page_shield_policies';
-
   DataCloudflarePageShieldPolicies(
     super.localName, {
     TfArg<num>? maxItems,
@@ -26,6 +25,8 @@ final class DataCloudflarePageShieldPolicies extends Data {
          terraformType: tfType,
          argMap: {'max_items': ?maxItems, 'zone_id': ?zoneId?.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_page_shield_policies';
 
   @override
   Set<String> get sensitiveFields => _cloudflarePageShieldPoliciesSensitive;

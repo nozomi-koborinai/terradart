@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dns/cloudflare_dns_zone_transfers_incoming.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -14,8 +15,6 @@ const Set<String> _cloudflareDnsZoneTransfersIncomingSensitive = <String>{};
 /// - `DNS Read` - `DNS Write` - `Zone Settings Read` - `Zone Settings Write` -
 /// `Zone Write`
 final class DataCloudflareDnsZoneTransfersIncoming extends Data {
-  static const String tfType = 'cloudflare_dns_zone_transfers_incoming';
-
   DataCloudflareDnsZoneTransfersIncoming(
     super.localName, {
     RefTo<CloudflareZone>? zoneId,
@@ -27,6 +26,8 @@ final class DataCloudflareDnsZoneTransfersIncoming extends Data {
          argMap: {'zone_id': ?zoneId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_dns_zone_transfers_incoming';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareDnsZoneTransfersIncomingSensitive;
@@ -34,7 +35,7 @@ final class DataCloudflareDnsZoneTransfersIncoming extends Data {
   /// A reference to the `cloudflare_dns_zone_transfers_incoming` this data source reads, for
   /// arguments typed `RefTo<CloudflareDnsZoneTransfersIncoming>`.
   RefTo<CloudflareDnsZoneTransfersIncoming> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareDnsZoneTransfersIncoming>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

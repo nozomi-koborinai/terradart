@@ -69,8 +69,6 @@ final class ProjectIamMemberCondition {
 /// distinct tuple from the same role+member without the condition — the
 /// two coexist.
 final class GoogleProjectIamMember extends Resource {
-  static const String tfType = 'google_project_iam_member';
-
   GoogleProjectIamMember(
     super.localName, {
     required TfArg<String> project,
@@ -91,6 +89,8 @@ final class GoogleProjectIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_project_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleProjectIamMemberSensitive;

@@ -13,8 +13,6 @@ const Set<String> _azurermContainerRegistryTokenSensitive = <String>{};
 /// more information on scope maps and their tokens see the [product
 /// documentation](https://learn.microsoft.com/azure/container-registry/container-registry-repository-scoped-permissions).
 final class AzurermContainerRegistryToken extends Resource {
-  static const String tfType = 'azurerm_container_registry_token';
-
   AzurermContainerRegistryToken(
     super.localName, {
     required TfArg<String> containerRegistryName,
@@ -36,6 +34,8 @@ final class AzurermContainerRegistryToken extends Resource {
            'scope_map_id': scopeMapId,
          },
        );
+
+  static const String tfType = 'azurerm_container_registry_token';
 
   @override
   Set<String> get sensitiveFields => _azurermContainerRegistryTokenSensitive;

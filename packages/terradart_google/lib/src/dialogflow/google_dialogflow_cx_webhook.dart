@@ -253,8 +253,6 @@ final class DialogflowCxWebhookServiceDirectory {
 /// [GoogleDialogflowCxAgent] session path. **Never** wire into
 /// apply-smoke.
 final class GoogleDialogflowCxWebhook extends Resource {
-  static const String tfType = 'google_dialogflow_cx_webhook';
-
   GoogleDialogflowCxWebhook(
     super.localName, {
     required TfArg<String> displayName,
@@ -288,6 +286,8 @@ final class GoogleDialogflowCxWebhook extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_dialogflow_cx_webhook';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowCxWebhookSensitive;

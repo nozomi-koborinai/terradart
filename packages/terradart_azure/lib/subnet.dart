@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_subnet.dart' show DataAzurermSubnet;
 export 'src/subnet/azurerm_subnet.dart'
     show

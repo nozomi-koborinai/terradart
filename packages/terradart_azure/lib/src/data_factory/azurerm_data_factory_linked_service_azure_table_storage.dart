@@ -11,9 +11,6 @@ const Set<String> _azurermDataFactoryLinkedServiceAzureTableStorageSensitive =
 /// Manages a Linked Service (connection) between an Azure Table Storage and
 /// Azure Data Factory.
 final class AzurermDataFactoryLinkedServiceAzureTableStorage extends Resource {
-  static const String tfType =
-      'azurerm_data_factory_linked_service_azure_table_storage';
-
   AzurermDataFactoryLinkedServiceAzureTableStorage(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -41,6 +38,9 @@ final class AzurermDataFactoryLinkedServiceAzureTableStorage extends Resource {
            'parameters': ?parameters,
          },
        );
+
+  static const String tfType =
+      'azurerm_data_factory_linked_service_azure_table_storage';
 
   @override
   Set<String> get sensitiveFields =>

@@ -10,8 +10,6 @@ const Set<String> _googleComputeServiceAttachmentsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeServiceAttachments extends Data {
-  static const String tfType = 'google_compute_service_attachments';
-
   DataGoogleComputeServiceAttachments(
     super.localName, {
     TfArg<String>? filter,
@@ -24,6 +22,8 @@ final class DataGoogleComputeServiceAttachments extends Data {
          terraformType: tfType,
          argMap: {'filter': ?filter, 'project': ?project, 'region': ?region},
        );
+
+  static const String tfType = 'google_compute_service_attachments';
 
   @override
   Set<String> get sensitiveFields => _googleComputeServiceAttachmentsSensitive;

@@ -180,8 +180,6 @@ extension type const ContainerAppEnvironmentWorkloadProfileType._(
 
 /// Factory wrapper for `azurerm_container_app_environment`.
 final class AzurermContainerAppEnvironment extends Resource {
-  static const String tfType = 'azurerm_container_app_environment';
-
   AzurermContainerAppEnvironment(
     super.localName, {
     Sensitive<String>? daprApplicationInsightsConnectionString,
@@ -228,6 +226,8 @@ final class AzurermContainerAppEnvironment extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_container_app_environment';
 
   @override
   Set<String> get sensitiveFields => _azurermContainerAppEnvironmentSensitive;

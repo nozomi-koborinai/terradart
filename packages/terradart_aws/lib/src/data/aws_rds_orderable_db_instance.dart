@@ -7,8 +7,6 @@ const Set<String> _awsRdsOrderableDbInstanceSensitive = <String>{};
 
 /// Factory wrapper for `aws_rds_orderable_db_instance`.
 final class DataAwsRdsOrderableDbInstance extends Data {
-  static const String tfType = 'aws_rds_orderable_db_instance';
-
   DataAwsRdsOrderableDbInstance(
     super.localName, {
     TfArg<String>? availabilityZoneGroup,
@@ -68,6 +66,8 @@ final class DataAwsRdsOrderableDbInstance extends Data {
            'vpc': ?vpc,
          },
        );
+
+  static const String tfType = 'aws_rds_orderable_db_instance';
 
   @override
   Set<String> get sensitiveFields => _awsRdsOrderableDbInstanceSensitive;

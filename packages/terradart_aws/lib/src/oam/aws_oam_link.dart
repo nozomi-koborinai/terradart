@@ -94,8 +94,6 @@ final class OamLinkMetricConfiguration {
 
 /// Factory wrapper for `aws_oam_link`.
 final class AwsOamLink extends Resource {
-  static const String tfType = 'aws_oam_link';
-
   AwsOamLink(
     super.localName, {
     required TfArg<String> labelTemplate,
@@ -120,6 +118,8 @@ final class AwsOamLink extends Resource {
              'link_configuration': TfArg.literal(linkConfiguration.encode()),
          },
        );
+
+  static const String tfType = 'aws_oam_link';
 
   @override
   Set<String> get sensitiveFields => _awsOamLinkSensitive;

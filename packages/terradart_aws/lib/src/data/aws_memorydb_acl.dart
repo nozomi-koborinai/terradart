@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../memorydb/aws_memorydb_acl.dart';
 
 /// Sensitive field paths for `aws_memorydb_acl`.
@@ -8,8 +9,6 @@ const Set<String> _awsMemorydbAclSensitive = <String>{};
 
 /// Factory wrapper for `aws_memorydb_acl`.
 final class DataAwsMemorydbAcl extends Data {
-  static const String tfType = 'aws_memorydb_acl';
-
   DataAwsMemorydbAcl(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsMemorydbAcl extends Data {
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_memorydb_acl';
+
   @override
   Set<String> get sensitiveFields => _awsMemorydbAclSensitive;
 
   /// A reference to the `aws_memorydb_acl` this data source reads, for
   /// arguments typed `RefTo<AwsMemorydbAcl>`.
-  RefTo<AwsMemorydbAcl> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsMemorydbAcl> get ref => refAs<AwsMemorydbAcl>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

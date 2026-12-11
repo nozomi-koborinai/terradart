@@ -1324,8 +1324,6 @@ final class SagemakerDataQualityJobDefinitionStoppingCondition {
 
 /// Factory wrapper for `aws_sagemaker_data_quality_job_definition`.
 final class AwsSagemakerDataQualityJobDefinition extends Resource {
-  static const String tfType = 'aws_sagemaker_data_quality_job_definition';
-
   AwsSagemakerDataQualityJobDefinition(
     super.localName, {
     TfArg<String>? name,
@@ -1374,6 +1372,8 @@ final class AwsSagemakerDataQualityJobDefinition extends Resource {
              'stopping_condition': TfArg.literal(stoppingCondition.encode()),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_data_quality_job_definition';
 
   @override
   Set<String> get sensitiveFields =>

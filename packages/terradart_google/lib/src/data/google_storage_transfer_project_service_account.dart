@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../iam/iam_principal.dart' show IamPrincipal;
 
 /// Sensitive field paths for `google_storage_transfer_project_service_account`.
@@ -12,9 +13,6 @@ const Set<String> _googleStorageTransferProjectServiceAccountSensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleStorageTransferProjectServiceAccount extends Data {
-  static const String tfType =
-      'google_storage_transfer_project_service_account';
-
   DataGoogleStorageTransferProjectServiceAccount(
     super.localName, {
     TfArg<String>? project,
@@ -22,6 +20,9 @@ final class DataGoogleStorageTransferProjectServiceAccount extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'project': ?project});
+
+  static const String tfType =
+      'google_storage_transfer_project_service_account';
 
   @override
   Set<String> get sensitiveFields =>

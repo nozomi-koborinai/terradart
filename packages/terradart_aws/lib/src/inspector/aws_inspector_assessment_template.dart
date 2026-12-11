@@ -64,8 +64,6 @@ extension type const InspectorAssessmentTemplateEvent._(TfArg<String> _)
 
 /// Factory wrapper for `aws_inspector_assessment_template`.
 final class AwsInspectorAssessmentTemplate extends Resource {
-  static const String tfType = 'aws_inspector_assessment_template';
-
   AwsInspectorAssessmentTemplate(
     super.localName, {
     required TfArg<num> duration,
@@ -94,6 +92,8 @@ final class AwsInspectorAssessmentTemplate extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_inspector_assessment_template';
 
   @override
   Set<String> get sensitiveFields => _awsInspectorAssessmentTemplateSensitive;

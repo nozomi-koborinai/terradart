@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloudwatch/aws_cloudwatch_log_group.dart' show AwsCloudwatchLogGroup;
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
@@ -205,9 +206,6 @@ final class DataCloudwatchLogDataProtectionPolicyDocumentMaskConfig {
 
 /// Factory wrapper for `aws_cloudwatch_log_data_protection_policy_document`.
 final class DataAwsCloudwatchLogDataProtectionPolicyDocument extends Data {
-  static const String tfType =
-      'aws_cloudwatch_log_data_protection_policy_document';
-
   DataAwsCloudwatchLogDataProtectionPolicyDocument(
     super.localName, {
     TfArg<String>? description,
@@ -230,6 +228,9 @@ final class DataAwsCloudwatchLogDataProtectionPolicyDocument extends Data {
            'statement': TfArg.literal([for (final e in statement) e.encode()]),
          },
        );
+
+  static const String tfType =
+      'aws_cloudwatch_log_data_protection_policy_document';
 
   @override
   Set<String> get sensitiveFields =>

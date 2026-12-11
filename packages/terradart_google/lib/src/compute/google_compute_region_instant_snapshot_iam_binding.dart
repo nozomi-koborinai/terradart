@@ -43,9 +43,6 @@ final class ComputeRegionInstantSnapshotIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleComputeRegionInstantSnapshotIamMember] for additive grants.
 final class GoogleComputeRegionInstantSnapshotIamBinding extends Resource {
-  static const String tfType =
-      'google_compute_region_instant_snapshot_iam_binding';
-
   GoogleComputeRegionInstantSnapshotIamBinding(
     super.localName, {
     required RefTo<GoogleComputeRegionInstantSnapshot> instantSnapshot,
@@ -70,6 +67,9 @@ final class GoogleComputeRegionInstantSnapshotIamBinding extends Resource {
            'project': ?(project ?? instantSnapshot.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_compute_region_instant_snapshot_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

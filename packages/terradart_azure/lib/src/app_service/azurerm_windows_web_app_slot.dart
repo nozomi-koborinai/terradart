@@ -2878,8 +2878,6 @@ extension type const WindowsWebAppSlotStorageAccountType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_windows_web_app_slot`.
 final class AzurermWindowsWebAppSlot extends Resource {
-  static const String tfType = 'azurerm_windows_web_app_slot';
-
   AzurermWindowsWebAppSlot(
     super.localName, {
     required TfArg<String> appServiceId,
@@ -2960,6 +2958,8 @@ final class AzurermWindowsWebAppSlot extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_windows_web_app_slot';
 
   @override
   Set<String> get sensitiveFields => _azurermWindowsWebAppSlotSensitive;

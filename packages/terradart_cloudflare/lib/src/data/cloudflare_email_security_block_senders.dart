@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_email_security_block_senders`.
@@ -88,8 +89,6 @@ extension type const DataEmailSecurityBlockSendersPatternType._(TfArg<String> _)
 ///
 /// - `Cloud Email Security: Read` - `Cloud Email Security: Write`
 final class DataCloudflareEmailSecurityBlockSenders extends Data {
-  static const String tfType = 'cloudflare_email_security_block_senders';
-
   DataCloudflareEmailSecurityBlockSenders(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -116,6 +115,8 @@ final class DataCloudflareEmailSecurityBlockSenders extends Data {
            'search': ?search,
          },
        );
+
+  static const String tfType = 'cloudflare_email_security_block_senders';
 
   @override
   Set<String> get sensitiveFields =>

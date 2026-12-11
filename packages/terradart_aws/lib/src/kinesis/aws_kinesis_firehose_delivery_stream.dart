@@ -2246,8 +2246,6 @@ extension type const KinesisFirehoseDeliveryStreamSplunkConfigurationS3BackupMod
 
 /// Factory wrapper for `aws_kinesis_firehose_delivery_stream`.
 final class AwsKinesisFirehoseDeliveryStream extends Resource {
-  static const String tfType = 'aws_kinesis_firehose_delivery_stream';
-
   AwsKinesisFirehoseDeliveryStream(
     super.localName, {
     TfArg<String>? arn,
@@ -2325,6 +2323,8 @@ final class AwsKinesisFirehoseDeliveryStream extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_kinesis_firehose_delivery_stream';
 
   @override
   Set<String> get sensitiveFields => _awsKinesisFirehoseDeliveryStreamSensitive;

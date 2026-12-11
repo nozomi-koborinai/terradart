@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_instance.dart';
 
 /// Sensitive field paths for `aws_instance`.
@@ -26,8 +27,6 @@ final class DataInstanceFilter {
 
 /// Factory wrapper for `aws_instance`.
 final class DataAwsInstance extends Data {
-  static const String tfType = 'aws_instance';
-
   DataAwsInstance(
     super.localName, {
     TfArg<bool>? getPasswordData,
@@ -54,13 +53,14 @@ final class DataAwsInstance extends Data {
          },
        );
 
+  static const String tfType = 'aws_instance';
+
   @override
   Set<String> get sensitiveFields => _awsInstanceSensitive;
 
   /// A reference to the `aws_instance` this data source reads, for
   /// arguments typed `RefTo<AwsInstance>`.
-  RefTo<AwsInstance> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsInstance> get ref => refAs<AwsInstance>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -15,8 +15,6 @@ const Set<String> _googleVertexAiReasoningEngineIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleVertexAiReasoningEngineIamMember] for single-principal grants.
 final class GoogleVertexAiReasoningEngineIamPolicy extends Resource {
-  static const String tfType = 'google_vertex_ai_reasoning_engine_iam_policy';
-
   GoogleVertexAiReasoningEngineIamPolicy(
     super.localName, {
     required RefTo<GoogleVertexAiReasoningEngine> reasoningEngine,
@@ -36,6 +34,8 @@ final class GoogleVertexAiReasoningEngineIamPolicy extends Resource {
            'project': ?(project ?? reasoningEngine.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_vertex_ai_reasoning_engine_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

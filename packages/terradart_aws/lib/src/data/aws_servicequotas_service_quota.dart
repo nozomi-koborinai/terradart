@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../servicequotas/aws_servicequotas_service_quota.dart';
 
 /// Sensitive field paths for `aws_servicequotas_service_quota`.
@@ -8,8 +9,6 @@ const Set<String> _awsServicequotasServiceQuotaSensitive = <String>{};
 
 /// Factory wrapper for `aws_servicequotas_service_quota`.
 final class DataAwsServicequotasServiceQuota extends Data {
-  static const String tfType = 'aws_servicequotas_service_quota';
-
   DataAwsServicequotasServiceQuota(
     super.localName, {
     TfArg<String>? quotaCode,
@@ -29,13 +28,15 @@ final class DataAwsServicequotasServiceQuota extends Data {
          },
        );
 
+  static const String tfType = 'aws_servicequotas_service_quota';
+
   @override
   Set<String> get sensitiveFields => _awsServicequotasServiceQuotaSensitive;
 
   /// A reference to the `aws_servicequotas_service_quota` this data source reads, for
   /// arguments typed `RefTo<AwsServicequotasServiceQuota>`.
   RefTo<AwsServicequotasServiceQuota> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsServicequotasServiceQuota>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

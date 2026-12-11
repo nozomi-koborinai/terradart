@@ -37,8 +37,6 @@ extension type const VpcBlockPublicAccessOptionsInternetGatewayBlockMode._(
 
 /// Factory wrapper for `aws_vpc_block_public_access_options`.
 final class AwsVpcBlockPublicAccessOptions extends Resource {
-  static const String tfType = 'aws_vpc_block_public_access_options';
-
   AwsVpcBlockPublicAccessOptions(
     super.localName, {
     required VpcBlockPublicAccessOptionsInternetGatewayBlockMode
@@ -55,6 +53,8 @@ final class AwsVpcBlockPublicAccessOptions extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_vpc_block_public_access_options';
 
   @override
   Set<String> get sensitiveFields => _awsVpcBlockPublicAccessOptionsSensitive;

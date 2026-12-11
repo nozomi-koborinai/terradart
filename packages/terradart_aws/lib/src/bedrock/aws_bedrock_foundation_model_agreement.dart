@@ -7,8 +7,6 @@ const Set<String> _awsBedrockFoundationModelAgreementSensitive = <String>{};
 
 /// Factory wrapper for `aws_bedrock_foundation_model_agreement`.
 final class AwsBedrockFoundationModelAgreement extends Resource {
-  static const String tfType = 'aws_bedrock_foundation_model_agreement';
-
   AwsBedrockFoundationModelAgreement(
     super.localName, {
     required TfArg<String> modelId,
@@ -26,6 +24,8 @@ final class AwsBedrockFoundationModelAgreement extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_bedrock_foundation_model_agreement';
 
   @override
   Set<String> get sensitiveFields =>

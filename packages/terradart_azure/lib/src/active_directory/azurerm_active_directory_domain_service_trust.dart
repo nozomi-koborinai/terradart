@@ -9,8 +9,6 @@ const Set<String> _azurermActiveDirectoryDomainServiceTrustSensitive = <String>{
 
 /// Factory wrapper for `azurerm_active_directory_domain_service_trust`.
 final class AzurermActiveDirectoryDomainServiceTrust extends Resource {
-  static const String tfType = 'azurerm_active_directory_domain_service_trust';
-
   AzurermActiveDirectoryDomainServiceTrust(
     super.localName, {
     required TfArg<String> domainServiceId,
@@ -32,6 +30,8 @@ final class AzurermActiveDirectoryDomainServiceTrust extends Resource {
            'trusted_domain_fqdn': trustedDomainFqdn,
          },
        );
+
+  static const String tfType = 'azurerm_active_directory_domain_service_trust';
 
   @override
   Set<String> get sensitiveFields =>

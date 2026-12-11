@@ -37,8 +37,6 @@ extension type const EmailCommunicationServiceDomainManagement._(
 
 /// Factory wrapper for `azurerm_email_communication_service_domain`.
 final class AzurermEmailCommunicationServiceDomain extends Resource {
-  static const String tfType = 'azurerm_email_communication_service_domain';
-
   AzurermEmailCommunicationServiceDomain(
     super.localName, {
     required EmailCommunicationServiceDomainManagement domainManagement,
@@ -60,6 +58,8 @@ final class AzurermEmailCommunicationServiceDomain extends Resource {
            'user_engagement_tracking_enabled': ?userEngagementTrackingEnabled,
          },
        );
+
+  static const String tfType = 'azurerm_email_communication_service_domain';
 
   @override
   Set<String> get sensitiveFields =>

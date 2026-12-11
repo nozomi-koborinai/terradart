@@ -191,8 +191,6 @@ final class WebPubsubNetworkAclPublicNetworkDeniedRequestTypes
 ///
 /// Manages the Network ACL for a Web Pubsub.
 final class AzurermWebPubsubNetworkAcl extends Resource {
-  static const String tfType = 'azurerm_web_pubsub_network_acl';
-
   AzurermWebPubsubNetworkAcl(
     super.localName, {
     WebPubsubNetworkAclDefaultAction? defaultAction,
@@ -215,6 +213,8 @@ final class AzurermWebPubsubNetworkAcl extends Resource {
            'public_network': TfArg.literal(publicNetwork.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_web_pubsub_network_acl';
 
   @override
   Set<String> get sensitiveFields => _azurermWebPubsubNetworkAclSensitive;

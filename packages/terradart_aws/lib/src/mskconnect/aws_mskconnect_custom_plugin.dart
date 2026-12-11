@@ -61,8 +61,6 @@ final class MskconnectCustomPluginS3 {
 
 /// Factory wrapper for `aws_mskconnect_custom_plugin`.
 final class AwsMskconnectCustomPlugin extends Resource {
-  static const String tfType = 'aws_mskconnect_custom_plugin';
-
   AwsMskconnectCustomPlugin(
     super.localName, {
     required MskconnectCustomPluginContentType contentType,
@@ -86,6 +84,8 @@ final class AwsMskconnectCustomPlugin extends Resource {
            'location': TfArg.literal(location.encode()),
          },
        );
+
+  static const String tfType = 'aws_mskconnect_custom_plugin';
 
   @override
   Set<String> get sensitiveFields => _awsMskconnectCustomPluginSensitive;

@@ -28,8 +28,6 @@ final class WafregionalIpsetIpSetDescriptor {
 
 /// Factory wrapper for `aws_wafregional_ipset`.
 final class AwsWafregionalIpset extends Resource {
-  static const String tfType = 'aws_wafregional_ipset';
-
   AwsWafregionalIpset(
     super.localName, {
     required TfArg<String> name,
@@ -50,6 +48,8 @@ final class AwsWafregionalIpset extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_wafregional_ipset';
 
   @override
   Set<String> get sensitiveFields => _awsWafregionalIpsetSensitive;

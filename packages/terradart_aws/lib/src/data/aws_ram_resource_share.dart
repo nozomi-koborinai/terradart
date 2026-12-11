@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ram/aws_ram_resource_share.dart';
 
 /// Sensitive field paths for `aws_ram_resource_share`.
@@ -26,8 +27,6 @@ final class DataRamResourceShareFilter {
 
 /// Factory wrapper for `aws_ram_resource_share`.
 final class DataAwsRamResourceShare extends Data {
-  static const String tfType = 'aws_ram_resource_share';
-
   DataAwsRamResourceShare(
     super.localName, {
     TfArg<String>? name,
@@ -52,13 +51,14 @@ final class DataAwsRamResourceShare extends Data {
          },
        );
 
+  static const String tfType = 'aws_ram_resource_share';
+
   @override
   Set<String> get sensitiveFields => _awsRamResourceShareSensitive;
 
   /// A reference to the `aws_ram_resource_share` this data source reads, for
   /// arguments typed `RefTo<AwsRamResourceShare>`.
-  RefTo<AwsRamResourceShare> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsRamResourceShare> get ref => refAs<AwsRamResourceShare>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

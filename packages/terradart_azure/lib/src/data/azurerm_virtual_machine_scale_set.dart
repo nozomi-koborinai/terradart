@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/azurerm_virtual_machine_scale_set.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermVirtualMachineScaleSetSensitive = <String>{};
 /// Use this data source to access information about an existing Virtual Machine
 /// Scale Set.
 final class DataAzurermVirtualMachineScaleSet extends Data {
-  static const String tfType = 'azurerm_virtual_machine_scale_set';
-
   DataAzurermVirtualMachineScaleSet(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,15 @@ final class DataAzurermVirtualMachineScaleSet extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_virtual_machine_scale_set';
+
   @override
   Set<String> get sensitiveFields => _azurermVirtualMachineScaleSetSensitive;
 
   /// A reference to the `azurerm_virtual_machine_scale_set` this data source reads, for
   /// arguments typed `RefTo<AzurermVirtualMachineScaleSet>`.
   RefTo<AzurermVirtualMachineScaleSet> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermVirtualMachineScaleSet>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

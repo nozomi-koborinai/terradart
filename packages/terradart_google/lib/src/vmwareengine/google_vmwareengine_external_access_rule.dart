@@ -85,8 +85,6 @@ final class VmwareengineExternalAccessRuleSourceIpRanges {
 /// Enable `vmwareengine.googleapis.com` via [GoogleProjectService] before
 /// apply.
 final class GoogleVmwareengineExternalAccessRule extends Resource {
-  static const String tfType = 'google_vmwareengine_external_access_rule';
-
   GoogleVmwareengineExternalAccessRule(
     super.localName, {
     required TfArg<String> name,
@@ -123,6 +121,8 @@ final class GoogleVmwareengineExternalAccessRule extends Resource {
            'description': ?description,
          },
        );
+
+  static const String tfType = 'google_vmwareengine_external_access_rule';
 
   @override
   Set<String> get sensitiveFields =>

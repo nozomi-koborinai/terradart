@@ -10,9 +10,6 @@ _azurermDataProtectionBackupInstancePostgresqlFlexibleServerSensitive =
 /// Factory wrapper for `azurerm_data_protection_backup_instance_postgresql_flexible_server`.
 final class AzurermDataProtectionBackupInstancePostgresqlFlexibleServer
     extends Resource {
-  static const String tfType =
-      'azurerm_data_protection_backup_instance_postgresql_flexible_server';
-
   AzurermDataProtectionBackupInstancePostgresqlFlexibleServer(
     super.localName, {
     required TfArg<String> backupPolicyId,
@@ -34,6 +31,9 @@ final class AzurermDataProtectionBackupInstancePostgresqlFlexibleServer
            'vault_id': vaultId,
          },
        );
+
+  static const String tfType =
+      'azurerm_data_protection_backup_instance_postgresql_flexible_server';
 
   @override
   Set<String> get sensitiveFields =>

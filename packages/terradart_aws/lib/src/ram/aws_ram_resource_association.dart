@@ -7,8 +7,6 @@ const Set<String> _awsRamResourceAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_ram_resource_association`.
 final class AwsRamResourceAssociation extends Resource {
-  static const String tfType = 'aws_ram_resource_association';
-
   AwsRamResourceAssociation(
     super.localName, {
     TfArg<String>? region,
@@ -26,6 +24,8 @@ final class AwsRamResourceAssociation extends Resource {
            'resource_share_arn': resourceShareArn,
          },
        );
+
+  static const String tfType = 'aws_ram_resource_association';
 
   @override
   Set<String> get sensitiveFields => _awsRamResourceAssociationSensitive;

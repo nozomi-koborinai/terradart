@@ -16,3 +16,27 @@
 # Mark generated golden output as binary-stable (no diff smudge / no merge).
 test/golden/** -text -merge=ours
 test/synth/**/golden/** -text -merge=ours
+
+# Mark wrap-generated provider wrappers, barrels, manifests, and goldens so
+# GitHub and review tools collapse generated output while keeping hand-written
+# files visible.
+packages/terradart_appwrite/lib/*.dart linguist-generated=true
+packages/terradart_appwrite/lib/src/*/*.dart linguist-generated=true
+packages/terradart_aws/lib/*.dart linguist-generated=true
+packages/terradart_aws/lib/src/*/*.dart linguist-generated=true
+packages/terradart_azure/lib/*.dart linguist-generated=true
+packages/terradart_azure/lib/src/*/*.dart linguist-generated=true
+packages/terradart_cloudflare/lib/*.dart linguist-generated=true
+packages/terradart_cloudflare/lib/src/*/*.dart linguist-generated=true
+packages/terradart_google/lib/*.dart linguist-generated=true
+packages/terradart_google/lib/src/*/*.dart linguist-generated=true
+packages/terradart_google_beta/lib/*.dart linguist-generated=true
+packages/terradart_google_beta/lib/src/*/*.dart linguist-generated=true
+packages/terradart_*/lib/catalog.dart linguist-generated=false
+packages/terradart_*/lib/provider.dart linguist-generated=false
+packages/terradart_appwrite/lib/src/auth/appwrite_permission.dart linguist-generated=false
+packages/terradart_google/lib/src/firestore/firestore_fields.dart linguist-generated=false
+packages/terradart_google/lib/src/iam/iam_principal.dart linguist-generated=false
+packages/*/lib/src/*.g.dart linguist-generated=true
+packages/terradart_migrate/lib/src/manifest/*.g.dart linguist-generated=true
+*.golden linguist-generated=true

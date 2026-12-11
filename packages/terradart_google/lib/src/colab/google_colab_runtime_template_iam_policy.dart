@@ -15,8 +15,6 @@ const Set<String> _googleColabRuntimeTemplateIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleColabRuntimeTemplateIamMember] for single-principal grants.
 final class GoogleColabRuntimeTemplateIamPolicy extends Resource {
-  static const String tfType = 'google_colab_runtime_template_iam_policy';
-
   GoogleColabRuntimeTemplateIamPolicy(
     super.localName, {
     required RefTo<GoogleColabRuntimeTemplate> runtimeTemplate,
@@ -36,6 +34,8 @@ final class GoogleColabRuntimeTemplateIamPolicy extends Resource {
            'project': ?(project ?? runtimeTemplate.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_colab_runtime_template_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

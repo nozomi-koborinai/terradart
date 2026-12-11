@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../batch/aws_batch_job_queue.dart';
 
 /// Sensitive field paths for `aws_batch_job_queue`.
@@ -8,8 +9,6 @@ const Set<String> _awsBatchJobQueueSensitive = <String>{};
 
 /// Factory wrapper for `aws_batch_job_queue`.
 final class DataAwsBatchJobQueue extends Data {
-  static const String tfType = 'aws_batch_job_queue';
-
   DataAwsBatchJobQueue(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsBatchJobQueue extends Data {
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_batch_job_queue';
+
   @override
   Set<String> get sensitiveFields => _awsBatchJobQueueSensitive;
 
   /// A reference to the `aws_batch_job_queue` this data source reads, for
   /// arguments typed `RefTo<AwsBatchJobQueue>`.
-  RefTo<AwsBatchJobQueue> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsBatchJobQueue> get ref => refAs<AwsBatchJobQueue>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -7,8 +7,6 @@ const Set<String> _awsIamServiceLinkedRoleSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_service_linked_role`.
 final class AwsIamServiceLinkedRole extends Resource {
-  static const String tfType = 'aws_iam_service_linked_role';
-
   AwsIamServiceLinkedRole(
     super.localName, {
     required TfArg<String> awsServiceName,
@@ -28,6 +26,8 @@ final class AwsIamServiceLinkedRole extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_iam_service_linked_role';
 
   @override
   Set<String> get sensitiveFields => _awsIamServiceLinkedRoleSensitive;

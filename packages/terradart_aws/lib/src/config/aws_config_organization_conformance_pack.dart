@@ -101,8 +101,6 @@ final class ConfigOrganizationConformancePackInputParameter {
 
 /// Factory wrapper for `aws_config_organization_conformance_pack`.
 final class AwsConfigOrganizationConformancePack extends Resource {
-  static const String tfType = 'aws_config_organization_conformance_pack';
-
   AwsConfigOrganizationConformancePack(
     super.localName, {
     TfArg<String>? deliveryS3Bucket,
@@ -131,6 +129,8 @@ final class AwsConfigOrganizationConformancePack extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_config_organization_conformance_pack';
 
   @override
   Set<String> get sensitiveFields =>

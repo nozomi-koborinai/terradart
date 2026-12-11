@@ -10,8 +10,6 @@ const Set<String> _googleComputeRouterInterfaceSensitive = <String>{};
 
 /// Factory wrapper for `google_compute_router_interface`.
 final class GoogleComputeRouterInterface extends Resource {
-  static const String tfType = 'google_compute_router_interface';
-
   GoogleComputeRouterInterface(
     super.localName, {
     required TfArg<String> name,
@@ -47,6 +45,8 @@ final class GoogleComputeRouterInterface extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_compute_router_interface';
 
   @override
   Set<String> get sensitiveFields => _googleComputeRouterInterfaceSensitive;

@@ -25,8 +25,6 @@ const Set<String> _googleEdgenetworkSubnetSensitive = <String>{};
 /// Enable `edgenetwork.googleapis.com` via [GoogleProjectService] before
 /// apply. [network] is the parent network resource name.
 final class GoogleEdgenetworkSubnet extends Resource {
-  static const String tfType = 'google_edgenetwork_subnet';
-
   GoogleEdgenetworkSubnet(
     super.localName, {
     required TfArg<String> subnetId,
@@ -60,6 +58,8 @@ final class GoogleEdgenetworkSubnet extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_edgenetwork_subnet';
 
   @override
   Set<String> get sensitiveFields => _googleEdgenetworkSubnetSensitive;

@@ -51,8 +51,6 @@ final class IotCaCertificateRegistrationConfig {
 
 /// Factory wrapper for `aws_iot_ca_certificate`.
 final class AwsIotCaCertificate extends Resource {
-  static const String tfType = 'aws_iot_ca_certificate';
-
   AwsIotCaCertificate(
     super.localName, {
     required TfArg<bool> active,
@@ -81,6 +79,8 @@ final class AwsIotCaCertificate extends Resource {
              'registration_config': TfArg.literal(registrationConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_iot_ca_certificate';
 
   @override
   Set<String> get sensitiveFields => _awsIotCaCertificateSensitive;

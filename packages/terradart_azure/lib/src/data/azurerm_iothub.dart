@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../iothub/azurerm_iothub.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -11,8 +12,6 @@ const Set<String> _azurermIothubSensitive = <String>{};
 ///
 /// Use this data source to access information about an existing IoTHub.
 final class DataAzurermIothub extends Data {
-  static const String tfType = 'azurerm_iothub';
-
   DataAzurermIothub(
     super.localName, {
     required TfArg<String> name,
@@ -30,13 +29,14 @@ final class DataAzurermIothub extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_iothub';
+
   @override
   Set<String> get sensitiveFields => _azurermIothubSensitive;
 
   /// A reference to the `azurerm_iothub` this data source reads, for
   /// arguments typed `RefTo<AzurermIothub>`.
-  RefTo<AzurermIothub> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermIothub> get ref => refAs<AzurermIothub>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

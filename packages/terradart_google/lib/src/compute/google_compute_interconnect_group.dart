@@ -92,8 +92,6 @@ final class ComputeInterconnectGroupInterconnects {
 ///
 /// [intent] is required (topology capability / SLA intent).
 final class GoogleComputeInterconnectGroup extends Resource {
-  static const String tfType = 'google_compute_interconnect_group';
-
   GoogleComputeInterconnectGroup(
     super.localName, {
     required TfArg<String> name,
@@ -118,6 +116,8 @@ final class GoogleComputeInterconnectGroup extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_interconnect_group';
 
   @override
   Set<String> get sensitiveFields => _googleComputeInterconnectGroupSensitive;

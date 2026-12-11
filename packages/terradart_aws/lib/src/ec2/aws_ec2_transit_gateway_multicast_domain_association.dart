@@ -10,9 +10,6 @@ const Set<String> _awsEc2TransitGatewayMulticastDomainAssociationSensitive =
 
 /// Factory wrapper for `aws_ec2_transit_gateway_multicast_domain_association`.
 final class AwsEc2TransitGatewayMulticastDomainAssociation extends Resource {
-  static const String tfType =
-      'aws_ec2_transit_gateway_multicast_domain_association';
-
   AwsEc2TransitGatewayMulticastDomainAssociation(
     super.localName, {
     TfArg<String>? region,
@@ -33,6 +30,9 @@ final class AwsEc2TransitGatewayMulticastDomainAssociation extends Resource {
                transitGatewayMulticastDomainId,
          },
        );
+
+  static const String tfType =
+      'aws_ec2_transit_gateway_multicast_domain_association';
 
   @override
   Set<String> get sensitiveFields =>

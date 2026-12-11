@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ssl/cloudflare_total_tls.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -13,8 +14,6 @@ const Set<String> _cloudflareTotalTlsSensitive = <String>{};
 ///
 /// - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class DataCloudflareTotalTls extends Data {
-  static const String tfType = 'cloudflare_total_tls';
-
   DataCloudflareTotalTls(
     super.localName, {
     RefTo<CloudflareZone>? zoneId,
@@ -26,13 +25,14 @@ final class DataCloudflareTotalTls extends Data {
          argMap: {'zone_id': ?zoneId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_total_tls';
+
   @override
   Set<String> get sensitiveFields => _cloudflareTotalTlsSensitive;
 
   /// A reference to the `cloudflare_total_tls` this data source reads, for
   /// arguments typed `RefTo<CloudflareTotalTls>`.
-  RefTo<CloudflareTotalTls> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareTotalTls> get ref => refAs<CloudflareTotalTls>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

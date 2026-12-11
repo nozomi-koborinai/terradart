@@ -9,8 +9,6 @@ const Set<String> _azurermPortalTenantConfigurationSensitive = <String>{};
 ///
 /// Manages Portal Tenant Configuration.
 final class AzurermPortalTenantConfiguration extends Resource {
-  static const String tfType = 'azurerm_portal_tenant_configuration';
-
   AzurermPortalTenantConfiguration(
     super.localName, {
     required TfArg<bool> privateMarkdownStorageEnforced,
@@ -24,6 +22,8 @@ final class AzurermPortalTenantConfiguration extends Resource {
            'private_markdown_storage_enforced': privateMarkdownStorageEnforced,
          },
        );
+
+  static const String tfType = 'azurerm_portal_tenant_configuration';
 
   @override
   Set<String> get sensitiveFields => _azurermPortalTenantConfigurationSensitive;

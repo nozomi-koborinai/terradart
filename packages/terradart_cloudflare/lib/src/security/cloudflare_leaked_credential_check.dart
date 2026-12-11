@@ -14,8 +14,6 @@ const Set<String> _cloudflareLeakedCredentialCheckSensitive = <String>{};
 /// - `Account WAF Read` - `Account WAF Write` - `Zone WAF Read` - `Zone WAF
 /// Write`
 final class CloudflareLeakedCredentialCheck extends Resource {
-  static const String tfType = 'cloudflare_leaked_credential_check';
-
   CloudflareLeakedCredentialCheck(
     super.localName, {
     TfArg<bool>? enabled,
@@ -28,6 +26,8 @@ final class CloudflareLeakedCredentialCheck extends Resource {
          terraformType: tfType,
          argMap: {'enabled': ?enabled, 'zone_id': zoneId.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_leaked_credential_check';
 
   @override
   Set<String> get sensitiveFields => _cloudflareLeakedCredentialCheckSensitive;

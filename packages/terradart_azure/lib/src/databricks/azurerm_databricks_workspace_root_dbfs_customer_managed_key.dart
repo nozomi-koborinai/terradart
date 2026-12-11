@@ -14,9 +14,6 @@ _azurermDatabricksWorkspaceRootDbfsCustomerManagedKeySensitive = <String>{};
 /// File System (DBFS).
 final class AzurermDatabricksWorkspaceRootDbfsCustomerManagedKey
     extends Resource {
-  static const String tfType =
-      'azurerm_databricks_workspace_root_dbfs_customer_managed_key';
-
   AzurermDatabricksWorkspaceRootDbfsCustomerManagedKey(
     super.localName, {
     RefTo<AzurermKeyVault>? keyVaultId,
@@ -34,6 +31,9 @@ final class AzurermDatabricksWorkspaceRootDbfsCustomerManagedKey
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_databricks_workspace_root_dbfs_customer_managed_key';
 
   @override
   Set<String> get sensitiveFields =>

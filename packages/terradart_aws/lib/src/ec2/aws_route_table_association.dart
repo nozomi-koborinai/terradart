@@ -83,8 +83,6 @@ final class RouteTableAssociationTargetSubnetId
 
 /// Factory wrapper for `aws_route_table_association`.
 final class AwsRouteTableAssociation extends Resource {
-  static const String tfType = 'aws_route_table_association';
-
   AwsRouteTableAssociation(
     super.localName, {
     required RouteTableAssociationTarget target,
@@ -102,6 +100,8 @@ final class AwsRouteTableAssociation extends Resource {
            'route_table_id': routeTableId,
          },
        );
+
+  static const String tfType = 'aws_route_table_association';
 
   @override
   Set<String> get sensitiveFields => _awsRouteTableAssociationSensitive;

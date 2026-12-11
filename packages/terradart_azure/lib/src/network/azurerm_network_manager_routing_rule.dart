@@ -103,8 +103,6 @@ extension type const NetworkManagerRoutingRuleNextHopType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_network_manager_routing_rule`.
 final class AzurermNetworkManagerRoutingRule extends Resource {
-  static const String tfType = 'azurerm_network_manager_routing_rule';
-
   AzurermNetworkManagerRoutingRule(
     super.localName, {
     TfArg<String>? description,
@@ -126,6 +124,8 @@ final class AzurermNetworkManagerRoutingRule extends Resource {
            'next_hop': TfArg.literal(nextHop.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_network_manager_routing_rule';
 
   @override
   Set<String> get sensitiveFields => _azurermNetworkManagerRoutingRuleSensitive;

@@ -555,8 +555,6 @@ extension type const MskClusterStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_msk_cluster`.
 final class AwsMskCluster extends Resource {
-  static const String tfType = 'aws_msk_cluster';
-
   AwsMskCluster(
     super.localName, {
     required TfArg<String> clusterName,
@@ -606,6 +604,8 @@ final class AwsMskCluster extends Resource {
              'rebalancing': TfArg.literal(rebalancing.encode()),
          },
        );
+
+  static const String tfType = 'aws_msk_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsMskClusterSensitive;

@@ -13,8 +13,6 @@ const Set<String> _azurermBotChannelsRegistrationSensitive = <String>{
 ///
 /// Manages a Bot Channels Registration.
 final class AzurermBotChannelsRegistration extends Resource {
-  static const String tfType = 'azurerm_bot_channels_registration';
-
   AzurermBotChannelsRegistration(
     super.localName, {
     TfArg<String>? cmkKeyVaultUrl,
@@ -66,6 +64,8 @@ final class AzurermBotChannelsRegistration extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_bot_channels_registration';
 
   @override
   Set<String> get sensitiveFields => _azurermBotChannelsRegistrationSensitive;

@@ -10,8 +10,6 @@ const Set<String> _googleOracleDatabaseOdbDnsZoneSensitive = <String>{};
 /// An OdbDnsZone resource which represents a custom DNS zone under an
 /// OdbNetwork.
 final class GoogleOracleDatabaseOdbDnsZone extends Resource {
-  static const String tfType = 'google_oracle_database_odb_dns_zone';
-
   GoogleOracleDatabaseOdbDnsZone(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -39,6 +37,8 @@ final class GoogleOracleDatabaseOdbDnsZone extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_oracle_database_odb_dns_zone';
 
   @override
   Set<String> get sensitiveFields => _googleOracleDatabaseOdbDnsZoneSensitive;

@@ -14,9 +14,6 @@ const Set<String> _googleGeminiGibqObservabilitySettingBindingSensitive =
 /// The resource for managing GibqObservabilitySetting setting bindings for
 /// Admin Control.
 final class GoogleGeminiGibqObservabilitySettingBinding extends Resource {
-  static const String tfType =
-      'google_gemini_gibq_observability_setting_binding';
-
   GoogleGeminiGibqObservabilitySettingBinding(
     super.localName, {
     required RefTo<GoogleGeminiGibqObservabilitySetting>
@@ -47,6 +44,9 @@ final class GoogleGeminiGibqObservabilitySettingBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_gemini_gibq_observability_setting_binding';
 
   @override
   Set<String> get sensitiveFields =>

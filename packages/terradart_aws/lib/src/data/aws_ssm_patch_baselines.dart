@@ -25,8 +25,6 @@ final class DataSsmPatchBaselinesFilter {
 
 /// Factory wrapper for `aws_ssm_patch_baselines`.
 final class DataAwsSsmPatchBaselines extends Data {
-  static const String tfType = 'aws_ssm_patch_baselines';
-
   DataAwsSsmPatchBaselines(
     super.localName, {
     TfArg<bool>? defaultBaselines,
@@ -44,6 +42,8 @@ final class DataAwsSsmPatchBaselines extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ssm_patch_baselines';
 
   @override
   Set<String> get sensitiveFields => _awsSsmPatchBaselinesSensitive;

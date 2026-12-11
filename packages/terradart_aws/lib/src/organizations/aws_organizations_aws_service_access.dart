@@ -7,8 +7,6 @@ const Set<String> _awsOrganizationsAwsServiceAccessSensitive = <String>{};
 
 /// Factory wrapper for `aws_organizations_aws_service_access`.
 final class AwsOrganizationsAwsServiceAccess extends Resource {
-  static const String tfType = 'aws_organizations_aws_service_access';
-
   AwsOrganizationsAwsServiceAccess(
     super.localName, {
     required TfArg<String> servicePrincipal,
@@ -20,6 +18,8 @@ final class AwsOrganizationsAwsServiceAccess extends Resource {
          terraformType: tfType,
          argMap: {'service_principal': servicePrincipal},
        );
+
+  static const String tfType = 'aws_organizations_aws_service_access';
 
   @override
   Set<String> get sensitiveFields => _awsOrganizationsAwsServiceAccessSensitive;

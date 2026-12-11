@@ -86,8 +86,6 @@ final class ContainerAnalysisOccurrenceSignatures {
 /// );
 /// ```
 final class GoogleContainerAnalysisOccurrence extends Resource {
-  static const String tfType = 'google_container_analysis_occurrence';
-
   GoogleContainerAnalysisOccurrence(
     super.localName, {
     required TfArg<String> noteName,
@@ -111,6 +109,8 @@ final class GoogleContainerAnalysisOccurrence extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_container_analysis_occurrence';
 
   @override
   Set<String> get sensitiveFields =>

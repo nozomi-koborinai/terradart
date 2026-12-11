@@ -91,9 +91,6 @@ final class ResourceDeploymentScriptAzurePowerShellStorageAccount {
 
 /// Factory wrapper for `azurerm_resource_deployment_script_azure_power_shell`.
 final class AzurermResourceDeploymentScriptAzurePowerShell extends Resource {
-  static const String tfType =
-      'azurerm_resource_deployment_script_azure_power_shell';
-
   AzurermResourceDeploymentScriptAzurePowerShell(
     super.localName, {
     TfArg<String>? cleanupPreference,
@@ -145,6 +142,9 @@ final class AzurermResourceDeploymentScriptAzurePowerShell extends Resource {
              'storage_account': TfArg.literal(storageAccount.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_resource_deployment_script_azure_power_shell';
 
   @override
   Set<String> get sensitiveFields =>

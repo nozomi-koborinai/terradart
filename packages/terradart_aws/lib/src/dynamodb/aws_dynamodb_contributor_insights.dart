@@ -29,8 +29,6 @@ extension type const DynamodbContributorInsightsMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_dynamodb_contributor_insights`.
 final class AwsDynamodbContributorInsights extends Resource {
-  static const String tfType = 'aws_dynamodb_contributor_insights';
-
   AwsDynamodbContributorInsights(
     super.localName, {
     TfArg<String>? indexName,
@@ -50,6 +48,8 @@ final class AwsDynamodbContributorInsights extends Resource {
            'table_name': tableName,
          },
        );
+
+  static const String tfType = 'aws_dynamodb_contributor_insights';
 
   @override
   Set<String> get sensitiveFields => _awsDynamodbContributorInsightsSensitive;

@@ -153,8 +153,6 @@ extension type const PaloAltoLocalRulestackVulnerabilityProfile._(
 
 /// Factory wrapper for `azurerm_palo_alto_local_rulestack`.
 final class AzurermPaloAltoLocalRulestack extends Resource {
-  static const String tfType = 'azurerm_palo_alto_local_rulestack';
-
   AzurermPaloAltoLocalRulestack(
     super.localName, {
     PaloAltoLocalRulestackAntiSpywareProfile? antiSpywareProfile,
@@ -186,6 +184,8 @@ final class AzurermPaloAltoLocalRulestack extends Resource {
            'vulnerability_profile': ?vulnerabilityProfile,
          },
        );
+
+  static const String tfType = 'azurerm_palo_alto_local_rulestack';
 
   @override
   Set<String> get sensitiveFields => _azurermPaloAltoLocalRulestackSensitive;

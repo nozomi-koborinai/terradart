@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../nat/azurerm_nat_gateway.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -11,8 +12,6 @@ const Set<String> _azurermNatGatewaySensitive = <String>{};
 ///
 /// Use this data source to access information about an existing NAT Gateway.
 final class DataAzurermNatGateway extends Data {
-  static const String tfType = 'azurerm_nat_gateway';
-
   DataAzurermNatGateway(
     super.localName, {
     required TfArg<String> name,
@@ -32,13 +31,14 @@ final class DataAzurermNatGateway extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_nat_gateway';
+
   @override
   Set<String> get sensitiveFields => _azurermNatGatewaySensitive;
 
   /// A reference to the `azurerm_nat_gateway` this data source reads, for
   /// arguments typed `RefTo<AzurermNatGateway>`.
-  RefTo<AzurermNatGateway> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermNatGateway> get ref => refAs<AzurermNatGateway>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

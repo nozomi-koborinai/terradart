@@ -10,9 +10,6 @@ const Set<String> _azurermSentinelDataConnectorAwsCloudTrailSensitive =
 ///
 /// Manages an AWS CloudTrail Data Connector.
 final class AzurermSentinelDataConnectorAwsCloudTrail extends Resource {
-  static const String tfType =
-      'azurerm_sentinel_data_connector_aws_cloud_trail';
-
   AzurermSentinelDataConnectorAwsCloudTrail(
     super.localName, {
     required TfArg<String> awsRoleArn,
@@ -30,6 +27,9 @@ final class AzurermSentinelDataConnectorAwsCloudTrail extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType =
+      'azurerm_sentinel_data_connector_aws_cloud_trail';
 
   @override
   Set<String> get sensitiveFields =>

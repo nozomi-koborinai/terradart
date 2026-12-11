@@ -391,8 +391,6 @@ final class SsmMaintenanceWindowTaskStepFunctionsParameters {
 
 /// Factory wrapper for `aws_ssm_maintenance_window_task`.
 final class AwsSsmMaintenanceWindowTask extends Resource {
-  static const String tfType = 'aws_ssm_maintenance_window_task';
-
   AwsSsmMaintenanceWindowTask(
     super.localName, {
     SsmMaintenanceWindowTaskCutoffBehavior? cutoffBehavior,
@@ -434,6 +432,8 @@ final class AwsSsmMaintenanceWindowTask extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_ssm_maintenance_window_task';
 
   @override
   Set<String> get sensitiveFields => _awsSsmMaintenanceWindowTaskSensitive;

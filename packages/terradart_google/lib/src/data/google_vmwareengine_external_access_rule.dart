@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../vmwareengine/google_vmwareengine_external_access_rule.dart';
 
 /// Sensitive field paths for `google_vmwareengine_external_access_rule`.
@@ -11,8 +12,6 @@ const Set<String> _googleVmwareengineExternalAccessRuleSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleVmwareengineExternalAccessRule extends Data {
-  static const String tfType = 'google_vmwareengine_external_access_rule';
-
   DataGoogleVmwareengineExternalAccessRule(
     super.localName, {
     required TfArg<String> name,
@@ -22,6 +21,8 @@ final class DataGoogleVmwareengineExternalAccessRule extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name, 'parent': parent});
 
+  static const String tfType = 'google_vmwareengine_external_access_rule';
+
   @override
   Set<String> get sensitiveFields =>
       _googleVmwareengineExternalAccessRuleSensitive;
@@ -29,7 +30,7 @@ final class DataGoogleVmwareengineExternalAccessRule extends Data {
   /// A reference to the `google_vmwareengine_external_access_rule` this data source reads, for
   /// arguments typed `RefTo<GoogleVmwareengineExternalAccessRule>`.
   RefTo<GoogleVmwareengineExternalAccessRule> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleVmwareengineExternalAccessRule>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

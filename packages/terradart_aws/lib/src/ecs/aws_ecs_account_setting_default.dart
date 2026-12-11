@@ -7,8 +7,6 @@ const Set<String> _awsEcsAccountSettingDefaultSensitive = <String>{};
 
 /// Factory wrapper for `aws_ecs_account_setting_default`.
 final class AwsEcsAccountSettingDefault extends Resource {
-  static const String tfType = 'aws_ecs_account_setting_default';
-
   AwsEcsAccountSettingDefault(
     super.localName, {
     required TfArg<String> name,
@@ -22,6 +20,8 @@ final class AwsEcsAccountSettingDefault extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'region': ?region, 'value': value},
        );
+
+  static const String tfType = 'aws_ecs_account_setting_default';
 
   @override
   Set<String> get sensitiveFields => _awsEcsAccountSettingDefaultSensitive;

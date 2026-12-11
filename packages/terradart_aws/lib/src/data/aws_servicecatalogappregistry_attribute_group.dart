@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../servicecatalogappregistry/aws_servicecatalogappregistry_attribute_group.dart';
 
 /// Sensitive field paths for `aws_servicecatalogappregistry_attribute_group`.
@@ -9,8 +10,6 @@ const Set<String> _awsServicecatalogappregistryAttributeGroupSensitive =
 
 /// Factory wrapper for `aws_servicecatalogappregistry_attribute_group`.
 final class DataAwsServicecatalogappregistryAttributeGroup extends Data {
-  static const String tfType = 'aws_servicecatalogappregistry_attribute_group';
-
   DataAwsServicecatalogappregistryAttributeGroup(
     super.localName, {
     TfArg<String>? arn,
@@ -24,6 +23,8 @@ final class DataAwsServicecatalogappregistryAttributeGroup extends Data {
          argMap: {'arn': ?arn, 'name': ?name, 'region': ?region},
        );
 
+  static const String tfType = 'aws_servicecatalogappregistry_attribute_group';
+
   @override
   Set<String> get sensitiveFields =>
       _awsServicecatalogappregistryAttributeGroupSensitive;
@@ -31,7 +32,7 @@ final class DataAwsServicecatalogappregistryAttributeGroup extends Data {
   /// A reference to the `aws_servicecatalogappregistry_attribute_group` this data source reads, for
   /// arguments typed `RefTo<AwsServicecatalogappregistryAttributeGroup>`.
   RefTo<AwsServicecatalogappregistryAttributeGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsServicecatalogappregistryAttributeGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

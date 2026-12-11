@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_api_shield_schemas`.
@@ -13,8 +14,6 @@ const Set<String> _cloudflareApiShieldSchemasSensitive = <String>{};
 /// - `Account API Gateway` - `Account API Gateway Read` - `Domain API Gateway`
 /// - `Domain API Gateway Read`
 final class DataCloudflareApiShieldSchemas extends Data {
-  static const String tfType = 'cloudflare_api_shield_schemas';
-
   DataCloudflareApiShieldSchemas(
     super.localName, {
     TfArg<num>? maxItems,
@@ -33,6 +32,8 @@ final class DataCloudflareApiShieldSchemas extends Data {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_api_shield_schemas';
 
   @override
   Set<String> get sensitiveFields => _cloudflareApiShieldSchemasSensitive;

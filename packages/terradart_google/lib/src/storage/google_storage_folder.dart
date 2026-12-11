@@ -37,8 +37,6 @@ const Set<String> _googleStorageFolderSensitive = <String>{};
 /// );
 /// ```
 final class GoogleStorageFolder extends Resource {
-  static const String tfType = 'google_storage_folder';
-
   GoogleStorageFolder(
     super.localName, {
     required RefTo<GoogleStorageBucket> bucket,
@@ -58,6 +56,8 @@ final class GoogleStorageFolder extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_storage_folder';
 
   @override
   Set<String> get sensitiveFields => _googleStorageFolderSensitive;

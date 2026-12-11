@@ -51,8 +51,6 @@ const Set<String> _googleManagedKafkaTopicSensitive = <String>{};
 /// );
 /// ```
 final class GoogleManagedKafkaTopic extends Resource {
-  static const String tfType = 'google_managed_kafka_topic';
-
   GoogleManagedKafkaTopic(
     super.localName, {
     required TfArg<String> topicId,
@@ -80,6 +78,8 @@ final class GoogleManagedKafkaTopic extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_managed_kafka_topic';
 
   @override
   Set<String> get sensitiveFields => _googleManagedKafkaTopicSensitive;

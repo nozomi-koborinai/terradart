@@ -105,8 +105,6 @@ final class RdsClusterEndpointStaticMembers extends RdsClusterEndpointMembers {
 
 /// Factory wrapper for `aws_rds_cluster_endpoint`.
 final class AwsRdsClusterEndpoint extends Resource {
-  static const String tfType = 'aws_rds_cluster_endpoint';
-
   AwsRdsClusterEndpoint(
     super.localName, {
     required TfArg<String> clusterEndpointIdentifier,
@@ -130,6 +128,8 @@ final class AwsRdsClusterEndpoint extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_rds_cluster_endpoint';
 
   @override
   Set<String> get sensitiveFields => _awsRdsClusterEndpointSensitive;

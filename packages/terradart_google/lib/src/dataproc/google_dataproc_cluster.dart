@@ -1694,8 +1694,6 @@ final class DataprocClusterKubernetesSoftwareConfig {
 /// );
 /// ```
 final class GoogleDataprocCluster extends Resource {
-  static const String tfType = 'google_dataproc_cluster';
-
   GoogleDataprocCluster(
     super.localName, {
     required TfArg<String> name,
@@ -1727,6 +1725,8 @@ final class GoogleDataprocCluster extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataproc_cluster';
 
   @override
   Set<String> get sensitiveFields => _googleDataprocClusterSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../clouddeploy/google_clouddeploy_delivery_pipeline_iam_policy.dart';
 
 /// Sensitive field paths for `google_clouddeploy_delivery_pipeline_iam_policy`.
@@ -12,9 +13,6 @@ const Set<String> _googleClouddeployDeliveryPipelineIamPolicySensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleClouddeployDeliveryPipelineIamPolicy extends Data {
-  static const String tfType =
-      'google_clouddeploy_delivery_pipeline_iam_policy';
-
   DataGoogleClouddeployDeliveryPipelineIamPolicy(
     super.localName, {
     TfArg<String>? location,
@@ -28,6 +26,9 @@ final class DataGoogleClouddeployDeliveryPipelineIamPolicy extends Data {
          argMap: {'location': ?location, 'name': name, 'project': ?project},
        );
 
+  static const String tfType =
+      'google_clouddeploy_delivery_pipeline_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleClouddeployDeliveryPipelineIamPolicySensitive;
@@ -35,7 +36,7 @@ final class DataGoogleClouddeployDeliveryPipelineIamPolicy extends Data {
   /// A reference to the `google_clouddeploy_delivery_pipeline_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleClouddeployDeliveryPipelineIamPolicy>`.
   RefTo<GoogleClouddeployDeliveryPipelineIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleClouddeployDeliveryPipelineIamPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

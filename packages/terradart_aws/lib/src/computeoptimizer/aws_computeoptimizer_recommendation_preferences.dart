@@ -499,9 +499,6 @@ extension type const ComputeoptimizerRecommendationPreferencesThreshold._(
 
 /// Factory wrapper for `aws_computeoptimizer_recommendation_preferences`.
 final class AwsComputeoptimizerRecommendationPreferences extends Resource {
-  static const String tfType =
-      'aws_computeoptimizer_recommendation_preferences';
-
   AwsComputeoptimizerRecommendationPreferences(
     super.localName, {
     ComputeoptimizerRecommendationPreferencesEnhancedInfrastructureMetrics?
@@ -549,6 +546,9 @@ final class AwsComputeoptimizerRecommendationPreferences extends Resource {
              ]),
          },
        );
+
+  static const String tfType =
+      'aws_computeoptimizer_recommendation_preferences';
 
   @override
   Set<String> get sensitiveFields =>

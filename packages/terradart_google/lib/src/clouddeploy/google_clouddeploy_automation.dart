@@ -323,8 +323,6 @@ final class ClouddeployAutomationTargets {
 /// );
 /// ```
 final class GoogleClouddeployAutomation extends Resource {
-  static const String tfType = 'google_clouddeploy_automation';
-
   GoogleClouddeployAutomation(
     super.localName, {
     required TfArg<String> name,
@@ -360,6 +358,8 @@ final class GoogleClouddeployAutomation extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_clouddeploy_automation';
 
   @override
   Set<String> get sensitiveFields => _googleClouddeployAutomationSensitive;

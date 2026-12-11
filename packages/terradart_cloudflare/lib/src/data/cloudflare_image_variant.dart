@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../image/cloudflare_image_variant.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../image/cloudflare_image_variant.dart';
 
 /// Sensitive field paths for `cloudflare_image_variant`.
 const Set<String> _cloudflareImageVariantSensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _cloudflareImageVariantSensitive = <String>{};
 ///
 /// - `Images Metadata Read` - `Images Read` - `Images Write`
 final class DataCloudflareImageVariant extends Data {
-  static const String tfType = 'cloudflare_image_variant';
-
   DataCloudflareImageVariant(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -30,13 +29,14 @@ final class DataCloudflareImageVariant extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_image_variant';
+
   @override
   Set<String> get sensitiveFields => _cloudflareImageVariantSensitive;
 
   /// A reference to the `cloudflare_image_variant` this data source reads, for
   /// arguments typed `RefTo<CloudflareImageVariant>`.
-  RefTo<CloudflareImageVariant> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareImageVariant> get ref => refAs<CloudflareImageVariant>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

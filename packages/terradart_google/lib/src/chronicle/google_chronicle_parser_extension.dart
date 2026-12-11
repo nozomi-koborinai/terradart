@@ -284,8 +284,6 @@ final class ChronicleParserExtensionPreprocessConfig {
 /// Enable `chronicle.googleapis.com` before apply. Prefer pairing with
 /// [GoogleChronicleParser] for the same [logType].
 final class GoogleChronicleParserExtension extends Resource {
-  static const String tfType = 'google_chronicle_parser_extension';
-
   GoogleChronicleParserExtension(
     super.localName, {
     required TfArg<String> logType,
@@ -313,6 +311,8 @@ final class GoogleChronicleParserExtension extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_parser_extension';
 
   @override
   Set<String> get sensitiveFields => _googleChronicleParserExtensionSensitive;

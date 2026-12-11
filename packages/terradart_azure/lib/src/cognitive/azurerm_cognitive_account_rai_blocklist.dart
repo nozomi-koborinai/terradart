@@ -7,8 +7,6 @@ const Set<String> _azurermCognitiveAccountRaiBlocklistSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_cognitive_account_rai_blocklist`.
 final class AzurermCognitiveAccountRaiBlocklist extends Resource {
-  static const String tfType = 'azurerm_cognitive_account_rai_blocklist';
-
   AzurermCognitiveAccountRaiBlocklist(
     super.localName, {
     required TfArg<String> cognitiveAccountId,
@@ -28,6 +26,8 @@ final class AzurermCognitiveAccountRaiBlocklist extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_cognitive_account_rai_blocklist';
 
   @override
   Set<String> get sensitiveFields =>

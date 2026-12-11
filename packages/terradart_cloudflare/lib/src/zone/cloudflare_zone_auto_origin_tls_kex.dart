@@ -9,8 +9,6 @@ const Set<String> _cloudflareZoneAutoOriginTlsKexSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_zone_auto_origin_tls_kex`.
 final class CloudflareZoneAutoOriginTlsKex extends Resource {
-  static const String tfType = 'cloudflare_zone_auto_origin_tls_kex';
-
   CloudflareZoneAutoOriginTlsKex(
     super.localName, {
     required TfArg<bool> enabled,
@@ -23,6 +21,8 @@ final class CloudflareZoneAutoOriginTlsKex extends Resource {
          terraformType: tfType,
          argMap: {'enabled': enabled, 'zone_id': zoneId.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_zone_auto_origin_tls_kex';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZoneAutoOriginTlsKexSensitive;

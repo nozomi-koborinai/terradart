@@ -8,8 +8,6 @@ const Set<String> _awsResourcegroupstaggingapiRequiredTagsSensitive =
 
 /// Factory wrapper for `aws_resourcegroupstaggingapi_required_tags`.
 final class DataAwsResourcegroupstaggingapiRequiredTags extends Data {
-  static const String tfType = 'aws_resourcegroupstaggingapi_required_tags';
-
   DataAwsResourcegroupstaggingapiRequiredTags(
     super.localName, {
     TfArg<String>? region,
@@ -17,6 +15,8 @@ final class DataAwsResourcegroupstaggingapiRequiredTags extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_resourcegroupstaggingapi_required_tags';
 
   @override
   Set<String> get sensitiveFields =>

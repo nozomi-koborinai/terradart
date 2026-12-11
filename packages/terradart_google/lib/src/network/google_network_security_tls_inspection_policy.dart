@@ -136,8 +136,6 @@ extension type const NetworkSecurityTlsInspectionPolicyTlsFeatureProfile._(
 /// Enable `networksecurity.googleapis.com` before apply. [caPool] is
 /// required (Certificate Authority Service pool resource name).
 final class GoogleNetworkSecurityTlsInspectionPolicy extends Resource {
-  static const String tfType = 'google_network_security_tls_inspection_policy';
-
   GoogleNetworkSecurityTlsInspectionPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -171,6 +169,8 @@ final class GoogleNetworkSecurityTlsInspectionPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_security_tls_inspection_policy';
 
   @override
   Set<String> get sensitiveFields =>

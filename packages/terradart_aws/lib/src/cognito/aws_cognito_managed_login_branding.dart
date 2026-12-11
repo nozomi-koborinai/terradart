@@ -253,8 +253,6 @@ extension type const CognitoManagedLoginBrandingExtension._(TfArg<String> _)
 
 /// Factory wrapper for `aws_cognito_managed_login_branding`.
 final class AwsCognitoManagedLoginBranding extends Resource {
-  static const String tfType = 'aws_cognito_managed_login_branding';
-
   AwsCognitoManagedLoginBranding(
     super.localName, {
     required TfArg<String> clientId,
@@ -277,6 +275,8 @@ final class AwsCognitoManagedLoginBranding extends Resource {
              'asset': TfArg.literal([for (final e in asset) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_cognito_managed_login_branding';
 
   @override
   Set<String> get sensitiveFields => _awsCognitoManagedLoginBrandingSensitive;

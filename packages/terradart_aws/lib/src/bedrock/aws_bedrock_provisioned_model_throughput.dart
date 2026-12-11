@@ -33,8 +33,6 @@ extension type const BedrockProvisionedModelThroughputCommitmentDuration._(
 
 /// Factory wrapper for `aws_bedrock_provisioned_model_throughput`.
 final class AwsBedrockProvisionedModelThroughput extends Resource {
-  static const String tfType = 'aws_bedrock_provisioned_model_throughput';
-
   AwsBedrockProvisionedModelThroughput(
     super.localName, {
     BedrockProvisionedModelThroughputCommitmentDuration? commitmentDuration,
@@ -58,6 +56,8 @@ final class AwsBedrockProvisionedModelThroughput extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_bedrock_provisioned_model_throughput';
 
   @override
   Set<String> get sensitiveFields =>

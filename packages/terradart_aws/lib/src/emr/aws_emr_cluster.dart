@@ -656,8 +656,6 @@ final class EmrClusterMasterInstanceGroup {
 
 /// Factory wrapper for `aws_emr_cluster`.
 final class AwsEmrCluster extends Resource {
-  static const String tfType = 'aws_emr_cluster';
-
   AwsEmrCluster(
     super.localName, {
     TfArg<String>? additionalInfo,
@@ -749,6 +747,8 @@ final class AwsEmrCluster extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_emr_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsEmrClusterSensitive;

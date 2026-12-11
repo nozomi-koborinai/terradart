@@ -91,8 +91,6 @@ final class BigtableGcPolicyMaxVersion extends BigtableGcPolicyRule {
 /// );
 /// ```
 final class GoogleBigtableGcPolicy extends Resource {
-  static const String tfType = 'google_bigtable_gc_policy';
-
   GoogleBigtableGcPolicy(
     super.localName, {
     required RefTo<GoogleBigtableInstance> instanceName,
@@ -122,6 +120,8 @@ final class GoogleBigtableGcPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_bigtable_gc_policy';
 
   @override
   Set<String> get sensitiveFields => _googleBigtableGcPolicySensitive;

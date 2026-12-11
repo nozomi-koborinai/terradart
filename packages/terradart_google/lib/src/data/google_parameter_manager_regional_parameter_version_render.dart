@@ -15,9 +15,6 @@ _googleParameterManagerRegionalParameterVersionRenderSensitive = <String>{
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleParameterManagerRegionalParameterVersionRender
     extends Data {
-  static const String tfType =
-      'google_parameter_manager_regional_parameter_version_render';
-
   DataGoogleParameterManagerRegionalParameterVersionRender(
     super.localName, {
     TfArg<String>? location,
@@ -36,6 +33,9 @@ final class DataGoogleParameterManagerRegionalParameterVersionRender
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_parameter_manager_regional_parameter_version_render';
 
   @override
   Set<String> get sensitiveFields =>

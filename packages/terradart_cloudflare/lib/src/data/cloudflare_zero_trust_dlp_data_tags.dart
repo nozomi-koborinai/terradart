@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_zero_trust_dlp_data_tags`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareZeroTrustDlpDataTagsSensitive = <String>{};
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustDlpDataTags extends Data {
-  static const String tfType = 'cloudflare_zero_trust_dlp_data_tags';
-
   DataCloudflareZeroTrustDlpDataTags(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -30,6 +29,8 @@ final class DataCloudflareZeroTrustDlpDataTags extends Data {
            'max_items': ?maxItems,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_dlp_data_tags';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustDlpDataTagsSensitive;

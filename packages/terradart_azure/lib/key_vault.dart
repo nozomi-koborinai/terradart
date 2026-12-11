@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_key_vault.dart' show DataAzurermKeyVault;
 export 'src/data/azurerm_key_vault_access_policy.dart'
     show DataAzurermKeyVaultAccessPolicy, DataKeyVaultAccessPolicyName;

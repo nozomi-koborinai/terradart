@@ -107,8 +107,6 @@ extension type const ParallelstoreInstanceDeploymentType._(TfArg<String> _)
 /// before apply. Prefer [deploymentType] `SCRATCH` for ephemeral
 /// workloads; `PERSISTENT` for longer-lived data.
 final class GoogleParallelstoreInstance extends Resource {
-  static const String tfType = 'google_parallelstore_instance';
-
   GoogleParallelstoreInstance(
     super.localName, {
     required TfArg<String> instanceId,
@@ -144,6 +142,8 @@ final class GoogleParallelstoreInstance extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_parallelstore_instance';
 
   @override
   Set<String> get sensitiveFields => _googleParallelstoreInstanceSensitive;

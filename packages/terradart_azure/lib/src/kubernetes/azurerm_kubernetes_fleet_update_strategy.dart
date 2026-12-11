@@ -44,8 +44,6 @@ final class KubernetesFleetUpdateStrategyGroup {
 
 /// Factory wrapper for `azurerm_kubernetes_fleet_update_strategy`.
 final class AzurermKubernetesFleetUpdateStrategy extends Resource {
-  static const String tfType = 'azurerm_kubernetes_fleet_update_strategy';
-
   AzurermKubernetesFleetUpdateStrategy(
     super.localName, {
     required TfArg<String> kubernetesFleetManagerId,
@@ -63,6 +61,8 @@ final class AzurermKubernetesFleetUpdateStrategy extends Resource {
            'stage': TfArg.literal([for (final e in stage) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_kubernetes_fleet_update_strategy';
 
   @override
   Set<String> get sensitiveFields =>

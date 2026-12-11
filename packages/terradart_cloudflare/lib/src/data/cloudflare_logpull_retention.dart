@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../logs/cloudflare_logpull_retention.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -13,8 +14,6 @@ const Set<String> _cloudflareLogpullRetentionSensitive = <String>{};
 ///
 /// - `Logs Read` - `Logs Write` - `Observability Read` - `Observability Write`
 final class DataCloudflareLogpullRetention extends Data {
-  static const String tfType = 'cloudflare_logpull_retention';
-
   DataCloudflareLogpullRetention(
     super.localName, {
     RefTo<CloudflareZone>? zoneId,
@@ -26,13 +25,15 @@ final class DataCloudflareLogpullRetention extends Data {
          argMap: {'zone_id': ?zoneId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_logpull_retention';
+
   @override
   Set<String> get sensitiveFields => _cloudflareLogpullRetentionSensitive;
 
   /// A reference to the `cloudflare_logpull_retention` this data source reads, for
   /// arguments typed `RefTo<CloudflareLogpullRetention>`.
   RefTo<CloudflareLogpullRetention> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareLogpullRetention>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

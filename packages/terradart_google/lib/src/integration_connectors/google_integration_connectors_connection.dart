@@ -1079,8 +1079,6 @@ final class IntegrationConnectorsConnectionTrafficShapingConfigs {
 /// a full resource name under
 /// `projects/.../locations/global/providers/.../connectors/.../versions/...`.
 final class GoogleIntegrationConnectorsConnection extends Resource {
-  static const String tfType = 'google_integration_connectors_connection';
-
   GoogleIntegrationConnectorsConnection(
     super.localName, {
     required TfArg<String> name,
@@ -1147,6 +1145,8 @@ final class GoogleIntegrationConnectorsConnection extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_integration_connectors_connection';
 
   @override
   Set<String> get sensitiveFields =>

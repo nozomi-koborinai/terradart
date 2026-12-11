@@ -15,8 +15,6 @@ const Set<String> _googleComputeInstantSnapshotIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleComputeInstantSnapshotIamMember] for single-principal grants.
 final class GoogleComputeInstantSnapshotIamPolicy extends Resource {
-  static const String tfType = 'google_compute_instant_snapshot_iam_policy';
-
   GoogleComputeInstantSnapshotIamPolicy(
     super.localName, {
     required RefTo<GoogleComputeInstantSnapshot> instantSnapshot,
@@ -36,6 +34,8 @@ final class GoogleComputeInstantSnapshotIamPolicy extends Resource {
            'project': ?(project ?? instantSnapshot.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_compute_instant_snapshot_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

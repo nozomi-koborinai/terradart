@@ -42,8 +42,6 @@ final class HealthcareDicomStoreIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleHealthcareDicomStoreIamMember] for additive grants.
 final class GoogleHealthcareDicomStoreIamBinding extends Resource {
-  static const String tfType = 'google_healthcare_dicom_store_iam_binding';
-
   GoogleHealthcareDicomStoreIamBinding(
     super.localName, {
     required RefTo<GoogleHealthcareDicomStore> dicomStore,
@@ -64,6 +62,8 @@ final class GoogleHealthcareDicomStoreIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_healthcare_dicom_store_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

@@ -25,8 +25,6 @@ final class DataSecurityGroupsFilter {
 
 /// Factory wrapper for `aws_security_groups`.
 final class DataAwsSecurityGroups extends Data {
-  static const String tfType = 'aws_security_groups';
-
   DataAwsSecurityGroups(
     super.localName, {
     TfArg<String>? region,
@@ -44,6 +42,8 @@ final class DataAwsSecurityGroups extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_security_groups';
 
   @override
   Set<String> get sensitiveFields => _awsSecurityGroupsSensitive;

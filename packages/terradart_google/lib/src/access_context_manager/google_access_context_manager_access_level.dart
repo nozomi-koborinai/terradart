@@ -430,8 +430,6 @@ final class AccessContextManagerAccessLevelExpr {
 /// An AccessLevel is a label that can be applied to requests to GCP services,
 /// along with a list of requirements necessary for the label to be applied.
 final class GoogleAccessContextManagerAccessLevel extends Resource {
-  static const String tfType = 'google_access_context_manager_access_level';
-
   GoogleAccessContextManagerAccessLevel(
     super.localName, {
     required TfArg<String> name,
@@ -455,6 +453,8 @@ final class GoogleAccessContextManagerAccessLevel extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_access_context_manager_access_level';
 
   @override
   Set<String> get sensitiveFields =>

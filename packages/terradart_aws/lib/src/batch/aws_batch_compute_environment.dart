@@ -429,8 +429,6 @@ final class BatchComputeEnvironmentUpdatePolicy {
 
 /// Factory wrapper for `aws_batch_compute_environment`.
 final class AwsBatchComputeEnvironment extends Resource {
-  static const String tfType = 'aws_batch_compute_environment';
-
   AwsBatchComputeEnvironment(
     super.localName, {
     BatchComputeEnvironmentName? name,
@@ -465,6 +463,8 @@ final class AwsBatchComputeEnvironment extends Resource {
              'update_policy': TfArg.literal(updatePolicy.encode()),
          },
        );
+
+  static const String tfType = 'aws_batch_compute_environment';
 
   @override
   Set<String> get sensitiveFields => _awsBatchComputeEnvironmentSensitive;

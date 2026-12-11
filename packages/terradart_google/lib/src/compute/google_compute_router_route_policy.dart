@@ -118,8 +118,6 @@ final class ComputeRouterRoutePolicyMatch {
 /// `ROUTE_POLICY_TYPE_IMPORT` or `ROUTE_POLICY_TYPE_EXPORT`; [terms]
 /// are evaluated by priority.
 final class GoogleComputeRouterRoutePolicy extends Resource {
-  static const String tfType = 'google_compute_router_route_policy';
-
   GoogleComputeRouterRoutePolicy(
     super.localName, {
     required TfArg<String> name,
@@ -145,6 +143,8 @@ final class GoogleComputeRouterRoutePolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_router_route_policy';
 
   @override
   Set<String> get sensitiveFields => _googleComputeRouterRoutePolicySensitive;

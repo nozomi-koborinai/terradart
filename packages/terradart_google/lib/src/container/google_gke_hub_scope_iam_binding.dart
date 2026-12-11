@@ -40,8 +40,6 @@ final class GkeHubScopeIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleGkeHubScopeIamMember] for additive grants.
 final class GoogleGkeHubScopeIamBinding extends Resource {
-  static const String tfType = 'google_gke_hub_scope_iam_binding';
-
   GoogleGkeHubScopeIamBinding(
     super.localName, {
     required RefTo<GoogleGkeHubScope> scope,
@@ -64,6 +62,8 @@ final class GoogleGkeHubScopeIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_gke_hub_scope_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleGkeHubScopeIamBindingSensitive;

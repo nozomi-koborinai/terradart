@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -126,8 +127,6 @@ extension type const DataAccessRulesTarget._(TfArg<String> _)
 /// - `Account Firewall Access Rules Read` - `Account Firewall Access Rules
 /// Write`
 final class DataCloudflareAccessRules extends Data {
-  static const String tfType = 'cloudflare_access_rules';
-
   DataCloudflareAccessRules(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -157,6 +156,8 @@ final class DataCloudflareAccessRules extends Data {
              'configuration': TfArg.literal(configuration.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_access_rules';
 
   @override
   Set<String> get sensitiveFields => _cloudflareAccessRulesSensitive;

@@ -74,8 +74,6 @@ extension type const AutomationSourceControlTokenType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_automation_source_control`.
 final class AzurermAutomationSourceControl extends Resource {
-  static const String tfType = 'azurerm_automation_source_control';
-
   AzurermAutomationSourceControl(
     super.localName, {
     TfArg<bool>? automaticSync,
@@ -107,6 +105,8 @@ final class AzurermAutomationSourceControl extends Resource {
            'security': TfArg.literal(security.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_automation_source_control';
 
   @override
   Set<String> get sensitiveFields => _azurermAutomationSourceControlSensitive;

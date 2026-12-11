@@ -13,8 +13,6 @@ const Set<String> _cloudflareDlsPrefixBindingSensitive = <String>{};
 ///
 /// - `DLS: Read` - `DLS: Write` - `IP Prefixes: Write`
 final class CloudflareDlsPrefixBinding extends Resource {
-  static const String tfType = 'cloudflare_dls_prefix_binding';
-
   CloudflareDlsPrefixBinding(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -34,6 +32,8 @@ final class CloudflareDlsPrefixBinding extends Resource {
            'region_key': regionKey,
          },
        );
+
+  static const String tfType = 'cloudflare_dls_prefix_binding';
 
   @override
   Set<String> get sensitiveFields => _cloudflareDlsPrefixBindingSensitive;

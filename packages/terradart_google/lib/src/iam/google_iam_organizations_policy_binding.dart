@@ -127,8 +127,6 @@ final class IamOrganizationsPolicyBindingTargetResource
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleIamOrganizationsPolicyBinding extends Resource {
-  static const String tfType = 'google_iam_organizations_policy_binding';
-
   GoogleIamOrganizationsPolicyBinding(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
@@ -161,6 +159,8 @@ final class GoogleIamOrganizationsPolicyBinding extends Resource {
            'target': TfArg.literal(target.encode()),
          },
        );
+
+  static const String tfType = 'google_iam_organizations_policy_binding';
 
   @override
   Set<String> get sensitiveFields =>

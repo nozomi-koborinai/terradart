@@ -649,8 +649,6 @@ extension type const FolderAccessApprovalSettingsEnrollmentLevel._(
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleFolderAccessApprovalSettings extends Resource {
-  static const String tfType = 'google_folder_access_approval_settings';
-
   GoogleFolderAccessApprovalSettings(
     super.localName, {
     TfArg<String>? activeKeyVersion,
@@ -675,6 +673,8 @@ final class GoogleFolderAccessApprovalSettings extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'google_folder_access_approval_settings';
 
   @override
   Set<String> get sensitiveFields =>

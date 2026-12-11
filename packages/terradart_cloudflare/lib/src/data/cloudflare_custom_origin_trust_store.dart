@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ssl/cloudflare_custom_origin_trust_store.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -31,8 +32,6 @@ final class DataCustomOriginTrustStoreFilter {
 ///
 /// - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class DataCloudflareCustomOriginTrustStore extends Data {
-  static const String tfType = 'cloudflare_custom_origin_trust_store';
-
   DataCloudflareCustomOriginTrustStore(
     super.localName, {
     TfArg<String>? customOriginTrustStoreId,
@@ -50,13 +49,15 @@ final class DataCloudflareCustomOriginTrustStore extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_custom_origin_trust_store';
+
   @override
   Set<String> get sensitiveFields => _cloudflareCustomOriginTrustStoreSensitive;
 
   /// A reference to the `cloudflare_custom_origin_trust_store` this data source reads, for
   /// arguments typed `RefTo<CloudflareCustomOriginTrustStore>`.
   RefTo<CloudflareCustomOriginTrustStore> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareCustomOriginTrustStore>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

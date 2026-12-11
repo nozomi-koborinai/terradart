@@ -14,8 +14,6 @@ const Set<String> _googleLoggingLogViewIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleLoggingLogViewIamMember] for single-principal grants.
 final class GoogleLoggingLogViewIamPolicy extends Resource {
-  static const String tfType = 'google_logging_log_view_iam_policy';
-
   GoogleLoggingLogViewIamPolicy(
     super.localName, {
     TfArg<String>? bucket,
@@ -37,6 +35,8 @@ final class GoogleLoggingLogViewIamPolicy extends Resource {
            'policy_data': policyData,
          },
        );
+
+  static const String tfType = 'google_logging_log_view_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleLoggingLogViewIamPolicySensitive;

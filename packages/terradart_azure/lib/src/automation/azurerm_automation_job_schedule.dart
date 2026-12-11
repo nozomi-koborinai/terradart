@@ -11,8 +11,6 @@ const Set<String> _azurermAutomationJobScheduleSensitive = <String>{};
 ///
 /// Links an Automation Runbook and Schedule.
 final class AzurermAutomationJobSchedule extends Resource {
-  static const String tfType = 'azurerm_automation_job_schedule';
-
   AzurermAutomationJobSchedule(
     super.localName, {
     required TfArg<String> automationAccountName,
@@ -38,6 +36,8 @@ final class AzurermAutomationJobSchedule extends Resource {
            'schedule_name': scheduleName,
          },
        );
+
+  static const String tfType = 'azurerm_automation_job_schedule';
 
   @override
   Set<String> get sensitiveFields => _azurermAutomationJobScheduleSensitive;

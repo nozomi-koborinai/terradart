@@ -353,8 +353,6 @@ final class CognitoManagedUserPoolClientTokenValidityUnits {
 
 /// Factory wrapper for `aws_cognito_managed_user_pool_client`.
 final class AwsCognitoManagedUserPoolClient extends Resource {
-  static const String tfType = 'aws_cognito_managed_user_pool_client';
-
   AwsCognitoManagedUserPoolClient(
     super.localName, {
     TfArg<num>? accessTokenValidity,
@@ -426,6 +424,8 @@ final class AwsCognitoManagedUserPoolClient extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cognito_managed_user_pool_client';
 
   @override
   Set<String> get sensitiveFields => _awsCognitoManagedUserPoolClientSensitive;

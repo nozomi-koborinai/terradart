@@ -23,8 +23,6 @@ extension type const XrayEncryptionConfigType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_xray_encryption_config`.
 final class AwsXrayEncryptionConfig extends Resource {
-  static const String tfType = 'aws_xray_encryption_config';
-
   AwsXrayEncryptionConfig(
     super.localName, {
     RefTo<AwsKmsKey>? keyId,
@@ -42,6 +40,8 @@ final class AwsXrayEncryptionConfig extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'aws_xray_encryption_config';
 
   @override
   Set<String> get sensitiveFields => _awsXrayEncryptionConfigSensitive;

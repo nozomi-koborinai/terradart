@@ -51,8 +51,6 @@ final class NetworkManagerScope {
 
 /// Factory wrapper for `azurerm_network_manager`.
 final class AzurermNetworkManager extends Resource {
-  static const String tfType = 'azurerm_network_manager';
-
   AzurermNetworkManager(
     super.localName, {
     TfArg<String>? description,
@@ -78,6 +76,8 @@ final class AzurermNetworkManager extends Resource {
            'scope': TfArg.literal(scope.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_network_manager';
 
   @override
   Set<String> get sensitiveFields => _azurermNetworkManagerSensitive;

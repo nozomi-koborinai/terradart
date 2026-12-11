@@ -84,8 +84,6 @@ final class ConfigAggregateAuthorizationRegionChoice
 
 /// Factory wrapper for `aws_config_aggregate_authorization`.
 final class AwsConfigAggregateAuthorization extends Resource {
-  static const String tfType = 'aws_config_aggregate_authorization';
-
   AwsConfigAggregateAuthorization(
     super.localName, {
     required TfArg<String> accountId,
@@ -99,6 +97,8 @@ final class AwsConfigAggregateAuthorization extends Resource {
          terraformType: tfType,
          argMap: {'account_id': accountId, ...region.argMap, 'tags': ?tags},
        );
+
+  static const String tfType = 'aws_config_aggregate_authorization';
 
   @override
   Set<String> get sensitiveFields => _awsConfigAggregateAuthorizationSensitive;

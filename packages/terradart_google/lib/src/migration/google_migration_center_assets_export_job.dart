@@ -105,8 +105,6 @@ extension type const MigrationCenterAssetsExportJobFileFormat._(TfArg<String> _)
 ///
 /// Enable `migrationcenter.googleapis.com` before apply.
 final class GoogleMigrationCenterAssetsExportJob extends Resource {
-  static const String tfType = 'google_migration_center_assets_export_job';
-
   GoogleMigrationCenterAssetsExportJob(
     super.localName, {
     required TfArg<String> location,
@@ -139,6 +137,8 @@ final class GoogleMigrationCenterAssetsExportJob extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_migration_center_assets_export_job';
 
   @override
   Set<String> get sensitiveFields =>

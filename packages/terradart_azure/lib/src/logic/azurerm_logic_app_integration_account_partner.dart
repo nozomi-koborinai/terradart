@@ -33,8 +33,6 @@ final class LogicAppIntegrationAccountPartnerBusinessIdentity {
 ///
 /// Manages a Logic App Integration Account Partner.
 final class AzurermLogicAppIntegrationAccountPartner extends Resource {
-  static const String tfType = 'azurerm_logic_app_integration_account_partner';
-
   AzurermLogicAppIntegrationAccountPartner(
     super.localName, {
     required TfArg<String> integrationAccountName,
@@ -59,6 +57,8 @@ final class AzurermLogicAppIntegrationAccountPartner extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'azurerm_logic_app_integration_account_partner';
 
   @override
   Set<String> get sensitiveFields =>

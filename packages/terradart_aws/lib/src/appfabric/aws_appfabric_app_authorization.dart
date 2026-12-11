@@ -107,8 +107,6 @@ final class AppfabricAppAuthorizationTenant {
 
 /// Factory wrapper for `aws_appfabric_app_authorization`.
 final class AwsAppfabricAppAuthorization extends Resource {
-  static const String tfType = 'aws_appfabric_app_authorization';
-
   AwsAppfabricAppAuthorization(
     super.localName, {
     required TfArg<String> app,
@@ -138,6 +136,8 @@ final class AwsAppfabricAppAuthorization extends Resource {
              'tenant': TfArg.literal([for (final e in tenant) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_appfabric_app_authorization';
 
   @override
   Set<String> get sensitiveFields => _awsAppfabricAppAuthorizationSensitive;

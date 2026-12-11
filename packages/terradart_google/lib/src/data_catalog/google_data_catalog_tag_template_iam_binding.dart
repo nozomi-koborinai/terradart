@@ -41,8 +41,6 @@ final class DataCatalogTagTemplateIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleDataCatalogTagTemplateIamMember] for additive grants.
 final class GoogleDataCatalogTagTemplateIamBinding extends Resource {
-  static const String tfType = 'google_data_catalog_tag_template_iam_binding';
-
   GoogleDataCatalogTagTemplateIamBinding(
     super.localName, {
     required RefTo<GoogleDataCatalogTagTemplate> tagTemplate,
@@ -67,6 +65,8 @@ final class GoogleDataCatalogTagTemplateIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_data_catalog_tag_template_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

@@ -7,8 +7,6 @@ const Set<String> _awsRoute53CidrCollectionSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53_cidr_collection`.
 final class AwsRoute53CidrCollection extends Resource {
-  static const String tfType = 'aws_route53_cidr_collection';
-
   AwsRoute53CidrCollection(
     super.localName, {
     required TfArg<String> name,
@@ -17,6 +15,8 @@ final class AwsRoute53CidrCollection extends Resource {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name});
+
+  static const String tfType = 'aws_route53_cidr_collection';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53CidrCollectionSensitive;

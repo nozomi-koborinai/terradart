@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../service_networking/google_vpc_access_connector.dart';
 
 /// Sensitive field paths for `google_vpc_access_connector`.
@@ -11,8 +12,6 @@ const Set<String> _googleVpcAccessConnectorSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleVpcAccessConnector extends Data {
-  static const String tfType = 'google_vpc_access_connector';
-
   DataGoogleVpcAccessConnector(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,14 @@ final class DataGoogleVpcAccessConnector extends Data {
          argMap: {'name': name, 'project': ?project, 'region': ?region},
        );
 
+  static const String tfType = 'google_vpc_access_connector';
+
   @override
   Set<String> get sensitiveFields => _googleVpcAccessConnectorSensitive;
 
   /// A reference to the `google_vpc_access_connector` this data source reads, for
   /// arguments typed `RefTo<GoogleVpcAccessConnector>`.
-  RefTo<GoogleVpcAccessConnector> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleVpcAccessConnector> get ref => refAs<GoogleVpcAccessConnector>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

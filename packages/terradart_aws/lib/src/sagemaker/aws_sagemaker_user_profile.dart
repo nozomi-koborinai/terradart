@@ -2521,8 +2521,6 @@ final class SagemakerUserProfileTensorBoardAppSettings {
 
 /// Factory wrapper for `aws_sagemaker_user_profile`.
 final class AwsSagemakerUserProfile extends Resource {
-  static const String tfType = 'aws_sagemaker_user_profile';
-
   AwsSagemakerUserProfile(
     super.localName, {
     required TfArg<String> domainId,
@@ -2549,6 +2547,8 @@ final class AwsSagemakerUserProfile extends Resource {
              'user_settings': TfArg.literal(userSettings.encode()),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_user_profile';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerUserProfileSensitive;

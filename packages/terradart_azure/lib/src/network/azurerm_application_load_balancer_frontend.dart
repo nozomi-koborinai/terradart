@@ -7,8 +7,6 @@ const Set<String> _azurermApplicationLoadBalancerFrontendSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_application_load_balancer_frontend`.
 final class AzurermApplicationLoadBalancerFrontend extends Resource {
-  static const String tfType = 'azurerm_application_load_balancer_frontend';
-
   AzurermApplicationLoadBalancerFrontend(
     super.localName, {
     required TfArg<String> applicationLoadBalancerId,
@@ -26,6 +24,8 @@ final class AzurermApplicationLoadBalancerFrontend extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_application_load_balancer_frontend';
 
   @override
   Set<String> get sensitiveFields =>

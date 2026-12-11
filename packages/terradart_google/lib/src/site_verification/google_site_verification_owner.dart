@@ -14,8 +14,6 @@ const Set<String> _googleSiteVerificationOwnerSensitive = <String>{};
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleSiteVerificationOwner extends Resource {
-  static const String tfType = 'google_site_verification_owner';
-
   GoogleSiteVerificationOwner(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -33,6 +31,8 @@ final class GoogleSiteVerificationOwner extends Resource {
            'web_resource_id': webResourceId,
          },
        );
+
+  static const String tfType = 'google_site_verification_owner';
 
   @override
   Set<String> get sensitiveFields => _googleSiteVerificationOwnerSensitive;

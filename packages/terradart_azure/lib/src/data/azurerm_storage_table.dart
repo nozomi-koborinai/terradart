@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../storage/azurerm_storage_table.dart';
+
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_table.dart';
 
 /// Sensitive field paths for `azurerm_storage_table`.
 const Set<String> _azurermStorageTableSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_storage_table`.
 final class DataAzurermStorageTable extends Data {
-  static const String tfType = 'azurerm_storage_table';
-
   DataAzurermStorageTable(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,14 @@ final class DataAzurermStorageTable extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_storage_table';
+
   @override
   Set<String> get sensitiveFields => _azurermStorageTableSensitive;
 
   /// A reference to the `azurerm_storage_table` this data source reads, for
   /// arguments typed `RefTo<AzurermStorageTable>`.
-  RefTo<AzurermStorageTable> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermStorageTable> get ref => refAs<AzurermStorageTable>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

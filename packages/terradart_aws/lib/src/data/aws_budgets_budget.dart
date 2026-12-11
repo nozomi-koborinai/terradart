@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../budgets/aws_budgets_budget.dart';
 
 /// Sensitive field paths for `aws_budgets_budget`.
@@ -8,8 +9,6 @@ const Set<String> _awsBudgetsBudgetSensitive = <String>{};
 
 /// Factory wrapper for `aws_budgets_budget`.
 final class DataAwsBudgetsBudget extends Data {
-  static const String tfType = 'aws_budgets_budget';
-
   DataAwsBudgetsBudget(
     super.localName, {
     TfArg<String>? accountId,
@@ -29,13 +28,14 @@ final class DataAwsBudgetsBudget extends Data {
          },
        );
 
+  static const String tfType = 'aws_budgets_budget';
+
   @override
   Set<String> get sensitiveFields => _awsBudgetsBudgetSensitive;
 
   /// A reference to the `aws_budgets_budget` this data source reads, for
   /// arguments typed `RefTo<AwsBudgetsBudget>`.
-  RefTo<AwsBudgetsBudget> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsBudgetsBudget> get ref => refAs<AwsBudgetsBudget>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

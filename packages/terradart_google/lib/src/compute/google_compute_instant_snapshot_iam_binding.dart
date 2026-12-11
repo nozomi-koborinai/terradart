@@ -41,8 +41,6 @@ final class ComputeInstantSnapshotIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleComputeInstantSnapshotIamMember] for additive grants.
 final class GoogleComputeInstantSnapshotIamBinding extends Resource {
-  static const String tfType = 'google_compute_instant_snapshot_iam_binding';
-
   GoogleComputeInstantSnapshotIamBinding(
     super.localName, {
     required RefTo<GoogleComputeInstantSnapshot> instantSnapshot,
@@ -67,6 +65,8 @@ final class GoogleComputeInstantSnapshotIamBinding extends Resource {
            'project': ?(project ?? instantSnapshot.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_compute_instant_snapshot_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

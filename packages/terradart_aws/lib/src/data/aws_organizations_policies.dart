@@ -7,8 +7,6 @@ const Set<String> _awsOrganizationsPoliciesSensitive = <String>{};
 
 /// Factory wrapper for `aws_organizations_policies`.
 final class DataAwsOrganizationsPolicies extends Data {
-  static const String tfType = 'aws_organizations_policies';
-
   DataAwsOrganizationsPolicies(
     super.localName, {
     required TfArg<String> filter,
@@ -16,6 +14,8 @@ final class DataAwsOrganizationsPolicies extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'filter': filter});
+
+  static const String tfType = 'aws_organizations_policies';
 
   @override
   Set<String> get sensitiveFields => _awsOrganizationsPoliciesSensitive;

@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_access_infrastructure_target.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_access_infrastructure_target.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_access_infrastructure_target`.
 const Set<String> _cloudflareZeroTrustAccessInfrastructureTargetSensitive =
@@ -153,9 +154,6 @@ extension type const DataZeroTrustAccessInfrastructureTargetOrder._(
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustAccessInfrastructureTarget extends Data {
-  static const String tfType =
-      'cloudflare_zero_trust_access_infrastructure_target';
-
   DataCloudflareZeroTrustAccessInfrastructureTarget(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -173,6 +171,9 @@ final class DataCloudflareZeroTrustAccessInfrastructureTarget extends Data {
          },
        );
 
+  static const String tfType =
+      'cloudflare_zero_trust_access_infrastructure_target';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustAccessInfrastructureTargetSensitive;
@@ -180,7 +181,7 @@ final class DataCloudflareZeroTrustAccessInfrastructureTarget extends Data {
   /// A reference to the `cloudflare_zero_trust_access_infrastructure_target` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustAccessInfrastructureTarget>`.
   RefTo<CloudflareZeroTrustAccessInfrastructureTarget> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustAccessInfrastructureTarget>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

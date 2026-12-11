@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../bastion/azurerm_bastion_host.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -11,8 +12,6 @@ const Set<String> _azurermBastionHostSensitive = <String>{};
 ///
 /// Use this data source to access information about an existing Bastion Host.
 final class DataAzurermBastionHost extends Data {
-  static const String tfType = 'azurerm_bastion_host';
-
   DataAzurermBastionHost(
     super.localName, {
     required TfArg<String> name,
@@ -28,13 +27,14 @@ final class DataAzurermBastionHost extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_bastion_host';
+
   @override
   Set<String> get sensitiveFields => _azurermBastionHostSensitive;
 
   /// A reference to the `azurerm_bastion_host` this data source reads, for
   /// arguments typed `RefTo<AzurermBastionHost>`.
-  RefTo<AzurermBastionHost> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermBastionHost> get ref => refAs<AzurermBastionHost>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

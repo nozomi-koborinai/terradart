@@ -107,8 +107,6 @@ extension type const GlueDataCatalogEncryptionSettingsCatalogEncryptionMode._(
 
 /// Factory wrapper for `aws_glue_data_catalog_encryption_settings`.
 final class AwsGlueDataCatalogEncryptionSettings extends Resource {
-  static const String tfType = 'aws_glue_data_catalog_encryption_settings';
-
   AwsGlueDataCatalogEncryptionSettings(
     super.localName, {
     TfArg<String>? catalogId,
@@ -128,6 +126,8 @@ final class AwsGlueDataCatalogEncryptionSettings extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'aws_glue_data_catalog_encryption_settings';
 
   @override
   Set<String> get sensitiveFields =>

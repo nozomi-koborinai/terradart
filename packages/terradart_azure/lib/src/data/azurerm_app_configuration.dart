@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../app_configuration/azurerm_app_configuration.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermAppConfigurationSensitive = <String>{};
 /// Use this data source to access information about an existing App
 /// Configuration.
 final class DataAzurermAppConfiguration extends Data {
-  static const String tfType = 'azurerm_app_configuration';
-
   DataAzurermAppConfiguration(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,14 @@ final class DataAzurermAppConfiguration extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_app_configuration';
+
   @override
   Set<String> get sensitiveFields => _azurermAppConfigurationSensitive;
 
   /// A reference to the `azurerm_app_configuration` this data source reads, for
   /// arguments typed `RefTo<AzurermAppConfiguration>`.
-  RefTo<AzurermAppConfiguration> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermAppConfiguration> get ref => refAs<AzurermAppConfiguration>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

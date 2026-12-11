@@ -120,8 +120,6 @@ extension type const PublicIpSkuTier._(TfArg<String> _)
 ///
 /// Manages a Public IP Address.
 final class AzurermPublicIp extends Resource {
-  static const String tfType = 'azurerm_public_ip';
-
   AzurermPublicIp(
     super.localName, {
     required PublicIpAllocationMethod allocationMethod,
@@ -169,6 +167,8 @@ final class AzurermPublicIp extends Resource {
            'zones': ?zones,
          },
        );
+
+  static const String tfType = 'azurerm_public_ip';
 
   @override
   Set<String> get sensitiveFields => _azurermPublicIpSensitive;

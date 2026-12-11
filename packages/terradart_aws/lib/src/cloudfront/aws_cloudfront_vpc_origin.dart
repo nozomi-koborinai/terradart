@@ -91,8 +91,6 @@ final class CloudfrontVpcOriginSslProtocols {
 
 /// Factory wrapper for `aws_cloudfront_vpc_origin`.
 final class AwsCloudfrontVpcOrigin extends Resource {
-  static const String tfType = 'aws_cloudfront_vpc_origin';
-
   AwsCloudfrontVpcOrigin(
     super.localName, {
     TfArg<Map<String, String>>? tags,
@@ -111,6 +109,8 @@ final class AwsCloudfrontVpcOrigin extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cloudfront_vpc_origin';
 
   @override
   Set<String> get sensitiveFields => _awsCloudfrontVpcOriginSensitive;

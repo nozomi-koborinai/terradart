@@ -68,8 +68,6 @@ extension type const FrontdoorCustomHttpsConfigurationCertificateSource._(
 /// Manages the Custom HTTPS Configuration for an Azure Front Door (classic)
 /// Frontend Endpoint.
 final class AzurermFrontdoorCustomHttpsConfiguration extends Resource {
-  static const String tfType = 'azurerm_frontdoor_custom_https_configuration';
-
   AzurermFrontdoorCustomHttpsConfiguration(
     super.localName, {
     required TfArg<bool> customHttpsProvisioningEnabled,
@@ -90,6 +88,8 @@ final class AzurermFrontdoorCustomHttpsConfiguration extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'azurerm_frontdoor_custom_https_configuration';
 
   @override
   Set<String> get sensitiveFields =>

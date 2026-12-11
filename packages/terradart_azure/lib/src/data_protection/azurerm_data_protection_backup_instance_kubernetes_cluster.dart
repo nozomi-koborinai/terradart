@@ -51,9 +51,6 @@ final class DataProtectionBackupInstanceKubernetesClusterBackupDatasourceParamet
 /// Factory wrapper for `azurerm_data_protection_backup_instance_kubernetes_cluster`.
 final class AzurermDataProtectionBackupInstanceKubernetesCluster
     extends Resource {
-  static const String tfType =
-      'azurerm_data_protection_backup_instance_kubernetes_cluster';
-
   AzurermDataProtectionBackupInstanceKubernetesCluster(
     super.localName, {
     required TfArg<String> backupPolicyId,
@@ -83,6 +80,9 @@ final class AzurermDataProtectionBackupInstanceKubernetesCluster
              ),
          },
        );
+
+  static const String tfType =
+      'azurerm_data_protection_backup_instance_kubernetes_cluster';
 
   @override
   Set<String> get sensitiveFields =>

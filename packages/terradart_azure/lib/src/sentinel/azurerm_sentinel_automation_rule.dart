@@ -227,8 +227,6 @@ final class SentinelAutomationRuleActionPlaybook {
 ///
 /// Manages a Sentinel Automation Rule.
 final class AzurermSentinelAutomationRule extends Resource {
-  static const String tfType = 'azurerm_sentinel_automation_rule';
-
   AzurermSentinelAutomationRule(
     super.localName, {
     TfArg<String>? conditionJson,
@@ -273,6 +271,8 @@ final class AzurermSentinelAutomationRule extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_sentinel_automation_rule';
 
   @override
   Set<String> get sensitiveFields => _azurermSentinelAutomationRuleSensitive;

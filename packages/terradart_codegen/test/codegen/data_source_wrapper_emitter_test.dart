@@ -129,11 +129,11 @@ void main() {
         twin,
         contains("import '../resourcemanager/google_project.dart';"),
       );
-      expect(twin, contains('RefTo<GoogleProject> get ref =>'));
       expect(
         twin,
-        contains('RefTo.read(this); // ignore: invalid_use_of_internal_member'),
+        contains('RefTo<GoogleProject> get ref => refAs<GoogleProject>();'),
       );
+      expect(twin, isNot(contains('ignore:')));
 
       final orphan = emit(resourceDirs: const {});
       expect(orphan, isNot(contains('RefTo')));

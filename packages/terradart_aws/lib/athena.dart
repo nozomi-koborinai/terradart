@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/athena/aws_athena_capacity_reservation.dart'
     show AwsAthenaCapacityReservation;
 export 'src/athena/aws_athena_data_catalog.dart'

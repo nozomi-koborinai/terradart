@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../lambda/aws_lambda_alias.dart';
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
 
@@ -9,8 +10,6 @@ const Set<String> _awsLambdaAliasSensitive = <String>{};
 
 /// Factory wrapper for `aws_lambda_alias`.
 final class DataAwsLambdaAlias extends Data {
-  static const String tfType = 'aws_lambda_alias';
-
   DataAwsLambdaAlias(
     super.localName, {
     required RefTo<AwsLambdaFunction> functionName,
@@ -28,13 +27,14 @@ final class DataAwsLambdaAlias extends Data {
          },
        );
 
+  static const String tfType = 'aws_lambda_alias';
+
   @override
   Set<String> get sensitiveFields => _awsLambdaAliasSensitive;
 
   /// A reference to the `aws_lambda_alias` this data source reads, for
   /// arguments typed `RefTo<AwsLambdaAlias>`.
-  RefTo<AwsLambdaAlias> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsLambdaAlias> get ref => refAs<AwsLambdaAlias>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

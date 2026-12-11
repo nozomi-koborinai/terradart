@@ -42,9 +42,6 @@ final class NetworkSecurityAddressGroupIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleNetworkSecurityAddressGroupIamMember] for additive grants.
 final class GoogleNetworkSecurityAddressGroupIamBinding extends Resource {
-  static const String tfType =
-      'google_network_security_address_group_iam_binding';
-
   GoogleNetworkSecurityAddressGroupIamBinding(
     super.localName, {
     required RefTo<GoogleNetworkSecurityAddressGroup> addressGroup,
@@ -69,6 +66,9 @@ final class GoogleNetworkSecurityAddressGroupIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType =
+      'google_network_security_address_group_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

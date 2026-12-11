@@ -71,8 +71,6 @@ final class TransferUserPosixProfile {
 
 /// Factory wrapper for `aws_transfer_user`.
 final class AwsTransferUser extends Resource {
-  static const String tfType = 'aws_transfer_user';
-
   AwsTransferUser(
     super.localName, {
     TfArg<String>? homeDirectory,
@@ -108,6 +106,8 @@ final class AwsTransferUser extends Resource {
              'posix_profile': TfArg.literal(posixProfile.encode()),
          },
        );
+
+  static const String tfType = 'aws_transfer_user';
 
   @override
   Set<String> get sensitiveFields => _awsTransferUserSensitive;

@@ -53,8 +53,6 @@ extension type const NetworkSecurityDnsThreatDetectorProvider._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleNetworkSecurityDnsThreatDetector extends Resource {
-  static const String tfType = 'google_network_security_dns_threat_detector';
-
   GoogleNetworkSecurityDnsThreatDetector(
     super.localName, {
     required TfArg<String> name,
@@ -80,6 +78,8 @@ final class GoogleNetworkSecurityDnsThreatDetector extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_security_dns_threat_detector';
 
   @override
   Set<String> get sensitiveFields =>

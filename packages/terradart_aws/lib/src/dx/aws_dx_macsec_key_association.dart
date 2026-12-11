@@ -10,8 +10,6 @@ const Set<String> _awsDxMacsecKeyAssociationSensitive = <String>{
 
 /// Factory wrapper for `aws_dx_macsec_key_association`.
 final class AwsDxMacsecKeyAssociation extends Resource {
-  static const String tfType = 'aws_dx_macsec_key_association';
-
   AwsDxMacsecKeyAssociation(
     super.localName, {
     TfArg<String>? cak,
@@ -41,6 +39,8 @@ final class AwsDxMacsecKeyAssociation extends Resource {
            'secret_arn': ?secretArn,
          },
        );
+
+  static const String tfType = 'aws_dx_macsec_key_association';
 
   @override
   Set<String> get sensitiveFields => _awsDxMacsecKeyAssociationSensitive;

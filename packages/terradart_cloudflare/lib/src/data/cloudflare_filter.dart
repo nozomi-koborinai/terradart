@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../rules/cloudflare_filter.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -46,8 +47,6 @@ final class DataFilter {
 ///
 /// - `Firewall Services Read` - `Firewall Services Write`
 final class DataCloudflareFilter extends Data {
-  static const String tfType = 'cloudflare_filter';
-
   DataCloudflareFilter(
     super.localName, {
     TfArg<String>? filterId,
@@ -65,13 +64,14 @@ final class DataCloudflareFilter extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_filter';
+
   @override
   Set<String> get sensitiveFields => _cloudflareFilterSensitive;
 
   /// A reference to the `cloudflare_filter` this data source reads, for
   /// arguments typed `RefTo<CloudflareFilter>`.
-  RefTo<CloudflareFilter> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareFilter> get ref => refAs<CloudflareFilter>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

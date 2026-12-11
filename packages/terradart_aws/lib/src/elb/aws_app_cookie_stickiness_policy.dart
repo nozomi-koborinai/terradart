@@ -7,8 +7,6 @@ const Set<String> _awsAppCookieStickinessPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_app_cookie_stickiness_policy`.
 final class AwsAppCookieStickinessPolicy extends Resource {
-  static const String tfType = 'aws_app_cookie_stickiness_policy';
-
   AwsAppCookieStickinessPolicy(
     super.localName, {
     required TfArg<String> cookieName,
@@ -30,6 +28,8 @@ final class AwsAppCookieStickinessPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_app_cookie_stickiness_policy';
 
   @override
   Set<String> get sensitiveFields => _awsAppCookieStickinessPolicySensitive;

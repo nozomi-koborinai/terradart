@@ -129,8 +129,6 @@ final class CeAnomalyMonitorScopeMonitorSpecification
 
 /// Factory wrapper for `aws_ce_anomaly_monitor`.
 final class AwsCeAnomalyMonitor extends Resource {
-  static const String tfType = 'aws_ce_anomaly_monitor';
-
   AwsCeAnomalyMonitor(
     super.localName, {
     CeAnomalyMonitorScope? scope,
@@ -150,6 +148,8 @@ final class AwsCeAnomalyMonitor extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_ce_anomaly_monitor';
 
   @override
   Set<String> get sensitiveFields => _awsCeAnomalyMonitorSensitive;

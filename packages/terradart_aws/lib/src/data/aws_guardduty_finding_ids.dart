@@ -7,8 +7,6 @@ const Set<String> _awsGuarddutyFindingIdsSensitive = <String>{};
 
 /// Factory wrapper for `aws_guardduty_finding_ids`.
 final class DataAwsGuarddutyFindingIds extends Data {
-  static const String tfType = 'aws_guardduty_finding_ids';
-
   DataAwsGuarddutyFindingIds(
     super.localName, {
     required TfArg<String> detectorId,
@@ -20,6 +18,8 @@ final class DataAwsGuarddutyFindingIds extends Data {
          terraformType: tfType,
          argMap: {'detector_id': detectorId, 'region': ?region},
        );
+
+  static const String tfType = 'aws_guardduty_finding_ids';
 
   @override
   Set<String> get sensitiveFields => _awsGuarddutyFindingIdsSensitive;

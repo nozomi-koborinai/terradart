@@ -234,8 +234,6 @@ final class ComputeFirewallPolicyRuleTargetSecureTags {
 /// standalone-project applyable on terradart-validate (ships via
 /// `tool/example_debt.yaml`).
 final class GoogleComputeFirewallPolicyRule extends Resource {
-  static const String tfType = 'google_compute_firewall_policy_rule';
-
   GoogleComputeFirewallPolicyRule(
     super.localName, {
     required RefTo<GoogleComputeFirewallPolicy> firewallPolicy,
@@ -278,6 +276,8 @@ final class GoogleComputeFirewallPolicyRule extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_compute_firewall_policy_rule';
 
   @override
   Set<String> get sensitiveFields => _googleComputeFirewallPolicyRuleSensitive;

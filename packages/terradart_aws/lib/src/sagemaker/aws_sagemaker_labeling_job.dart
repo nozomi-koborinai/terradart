@@ -358,8 +358,6 @@ final class SagemakerLabelingJobOutputConfig {
 
 /// Factory wrapper for `aws_sagemaker_labeling_job`.
 final class AwsSagemakerLabelingJob extends Resource {
-  static const String tfType = 'aws_sagemaker_labeling_job';
-
   AwsSagemakerLabelingJob(
     super.localName, {
     required TfArg<String> labelAttributeName,
@@ -405,6 +403,8 @@ final class AwsSagemakerLabelingJob extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_labeling_job';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerLabelingJobSensitive;

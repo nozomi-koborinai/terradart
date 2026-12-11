@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../eventgrid/azurerm_eventgrid_partner_namespace.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermEventgridPartnerNamespaceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_eventgrid_partner_namespace`.
 final class DataAzurermEventgridPartnerNamespace extends Data {
-  static const String tfType = 'azurerm_eventgrid_partner_namespace';
-
   DataAzurermEventgridPartnerNamespace(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataAzurermEventgridPartnerNamespace extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_eventgrid_partner_namespace';
+
   @override
   Set<String> get sensitiveFields => _azurermEventgridPartnerNamespaceSensitive;
 
   /// A reference to the `azurerm_eventgrid_partner_namespace` this data source reads, for
   /// arguments typed `RefTo<AzurermEventgridPartnerNamespace>`.
   RefTo<AzurermEventgridPartnerNamespace> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermEventgridPartnerNamespace>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

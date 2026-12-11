@@ -7,8 +7,6 @@ const Set<String> _awsNeptuneEngineVersionSensitive = <String>{};
 
 /// Factory wrapper for `aws_neptune_engine_version`.
 final class DataAwsNeptuneEngineVersion extends Data {
-  static const String tfType = 'aws_neptune_engine_version';
-
   DataAwsNeptuneEngineVersion(
     super.localName, {
     TfArg<bool>? defaultOnly,
@@ -41,6 +39,8 @@ final class DataAwsNeptuneEngineVersion extends Data {
            'version': ?version,
          },
        );
+
+  static const String tfType = 'aws_neptune_engine_version';
 
   @override
   Set<String> get sensitiveFields => _awsNeptuneEngineVersionSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../secret_manager/google_secret_manager_secret.dart';
 
 /// Sensitive field paths for `google_secret_manager_secret`.
@@ -11,8 +12,6 @@ const Set<String> _googleSecretManagerSecretSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleSecretManagerSecret extends Data {
-  static const String tfType = 'google_secret_manager_secret';
-
   DataGoogleSecretManagerSecret(
     super.localName, {
     TfArg<String>? project,
@@ -25,13 +24,15 @@ final class DataGoogleSecretManagerSecret extends Data {
          argMap: {'project': ?project, 'secret_id': secretId},
        );
 
+  static const String tfType = 'google_secret_manager_secret';
+
   @override
   Set<String> get sensitiveFields => _googleSecretManagerSecretSensitive;
 
   /// A reference to the `google_secret_manager_secret` this data source reads, for
   /// arguments typed `RefTo<GoogleSecretManagerSecret>`.
   RefTo<GoogleSecretManagerSecret> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleSecretManagerSecret>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

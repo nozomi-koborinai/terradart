@@ -44,9 +44,6 @@ extension type const SystemCenterVirtualMachineManagerVirtualMachineInstanceGues
 /// Factory wrapper for `azurerm_system_center_virtual_machine_manager_virtual_machine_instance_guest_agent`.
 final class AzurermSystemCenterVirtualMachineManagerVirtualMachineInstanceGuestAgent
     extends Resource {
-  static const String tfType =
-      'azurerm_system_center_virtual_machine_manager_virtual_machine_instance_guest_agent';
-
   AzurermSystemCenterVirtualMachineManagerVirtualMachineInstanceGuestAgent(
     super.localName, {
     required Sensitive<String> password,
@@ -67,6 +64,9 @@ final class AzurermSystemCenterVirtualMachineManagerVirtualMachineInstanceGuestA
            'username': username,
          },
        );
+
+  static const String tfType =
+      'azurerm_system_center_virtual_machine_manager_virtual_machine_instance_guest_agent';
 
   @override
   Set<String> get sensitiveFields =>

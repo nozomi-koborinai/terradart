@@ -101,8 +101,6 @@ final class DxPrivateVirtualInterfaceVpnGatewayId
 
 /// Factory wrapper for `aws_dx_private_virtual_interface`.
 final class AwsDxPrivateVirtualInterface extends Resource {
-  static const String tfType = 'aws_dx_private_virtual_interface';
-
   AwsDxPrivateVirtualInterface(
     super.localName, {
     required DxPrivateVirtualInterfaceAddressFamily addressFamily,
@@ -148,6 +146,8 @@ final class AwsDxPrivateVirtualInterface extends Resource {
            'vlan': vlan,
          },
        );
+
+  static const String tfType = 'aws_dx_private_virtual_interface';
 
   @override
   Set<String> get sensitiveFields => _awsDxPrivateVirtualInterfaceSensitive;

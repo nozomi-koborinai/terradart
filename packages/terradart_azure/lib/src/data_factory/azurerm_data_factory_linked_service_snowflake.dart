@@ -32,8 +32,6 @@ final class DataFactoryLinkedServiceSnowflakeKeyVaultPassword {
 /// Manages a Linked Service (connection) between Snowflake and Azure Data
 /// Factory.
 final class AzurermDataFactoryLinkedServiceSnowflake extends Resource {
-  static const String tfType = 'azurerm_data_factory_linked_service_snowflake';
-
   AzurermDataFactoryLinkedServiceSnowflake(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -64,6 +62,8 @@ final class AzurermDataFactoryLinkedServiceSnowflake extends Resource {
              'key_vault_password': TfArg.literal(keyVaultPassword.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_linked_service_snowflake';
 
   @override
   Set<String> get sensitiveFields =>

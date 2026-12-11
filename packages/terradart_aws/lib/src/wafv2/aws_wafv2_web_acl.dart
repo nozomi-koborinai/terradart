@@ -573,8 +573,6 @@ final class Wafv2WebAclVisibilityConfig {
 
 /// Factory wrapper for `aws_wafv2_web_acl`.
 final class AwsWafv2WebAcl extends Resource {
-  static const String tfType = 'aws_wafv2_web_acl';
-
   AwsWafv2WebAcl(
     super.localName, {
     TfArg<String>? description,
@@ -626,6 +624,8 @@ final class AwsWafv2WebAcl extends Resource {
            'visibility_config': TfArg.literal(visibilityConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_wafv2_web_acl';
 
   @override
   Set<String> get sensitiveFields => _awsWafv2WebAclSensitive;

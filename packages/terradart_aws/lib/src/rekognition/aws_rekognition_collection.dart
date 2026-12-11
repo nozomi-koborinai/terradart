@@ -7,8 +7,6 @@ const Set<String> _awsRekognitionCollectionSensitive = <String>{};
 
 /// Factory wrapper for `aws_rekognition_collection`.
 final class AwsRekognitionCollection extends Resource {
-  static const String tfType = 'aws_rekognition_collection';
-
   AwsRekognitionCollection(
     super.localName, {
     required TfArg<String> collectionId,
@@ -26,6 +24,8 @@ final class AwsRekognitionCollection extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_rekognition_collection';
 
   @override
   Set<String> get sensitiveFields => _awsRekognitionCollectionSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../sql/google_sql_database_instance.dart';
 
 /// Sensitive field paths for `google_sql_database_instance`.
@@ -11,8 +12,6 @@ const Set<String> _googleSqlDatabaseInstanceSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleSqlDatabaseInstance extends Data {
-  static const String tfType = 'google_sql_database_instance';
-
   DataGoogleSqlDatabaseInstance(
     super.localName, {
     required TfArg<String> name,
@@ -25,13 +24,15 @@ final class DataGoogleSqlDatabaseInstance extends Data {
          argMap: {'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_sql_database_instance';
+
   @override
   Set<String> get sensitiveFields => _googleSqlDatabaseInstanceSensitive;
 
   /// A reference to the `google_sql_database_instance` this data source reads, for
   /// arguments typed `RefTo<GoogleSqlDatabaseInstance>`.
   RefTo<GoogleSqlDatabaseInstance> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleSqlDatabaseInstance>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

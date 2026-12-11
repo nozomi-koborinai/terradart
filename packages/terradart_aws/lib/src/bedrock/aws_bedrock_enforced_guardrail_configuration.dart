@@ -99,8 +99,6 @@ extension type const BedrockEnforcedGuardrailConfigurationSystem._(
 
 /// Factory wrapper for `aws_bedrock_enforced_guardrail_configuration`.
 final class AwsBedrockEnforcedGuardrailConfiguration extends Resource {
-  static const String tfType = 'aws_bedrock_enforced_guardrail_configuration';
-
   AwsBedrockEnforcedGuardrailConfiguration(
     super.localName, {
     required TfArg<String> guardrailArn,
@@ -130,6 +128,8 @@ final class AwsBedrockEnforcedGuardrailConfiguration extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrock_enforced_guardrail_configuration';
 
   @override
   Set<String> get sensitiveFields =>

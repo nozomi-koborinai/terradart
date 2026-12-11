@@ -11,8 +11,6 @@ const Set<String> _azurermTrafficManagerGeographicalLocationSensitive =
 /// Use this data source to access the ID of a specified Traffic Manager
 /// Geographical Location within the Geographical Hierarchy.
 final class DataAzurermTrafficManagerGeographicalLocation extends Data {
-  static const String tfType = 'azurerm_traffic_manager_geographical_location';
-
   DataAzurermTrafficManagerGeographicalLocation(
     super.localName, {
     required TfArg<String> name,
@@ -20,6 +18,8 @@ final class DataAzurermTrafficManagerGeographicalLocation extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name});
+
+  static const String tfType = 'azurerm_traffic_manager_geographical_location';
 
   @override
   Set<String> get sensitiveFields =>

@@ -1276,8 +1276,6 @@ final class HdinsightInteractiveQueryClusterStorageAccountGen2 {
 ///
 /// Manages an HDInsight Interactive Query Cluster.
 final class AzurermHdinsightInteractiveQueryCluster extends Resource {
-  static const String tfType = 'azurerm_hdinsight_interactive_query_cluster';
-
   AzurermHdinsightInteractiveQueryCluster(
     super.localName, {
     required TfArg<String> clusterVersion,
@@ -1346,6 +1344,8 @@ final class AzurermHdinsightInteractiveQueryCluster extends Resource {
              'storage_account_gen2': TfArg.literal(storageAccountGen2.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_hdinsight_interactive_query_cluster';
 
   @override
   Set<String> get sensitiveFields =>

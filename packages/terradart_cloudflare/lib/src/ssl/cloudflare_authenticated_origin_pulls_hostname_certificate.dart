@@ -13,9 +13,6 @@ _cloudflareAuthenticatedOriginPullsHostnameCertificateSensitive = <String>{
 /// Factory wrapper for `cloudflare_authenticated_origin_pulls_hostname_certificate`.
 final class CloudflareAuthenticatedOriginPullsHostnameCertificate
     extends Resource {
-  static const String tfType =
-      'cloudflare_authenticated_origin_pulls_hostname_certificate';
-
   CloudflareAuthenticatedOriginPullsHostnameCertificate(
     super.localName, {
     required TfArg<String> certificate,
@@ -33,6 +30,9 @@ final class CloudflareAuthenticatedOriginPullsHostnameCertificate
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType =
+      'cloudflare_authenticated_origin_pulls_hostname_certificate';
 
   @override
   Set<String> get sensitiveFields =>

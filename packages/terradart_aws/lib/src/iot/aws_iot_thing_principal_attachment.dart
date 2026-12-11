@@ -33,8 +33,6 @@ extension type const IotThingPrincipalAttachmentThingPrincipalType._(
 
 /// Factory wrapper for `aws_iot_thing_principal_attachment`.
 final class AwsIotThingPrincipalAttachment extends Resource {
-  static const String tfType = 'aws_iot_thing_principal_attachment';
-
   AwsIotThingPrincipalAttachment(
     super.localName, {
     required TfArg<String> principal,
@@ -54,6 +52,8 @@ final class AwsIotThingPrincipalAttachment extends Resource {
            'thing_principal_type': ?thingPrincipalType,
          },
        );
+
+  static const String tfType = 'aws_iot_thing_principal_attachment';
 
   @override
   Set<String> get sensitiveFields => _awsIotThingPrincipalAttachmentSensitive;

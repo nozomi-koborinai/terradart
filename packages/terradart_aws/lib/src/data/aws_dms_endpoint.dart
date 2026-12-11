@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dms/aws_dms_endpoint.dart';
 
 /// Sensitive field paths for `aws_dms_endpoint`.
@@ -8,8 +9,6 @@ const Set<String> _awsDmsEndpointSensitive = <String>{};
 
 /// Factory wrapper for `aws_dms_endpoint`.
 final class DataAwsDmsEndpoint extends Data {
-  static const String tfType = 'aws_dms_endpoint';
-
   DataAwsDmsEndpoint(
     super.localName, {
     required TfArg<String> endpointId,
@@ -23,13 +22,14 @@ final class DataAwsDmsEndpoint extends Data {
          argMap: {'endpoint_id': endpointId, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_dms_endpoint';
+
   @override
   Set<String> get sensitiveFields => _awsDmsEndpointSensitive;
 
   /// A reference to the `aws_dms_endpoint` this data source reads, for
   /// arguments typed `RefTo<AwsDmsEndpoint>`.
-  RefTo<AwsDmsEndpoint> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsDmsEndpoint> get ref => refAs<AwsDmsEndpoint>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

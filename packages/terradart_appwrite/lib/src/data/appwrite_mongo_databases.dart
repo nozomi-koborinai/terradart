@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../project/appwrite_project.dart' show AppwriteProject;
 
 /// Sensitive field paths for `appwrite_mongo_databases`.
@@ -13,8 +14,6 @@ const Set<String> _appwriteMongoDatabasesSensitive = <String>{};
 /// `appwrite_mongo_database` data source for the one database that needs them,
 /// so a listing does not put every password into state.
 final class DataAppwriteMongoDatabases extends Data {
-  static const String tfType = 'appwrite_mongo_databases';
-
   DataAppwriteMongoDatabases(
     super.localName, {
     RefTo<AppwriteProject>? projectId,
@@ -29,6 +28,8 @@ final class DataAppwriteMongoDatabases extends Data {
            'queries': ?queries,
          },
        );
+
+  static const String tfType = 'appwrite_mongo_databases';
 
   @override
   Set<String> get sensitiveFields => _appwriteMongoDatabasesSensitive;

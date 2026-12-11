@@ -15,8 +15,6 @@ const Set<String> _cloudflareByoIpPrefixSensitive = <String>{};
 /// `IP Prefixes: Read` - `IP Prefixes: Write` - `Magic Transit Read` - `Magic
 /// Transit Write`
 final class CloudflareByoIpPrefix extends Resource {
-  static const String tfType = 'cloudflare_byo_ip_prefix';
-
   CloudflareByoIpPrefix(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -40,6 +38,8 @@ final class CloudflareByoIpPrefix extends Resource {
            'loa_document_id': ?loaDocumentId,
          },
        );
+
+  static const String tfType = 'cloudflare_byo_ip_prefix';
 
   @override
   Set<String> get sensitiveFields => _cloudflareByoIpPrefixSensitive;

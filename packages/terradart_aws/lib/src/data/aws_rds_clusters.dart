@@ -25,8 +25,6 @@ final class DataRdsClustersFilter {
 
 /// Factory wrapper for `aws_rds_clusters`.
 final class DataAwsRdsClusters extends Data {
-  static const String tfType = 'aws_rds_clusters';
-
   DataAwsRdsClusters(
     super.localName, {
     TfArg<String>? region,
@@ -42,6 +40,8 @@ final class DataAwsRdsClusters extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_rds_clusters';
 
   @override
   Set<String> get sensitiveFields => _awsRdsClustersSensitive;

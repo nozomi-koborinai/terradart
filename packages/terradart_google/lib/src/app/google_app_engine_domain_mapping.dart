@@ -76,8 +76,6 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _)
 ///
 /// A domain serving an App Engine application.
 final class GoogleAppEngineDomainMapping extends Resource {
-  static const String tfType = 'google_app_engine_domain_mapping';
-
   GoogleAppEngineDomainMapping(
     super.localName, {
     required TfArg<String> domainName,
@@ -100,6 +98,8 @@ final class GoogleAppEngineDomainMapping extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_app_engine_domain_mapping';
 
   @override
   Set<String> get sensitiveFields => _googleAppEngineDomainMappingSensitive;

@@ -477,8 +477,6 @@ final class ComprehendDocumentClassifierVpcConfig {
 
 /// Factory wrapper for `aws_comprehend_document_classifier`.
 final class AwsComprehendDocumentClassifier extends Resource {
-  static const String tfType = 'aws_comprehend_document_classifier';
-
   AwsComprehendDocumentClassifier(
     super.localName, {
     required TfArg<String> dataAccessRoleArn,
@@ -516,6 +514,8 @@ final class AwsComprehendDocumentClassifier extends Resource {
              'vpc_config': TfArg.literal(vpcConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_comprehend_document_classifier';
 
   @override
   Set<String> get sensitiveFields => _awsComprehendDocumentClassifierSensitive;

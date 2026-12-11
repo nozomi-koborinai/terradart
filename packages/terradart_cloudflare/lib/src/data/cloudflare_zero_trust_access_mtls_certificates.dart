@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -15,8 +16,6 @@ const Set<String> _cloudflareZeroTrustAccessMtlsCertificatesSensitive =
 /// - `Access: Mutual TLS Certificates Read` - `Access: Mutual TLS Certificates
 /// Write` - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustAccessMtlsCertificates extends Data {
-  static const String tfType = 'cloudflare_zero_trust_access_mtls_certificates';
-
   DataCloudflareZeroTrustAccessMtlsCertificates(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -33,6 +32,8 @@ final class DataCloudflareZeroTrustAccessMtlsCertificates extends Data {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_access_mtls_certificates';
 
   @override
   Set<String> get sensitiveFields =>

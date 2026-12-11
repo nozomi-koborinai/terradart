@@ -7,8 +7,6 @@ const Set<String> _awsSagemakerPrebuiltEcrImageSensitive = <String>{};
 
 /// Factory wrapper for `aws_sagemaker_prebuilt_ecr_image`.
 final class DataAwsSagemakerPrebuiltEcrImage extends Data {
-  static const String tfType = 'aws_sagemaker_prebuilt_ecr_image';
-
   DataAwsSagemakerPrebuiltEcrImage(
     super.localName, {
     TfArg<String>? dnsSuffix,
@@ -27,6 +25,8 @@ final class DataAwsSagemakerPrebuiltEcrImage extends Data {
            'repository_name': repositoryName,
          },
        );
+
+  static const String tfType = 'aws_sagemaker_prebuilt_ecr_image';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerPrebuiltEcrImageSensitive;

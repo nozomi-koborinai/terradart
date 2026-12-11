@@ -104,8 +104,6 @@ final class Ec2HostInstanceType extends Ec2HostInstance {
 
 /// Factory wrapper for `aws_ec2_host`.
 final class AwsEc2Host extends Resource {
-  static const String tfType = 'aws_ec2_host';
-
   AwsEc2Host(
     super.localName, {
     TfArg<String>? assetId,
@@ -133,6 +131,8 @@ final class AwsEc2Host extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_ec2_host';
 
   @override
   Set<String> get sensitiveFields => _awsEc2HostSensitive;

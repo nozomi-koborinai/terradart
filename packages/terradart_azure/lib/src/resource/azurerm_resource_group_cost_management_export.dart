@@ -49,8 +49,6 @@ final class ResourceGroupCostManagementExportDataStorageLocation {
 
 /// Factory wrapper for `azurerm_resource_group_cost_management_export`.
 final class AzurermResourceGroupCostManagementExport extends Resource {
-  static const String tfType = 'azurerm_resource_group_cost_management_export';
-
   AzurermResourceGroupCostManagementExport(
     super.localName, {
     TfArg<bool>? active,
@@ -83,6 +81,8 @@ final class AzurermResourceGroupCostManagementExport extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'azurerm_resource_group_cost_management_export';
 
   @override
   Set<String> get sensitiveFields =>

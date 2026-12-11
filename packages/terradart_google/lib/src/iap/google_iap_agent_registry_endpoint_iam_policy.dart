@@ -14,8 +14,6 @@ const Set<String> _googleIapAgentRegistryEndpointIamPolicySensitive =
 /// [GoogleIapAgentRegistryEndpointIamMember] for single-principal grants.
 /// Deferred with the Agent Identity registry endpoint parent (skip-noted).
 final class GoogleIapAgentRegistryEndpointIamPolicy extends Resource {
-  static const String tfType = 'google_iap_agent_registry_endpoint_iam_policy';
-
   GoogleIapAgentRegistryEndpointIamPolicy(
     super.localName, {
     required TfArg<String> endpointId,
@@ -35,6 +33,8 @@ final class GoogleIapAgentRegistryEndpointIamPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iap_agent_registry_endpoint_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

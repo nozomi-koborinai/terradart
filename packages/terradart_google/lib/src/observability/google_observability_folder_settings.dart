@@ -11,8 +11,6 @@ const Set<String> _googleObservabilityFolderSettingsSensitive = <String>{};
 ///
 /// Manages Cloud Observability settings for a folder.
 final class GoogleObservabilityFolderSettings extends Resource {
-  static const String tfType = 'google_observability_folder_settings';
-
   GoogleObservabilityFolderSettings(
     super.localName, {
     TfArg<String>? defaultStorageLocation,
@@ -32,6 +30,8 @@ final class GoogleObservabilityFolderSettings extends Resource {
            'location': location,
          },
        );
+
+  static const String tfType = 'google_observability_folder_settings';
 
   @override
   Set<String> get sensitiveFields =>

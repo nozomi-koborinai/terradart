@@ -179,8 +179,6 @@ final class ApphubServiceOperatorOwners {
 /// Requires a prior [GoogleApphubServiceProjectAttachment] and a
 /// `google_apphub_discovered_service` data source URI (not curated here).
 final class GoogleApphubService extends Resource {
-  static const String tfType = 'google_apphub_service';
-
   GoogleApphubService(
     super.localName, {
     required TfArg<String> location,
@@ -211,6 +209,8 @@ final class GoogleApphubService extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_apphub_service';
 
   @override
   Set<String> get sensitiveFields => _googleApphubServiceSensitive;

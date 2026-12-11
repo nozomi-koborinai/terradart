@@ -8,9 +8,6 @@ const Set<String> _awsS3controlObjectLambdaAccessPointPolicySensitive =
 
 /// Factory wrapper for `aws_s3control_object_lambda_access_point_policy`.
 final class AwsS3controlObjectLambdaAccessPointPolicy extends Resource {
-  static const String tfType =
-      'aws_s3control_object_lambda_access_point_policy';
-
   AwsS3controlObjectLambdaAccessPointPolicy(
     super.localName, {
     TfArg<String>? accountId,
@@ -30,6 +27,9 @@ final class AwsS3controlObjectLambdaAccessPointPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType =
+      'aws_s3control_object_lambda_access_point_policy';
 
   @override
   Set<String> get sensitiveFields =>

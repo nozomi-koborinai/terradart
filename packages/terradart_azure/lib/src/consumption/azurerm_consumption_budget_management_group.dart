@@ -180,8 +180,6 @@ final class ConsumptionBudgetManagementGroupTimePeriod {
 
 /// Factory wrapper for `azurerm_consumption_budget_management_group`.
 final class AzurermConsumptionBudgetManagementGroup extends Resource {
-  static const String tfType = 'azurerm_consumption_budget_management_group';
-
   AzurermConsumptionBudgetManagementGroup(
     super.localName, {
     required TfArg<num> amount,
@@ -211,6 +209,8 @@ final class AzurermConsumptionBudgetManagementGroup extends Resource {
            'time_period': TfArg.literal(timePeriod.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_consumption_budget_management_group';
 
   @override
   Set<String> get sensitiveFields =>

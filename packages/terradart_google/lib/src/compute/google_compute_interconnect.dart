@@ -274,8 +274,6 @@ final class ComputeInterconnectParams {
 /// Represents an Interconnect resource. The Interconnect resource is a
 /// dedicated connection between Google's network and your on-premises network.
 final class GoogleComputeInterconnect extends Resource {
-  static const String tfType = 'google_compute_interconnect';
-
   GoogleComputeInterconnect(
     super.localName, {
     required TfArg<String> name,
@@ -329,6 +327,8 @@ final class GoogleComputeInterconnect extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_interconnect';
 
   @override
   Set<String> get sensitiveFields => _googleComputeInterconnectSensitive;

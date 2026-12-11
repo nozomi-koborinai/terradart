@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloudfront/aws_cloudfront_cache_policy.dart';
 
 /// Sensitive field paths for `aws_cloudfront_cache_policy`.
@@ -8,8 +9,6 @@ const Set<String> _awsCloudfrontCachePolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudfront_cache_policy`.
 final class DataAwsCloudfrontCachePolicy extends Data {
-  static const String tfType = 'aws_cloudfront_cache_policy';
-
   DataAwsCloudfrontCachePolicy(
     super.localName, {
     TfArg<String>? name,
@@ -18,13 +17,14 @@ final class DataAwsCloudfrontCachePolicy extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': ?name});
 
+  static const String tfType = 'aws_cloudfront_cache_policy';
+
   @override
   Set<String> get sensitiveFields => _awsCloudfrontCachePolicySensitive;
 
   /// A reference to the `aws_cloudfront_cache_policy` this data source reads, for
   /// arguments typed `RefTo<AwsCloudfrontCachePolicy>`.
-  RefTo<AwsCloudfrontCachePolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsCloudfrontCachePolicy> get ref => refAs<AwsCloudfrontCachePolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

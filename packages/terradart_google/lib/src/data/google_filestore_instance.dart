@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../filestore/google_filestore_instance.dart';
 
 /// Sensitive field paths for `google_filestore_instance`.
@@ -11,8 +12,6 @@ const Set<String> _googleFilestoreInstanceSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleFilestoreInstance extends Data {
-  static const String tfType = 'google_filestore_instance';
-
   DataGoogleFilestoreInstance(
     super.localName, {
     TfArg<String>? location,
@@ -26,13 +25,14 @@ final class DataGoogleFilestoreInstance extends Data {
          argMap: {'location': ?location, 'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_filestore_instance';
+
   @override
   Set<String> get sensitiveFields => _googleFilestoreInstanceSensitive;
 
   /// A reference to the `google_filestore_instance` this data source reads, for
   /// arguments typed `RefTo<GoogleFilestoreInstance>`.
-  RefTo<GoogleFilestoreInstance> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleFilestoreInstance> get ref => refAs<GoogleFilestoreInstance>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

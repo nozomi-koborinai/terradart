@@ -8,9 +8,6 @@ const Set<String> _azurermSentinelAlertRuleThreatIntelligenceSensitive =
 
 /// Factory wrapper for `azurerm_sentinel_alert_rule_threat_intelligence`.
 final class AzurermSentinelAlertRuleThreatIntelligence extends Resource {
-  static const String tfType =
-      'azurerm_sentinel_alert_rule_threat_intelligence';
-
   AzurermSentinelAlertRuleThreatIntelligence(
     super.localName, {
     required TfArg<String> alertRuleTemplateGuid,
@@ -30,6 +27,9 @@ final class AzurermSentinelAlertRuleThreatIntelligence extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType =
+      'azurerm_sentinel_alert_rule_threat_intelligence';
 
   @override
   Set<String> get sensitiveFields =>

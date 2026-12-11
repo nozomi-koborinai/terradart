@@ -37,9 +37,6 @@ final class BigqueryAnalyticsHubDataExchangeIamMemberCondition {
 
 /// Factory wrapper for `google_bigquery_analytics_hub_data_exchange_iam_member`.
 final class GoogleBigqueryAnalyticsHubDataExchangeIamMember extends Resource {
-  static const String tfType =
-      'google_bigquery_analytics_hub_data_exchange_iam_member';
-
   GoogleBigqueryAnalyticsHubDataExchangeIamMember(
     super.localName, {
     required RefTo<GoogleBigqueryAnalyticsHubDataExchange> dataExchange,
@@ -64,6 +61,9 @@ final class GoogleBigqueryAnalyticsHubDataExchangeIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType =
+      'google_bigquery_analytics_hub_data_exchange_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

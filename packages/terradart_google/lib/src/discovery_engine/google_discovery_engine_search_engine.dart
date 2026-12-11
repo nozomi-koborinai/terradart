@@ -284,8 +284,6 @@ extension type const DiscoveryEngineSearchEngineConfigSearchAddOns._(
 /// Vertex AI Search and Conversation can be used to create a search engine or a
 /// chat application by connecting it with a datastore
 final class GoogleDiscoveryEngineSearchEngine extends Resource {
-  static const String tfType = 'google_discovery_engine_search_engine';
-
   GoogleDiscoveryEngineSearchEngine(
     super.localName, {
     required TfArg<String> location,
@@ -329,6 +327,8 @@ final class GoogleDiscoveryEngineSearchEngine extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_discovery_engine_search_engine';
 
   @override
   Set<String> get sensitiveFields =>

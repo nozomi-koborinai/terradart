@@ -18,8 +18,6 @@ const Set<String> _googleApigeeInstanceAttachmentSensitive = <String>{};
 /// Deferred with the never_apply Apigee instance/org Wave (no
 /// apply-smoke quickstart).
 final class GoogleApigeeInstanceAttachment extends Resource {
-  static const String tfType = 'google_apigee_instance_attachment';
-
   GoogleApigeeInstanceAttachment(
     super.localName, {
     required TfArg<String> instanceId,
@@ -37,6 +35,8 @@ final class GoogleApigeeInstanceAttachment extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_apigee_instance_attachment';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeInstanceAttachmentSensitive;

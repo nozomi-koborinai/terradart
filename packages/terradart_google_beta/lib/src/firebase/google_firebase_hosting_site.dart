@@ -9,8 +9,6 @@ const Set<String> _googleFirebaseHostingSiteSensitive = <String>{};
 ///
 /// A `Site` represents a Firebase Hosting site.
 final class GoogleFirebaseHostingSite extends Resource {
-  static const String tfType = 'google_firebase_hosting_site';
-
   GoogleFirebaseHostingSite(
     super.localName, {
     TfArg<String>? appId,
@@ -30,6 +28,8 @@ final class GoogleFirebaseHostingSite extends Resource {
            'site_id': ?siteId,
          },
        );
+
+  static const String tfType = 'google_firebase_hosting_site';
 
   @override
   Set<String> get sensitiveFields => _googleFirebaseHostingSiteSensitive;

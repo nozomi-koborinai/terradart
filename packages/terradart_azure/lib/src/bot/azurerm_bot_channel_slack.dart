@@ -15,8 +15,6 @@ const Set<String> _azurermBotChannelSlackSensitive = <String>{
 ///
 /// Manages a Slack integration for a Bot Channel.
 final class AzurermBotChannelSlack extends Resource {
-  static const String tfType = 'azurerm_bot_channel_slack';
-
   AzurermBotChannelSlack(
     super.localName, {
     required TfArg<String> botName,
@@ -44,6 +42,8 @@ final class AzurermBotChannelSlack extends Resource {
            'verification_token': verificationToken,
          },
        );
+
+  static const String tfType = 'azurerm_bot_channel_slack';
 
   @override
   Set<String> get sensitiveFields => _azurermBotChannelSlackSensitive;

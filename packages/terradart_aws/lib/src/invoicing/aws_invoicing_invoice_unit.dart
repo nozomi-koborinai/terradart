@@ -22,8 +22,6 @@ final class InvoicingInvoiceUnitRule {
 
 /// Factory wrapper for `aws_invoicing_invoice_unit`.
 final class AwsInvoicingInvoiceUnit extends Resource {
-  static const String tfType = 'aws_invoicing_invoice_unit';
-
   AwsInvoicingInvoiceUnit(
     super.localName, {
     TfArg<String>? description,
@@ -50,6 +48,8 @@ final class AwsInvoicingInvoiceUnit extends Resource {
              'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_invoicing_invoice_unit';
 
   @override
   Set<String> get sensitiveFields => _awsInvoicingInvoiceUnitSensitive;

@@ -137,8 +137,6 @@ extension type const IothubDpsSkuName._(TfArg<String> _)
 ///
 /// Manages an IotHub Device Provisioning Service.
 final class AzurermIothubDps extends Resource {
-  static const String tfType = 'azurerm_iothub_dps';
-
   AzurermIothubDps(
     super.localName, {
     IothubDpsAllocationPolicy? allocationPolicy,
@@ -176,6 +174,8 @@ final class AzurermIothubDps extends Resource {
            'sku': TfArg.literal(sku.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_iothub_dps';
 
   @override
   Set<String> get sensitiveFields => _azurermIothubDpsSensitive;

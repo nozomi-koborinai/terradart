@@ -10,8 +10,6 @@ const Set<String> _googleAlloydbLocationsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleAlloydbLocations extends Data {
-  static const String tfType = 'google_alloydb_locations';
-
   DataGoogleAlloydbLocations(
     super.localName, {
     TfArg<String>? project,
@@ -19,6 +17,8 @@ final class DataGoogleAlloydbLocations extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'project': ?project});
+
+  static const String tfType = 'google_alloydb_locations';
 
   @override
   Set<String> get sensitiveFields => _googleAlloydbLocationsSensitive;

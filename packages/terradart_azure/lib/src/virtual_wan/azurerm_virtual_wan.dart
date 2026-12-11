@@ -42,8 +42,6 @@ extension type const VirtualWanOffice365LocalBreakoutCategory._(TfArg<String> _)
 ///
 /// Manages a Virtual WAN.
 final class AzurermVirtualWan extends Resource {
-  static const String tfType = 'azurerm_virtual_wan';
-
   AzurermVirtualWan(
     super.localName, {
     TfArg<bool>? allowBranchToBranchTraffic,
@@ -71,6 +69,8 @@ final class AzurermVirtualWan extends Resource {
            'type': ?type,
          },
        );
+
+  static const String tfType = 'azurerm_virtual_wan';
 
   @override
   Set<String> get sensitiveFields => _azurermVirtualWanSensitive;

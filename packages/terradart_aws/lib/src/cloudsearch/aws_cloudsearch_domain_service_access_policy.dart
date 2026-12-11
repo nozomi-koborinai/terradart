@@ -8,8 +8,6 @@ const Set<String> _awsCloudsearchDomainServiceAccessPolicySensitive =
 
 /// Factory wrapper for `aws_cloudsearch_domain_service_access_policy`.
 final class AwsCloudsearchDomainServiceAccessPolicy extends Resource {
-  static const String tfType = 'aws_cloudsearch_domain_service_access_policy';
-
   AwsCloudsearchDomainServiceAccessPolicy(
     super.localName, {
     required TfArg<String> accessPolicy,
@@ -27,6 +25,8 @@ final class AwsCloudsearchDomainServiceAccessPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_cloudsearch_domain_service_access_policy';
 
   @override
   Set<String> get sensitiveFields =>

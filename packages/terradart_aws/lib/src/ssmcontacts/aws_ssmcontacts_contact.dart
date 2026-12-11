@@ -7,8 +7,6 @@ const Set<String> _awsSsmcontactsContactSensitive = <String>{};
 
 /// Factory wrapper for `aws_ssmcontacts_contact`.
 final class AwsSsmcontactsContact extends Resource {
-  static const String tfType = 'aws_ssmcontacts_contact';
-
   AwsSsmcontactsContact(
     super.localName, {
     required TfArg<String> alias,
@@ -30,6 +28,8 @@ final class AwsSsmcontactsContact extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'aws_ssmcontacts_contact';
 
   @override
   Set<String> get sensitiveFields => _awsSsmcontactsContactSensitive;

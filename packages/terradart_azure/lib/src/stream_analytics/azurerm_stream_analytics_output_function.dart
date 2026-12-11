@@ -11,8 +11,6 @@ const Set<String> _azurermStreamAnalyticsOutputFunctionSensitive = <String>{
 
 /// Factory wrapper for `azurerm_stream_analytics_output_function`.
 final class AzurermStreamAnalyticsOutputFunction extends Resource {
-  static const String tfType = 'azurerm_stream_analytics_output_function';
-
   AzurermStreamAnalyticsOutputFunction(
     super.localName, {
     required Sensitive<String> apiKey,
@@ -40,6 +38,8 @@ final class AzurermStreamAnalyticsOutputFunction extends Resource {
            'stream_analytics_job_name': streamAnalyticsJobName,
          },
        );
+
+  static const String tfType = 'azurerm_stream_analytics_output_function';
 
   @override
   Set<String> get sensitiveFields =>

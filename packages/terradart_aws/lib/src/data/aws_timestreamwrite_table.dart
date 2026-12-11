@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../timestreamwrite/aws_timestreamwrite_table.dart';
 
 /// Sensitive field paths for `aws_timestreamwrite_table`.
@@ -8,8 +9,6 @@ const Set<String> _awsTimestreamwriteTableSensitive = <String>{};
 
 /// Factory wrapper for `aws_timestreamwrite_table`.
 final class DataAwsTimestreamwriteTable extends Data {
-  static const String tfType = 'aws_timestreamwrite_table';
-
   DataAwsTimestreamwriteTable(
     super.localName, {
     required TfArg<String> databaseName,
@@ -27,13 +26,14 @@ final class DataAwsTimestreamwriteTable extends Data {
          },
        );
 
+  static const String tfType = 'aws_timestreamwrite_table';
+
   @override
   Set<String> get sensitiveFields => _awsTimestreamwriteTableSensitive;
 
   /// A reference to the `aws_timestreamwrite_table` this data source reads, for
   /// arguments typed `RefTo<AwsTimestreamwriteTable>`.
-  RefTo<AwsTimestreamwriteTable> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsTimestreamwriteTable> get ref => refAs<AwsTimestreamwriteTable>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -602,8 +602,6 @@ extension type const CesGuardrailThreshold._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleCesGuardrail extends Resource {
-  static const String tfType = 'google_ces_guardrail';
-
   GoogleCesGuardrail(
     super.localName, {
     TfArg<String>? location,
@@ -648,6 +646,8 @@ final class GoogleCesGuardrail extends Resource {
            'project': ?(project ?? app.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_ces_guardrail';
 
   @override
   Set<String> get sensitiveFields => _googleCesGuardrailSensitive;

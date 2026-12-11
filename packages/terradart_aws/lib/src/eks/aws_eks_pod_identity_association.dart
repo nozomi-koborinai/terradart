@@ -9,8 +9,6 @@ const Set<String> _awsEksPodIdentityAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_eks_pod_identity_association`.
 final class AwsEksPodIdentityAssociation extends Resource {
-  static const String tfType = 'aws_eks_pod_identity_association';
-
   AwsEksPodIdentityAssociation(
     super.localName, {
     required TfArg<String> clusterName,
@@ -40,6 +38,8 @@ final class AwsEksPodIdentityAssociation extends Resource {
            'target_role_arn': ?targetRoleArn,
          },
        );
+
+  static const String tfType = 'aws_eks_pod_identity_association';
 
   @override
   Set<String> get sensitiveFields => _awsEksPodIdentityAssociationSensitive;

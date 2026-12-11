@@ -177,8 +177,6 @@ extension type const DbProxyIamAuth._(TfArg<String> _)
 
 /// Factory wrapper for `aws_db_proxy`.
 final class AwsDbProxy extends Resource {
-  static const String tfType = 'aws_db_proxy';
-
   AwsDbProxy(
     super.localName, {
     TfArg<bool>? debugLogging,
@@ -219,6 +217,8 @@ final class AwsDbProxy extends Resource {
              'auth': TfArg.literal([for (final e in auth) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_db_proxy';
 
   @override
   Set<String> get sensitiveFields => _awsDbProxySensitive;

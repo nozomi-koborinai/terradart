@@ -8,8 +8,6 @@ const Set<String> _azurermResourceProviderFeatureRegistrationSensitive =
 
 /// Factory wrapper for `azurerm_resource_provider_feature_registration`.
 final class AzurermResourceProviderFeatureRegistration extends Resource {
-  static const String tfType = 'azurerm_resource_provider_feature_registration';
-
   AzurermResourceProviderFeatureRegistration(
     super.localName, {
     required TfArg<String> name,
@@ -22,6 +20,8 @@ final class AzurermResourceProviderFeatureRegistration extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'provider_name': providerName},
        );
+
+  static const String tfType = 'azurerm_resource_provider_feature_registration';
 
   @override
   Set<String> get sensitiveFields =>

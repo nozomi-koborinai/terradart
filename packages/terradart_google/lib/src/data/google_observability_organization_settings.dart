@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../observability/google_observability_organization_settings.dart';
 
 /// Sensitive field paths for `google_observability_organization_settings`.
@@ -12,8 +13,6 @@ const Set<String> _googleObservabilityOrganizationSettingsSensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleObservabilityOrganizationSettings extends Data {
-  static const String tfType = 'google_observability_organization_settings';
-
   DataGoogleObservabilityOrganizationSettings(
     super.localName, {
     required TfArg<String> location,
@@ -26,6 +25,8 @@ final class DataGoogleObservabilityOrganizationSettings extends Data {
          argMap: {'location': location, 'organization': organization},
        );
 
+  static const String tfType = 'google_observability_organization_settings';
+
   @override
   Set<String> get sensitiveFields =>
       _googleObservabilityOrganizationSettingsSensitive;
@@ -33,7 +34,7 @@ final class DataGoogleObservabilityOrganizationSettings extends Data {
   /// A reference to the `google_observability_organization_settings` this data source reads, for
   /// arguments typed `RefTo<GoogleObservabilityOrganizationSettings>`.
   RefTo<GoogleObservabilityOrganizationSettings> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleObservabilityOrganizationSettings>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

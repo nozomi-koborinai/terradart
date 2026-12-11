@@ -124,8 +124,6 @@ final class Resiliencehubv2PolicyMultiRegion {
 
 /// Factory wrapper for `aws_resiliencehubv2_policy`.
 final class AwsResiliencehubv2Policy extends Resource {
-  static const String tfType = 'aws_resiliencehubv2_policy';
-
   AwsResiliencehubv2Policy(
     super.localName, {
     TfArg<String>? description,
@@ -167,6 +165,8 @@ final class AwsResiliencehubv2Policy extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_resiliencehubv2_policy';
 
   @override
   Set<String> get sensitiveFields => _awsResiliencehubv2PolicySensitive;

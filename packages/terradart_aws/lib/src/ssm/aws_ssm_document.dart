@@ -137,8 +137,6 @@ extension type const SsmDocumentKey._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ssm_document`.
 final class AwsSsmDocument extends Resource {
-  static const String tfType = 'aws_ssm_document';
-
   AwsSsmDocument(
     super.localName, {
     required TfArg<String> content,
@@ -173,6 +171,8 @@ final class AwsSsmDocument extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_ssm_document';
 
   @override
   Set<String> get sensitiveFields => _awsSsmDocumentSensitive;

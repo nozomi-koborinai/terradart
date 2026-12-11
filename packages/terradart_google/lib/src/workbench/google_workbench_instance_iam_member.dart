@@ -41,8 +41,6 @@ final class WorkbenchInstanceIamMemberCondition {
 /// Deferred with the never_apply Workbench instance (no apply-smoke
 /// quickstart).
 final class GoogleWorkbenchInstanceIamMember extends Resource {
-  static const String tfType = 'google_workbench_instance_iam_member';
-
   GoogleWorkbenchInstanceIamMember(
     super.localName, {
     required RefTo<GoogleWorkbenchInstance> instance,
@@ -67,6 +65,8 @@ final class GoogleWorkbenchInstanceIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_workbench_instance_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleWorkbenchInstanceIamMemberSensitive;

@@ -53,8 +53,6 @@ extension type const Lexv2modelsBotLocaleEngine._(TfArg<String> _)
 
 /// Factory wrapper for `aws_lexv2models_bot_locale`.
 final class AwsLexv2modelsBotLocale extends Resource {
-  static const String tfType = 'aws_lexv2models_bot_locale';
-
   AwsLexv2modelsBotLocale(
     super.localName, {
     required TfArg<String> botId,
@@ -85,6 +83,8 @@ final class AwsLexv2modelsBotLocale extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_lexv2models_bot_locale';
 
   @override
   Set<String> get sensitiveFields => _awsLexv2modelsBotLocaleSensitive;

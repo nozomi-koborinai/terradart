@@ -66,8 +66,6 @@ extension type const QuicksightAccountSubscriptionEdition._(TfArg<String> _)
 
 /// Factory wrapper for `aws_quicksight_account_subscription`.
 final class AwsQuicksightAccountSubscription extends Resource {
-  static const String tfType = 'aws_quicksight_account_subscription';
-
   AwsQuicksightAccountSubscription(
     super.localName, {
     required TfArg<String> accountName,
@@ -120,6 +118,8 @@ final class AwsQuicksightAccountSubscription extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_quicksight_account_subscription';
 
   @override
   Set<String> get sensitiveFields => _awsQuicksightAccountSubscriptionSensitive;

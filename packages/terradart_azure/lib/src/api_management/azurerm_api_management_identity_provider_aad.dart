@@ -13,8 +13,6 @@ const Set<String> _azurermApiManagementIdentityProviderAadSensitive = <String>{
 ///
 /// Manages an API Management AAD Identity Provider.
 final class AzurermApiManagementIdentityProviderAad extends Resource {
-  static const String tfType = 'azurerm_api_management_identity_provider_aad';
-
   AzurermApiManagementIdentityProviderAad(
     super.localName, {
     required TfArg<List<String>> allowedTenants,
@@ -40,6 +38,8 @@ final class AzurermApiManagementIdentityProviderAad extends Resource {
            'signin_tenant': ?signinTenant,
          },
        );
+
+  static const String tfType = 'azurerm_api_management_identity_provider_aad';
 
   @override
   Set<String> get sensitiveFields =>

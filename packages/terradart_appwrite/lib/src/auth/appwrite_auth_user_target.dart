@@ -13,8 +13,6 @@ const Set<String> _appwriteAuthUserTargetSensitive = <String>{};
 /// number or push token that messages can be sent to, and that
 /// appwrite_messaging_subscriber can subscribe to a topic.
 final class AppwriteAuthUserTarget extends Resource {
-  static const String tfType = 'appwrite_auth_user_target';
-
   AppwriteAuthUserTarget(
     super.localName, {
     required TfArg<String> identifier,
@@ -38,6 +36,8 @@ final class AppwriteAuthUserTarget extends Resource {
            'user_id': userId,
          },
        );
+
+  static const String tfType = 'appwrite_auth_user_target';
 
   @override
   Set<String> get sensitiveFields => _appwriteAuthUserTargetSensitive;

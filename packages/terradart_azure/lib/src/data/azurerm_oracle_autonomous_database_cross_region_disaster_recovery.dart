@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../oracle/azurerm_oracle_autonomous_database_cross_region_disaster_recovery.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,9 +13,6 @@ _azurermOracleAutonomousDatabaseCrossRegionDisasterRecoverySensitive =
 /// Factory wrapper for `azurerm_oracle_autonomous_database_cross_region_disaster_recovery`.
 final class DataAzurermOracleAutonomousDatabaseCrossRegionDisasterRecovery
     extends Data {
-  static const String tfType =
-      'azurerm_oracle_autonomous_database_cross_region_disaster_recovery';
-
   DataAzurermOracleAutonomousDatabaseCrossRegionDisasterRecovery(
     super.localName, {
     required TfArg<String> name,
@@ -30,6 +28,9 @@ final class DataAzurermOracleAutonomousDatabaseCrossRegionDisasterRecovery
          },
        );
 
+  static const String tfType =
+      'azurerm_oracle_autonomous_database_cross_region_disaster_recovery';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermOracleAutonomousDatabaseCrossRegionDisasterRecoverySensitive;
@@ -37,7 +38,7 @@ final class DataAzurermOracleAutonomousDatabaseCrossRegionDisasterRecovery
   /// A reference to the `azurerm_oracle_autonomous_database_cross_region_disaster_recovery` this data source reads, for
   /// arguments typed `RefTo<AzurermOracleAutonomousDatabaseCrossRegionDisasterRecovery>`.
   RefTo<AzurermOracleAutonomousDatabaseCrossRegionDisasterRecovery> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermOracleAutonomousDatabaseCrossRegionDisasterRecovery>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

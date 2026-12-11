@@ -10,6 +10,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/google_vertex_ai_index.dart' show DataGoogleVertexAiIndex;
 export 'src/data/google_vertex_ai_reasoning_engine_iam_policy.dart'
     show DataGoogleVertexAiReasoningEngineIamPolicy;

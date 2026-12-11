@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../pipeline/cloudflare_pipeline.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../pipeline/cloudflare_pipeline.dart';
 
 /// Sensitive field paths for `cloudflare_pipeline`.
 const Set<String> _cloudflarePipelineSensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _cloudflarePipelineSensitive = <String>{};
 ///
 /// - `Pipelines Read` - `Pipelines Write`
 final class DataCloudflarePipeline extends Data {
-  static const String tfType = 'cloudflare_pipeline';
-
   DataCloudflarePipeline(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -30,13 +29,14 @@ final class DataCloudflarePipeline extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_pipeline';
+
   @override
   Set<String> get sensitiveFields => _cloudflarePipelineSensitive;
 
   /// A reference to the `cloudflare_pipeline` this data source reads, for
   /// arguments typed `RefTo<CloudflarePipeline>`.
-  RefTo<CloudflarePipeline> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflarePipeline> get ref => refAs<CloudflarePipeline>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

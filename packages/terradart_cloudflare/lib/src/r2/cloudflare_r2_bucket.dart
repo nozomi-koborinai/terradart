@@ -79,8 +79,6 @@ extension type const R2BucketStorageClass._(TfArg<String> _)
 ///
 /// - `Auto Rag Write Run Engine` - `Workers R2 Storage Write`
 final class CloudflareR2Bucket extends Resource {
-  static const String tfType = 'cloudflare_r2_bucket';
-
   CloudflareR2Bucket(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -104,6 +102,8 @@ final class CloudflareR2Bucket extends Resource {
            'storage_class': ?storageClass,
          },
        );
+
+  static const String tfType = 'cloudflare_r2_bucket';
 
   @override
   Set<String> get sensitiveFields => _cloudflareR2BucketSensitive;

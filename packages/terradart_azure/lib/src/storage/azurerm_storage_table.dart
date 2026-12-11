@@ -54,8 +54,6 @@ final class StorageTableAccessPolicy {
 ///
 /// Manages a Table within an Azure Storage Account.
 final class AzurermStorageTable extends Resource {
-  static const String tfType = 'azurerm_storage_table';
-
   AzurermStorageTable(
     super.localName, {
     required TfArg<String> name,
@@ -74,6 +72,8 @@ final class AzurermStorageTable extends Resource {
              'acl': TfArg.literal([for (final e in acl) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_storage_table';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageTableSensitive;

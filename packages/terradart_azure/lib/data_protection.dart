@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_data_protection_backup_vault.dart'
     show DataAzurermDataProtectionBackupVault;
 export 'src/data_protection/azurerm_data_protection_backup_instance_blob_storage.dart'

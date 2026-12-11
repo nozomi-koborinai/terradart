@@ -75,8 +75,6 @@ extension type const GlueUserDefinedFunctionResourceType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_glue_user_defined_function`.
 final class AwsGlueUserDefinedFunction extends Resource {
-  static const String tfType = 'aws_glue_user_defined_function';
-
   AwsGlueUserDefinedFunction(
     super.localName, {
     TfArg<String>? catalogId,
@@ -107,6 +105,8 @@ final class AwsGlueUserDefinedFunction extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_glue_user_defined_function';
 
   @override
   Set<String> get sensitiveFields => _awsGlueUserDefinedFunctionSensitive;

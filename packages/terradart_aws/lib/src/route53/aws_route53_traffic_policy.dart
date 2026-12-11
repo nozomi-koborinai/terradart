@@ -7,8 +7,6 @@ const Set<String> _awsRoute53TrafficPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_route53_traffic_policy`.
 final class AwsRoute53TrafficPolicy extends Resource {
-  static const String tfType = 'aws_route53_traffic_policy';
-
   AwsRoute53TrafficPolicy(
     super.localName, {
     TfArg<String>? comment,
@@ -22,6 +20,8 @@ final class AwsRoute53TrafficPolicy extends Resource {
          terraformType: tfType,
          argMap: {'comment': ?comment, 'document': document, 'name': name},
        );
+
+  static const String tfType = 'aws_route53_traffic_policy';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53TrafficPolicySensitive;

@@ -41,8 +41,6 @@ extension type const KinesisAccountSettingsStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_kinesis_account_settings`.
 final class AwsKinesisAccountSettings extends Resource {
-  static const String tfType = 'aws_kinesis_account_settings';
-
   AwsKinesisAccountSettings(
     super.localName, {
     TfArg<String>? region,
@@ -62,6 +60,8 @@ final class AwsKinesisAccountSettings extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_kinesis_account_settings';
 
   @override
   Set<String> get sensitiveFields => _awsKinesisAccountSettingsSensitive;

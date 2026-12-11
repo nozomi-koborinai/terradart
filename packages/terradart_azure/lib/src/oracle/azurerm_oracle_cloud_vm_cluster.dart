@@ -78,8 +78,6 @@ final class OracleCloudVmClusterFileSystemConfiguration {
 
 /// Factory wrapper for `azurerm_oracle_cloud_vm_cluster`.
 final class AzurermOracleCloudVmCluster extends Resource {
-  static const String tfType = 'azurerm_oracle_cloud_vm_cluster';
-
   AzurermOracleCloudVmCluster(
     super.localName, {
     TfArg<String>? backupSubnetCidr,
@@ -157,6 +155,8 @@ final class AzurermOracleCloudVmCluster extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_oracle_cloud_vm_cluster';
 
   @override
   Set<String> get sensitiveFields => _azurermOracleCloudVmClusterSensitive;

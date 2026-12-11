@@ -7,8 +7,6 @@ const Set<String> _awsNetworkmonitorMonitorSensitive = <String>{};
 
 /// Factory wrapper for `aws_networkmonitor_monitor`.
 final class AwsNetworkmonitorMonitor extends Resource {
-  static const String tfType = 'aws_networkmonitor_monitor';
-
   AwsNetworkmonitorMonitor(
     super.localName, {
     TfArg<num>? aggregationPeriod,
@@ -28,6 +26,8 @@ final class AwsNetworkmonitorMonitor extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_networkmonitor_monitor';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkmonitorMonitorSensitive;

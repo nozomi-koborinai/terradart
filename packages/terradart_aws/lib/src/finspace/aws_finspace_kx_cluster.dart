@@ -355,8 +355,6 @@ extension type const FinspaceKxClusterIpAddressType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_finspace_kx_cluster`.
 final class AwsFinspaceKxCluster extends Resource {
-  static const String tfType = 'aws_finspace_kx_cluster';
-
   AwsFinspaceKxCluster(
     super.localName, {
     TfArg<String>? availabilityZoneId,
@@ -431,6 +429,8 @@ final class AwsFinspaceKxCluster extends Resource {
            'vpc_configuration': TfArg.literal(vpcConfiguration.encode()),
          },
        );
+
+  static const String tfType = 'aws_finspace_kx_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsFinspaceKxClusterSensitive;

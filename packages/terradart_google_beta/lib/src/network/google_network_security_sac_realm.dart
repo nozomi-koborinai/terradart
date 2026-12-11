@@ -50,8 +50,6 @@ final class NetworkSecuritySacRealmSymantecOptions {
 ///
 /// Secure Access Connect Realm resource
 final class GoogleNetworkSecuritySacRealm extends Resource {
-  static const String tfType = 'google_network_security_sac_realm';
-
   GoogleNetworkSecuritySacRealm(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -76,6 +74,8 @@ final class GoogleNetworkSecuritySacRealm extends Resource {
              'symantec_options': TfArg.literal(symantecOptions.encode()),
          },
        );
+
+  static const String tfType = 'google_network_security_sac_realm';
 
   @override
   Set<String> get sensitiveFields => _googleNetworkSecuritySacRealmSensitive;

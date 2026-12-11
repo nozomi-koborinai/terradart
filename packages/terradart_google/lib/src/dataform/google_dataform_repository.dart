@@ -204,8 +204,6 @@ final class DataformRepositoryWorkspaceCompilationOverrides {
 /// );
 /// ```
 final class GoogleDataformRepository extends Resource {
-  static const String tfType = 'google_dataform_repository';
-
   GoogleDataformRepository(
     super.localName, {
     required TfArg<String> name,
@@ -245,6 +243,8 @@ final class GoogleDataformRepository extends Resource {
              'git_remote_settings': TfArg.literal(gitRemoteSettings.encode()),
          },
        );
+
+  static const String tfType = 'google_dataform_repository';
 
   @override
   Set<String> get sensitiveFields => _googleDataformRepositorySensitive;

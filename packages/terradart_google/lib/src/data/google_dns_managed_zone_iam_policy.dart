@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dns/google_dns_managed_zone_iam_policy.dart';
 
 /// Sensitive field paths for `google_dns_managed_zone_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleDnsManagedZoneIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleDnsManagedZoneIamPolicy extends Data {
-  static const String tfType = 'google_dns_managed_zone_iam_policy';
-
   DataGoogleDnsManagedZoneIamPolicy(
     super.localName, {
     required TfArg<String> managedZone,
@@ -25,13 +24,15 @@ final class DataGoogleDnsManagedZoneIamPolicy extends Data {
          argMap: {'managed_zone': managedZone, 'project': ?project},
        );
 
+  static const String tfType = 'google_dns_managed_zone_iam_policy';
+
   @override
   Set<String> get sensitiveFields => _googleDnsManagedZoneIamPolicySensitive;
 
   /// A reference to the `google_dns_managed_zone_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleDnsManagedZoneIamPolicy>`.
   RefTo<GoogleDnsManagedZoneIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleDnsManagedZoneIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -11,8 +11,6 @@ const Set<String> _azurermDataFactoryLinkedServicePostgresqlSensitive =
 /// Manages a Linked Service (connection) between PostgreSQL and Azure Data
 /// Factory.
 final class AzurermDataFactoryLinkedServicePostgresql extends Resource {
-  static const String tfType = 'azurerm_data_factory_linked_service_postgresql';
-
   AzurermDataFactoryLinkedServicePostgresql(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -40,6 +38,8 @@ final class AzurermDataFactoryLinkedServicePostgresql extends Resource {
            'parameters': ?parameters,
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_linked_service_postgresql';
 
   @override
   Set<String> get sensitiveFields =>

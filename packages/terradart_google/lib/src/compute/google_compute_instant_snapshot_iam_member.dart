@@ -36,8 +36,6 @@ final class ComputeInstantSnapshotIamMemberCondition {
 
 /// Factory wrapper for `google_compute_instant_snapshot_iam_member`.
 final class GoogleComputeInstantSnapshotIamMember extends Resource {
-  static const String tfType = 'google_compute_instant_snapshot_iam_member';
-
   GoogleComputeInstantSnapshotIamMember(
     super.localName, {
     required RefTo<GoogleComputeInstantSnapshot> instantSnapshot,
@@ -62,6 +60,8 @@ final class GoogleComputeInstantSnapshotIamMember extends Resource {
            'project': ?(project ?? instantSnapshot.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_compute_instant_snapshot_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

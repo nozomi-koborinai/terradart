@@ -42,8 +42,6 @@ final class ConfigConnectorAzure {
 
 /// Factory wrapper for `aws_config_connector`.
 final class AwsConfigConnector extends Resource {
-  static const String tfType = 'aws_config_connector';
-
   AwsConfigConnector(
     super.localName, {
     TfArg<String>? region,
@@ -64,6 +62,8 @@ final class AwsConfigConnector extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_config_connector';
 
   @override
   Set<String> get sensitiveFields => _awsConfigConnectorSensitive;

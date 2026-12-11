@@ -47,8 +47,6 @@ final class SagemakerModelCardSecurityConfig {
 
 /// Factory wrapper for `aws_sagemaker_model_card`.
 final class AwsSagemakerModelCard extends Resource {
-  static const String tfType = 'aws_sagemaker_model_card';
-
   AwsSagemakerModelCard(
     super.localName, {
     required TfArg<String> content,
@@ -75,6 +73,8 @@ final class AwsSagemakerModelCard extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_model_card';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerModelCardSensitive;

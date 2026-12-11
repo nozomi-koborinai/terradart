@@ -486,8 +486,6 @@ final class NetworkConnectivitySpokeLinkedVpnTunnels {
 /// );
 /// ```
 final class GoogleNetworkConnectivitySpoke extends Resource {
-  static const String tfType = 'google_network_connectivity_spoke';
-
   GoogleNetworkConnectivitySpoke(
     super.localName, {
     required TfArg<String> name,
@@ -517,6 +515,8 @@ final class GoogleNetworkConnectivitySpoke extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_connectivity_spoke';
 
   @override
   Set<String> get sensitiveFields => _googleNetworkConnectivitySpokeSensitive;

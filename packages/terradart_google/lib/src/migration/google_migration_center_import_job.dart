@@ -44,8 +44,6 @@ extension type const MigrationCenterImportJobDeletionPolicy._(TfArg<String> _)
 ///
 /// Set [assetSource] to `source.name`.
 final class GoogleMigrationCenterImportJob extends Resource {
-  static const String tfType = 'google_migration_center_import_job';
-
   GoogleMigrationCenterImportJob(
     super.localName, {
     required TfArg<String> location,
@@ -71,6 +69,8 @@ final class GoogleMigrationCenterImportJob extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_migration_center_import_job';
 
   @override
   Set<String> get sensitiveFields => _googleMigrationCenterImportJobSensitive;

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../role/azurerm_role_definition.dart';
 
 /// Sensitive field paths for `azurerm_role_definition`.
@@ -81,8 +82,6 @@ final class DataRoleDefinitionLookupRoleDefinitionId
 
 /// Factory wrapper for `azurerm_role_definition`.
 final class DataAzurermRoleDefinition extends Data {
-  static const String tfType = 'azurerm_role_definition';
-
   DataAzurermRoleDefinition(
     super.localName, {
     required DataRoleDefinitionLookup lookup,
@@ -95,13 +94,14 @@ final class DataAzurermRoleDefinition extends Data {
          argMap: {...lookup.argMap, 'scope': ?scope},
        );
 
+  static const String tfType = 'azurerm_role_definition';
+
   @override
   Set<String> get sensitiveFields => _azurermRoleDefinitionSensitive;
 
   /// A reference to the `azurerm_role_definition` this data source reads, for
   /// arguments typed `RefTo<AzurermRoleDefinition>`.
-  RefTo<AzurermRoleDefinition> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermRoleDefinition> get ref => refAs<AzurermRoleDefinition>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

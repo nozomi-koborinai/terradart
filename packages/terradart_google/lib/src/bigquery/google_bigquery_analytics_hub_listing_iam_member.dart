@@ -37,9 +37,6 @@ final class BigqueryAnalyticsHubListingIamMemberCondition {
 
 /// Factory wrapper for `google_bigquery_analytics_hub_listing_iam_member`.
 final class GoogleBigqueryAnalyticsHubListingIamMember extends Resource {
-  static const String tfType =
-      'google_bigquery_analytics_hub_listing_iam_member';
-
   GoogleBigqueryAnalyticsHubListingIamMember(
     super.localName, {
     TfArg<String>? dataExchangeId,
@@ -67,6 +64,9 @@ final class GoogleBigqueryAnalyticsHubListingIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType =
+      'google_bigquery_analytics_hub_listing_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

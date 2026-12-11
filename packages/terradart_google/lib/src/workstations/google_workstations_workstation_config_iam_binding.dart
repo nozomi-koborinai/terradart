@@ -45,9 +45,6 @@ final class WorkstationsWorkstationConfigIamBindingCondition {
 /// Deferred with the never_apply workstation cluster (no apply-smoke
 /// quickstart).
 final class GoogleWorkstationsWorkstationConfigIamBinding extends Resource {
-  static const String tfType =
-      'google_workstations_workstation_config_iam_binding';
-
   GoogleWorkstationsWorkstationConfigIamBinding(
     super.localName, {
     TfArg<String>? workstationClusterId,
@@ -78,6 +75,9 @@ final class GoogleWorkstationsWorkstationConfigIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType =
+      'google_workstations_workstation_config_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

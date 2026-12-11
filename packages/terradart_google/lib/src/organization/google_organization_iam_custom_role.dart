@@ -14,8 +14,6 @@ const Set<String> _googleOrganizationIamCustomRoleSensitive = <String>{};
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleOrganizationIamCustomRole extends Resource {
-  static const String tfType = 'google_organization_iam_custom_role';
-
   GoogleOrganizationIamCustomRole(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -41,6 +39,8 @@ final class GoogleOrganizationIamCustomRole extends Resource {
            'title': title,
          },
        );
+
+  static const String tfType = 'google_organization_iam_custom_role';
 
   @override
   Set<String> get sensitiveFields => _googleOrganizationIamCustomRoleSensitive;

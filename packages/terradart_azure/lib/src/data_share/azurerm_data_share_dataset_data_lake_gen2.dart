@@ -83,8 +83,6 @@ final class DataShareDatasetDataLakeGen2FolderPath
 ///
 /// Manages a Data Share Data Lake Gen2 Dataset.
 final class AzurermDataShareDatasetDataLakeGen2 extends Resource {
-  static const String tfType = 'azurerm_data_share_dataset_data_lake_gen2';
-
   AzurermDataShareDatasetDataLakeGen2(
     super.localName, {
     DataShareDatasetDataLakeGen2Path? path,
@@ -106,6 +104,8 @@ final class AzurermDataShareDatasetDataLakeGen2 extends Resource {
            'storage_account_id': storageAccountId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'azurerm_data_share_dataset_data_lake_gen2';
 
   @override
   Set<String> get sensitiveFields =>

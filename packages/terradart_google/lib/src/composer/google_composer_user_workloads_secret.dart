@@ -30,8 +30,6 @@ const Set<String> _googleComposerUserWorkloadsSecretSensitive = <String>{
 /// );
 /// ```
 final class GoogleComposerUserWorkloadsSecret extends Resource {
-  static const String tfType = 'google_composer_user_workloads_secret';
-
   GoogleComposerUserWorkloadsSecret(
     super.localName, {
     required TfArg<String> name,
@@ -55,6 +53,8 @@ final class GoogleComposerUserWorkloadsSecret extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_composer_user_workloads_secret';
 
   @override
   Set<String> get sensitiveFields =>

@@ -37,8 +37,6 @@ final class IotThingGroupAttributePayload {
 
 /// Factory wrapper for `aws_iot_thing_group`.
 final class AwsIotThingGroup extends Resource {
-  static const String tfType = 'aws_iot_thing_group';
-
   AwsIotThingGroup(
     super.localName, {
     required TfArg<String> name,
@@ -61,6 +59,8 @@ final class AwsIotThingGroup extends Resource {
              'properties': TfArg.literal(properties.encode()),
          },
        );
+
+  static const String tfType = 'aws_iot_thing_group';
 
   @override
   Set<String> get sensitiveFields => _awsIotThingGroupSensitive;

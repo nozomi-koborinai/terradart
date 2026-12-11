@@ -109,8 +109,6 @@ extension type const ZoneSubscriptionRatePlanId._(TfArg<String> _)
 ///
 /// - `Billing Read` - `Billing Write`
 final class CloudflareZoneSubscription extends Resource {
-  static const String tfType = 'cloudflare_zone_subscription';
-
   CloudflareZoneSubscription(
     super.localName, {
     ZoneSubscriptionFrequency? frequency,
@@ -128,6 +126,8 @@ final class CloudflareZoneSubscription extends Resource {
            if (ratePlan != null) 'rate_plan': TfArg.literal(ratePlan.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_zone_subscription';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZoneSubscriptionSensitive;

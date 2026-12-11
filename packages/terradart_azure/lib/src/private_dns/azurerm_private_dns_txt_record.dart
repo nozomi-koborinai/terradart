@@ -22,8 +22,6 @@ final class PrivateDnsTxtRecord {
 ///
 /// Enables you to manage DNS TXT Records within Azure Private DNS.
 final class AzurermPrivateDnsTxtRecord extends Resource {
-  static const String tfType = 'azurerm_private_dns_txt_record';
-
   AzurermPrivateDnsTxtRecord(
     super.localName, {
     required TfArg<String> name,
@@ -45,6 +43,8 @@ final class AzurermPrivateDnsTxtRecord extends Resource {
            'record': TfArg.literal([for (final e in record) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_private_dns_txt_record';
 
   @override
   Set<String> get sensitiveFields => _azurermPrivateDnsTxtRecordSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsSsmMaintenanceWindowSensitive = <String>{};
 
 /// Factory wrapper for `aws_ssm_maintenance_window`.
 final class AwsSsmMaintenanceWindow extends Resource {
-  static const String tfType = 'aws_ssm_maintenance_window';
-
   AwsSsmMaintenanceWindow(
     super.localName, {
     TfArg<bool>? allowUnassociatedTargets,
@@ -46,6 +44,8 @@ final class AwsSsmMaintenanceWindow extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_ssm_maintenance_window';
 
   @override
   Set<String> get sensitiveFields => _awsSsmMaintenanceWindowSensitive;

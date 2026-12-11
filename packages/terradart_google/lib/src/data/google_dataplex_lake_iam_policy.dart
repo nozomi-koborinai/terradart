@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dataplex/google_dataplex_lake_iam_policy.dart';
 
 /// Sensitive field paths for `google_dataplex_lake_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleDataplexLakeIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleDataplexLakeIamPolicy extends Data {
-  static const String tfType = 'google_dataplex_lake_iam_policy';
-
   DataGoogleDataplexLakeIamPolicy(
     super.localName, {
     required TfArg<String> lake,
@@ -26,13 +25,15 @@ final class DataGoogleDataplexLakeIamPolicy extends Data {
          argMap: {'lake': lake, 'location': ?location, 'project': ?project},
        );
 
+  static const String tfType = 'google_dataplex_lake_iam_policy';
+
   @override
   Set<String> get sensitiveFields => _googleDataplexLakeIamPolicySensitive;
 
   /// A reference to the `google_dataplex_lake_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleDataplexLakeIamPolicy>`.
   RefTo<GoogleDataplexLakeIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleDataplexLakeIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

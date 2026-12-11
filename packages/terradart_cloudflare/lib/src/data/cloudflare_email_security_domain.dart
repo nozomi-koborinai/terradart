@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../email/cloudflare_email_security_domain.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../email/cloudflare_email_security_domain.dart';
 
 /// Sensitive field paths for `cloudflare_email_security_domain`.
 const Set<String> _cloudflareEmailSecurityDomainSensitive = <String>{};
@@ -195,8 +196,6 @@ extension type const DataEmailSecurityDomainFilterStatus._(TfArg<String> _)
 ///
 /// - `Cloud Email Security: Read` - `Cloud Email Security: Write`
 final class DataCloudflareEmailSecurityDomain extends Data {
-  static const String tfType = 'cloudflare_email_security_domain';
-
   DataCloudflareEmailSecurityDomain(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -214,13 +213,15 @@ final class DataCloudflareEmailSecurityDomain extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_email_security_domain';
+
   @override
   Set<String> get sensitiveFields => _cloudflareEmailSecurityDomainSensitive;
 
   /// A reference to the `cloudflare_email_security_domain` this data source reads, for
   /// arguments typed `RefTo<CloudflareEmailSecurityDomain>`.
   RefTo<CloudflareEmailSecurityDomain> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareEmailSecurityDomain>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

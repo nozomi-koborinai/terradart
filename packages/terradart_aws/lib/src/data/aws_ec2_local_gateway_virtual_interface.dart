@@ -28,8 +28,6 @@ final class DataEc2LocalGatewayVirtualInterfaceFilter {
 
 /// Factory wrapper for `aws_ec2_local_gateway_virtual_interface`.
 final class DataAwsEc2LocalGatewayVirtualInterface extends Data {
-  static const String tfType = 'aws_ec2_local_gateway_virtual_interface';
-
   DataAwsEc2LocalGatewayVirtualInterface(
     super.localName, {
     TfArg<String>? region,
@@ -47,6 +45,8 @@ final class DataAwsEc2LocalGatewayVirtualInterface extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ec2_local_gateway_virtual_interface';
 
   @override
   Set<String> get sensitiveFields =>

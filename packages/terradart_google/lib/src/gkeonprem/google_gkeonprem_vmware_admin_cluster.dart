@@ -641,8 +641,6 @@ final class GkeonpremVmwareAdminClusterVcenter {
 ///
 /// Enable `gkeonprem.googleapis.com` before apply.
 final class GoogleGkeonpremVmwareAdminCluster extends Resource {
-  static const String tfType = 'google_gkeonprem_vmware_admin_cluster';
-
   GoogleGkeonpremVmwareAdminCluster(
     super.localName, {
     required TfArg<String> name,
@@ -704,6 +702,8 @@ final class GoogleGkeonpremVmwareAdminCluster extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gkeonprem_vmware_admin_cluster';
 
   @override
   Set<String> get sensitiveFields =>

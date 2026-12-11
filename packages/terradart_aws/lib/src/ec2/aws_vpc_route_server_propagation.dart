@@ -7,8 +7,6 @@ const Set<String> _awsVpcRouteServerPropagationSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpc_route_server_propagation`.
 final class AwsVpcRouteServerPropagation extends Resource {
-  static const String tfType = 'aws_vpc_route_server_propagation';
-
   AwsVpcRouteServerPropagation(
     super.localName, {
     TfArg<String>? region,
@@ -26,6 +24,8 @@ final class AwsVpcRouteServerPropagation extends Resource {
            'route_table_id': routeTableId,
          },
        );
+
+  static const String tfType = 'aws_vpc_route_server_propagation';
 
   @override
   Set<String> get sensitiveFields => _awsVpcRouteServerPropagationSensitive;

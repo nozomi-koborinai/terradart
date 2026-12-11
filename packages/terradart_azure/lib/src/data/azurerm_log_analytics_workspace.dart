@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../log_analytics/azurerm_log_analytics_workspace.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -15,8 +16,6 @@ const Set<String> _azurermLogAnalyticsWorkspaceSensitive = <String>{
 /// Use this data source to access information about an existing Log Analytics
 /// (formally Operational Insights) Workspace.
 final class DataAzurermLogAnalyticsWorkspace extends Data {
-  static const String tfType = 'azurerm_log_analytics_workspace';
-
   DataAzurermLogAnalyticsWorkspace(
     super.localName, {
     required TfArg<String> name,
@@ -32,13 +31,15 @@ final class DataAzurermLogAnalyticsWorkspace extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_log_analytics_workspace';
+
   @override
   Set<String> get sensitiveFields => _azurermLogAnalyticsWorkspaceSensitive;
 
   /// A reference to the `azurerm_log_analytics_workspace` this data source reads, for
   /// arguments typed `RefTo<AzurermLogAnalyticsWorkspace>`.
   RefTo<AzurermLogAnalyticsWorkspace> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermLogAnalyticsWorkspace>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

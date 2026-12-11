@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_iam_role_policies`.
@@ -8,8 +9,6 @@ const Set<String> _awsIamRolePoliciesSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_role_policies`.
 final class DataAwsIamRolePolicies extends Data {
-  static const String tfType = 'aws_iam_role_policies';
-
   DataAwsIamRolePolicies(
     super.localName, {
     required RefTo<AwsIamRole> roleName,
@@ -20,6 +19,8 @@ final class DataAwsIamRolePolicies extends Data {
          terraformType: tfType,
          argMap: {'role_name': roleName.encodeAs('name')},
        );
+
+  static const String tfType = 'aws_iam_role_policies';
 
   @override
   Set<String> get sensitiveFields => _awsIamRolePoliciesSensitive;

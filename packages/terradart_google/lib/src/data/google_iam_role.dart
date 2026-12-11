@@ -10,8 +10,6 @@ const Set<String> _googleIamRoleSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleIamRole extends Data {
-  static const String tfType = 'google_iam_role';
-
   DataGoogleIamRole(
     super.localName, {
     required TfArg<String> name,
@@ -19,6 +17,8 @@ final class DataGoogleIamRole extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name});
+
+  static const String tfType = 'google_iam_role';
 
   @override
   Set<String> get sensitiveFields => _googleIamRoleSensitive;

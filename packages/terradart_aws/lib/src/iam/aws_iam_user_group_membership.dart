@@ -7,8 +7,6 @@ const Set<String> _awsIamUserGroupMembershipSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_user_group_membership`.
 final class AwsIamUserGroupMembership extends Resource {
-  static const String tfType = 'aws_iam_user_group_membership';
-
   AwsIamUserGroupMembership(
     super.localName, {
     required TfArg<List<String>> groups,
@@ -18,6 +16,8 @@ final class AwsIamUserGroupMembership extends Resource {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'groups': groups, 'user': user});
+
+  static const String tfType = 'aws_iam_user_group_membership';
 
   @override
   Set<String> get sensitiveFields => _awsIamUserGroupMembershipSensitive;

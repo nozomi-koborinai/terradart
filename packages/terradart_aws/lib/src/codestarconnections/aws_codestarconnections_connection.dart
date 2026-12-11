@@ -117,8 +117,6 @@ final class CodestarconnectionsConnectionHostProviderType
 
 /// Factory wrapper for `aws_codestarconnections_connection`.
 final class AwsCodestarconnectionsConnection extends Resource {
-  static const String tfType = 'aws_codestarconnections_connection';
-
   AwsCodestarconnectionsConnection(
     super.localName, {
     CodestarconnectionsConnectionHost? host,
@@ -138,6 +136,8 @@ final class AwsCodestarconnectionsConnection extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_codestarconnections_connection';
 
   @override
   Set<String> get sensitiveFields => _awsCodestarconnectionsConnectionSensitive;

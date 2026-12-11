@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../codecatalyst/aws_codecatalyst_dev_environment.dart';
 
 /// Sensitive field paths for `aws_codecatalyst_dev_environment`.
@@ -19,8 +20,6 @@ final class DataCodecatalystDevEnvironmentRepositories {
 
 /// Factory wrapper for `aws_codecatalyst_dev_environment`.
 final class DataAwsCodecatalystDevEnvironment extends Data {
-  static const String tfType = 'aws_codecatalyst_dev_environment';
-
   DataAwsCodecatalystDevEnvironment(
     super.localName, {
     TfArg<String>? alias,
@@ -51,13 +50,15 @@ final class DataAwsCodecatalystDevEnvironment extends Data {
          },
        );
 
+  static const String tfType = 'aws_codecatalyst_dev_environment';
+
   @override
   Set<String> get sensitiveFields => _awsCodecatalystDevEnvironmentSensitive;
 
   /// A reference to the `aws_codecatalyst_dev_environment` this data source reads, for
   /// arguments typed `RefTo<AwsCodecatalystDevEnvironment>`.
   RefTo<AwsCodecatalystDevEnvironment> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsCodecatalystDevEnvironment>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

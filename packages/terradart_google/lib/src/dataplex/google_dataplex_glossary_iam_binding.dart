@@ -40,8 +40,6 @@ final class DataplexGlossaryIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleDataplexGlossaryIamMember] for additive grants.
 final class GoogleDataplexGlossaryIamBinding extends Resource {
-  static const String tfType = 'google_dataplex_glossary_iam_binding';
-
   GoogleDataplexGlossaryIamBinding(
     super.localName, {
     required RefTo<GoogleDataplexGlossary> glossary,
@@ -66,6 +64,8 @@ final class GoogleDataplexGlossaryIamBinding extends Resource {
            'project': ?(project ?? glossary.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataplex_glossary_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexGlossaryIamBindingSensitive;

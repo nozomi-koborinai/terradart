@@ -7,8 +7,6 @@ const Set<String> _awsEksAddonVersionSensitive = <String>{};
 
 /// Factory wrapper for `aws_eks_addon_version`.
 final class DataAwsEksAddonVersion extends Data {
-  static const String tfType = 'aws_eks_addon_version';
-
   DataAwsEksAddonVersion(
     super.localName, {
     required TfArg<String> addonName,
@@ -27,6 +25,8 @@ final class DataAwsEksAddonVersion extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_eks_addon_version';
 
   @override
   Set<String> get sensitiveFields => _awsEksAddonVersionSensitive;

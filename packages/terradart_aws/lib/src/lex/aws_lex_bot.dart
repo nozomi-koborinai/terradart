@@ -142,8 +142,6 @@ final class LexBotIntent {
 
 /// Factory wrapper for `aws_lex_bot`.
 final class AwsLexBot extends Resource {
-  static const String tfType = 'aws_lex_bot';
-
   AwsLexBot(
     super.localName, {
     required TfArg<bool> childDirected,
@@ -188,6 +186,8 @@ final class AwsLexBot extends Resource {
            'intent': TfArg.literal([for (final e in intent) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_lex_bot';
 
   @override
   Set<String> get sensitiveFields => _awsLexBotSensitive;

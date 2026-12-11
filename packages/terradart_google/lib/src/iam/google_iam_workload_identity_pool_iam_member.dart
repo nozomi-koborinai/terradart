@@ -36,8 +36,6 @@ final class IamWorkloadIdentityPoolIamMemberCondition {
 
 /// Factory wrapper for `google_iam_workload_identity_pool_iam_member`.
 final class GoogleIamWorkloadIdentityPoolIamMember extends Resource {
-  static const String tfType = 'google_iam_workload_identity_pool_iam_member';
-
   GoogleIamWorkloadIdentityPoolIamMember(
     super.localName, {
     required RefTo<GoogleIamWorkloadIdentityPool> workloadIdentityPool,
@@ -62,6 +60,8 @@ final class GoogleIamWorkloadIdentityPoolIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_iam_workload_identity_pool_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

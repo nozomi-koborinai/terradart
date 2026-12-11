@@ -9,9 +9,6 @@ _azurermSentinelDataConnectorMicrosoftThreatIntelligenceSensitive = <String>{};
 /// Factory wrapper for `azurerm_sentinel_data_connector_microsoft_threat_intelligence`.
 final class AzurermSentinelDataConnectorMicrosoftThreatIntelligence
     extends Resource {
-  static const String tfType =
-      'azurerm_sentinel_data_connector_microsoft_threat_intelligence';
-
   AzurermSentinelDataConnectorMicrosoftThreatIntelligence(
     super.localName, {
     required TfArg<String> logAnalyticsWorkspaceId,
@@ -32,6 +29,9 @@ final class AzurermSentinelDataConnectorMicrosoftThreatIntelligence
            'tenant_id': ?tenantId,
          },
        );
+
+  static const String tfType =
+      'azurerm_sentinel_data_connector_microsoft_threat_intelligence';
 
   @override
   Set<String> get sensitiveFields =>

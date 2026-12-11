@@ -10,8 +10,6 @@ const Set<String> _googleAgentRegistryEndpointSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleAgentRegistryEndpoint extends Data {
-  static const String tfType = 'google_agent_registry_endpoint';
-
   DataGoogleAgentRegistryEndpoint(
     super.localName, {
     TfArg<String>? endpointId,
@@ -30,6 +28,8 @@ final class DataGoogleAgentRegistryEndpoint extends Data {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_agent_registry_endpoint';
 
   @override
   Set<String> get sensitiveFields => _googleAgentRegistryEndpointSensitive;

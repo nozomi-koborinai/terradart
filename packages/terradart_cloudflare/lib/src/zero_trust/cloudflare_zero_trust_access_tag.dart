@@ -15,8 +15,6 @@ const Set<String> _cloudflareZeroTrustAccessTagSensitive = <String>{};
 /// `Access: Tags Read` - `Access: Tags Write` - `Zero Trust Read` - `Zero Trust
 /// Write`
 final class CloudflareZeroTrustAccessTag extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_access_tag';
-
   CloudflareZeroTrustAccessTag(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -29,6 +27,8 @@ final class CloudflareZeroTrustAccessTag extends Resource {
          terraformType: tfType,
          argMap: {'account_id': accountId.encodeAs('id'), 'name': name},
        );
+
+  static const String tfType = 'cloudflare_zero_trust_access_tag';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustAccessTagSensitive;

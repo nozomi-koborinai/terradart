@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_synthetics_runtime_version.dart'
     show DataAwsSyntheticsRuntimeVersion;
 export 'src/data/aws_synthetics_runtime_versions.dart'

@@ -220,8 +220,6 @@ extension type const MailmanagerIngressPointIpType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_mailmanager_ingress_point`.
 final class AwsMailmanagerIngressPoint extends Resource {
-  static const String tfType = 'aws_mailmanager_ingress_point';
-
   AwsMailmanagerIngressPoint(
     super.localName, {
     required TfArg<String> name,
@@ -259,6 +257,8 @@ final class AwsMailmanagerIngressPoint extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_mailmanager_ingress_point';
 
   @override
   Set<String> get sensitiveFields => _awsMailmanagerIngressPointSensitive;

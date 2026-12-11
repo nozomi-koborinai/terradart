@@ -9,9 +9,6 @@ _azurermSiteRecoveryVmwareReplicationPolicyAssociationSensitive = <String>{};
 /// Factory wrapper for `azurerm_site_recovery_vmware_replication_policy_association`.
 final class AzurermSiteRecoveryVmwareReplicationPolicyAssociation
     extends Resource {
-  static const String tfType =
-      'azurerm_site_recovery_vmware_replication_policy_association';
-
   AzurermSiteRecoveryVmwareReplicationPolicyAssociation(
     super.localName, {
     required TfArg<String> name,
@@ -29,6 +26,9 @@ final class AzurermSiteRecoveryVmwareReplicationPolicyAssociation
            'recovery_vault_id': recoveryVaultId,
          },
        );
+
+  static const String tfType =
+      'azurerm_site_recovery_vmware_replication_policy_association';
 
   @override
   Set<String> get sensitiveFields =>

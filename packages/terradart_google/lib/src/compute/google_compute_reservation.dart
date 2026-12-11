@@ -320,8 +320,6 @@ extension type const ComputeReservationInterface._(TfArg<String> _)
 /// [specificReservation] is required. Prefer [deleteAtTime] /
 /// [deleteAfterDuration] when experimenting outside CI.
 final class GoogleComputeReservation extends Resource {
-  static const String tfType = 'google_compute_reservation';
-
   GoogleComputeReservation(
     super.localName, {
     required TfArg<String> name,
@@ -364,6 +362,8 @@ final class GoogleComputeReservation extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_reservation';
 
   @override
   Set<String> get sensitiveFields => _googleComputeReservationSensitive;

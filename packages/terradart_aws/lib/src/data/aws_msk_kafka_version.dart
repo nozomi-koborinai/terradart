@@ -7,8 +7,6 @@ const Set<String> _awsMskKafkaVersionSensitive = <String>{};
 
 /// Factory wrapper for `aws_msk_kafka_version`.
 final class DataAwsMskKafkaVersion extends Data {
-  static const String tfType = 'aws_msk_kafka_version';
-
   DataAwsMskKafkaVersion(
     super.localName, {
     TfArg<List<String>>? preferredVersions,
@@ -25,6 +23,8 @@ final class DataAwsMskKafkaVersion extends Data {
            'version': ?version,
          },
        );
+
+  static const String tfType = 'aws_msk_kafka_version';
 
   @override
   Set<String> get sensitiveFields => _awsMskKafkaVersionSensitive;

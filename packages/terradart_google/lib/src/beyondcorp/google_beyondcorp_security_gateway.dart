@@ -238,8 +238,6 @@ final class BeyondcorpSecurityGatewayResourceOverride {
 /// Enable `beyondcorp.googleapis.com` via [GoogleProjectService] before
 /// apply.
 final class GoogleBeyondcorpSecurityGateway extends Resource {
-  static const String tfType = 'google_beyondcorp_security_gateway';
-
   GoogleBeyondcorpSecurityGateway(
     super.localName, {
     required TfArg<String> securityGatewayId,
@@ -274,6 +272,8 @@ final class GoogleBeyondcorpSecurityGateway extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_beyondcorp_security_gateway';
 
   @override
   Set<String> get sensitiveFields => _googleBeyondcorpSecurityGatewaySensitive;

@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_elasticache_cluster.dart' show DataAwsElasticacheCluster;
 export 'src/data/aws_elasticache_replication_group.dart'
     show DataAwsElasticacheReplicationGroup;

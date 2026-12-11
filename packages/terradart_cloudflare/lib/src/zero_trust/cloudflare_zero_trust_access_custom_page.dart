@@ -42,8 +42,6 @@ extension type const ZeroTrustAccessCustomPageType._(TfArg<String> _)
 /// - `Access: Custom Pages Read` - `Access: Custom Pages Write` - `Zero Trust
 /// Read` - `Zero Trust Write`
 final class CloudflareZeroTrustAccessCustomPage extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_access_custom_page';
-
   CloudflareZeroTrustAccessCustomPage(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -65,6 +63,8 @@ final class CloudflareZeroTrustAccessCustomPage extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_access_custom_page';
 
   @override
   Set<String> get sensitiveFields =>

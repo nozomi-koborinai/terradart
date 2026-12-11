@@ -65,8 +65,6 @@ extension type const ContainerRegistryWebhookStatus._(TfArg<String> _)
 ///
 /// Manages an Azure Container Registry Webhook.
 final class AzurermContainerRegistryWebhook extends Resource {
-  static const String tfType = 'azurerm_container_registry_webhook';
-
   AzurermContainerRegistryWebhook(
     super.localName, {
     required EnumList<ContainerRegistryWebhookActions> actions,
@@ -98,6 +96,8 @@ final class AzurermContainerRegistryWebhook extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_container_registry_webhook';
 
   @override
   Set<String> get sensitiveFields => _azurermContainerRegistryWebhookSensitive;

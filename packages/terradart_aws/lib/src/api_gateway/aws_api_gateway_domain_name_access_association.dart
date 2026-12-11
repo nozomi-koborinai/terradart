@@ -29,8 +29,6 @@ extension type const ApiGatewayDomainNameAccessAssociationSourceType._(
 
 /// Factory wrapper for `aws_api_gateway_domain_name_access_association`.
 final class AwsApiGatewayDomainNameAccessAssociation extends Resource {
-  static const String tfType = 'aws_api_gateway_domain_name_access_association';
-
   AwsApiGatewayDomainNameAccessAssociation(
     super.localName, {
     required TfArg<String> accessAssociationSource,
@@ -53,6 +51,8 @@ final class AwsApiGatewayDomainNameAccessAssociation extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_api_gateway_domain_name_access_association';
 
   @override
   Set<String> get sensitiveFields =>

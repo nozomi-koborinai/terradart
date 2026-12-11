@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/automation/azurerm_automation_account.dart'
     show
         AutomationAccountEncryption,

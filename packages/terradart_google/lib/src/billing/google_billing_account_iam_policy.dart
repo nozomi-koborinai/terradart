@@ -12,8 +12,6 @@ const Set<String> _googleBillingAccountIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleBillingAccountIamMember] for single-principal grants.
 final class GoogleBillingAccountIamPolicy extends Resource {
-  static const String tfType = 'google_billing_account_iam_policy';
-
   GoogleBillingAccountIamPolicy(
     super.localName, {
     required TfArg<String> billingAccountId,
@@ -29,6 +27,8 @@ final class GoogleBillingAccountIamPolicy extends Resource {
            'policy_data': policyData,
          },
        );
+
+  static const String tfType = 'google_billing_account_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleBillingAccountIamPolicySensitive;

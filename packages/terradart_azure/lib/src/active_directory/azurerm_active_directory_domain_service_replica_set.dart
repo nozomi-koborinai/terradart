@@ -12,9 +12,6 @@ const Set<String> _azurermActiveDirectoryDomainServiceReplicaSetSensitive =
 ///
 /// Manages a Replica Set for an Active Directory Domain Service.
 final class AzurermActiveDirectoryDomainServiceReplicaSet extends Resource {
-  static const String tfType =
-      'azurerm_active_directory_domain_service_replica_set';
-
   AzurermActiveDirectoryDomainServiceReplicaSet(
     super.localName, {
     required TfArg<String> domainServiceId,
@@ -32,6 +29,9 @@ final class AzurermActiveDirectoryDomainServiceReplicaSet extends Resource {
            'subnet_id': subnetId.encodeAs('id'),
          },
        );
+
+  static const String tfType =
+      'azurerm_active_directory_domain_service_replica_set';
 
   @override
   Set<String> get sensitiveFields =>

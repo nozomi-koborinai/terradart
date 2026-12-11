@@ -12,8 +12,6 @@ const Set<String> _googleFirebaseAiLogicPromptTemplateLockSensitive =
 /// resource is created, the template is locked. When this resource is deleted,
 /// the template is unlocked.
 final class GoogleFirebaseAiLogicPromptTemplateLock extends Resource {
-  static const String tfType = 'google_firebase_ai_logic_prompt_template_lock';
-
   GoogleFirebaseAiLogicPromptTemplateLock(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -35,6 +33,8 @@ final class GoogleFirebaseAiLogicPromptTemplateLock extends Resource {
            'template_id': templateId,
          },
        );
+
+  static const String tfType = 'google_firebase_ai_logic_prompt_template_lock';
 
   @override
   Set<String> get sensitiveFields =>

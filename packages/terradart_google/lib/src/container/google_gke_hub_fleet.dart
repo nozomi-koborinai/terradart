@@ -161,8 +161,6 @@ class GkeHubFleetDefaultClusterConfig {
 /// );
 /// ```
 final class GoogleGkeHubFleet extends Resource {
-  static const String tfType = 'google_gke_hub_fleet';
-
   GoogleGkeHubFleet(
     super.localName, {
     TfArg<String>? displayName,
@@ -183,6 +181,8 @@ final class GoogleGkeHubFleet extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_gke_hub_fleet';
 
   @override
   Set<String> get sensitiveFields => _googleGkeHubFleetSensitive;

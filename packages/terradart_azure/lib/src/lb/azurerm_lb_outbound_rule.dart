@@ -37,8 +37,6 @@ final class LbOutboundRuleFrontendIpConfiguration {
 ///
 /// Manages a Load Balancer Outbound Rule.
 final class AzurermLbOutboundRule extends Resource {
-  static const String tfType = 'azurerm_lb_outbound_rule';
-
   AzurermLbOutboundRule(
     super.localName, {
     TfArg<num>? allocatedOutboundPorts,
@@ -69,6 +67,8 @@ final class AzurermLbOutboundRule extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_lb_outbound_rule';
 
   @override
   Set<String> get sensitiveFields => _azurermLbOutboundRuleSensitive;

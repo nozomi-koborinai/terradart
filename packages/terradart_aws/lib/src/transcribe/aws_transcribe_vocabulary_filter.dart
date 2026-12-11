@@ -84,8 +84,6 @@ final class TranscribeVocabularyFilterTermsWords
 
 /// Factory wrapper for `aws_transcribe_vocabulary_filter`.
 final class AwsTranscribeVocabularyFilter extends Resource {
-  static const String tfType = 'aws_transcribe_vocabulary_filter';
-
   AwsTranscribeVocabularyFilter(
     super.localName, {
     required TfArg<String> languageCode,
@@ -107,6 +105,8 @@ final class AwsTranscribeVocabularyFilter extends Resource {
            'vocabulary_filter_name': vocabularyFilterName,
          },
        );
+
+  static const String tfType = 'aws_transcribe_vocabulary_filter';
 
   @override
   Set<String> get sensitiveFields => _awsTranscribeVocabularyFilterSensitive;

@@ -345,8 +345,6 @@ final class FsxWindowsFileSystemSelfManagedActiveDirectory {
 
 /// Factory wrapper for `aws_fsx_windows_file_system`.
 final class AwsFsxWindowsFileSystem extends Resource {
-  static const String tfType = 'aws_fsx_windows_file_system';
-
   AwsFsxWindowsFileSystem(
     super.localName, {
     FsxWindowsFileSystemActiveDirectory? activeDirectory,
@@ -408,6 +406,8 @@ final class AwsFsxWindowsFileSystem extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_fsx_windows_file_system';
 
   @override
   Set<String> get sensitiveFields => _awsFsxWindowsFileSystemSensitive;

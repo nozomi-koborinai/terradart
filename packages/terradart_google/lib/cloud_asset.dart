@@ -6,6 +6,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/cloud_asset/google_cloud_asset_folder_feed.dart'
     show
         CloudAssetFolderFeedCondition,

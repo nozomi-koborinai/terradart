@@ -20,8 +20,6 @@ const Set<String> _googleGkeBackupRestoreChannelSensitive = <String>{};
 /// - `destinationProject`: project restores are delivered to, in
 ///   `projects/{project}` form (bare project IDs are rejected).
 final class GoogleGkeBackupRestoreChannel extends Resource {
-  static const String tfType = 'google_gke_backup_restore_channel';
-
   GoogleGkeBackupRestoreChannel(
     super.localName, {
     required TfArg<String> name,
@@ -45,6 +43,8 @@ final class GoogleGkeBackupRestoreChannel extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gke_backup_restore_channel';
 
   @override
   Set<String> get sensitiveFields => _googleGkeBackupRestoreChannelSensitive;

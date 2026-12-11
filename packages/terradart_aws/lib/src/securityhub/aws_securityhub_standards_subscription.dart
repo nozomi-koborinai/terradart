@@ -7,8 +7,6 @@ const Set<String> _awsSecurityhubStandardsSubscriptionSensitive = <String>{};
 
 /// Factory wrapper for `aws_securityhub_standards_subscription`.
 final class AwsSecurityhubStandardsSubscription extends Resource {
-  static const String tfType = 'aws_securityhub_standards_subscription';
-
   AwsSecurityhubStandardsSubscription(
     super.localName, {
     TfArg<String>? region,
@@ -21,6 +19,8 @@ final class AwsSecurityhubStandardsSubscription extends Resource {
          terraformType: tfType,
          argMap: {'region': ?region, 'standards_arn': standardsArn},
        );
+
+  static const String tfType = 'aws_securityhub_standards_subscription';
 
   @override
   Set<String> get sensitiveFields =>

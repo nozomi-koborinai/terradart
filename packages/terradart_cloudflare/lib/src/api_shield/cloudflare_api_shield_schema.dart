@@ -49,8 +49,6 @@ extension type const ApiShieldSchemaValidationEnabled._(TfArg<String> _)
 /// - `Account API Gateway` - `Account API Gateway Read` - `Domain API Gateway`
 /// - `Domain API Gateway Read`
 final class CloudflareApiShieldSchema extends Resource {
-  static const String tfType = 'cloudflare_api_shield_schema';
-
   CloudflareApiShieldSchema(
     super.localName, {
     required TfArg<String> file,
@@ -76,6 +74,8 @@ final class CloudflareApiShieldSchema extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_api_shield_schema';
 
   @override
   Set<String> get sensitiveFields => _cloudflareApiShieldSchemaSensitive;

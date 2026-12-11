@@ -1094,8 +1094,6 @@ extension type const SagemakerSpaceSharingType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_sagemaker_space`.
 final class AwsSagemakerSpace extends Resource {
-  static const String tfType = 'aws_sagemaker_space';
-
   AwsSagemakerSpace(
     super.localName, {
     required TfArg<String> domainId,
@@ -1128,6 +1126,8 @@ final class AwsSagemakerSpace extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_space';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerSpaceSensitive;

@@ -2,7 +2,6 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show GoogleComputeBackendService, IamPrincipal;
 
@@ -35,8 +34,6 @@ final class ComputeBackendServiceIamMemberCondition {
 
 /// Factory wrapper for `google_compute_backend_service_iam_member`.
 final class GoogleComputeBackendServiceIamMember extends Resource {
-  static const String tfType = 'google_compute_backend_service_iam_member';
-
   GoogleComputeBackendServiceIamMember(
     super.localName, {
     required IamPrincipal member,
@@ -59,6 +56,8 @@ final class GoogleComputeBackendServiceIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_compute_backend_service_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

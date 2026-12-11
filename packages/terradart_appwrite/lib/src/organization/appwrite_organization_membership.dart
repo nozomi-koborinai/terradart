@@ -84,8 +84,6 @@ final class OrganizationMembershipUserIdOrEmailChoice
 /// address that belongs to no Appwrite account, Appwrite creates one;
 /// destroying the membership does not delete that account.
 final class AppwriteOrganizationMembership extends Resource {
-  static const String tfType = 'appwrite_organization_membership';
-
   AppwriteOrganizationMembership(
     super.localName, {
     required OrganizationMembershipUserIdOrEmail userIdOrEmail,
@@ -105,6 +103,8 @@ final class AppwriteOrganizationMembership extends Resource {
            'roles': roles,
          },
        );
+
+  static const String tfType = 'appwrite_organization_membership';
 
   @override
   Set<String> get sensitiveFields => _appwriteOrganizationMembershipSensitive;

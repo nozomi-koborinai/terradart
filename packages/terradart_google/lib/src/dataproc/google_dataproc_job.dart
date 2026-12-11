@@ -369,8 +369,6 @@ final class DataprocJobSparksqlConfig {
 /// `pyspark_config`, …) plus [placement]. Enable `dataproc.googleapis.com`
 /// before apply.
 final class GoogleDataprocJob extends Resource {
-  static const String tfType = 'google_dataproc_job';
-
   GoogleDataprocJob(
     super.localName, {
     TfArg<String>? region,
@@ -423,6 +421,8 @@ final class GoogleDataprocJob extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataproc_job';
 
   @override
   Set<String> get sensitiveFields => _googleDataprocJobSensitive;

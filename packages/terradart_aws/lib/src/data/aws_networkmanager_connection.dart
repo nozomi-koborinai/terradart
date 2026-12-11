@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../networkmanager/aws_networkmanager_connection.dart';
 
 /// Sensitive field paths for `aws_networkmanager_connection`.
@@ -8,8 +9,6 @@ const Set<String> _awsNetworkmanagerConnectionSensitive = <String>{};
 
 /// Factory wrapper for `aws_networkmanager_connection`.
 final class DataAwsNetworkmanagerConnection extends Data {
-  static const String tfType = 'aws_networkmanager_connection';
-
   DataAwsNetworkmanagerConnection(
     super.localName, {
     required TfArg<String> connectionId,
@@ -27,13 +26,15 @@ final class DataAwsNetworkmanagerConnection extends Data {
          },
        );
 
+  static const String tfType = 'aws_networkmanager_connection';
+
   @override
   Set<String> get sensitiveFields => _awsNetworkmanagerConnectionSensitive;
 
   /// A reference to the `aws_networkmanager_connection` this data source reads, for
   /// arguments typed `RefTo<AwsNetworkmanagerConnection>`.
   RefTo<AwsNetworkmanagerConnection> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsNetworkmanagerConnection>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -7,8 +7,6 @@ const Set<String> _awsInspectorRulesPackagesSensitive = <String>{};
 
 /// Factory wrapper for `aws_inspector_rules_packages`.
 final class DataAwsInspectorRulesPackages extends Data {
-  static const String tfType = 'aws_inspector_rules_packages';
-
   DataAwsInspectorRulesPackages(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsInspectorRulesPackages extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_inspector_rules_packages';
 
   @override
   Set<String> get sensitiveFields => _awsInspectorRulesPackagesSensitive;

@@ -281,8 +281,6 @@ class DnsManagedZoneCloudLoggingConfig {
 /// );
 /// ```
 final class GoogleDnsManagedZone extends Resource {
-  static const String tfType = 'google_dns_managed_zone';
-
   GoogleDnsManagedZone(
     super.localName, {
     required TfArg<String> name,
@@ -327,6 +325,8 @@ final class GoogleDnsManagedZone extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dns_managed_zone';
 
   @override
   Set<String> get sensitiveFields => _googleDnsManagedZoneSensitive;

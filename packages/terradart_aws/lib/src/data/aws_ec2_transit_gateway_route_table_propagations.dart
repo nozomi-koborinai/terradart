@@ -29,9 +29,6 @@ final class DataEc2TransitGatewayRouteTablePropagationsFilter {
 
 /// Factory wrapper for `aws_ec2_transit_gateway_route_table_propagations`.
 final class DataAwsEc2TransitGatewayRouteTablePropagations extends Data {
-  static const String tfType =
-      'aws_ec2_transit_gateway_route_table_propagations';
-
   DataAwsEc2TransitGatewayRouteTablePropagations(
     super.localName, {
     TfArg<String>? region,
@@ -49,6 +46,9 @@ final class DataAwsEc2TransitGatewayRouteTablePropagations extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType =
+      'aws_ec2_transit_gateway_route_table_propagations';
 
   @override
   Set<String> get sensitiveFields =>

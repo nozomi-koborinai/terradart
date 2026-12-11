@@ -7,8 +7,6 @@ const Set<String> _awsCloudfrontOriginAccessIdentitySensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudfront_origin_access_identity`.
 final class AwsCloudfrontOriginAccessIdentity extends Resource {
-  static const String tfType = 'aws_cloudfront_origin_access_identity';
-
   AwsCloudfrontOriginAccessIdentity(
     super.localName, {
     TfArg<String>? comment,
@@ -17,6 +15,8 @@ final class AwsCloudfrontOriginAccessIdentity extends Resource {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'comment': ?comment});
+
+  static const String tfType = 'aws_cloudfront_origin_access_identity';
 
   @override
   Set<String> get sensitiveFields =>

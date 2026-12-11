@@ -50,9 +50,6 @@ extension type const SccManagementOrganizationEventThreatDetectionCustomModuleEn
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleSccManagementOrganizationEventThreatDetectionCustomModule
     extends Resource {
-  static const String tfType =
-      'google_scc_management_organization_event_threat_detection_custom_module';
-
   GoogleSccManagementOrganizationEventThreatDetectionCustomModule(
     super.localName, {
     TfArg<String>? config,
@@ -79,6 +76,9 @@ final class GoogleSccManagementOrganizationEventThreatDetectionCustomModule
            'type': ?type,
          },
        );
+
+  static const String tfType =
+      'google_scc_management_organization_event_threat_detection_custom_module';
 
   @override
   Set<String> get sensitiveFields =>

@@ -100,8 +100,6 @@ extension type const DevTestLinuxVirtualMachineProtocol._(TfArg<String> _)
 ///
 /// Manages a Linux Virtual Machine within a Dev Test Lab.
 final class AzurermDevTestLinuxVirtualMachine extends Resource {
-  static const String tfType = 'azurerm_dev_test_linux_virtual_machine';
-
   AzurermDevTestLinuxVirtualMachine(
     super.localName, {
     TfArg<bool>? allowClaim,
@@ -153,6 +151,8 @@ final class AzurermDevTestLinuxVirtualMachine extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_dev_test_linux_virtual_machine';
 
   @override
   Set<String> get sensitiveFields =>

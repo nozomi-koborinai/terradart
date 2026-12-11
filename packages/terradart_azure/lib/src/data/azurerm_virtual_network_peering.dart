@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../network/azurerm_virtual_network_peering.dart';
+
 import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
+import '../network/azurerm_virtual_network_peering.dart';
 
 /// Sensitive field paths for `azurerm_virtual_network_peering`.
 const Set<String> _azurermVirtualNetworkPeeringSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_virtual_network_peering`.
 final class DataAzurermVirtualNetworkPeering extends Data {
-  static const String tfType = 'azurerm_virtual_network_peering';
-
   DataAzurermVirtualNetworkPeering(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataAzurermVirtualNetworkPeering extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_virtual_network_peering';
+
   @override
   Set<String> get sensitiveFields => _azurermVirtualNetworkPeeringSensitive;
 
   /// A reference to the `azurerm_virtual_network_peering` this data source reads, for
   /// arguments typed `RefTo<AzurermVirtualNetworkPeering>`.
   RefTo<AzurermVirtualNetworkPeering> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermVirtualNetworkPeering>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

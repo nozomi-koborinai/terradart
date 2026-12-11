@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_zero_trust_tunnel_cloudflareds`.
@@ -47,8 +48,6 @@ extension type const DataZeroTrustTunnelCloudflaredsStatus._(TfArg<String> _)
 /// `Connectivity Directory Admin` - `Connectivity Directory Bind` -
 /// `Connectivity Directory Read`
 final class DataCloudflareZeroTrustTunnelCloudflareds extends Data {
-  static const String tfType = 'cloudflare_zero_trust_tunnel_cloudflareds';
-
   DataCloudflareZeroTrustTunnelCloudflareds(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -81,6 +80,8 @@ final class DataCloudflareZeroTrustTunnelCloudflareds extends Data {
            'was_inactive_at': ?wasInactiveAt,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_tunnel_cloudflareds';
 
   @override
   Set<String> get sensitiveFields =>

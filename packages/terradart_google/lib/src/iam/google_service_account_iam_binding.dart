@@ -41,8 +41,6 @@ final class ServiceAccountIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleServiceAccountIamMember] for additive grants.
 final class GoogleServiceAccountIamBinding extends Resource {
-  static const String tfType = 'google_service_account_iam_binding';
-
   GoogleServiceAccountIamBinding(
     super.localName, {
     required RefTo<GoogleServiceAccount> serviceAccount,
@@ -63,6 +61,8 @@ final class GoogleServiceAccountIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_service_account_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleServiceAccountIamBindingSensitive;

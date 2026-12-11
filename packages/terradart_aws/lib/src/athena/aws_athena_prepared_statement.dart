@@ -7,8 +7,6 @@ const Set<String> _awsAthenaPreparedStatementSensitive = <String>{};
 
 /// Factory wrapper for `aws_athena_prepared_statement`.
 final class AwsAthenaPreparedStatement extends Resource {
-  static const String tfType = 'aws_athena_prepared_statement';
-
   AwsAthenaPreparedStatement(
     super.localName, {
     TfArg<String>? description,
@@ -30,6 +28,8 @@ final class AwsAthenaPreparedStatement extends Resource {
            'workgroup': workgroup,
          },
        );
+
+  static const String tfType = 'aws_athena_prepared_statement';
 
   @override
   Set<String> get sensitiveFields => _awsAthenaPreparedStatementSensitive;

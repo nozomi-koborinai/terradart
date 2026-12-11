@@ -57,8 +57,6 @@ final class ContainerAnalysisNoteIamMemberCondition {
 /// );
 /// ```
 final class GoogleContainerAnalysisNoteIamMember extends Resource {
-  static const String tfType = 'google_container_analysis_note_iam_member';
-
   GoogleContainerAnalysisNoteIamMember(
     super.localName, {
     required RefTo<GoogleContainerAnalysisNote> note,
@@ -81,6 +79,8 @@ final class GoogleContainerAnalysisNoteIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_container_analysis_note_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

@@ -567,8 +567,6 @@ extension type const MonitorAutoscaleSettingType._(TfArg<String> _)
 /// Manages an AutoScale Setting which can be applied to Virtual Machine Scale
 /// Sets, App Services and other scalable resources.
 final class AzurermMonitorAutoscaleSetting extends Resource {
-  static const String tfType = 'azurerm_monitor_autoscale_setting';
-
   AzurermMonitorAutoscaleSetting(
     super.localName, {
     TfArg<bool>? enabled,
@@ -600,6 +598,8 @@ final class AzurermMonitorAutoscaleSetting extends Resource {
            'profile': TfArg.literal([for (final e in profile) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_monitor_autoscale_setting';
 
   @override
   Set<String> get sensitiveFields => _azurermMonitorAutoscaleSettingSensitive;

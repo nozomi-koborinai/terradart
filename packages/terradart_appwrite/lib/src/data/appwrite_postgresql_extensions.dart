@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../postgresql/appwrite_postgresql_database.dart'
     show AppwritePostgresqlDatabase;
 import '../project/appwrite_project.dart' show AppwriteProject;
@@ -13,8 +14,6 @@ const Set<String> _appwritePostgresqlExtensionsSensitive = <String>{};
 /// Lists the extensions installed on, and available to, a dedicated Appwrite
 /// PostgreSQL database.
 final class DataAppwritePostgresqlExtensions extends Data {
-  static const String tfType = 'appwrite_postgresql_extensions';
-
   DataAppwritePostgresqlExtensions(
     super.localName, {
     required RefTo<AppwritePostgresqlDatabase> databaseId,
@@ -29,6 +28,8 @@ final class DataAppwritePostgresqlExtensions extends Data {
            'project_id': ?projectId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'appwrite_postgresql_extensions';
 
   @override
   Set<String> get sensitiveFields => _appwritePostgresqlExtensionsSensitive;

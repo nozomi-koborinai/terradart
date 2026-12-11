@@ -9,8 +9,6 @@ const Set<String> _azurermAdvancedThreatProtectionSensitive = <String>{};
 ///
 /// Manages a resource's Advanced Threat Protection setting.
 final class AzurermAdvancedThreatProtection extends Resource {
-  static const String tfType = 'azurerm_advanced_threat_protection';
-
   AzurermAdvancedThreatProtection(
     super.localName, {
     required TfArg<bool> enabled,
@@ -23,6 +21,8 @@ final class AzurermAdvancedThreatProtection extends Resource {
          terraformType: tfType,
          argMap: {'enabled': enabled, 'target_resource_id': targetResourceId},
        );
+
+  static const String tfType = 'azurerm_advanced_threat_protection';
 
   @override
   Set<String> get sensitiveFields => _azurermAdvancedThreatProtectionSensitive;

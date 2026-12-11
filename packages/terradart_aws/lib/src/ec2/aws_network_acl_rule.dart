@@ -90,8 +90,6 @@ final class NetworkAclRuleCidrIpv6CidrBlock extends NetworkAclRuleCidr {
 
 /// Factory wrapper for `aws_network_acl_rule`.
 final class AwsNetworkAclRule extends Resource {
-  static const String tfType = 'aws_network_acl_rule';
-
   AwsNetworkAclRule(
     super.localName, {
     required NetworkAclRuleCidr cidr,
@@ -125,6 +123,8 @@ final class AwsNetworkAclRule extends Resource {
            'to_port': ?toPort,
          },
        );
+
+  static const String tfType = 'aws_network_acl_rule';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkAclRuleSensitive;

@@ -88,8 +88,6 @@ final class CloudwatchLogDeliveryDestinationConfiguration {
 
 /// Factory wrapper for `aws_cloudwatch_log_delivery_destination`.
 final class AwsCloudwatchLogDeliveryDestination extends Resource {
-  static const String tfType = 'aws_cloudwatch_log_delivery_destination';
-
   AwsCloudwatchLogDeliveryDestination(
     super.localName, {
     CloudwatchLogDeliveryDestinationType? deliveryDestinationType,
@@ -117,6 +115,8 @@ final class AwsCloudwatchLogDeliveryDestination extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_log_delivery_destination';
 
   @override
   Set<String> get sensitiveFields =>

@@ -29,8 +29,6 @@ extension type const CloudfrontFunctionRuntime._(TfArg<String> _)
 
 /// Factory wrapper for `aws_cloudfront_function`.
 final class AwsCloudfrontFunction extends Resource {
-  static const String tfType = 'aws_cloudfront_function';
-
   AwsCloudfrontFunction(
     super.localName, {
     required TfArg<String> code,
@@ -56,6 +54,8 @@ final class AwsCloudfrontFunction extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_cloudfront_function';
 
   @override
   Set<String> get sensitiveFields => _awsCloudfrontFunctionSensitive;

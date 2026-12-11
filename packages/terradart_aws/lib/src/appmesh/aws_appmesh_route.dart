@@ -651,8 +651,6 @@ final class AppmeshRouteTcpRouteTimeout {
 
 /// Factory wrapper for `aws_appmesh_route`.
 final class AwsAppmeshRoute extends Resource {
-  static const String tfType = 'aws_appmesh_route';
-
   AwsAppmeshRoute(
     super.localName, {
     required TfArg<String> meshName,
@@ -678,6 +676,8 @@ final class AwsAppmeshRoute extends Resource {
            'spec': TfArg.literal(spec.encode()),
          },
        );
+
+  static const String tfType = 'aws_appmesh_route';
 
   @override
   Set<String> get sensitiveFields => _awsAppmeshRouteSensitive;

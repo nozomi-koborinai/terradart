@@ -9,8 +9,6 @@ const Set<String> _awsLambdaProvisionedConcurrencyConfigSensitive = <String>{};
 
 /// Factory wrapper for `aws_lambda_provisioned_concurrency_config`.
 final class AwsLambdaProvisionedConcurrencyConfig extends Resource {
-  static const String tfType = 'aws_lambda_provisioned_concurrency_config';
-
   AwsLambdaProvisionedConcurrencyConfig(
     super.localName, {
     required RefTo<AwsLambdaFunction> functionName,
@@ -32,6 +30,8 @@ final class AwsLambdaProvisionedConcurrencyConfig extends Resource {
            'skip_destroy': ?skipDestroy,
          },
        );
+
+  static const String tfType = 'aws_lambda_provisioned_concurrency_config';
 
   @override
   Set<String> get sensitiveFields =>

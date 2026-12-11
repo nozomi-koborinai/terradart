@@ -9,8 +9,6 @@ const Set<String> _awsBackupLogicallyAirGappedVaultSensitive = <String>{};
 
 /// Factory wrapper for `aws_backup_logically_air_gapped_vault`.
 final class AwsBackupLogicallyAirGappedVault extends Resource {
-  static const String tfType = 'aws_backup_logically_air_gapped_vault';
-
   AwsBackupLogicallyAirGappedVault(
     super.localName, {
     RefTo<AwsKmsKey>? encryptionKeyArn,
@@ -34,6 +32,8 @@ final class AwsBackupLogicallyAirGappedVault extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_backup_logically_air_gapped_vault';
 
   @override
   Set<String> get sensitiveFields => _awsBackupLogicallyAirGappedVaultSensitive;

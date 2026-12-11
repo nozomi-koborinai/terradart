@@ -14,8 +14,6 @@ const Set<String> _googleApiGatewayApiIamPolicySensitive = <String>{};
 /// Overwrites every role binding on the resource. Prefer
 /// [GoogleApiGatewayApiIamMember] for additive grants.
 final class GoogleApiGatewayApiIamPolicy extends Resource {
-  static const String tfType = 'google_api_gateway_api_iam_policy';
-
   GoogleApiGatewayApiIamPolicy(
     super.localName, {
     required RefTo<GoogleApiGatewayApi> api,
@@ -33,6 +31,8 @@ final class GoogleApiGatewayApiIamPolicy extends Resource {
            'project': ?(project ?? api.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_api_gateway_api_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleApiGatewayApiIamPolicySensitive;

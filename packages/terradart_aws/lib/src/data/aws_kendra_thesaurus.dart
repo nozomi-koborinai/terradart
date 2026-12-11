@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../kendra/aws_kendra_thesaurus.dart';
 
 /// Sensitive field paths for `aws_kendra_thesaurus`.
@@ -8,8 +9,6 @@ const Set<String> _awsKendraThesaurusSensitive = <String>{};
 
 /// Factory wrapper for `aws_kendra_thesaurus`.
 final class DataAwsKendraThesaurus extends Data {
-  static const String tfType = 'aws_kendra_thesaurus';
-
   DataAwsKendraThesaurus(
     super.localName, {
     required TfArg<String> indexId,
@@ -29,13 +28,14 @@ final class DataAwsKendraThesaurus extends Data {
          },
        );
 
+  static const String tfType = 'aws_kendra_thesaurus';
+
   @override
   Set<String> get sensitiveFields => _awsKendraThesaurusSensitive;
 
   /// A reference to the `aws_kendra_thesaurus` this data source reads, for
   /// arguments typed `RefTo<AwsKendraThesaurus>`.
-  RefTo<AwsKendraThesaurus> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsKendraThesaurus> get ref => refAs<AwsKendraThesaurus>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

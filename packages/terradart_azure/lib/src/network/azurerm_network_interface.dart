@@ -148,8 +148,6 @@ extension type const NetworkInterfacePrivateIpAddressVersion._(TfArg<String> _)
 ///
 /// Manages a Network Interface.
 final class AzurermNetworkInterface extends Resource {
-  static const String tfType = 'azurerm_network_interface';
-
   AzurermNetworkInterface(
     super.localName, {
     TfArg<bool>? acceleratedNetworkingEnabled,
@@ -187,6 +185,8 @@ final class AzurermNetworkInterface extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'azurerm_network_interface';
 
   @override
   Set<String> get sensitiveFields => _azurermNetworkInterfaceSensitive;

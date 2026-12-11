@@ -37,9 +37,6 @@ final class NetworkConnectivityMulticloudDataTransferConfigServices {
 /// charges. **Never** wire into apply-smoke.
 final class GoogleNetworkConnectivityMulticloudDataTransferConfig
     extends Resource {
-  static const String tfType =
-      'google_network_connectivity_multicloud_data_transfer_config';
-
   GoogleNetworkConnectivityMulticloudDataTransferConfig(
     super.localName, {
     required TfArg<String> location,
@@ -66,6 +63,9 @@ final class GoogleNetworkConnectivityMulticloudDataTransferConfig
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType =
+      'google_network_connectivity_multicloud_data_transfer_config';
 
   @override
   Set<String> get sensitiveFields =>

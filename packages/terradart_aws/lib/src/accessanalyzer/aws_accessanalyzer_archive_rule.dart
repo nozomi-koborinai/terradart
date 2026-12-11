@@ -40,8 +40,6 @@ final class AccessanalyzerArchiveRuleFilter {
 
 /// Factory wrapper for `aws_accessanalyzer_archive_rule`.
 final class AwsAccessanalyzerArchiveRule extends Resource {
-  static const String tfType = 'aws_accessanalyzer_archive_rule';
-
   AwsAccessanalyzerArchiveRule(
     super.localName, {
     required TfArg<String> analyzerName,
@@ -61,6 +59,8 @@ final class AwsAccessanalyzerArchiveRule extends Resource {
            'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_accessanalyzer_archive_rule';
 
   @override
   Set<String> get sensitiveFields => _awsAccessanalyzerArchiveRuleSensitive;

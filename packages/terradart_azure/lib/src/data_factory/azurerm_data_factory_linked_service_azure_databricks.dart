@@ -334,9 +334,6 @@ final class DataFactoryLinkedServiceAzureDatabricksNewClusterConfig {
 /// Manages a Linked Service (connection) between Azure Databricks and Azure
 /// Data Factory.
 final class AzurermDataFactoryLinkedServiceAzureDatabricks extends Resource {
-  static const String tfType =
-      'azurerm_data_factory_linked_service_azure_databricks';
-
   AzurermDataFactoryLinkedServiceAzureDatabricks(
     super.localName, {
     required DataFactoryLinkedServiceAzureDatabricksCredential credential,
@@ -368,6 +365,9 @@ final class AzurermDataFactoryLinkedServiceAzureDatabricks extends Resource {
            'parameters': ?parameters,
          },
        );
+
+  static const String tfType =
+      'azurerm_data_factory_linked_service_azure_databricks';
 
   @override
   Set<String> get sensitiveFields =>

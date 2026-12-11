@@ -61,8 +61,6 @@ final class AccountSubscriptionRatePlan {
 ///
 /// - `Billing Read` - `Billing Write`
 final class CloudflareAccountSubscription extends Resource {
-  static const String tfType = 'cloudflare_account_subscription';
-
   CloudflareAccountSubscription(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -80,6 +78,8 @@ final class CloudflareAccountSubscription extends Resource {
            if (ratePlan != null) 'rate_plan': TfArg.literal(ratePlan.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_account_subscription';
 
   @override
   Set<String> get sensitiveFields => _cloudflareAccountSubscriptionSensitive;

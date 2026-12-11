@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../route53/aws_route53_zone.dart';
+
 import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../route53/aws_route53_zone.dart';
 
 /// Sensitive field paths for `aws_route53_zone`.
 const Set<String> _awsRoute53ZoneSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53_zone`.
 final class DataAwsRoute53Zone extends Data {
-  static const String tfType = 'aws_route53_zone';
-
   DataAwsRoute53Zone(
     super.localName, {
     TfArg<bool>? enableAcceleratedRecovery,
@@ -34,13 +33,14 @@ final class DataAwsRoute53Zone extends Data {
          },
        );
 
+  static const String tfType = 'aws_route53_zone';
+
   @override
   Set<String> get sensitiveFields => _awsRoute53ZoneSensitive;
 
   /// A reference to the `aws_route53_zone` this data source reads, for
   /// arguments typed `RefTo<AwsRoute53Zone>`.
-  RefTo<AwsRoute53Zone> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsRoute53Zone> get ref => refAs<AwsRoute53Zone>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

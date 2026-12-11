@@ -392,8 +392,6 @@ final class AccessContextManagerAccessLevelsExpr {
 /// Needs an organization / folder / external artifact that
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleAccessContextManagerAccessLevels extends Resource {
-  static const String tfType = 'google_access_context_manager_access_levels';
-
   GoogleAccessContextManagerAccessLevels(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -414,6 +412,8 @@ final class GoogleAccessContextManagerAccessLevels extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_access_context_manager_access_levels';
 
   @override
   Set<String> get sensitiveFields =>

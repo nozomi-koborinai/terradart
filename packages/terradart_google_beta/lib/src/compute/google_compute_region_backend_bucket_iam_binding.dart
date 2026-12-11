@@ -2,8 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart' show IamPrincipal;
+
 import '../compute/google_compute_region_backend_bucket.dart'
     show GoogleComputeRegionBackendBucket;
 
@@ -42,9 +42,6 @@ final class ComputeRegionBackendBucketIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleComputeRegionBackendBucketIamMember] for additive grants.
 final class GoogleComputeRegionBackendBucketIamBinding extends Resource {
-  static const String tfType =
-      'google_compute_region_backend_bucket_iam_binding';
-
   GoogleComputeRegionBackendBucketIamBinding(
     super.localName, {
     required TfArg<List<IamPrincipal>> members,
@@ -69,6 +66,9 @@ final class GoogleComputeRegionBackendBucketIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType =
+      'google_compute_region_backend_bucket_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

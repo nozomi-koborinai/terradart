@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_dlp_integration_entry.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_dlp_integration_entry.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_dlp_integration_entry`.
 const Set<String> _cloudflareZeroTrustDlpIntegrationEntrySensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _cloudflareZeroTrustDlpIntegrationEntrySensitive = <String>{};
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustDlpIntegrationEntry extends Data {
-  static const String tfType = 'cloudflare_zero_trust_dlp_integration_entry';
-
   DataCloudflareZeroTrustDlpIntegrationEntry(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -30,6 +29,8 @@ final class DataCloudflareZeroTrustDlpIntegrationEntry extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_zero_trust_dlp_integration_entry';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustDlpIntegrationEntrySensitive;
@@ -37,7 +38,7 @@ final class DataCloudflareZeroTrustDlpIntegrationEntry extends Data {
   /// A reference to the `cloudflare_zero_trust_dlp_integration_entry` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustDlpIntegrationEntry>`.
   RefTo<CloudflareZeroTrustDlpIntegrationEntry> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustDlpIntegrationEntry>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

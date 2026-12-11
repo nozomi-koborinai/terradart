@@ -4739,8 +4739,6 @@ final class MedialiveChannelVpc {
 
 /// Factory wrapper for `aws_medialive_channel`.
 final class AwsMedialiveChannel extends Resource {
-  static const String tfType = 'aws_medialive_channel';
-
   AwsMedialiveChannel(
     super.localName, {
     required MedialiveChannelClass channelClass,
@@ -4788,6 +4786,8 @@ final class AwsMedialiveChannel extends Resource {
            if (vpc != null) 'vpc': TfArg.literal(vpc.encode()),
          },
        );
+
+  static const String tfType = 'aws_medialive_channel';
 
   @override
   Set<String> get sensitiveFields => _awsMedialiveChannelSensitive;

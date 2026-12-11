@@ -345,8 +345,6 @@ final class DocumentAiWarehouseDocumentSchemaTimestampTypeOptions {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleDocumentAiWarehouseDocumentSchema extends Resource {
-  static const String tfType = 'google_document_ai_warehouse_document_schema';
-
   GoogleDocumentAiWarehouseDocumentSchema(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -373,6 +371,8 @@ final class GoogleDocumentAiWarehouseDocumentSchema extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'google_document_ai_warehouse_document_schema';
 
   @override
   Set<String> get sensitiveFields =>

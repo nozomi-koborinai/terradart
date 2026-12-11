@@ -42,8 +42,6 @@ final class BigqueryConnectionIamBindingCondition {
 /// [GoogleBigqueryConnectionIamMember] when adding one principal without
 /// touching existing bindings.
 final class GoogleBigqueryConnectionIamBinding extends Resource {
-  static const String tfType = 'google_bigquery_connection_iam_binding';
-
   GoogleBigqueryConnectionIamBinding(
     super.localName, {
     required RefTo<GoogleBigqueryConnection> connection,
@@ -68,6 +66,8 @@ final class GoogleBigqueryConnectionIamBinding extends Resource {
            'project': ?(project ?? connection.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_bigquery_connection_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

@@ -32,8 +32,6 @@ extension type const S3outpostsEndpointAccessType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_s3outposts_endpoint`.
 final class AwsS3outpostsEndpoint extends Resource {
-  static const String tfType = 'aws_s3outposts_endpoint';
-
   AwsS3outpostsEndpoint(
     super.localName, {
     S3outpostsEndpointAccessType? accessType,
@@ -57,6 +55,8 @@ final class AwsS3outpostsEndpoint extends Resource {
            'subnet_id': subnetId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_s3outposts_endpoint';
 
   @override
   Set<String> get sensitiveFields => _awsS3outpostsEndpointSensitive;

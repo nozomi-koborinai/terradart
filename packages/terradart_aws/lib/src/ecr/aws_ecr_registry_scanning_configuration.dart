@@ -121,8 +121,6 @@ extension type const EcrRegistryScanningConfigurationFilterType._(
 
 /// Factory wrapper for `aws_ecr_registry_scanning_configuration`.
 final class AwsEcrRegistryScanningConfiguration extends Resource {
-  static const String tfType = 'aws_ecr_registry_scanning_configuration';
-
   AwsEcrRegistryScanningConfiguration(
     super.localName, {
     TfArg<String>? region,
@@ -141,6 +139,8 @@ final class AwsEcrRegistryScanningConfiguration extends Resource {
              'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ecr_registry_scanning_configuration';
 
   @override
   Set<String> get sensitiveFields =>

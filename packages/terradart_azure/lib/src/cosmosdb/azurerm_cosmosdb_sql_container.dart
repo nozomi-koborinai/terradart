@@ -243,8 +243,6 @@ final class CosmosdbSqlContainerUniqueKey {
 ///
 /// Manages a SQL Container within a Cosmos DB Account.
 final class AzurermCosmosdbSqlContainer extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_sql_container';
-
   AzurermCosmosdbSqlContainer(
     super.localName, {
     required TfArg<String> accountName,
@@ -292,6 +290,8 @@ final class AzurermCosmosdbSqlContainer extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_cosmosdb_sql_container';
 
   @override
   Set<String> get sensitiveFields => _azurermCosmosdbSqlContainerSensitive;

@@ -78,8 +78,6 @@ final class CloudwatchLogResourcePolicyScopeResourceArn
 
 /// Factory wrapper for `aws_cloudwatch_log_resource_policy`.
 final class AwsCloudwatchLogResourcePolicy extends Resource {
-  static const String tfType = 'aws_cloudwatch_log_resource_policy';
-
   AwsCloudwatchLogResourcePolicy(
     super.localName, {
     required TfArg<String> policyDocument,
@@ -97,6 +95,8 @@ final class AwsCloudwatchLogResourcePolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_log_resource_policy';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchLogResourcePolicySensitive;

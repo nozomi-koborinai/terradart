@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../machine_learning/azurerm_machine_learning_registry.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermMachineLearningRegistrySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_machine_learning_registry`.
 final class DataAzurermMachineLearningRegistry extends Data {
-  static const String tfType = 'azurerm_machine_learning_registry';
-
   DataAzurermMachineLearningRegistry(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataAzurermMachineLearningRegistry extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_machine_learning_registry';
+
   @override
   Set<String> get sensitiveFields => _azurermMachineLearningRegistrySensitive;
 
   /// A reference to the `azurerm_machine_learning_registry` this data source reads, for
   /// arguments typed `RefTo<AzurermMachineLearningRegistry>`.
   RefTo<AzurermMachineLearningRegistry> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermMachineLearningRegistry>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

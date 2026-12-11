@@ -62,8 +62,6 @@ final class IntegrationsClientCloudKmsConfig {
 /// );
 /// ```
 final class GoogleIntegrationsClient extends Resource {
-  static const String tfType = 'google_integrations_client';
-
   GoogleIntegrationsClient(
     super.localName, {
     required TfArg<String> location,
@@ -86,6 +84,8 @@ final class GoogleIntegrationsClient extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_integrations_client';
 
   @override
   Set<String> get sensitiveFields => _googleIntegrationsClientSensitive;

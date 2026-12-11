@@ -9,8 +9,6 @@ const Set<String> _azurermSentinelDataConnectorOffice365Sensitive = <String>{};
 ///
 /// Manages an Office 365 Data Connector.
 final class AzurermSentinelDataConnectorOffice365 extends Resource {
-  static const String tfType = 'azurerm_sentinel_data_connector_office_365';
-
   AzurermSentinelDataConnectorOffice365(
     super.localName, {
     TfArg<bool>? exchangeEnabled,
@@ -34,6 +32,8 @@ final class AzurermSentinelDataConnectorOffice365 extends Resource {
            'tenant_id': ?tenantId,
          },
        );
+
+  static const String tfType = 'azurerm_sentinel_data_connector_office_365';
 
   @override
   Set<String> get sensitiveFields =>

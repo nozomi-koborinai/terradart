@@ -40,8 +40,6 @@ final class BigtableTableIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleBigtableTableIamMember] for additive grants.
 final class GoogleBigtableTableIamBinding extends Resource {
-  static const String tfType = 'google_bigtable_table_iam_binding';
-
   GoogleBigtableTableIamBinding(
     super.localName, {
     TfArg<String>? instanceName,
@@ -66,6 +64,8 @@ final class GoogleBigtableTableIamBinding extends Resource {
            'project': ?(project ?? table.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_bigtable_table_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleBigtableTableIamBindingSensitive;

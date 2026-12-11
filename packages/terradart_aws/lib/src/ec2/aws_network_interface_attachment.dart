@@ -7,8 +7,6 @@ const Set<String> _awsNetworkInterfaceAttachmentSensitive = <String>{};
 
 /// Factory wrapper for `aws_network_interface_attachment`.
 final class AwsNetworkInterfaceAttachment extends Resource {
-  static const String tfType = 'aws_network_interface_attachment';
-
   AwsNetworkInterfaceAttachment(
     super.localName, {
     required TfArg<num> deviceIndex,
@@ -30,6 +28,8 @@ final class AwsNetworkInterfaceAttachment extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_network_interface_attachment';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkInterfaceAttachmentSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../efs/aws_efs_file_system.dart';
 
 /// Sensitive field paths for `aws_efs_file_system`.
@@ -8,8 +9,6 @@ const Set<String> _awsEfsFileSystemSensitive = <String>{};
 
 /// Factory wrapper for `aws_efs_file_system`.
 final class DataAwsEfsFileSystem extends Data {
-  static const String tfType = 'aws_efs_file_system';
-
   DataAwsEfsFileSystem(
     super.localName, {
     TfArg<String>? creationToken,
@@ -29,13 +28,14 @@ final class DataAwsEfsFileSystem extends Data {
          },
        );
 
+  static const String tfType = 'aws_efs_file_system';
+
   @override
   Set<String> get sensitiveFields => _awsEfsFileSystemSensitive;
 
   /// A reference to the `aws_efs_file_system` this data source reads, for
   /// arguments typed `RefTo<AwsEfsFileSystem>`.
-  RefTo<AwsEfsFileSystem> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsEfsFileSystem> get ref => refAs<AwsEfsFileSystem>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

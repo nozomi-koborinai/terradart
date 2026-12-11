@@ -64,8 +64,6 @@ final class NetworkServicesEdgeCacheKeysetValidationSharedKeys {
 ///
 /// Enable `networkservices.googleapis.com` before apply.
 final class GoogleNetworkServicesEdgeCacheKeyset extends Resource {
-  static const String tfType = 'google_network_services_edge_cache_keyset';
-
   GoogleNetworkServicesEdgeCacheKeyset(
     super.localName, {
     required TfArg<String> name,
@@ -98,6 +96,8 @@ final class GoogleNetworkServicesEdgeCacheKeyset extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_services_edge_cache_keyset';
 
   @override
   Set<String> get sensitiveFields =>

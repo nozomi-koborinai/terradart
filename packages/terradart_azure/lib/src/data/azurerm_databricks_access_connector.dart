@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../databricks/azurerm_databricks_access_connector.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermDatabricksAccessConnectorSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_databricks_access_connector`.
 final class DataAzurermDatabricksAccessConnector extends Data {
-  static const String tfType = 'azurerm_databricks_access_connector';
-
   DataAzurermDatabricksAccessConnector(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataAzurermDatabricksAccessConnector extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_databricks_access_connector';
+
   @override
   Set<String> get sensitiveFields => _azurermDatabricksAccessConnectorSensitive;
 
   /// A reference to the `azurerm_databricks_access_connector` this data source reads, for
   /// arguments typed `RefTo<AzurermDatabricksAccessConnector>`.
   RefTo<AzurermDatabricksAccessConnector> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermDatabricksAccessConnector>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

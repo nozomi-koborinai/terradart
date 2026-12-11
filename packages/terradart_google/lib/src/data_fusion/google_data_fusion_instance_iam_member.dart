@@ -36,8 +36,6 @@ final class DataFusionInstanceIamMemberCondition {
 
 /// Factory wrapper for `google_data_fusion_instance_iam_member`.
 final class GoogleDataFusionInstanceIamMember extends Resource {
-  static const String tfType = 'google_data_fusion_instance_iam_member';
-
   GoogleDataFusionInstanceIamMember(
     super.localName, {
     required RefTo<GoogleDataFusionInstance> instance,
@@ -62,6 +60,8 @@ final class GoogleDataFusionInstanceIamMember extends Resource {
            'project': ?(project ?? instance.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_data_fusion_instance_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

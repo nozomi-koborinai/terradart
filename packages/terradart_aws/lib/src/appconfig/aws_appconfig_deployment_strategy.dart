@@ -53,8 +53,6 @@ extension type const AppconfigDeploymentStrategyReplicateTo._(TfArg<String> _)
 
 /// Factory wrapper for `aws_appconfig_deployment_strategy`.
 final class AwsAppconfigDeploymentStrategy extends Resource {
-  static const String tfType = 'aws_appconfig_deployment_strategy';
-
   AwsAppconfigDeploymentStrategy(
     super.localName, {
     required TfArg<num> deploymentDurationInMinutes,
@@ -84,6 +82,8 @@ final class AwsAppconfigDeploymentStrategy extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_appconfig_deployment_strategy';
 
   @override
   Set<String> get sensitiveFields => _awsAppconfigDeploymentStrategySensitive;

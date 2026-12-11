@@ -1118,8 +1118,6 @@ final class EcsServiceVpcLatticeConfigurations {
 
 /// Factory wrapper for `aws_ecs_service`.
 final class AwsEcsService extends Resource {
-  static const String tfType = 'aws_ecs_service';
-
   AwsEcsService(
     super.localName, {
     EcsServiceAvailabilityZoneRebalancing? availabilityZoneRebalancing,
@@ -1236,6 +1234,8 @@ final class AwsEcsService extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_ecs_service';
 
   @override
   Set<String> get sensitiveFields => _awsEcsServiceSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsVpcEndpointAssociationsSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpc_endpoint_associations`.
 final class DataAwsVpcEndpointAssociations extends Data {
-  static const String tfType = 'aws_vpc_endpoint_associations';
-
   DataAwsVpcEndpointAssociations(
     super.localName, {
     TfArg<String>? region,
@@ -20,6 +18,8 @@ final class DataAwsVpcEndpointAssociations extends Data {
          terraformType: tfType,
          argMap: {'region': ?region, 'vpc_endpoint_id': vpcEndpointId},
        );
+
+  static const String tfType = 'aws_vpc_endpoint_associations';
 
   @override
   Set<String> get sensitiveFields => _awsVpcEndpointAssociationsSensitive;

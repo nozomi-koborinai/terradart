@@ -97,9 +97,6 @@ final class ZeroTrustTunnelWarpConnectorConfigVipsPrevious {
 /// Write` - `Cloudflare One Connectors Read` - `Cloudflare One Connectors
 /// Write`
 final class CloudflareZeroTrustTunnelWarpConnectorConfig extends Resource {
-  static const String tfType =
-      'cloudflare_zero_trust_tunnel_warp_connector_config';
-
   CloudflareZeroTrustTunnelWarpConnectorConfig(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -119,6 +116,9 @@ final class CloudflareZeroTrustTunnelWarpConnectorConfig extends Resource {
            if (config != null) 'config': TfArg.literal(config.encode()),
          },
        );
+
+  static const String tfType =
+      'cloudflare_zero_trust_tunnel_warp_connector_config';
 
   @override
   Set<String> get sensitiveFields =>

@@ -7,8 +7,6 @@ const Set<String> _awsCloudfrontConnectionGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudfront_connection_group`.
 final class AwsCloudfrontConnectionGroup extends Resource {
-  static const String tfType = 'aws_cloudfront_connection_group';
-
   AwsCloudfrontConnectionGroup(
     super.localName, {
     TfArg<String>? anycastIpListId,
@@ -32,6 +30,8 @@ final class AwsCloudfrontConnectionGroup extends Resource {
            'wait_for_deployment': ?waitForDeployment,
          },
        );
+
+  static const String tfType = 'aws_cloudfront_connection_group';
 
   @override
   Set<String> get sensitiveFields => _awsCloudfrontConnectionGroupSensitive;

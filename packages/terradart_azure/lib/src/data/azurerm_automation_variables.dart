@@ -7,8 +7,6 @@ const Set<String> _azurermAutomationVariablesSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_automation_variables`.
 final class DataAzurermAutomationVariables extends Data {
-  static const String tfType = 'azurerm_automation_variables';
-
   DataAzurermAutomationVariables(
     super.localName, {
     required TfArg<String> automationAccountId,
@@ -19,6 +17,8 @@ final class DataAzurermAutomationVariables extends Data {
          terraformType: tfType,
          argMap: {'automation_account_id': automationAccountId},
        );
+
+  static const String tfType = 'azurerm_automation_variables';
 
   @override
   Set<String> get sensitiveFields => _azurermAutomationVariablesSensitive;

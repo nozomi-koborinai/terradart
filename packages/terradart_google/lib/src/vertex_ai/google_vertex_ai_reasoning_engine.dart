@@ -1500,8 +1500,6 @@ final class VertexAiReasoningEnginePythonSpec {
 /// );
 /// ```
 final class GoogleVertexAiReasoningEngine extends Resource {
-  static const String tfType = 'google_vertex_ai_reasoning_engine';
-
   GoogleVertexAiReasoningEngine(
     super.localName, {
     required TfArg<String> displayName,
@@ -1533,6 +1531,8 @@ final class GoogleVertexAiReasoningEngine extends Resource {
              'context_spec': TfArg.literal(contextSpec.encode()),
          },
        );
+
+  static const String tfType = 'google_vertex_ai_reasoning_engine';
 
   @override
   Set<String> get sensitiveFields => _googleVertexAiReasoningEngineSensitive;

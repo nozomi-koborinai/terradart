@@ -178,8 +178,6 @@ final class ServicecatalogProvisioningArtifactTemplateUrl
 
 /// Factory wrapper for `aws_servicecatalog_provisioning_artifact`.
 final class AwsServicecatalogProvisioningArtifact extends Resource {
-  static const String tfType = 'aws_servicecatalog_provisioning_artifact';
-
   AwsServicecatalogProvisioningArtifact(
     super.localName, {
     ServicecatalogProvisioningArtifactAcceptLanguage? acceptLanguage,
@@ -211,6 +209,8 @@ final class AwsServicecatalogProvisioningArtifact extends Resource {
            'type': ?type,
          },
        );
+
+  static const String tfType = 'aws_servicecatalog_provisioning_artifact';
 
   @override
   Set<String> get sensitiveFields =>

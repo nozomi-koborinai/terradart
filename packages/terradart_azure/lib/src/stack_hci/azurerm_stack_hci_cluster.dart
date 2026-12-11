@@ -24,8 +24,6 @@ final class StackHciClusterIdentity {
 ///
 /// Manages an Azure Stack HCI Cluster.
 final class AzurermStackHciCluster extends Resource {
-  static const String tfType = 'azurerm_stack_hci_cluster';
-
   AzurermStackHciCluster(
     super.localName, {
     TfArg<String>? automanageConfigurationId,
@@ -53,6 +51,8 @@ final class AzurermStackHciCluster extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_stack_hci_cluster';
 
   @override
   Set<String> get sensitiveFields => _azurermStackHciClusterSensitive;

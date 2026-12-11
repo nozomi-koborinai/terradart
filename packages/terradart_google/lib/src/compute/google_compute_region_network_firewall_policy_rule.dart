@@ -292,9 +292,6 @@ final class ComputeRegionNetworkFirewallPolicyRuleTargetSecureTags {
 /// );
 /// ```
 final class GoogleComputeRegionNetworkFirewallPolicyRule extends Resource {
-  static const String tfType =
-      'google_compute_region_network_firewall_policy_rule';
-
   GoogleComputeRegionNetworkFirewallPolicyRule(
     super.localName, {
     required RefTo<GoogleComputeRegionNetworkFirewallPolicy> firewallPolicy,
@@ -336,6 +333,9 @@ final class GoogleComputeRegionNetworkFirewallPolicyRule extends Resource {
              ]),
          },
        );
+
+  static const String tfType =
+      'google_compute_region_network_firewall_policy_rule';
 
   @override
   Set<String> get sensitiveFields =>

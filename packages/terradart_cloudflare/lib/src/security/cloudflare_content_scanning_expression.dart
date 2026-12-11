@@ -26,8 +26,6 @@ final class ContentScanningExpressionBody {
 ///
 /// - `Account WAF Write` - `Zone WAF Write`
 final class CloudflareContentScanningExpression extends Resource {
-  static const String tfType = 'cloudflare_content_scanning_expression';
-
   CloudflareContentScanningExpression(
     super.localName, {
     TfArg<String>? payload,
@@ -45,6 +43,8 @@ final class CloudflareContentScanningExpression extends Resource {
            'body': TfArg.literal([for (final e in body) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_content_scanning_expression';
 
   @override
   Set<String> get sensitiveFields =>

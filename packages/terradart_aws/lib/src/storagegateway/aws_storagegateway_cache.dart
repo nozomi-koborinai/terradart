@@ -7,8 +7,6 @@ const Set<String> _awsStoragegatewayCacheSensitive = <String>{};
 
 /// Factory wrapper for `aws_storagegateway_cache`.
 final class AwsStoragegatewayCache extends Resource {
-  static const String tfType = 'aws_storagegateway_cache';
-
   AwsStoragegatewayCache(
     super.localName, {
     required TfArg<String> diskId,
@@ -26,6 +24,8 @@ final class AwsStoragegatewayCache extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_storagegateway_cache';
 
   @override
   Set<String> get sensitiveFields => _awsStoragegatewayCacheSensitive;

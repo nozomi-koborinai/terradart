@@ -42,8 +42,6 @@ final class BiglakeDatabaseHiveOptions {
 ///
 /// Databases are containers of tables.
 final class GoogleBiglakeDatabase extends Resource {
-  static const String tfType = 'google_biglake_database';
-
   GoogleBiglakeDatabase(
     super.localName, {
     required TfArg<String> name,
@@ -65,6 +63,8 @@ final class GoogleBiglakeDatabase extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_biglake_database';
 
   @override
   Set<String> get sensitiveFields => _googleBiglakeDatabaseSensitive;

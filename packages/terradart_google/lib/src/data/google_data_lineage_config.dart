@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dataplex/google_data_lineage_config.dart';
 
 /// Sensitive field paths for `google_data_lineage_config`.
@@ -11,8 +12,6 @@ const Set<String> _googleDataLineageConfigSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleDataLineageConfig extends Data {
-  static const String tfType = 'google_data_lineage_config';
-
   DataGoogleDataLineageConfig(
     super.localName, {
     required TfArg<String> location,
@@ -25,13 +24,14 @@ final class DataGoogleDataLineageConfig extends Data {
          argMap: {'location': location, 'parent': parent},
        );
 
+  static const String tfType = 'google_data_lineage_config';
+
   @override
   Set<String> get sensitiveFields => _googleDataLineageConfigSensitive;
 
   /// A reference to the `google_data_lineage_config` this data source reads, for
   /// arguments typed `RefTo<GoogleDataLineageConfig>`.
-  RefTo<GoogleDataLineageConfig> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleDataLineageConfig> get ref => refAs<GoogleDataLineageConfig>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

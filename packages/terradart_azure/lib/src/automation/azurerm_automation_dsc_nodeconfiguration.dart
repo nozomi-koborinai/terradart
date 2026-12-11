@@ -11,8 +11,6 @@ const Set<String> _azurermAutomationDscNodeconfigurationSensitive = <String>{};
 ///
 /// Manages an Automation DSC Node Configuration.
 final class AzurermAutomationDscNodeconfiguration extends Resource {
-  static const String tfType = 'azurerm_automation_dsc_nodeconfiguration';
-
   AzurermAutomationDscNodeconfiguration(
     super.localName, {
     required TfArg<String> automationAccountName,
@@ -32,6 +30,8 @@ final class AzurermAutomationDscNodeconfiguration extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_automation_dsc_nodeconfiguration';
 
   @override
   Set<String> get sensitiveFields =>

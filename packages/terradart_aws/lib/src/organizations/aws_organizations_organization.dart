@@ -108,8 +108,6 @@ extension type const OrganizationsOrganizationFeatureSet._(TfArg<String> _)
 
 /// Factory wrapper for `aws_organizations_organization`.
 final class AwsOrganizationsOrganization extends Resource {
-  static const String tfType = 'aws_organizations_organization';
-
   AwsOrganizationsOrganization(
     super.localName, {
     TfArg<List<String>>? awsServiceAccessPrincipals,
@@ -129,6 +127,8 @@ final class AwsOrganizationsOrganization extends Resource {
            'return_organization_only': ?returnOrganizationOnly,
          },
        );
+
+  static const String tfType = 'aws_organizations_organization';
 
   @override
   Set<String> get sensitiveFields => _awsOrganizationsOrganizationSensitive;

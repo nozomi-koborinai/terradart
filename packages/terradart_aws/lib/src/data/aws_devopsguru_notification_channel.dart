@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../devopsguru/aws_devopsguru_notification_channel.dart';
 
 /// Sensitive field paths for `aws_devopsguru_notification_channel`.
@@ -29,8 +30,6 @@ final class DataDevopsguruNotificationChannelSns {
 
 /// Factory wrapper for `aws_devopsguru_notification_channel`.
 final class DataAwsDevopsguruNotificationChannel extends Data {
-  static const String tfType = 'aws_devopsguru_notification_channel';
-
   DataAwsDevopsguruNotificationChannel(
     super.localName, {
     required TfArg<String> id,
@@ -52,13 +51,15 @@ final class DataAwsDevopsguruNotificationChannel extends Data {
          },
        );
 
+  static const String tfType = 'aws_devopsguru_notification_channel';
+
   @override
   Set<String> get sensitiveFields => _awsDevopsguruNotificationChannelSensitive;
 
   /// A reference to the `aws_devopsguru_notification_channel` this data source reads, for
   /// arguments typed `RefTo<AwsDevopsguruNotificationChannel>`.
   RefTo<AwsDevopsguruNotificationChannel> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsDevopsguruNotificationChannel>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

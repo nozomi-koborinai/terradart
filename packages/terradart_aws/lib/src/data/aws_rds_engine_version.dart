@@ -25,8 +25,6 @@ final class DataRdsEngineVersionFilter {
 
 /// Factory wrapper for `aws_rds_engine_version`.
 final class DataAwsRdsEngineVersion extends Data {
-  static const String tfType = 'aws_rds_engine_version';
-
   DataAwsRdsEngineVersion(
     super.localName, {
     TfArg<bool>? defaultOnly,
@@ -64,6 +62,8 @@ final class DataAwsRdsEngineVersion extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_rds_engine_version';
 
   @override
   Set<String> get sensitiveFields => _awsRdsEngineVersionSensitive;

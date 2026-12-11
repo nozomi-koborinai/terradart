@@ -26,8 +26,6 @@ extension type const ApiManagementPolicyFragmentFormat._(TfArg<String> _)
 ///
 /// Manages an API Management Policy Fragment.
 final class AzurermApiManagementPolicyFragment extends Resource {
-  static const String tfType = 'azurerm_api_management_policy_fragment';
-
   AzurermApiManagementPolicyFragment(
     super.localName, {
     required TfArg<String> apiManagementId,
@@ -49,6 +47,8 @@ final class AzurermApiManagementPolicyFragment extends Resource {
            'value': value,
          },
        );
+
+  static const String tfType = 'azurerm_api_management_policy_fragment';
 
   @override
   Set<String> get sensitiveFields =>

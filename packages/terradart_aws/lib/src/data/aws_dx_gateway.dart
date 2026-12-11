@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dx/aws_dx_gateway.dart';
 
 /// Sensitive field paths for `aws_dx_gateway`.
@@ -8,8 +9,6 @@ const Set<String> _awsDxGatewaySensitive = <String>{};
 
 /// Factory wrapper for `aws_dx_gateway`.
 final class DataAwsDxGateway extends Data {
-  static const String tfType = 'aws_dx_gateway';
-
   DataAwsDxGateway(
     super.localName, {
     required TfArg<String> name,
@@ -19,13 +18,14 @@ final class DataAwsDxGateway extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name, 'tags': ?tags});
 
+  static const String tfType = 'aws_dx_gateway';
+
   @override
   Set<String> get sensitiveFields => _awsDxGatewaySensitive;
 
   /// A reference to the `aws_dx_gateway` this data source reads, for
   /// arguments typed `RefTo<AwsDxGateway>`.
-  RefTo<AwsDxGateway> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsDxGateway> get ref => refAs<AwsDxGateway>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

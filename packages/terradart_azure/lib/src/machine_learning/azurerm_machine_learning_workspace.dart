@@ -209,8 +209,6 @@ final class MachineLearningWorkspaceServerlessCompute {
 
 /// Factory wrapper for `azurerm_machine_learning_workspace`.
 final class AzurermMachineLearningWorkspace extends Resource {
-  static const String tfType = 'azurerm_machine_learning_workspace';
-
   AzurermMachineLearningWorkspace(
     super.localName, {
     required TfArg<String> applicationInsightsId,
@@ -274,6 +272,8 @@ final class AzurermMachineLearningWorkspace extends Resource {
              'serverless_compute': TfArg.literal(serverlessCompute.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_machine_learning_workspace';
 
   @override
   Set<String> get sensitiveFields => _azurermMachineLearningWorkspaceSensitive;

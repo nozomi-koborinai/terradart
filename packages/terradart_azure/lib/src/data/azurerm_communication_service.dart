@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../communication/azurerm_communication_service.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -14,8 +15,6 @@ const Set<String> _azurermCommunicationServiceSensitive = <String>{
 
 /// Factory wrapper for `azurerm_communication_service`.
 final class DataAzurermCommunicationService extends Data {
-  static const String tfType = 'azurerm_communication_service';
-
   DataAzurermCommunicationService(
     super.localName, {
     required TfArg<String> name,
@@ -31,13 +30,15 @@ final class DataAzurermCommunicationService extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_communication_service';
+
   @override
   Set<String> get sensitiveFields => _azurermCommunicationServiceSensitive;
 
   /// A reference to the `azurerm_communication_service` this data source reads, for
   /// arguments typed `RefTo<AzurermCommunicationService>`.
   RefTo<AzurermCommunicationService> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermCommunicationService>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -23,8 +23,6 @@ extension type const NeptuneClusterEndpointType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_neptune_cluster_endpoint`.
 final class AwsNeptuneClusterEndpoint extends Resource {
-  static const String tfType = 'aws_neptune_cluster_endpoint';
-
   AwsNeptuneClusterEndpoint(
     super.localName, {
     required TfArg<String> clusterEndpointIdentifier,
@@ -50,6 +48,8 @@ final class AwsNeptuneClusterEndpoint extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_neptune_cluster_endpoint';
 
   @override
   Set<String> get sensitiveFields => _awsNeptuneClusterEndpointSensitive;

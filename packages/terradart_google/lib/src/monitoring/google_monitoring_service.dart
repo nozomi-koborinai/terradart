@@ -100,8 +100,6 @@ class MonitoringServiceTelemetry {
 /// );
 /// ```
 final class GoogleMonitoringService extends Resource {
-  static const String tfType = 'google_monitoring_service';
-
   GoogleMonitoringService(
     super.localName, {
     required TfArg<String> serviceId,
@@ -124,6 +122,8 @@ final class GoogleMonitoringService extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_monitoring_service';
 
   @override
   Set<String> get sensitiveFields => _googleMonitoringServiceSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsSagemakerHubContentReferenceSensitive = <String>{};
 
 /// Factory wrapper for `aws_sagemaker_hub_content_reference`.
 final class AwsSagemakerHubContentReference extends Resource {
-  static const String tfType = 'aws_sagemaker_hub_content_reference';
-
   AwsSagemakerHubContentReference(
     super.localName, {
     required TfArg<String> hubContentName,
@@ -32,6 +30,8 @@ final class AwsSagemakerHubContentReference extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_sagemaker_hub_content_reference';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerHubContentReferenceSensitive;

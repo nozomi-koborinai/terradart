@@ -16,8 +16,6 @@ const Set<String> _googleBiglakeIcebergNamespaceIamPolicySensitive = <String>{};
 /// outside Terraform. Prefer [GoogleBiglakeIcebergNamespaceIamMember] for
 /// single-principal grants.
 final class GoogleBiglakeIcebergNamespaceIamPolicy extends Resource {
-  static const String tfType = 'google_biglake_iceberg_namespace_iam_policy';
-
   GoogleBiglakeIcebergNamespaceIamPolicy(
     super.localName, {
     TfArg<String>? catalog,
@@ -37,6 +35,8 @@ final class GoogleBiglakeIcebergNamespaceIamPolicy extends Resource {
            'project': ?(project ?? namespace.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_biglake_iceberg_namespace_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

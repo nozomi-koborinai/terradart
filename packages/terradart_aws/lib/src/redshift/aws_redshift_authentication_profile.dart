@@ -7,8 +7,6 @@ const Set<String> _awsRedshiftAuthenticationProfileSensitive = <String>{};
 
 /// Factory wrapper for `aws_redshift_authentication_profile`.
 final class AwsRedshiftAuthenticationProfile extends Resource {
-  static const String tfType = 'aws_redshift_authentication_profile';
-
   AwsRedshiftAuthenticationProfile(
     super.localName, {
     required TfArg<String> authenticationProfileContent,
@@ -26,6 +24,8 @@ final class AwsRedshiftAuthenticationProfile extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_redshift_authentication_profile';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftAuthenticationProfileSensitive;

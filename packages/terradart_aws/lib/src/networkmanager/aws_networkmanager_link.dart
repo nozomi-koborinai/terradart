@@ -25,8 +25,6 @@ final class NetworkmanagerLinkBandwidth {
 
 /// Factory wrapper for `aws_networkmanager_link`.
 final class AwsNetworkmanagerLink extends Resource {
-  static const String tfType = 'aws_networkmanager_link';
-
   AwsNetworkmanagerLink(
     super.localName, {
     TfArg<String>? description,
@@ -52,6 +50,8 @@ final class AwsNetworkmanagerLink extends Resource {
            'bandwidth': TfArg.literal(bandwidth.encode()),
          },
        );
+
+  static const String tfType = 'aws_networkmanager_link';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkmanagerLinkSensitive;

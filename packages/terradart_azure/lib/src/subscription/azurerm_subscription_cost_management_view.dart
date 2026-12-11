@@ -128,8 +128,6 @@ final class SubscriptionCostManagementViewPivot {
 
 /// Factory wrapper for `azurerm_subscription_cost_management_view`.
 final class AzurermSubscriptionCostManagementView extends Resource {
-  static const String tfType = 'azurerm_subscription_cost_management_view';
-
   AzurermSubscriptionCostManagementView(
     super.localName, {
     required TfArg<bool> accumulated,
@@ -163,6 +161,8 @@ final class AzurermSubscriptionCostManagementView extends Resource {
              'pivot': TfArg.literal([for (final e in pivot) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_subscription_cost_management_view';
 
   @override
   Set<String> get sensitiveFields =>

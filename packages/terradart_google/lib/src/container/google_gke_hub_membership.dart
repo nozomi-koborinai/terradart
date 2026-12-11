@@ -82,8 +82,6 @@ final class GkeHubMembershipGkeCluster {
 /// );
 /// ```
 final class GoogleGkeHubMembership extends Resource {
-  static const String tfType = 'google_gke_hub_membership';
-
   GoogleGkeHubMembership(
     super.localName, {
     required TfArg<String> membershipId,
@@ -108,6 +106,8 @@ final class GoogleGkeHubMembership extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gke_hub_membership';
 
   @override
   Set<String> get sensitiveFields => _googleGkeHubMembershipSensitive;

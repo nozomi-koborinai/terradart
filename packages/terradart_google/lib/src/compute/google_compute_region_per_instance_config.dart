@@ -278,8 +278,6 @@ final class ComputeRegionPerInstanceConfigInternalIp {
 /// [GoogleComputeRegionInstanceGroupManager]. Regional sibling of
 /// [GoogleComputePerInstanceConfig].
 final class GoogleComputeRegionPerInstanceConfig extends Resource {
-  static const String tfType = 'google_compute_region_per_instance_config';
-
   GoogleComputeRegionPerInstanceConfig(
     super.localName, {
     required RefTo<GoogleComputeRegionInstanceGroupManager>
@@ -316,6 +314,8 @@ final class GoogleComputeRegionPerInstanceConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_region_per_instance_config';
 
   @override
   Set<String> get sensitiveFields =>

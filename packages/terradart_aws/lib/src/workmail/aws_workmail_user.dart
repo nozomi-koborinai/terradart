@@ -28,8 +28,6 @@ extension type const WorkmailUserRole._(TfArg<String> _)
 
 /// Factory wrapper for `aws_workmail_user`.
 final class AwsWorkmailUser extends Resource {
-  static const String tfType = 'aws_workmail_user';
-
   AwsWorkmailUser(
     super.localName, {
     TfArg<String>? city,
@@ -83,6 +81,8 @@ final class AwsWorkmailUser extends Resource {
            'zip_code': ?zipCode,
          },
        );
+
+  static const String tfType = 'aws_workmail_user';
 
   @override
   Set<String> get sensitiveFields => _awsWorkmailUserSensitive;

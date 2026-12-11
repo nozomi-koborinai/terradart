@@ -130,8 +130,6 @@ extension type const DevicefarmDevicePoolOperator._(TfArg<String> _)
 
 /// Factory wrapper for `aws_devicefarm_device_pool`.
 final class AwsDevicefarmDevicePool extends Resource {
-  static const String tfType = 'aws_devicefarm_device_pool';
-
   AwsDevicefarmDevicePool(
     super.localName, {
     TfArg<String>? description,
@@ -157,6 +155,8 @@ final class AwsDevicefarmDevicePool extends Resource {
            'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_devicefarm_device_pool';
 
   @override
   Set<String> get sensitiveFields => _awsDevicefarmDevicePoolSensitive;

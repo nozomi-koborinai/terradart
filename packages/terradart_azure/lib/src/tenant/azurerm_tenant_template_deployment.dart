@@ -121,8 +121,6 @@ final class TenantTemplateDeploymentTemplateSpecVersionId
 ///
 /// Manages a Template Deployment at the Tenant Scope.
 final class AzurermTenantTemplateDeployment extends Resource {
-  static const String tfType = 'azurerm_tenant_template_deployment';
-
   AzurermTenantTemplateDeployment(
     super.localName, {
     TenantTemplateDeploymentDebugLevel? debugLevel,
@@ -146,6 +144,8 @@ final class AzurermTenantTemplateDeployment extends Resource {
            ...template.argMap,
          },
        );
+
+  static const String tfType = 'azurerm_tenant_template_deployment';
 
   @override
   Set<String> get sensitiveFields => _azurermTenantTemplateDeploymentSensitive;

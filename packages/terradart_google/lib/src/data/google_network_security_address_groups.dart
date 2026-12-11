@@ -10,8 +10,6 @@ const Set<String> _googleNetworkSecurityAddressGroupsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleNetworkSecurityAddressGroups extends Data {
-  static const String tfType = 'google_network_security_address_groups';
-
   DataGoogleNetworkSecurityAddressGroups(
     super.localName, {
     required TfArg<String> location,
@@ -24,6 +22,8 @@ final class DataGoogleNetworkSecurityAddressGroups extends Data {
          terraformType: tfType,
          argMap: {'location': location, 'parent': ?parent, 'project': ?project},
        );
+
+  static const String tfType = 'google_network_security_address_groups';
 
   @override
   Set<String> get sensitiveFields =>

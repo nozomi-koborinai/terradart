@@ -15,8 +15,6 @@ const Set<String> _googleApphubServiceProjectAttachmentSensitive = <String>{};
 /// Typically needs a second GCP project (often org-scoped create). The
 /// host project attachment id is usually the service project's id.
 final class GoogleApphubServiceProjectAttachment extends Resource {
-  static const String tfType = 'google_apphub_service_project_attachment';
-
   GoogleApphubServiceProjectAttachment(
     super.localName, {
     required TfArg<String> serviceProjectAttachmentId,
@@ -36,6 +34,8 @@ final class GoogleApphubServiceProjectAttachment extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_apphub_service_project_attachment';
 
   @override
   Set<String> get sensitiveFields =>

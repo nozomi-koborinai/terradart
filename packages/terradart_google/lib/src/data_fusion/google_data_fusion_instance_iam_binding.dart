@@ -41,8 +41,6 @@ final class DataFusionInstanceIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleDataFusionInstanceIamMember] for additive grants.
 final class GoogleDataFusionInstanceIamBinding extends Resource {
-  static const String tfType = 'google_data_fusion_instance_iam_binding';
-
   GoogleDataFusionInstanceIamBinding(
     super.localName, {
     required RefTo<GoogleDataFusionInstance> instance,
@@ -67,6 +65,8 @@ final class GoogleDataFusionInstanceIamBinding extends Resource {
            'project': ?(project ?? instance.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_data_fusion_instance_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

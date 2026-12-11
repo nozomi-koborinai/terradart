@@ -70,8 +70,6 @@ extension type const EssentialContactsContactNotificationCategorySubscriptions._
 ///
 /// A contact that will receive notifications from Google Cloud.
 final class GoogleEssentialContactsContact extends Resource {
-  static const String tfType = 'google_essential_contacts_contact';
-
   GoogleEssentialContactsContact(
     super.localName, {
     required TfArg<String> parent,
@@ -95,6 +93,8 @@ final class GoogleEssentialContactsContact extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_essential_contacts_contact';
 
   @override
   Set<String> get sensitiveFields => _googleEssentialContactsContactSensitive;

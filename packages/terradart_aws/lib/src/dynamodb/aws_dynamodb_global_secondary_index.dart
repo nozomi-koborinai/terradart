@@ -170,8 +170,6 @@ final class DynamodbGlobalSecondaryIndexProvisionedThroughput {
 
 /// Factory wrapper for `aws_dynamodb_global_secondary_index`.
 final class AwsDynamodbGlobalSecondaryIndex extends Resource {
-  static const String tfType = 'aws_dynamodb_global_secondary_index';
-
   AwsDynamodbGlobalSecondaryIndex(
     super.localName, {
     required TfArg<String> indexName,
@@ -212,6 +210,8 @@ final class AwsDynamodbGlobalSecondaryIndex extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_dynamodb_global_secondary_index';
 
   @override
   Set<String> get sensitiveFields => _awsDynamodbGlobalSecondaryIndexSensitive;

@@ -27,8 +27,6 @@ final class LogAnalyticsClusterIdentity {
 
 /// Factory wrapper for `azurerm_log_analytics_cluster`.
 final class AzurermLogAnalyticsCluster extends Resource {
-  static const String tfType = 'azurerm_log_analytics_cluster';
-
   AzurermLogAnalyticsCluster(
     super.localName, {
     required TfArg<String> location,
@@ -52,6 +50,8 @@ final class AzurermLogAnalyticsCluster extends Resource {
            'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_log_analytics_cluster';
 
   @override
   Set<String> get sensitiveFields => _azurermLogAnalyticsClusterSensitive;

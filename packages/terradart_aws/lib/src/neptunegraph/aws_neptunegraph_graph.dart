@@ -98,8 +98,6 @@ final class NeptunegraphGraphVectorSearchConfiguration {
 
 /// Factory wrapper for `aws_neptunegraph_graph`.
 final class AwsNeptunegraphGraph extends Resource {
-  static const String tfType = 'aws_neptunegraph_graph';
-
   AwsNeptunegraphGraph(
     super.localName, {
     TfArg<bool>? deletionProtection,
@@ -132,6 +130,8 @@ final class AwsNeptunegraphGraph extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_neptunegraph_graph';
 
   @override
   Set<String> get sensitiveFields => _awsNeptunegraphGraphSensitive;

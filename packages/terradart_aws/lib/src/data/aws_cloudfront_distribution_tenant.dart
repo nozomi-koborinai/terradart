@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloudfront/aws_cloudfront_distribution_tenant.dart';
 
 /// Sensitive field paths for `aws_cloudfront_distribution_tenant`.
@@ -8,8 +9,6 @@ const Set<String> _awsCloudfrontDistributionTenantSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudfront_distribution_tenant`.
 final class DataAwsCloudfrontDistributionTenant extends Data {
-  static const String tfType = 'aws_cloudfront_distribution_tenant';
-
   DataAwsCloudfrontDistributionTenant(
     super.localName, {
     TfArg<String>? arn,
@@ -23,13 +22,15 @@ final class DataAwsCloudfrontDistributionTenant extends Data {
          argMap: {'arn': ?arn, 'domain': ?domain, 'name': ?name},
        );
 
+  static const String tfType = 'aws_cloudfront_distribution_tenant';
+
   @override
   Set<String> get sensitiveFields => _awsCloudfrontDistributionTenantSensitive;
 
   /// A reference to the `aws_cloudfront_distribution_tenant` this data source reads, for
   /// arguments typed `RefTo<AwsCloudfrontDistributionTenant>`.
   RefTo<AwsCloudfrontDistributionTenant> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsCloudfrontDistributionTenant>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

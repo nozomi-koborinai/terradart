@@ -17,8 +17,6 @@ const Set<String> _cloudflareEmailSendingSubdomainSensitive = <String>{};
 /// Sending sends from. A wildcard is allowed only as the whole leftmost
 /// label (`*.example.com`) and needs the account's wildcard entitlement.
 final class CloudflareEmailSendingSubdomain extends Resource {
-  static const String tfType = 'cloudflare_email_sending_subdomain';
-
   CloudflareEmailSendingSubdomain(
     super.localName, {
     required RefTo<CloudflareZone> zoneId,
@@ -38,6 +36,8 @@ final class CloudflareEmailSendingSubdomain extends Resource {
            'preview_enabled': ?previewEnabled,
          },
        );
+
+  static const String tfType = 'cloudflare_email_sending_subdomain';
 
   @override
   Set<String> get sensitiveFields => _cloudflareEmailSendingSubdomainSensitive;

@@ -235,8 +235,6 @@ extension type const DataFactoryDatasetJsonType._(TfArg<String> _)
 ///
 /// Manages an Azure JSON Dataset inside an Azure Data Factory.
 final class AzurermDataFactoryDatasetJson extends Resource {
-  static const String tfType = 'azurerm_data_factory_dataset_json';
-
   AzurermDataFactoryDatasetJson(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -273,6 +271,8 @@ final class AzurermDataFactoryDatasetJson extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_dataset_json';
 
   @override
   Set<String> get sensitiveFields => _azurermDataFactoryDatasetJsonSensitive;

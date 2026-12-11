@@ -11,8 +11,6 @@ const Set<String> _azurermHealthcareWorkspaceSensitive = <String>{};
 ///
 /// Manages a Healthcare workspace.
 final class AzurermHealthcareWorkspace extends Resource {
-  static const String tfType = 'azurerm_healthcare_workspace';
-
   AzurermHealthcareWorkspace(
     super.localName, {
     required TfArg<String> location,
@@ -32,6 +30,8 @@ final class AzurermHealthcareWorkspace extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_healthcare_workspace';
 
   @override
   Set<String> get sensitiveFields => _azurermHealthcareWorkspaceSensitive;

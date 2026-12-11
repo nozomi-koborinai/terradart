@@ -30,8 +30,6 @@ extension type const Pinpointsmsvoicev2SenderIdMessageTypes._(TfArg<String> _)
 
 /// Factory wrapper for `aws_pinpointsmsvoicev2_sender_id`.
 final class AwsPinpointsmsvoicev2SenderId extends Resource {
-  static const String tfType = 'aws_pinpointsmsvoicev2_sender_id';
-
   AwsPinpointsmsvoicev2SenderId(
     super.localName, {
     TfArg<bool>? deletionProtectionEnabled,
@@ -55,6 +53,8 @@ final class AwsPinpointsmsvoicev2SenderId extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_pinpointsmsvoicev2_sender_id';
 
   @override
   Set<String> get sensitiveFields => _awsPinpointsmsvoicev2SenderIdSensitive;

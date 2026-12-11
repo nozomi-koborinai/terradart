@@ -84,8 +84,6 @@ extension type const ChronicleCaseTagDefinitionMatchCriteria._(TfArg<String> _)
 /// `propertyName` applies only when `matchCriteria` is
 /// `.byEntityPropertyName`.
 final class GoogleChronicleCaseTagDefinition extends Resource {
-  static const String tfType = 'google_chronicle_case_tag_definition';
-
   GoogleChronicleCaseTagDefinition(
     super.localName, {
     required TfArg<String> location,
@@ -119,6 +117,8 @@ final class GoogleChronicleCaseTagDefinition extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_case_tag_definition';
 
   @override
   Set<String> get sensitiveFields => _googleChronicleCaseTagDefinitionSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsLambdamicrovmsImageVersionSensitive = <String>{};
 
 /// Factory wrapper for `aws_lambdamicrovms_image_version`.
 final class DataAwsLambdamicrovmsImageVersion extends Data {
-  static const String tfType = 'aws_lambdamicrovms_image_version';
-
   DataAwsLambdamicrovmsImageVersion(
     super.localName, {
     required TfArg<String> imageIdentifier,
@@ -25,6 +23,8 @@ final class DataAwsLambdamicrovmsImageVersion extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_lambdamicrovms_image_version';
 
   @override
   Set<String> get sensitiveFields => _awsLambdamicrovmsImageVersionSensitive;

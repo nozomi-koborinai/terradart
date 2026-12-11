@@ -63,8 +63,6 @@ extension type const SourcerepoRepositoryMessageFormat._(TfArg<String> _)
 /// apply. Optional [pubsubConfigs] publish push notifications on repo
 /// changes (each entry needs a Pub/Sub topic + [messageFormat]).
 final class GoogleSourcerepoRepository extends Resource {
-  static const String tfType = 'google_sourcerepo_repository';
-
   GoogleSourcerepoRepository(
     super.localName, {
     required TfArg<String> name,
@@ -89,6 +87,8 @@ final class GoogleSourcerepoRepository extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_sourcerepo_repository';
 
   @override
   Set<String> get sensitiveFields => _googleSourcerepoRepositorySensitive;

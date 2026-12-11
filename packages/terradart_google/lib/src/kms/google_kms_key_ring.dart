@@ -27,8 +27,6 @@ const Set<String> _googleKmsKeyRingSensitive = <String>{};
 /// Terraform-managed KeyRing removes it from state but does not delete the
 /// resource from the project (per GCP policy).
 final class GoogleKmsKeyRing extends Resource {
-  static const String tfType = 'google_kms_key_ring';
-
   GoogleKmsKeyRing(
     super.localName, {
     required TfArg<String> name,
@@ -42,6 +40,8 @@ final class GoogleKmsKeyRing extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'location': location, 'project': ?project},
        );
+
+  static const String tfType = 'google_kms_key_ring';
 
   @override
   Set<String> get sensitiveFields => _googleKmsKeyRingSensitive;

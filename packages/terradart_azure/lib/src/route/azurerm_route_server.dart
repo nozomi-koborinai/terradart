@@ -51,8 +51,6 @@ extension type const RouteServerSku._(TfArg<String> _)
 ///
 /// Manages an Azure Route Server.
 final class AzurermRouteServer extends Resource {
-  static const String tfType = 'azurerm_route_server';
-
   AzurermRouteServer(
     super.localName, {
     TfArg<bool>? branchToBranchTrafficEnabled,
@@ -82,6 +80,8 @@ final class AzurermRouteServer extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_route_server';
 
   @override
   Set<String> get sensitiveFields => _azurermRouteServerSensitive;

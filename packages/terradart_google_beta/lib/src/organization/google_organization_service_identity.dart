@@ -1,7 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart' show IamPrincipal;
 
 /// Sensitive field paths for `google_organization_service_identity`.
@@ -16,8 +15,6 @@ const Set<String> _googleOrganizationServiceIdentitySensitive = <String>{};
 /// Pass [principal] as the `member` of an IAM grant such as
 /// [GoogleOrganizationIamMember]; [email] is the agent's bare address.
 final class GoogleOrganizationServiceIdentity extends Resource {
-  static const String tfType = 'google_organization_service_identity';
-
   GoogleOrganizationServiceIdentity(
     super.localName, {
     required TfArg<String> service,
@@ -30,6 +27,8 @@ final class GoogleOrganizationServiceIdentity extends Resource {
          terraformType: tfType,
          argMap: {'service': service, 'organization': organization},
        );
+
+  static const String tfType = 'google_organization_service_identity';
 
   @override
   Set<String> get sensitiveFields =>

@@ -70,8 +70,6 @@ final class SpringCloudGatewayRouteConfigRoute {
 ///
 /// Manages a Spring Cloud Gateway Route Config.
 final class AzurermSpringCloudGatewayRouteConfig extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_gateway_route_config';
-
   AzurermSpringCloudGatewayRouteConfig(
     super.localName, {
     TfArg<List<String>>? filters,
@@ -102,6 +100,8 @@ final class AzurermSpringCloudGatewayRouteConfig extends Resource {
              'route': TfArg.literal([for (final e in route) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_gateway_route_config';
 
   @override
   Set<String> get sensitiveFields =>

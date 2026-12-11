@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../logs/cloudflare_logpush_job.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../logs/cloudflare_logpush_job.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_logpush_job`.
@@ -14,8 +15,6 @@ const Set<String> _cloudflareLogpushJobSensitive = <String>{'destination_conf'};
 ///
 /// - `Logs Write`
 final class DataCloudflareLogpushJob extends Data {
-  static const String tfType = 'cloudflare_logpush_job';
-
   DataCloudflareLogpushJob(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -33,13 +32,14 @@ final class DataCloudflareLogpushJob extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_logpush_job';
+
   @override
   Set<String> get sensitiveFields => _cloudflareLogpushJobSensitive;
 
   /// A reference to the `cloudflare_logpush_job` this data source reads, for
   /// arguments typed `RefTo<CloudflareLogpushJob>`.
-  RefTo<CloudflareLogpushJob> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareLogpushJob> get ref => refAs<CloudflareLogpushJob>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

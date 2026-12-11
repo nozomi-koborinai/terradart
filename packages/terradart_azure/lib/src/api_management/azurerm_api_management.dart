@@ -577,8 +577,6 @@ final class ApiManagementTenantAccess {
 ///
 /// Manages an API Management Service.
 final class AzurermApiManagement extends Resource {
-  static const String tfType = 'azurerm_api_management';
-
   AzurermApiManagement(
     super.localName, {
     TfArg<bool>? clientCertificateEnabled,
@@ -657,6 +655,8 @@ final class AzurermApiManagement extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'azurerm_api_management';
 
   @override
   Set<String> get sensitiveFields => _azurermApiManagementSensitive;

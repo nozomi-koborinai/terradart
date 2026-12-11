@@ -157,8 +157,6 @@ final class DataCatalogTagTemplateField {
 /// );
 /// ```
 final class GoogleDataCatalogTagTemplate extends Resource {
-  static const String tfType = 'google_data_catalog_tag_template';
-
   GoogleDataCatalogTagTemplate(
     super.localName, {
     required TfArg<String> tagTemplateId,
@@ -184,6 +182,8 @@ final class GoogleDataCatalogTagTemplate extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_data_catalog_tag_template';
 
   @override
   Set<String> get sensitiveFields => _googleDataCatalogTagTemplateSensitive;

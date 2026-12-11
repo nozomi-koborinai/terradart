@@ -120,8 +120,6 @@ final class SpannerDatabaseEncryptionConfigKmsKeyNames
 /// );
 /// ```
 final class GoogleSpannerDatabase extends Resource {
-  static const String tfType = 'google_spanner_database';
-
   GoogleSpannerDatabase(
     super.localName, {
     required RefTo<GoogleSpannerInstance> instance,
@@ -154,6 +152,8 @@ final class GoogleSpannerDatabase extends Resource {
              'encryption_config': TfArg.literal(encryptionConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_spanner_database';
 
   @override
   Set<String> get sensitiveFields => _googleSpannerDatabaseSensitive;

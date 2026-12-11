@@ -35,8 +35,6 @@ final class DataplexZoneIamMemberCondition {
 
 /// Factory wrapper for `google_dataplex_zone_iam_member`.
 final class GoogleDataplexZoneIamMember extends Resource {
-  static const String tfType = 'google_dataplex_zone_iam_member';
-
   GoogleDataplexZoneIamMember(
     super.localName, {
     required RefTo<GoogleDataplexZone> zone,
@@ -63,6 +61,8 @@ final class GoogleDataplexZoneIamMember extends Resource {
            'project': ?(project ?? zone.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataplex_zone_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexZoneIamMemberSensitive;

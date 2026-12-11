@@ -48,8 +48,6 @@ extension type const MigrationCenterDiscoveryClientDeletionPolicy._(
 /// Set [source] to `source.name` and [serviceAccount] to the
 /// discovery agent service account email.
 final class GoogleMigrationCenterDiscoveryClient extends Resource {
-  static const String tfType = 'google_migration_center_discovery_client';
-
   GoogleMigrationCenterDiscoveryClient(
     super.localName, {
     required TfArg<String> location,
@@ -81,6 +79,8 @@ final class GoogleMigrationCenterDiscoveryClient extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_migration_center_discovery_client';
 
   @override
   Set<String> get sensitiveFields =>

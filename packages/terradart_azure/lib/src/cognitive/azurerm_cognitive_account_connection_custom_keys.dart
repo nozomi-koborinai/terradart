@@ -37,9 +37,6 @@ extension type const CognitiveAccountConnectionCustomKeysCategory._(
 
 /// Factory wrapper for `azurerm_cognitive_account_connection_custom_keys`.
 final class AzurermCognitiveAccountConnectionCustomKeys extends Resource {
-  static const String tfType =
-      'azurerm_cognitive_account_connection_custom_keys';
-
   AzurermCognitiveAccountConnectionCustomKeys(
     super.localName, {
     required CognitiveAccountConnectionCustomKeysCategory category,
@@ -63,6 +60,9 @@ final class AzurermCognitiveAccountConnectionCustomKeys extends Resource {
            'target': target,
          },
        );
+
+  static const String tfType =
+      'azurerm_cognitive_account_connection_custom_keys';
 
   @override
   Set<String> get sensitiveFields =>

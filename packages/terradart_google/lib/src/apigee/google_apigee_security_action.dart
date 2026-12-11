@@ -350,8 +350,6 @@ final class ApigeeSecurityActionHeaders {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleApigeeSecurityAction extends Resource {
-  static const String tfType = 'google_apigee_security_action';
-
   GoogleApigeeSecurityAction(
     super.localName, {
     TfArg<List<String>>? apiProxies,
@@ -383,6 +381,8 @@ final class GoogleApigeeSecurityAction extends Resource {
            ...effect.argMap,
          },
        );
+
+  static const String tfType = 'google_apigee_security_action';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeSecurityActionSensitive;

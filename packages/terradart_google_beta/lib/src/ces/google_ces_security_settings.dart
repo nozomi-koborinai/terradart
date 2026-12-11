@@ -58,8 +58,6 @@ extension type const CesSecuritySettingsEnforcementScope._(TfArg<String> _)
 ///
 /// Security settings for a location in Customer Engagement Suite.
 final class GoogleCesSecuritySettings extends Resource {
-  static const String tfType = 'google_ces_security_settings';
-
   GoogleCesSecuritySettings(
     super.localName, {
     required TfArg<String> location,
@@ -80,6 +78,8 @@ final class GoogleCesSecuritySettings extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_ces_security_settings';
 
   @override
   Set<String> get sensitiveFields => _googleCesSecuritySettingsSensitive;

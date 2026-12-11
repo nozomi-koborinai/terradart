@@ -76,8 +76,6 @@ extension type const IamPrincipalAccessBoundaryPolicyEffect._(TfArg<String> _)
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleIamPrincipalAccessBoundaryPolicy extends Resource {
-  static const String tfType = 'google_iam_principal_access_boundary_policy';
-
   GoogleIamPrincipalAccessBoundaryPolicy(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
@@ -104,6 +102,8 @@ final class GoogleIamPrincipalAccessBoundaryPolicy extends Resource {
            if (details != null) 'details': TfArg.literal(details.encode()),
          },
        );
+
+  static const String tfType = 'google_iam_principal_access_boundary_policy';
 
   @override
   Set<String> get sensitiveFields =>

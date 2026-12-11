@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../byo_ip/cloudflare_byo_ip_prefix.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../byo_ip/cloudflare_byo_ip_prefix.dart';
 
 /// Sensitive field paths for `cloudflare_byo_ip_prefix`.
 const Set<String> _cloudflareByoIpPrefixSensitive = <String>{};
@@ -15,8 +16,6 @@ const Set<String> _cloudflareByoIpPrefixSensitive = <String>{};
 /// `IP Prefixes: Read` - `IP Prefixes: Write` - `Magic Transit Read` - `Magic
 /// Transit Write`
 final class DataCloudflareByoIpPrefix extends Data {
-  static const String tfType = 'cloudflare_byo_ip_prefix';
-
   DataCloudflareByoIpPrefix(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -32,13 +31,14 @@ final class DataCloudflareByoIpPrefix extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_byo_ip_prefix';
+
   @override
   Set<String> get sensitiveFields => _cloudflareByoIpPrefixSensitive;
 
   /// A reference to the `cloudflare_byo_ip_prefix` this data source reads, for
   /// arguments typed `RefTo<CloudflareByoIpPrefix>`.
-  RefTo<CloudflareByoIpPrefix> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareByoIpPrefix> get ref => refAs<CloudflareByoIpPrefix>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

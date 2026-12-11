@@ -451,8 +451,6 @@ final class DiscoveryEngineDataConnectorMetadata {
 /// Needs an organization / folder / external artifact that
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleDiscoveryEngineDataConnector extends Resource {
-  static const String tfType = 'google_discovery_engine_data_connector';
-
   GoogleDiscoveryEngineDataConnector(
     super.localName, {
     TfArg<bool>? autoRunDisabled,
@@ -514,6 +512,8 @@ final class GoogleDiscoveryEngineDataConnector extends Resource {
            if (metadata != null) 'metadata': TfArg.literal(metadata.encode()),
          },
        );
+
+  static const String tfType = 'google_discovery_engine_data_connector';
 
   @override
   Set<String> get sensitiveFields =>

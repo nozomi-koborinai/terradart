@@ -32,8 +32,6 @@ const Set<String> _googleBigtableMaterializedViewSensitive = <String>{};
 /// );
 /// ```
 final class GoogleBigtableMaterializedView extends Resource {
-  static const String tfType = 'google_bigtable_materialized_view';
-
   GoogleBigtableMaterializedView(
     super.localName, {
     required TfArg<String> materializedViewId,
@@ -57,6 +55,8 @@ final class GoogleBigtableMaterializedView extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_bigtable_materialized_view';
 
   @override
   Set<String> get sensitiveFields => _googleBigtableMaterializedViewSensitive;

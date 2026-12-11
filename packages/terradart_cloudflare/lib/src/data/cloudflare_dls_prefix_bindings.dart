@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_dls_prefix_bindings`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareDlsPrefixBindingsSensitive = <String>{};
 ///
 /// - `DLS: Read` - `DLS: Write`
 final class DataCloudflareDlsPrefixBindings extends Data {
-  static const String tfType = 'cloudflare_dls_prefix_bindings';
-
   DataCloudflareDlsPrefixBindings(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -28,6 +27,8 @@ final class DataCloudflareDlsPrefixBindings extends Data {
            'max_items': ?maxItems,
          },
        );
+
+  static const String tfType = 'cloudflare_dls_prefix_bindings';
 
   @override
   Set<String> get sensitiveFields => _cloudflareDlsPrefixBindingsSensitive;

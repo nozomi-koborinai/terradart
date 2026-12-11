@@ -35,8 +35,6 @@ extension type const SubscriptionPolicyRemediationResourceDiscoveryMode._(
 ///
 /// Manages an Azure Subscription Policy Remediation.
 final class AzurermSubscriptionPolicyRemediation extends Resource {
-  static const String tfType = 'azurerm_subscription_policy_remediation';
-
   AzurermSubscriptionPolicyRemediation(
     super.localName, {
     TfArg<num>? failurePercentage,
@@ -66,6 +64,8 @@ final class AzurermSubscriptionPolicyRemediation extends Resource {
            'subscription_id': subscriptionId,
          },
        );
+
+  static const String tfType = 'azurerm_subscription_policy_remediation';
 
   @override
   Set<String> get sensitiveFields =>

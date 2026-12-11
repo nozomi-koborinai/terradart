@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../elb/aws_alb_target_group.dart';
 
 /// Sensitive field paths for `aws_alb_target_group`.
@@ -8,8 +9,6 @@ const Set<String> _awsAlbTargetGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_alb_target_group`.
 final class DataAwsAlbTargetGroup extends Data {
-  static const String tfType = 'aws_alb_target_group';
-
   DataAwsAlbTargetGroup(
     super.localName, {
     TfArg<String>? arn,
@@ -31,13 +30,14 @@ final class DataAwsAlbTargetGroup extends Data {
          },
        );
 
+  static const String tfType = 'aws_alb_target_group';
+
   @override
   Set<String> get sensitiveFields => _awsAlbTargetGroupSensitive;
 
   /// A reference to the `aws_alb_target_group` this data source reads, for
   /// arguments typed `RefTo<AwsAlbTargetGroup>`.
-  RefTo<AwsAlbTargetGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsAlbTargetGroup> get ref => refAs<AwsAlbTargetGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -564,9 +564,6 @@ final class DataNetworkmanagerCoreNetworkPolicyDocumentSegments {
 
 /// Factory wrapper for `aws_networkmanager_core_network_policy_document`.
 final class DataAwsNetworkmanagerCoreNetworkPolicyDocument extends Data {
-  static const String tfType =
-      'aws_networkmanager_core_network_policy_document';
-
   DataAwsNetworkmanagerCoreNetworkPolicyDocument(
     super.localName, {
     TfArg<String>? version,
@@ -620,6 +617,9 @@ final class DataAwsNetworkmanagerCoreNetworkPolicyDocument extends Data {
            'segments': TfArg.literal([for (final e in segments) e.encode()]),
          },
        );
+
+  static const String tfType =
+      'aws_networkmanager_core_network_policy_document';
 
   @override
   Set<String> get sensitiveFields =>

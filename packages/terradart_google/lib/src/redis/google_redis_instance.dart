@@ -304,8 +304,6 @@ class RedisInstancePersistenceConfig {
 /// );
 /// ```
 final class GoogleRedisInstance extends Resource {
-  static const String tfType = 'google_redis_instance';
-
   GoogleRedisInstance(
     super.localName, {
     required TfArg<String> name,
@@ -355,6 +353,8 @@ final class GoogleRedisInstance extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_redis_instance';
 
   @override
   Set<String> get sensitiveFields => _googleRedisInstanceSensitive;

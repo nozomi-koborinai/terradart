@@ -511,8 +511,6 @@ extension type const VpnGatewayConnectionPfsGroup._(TfArg<String> _)
 ///
 /// Manages a VPN Gateway Connection.
 final class AzurermVpnGatewayConnection extends Resource {
-  static const String tfType = 'azurerm_vpn_gateway_connection';
-
   AzurermVpnGatewayConnection(
     super.localName, {
     TfArg<bool>? internetSecurityEnabled,
@@ -541,6 +539,8 @@ final class AzurermVpnGatewayConnection extends Resource {
            'vpn_link': TfArg.literal([for (final e in vpnLink) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_vpn_gateway_connection';
 
   @override
   Set<String> get sensitiveFields => _azurermVpnGatewayConnectionSensitive;

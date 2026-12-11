@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cosmosdb/azurerm_cosmosdb_sql_database.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermCosmosdbSqlDatabaseSensitive = <String>{};
 /// Use this data source to access information about an existing CosmosDB SQL
 /// Database.
 final class DataAzurermCosmosdbSqlDatabase extends Data {
-  static const String tfType = 'azurerm_cosmosdb_sql_database';
-
   DataAzurermCosmosdbSqlDatabase(
     super.localName, {
     required TfArg<String> accountName,
@@ -31,13 +30,15 @@ final class DataAzurermCosmosdbSqlDatabase extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_cosmosdb_sql_database';
+
   @override
   Set<String> get sensitiveFields => _azurermCosmosdbSqlDatabaseSensitive;
 
   /// A reference to the `azurerm_cosmosdb_sql_database` this data source reads, for
   /// arguments typed `RefTo<AzurermCosmosdbSqlDatabase>`.
   RefTo<AzurermCosmosdbSqlDatabase> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermCosmosdbSqlDatabase>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../globalaccelerator/aws_globalaccelerator_custom_routing_accelerator.dart';
 
 /// Sensitive field paths for `aws_globalaccelerator_custom_routing_accelerator`.
@@ -9,9 +10,6 @@ const Set<String> _awsGlobalacceleratorCustomRoutingAcceleratorSensitive =
 
 /// Factory wrapper for `aws_globalaccelerator_custom_routing_accelerator`.
 final class DataAwsGlobalacceleratorCustomRoutingAccelerator extends Data {
-  static const String tfType =
-      'aws_globalaccelerator_custom_routing_accelerator';
-
   DataAwsGlobalacceleratorCustomRoutingAccelerator(
     super.localName, {
     TfArg<String>? arn,
@@ -25,6 +23,9 @@ final class DataAwsGlobalacceleratorCustomRoutingAccelerator extends Data {
          argMap: {'arn': ?arn, 'name': ?name, 'tags': ?tags},
        );
 
+  static const String tfType =
+      'aws_globalaccelerator_custom_routing_accelerator';
+
   @override
   Set<String> get sensitiveFields =>
       _awsGlobalacceleratorCustomRoutingAcceleratorSensitive;
@@ -32,7 +33,7 @@ final class DataAwsGlobalacceleratorCustomRoutingAccelerator extends Data {
   /// A reference to the `aws_globalaccelerator_custom_routing_accelerator` this data source reads, for
   /// arguments typed `RefTo<AwsGlobalacceleratorCustomRoutingAccelerator>`.
   RefTo<AwsGlobalacceleratorCustomRoutingAccelerator> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsGlobalacceleratorCustomRoutingAccelerator>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

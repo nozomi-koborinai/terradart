@@ -84,8 +84,6 @@ final class DatasyncLocationAzureBlobSasConfiguration {
 
 /// Factory wrapper for `aws_datasync_location_azure_blob`.
 final class AwsDatasyncLocationAzureBlob extends Resource {
-  static const String tfType = 'aws_datasync_location_azure_blob';
-
   AwsDatasyncLocationAzureBlob(
     super.localName, {
     DatasyncLocationAzureBlobAccessTier? accessTier,
@@ -116,6 +114,8 @@ final class AwsDatasyncLocationAzureBlob extends Resource {
              'sas_configuration': TfArg.literal(sasConfiguration.encode()),
          },
        );
+
+  static const String tfType = 'aws_datasync_location_azure_blob';
 
   @override
   Set<String> get sensitiveFields => _awsDatasyncLocationAzureBlobSensitive;

@@ -1652,8 +1652,6 @@ final class BackupDrRestoreWorkloadRegionDiskTargetEnvironment {
 /// type. Enable `backupdr.googleapis.com` via [GoogleProjectService]
 /// before apply.
 final class GoogleBackupDrRestoreWorkload extends Resource {
-  static const String tfType = 'google_backup_dr_restore_workload';
-
   GoogleBackupDrRestoreWorkload(
     super.localName, {
     required TfArg<String> location,
@@ -1711,6 +1709,8 @@ final class GoogleBackupDrRestoreWorkload extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_backup_dr_restore_workload';
 
   @override
   Set<String> get sensitiveFields => _googleBackupDrRestoreWorkloadSensitive;

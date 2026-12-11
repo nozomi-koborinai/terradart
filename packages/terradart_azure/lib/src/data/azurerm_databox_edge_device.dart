@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../databox/azurerm_databox_edge_device.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermDataboxEdgeDeviceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_databox_edge_device`.
 final class DataAzurermDataboxEdgeDevice extends Data {
-  static const String tfType = 'azurerm_databox_edge_device';
-
   DataAzurermDataboxEdgeDevice(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,14 @@ final class DataAzurermDataboxEdgeDevice extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_databox_edge_device';
+
   @override
   Set<String> get sensitiveFields => _azurermDataboxEdgeDeviceSensitive;
 
   /// A reference to the `azurerm_databox_edge_device` this data source reads, for
   /// arguments typed `RefTo<AzurermDataboxEdgeDevice>`.
-  RefTo<AzurermDataboxEdgeDevice> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermDataboxEdgeDevice> get ref => refAs<AzurermDataboxEdgeDevice>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

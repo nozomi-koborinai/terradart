@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
 /// Sensitive field paths for `google_kms_secret`.
@@ -11,8 +12,6 @@ const Set<String> _googleKmsSecretSensitive = <String>{'plaintext'};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleKmsSecret extends Data {
-  static const String tfType = 'google_kms_secret';
-
   DataGoogleKmsSecret(
     super.localName, {
     TfArg<String>? additionalAuthenticatedData,
@@ -29,6 +28,8 @@ final class DataGoogleKmsSecret extends Data {
            'crypto_key': cryptoKey.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'google_kms_secret';
 
   @override
   Set<String> get sensitiveFields => _googleKmsSecretSensitive;

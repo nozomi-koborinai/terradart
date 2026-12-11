@@ -16,8 +16,6 @@ const Set<String> _appwriteProjectAuthMethodsSensitive = <String>{};
 /// the configuration is set to its default too. Use one per project: two would
 /// overwrite each other.
 final class AppwriteProjectAuthMethods extends Resource {
-  static const String tfType = 'appwrite_project_auth_methods';
-
   AppwriteProjectAuthMethods(
     super.localName, {
     TfArg<bool>? anonymous,
@@ -45,6 +43,8 @@ final class AppwriteProjectAuthMethods extends Resource {
            'project_id': ?projectId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'appwrite_project_auth_methods';
 
   @override
   Set<String> get sensitiveFields => _appwriteProjectAuthMethodsSensitive;

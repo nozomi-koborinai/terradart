@@ -365,8 +365,6 @@ final class GkeBackupBackupPlanRetentionPolicy {
 ///
 /// Pair with [GoogleGkeBackupRestorePlan] for restore workflows.
 final class GoogleGkeBackupBackupPlan extends Resource {
-  static const String tfType = 'google_gke_backup_backup_plan';
-
   GoogleGkeBackupBackupPlan(
     super.localName, {
     required TfArg<String> name,
@@ -401,6 +399,8 @@ final class GoogleGkeBackupBackupPlan extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gke_backup_backup_plan';
 
   @override
   Set<String> get sensitiveFields => _googleGkeBackupBackupPlanSensitive;

@@ -60,8 +60,6 @@ extension type const RegionSslPolicyMinTlsVersion._(TfArg<String> _)
 /// control the features of SSL that your SSL proxy or HTTPS load balancer
 /// negotiates.
 final class GoogleComputeRegionSslPolicy extends Resource {
-  static const String tfType = 'google_compute_region_ssl_policy';
-
   GoogleComputeRegionSslPolicy(
     super.localName, {
     TfArg<List<String>>? customFeatures,
@@ -87,6 +85,8 @@ final class GoogleComputeRegionSslPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'google_compute_region_ssl_policy';
 
   @override
   Set<String> get sensitiveFields => _googleComputeRegionSslPolicySensitive;

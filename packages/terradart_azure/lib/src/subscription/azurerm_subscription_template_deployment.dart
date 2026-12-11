@@ -122,8 +122,6 @@ final class SubscriptionTemplateDeploymentTemplateSpecVersionId
 ///
 /// Manages a Subscription Template Deployment.
 final class AzurermSubscriptionTemplateDeployment extends Resource {
-  static const String tfType = 'azurerm_subscription_template_deployment';
-
   AzurermSubscriptionTemplateDeployment(
     super.localName, {
     SubscriptionTemplateDeploymentDebugLevel? debugLevel,
@@ -147,6 +145,8 @@ final class AzurermSubscriptionTemplateDeployment extends Resource {
            ...template.argMap,
          },
        );
+
+  static const String tfType = 'azurerm_subscription_template_deployment';
 
   @override
   Set<String> get sensitiveFields =>

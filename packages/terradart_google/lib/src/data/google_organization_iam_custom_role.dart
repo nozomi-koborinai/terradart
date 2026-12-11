@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../organization/google_organization_iam_custom_role.dart';
 
 /// Sensitive field paths for `google_organization_iam_custom_role`.
@@ -11,8 +12,6 @@ const Set<String> _googleOrganizationIamCustomRoleSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleOrganizationIamCustomRole extends Data {
-  static const String tfType = 'google_organization_iam_custom_role';
-
   DataGoogleOrganizationIamCustomRole(
     super.localName, {
     required TfArg<String> orgId,
@@ -25,13 +24,15 @@ final class DataGoogleOrganizationIamCustomRole extends Data {
          argMap: {'org_id': orgId, 'role_id': roleId},
        );
 
+  static const String tfType = 'google_organization_iam_custom_role';
+
   @override
   Set<String> get sensitiveFields => _googleOrganizationIamCustomRoleSensitive;
 
   /// A reference to the `google_organization_iam_custom_role` this data source reads, for
   /// arguments typed `RefTo<GoogleOrganizationIamCustomRole>`.
   RefTo<GoogleOrganizationIamCustomRole> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleOrganizationIamCustomRole>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

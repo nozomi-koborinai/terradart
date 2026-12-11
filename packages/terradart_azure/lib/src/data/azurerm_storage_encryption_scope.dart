@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../storage/azurerm_storage_encryption_scope.dart';
+
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_encryption_scope.dart';
 
 /// Sensitive field paths for `azurerm_storage_encryption_scope`.
 const Set<String> _azurermStorageEncryptionScopeSensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _azurermStorageEncryptionScopeSensitive = <String>{};
 /// Use this data source to access information about an existing Storage
 /// Encryption Scope.
 final class DataAzurermStorageEncryptionScope extends Data {
-  static const String tfType = 'azurerm_storage_encryption_scope';
-
   DataAzurermStorageEncryptionScope(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,15 @@ final class DataAzurermStorageEncryptionScope extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_storage_encryption_scope';
+
   @override
   Set<String> get sensitiveFields => _azurermStorageEncryptionScopeSensitive;
 
   /// A reference to the `azurerm_storage_encryption_scope` this data source reads, for
   /// arguments typed `RefTo<AzurermStorageEncryptionScope>`.
   RefTo<AzurermStorageEncryptionScope> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermStorageEncryptionScope>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

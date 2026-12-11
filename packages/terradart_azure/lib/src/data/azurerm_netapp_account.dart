@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../netapp/azurerm_netapp_account.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -29,8 +30,6 @@ final class DataNetappAccountIdentity {
 ///
 /// Use this data source to access information about an existing NetApp Account.
 final class DataAzurermNetappAccount extends Data {
-  static const String tfType = 'azurerm_netapp_account';
-
   DataAzurermNetappAccount(
     super.localName, {
     required TfArg<String> name,
@@ -48,13 +47,14 @@ final class DataAzurermNetappAccount extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_netapp_account';
+
   @override
   Set<String> get sensitiveFields => _azurermNetappAccountSensitive;
 
   /// A reference to the `azurerm_netapp_account` this data source reads, for
   /// arguments typed `RefTo<AzurermNetappAccount>`.
-  RefTo<AzurermNetappAccount> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermNetappAccount> get ref => refAs<AzurermNetappAccount>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

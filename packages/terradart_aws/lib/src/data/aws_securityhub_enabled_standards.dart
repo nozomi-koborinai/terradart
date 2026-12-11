@@ -7,8 +7,6 @@ const Set<String> _awsSecurityhubEnabledStandardsSensitive = <String>{};
 
 /// Factory wrapper for `aws_securityhub_enabled_standards`.
 final class DataAwsSecurityhubEnabledStandards extends Data {
-  static const String tfType = 'aws_securityhub_enabled_standards';
-
   DataAwsSecurityhubEnabledStandards(
     super.localName, {
     TfArg<String>? region,
@@ -23,6 +21,8 @@ final class DataAwsSecurityhubEnabledStandards extends Data {
            'standards_subscription_arns': ?standardsSubscriptionArns,
          },
        );
+
+  static const String tfType = 'aws_securityhub_enabled_standards';
 
   @override
   Set<String> get sensitiveFields => _awsSecurityhubEnabledStandardsSensitive;

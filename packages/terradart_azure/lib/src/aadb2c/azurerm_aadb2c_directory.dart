@@ -58,8 +58,6 @@ extension type const Aadb2cDirectorySkuName._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_aadb2c_directory`.
 final class AzurermAadb2cDirectory extends Resource {
-  static const String tfType = 'azurerm_aadb2c_directory';
-
   AzurermAadb2cDirectory(
     super.localName, {
     TfArg<String>? countryCode,
@@ -85,6 +83,8 @@ final class AzurermAadb2cDirectory extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_aadb2c_directory';
 
   @override
   Set<String> get sensitiveFields => _azurermAadb2cDirectorySensitive;

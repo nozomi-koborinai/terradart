@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../monitoring/google_monitoring_notification_channel.dart';
 
 /// Sensitive field paths for `google_monitoring_notification_channel`.
@@ -11,8 +12,6 @@ const Set<String> _googleMonitoringNotificationChannelSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleMonitoringNotificationChannel extends Data {
-  static const String tfType = 'google_monitoring_notification_channel';
-
   DataGoogleMonitoringNotificationChannel(
     super.localName, {
     TfArg<String>? displayName,
@@ -34,6 +33,8 @@ final class DataGoogleMonitoringNotificationChannel extends Data {
          },
        );
 
+  static const String tfType = 'google_monitoring_notification_channel';
+
   @override
   Set<String> get sensitiveFields =>
       _googleMonitoringNotificationChannelSensitive;
@@ -41,7 +42,7 @@ final class DataGoogleMonitoringNotificationChannel extends Data {
   /// A reference to the `google_monitoring_notification_channel` this data source reads, for
   /// arguments typed `RefTo<GoogleMonitoringNotificationChannel>`.
   RefTo<GoogleMonitoringNotificationChannel> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleMonitoringNotificationChannel>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

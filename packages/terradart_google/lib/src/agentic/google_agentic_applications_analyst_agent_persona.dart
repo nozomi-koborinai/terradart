@@ -1162,9 +1162,6 @@ final class AgenticApplicationsAnalystAgentPersonaWebSearchConfig {
 /// );
 /// ```
 final class GoogleAgenticApplicationsAnalystAgentPersona extends Resource {
-  static const String tfType =
-      'google_agentic_applications_analyst_agent_persona';
-
   GoogleAgenticApplicationsAnalystAgentPersona(
     super.localName, {
     required TfArg<String> location,
@@ -1230,6 +1227,9 @@ final class GoogleAgenticApplicationsAnalystAgentPersona extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_agentic_applications_analyst_agent_persona';
 
   @override
   Set<String> get sensitiveFields =>

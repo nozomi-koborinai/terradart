@@ -35,8 +35,6 @@ final class BigqueryRoutineIamMemberCondition {
 
 /// Factory wrapper for `google_bigquery_routine_iam_member`.
 final class GoogleBigqueryRoutineIamMember extends Resource {
-  static const String tfType = 'google_bigquery_routine_iam_member';
-
   GoogleBigqueryRoutineIamMember(
     super.localName, {
     TfArg<String>? datasetId,
@@ -61,6 +59,8 @@ final class GoogleBigqueryRoutineIamMember extends Resource {
            'project': ?(project ?? routine.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_bigquery_routine_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleBigqueryRoutineIamMemberSensitive;

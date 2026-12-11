@@ -279,8 +279,6 @@ extension type const BudgetsBudgetActionSubscriptionType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_budgets_budget_action`.
 final class AwsBudgetsBudgetAction extends Resource {
-  static const String tfType = 'aws_budgets_budget_action';
-
   AwsBudgetsBudgetAction(
     super.localName, {
     TfArg<String>? accountId,
@@ -314,6 +312,8 @@ final class AwsBudgetsBudgetAction extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'aws_budgets_budget_action';
 
   @override
   Set<String> get sensitiveFields => _awsBudgetsBudgetActionSensitive;

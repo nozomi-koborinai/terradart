@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_zero_trust_gateway_policies`.
@@ -63,8 +64,6 @@ extension type const DataZeroTrustGatewayPoliciesOrderBy._(TfArg<String> _)
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustGatewayPolicies extends Data {
-  static const String tfType = 'cloudflare_zero_trust_gateway_policies';
-
   DataCloudflareZeroTrustGatewayPolicies(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -87,6 +86,8 @@ final class DataCloudflareZeroTrustGatewayPolicies extends Data {
            'search': ?search,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_gateway_policies';
 
   @override
   Set<String> get sensitiveFields =>

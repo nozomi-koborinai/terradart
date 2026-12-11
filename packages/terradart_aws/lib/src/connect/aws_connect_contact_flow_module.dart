@@ -78,8 +78,6 @@ final class ConnectContactFlowModuleContentFilename
 
 /// Factory wrapper for `aws_connect_contact_flow_module`.
 final class AwsConnectContactFlowModule extends Resource {
-  static const String tfType = 'aws_connect_contact_flow_module';
-
   AwsConnectContactFlowModule(
     super.localName, {
     ConnectContactFlowModuleContent? content,
@@ -105,6 +103,8 @@ final class AwsConnectContactFlowModule extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_connect_contact_flow_module';
 
   @override
   Set<String> get sensitiveFields => _awsConnectContactFlowModuleSensitive;

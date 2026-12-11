@@ -7,8 +7,6 @@ const Set<String> _awsOsisResourcePolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_osis_resource_policy`.
 final class AwsOsisResourcePolicy extends Resource {
-  static const String tfType = 'aws_osis_resource_policy';
-
   AwsOsisResourcePolicy(
     super.localName, {
     required TfArg<String> policy,
@@ -26,6 +24,8 @@ final class AwsOsisResourcePolicy extends Resource {
            'resource_arn': resourceArn,
          },
        );
+
+  static const String tfType = 'aws_osis_resource_policy';
 
   @override
   Set<String> get sensitiveFields => _awsOsisResourcePolicySensitive;

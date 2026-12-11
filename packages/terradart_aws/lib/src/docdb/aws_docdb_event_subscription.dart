@@ -80,8 +80,6 @@ final class DocdbEventSubscriptionNamePrefix
 
 /// Factory wrapper for `aws_docdb_event_subscription`.
 final class AwsDocdbEventSubscription extends Resource {
-  static const String tfType = 'aws_docdb_event_subscription';
-
   AwsDocdbEventSubscription(
     super.localName, {
     TfArg<bool>? enabled,
@@ -109,6 +107,8 @@ final class AwsDocdbEventSubscription extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_docdb_event_subscription';
 
   @override
   Set<String> get sensitiveFields => _awsDocdbEventSubscriptionSensitive;

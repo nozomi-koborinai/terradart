@@ -7,8 +7,6 @@ const Set<String> _awsCodecommitApprovalRuleTemplateSensitive = <String>{};
 
 /// Factory wrapper for `aws_codecommit_approval_rule_template`.
 final class AwsCodecommitApprovalRuleTemplate extends Resource {
-  static const String tfType = 'aws_codecommit_approval_rule_template';
-
   AwsCodecommitApprovalRuleTemplate(
     super.localName, {
     required TfArg<String> content,
@@ -28,6 +26,8 @@ final class AwsCodecommitApprovalRuleTemplate extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_codecommit_approval_rule_template';
 
   @override
   Set<String> get sensitiveFields =>

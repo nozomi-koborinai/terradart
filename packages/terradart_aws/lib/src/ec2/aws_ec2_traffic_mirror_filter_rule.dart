@@ -89,8 +89,6 @@ final class Ec2TrafficMirrorFilterRuleSourcePortRange {
 
 /// Factory wrapper for `aws_ec2_traffic_mirror_filter_rule`.
 final class AwsEc2TrafficMirrorFilterRule extends Resource {
-  static const String tfType = 'aws_ec2_traffic_mirror_filter_rule';
-
   AwsEc2TrafficMirrorFilterRule(
     super.localName, {
     TfArg<String>? description,
@@ -128,6 +126,8 @@ final class AwsEc2TrafficMirrorFilterRule extends Resource {
              'source_port_range': TfArg.literal(sourcePortRange.encode()),
          },
        );
+
+  static const String tfType = 'aws_ec2_traffic_mirror_filter_rule';
 
   @override
   Set<String> get sensitiveFields => _awsEc2TrafficMirrorFilterRuleSensitive;

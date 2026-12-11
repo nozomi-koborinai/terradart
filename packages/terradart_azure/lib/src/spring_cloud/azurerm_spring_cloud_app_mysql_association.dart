@@ -12,8 +12,6 @@ const Set<String> _azurermSpringCloudAppMysqlAssociationSensitive = <String>{
 /// Associates a [Spring Cloud Application](spring_cloud_app.html) with a MySQL
 /// Database.
 final class AzurermSpringCloudAppMysqlAssociation extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_app_mysql_association';
-
   AzurermSpringCloudAppMysqlAssociation(
     super.localName, {
     required TfArg<String> databaseName,
@@ -37,6 +35,8 @@ final class AzurermSpringCloudAppMysqlAssociation extends Resource {
            'username': username,
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_app_mysql_association';
 
   @override
   Set<String> get sensitiveFields =>

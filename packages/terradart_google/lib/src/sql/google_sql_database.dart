@@ -40,8 +40,6 @@ const Set<String> _googleSqlDatabaseSensitive = <String>{};
 /// );
 /// ```
 final class GoogleSqlDatabase extends Resource {
-  static const String tfType = 'google_sql_database';
-
   GoogleSqlDatabase(
     super.localName, {
     required TfArg<String> name,
@@ -65,6 +63,8 @@ final class GoogleSqlDatabase extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_sql_database';
 
   @override
   Set<String> get sensitiveFields => _googleSqlDatabaseSensitive;

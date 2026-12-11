@@ -88,8 +88,6 @@ final class IothubEndpointEventhubConnectionEndpointUri
 ///
 /// Manages an IotHub EventHub Endpoint.
 final class AzurermIothubEndpointEventhub extends Resource {
-  static const String tfType = 'azurerm_iothub_endpoint_eventhub';
-
   AzurermIothubEndpointEventhub(
     super.localName, {
     TfArg<String>? authenticationType,
@@ -117,6 +115,8 @@ final class AzurermIothubEndpointEventhub extends Resource {
            'subscription_id': ?subscriptionId,
          },
        );
+
+  static const String tfType = 'azurerm_iothub_endpoint_eventhub';
 
   @override
   Set<String> get sensitiveFields => _azurermIothubEndpointEventhubSensitive;

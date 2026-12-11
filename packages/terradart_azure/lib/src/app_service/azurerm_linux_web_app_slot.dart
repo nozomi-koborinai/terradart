@@ -2757,8 +2757,6 @@ extension type const LinuxWebAppSlotStorageAccountType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_linux_web_app_slot`.
 final class AzurermLinuxWebAppSlot extends Resource {
-  static const String tfType = 'azurerm_linux_web_app_slot';
-
   AzurermLinuxWebAppSlot(
     super.localName, {
     required TfArg<String> appServiceId,
@@ -2838,6 +2836,8 @@ final class AzurermLinuxWebAppSlot extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_linux_web_app_slot';
 
   @override
   Set<String> get sensitiveFields => _azurermLinuxWebAppSlotSensitive;

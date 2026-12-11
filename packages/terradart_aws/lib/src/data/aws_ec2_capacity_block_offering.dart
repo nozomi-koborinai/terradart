@@ -7,8 +7,6 @@ const Set<String> _awsEc2CapacityBlockOfferingSensitive = <String>{};
 
 /// Factory wrapper for `aws_ec2_capacity_block_offering`.
 final class DataAwsEc2CapacityBlockOffering extends Data {
-  static const String tfType = 'aws_ec2_capacity_block_offering';
-
   DataAwsEc2CapacityBlockOffering(
     super.localName, {
     required TfArg<num> capacityDurationHours,
@@ -31,6 +29,8 @@ final class DataAwsEc2CapacityBlockOffering extends Data {
            'start_date_range': ?startDateRange,
          },
        );
+
+  static const String tfType = 'aws_ec2_capacity_block_offering';
 
   @override
   Set<String> get sensitiveFields => _awsEc2CapacityBlockOfferingSensitive;

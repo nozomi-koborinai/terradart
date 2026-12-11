@@ -342,8 +342,6 @@ class KmsCryptoKeyVersionTemplate {
 /// project. Consider attaching `lifecycle { prevent_destroy = true }` for
 /// production keys.
 final class GoogleKmsCryptoKey extends Resource {
-  static const String tfType = 'google_kms_crypto_key';
-
   GoogleKmsCryptoKey(
     super.localName, {
     required TfArg<String> name,
@@ -376,6 +374,8 @@ final class GoogleKmsCryptoKey extends Resource {
              'version_template': TfArg.literal([versionTemplate.toArgMap()]),
          },
        );
+
+  static const String tfType = 'google_kms_crypto_key';
 
   @override
   Set<String> get sensitiveFields => _googleKmsCryptoKeySensitive;

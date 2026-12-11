@@ -7,8 +7,6 @@ const Set<String> _awsServicequotasTemplateAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_servicequotas_template_association`.
 final class AwsServicequotasTemplateAssociation extends Resource {
-  static const String tfType = 'aws_servicequotas_template_association';
-
   AwsServicequotasTemplateAssociation(
     super.localName, {
     TfArg<String>? region,
@@ -21,6 +19,8 @@ final class AwsServicequotasTemplateAssociation extends Resource {
          terraformType: tfType,
          argMap: {'region': ?region, 'skip_destroy': ?skipDestroy},
        );
+
+  static const String tfType = 'aws_servicequotas_template_association';
 
   @override
   Set<String> get sensitiveFields =>

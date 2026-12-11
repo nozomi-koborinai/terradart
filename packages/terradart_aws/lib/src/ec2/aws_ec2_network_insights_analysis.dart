@@ -7,8 +7,6 @@ const Set<String> _awsEc2NetworkInsightsAnalysisSensitive = <String>{};
 
 /// Factory wrapper for `aws_ec2_network_insights_analysis`.
 final class AwsEc2NetworkInsightsAnalysis extends Resource {
-  static const String tfType = 'aws_ec2_network_insights_analysis';
-
   AwsEc2NetworkInsightsAnalysis(
     super.localName, {
     TfArg<List<String>>? filterInArns,
@@ -30,6 +28,8 @@ final class AwsEc2NetworkInsightsAnalysis extends Resource {
            'wait_for_completion': ?waitForCompletion,
          },
        );
+
+  static const String tfType = 'aws_ec2_network_insights_analysis';
 
   @override
   Set<String> get sensitiveFields => _awsEc2NetworkInsightsAnalysisSensitive;

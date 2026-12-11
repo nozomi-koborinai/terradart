@@ -24,8 +24,6 @@ extension type const Route53KeySigningKeyStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_route53_key_signing_key`.
 final class AwsRoute53KeySigningKey extends Resource {
-  static const String tfType = 'aws_route53_key_signing_key';
-
   AwsRoute53KeySigningKey(
     super.localName, {
     required TfArg<String> hostedZoneId,
@@ -45,6 +43,8 @@ final class AwsRoute53KeySigningKey extends Resource {
            'status': ?status,
          },
        );
+
+  static const String tfType = 'aws_route53_key_signing_key';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53KeySigningKeySensitive;

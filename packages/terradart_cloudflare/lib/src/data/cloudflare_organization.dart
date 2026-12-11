@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_organization.dart';
 
 /// Sensitive field paths for `cloudflare_organization`.
@@ -172,8 +173,6 @@ final class DataOrganizationParent {
 /// section lists its supported authentication methods, with **Accepted
 /// Permissions** where applicable.
 final class DataCloudflareOrganization extends Data {
-  static const String tfType = 'cloudflare_organization';
-
   DataCloudflareOrganization(
     super.localName, {
     TfArg<String>? organizationId,
@@ -189,13 +188,14 @@ final class DataCloudflareOrganization extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_organization';
+
   @override
   Set<String> get sensitiveFields => _cloudflareOrganizationSensitive;
 
   /// A reference to the `cloudflare_organization` this data source reads, for
   /// arguments typed `RefTo<CloudflareOrganization>`.
-  RefTo<CloudflareOrganization> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareOrganization> get ref => refAs<CloudflareOrganization>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

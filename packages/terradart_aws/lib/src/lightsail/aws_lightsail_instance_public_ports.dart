@@ -44,8 +44,6 @@ final class LightsailInstancePublicPortsPortInfo {
 
 /// Factory wrapper for `aws_lightsail_instance_public_ports`.
 final class AwsLightsailInstancePublicPorts extends Resource {
-  static const String tfType = 'aws_lightsail_instance_public_ports';
-
   AwsLightsailInstancePublicPorts(
     super.localName, {
     required TfArg<String> instanceName,
@@ -63,6 +61,8 @@ final class AwsLightsailInstancePublicPorts extends Resource {
            'port_info': TfArg.literal([for (final e in portInfo) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_lightsail_instance_public_ports';
 
   @override
   Set<String> get sensitiveFields => _awsLightsailInstancePublicPortsSensitive;

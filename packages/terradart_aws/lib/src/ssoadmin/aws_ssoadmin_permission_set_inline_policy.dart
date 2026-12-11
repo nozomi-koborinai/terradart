@@ -7,8 +7,6 @@ const Set<String> _awsSsoadminPermissionSetInlinePolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_ssoadmin_permission_set_inline_policy`.
 final class AwsSsoadminPermissionSetInlinePolicy extends Resource {
-  static const String tfType = 'aws_ssoadmin_permission_set_inline_policy';
-
   AwsSsoadminPermissionSetInlinePolicy(
     super.localName, {
     required TfArg<String> inlinePolicy,
@@ -28,6 +26,8 @@ final class AwsSsoadminPermissionSetInlinePolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_ssoadmin_permission_set_inline_policy';
 
   @override
   Set<String> get sensitiveFields =>

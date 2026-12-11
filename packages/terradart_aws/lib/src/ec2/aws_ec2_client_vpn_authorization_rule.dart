@@ -86,8 +86,6 @@ final class Ec2ClientVpnAuthorizationRuleAudienceAuthorizeAllGroups
 
 /// Factory wrapper for `aws_ec2_client_vpn_authorization_rule`.
 final class AwsEc2ClientVpnAuthorizationRule extends Resource {
-  static const String tfType = 'aws_ec2_client_vpn_authorization_rule';
-
   AwsEc2ClientVpnAuthorizationRule(
     super.localName, {
     required Ec2ClientVpnAuthorizationRuleAudience audience,
@@ -109,6 +107,8 @@ final class AwsEc2ClientVpnAuthorizationRule extends Resource {
            'target_network_cidr': targetNetworkCidr,
          },
        );
+
+  static const String tfType = 'aws_ec2_client_vpn_authorization_rule';
 
   @override
   Set<String> get sensitiveFields => _awsEc2ClientVpnAuthorizationRuleSensitive;

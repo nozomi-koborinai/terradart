@@ -242,8 +242,6 @@ extension type const KubernetesAutomaticClusterDefaultNginxController._(
 
 /// Factory wrapper for `azurerm_kubernetes_automatic_cluster`.
 final class AzurermKubernetesAutomaticCluster extends Resource {
-  static const String tfType = 'azurerm_kubernetes_automatic_cluster';
-
   AzurermKubernetesAutomaticCluster(
     super.localName, {
     required TfArg<String> location,
@@ -282,6 +280,8 @@ final class AzurermKubernetesAutomaticCluster extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'azurerm_kubernetes_automatic_cluster';
 
   @override
   Set<String> get sensitiveFields =>

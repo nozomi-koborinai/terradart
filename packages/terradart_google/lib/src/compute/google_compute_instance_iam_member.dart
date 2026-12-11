@@ -35,8 +35,6 @@ final class ComputeInstanceIamMemberCondition {
 
 /// Factory wrapper for `google_compute_instance_iam_member`.
 final class GoogleComputeInstanceIamMember extends Resource {
-  static const String tfType = 'google_compute_instance_iam_member';
-
   GoogleComputeInstanceIamMember(
     super.localName, {
     required RefTo<GoogleComputeInstance> instance,
@@ -61,6 +59,8 @@ final class GoogleComputeInstanceIamMember extends Resource {
            'project': ?(project ?? instance.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_compute_instance_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleComputeInstanceIamMemberSensitive;

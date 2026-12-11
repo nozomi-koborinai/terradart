@@ -109,8 +109,6 @@ final class LocalNetworkGatewayBgpSettings {
 /// Manages a Local Network Gateway connection over which specific connections
 /// can be configured.
 final class AzurermLocalNetworkGateway extends Resource {
-  static const String tfType = 'azurerm_local_network_gateway';
-
   AzurermLocalNetworkGateway(
     super.localName, {
     TfArg<List<String>>? addressSpace,
@@ -137,6 +135,8 @@ final class AzurermLocalNetworkGateway extends Resource {
              'bgp_settings': TfArg.literal(bgpSettings.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_local_network_gateway';
 
   @override
   Set<String> get sensitiveFields => _azurermLocalNetworkGatewaySensitive;

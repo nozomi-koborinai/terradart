@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cosmosdb/azurerm_cosmosdb_sql_role_definition.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermCosmosdbSqlRoleDefinitionSensitive = <String>{};
 /// Use this data source to access information about an existing Cosmos DB SQL
 /// Role Definition.
 final class DataAzurermCosmosdbSqlRoleDefinition extends Data {
-  static const String tfType = 'azurerm_cosmosdb_sql_role_definition';
-
   DataAzurermCosmosdbSqlRoleDefinition(
     super.localName, {
     required TfArg<String> accountName,
@@ -31,13 +30,15 @@ final class DataAzurermCosmosdbSqlRoleDefinition extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_cosmosdb_sql_role_definition';
+
   @override
   Set<String> get sensitiveFields => _azurermCosmosdbSqlRoleDefinitionSensitive;
 
   /// A reference to the `azurerm_cosmosdb_sql_role_definition` this data source reads, for
   /// arguments typed `RefTo<AzurermCosmosdbSqlRoleDefinition>`.
   RefTo<AzurermCosmosdbSqlRoleDefinition> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermCosmosdbSqlRoleDefinition>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

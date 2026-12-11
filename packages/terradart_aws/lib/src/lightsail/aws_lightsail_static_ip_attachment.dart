@@ -7,8 +7,6 @@ const Set<String> _awsLightsailStaticIpAttachmentSensitive = <String>{};
 
 /// Factory wrapper for `aws_lightsail_static_ip_attachment`.
 final class AwsLightsailStaticIpAttachment extends Resource {
-  static const String tfType = 'aws_lightsail_static_ip_attachment';
-
   AwsLightsailStaticIpAttachment(
     super.localName, {
     required TfArg<String> instanceName,
@@ -26,6 +24,8 @@ final class AwsLightsailStaticIpAttachment extends Resource {
            'static_ip_name': staticIpName,
          },
        );
+
+  static const String tfType = 'aws_lightsail_static_ip_attachment';
 
   @override
   Set<String> get sensitiveFields => _awsLightsailStaticIpAttachmentSensitive;

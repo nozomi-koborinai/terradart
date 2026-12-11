@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../oracle/azurerm_oracle_autonomous_database.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermOracleAutonomousDatabaseSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_oracle_autonomous_database`.
 final class DataAzurermOracleAutonomousDatabase extends Data {
-  static const String tfType = 'azurerm_oracle_autonomous_database';
-
   DataAzurermOracleAutonomousDatabase(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataAzurermOracleAutonomousDatabase extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_oracle_autonomous_database';
+
   @override
   Set<String> get sensitiveFields => _azurermOracleAutonomousDatabaseSensitive;
 
   /// A reference to the `azurerm_oracle_autonomous_database` this data source reads, for
   /// arguments typed `RefTo<AzurermOracleAutonomousDatabase>`.
   RefTo<AzurermOracleAutonomousDatabase> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermOracleAutonomousDatabase>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

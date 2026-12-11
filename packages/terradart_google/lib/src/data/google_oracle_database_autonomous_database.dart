@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../oracle/google_oracle_database_autonomous_database.dart';
 
 /// Sensitive field paths for `google_oracle_database_autonomous_database`.
@@ -11,8 +12,6 @@ const Set<String> _googleOracleDatabaseAutonomousDatabaseSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleOracleDatabaseAutonomousDatabase extends Data {
-  static const String tfType = 'google_oracle_database_autonomous_database';
-
   DataGoogleOracleDatabaseAutonomousDatabase(
     super.localName, {
     required TfArg<String> autonomousDatabaseId,
@@ -30,6 +29,8 @@ final class DataGoogleOracleDatabaseAutonomousDatabase extends Data {
          },
        );
 
+  static const String tfType = 'google_oracle_database_autonomous_database';
+
   @override
   Set<String> get sensitiveFields =>
       _googleOracleDatabaseAutonomousDatabaseSensitive;
@@ -37,7 +38,7 @@ final class DataGoogleOracleDatabaseAutonomousDatabase extends Data {
   /// A reference to the `google_oracle_database_autonomous_database` this data source reads, for
   /// arguments typed `RefTo<GoogleOracleDatabaseAutonomousDatabase>`.
   RefTo<GoogleOracleDatabaseAutonomousDatabase> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleOracleDatabaseAutonomousDatabase>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

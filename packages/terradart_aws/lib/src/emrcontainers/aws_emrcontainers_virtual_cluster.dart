@@ -70,8 +70,6 @@ final class EmrcontainersVirtualClusterEksInfo {
 
 /// Factory wrapper for `aws_emrcontainers_virtual_cluster`.
 final class AwsEmrcontainersVirtualCluster extends Resource {
-  static const String tfType = 'aws_emrcontainers_virtual_cluster';
-
   AwsEmrcontainersVirtualCluster(
     super.localName, {
     required TfArg<String> name,
@@ -91,6 +89,8 @@ final class AwsEmrcontainersVirtualCluster extends Resource {
            'container_provider': TfArg.literal(containerProvider.encode()),
          },
        );
+
+  static const String tfType = 'aws_emrcontainers_virtual_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsEmrcontainersVirtualClusterSensitive;

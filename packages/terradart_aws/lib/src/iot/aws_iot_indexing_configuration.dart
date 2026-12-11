@@ -281,8 +281,6 @@ final class IotIndexingConfigurationFilter {
 
 /// Factory wrapper for `aws_iot_indexing_configuration`.
 final class AwsIotIndexingConfiguration extends Resource {
-  static const String tfType = 'aws_iot_indexing_configuration';
-
   AwsIotIndexingConfiguration(
     super.localName, {
     TfArg<String>? region,
@@ -308,6 +306,8 @@ final class AwsIotIndexingConfiguration extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_iot_indexing_configuration';
 
   @override
   Set<String> get sensitiveFields => _awsIotIndexingConfigurationSensitive;

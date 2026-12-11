@@ -7,8 +7,6 @@ const Set<String> _awsOdbNetworkPeeringConnectionsSensitive = <String>{};
 
 /// Factory wrapper for `aws_odb_network_peering_connections`.
 final class DataAwsOdbNetworkPeeringConnections extends Data {
-  static const String tfType = 'aws_odb_network_peering_connections';
-
   DataAwsOdbNetworkPeeringConnections(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsOdbNetworkPeeringConnections extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_odb_network_peering_connections';
 
   @override
   Set<String> get sensitiveFields => _awsOdbNetworkPeeringConnectionsSensitive;

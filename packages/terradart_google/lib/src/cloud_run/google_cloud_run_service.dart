@@ -811,8 +811,6 @@ final class CloudRunServiceTraffic {
 /// );
 /// ```
 final class GoogleCloudRunService extends Resource {
-  static const String tfType = 'google_cloud_run_service';
-
   GoogleCloudRunService(
     super.localName, {
     required TfArg<String> location,
@@ -841,6 +839,8 @@ final class GoogleCloudRunService extends Resource {
            if (metadata != null) 'metadata': TfArg.literal(metadata.encode()),
          },
        );
+
+  static const String tfType = 'google_cloud_run_service';
 
   @override
   Set<String> get sensitiveFields => _googleCloudRunServiceSensitive;

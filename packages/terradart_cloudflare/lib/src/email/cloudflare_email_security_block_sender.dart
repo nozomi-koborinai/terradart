@@ -42,8 +42,6 @@ extension type const EmailSecurityBlockSenderPatternType._(TfArg<String> _)
 ///
 /// - `Cloud Email Security: Read` - `Cloud Email Security: Write`
 final class CloudflareEmailSecurityBlockSender extends Resource {
-  static const String tfType = 'cloudflare_email_security_block_sender';
-
   CloudflareEmailSecurityBlockSender(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -67,6 +65,8 @@ final class CloudflareEmailSecurityBlockSender extends Resource {
            'pattern_type': patternType,
          },
        );
+
+  static const String tfType = 'cloudflare_email_security_block_sender';
 
   @override
   Set<String> get sensitiveFields =>

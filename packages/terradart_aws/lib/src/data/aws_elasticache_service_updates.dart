@@ -7,8 +7,6 @@ const Set<String> _awsElasticacheServiceUpdatesSensitive = <String>{};
 
 /// Factory wrapper for `aws_elasticache_service_updates`.
 final class DataAwsElasticacheServiceUpdates extends Data {
-  static const String tfType = 'aws_elasticache_service_updates';
-
   DataAwsElasticacheServiceUpdates(
     super.localName, {
     TfArg<String>? region,
@@ -20,6 +18,8 @@ final class DataAwsElasticacheServiceUpdates extends Data {
          terraformType: tfType,
          argMap: {'region': ?region, 'status': ?status},
        );
+
+  static const String tfType = 'aws_elasticache_service_updates';
 
   @override
   Set<String> get sensitiveFields => _awsElasticacheServiceUpdatesSensitive;

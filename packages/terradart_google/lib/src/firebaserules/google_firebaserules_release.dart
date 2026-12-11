@@ -14,8 +14,6 @@ const Set<String> _googleFirebaserulesReleaseSensitive = <String>{};
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleFirebaserulesRelease extends Resource {
-  static const String tfType = 'google_firebaserules_release';
-
   GoogleFirebaserulesRelease(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -35,6 +33,8 @@ final class GoogleFirebaserulesRelease extends Resource {
            'ruleset_name': rulesetName,
          },
        );
+
+  static const String tfType = 'google_firebaserules_release';
 
   @override
   Set<String> get sensitiveFields => _googleFirebaserulesReleaseSensitive;

@@ -41,8 +41,6 @@ extension type const DataexchangeDataSetAssetType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_dataexchange_data_set`.
 final class AwsDataexchangeDataSet extends Resource {
-  static const String tfType = 'aws_dataexchange_data_set';
-
   AwsDataexchangeDataSet(
     super.localName, {
     required DataexchangeDataSetAssetType assetType,
@@ -64,6 +62,8 @@ final class AwsDataexchangeDataSet extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_dataexchange_data_set';
 
   @override
   Set<String> get sensitiveFields => _awsDataexchangeDataSetSensitive;

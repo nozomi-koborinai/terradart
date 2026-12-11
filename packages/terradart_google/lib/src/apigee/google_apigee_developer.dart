@@ -35,8 +35,6 @@ final class ApigeeDeveloperAttributes {
 /// `0136-18C1-DD41` **$1.025/h**). Debt-only on `terradart-validate`.
 /// **Never** wire into apply-smoke.
 final class GoogleApigeeDeveloper extends Resource {
-  static const String tfType = 'google_apigee_developer';
-
   GoogleApigeeDeveloper(
     super.localName, {
     required TfArg<String> orgId,
@@ -63,6 +61,8 @@ final class GoogleApigeeDeveloper extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_apigee_developer';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeDeveloperSensitive;

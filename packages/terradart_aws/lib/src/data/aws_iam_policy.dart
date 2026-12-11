@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../iam/aws_iam_policy.dart';
 
 /// Sensitive field paths for `aws_iam_policy`.
@@ -8,8 +9,6 @@ const Set<String> _awsIamPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_policy`.
 final class DataAwsIamPolicy extends Data {
-  static const String tfType = 'aws_iam_policy';
-
   DataAwsIamPolicy(
     super.localName, {
     TfArg<String>? arn,
@@ -29,13 +28,14 @@ final class DataAwsIamPolicy extends Data {
          },
        );
 
+  static const String tfType = 'aws_iam_policy';
+
   @override
   Set<String> get sensitiveFields => _awsIamPolicySensitive;
 
   /// A reference to the `aws_iam_policy` this data source reads, for
   /// arguments typed `RefTo<AwsIamPolicy>`.
-  RefTo<AwsIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsIamPolicy> get ref => refAs<AwsIamPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

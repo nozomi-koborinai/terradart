@@ -19,8 +19,6 @@ final class DataSsoadminPrincipalApplicationAssignments {
 
 /// Factory wrapper for `aws_ssoadmin_principal_application_assignments`.
 final class DataAwsSsoadminPrincipalApplicationAssignments extends Data {
-  static const String tfType = 'aws_ssoadmin_principal_application_assignments';
-
   DataAwsSsoadminPrincipalApplicationAssignments(
     super.localName, {
     required TfArg<String> instanceArn,
@@ -44,6 +42,8 @@ final class DataAwsSsoadminPrincipalApplicationAssignments extends Data {
              ]),
          },
        );
+
+  static const String tfType = 'aws_ssoadmin_principal_application_assignments';
 
   @override
   Set<String> get sensitiveFields =>

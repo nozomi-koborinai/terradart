@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_sfn_activity.dart' show DataAwsSfnActivity;
 export 'src/data/aws_sfn_alias.dart' show DataAwsSfnAlias;
 export 'src/data/aws_sfn_state_machine.dart' show DataAwsSfnStateMachine;

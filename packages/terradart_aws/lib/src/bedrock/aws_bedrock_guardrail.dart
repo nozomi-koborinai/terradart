@@ -813,8 +813,6 @@ final class BedrockGuardrailWordsConfig {
 
 /// Factory wrapper for `aws_bedrock_guardrail`.
 final class AwsBedrockGuardrail extends Resource {
-  static const String tfType = 'aws_bedrock_guardrail';
-
   AwsBedrockGuardrail(
     super.localName, {
     required TfArg<String> blockedInputMessaging,
@@ -872,6 +870,8 @@ final class AwsBedrockGuardrail extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrock_guardrail';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockGuardrailSensitive;

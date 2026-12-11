@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../secret_manager/google_secret_manager_regional_secret.dart';
 
 /// Sensitive field paths for `google_secret_manager_regional_secret`.
@@ -11,8 +12,6 @@ const Set<String> _googleSecretManagerRegionalSecretSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleSecretManagerRegionalSecret extends Data {
-  static const String tfType = 'google_secret_manager_regional_secret';
-
   DataGoogleSecretManagerRegionalSecret(
     super.localName, {
     required TfArg<String> location,
@@ -30,6 +29,8 @@ final class DataGoogleSecretManagerRegionalSecret extends Data {
          },
        );
 
+  static const String tfType = 'google_secret_manager_regional_secret';
+
   @override
   Set<String> get sensitiveFields =>
       _googleSecretManagerRegionalSecretSensitive;
@@ -37,7 +38,7 @@ final class DataGoogleSecretManagerRegionalSecret extends Data {
   /// A reference to the `google_secret_manager_regional_secret` this data source reads, for
   /// arguments typed `RefTo<GoogleSecretManagerRegionalSecret>`.
   RefTo<GoogleSecretManagerRegionalSecret> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleSecretManagerRegionalSecret>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

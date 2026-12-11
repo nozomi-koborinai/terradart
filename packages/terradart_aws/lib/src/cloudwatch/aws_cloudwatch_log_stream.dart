@@ -9,8 +9,6 @@ const Set<String> _awsCloudwatchLogStreamSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudwatch_log_stream`.
 final class AwsCloudwatchLogStream extends Resource {
-  static const String tfType = 'aws_cloudwatch_log_stream';
-
   AwsCloudwatchLogStream(
     super.localName, {
     required RefTo<AwsCloudwatchLogGroup> logGroupName,
@@ -28,6 +26,8 @@ final class AwsCloudwatchLogStream extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_log_stream';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchLogStreamSensitive;

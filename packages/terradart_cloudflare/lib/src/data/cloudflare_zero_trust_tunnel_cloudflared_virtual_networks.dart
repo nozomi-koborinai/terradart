@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_zero_trust_tunnel_cloudflared_virtual_networks`.
@@ -15,9 +16,6 @@ _cloudflareZeroTrustTunnelCloudflaredVirtualNetworksSensitive = <String>{};
 /// `Cloudflare Tunnel Read` - `Cloudflare Tunnel Write`
 final class DataCloudflareZeroTrustTunnelCloudflaredVirtualNetworks
     extends Data {
-  static const String tfType =
-      'cloudflare_zero_trust_tunnel_cloudflared_virtual_networks';
-
   DataCloudflareZeroTrustTunnelCloudflaredVirtualNetworks(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -40,6 +38,9 @@ final class DataCloudflareZeroTrustTunnelCloudflaredVirtualNetworks
            'name': ?name,
          },
        );
+
+  static const String tfType =
+      'cloudflare_zero_trust_tunnel_cloudflared_virtual_networks';
 
   @override
   Set<String> get sensitiveFields =>

@@ -25,8 +25,6 @@ const Set<String> _googleComputeRouterNatAddressSensitive = <String>{};
 /// [initialNatIps] on the NAT itself — do not also set [natIps] there
 /// or Terraform will permadiff.
 final class GoogleComputeRouterNatAddress extends Resource {
-  static const String tfType = 'google_compute_router_nat_address';
-
   GoogleComputeRouterNatAddress(
     super.localName, {
     required RefTo<GoogleComputeRouter> router,
@@ -52,6 +50,8 @@ final class GoogleComputeRouterNatAddress extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_router_nat_address';
 
   @override
   Set<String> get sensitiveFields => _googleComputeRouterNatAddressSensitive;

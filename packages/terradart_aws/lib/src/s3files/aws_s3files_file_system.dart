@@ -11,8 +11,6 @@ const Set<String> _awsS3filesFileSystemSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3files_file_system`.
 final class AwsS3filesFileSystem extends Resource {
-  static const String tfType = 'aws_s3files_file_system';
-
   AwsS3filesFileSystem(
     super.localName, {
     TfArg<bool>? acceptBucketWarning,
@@ -38,6 +36,8 @@ final class AwsS3filesFileSystem extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_s3files_file_system';
 
   @override
   Set<String> get sensitiveFields => _awsS3filesFileSystemSensitive;

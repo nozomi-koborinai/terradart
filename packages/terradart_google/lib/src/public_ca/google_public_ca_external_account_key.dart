@@ -36,8 +36,6 @@ const Set<String> _googlePublicCaExternalAccountKeySensitive = <String>{
 /// );
 /// ```
 final class GooglePublicCaExternalAccountKey extends Resource {
-  static const String tfType = 'google_public_ca_external_account_key';
-
   GooglePublicCaExternalAccountKey(
     super.localName, {
     TfArg<String>? location,
@@ -50,6 +48,8 @@ final class GooglePublicCaExternalAccountKey extends Resource {
          terraformType: tfType,
          argMap: {'location': ?location, 'project': ?project},
        );
+
+  static const String tfType = 'google_public_ca_external_account_key';
 
   @override
   Set<String> get sensitiveFields => _googlePublicCaExternalAccountKeySensitive;

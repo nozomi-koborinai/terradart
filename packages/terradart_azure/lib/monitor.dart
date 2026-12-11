@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_monitor_action_group.dart'
     show DataAzurermMonitorActionGroup;
 export 'src/data/azurerm_monitor_data_collection_endpoint.dart'

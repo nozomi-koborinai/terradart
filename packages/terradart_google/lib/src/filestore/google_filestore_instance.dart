@@ -459,8 +459,6 @@ final class FilestoreInstanceIopsPerTb {
 /// );
 /// ```
 final class GoogleFilestoreInstance extends Resource {
-  static const String tfType = 'google_filestore_instance';
-
   GoogleFilestoreInstance(
     super.localName, {
     required TfArg<String> name,
@@ -511,6 +509,8 @@ final class GoogleFilestoreInstance extends Resource {
              'performance_config': TfArg.literal(performanceConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_filestore_instance';
 
   @override
   Set<String> get sensitiveFields => _googleFilestoreInstanceSensitive;

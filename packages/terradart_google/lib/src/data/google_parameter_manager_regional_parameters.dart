@@ -11,8 +11,6 @@ const Set<String> _googleParameterManagerRegionalParametersSensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleParameterManagerRegionalParameters extends Data {
-  static const String tfType = 'google_parameter_manager_regional_parameters';
-
   DataGoogleParameterManagerRegionalParameters(
     super.localName, {
     TfArg<String>? filter,
@@ -25,6 +23,8 @@ final class DataGoogleParameterManagerRegionalParameters extends Data {
          terraformType: tfType,
          argMap: {'filter': ?filter, 'location': location, 'project': ?project},
        );
+
+  static const String tfType = 'google_parameter_manager_regional_parameters';
 
   @override
   Set<String> get sensitiveFields =>

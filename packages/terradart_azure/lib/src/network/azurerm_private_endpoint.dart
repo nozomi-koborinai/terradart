@@ -181,8 +181,6 @@ final class PrivateEndpointPrivateConnectionResourceId
 ///
 /// Manages a Private Endpoint.
 final class AzurermPrivateEndpoint extends Resource {
-  static const String tfType = 'azurerm_private_endpoint';
-
   AzurermPrivateEndpoint(
     super.localName, {
     TfArg<String>? customNetworkInterfaceName,
@@ -224,6 +222,8 @@ final class AzurermPrivateEndpoint extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'azurerm_private_endpoint';
 
   @override
   Set<String> get sensitiveFields => _azurermPrivateEndpointSensitive;

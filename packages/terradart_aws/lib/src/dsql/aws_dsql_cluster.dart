@@ -25,8 +25,6 @@ final class DsqlClusterMultiRegionProperties {
 
 /// Factory wrapper for `aws_dsql_cluster`.
 final class AwsDsqlCluster extends Resource {
-  static const String tfType = 'aws_dsql_cluster';
-
   AwsDsqlCluster(
     super.localName, {
     TfArg<bool>? deletionProtectionEnabled,
@@ -53,6 +51,8 @@ final class AwsDsqlCluster extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_dsql_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsDsqlClusterSensitive;

@@ -211,8 +211,6 @@ extension type const GlueJobProvider._(TfArg<String> _)
 
 /// Factory wrapper for `aws_glue_job`.
 final class AwsGlueJob extends Resource {
-  static const String tfType = 'aws_glue_job';
-
   AwsGlueJob(
     super.localName, {
     TfArg<List<String>>? connections,
@@ -277,6 +275,8 @@ final class AwsGlueJob extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_glue_job';
 
   @override
   Set<String> get sensitiveFields => _awsGlueJobSensitive;

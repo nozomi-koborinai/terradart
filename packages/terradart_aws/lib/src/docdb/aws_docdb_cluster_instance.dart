@@ -99,8 +99,6 @@ final class DocdbClusterInstanceIdentifierPrefix
 
 /// Factory wrapper for `aws_docdb_cluster_instance`.
 final class AwsDocdbClusterInstance extends Resource {
-  static const String tfType = 'aws_docdb_cluster_instance';
-
   AwsDocdbClusterInstance(
     super.localName, {
     TfArg<bool>? applyImmediately,
@@ -145,6 +143,8 @@ final class AwsDocdbClusterInstance extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_docdb_cluster_instance';
 
   @override
   Set<String> get sensitiveFields => _awsDocdbClusterInstanceSensitive;

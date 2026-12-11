@@ -9,8 +9,6 @@ const Set<String> _azurermLogAnalyticsSavedSearchSensitive = <String>{};
 ///
 /// Manages a Log Analytics (formally Operational Insights) Saved Search.
 final class AzurermLogAnalyticsSavedSearch extends Resource {
-  static const String tfType = 'azurerm_log_analytics_saved_search';
-
   AzurermLogAnalyticsSavedSearch(
     super.localName, {
     required TfArg<String> category,
@@ -38,6 +36,8 @@ final class AzurermLogAnalyticsSavedSearch extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_log_analytics_saved_search';
 
   @override
   Set<String> get sensitiveFields => _azurermLogAnalyticsSavedSearchSensitive;

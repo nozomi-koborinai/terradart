@@ -30,8 +30,6 @@ extension type const RegionTargetTcpProxyProxyHeader._(TfArg<String> _)
 /// forwarding rules to route incoming TCP requests to a regional TCP proxy load
 /// balancer.
 final class GoogleComputeRegionTargetTcpProxy extends Resource {
-  static const String tfType = 'google_compute_region_target_tcp_proxy';
-
   GoogleComputeRegionTargetTcpProxy(
     super.localName, {
     RefTo<GoogleComputeRegionBackendService>? backendService,
@@ -57,6 +55,8 @@ final class GoogleComputeRegionTargetTcpProxy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'google_compute_region_target_tcp_proxy';
 
   @override
   Set<String> get sensitiveFields =>

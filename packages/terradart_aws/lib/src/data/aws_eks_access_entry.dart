@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../eks/aws_eks_access_entry.dart';
 
 /// Sensitive field paths for `aws_eks_access_entry`.
@@ -8,8 +9,6 @@ const Set<String> _awsEksAccessEntrySensitive = <String>{};
 
 /// Factory wrapper for `aws_eks_access_entry`.
 final class DataAwsEksAccessEntry extends Data {
-  static const String tfType = 'aws_eks_access_entry';
-
   DataAwsEksAccessEntry(
     super.localName, {
     required TfArg<String> clusterName,
@@ -29,13 +28,14 @@ final class DataAwsEksAccessEntry extends Data {
          },
        );
 
+  static const String tfType = 'aws_eks_access_entry';
+
   @override
   Set<String> get sensitiveFields => _awsEksAccessEntrySensitive;
 
   /// A reference to the `aws_eks_access_entry` this data source reads, for
   /// arguments typed `RefTo<AwsEksAccessEntry>`.
-  RefTo<AwsEksAccessEntry> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsEksAccessEntry> get ref => refAs<AwsEksAccessEntry>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

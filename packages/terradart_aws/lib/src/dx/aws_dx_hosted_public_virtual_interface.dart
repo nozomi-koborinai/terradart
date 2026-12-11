@@ -32,8 +32,6 @@ extension type const DxHostedPublicVirtualInterfaceAddressFamily._(
 
 /// Factory wrapper for `aws_dx_hosted_public_virtual_interface`.
 final class AwsDxHostedPublicVirtualInterface extends Resource {
-  static const String tfType = 'aws_dx_hosted_public_virtual_interface';
-
   AwsDxHostedPublicVirtualInterface(
     super.localName, {
     required DxHostedPublicVirtualInterfaceAddressFamily addressFamily,
@@ -71,6 +69,8 @@ final class AwsDxHostedPublicVirtualInterface extends Resource {
            'vlan': vlan,
          },
        );
+
+  static const String tfType = 'aws_dx_hosted_public_virtual_interface';
 
   @override
   Set<String> get sensitiveFields =>

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_magic_network_monitoring_rules`.
@@ -13,8 +14,6 @@ const Set<String> _cloudflareMagicNetworkMonitoringRulesSensitive = <String>{};
 /// - `Magic Network Monitoring Admin` - `Magic Network Monitoring Config Read`
 /// - `Magic Network Monitoring Config Write`
 final class DataCloudflareMagicNetworkMonitoringRules extends Data {
-  static const String tfType = 'cloudflare_magic_network_monitoring_rules';
-
   DataCloudflareMagicNetworkMonitoringRules(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -29,6 +28,8 @@ final class DataCloudflareMagicNetworkMonitoringRules extends Data {
            'max_items': ?maxItems,
          },
        );
+
+  static const String tfType = 'cloudflare_magic_network_monitoring_rules';
 
   @override
   Set<String> get sensitiveFields =>

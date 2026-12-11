@@ -66,8 +66,6 @@ final class BotChannelDirectlineSite {
 ///
 /// Manages a Directline integration for a Bot Channel.
 final class AzurermBotChannelDirectline extends Resource {
-  static const String tfType = 'azurerm_bot_channel_directline';
-
   AzurermBotChannelDirectline(
     super.localName, {
     required TfArg<String> botName,
@@ -87,6 +85,8 @@ final class AzurermBotChannelDirectline extends Resource {
            'site': TfArg.literal([for (final e in site) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_bot_channel_directline';
 
   @override
   Set<String> get sensitiveFields => _azurermBotChannelDirectlineSensitive;

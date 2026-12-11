@@ -490,8 +490,6 @@ final class ComputeImageSourceSnapshotEncryptionKey {
 /// Prefer [ComputeImageSourceSnapshot] when promoting a PD Snapshot into a
 /// reusable image; use [ComputeImageSourceDisk] for a live disk.
 final class GoogleComputeImage extends Resource {
-  static const String tfType = 'google_compute_image';
-
   GoogleComputeImage(
     super.localName, {
     required TfArg<String> name,
@@ -553,6 +551,8 @@ final class GoogleComputeImage extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_compute_image';
 
   @override
   Set<String> get sensitiveFields => _googleComputeImageSensitive;

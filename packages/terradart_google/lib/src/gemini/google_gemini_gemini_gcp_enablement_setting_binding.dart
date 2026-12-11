@@ -39,9 +39,6 @@ const Set<String> _googleGeminiGeminiGcpEnablementSettingBindingSensitive =
 /// );
 /// ```
 final class GoogleGeminiGeminiGcpEnablementSettingBinding extends Resource {
-  static const String tfType =
-      'google_gemini_gemini_gcp_enablement_setting_binding';
-
   GoogleGeminiGeminiGcpEnablementSettingBinding(
     super.localName, {
     required RefTo<GoogleGeminiGeminiGcpEnablementSetting>
@@ -71,6 +68,9 @@ final class GoogleGeminiGeminiGcpEnablementSettingBinding extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType =
+      'google_gemini_gemini_gcp_enablement_setting_binding';
 
   @override
   Set<String> get sensitiveFields =>

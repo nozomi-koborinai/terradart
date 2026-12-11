@@ -183,8 +183,6 @@ final class GrafanaWorkspaceVpcConfiguration {
 
 /// Factory wrapper for `aws_grafana_workspace`.
 final class AwsGrafanaWorkspace extends Resource {
-  static const String tfType = 'aws_grafana_workspace';
-
   AwsGrafanaWorkspace(
     super.localName, {
     required GrafanaWorkspaceAccountAccessType accountAccessType,
@@ -238,6 +236,8 @@ final class AwsGrafanaWorkspace extends Resource {
              'vpc_configuration': TfArg.literal(vpcConfiguration.encode()),
          },
        );
+
+  static const String tfType = 'aws_grafana_workspace';
 
   @override
   Set<String> get sensitiveFields => _awsGrafanaWorkspaceSensitive;

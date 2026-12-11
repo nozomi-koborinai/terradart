@@ -251,9 +251,6 @@ final class PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerVnetCo
 /// Factory wrapper for `azurerm_palo_alto_next_generation_firewall_virtual_network_strata_cloud_manager`.
 final class AzurermPaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManager
     extends Resource {
-  static const String tfType =
-      'azurerm_palo_alto_next_generation_firewall_virtual_network_strata_cloud_manager';
-
   AzurermPaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManager(
     super.localName, {
     required TfArg<String> location,
@@ -297,6 +294,9 @@ final class AzurermPaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManage
            'network_profile': TfArg.literal(networkProfile.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_palo_alto_next_generation_firewall_virtual_network_strata_cloud_manager';
 
   @override
   Set<String> get sensitiveFields =>

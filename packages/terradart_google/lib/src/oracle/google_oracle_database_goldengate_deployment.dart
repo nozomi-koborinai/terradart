@@ -259,8 +259,6 @@ final class OracleDatabaseGoldengateDeploymentOggData {
 /// [odb_subnet] in the target region and [properties] with deployment type
 /// and OGG admin credentials.
 final class GoogleOracleDatabaseGoldengateDeployment extends Resource {
-  static const String tfType = 'google_oracle_database_goldengate_deployment';
-
   GoogleOracleDatabaseGoldengateDeployment(
     super.localName, {
     required TfArg<String> location,
@@ -292,6 +290,8 @@ final class GoogleOracleDatabaseGoldengateDeployment extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_oracle_database_goldengate_deployment';
 
   @override
   Set<String> get sensitiveFields =>

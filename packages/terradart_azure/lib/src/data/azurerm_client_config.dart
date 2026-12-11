@@ -9,14 +9,14 @@ const Set<String> _azurermClientConfigSensitive = <String>{};
 ///
 /// Use this data source to access the configuration of the AzureRM provider.
 final class DataAzurermClientConfig extends Data {
-  static const String tfType = 'azurerm_client_config';
-
   DataAzurermClientConfig(
     super.localName, {
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {});
+
+  static const String tfType = 'azurerm_client_config';
 
   @override
   Set<String> get sensitiveFields => _azurermClientConfigSensitive;

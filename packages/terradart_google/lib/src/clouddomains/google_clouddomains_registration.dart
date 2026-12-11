@@ -487,8 +487,6 @@ final class ClouddomainsRegistrationYearlyPrice {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleClouddomainsRegistration extends Resource {
-  static const String tfType = 'google_clouddomains_registration';
-
   GoogleClouddomainsRegistration(
     super.localName, {
     TfArg<List<String>>? contactNotices,
@@ -522,6 +520,8 @@ final class GoogleClouddomainsRegistration extends Resource {
            'yearly_price': TfArg.literal(yearlyPrice.encode()),
          },
        );
+
+  static const String tfType = 'google_clouddomains_registration';
 
   @override
   Set<String> get sensitiveFields => _googleClouddomainsRegistrationSensitive;

@@ -41,8 +41,6 @@ final class Cloudbuildv2ConnectionIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleCloudbuildv2ConnectionIamMember] for additive grants.
 final class GoogleCloudbuildv2ConnectionIamBinding extends Resource {
-  static const String tfType = 'google_cloudbuildv2_connection_iam_binding';
-
   GoogleCloudbuildv2ConnectionIamBinding(
     super.localName, {
     required RefTo<GoogleCloudbuildv2Connection> connection,
@@ -67,6 +65,8 @@ final class GoogleCloudbuildv2ConnectionIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_cloudbuildv2_connection_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

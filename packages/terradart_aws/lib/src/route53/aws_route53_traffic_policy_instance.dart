@@ -7,8 +7,6 @@ const Set<String> _awsRoute53TrafficPolicyInstanceSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53_traffic_policy_instance`.
 final class AwsRoute53TrafficPolicyInstance extends Resource {
-  static const String tfType = 'aws_route53_traffic_policy_instance';
-
   AwsRoute53TrafficPolicyInstance(
     super.localName, {
     required TfArg<String> hostedZoneId,
@@ -30,6 +28,8 @@ final class AwsRoute53TrafficPolicyInstance extends Resource {
            'ttl': ttl,
          },
        );
+
+  static const String tfType = 'aws_route53_traffic_policy_instance';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53TrafficPolicyInstanceSensitive;

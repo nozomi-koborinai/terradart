@@ -22,8 +22,6 @@ const Set<String> _googleComputeFirewallPolicyAssociationSensitive = <String>{};
 /// Org-scoped parent path — not standalone-project applyable on
 /// terradart-validate (ships via `tool/example_debt.yaml`).
 final class GoogleComputeFirewallPolicyAssociation extends Resource {
-  static const String tfType = 'google_compute_firewall_policy_association';
-
   GoogleComputeFirewallPolicyAssociation(
     super.localName, {
     required TfArg<String> name,
@@ -43,6 +41,8 @@ final class GoogleComputeFirewallPolicyAssociation extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_compute_firewall_policy_association';
 
   @override
   Set<String> get sensitiveFields =>

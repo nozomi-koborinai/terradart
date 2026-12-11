@@ -8,6 +8,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_account_primary_contact.dart'
     show DataAwsAccountPrimaryContact;
 export 'src/data/aws_account_regions.dart' show DataAwsAccountRegions;

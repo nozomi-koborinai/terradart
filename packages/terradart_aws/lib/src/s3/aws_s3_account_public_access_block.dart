@@ -7,8 +7,6 @@ const Set<String> _awsS3AccountPublicAccessBlockSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3_account_public_access_block`.
 final class AwsS3AccountPublicAccessBlock extends Resource {
-  static const String tfType = 'aws_s3_account_public_access_block';
-
   AwsS3AccountPublicAccessBlock(
     super.localName, {
     TfArg<String>? accountId,
@@ -30,6 +28,8 @@ final class AwsS3AccountPublicAccessBlock extends Resource {
            'restrict_public_buckets': ?restrictPublicBuckets,
          },
        );
+
+  static const String tfType = 'aws_s3_account_public_access_block';
 
   @override
   Set<String> get sensitiveFields => _awsS3AccountPublicAccessBlockSensitive;

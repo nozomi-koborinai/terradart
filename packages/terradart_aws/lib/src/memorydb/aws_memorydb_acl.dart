@@ -75,8 +75,6 @@ final class MemorydbAclNamePrefix extends MemorydbAclName {
 
 /// Factory wrapper for `aws_memorydb_acl`.
 final class AwsMemorydbAcl extends Resource {
-  static const String tfType = 'aws_memorydb_acl';
-
   AwsMemorydbAcl(
     super.localName, {
     MemorydbAclName? name,
@@ -96,6 +94,8 @@ final class AwsMemorydbAcl extends Resource {
            'user_names': ?userNames,
          },
        );
+
+  static const String tfType = 'aws_memorydb_acl';
 
   @override
   Set<String> get sensitiveFields => _awsMemorydbAclSensitive;

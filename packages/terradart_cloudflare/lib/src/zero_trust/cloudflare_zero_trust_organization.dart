@@ -275,8 +275,6 @@ extension type const ZeroTrustOrganizationAction._(TfArg<String> _)
 /// Revoke` - `Access: Organizations, Identity Providers, and Groups Write` -
 /// `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustOrganization extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_organization';
-
   CloudflareZeroTrustOrganization(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -345,6 +343,8 @@ final class CloudflareZeroTrustOrganization extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_organization';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustOrganizationSensitive;

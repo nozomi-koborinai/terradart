@@ -33,8 +33,6 @@ extension type const DxConnectionEncryptionMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_dx_connection`.
 final class AwsDxConnection extends Resource {
-  static const String tfType = 'aws_dx_connection';
-
   AwsDxConnection(
     super.localName, {
     required TfArg<String> bandwidth,
@@ -64,6 +62,8 @@ final class AwsDxConnection extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_dx_connection';
 
   @override
   Set<String> get sensitiveFields => _awsDxConnectionSensitive;

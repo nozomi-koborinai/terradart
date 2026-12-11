@@ -7,8 +7,6 @@ const Set<String> _awsAppstreamImageSensitive = <String>{};
 
 /// Factory wrapper for `aws_appstream_image`.
 final class DataAwsAppstreamImage extends Data {
-  static const String tfType = 'aws_appstream_image';
-
   DataAwsAppstreamImage(
     super.localName, {
     TfArg<String>? arn,
@@ -31,6 +29,8 @@ final class DataAwsAppstreamImage extends Data {
            'type': ?type,
          },
        );
+
+  static const String tfType = 'aws_appstream_image';
 
   @override
   Set<String> get sensitiveFields => _awsAppstreamImageSensitive;

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../route53/aws_route53_resolver_query_log_config.dart';
 
 /// Sensitive field paths for `aws_route53_resolver_query_log_config`.
@@ -29,8 +30,6 @@ final class DataRoute53ResolverQueryLogConfigFilter {
 
 /// Factory wrapper for `aws_route53_resolver_query_log_config`.
 final class DataAwsRoute53ResolverQueryLogConfig extends Data {
-  static const String tfType = 'aws_route53_resolver_query_log_config';
-
   DataAwsRoute53ResolverQueryLogConfig(
     super.localName, {
     TfArg<String>? name,
@@ -53,13 +52,15 @@ final class DataAwsRoute53ResolverQueryLogConfig extends Data {
          },
        );
 
+  static const String tfType = 'aws_route53_resolver_query_log_config';
+
   @override
   Set<String> get sensitiveFields => _awsRoute53ResolverQueryLogConfigSensitive;
 
   /// A reference to the `aws_route53_resolver_query_log_config` this data source reads, for
   /// arguments typed `RefTo<AwsRoute53ResolverQueryLogConfig>`.
   RefTo<AwsRoute53ResolverQueryLogConfig> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsRoute53ResolverQueryLogConfig>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

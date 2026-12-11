@@ -27,8 +27,6 @@ final class DevCenterIdentity {
 
 /// Factory wrapper for `azurerm_dev_center`.
 final class AzurermDevCenter extends Resource {
-  static const String tfType = 'azurerm_dev_center';
-
   AzurermDevCenter(
     super.localName, {
     required TfArg<String> location,
@@ -52,6 +50,8 @@ final class AzurermDevCenter extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_dev_center';
 
   @override
   Set<String> get sensitiveFields => _azurermDevCenterSensitive;

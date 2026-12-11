@@ -8,8 +8,6 @@ const Set<String> _awsCloudfrontLogDeliveryCanonicalUserIdSensitive =
 
 /// Factory wrapper for `aws_cloudfront_log_delivery_canonical_user_id`.
 final class DataAwsCloudfrontLogDeliveryCanonicalUserId extends Data {
-  static const String tfType = 'aws_cloudfront_log_delivery_canonical_user_id';
-
   DataAwsCloudfrontLogDeliveryCanonicalUserId(
     super.localName, {
     TfArg<String>? region,
@@ -17,6 +15,8 @@ final class DataAwsCloudfrontLogDeliveryCanonicalUserId extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_cloudfront_log_delivery_canonical_user_id';
 
   @override
   Set<String> get sensitiveFields =>

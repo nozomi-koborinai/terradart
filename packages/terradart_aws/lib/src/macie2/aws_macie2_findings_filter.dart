@@ -149,8 +149,6 @@ final class Macie2FindingsFilterCriterion {
 
 /// Factory wrapper for `aws_macie2_findings_filter`.
 final class AwsMacie2FindingsFilter extends Resource {
-  static const String tfType = 'aws_macie2_findings_filter';
-
   AwsMacie2FindingsFilter(
     super.localName, {
     required Macie2FindingsFilterAction action,
@@ -176,6 +174,8 @@ final class AwsMacie2FindingsFilter extends Resource {
            'finding_criteria': TfArg.literal(findingCriteria.encode()),
          },
        );
+
+  static const String tfType = 'aws_macie2_findings_filter';
 
   @override
   Set<String> get sensitiveFields => _awsMacie2FindingsFilterSensitive;

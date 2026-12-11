@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../sns/aws_sns_topic.dart';
 
 /// Sensitive field paths for `aws_sns_topic`.
@@ -8,8 +9,6 @@ const Set<String> _awsSnsTopicSensitive = <String>{};
 
 /// Factory wrapper for `aws_sns_topic`.
 final class DataAwsSnsTopic extends Data {
-  static const String tfType = 'aws_sns_topic';
-
   DataAwsSnsTopic(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsSnsTopic extends Data {
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_sns_topic';
+
   @override
   Set<String> get sensitiveFields => _awsSnsTopicSensitive;
 
   /// A reference to the `aws_sns_topic` this data source reads, for
   /// arguments typed `RefTo<AwsSnsTopic>`.
-  RefTo<AwsSnsTopic> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsSnsTopic> get ref => refAs<AwsSnsTopic>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

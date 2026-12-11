@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_cws_policy.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_cws_policy.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_cws_policy`.
 const Set<String> _cloudflareZeroTrustCwsPolicySensitive = <String>{};
@@ -81,8 +82,6 @@ extension type const DataZeroTrustCwsPolicyOrder._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_zero_trust_cws_policy`.
 final class DataCloudflareZeroTrustCwsPolicy extends Data {
-  static const String tfType = 'cloudflare_zero_trust_cws_policy';
-
   DataCloudflareZeroTrustCwsPolicy(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -101,13 +100,15 @@ final class DataCloudflareZeroTrustCwsPolicy extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_zero_trust_cws_policy';
+
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustCwsPolicySensitive;
 
   /// A reference to the `cloudflare_zero_trust_cws_policy` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustCwsPolicy>`.
   RefTo<CloudflareZeroTrustCwsPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustCwsPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

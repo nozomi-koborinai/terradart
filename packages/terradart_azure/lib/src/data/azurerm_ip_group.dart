@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ip/azurerm_ip_group.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -11,8 +12,6 @@ const Set<String> _azurermIpGroupSensitive = <String>{};
 ///
 /// Use this data source to access information about an existing IP Group.
 final class DataAzurermIpGroup extends Data {
-  static const String tfType = 'azurerm_ip_group';
-
   DataAzurermIpGroup(
     super.localName, {
     required TfArg<String> name,
@@ -28,13 +27,14 @@ final class DataAzurermIpGroup extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_ip_group';
+
   @override
   Set<String> get sensitiveFields => _azurermIpGroupSensitive;
 
   /// A reference to the `azurerm_ip_group` this data source reads, for
   /// arguments typed `RefTo<AzurermIpGroup>`.
-  RefTo<AzurermIpGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermIpGroup> get ref => refAs<AzurermIpGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

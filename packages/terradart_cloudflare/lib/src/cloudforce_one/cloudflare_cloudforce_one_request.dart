@@ -38,8 +38,6 @@ extension type const CloudforceOneRequestTlp._(TfArg<String> _)
 ///
 /// - `Cloudforce One Read` - `Cloudforce One Write`
 final class CloudflareCloudforceOneRequest extends Resource {
-  static const String tfType = 'cloudflare_cloudforce_one_request';
-
   CloudflareCloudforceOneRequest(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -63,6 +61,8 @@ final class CloudflareCloudforceOneRequest extends Resource {
            'tlp': ?tlp,
          },
        );
+
+  static const String tfType = 'cloudflare_cloudforce_one_request';
 
   @override
   Set<String> get sensitiveFields => _cloudflareCloudforceOneRequestSensitive;

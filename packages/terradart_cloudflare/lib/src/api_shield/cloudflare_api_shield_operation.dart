@@ -45,8 +45,6 @@ extension type const ApiShieldOperationMethod._(TfArg<String> _)
 /// - `Account API Gateway` - `Account API Gateway Read` - `Domain API Gateway`
 /// - `Domain API Gateway Read`
 final class CloudflareApiShieldOperation extends Resource {
-  static const String tfType = 'cloudflare_api_shield_operation';
-
   CloudflareApiShieldOperation(
     super.localName, {
     required TfArg<String> endpoint,
@@ -66,6 +64,8 @@ final class CloudflareApiShieldOperation extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_api_shield_operation';
 
   @override
   Set<String> get sensitiveFields => _cloudflareApiShieldOperationSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ses/aws_ses_domain_identity.dart';
 
 /// Sensitive field paths for `aws_ses_domain_identity`.
@@ -8,8 +9,6 @@ const Set<String> _awsSesDomainIdentitySensitive = <String>{};
 
 /// Factory wrapper for `aws_ses_domain_identity`.
 final class DataAwsSesDomainIdentity extends Data {
-  static const String tfType = 'aws_ses_domain_identity';
-
   DataAwsSesDomainIdentity(
     super.localName, {
     required TfArg<String> domain,
@@ -22,13 +21,14 @@ final class DataAwsSesDomainIdentity extends Data {
          argMap: {'domain': domain, 'region': ?region},
        );
 
+  static const String tfType = 'aws_ses_domain_identity';
+
   @override
   Set<String> get sensitiveFields => _awsSesDomainIdentitySensitive;
 
   /// A reference to the `aws_ses_domain_identity` this data source reads, for
   /// arguments typed `RefTo<AwsSesDomainIdentity>`.
-  RefTo<AwsSesDomainIdentity> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsSesDomainIdentity> get ref => refAs<AwsSesDomainIdentity>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

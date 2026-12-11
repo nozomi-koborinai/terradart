@@ -82,8 +82,6 @@ extension type const DatasyncLocationFsxOpenzfsFileSystemVersion._(
 
 /// Factory wrapper for `aws_datasync_location_fsx_openzfs_file_system`.
 final class AwsDatasyncLocationFsxOpenzfsFileSystem extends Resource {
-  static const String tfType = 'aws_datasync_location_fsx_openzfs_file_system';
-
   AwsDatasyncLocationFsxOpenzfsFileSystem(
     super.localName, {
     required TfArg<String> fsxFilesystemArn,
@@ -107,6 +105,8 @@ final class AwsDatasyncLocationFsxOpenzfsFileSystem extends Resource {
            'protocol': TfArg.literal(protocol.encode()),
          },
        );
+
+  static const String tfType = 'aws_datasync_location_fsx_openzfs_file_system';
 
   @override
   Set<String> get sensitiveFields =>

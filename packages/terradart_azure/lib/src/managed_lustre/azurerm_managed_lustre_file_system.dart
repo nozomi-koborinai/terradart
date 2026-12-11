@@ -212,8 +212,6 @@ extension type const ManagedLustreFileSystemMode._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_managed_lustre_file_system`.
 final class AzurermManagedLustreFileSystem extends Resource {
-  static const String tfType = 'azurerm_managed_lustre_file_system';
-
   AzurermManagedLustreFileSystem(
     super.localName, {
     required TfArg<String> location,
@@ -254,6 +252,8 @@ final class AzurermManagedLustreFileSystem extends Resource {
              'root_squash': TfArg.literal(rootSquash.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_managed_lustre_file_system';
 
   @override
   Set<String> get sensitiveFields => _azurermManagedLustreFileSystemSensitive;

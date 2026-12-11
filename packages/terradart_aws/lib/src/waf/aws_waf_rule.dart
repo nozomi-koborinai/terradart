@@ -59,8 +59,6 @@ extension type const WafRuleType._(TfArg<String> _) implements TfArg<String> {
 
 /// Factory wrapper for `aws_waf_rule`.
 final class AwsWafRule extends Resource {
-  static const String tfType = 'aws_waf_rule';
-
   AwsWafRule(
     super.localName, {
     required TfArg<String> metricName,
@@ -83,6 +81,8 @@ final class AwsWafRule extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_waf_rule';
 
   @override
   Set<String> get sensitiveFields => _awsWafRuleSensitive;

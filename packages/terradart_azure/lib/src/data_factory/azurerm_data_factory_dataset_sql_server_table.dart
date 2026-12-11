@@ -110,8 +110,6 @@ extension type const DataFactoryDatasetSqlServerTableType._(TfArg<String> _)
 ///
 /// Manages a SQL Server Table Dataset inside an Azure Data Factory.
 final class AzurermDataFactoryDatasetSqlServerTable extends Resource {
-  static const String tfType = 'azurerm_data_factory_dataset_sql_server_table';
-
   AzurermDataFactoryDatasetSqlServerTable(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -146,6 +144,8 @@ final class AzurermDataFactoryDatasetSqlServerTable extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_dataset_sql_server_table';
 
   @override
   Set<String> get sensitiveFields =>

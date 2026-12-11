@@ -8,9 +8,6 @@ const Set<String> _awsNetworkmanagerCoreNetworkPolicyAttachmentSensitive =
 
 /// Factory wrapper for `aws_networkmanager_core_network_policy_attachment`.
 final class AwsNetworkmanagerCoreNetworkPolicyAttachment extends Resource {
-  static const String tfType =
-      'aws_networkmanager_core_network_policy_attachment';
-
   AwsNetworkmanagerCoreNetworkPolicyAttachment(
     super.localName, {
     required TfArg<String> coreNetworkId,
@@ -26,6 +23,9 @@ final class AwsNetworkmanagerCoreNetworkPolicyAttachment extends Resource {
            'policy_document': policyDocument,
          },
        );
+
+  static const String tfType =
+      'aws_networkmanager_core_network_policy_attachment';
 
   @override
   Set<String> get sensitiveFields =>

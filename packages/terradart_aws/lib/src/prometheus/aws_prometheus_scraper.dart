@@ -162,8 +162,6 @@ final class PrometheusScraperVpc {
 
 /// Factory wrapper for `aws_prometheus_scraper`.
 final class AwsPrometheusScraper extends Resource {
-  static const String tfType = 'aws_prometheus_scraper';
-
   AwsPrometheusScraper(
     super.localName, {
     TfArg<String>? alias,
@@ -199,6 +197,8 @@ final class AwsPrometheusScraper extends Resource {
              'source': TfArg.literal([for (final e in source) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_prometheus_scraper';
 
   @override
   Set<String> get sensitiveFields => _awsPrometheusScraperSensitive;

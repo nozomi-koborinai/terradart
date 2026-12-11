@@ -19,8 +19,6 @@ const Set<String> _googleNetworkServicesServiceBindingSensitive = <String>{};
 /// destinations on Http/Grpc/Tcp/Tls routes. Debt-only on
 /// `terradart-validate`.
 final class GoogleNetworkServicesServiceBinding extends Resource {
-  static const String tfType = 'google_network_services_service_binding';
-
   GoogleNetworkServicesServiceBinding(
     super.localName, {
     required TfArg<String> name,
@@ -44,6 +42,8 @@ final class GoogleNetworkServicesServiceBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_services_service_binding';
 
   @override
   Set<String> get sensitiveFields =>

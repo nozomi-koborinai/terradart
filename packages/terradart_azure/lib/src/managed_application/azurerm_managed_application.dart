@@ -80,8 +80,6 @@ final class ManagedApplicationPlan {
 
 /// Factory wrapper for `azurerm_managed_application`.
 final class AzurermManagedApplication extends Resource {
-  static const String tfType = 'azurerm_managed_application';
-
   AzurermManagedApplication(
     super.localName, {
     TfArg<String>? applicationDefinitionId,
@@ -113,6 +111,8 @@ final class AzurermManagedApplication extends Resource {
            if (plan != null) 'plan': TfArg.literal(plan.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_managed_application';
 
   @override
   Set<String> get sensitiveFields => _azurermManagedApplicationSensitive;

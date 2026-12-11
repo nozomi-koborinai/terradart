@@ -36,8 +36,6 @@ final class SecretManagerSecretIamMemberCondition {
 
 /// Factory wrapper for `google_secret_manager_secret_iam_member`.
 final class GoogleSecretManagerSecretIamMember extends Resource {
-  static const String tfType = 'google_secret_manager_secret_iam_member';
-
   GoogleSecretManagerSecretIamMember(
     super.localName, {
     required RefTo<GoogleSecretManagerSecret> secret,
@@ -60,6 +58,8 @@ final class GoogleSecretManagerSecretIamMember extends Resource {
            'project': ?(project ?? secret.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_secret_manager_secret_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

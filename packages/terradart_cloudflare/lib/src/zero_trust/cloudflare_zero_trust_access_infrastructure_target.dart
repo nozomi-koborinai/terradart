@@ -72,9 +72,6 @@ final class ZeroTrustAccessInfrastructureTargetIpv6 {
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustAccessInfrastructureTarget extends Resource {
-  static const String tfType =
-      'cloudflare_zero_trust_access_infrastructure_target';
-
   CloudflareZeroTrustAccessInfrastructureTarget(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -94,6 +91,9 @@ final class CloudflareZeroTrustAccessInfrastructureTarget extends Resource {
            'ip': TfArg.literal(ip.encode()),
          },
        );
+
+  static const String tfType =
+      'cloudflare_zero_trust_access_infrastructure_target';
 
   @override
   Set<String> get sensitiveFields =>

@@ -2,7 +2,6 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show GoogleComputeRegionBackendService, IamPrincipal;
 
@@ -41,9 +40,6 @@ final class ComputeRegionBackendServiceIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleComputeRegionBackendServiceIamMember] for additive grants.
 final class GoogleComputeRegionBackendServiceIamBinding extends Resource {
-  static const String tfType =
-      'google_compute_region_backend_service_iam_binding';
-
   GoogleComputeRegionBackendServiceIamBinding(
     super.localName, {
     required TfArg<List<IamPrincipal>> members,
@@ -68,6 +64,9 @@ final class GoogleComputeRegionBackendServiceIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType =
+      'google_compute_region_backend_service_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

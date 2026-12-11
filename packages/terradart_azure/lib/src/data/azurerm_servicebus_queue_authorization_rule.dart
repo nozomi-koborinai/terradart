@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../servicebus/azurerm_servicebus_queue_authorization_rule.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../servicebus/azurerm_servicebus_queue_authorization_rule.dart';
 
 /// Sensitive field paths for `azurerm_servicebus_queue_authorization_rule`.
 const Set<String> _azurermServicebusQueueAuthorizationRuleSensitive = <String>{
@@ -19,8 +20,6 @@ const Set<String> _azurermServicebusQueueAuthorizationRuleSensitive = <String>{
 /// Use this data source to access information about an existing ServiceBus
 /// Queue Authorisation Rule within a ServiceBus Queue.
 final class DataAzurermServicebusQueueAuthorizationRule extends Data {
-  static const String tfType = 'azurerm_servicebus_queue_authorization_rule';
-
   DataAzurermServicebusQueueAuthorizationRule(
     super.localName, {
     required TfArg<String> name,
@@ -42,6 +41,8 @@ final class DataAzurermServicebusQueueAuthorizationRule extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_servicebus_queue_authorization_rule';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermServicebusQueueAuthorizationRuleSensitive;
@@ -49,7 +50,7 @@ final class DataAzurermServicebusQueueAuthorizationRule extends Data {
   /// A reference to the `azurerm_servicebus_queue_authorization_rule` this data source reads, for
   /// arguments typed `RefTo<AzurermServicebusQueueAuthorizationRule>`.
   RefTo<AzurermServicebusQueueAuthorizationRule> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermServicebusQueueAuthorizationRule>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -38,8 +38,6 @@ final class ApiManagementGatewayLocationData {
 ///
 /// Manages an API Management Gateway.
 final class AzurermApiManagementGateway extends Resource {
-  static const String tfType = 'azurerm_api_management_gateway';
-
   AzurermApiManagementGateway(
     super.localName, {
     required TfArg<String> apiManagementId,
@@ -59,6 +57,8 @@ final class AzurermApiManagementGateway extends Resource {
            'location_data': TfArg.literal(locationData.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_api_management_gateway';
 
   @override
   Set<String> get sensitiveFields => _azurermApiManagementGatewaySensitive;

@@ -288,8 +288,6 @@ final class NetworkServicesEdgeCacheOriginTimeout {
 /// Enable `networkservices.googleapis.com` before apply. [originAddress] is
 /// required.
 final class GoogleNetworkServicesEdgeCacheOrigin extends Resource {
-  static const String tfType = 'google_network_services_edge_cache_origin';
-
   GoogleNetworkServicesEdgeCacheOrigin(
     super.localName, {
     required TfArg<String> name,
@@ -341,6 +339,8 @@ final class GoogleNetworkServicesEdgeCacheOrigin extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_services_edge_cache_origin';
 
   @override
   Set<String> get sensitiveFields =>

@@ -34,8 +34,6 @@ extension type const LambdaFunctionRecursionConfigRecursiveLoop._(
 
 /// Factory wrapper for `aws_lambda_function_recursion_config`.
 final class AwsLambdaFunctionRecursionConfig extends Resource {
-  static const String tfType = 'aws_lambda_function_recursion_config';
-
   AwsLambdaFunctionRecursionConfig(
     super.localName, {
     required RefTo<AwsLambdaFunction> functionName,
@@ -53,6 +51,8 @@ final class AwsLambdaFunctionRecursionConfig extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_lambda_function_recursion_config';
 
   @override
   Set<String> get sensitiveFields => _awsLambdaFunctionRecursionConfigSensitive;

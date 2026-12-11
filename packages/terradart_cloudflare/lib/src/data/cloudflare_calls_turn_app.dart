@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../calls/cloudflare_calls_turn_app.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../calls/cloudflare_calls_turn_app.dart';
 
 /// Sensitive field paths for `cloudflare_calls_turn_app`.
 const Set<String> _cloudflareCallsTurnAppSensitive = <String>{};
@@ -14,8 +15,6 @@ const Set<String> _cloudflareCallsTurnAppSensitive = <String>{};
 /// - `Calls Read` - `Calls Write` - `Realtime` - `Realtime Admin` - `Realtime
 /// Read`
 final class DataCloudflareCallsTurnApp extends Data {
-  static const String tfType = 'cloudflare_calls_turn_app';
-
   DataCloudflareCallsTurnApp(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -28,13 +27,14 @@ final class DataCloudflareCallsTurnApp extends Data {
          argMap: {'account_id': accountId.encodeAs('id'), 'key_id': keyId},
        );
 
+  static const String tfType = 'cloudflare_calls_turn_app';
+
   @override
   Set<String> get sensitiveFields => _cloudflareCallsTurnAppSensitive;
 
   /// A reference to the `cloudflare_calls_turn_app` this data source reads, for
   /// arguments typed `RefTo<CloudflareCallsTurnApp>`.
-  RefTo<CloudflareCallsTurnApp> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareCallsTurnApp> get ref => refAs<CloudflareCallsTurnApp>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

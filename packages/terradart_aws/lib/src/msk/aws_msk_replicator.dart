@@ -591,8 +591,6 @@ extension type const MskReplicatorTopicNameConfigurationType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_msk_replicator`.
 final class AwsMskReplicator extends Resource {
-  static const String tfType = 'aws_msk_replicator';
-
   AwsMskReplicator(
     super.localName, {
     TfArg<String>? description,
@@ -623,6 +621,8 @@ final class AwsMskReplicator extends Resource {
            'replication_info_list': TfArg.literal(replicationInfoList.encode()),
          },
        );
+
+  static const String tfType = 'aws_msk_replicator';
 
   @override
   Set<String> get sensitiveFields => _awsMskReplicatorSensitive;

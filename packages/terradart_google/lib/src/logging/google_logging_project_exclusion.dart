@@ -20,8 +20,6 @@ const Set<String> _googleLoggingProjectExclusionSensitive = <String>{};
 /// );
 /// ```
 final class GoogleLoggingProjectExclusion extends Resource {
-  static const String tfType = 'google_logging_project_exclusion';
-
   GoogleLoggingProjectExclusion(
     super.localName, {
     required TfArg<String> name,
@@ -43,6 +41,8 @@ final class GoogleLoggingProjectExclusion extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_logging_project_exclusion';
 
   @override
   Set<String> get sensitiveFields => _googleLoggingProjectExclusionSensitive;

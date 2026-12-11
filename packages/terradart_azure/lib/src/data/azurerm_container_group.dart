@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../container_group/azurerm_container_group.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermContainerGroupSensitive = <String>{};
 /// Use this data source to access information about an existing Container Group
 /// instance.
 final class DataAzurermContainerGroup extends Data {
-  static const String tfType = 'azurerm_container_group';
-
   DataAzurermContainerGroup(
     super.localName, {
     required TfArg<String> name,
@@ -31,13 +30,14 @@ final class DataAzurermContainerGroup extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_container_group';
+
   @override
   Set<String> get sensitiveFields => _azurermContainerGroupSensitive;
 
   /// A reference to the `azurerm_container_group` this data source reads, for
   /// arguments typed `RefTo<AzurermContainerGroup>`.
-  RefTo<AzurermContainerGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermContainerGroup> get ref => refAs<AzurermContainerGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

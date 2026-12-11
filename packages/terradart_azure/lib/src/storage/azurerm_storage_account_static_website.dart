@@ -9,8 +9,6 @@ const Set<String> _azurermStorageAccountStaticWebsiteSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_storage_account_static_website`.
 final class AzurermStorageAccountStaticWebsite extends Resource {
-  static const String tfType = 'azurerm_storage_account_static_website';
-
   AzurermStorageAccountStaticWebsite(
     super.localName, {
     TfArg<String>? error404Document,
@@ -28,6 +26,8 @@ final class AzurermStorageAccountStaticWebsite extends Resource {
            'storage_account_id': storageAccountId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'azurerm_storage_account_static_website';
 
   @override
   Set<String> get sensitiveFields =>

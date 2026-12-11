@@ -36,8 +36,6 @@ final class MagicTransitConnectorDevice {
 
 /// Factory wrapper for `cloudflare_magic_transit_connector`.
 final class CloudflareMagicTransitConnector extends Resource {
-  static const String tfType = 'cloudflare_magic_transit_connector';
-
   CloudflareMagicTransitConnector(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -63,6 +61,8 @@ final class CloudflareMagicTransitConnector extends Resource {
            'device': TfArg.literal(device.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_magic_transit_connector';
 
   @override
   Set<String> get sensitiveFields => _cloudflareMagicTransitConnectorSensitive;

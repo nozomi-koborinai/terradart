@@ -9,8 +9,6 @@ const Set<String> _azurermPrivateDnsPtrRecordSensitive = <String>{};
 ///
 /// Enables you to manage DNS PTR Records within Azure Private DNS.
 final class AzurermPrivateDnsPtrRecord extends Resource {
-  static const String tfType = 'azurerm_private_dns_ptr_record';
-
   AzurermPrivateDnsPtrRecord(
     super.localName, {
     required TfArg<String> name,
@@ -32,6 +30,8 @@ final class AzurermPrivateDnsPtrRecord extends Resource {
            'ttl': ttl,
          },
        );
+
+  static const String tfType = 'azurerm_private_dns_ptr_record';
 
   @override
   Set<String> get sensitiveFields => _azurermPrivateDnsPtrRecordSensitive;

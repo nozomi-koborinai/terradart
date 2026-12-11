@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../wafv2/aws_wafv2_ip_set.dart';
 
 /// Sensitive field paths for `aws_wafv2_ip_set`.
@@ -8,8 +9,6 @@ const Set<String> _awsWafv2IpSetSensitive = <String>{};
 
 /// Factory wrapper for `aws_wafv2_ip_set`.
 final class DataAwsWafv2IpSet extends Data {
-  static const String tfType = 'aws_wafv2_ip_set';
-
   DataAwsWafv2IpSet(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsWafv2IpSet extends Data {
          argMap: {'name': name, 'region': ?region, 'scope': scope},
        );
 
+  static const String tfType = 'aws_wafv2_ip_set';
+
   @override
   Set<String> get sensitiveFields => _awsWafv2IpSetSensitive;
 
   /// A reference to the `aws_wafv2_ip_set` this data source reads, for
   /// arguments typed `RefTo<AwsWafv2IpSet>`.
-  RefTo<AwsWafv2IpSet> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsWafv2IpSet> get ref => refAs<AwsWafv2IpSet>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

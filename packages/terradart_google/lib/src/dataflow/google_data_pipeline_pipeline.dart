@@ -463,8 +463,6 @@ final class DataPipelinePipelineLaunchParametersEnvironment {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleDataPipelinePipeline extends Resource {
-  static const String tfType = 'google_data_pipeline_pipeline';
-
   GoogleDataPipelinePipeline(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -499,6 +497,8 @@ final class GoogleDataPipelinePipeline extends Resource {
            if (workload != null) 'workload': TfArg.literal(workload.encode()),
          },
        );
+
+  static const String tfType = 'google_data_pipeline_pipeline';
 
   @override
   Set<String> get sensitiveFields => _googleDataPipelinePipelineSensitive;

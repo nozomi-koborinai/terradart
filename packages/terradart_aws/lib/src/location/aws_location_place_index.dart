@@ -42,8 +42,6 @@ extension type const LocationPlaceIndexIntendedUse._(TfArg<String> _)
 
 /// Factory wrapper for `aws_location_place_index`.
 final class AwsLocationPlaceIndex extends Resource {
-  static const String tfType = 'aws_location_place_index';
-
   AwsLocationPlaceIndex(
     super.localName, {
     required TfArg<String> dataSource,
@@ -70,6 +68,8 @@ final class AwsLocationPlaceIndex extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_location_place_index';
 
   @override
   Set<String> get sensitiveFields => _awsLocationPlaceIndexSensitive;

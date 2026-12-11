@@ -11,8 +11,6 @@ const Set<String> _azurermNetworkInterfaceNatRuleAssociationSensitive =
 /// Manages the association between a Network Interface and a Load Balancer's
 /// NAT Rule.
 final class AzurermNetworkInterfaceNatRuleAssociation extends Resource {
-  static const String tfType = 'azurerm_network_interface_nat_rule_association';
-
   AzurermNetworkInterfaceNatRuleAssociation(
     super.localName, {
     required TfArg<String> ipConfigurationName,
@@ -30,6 +28,8 @@ final class AzurermNetworkInterfaceNatRuleAssociation extends Resource {
            'network_interface_id': networkInterfaceId,
          },
        );
+
+  static const String tfType = 'azurerm_network_interface_nat_rule_association';
 
   @override
   Set<String> get sensitiveFields =>

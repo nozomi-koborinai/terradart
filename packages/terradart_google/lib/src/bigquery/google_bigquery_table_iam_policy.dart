@@ -14,8 +14,6 @@ const Set<String> _googleBigqueryTableIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleBigqueryTableIamMember] for single-principal grants.
 final class GoogleBigqueryTableIamPolicy extends Resource {
-  static const String tfType = 'google_bigquery_table_iam_policy';
-
   GoogleBigqueryTableIamPolicy(
     super.localName, {
     TfArg<String>? datasetId,
@@ -35,6 +33,8 @@ final class GoogleBigqueryTableIamPolicy extends Resource {
            'project': ?(project ?? table.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_bigquery_table_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleBigqueryTableIamPolicySensitive;

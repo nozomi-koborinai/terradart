@@ -13,8 +13,6 @@ const Set<String> _cloudflareGoogleTagGatewaySensitive = <String>{};
 ///
 /// - `Zaraz Admin` - `Zaraz Edit` - `Zaraz Read`
 final class CloudflareGoogleTagGateway extends Resource {
-  static const String tfType = 'cloudflare_google_tag_gateway';
-
   CloudflareGoogleTagGateway(
     super.localName, {
     required TfArg<bool> enabled,
@@ -38,6 +36,8 @@ final class CloudflareGoogleTagGateway extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_google_tag_gateway';
 
   @override
   Set<String> get sensitiveFields => _cloudflareGoogleTagGatewaySensitive;

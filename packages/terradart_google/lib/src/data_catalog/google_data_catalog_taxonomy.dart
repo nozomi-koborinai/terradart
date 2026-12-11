@@ -55,8 +55,6 @@ extension type const DataCatalogTaxonomyActivatedPolicyTypes._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleDataCatalogTaxonomy extends Resource {
-  static const String tfType = 'google_data_catalog_taxonomy';
-
   GoogleDataCatalogTaxonomy(
     super.localName, {
     required TfArg<String> displayName,
@@ -80,6 +78,8 @@ final class GoogleDataCatalogTaxonomy extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_data_catalog_taxonomy';
 
   @override
   Set<String> get sensitiveFields => _googleDataCatalogTaxonomySensitive;

@@ -90,9 +90,6 @@ extension type const S3controlDirectoryBucketAccessPointScopePermissions._(
 
 /// Factory wrapper for `aws_s3control_directory_bucket_access_point_scope`.
 final class AwsS3controlDirectoryBucketAccessPointScope extends Resource {
-  static const String tfType =
-      'aws_s3control_directory_bucket_access_point_scope';
-
   AwsS3controlDirectoryBucketAccessPointScope(
     super.localName, {
     required TfArg<String> accountId,
@@ -113,6 +110,9 @@ final class AwsS3controlDirectoryBucketAccessPointScope extends Resource {
              'scope': TfArg.literal([for (final e in scope) e.encode()]),
          },
        );
+
+  static const String tfType =
+      'aws_s3control_directory_bucket_access_point_scope';
 
   @override
   Set<String> get sensitiveFields =>

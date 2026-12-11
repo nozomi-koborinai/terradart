@@ -14,8 +14,6 @@ const Set<String> _googleKmsEkmConnectionIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleKmsEkmConnectionIamMember] for single-principal grants.
 final class GoogleKmsEkmConnectionIamPolicy extends Resource {
-  static const String tfType = 'google_kms_ekm_connection_iam_policy';
-
   GoogleKmsEkmConnectionIamPolicy(
     super.localName, {
     required RefTo<GoogleKmsEkmConnection> connection,
@@ -35,6 +33,8 @@ final class GoogleKmsEkmConnectionIamPolicy extends Resource {
            'project': ?(project ?? connection.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_kms_ekm_connection_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleKmsEkmConnectionIamPolicySensitive;

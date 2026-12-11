@@ -7,8 +7,6 @@ const Set<String> _azurermDevCenterEnvironmentTypeSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_dev_center_environment_type`.
 final class AzurermDevCenterEnvironmentType extends Resource {
-  static const String tfType = 'azurerm_dev_center_environment_type';
-
   AzurermDevCenterEnvironmentType(
     super.localName, {
     required TfArg<String> devCenterId,
@@ -22,6 +20,8 @@ final class AzurermDevCenterEnvironmentType extends Resource {
          terraformType: tfType,
          argMap: {'dev_center_id': devCenterId, 'name': name, 'tags': ?tags},
        );
+
+  static const String tfType = 'azurerm_dev_center_environment_type';
 
   @override
   Set<String> get sensitiveFields => _azurermDevCenterEnvironmentTypeSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsDevicefarmProjectSensitive = <String>{};
 
 /// Factory wrapper for `aws_devicefarm_project`.
 final class AwsDevicefarmProject extends Resource {
-  static const String tfType = 'aws_devicefarm_project';
-
   AwsDevicefarmProject(
     super.localName, {
     TfArg<num>? defaultJobTimeoutMinutes,
@@ -28,6 +26,8 @@ final class AwsDevicefarmProject extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_devicefarm_project';
 
   @override
   Set<String> get sensitiveFields => _awsDevicefarmProjectSensitive;

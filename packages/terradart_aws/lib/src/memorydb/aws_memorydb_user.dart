@@ -41,8 +41,6 @@ extension type const MemorydbUserType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_memorydb_user`.
 final class AwsMemorydbUser extends Resource {
-  static const String tfType = 'aws_memorydb_user';
-
   AwsMemorydbUser(
     super.localName, {
     required TfArg<String> accessString,
@@ -64,6 +62,8 @@ final class AwsMemorydbUser extends Resource {
            'authentication_mode': TfArg.literal(authenticationMode.encode()),
          },
        );
+
+  static const String tfType = 'aws_memorydb_user';
 
   @override
   Set<String> get sensitiveFields => _awsMemorydbUserSensitive;

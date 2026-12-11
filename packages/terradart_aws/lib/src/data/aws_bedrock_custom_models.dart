@@ -7,8 +7,6 @@ const Set<String> _awsBedrockCustomModelsSensitive = <String>{};
 
 /// Factory wrapper for `aws_bedrock_custom_models`.
 final class DataAwsBedrockCustomModels extends Data {
-  static const String tfType = 'aws_bedrock_custom_models';
-
   DataAwsBedrockCustomModels(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsBedrockCustomModels extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_bedrock_custom_models';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockCustomModelsSensitive;

@@ -241,8 +241,6 @@ extension type const GlueTriggerConditionsState._(TfArg<String> _)
 
 /// Factory wrapper for `aws_glue_trigger`.
 final class AwsGlueTrigger extends Resource {
-  static const String tfType = 'aws_glue_trigger';
-
   AwsGlueTrigger(
     super.localName, {
     TfArg<String>? description,
@@ -282,6 +280,8 @@ final class AwsGlueTrigger extends Resource {
              'predicate': TfArg.literal(predicate.encode()),
          },
        );
+
+  static const String tfType = 'aws_glue_trigger';
 
   @override
   Set<String> get sensitiveFields => _awsGlueTriggerSensitive;

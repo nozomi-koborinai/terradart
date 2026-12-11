@@ -144,8 +144,6 @@ extension type const KustoEventgridDataConnectionDatabaseRoutingType._(
 /// Manages a Kusto (also known as Azure Data Explorer) Event Grid Data
 /// Connection.
 final class AzurermKustoEventgridDataConnection extends Resource {
-  static const String tfType = 'azurerm_kusto_eventgrid_data_connection';
-
   AzurermKustoEventgridDataConnection(
     super.localName, {
     KustoEventgridDataConnectionBlobStorageEventType? blobStorageEventType,
@@ -189,6 +187,8 @@ final class AzurermKustoEventgridDataConnection extends Resource {
            'table_name': ?tableName,
          },
        );
+
+  static const String tfType = 'azurerm_kusto_eventgrid_data_connection';
 
   @override
   Set<String> get sensitiveFields =>

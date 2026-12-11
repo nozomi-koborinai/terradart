@@ -216,9 +216,6 @@ extension type const DataProtectionBackupPolicyKubernetesClusterWeeksOfMonth._(
 /// Factory wrapper for `azurerm_data_protection_backup_policy_kubernetes_cluster`.
 final class AzurermDataProtectionBackupPolicyKubernetesCluster
     extends Resource {
-  static const String tfType =
-      'azurerm_data_protection_backup_policy_kubernetes_cluster';
-
   AzurermDataProtectionBackupPolicyKubernetesCluster(
     super.localName, {
     required TfArg<List<String>> backupRepeatingTimeIntervals,
@@ -251,6 +248,9 @@ final class AzurermDataProtectionBackupPolicyKubernetesCluster
              ]),
          },
        );
+
+  static const String tfType =
+      'azurerm_data_protection_backup_policy_kubernetes_cluster';
 
   @override
   Set<String> get sensitiveFields =>

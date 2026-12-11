@@ -78,8 +78,6 @@ final class MapsAccountIdentity {
 ///
 /// Manages an Azure Maps Account.
 final class AzurermMapsAccount extends Resource {
-  static const String tfType = 'azurerm_maps_account';
-
   AzurermMapsAccount(
     super.localName, {
     TfArg<bool>? localAuthenticationEnabled,
@@ -112,6 +110,8 @@ final class AzurermMapsAccount extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_maps_account';
 
   @override
   Set<String> get sensitiveFields => _azurermMapsAccountSensitive;

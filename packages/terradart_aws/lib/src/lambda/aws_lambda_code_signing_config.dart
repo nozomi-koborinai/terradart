@@ -67,8 +67,6 @@ extension type const LambdaCodeSigningConfigUntrustedArtifactOnDeployment._(
 
 /// Factory wrapper for `aws_lambda_code_signing_config`.
 final class AwsLambdaCodeSigningConfig extends Resource {
-  static const String tfType = 'aws_lambda_code_signing_config';
-
   AwsLambdaCodeSigningConfig(
     super.localName, {
     TfArg<String>? description,
@@ -90,6 +88,8 @@ final class AwsLambdaCodeSigningConfig extends Resource {
            if (policies != null) 'policies': TfArg.literal(policies.encode()),
          },
        );
+
+  static const String tfType = 'aws_lambda_code_signing_config';
 
   @override
   Set<String> get sensitiveFields => _awsLambdaCodeSigningConfigSensitive;

@@ -557,8 +557,6 @@ final class GameliftGameServerGroupIdentifierName
 
 /// Factory wrapper for `aws_gamelift_game_server_group`.
 final class AwsGameliftGameServerGroup extends Resource {
-  static const String tfType = 'aws_gamelift_game_server_group';
-
   AwsGameliftGameServerGroup(
     super.localName, {
     GameliftGameServerGroupBalancingStrategy? balancingStrategy,
@@ -598,6 +596,8 @@ final class AwsGameliftGameServerGroup extends Resource {
            'launch_template': TfArg.literal(launchTemplate.encode()),
          },
        );
+
+  static const String tfType = 'aws_gamelift_game_server_group';
 
   @override
   Set<String> get sensitiveFields => _awsGameliftGameServerGroupSensitive;

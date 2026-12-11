@@ -39,8 +39,6 @@ final class XrayIndexingRuleProbabilistic {
 
 /// Factory wrapper for `aws_xray_indexing_rule`.
 final class AwsXrayIndexingRule extends Resource {
-  static const String tfType = 'aws_xray_indexing_rule';
-
   AwsXrayIndexingRule(
     super.localName, {
     required TfArg<String> name,
@@ -59,6 +57,8 @@ final class AwsXrayIndexingRule extends Resource {
              'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_xray_indexing_rule';
 
   @override
   Set<String> get sensitiveFields => _awsXrayIndexingRuleSensitive;

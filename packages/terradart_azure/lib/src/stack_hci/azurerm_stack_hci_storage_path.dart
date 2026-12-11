@@ -9,8 +9,6 @@ const Set<String> _azurermStackHciStoragePathSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_stack_hci_storage_path`.
 final class AzurermStackHciStoragePath extends Resource {
-  static const String tfType = 'azurerm_stack_hci_storage_path';
-
   AzurermStackHciStoragePath(
     super.localName, {
     required TfArg<String> customLocationId,
@@ -34,6 +32,8 @@ final class AzurermStackHciStoragePath extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_stack_hci_storage_path';
 
   @override
   Set<String> get sensitiveFields => _azurermStackHciStoragePathSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../managed_redis/azurerm_managed_redis.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermManagedRedisSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_managed_redis`.
 final class DataAzurermManagedRedis extends Data {
-  static const String tfType = 'azurerm_managed_redis';
-
   DataAzurermManagedRedis(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,14 @@ final class DataAzurermManagedRedis extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_managed_redis';
+
   @override
   Set<String> get sensitiveFields => _azurermManagedRedisSensitive;
 
   /// A reference to the `azurerm_managed_redis` this data source reads, for
   /// arguments typed `RefTo<AzurermManagedRedis>`.
-  RefTo<AzurermManagedRedis> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermManagedRedis> get ref => refAs<AzurermManagedRedis>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_client_certificates`.
@@ -42,8 +43,6 @@ extension type const DataClientCertificatesStatus._(TfArg<String> _)
 ///
 /// - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class DataCloudflareClientCertificates extends Data {
-  static const String tfType = 'cloudflare_client_certificates';
-
   DataCloudflareClientCertificates(
     super.localName, {
     TfArg<num>? limit,
@@ -64,6 +63,8 @@ final class DataCloudflareClientCertificates extends Data {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_client_certificates';
 
   @override
   Set<String> get sensitiveFields => _cloudflareClientCertificatesSensitive;

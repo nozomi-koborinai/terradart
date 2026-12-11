@@ -7,8 +7,6 @@ const Set<String> _awsDsqlClusterPeeringSensitive = <String>{};
 
 /// Factory wrapper for `aws_dsql_cluster_peering`.
 final class AwsDsqlClusterPeering extends Resource {
-  static const String tfType = 'aws_dsql_cluster_peering';
-
   AwsDsqlClusterPeering(
     super.localName, {
     required TfArg<List<String>> clusters,
@@ -28,6 +26,8 @@ final class AwsDsqlClusterPeering extends Resource {
            'witness_region': witnessRegion,
          },
        );
+
+  static const String tfType = 'aws_dsql_cluster_peering';
 
   @override
   Set<String> get sensitiveFields => _awsDsqlClusterPeeringSensitive;

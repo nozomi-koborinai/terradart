@@ -410,8 +410,6 @@ final class EdgecontainerClusterIngress {
 /// );
 /// ```
 final class GoogleEdgecontainerCluster extends Resource {
-  static const String tfType = 'google_edgecontainer_cluster';
-
   GoogleEdgecontainerCluster(
     super.localName, {
     required TfArg<String> name,
@@ -460,6 +458,8 @@ final class GoogleEdgecontainerCluster extends Resource {
              'control_plane': TfArg.literal(controlPlane.encode()),
          },
        );
+
+  static const String tfType = 'google_edgecontainer_cluster';
 
   @override
   Set<String> get sensitiveFields => _googleEdgecontainerClusterSensitive;

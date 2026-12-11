@@ -7,8 +7,6 @@ const Set<String> _awsRoute53ResolverRulesSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53_resolver_rules`.
 final class DataAwsRoute53ResolverRules extends Data {
-  static const String tfType = 'aws_route53_resolver_rules';
-
   DataAwsRoute53ResolverRules(
     super.localName, {
     TfArg<String>? nameRegex,
@@ -31,6 +29,8 @@ final class DataAwsRoute53ResolverRules extends Data {
            'share_status': ?shareStatus,
          },
        );
+
+  static const String tfType = 'aws_route53_resolver_rules';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53ResolverRulesSensitive;

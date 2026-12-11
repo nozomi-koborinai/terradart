@@ -31,8 +31,6 @@ extension type const SagemakerServicecatalogPortfolioStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_sagemaker_servicecatalog_portfolio_status`.
 final class AwsSagemakerServicecatalogPortfolioStatus extends Resource {
-  static const String tfType = 'aws_sagemaker_servicecatalog_portfolio_status';
-
   AwsSagemakerServicecatalogPortfolioStatus(
     super.localName, {
     TfArg<String>? region,
@@ -45,6 +43,8 @@ final class AwsSagemakerServicecatalogPortfolioStatus extends Resource {
          terraformType: tfType,
          argMap: {'region': ?region, 'status': status},
        );
+
+  static const String tfType = 'aws_sagemaker_servicecatalog_portfolio_status';
 
   @override
   Set<String> get sensitiveFields =>

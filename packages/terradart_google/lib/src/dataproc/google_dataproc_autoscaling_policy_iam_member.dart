@@ -37,8 +37,6 @@ final class DataprocAutoscalingPolicyIamMemberCondition {
 
 /// Factory wrapper for `google_dataproc_autoscaling_policy_iam_member`.
 final class GoogleDataprocAutoscalingPolicyIamMember extends Resource {
-  static const String tfType = 'google_dataproc_autoscaling_policy_iam_member';
-
   GoogleDataprocAutoscalingPolicyIamMember(
     super.localName, {
     required RefTo<GoogleDataprocAutoscalingPolicy> autoscalingPolicy,
@@ -63,6 +61,8 @@ final class GoogleDataprocAutoscalingPolicyIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_dataproc_autoscaling_policy_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

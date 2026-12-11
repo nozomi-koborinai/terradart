@@ -47,8 +47,6 @@ final class ZeroTrustDexTestTargetPolicies {
 /// - `Cloudflare DEX Read` - `Cloudflare DEX Write` - `Zero Trust Read` - `Zero
 /// Trust Report`
 final class CloudflareZeroTrustDexTest extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_dex_test';
-
   CloudflareZeroTrustDexTest(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -77,6 +75,8 @@ final class CloudflareZeroTrustDexTest extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_dex_test';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustDexTestSensitive;

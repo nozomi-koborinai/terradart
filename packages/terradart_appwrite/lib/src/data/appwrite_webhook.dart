@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../webhooks/appwrite_webhook.dart';
+
 import '../project/appwrite_project.dart' show AppwriteProject;
+import '../webhooks/appwrite_webhook.dart';
 
 /// Sensitive field paths for `appwrite_webhook`.
 const Set<String> _appwriteWebhookSensitive = <String>{};
@@ -11,8 +12,6 @@ const Set<String> _appwriteWebhookSensitive = <String>{};
 ///
 /// Fetches an Appwrite webhook by ID.
 final class DataAppwriteWebhook extends Data {
-  static const String tfType = 'appwrite_webhook';
-
   DataAppwriteWebhook(
     super.localName, {
     required TfArg<String> id,
@@ -25,13 +24,14 @@ final class DataAppwriteWebhook extends Data {
          argMap: {'id': id, 'project_id': ?projectId?.encodeAs('id')},
        );
 
+  static const String tfType = 'appwrite_webhook';
+
   @override
   Set<String> get sensitiveFields => _appwriteWebhookSensitive;
 
   /// A reference to the `appwrite_webhook` this data source reads, for
   /// arguments typed `RefTo<AppwriteWebhook>`.
-  RefTo<AppwriteWebhook> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AppwriteWebhook> get ref => refAs<AppwriteWebhook>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

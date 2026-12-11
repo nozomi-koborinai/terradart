@@ -41,8 +41,6 @@ extension type const DiscoveryEngineSitemapLocation._(TfArg<String> _)
 /// sitemap / parent store stops further index growth. **Never** wire into
 /// apply-smoke (website crawl / Data Index).
 final class GoogleDiscoveryEngineSitemap extends Resource {
-  static const String tfType = 'google_discovery_engine_sitemap';
-
   GoogleDiscoveryEngineSitemap(
     super.localName, {
     required DiscoveryEngineSitemapLocation location,
@@ -64,6 +62,8 @@ final class GoogleDiscoveryEngineSitemap extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_discovery_engine_sitemap';
 
   @override
   Set<String> get sensitiveFields => _googleDiscoveryEngineSitemapSensitive;

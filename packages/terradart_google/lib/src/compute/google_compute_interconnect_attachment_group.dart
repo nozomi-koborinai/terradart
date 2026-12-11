@@ -94,8 +94,6 @@ extension type const ComputeInterconnectAttachmentGroupAvailabilitySla._(
 ///
 /// [intent] is required.
 final class GoogleComputeInterconnectAttachmentGroup extends Resource {
-  static const String tfType = 'google_compute_interconnect_attachment_group';
-
   GoogleComputeInterconnectAttachmentGroup(
     super.localName, {
     required TfArg<String> name,
@@ -122,6 +120,8 @@ final class GoogleComputeInterconnectAttachmentGroup extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_interconnect_attachment_group';
 
   @override
   Set<String> get sensitiveFields =>

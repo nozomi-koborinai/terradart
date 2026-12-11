@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../regional/cloudflare_regional_hostname.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -13,8 +14,6 @@ const Set<String> _cloudflareRegionalHostnameSensitive = <String>{};
 ///
 /// - `DLS: Read` - `DLS: Write` - `DNS Read` - `DNS Write`
 final class DataCloudflareRegionalHostname extends Data {
-  static const String tfType = 'cloudflare_regional_hostname';
-
   DataCloudflareRegionalHostname(
     super.localName, {
     required TfArg<String> hostname,
@@ -27,13 +26,15 @@ final class DataCloudflareRegionalHostname extends Data {
          argMap: {'hostname': hostname, 'zone_id': ?zoneId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_regional_hostname';
+
   @override
   Set<String> get sensitiveFields => _cloudflareRegionalHostnameSensitive;
 
   /// A reference to the `cloudflare_regional_hostname` this data source reads, for
   /// arguments typed `RefTo<CloudflareRegionalHostname>`.
   RefTo<CloudflareRegionalHostname> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareRegionalHostname>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

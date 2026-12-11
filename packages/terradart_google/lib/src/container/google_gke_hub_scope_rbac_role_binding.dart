@@ -193,8 +193,6 @@ extension type const GkeHubScopeRbacRoleBindingPredefinedRole._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleGkeHubScopeRbacRoleBinding extends Resource {
-  static const String tfType = 'google_gke_hub_scope_rbac_role_binding';
-
   GoogleGkeHubScopeRbacRoleBinding(
     super.localName, {
     required RefTo<GoogleGkeHubScope> scopeId,
@@ -220,6 +218,8 @@ final class GoogleGkeHubScopeRbacRoleBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gke_hub_scope_rbac_role_binding';
 
   @override
   Set<String> get sensitiveFields => _googleGkeHubScopeRbacRoleBindingSensitive;

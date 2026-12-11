@@ -84,8 +84,6 @@ final class DmsReplicationConfigComputeConfig {
 
 /// Factory wrapper for `aws_dms_replication_config`.
 final class AwsDmsReplicationConfig extends Resource {
-  static const String tfType = 'aws_dms_replication_config';
-
   AwsDmsReplicationConfig(
     super.localName, {
     TfArg<String>? region,
@@ -121,6 +119,8 @@ final class AwsDmsReplicationConfig extends Resource {
            'compute_config': TfArg.literal(computeConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_dms_replication_config';
 
   @override
   Set<String> get sensitiveFields => _awsDmsReplicationConfigSensitive;

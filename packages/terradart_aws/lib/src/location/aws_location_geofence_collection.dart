@@ -9,8 +9,6 @@ const Set<String> _awsLocationGeofenceCollectionSensitive = <String>{};
 
 /// Factory wrapper for `aws_location_geofence_collection`.
 final class AwsLocationGeofenceCollection extends Resource {
-  static const String tfType = 'aws_location_geofence_collection';
-
   AwsLocationGeofenceCollection(
     super.localName, {
     required TfArg<String> collectionName,
@@ -32,6 +30,8 @@ final class AwsLocationGeofenceCollection extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_location_geofence_collection';
 
   @override
   Set<String> get sensitiveFields => _awsLocationGeofenceCollectionSensitive;

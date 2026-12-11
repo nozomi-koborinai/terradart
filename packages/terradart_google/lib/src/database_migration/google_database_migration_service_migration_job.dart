@@ -504,9 +504,6 @@ final class DatabaseMigrationServiceMigrationJobVpcPeeringConnectivity {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleDatabaseMigrationServiceMigrationJob extends Resource {
-  static const String tfType =
-      'google_database_migration_service_migration_job';
-
   GoogleDatabaseMigrationServiceMigrationJob(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -561,6 +558,9 @@ final class GoogleDatabaseMigrationServiceMigrationJob extends Resource {
            ...?connectivity?.argMap,
          },
        );
+
+  static const String tfType =
+      'google_database_migration_service_migration_job';
 
   @override
   Set<String> get sensitiveFields =>

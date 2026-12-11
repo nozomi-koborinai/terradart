@@ -7,14 +7,14 @@ const Set<String> _awsPartitionSensitive = <String>{};
 
 /// Factory wrapper for `aws_partition`.
 final class DataAwsPartition extends Data {
-  static const String tfType = 'aws_partition';
-
   DataAwsPartition(
     super.localName, {
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {});
+
+  static const String tfType = 'aws_partition';
 
   @override
   Set<String> get sensitiveFields => _awsPartitionSensitive;

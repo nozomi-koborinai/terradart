@@ -1,7 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show GoogleComputeNetwork;
 
@@ -12,8 +11,6 @@ const Set<String> _googleActiveDirectoryPeeringSensitive = <String>{};
 ///
 /// Creates a Peering for Managed AD instance.
 final class GoogleActiveDirectoryPeering extends Resource {
-  static const String tfType = 'google_active_directory_peering';
-
   GoogleActiveDirectoryPeering(
     super.localName, {
     required RefTo<GoogleComputeNetwork> authorizedNetwork,
@@ -41,6 +38,8 @@ final class GoogleActiveDirectoryPeering extends Resource {
            'status_message': ?statusMessage,
          },
        );
+
+  static const String tfType = 'google_active_directory_peering';
 
   @override
   Set<String> get sensitiveFields => _googleActiveDirectoryPeeringSensitive;

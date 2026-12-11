@@ -15,8 +15,6 @@ const Set<String> _googleDataFusionInstanceIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleDataFusionInstanceIamMember] for single-principal grants.
 final class GoogleDataFusionInstanceIamPolicy extends Resource {
-  static const String tfType = 'google_data_fusion_instance_iam_policy';
-
   GoogleDataFusionInstanceIamPolicy(
     super.localName, {
     required RefTo<GoogleDataFusionInstance> instance,
@@ -36,6 +34,8 @@ final class GoogleDataFusionInstanceIamPolicy extends Resource {
            'project': ?(project ?? instance.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_data_fusion_instance_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

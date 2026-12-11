@@ -2596,8 +2596,6 @@ extension type const WindowsFunctionAppStorageAccountType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_windows_function_app`.
 final class AzurermWindowsFunctionApp extends Resource {
-  static const String tfType = 'azurerm_windows_function_app';
-
   AzurermWindowsFunctionApp(
     super.localName, {
     TfArg<Map<String, String>>? appSettings,
@@ -2690,6 +2688,8 @@ final class AzurermWindowsFunctionApp extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_windows_function_app';
 
   @override
   Set<String> get sensitiveFields => _azurermWindowsFunctionAppSensitive;

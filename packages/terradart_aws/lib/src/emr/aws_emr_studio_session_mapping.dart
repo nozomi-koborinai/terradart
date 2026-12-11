@@ -98,8 +98,6 @@ final class EmrStudioSessionMappingIdentityName
 
 /// Factory wrapper for `aws_emr_studio_session_mapping`.
 final class AwsEmrStudioSessionMapping extends Resource {
-  static const String tfType = 'aws_emr_studio_session_mapping';
-
   AwsEmrStudioSessionMapping(
     super.localName, {
     required EmrStudioSessionMappingIdentity identity,
@@ -121,6 +119,8 @@ final class AwsEmrStudioSessionMapping extends Resource {
            'studio_id': studioId,
          },
        );
+
+  static const String tfType = 'aws_emr_studio_session_mapping';
 
   @override
   Set<String> get sensitiveFields => _awsEmrStudioSessionMappingSensitive;

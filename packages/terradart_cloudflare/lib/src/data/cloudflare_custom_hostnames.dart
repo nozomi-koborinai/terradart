@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_custom_hostnames`.
@@ -269,8 +270,6 @@ final class DataCustomHostnamesHostname {
 ///
 /// - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class DataCloudflareCustomHostnames extends Data {
-  static const String tfType = 'cloudflare_custom_hostnames';
-
   DataCloudflareCustomHostnames(
     super.localName, {
     DataCustomHostnamesCertificateAuthority? certificateAuthority,
@@ -303,6 +302,8 @@ final class DataCloudflareCustomHostnames extends Data {
            if (hostname != null) 'hostname': TfArg.literal(hostname.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_custom_hostnames';
 
   @override
   Set<String> get sensitiveFields => _cloudflareCustomHostnamesSensitive;

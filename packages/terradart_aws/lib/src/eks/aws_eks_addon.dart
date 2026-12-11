@@ -86,8 +86,6 @@ final class EksAddonPodIdentityAssociation {
 
 /// Factory wrapper for `aws_eks_addon`.
 final class AwsEksAddon extends Resource {
-  static const String tfType = 'aws_eks_addon';
-
   AwsEksAddon(
     super.localName, {
     required TfArg<String> addonName,
@@ -127,6 +125,8 @@ final class AwsEksAddon extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_eks_addon';
 
   @override
   Set<String> get sensitiveFields => _awsEksAddonSensitive;

@@ -240,9 +240,6 @@ final class SccManagementFolderSecurityHealthAnalyticsCustomModuleResourceSelect
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleSccManagementFolderSecurityHealthAnalyticsCustomModule
     extends Resource {
-  static const String tfType =
-      'google_scc_management_folder_security_health_analytics_custom_module';
-
   GoogleSccManagementFolderSecurityHealthAnalyticsCustomModule(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -269,6 +266,9 @@ final class GoogleSccManagementFolderSecurityHealthAnalyticsCustomModule
              'custom_config': TfArg.literal(customConfig.encode()),
          },
        );
+
+  static const String tfType =
+      'google_scc_management_folder_security_health_analytics_custom_module';
 
   @override
   Set<String> get sensitiveFields =>

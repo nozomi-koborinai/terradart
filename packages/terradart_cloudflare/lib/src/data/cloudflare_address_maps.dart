@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_address_maps`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareAddressMapsSensitive = <String>{};
 ///
 /// - `Address Maps Read` - `Address Maps Write`
 final class DataCloudflareAddressMaps extends Data {
-  static const String tfType = 'cloudflare_address_maps';
-
   DataCloudflareAddressMaps(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -28,6 +27,8 @@ final class DataCloudflareAddressMaps extends Data {
            'max_items': ?maxItems,
          },
        );
+
+  static const String tfType = 'cloudflare_address_maps';
 
   @override
   Set<String> get sensitiveFields => _cloudflareAddressMapsSensitive;

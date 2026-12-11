@@ -94,8 +94,6 @@ final class WafRulePasswordWo extends WafRulePassword {
 ///
 /// Manages a web application firewall (WAF) rule on an Appwrite Cloud project.
 final class AppwriteWafRule extends Resource {
-  static const String tfType = 'appwrite_waf_rule';
-
   AppwriteWafRule(
     super.localName, {
     TfArg<num>? attempts,
@@ -153,6 +151,8 @@ final class AppwriteWafRule extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'appwrite_waf_rule';
 
   @override
   Set<String> get sensitiveFields => _appwriteWafRuleSensitive;

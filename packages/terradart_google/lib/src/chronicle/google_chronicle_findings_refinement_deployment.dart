@@ -48,9 +48,6 @@ final class ChronicleFindingsRefinementDeploymentDetectionExclusionApplication {
 ///
 /// Enable `chronicle.googleapis.com` before apply.
 final class GoogleChronicleFindingsRefinementDeployment extends Resource {
-  static const String tfType =
-      'google_chronicle_findings_refinement_deployment';
-
   GoogleChronicleFindingsRefinementDeployment(
     super.localName, {
     required TfArg<String> findingsRefinement,
@@ -80,6 +77,9 @@ final class GoogleChronicleFindingsRefinementDeployment extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_chronicle_findings_refinement_deployment';
 
   @override
   Set<String> get sensitiveFields =>

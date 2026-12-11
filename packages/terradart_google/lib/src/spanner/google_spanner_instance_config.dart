@@ -93,8 +93,6 @@ extension type const SpannerInstanceConfigReplicasType._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleSpannerInstanceConfig extends Resource {
-  static const String tfType = 'google_spanner_instance_config';
-
   GoogleSpannerInstanceConfig(
     super.localName, {
     TfArg<String>? name,
@@ -120,6 +118,8 @@ final class GoogleSpannerInstanceConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_spanner_instance_config';
 
   @override
   Set<String> get sensitiveFields => _googleSpannerInstanceConfigSensitive;

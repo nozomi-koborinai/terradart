@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_content_scanning_expressions`.
@@ -13,8 +14,6 @@ const Set<String> _cloudflareContentScanningExpressionsSensitive = <String>{};
 /// - `Account WAF Read` - `Account WAF Write` - `Zone WAF Read` - `Zone WAF
 /// Write`
 final class DataCloudflareContentScanningExpressions extends Data {
-  static const String tfType = 'cloudflare_content_scanning_expressions';
-
   DataCloudflareContentScanningExpressions(
     super.localName, {
     TfArg<num>? maxItems,
@@ -26,6 +25,8 @@ final class DataCloudflareContentScanningExpressions extends Data {
          terraformType: tfType,
          argMap: {'max_items': ?maxItems, 'zone_id': ?zoneId?.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_content_scanning_expressions';
 
   @override
   Set<String> get sensitiveFields =>

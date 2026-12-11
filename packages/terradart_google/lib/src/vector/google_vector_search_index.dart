@@ -152,8 +152,6 @@ extension type const VectorSearchIndexFeatureNormType._(TfArg<String> _)
 /// Enable `vectorsearch.googleapis.com` via [GoogleProjectService] before
 /// apply.
 final class GoogleVectorSearchIndex extends Resource {
-  static const String tfType = 'google_vector_search_index';
-
   GoogleVectorSearchIndex(
     super.localName, {
     required TfArg<String> location,
@@ -197,6 +195,8 @@ final class GoogleVectorSearchIndex extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_vector_search_index';
 
   @override
   Set<String> get sensitiveFields => _googleVectorSearchIndexSensitive;

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_vpc.dart' show AwsVpc;
 
 /// Sensitive field paths for `aws_nat_gateways`.
@@ -26,8 +27,6 @@ final class DataNatGatewaysFilter {
 
 /// Factory wrapper for `aws_nat_gateways`.
 final class DataAwsNatGateways extends Data {
-  static const String tfType = 'aws_nat_gateways';
-
   DataAwsNatGateways(
     super.localName, {
     TfArg<String>? region,
@@ -47,6 +46,8 @@ final class DataAwsNatGateways extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_nat_gateways';
 
   @override
   Set<String> get sensitiveFields => _awsNatGatewaysSensitive;

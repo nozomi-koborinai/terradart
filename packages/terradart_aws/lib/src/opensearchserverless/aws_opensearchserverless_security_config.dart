@@ -284,8 +284,6 @@ final class OpensearchserverlessSecurityConfigSamlOptions {
 
 /// Factory wrapper for `aws_opensearchserverless_security_config`.
 final class AwsOpensearchserverlessSecurityConfig extends Resource {
-  static const String tfType = 'aws_opensearchserverless_security_config';
-
   AwsOpensearchserverlessSecurityConfig(
     super.localName, {
     TfArg<String>? description,
@@ -307,6 +305,8 @@ final class AwsOpensearchserverlessSecurityConfig extends Resource {
            ...options.argMap,
          },
        );
+
+  static const String tfType = 'aws_opensearchserverless_security_config';
 
   @override
   Set<String> get sensitiveFields =>

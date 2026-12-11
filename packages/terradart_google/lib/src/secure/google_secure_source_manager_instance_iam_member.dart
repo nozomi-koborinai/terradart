@@ -42,9 +42,6 @@ final class SecureSourceManagerInstanceIamMemberCondition {
 /// [instanceId] is the short instance id (path segment), not the full
 /// resource name.
 final class GoogleSecureSourceManagerInstanceIamMember extends Resource {
-  static const String tfType =
-      'google_secure_source_manager_instance_iam_member';
-
   GoogleSecureSourceManagerInstanceIamMember(
     super.localName, {
     required RefTo<GoogleSecureSourceManagerInstance> instance,
@@ -69,6 +66,9 @@ final class GoogleSecureSourceManagerInstanceIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType =
+      'google_secure_source_manager_instance_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

@@ -7,8 +7,6 @@ const Set<String> _awsLoadBalancerBackendServerPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_load_balancer_backend_server_policy`.
 final class AwsLoadBalancerBackendServerPolicy extends Resource {
-  static const String tfType = 'aws_load_balancer_backend_server_policy';
-
   AwsLoadBalancerBackendServerPolicy(
     super.localName, {
     required TfArg<num> instancePort,
@@ -28,6 +26,8 @@ final class AwsLoadBalancerBackendServerPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_load_balancer_backend_server_policy';
 
   @override
   Set<String> get sensitiveFields =>

@@ -8,9 +8,6 @@ const Set<String> _awsCognitoIdentityPoolProviderPrincipalTagSensitive =
 
 /// Factory wrapper for `aws_cognito_identity_pool_provider_principal_tag`.
 final class AwsCognitoIdentityPoolProviderPrincipalTag extends Resource {
-  static const String tfType =
-      'aws_cognito_identity_pool_provider_principal_tag';
-
   AwsCognitoIdentityPoolProviderPrincipalTag(
     super.localName, {
     required TfArg<String> identityPoolId,
@@ -32,6 +29,9 @@ final class AwsCognitoIdentityPoolProviderPrincipalTag extends Resource {
            'use_defaults': ?useDefaults,
          },
        );
+
+  static const String tfType =
+      'aws_cognito_identity_pool_provider_principal_tag';
 
   @override
   Set<String> get sensitiveFields =>

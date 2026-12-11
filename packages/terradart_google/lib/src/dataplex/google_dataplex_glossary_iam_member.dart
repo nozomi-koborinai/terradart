@@ -35,8 +35,6 @@ final class DataplexGlossaryIamMemberCondition {
 
 /// Factory wrapper for `google_dataplex_glossary_iam_member`.
 final class GoogleDataplexGlossaryIamMember extends Resource {
-  static const String tfType = 'google_dataplex_glossary_iam_member';
-
   GoogleDataplexGlossaryIamMember(
     super.localName, {
     required RefTo<GoogleDataplexGlossary> glossary,
@@ -61,6 +59,8 @@ final class GoogleDataplexGlossaryIamMember extends Resource {
            'project': ?(project ?? glossary.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataplex_glossary_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexGlossaryIamMemberSensitive;

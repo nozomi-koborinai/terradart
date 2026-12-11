@@ -9,8 +9,6 @@ const Set<String> _azurermNatGatewayPublicIpAssociationSensitive = <String>{};
 ///
 /// Manages a NAT Gateway Public IP Address association.
 final class AzurermNatGatewayPublicIpAssociation extends Resource {
-  static const String tfType = 'azurerm_nat_gateway_public_ip_association';
-
   AzurermNatGatewayPublicIpAssociation(
     super.localName, {
     required TfArg<String> natGatewayId,
@@ -26,6 +24,8 @@ final class AzurermNatGatewayPublicIpAssociation extends Resource {
            'public_ip_address_id': publicIpAddressId,
          },
        );
+
+  static const String tfType = 'azurerm_nat_gateway_public_ip_association';
 
   @override
   Set<String> get sensitiveFields =>

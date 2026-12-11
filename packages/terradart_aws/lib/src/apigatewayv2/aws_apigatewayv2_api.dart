@@ -102,8 +102,6 @@ final class Apigatewayv2ApiCorsConfiguration {
 
 /// Factory wrapper for `aws_apigatewayv2_api`.
 final class AwsApigatewayv2Api extends Resource {
-  static const String tfType = 'aws_apigatewayv2_api';
-
   AwsApigatewayv2Api(
     super.localName, {
     Apigatewayv2ApiKeySelectionExpression? apiKeySelectionExpression,
@@ -148,6 +146,8 @@ final class AwsApigatewayv2Api extends Resource {
              'cors_configuration': TfArg.literal(corsConfiguration.encode()),
          },
        );
+
+  static const String tfType = 'aws_apigatewayv2_api';
 
   @override
   Set<String> get sensitiveFields => _awsApigatewayv2ApiSensitive;

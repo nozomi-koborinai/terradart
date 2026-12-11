@@ -42,9 +42,6 @@ extension type const MachineLearningDatastoreDatalakeGen2ServiceDataIdentity._(
 
 /// Factory wrapper for `azurerm_machine_learning_datastore_datalake_gen2`.
 final class AzurermMachineLearningDatastoreDatalakeGen2 extends Resource {
-  static const String tfType =
-      'azurerm_machine_learning_datastore_datalake_gen2';
-
   AzurermMachineLearningDatastoreDatalakeGen2(
     super.localName, {
     TfArg<String>? authorityUrl,
@@ -77,6 +74,9 @@ final class AzurermMachineLearningDatastoreDatalakeGen2 extends Resource {
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_machine_learning_datastore_datalake_gen2';
 
   @override
   Set<String> get sensitiveFields =>

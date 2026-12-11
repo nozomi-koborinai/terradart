@@ -422,8 +422,6 @@ final class NetappVolumeGroupOracleExportPolicyRule {
 
 /// Factory wrapper for `azurerm_netapp_volume_group_oracle`.
 final class AzurermNetappVolumeGroupOracle extends Resource {
-  static const String tfType = 'azurerm_netapp_volume_group_oracle';
-
   AzurermNetappVolumeGroupOracle(
     super.localName, {
     required TfArg<String> accountName,
@@ -449,6 +447,8 @@ final class AzurermNetappVolumeGroupOracle extends Resource {
            'volume': TfArg.literal([for (final e in volume) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_netapp_volume_group_oracle';
 
   @override
   Set<String> get sensitiveFields => _azurermNetappVolumeGroupOracleSensitive;

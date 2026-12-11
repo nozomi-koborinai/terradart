@@ -597,8 +597,6 @@ final class SecurityposturePostureSecurityHealthAnalyticsModule {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleSecurityposturePosture extends Resource {
-  static const String tfType = 'google_securityposture_posture';
-
   GoogleSecurityposturePosture(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -626,6 +624,8 @@ final class GoogleSecurityposturePosture extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'google_securityposture_posture';
 
   @override
   Set<String> get sensitiveFields => _googleSecurityposturePostureSensitive;

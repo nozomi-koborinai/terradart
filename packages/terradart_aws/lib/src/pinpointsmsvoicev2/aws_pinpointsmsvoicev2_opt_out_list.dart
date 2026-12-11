@@ -7,8 +7,6 @@ const Set<String> _awsPinpointsmsvoicev2OptOutListSensitive = <String>{};
 
 /// Factory wrapper for `aws_pinpointsmsvoicev2_opt_out_list`.
 final class AwsPinpointsmsvoicev2OptOutList extends Resource {
-  static const String tfType = 'aws_pinpointsmsvoicev2_opt_out_list';
-
   AwsPinpointsmsvoicev2OptOutList(
     super.localName, {
     required TfArg<String> name,
@@ -22,6 +20,8 @@ final class AwsPinpointsmsvoicev2OptOutList extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
+
+  static const String tfType = 'aws_pinpointsmsvoicev2_opt_out_list';
 
   @override
   Set<String> get sensitiveFields => _awsPinpointsmsvoicev2OptOutListSensitive;

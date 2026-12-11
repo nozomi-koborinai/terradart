@@ -39,8 +39,6 @@ extension type const CognitoIdentityProviderType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_cognito_identity_provider`.
 final class AwsCognitoIdentityProvider extends Resource {
-  static const String tfType = 'aws_cognito_identity_provider';
-
   AwsCognitoIdentityProvider(
     super.localName, {
     TfArg<Map<String, String>>? attributeMapping,
@@ -66,6 +64,8 @@ final class AwsCognitoIdentityProvider extends Resource {
            'user_pool_id': userPoolId,
          },
        );
+
+  static const String tfType = 'aws_cognito_identity_provider';
 
   @override
   Set<String> get sensitiveFields => _awsCognitoIdentityProviderSensitive;

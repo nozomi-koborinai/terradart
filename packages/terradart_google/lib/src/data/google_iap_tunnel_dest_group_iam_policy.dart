@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../iap/google_iap_tunnel_dest_group_iam_policy.dart';
 
 /// Sensitive field paths for `google_iap_tunnel_dest_group_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleIapTunnelDestGroupIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleIapTunnelDestGroupIamPolicy extends Data {
-  static const String tfType = 'google_iap_tunnel_dest_group_iam_policy';
-
   DataGoogleIapTunnelDestGroupIamPolicy(
     super.localName, {
     required TfArg<String> destGroup,
@@ -30,6 +29,8 @@ final class DataGoogleIapTunnelDestGroupIamPolicy extends Data {
          },
        );
 
+  static const String tfType = 'google_iap_tunnel_dest_group_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleIapTunnelDestGroupIamPolicySensitive;
@@ -37,7 +38,7 @@ final class DataGoogleIapTunnelDestGroupIamPolicy extends Data {
   /// A reference to the `google_iap_tunnel_dest_group_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleIapTunnelDestGroupIamPolicy>`.
   RefTo<GoogleIapTunnelDestGroupIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleIapTunnelDestGroupIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

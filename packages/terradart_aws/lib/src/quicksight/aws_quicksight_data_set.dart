@@ -823,8 +823,6 @@ final class QuicksightDataSetTagRules {
 
 /// Factory wrapper for `aws_quicksight_data_set`.
 final class AwsQuicksightDataSet extends Resource {
-  static const String tfType = 'aws_quicksight_data_set';
-
   AwsQuicksightDataSet(
     super.localName, {
     TfArg<String>? awsAccountId,
@@ -900,6 +898,8 @@ final class AwsQuicksightDataSet extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_quicksight_data_set';
 
   @override
   Set<String> get sensitiveFields => _awsQuicksightDataSetSensitive;

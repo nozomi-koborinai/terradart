@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../workers/cloudflare_workers_route.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -14,8 +15,6 @@ const Set<String> _cloudflareWorkersRouteSensitive = <String>{};
 /// - `Workers Metadata Read-Only` - `Workers Routes Read` - `Workers Routes
 /// Write`
 final class DataCloudflareWorkersRoute extends Data {
-  static const String tfType = 'cloudflare_workers_route';
-
   DataCloudflareWorkersRoute(
     super.localName, {
     required TfArg<String> routeId,
@@ -28,13 +27,14 @@ final class DataCloudflareWorkersRoute extends Data {
          argMap: {'route_id': routeId, 'zone_id': ?zoneId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_workers_route';
+
   @override
   Set<String> get sensitiveFields => _cloudflareWorkersRouteSensitive;
 
   /// A reference to the `cloudflare_workers_route` this data source reads, for
   /// arguments typed `RefTo<CloudflareWorkersRoute>`.
-  RefTo<CloudflareWorkersRoute> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareWorkersRoute> get ref => refAs<CloudflareWorkersRoute>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

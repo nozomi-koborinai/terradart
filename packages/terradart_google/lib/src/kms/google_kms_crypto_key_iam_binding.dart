@@ -40,8 +40,6 @@ final class KmsCryptoKeyIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleKmsCryptoKeyIamMember] for additive grants.
 final class GoogleKmsCryptoKeyIamBinding extends Resource {
-  static const String tfType = 'google_kms_crypto_key_iam_binding';
-
   GoogleKmsCryptoKeyIamBinding(
     super.localName, {
     required RefTo<GoogleKmsCryptoKey> cryptoKey,
@@ -62,6 +60,8 @@ final class GoogleKmsCryptoKeyIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_kms_crypto_key_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleKmsCryptoKeyIamBindingSensitive;

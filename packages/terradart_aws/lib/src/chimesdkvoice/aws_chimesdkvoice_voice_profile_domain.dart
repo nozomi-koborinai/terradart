@@ -26,8 +26,6 @@ final class ChimesdkvoiceVoiceProfileDomainServerSideEncryptionConfiguration {
 
 /// Factory wrapper for `aws_chimesdkvoice_voice_profile_domain`.
 final class AwsChimesdkvoiceVoiceProfileDomain extends Resource {
-  static const String tfType = 'aws_chimesdkvoice_voice_profile_domain';
-
   AwsChimesdkvoiceVoiceProfileDomain(
     super.localName, {
     TfArg<String>? description,
@@ -52,6 +50,8 @@ final class AwsChimesdkvoiceVoiceProfileDomain extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'aws_chimesdkvoice_voice_profile_domain';
 
   @override
   Set<String> get sensitiveFields =>

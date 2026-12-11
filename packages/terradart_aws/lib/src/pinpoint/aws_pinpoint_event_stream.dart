@@ -9,8 +9,6 @@ const Set<String> _awsPinpointEventStreamSensitive = <String>{};
 
 /// Factory wrapper for `aws_pinpoint_event_stream`.
 final class AwsPinpointEventStream extends Resource {
-  static const String tfType = 'aws_pinpoint_event_stream';
-
   AwsPinpointEventStream(
     super.localName, {
     required TfArg<String> applicationId,
@@ -30,6 +28,8 @@ final class AwsPinpointEventStream extends Resource {
            'role_arn': roleArn.encodeAs('arn'),
          },
        );
+
+  static const String tfType = 'aws_pinpoint_event_stream';
 
   @override
   Set<String> get sensitiveFields => _awsPinpointEventStreamSensitive;

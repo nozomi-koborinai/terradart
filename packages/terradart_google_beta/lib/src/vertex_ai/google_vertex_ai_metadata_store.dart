@@ -2,7 +2,6 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart' show GoogleKmsCryptoKey;
 
 /// Sensitive field paths for `google_vertex_ai_metadata_store`.
@@ -27,8 +26,6 @@ final class VertexAiMetadataStoreEncryptionSpec {
 /// Instance of a metadata store. Contains a set of metadata that can be
 /// queried.
 final class GoogleVertexAiMetadataStore extends Resource {
-  static const String tfType = 'google_vertex_ai_metadata_store';
-
   GoogleVertexAiMetadataStore(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -53,6 +50,8 @@ final class GoogleVertexAiMetadataStore extends Resource {
              'encryption_spec': TfArg.literal(encryptionSpec.encode()),
          },
        );
+
+  static const String tfType = 'google_vertex_ai_metadata_store';
 
   @override
   Set<String> get sensitiveFields => _googleVertexAiMetadataStoreSensitive;

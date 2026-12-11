@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../kubernetes/azurerm_kubernetes_cluster.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -17,8 +18,6 @@ const Set<String> _azurermKubernetesClusterSensitive = <String>{
 /// Use this data source to access information about an existing Managed
 /// Kubernetes Cluster (AKS).
 final class DataAzurermKubernetesCluster extends Data {
-  static const String tfType = 'azurerm_kubernetes_cluster';
-
   DataAzurermKubernetesCluster(
     super.localName, {
     required TfArg<String> name,
@@ -34,13 +33,14 @@ final class DataAzurermKubernetesCluster extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_kubernetes_cluster';
+
   @override
   Set<String> get sensitiveFields => _azurermKubernetesClusterSensitive;
 
   /// A reference to the `azurerm_kubernetes_cluster` this data source reads, for
   /// arguments typed `RefTo<AzurermKubernetesCluster>`.
-  RefTo<AzurermKubernetesCluster> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermKubernetesCluster> get ref => refAs<AzurermKubernetesCluster>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

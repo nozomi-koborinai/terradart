@@ -1681,8 +1681,6 @@ final class BedrockagentFlowOutput {
 
 /// Factory wrapper for `aws_bedrockagent_flow`.
 final class AwsBedrockagentFlow extends Resource {
-  static const String tfType = 'aws_bedrockagent_flow';
-
   AwsBedrockagentFlow(
     super.localName, {
     TfArg<String>? customerEncryptionKeyArn,
@@ -1711,6 +1709,8 @@ final class AwsBedrockagentFlow extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrockagent_flow';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockagentFlowSensitive;

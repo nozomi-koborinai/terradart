@@ -39,8 +39,6 @@ extension type const LogAnalyticsDatasourceWindowsEventTypes._(TfArg<String> _)
 ///
 /// Manages a Log Analytics Windows Event DataSource.
 final class AzurermLogAnalyticsDatasourceWindowsEvent extends Resource {
-  static const String tfType = 'azurerm_log_analytics_datasource_windows_event';
-
   AzurermLogAnalyticsDatasourceWindowsEvent(
     super.localName, {
     required TfArg<String> eventLogName,
@@ -62,6 +60,8 @@ final class AzurermLogAnalyticsDatasourceWindowsEvent extends Resource {
            'workspace_name': workspaceName,
          },
        );
+
+  static const String tfType = 'azurerm_log_analytics_datasource_windows_event';
 
   @override
   Set<String> get sensitiveFields =>

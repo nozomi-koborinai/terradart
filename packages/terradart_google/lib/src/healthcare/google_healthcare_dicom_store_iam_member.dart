@@ -36,8 +36,6 @@ final class HealthcareDicomStoreIamMemberCondition {
 
 /// Factory wrapper for `google_healthcare_dicom_store_iam_member`.
 final class GoogleHealthcareDicomStoreIamMember extends Resource {
-  static const String tfType = 'google_healthcare_dicom_store_iam_member';
-
   GoogleHealthcareDicomStoreIamMember(
     super.localName, {
     required RefTo<GoogleHealthcareDicomStore> dicomStore,
@@ -58,6 +56,8 @@ final class GoogleHealthcareDicomStoreIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_healthcare_dicom_store_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

@@ -11,8 +11,6 @@ const Set<String> _appwriteDomainNameserversSensitive = <String>{};
 /// Domains registered elsewhere have their nameservers set at that registrar;
 /// use appwrite_domain_nameservers_verification for those instead.
 final class AppwriteDomainNameservers extends Resource {
-  static const String tfType = 'appwrite_domain_nameservers';
-
   AppwriteDomainNameservers(
     super.localName, {
     required TfArg<String> domainId,
@@ -30,6 +28,8 @@ final class AppwriteDomainNameservers extends Resource {
            'organization_id': ?organizationId,
          },
        );
+
+  static const String tfType = 'appwrite_domain_nameservers';
 
   @override
   Set<String> get sensitiveFields => _appwriteDomainNameserversSensitive;

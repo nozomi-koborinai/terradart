@@ -461,8 +461,6 @@ final class NetworkSecurityRuleSourcePortRangeSourcePortRanges
 ///
 /// Manages a Network Security Rule.
 final class AzurermNetworkSecurityRule extends Resource {
-  static const String tfType = 'azurerm_network_security_rule';
-
   AzurermNetworkSecurityRule(
     super.localName, {
     required NetworkSecurityRuleAccess access,
@@ -498,6 +496,8 @@ final class AzurermNetworkSecurityRule extends Resource {
            ...?sourcePortRange?.argMap,
          },
        );
+
+  static const String tfType = 'azurerm_network_security_rule';
 
   @override
   Set<String> get sensitiveFields => _azurermNetworkSecurityRuleSensitive;

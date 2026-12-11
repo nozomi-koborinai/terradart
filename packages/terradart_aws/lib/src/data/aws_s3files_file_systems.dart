@@ -18,8 +18,6 @@ final class DataS3filesFileSystems {
 
 /// Factory wrapper for `aws_s3files_file_systems`.
 final class DataAwsS3filesFileSystems extends Data {
-  static const String tfType = 'aws_s3files_file_systems';
-
   DataAwsS3filesFileSystems(
     super.localName, {
     TfArg<String>? region,
@@ -37,6 +35,8 @@ final class DataAwsS3filesFileSystems extends Data {
              ]),
          },
        );
+
+  static const String tfType = 'aws_s3files_file_systems';
 
   @override
   Set<String> get sensitiveFields => _awsS3filesFileSystemsSensitive;

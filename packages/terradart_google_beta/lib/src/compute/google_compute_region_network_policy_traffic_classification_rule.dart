@@ -292,9 +292,6 @@ final class ComputeRegionNetworkPolicyTrafficClassificationRuleTargetSecureTags 
 /// condition.
 final class GoogleComputeRegionNetworkPolicyTrafficClassificationRule
     extends Resource {
-  static const String tfType =
-      'google_compute_region_network_policy_traffic_classification_rule';
-
   GoogleComputeRegionNetworkPolicyTrafficClassificationRule(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -328,6 +325,9 @@ final class GoogleComputeRegionNetworkPolicyTrafficClassificationRule
            'match': TfArg.literal(match.encode()),
          },
        );
+
+  static const String tfType =
+      'google_compute_region_network_policy_traffic_classification_rule';
 
   @override
   Set<String> get sensitiveFields =>

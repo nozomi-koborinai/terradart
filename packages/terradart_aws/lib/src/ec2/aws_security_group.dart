@@ -77,8 +77,6 @@ final class SecurityGroupNamePrefix extends SecurityGroupName {
 
 /// Factory wrapper for `aws_security_group`.
 final class AwsSecurityGroup extends Resource {
-  static const String tfType = 'aws_security_group';
-
   AwsSecurityGroup(
     super.localName, {
     TfArg<String>? description,
@@ -106,6 +104,8 @@ final class AwsSecurityGroup extends Resource {
            'vpc_id': ?vpcId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_security_group';
 
   @override
   Set<String> get sensitiveFields => _awsSecurityGroupSensitive;

@@ -9,8 +9,6 @@ const Set<String> _azurermAutomationPython3PackageSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_automation_python3_package`.
 final class AzurermAutomationPython3Package extends Resource {
-  static const String tfType = 'azurerm_automation_python3_package';
-
   AzurermAutomationPython3Package(
     super.localName, {
     required TfArg<String> automationAccountName,
@@ -38,6 +36,8 @@ final class AzurermAutomationPython3Package extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_automation_python3_package';
 
   @override
   Set<String> get sensitiveFields => _azurermAutomationPython3PackageSensitive;

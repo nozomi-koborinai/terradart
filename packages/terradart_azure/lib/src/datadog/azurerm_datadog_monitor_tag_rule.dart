@@ -92,8 +92,6 @@ final class DatadogMonitorTagRuleMetric {
 ///
 /// Manages TagRules on the datadog Monitor.
 final class AzurermDatadogMonitorTagRule extends Resource {
-  static const String tfType = 'azurerm_datadog_monitor_tag_rule';
-
   AzurermDatadogMonitorTagRule(
     super.localName, {
     required TfArg<String> datadogMonitorId,
@@ -115,6 +113,8 @@ final class AzurermDatadogMonitorTagRule extends Resource {
              'metric': TfArg.literal([for (final e in metric) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_datadog_monitor_tag_rule';
 
   @override
   Set<String> get sensitiveFields => _azurermDatadogMonitorTagRuleSensitive;

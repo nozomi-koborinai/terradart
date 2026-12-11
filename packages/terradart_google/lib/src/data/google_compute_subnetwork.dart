@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/google_compute_subnetwork.dart';
 
 /// Sensitive field paths for `google_compute_subnetwork`.
@@ -11,8 +12,6 @@ const Set<String> _googleComputeSubnetworkSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeSubnetwork extends Data {
-  static const String tfType = 'google_compute_subnetwork';
-
   DataGoogleComputeSubnetwork(
     super.localName, {
     TfArg<String>? name,
@@ -32,13 +31,14 @@ final class DataGoogleComputeSubnetwork extends Data {
          },
        );
 
+  static const String tfType = 'google_compute_subnetwork';
+
   @override
   Set<String> get sensitiveFields => _googleComputeSubnetworkSensitive;
 
   /// A reference to the `google_compute_subnetwork` this data source reads, for
   /// arguments typed `RefTo<GoogleComputeSubnetwork>`.
-  RefTo<GoogleComputeSubnetwork> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleComputeSubnetwork> get ref => refAs<GoogleComputeSubnetwork>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

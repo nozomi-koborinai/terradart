@@ -1,9 +1,10 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../firestore/google_firestore_document.dart';
+
 import '../firestore/google_firestore_database.dart'
     show GoogleFirestoreDatabase;
+import '../firestore/google_firestore_document.dart';
 
 /// Sensitive field paths for `google_firestore_document`.
 const Set<String> _googleFirestoreDocumentSensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _googleFirestoreDocumentSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleFirestoreDocument extends Data {
-  static const String tfType = 'google_firestore_document';
-
   DataGoogleFirestoreDocument(
     super.localName, {
     required TfArg<String> collection,
@@ -34,13 +33,14 @@ final class DataGoogleFirestoreDocument extends Data {
          },
        );
 
+  static const String tfType = 'google_firestore_document';
+
   @override
   Set<String> get sensitiveFields => _googleFirestoreDocumentSensitive;
 
   /// A reference to the `google_firestore_document` this data source reads, for
   /// arguments typed `RefTo<GoogleFirestoreDocument>`.
-  RefTo<GoogleFirestoreDocument> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleFirestoreDocument> get ref => refAs<GoogleFirestoreDocument>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

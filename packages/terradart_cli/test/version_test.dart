@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:terradart_cli/src/assets/skill_md.g.dart';
+import 'package:terradart_cli/src/cli.dart';
 import 'package:terradart_cli/src/skill/marker.dart';
 import 'package:terradart_cli/src/version.dart';
-import 'package:terradart_cli/src/cli.dart';
 import 'package:terradart_cli/src/workflow.dart';
 import 'package:test/test.dart';
 

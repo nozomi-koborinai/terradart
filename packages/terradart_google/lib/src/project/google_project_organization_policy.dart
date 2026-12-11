@@ -101,8 +101,6 @@ final class ProjectOrganizationPolicyRestorePolicy {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleProjectOrganizationPolicy extends Resource {
-  static const String tfType = 'google_project_organization_policy';
-
   GoogleProjectOrganizationPolicy(
     super.localName, {
     required TfArg<String> constraint,
@@ -131,6 +129,8 @@ final class GoogleProjectOrganizationPolicy extends Resource {
              'restore_policy': TfArg.literal(restorePolicy.encode()),
          },
        );
+
+  static const String tfType = 'google_project_organization_policy';
 
   @override
   Set<String> get sensitiveFields => _googleProjectOrganizationPolicySensitive;

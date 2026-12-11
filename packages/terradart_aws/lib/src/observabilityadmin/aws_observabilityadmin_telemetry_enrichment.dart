@@ -8,8 +8,6 @@ const Set<String> _awsObservabilityadminTelemetryEnrichmentSensitive =
 
 /// Factory wrapper for `aws_observabilityadmin_telemetry_enrichment`.
 final class AwsObservabilityadminTelemetryEnrichment extends Resource {
-  static const String tfType = 'aws_observabilityadmin_telemetry_enrichment';
-
   AwsObservabilityadminTelemetryEnrichment(
     super.localName, {
     TfArg<String>? region,
@@ -18,6 +16,8 @@ final class AwsObservabilityadminTelemetryEnrichment extends Resource {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_observabilityadmin_telemetry_enrichment';
 
   @override
   Set<String> get sensitiveFields =>

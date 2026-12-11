@@ -7,8 +7,6 @@ const Set<String> _awsRedshiftserverlessResourcePolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_redshiftserverless_resource_policy`.
 final class AwsRedshiftserverlessResourcePolicy extends Resource {
-  static const String tfType = 'aws_redshiftserverless_resource_policy';
-
   AwsRedshiftserverlessResourcePolicy(
     super.localName, {
     required TfArg<String> policy,
@@ -26,6 +24,8 @@ final class AwsRedshiftserverlessResourcePolicy extends Resource {
            'resource_arn': resourceArn,
          },
        );
+
+  static const String tfType = 'aws_redshiftserverless_resource_policy';
 
   @override
   Set<String> get sensitiveFields =>

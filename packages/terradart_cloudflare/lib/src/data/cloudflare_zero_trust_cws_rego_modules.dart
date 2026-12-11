@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_zero_trust_cws_rego_modules`.
@@ -52,8 +53,6 @@ extension type const DataZeroTrustCwsRegoModulesOrder._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_zero_trust_cws_rego_modules`.
 final class DataCloudflareZeroTrustCwsRegoModules extends Data {
-  static const String tfType = 'cloudflare_zero_trust_cws_rego_modules';
-
   DataCloudflareZeroTrustCwsRegoModules(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -76,6 +75,8 @@ final class DataCloudflareZeroTrustCwsRegoModules extends Data {
            'package_path': ?packagePath,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_cws_rego_modules';
 
   @override
   Set<String> get sensitiveFields =>

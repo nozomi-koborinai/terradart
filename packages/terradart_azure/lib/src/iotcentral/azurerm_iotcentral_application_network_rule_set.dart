@@ -54,9 +54,6 @@ final class IotcentralApplicationNetworkRuleSetIpRule {
 
 /// Factory wrapper for `azurerm_iotcentral_application_network_rule_set`.
 final class AzurermIotcentralApplicationNetworkRuleSet extends Resource {
-  static const String tfType =
-      'azurerm_iotcentral_application_network_rule_set';
-
   AzurermIotcentralApplicationNetworkRuleSet(
     super.localName, {
     TfArg<bool>? applyToDevice,
@@ -77,6 +74,9 @@ final class AzurermIotcentralApplicationNetworkRuleSet extends Resource {
              'ip_rule': TfArg.literal([for (final e in ipRule) e.encode()]),
          },
        );
+
+  static const String tfType =
+      'azurerm_iotcentral_application_network_rule_set';
 
   @override
   Set<String> get sensitiveFields =>

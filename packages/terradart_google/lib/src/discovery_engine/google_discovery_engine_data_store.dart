@@ -350,8 +350,6 @@ final class DiscoveryEngineDataStoreParsingConfigOverrides {
 /// for end-user's questions in Discovery Engine (a.k.a. Vertex AI Search and
 /// Conversation).
 final class GoogleDiscoveryEngineDataStore extends Resource {
-  static const String tfType = 'google_discovery_engine_data_store';
-
   GoogleDiscoveryEngineDataStore(
     super.localName, {
     required DiscoveryEngineDataStoreLocation location,
@@ -395,6 +393,8 @@ final class GoogleDiscoveryEngineDataStore extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_discovery_engine_data_store';
 
   @override
   Set<String> get sensitiveFields => _googleDiscoveryEngineDataStoreSensitive;

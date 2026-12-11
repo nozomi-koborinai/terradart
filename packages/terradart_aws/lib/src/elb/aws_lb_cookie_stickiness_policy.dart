@@ -7,8 +7,6 @@ const Set<String> _awsLbCookieStickinessPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_lb_cookie_stickiness_policy`.
 final class AwsLbCookieStickinessPolicy extends Resource {
-  static const String tfType = 'aws_lb_cookie_stickiness_policy';
-
   AwsLbCookieStickinessPolicy(
     super.localName, {
     TfArg<num>? cookieExpirationPeriod,
@@ -30,6 +28,8 @@ final class AwsLbCookieStickinessPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_lb_cookie_stickiness_policy';
 
   @override
   Set<String> get sensitiveFields => _awsLbCookieStickinessPolicySensitive;

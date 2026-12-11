@@ -48,8 +48,6 @@ extension type const CloudQuotasQuotaAdjusterSettingsEnablement._(
 /// state forever (`never_apply`). Ships without a quickstart
 /// (`tool/example_debt.yaml`).
 final class GoogleCloudQuotasQuotaAdjusterSettings extends Resource {
-  static const String tfType = 'google_cloud_quotas_quota_adjuster_settings';
-
   GoogleCloudQuotasQuotaAdjusterSettings(
     super.localName, {
     required CloudQuotasQuotaAdjusterSettingsEnablement enablement,
@@ -62,6 +60,8 @@ final class GoogleCloudQuotasQuotaAdjusterSettings extends Resource {
          terraformType: tfType,
          argMap: {'enablement': enablement, 'parent': ?parent},
        );
+
+  static const String tfType = 'google_cloud_quotas_quota_adjuster_settings';
 
   @override
   Set<String> get sensitiveFields =>

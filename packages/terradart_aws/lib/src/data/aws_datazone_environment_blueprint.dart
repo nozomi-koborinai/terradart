@@ -7,8 +7,6 @@ const Set<String> _awsDatazoneEnvironmentBlueprintSensitive = <String>{};
 
 /// Factory wrapper for `aws_datazone_environment_blueprint`.
 final class DataAwsDatazoneEnvironmentBlueprint extends Data {
-  static const String tfType = 'aws_datazone_environment_blueprint';
-
   DataAwsDatazoneEnvironmentBlueprint(
     super.localName, {
     required TfArg<String> domainId,
@@ -27,6 +25,8 @@ final class DataAwsDatazoneEnvironmentBlueprint extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_datazone_environment_blueprint';
 
   @override
   Set<String> get sensitiveFields => _awsDatazoneEnvironmentBlueprintSensitive;

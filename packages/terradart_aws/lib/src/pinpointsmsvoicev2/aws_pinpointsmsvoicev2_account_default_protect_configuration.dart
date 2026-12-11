@@ -9,9 +9,6 @@ _awsPinpointsmsvoicev2AccountDefaultProtectConfigurationSensitive = <String>{};
 /// Factory wrapper for `aws_pinpointsmsvoicev2_account_default_protect_configuration`.
 final class AwsPinpointsmsvoicev2AccountDefaultProtectConfiguration
     extends Resource {
-  static const String tfType =
-      'aws_pinpointsmsvoicev2_account_default_protect_configuration';
-
   AwsPinpointsmsvoicev2AccountDefaultProtectConfiguration(
     super.localName, {
     required TfArg<String> protectConfigurationId,
@@ -27,6 +24,9 @@ final class AwsPinpointsmsvoicev2AccountDefaultProtectConfiguration
            'region': ?region,
          },
        );
+
+  static const String tfType =
+      'aws_pinpointsmsvoicev2_account_default_protect_configuration';
 
   @override
   Set<String> get sensitiveFields =>

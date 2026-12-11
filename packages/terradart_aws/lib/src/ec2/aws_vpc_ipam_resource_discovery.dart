@@ -36,8 +36,6 @@ final class VpcIpamResourceDiscoveryOrganizationalUnitExclusion {
 
 /// Factory wrapper for `aws_vpc_ipam_resource_discovery`.
 final class AwsVpcIpamResourceDiscovery extends Resource {
-  static const String tfType = 'aws_vpc_ipam_resource_discovery';
-
   AwsVpcIpamResourceDiscovery(
     super.localName, {
     TfArg<String>? description,
@@ -65,6 +63,8 @@ final class AwsVpcIpamResourceDiscovery extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_vpc_ipam_resource_discovery';
 
   @override
   Set<String> get sensitiveFields => _awsVpcIpamResourceDiscoverySensitive;

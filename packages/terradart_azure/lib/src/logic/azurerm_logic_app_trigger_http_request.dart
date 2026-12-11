@@ -37,8 +37,6 @@ extension type const LogicAppTriggerHttpRequestMethod._(TfArg<String> _)
 ///
 /// Manages an HTTP Request Trigger within a Logic App Workflow.
 final class AzurermLogicAppTriggerHttpRequest extends Resource {
-  static const String tfType = 'azurerm_logic_app_trigger_http_request';
-
   AzurermLogicAppTriggerHttpRequest(
     super.localName, {
     required TfArg<String> logicAppId,
@@ -60,6 +58,8 @@ final class AzurermLogicAppTriggerHttpRequest extends Resource {
            'schema': schema,
          },
        );
+
+  static const String tfType = 'azurerm_logic_app_trigger_http_request';
 
   @override
   Set<String> get sensitiveFields =>

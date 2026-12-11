@@ -10,8 +10,6 @@ const Set<String> _googleOrganizationsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleOrganizations extends Data {
-  static const String tfType = 'google_organizations';
-
   DataGoogleOrganizations(
     super.localName, {
     TfArg<String>? filter,
@@ -19,6 +17,8 @@ final class DataGoogleOrganizations extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'filter': ?filter});
+
+  static const String tfType = 'google_organizations';
 
   @override
   Set<String> get sensitiveFields => _googleOrganizationsSensitive;

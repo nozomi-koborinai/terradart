@@ -7,8 +7,6 @@ const Set<String> _awsOrganizationsResourcePolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_organizations_resource_policy`.
 final class AwsOrganizationsResourcePolicy extends Resource {
-  static const String tfType = 'aws_organizations_resource_policy';
-
   AwsOrganizationsResourcePolicy(
     super.localName, {
     required TfArg<String> content,
@@ -21,6 +19,8 @@ final class AwsOrganizationsResourcePolicy extends Resource {
          terraformType: tfType,
          argMap: {'content': content, 'tags': ?tags},
        );
+
+  static const String tfType = 'aws_organizations_resource_policy';
 
   @override
   Set<String> get sensitiveFields => _awsOrganizationsResourcePolicySensitive;

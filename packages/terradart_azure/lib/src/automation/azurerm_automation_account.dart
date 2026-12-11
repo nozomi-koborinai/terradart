@@ -66,8 +66,6 @@ final class AutomationAccountIdentity {
 ///
 /// Manages an Automation Account.
 final class AzurermAutomationAccount extends Resource {
-  static const String tfType = 'azurerm_automation_account';
-
   AzurermAutomationAccount(
     super.localName, {
     TfArg<bool>? localAuthenticationEnabled,
@@ -100,6 +98,8 @@ final class AzurermAutomationAccount extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_automation_account';
 
   @override
   Set<String> get sensitiveFields => _azurermAutomationAccountSensitive;

@@ -32,8 +32,6 @@ extension type const AppEngineFirewallRuleAction._(TfArg<String> _)
 /// A single firewall rule that is evaluated against incoming traffic and
 /// provides an action to take on matched requests.
 final class GoogleAppEngineFirewallRule extends Resource {
-  static const String tfType = 'google_app_engine_firewall_rule';
-
   GoogleAppEngineFirewallRule(
     super.localName, {
     TfArg<num>? priority,
@@ -57,6 +55,8 @@ final class GoogleAppEngineFirewallRule extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_app_engine_firewall_rule';
 
   @override
   Set<String> get sensitiveFields => _googleAppEngineFirewallRuleSensitive;

@@ -41,8 +41,6 @@ extension type const DataFactoryIntegrationRuntimeAzureComputeType._(
 ///
 /// Manages a Data Factory Azure Integration Runtime.
 final class AzurermDataFactoryIntegrationRuntimeAzure extends Resource {
-  static const String tfType = 'azurerm_data_factory_integration_runtime_azure';
-
   AzurermDataFactoryIntegrationRuntimeAzure(
     super.localName, {
     TfArg<bool>? cleanupEnabled,
@@ -75,6 +73,8 @@ final class AzurermDataFactoryIntegrationRuntimeAzure extends Resource {
            'virtual_network_enabled': ?virtualNetworkEnabled,
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_integration_runtime_azure';
 
   @override
   Set<String> get sensitiveFields =>

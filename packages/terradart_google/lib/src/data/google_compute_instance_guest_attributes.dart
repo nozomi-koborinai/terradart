@@ -10,8 +10,6 @@ const Set<String> _googleComputeInstanceGuestAttributesSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeInstanceGuestAttributes extends Data {
-  static const String tfType = 'google_compute_instance_guest_attributes';
-
   DataGoogleComputeInstanceGuestAttributes(
     super.localName, {
     required TfArg<String> name,
@@ -34,6 +32,8 @@ final class DataGoogleComputeInstanceGuestAttributes extends Data {
            'zone': ?zone,
          },
        );
+
+  static const String tfType = 'google_compute_instance_guest_attributes';
 
   @override
   Set<String> get sensitiveFields =>

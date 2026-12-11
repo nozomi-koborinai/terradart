@@ -144,8 +144,6 @@ final class CloudfrontContinuousDeploymentPolicySessionStickinessConfig {
 
 /// Factory wrapper for `aws_cloudfront_continuous_deployment_policy`.
 final class AwsCloudfrontContinuousDeploymentPolicy extends Resource {
-  static const String tfType = 'aws_cloudfront_continuous_deployment_policy';
-
   AwsCloudfrontContinuousDeploymentPolicy(
     super.localName, {
     required TfArg<bool> enabled,
@@ -170,6 +168,8 @@ final class AwsCloudfrontContinuousDeploymentPolicy extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cloudfront_continuous_deployment_policy';
 
   @override
   Set<String> get sensitiveFields =>

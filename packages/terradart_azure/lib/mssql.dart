@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_mssql_database.dart' show DataAzurermMssqlDatabase;
 export 'src/data/azurerm_mssql_elasticpool.dart'
     show DataAzurermMssqlElasticpool;

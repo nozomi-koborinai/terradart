@@ -350,8 +350,6 @@ class BigqueryRoutineSparkOptions {
 /// );
 /// ```
 final class GoogleBigqueryRoutine extends Resource {
-  static const String tfType = 'google_bigquery_routine';
-
   GoogleBigqueryRoutine(
     super.localName, {
     required RefTo<GoogleBigqueryDataset> datasetId,
@@ -402,6 +400,8 @@ final class GoogleBigqueryRoutine extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_bigquery_routine';
 
   @override
   Set<String> get sensitiveFields => _googleBigqueryRoutineSensitive;

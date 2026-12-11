@@ -42,8 +42,6 @@ final class DatazoneGlossaryTermRelations {
 
 /// Factory wrapper for `aws_datazone_glossary_term`.
 final class AwsDatazoneGlossaryTerm extends Resource {
-  static const String tfType = 'aws_datazone_glossary_term';
-
   AwsDatazoneGlossaryTerm(
     super.localName, {
     TfArg<String>? domainIdentifier,
@@ -74,6 +72,8 @@ final class AwsDatazoneGlossaryTerm extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_datazone_glossary_term';
 
   @override
   Set<String> get sensitiveFields => _awsDatazoneGlossaryTermSensitive;

@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../workers/cloudflare_workers_deployment.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../workers/cloudflare_workers_deployment.dart';
 
 /// Sensitive field paths for `cloudflare_workers_deployment`.
 const Set<String> _cloudflareWorkersDeploymentSensitive = <String>{};
@@ -17,8 +18,6 @@ const Set<String> _cloudflareWorkersDeploymentSensitive = <String>{};
 /// Metadata Read-Only` - `Workers Scripts Read` - `Workers Scripts Write` -
 /// `Workers Tail Read`
 final class DataCloudflareWorkersDeployment extends Data {
-  static const String tfType = 'cloudflare_workers_deployment';
-
   DataCloudflareWorkersDeployment(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -36,13 +35,15 @@ final class DataCloudflareWorkersDeployment extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_workers_deployment';
+
   @override
   Set<String> get sensitiveFields => _cloudflareWorkersDeploymentSensitive;
 
   /// A reference to the `cloudflare_workers_deployment` this data source reads, for
   /// arguments typed `RefTo<CloudflareWorkersDeployment>`.
   RefTo<CloudflareWorkersDeployment> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareWorkersDeployment>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -152,8 +152,6 @@ extension type const DataplexAssetType._(TfArg<String> _)
 
 /// Factory wrapper for `google_dataplex_asset`.
 final class GoogleDataplexAsset extends Resource {
-  static const String tfType = 'google_dataplex_asset';
-
   GoogleDataplexAsset(
     super.localName, {
     required TfArg<String> name,
@@ -187,6 +185,8 @@ final class GoogleDataplexAsset extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataplex_asset';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexAssetSensitive;

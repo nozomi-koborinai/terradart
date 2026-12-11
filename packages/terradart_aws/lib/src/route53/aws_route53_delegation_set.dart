@@ -7,8 +7,6 @@ const Set<String> _awsRoute53DelegationSetSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53_delegation_set`.
 final class AwsRoute53DelegationSet extends Resource {
-  static const String tfType = 'aws_route53_delegation_set';
-
   AwsRoute53DelegationSet(
     super.localName, {
     TfArg<String>? referenceName,
@@ -17,6 +15,8 @@ final class AwsRoute53DelegationSet extends Resource {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'reference_name': ?referenceName});
+
+  static const String tfType = 'aws_route53_delegation_set';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53DelegationSetSensitive;

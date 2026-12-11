@@ -35,8 +35,6 @@ final class BotChannelLineChannel {
 ///
 /// Manages a Line integration for a Bot Channel.
 final class AzurermBotChannelLine extends Resource {
-  static const String tfType = 'azurerm_bot_channel_line';
-
   AzurermBotChannelLine(
     super.localName, {
     required TfArg<String> botName,
@@ -58,6 +56,8 @@ final class AzurermBotChannelLine extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'azurerm_bot_channel_line';
 
   @override
   Set<String> get sensitiveFields => _azurermBotChannelLineSensitive;

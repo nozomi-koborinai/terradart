@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../logging/google_logging_organization_settings.dart';
 
 /// Sensitive field paths for `google_logging_organization_settings`.
@@ -11,8 +12,6 @@ const Set<String> _googleLoggingOrganizationSettingsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleLoggingOrganizationSettings extends Data {
-  static const String tfType = 'google_logging_organization_settings';
-
   DataGoogleLoggingOrganizationSettings(
     super.localName, {
     required TfArg<String> organization,
@@ -21,6 +20,8 @@ final class DataGoogleLoggingOrganizationSettings extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'organization': organization});
 
+  static const String tfType = 'google_logging_organization_settings';
+
   @override
   Set<String> get sensitiveFields =>
       _googleLoggingOrganizationSettingsSensitive;
@@ -28,7 +29,7 @@ final class DataGoogleLoggingOrganizationSettings extends Data {
   /// A reference to the `google_logging_organization_settings` this data source reads, for
   /// arguments typed `RefTo<GoogleLoggingOrganizationSettings>`.
   RefTo<GoogleLoggingOrganizationSettings> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleLoggingOrganizationSettings>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

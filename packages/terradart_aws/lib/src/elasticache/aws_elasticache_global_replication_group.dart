@@ -30,8 +30,6 @@ extension type const ElasticacheGlobalReplicationGroupEngine._(TfArg<String> _)
 
 /// Factory wrapper for `aws_elasticache_global_replication_group`.
 final class AwsElasticacheGlobalReplicationGroup extends Resource {
-  static const String tfType = 'aws_elasticache_global_replication_group';
-
   AwsElasticacheGlobalReplicationGroup(
     super.localName, {
     TfArg<bool>? automaticFailoverEnabled,
@@ -66,6 +64,8 @@ final class AwsElasticacheGlobalReplicationGroup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_elasticache_global_replication_group';
 
   @override
   Set<String> get sensitiveFields =>

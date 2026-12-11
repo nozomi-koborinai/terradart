@@ -10,8 +10,6 @@ const Set<String> _awsPinpointAdmChannelSensitive = <String>{
 
 /// Factory wrapper for `aws_pinpoint_adm_channel`.
 final class AwsPinpointAdmChannel extends Resource {
-  static const String tfType = 'aws_pinpoint_adm_channel';
-
   AwsPinpointAdmChannel(
     super.localName, {
     required TfArg<String> applicationId,
@@ -33,6 +31,8 @@ final class AwsPinpointAdmChannel extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_pinpoint_adm_channel';
 
   @override
   Set<String> get sensitiveFields => _awsPinpointAdmChannelSensitive;

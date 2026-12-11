@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/appconfig/aws_appconfig_application.dart'
     show AwsAppconfigApplication;
 export 'src/appconfig/aws_appconfig_configuration_profile.dart'

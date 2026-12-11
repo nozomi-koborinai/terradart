@@ -6,6 +6,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/composer/google_composer_environment.dart'
     show
         ComposerEnvironmentAirflowMetadataRetentionConfig,

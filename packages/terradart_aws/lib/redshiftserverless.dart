@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_redshiftserverless_credentials.dart'
     show DataAwsRedshiftserverlessCredentials;
 export 'src/data/aws_redshiftserverless_namespace.dart'

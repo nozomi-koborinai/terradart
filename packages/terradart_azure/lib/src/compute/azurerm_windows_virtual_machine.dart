@@ -981,8 +981,6 @@ extension type const WindowsVirtualMachineProtocol._(TfArg<String> _)
 ///
 /// Manages a Windows Virtual Machine.
 final class AzurermWindowsVirtualMachine extends Resource {
-  static const String tfType = 'azurerm_windows_virtual_machine';
-
   AzurermWindowsVirtualMachine(
     super.localName, {
     Sensitive<String>? adminPassword,
@@ -1112,6 +1110,8 @@ final class AzurermWindowsVirtualMachine extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_windows_virtual_machine';
 
   @override
   Set<String> get sensitiveFields => _azurermWindowsVirtualMachineSensitive;

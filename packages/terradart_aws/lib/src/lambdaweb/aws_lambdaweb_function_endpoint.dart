@@ -129,8 +129,6 @@ final class LambdawebFunctionEndpointThrottleConfig {
 
 /// Factory wrapper for `aws_lambdaweb_function_endpoint`.
 final class AwsLambdawebFunctionEndpoint extends Resource {
-  static const String tfType = 'aws_lambdaweb_function_endpoint';
-
   AwsLambdawebFunctionEndpoint(
     super.localName, {
     required LambdawebFunctionEndpointAuthType authType,
@@ -173,6 +171,8 @@ final class AwsLambdawebFunctionEndpoint extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_lambdaweb_function_endpoint';
 
   @override
   Set<String> get sensitiveFields => _awsLambdawebFunctionEndpointSensitive;

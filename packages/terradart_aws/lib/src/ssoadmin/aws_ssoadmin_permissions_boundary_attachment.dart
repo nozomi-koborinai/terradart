@@ -51,8 +51,6 @@ final class SsoadminPermissionsBoundaryAttachmentCustomerManagedPolicyReference 
 
 /// Factory wrapper for `aws_ssoadmin_permissions_boundary_attachment`.
 final class AwsSsoadminPermissionsBoundaryAttachment extends Resource {
-  static const String tfType = 'aws_ssoadmin_permissions_boundary_attachment';
-
   AwsSsoadminPermissionsBoundaryAttachment(
     super.localName, {
     required TfArg<String> instanceArn,
@@ -73,6 +71,8 @@ final class AwsSsoadminPermissionsBoundaryAttachment extends Resource {
            'permissions_boundary': TfArg.literal(permissionsBoundary.encode()),
          },
        );
+
+  static const String tfType = 'aws_ssoadmin_permissions_boundary_attachment';
 
   @override
   Set<String> get sensitiveFields =>

@@ -88,8 +88,6 @@ final class IothubEndpointStorageContainerConnectionEndpointUri
 ///
 /// Manages an IotHub Storage Container Endpoint.
 final class AzurermIothubEndpointStorageContainer extends Resource {
-  static const String tfType = 'azurerm_iothub_endpoint_storage_container';
-
   AzurermIothubEndpointStorageContainer(
     super.localName, {
     TfArg<String>? authenticationType,
@@ -125,6 +123,8 @@ final class AzurermIothubEndpointStorageContainer extends Resource {
            'subscription_id': ?subscriptionId,
          },
        );
+
+  static const String tfType = 'azurerm_iothub_endpoint_storage_container';
 
   @override
   Set<String> get sensitiveFields =>

@@ -14,8 +14,6 @@ const Set<String> _googleStorageBucketIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleStorageBucketIamMember] for single-principal grants.
 final class GoogleStorageBucketIamPolicy extends Resource {
-  static const String tfType = 'google_storage_bucket_iam_policy';
-
   GoogleStorageBucketIamPolicy(
     super.localName, {
     required RefTo<GoogleStorageBucket> bucket,
@@ -28,6 +26,8 @@ final class GoogleStorageBucketIamPolicy extends Resource {
          terraformType: tfType,
          argMap: {'bucket': bucket.encodeAs('name'), 'policy_data': policyData},
        );
+
+  static const String tfType = 'google_storage_bucket_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleStorageBucketIamPolicySensitive;

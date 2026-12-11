@@ -29,8 +29,6 @@ final class DataImagebuilderDistributionConfigurationsFilter {
 
 /// Factory wrapper for `aws_imagebuilder_distribution_configurations`.
 final class DataAwsImagebuilderDistributionConfigurations extends Data {
-  static const String tfType = 'aws_imagebuilder_distribution_configurations';
-
   DataAwsImagebuilderDistributionConfigurations(
     super.localName, {
     TfArg<String>? region,
@@ -46,6 +44,8 @@ final class DataAwsImagebuilderDistributionConfigurations extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_imagebuilder_distribution_configurations';
 
   @override
   Set<String> get sensitiveFields =>

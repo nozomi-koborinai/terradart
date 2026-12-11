@@ -7,8 +7,6 @@ const Set<String> _awsCloudwatchomniViewSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudwatchomni_view`.
 final class AwsCloudwatchomniView extends Resource {
-  static const String tfType = 'aws_cloudwatchomni_view';
-
   AwsCloudwatchomniView(
     super.localName, {
     required TfArg<String> definition,
@@ -30,6 +28,8 @@ final class AwsCloudwatchomniView extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_cloudwatchomni_view';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchomniViewSensitive;

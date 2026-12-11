@@ -9,8 +9,6 @@ const Set<String> _awsRedshiftHsmConfigurationSensitive = <String>{
 
 /// Factory wrapper for `aws_redshift_hsm_configuration`.
 final class AwsRedshiftHsmConfiguration extends Resource {
-  static const String tfType = 'aws_redshift_hsm_configuration';
-
   AwsRedshiftHsmConfiguration(
     super.localName, {
     required TfArg<String> description,
@@ -38,6 +36,8 @@ final class AwsRedshiftHsmConfiguration extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_redshift_hsm_configuration';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftHsmConfigurationSensitive;

@@ -7,8 +7,6 @@ const Set<String> _azurermMssqlJobSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_mssql_job`.
 final class AzurermMssqlJob extends Resource {
-  static const String tfType = 'azurerm_mssql_job';
-
   AzurermMssqlJob(
     super.localName, {
     TfArg<String>? description,
@@ -26,6 +24,8 @@ final class AzurermMssqlJob extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType = 'azurerm_mssql_job';
 
   @override
   Set<String> get sensitiveFields => _azurermMssqlJobSensitive;

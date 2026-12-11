@@ -2,8 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart' show IamPrincipal;
+
 import '../runtimeconfig/google_runtimeconfig_config.dart'
     show GoogleRuntimeconfigConfig;
 
@@ -41,8 +41,6 @@ final class RuntimeconfigConfigIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleRuntimeconfigConfigIamMember] for additive grants.
 final class GoogleRuntimeconfigConfigIamBinding extends Resource {
-  static const String tfType = 'google_runtimeconfig_config_iam_binding';
-
   GoogleRuntimeconfigConfigIamBinding(
     super.localName, {
     required RefTo<GoogleRuntimeconfigConfig> config,
@@ -65,6 +63,8 @@ final class GoogleRuntimeconfigConfigIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_runtimeconfig_config_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

@@ -96,8 +96,6 @@ final class PubsubLiteTopicRetentionConfig {
 /// paired with a never_apply reservation. Debt-only on `terradart-validate`.
 /// **Never** wire into apply-smoke.
 final class GooglePubsubLiteTopic extends Resource {
-  static const String tfType = 'google_pubsub_lite_topic';
-
   GooglePubsubLiteTopic(
     super.localName, {
     required TfArg<String> name,
@@ -128,6 +126,8 @@ final class GooglePubsubLiteTopic extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_pubsub_lite_topic';
 
   @override
   Set<String> get sensitiveFields => _googlePubsubLiteTopicSensitive;

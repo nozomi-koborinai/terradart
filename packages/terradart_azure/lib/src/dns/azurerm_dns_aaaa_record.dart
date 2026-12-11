@@ -84,8 +84,6 @@ final class DnsAaaaRecordTargetResourceId extends DnsAaaaRecordTarget {
 ///
 /// Enables you to manage DNS AAAA Records within Azure DNS.
 final class AzurermDnsAaaaRecord extends Resource {
-  static const String tfType = 'azurerm_dns_aaaa_record';
-
   AzurermDnsAaaaRecord(
     super.localName, {
     required TfArg<String> name,
@@ -109,6 +107,8 @@ final class AzurermDnsAaaaRecord extends Resource {
            'zone_name': zoneName,
          },
        );
+
+  static const String tfType = 'azurerm_dns_aaaa_record';
 
   @override
   Set<String> get sensitiveFields => _azurermDnsAaaaRecordSensitive;

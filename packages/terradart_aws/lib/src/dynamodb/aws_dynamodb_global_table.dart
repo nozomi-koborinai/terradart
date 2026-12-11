@@ -20,8 +20,6 @@ final class DynamodbGlobalTableReplica {
 
 /// Factory wrapper for `aws_dynamodb_global_table`.
 final class AwsDynamodbGlobalTable extends Resource {
-  static const String tfType = 'aws_dynamodb_global_table';
-
   AwsDynamodbGlobalTable(
     super.localName, {
     required TfArg<String> name,
@@ -39,6 +37,8 @@ final class AwsDynamodbGlobalTable extends Resource {
            'replica': TfArg.literal([for (final e in replica) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_dynamodb_global_table';
 
   @override
   Set<String> get sensitiveFields => _awsDynamodbGlobalTableSensitive;

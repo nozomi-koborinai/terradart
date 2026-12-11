@@ -285,8 +285,6 @@ final class MssqlManagedInstanceIdentity {
 
 /// Factory wrapper for `azurerm_mssql_managed_instance`.
 final class AzurermMssqlManagedInstance extends Resource {
-  static const String tfType = 'azurerm_mssql_managed_instance';
-
   AzurermMssqlManagedInstance(
     super.localName, {
     TfArg<String>? administratorLogin,
@@ -356,6 +354,8 @@ final class AzurermMssqlManagedInstance extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_mssql_managed_instance';
 
   @override
   Set<String> get sensitiveFields => _azurermMssqlManagedInstanceSensitive;

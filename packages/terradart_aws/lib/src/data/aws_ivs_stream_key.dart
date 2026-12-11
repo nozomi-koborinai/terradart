@@ -7,8 +7,6 @@ const Set<String> _awsIvsStreamKeySensitive = <String>{};
 
 /// Factory wrapper for `aws_ivs_stream_key`.
 final class DataAwsIvsStreamKey extends Data {
-  static const String tfType = 'aws_ivs_stream_key';
-
   DataAwsIvsStreamKey(
     super.localName, {
     required TfArg<String> channelArn,
@@ -21,6 +19,8 @@ final class DataAwsIvsStreamKey extends Data {
          terraformType: tfType,
          argMap: {'channel_arn': channelArn, 'region': ?region, 'tags': ?tags},
        );
+
+  static const String tfType = 'aws_ivs_stream_key';
 
   @override
   Set<String> get sensitiveFields => _awsIvsStreamKeySensitive;

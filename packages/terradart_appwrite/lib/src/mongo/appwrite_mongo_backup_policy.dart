@@ -30,8 +30,6 @@ extension type const MongoBackupPolicyType._(TfArg<String> _)
 /// Use `appwrite_backup_policy` instead for databases running on Appwrite's
 /// shared infrastructure.
 final class AppwriteMongoBackupPolicy extends Resource {
-  static const String tfType = 'appwrite_mongo_backup_policy';
-
   AppwriteMongoBackupPolicy(
     super.localName, {
     required RefTo<AppwriteMongoDatabase> databaseId,
@@ -57,6 +55,8 @@ final class AppwriteMongoBackupPolicy extends Resource {
            'type': ?type,
          },
        );
+
+  static const String tfType = 'appwrite_mongo_backup_policy';
 
   @override
   Set<String> get sensitiveFields => _appwriteMongoBackupPolicySensitive;

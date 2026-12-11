@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_email_security_domains`.
@@ -148,8 +149,6 @@ extension type const DataEmailSecurityDomainsStatus._(TfArg<String> _)
 ///
 /// - `Cloud Email Security: Read` - `Cloud Email Security: Write`
 final class DataCloudflareEmailSecurityDomains extends Data {
-  static const String tfType = 'cloudflare_email_security_domains';
-
   DataCloudflareEmailSecurityDomains(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -180,6 +179,8 @@ final class DataCloudflareEmailSecurityDomains extends Data {
            'status': ?status,
          },
        );
+
+  static const String tfType = 'cloudflare_email_security_domains';
 
   @override
   Set<String> get sensitiveFields => _cloudflareEmailSecurityDomainsSensitive;

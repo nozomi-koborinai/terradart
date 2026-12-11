@@ -263,9 +263,6 @@ final class ComputeNetworkFirewallPolicyWithRulesTargetSecureTag {
 /// `google_compute_network_firewall_policy_rule` children. Prefer the
 /// split policy + rule factories when rules are owned by multiple stacks.
 final class GoogleComputeNetworkFirewallPolicyWithRules extends Resource {
-  static const String tfType =
-      'google_compute_network_firewall_policy_with_rules';
-
   GoogleComputeNetworkFirewallPolicyWithRules(
     super.localName, {
     required TfArg<String> name,
@@ -289,6 +286,9 @@ final class GoogleComputeNetworkFirewallPolicyWithRules extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_compute_network_firewall_policy_with_rules';
 
   @override
   Set<String> get sensitiveFields =>

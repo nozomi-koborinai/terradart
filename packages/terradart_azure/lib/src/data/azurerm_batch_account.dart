@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../batch/azurerm_batch_account.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -14,8 +15,6 @@ const Set<String> _azurermBatchAccountSensitive = <String>{
 ///
 /// Use this data source to access information about an existing Batch Account.
 final class DataAzurermBatchAccount extends Data {
-  static const String tfType = 'azurerm_batch_account';
-
   DataAzurermBatchAccount(
     super.localName, {
     required TfArg<String> name,
@@ -31,13 +30,14 @@ final class DataAzurermBatchAccount extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_batch_account';
+
   @override
   Set<String> get sensitiveFields => _azurermBatchAccountSensitive;
 
   /// A reference to the `azurerm_batch_account` this data source reads, for
   /// arguments typed `RefTo<AzurermBatchAccount>`.
-  RefTo<AzurermBatchAccount> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermBatchAccount> get ref => refAs<AzurermBatchAccount>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_oauth_clients`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareOauthClientsSensitive = <String>{};
 ///
 /// - `OAuth Client Read`
 final class DataCloudflareOauthClients extends Data {
-  static const String tfType = 'cloudflare_oauth_clients';
-
   DataCloudflareOauthClients(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -28,6 +27,8 @@ final class DataCloudflareOauthClients extends Data {
            'max_items': ?maxItems,
          },
        );
+
+  static const String tfType = 'cloudflare_oauth_clients';
 
   @override
   Set<String> get sensitiveFields => _cloudflareOauthClientsSensitive;

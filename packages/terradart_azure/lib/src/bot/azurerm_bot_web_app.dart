@@ -14,8 +14,6 @@ const Set<String> _azurermBotWebAppSensitive = <String>{
 ///
 /// Manages a Bot Web App.
 final class AzurermBotWebApp extends Resource {
-  static const String tfType = 'azurerm_bot_web_app';
-
   AzurermBotWebApp(
     super.localName, {
     Sensitive<String>? developerAppInsightsApiKey,
@@ -61,6 +59,8 @@ final class AzurermBotWebApp extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_bot_web_app';
 
   @override
   Set<String> get sensitiveFields => _azurermBotWebAppSensitive;

@@ -9,8 +9,6 @@ const Set<String> _awsVpcSecurityGroupIngressRuleSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpc_security_group_ingress_rule`.
 final class AwsVpcSecurityGroupIngressRule extends Resource {
-  static const String tfType = 'aws_vpc_security_group_ingress_rule';
-
   AwsVpcSecurityGroupIngressRule(
     super.localName, {
     TfArg<String>? cidrIpv4,
@@ -46,6 +44,8 @@ final class AwsVpcSecurityGroupIngressRule extends Resource {
            'to_port': ?toPort,
          },
        );
+
+  static const String tfType = 'aws_vpc_security_group_ingress_rule';
 
   @override
   Set<String> get sensitiveFields => _awsVpcSecurityGroupIngressRuleSensitive;

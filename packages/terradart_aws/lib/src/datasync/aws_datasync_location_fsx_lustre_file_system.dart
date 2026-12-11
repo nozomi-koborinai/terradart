@@ -7,8 +7,6 @@ const Set<String> _awsDatasyncLocationFsxLustreFileSystemSensitive = <String>{};
 
 /// Factory wrapper for `aws_datasync_location_fsx_lustre_file_system`.
 final class AwsDatasyncLocationFsxLustreFileSystem extends Resource {
-  static const String tfType = 'aws_datasync_location_fsx_lustre_file_system';
-
   AwsDatasyncLocationFsxLustreFileSystem(
     super.localName, {
     required TfArg<String> fsxFilesystemArn,
@@ -30,6 +28,8 @@ final class AwsDatasyncLocationFsxLustreFileSystem extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_datasync_location_fsx_lustre_file_system';
 
   @override
   Set<String> get sensitiveFields =>

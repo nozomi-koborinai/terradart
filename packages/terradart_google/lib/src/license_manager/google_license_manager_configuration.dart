@@ -54,8 +54,6 @@ extension type const LicenseManagerConfigurationDeletionPolicy._(
 /// );
 /// ```
 final class GoogleLicenseManagerConfiguration extends Resource {
-  static const String tfType = 'google_license_manager_configuration';
-
   GoogleLicenseManagerConfiguration(
     super.localName, {
     required TfArg<String> location,
@@ -83,6 +81,8 @@ final class GoogleLicenseManagerConfiguration extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_license_manager_configuration';
 
   @override
   Set<String> get sensitiveFields =>

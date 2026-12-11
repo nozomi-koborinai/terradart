@@ -7,8 +7,6 @@ const Set<String> _awsPinpointsmsvoicev2ResourcePolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_pinpointsmsvoicev2_resource_policy`.
 final class AwsPinpointsmsvoicev2ResourcePolicy extends Resource {
-  static const String tfType = 'aws_pinpointsmsvoicev2_resource_policy';
-
   AwsPinpointsmsvoicev2ResourcePolicy(
     super.localName, {
     required TfArg<String> policy,
@@ -26,6 +24,8 @@ final class AwsPinpointsmsvoicev2ResourcePolicy extends Resource {
            'resource_arn': resourceArn,
          },
        );
+
+  static const String tfType = 'aws_pinpointsmsvoicev2_resource_policy';
 
   @override
   Set<String> get sensitiveFields =>

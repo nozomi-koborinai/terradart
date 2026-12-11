@@ -10,9 +10,6 @@ const Set<String> _azurermSentinelDataConnectorAzureActiveDirectorySensitive =
 ///
 /// Manages an Azure Active Directory Data Connector.
 final class AzurermSentinelDataConnectorAzureActiveDirectory extends Resource {
-  static const String tfType =
-      'azurerm_sentinel_data_connector_azure_active_directory';
-
   AzurermSentinelDataConnectorAzureActiveDirectory(
     super.localName, {
     required TfArg<String> logAnalyticsWorkspaceId,
@@ -30,6 +27,9 @@ final class AzurermSentinelDataConnectorAzureActiveDirectory extends Resource {
            'tenant_id': ?tenantId,
          },
        );
+
+  static const String tfType =
+      'azurerm_sentinel_data_connector_azure_active_directory';
 
   @override
   Set<String> get sensitiveFields =>

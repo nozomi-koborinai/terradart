@@ -9,9 +9,6 @@ const Set<String> _awsApprunnerDefaultAutoScalingConfigurationVersionSensitive =
 /// Factory wrapper for `aws_apprunner_default_auto_scaling_configuration_version`.
 final class AwsApprunnerDefaultAutoScalingConfigurationVersion
     extends Resource {
-  static const String tfType =
-      'aws_apprunner_default_auto_scaling_configuration_version';
-
   AwsApprunnerDefaultAutoScalingConfigurationVersion(
     super.localName, {
     required TfArg<String> autoScalingConfigurationArn,
@@ -27,6 +24,9 @@ final class AwsApprunnerDefaultAutoScalingConfigurationVersion
            'region': ?region,
          },
        );
+
+  static const String tfType =
+      'aws_apprunner_default_auto_scaling_configuration_version';
 
   @override
   Set<String> get sensitiveFields =>

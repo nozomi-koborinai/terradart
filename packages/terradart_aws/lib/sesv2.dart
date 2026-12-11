@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_sesv2_configuration_set.dart'
     show DataAwsSesv2ConfigurationSet;
 export 'src/data/aws_sesv2_dedicated_ip_pool.dart'

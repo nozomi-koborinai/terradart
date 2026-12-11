@@ -399,8 +399,6 @@ final class VertexAiOnlineEvaluatorMetricSources {
 /// periodically samples traces or sessions emitted by an agent and evaluates
 /// them using the configured metric sources.
 final class GoogleVertexAiOnlineEvaluator extends Resource {
-  static const String tfType = 'google_vertex_ai_online_evaluator';
-
   GoogleVertexAiOnlineEvaluator(
     super.localName, {
     required TfArg<String> agentResource,
@@ -430,6 +428,8 @@ final class GoogleVertexAiOnlineEvaluator extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'google_vertex_ai_online_evaluator';
 
   @override
   Set<String> get sensitiveFields => _googleVertexAiOnlineEvaluatorSensitive;

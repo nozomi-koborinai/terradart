@@ -10,8 +10,6 @@ const Set<String> _googleTagsTagValuesSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleTagsTagValues extends Data {
-  static const String tfType = 'google_tags_tag_values';
-
   DataGoogleTagsTagValues(
     super.localName, {
     required TfArg<String> parent,
@@ -19,6 +17,8 @@ final class DataGoogleTagsTagValues extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'parent': parent});
+
+  static const String tfType = 'google_tags_tag_values';
 
   @override
   Set<String> get sensitiveFields => _googleTagsTagValuesSensitive;

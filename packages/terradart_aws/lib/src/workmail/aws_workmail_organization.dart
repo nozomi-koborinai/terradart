@@ -9,8 +9,6 @@ const Set<String> _awsWorkmailOrganizationSensitive = <String>{};
 
 /// Factory wrapper for `aws_workmail_organization`.
 final class AwsWorkmailOrganization extends Resource {
-  static const String tfType = 'aws_workmail_organization';
-
   AwsWorkmailOrganization(
     super.localName, {
     TfArg<bool>? deleteDirectory,
@@ -39,6 +37,8 @@ final class AwsWorkmailOrganization extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_workmail_organization';
 
   @override
   Set<String> get sensitiveFields => _awsWorkmailOrganizationSensitive;

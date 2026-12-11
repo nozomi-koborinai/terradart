@@ -204,8 +204,6 @@ class DnsRecordSetRoutingPolicy {
 
 /// Factory wrapper for `google_dns_record_set`.
 final class GoogleDnsRecordSet extends Resource {
-  static const String tfType = 'google_dns_record_set';
-
   GoogleDnsRecordSet(
     super.localName, {
     required RefTo<GoogleDnsManagedZone> managedZone,
@@ -232,6 +230,8 @@ final class GoogleDnsRecordSet extends Resource {
              'routing_policy': TfArg.literal([routingPolicy.encode()]),
          },
        );
+
+  static const String tfType = 'google_dns_record_set';
 
   @override
   Set<String> get sensitiveFields => _googleDnsRecordSetSensitive;

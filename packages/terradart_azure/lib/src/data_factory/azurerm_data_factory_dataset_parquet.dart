@@ -382,8 +382,6 @@ extension type const DataFactoryDatasetParquetType._(TfArg<String> _)
 ///
 /// Manages an Azure Parquet Dataset inside an Azure Data Factory.
 final class AzurermDataFactoryDatasetParquet extends Resource {
-  static const String tfType = 'azurerm_data_factory_dataset_parquet';
-
   AzurermDataFactoryDatasetParquet(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -422,6 +420,8 @@ final class AzurermDataFactoryDatasetParquet extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_dataset_parquet';
 
   @override
   Set<String> get sensitiveFields => _azurermDataFactoryDatasetParquetSensitive;

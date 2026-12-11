@@ -17,8 +17,6 @@ const Set<String> _googleAgentIdentityAuthProviderIamPolicySensitive =
 /// made outside this stack. Prefer the additive
 /// `google_agent_identity_auth_provider_iam_member` for single grants.
 final class GoogleAgentIdentityAuthProviderIamPolicy extends Resource {
-  static const String tfType = 'google_agent_identity_auth_provider_iam_policy';
-
   GoogleAgentIdentityAuthProviderIamPolicy(
     super.localName, {
     required RefTo<GoogleAgentIdentityAuthProvider> authProvider,
@@ -38,6 +36,8 @@ final class GoogleAgentIdentityAuthProviderIamPolicy extends Resource {
            'project': ?(project ?? authProvider.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_agent_identity_auth_provider_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

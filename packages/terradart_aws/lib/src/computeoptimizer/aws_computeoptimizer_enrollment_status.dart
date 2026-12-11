@@ -29,8 +29,6 @@ extension type const ComputeoptimizerEnrollmentStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_computeoptimizer_enrollment_status`.
 final class AwsComputeoptimizerEnrollmentStatus extends Resource {
-  static const String tfType = 'aws_computeoptimizer_enrollment_status';
-
   AwsComputeoptimizerEnrollmentStatus(
     super.localName, {
     TfArg<bool>? includeMemberAccounts,
@@ -48,6 +46,8 @@ final class AwsComputeoptimizerEnrollmentStatus extends Resource {
            'status': status,
          },
        );
+
+  static const String tfType = 'aws_computeoptimizer_enrollment_status';
 
   @override
   Set<String> get sensitiveFields =>

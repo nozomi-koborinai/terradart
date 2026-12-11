@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../magic/cloudflare_magic_wan_bgp_filter_profile.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../magic/cloudflare_magic_wan_bgp_filter_profile.dart';
 
 /// Sensitive field paths for `cloudflare_magic_wan_bgp_filter_profile`.
 const Set<String> _cloudflareMagicWanBgpFilterProfileSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_magic_wan_bgp_filter_profile`.
 final class DataCloudflareMagicWanBgpFilterProfile extends Data {
-  static const String tfType = 'cloudflare_magic_wan_bgp_filter_profile';
-
   DataCloudflareMagicWanBgpFilterProfile(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -26,6 +25,8 @@ final class DataCloudflareMagicWanBgpFilterProfile extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_magic_wan_bgp_filter_profile';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareMagicWanBgpFilterProfileSensitive;
@@ -33,7 +34,7 @@ final class DataCloudflareMagicWanBgpFilterProfile extends Data {
   /// A reference to the `cloudflare_magic_wan_bgp_filter_profile` this data source reads, for
   /// arguments typed `RefTo<CloudflareMagicWanBgpFilterProfile>`.
   RefTo<CloudflareMagicWanBgpFilterProfile> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareMagicWanBgpFilterProfile>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

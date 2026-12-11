@@ -43,9 +43,6 @@ final class BigqueryAnalyticsHubDataExchangeIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleBigqueryAnalyticsHubDataExchangeIamMember] for additive grants.
 final class GoogleBigqueryAnalyticsHubDataExchangeIamBinding extends Resource {
-  static const String tfType =
-      'google_bigquery_analytics_hub_data_exchange_iam_binding';
-
   GoogleBigqueryAnalyticsHubDataExchangeIamBinding(
     super.localName, {
     required RefTo<GoogleBigqueryAnalyticsHubDataExchange> dataExchange,
@@ -70,6 +67,9 @@ final class GoogleBigqueryAnalyticsHubDataExchangeIamBinding extends Resource {
            'project': ?(project ?? dataExchange.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_bigquery_analytics_hub_data_exchange_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

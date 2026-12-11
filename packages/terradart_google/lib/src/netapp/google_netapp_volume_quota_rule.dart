@@ -47,8 +47,6 @@ extension type const NetappVolumeQuotaRuleType._(TfArg<String> _)
 /// volume capacity is carved from a never_apply pool. Deferred with the
 /// pool Wave (no apply-smoke quickstart).
 final class GoogleNetappVolumeQuotaRule extends Resource {
-  static const String tfType = 'google_netapp_volume_quota_rule';
-
   GoogleNetappVolumeQuotaRule(
     super.localName, {
     required TfArg<String> name,
@@ -80,6 +78,8 @@ final class GoogleNetappVolumeQuotaRule extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_netapp_volume_quota_rule';
 
   @override
   Set<String> get sensitiveFields => _googleNetappVolumeQuotaRuleSensitive;

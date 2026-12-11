@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../iap/google_iap_web_forwarding_rule_service_iam_policy.dart';
 
 /// Sensitive field paths for `google_iap_web_forwarding_rule_service_iam_policy`.
@@ -12,9 +13,6 @@ const Set<String> _googleIapWebForwardingRuleServiceIamPolicySensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleIapWebForwardingRuleServiceIamPolicy extends Data {
-  static const String tfType =
-      'google_iap_web_forwarding_rule_service_iam_policy';
-
   DataGoogleIapWebForwardingRuleServiceIamPolicy(
     super.localName, {
     required TfArg<String> forwardingRuleServiceName,
@@ -30,6 +28,9 @@ final class DataGoogleIapWebForwardingRuleServiceIamPolicy extends Data {
          },
        );
 
+  static const String tfType =
+      'google_iap_web_forwarding_rule_service_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleIapWebForwardingRuleServiceIamPolicySensitive;
@@ -37,7 +38,7 @@ final class DataGoogleIapWebForwardingRuleServiceIamPolicy extends Data {
   /// A reference to the `google_iap_web_forwarding_rule_service_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleIapWebForwardingRuleServiceIamPolicy>`.
   RefTo<GoogleIapWebForwardingRuleServiceIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleIapWebForwardingRuleServiceIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

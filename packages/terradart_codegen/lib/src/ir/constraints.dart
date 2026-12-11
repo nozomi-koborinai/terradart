@@ -6,6 +6,22 @@
 /// - MM YAML:    forceNew (`immutable: true`), enumValues, regex, minLength,
 ///   maxLength, min, max
 final class Constraints {
+  const Constraints({
+    this.required = false,
+    this.optional = false,
+    this.computed = false,
+    this.sensitive = false,
+    this.writeOnly = false,
+    this.forceNew = false,
+    this.enumValues,
+    this.regex,
+    this.min,
+    this.max,
+    this.minLength,
+    this.maxLength,
+    this.deprecationMessage,
+  });
+
   final bool required;
   final bool optional;
   final bool computed;
@@ -28,22 +44,6 @@ final class Constraints {
   /// schema-json `deprecated: true` plus optional message; MM YAML may
   /// supply a richer string.
   final String? deprecationMessage;
-
-  const Constraints({
-    this.required = false,
-    this.optional = false,
-    this.computed = false,
-    this.sensitive = false,
-    this.writeOnly = false,
-    this.forceNew = false,
-    this.enumValues,
-    this.regex,
-    this.min,
-    this.max,
-    this.minLength,
-    this.maxLength,
-    this.deprecationMessage,
-  });
 
   bool get optionalAndComputed => optional && computed;
 

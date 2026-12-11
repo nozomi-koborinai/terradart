@@ -204,8 +204,6 @@ extension type const ImagebuilderInfrastructureConfigurationTenancy._(
 
 /// Factory wrapper for `aws_imagebuilder_infrastructure_configuration`.
 final class AwsImagebuilderInfrastructureConfiguration extends Resource {
-  static const String tfType = 'aws_imagebuilder_infrastructure_configuration';
-
   AwsImagebuilderInfrastructureConfiguration(
     super.localName, {
     TfArg<String>? description,
@@ -252,6 +250,8 @@ final class AwsImagebuilderInfrastructureConfiguration extends Resource {
              'placement': TfArg.literal(placement.encode()),
          },
        );
+
+  static const String tfType = 'aws_imagebuilder_infrastructure_configuration';
 
   @override
   Set<String> get sensitiveFields =>

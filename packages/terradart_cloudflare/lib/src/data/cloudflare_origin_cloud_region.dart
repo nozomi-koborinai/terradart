@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../origin/cloudflare_origin_cloud_region.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -9,8 +10,6 @@ const Set<String> _cloudflareOriginCloudRegionSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_origin_cloud_region`.
 final class DataCloudflareOriginCloudRegion extends Data {
-  static const String tfType = 'cloudflare_origin_cloud_region';
-
   DataCloudflareOriginCloudRegion(
     super.localName, {
     required TfArg<String> originIp,
@@ -23,13 +22,15 @@ final class DataCloudflareOriginCloudRegion extends Data {
          argMap: {'origin_ip': originIp, 'zone_id': zoneId.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_origin_cloud_region';
+
   @override
   Set<String> get sensitiveFields => _cloudflareOriginCloudRegionSensitive;
 
   /// A reference to the `cloudflare_origin_cloud_region` this data source reads, for
   /// arguments typed `RefTo<CloudflareOriginCloudRegion>`.
   RefTo<CloudflareOriginCloudRegion> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareOriginCloudRegion>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

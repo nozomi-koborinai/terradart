@@ -100,8 +100,6 @@ final class SsmAssociationTargets {
 
 /// Factory wrapper for `aws_ssm_association`.
 final class AwsSsmAssociation extends Resource {
-  static const String tfType = 'aws_ssm_association';
-
   AwsSsmAssociation(
     super.localName, {
     TfArg<bool>? applyOnlyAtCronInterval,
@@ -149,6 +147,8 @@ final class AwsSsmAssociation extends Resource {
              'targets': TfArg.literal([for (final e in targets) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ssm_association';
 
   @override
   Set<String> get sensitiveFields => _awsSsmAssociationSensitive;

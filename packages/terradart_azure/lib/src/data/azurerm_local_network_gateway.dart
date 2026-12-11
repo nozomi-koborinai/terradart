@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../network/azurerm_local_network_gateway.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermLocalNetworkGatewaySensitive = <String>{};
 /// Use this data source to access information about an existing Local Network
 /// Gateway.
 final class DataAzurermLocalNetworkGateway extends Data {
-  static const String tfType = 'azurerm_local_network_gateway';
-
   DataAzurermLocalNetworkGateway(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,15 @@ final class DataAzurermLocalNetworkGateway extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_local_network_gateway';
+
   @override
   Set<String> get sensitiveFields => _azurermLocalNetworkGatewaySensitive;
 
   /// A reference to the `azurerm_local_network_gateway` this data source reads, for
   /// arguments typed `RefTo<AzurermLocalNetworkGateway>`.
   RefTo<AzurermLocalNetworkGateway> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermLocalNetworkGateway>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

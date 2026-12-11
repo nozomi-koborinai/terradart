@@ -7,8 +7,6 @@ const Set<String> _awsTransferAgreementSensitive = <String>{};
 
 /// Factory wrapper for `aws_transfer_agreement`.
 final class AwsTransferAgreement extends Resource {
-  static const String tfType = 'aws_transfer_agreement';
-
   AwsTransferAgreement(
     super.localName, {
     required TfArg<String> accessRole,
@@ -36,6 +34,8 @@ final class AwsTransferAgreement extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_transfer_agreement';
 
   @override
   Set<String> get sensitiveFields => _awsTransferAgreementSensitive;

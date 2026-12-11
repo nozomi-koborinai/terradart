@@ -106,9 +106,6 @@ final class DataFactoryLinkedServiceAzureFunctionKeyVaultKey {
 /// Manages a Linked Service (connection) between an Azure Function and Azure
 /// Data Factory.
 final class AzurermDataFactoryLinkedServiceAzureFunction extends Resource {
-  static const String tfType =
-      'azurerm_data_factory_linked_service_azure_function';
-
   AzurermDataFactoryLinkedServiceAzureFunction(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -138,6 +135,9 @@ final class AzurermDataFactoryLinkedServiceAzureFunction extends Resource {
            'url': url,
          },
        );
+
+  static const String tfType =
+      'azurerm_data_factory_linked_service_azure_function';
 
   @override
   Set<String> get sensitiveFields =>

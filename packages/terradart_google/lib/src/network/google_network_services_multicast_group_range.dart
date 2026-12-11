@@ -62,8 +62,6 @@ final class NetworkServicesMulticastGroupRangeLogConfig {
 /// traffic). Allowlisted GA product. billing-behavior: existence / usage
 /// billed from activation. **Never** wire into apply-smoke.
 final class GoogleNetworkServicesMulticastGroupRange extends Resource {
-  static const String tfType = 'google_network_services_multicast_group_range';
-
   GoogleNetworkServicesMulticastGroupRange(
     super.localName, {
     required TfArg<String> location,
@@ -100,6 +98,8 @@ final class GoogleNetworkServicesMulticastGroupRange extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_network_services_multicast_group_range';
 
   @override
   Set<String> get sensitiveFields =>

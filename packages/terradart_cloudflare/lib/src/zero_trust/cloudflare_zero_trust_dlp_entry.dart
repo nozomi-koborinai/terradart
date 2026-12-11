@@ -66,8 +66,6 @@ extension type const ZeroTrustDlpEntryValidation._(TfArg<String> _)
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustDlpEntry extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_dlp_entry';
-
   CloudflareZeroTrustDlpEntry(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -95,6 +93,8 @@ final class CloudflareZeroTrustDlpEntry extends Resource {
            'pattern': TfArg.literal(pattern.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_dlp_entry';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustDlpEntrySensitive;

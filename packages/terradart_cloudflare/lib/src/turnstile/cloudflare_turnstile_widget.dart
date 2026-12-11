@@ -79,8 +79,6 @@ extension type const TurnstileWidgetRegion._(TfArg<String> _)
 /// - `Account Settings Read` - `Account Settings Write` - `Turnstile Sites
 /// Read` - `Turnstile Sites Write`
 final class CloudflareTurnstileWidget extends Resource {
-  static const String tfType = 'cloudflare_turnstile_widget';
-
   CloudflareTurnstileWidget(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -110,6 +108,8 @@ final class CloudflareTurnstileWidget extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'cloudflare_turnstile_widget';
 
   @override
   Set<String> get sensitiveFields => _cloudflareTurnstileWidgetSensitive;

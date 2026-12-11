@@ -238,8 +238,6 @@ final class PrometheusAnomalyDetectorMissingDataActionSkip
 
 /// Factory wrapper for `aws_prometheus_anomaly_detector`.
 final class AwsPrometheusAnomalyDetector extends Resource {
-  static const String tfType = 'aws_prometheus_anomaly_detector';
-
   AwsPrometheusAnomalyDetector(
     super.localName, {
     required TfArg<String> alias,
@@ -273,6 +271,8 @@ final class AwsPrometheusAnomalyDetector extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_prometheus_anomaly_detector';
 
   @override
   Set<String> get sensitiveFields => _awsPrometheusAnomalyDetectorSensitive;

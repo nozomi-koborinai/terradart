@@ -239,8 +239,6 @@ extension type const DatabricksWorkspaceComplianceSecurityProfileStandards._(
 ///
 /// Manages a Databricks Workspace.
 final class AzurermDatabricksWorkspace extends Resource {
-  static const String tfType = 'azurerm_databricks_workspace';
-
   AzurermDatabricksWorkspace(
     super.localName, {
     TfArg<String>? accessConnectorId,
@@ -302,6 +300,8 @@ final class AzurermDatabricksWorkspace extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'azurerm_databricks_workspace';
 
   @override
   Set<String> get sensitiveFields => _azurermDatabricksWorkspaceSensitive;

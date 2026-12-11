@@ -67,8 +67,6 @@ class MigrationCenterReportConfigGroupPreferencesetAssignment {
 /// Use [MigrationCenterReportConfigGroupPreferencesetAssignment] for
 /// `group_preferenceset_assignments` entries.
 final class GoogleMigrationCenterReportConfig extends Resource {
-  static const String tfType = 'google_migration_center_report_config';
-
   GoogleMigrationCenterReportConfig(
     super.localName, {
     required TfArg<String> location,
@@ -97,6 +95,8 @@ final class GoogleMigrationCenterReportConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_migration_center_report_config';
 
   @override
   Set<String> get sensitiveFields =>

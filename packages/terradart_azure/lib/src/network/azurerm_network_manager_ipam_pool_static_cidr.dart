@@ -92,8 +92,6 @@ final class NetworkManagerIpamPoolStaticCidrAllocationNumberOfIpAddressesToAlloc
 
 /// Factory wrapper for `azurerm_network_manager_ipam_pool_static_cidr`.
 final class AzurermNetworkManagerIpamPoolStaticCidr extends Resource {
-  static const String tfType = 'azurerm_network_manager_ipam_pool_static_cidr';
-
   AzurermNetworkManagerIpamPoolStaticCidr(
     super.localName, {
     required NetworkManagerIpamPoolStaticCidrAllocation allocation,
@@ -111,6 +109,8 @@ final class AzurermNetworkManagerIpamPoolStaticCidr extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType = 'azurerm_network_manager_ipam_pool_static_cidr';
 
   @override
   Set<String> get sensitiveFields =>

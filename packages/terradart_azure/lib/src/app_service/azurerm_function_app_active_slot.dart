@@ -7,8 +7,6 @@ const Set<String> _azurermFunctionAppActiveSlotSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_function_app_active_slot`.
 final class AzurermFunctionAppActiveSlot extends Resource {
-  static const String tfType = 'azurerm_function_app_active_slot';
-
   AzurermFunctionAppActiveSlot(
     super.localName, {
     TfArg<bool>? overwriteNetworkConfig,
@@ -24,6 +22,8 @@ final class AzurermFunctionAppActiveSlot extends Resource {
            'slot_id': slotId,
          },
        );
+
+  static const String tfType = 'azurerm_function_app_active_slot';
 
   @override
   Set<String> get sensitiveFields => _azurermFunctionAppActiveSlotSensitive;

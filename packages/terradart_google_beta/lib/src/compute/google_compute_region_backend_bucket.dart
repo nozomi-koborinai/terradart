@@ -1,7 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show GoogleStorageBucket;
 
@@ -54,8 +53,6 @@ extension type const ComputeRegionBackendBucketLoadBalancingScheme._(
 /// be in the same region as the load balancer - Single-region buckets only
 /// (multi-region and dual-region buckets are not supported)
 final class GoogleComputeRegionBackendBucket extends Resource {
-  static const String tfType = 'google_compute_region_backend_bucket';
-
   GoogleComputeRegionBackendBucket(
     super.localName, {
     required RefTo<GoogleStorageBucket> bucketName,
@@ -81,6 +78,8 @@ final class GoogleComputeRegionBackendBucket extends Resource {
            'region': region,
          },
        );
+
+  static const String tfType = 'google_compute_region_backend_bucket';
 
   @override
   Set<String> get sensitiveFields => _googleComputeRegionBackendBucketSensitive;

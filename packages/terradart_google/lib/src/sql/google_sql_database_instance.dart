@@ -1576,8 +1576,6 @@ final class SqlDatabaseInstanceSqlServerAuditConfig {
 /// `root_password_wo` (write-only, never stored in state, requires
 /// Terraform >= 1.11) for new deployments.
 final class GoogleSqlDatabaseInstance extends Resource {
-  static const String tfType = 'google_sql_database_instance';
-
   GoogleSqlDatabaseInstance(
     super.localName, {
     required DatabaseVersion databaseVersion,
@@ -1657,6 +1655,8 @@ final class GoogleSqlDatabaseInstance extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_sql_database_instance';
 
   @override
   Set<String> get sensitiveFields => _googleSqlDatabaseInstanceSensitive;

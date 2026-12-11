@@ -125,8 +125,6 @@ extension type const WebPubsubHubSystemEventNameFilter._(TfArg<String> _)
 ///
 /// Manages the hub settings for a Web Pubsub.
 final class AzurermWebPubsubHub extends Resource {
-  static const String tfType = 'azurerm_web_pubsub_hub';
-
   AzurermWebPubsubHub(
     super.localName, {
     TfArg<bool>? anonymousConnectionsEnabled,
@@ -154,6 +152,8 @@ final class AzurermWebPubsubHub extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_web_pubsub_hub';
 
   @override
   Set<String> get sensitiveFields => _azurermWebPubsubHubSensitive;

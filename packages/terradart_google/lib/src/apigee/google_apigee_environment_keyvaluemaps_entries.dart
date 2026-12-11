@@ -19,8 +19,6 @@ const Set<String> _googleApigeeEnvironmentKeyvaluemapsEntriesSensitive =
 /// [GoogleApigeeEnvironmentKeyvaluemaps]. Debt-only on
 /// `terradart-validate`. **Never** wire into apply-smoke.
 final class GoogleApigeeEnvironmentKeyvaluemapsEntries extends Resource {
-  static const String tfType = 'google_apigee_environment_keyvaluemaps_entries';
-
   GoogleApigeeEnvironmentKeyvaluemapsEntries(
     super.localName, {
     required TfArg<String> name,
@@ -38,6 +36,8 @@ final class GoogleApigeeEnvironmentKeyvaluemapsEntries extends Resource {
            'value': value,
          },
        );
+
+  static const String tfType = 'google_apigee_environment_keyvaluemaps_entries';
 
   @override
   Set<String> get sensitiveFields =>

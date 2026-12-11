@@ -63,8 +63,6 @@ const Set<String> _googleFirestoreDocumentSensitive = <String>{};
 /// - `database`: Firestore database ID. Defaults to `'(default)'`.
 /// - `project`: GCP project. Defaults to the provider's project.
 final class GoogleFirestoreDocument extends Resource {
-  static const String tfType = 'google_firestore_document';
-
   GoogleFirestoreDocument(
     super.localName, {
     required TfArg<String> collection,
@@ -86,6 +84,8 @@ final class GoogleFirestoreDocument extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_firestore_document';
 
   @override
   Set<String> get sensitiveFields => _googleFirestoreDocumentSensitive;

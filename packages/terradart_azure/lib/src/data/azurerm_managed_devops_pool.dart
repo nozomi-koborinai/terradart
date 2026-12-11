@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../managed_devops/azurerm_managed_devops_pool.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermManagedDevopsPoolSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_managed_devops_pool`.
 final class DataAzurermManagedDevopsPool extends Data {
-  static const String tfType = 'azurerm_managed_devops_pool';
-
   DataAzurermManagedDevopsPool(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,14 @@ final class DataAzurermManagedDevopsPool extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_managed_devops_pool';
+
   @override
   Set<String> get sensitiveFields => _azurermManagedDevopsPoolSensitive;
 
   /// A reference to the `azurerm_managed_devops_pool` this data source reads, for
   /// arguments typed `RefTo<AzurermManagedDevopsPool>`.
-  RefTo<AzurermManagedDevopsPool> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermManagedDevopsPool> get ref => refAs<AzurermManagedDevopsPool>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -12,8 +12,6 @@ const Set<String> _azurermMssqlServerExtendedAuditingPolicySensitive = <String>{
 ///
 /// Manages an MS SQL Server Extended Auditing Policy.
 final class AzurermMssqlServerExtendedAuditingPolicy extends Resource {
-  static const String tfType = 'azurerm_mssql_server_extended_auditing_policy';
-
   AzurermMssqlServerExtendedAuditingPolicy(
     super.localName, {
     TfArg<List<String>>? auditActionsAndGroups,
@@ -46,6 +44,8 @@ final class AzurermMssqlServerExtendedAuditingPolicy extends Resource {
            'storage_account_subscription_id': ?storageAccountSubscriptionId,
          },
        );
+
+  static const String tfType = 'azurerm_mssql_server_extended_auditing_policy';
 
   @override
   Set<String> get sensitiveFields =>

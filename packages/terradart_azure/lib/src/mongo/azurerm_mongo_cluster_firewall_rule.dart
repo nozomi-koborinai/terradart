@@ -7,8 +7,6 @@ const Set<String> _azurermMongoClusterFirewallRuleSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_mongo_cluster_firewall_rule`.
 final class AzurermMongoClusterFirewallRule extends Resource {
-  static const String tfType = 'azurerm_mongo_cluster_firewall_rule';
-
   AzurermMongoClusterFirewallRule(
     super.localName, {
     required TfArg<String> endIpAddress,
@@ -28,6 +26,8 @@ final class AzurermMongoClusterFirewallRule extends Resource {
            'start_ip_address': startIpAddress,
          },
        );
+
+  static const String tfType = 'azurerm_mongo_cluster_firewall_rule';
 
   @override
   Set<String> get sensitiveFields => _azurermMongoClusterFirewallRuleSensitive;

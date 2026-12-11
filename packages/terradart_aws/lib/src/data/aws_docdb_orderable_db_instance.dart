@@ -7,8 +7,6 @@ const Set<String> _awsDocdbOrderableDbInstanceSensitive = <String>{};
 
 /// Factory wrapper for `aws_docdb_orderable_db_instance`.
 final class DataAwsDocdbOrderableDbInstance extends Data {
-  static const String tfType = 'aws_docdb_orderable_db_instance';
-
   DataAwsDocdbOrderableDbInstance(
     super.localName, {
     TfArg<String>? engine,
@@ -33,6 +31,8 @@ final class DataAwsDocdbOrderableDbInstance extends Data {
            'vpc': ?vpc,
          },
        );
+
+  static const String tfType = 'aws_docdb_orderable_db_instance';
 
   @override
   Set<String> get sensitiveFields => _awsDocdbOrderableDbInstanceSensitive;

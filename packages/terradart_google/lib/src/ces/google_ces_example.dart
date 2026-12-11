@@ -238,8 +238,6 @@ final class CesExampleToolResponse {
 /// );
 /// ```
 final class GoogleCesExample extends Resource {
-  static const String tfType = 'google_ces_example';
-
   GoogleCesExample(
     super.localName, {
     TfArg<String>? location,
@@ -270,6 +268,8 @@ final class GoogleCesExample extends Resource {
            'project': ?(project ?? app.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_ces_example';
 
   @override
   Set<String> get sensitiveFields => _googleCesExampleSensitive;

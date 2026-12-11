@@ -11,8 +11,6 @@ const Set<String> _awsWorkspaceswebNetworkSettingsSensitive = <String>{};
 
 /// Factory wrapper for `aws_workspacesweb_network_settings`.
 final class AwsWorkspaceswebNetworkSettings extends Resource {
-  static const String tfType = 'aws_workspacesweb_network_settings';
-
   AwsWorkspaceswebNetworkSettings(
     super.localName, {
     TfArg<String>? region,
@@ -34,6 +32,8 @@ final class AwsWorkspaceswebNetworkSettings extends Resource {
            'vpc_id': vpcId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_workspacesweb_network_settings';
 
   @override
   Set<String> get sensitiveFields => _awsWorkspaceswebNetworkSettingsSensitive;

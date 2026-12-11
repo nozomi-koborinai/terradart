@@ -7,8 +7,6 @@ const Set<String> _awsCloudwatchQueryDefinitionSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudwatch_query_definition`.
 final class AwsCloudwatchQueryDefinition extends Resource {
-  static const String tfType = 'aws_cloudwatch_query_definition';
-
   AwsCloudwatchQueryDefinition(
     super.localName, {
     TfArg<List<String>>? logGroupNames,
@@ -28,6 +26,8 @@ final class AwsCloudwatchQueryDefinition extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_query_definition';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchQueryDefinitionSensitive;

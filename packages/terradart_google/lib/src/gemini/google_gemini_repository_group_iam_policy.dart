@@ -15,8 +15,6 @@ const Set<String> _googleGeminiRepositoryGroupIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleGeminiRepositoryGroupIamMember] for single-principal grants.
 final class GoogleGeminiRepositoryGroupIamPolicy extends Resource {
-  static const String tfType = 'google_gemini_repository_group_iam_policy';
-
   GoogleGeminiRepositoryGroupIamPolicy(
     super.localName, {
     required RefTo<GoogleGeminiRepositoryGroup> repositoryGroup,
@@ -42,6 +40,8 @@ final class GoogleGeminiRepositoryGroupIamPolicy extends Resource {
            'project': ?(project ?? repositoryGroup.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_gemini_repository_group_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

@@ -13,8 +13,6 @@ const Set<String> _cloudflareDnsZoneTransfersPeerSensitive = <String>{};
 ///
 /// - `Account Settings Read` - `Account Settings Write`
 final class CloudflareDnsZoneTransfersPeer extends Resource {
-  static const String tfType = 'cloudflare_dns_zone_transfers_peer';
-
   CloudflareDnsZoneTransfersPeer(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -38,6 +36,8 @@ final class CloudflareDnsZoneTransfersPeer extends Resource {
            'tsig_id': ?tsigId,
          },
        );
+
+  static const String tfType = 'cloudflare_dns_zone_transfers_peer';
 
   @override
   Set<String> get sensitiveFields => _cloudflareDnsZoneTransfersPeerSensitive;

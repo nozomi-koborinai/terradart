@@ -10,8 +10,6 @@ const Set<String> _googleComputeRoutersSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeRouters extends Data {
-  static const String tfType = 'google_compute_routers';
-
   DataGoogleComputeRouters(
     super.localName, {
     TfArg<String>? project,
@@ -23,6 +21,8 @@ final class DataGoogleComputeRouters extends Data {
          terraformType: tfType,
          argMap: {'project': ?project, 'region': ?region},
        );
+
+  static const String tfType = 'google_compute_routers';
 
   @override
   Set<String> get sensitiveFields => _googleComputeRoutersSensitive;

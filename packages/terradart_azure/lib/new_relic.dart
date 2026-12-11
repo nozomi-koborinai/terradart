@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/new_relic/azurerm_new_relic_monitor.dart'
     show
         AzurermNewRelicMonitor,

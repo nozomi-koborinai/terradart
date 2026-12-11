@@ -32,8 +32,6 @@ const Set<String> _googleLoggingLogViewSensitive = <String>{};
 /// );
 /// ```
 final class GoogleLoggingLogView extends Resource {
-  static const String tfType = 'google_logging_log_view';
-
   GoogleLoggingLogView(
     super.localName, {
     required RefTo<GoogleLoggingProjectBucketConfig> bucket,
@@ -57,6 +55,8 @@ final class GoogleLoggingLogView extends Resource {
            'parent': ?parent,
          },
        );
+
+  static const String tfType = 'google_logging_log_view';
 
   @override
   Set<String> get sensitiveFields => _googleLoggingLogViewSensitive;

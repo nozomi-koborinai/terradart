@@ -12,8 +12,6 @@ const Set<String> _googleProjectIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire project IAM policy. Prefer
 /// [GoogleProjectIamMember] for single-principal grants.
 final class GoogleProjectIamPolicy extends Resource {
-  static const String tfType = 'google_project_iam_policy';
-
   GoogleProjectIamPolicy(
     super.localName, {
     required TfArg<String> project,
@@ -26,6 +24,8 @@ final class GoogleProjectIamPolicy extends Resource {
          terraformType: tfType,
          argMap: {'project': project, 'policy_data': policyData},
        );
+
+  static const String tfType = 'google_project_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleProjectIamPolicySensitive;

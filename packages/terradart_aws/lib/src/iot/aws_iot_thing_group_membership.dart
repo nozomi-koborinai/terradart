@@ -7,8 +7,6 @@ const Set<String> _awsIotThingGroupMembershipSensitive = <String>{};
 
 /// Factory wrapper for `aws_iot_thing_group_membership`.
 final class AwsIotThingGroupMembership extends Resource {
-  static const String tfType = 'aws_iot_thing_group_membership';
-
   AwsIotThingGroupMembership(
     super.localName, {
     TfArg<bool>? overrideDynamicGroup,
@@ -28,6 +26,8 @@ final class AwsIotThingGroupMembership extends Resource {
            'thing_name': thingName,
          },
        );
+
+  static const String tfType = 'aws_iot_thing_group_membership';
 
   @override
   Set<String> get sensitiveFields => _awsIotThingGroupMembershipSensitive;

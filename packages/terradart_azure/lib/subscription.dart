@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_subscription.dart' show DataAzurermSubscription;
 export 'src/data/azurerm_subscription_template_deployment.dart'
     show DataAzurermSubscriptionTemplateDeployment;

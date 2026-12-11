@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_dcv_delegation`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareDcvDelegationSensitive = <String>{};
 ///
 /// - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class DataCloudflareDcvDelegation extends Data {
-  static const String tfType = 'cloudflare_dcv_delegation';
-
   DataCloudflareDcvDelegation(
     super.localName, {
     RefTo<CloudflareZone>? zoneId,
@@ -24,6 +23,8 @@ final class DataCloudflareDcvDelegation extends Data {
          terraformType: tfType,
          argMap: {'zone_id': ?zoneId?.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_dcv_delegation';
 
   @override
   Set<String> get sensitiveFields => _cloudflareDcvDelegationSensitive;

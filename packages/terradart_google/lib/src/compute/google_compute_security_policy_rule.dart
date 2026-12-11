@@ -1,15 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
+import 'package:terradart_core/terradart_core.dart';
+
+import '../compute/google_compute_security_policy.dart'
+    show GoogleComputeSecurityPolicy;
 import 'google_compute_security_policy.dart'
     show
         SecurityPolicyRuleMatchVersionedExpr,
         SecurityPolicyRuleRateLimitEnforceOnKey,
         SecurityPolicyWafExclusionOperator;
-import 'package:terradart_core/terradart_core.dart';
-
-import '../compute/google_compute_security_policy.dart'
-    show GoogleComputeSecurityPolicy;
 
 /// Sensitive field paths for `google_compute_security_policy_rule`.
 const Set<String> _googleComputeSecurityPolicyRuleSensitive = <String>{};
@@ -290,8 +290,6 @@ extension type const ComputeSecurityPolicyRuleType._(TfArg<String> _)
 ///
 /// A rule for the SecurityPolicy.
 final class GoogleComputeSecurityPolicyRule extends Resource {
-  static const String tfType = 'google_compute_security_policy_rule';
-
   GoogleComputeSecurityPolicyRule(
     super.localName, {
     required ComputeSecurityPolicyRuleAction action,
@@ -331,6 +329,8 @@ final class GoogleComputeSecurityPolicyRule extends Resource {
              'redirect_options': TfArg.literal(redirectOptions.encode()),
          },
        );
+
+  static const String tfType = 'google_compute_security_policy_rule';
 
   @override
   Set<String> get sensitiveFields => _googleComputeSecurityPolicyRuleSensitive;

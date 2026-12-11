@@ -85,8 +85,6 @@ final class NetworkServicesTlsRouteMatches {
 /// only until workloads join the mesh; do not attach a
 /// [GoogleNetworkServicesGateway] in apply-smoke (SWG is $1.25/h).
 final class GoogleNetworkServicesTlsRoute extends Resource {
-  static const String tfType = 'google_network_services_tls_route';
-
   GoogleNetworkServicesTlsRoute(
     super.localName, {
     required TfArg<String> name,
@@ -116,6 +114,8 @@ final class GoogleNetworkServicesTlsRoute extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_services_tls_route';
 
   @override
   Set<String> get sensitiveFields => _googleNetworkServicesTlsRouteSensitive;

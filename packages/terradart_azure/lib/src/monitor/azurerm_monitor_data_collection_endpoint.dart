@@ -31,8 +31,6 @@ extension type const MonitorDataCollectionEndpointKind._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_monitor_data_collection_endpoint`.
 final class AzurermMonitorDataCollectionEndpoint extends Resource {
-  static const String tfType = 'azurerm_monitor_data_collection_endpoint';
-
   AzurermMonitorDataCollectionEndpoint(
     super.localName, {
     TfArg<String>? description,
@@ -58,6 +56,8 @@ final class AzurermMonitorDataCollectionEndpoint extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_monitor_data_collection_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

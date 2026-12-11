@@ -112,8 +112,6 @@ final class SnapshotKeyEncryptionKey {
 ///
 /// Manages a Disk Snapshot.
 final class AzurermSnapshot extends Resource {
-  static const String tfType = 'azurerm_snapshot';
-
   AzurermSnapshot(
     super.localName, {
     required SnapshotCreateOption createOption,
@@ -154,6 +152,8 @@ final class AzurermSnapshot extends Resource {
              'encryption_settings': TfArg.literal(encryptionSettings.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_snapshot';
 
   @override
   Set<String> get sensitiveFields => _azurermSnapshotSensitive;

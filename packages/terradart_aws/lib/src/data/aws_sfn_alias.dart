@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../sfn/aws_sfn_alias.dart';
 
 /// Sensitive field paths for `aws_sfn_alias`.
@@ -8,8 +9,6 @@ const Set<String> _awsSfnAliasSensitive = <String>{};
 
 /// Factory wrapper for `aws_sfn_alias`.
 final class DataAwsSfnAlias extends Data {
-  static const String tfType = 'aws_sfn_alias';
-
   DataAwsSfnAlias(
     super.localName, {
     TfArg<String>? description,
@@ -29,13 +28,14 @@ final class DataAwsSfnAlias extends Data {
          },
        );
 
+  static const String tfType = 'aws_sfn_alias';
+
   @override
   Set<String> get sensitiveFields => _awsSfnAliasSensitive;
 
   /// A reference to the `aws_sfn_alias` this data source reads, for
   /// arguments typed `RefTo<AwsSfnAlias>`.
-  RefTo<AwsSfnAlias> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsSfnAlias> get ref => refAs<AwsSfnAlias>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

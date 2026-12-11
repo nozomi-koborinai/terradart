@@ -5,6 +5,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/backup_dr/google_backup_dr_auto_protection_policy.dart'
     show
         BackupDrAutoProtectionPolicyBackupPlanDetails,

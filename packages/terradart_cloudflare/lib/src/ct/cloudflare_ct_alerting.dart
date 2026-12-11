@@ -17,8 +17,6 @@ const Set<String> _cloudflareCtAlertingSensitive = <String>{};
 /// listed addresses (up to 100) when a certificate for one of the zone's
 /// hostnames appears in a public CT log.
 final class CloudflareCtAlerting extends Resource {
-  static const String tfType = 'cloudflare_ct_alerting';
-
   CloudflareCtAlerting(
     super.localName, {
     required RefTo<CloudflareZone> zoneId,
@@ -36,6 +34,8 @@ final class CloudflareCtAlerting extends Resource {
            'emails': ?emails,
          },
        );
+
+  static const String tfType = 'cloudflare_ct_alerting';
 
   @override
   Set<String> get sensitiveFields => _cloudflareCtAlertingSensitive;

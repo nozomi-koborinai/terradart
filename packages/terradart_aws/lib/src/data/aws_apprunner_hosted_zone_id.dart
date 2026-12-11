@@ -7,8 +7,6 @@ const Set<String> _awsApprunnerHostedZoneIdSensitive = <String>{};
 
 /// Factory wrapper for `aws_apprunner_hosted_zone_id`.
 final class DataAwsApprunnerHostedZoneId extends Data {
-  static const String tfType = 'aws_apprunner_hosted_zone_id';
-
   DataAwsApprunnerHostedZoneId(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsApprunnerHostedZoneId extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_apprunner_hosted_zone_id';
 
   @override
   Set<String> get sensitiveFields => _awsApprunnerHostedZoneIdSensitive;

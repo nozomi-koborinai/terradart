@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_email_sending_subdomains`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareEmailSendingSubdomainsSensitive = <String>{};
 ///
 /// - `Email Sending Read` - `Email Sending Write`
 final class DataCloudflareEmailSendingSubdomains extends Data {
-  static const String tfType = 'cloudflare_email_sending_subdomains';
-
   DataCloudflareEmailSendingSubdomains(
     super.localName, {
     TfArg<num>? maxItems,
@@ -25,6 +24,8 @@ final class DataCloudflareEmailSendingSubdomains extends Data {
          terraformType: tfType,
          argMap: {'max_items': ?maxItems, 'zone_id': zoneId.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_email_sending_subdomains';
 
   @override
   Set<String> get sensitiveFields => _cloudflareEmailSendingSubdomainsSensitive;

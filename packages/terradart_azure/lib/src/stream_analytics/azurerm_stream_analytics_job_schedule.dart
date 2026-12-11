@@ -34,8 +34,6 @@ extension type const StreamAnalyticsJobScheduleStartMode._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_stream_analytics_job_schedule`.
 final class AzurermStreamAnalyticsJobSchedule extends Resource {
-  static const String tfType = 'azurerm_stream_analytics_job_schedule';
-
   AzurermStreamAnalyticsJobSchedule(
     super.localName, {
     required StreamAnalyticsJobScheduleStartMode startMode,
@@ -53,6 +51,8 @@ final class AzurermStreamAnalyticsJobSchedule extends Resource {
            'stream_analytics_job_id': streamAnalyticsJobId,
          },
        );
+
+  static const String tfType = 'azurerm_stream_analytics_job_schedule';
 
   @override
   Set<String> get sensitiveFields =>

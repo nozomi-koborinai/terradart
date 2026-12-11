@@ -13,8 +13,6 @@ const Set<String> _cloudflareZeroTrustDeviceIpProfileSensitive = <String>{};
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustDeviceIpProfile extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_device_ip_profile';
-
   CloudflareZeroTrustDeviceIpProfile(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -40,6 +38,8 @@ final class CloudflareZeroTrustDeviceIpProfile extends Resource {
            'subnet_id': subnetId,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_device_ip_profile';
 
   @override
   Set<String> get sensitiveFields =>

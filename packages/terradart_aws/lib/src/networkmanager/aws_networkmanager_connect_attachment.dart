@@ -43,8 +43,6 @@ extension type const NetworkmanagerConnectAttachmentProtocol._(TfArg<String> _)
 
 /// Factory wrapper for `aws_networkmanager_connect_attachment`.
 final class AwsNetworkmanagerConnectAttachment extends Resource {
-  static const String tfType = 'aws_networkmanager_connect_attachment';
-
   AwsNetworkmanagerConnectAttachment(
     super.localName, {
     required TfArg<String> coreNetworkId,
@@ -68,6 +66,8 @@ final class AwsNetworkmanagerConnectAttachment extends Resource {
            'options': TfArg.literal(options.encode()),
          },
        );
+
+  static const String tfType = 'aws_networkmanager_connect_attachment';
 
   @override
   Set<String> get sensitiveFields =>

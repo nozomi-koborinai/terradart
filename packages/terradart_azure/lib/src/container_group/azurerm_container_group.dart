@@ -695,8 +695,6 @@ final class ContainerGroupInitContainer {
 ///
 /// Manages an Azure Container Group instance.
 final class AzurermContainerGroup extends Resource {
-  static const String tfType = 'azurerm_container_group';
-
   AzurermContainerGroup(
     super.localName, {
     ContainerGroupAddress? address,
@@ -761,6 +759,8 @@ final class AzurermContainerGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_container_group';
 
   @override
   Set<String> get sensitiveFields => _azurermContainerGroupSensitive;

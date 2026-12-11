@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../rules/cloudflare_url_normalization_settings.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -29,8 +30,6 @@ const Set<String> _cloudflareUrlNormalizationSettingsSensitive = <String>{};
 /// `Zone Transform Rules Read` - `Zone Transform Rules Write` - `Zone WAF Read`
 /// - `Zone WAF Write`
 final class DataCloudflareUrlNormalizationSettings extends Data {
-  static const String tfType = 'cloudflare_url_normalization_settings';
-
   DataCloudflareUrlNormalizationSettings(
     super.localName, {
     RefTo<CloudflareZone>? zoneId,
@@ -42,6 +41,8 @@ final class DataCloudflareUrlNormalizationSettings extends Data {
          argMap: {'zone_id': ?zoneId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_url_normalization_settings';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareUrlNormalizationSettingsSensitive;
@@ -49,7 +50,7 @@ final class DataCloudflareUrlNormalizationSettings extends Data {
   /// A reference to the `cloudflare_url_normalization_settings` this data source reads, for
   /// arguments typed `RefTo<CloudflareUrlNormalizationSettings>`.
   RefTo<CloudflareUrlNormalizationSettings> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareUrlNormalizationSettings>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

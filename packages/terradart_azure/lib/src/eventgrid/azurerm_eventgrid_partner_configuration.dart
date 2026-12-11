@@ -35,8 +35,6 @@ final class EventgridPartnerConfigurationPartnerAuthorization {
 
 /// Factory wrapper for `azurerm_eventgrid_partner_configuration`.
 final class AzurermEventgridPartnerConfiguration extends Resource {
-  static const String tfType = 'azurerm_eventgrid_partner_configuration';
-
   AzurermEventgridPartnerConfiguration(
     super.localName, {
     TfArg<num>? defaultMaximumExpirationTimeInDays,
@@ -61,6 +59,8 @@ final class AzurermEventgridPartnerConfiguration extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_eventgrid_partner_configuration';
 
   @override
   Set<String> get sensitiveFields =>

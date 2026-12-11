@@ -50,8 +50,6 @@ final class SaasRuntimeUnitMaintenance {
 /// infrastructure, workloads, or an entire application stack that a service
 /// producer intends to manage as a single entity.
 final class GoogleSaasRuntimeUnit extends Resource {
-  static const String tfType = 'google_saas_runtime_unit';
-
   GoogleSaasRuntimeUnit(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
@@ -86,6 +84,8 @@ final class GoogleSaasRuntimeUnit extends Resource {
              'maintenance': TfArg.literal(maintenance.encode()),
          },
        );
+
+  static const String tfType = 'google_saas_runtime_unit';
 
   @override
   Set<String> get sensitiveFields => _googleSaasRuntimeUnitSensitive;

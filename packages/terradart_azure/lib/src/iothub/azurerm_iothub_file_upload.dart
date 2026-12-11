@@ -9,8 +9,6 @@ const Set<String> _azurermIothubFileUploadSensitive = <String>{
 
 /// Factory wrapper for `azurerm_iothub_file_upload`.
 final class AzurermIothubFileUpload extends Resource {
-  static const String tfType = 'azurerm_iothub_file_upload';
-
   AzurermIothubFileUpload(
     super.localName, {
     TfArg<String>? authenticationType,
@@ -42,6 +40,8 @@ final class AzurermIothubFileUpload extends Resource {
            'sas_ttl': ?sasTtl,
          },
        );
+
+  static const String tfType = 'azurerm_iothub_file_upload';
 
   @override
   Set<String> get sensitiveFields => _azurermIothubFileUploadSensitive;

@@ -14,9 +14,6 @@ const Set<String> _googleGeminiGdaObservabilitySettingBindingSensitive =
 /// The resource for managing GdaObservability setting bindings for Admin
 /// Control.
 final class GoogleGeminiGdaObservabilitySettingBinding extends Resource {
-  static const String tfType =
-      'google_gemini_gda_observability_setting_binding';
-
   GoogleGeminiGdaObservabilitySettingBinding(
     super.localName, {
     required RefTo<GoogleGeminiGdaObservabilitySetting>
@@ -47,6 +44,9 @@ final class GoogleGeminiGdaObservabilitySettingBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_gemini_gda_observability_setting_binding';
 
   @override
   Set<String> get sensitiveFields =>

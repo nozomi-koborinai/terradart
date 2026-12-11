@@ -82,8 +82,6 @@ extension type const KeyVaultDefaultAction._(TfArg<String> _)
 ///
 /// Manages a Key Vault.
 final class AzurermKeyVault extends Resource {
-  static const String tfType = 'azurerm_key_vault';
-
   AzurermKeyVault(
     super.localName, {
     TfArg<List<Map<String, Object?>>>? accessPolicy,
@@ -126,6 +124,8 @@ final class AzurermKeyVault extends Resource {
              'network_acls': TfArg.literal(networkAcls.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_key_vault';
 
   @override
   Set<String> get sensitiveFields => _azurermKeyVaultSensitive;

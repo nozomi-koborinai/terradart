@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_redshift_cluster.dart' show DataAwsRedshiftCluster;
 export 'src/data/aws_redshift_cluster_credentials.dart'
     show DataAwsRedshiftClusterCredentials;

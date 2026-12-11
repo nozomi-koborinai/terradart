@@ -101,8 +101,6 @@ extension type const SsmResourceDataSyncDestinationDataSharingType._(
 
 /// Factory wrapper for `aws_ssm_resource_data_sync`.
 final class AwsSsmResourceDataSync extends Resource {
-  static const String tfType = 'aws_ssm_resource_data_sync';
-
   AwsSsmResourceDataSync(
     super.localName, {
     required TfArg<String> name,
@@ -120,6 +118,8 @@ final class AwsSsmResourceDataSync extends Resource {
            's3_destination': TfArg.literal(s3Destination.encode()),
          },
        );
+
+  static const String tfType = 'aws_ssm_resource_data_sync';
 
   @override
   Set<String> get sensitiveFields => _awsSsmResourceDataSyncSensitive;

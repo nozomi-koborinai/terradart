@@ -41,8 +41,6 @@ final class GkeHubMembershipIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleGkeHubMembershipIamMember] for additive grants.
 final class GoogleGkeHubMembershipIamBinding extends Resource {
-  static const String tfType = 'google_gke_hub_membership_iam_binding';
-
   GoogleGkeHubMembershipIamBinding(
     super.localName, {
     required RefTo<GoogleGkeHubMembership> membership,
@@ -67,6 +65,8 @@ final class GoogleGkeHubMembershipIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_gke_hub_membership_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleGkeHubMembershipIamBindingSensitive;

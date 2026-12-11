@@ -13,8 +13,6 @@ const Set<String> _cloudflareStreamWatermarkSensitive = <String>{};
 ///
 /// - `Stream Metadata Read` - `Stream Read` - `Stream Write`
 final class CloudflareStreamWatermark extends Resource {
-  static const String tfType = 'cloudflare_stream_watermark';
-
   CloudflareStreamWatermark(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -42,6 +40,8 @@ final class CloudflareStreamWatermark extends Resource {
            'url': ?url,
          },
        );
+
+  static const String tfType = 'cloudflare_stream_watermark';
 
   @override
   Set<String> get sensitiveFields => _cloudflareStreamWatermarkSensitive;

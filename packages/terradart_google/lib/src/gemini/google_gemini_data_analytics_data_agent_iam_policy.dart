@@ -17,9 +17,6 @@ const Set<String> _googleGeminiDataAnalyticsDataAgentIamPolicySensitive =
 /// made outside this stack. Prefer the additive
 /// `google_gemini_data_analytics_data_agent_iam_member` for single grants.
 final class GoogleGeminiDataAnalyticsDataAgentIamPolicy extends Resource {
-  static const String tfType =
-      'google_gemini_data_analytics_data_agent_iam_policy';
-
   GoogleGeminiDataAnalyticsDataAgentIamPolicy(
     super.localName, {
     required RefTo<GoogleGeminiDataAnalyticsDataAgent> dataAgent,
@@ -39,6 +36,9 @@ final class GoogleGeminiDataAnalyticsDataAgentIamPolicy extends Resource {
            'project': ?(project ?? dataAgent.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_gemini_data_analytics_data_agent_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

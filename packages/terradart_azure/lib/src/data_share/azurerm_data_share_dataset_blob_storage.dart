@@ -105,8 +105,6 @@ final class DataShareDatasetBlobStorageAccount {
 ///
 /// Manages a Data Share Blob Storage Dataset.
 final class AzurermDataShareDatasetBlobStorage extends Resource {
-  static const String tfType = 'azurerm_data_share_dataset_blob_storage';
-
   AzurermDataShareDatasetBlobStorage(
     super.localName, {
     required TfArg<String> containerName,
@@ -128,6 +126,8 @@ final class AzurermDataShareDatasetBlobStorage extends Resource {
            'storage_account': TfArg.literal(storageAccount.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_data_share_dataset_blob_storage';
 
   @override
   Set<String> get sensitiveFields =>

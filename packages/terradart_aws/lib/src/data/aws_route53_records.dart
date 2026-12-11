@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../route53/aws_route53_zone.dart' show AwsRoute53Zone;
 
 /// Sensitive field paths for `aws_route53_records`.
@@ -8,8 +9,6 @@ const Set<String> _awsRoute53RecordsSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53_records`.
 final class DataAwsRoute53Records extends Data {
-  static const String tfType = 'aws_route53_records';
-
   DataAwsRoute53Records(
     super.localName, {
     TfArg<String>? nameRegex,
@@ -24,6 +23,8 @@ final class DataAwsRoute53Records extends Data {
            'zone_id': zoneId.encodeAs('zone_id'),
          },
        );
+
+  static const String tfType = 'aws_route53_records';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53RecordsSensitive;

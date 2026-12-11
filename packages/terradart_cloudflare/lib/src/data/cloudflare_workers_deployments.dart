@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_workers_deployments`.
@@ -16,8 +17,6 @@ const Set<String> _cloudflareWorkersDeploymentsSensitive = <String>{};
 /// Metadata Read-Only` - `Workers Scripts Read` - `Workers Scripts Write` -
 /// `Workers Tail Read`
 final class DataCloudflareWorkersDeployments extends Data {
-  static const String tfType = 'cloudflare_workers_deployments';
-
   DataCloudflareWorkersDeployments(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -38,6 +37,8 @@ final class DataCloudflareWorkersDeployments extends Data {
            'until': ?until,
          },
        );
+
+  static const String tfType = 'cloudflare_workers_deployments';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWorkersDeploymentsSensitive;

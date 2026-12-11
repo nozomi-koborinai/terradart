@@ -38,9 +38,6 @@ final class BeyondcorpSecurityGatewayApplicationIamMemberCondition {
 /// Factory wrapper for `google_beyondcorp_security_gateway_application_iam_member`.
 final class GoogleBeyondcorpSecurityGatewayApplicationIamMember
     extends Resource {
-  static const String tfType =
-      'google_beyondcorp_security_gateway_application_iam_member';
-
   GoogleBeyondcorpSecurityGatewayApplicationIamMember(
     super.localName, {
     TfArg<String>? securityGatewayId,
@@ -67,6 +64,9 @@ final class GoogleBeyondcorpSecurityGatewayApplicationIamMember
            'project': ?(project ?? application.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_beyondcorp_security_gateway_application_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

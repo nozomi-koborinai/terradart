@@ -9,8 +9,6 @@ const Set<String> _awsCloudwatchLogDataProtectionPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudwatch_log_data_protection_policy`.
 final class AwsCloudwatchLogDataProtectionPolicy extends Resource {
-  static const String tfType = 'aws_cloudwatch_log_data_protection_policy';
-
   AwsCloudwatchLogDataProtectionPolicy(
     super.localName, {
     required RefTo<AwsCloudwatchLogGroup> logGroupName,
@@ -28,6 +26,8 @@ final class AwsCloudwatchLogDataProtectionPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_log_data_protection_policy';
 
   @override
   Set<String> get sensitiveFields =>

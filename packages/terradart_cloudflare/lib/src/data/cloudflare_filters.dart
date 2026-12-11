@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_filters`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareFiltersSensitive = <String>{};
 ///
 /// - `Firewall Services Read` - `Firewall Services Write`
 final class DataCloudflareFilters extends Data {
-  static const String tfType = 'cloudflare_filters';
-
   DataCloudflareFilters(
     super.localName, {
     TfArg<String>? description,
@@ -36,6 +35,8 @@ final class DataCloudflareFilters extends Data {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_filters';
 
   @override
   Set<String> get sensitiveFields => _cloudflareFiltersSensitive;

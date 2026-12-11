@@ -11,8 +11,6 @@ const Set<String> _azurermDiskAccessSensitive = <String>{};
 ///
 /// Manages a Disk Access.
 final class AzurermDiskAccess extends Resource {
-  static const String tfType = 'azurerm_disk_access';
-
   AzurermDiskAccess(
     super.localName, {
     required TfArg<String> location,
@@ -32,6 +30,8 @@ final class AzurermDiskAccess extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_disk_access';
 
   @override
   Set<String> get sensitiveFields => _azurermDiskAccessSensitive;

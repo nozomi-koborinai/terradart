@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../stream/cloudflare_stream_webhook.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../stream/cloudflare_stream_webhook.dart';
 
 /// Sensitive field paths for `cloudflare_stream_webhook`.
 const Set<String> _cloudflareStreamWebhookSensitive = <String>{'secret'};
@@ -13,8 +14,6 @@ const Set<String> _cloudflareStreamWebhookSensitive = <String>{'secret'};
 ///
 /// - `Stream Metadata Read` - `Stream Read` - `Stream Write`
 final class DataCloudflareStreamWebhook extends Data {
-  static const String tfType = 'cloudflare_stream_webhook';
-
   DataCloudflareStreamWebhook(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -26,13 +25,14 @@ final class DataCloudflareStreamWebhook extends Data {
          argMap: {'account_id': ?accountId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_stream_webhook';
+
   @override
   Set<String> get sensitiveFields => _cloudflareStreamWebhookSensitive;
 
   /// A reference to the `cloudflare_stream_webhook` this data source reads, for
   /// arguments typed `RefTo<CloudflareStreamWebhook>`.
-  RefTo<CloudflareStreamWebhook> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareStreamWebhook> get ref => refAs<CloudflareStreamWebhook>();
 
   /// Reference to `modified` attribute.
   TfRef<String> get modified => TfRef.attribute<String>(this, 'modified');

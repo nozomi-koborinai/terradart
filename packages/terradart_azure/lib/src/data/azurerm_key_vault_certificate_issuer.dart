@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../key_vault/azurerm_key_vault_certificate_issuer.dart';
+
 import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+import '../key_vault/azurerm_key_vault_certificate_issuer.dart';
 
 /// Sensitive field paths for `azurerm_key_vault_certificate_issuer`.
 const Set<String> _azurermKeyVaultCertificateIssuerSensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _azurermKeyVaultCertificateIssuerSensitive = <String>{};
 /// Use this data source to access information about an existing Key Vault
 /// Certificate Issuer.
 final class DataAzurermKeyVaultCertificateIssuer extends Data {
-  static const String tfType = 'azurerm_key_vault_certificate_issuer';
-
   DataAzurermKeyVaultCertificateIssuer(
     super.localName, {
     required RefTo<AzurermKeyVault> keyVaultId,
@@ -26,13 +25,15 @@ final class DataAzurermKeyVaultCertificateIssuer extends Data {
          argMap: {'key_vault_id': keyVaultId.encodeAs('id'), 'name': name},
        );
 
+  static const String tfType = 'azurerm_key_vault_certificate_issuer';
+
   @override
   Set<String> get sensitiveFields => _azurermKeyVaultCertificateIssuerSensitive;
 
   /// A reference to the `azurerm_key_vault_certificate_issuer` this data source reads, for
   /// arguments typed `RefTo<AzurermKeyVaultCertificateIssuer>`.
   RefTo<AzurermKeyVaultCertificateIssuer> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermKeyVaultCertificateIssuer>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

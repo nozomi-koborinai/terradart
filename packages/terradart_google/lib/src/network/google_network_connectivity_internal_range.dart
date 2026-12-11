@@ -181,8 +181,6 @@ final class NetworkConnectivityInternalRangeMigration {
 /// );
 /// ```
 final class GoogleNetworkConnectivityInternalRange extends Resource {
-  static const String tfType = 'google_network_connectivity_internal_range';
-
   GoogleNetworkConnectivityInternalRange(
     super.localName, {
     required TfArg<String> name,
@@ -222,6 +220,8 @@ final class GoogleNetworkConnectivityInternalRange extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_connectivity_internal_range';
 
   @override
   Set<String> get sensitiveFields =>

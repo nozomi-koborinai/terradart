@@ -37,8 +37,6 @@ extension type const FirebaseHostingReleaseType._(TfArg<String> _)
 /// A Release is a particular collection of configurations that is set to be
 /// public at a particular time.
 final class GoogleFirebaseHostingRelease extends Resource {
-  static const String tfType = 'google_firebase_hosting_release';
-
   GoogleFirebaseHostingRelease(
     super.localName, {
     TfArg<String>? channelId,
@@ -60,6 +58,8 @@ final class GoogleFirebaseHostingRelease extends Resource {
            'version_name': ?versionName?.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'google_firebase_hosting_release';
 
   @override
   Set<String> get sensitiveFields => _googleFirebaseHostingReleaseSensitive;

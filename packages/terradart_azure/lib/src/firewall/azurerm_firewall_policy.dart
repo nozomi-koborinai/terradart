@@ -353,8 +353,6 @@ final class FirewallPolicyTlsCertificate {
 ///
 /// Manages a Firewall Policy.
 final class AzurermFirewallPolicy extends Resource {
-  static const String tfType = 'azurerm_firewall_policy';
-
   AzurermFirewallPolicy(
     super.localName, {
     TfArg<bool>? autoLearnPrivateRangesEnabled,
@@ -406,6 +404,8 @@ final class AzurermFirewallPolicy extends Resource {
              'tls_certificate': TfArg.literal(tlsCertificate.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_firewall_policy';
 
   @override
   Set<String> get sensitiveFields => _azurermFirewallPolicySensitive;

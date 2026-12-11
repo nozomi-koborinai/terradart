@@ -9,8 +9,6 @@ const Set<String> _azurermNetworkSecurityPerimeterSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_network_security_perimeter`.
 final class AzurermNetworkSecurityPerimeter extends Resource {
-  static const String tfType = 'azurerm_network_security_perimeter';
-
   AzurermNetworkSecurityPerimeter(
     super.localName, {
     required TfArg<String> location,
@@ -30,6 +28,8 @@ final class AzurermNetworkSecurityPerimeter extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_network_security_perimeter';
 
   @override
   Set<String> get sensitiveFields => _azurermNetworkSecurityPerimeterSensitive;

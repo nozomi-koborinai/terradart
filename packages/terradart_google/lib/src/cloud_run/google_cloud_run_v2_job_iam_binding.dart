@@ -40,8 +40,6 @@ final class CloudRunV2JobIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleCloudRunV2JobIamMember] for additive grants.
 final class GoogleCloudRunV2JobIamBinding extends Resource {
-  static const String tfType = 'google_cloud_run_v2_job_iam_binding';
-
   GoogleCloudRunV2JobIamBinding(
     super.localName, {
     required RefTo<GoogleCloudRunV2Job> job,
@@ -66,6 +64,8 @@ final class GoogleCloudRunV2JobIamBinding extends Resource {
            'project': ?(project ?? job.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_cloud_run_v2_job_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleCloudRunV2JobIamBindingSensitive;

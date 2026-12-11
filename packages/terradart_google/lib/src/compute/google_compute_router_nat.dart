@@ -334,8 +334,6 @@ extension type const ComputeRouterNatSourceIpRangesToNat._(TfArg<String> _)
 /// Cloud NAT on a [GoogleComputeRouter]. Pair with a router on the same VPC
 /// and region; [sourceSubnetworkIpRangesToNat] is required.
 final class GoogleComputeRouterNat extends Resource {
-  static const String tfType = 'google_compute_router_nat';
-
   GoogleComputeRouterNat(
     super.localName, {
     required TfArg<String> name,
@@ -413,6 +411,8 @@ final class GoogleComputeRouterNat extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_compute_router_nat';
 
   @override
   Set<String> get sensitiveFields => _googleComputeRouterNatSensitive;

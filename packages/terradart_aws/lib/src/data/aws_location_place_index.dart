@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../location/aws_location_place_index.dart';
 
 /// Sensitive field paths for `aws_location_place_index`.
@@ -8,8 +9,6 @@ const Set<String> _awsLocationPlaceIndexSensitive = <String>{};
 
 /// Factory wrapper for `aws_location_place_index`.
 final class DataAwsLocationPlaceIndex extends Data {
-  static const String tfType = 'aws_location_place_index';
-
   DataAwsLocationPlaceIndex(
     super.localName, {
     required TfArg<String> indexName,
@@ -23,13 +22,14 @@ final class DataAwsLocationPlaceIndex extends Data {
          argMap: {'index_name': indexName, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_location_place_index';
+
   @override
   Set<String> get sensitiveFields => _awsLocationPlaceIndexSensitive;
 
   /// A reference to the `aws_location_place_index` this data source reads, for
   /// arguments typed `RefTo<AwsLocationPlaceIndex>`.
-  RefTo<AwsLocationPlaceIndex> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsLocationPlaceIndex> get ref => refAs<AwsLocationPlaceIndex>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -7,8 +7,6 @@ const Set<String> _awsKmsReplicaKeySensitive = <String>{};
 
 /// Factory wrapper for `aws_kms_replica_key`.
 final class AwsKmsReplicaKey extends Resource {
-  static const String tfType = 'aws_kms_replica_key';
-
   AwsKmsReplicaKey(
     super.localName, {
     TfArg<bool>? bypassPolicyLockoutSafetyCheck,
@@ -37,6 +35,8 @@ final class AwsKmsReplicaKey extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_kms_replica_key';
 
   @override
   Set<String> get sensitiveFields => _awsKmsReplicaKeySensitive;

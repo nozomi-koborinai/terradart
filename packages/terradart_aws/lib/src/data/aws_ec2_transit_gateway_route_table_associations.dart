@@ -29,9 +29,6 @@ final class DataEc2TransitGatewayRouteTableAssociationsFilter {
 
 /// Factory wrapper for `aws_ec2_transit_gateway_route_table_associations`.
 final class DataAwsEc2TransitGatewayRouteTableAssociations extends Data {
-  static const String tfType =
-      'aws_ec2_transit_gateway_route_table_associations';
-
   DataAwsEc2TransitGatewayRouteTableAssociations(
     super.localName, {
     TfArg<String>? region,
@@ -49,6 +46,9 @@ final class DataAwsEc2TransitGatewayRouteTableAssociations extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType =
+      'aws_ec2_transit_gateway_route_table_associations';
 
   @override
   Set<String> get sensitiveFields =>

@@ -45,8 +45,6 @@ extension type const ZoneLockdownTarget._(TfArg<String> _)
 ///
 /// - `Firewall Services Read` - `Firewall Services Write`
 final class CloudflareZoneLockdown extends Resource {
-  static const String tfType = 'cloudflare_zone_lockdown';
-
   CloudflareZoneLockdown(
     super.localName, {
     TfArg<String>? description,
@@ -72,6 +70,8 @@ final class CloudflareZoneLockdown extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'cloudflare_zone_lockdown';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZoneLockdownSensitive;

@@ -9,8 +9,6 @@ const Set<String> _awsBackupVaultSensitive = <String>{};
 
 /// Factory wrapper for `aws_backup_vault`.
 final class AwsBackupVault extends Resource {
-  static const String tfType = 'aws_backup_vault';
-
   AwsBackupVault(
     super.localName, {
     TfArg<bool>? forceDestroy,
@@ -32,6 +30,8 @@ final class AwsBackupVault extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_backup_vault';
 
   @override
   Set<String> get sensitiveFields => _awsBackupVaultSensitive;

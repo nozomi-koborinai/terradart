@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_postgresql_flexible_server.dart'
     show DataAzurermPostgresqlFlexibleServer;
 export 'src/postgresql/azurerm_postgresql_flexible_server.dart'

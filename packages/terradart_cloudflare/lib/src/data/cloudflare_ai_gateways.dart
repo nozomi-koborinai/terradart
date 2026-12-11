@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_ai_gateways`.
@@ -13,8 +14,6 @@ const Set<String> _cloudflareAiGatewaysSensitive = <String>{};
 /// - `AI Gateway Metadata Read` - `AI Gateway Read` - `AI Gateway Write` - `AI
 /// Search Index Engine` - `Auto Rag Write Run Engine`
 final class DataCloudflareAiGateways extends Data {
-  static const String tfType = 'cloudflare_ai_gateways';
-
   DataCloudflareAiGateways(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -31,6 +30,8 @@ final class DataCloudflareAiGateways extends Data {
            'search': ?search,
          },
        );
+
+  static const String tfType = 'cloudflare_ai_gateways';
 
   @override
   Set<String> get sensitiveFields => _cloudflareAiGatewaysSensitive;

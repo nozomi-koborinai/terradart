@@ -102,8 +102,6 @@ final class MachineLearningComputeClusterSsh {
 
 /// Factory wrapper for `azurerm_machine_learning_compute_cluster`.
 final class AzurermMachineLearningComputeCluster extends Resource {
-  static const String tfType = 'azurerm_machine_learning_compute_cluster';
-
   AzurermMachineLearningComputeCluster(
     super.localName, {
     TfArg<String>? description,
@@ -143,6 +141,8 @@ final class AzurermMachineLearningComputeCluster extends Resource {
            if (ssh != null) 'ssh': TfArg.literal(ssh.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_machine_learning_compute_cluster';
 
   @override
   Set<String> get sensitiveFields =>

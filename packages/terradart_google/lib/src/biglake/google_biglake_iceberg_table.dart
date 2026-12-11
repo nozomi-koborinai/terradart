@@ -195,8 +195,6 @@ extension type const BiglakeIcebergTableNullOrder._(TfArg<String> _)
 /// (`gs://bucket/namespace/table`). Enable `biglake.googleapis.com`
 /// before apply.
 final class GoogleBiglakeIcebergTable extends Resource {
-  static const String tfType = 'google_biglake_iceberg_table';
-
   GoogleBiglakeIcebergTable(
     super.localName, {
     required RefTo<GoogleBiglakeIcebergCatalog> catalog,
@@ -230,6 +228,8 @@ final class GoogleBiglakeIcebergTable extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_biglake_iceberg_table';
 
   @override
   Set<String> get sensitiveFields => _googleBiglakeIcebergTableSensitive;

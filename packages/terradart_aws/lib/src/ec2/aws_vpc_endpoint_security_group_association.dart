@@ -9,8 +9,6 @@ const Set<String> _awsVpcEndpointSecurityGroupAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpc_endpoint_security_group_association`.
 final class AwsVpcEndpointSecurityGroupAssociation extends Resource {
-  static const String tfType = 'aws_vpc_endpoint_security_group_association';
-
   AwsVpcEndpointSecurityGroupAssociation(
     super.localName, {
     TfArg<String>? region,
@@ -30,6 +28,8 @@ final class AwsVpcEndpointSecurityGroupAssociation extends Resource {
            'vpc_endpoint_id': vpcEndpointId,
          },
        );
+
+  static const String tfType = 'aws_vpc_endpoint_security_group_association';
 
   @override
   Set<String> get sensitiveFields =>

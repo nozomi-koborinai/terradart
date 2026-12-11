@@ -58,8 +58,6 @@ final class ChronicleWatchlistUserPreferences {
 /// Enable `chronicle.googleapis.com` before apply.
 /// [entityPopulationMechanism] is required.
 final class GoogleChronicleWatchlist extends Resource {
-  static const String tfType = 'google_chronicle_watchlist';
-
   GoogleChronicleWatchlist(
     super.localName, {
     required TfArg<String> displayName,
@@ -97,6 +95,8 @@ final class GoogleChronicleWatchlist extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_watchlist';
 
   @override
   Set<String> get sensitiveFields => _googleChronicleWatchlistSensitive;

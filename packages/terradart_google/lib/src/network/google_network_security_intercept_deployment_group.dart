@@ -24,9 +24,6 @@ const Set<String> _googleNetworkSecurityInterceptDeploymentGroupSensitive =
 /// exists; destroy stops deployment-hour charges. **Never** wire into
 /// apply-smoke.
 final class GoogleNetworkSecurityInterceptDeploymentGroup extends Resource {
-  static const String tfType =
-      'google_network_security_intercept_deployment_group';
-
   GoogleNetworkSecurityInterceptDeploymentGroup(
     super.localName, {
     required TfArg<String> location,
@@ -52,6 +49,9 @@ final class GoogleNetworkSecurityInterceptDeploymentGroup extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType =
+      'google_network_security_intercept_deployment_group';
 
   @override
   Set<String> get sensitiveFields =>

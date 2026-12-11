@@ -8,9 +8,6 @@ const Set<String> _azurermVirtualMachineGalleryApplicationAssignmentSensitive =
 
 /// Factory wrapper for `azurerm_virtual_machine_gallery_application_assignment`.
 final class AzurermVirtualMachineGalleryApplicationAssignment extends Resource {
-  static const String tfType =
-      'azurerm_virtual_machine_gallery_application_assignment';
-
   AzurermVirtualMachineGalleryApplicationAssignment(
     super.localName, {
     TfArg<String>? configurationBlobUri,
@@ -32,6 +29,9 @@ final class AzurermVirtualMachineGalleryApplicationAssignment extends Resource {
            'virtual_machine_id': virtualMachineId,
          },
        );
+
+  static const String tfType =
+      'azurerm_virtual_machine_gallery_application_assignment';
 
   @override
   Set<String> get sensitiveFields =>

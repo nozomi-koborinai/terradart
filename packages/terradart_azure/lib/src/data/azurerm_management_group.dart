@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../management/azurerm_management_group.dart';
 
 /// Sensitive field paths for `azurerm_management_group`.
@@ -81,8 +82,6 @@ final class DataManagementGroupIdentifierName
 /// Use this data source to access information about an existing Management
 /// Group.
 final class DataAzurermManagementGroup extends Data {
-  static const String tfType = 'azurerm_management_group';
-
   DataAzurermManagementGroup(
     super.localName, {
     required DataManagementGroupIdentifier identifier,
@@ -91,13 +90,14 @@ final class DataAzurermManagementGroup extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {...identifier.argMap});
 
+  static const String tfType = 'azurerm_management_group';
+
   @override
   Set<String> get sensitiveFields => _azurermManagementGroupSensitive;
 
   /// A reference to the `azurerm_management_group` this data source reads, for
   /// arguments typed `RefTo<AzurermManagementGroup>`.
-  RefTo<AzurermManagementGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermManagementGroup> get ref => refAs<AzurermManagementGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -54,8 +54,6 @@ extension type const SfnActivityType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_sfn_activity`.
 final class AwsSfnActivity extends Resource {
-  static const String tfType = 'aws_sfn_activity';
-
   AwsSfnActivity(
     super.localName, {
     required TfArg<String> name,
@@ -78,6 +76,8 @@ final class AwsSfnActivity extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_sfn_activity';
 
   @override
   Set<String> get sensitiveFields => _awsSfnActivitySensitive;

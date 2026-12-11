@@ -10,8 +10,6 @@ const Set<String> _googleVmwareengineNsxCredentialsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleVmwareengineNsxCredentials extends Data {
-  static const String tfType = 'google_vmwareengine_nsx_credentials';
-
   DataGoogleVmwareengineNsxCredentials(
     super.localName, {
     required TfArg<String> parent,
@@ -19,6 +17,8 @@ final class DataGoogleVmwareengineNsxCredentials extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'parent': parent});
+
+  static const String tfType = 'google_vmwareengine_nsx_credentials';
 
   @override
   Set<String> get sensitiveFields => _googleVmwareengineNsxCredentialsSensitive;

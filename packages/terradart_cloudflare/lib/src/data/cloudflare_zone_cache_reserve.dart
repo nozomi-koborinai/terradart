@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zone/cloudflare_zone_cache_reserve.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
+import '../zone/cloudflare_zone_cache_reserve.dart';
 
 /// Sensitive field paths for `cloudflare_zone_cache_reserve`.
 const Set<String> _cloudflareZoneCacheReserveSensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _cloudflareZoneCacheReserveSensitive = <String>{};
 ///
 /// - `Zone Read` - `Zone Settings Read` - `Zone Settings Write` - `Zone Write`
 final class DataCloudflareZoneCacheReserve extends Data {
-  static const String tfType = 'cloudflare_zone_cache_reserve';
-
   DataCloudflareZoneCacheReserve(
     super.localName, {
     RefTo<CloudflareZone>? zoneId,
@@ -26,13 +25,15 @@ final class DataCloudflareZoneCacheReserve extends Data {
          argMap: {'zone_id': ?zoneId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_zone_cache_reserve';
+
   @override
   Set<String> get sensitiveFields => _cloudflareZoneCacheReserveSensitive;
 
   /// A reference to the `cloudflare_zone_cache_reserve` this data source reads, for
   /// arguments typed `RefTo<CloudflareZoneCacheReserve>`.
   RefTo<CloudflareZoneCacheReserve> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZoneCacheReserve>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

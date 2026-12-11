@@ -180,8 +180,6 @@ final class NetworkServicesGatewayPortsChoice
 /// Enable `networkservices.googleapis.com` before apply. SWG also needs
 /// network/subnetwork (+ certificates).
 final class GoogleNetworkServicesGateway extends Resource {
-  static const String tfType = 'google_network_services_gateway';
-
   GoogleNetworkServicesGateway(
     super.localName, {
     required TfArg<String> name,
@@ -230,6 +228,8 @@ final class GoogleNetworkServicesGateway extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_services_gateway';
 
   @override
   Set<String> get sensitiveFields => _googleNetworkServicesGatewaySensitive;

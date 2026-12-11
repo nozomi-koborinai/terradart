@@ -45,9 +45,6 @@ extension type const ComputeRegionHealthAggregationPolicyType._(TfArg<String> _)
 /// [GoogleComputeRegionHealthSource] / composite health checks. For regional
 /// resources set [policyType] to `BACKEND_SERVICE_POLICY`.
 final class GoogleComputeRegionHealthAggregationPolicy extends Resource {
-  static const String tfType =
-      'google_compute_region_health_aggregation_policy';
-
   GoogleComputeRegionHealthAggregationPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -75,6 +72,9 @@ final class GoogleComputeRegionHealthAggregationPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_compute_region_health_aggregation_policy';
 
   @override
   Set<String> get sensitiveFields =>

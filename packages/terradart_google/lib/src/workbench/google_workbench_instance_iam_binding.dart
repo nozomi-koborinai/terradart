@@ -43,8 +43,6 @@ final class WorkbenchInstanceIamBindingCondition {
 /// [GoogleWorkbenchInstanceIamMember] for additive grants. Deferred with
 /// the never_apply Workbench instance (no apply-smoke quickstart).
 final class GoogleWorkbenchInstanceIamBinding extends Resource {
-  static const String tfType = 'google_workbench_instance_iam_binding';
-
   GoogleWorkbenchInstanceIamBinding(
     super.localName, {
     required RefTo<GoogleWorkbenchInstance> instance,
@@ -69,6 +67,8 @@ final class GoogleWorkbenchInstanceIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_workbench_instance_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

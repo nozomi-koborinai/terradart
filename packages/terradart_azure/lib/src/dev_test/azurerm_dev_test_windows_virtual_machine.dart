@@ -105,8 +105,6 @@ extension type const DevTestWindowsVirtualMachineProtocol._(TfArg<String> _)
 ///
 /// Manages a Windows Virtual Machine within a Dev Test Lab.
 final class AzurermDevTestWindowsVirtualMachine extends Resource {
-  static const String tfType = 'azurerm_dev_test_windows_virtual_machine';
-
   AzurermDevTestWindowsVirtualMachine(
     super.localName, {
     TfArg<bool>? allowClaim,
@@ -156,6 +154,8 @@ final class AzurermDevTestWindowsVirtualMachine extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_dev_test_windows_virtual_machine';
 
   @override
   Set<String> get sensitiveFields =>

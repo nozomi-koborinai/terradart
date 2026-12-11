@@ -25,8 +25,6 @@ extension type const OriginCloudRegionVendor._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_origin_cloud_region`.
 final class CloudflareOriginCloudRegion extends Resource {
-  static const String tfType = 'cloudflare_origin_cloud_region';
-
   CloudflareOriginCloudRegion(
     super.localName, {
     required TfArg<String> originIp,
@@ -46,6 +44,8 @@ final class CloudflareOriginCloudRegion extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_origin_cloud_region';
 
   @override
   Set<String> get sensitiveFields => _cloudflareOriginCloudRegionSensitive;

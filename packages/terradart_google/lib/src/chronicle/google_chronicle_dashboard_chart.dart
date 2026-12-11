@@ -876,8 +876,6 @@ class ChronicleDashboardChartQuery {
 /// [ChronicleDashboardChartLayout], [ChronicleDashboardChartSpec], and
 /// [ChronicleDashboardChartQuery] for the nested blocks.
 final class GoogleChronicleDashboardChart extends Resource {
-  static const String tfType = 'google_chronicle_dashboard_chart';
-
   GoogleChronicleDashboardChart(
     super.localName, {
     required TfArg<String> location,
@@ -907,6 +905,8 @@ final class GoogleChronicleDashboardChart extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_dashboard_chart';
 
   @override
   Set<String> get sensitiveFields => _googleChronicleDashboardChartSensitive;

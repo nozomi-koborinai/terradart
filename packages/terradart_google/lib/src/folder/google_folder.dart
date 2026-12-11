@@ -14,8 +14,6 @@ const Set<String> _googleFolderSensitive = <String>{};
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleFolder extends Resource {
-  static const String tfType = 'google_folder';
-
   GoogleFolder(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -37,6 +35,8 @@ final class GoogleFolder extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'google_folder';
 
   @override
   Set<String> get sensitiveFields => _googleFolderSensitive;

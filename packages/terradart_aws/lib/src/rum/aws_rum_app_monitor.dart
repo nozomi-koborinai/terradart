@@ -169,8 +169,6 @@ extension type const RumAppMonitorStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_rum_app_monitor`.
 final class AwsRumAppMonitor extends Resource {
-  static const String tfType = 'aws_rum_app_monitor';
-
   AwsRumAppMonitor(
     super.localName, {
     TfArg<bool>? cwLogEnabled,
@@ -200,6 +198,8 @@ final class AwsRumAppMonitor extends Resource {
              'custom_events': TfArg.literal(customEvents.encode()),
          },
        );
+
+  static const String tfType = 'aws_rum_app_monitor';
 
   @override
   Set<String> get sensitiveFields => _awsRumAppMonitorSensitive;

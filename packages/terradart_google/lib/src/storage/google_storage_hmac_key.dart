@@ -40,8 +40,6 @@ extension type const StorageHmacKeyState._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleStorageHmacKey extends Resource {
-  static const String tfType = 'google_storage_hmac_key';
-
   GoogleStorageHmacKey(
     super.localName, {
     required RefTo<GoogleServiceAccount> serviceAccountEmail,
@@ -59,6 +57,8 @@ final class GoogleStorageHmacKey extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_storage_hmac_key';
 
   @override
   Set<String> get sensitiveFields => _googleStorageHmacKeySensitive;

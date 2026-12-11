@@ -7,8 +7,6 @@ const Set<String> _awsMacie2OrganizationConfigurationSensitive = <String>{};
 
 /// Factory wrapper for `aws_macie2_organization_configuration`.
 final class AwsMacie2OrganizationConfiguration extends Resource {
-  static const String tfType = 'aws_macie2_organization_configuration';
-
   AwsMacie2OrganizationConfiguration(
     super.localName, {
     required TfArg<bool> autoEnable,
@@ -21,6 +19,8 @@ final class AwsMacie2OrganizationConfiguration extends Resource {
          terraformType: tfType,
          argMap: {'auto_enable': autoEnable, 'region': ?region},
        );
+
+  static const String tfType = 'aws_macie2_organization_configuration';
 
   @override
   Set<String> get sensitiveFields =>

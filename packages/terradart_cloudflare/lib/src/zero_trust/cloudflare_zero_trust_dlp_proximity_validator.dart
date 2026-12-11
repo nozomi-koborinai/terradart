@@ -62,8 +62,6 @@ extension type const ZeroTrustDlpProximityValidatorWeight._(TfArg<String> _)
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustDlpProximityValidator extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_dlp_proximity_validator';
-
   CloudflareZeroTrustDlpProximityValidator(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -81,6 +79,8 @@ final class CloudflareZeroTrustDlpProximityValidator extends Resource {
            'words': TfArg.literal([for (final e in words) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_dlp_proximity_validator';
 
   @override
   Set<String> get sensitiveFields =>

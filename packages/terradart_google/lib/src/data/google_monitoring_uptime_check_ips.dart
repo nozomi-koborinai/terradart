@@ -10,14 +10,14 @@ const Set<String> _googleMonitoringUptimeCheckIpsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleMonitoringUptimeCheckIps extends Data {
-  static const String tfType = 'google_monitoring_uptime_check_ips';
-
   DataGoogleMonitoringUptimeCheckIps(
     super.localName, {
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {});
+
+  static const String tfType = 'google_monitoring_uptime_check_ips';
 
   @override
   Set<String> get sensitiveFields => _googleMonitoringUptimeCheckIpsSensitive;

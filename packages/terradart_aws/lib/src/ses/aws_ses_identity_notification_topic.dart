@@ -38,8 +38,6 @@ extension type const SesIdentityNotificationTopicNotificationType._(
 
 /// Factory wrapper for `aws_ses_identity_notification_topic`.
 final class AwsSesIdentityNotificationTopic extends Resource {
-  static const String tfType = 'aws_ses_identity_notification_topic';
-
   AwsSesIdentityNotificationTopic(
     super.localName, {
     required TfArg<String> identity,
@@ -61,6 +59,8 @@ final class AwsSesIdentityNotificationTopic extends Resource {
            'topic_arn': ?topicArn?.encodeAs('arn'),
          },
        );
+
+  static const String tfType = 'aws_ses_identity_notification_topic';
 
   @override
   Set<String> get sensitiveFields => _awsSesIdentityNotificationTopicSensitive;

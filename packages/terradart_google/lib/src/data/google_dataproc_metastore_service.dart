@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dataproc/google_dataproc_metastore_service.dart';
 
 /// Sensitive field paths for `google_dataproc_metastore_service`.
@@ -11,8 +12,6 @@ const Set<String> _googleDataprocMetastoreServiceSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleDataprocMetastoreService extends Data {
-  static const String tfType = 'google_dataproc_metastore_service';
-
   DataGoogleDataprocMetastoreService(
     super.localName, {
     required TfArg<String> location,
@@ -30,13 +29,15 @@ final class DataGoogleDataprocMetastoreService extends Data {
          },
        );
 
+  static const String tfType = 'google_dataproc_metastore_service';
+
   @override
   Set<String> get sensitiveFields => _googleDataprocMetastoreServiceSensitive;
 
   /// A reference to the `google_dataproc_metastore_service` this data source reads, for
   /// arguments typed `RefTo<GoogleDataprocMetastoreService>`.
   RefTo<GoogleDataprocMetastoreService> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleDataprocMetastoreService>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

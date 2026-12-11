@@ -199,8 +199,6 @@ extension type const BigqueryCapacityCommitmentEdition._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleBigqueryCapacityCommitment extends Resource {
-  static const String tfType = 'google_bigquery_capacity_commitment';
-
   GoogleBigqueryCapacityCommitment(
     super.localName, {
     required TfArg<String> capacityCommitmentId,
@@ -229,6 +227,8 @@ final class GoogleBigqueryCapacityCommitment extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_bigquery_capacity_commitment';
 
   @override
   Set<String> get sensitiveFields => _googleBigqueryCapacityCommitmentSensitive;

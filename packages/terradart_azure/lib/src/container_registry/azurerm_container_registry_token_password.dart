@@ -35,8 +35,6 @@ final class ContainerRegistryTokenPasswordPassword2 {
 
 /// Factory wrapper for `azurerm_container_registry_token_password`.
 final class AzurermContainerRegistryTokenPassword extends Resource {
-  static const String tfType = 'azurerm_container_registry_token_password';
-
   AzurermContainerRegistryTokenPassword(
     super.localName, {
     required TfArg<String> containerRegistryTokenId,
@@ -55,6 +53,8 @@ final class AzurermContainerRegistryTokenPassword extends Resource {
              'password2': TfArg.literal(password2.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_container_registry_token_password';
 
   @override
   Set<String> get sensitiveFields =>

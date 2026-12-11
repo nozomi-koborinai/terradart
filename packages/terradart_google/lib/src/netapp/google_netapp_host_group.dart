@@ -48,8 +48,6 @@ extension type const NetappHostGroupType._(TfArg<String> _)
 /// only — deferred with the never_apply NetApp pool Wave (no apply-smoke
 /// quickstart).
 final class GoogleNetappHostGroup extends Resource {
-  static const String tfType = 'google_netapp_host_group';
-
   GoogleNetappHostGroup(
     super.localName, {
     required TfArg<String> name,
@@ -79,6 +77,8 @@ final class GoogleNetappHostGroup extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_netapp_host_group';
 
   @override
   Set<String> get sensitiveFields => _googleNetappHostGroupSensitive;

@@ -130,8 +130,6 @@ final class GlueCatalogDatabaseTargetDatabase {
 
 /// Factory wrapper for `aws_glue_catalog_database`.
 final class AwsGlueCatalogDatabase extends Resource {
-  static const String tfType = 'aws_glue_catalog_database';
-
   AwsGlueCatalogDatabase(
     super.localName, {
     TfArg<String>? catalogId,
@@ -169,6 +167,8 @@ final class AwsGlueCatalogDatabase extends Resource {
              'target_database': TfArg.literal(targetDatabase.encode()),
          },
        );
+
+  static const String tfType = 'aws_glue_catalog_database';
 
   @override
   Set<String> get sensitiveFields => _awsGlueCatalogDatabaseSensitive;

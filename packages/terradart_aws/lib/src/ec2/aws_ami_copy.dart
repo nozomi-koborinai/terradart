@@ -30,8 +30,6 @@ final class AmiCopyEphemeralBlockDevice {
 
 /// Factory wrapper for `aws_ami_copy`.
 final class AwsAmiCopy extends Resource {
-  static const String tfType = 'aws_ami_copy';
-
   AwsAmiCopy(
     super.localName, {
     TfArg<String>? deprecationTime,
@@ -73,6 +71,8 @@ final class AwsAmiCopy extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_ami_copy';
 
   @override
   Set<String> get sensitiveFields => _awsAmiCopySensitive;

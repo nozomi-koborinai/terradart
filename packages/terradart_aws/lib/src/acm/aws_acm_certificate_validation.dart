@@ -9,8 +9,6 @@ const Set<String> _awsAcmCertificateValidationSensitive = <String>{};
 
 /// Factory wrapper for `aws_acm_certificate_validation`.
 final class AwsAcmCertificateValidation extends Resource {
-  static const String tfType = 'aws_acm_certificate_validation';
-
   AwsAcmCertificateValidation(
     super.localName, {
     required RefTo<AwsAcmCertificate> certificateArn,
@@ -28,6 +26,8 @@ final class AwsAcmCertificateValidation extends Resource {
            'validation_record_fqdns': ?validationRecordFqdns,
          },
        );
+
+  static const String tfType = 'aws_acm_certificate_validation';
 
   @override
   Set<String> get sensitiveFields => _awsAcmCertificateValidationSensitive;

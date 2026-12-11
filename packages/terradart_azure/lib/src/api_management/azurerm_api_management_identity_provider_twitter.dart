@@ -12,9 +12,6 @@ const Set<String> _azurermApiManagementIdentityProviderTwitterSensitive =
 ///
 /// Manages an API Management Twitter Identity Provider.
 final class AzurermApiManagementIdentityProviderTwitter extends Resource {
-  static const String tfType =
-      'azurerm_api_management_identity_provider_twitter';
-
   AzurermApiManagementIdentityProviderTwitter(
     super.localName, {
     required Sensitive<String> apiKey,
@@ -34,6 +31,9 @@ final class AzurermApiManagementIdentityProviderTwitter extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType =
+      'azurerm_api_management_identity_provider_twitter';
 
   @override
   Set<String> get sensitiveFields =>

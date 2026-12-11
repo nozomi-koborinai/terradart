@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../globalaccelerator/aws_globalaccelerator_accelerator.dart';
 
 /// Sensitive field paths for `aws_globalaccelerator_accelerator`.
@@ -8,8 +9,6 @@ const Set<String> _awsGlobalacceleratorAcceleratorSensitive = <String>{};
 
 /// Factory wrapper for `aws_globalaccelerator_accelerator`.
 final class DataAwsGlobalacceleratorAccelerator extends Data {
-  static const String tfType = 'aws_globalaccelerator_accelerator';
-
   DataAwsGlobalacceleratorAccelerator(
     super.localName, {
     TfArg<String>? arn,
@@ -19,13 +18,15 @@ final class DataAwsGlobalacceleratorAccelerator extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'arn': ?arn, 'name': ?name});
 
+  static const String tfType = 'aws_globalaccelerator_accelerator';
+
   @override
   Set<String> get sensitiveFields => _awsGlobalacceleratorAcceleratorSensitive;
 
   /// A reference to the `aws_globalaccelerator_accelerator` this data source reads, for
   /// arguments typed `RefTo<AwsGlobalacceleratorAccelerator>`.
   RefTo<AwsGlobalacceleratorAccelerator> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsGlobalacceleratorAccelerator>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

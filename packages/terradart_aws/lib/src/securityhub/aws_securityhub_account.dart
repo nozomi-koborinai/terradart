@@ -32,8 +32,6 @@ extension type const SecurityhubAccountControlFindingGenerator._(
 
 /// Factory wrapper for `aws_securityhub_account`.
 final class AwsSecurityhubAccount extends Resource {
-  static const String tfType = 'aws_securityhub_account';
-
   AwsSecurityhubAccount(
     super.localName, {
     TfArg<bool>? autoEnableControls,
@@ -53,6 +51,8 @@ final class AwsSecurityhubAccount extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_securityhub_account';
 
   @override
   Set<String> get sensitiveFields => _awsSecurityhubAccountSensitive;

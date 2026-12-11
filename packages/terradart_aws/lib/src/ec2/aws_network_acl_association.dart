@@ -9,8 +9,6 @@ const Set<String> _awsNetworkAclAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_network_acl_association`.
 final class AwsNetworkAclAssociation extends Resource {
-  static const String tfType = 'aws_network_acl_association';
-
   AwsNetworkAclAssociation(
     super.localName, {
     required TfArg<String> networkAclId,
@@ -28,6 +26,8 @@ final class AwsNetworkAclAssociation extends Resource {
            'subnet_id': subnetId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_network_acl_association';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkAclAssociationSensitive;

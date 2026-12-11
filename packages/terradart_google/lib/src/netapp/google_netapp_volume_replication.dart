@@ -139,8 +139,6 @@ extension type const NetappVolumeReplicationTierAction._(TfArg<String> _)
 /// capacity on a never_apply [GoogleNetappStoragePool]. Debt-only on
 /// `terradart-validate`. **Never** wire into apply-smoke.
 final class GoogleNetappVolumeReplication extends Resource {
-  static const String tfType = 'google_netapp_volume_replication';
-
   GoogleNetappVolumeReplication(
     super.localName, {
     required TfArg<String> name,
@@ -182,6 +180,8 @@ final class GoogleNetappVolumeReplication extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_netapp_volume_replication';
 
   @override
   Set<String> get sensitiveFields => _googleNetappVolumeReplicationSensitive;

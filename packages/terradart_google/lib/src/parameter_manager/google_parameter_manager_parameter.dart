@@ -36,8 +36,6 @@ extension type const ParameterManagerParameterFormat._(TfArg<String> _)
 /// via Cloud KMS, and resource manager tags for fine-grained access control and
 /// organization.
 final class GoogleParameterManagerParameter extends Resource {
-  static const String tfType = 'google_parameter_manager_parameter';
-
   GoogleParameterManagerParameter(
     super.localName, {
     required TfArg<String> parameterId,
@@ -61,6 +59,8 @@ final class GoogleParameterManagerParameter extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_parameter_manager_parameter';
 
   @override
   Set<String> get sensitiveFields => _googleParameterManagerParameterSensitive;

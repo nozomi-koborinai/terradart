@@ -60,8 +60,6 @@ final class LexBotAliasLogSettings {
 
 /// Factory wrapper for `aws_lex_bot_alias`.
 final class AwsLexBotAlias extends Resource {
-  static const String tfType = 'aws_lex_bot_alias';
-
   AwsLexBotAlias(
     super.localName, {
     required TfArg<String> botName,
@@ -86,6 +84,8 @@ final class AwsLexBotAlias extends Resource {
              'conversation_logs': TfArg.literal(conversationLogs.encode()),
          },
        );
+
+  static const String tfType = 'aws_lex_bot_alias';
 
   @override
   Set<String> get sensitiveFields => _awsLexBotAliasSensitive;

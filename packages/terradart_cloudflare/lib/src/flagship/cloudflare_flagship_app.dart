@@ -13,8 +13,6 @@ const Set<String> _cloudflareFlagshipAppSensitive = <String>{};
 ///
 /// - `Flagship Read` - `Flagship Write`
 final class CloudflareFlagshipApp extends Resource {
-  static const String tfType = 'cloudflare_flagship_app';
-
   CloudflareFlagshipApp(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -27,6 +25,8 @@ final class CloudflareFlagshipApp extends Resource {
          terraformType: tfType,
          argMap: {'account_id': accountId.encodeAs('id'), 'name': name},
        );
+
+  static const String tfType = 'cloudflare_flagship_app';
 
   @override
   Set<String> get sensitiveFields => _cloudflareFlagshipAppSensitive;

@@ -810,8 +810,6 @@ final class AlloydbClusterSecondaryConfig {
 /// );
 /// ```
 final class GoogleAlloydbCluster extends Resource {
-  static const String tfType = 'google_alloydb_cluster';
-
   GoogleAlloydbCluster(
     super.localName, {
     required TfArg<String> clusterId,
@@ -882,6 +880,8 @@ final class GoogleAlloydbCluster extends Resource {
              'secondary_config': TfArg.literal(secondaryConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_alloydb_cluster';
 
   @override
   Set<String> get sensitiveFields => _googleAlloydbClusterSensitive;

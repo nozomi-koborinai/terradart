@@ -13,8 +13,6 @@ const Set<String> _googleVertexAiSemanticGovernancePolicySensitive = <String>{};
 /// (`google_vertex_ai_semantic_governance_policy_engine`) in the same project
 /// and region.
 final class GoogleVertexAiSemanticGovernancePolicy extends Resource {
-  static const String tfType = 'google_vertex_ai_semantic_governance_policy';
-
   GoogleVertexAiSemanticGovernancePolicy(
     super.localName, {
     required TfArg<String> agent,
@@ -46,6 +44,8 @@ final class GoogleVertexAiSemanticGovernancePolicy extends Resource {
            'mcp_tools': ?mcpTools,
          },
        );
+
+  static const String tfType = 'google_vertex_ai_semantic_governance_policy';
 
   @override
   Set<String> get sensitiveFields =>

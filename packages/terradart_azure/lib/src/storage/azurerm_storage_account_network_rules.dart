@@ -83,8 +83,6 @@ final class StorageAccountNetworkRulesPrivateLinkAccess {
 ///
 /// Manages network rules inside of an Azure Storage Account.
 final class AzurermStorageAccountNetworkRules extends Resource {
-  static const String tfType = 'azurerm_storage_account_network_rules';
-
   AzurermStorageAccountNetworkRules(
     super.localName, {
     EnumList<StorageAccountNetworkRulesBypass>? bypass,
@@ -111,6 +109,8 @@ final class AzurermStorageAccountNetworkRules extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_storage_account_network_rules';
 
   @override
   Set<String> get sensitiveFields =>

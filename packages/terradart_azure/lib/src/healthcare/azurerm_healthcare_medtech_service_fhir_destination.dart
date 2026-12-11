@@ -40,9 +40,6 @@ extension type const HealthcareMedtechServiceFhirDestinationIdentityResolutionTy
 ///
 /// Manages a Healthcare Med Tech Service Fhir Destination.
 final class AzurermHealthcareMedtechServiceFhirDestination extends Resource {
-  static const String tfType =
-      'azurerm_healthcare_medtech_service_fhir_destination';
-
   AzurermHealthcareMedtechServiceFhirDestination(
     super.localName, {
     required TfArg<String> destinationFhirMappingJson,
@@ -68,6 +65,9 @@ final class AzurermHealthcareMedtechServiceFhirDestination extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType =
+      'azurerm_healthcare_medtech_service_fhir_destination';
 
   @override
   Set<String> get sensitiveFields =>

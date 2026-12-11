@@ -7,8 +7,6 @@ const Set<String> _azurermSentinelDataConnectorIotSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_sentinel_data_connector_iot`.
 final class AzurermSentinelDataConnectorIot extends Resource {
-  static const String tfType = 'azurerm_sentinel_data_connector_iot';
-
   AzurermSentinelDataConnectorIot(
     super.localName, {
     required TfArg<String> logAnalyticsWorkspaceId,
@@ -26,6 +24,8 @@ final class AzurermSentinelDataConnectorIot extends Resource {
            'subscription_id': ?subscriptionId,
          },
        );
+
+  static const String tfType = 'azurerm_sentinel_data_connector_iot';
 
   @override
   Set<String> get sensitiveFields => _azurermSentinelDataConnectorIotSensitive;

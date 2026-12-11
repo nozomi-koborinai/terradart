@@ -21,8 +21,6 @@ const Set<String> _googleChronicleDataAccessLabelSensitive = <String>{};
 ///
 /// Enable `chronicle.googleapis.com` before apply. [udmQuery] is required.
 final class GoogleChronicleDataAccessLabel extends Resource {
-  static const String tfType = 'google_chronicle_data_access_label';
-
   GoogleChronicleDataAccessLabel(
     super.localName, {
     required TfArg<String> dataAccessLabelId,
@@ -48,6 +46,8 @@ final class GoogleChronicleDataAccessLabel extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_data_access_label';
 
   @override
   Set<String> get sensitiveFields => _googleChronicleDataAccessLabelSensitive;

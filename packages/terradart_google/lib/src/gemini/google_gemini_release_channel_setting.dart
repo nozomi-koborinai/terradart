@@ -34,8 +34,6 @@ extension type const GeminiReleaseChannelSettingReleaseChannel._(
 ///
 /// The resource for managing ReleaseChannel settings for Admin Control.
 final class GoogleGeminiReleaseChannelSetting extends Resource {
-  static const String tfType = 'google_gemini_release_channel_setting';
-
   GoogleGeminiReleaseChannelSetting(
     super.localName, {
     required TfArg<String> releaseChannelSettingId,
@@ -57,6 +55,8 @@ final class GoogleGeminiReleaseChannelSetting extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gemini_release_channel_setting';
 
   @override
   Set<String> get sensitiveFields =>

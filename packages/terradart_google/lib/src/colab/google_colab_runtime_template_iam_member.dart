@@ -40,8 +40,6 @@ final class ColabRuntimeTemplateIamMemberCondition {
 /// [GoogleColabRuntimeTemplate]. Prefer an in-stack service account for
 /// apply-smoke (placeholder identities fail at apply).
 final class GoogleColabRuntimeTemplateIamMember extends Resource {
-  static const String tfType = 'google_colab_runtime_template_iam_member';
-
   GoogleColabRuntimeTemplateIamMember(
     super.localName, {
     required RefTo<GoogleColabRuntimeTemplate> runtimeTemplate,
@@ -66,6 +64,8 @@ final class GoogleColabRuntimeTemplateIamMember extends Resource {
            'project': ?(project ?? runtimeTemplate.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_colab_runtime_template_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

@@ -7,8 +7,6 @@ const Set<String> _azurermStreamAnalyticsOutputPowerbiSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_stream_analytics_output_powerbi`.
 final class AzurermStreamAnalyticsOutputPowerbi extends Resource {
-  static const String tfType = 'azurerm_stream_analytics_output_powerbi';
-
   AzurermStreamAnalyticsOutputPowerbi(
     super.localName, {
     required TfArg<String> dataset,
@@ -36,6 +34,8 @@ final class AzurermStreamAnalyticsOutputPowerbi extends Resource {
            'token_user_principal_name': ?tokenUserPrincipalName,
          },
        );
+
+  static const String tfType = 'azurerm_stream_analytics_output_powerbi';
 
   @override
   Set<String> get sensitiveFields =>

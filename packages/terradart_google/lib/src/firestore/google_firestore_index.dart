@@ -411,8 +411,6 @@ final class FirestoreIndexSearchIndexOptions {
 /// different resource (`google_firestore_field`); only composite /
 /// array-contains indexes need an explicit [GoogleFirestoreIndex].
 final class GoogleFirestoreIndex extends Resource {
-  static const String tfType = 'google_firestore_index';
-
   GoogleFirestoreIndex(
     super.localName, {
     required TfArg<String> collection,
@@ -449,6 +447,8 @@ final class GoogleFirestoreIndex extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_firestore_index';
 
   @override
   Set<String> get sensitiveFields => _googleFirestoreIndexSensitive;

@@ -31,8 +31,6 @@ final class OsisPipelineEndpointVpcOptions {
 
 /// Factory wrapper for `aws_osis_pipeline_endpoint`.
 final class AwsOsisPipelineEndpoint extends Resource {
-  static const String tfType = 'aws_osis_pipeline_endpoint';
-
   AwsOsisPipelineEndpoint(
     super.localName, {
     required TfArg<String> pipelineArn,
@@ -53,6 +51,8 @@ final class AwsOsisPipelineEndpoint extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_osis_pipeline_endpoint';
 
   @override
   Set<String> get sensitiveFields => _awsOsisPipelineEndpointSensitive;

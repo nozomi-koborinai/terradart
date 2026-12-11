@@ -7,8 +7,6 @@ const Set<String> _awsVpnGatewayRoutePropagationSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpn_gateway_route_propagation`.
 final class AwsVpnGatewayRoutePropagation extends Resource {
-  static const String tfType = 'aws_vpn_gateway_route_propagation';
-
   AwsVpnGatewayRoutePropagation(
     super.localName, {
     TfArg<String>? region,
@@ -26,6 +24,8 @@ final class AwsVpnGatewayRoutePropagation extends Resource {
            'vpn_gateway_id': vpnGatewayId,
          },
        );
+
+  static const String tfType = 'aws_vpn_gateway_route_propagation';
 
   @override
   Set<String> get sensitiveFields => _awsVpnGatewayRoutePropagationSensitive;

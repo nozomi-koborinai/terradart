@@ -7,8 +7,6 @@ const Set<String> _awsAppsyncDomainNameSensitive = <String>{};
 
 /// Factory wrapper for `aws_appsync_domain_name`.
 final class AwsAppsyncDomainName extends Resource {
-  static const String tfType = 'aws_appsync_domain_name';
-
   AwsAppsyncDomainName(
     super.localName, {
     required TfArg<String> certificateArn,
@@ -28,6 +26,8 @@ final class AwsAppsyncDomainName extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_appsync_domain_name';
 
   @override
   Set<String> get sensitiveFields => _awsAppsyncDomainNameSensitive;

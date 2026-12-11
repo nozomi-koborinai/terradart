@@ -14,8 +14,6 @@ const Set<String> _cloudflareStreamCaptionLanguageSensitive = <String>{};
 /// - `AI Search Index Engine` - `Stream Metadata Read` - `Stream Read` -
 /// `Stream Write`
 final class CloudflareStreamCaptionLanguage extends Resource {
-  static const String tfType = 'cloudflare_stream_caption_language';
-
   CloudflareStreamCaptionLanguage(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -35,6 +33,8 @@ final class CloudflareStreamCaptionLanguage extends Resource {
            'language': language,
          },
        );
+
+  static const String tfType = 'cloudflare_stream_caption_language';
 
   @override
   Set<String> get sensitiveFields => _cloudflareStreamCaptionLanguageSensitive;

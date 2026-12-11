@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../elastic_beanstalk/aws_elastic_beanstalk_application.dart';
 
 /// Sensitive field paths for `aws_elastic_beanstalk_application`.
@@ -8,8 +9,6 @@ const Set<String> _awsElasticBeanstalkApplicationSensitive = <String>{};
 
 /// Factory wrapper for `aws_elastic_beanstalk_application`.
 final class DataAwsElasticBeanstalkApplication extends Data {
-  static const String tfType = 'aws_elastic_beanstalk_application';
-
   DataAwsElasticBeanstalkApplication(
     super.localName, {
     required TfArg<String> name,
@@ -19,13 +18,15 @@ final class DataAwsElasticBeanstalkApplication extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name, 'region': ?region});
 
+  static const String tfType = 'aws_elastic_beanstalk_application';
+
   @override
   Set<String> get sensitiveFields => _awsElasticBeanstalkApplicationSensitive;
 
   /// A reference to the `aws_elastic_beanstalk_application` this data source reads, for
   /// arguments typed `RefTo<AwsElasticBeanstalkApplication>`.
   RefTo<AwsElasticBeanstalkApplication> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsElasticBeanstalkApplication>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -32,8 +32,6 @@ extension type const VpcEndpointServiceSupportedIpAddressTypes._(
 
 /// Factory wrapper for `aws_vpc_endpoint_service`.
 final class AwsVpcEndpointService extends Resource {
-  static const String tfType = 'aws_vpc_endpoint_service';
-
   AwsVpcEndpointService(
     super.localName, {
     required TfArg<bool> acceptanceRequired,
@@ -64,6 +62,8 @@ final class AwsVpcEndpointService extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_vpc_endpoint_service';
 
   @override
   Set<String> get sensitiveFields => _awsVpcEndpointServiceSensitive;

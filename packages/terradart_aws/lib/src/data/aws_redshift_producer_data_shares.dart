@@ -7,8 +7,6 @@ const Set<String> _awsRedshiftProducerDataSharesSensitive = <String>{};
 
 /// Factory wrapper for `aws_redshift_producer_data_shares`.
 final class DataAwsRedshiftProducerDataShares extends Data {
-  static const String tfType = 'aws_redshift_producer_data_shares';
-
   DataAwsRedshiftProducerDataShares(
     super.localName, {
     required TfArg<String> producerArn,
@@ -25,6 +23,8 @@ final class DataAwsRedshiftProducerDataShares extends Data {
            'status': ?status,
          },
        );
+
+  static const String tfType = 'aws_redshift_producer_data_shares';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftProducerDataSharesSensitive;

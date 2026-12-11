@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../lambdaweb/aws_lambdaweb_function_endpoint.dart';
+
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+import '../lambdaweb/aws_lambdaweb_function_endpoint.dart';
 
 /// Sensitive field paths for `aws_lambdaweb_function_endpoint`.
 const Set<String> _awsLambdawebFunctionEndpointSensitive = <String>{};
 
 /// Factory wrapper for `aws_lambdaweb_function_endpoint`.
 final class DataAwsLambdawebFunctionEndpoint extends Data {
-  static const String tfType = 'aws_lambdaweb_function_endpoint';
-
   DataAwsLambdawebFunctionEndpoint(
     super.localName, {
     required TfArg<String> endpointName,
@@ -28,13 +27,15 @@ final class DataAwsLambdawebFunctionEndpoint extends Data {
          },
        );
 
+  static const String tfType = 'aws_lambdaweb_function_endpoint';
+
   @override
   Set<String> get sensitiveFields => _awsLambdawebFunctionEndpointSensitive;
 
   /// A reference to the `aws_lambdaweb_function_endpoint` this data source reads, for
   /// arguments typed `RefTo<AwsLambdawebFunctionEndpoint>`.
   RefTo<AwsLambdawebFunctionEndpoint> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsLambdawebFunctionEndpoint>();
 
   /// Reference to `arn` attribute.
   TfRef<String> get arn => TfRef.attribute<String>(this, 'arn');

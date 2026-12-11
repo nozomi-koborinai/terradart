@@ -1366,8 +1366,6 @@ final class WorkersScriptTailConsumers {
 /// Editor` - `Workers Admin` - `Workers Content Read-Only` - `Workers Editor` -
 /// `Workers Tail Read`
 final class CloudflareWorkersScript extends Resource {
-  static const String tfType = 'cloudflare_workers_script';
-
   CloudflareWorkersScript(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -1454,6 +1452,8 @@ final class CloudflareWorkersScript extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'cloudflare_workers_script';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWorkersScriptSensitive;

@@ -2333,8 +2333,6 @@ final class ContainerNodePoolStandardRolloutPolicy {
 /// );
 /// ```
 final class GoogleContainerNodePool extends Resource {
-  static const String tfType = 'google_container_node_pool';
-
   GoogleContainerNodePool(
     super.localName, {
     required RefTo<GoogleContainerCluster> cluster,
@@ -2406,6 +2404,8 @@ final class GoogleContainerNodePool extends Resource {
              'upgrade_settings': TfArg.literal(upgradeSettings.encode()),
          },
        );
+
+  static const String tfType = 'google_container_node_pool';
 
   @override
   Set<String> get sensitiveFields => _googleContainerNodePoolSensitive;

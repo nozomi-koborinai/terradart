@@ -41,8 +41,6 @@ final class ClouddeployTargetIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleClouddeployTargetIamMember] for additive grants.
 final class GoogleClouddeployTargetIamBinding extends Resource {
-  static const String tfType = 'google_clouddeploy_target_iam_binding';
-
   GoogleClouddeployTargetIamBinding(
     super.localName, {
     required RefTo<GoogleClouddeployTarget> target,
@@ -67,6 +65,8 @@ final class GoogleClouddeployTargetIamBinding extends Resource {
            'project': ?(project ?? target.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_clouddeploy_target_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

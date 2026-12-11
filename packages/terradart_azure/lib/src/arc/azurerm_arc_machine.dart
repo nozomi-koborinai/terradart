@@ -49,8 +49,6 @@ final class ArcMachineIdentity {
 
 /// Factory wrapper for `azurerm_arc_machine`.
 final class AzurermArcMachine extends Resource {
-  static const String tfType = 'azurerm_arc_machine';
-
   AzurermArcMachine(
     super.localName, {
     required ArcMachineKind kind,
@@ -74,6 +72,8 @@ final class AzurermArcMachine extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_arc_machine';
 
   @override
   Set<String> get sensitiveFields => _azurermArcMachineSensitive;

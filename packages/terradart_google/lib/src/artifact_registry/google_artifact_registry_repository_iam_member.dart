@@ -37,8 +37,6 @@ final class ArtifactRegistryRepositoryIamMemberCondition {
 
 /// Factory wrapper for `google_artifact_registry_repository_iam_member`.
 final class GoogleArtifactRegistryRepositoryIamMember extends Resource {
-  static const String tfType = 'google_artifact_registry_repository_iam_member';
-
   GoogleArtifactRegistryRepositoryIamMember(
     super.localName, {
     required RefTo<GoogleArtifactRegistryRepository> repository,
@@ -63,6 +61,8 @@ final class GoogleArtifactRegistryRepositoryIamMember extends Resource {
            'project': ?(project ?? repository.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_artifact_registry_repository_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

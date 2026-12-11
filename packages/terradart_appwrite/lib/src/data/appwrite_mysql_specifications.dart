@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../project/appwrite_project.dart' show AppwriteProject;
 
 /// Sensitive field paths for `appwrite_mysql_specifications`.
@@ -13,8 +14,6 @@ const Set<String> _appwriteMysqlSpecificationsSensitive = <String>{};
 /// depends on the organization's billing plan; check `enabled` before using a
 /// slug.
 final class DataAppwriteMysqlSpecifications extends Data {
-  static const String tfType = 'appwrite_mysql_specifications';
-
   DataAppwriteMysqlSpecifications(
     super.localName, {
     RefTo<AppwriteProject>? projectId,
@@ -25,6 +24,8 @@ final class DataAppwriteMysqlSpecifications extends Data {
          terraformType: tfType,
          argMap: {'project_id': ?projectId?.encodeAs('id')},
        );
+
+  static const String tfType = 'appwrite_mysql_specifications';
 
   @override
   Set<String> get sensitiveFields => _appwriteMysqlSpecificationsSensitive;

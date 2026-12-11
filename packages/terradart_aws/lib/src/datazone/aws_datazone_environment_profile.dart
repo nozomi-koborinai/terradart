@@ -25,8 +25,6 @@ final class DatazoneEnvironmentProfileUserParameters {
 
 /// Factory wrapper for `aws_datazone_environment_profile`.
 final class AwsDatazoneEnvironmentProfile extends Resource {
-  static const String tfType = 'aws_datazone_environment_profile';
-
   AwsDatazoneEnvironmentProfile(
     super.localName, {
     TfArg<String>? awsAccountId,
@@ -59,6 +57,8 @@ final class AwsDatazoneEnvironmentProfile extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_datazone_environment_profile';
 
   @override
   Set<String> get sensitiveFields => _awsDatazoneEnvironmentProfileSensitive;

@@ -75,8 +75,6 @@ extension type const MssqlServerSecurityAlertPolicyState._(TfArg<String> _)
 ///
 /// Manages a Security Alert Policy for an MSSQL Server.
 final class AzurermMssqlServerSecurityAlertPolicy extends Resource {
-  static const String tfType = 'azurerm_mssql_server_security_alert_policy';
-
   AzurermMssqlServerSecurityAlertPolicy(
     super.localName, {
     EnumList<MssqlServerSecurityAlertPolicyDisabledAlerts>? disabledAlerts,
@@ -106,6 +104,8 @@ final class AzurermMssqlServerSecurityAlertPolicy extends Resource {
            'storage_endpoint': ?storageEndpoint,
          },
        );
+
+  static const String tfType = 'azurerm_mssql_server_security_alert_policy';
 
   @override
   Set<String> get sensitiveFields =>

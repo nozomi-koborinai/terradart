@@ -253,8 +253,6 @@ final class ComputeVpnTunnelParams {
 /// IPSec VPN tunnel. Use [targetVpnGateway] for classic VPN, or [vpnGateway]
 /// with [peerGcpGateway] / [peerExternalGateway] for HA VPN.
 final class GoogleComputeVpnTunnel extends Resource {
-  static const String tfType = 'google_compute_vpn_tunnel';
-
   GoogleComputeVpnTunnel(
     super.localName, {
     required TfArg<String> name,
@@ -307,6 +305,8 @@ final class GoogleComputeVpnTunnel extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_vpn_tunnel';
 
   @override
   Set<String> get sensitiveFields => _googleComputeVpnTunnelSensitive;

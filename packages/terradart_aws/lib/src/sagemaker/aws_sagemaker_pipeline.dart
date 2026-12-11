@@ -134,8 +134,6 @@ final class SagemakerPipelinePipelineDefinitionS3Location {
 
 /// Factory wrapper for `aws_sagemaker_pipeline`.
 final class AwsSagemakerPipeline extends Resource {
-  static const String tfType = 'aws_sagemaker_pipeline';
-
   AwsSagemakerPipeline(
     super.localName, {
     required SagemakerPipelineDefinition pipelineDefinition,
@@ -166,6 +164,8 @@ final class AwsSagemakerPipeline extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_pipeline';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerPipelineSensitive;

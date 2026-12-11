@@ -9,8 +9,6 @@ const Set<String> _azurermSynapseIntegrationRuntimeAzureSensitive = <String>{};
 ///
 /// Manages a Synapse Azure Integration Runtime.
 final class AzurermSynapseIntegrationRuntimeAzure extends Resource {
-  static const String tfType = 'azurerm_synapse_integration_runtime_azure';
-
   AzurermSynapseIntegrationRuntimeAzure(
     super.localName, {
     TfArg<String>? computeType,
@@ -36,6 +34,8 @@ final class AzurermSynapseIntegrationRuntimeAzure extends Resource {
            'time_to_live_min': ?timeToLiveMin,
          },
        );
+
+  static const String tfType = 'azurerm_synapse_integration_runtime_azure';
 
   @override
   Set<String> get sensitiveFields =>

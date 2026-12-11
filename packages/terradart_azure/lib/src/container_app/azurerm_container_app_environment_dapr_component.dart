@@ -61,9 +61,6 @@ final class ContainerAppEnvironmentDaprComponentSecret {
 
 /// Factory wrapper for `azurerm_container_app_environment_dapr_component`.
 final class AzurermContainerAppEnvironmentDaprComponent extends Resource {
-  static const String tfType =
-      'azurerm_container_app_environment_dapr_component';
-
   AzurermContainerAppEnvironmentDaprComponent(
     super.localName, {
     required TfArg<String> componentType,
@@ -95,6 +92,9 @@ final class AzurermContainerAppEnvironmentDaprComponent extends Resource {
              'secret': TfArg.literal([for (final e in secret) e.encode()]),
          },
        );
+
+  static const String tfType =
+      'azurerm_container_app_environment_dapr_component';
 
   @override
   Set<String> get sensitiveFields =>

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../kms/aws_kms_key.dart' show AwsKmsKey;
 
 /// Sensitive field paths for `aws_kms_public_key`.
@@ -8,8 +9,6 @@ const Set<String> _awsKmsPublicKeySensitive = <String>{};
 
 /// Factory wrapper for `aws_kms_public_key`.
 final class DataAwsKmsPublicKey extends Data {
-  static const String tfType = 'aws_kms_public_key';
-
   DataAwsKmsPublicKey(
     super.localName, {
     TfArg<List<String>>? grantTokens,
@@ -26,6 +25,8 @@ final class DataAwsKmsPublicKey extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_kms_public_key';
 
   @override
   Set<String> get sensitiveFields => _awsKmsPublicKeySensitive;

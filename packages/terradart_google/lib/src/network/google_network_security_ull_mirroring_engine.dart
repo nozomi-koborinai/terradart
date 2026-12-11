@@ -46,8 +46,6 @@ extension type const NetworkSecurityUllMirroringEngineDeletionPolicy._(
 /// [GoogleNetworkSecurityUllMirroringCollector] in the same [location] zone
 /// (e.g. `us-south1-d`).
 final class GoogleNetworkSecurityUllMirroringEngine extends Resource {
-  static const String tfType = 'google_network_security_ull_mirroring_engine';
-
   GoogleNetworkSecurityUllMirroringEngine(
     super.localName, {
     required TfArg<String> location,
@@ -69,6 +67,8 @@ final class GoogleNetworkSecurityUllMirroringEngine extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_security_ull_mirroring_engine';
 
   @override
   Set<String> get sensitiveFields =>

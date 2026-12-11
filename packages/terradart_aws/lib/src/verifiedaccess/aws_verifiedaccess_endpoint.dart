@@ -271,8 +271,6 @@ final class VerifiedaccessEndpointSseSpecification {
 
 /// Factory wrapper for `aws_verifiedaccess_endpoint`.
 final class AwsVerifiedaccessEndpoint extends Resource {
-  static const String tfType = 'aws_verifiedaccess_endpoint';
-
   AwsVerifiedaccessEndpoint(
     super.localName, {
     TfArg<String>? applicationDomain,
@@ -325,6 +323,8 @@ final class AwsVerifiedaccessEndpoint extends Resource {
              'sse_specification': TfArg.literal(sseSpecification.encode()),
          },
        );
+
+  static const String tfType = 'aws_verifiedaccess_endpoint';
 
   @override
   Set<String> get sensitiveFields => _awsVerifiedaccessEndpointSensitive;

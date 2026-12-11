@@ -346,9 +346,6 @@ extension type const DataProtectionBackupPolicyMysqlFlexibleServerWeeksOfMonth._
 /// Factory wrapper for `azurerm_data_protection_backup_policy_mysql_flexible_server`.
 final class AzurermDataProtectionBackupPolicyMysqlFlexibleServer
     extends Resource {
-  static const String tfType =
-      'azurerm_data_protection_backup_policy_mysql_flexible_server';
-
   AzurermDataProtectionBackupPolicyMysqlFlexibleServer(
     super.localName, {
     required TfArg<List<String>> backupRepeatingTimeIntervals,
@@ -379,6 +376,9 @@ final class AzurermDataProtectionBackupPolicyMysqlFlexibleServer
              ]),
          },
        );
+
+  static const String tfType =
+      'azurerm_data_protection_backup_policy_mysql_flexible_server';
 
   @override
   Set<String> get sensitiveFields =>

@@ -19,8 +19,6 @@ const Set<String> _googleComputeRegionCompositeHealthCheckSensitive =
 /// [GoogleComputeRegionHealthSource] results against a regional INTERNAL /
 /// INTERNAL_MANAGED forwarding-rule destination ([healthDestination]).
 final class GoogleComputeRegionCompositeHealthCheck extends Resource {
-  static const String tfType = 'google_compute_region_composite_health_check';
-
   GoogleComputeRegionCompositeHealthCheck(
     super.localName, {
     required TfArg<String> name,
@@ -46,6 +44,8 @@ final class GoogleComputeRegionCompositeHealthCheck extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_region_composite_health_check';
 
   @override
   Set<String> get sensitiveFields =>

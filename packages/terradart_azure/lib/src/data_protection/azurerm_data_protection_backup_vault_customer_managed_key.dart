@@ -9,9 +9,6 @@ const Set<String> _azurermDataProtectionBackupVaultCustomerManagedKeySensitive =
 /// Factory wrapper for `azurerm_data_protection_backup_vault_customer_managed_key`.
 final class AzurermDataProtectionBackupVaultCustomerManagedKey
     extends Resource {
-  static const String tfType =
-      'azurerm_data_protection_backup_vault_customer_managed_key';
-
   AzurermDataProtectionBackupVaultCustomerManagedKey(
     super.localName, {
     required TfArg<String> dataProtectionBackupVaultId,
@@ -27,6 +24,9 @@ final class AzurermDataProtectionBackupVaultCustomerManagedKey
            'key_vault_key_id': keyVaultKeyId,
          },
        );
+
+  static const String tfType =
+      'azurerm_data_protection_backup_vault_customer_managed_key';
 
   @override
   Set<String> get sensitiveFields =>

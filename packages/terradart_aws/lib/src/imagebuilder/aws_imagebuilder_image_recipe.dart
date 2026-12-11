@@ -169,8 +169,6 @@ final class ImagebuilderImageRecipeSystemsManagerAgent {
 
 /// Factory wrapper for `aws_imagebuilder_image_recipe`.
 final class AwsImagebuilderImageRecipe extends Resource {
-  static const String tfType = 'aws_imagebuilder_image_recipe';
-
   AwsImagebuilderImageRecipe(
     super.localName, {
     TfArg<Map<String, String>>? amiTags,
@@ -212,6 +210,8 @@ final class AwsImagebuilderImageRecipe extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_imagebuilder_image_recipe';
 
   @override
   Set<String> get sensitiveFields => _awsImagebuilderImageRecipeSensitive;

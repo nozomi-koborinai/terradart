@@ -454,8 +454,6 @@ final class VirtualNetworkGatewayConnectionTrafficSelectorPolicy {
 ///
 /// Manages a connection in an existing Virtual Network Gateway.
 final class AzurermVirtualNetworkGatewayConnection extends Resource {
-  static const String tfType = 'azurerm_virtual_network_gateway_connection';
-
   AzurermVirtualNetworkGatewayConnection(
     super.localName, {
     Sensitive<String>? authorizationKey,
@@ -524,6 +522,8 @@ final class AzurermVirtualNetworkGatewayConnection extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_virtual_network_gateway_connection';
 
   @override
   Set<String> get sensitiveFields =>

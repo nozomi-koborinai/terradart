@@ -9,8 +9,6 @@ const Set<String> _cloudflareMtlsCertificateSensitive = <String>{'private_key'};
 
 /// Factory wrapper for `cloudflare_mtls_certificate`.
 final class CloudflareMtlsCertificate extends Resource {
-  static const String tfType = 'cloudflare_mtls_certificate';
-
   CloudflareMtlsCertificate(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -32,6 +30,8 @@ final class CloudflareMtlsCertificate extends Resource {
            'private_key': ?privateKey,
          },
        );
+
+  static const String tfType = 'cloudflare_mtls_certificate';
 
   @override
   Set<String> get sensitiveFields => _cloudflareMtlsCertificateSensitive;

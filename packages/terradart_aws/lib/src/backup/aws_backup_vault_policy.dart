@@ -7,8 +7,6 @@ const Set<String> _awsBackupVaultPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_backup_vault_policy`.
 final class AwsBackupVaultPolicy extends Resource {
-  static const String tfType = 'aws_backup_vault_policy';
-
   AwsBackupVaultPolicy(
     super.localName, {
     required TfArg<String> backupVaultName,
@@ -26,6 +24,8 @@ final class AwsBackupVaultPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_backup_vault_policy';
 
   @override
   Set<String> get sensitiveFields => _awsBackupVaultPolicySensitive;

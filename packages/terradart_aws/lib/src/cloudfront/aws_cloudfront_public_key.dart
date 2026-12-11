@@ -75,8 +75,6 @@ final class CloudfrontPublicKeyNamePrefix extends CloudfrontPublicKeyName {
 
 /// Factory wrapper for `aws_cloudfront_public_key`.
 final class AwsCloudfrontPublicKey extends Resource {
-  static const String tfType = 'aws_cloudfront_public_key';
-
   AwsCloudfrontPublicKey(
     super.localName, {
     TfArg<String>? comment,
@@ -94,6 +92,8 @@ final class AwsCloudfrontPublicKey extends Resource {
            ...?name?.argMap,
          },
        );
+
+  static const String tfType = 'aws_cloudfront_public_key';
 
   @override
   Set<String> get sensitiveFields => _awsCloudfrontPublicKeySensitive;

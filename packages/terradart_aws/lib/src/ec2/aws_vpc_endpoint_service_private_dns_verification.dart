@@ -8,9 +8,6 @@ const Set<String> _awsVpcEndpointServicePrivateDnsVerificationSensitive =
 
 /// Factory wrapper for `aws_vpc_endpoint_service_private_dns_verification`.
 final class AwsVpcEndpointServicePrivateDnsVerification extends Resource {
-  static const String tfType =
-      'aws_vpc_endpoint_service_private_dns_verification';
-
   AwsVpcEndpointServicePrivateDnsVerification(
     super.localName, {
     TfArg<String>? region,
@@ -28,6 +25,9 @@ final class AwsVpcEndpointServicePrivateDnsVerification extends Resource {
            'wait_for_verification': ?waitForVerification,
          },
        );
+
+  static const String tfType =
+      'aws_vpc_endpoint_service_private_dns_verification';
 
   @override
   Set<String> get sensitiveFields =>

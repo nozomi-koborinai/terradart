@@ -124,8 +124,6 @@ final class IamFoldersPolicyBindingTargetResource
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleIamFoldersPolicyBinding extends Resource {
-  static const String tfType = 'google_iam_folders_policy_binding';
-
   GoogleIamFoldersPolicyBinding(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
@@ -158,6 +156,8 @@ final class GoogleIamFoldersPolicyBinding extends Resource {
            'target': TfArg.literal(target.encode()),
          },
        );
+
+  static const String tfType = 'google_iam_folders_policy_binding';
 
   @override
   Set<String> get sensitiveFields => _googleIamFoldersPolicyBindingSensitive;

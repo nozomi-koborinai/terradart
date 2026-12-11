@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_ecr_authorization_token.dart'
     show DataAwsEcrAuthorizationToken;
 export 'src/data/aws_ecr_image.dart' show DataAwsEcrImage;

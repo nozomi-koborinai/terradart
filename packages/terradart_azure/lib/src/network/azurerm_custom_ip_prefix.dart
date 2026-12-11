@@ -9,8 +9,6 @@ const Set<String> _azurermCustomIpPrefixSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_custom_ip_prefix`.
 final class AzurermCustomIpPrefix extends Resource {
-  static const String tfType = 'azurerm_custom_ip_prefix';
-
   AzurermCustomIpPrefix(
     super.localName, {
     required TfArg<String> cidr,
@@ -44,6 +42,8 @@ final class AzurermCustomIpPrefix extends Resource {
            'zones': ?zones,
          },
        );
+
+  static const String tfType = 'azurerm_custom_ip_prefix';
 
   @override
   Set<String> get sensitiveFields => _azurermCustomIpPrefixSensitive;

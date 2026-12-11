@@ -104,8 +104,6 @@ extension type const KmsProjectKajPolicyConfigAllowedAccessReasons._(
 /// Platform. Destroying a Terraform-managed ProjectKajPolicyConfig will remove
 /// it from state but *will not delete the resource from Google Cloud Platform.*
 final class GoogleKmsProjectKajPolicyConfig extends Resource {
-  static const String tfType = 'google_kms_project_kaj_policy_config';
-
   GoogleKmsProjectKajPolicyConfig(
     super.localName, {
     TfArg<String>? project,
@@ -125,6 +123,8 @@ final class GoogleKmsProjectKajPolicyConfig extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_kms_project_kaj_policy_config';
 
   @override
   Set<String> get sensitiveFields => _googleKmsProjectKajPolicyConfigSensitive;

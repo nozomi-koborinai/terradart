@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_email_security_allow_policies`.
@@ -91,8 +92,6 @@ extension type const DataEmailSecurityAllowPoliciesPatternType._(
 ///
 /// - `Cloud Email Security: Read` - `Cloud Email Security: Write`
 final class DataCloudflareEmailSecurityAllowPolicies extends Data {
-  static const String tfType = 'cloudflare_email_security_allow_policies';
-
   DataCloudflareEmailSecurityAllowPolicies(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -127,6 +126,8 @@ final class DataCloudflareEmailSecurityAllowPolicies extends Data {
            'verify_sender': ?verifySender,
          },
        );
+
+  static const String tfType = 'cloudflare_email_security_allow_policies';
 
   @override
   Set<String> get sensitiveFields =>

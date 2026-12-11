@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../postgresql/appwrite_postgresql_database.dart';
 import '../project/appwrite_project.dart' show AppwriteProject;
 
@@ -14,8 +15,6 @@ const Set<String> _appwritePostgresqlDatabaseSensitive = <String>{
 ///
 /// Fetches a dedicated Appwrite PostgreSQL database by ID.
 final class DataAppwritePostgresqlDatabase extends Data {
-  static const String tfType = 'appwrite_postgresql_database';
-
   DataAppwritePostgresqlDatabase(
     super.localName, {
     required TfArg<String> id,
@@ -28,13 +27,15 @@ final class DataAppwritePostgresqlDatabase extends Data {
          argMap: {'id': id, 'project_id': ?projectId?.encodeAs('id')},
        );
 
+  static const String tfType = 'appwrite_postgresql_database';
+
   @override
   Set<String> get sensitiveFields => _appwritePostgresqlDatabaseSensitive;
 
   /// A reference to the `appwrite_postgresql_database` this data source reads, for
   /// arguments typed `RefTo<AppwritePostgresqlDatabase>`.
   RefTo<AppwritePostgresqlDatabase> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AppwritePostgresqlDatabase>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

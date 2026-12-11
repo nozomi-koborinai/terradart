@@ -91,8 +91,6 @@ final class KmsGrantConstraints {
 
 /// Factory wrapper for `aws_kms_grant`.
 final class AwsKmsGrant extends Resource {
-  static const String tfType = 'aws_kms_grant';
-
   AwsKmsGrant(
     super.localName, {
     TfArg<List<String>>? grantCreationTokens,
@@ -125,6 +123,8 @@ final class AwsKmsGrant extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_kms_grant';
 
   @override
   Set<String> get sensitiveFields => _awsKmsGrantSensitive;

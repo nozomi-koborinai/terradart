@@ -37,9 +37,6 @@ final class BigqueryDatapolicyDataPolicyIamMemberCondition {
 
 /// Factory wrapper for `google_bigquery_datapolicy_data_policy_iam_member`.
 final class GoogleBigqueryDatapolicyDataPolicyIamMember extends Resource {
-  static const String tfType =
-      'google_bigquery_datapolicy_data_policy_iam_member';
-
   GoogleBigqueryDatapolicyDataPolicyIamMember(
     super.localName, {
     required RefTo<GoogleBigqueryDatapolicyDataPolicy> dataPolicy,
@@ -64,6 +61,9 @@ final class GoogleBigqueryDatapolicyDataPolicyIamMember extends Resource {
            'project': ?(project ?? dataPolicy.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_bigquery_datapolicy_data_policy_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

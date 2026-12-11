@@ -40,8 +40,6 @@ final class DataplexAssetIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleDataplexAssetIamMember] for additive grants.
 final class GoogleDataplexAssetIamBinding extends Resource {
-  static const String tfType = 'google_dataplex_asset_iam_binding';
-
   GoogleDataplexAssetIamBinding(
     super.localName, {
     required RefTo<GoogleDataplexAsset> asset,
@@ -70,6 +68,8 @@ final class GoogleDataplexAssetIamBinding extends Resource {
            'project': ?(project ?? asset.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataplex_asset_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexAssetIamBindingSensitive;

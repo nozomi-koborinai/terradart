@@ -67,8 +67,6 @@ extension type const KustoClusterPrincipalAssignmentRole._(TfArg<String> _)
 ///
 /// Manages a Kusto Cluster Principal Assignment.
 final class AzurermKustoClusterPrincipalAssignment extends Resource {
-  static const String tfType = 'azurerm_kusto_cluster_principal_assignment';
-
   AzurermKustoClusterPrincipalAssignment(
     super.localName, {
     required TfArg<String> clusterName,
@@ -94,6 +92,8 @@ final class AzurermKustoClusterPrincipalAssignment extends Resource {
            'tenant_id': tenantId,
          },
        );
+
+  static const String tfType = 'azurerm_kusto_cluster_principal_assignment';
 
   @override
   Set<String> get sensitiveFields =>

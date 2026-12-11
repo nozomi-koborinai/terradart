@@ -40,8 +40,6 @@ final class IapTunnelDestGroupIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleIapTunnelDestGroupIamMember] for additive grants.
 final class GoogleIapTunnelDestGroupIamBinding extends Resource {
-  static const String tfType = 'google_iap_tunnel_dest_group_iam_binding';
-
   GoogleIapTunnelDestGroupIamBinding(
     super.localName, {
     required RefTo<GoogleIapTunnelDestGroup> destGroup,
@@ -66,6 +64,8 @@ final class GoogleIapTunnelDestGroupIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_iap_tunnel_dest_group_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

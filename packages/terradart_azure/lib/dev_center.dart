@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_dev_center.dart' show DataAzurermDevCenter;
 export 'src/data/azurerm_dev_center_attached_network.dart'
     show DataAzurermDevCenterAttachedNetwork;

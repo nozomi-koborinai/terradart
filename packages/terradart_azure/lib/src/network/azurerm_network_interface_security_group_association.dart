@@ -14,9 +14,6 @@ const Set<String> _azurermNetworkInterfaceSecurityGroupAssociationSensitive =
 /// Manages the association between a Network Interface and a Network Security
 /// Group.
 final class AzurermNetworkInterfaceSecurityGroupAssociation extends Resource {
-  static const String tfType =
-      'azurerm_network_interface_security_group_association';
-
   AzurermNetworkInterfaceSecurityGroupAssociation(
     super.localName, {
     required TfArg<String> networkInterfaceId,
@@ -32,6 +29,9 @@ final class AzurermNetworkInterfaceSecurityGroupAssociation extends Resource {
            'network_security_group_id': networkSecurityGroupId.encodeAs('id'),
          },
        );
+
+  static const String tfType =
+      'azurerm_network_interface_security_group_association';
 
   @override
   Set<String> get sensitiveFields =>

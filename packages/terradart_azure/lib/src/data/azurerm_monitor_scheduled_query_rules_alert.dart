@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../monitor/azurerm_monitor_scheduled_query_rules_alert.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermMonitorScheduledQueryRulesAlertSensitive = <String>{};
 /// Use this data source to access the properties of an AlertingAction scheduled
 /// query rule.
 final class DataAzurermMonitorScheduledQueryRulesAlert extends Data {
-  static const String tfType = 'azurerm_monitor_scheduled_query_rules_alert';
-
   DataAzurermMonitorScheduledQueryRulesAlert(
     super.localName, {
     required TfArg<String> name,
@@ -29,6 +28,8 @@ final class DataAzurermMonitorScheduledQueryRulesAlert extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_monitor_scheduled_query_rules_alert';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermMonitorScheduledQueryRulesAlertSensitive;
@@ -36,7 +37,7 @@ final class DataAzurermMonitorScheduledQueryRulesAlert extends Data {
   /// A reference to the `azurerm_monitor_scheduled_query_rules_alert` this data source reads, for
   /// arguments typed `RefTo<AzurermMonitorScheduledQueryRulesAlert>`.
   RefTo<AzurermMonitorScheduledQueryRulesAlert> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermMonitorScheduledQueryRulesAlert>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

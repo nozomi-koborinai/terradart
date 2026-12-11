@@ -7,8 +7,6 @@ const Set<String> _awsLocationTrackerAssociationsSensitive = <String>{};
 
 /// Factory wrapper for `aws_location_tracker_associations`.
 final class DataAwsLocationTrackerAssociations extends Data {
-  static const String tfType = 'aws_location_tracker_associations';
-
   DataAwsLocationTrackerAssociations(
     super.localName, {
     TfArg<String>? region,
@@ -20,6 +18,8 @@ final class DataAwsLocationTrackerAssociations extends Data {
          terraformType: tfType,
          argMap: {'region': ?region, 'tracker_name': trackerName},
        );
+
+  static const String tfType = 'aws_location_tracker_associations';
 
   @override
   Set<String> get sensitiveFields => _awsLocationTrackerAssociationsSensitive;

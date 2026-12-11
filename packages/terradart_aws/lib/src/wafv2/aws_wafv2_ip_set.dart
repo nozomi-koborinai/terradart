@@ -103,8 +103,6 @@ final class Wafv2IpSetNamePrefix extends Wafv2IpSetName {
 
 /// Factory wrapper for `aws_wafv2_ip_set`.
 final class AwsWafv2IpSet extends Resource {
-  static const String tfType = 'aws_wafv2_ip_set';
-
   AwsWafv2IpSet(
     super.localName, {
     TfArg<List<String>>? addresses,
@@ -130,6 +128,8 @@ final class AwsWafv2IpSet extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_wafv2_ip_set';
 
   @override
   Set<String> get sensitiveFields => _awsWafv2IpSetSensitive;

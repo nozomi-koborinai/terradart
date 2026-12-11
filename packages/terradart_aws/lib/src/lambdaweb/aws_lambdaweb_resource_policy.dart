@@ -7,8 +7,6 @@ const Set<String> _awsLambdawebResourcePolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_lambdaweb_resource_policy`.
 final class AwsLambdawebResourcePolicy extends Resource {
-  static const String tfType = 'aws_lambdaweb_resource_policy';
-
   AwsLambdawebResourcePolicy(
     super.localName, {
     required TfArg<String> policy,
@@ -26,6 +24,8 @@ final class AwsLambdawebResourcePolicy extends Resource {
            'resource_arn': resourceArn,
          },
        );
+
+  static const String tfType = 'aws_lambdaweb_resource_policy';
 
   @override
   Set<String> get sensitiveFields => _awsLambdawebResourcePolicySensitive;

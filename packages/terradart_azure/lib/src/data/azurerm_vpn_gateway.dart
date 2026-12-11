@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../vpn/azurerm_vpn_gateway.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../vpn/azurerm_vpn_gateway.dart';
 
 /// Sensitive field paths for `azurerm_vpn_gateway`.
 const Set<String> _azurermVpnGatewaySensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _azurermVpnGatewaySensitive = <String>{};
 /// Use this data source to access information about an existing VPN Gateway
 /// within a Virtual Hub.
 final class DataAzurermVpnGateway extends Data {
-  static const String tfType = 'azurerm_vpn_gateway';
-
   DataAzurermVpnGateway(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,14 @@ final class DataAzurermVpnGateway extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_vpn_gateway';
+
   @override
   Set<String> get sensitiveFields => _azurermVpnGatewaySensitive;
 
   /// A reference to the `azurerm_vpn_gateway` this data source reads, for
   /// arguments typed `RefTo<AzurermVpnGateway>`.
-  RefTo<AzurermVpnGateway> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermVpnGateway> get ref => refAs<AzurermVpnGateway>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

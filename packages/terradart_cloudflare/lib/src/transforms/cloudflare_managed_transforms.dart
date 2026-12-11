@@ -70,8 +70,6 @@ final class ManagedTransformsManagedResponseHeaders {
 /// `Zone Transform Rules Read` - `Zone Transform Rules Write` - `Zone WAF Read`
 /// - `Zone WAF Write`
 final class CloudflareManagedTransforms extends Resource {
-  static const String tfType = 'cloudflare_managed_transforms';
-
   CloudflareManagedTransforms(
     super.localName, {
     required RefTo<CloudflareZone> zoneId,
@@ -95,6 +93,8 @@ final class CloudflareManagedTransforms extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'cloudflare_managed_transforms';
 
   @override
   Set<String> get sensitiveFields => _cloudflareManagedTransformsSensitive;

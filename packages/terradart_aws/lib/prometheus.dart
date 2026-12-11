@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_prometheus_default_scraper_configuration.dart'
     show DataAwsPrometheusDefaultScraperConfiguration;
 export 'src/data/aws_prometheus_workspace.dart' show DataAwsPrometheusWorkspace;

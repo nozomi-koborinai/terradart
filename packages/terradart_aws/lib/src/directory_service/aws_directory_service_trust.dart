@@ -55,8 +55,6 @@ extension type const DirectoryServiceTrustDirection._(TfArg<String> _)
 
 /// Factory wrapper for `aws_directory_service_trust`.
 final class AwsDirectoryServiceTrust extends Resource {
-  static const String tfType = 'aws_directory_service_trust';
-
   AwsDirectoryServiceTrust(
     super.localName, {
     TfArg<List<String>>? conditionalForwarderIpAddrs,
@@ -87,6 +85,8 @@ final class AwsDirectoryServiceTrust extends Resource {
            'trust_type': ?trustType,
          },
        );
+
+  static const String tfType = 'aws_directory_service_trust';
 
   @override
   Set<String> get sensitiveFields => _awsDirectoryServiceTrustSensitive;

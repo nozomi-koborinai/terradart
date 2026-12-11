@@ -2,7 +2,6 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show GoogleComputeInstance, GoogleKmsCryptoKey;
 
@@ -55,8 +54,6 @@ final class ComputeMachineImageParams {
 /// configuration, metadata, permissions, and data from one or more disks
 /// required to create a Virtual machine (VM) instance.
 final class GoogleComputeMachineImage extends Resource {
-  static const String tfType = 'google_compute_machine_image';
-
   GoogleComputeMachineImage(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -87,6 +84,8 @@ final class GoogleComputeMachineImage extends Resource {
            if (params != null) 'params': TfArg.literal(params.encode()),
          },
        );
+
+  static const String tfType = 'google_compute_machine_image';
 
   @override
   Set<String> get sensitiveFields => _googleComputeMachineImageSensitive;

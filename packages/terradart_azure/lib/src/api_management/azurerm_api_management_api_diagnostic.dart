@@ -285,8 +285,6 @@ final class ApiManagementApiDiagnosticFrontendResponse {
 ///
 /// Manages an API Management Service API Diagnostics Logs.
 final class AzurermApiManagementApiDiagnostic extends Resource {
-  static const String tfType = 'azurerm_api_management_api_diagnostic';
-
   AzurermApiManagementApiDiagnostic(
     super.localName, {
     TfArg<bool>? alwaysLogErrors,
@@ -334,6 +332,8 @@ final class AzurermApiManagementApiDiagnostic extends Resource {
              'frontend_response': TfArg.literal(frontendResponse.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_api_management_api_diagnostic';
 
   @override
   Set<String> get sensitiveFields =>

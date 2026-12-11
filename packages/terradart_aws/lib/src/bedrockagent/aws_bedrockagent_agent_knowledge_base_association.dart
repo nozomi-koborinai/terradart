@@ -58,9 +58,6 @@ extension type const BedrockagentAgentKnowledgeBaseAssociationKnowledgeBaseState
 
 /// Factory wrapper for `aws_bedrockagent_agent_knowledge_base_association`.
 final class AwsBedrockagentAgentKnowledgeBaseAssociation extends Resource {
-  static const String tfType =
-      'aws_bedrockagent_agent_knowledge_base_association';
-
   AwsBedrockagentAgentKnowledgeBaseAssociation(
     super.localName, {
     required TfArg<String> agentId,
@@ -85,6 +82,9 @@ final class AwsBedrockagentAgentKnowledgeBaseAssociation extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType =
+      'aws_bedrockagent_agent_knowledge_base_association';
 
   @override
   Set<String> get sensitiveFields =>

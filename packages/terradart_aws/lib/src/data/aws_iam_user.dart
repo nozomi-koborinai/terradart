@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../iam/aws_iam_user.dart';
 
 /// Sensitive field paths for `aws_iam_user`.
@@ -8,8 +9,6 @@ const Set<String> _awsIamUserSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_user`.
 final class DataAwsIamUser extends Data {
-  static const String tfType = 'aws_iam_user';
-
   DataAwsIamUser(
     super.localName, {
     TfArg<Map<String, String>>? tags,
@@ -22,13 +21,14 @@ final class DataAwsIamUser extends Data {
          argMap: {'tags': ?tags, 'user_name': userName},
        );
 
+  static const String tfType = 'aws_iam_user';
+
   @override
   Set<String> get sensitiveFields => _awsIamUserSensitive;
 
   /// A reference to the `aws_iam_user` this data source reads, for
   /// arguments typed `RefTo<AwsIamUser>`.
-  RefTo<AwsIamUser> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsIamUser> get ref => refAs<AwsIamUser>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

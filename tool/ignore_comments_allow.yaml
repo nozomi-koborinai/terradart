@@ -11,11 +11,6 @@ files: {}
 # Generated-file categories (matched strictly by line-1 generated header) ->
 # diagnostic code -> reason.
 generated:
-  wrap:
-    invalid_use_of_internal_member: >-
-      emitted by emitDataSourceRefGetter for RefTo.read(this), the
-      cross-package @internal contract between terradart_core and generated
-      data source wrappers.
   app_exports:
     type=lint: >-
       emitted by AppExportsEmitter so generated *.app.dart readers compile

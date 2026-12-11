@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../data_share/azurerm_data_share_dataset_blob_storage.dart';
 
 /// Sensitive field paths for `azurerm_data_share_dataset_blob_storage`.
@@ -11,8 +12,6 @@ const Set<String> _azurermDataShareDatasetBlobStorageSensitive = <String>{};
 /// Use this data source to access information about an existing Data Share Blob
 /// Storage Dataset.
 final class DataAzurermDataShareDatasetBlobStorage extends Data {
-  static const String tfType = 'azurerm_data_share_dataset_blob_storage';
-
   DataAzurermDataShareDatasetBlobStorage(
     super.localName, {
     required TfArg<String> dataShareId,
@@ -25,6 +24,8 @@ final class DataAzurermDataShareDatasetBlobStorage extends Data {
          argMap: {'data_share_id': dataShareId, 'name': name},
        );
 
+  static const String tfType = 'azurerm_data_share_dataset_blob_storage';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermDataShareDatasetBlobStorageSensitive;
@@ -32,7 +33,7 @@ final class DataAzurermDataShareDatasetBlobStorage extends Data {
   /// A reference to the `azurerm_data_share_dataset_blob_storage` this data source reads, for
   /// arguments typed `RefTo<AzurermDataShareDatasetBlobStorage>`.
   RefTo<AzurermDataShareDatasetBlobStorage> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermDataShareDatasetBlobStorage>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

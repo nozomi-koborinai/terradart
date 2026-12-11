@@ -135,8 +135,6 @@ final class IvschatLoggingConfigurationS3 {
 
 /// Factory wrapper for `aws_ivschat_logging_configuration`.
 final class AwsIvschatLoggingConfiguration extends Resource {
-  static const String tfType = 'aws_ivschat_logging_configuration';
-
   AwsIvschatLoggingConfiguration(
     super.localName, {
     TfArg<String>? name,
@@ -160,6 +158,8 @@ final class AwsIvschatLoggingConfiguration extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_ivschat_logging_configuration';
 
   @override
   Set<String> get sensitiveFields => _awsIvschatLoggingConfigurationSensitive;

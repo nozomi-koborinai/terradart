@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_api_shield_discovery_operations`.
@@ -128,8 +129,6 @@ extension type const DataApiShieldDiscoveryOperationsState._(TfArg<String> _)
 /// - `Account API Gateway` - `Account API Gateway Read` - `Domain API Gateway`
 /// - `Domain API Gateway Read`
 final class DataCloudflareApiShieldDiscoveryOperations extends Data {
-  static const String tfType = 'cloudflare_api_shield_discovery_operations';
-
   DataCloudflareApiShieldDiscoveryOperations(
     super.localName, {
     TfArg<bool>? diff,
@@ -160,6 +159,8 @@ final class DataCloudflareApiShieldDiscoveryOperations extends Data {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_api_shield_discovery_operations';
 
   @override
   Set<String> get sensitiveFields =>

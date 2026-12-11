@@ -93,8 +93,6 @@ extension type const KmsExternalKeyUsage._(TfArg<String> _)
 
 /// Factory wrapper for `aws_kms_external_key`.
 final class AwsKmsExternalKey extends Resource {
-  static const String tfType = 'aws_kms_external_key';
-
   AwsKmsExternalKey(
     super.localName, {
     TfArg<bool>? bypassPolicyLockoutSafetyCheck,
@@ -131,6 +129,8 @@ final class AwsKmsExternalKey extends Resource {
            'valid_to': ?validTo,
          },
        );
+
+  static const String tfType = 'aws_kms_external_key';
 
   @override
   Set<String> get sensitiveFields => _awsKmsExternalKeySensitive;

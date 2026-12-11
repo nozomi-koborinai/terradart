@@ -135,9 +135,6 @@ final class DataFactoryLinkedServiceSqlManagedInstanceKeyVaultPassword {
 
 /// Factory wrapper for `azurerm_data_factory_linked_service_sql_managed_instance`.
 final class AzurermDataFactoryLinkedServiceSqlManagedInstance extends Resource {
-  static const String tfType =
-      'azurerm_data_factory_linked_service_sql_managed_instance';
-
   AzurermDataFactoryLinkedServiceSqlManagedInstance(
     super.localName, {
     TfArg<List<String>>? annotations,
@@ -174,6 +171,9 @@ final class AzurermDataFactoryLinkedServiceSqlManagedInstance extends Resource {
              'key_vault_password': TfArg.literal(keyVaultPassword.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_data_factory_linked_service_sql_managed_instance';
 
   @override
   Set<String> get sensitiveFields =>

@@ -35,8 +35,6 @@ final class SccSourceIamMemberCondition {
 
 /// Factory wrapper for `google_scc_source_iam_member`.
 final class GoogleSccSourceIamMember extends Resource {
-  static const String tfType = 'google_scc_source_iam_member';
-
   GoogleSccSourceIamMember(
     super.localName, {
     required RefTo<GoogleSccSource> source,
@@ -59,6 +57,8 @@ final class GoogleSccSourceIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_scc_source_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleSccSourceIamMemberSensitive;

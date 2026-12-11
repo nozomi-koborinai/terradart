@@ -89,8 +89,6 @@ extension type const DataProtectionBackupPolicyDiskAbsoluteCriteria._(
 ///
 /// Manages a Backup Policy Disk.
 final class AzurermDataProtectionBackupPolicyDisk extends Resource {
-  static const String tfType = 'azurerm_data_protection_backup_policy_disk';
-
   AzurermDataProtectionBackupPolicyDisk(
     super.localName, {
     required TfArg<List<String>> backupRepeatingTimeIntervals,
@@ -117,6 +115,8 @@ final class AzurermDataProtectionBackupPolicyDisk extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_data_protection_backup_policy_disk';
 
   @override
   Set<String> get sensitiveFields =>

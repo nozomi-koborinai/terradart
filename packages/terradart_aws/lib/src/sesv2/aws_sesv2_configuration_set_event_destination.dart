@@ -393,8 +393,6 @@ final class Sesv2ConfigurationSetEventDestinationSnsDestination {
 
 /// Factory wrapper for `aws_sesv2_configuration_set_event_destination`.
 final class AwsSesv2ConfigurationSetEventDestination extends Resource {
-  static const String tfType = 'aws_sesv2_configuration_set_event_destination';
-
   AwsSesv2ConfigurationSetEventDestination(
     super.localName, {
     required TfArg<String> configurationSetName,
@@ -414,6 +412,8 @@ final class AwsSesv2ConfigurationSetEventDestination extends Resource {
            'event_destination': TfArg.literal(eventDestination.encode()),
          },
        );
+
+  static const String tfType = 'aws_sesv2_configuration_set_event_destination';
 
   @override
   Set<String> get sensitiveFields =>

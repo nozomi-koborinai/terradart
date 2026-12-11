@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../nginx/azurerm_nginx_certificate.dart';
 
 /// Sensitive field paths for `azurerm_nginx_certificate`.
@@ -8,8 +9,6 @@ const Set<String> _azurermNginxCertificateSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_nginx_certificate`.
 final class DataAzurermNginxCertificate extends Data {
-  static const String tfType = 'azurerm_nginx_certificate';
-
   DataAzurermNginxCertificate(
     super.localName, {
     required TfArg<String> name,
@@ -22,13 +21,14 @@ final class DataAzurermNginxCertificate extends Data {
          argMap: {'name': name, 'nginx_deployment_id': nginxDeploymentId},
        );
 
+  static const String tfType = 'azurerm_nginx_certificate';
+
   @override
   Set<String> get sensitiveFields => _azurermNginxCertificateSensitive;
 
   /// A reference to the `azurerm_nginx_certificate` this data source reads, for
   /// arguments typed `RefTo<AzurermNginxCertificate>`.
-  RefTo<AzurermNginxCertificate> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermNginxCertificate> get ref => refAs<AzurermNginxCertificate>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -13,8 +13,6 @@ const Set<String> _cloudflareZeroTrustDlpDatasetSensitive = <String>{};
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustDlpDataset extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_dlp_dataset';
-
   CloudflareZeroTrustDlpDataset(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -40,6 +38,8 @@ final class CloudflareZeroTrustDlpDataset extends Resource {
            'secret': ?secret,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_dlp_dataset';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustDlpDatasetSensitive;

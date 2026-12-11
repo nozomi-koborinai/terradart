@@ -7,8 +7,6 @@ const Set<String> _awsConnectSecurityProfileSensitive = <String>{};
 
 /// Factory wrapper for `aws_connect_security_profile`.
 final class AwsConnectSecurityProfile extends Resource {
-  static const String tfType = 'aws_connect_security_profile';
-
   AwsConnectSecurityProfile(
     super.localName, {
     TfArg<String>? description,
@@ -32,6 +30,8 @@ final class AwsConnectSecurityProfile extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_connect_security_profile';
 
   @override
   Set<String> get sensitiveFields => _awsConnectSecurityProfileSensitive;

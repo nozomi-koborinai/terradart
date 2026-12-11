@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../network/azurerm_virtual_network_gateway.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermVirtualNetworkGatewaySensitive = <String>{};
 /// Use this data source to access information about an existing Virtual Network
 /// Gateway.
 final class DataAzurermVirtualNetworkGateway extends Data {
-  static const String tfType = 'azurerm_virtual_network_gateway';
-
   DataAzurermVirtualNetworkGateway(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,15 @@ final class DataAzurermVirtualNetworkGateway extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_virtual_network_gateway';
+
   @override
   Set<String> get sensitiveFields => _azurermVirtualNetworkGatewaySensitive;
 
   /// A reference to the `azurerm_virtual_network_gateway` this data source reads, for
   /// arguments typed `RefTo<AzurermVirtualNetworkGateway>`.
   RefTo<AzurermVirtualNetworkGateway> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermVirtualNetworkGateway>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

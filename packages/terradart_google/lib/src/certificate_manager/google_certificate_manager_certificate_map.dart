@@ -30,8 +30,6 @@ const Set<String> _googleCertificateManagerCertificateMapSensitive = <String>{};
 /// );
 /// ```
 final class GoogleCertificateManagerCertificateMap extends Resource {
-  static const String tfType = 'google_certificate_manager_certificate_map';
-
   GoogleCertificateManagerCertificateMap(
     super.localName, {
     required TfArg<String> name,
@@ -45,6 +43,8 @@ final class GoogleCertificateManagerCertificateMap extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'description': ?description, 'labels': ?labels},
        );
+
+  static const String tfType = 'google_certificate_manager_certificate_map';
 
   @override
   Set<String> get sensitiveFields =>

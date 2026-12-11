@@ -87,8 +87,6 @@ extension type const Ec2TransitGatewayMulticastDomainStaticSourcesSupport._(
 
 /// Factory wrapper for `aws_ec2_transit_gateway_multicast_domain`.
 final class AwsEc2TransitGatewayMulticastDomain extends Resource {
-  static const String tfType = 'aws_ec2_transit_gateway_multicast_domain';
-
   AwsEc2TransitGatewayMulticastDomain(
     super.localName, {
     Ec2TransitGatewayMulticastDomainAutoAcceptSharedAssociations?
@@ -113,6 +111,8 @@ final class AwsEc2TransitGatewayMulticastDomain extends Resource {
            'transit_gateway_id': transitGatewayId,
          },
        );
+
+  static const String tfType = 'aws_ec2_transit_gateway_multicast_domain';
 
   @override
   Set<String> get sensitiveFields =>

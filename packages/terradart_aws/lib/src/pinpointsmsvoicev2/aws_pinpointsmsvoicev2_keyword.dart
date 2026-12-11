@@ -33,8 +33,6 @@ extension type const Pinpointsmsvoicev2KeywordAction._(TfArg<String> _)
 
 /// Factory wrapper for `aws_pinpointsmsvoicev2_keyword`.
 final class AwsPinpointsmsvoicev2Keyword extends Resource {
-  static const String tfType = 'aws_pinpointsmsvoicev2_keyword';
-
   AwsPinpointsmsvoicev2Keyword(
     super.localName, {
     required TfArg<String> keyword,
@@ -56,6 +54,8 @@ final class AwsPinpointsmsvoicev2Keyword extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_pinpointsmsvoicev2_keyword';
 
   @override
   Set<String> get sensitiveFields => _awsPinpointsmsvoicev2KeywordSensitive;

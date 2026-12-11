@@ -7,8 +7,6 @@ const Set<String> _awsMediaPackageChannelSensitive = <String>{};
 
 /// Factory wrapper for `aws_media_package_channel`.
 final class AwsMediaPackageChannel extends Resource {
-  static const String tfType = 'aws_media_package_channel';
-
   AwsMediaPackageChannel(
     super.localName, {
     required TfArg<String> channelId,
@@ -28,6 +26,8 @@ final class AwsMediaPackageChannel extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_media_package_channel';
 
   @override
   Set<String> get sensitiveFields => _awsMediaPackageChannelSensitive;

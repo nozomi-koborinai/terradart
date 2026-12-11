@@ -138,8 +138,6 @@ final class RolesanywhereTrustAnchorSourceData {
 
 /// Factory wrapper for `aws_rolesanywhere_trust_anchor`.
 final class AwsRolesanywhereTrustAnchor extends Resource {
-  static const String tfType = 'aws_rolesanywhere_trust_anchor';
-
   AwsRolesanywhereTrustAnchor(
     super.localName, {
     TfArg<bool>? enabled,
@@ -164,6 +162,8 @@ final class AwsRolesanywhereTrustAnchor extends Resource {
            'source': TfArg.literal(source.encode()),
          },
        );
+
+  static const String tfType = 'aws_rolesanywhere_trust_anchor';
 
   @override
   Set<String> get sensitiveFields => _awsRolesanywhereTrustAnchorSensitive;

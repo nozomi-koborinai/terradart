@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../opensearchserverless/aws_opensearchserverless_vpc_endpoint.dart';
 
 /// Sensitive field paths for `aws_opensearchserverless_vpc_endpoint`.
@@ -8,8 +9,6 @@ const Set<String> _awsOpensearchserverlessVpcEndpointSensitive = <String>{};
 
 /// Factory wrapper for `aws_opensearchserverless_vpc_endpoint`.
 final class DataAwsOpensearchserverlessVpcEndpoint extends Data {
-  static const String tfType = 'aws_opensearchserverless_vpc_endpoint';
-
   DataAwsOpensearchserverlessVpcEndpoint(
     super.localName, {
     TfArg<String>? region,
@@ -22,6 +21,8 @@ final class DataAwsOpensearchserverlessVpcEndpoint extends Data {
          argMap: {'region': ?region, 'vpc_endpoint_id': vpcEndpointId},
        );
 
+  static const String tfType = 'aws_opensearchserverless_vpc_endpoint';
+
   @override
   Set<String> get sensitiveFields =>
       _awsOpensearchserverlessVpcEndpointSensitive;
@@ -29,7 +30,7 @@ final class DataAwsOpensearchserverlessVpcEndpoint extends Data {
   /// A reference to the `aws_opensearchserverless_vpc_endpoint` this data source reads, for
   /// arguments typed `RefTo<AwsOpensearchserverlessVpcEndpoint>`.
   RefTo<AwsOpensearchserverlessVpcEndpoint> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsOpensearchserverlessVpcEndpoint>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

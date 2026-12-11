@@ -97,9 +97,6 @@ final class BigqueryAnalyticsHubDataExchangeSubscriptionDatasetReference {
 /// A Bigquery Analytics Hub Data Exchange subscription
 final class GoogleBigqueryAnalyticsHubDataExchangeSubscription
     extends Resource {
-  static const String tfType =
-      'google_bigquery_analytics_hub_data_exchange_subscription';
-
   GoogleBigqueryAnalyticsHubDataExchangeSubscription(
     super.localName, {
     required TfArg<String> dataExchangeId,
@@ -133,6 +130,9 @@ final class GoogleBigqueryAnalyticsHubDataExchangeSubscription
              'destination_dataset': TfArg.literal(destinationDataset.encode()),
          },
        );
+
+  static const String tfType =
+      'google_bigquery_analytics_hub_data_exchange_subscription';
 
   @override
   Set<String> get sensitiveFields =>

@@ -40,8 +40,6 @@ final class IamWorkforcePoolIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleIamWorkforcePoolIamMember] for additive grants.
 final class GoogleIamWorkforcePoolIamBinding extends Resource {
-  static const String tfType = 'google_iam_workforce_pool_iam_binding';
-
   GoogleIamWorkforcePoolIamBinding(
     super.localName, {
     required RefTo<GoogleIamWorkforcePool> workforcePool,
@@ -64,6 +62,8 @@ final class GoogleIamWorkforcePoolIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_iam_workforce_pool_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleIamWorkforcePoolIamBindingSensitive;

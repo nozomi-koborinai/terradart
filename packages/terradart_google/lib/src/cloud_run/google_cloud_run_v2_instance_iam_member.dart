@@ -36,8 +36,6 @@ final class CloudRunV2InstanceIamMemberCondition {
 
 /// Factory wrapper for `google_cloud_run_v2_instance_iam_member`.
 final class GoogleCloudRunV2InstanceIamMember extends Resource {
-  static const String tfType = 'google_cloud_run_v2_instance_iam_member';
-
   GoogleCloudRunV2InstanceIamMember(
     super.localName, {
     TfArg<String>? location,
@@ -62,6 +60,8 @@ final class GoogleCloudRunV2InstanceIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_cloud_run_v2_instance_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

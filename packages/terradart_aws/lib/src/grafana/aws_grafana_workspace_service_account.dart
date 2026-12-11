@@ -36,8 +36,6 @@ extension type const GrafanaWorkspaceServiceAccountGrafanaRole._(
 
 /// Factory wrapper for `aws_grafana_workspace_service_account`.
 final class AwsGrafanaWorkspaceServiceAccount extends Resource {
-  static const String tfType = 'aws_grafana_workspace_service_account';
-
   AwsGrafanaWorkspaceServiceAccount(
     super.localName, {
     required GrafanaWorkspaceServiceAccountGrafanaRole grafanaRole,
@@ -57,6 +55,8 @@ final class AwsGrafanaWorkspaceServiceAccount extends Resource {
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType = 'aws_grafana_workspace_service_account';
 
   @override
   Set<String> get sensitiveFields =>

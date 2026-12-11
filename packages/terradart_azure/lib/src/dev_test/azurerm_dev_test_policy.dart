@@ -72,8 +72,6 @@ extension type const DevTestPolicyName._(TfArg<String> _)
 ///
 /// Manages a Policy within a Dev Test Policy Set.
 final class AzurermDevTestPolicy extends Resource {
-  static const String tfType = 'azurerm_dev_test_policy';
-
   AzurermDevTestPolicy(
     super.localName, {
     TfArg<String>? description,
@@ -103,6 +101,8 @@ final class AzurermDevTestPolicy extends Resource {
            'threshold': threshold,
          },
        );
+
+  static const String tfType = 'azurerm_dev_test_policy';
 
   @override
   Set<String> get sensitiveFields => _azurermDevTestPolicySensitive;

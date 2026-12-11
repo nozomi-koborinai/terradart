@@ -7,8 +7,6 @@ const Set<String> _awsConfigConfigurationRecorderStatusSensitive = <String>{};
 
 /// Factory wrapper for `aws_config_configuration_recorder_status`.
 final class AwsConfigConfigurationRecorderStatus extends Resource {
-  static const String tfType = 'aws_config_configuration_recorder_status';
-
   AwsConfigConfigurationRecorderStatus(
     super.localName, {
     required TfArg<bool> isEnabled,
@@ -22,6 +20,8 @@ final class AwsConfigConfigurationRecorderStatus extends Resource {
          terraformType: tfType,
          argMap: {'is_enabled': isEnabled, 'name': name, 'region': ?region},
        );
+
+  static const String tfType = 'aws_config_configuration_recorder_status';
 
   @override
   Set<String> get sensitiveFields =>

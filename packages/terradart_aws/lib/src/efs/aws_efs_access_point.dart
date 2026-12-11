@@ -73,8 +73,6 @@ final class EfsAccessPointCreationInfo {
 
 /// Factory wrapper for `aws_efs_access_point`.
 final class AwsEfsAccessPoint extends Resource {
-  static const String tfType = 'aws_efs_access_point';
-
   AwsEfsAccessPoint(
     super.localName, {
     required TfArg<String> fileSystemId,
@@ -98,6 +96,8 @@ final class AwsEfsAccessPoint extends Resource {
              'root_directory': TfArg.literal(rootDirectory.encode()),
          },
        );
+
+  static const String tfType = 'aws_efs_access_point';
 
   @override
   Set<String> get sensitiveFields => _awsEfsAccessPointSensitive;

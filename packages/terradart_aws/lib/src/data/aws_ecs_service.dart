@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ecs/aws_ecs_service.dart';
 
 /// Sensitive field paths for `aws_ecs_service`.
@@ -8,8 +9,6 @@ const Set<String> _awsEcsServiceSensitive = <String>{};
 
 /// Factory wrapper for `aws_ecs_service`.
 final class DataAwsEcsService extends Data {
-  static const String tfType = 'aws_ecs_service';
-
   DataAwsEcsService(
     super.localName, {
     required TfArg<String> clusterArn,
@@ -29,13 +28,14 @@ final class DataAwsEcsService extends Data {
          },
        );
 
+  static const String tfType = 'aws_ecs_service';
+
   @override
   Set<String> get sensitiveFields => _awsEcsServiceSensitive;
 
   /// A reference to the `aws_ecs_service` this data source reads, for
   /// arguments typed `RefTo<AwsEcsService>`.
-  RefTo<AwsEcsService> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsEcsService> get ref => refAs<AwsEcsService>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

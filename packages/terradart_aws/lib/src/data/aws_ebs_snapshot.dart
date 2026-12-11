@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_ebs_snapshot.dart';
 
 /// Sensitive field paths for `aws_ebs_snapshot`.
@@ -26,8 +27,6 @@ final class DataEbsSnapshotFilter {
 
 /// Factory wrapper for `aws_ebs_snapshot`.
 final class DataAwsEbsSnapshot extends Data {
-  static const String tfType = 'aws_ebs_snapshot';
-
   DataAwsEbsSnapshot(
     super.localName, {
     TfArg<bool>? mostRecent,
@@ -54,13 +53,14 @@ final class DataAwsEbsSnapshot extends Data {
          },
        );
 
+  static const String tfType = 'aws_ebs_snapshot';
+
   @override
   Set<String> get sensitiveFields => _awsEbsSnapshotSensitive;
 
   /// A reference to the `aws_ebs_snapshot` this data source reads, for
   /// arguments typed `RefTo<AwsEbsSnapshot>`.
-  RefTo<AwsEbsSnapshot> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsEbsSnapshot> get ref => refAs<AwsEbsSnapshot>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

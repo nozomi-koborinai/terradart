@@ -192,8 +192,6 @@ extension type const FsxOpenzfsVolumeUserAndGroupQuotasType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_fsx_openzfs_volume`.
 final class AwsFsxOpenzfsVolume extends Resource {
-  static const String tfType = 'aws_fsx_openzfs_volume';
-
   AwsFsxOpenzfsVolume(
     super.localName, {
     TfArg<bool>? copyTagsToSnapshots,
@@ -240,6 +238,8 @@ final class AwsFsxOpenzfsVolume extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_fsx_openzfs_volume';
 
   @override
   Set<String> get sensitiveFields => _awsFsxOpenzfsVolumeSensitive;

@@ -325,8 +325,6 @@ extension type const FsxOpenzfsFileSystemType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_fsx_openzfs_file_system`.
 final class AwsFsxOpenzfsFileSystem extends Resource {
-  static const String tfType = 'aws_fsx_openzfs_file_system';
-
   AwsFsxOpenzfsFileSystem(
     super.localName, {
     TfArg<num>? automaticBackupRetentionDays,
@@ -397,6 +395,8 @@ final class AwsFsxOpenzfsFileSystem extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_fsx_openzfs_file_system';
 
   @override
   Set<String> get sensitiveFields => _awsFsxOpenzfsFileSystemSensitive;

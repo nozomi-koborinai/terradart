@@ -34,8 +34,6 @@ final class DnsFirewallAttackMitigation {
 ///
 /// - `DNS Firewall Read` - `DNS Firewall Write`
 final class CloudflareDnsFirewall extends Resource {
-  static const String tfType = 'cloudflare_dns_firewall';
-
   CloudflareDnsFirewall(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -72,6 +70,8 @@ final class CloudflareDnsFirewall extends Resource {
              'attack_mitigation': TfArg.literal(attackMitigation.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_dns_firewall';
 
   @override
   Set<String> get sensitiveFields => _cloudflareDnsFirewallSensitive;

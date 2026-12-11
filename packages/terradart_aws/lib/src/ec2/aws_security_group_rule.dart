@@ -23,8 +23,6 @@ extension type const SecurityGroupRuleType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_security_group_rule`.
 final class AwsSecurityGroupRule extends Resource {
-  static const String tfType = 'aws_security_group_rule';
-
   AwsSecurityGroupRule(
     super.localName, {
     TfArg<List<String>>? cidrBlocks,
@@ -60,6 +58,8 @@ final class AwsSecurityGroupRule extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'aws_security_group_rule';
 
   @override
   Set<String> get sensitiveFields => _awsSecurityGroupRuleSensitive;

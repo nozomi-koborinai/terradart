@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../stream/cloudflare_stream.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../stream/cloudflare_stream.dart';
 
 /// Sensitive field paths for `cloudflare_stream`.
 const Set<String> _cloudflareStreamSensitive = <String>{};
@@ -14,8 +15,6 @@ const Set<String> _cloudflareStreamSensitive = <String>{};
 /// - `AI Search Index Engine` - `Stream Metadata Read` - `Stream Read` -
 /// `Stream Write`
 final class DataCloudflareStream extends Data {
-  static const String tfType = 'cloudflare_stream';
-
   DataCloudflareStream(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -31,13 +30,14 @@ final class DataCloudflareStream extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_stream';
+
   @override
   Set<String> get sensitiveFields => _cloudflareStreamSensitive;
 
   /// A reference to the `cloudflare_stream` this data source reads, for
   /// arguments typed `RefTo<CloudflareStream>`.
-  RefTo<CloudflareStream> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareStream> get ref => refAs<CloudflareStream>();
 
   /// Reference to `allowed_origins` attribute.
   TfRef<List<String>> get allowedOrigins =>

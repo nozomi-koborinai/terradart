@@ -126,8 +126,6 @@ final class BigqueryReservationSchedulingPolicy {
 /// );
 /// ```
 final class GoogleBigqueryReservation extends Resource {
-  static const String tfType = 'google_bigquery_reservation';
-
   GoogleBigqueryReservation(
     super.localName, {
     required TfArg<String> name,
@@ -163,6 +161,8 @@ final class GoogleBigqueryReservation extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_bigquery_reservation';
 
   @override
   Set<String> get sensitiveFields => _googleBigqueryReservationSensitive;

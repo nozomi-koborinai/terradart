@@ -13,8 +13,6 @@ const Set<String> _cloudflareWorkersKvSensitive = <String>{};
 ///
 /// - `Workers KV Storage Read` - `Workers KV Storage Write`
 final class CloudflareWorkersKv extends Resource {
-  static const String tfType = 'cloudflare_workers_kv';
-
   CloudflareWorkersKv(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -40,6 +38,8 @@ final class CloudflareWorkersKv extends Resource {
            'value': value,
          },
        );
+
+  static const String tfType = 'cloudflare_workers_kv';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWorkersKvSensitive;

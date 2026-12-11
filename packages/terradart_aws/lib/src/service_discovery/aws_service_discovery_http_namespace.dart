@@ -7,8 +7,6 @@ const Set<String> _awsServiceDiscoveryHttpNamespaceSensitive = <String>{};
 
 /// Factory wrapper for `aws_service_discovery_http_namespace`.
 final class AwsServiceDiscoveryHttpNamespace extends Resource {
-  static const String tfType = 'aws_service_discovery_http_namespace';
-
   AwsServiceDiscoveryHttpNamespace(
     super.localName, {
     TfArg<String>? description,
@@ -28,6 +26,8 @@ final class AwsServiceDiscoveryHttpNamespace extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_service_discovery_http_namespace';
 
   @override
   Set<String> get sensitiveFields => _awsServiceDiscoveryHttpNamespaceSensitive;

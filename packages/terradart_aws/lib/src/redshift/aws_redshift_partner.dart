@@ -7,8 +7,6 @@ const Set<String> _awsRedshiftPartnerSensitive = <String>{};
 
 /// Factory wrapper for `aws_redshift_partner`.
 final class AwsRedshiftPartner extends Resource {
-  static const String tfType = 'aws_redshift_partner';
-
   AwsRedshiftPartner(
     super.localName, {
     required TfArg<String> accountId,
@@ -30,6 +28,8 @@ final class AwsRedshiftPartner extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_redshift_partner';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftPartnerSensitive;

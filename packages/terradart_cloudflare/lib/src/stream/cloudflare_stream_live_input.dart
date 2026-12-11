@@ -71,8 +71,6 @@ extension type const StreamLiveInputMode._(TfArg<String> _)
 ///
 /// - `Stream Metadata Read` - `Stream Read` - `Stream Write`
 final class CloudflareStreamLiveInput extends Resource {
-  static const String tfType = 'cloudflare_stream_live_input';
-
   CloudflareStreamLiveInput(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -101,6 +99,8 @@ final class CloudflareStreamLiveInput extends Resource {
              'recording': TfArg.literal(recording.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_stream_live_input';
 
   @override
   Set<String> get sensitiveFields => _cloudflareStreamLiveInputSensitive;

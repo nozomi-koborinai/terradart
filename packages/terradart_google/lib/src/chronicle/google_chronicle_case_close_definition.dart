@@ -46,8 +46,6 @@ extension type const ChronicleCaseCloseDefinitionCloseReason._(TfArg<String> _)
 /// category analysts pick when closing a case and `rootCause` the
 /// specific root cause offered under it.
 final class GoogleChronicleCaseCloseDefinition extends Resource {
-  static const String tfType = 'google_chronicle_case_close_definition';
-
   GoogleChronicleCaseCloseDefinition(
     super.localName, {
     required TfArg<String> location,
@@ -71,6 +69,8 @@ final class GoogleChronicleCaseCloseDefinition extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_case_close_definition';
 
   @override
   Set<String> get sensitiveFields =>

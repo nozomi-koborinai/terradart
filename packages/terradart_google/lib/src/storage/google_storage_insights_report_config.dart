@@ -291,8 +291,6 @@ final class StorageInsightsReportConfigStorageFilters {
 /// );
 /// ```
 final class GoogleStorageInsightsReportConfig extends Resource {
-  static const String tfType = 'google_storage_insights_report_config';
-
   GoogleStorageInsightsReportConfig(
     super.localName, {
     required TfArg<String> location,
@@ -325,6 +323,8 @@ final class GoogleStorageInsightsReportConfig extends Resource {
            format.blockKey: TfArg.literal(format.encode()),
          },
        );
+
+  static const String tfType = 'google_storage_insights_report_config';
 
   @override
   Set<String> get sensitiveFields =>

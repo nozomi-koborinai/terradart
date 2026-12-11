@@ -72,8 +72,6 @@ extension type const VmwareengineNetworkPeeringPeerNetworkType._(
 /// apply. [peerNetwork], [peerNetworkType], and [vmwareEngineNetwork] are
 /// required.
 final class GoogleVmwareengineNetworkPeering extends Resource {
-  static const String tfType = 'google_vmwareengine_network_peering';
-
   GoogleVmwareengineNetworkPeering(
     super.localName, {
     required TfArg<String> name,
@@ -109,6 +107,8 @@ final class GoogleVmwareengineNetworkPeering extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_vmwareengine_network_peering';
 
   @override
   Set<String> get sensitiveFields => _googleVmwareengineNetworkPeeringSensitive;

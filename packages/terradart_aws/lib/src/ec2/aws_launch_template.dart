@@ -2654,8 +2654,6 @@ extension type const LaunchTemplateResourceType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_launch_template`.
 final class AwsLaunchTemplate extends Resource {
-  static const String tfType = 'aws_launch_template';
-
   AwsLaunchTemplate(
     super.localName, {
     LaunchTemplateDefaultVersion? defaultVersion,
@@ -2776,6 +2774,8 @@ final class AwsLaunchTemplate extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_launch_template';
 
   @override
   Set<String> get sensitiveFields => _awsLaunchTemplateSensitive;

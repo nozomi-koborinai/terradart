@@ -104,8 +104,6 @@ final class FirewallRuleFilter {
 ///
 /// - `Firewall Services Read` - `Firewall Services Write`
 final class CloudflareFirewallRule extends Resource {
-  static const String tfType = 'cloudflare_firewall_rule';
-
   CloudflareFirewallRule(
     super.localName, {
     required RefTo<CloudflareZone> zoneId,
@@ -123,6 +121,8 @@ final class CloudflareFirewallRule extends Resource {
            'filter': TfArg.literal(filter.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_firewall_rule';
 
   @override
   Set<String> get sensitiveFields => _cloudflareFirewallRuleSensitive;

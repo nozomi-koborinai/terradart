@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_workers_kv_namespaces`.
@@ -43,8 +44,6 @@ extension type const DataWorkersKvNamespacesOrder._(TfArg<String> _)
 /// - `Workers KV Storage Metadata Read` - `Workers KV Storage Read` - `Workers
 /// KV Storage Write`
 final class DataCloudflareWorkersKvNamespaces extends Data {
-  static const String tfType = 'cloudflare_workers_kv_namespaces';
-
   DataCloudflareWorkersKvNamespaces(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -63,6 +62,8 @@ final class DataCloudflareWorkersKvNamespaces extends Data {
            'order': ?order,
          },
        );
+
+  static const String tfType = 'cloudflare_workers_kv_namespaces';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWorkersKvNamespacesSensitive;

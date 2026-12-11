@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../account/cloudflare_account_dns_settings_internal_view.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../account/cloudflare_account_dns_settings_internal_view.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_account_dns_settings_internal_view`.
@@ -155,8 +156,6 @@ final class DataAccountDnsSettingsInternalViewFilterName {
 ///
 /// - `DNS View Read` - `DNS View Write`
 final class DataCloudflareAccountDnsSettingsInternalView extends Data {
-  static const String tfType = 'cloudflare_account_dns_settings_internal_view';
-
   DataCloudflareAccountDnsSettingsInternalView(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -174,6 +173,8 @@ final class DataCloudflareAccountDnsSettingsInternalView extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_account_dns_settings_internal_view';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareAccountDnsSettingsInternalViewSensitive;
@@ -181,7 +182,7 @@ final class DataCloudflareAccountDnsSettingsInternalView extends Data {
   /// A reference to the `cloudflare_account_dns_settings_internal_view` this data source reads, for
   /// arguments typed `RefTo<CloudflareAccountDnsSettingsInternalView>`.
   RefTo<CloudflareAccountDnsSettingsInternalView> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareAccountDnsSettingsInternalView>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

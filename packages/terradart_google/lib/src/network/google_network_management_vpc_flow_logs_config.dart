@@ -142,8 +142,6 @@ extension type const NetworkManagementVpcFlowLogsConfigState._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleNetworkManagementVpcFlowLogsConfig extends Resource {
-  static const String tfType = 'google_network_management_vpc_flow_logs_config';
-
   GoogleNetworkManagementVpcFlowLogsConfig(
     super.localName, {
     required TfArg<String> vpcFlowLogsConfigId,
@@ -187,6 +185,8 @@ final class GoogleNetworkManagementVpcFlowLogsConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_management_vpc_flow_logs_config';
 
   @override
   Set<String> get sensitiveFields =>

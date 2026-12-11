@@ -63,8 +63,6 @@ extension type const GeminiGeminiGcpEnablementSettingWebGroundingType._(
 ///
 /// The resource for managing GeminiGcpEnablement settings for Admin Control.
 final class GoogleGeminiGeminiGcpEnablementSetting extends Resource {
-  static const String tfType = 'google_gemini_gemini_gcp_enablement_setting';
-
   GoogleGeminiGeminiGcpEnablementSetting(
     super.localName, {
     required TfArg<String> geminiGcpEnablementSettingId,
@@ -92,6 +90,8 @@ final class GoogleGeminiGeminiGcpEnablementSetting extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gemini_gemini_gcp_enablement_setting';
 
   @override
   Set<String> get sensitiveFields =>

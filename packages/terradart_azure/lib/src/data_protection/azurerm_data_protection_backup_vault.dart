@@ -136,8 +136,6 @@ final class DataProtectionBackupVaultIdentity {
 ///
 /// Manages a Backup Vault.
 final class AzurermDataProtectionBackupVault extends Resource {
-  static const String tfType = 'azurerm_data_protection_backup_vault';
-
   AzurermDataProtectionBackupVault(
     super.localName, {
     TfArg<bool>? alertsForAllJobFailuresEnabled,
@@ -174,6 +172,8 @@ final class AzurermDataProtectionBackupVault extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_data_protection_backup_vault';
 
   @override
   Set<String> get sensitiveFields => _azurermDataProtectionBackupVaultSensitive;

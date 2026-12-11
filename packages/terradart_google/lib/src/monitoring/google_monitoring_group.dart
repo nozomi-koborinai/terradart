@@ -24,8 +24,6 @@ const Set<String> _googleMonitoringGroupSensitive = <String>{};
 /// );
 /// ```
 final class GoogleMonitoringGroup extends Resource {
-  static const String tfType = 'google_monitoring_group';
-
   GoogleMonitoringGroup(
     super.localName, {
     required TfArg<String> displayName,
@@ -47,6 +45,8 @@ final class GoogleMonitoringGroup extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_monitoring_group';
 
   @override
   Set<String> get sensitiveFields => _googleMonitoringGroupSensitive;

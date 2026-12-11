@@ -37,8 +37,6 @@ extension type const VirtualDesktopApplicationCommandLineArgumentPolicy._(
 ///
 /// Manages a Virtual Desktop Application.
 final class AzurermVirtualDesktopApplication extends Resource {
-  static const String tfType = 'azurerm_virtual_desktop_application';
-
   AzurermVirtualDesktopApplication(
     super.localName, {
     required TfArg<String> applicationGroupId,
@@ -71,6 +69,8 @@ final class AzurermVirtualDesktopApplication extends Resource {
            'show_in_portal': ?showInPortal,
          },
        );
+
+  static const String tfType = 'azurerm_virtual_desktop_application';
 
   @override
   Set<String> get sensitiveFields => _azurermVirtualDesktopApplicationSensitive;

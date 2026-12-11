@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../monitor/azurerm_monitor_data_collection_rule.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermMonitorDataCollectionRuleSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_monitor_data_collection_rule`.
 final class DataAzurermMonitorDataCollectionRule extends Data {
-  static const String tfType = 'azurerm_monitor_data_collection_rule';
-
   DataAzurermMonitorDataCollectionRule(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataAzurermMonitorDataCollectionRule extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_monitor_data_collection_rule';
+
   @override
   Set<String> get sensitiveFields => _azurermMonitorDataCollectionRuleSensitive;
 
   /// A reference to the `azurerm_monitor_data_collection_rule` this data source reads, for
   /// arguments typed `RefTo<AzurermMonitorDataCollectionRule>`.
   RefTo<AzurermMonitorDataCollectionRule> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermMonitorDataCollectionRule>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

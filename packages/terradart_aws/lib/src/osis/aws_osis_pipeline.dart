@@ -124,8 +124,6 @@ extension type const OsisPipelineVpcEndpointManagement._(TfArg<String> _)
 
 /// Factory wrapper for `aws_osis_pipeline`.
 final class AwsOsisPipeline extends Resource {
-  static const String tfType = 'aws_osis_pipeline';
-
   AwsOsisPipeline(
     super.localName, {
     required TfArg<num> maxUnits,
@@ -171,6 +169,8 @@ final class AwsOsisPipeline extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_osis_pipeline';
 
   @override
   Set<String> get sensitiveFields => _awsOsisPipelineSensitive;

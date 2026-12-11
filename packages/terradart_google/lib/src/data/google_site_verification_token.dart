@@ -68,8 +68,6 @@ extension type const DataSiteVerificationTokenVerificationMethod._(
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleSiteVerificationToken extends Data {
-  static const String tfType = 'google_site_verification_token';
-
   DataGoogleSiteVerificationToken(
     super.localName, {
     required TfArg<String> identifier,
@@ -86,6 +84,8 @@ final class DataGoogleSiteVerificationToken extends Data {
            'verification_method': verificationMethod,
          },
        );
+
+  static const String tfType = 'google_site_verification_token';
 
   @override
   Set<String> get sensitiveFields => _googleSiteVerificationTokenSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../s3/aws_s3_access_point.dart';
 
 /// Sensitive field paths for `aws_s3_access_point`.
@@ -8,8 +9,6 @@ const Set<String> _awsS3AccessPointSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3_access_point`.
 final class DataAwsS3AccessPoint extends Data {
-  static const String tfType = 'aws_s3_access_point';
-
   DataAwsS3AccessPoint(
     super.localName, {
     TfArg<String>? accountId,
@@ -23,13 +22,14 @@ final class DataAwsS3AccessPoint extends Data {
          argMap: {'account_id': ?accountId, 'name': name, 'region': ?region},
        );
 
+  static const String tfType = 'aws_s3_access_point';
+
   @override
   Set<String> get sensitiveFields => _awsS3AccessPointSensitive;
 
   /// A reference to the `aws_s3_access_point` this data source reads, for
   /// arguments typed `RefTo<AwsS3AccessPoint>`.
-  RefTo<AwsS3AccessPoint> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsS3AccessPoint> get ref => refAs<AwsS3AccessPoint>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

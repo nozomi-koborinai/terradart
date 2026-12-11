@@ -70,8 +70,6 @@ final class VideoIndexerAccountStorage {
 
 /// Factory wrapper for `azurerm_video_indexer_account`.
 final class AzurermVideoIndexerAccount extends Resource {
-  static const String tfType = 'azurerm_video_indexer_account';
-
   AzurermVideoIndexerAccount(
     super.localName, {
     required TfArg<String> location,
@@ -97,6 +95,8 @@ final class AzurermVideoIndexerAccount extends Resource {
            'storage': TfArg.literal(storage.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_video_indexer_account';
 
   @override
   Set<String> get sensitiveFields => _azurermVideoIndexerAccountSensitive;

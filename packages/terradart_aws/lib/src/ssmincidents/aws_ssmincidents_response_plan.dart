@@ -173,8 +173,6 @@ final class SsmincidentsResponsePlanPagerduty {
 
 /// Factory wrapper for `aws_ssmincidents_response_plan`.
 final class AwsSsmincidentsResponsePlan extends Resource {
-  static const String tfType = 'aws_ssmincidents_response_plan';
-
   AwsSsmincidentsResponsePlan(
     super.localName, {
     TfArg<List<String>>? chatChannel,
@@ -205,6 +203,8 @@ final class AwsSsmincidentsResponsePlan extends Resource {
              'integration': TfArg.literal(integration.encode()),
          },
        );
+
+  static const String tfType = 'aws_ssmincidents_response_plan';
 
   @override
   Set<String> get sensitiveFields => _awsSsmincidentsResponsePlanSensitive;

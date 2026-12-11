@@ -57,8 +57,6 @@ extension type const DnsCaaRecordTag._(TfArg<String> _)
 ///
 /// Enables you to manage DNS CAA Records within Azure DNS.
 final class AzurermDnsCaaRecord extends Resource {
-  static const String tfType = 'azurerm_dns_caa_record';
-
   AzurermDnsCaaRecord(
     super.localName, {
     required TfArg<String> name,
@@ -82,6 +80,8 @@ final class AzurermDnsCaaRecord extends Resource {
            'record': TfArg.literal([for (final e in record) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_dns_caa_record';
 
   @override
   Set<String> get sensitiveFields => _azurermDnsCaaRecordSensitive;

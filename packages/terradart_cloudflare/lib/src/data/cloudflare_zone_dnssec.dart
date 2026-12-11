@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zone/cloudflare_zone_dnssec.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
+import '../zone/cloudflare_zone_dnssec.dart';
 
 /// Sensitive field paths for `cloudflare_zone_dnssec`.
 const Set<String> _cloudflareZoneDnssecSensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _cloudflareZoneDnssecSensitive = <String>{};
 ///
 /// - `DNS Read` - `DNS Write`
 final class DataCloudflareZoneDnssec extends Data {
-  static const String tfType = 'cloudflare_zone_dnssec';
-
   DataCloudflareZoneDnssec(
     super.localName, {
     RefTo<CloudflareZone>? zoneId,
@@ -26,13 +25,14 @@ final class DataCloudflareZoneDnssec extends Data {
          argMap: {'zone_id': ?zoneId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_zone_dnssec';
+
   @override
   Set<String> get sensitiveFields => _cloudflareZoneDnssecSensitive;
 
   /// A reference to the `cloudflare_zone_dnssec` this data source reads, for
   /// arguments typed `RefTo<CloudflareZoneDnssec>`.
-  RefTo<CloudflareZoneDnssec> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareZoneDnssec> get ref => refAs<CloudflareZoneDnssec>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

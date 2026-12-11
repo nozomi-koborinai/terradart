@@ -30,8 +30,6 @@ final class NetworkSecuritySacAttachmentSymantecOptions {
 ///
 /// Represents a Secure Access Connect (SAC) attachment resource
 final class GoogleNetworkSecuritySacAttachment extends Resource {
-  static const String tfType = 'google_network_security_sac_attachment';
-
   GoogleNetworkSecuritySacAttachment(
     super.localName, {
     TfArg<String>? country,
@@ -64,6 +62,8 @@ final class GoogleNetworkSecuritySacAttachment extends Resource {
              'symantec_options': TfArg.literal(symantecOptions.encode()),
          },
        );
+
+  static const String tfType = 'google_network_security_sac_attachment';
 
   @override
   Set<String> get sensitiveFields =>

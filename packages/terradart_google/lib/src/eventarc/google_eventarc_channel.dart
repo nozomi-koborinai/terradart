@@ -11,8 +11,6 @@ const Set<String> _googleEventarcChannelSensitive = <String>{};
 ///
 /// The Eventarc Channel resource
 final class GoogleEventarcChannel extends Resource {
-  static const String tfType = 'google_eventarc_channel';
-
   GoogleEventarcChannel(
     super.localName, {
     RefTo<GoogleKmsCryptoKey>? cryptoKeyName,
@@ -36,6 +34,8 @@ final class GoogleEventarcChannel extends Resource {
            'third_party_provider': ?thirdPartyProvider,
          },
        );
+
+  static const String tfType = 'google_eventarc_channel';
 
   @override
   Set<String> get sensitiveFields => _googleEventarcChannelSensitive;

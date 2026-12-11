@@ -16,9 +16,6 @@ const Set<String> _googleBinaryAuthorizationAttestorIamPolicySensitive =
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleBinaryAuthorizationAttestorIamMember] for single-principal grants.
 final class GoogleBinaryAuthorizationAttestorIamPolicy extends Resource {
-  static const String tfType =
-      'google_binary_authorization_attestor_iam_policy';
-
   GoogleBinaryAuthorizationAttestorIamPolicy(
     super.localName, {
     required RefTo<GoogleBinaryAuthorizationAttestor> attestor,
@@ -36,6 +33,9 @@ final class GoogleBinaryAuthorizationAttestorIamPolicy extends Resource {
            'project': ?(project ?? attestor.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_binary_authorization_attestor_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

@@ -75,8 +75,6 @@ final class ServicequotasTemplateRegionChoice
 
 /// Factory wrapper for `aws_servicequotas_template`.
 final class AwsServicequotasTemplate extends Resource {
-  static const String tfType = 'aws_servicequotas_template';
-
   AwsServicequotasTemplate(
     super.localName, {
     required ServicequotasTemplateRegion region,
@@ -96,6 +94,8 @@ final class AwsServicequotasTemplate extends Resource {
            'value': value,
          },
        );
+
+  static const String tfType = 'aws_servicequotas_template';
 
   @override
   Set<String> get sensitiveFields => _awsServicequotasTemplateSensitive;

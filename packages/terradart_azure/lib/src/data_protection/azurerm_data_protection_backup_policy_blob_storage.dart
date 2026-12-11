@@ -189,9 +189,6 @@ extension type const DataProtectionBackupPolicyBlobStorageDataStoreType._(
 ///
 /// Manages a Backup Policy Blob Storage.
 final class AzurermDataProtectionBackupPolicyBlobStorage extends Resource {
-  static const String tfType =
-      'azurerm_data_protection_backup_policy_blob_storage';
-
   AzurermDataProtectionBackupPolicyBlobStorage(
     super.localName, {
     TfArg<List<String>>? backupRepeatingTimeIntervals,
@@ -221,6 +218,9 @@ final class AzurermDataProtectionBackupPolicyBlobStorage extends Resource {
              ]),
          },
        );
+
+  static const String tfType =
+      'azurerm_data_protection_backup_policy_blob_storage';
 
   @override
   Set<String> get sensitiveFields =>

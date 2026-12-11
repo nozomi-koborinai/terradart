@@ -85,8 +85,6 @@ final class PaloAltoLocalRulestackCertificateSourceSelfSigned
 
 /// Factory wrapper for `azurerm_palo_alto_local_rulestack_certificate`.
 final class AzurermPaloAltoLocalRulestackCertificate extends Resource {
-  static const String tfType = 'azurerm_palo_alto_local_rulestack_certificate';
-
   AzurermPaloAltoLocalRulestackCertificate(
     super.localName, {
     TfArg<String>? auditComment,
@@ -108,6 +106,8 @@ final class AzurermPaloAltoLocalRulestackCertificate extends Resource {
            'rulestack_id': rulestackId,
          },
        );
+
+  static const String tfType = 'azurerm_palo_alto_local_rulestack_certificate';
 
   @override
   Set<String> get sensitiveFields =>

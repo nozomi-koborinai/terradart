@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../maps/azurerm_maps_account.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -15,8 +16,6 @@ const Set<String> _azurermMapsAccountSensitive = <String>{
 /// Use this data source to access information about an existing Azure Maps
 /// Account.
 final class DataAzurermMapsAccount extends Data {
-  static const String tfType = 'azurerm_maps_account';
-
   DataAzurermMapsAccount(
     super.localName, {
     required TfArg<String> name,
@@ -34,13 +33,14 @@ final class DataAzurermMapsAccount extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_maps_account';
+
   @override
   Set<String> get sensitiveFields => _azurermMapsAccountSensitive;
 
   /// A reference to the `azurerm_maps_account` this data source reads, for
   /// arguments typed `RefTo<AzurermMapsAccount>`.
-  RefTo<AzurermMapsAccount> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermMapsAccount> get ref => refAs<AzurermMapsAccount>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

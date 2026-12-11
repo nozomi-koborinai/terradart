@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../healthcare/azurerm_healthcare_fhir_service.dart';
 
 /// Sensitive field paths for `azurerm_healthcare_fhir_service`.
@@ -11,8 +12,6 @@ const Set<String> _azurermHealthcareFhirServiceSensitive = <String>{};
 /// Use this data source to access information about an existing Healthcare FHIR
 /// Service (Fast Healthcare Interoperability Resources).
 final class DataAzurermHealthcareFhirService extends Data {
-  static const String tfType = 'azurerm_healthcare_fhir_service';
-
   DataAzurermHealthcareFhirService(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataAzurermHealthcareFhirService extends Data {
          argMap: {'name': name, 'tags': ?tags, 'workspace_id': workspaceId},
        );
 
+  static const String tfType = 'azurerm_healthcare_fhir_service';
+
   @override
   Set<String> get sensitiveFields => _azurermHealthcareFhirServiceSensitive;
 
   /// A reference to the `azurerm_healthcare_fhir_service` this data source reads, for
   /// arguments typed `RefTo<AzurermHealthcareFhirService>`.
   RefTo<AzurermHealthcareFhirService> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermHealthcareFhirService>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

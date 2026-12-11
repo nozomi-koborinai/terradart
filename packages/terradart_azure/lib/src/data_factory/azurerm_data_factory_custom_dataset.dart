@@ -31,8 +31,6 @@ final class DataFactoryCustomDatasetLinkedService {
 /// Manages a Dataset inside an Azure Data Factory. This is a generic resource
 /// that supports all different Dataset Types.
 final class AzurermDataFactoryCustomDataset extends Resource {
-  static const String tfType = 'azurerm_data_factory_custom_dataset';
-
   AzurermDataFactoryCustomDataset(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -66,6 +64,8 @@ final class AzurermDataFactoryCustomDataset extends Resource {
            'linked_service': TfArg.literal(linkedService.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_custom_dataset';
 
   @override
   Set<String> get sensitiveFields => _azurermDataFactoryCustomDatasetSensitive;

@@ -76,8 +76,6 @@ final class S3filesAccessPointCreationPermissions {
 
 /// Factory wrapper for `aws_s3files_access_point`.
 final class AwsS3filesAccessPoint extends Resource {
-  static const String tfType = 'aws_s3files_access_point';
-
   AwsS3filesAccessPoint(
     super.localName, {
     required TfArg<String> fileSystemId,
@@ -105,6 +103,8 @@ final class AwsS3filesAccessPoint extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_s3files_access_point';
 
   @override
   Set<String> get sensitiveFields => _awsS3filesAccessPointSensitive;

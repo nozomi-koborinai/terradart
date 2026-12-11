@@ -7,8 +7,6 @@ const Set<String> _awsVpclatticeResourcePolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_vpclattice_resource_policy`.
 final class AwsVpclatticeResourcePolicy extends Resource {
-  static const String tfType = 'aws_vpclattice_resource_policy';
-
   AwsVpclatticeResourcePolicy(
     super.localName, {
     required TfArg<String> policy,
@@ -26,6 +24,8 @@ final class AwsVpclatticeResourcePolicy extends Resource {
            'resource_arn': resourceArn,
          },
        );
+
+  static const String tfType = 'aws_vpclattice_resource_policy';
 
   @override
   Set<String> get sensitiveFields => _awsVpclatticeResourcePolicySensitive;

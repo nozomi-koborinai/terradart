@@ -945,8 +945,6 @@ final class Wafv2WebAclRuleGroupAssociationVisibilityConfig {
 /// Associates a WAFv2 Rule Group (custom or managed) with a Web ACL by adding a
 /// rule that references the Rule Group.
 final class AwsWafv2WebAclRuleGroupAssociation extends Resource {
-  static const String tfType = 'aws_wafv2_web_acl_rule_group_association';
-
   AwsWafv2WebAclRuleGroupAssociation(
     super.localName, {
     Wafv2WebAclRuleGroupAssociationOverrideAction? overrideAction,
@@ -975,6 +973,8 @@ final class AwsWafv2WebAclRuleGroupAssociation extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_wafv2_web_acl_rule_group_association';
 
   @override
   Set<String> get sensitiveFields =>

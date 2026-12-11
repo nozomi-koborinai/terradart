@@ -8,8 +8,6 @@ const Set<String> _azurermRedisCacheAccessPolicyAssignmentSensitive =
 
 /// Factory wrapper for `azurerm_redis_cache_access_policy_assignment`.
 final class AzurermRedisCacheAccessPolicyAssignment extends Resource {
-  static const String tfType = 'azurerm_redis_cache_access_policy_assignment';
-
   AzurermRedisCacheAccessPolicyAssignment(
     super.localName, {
     required TfArg<String> accessPolicyName,
@@ -31,6 +29,8 @@ final class AzurermRedisCacheAccessPolicyAssignment extends Resource {
            'redis_cache_id': redisCacheId,
          },
        );
+
+  static const String tfType = 'azurerm_redis_cache_access_policy_assignment';
 
   @override
   Set<String> get sensitiveFields =>

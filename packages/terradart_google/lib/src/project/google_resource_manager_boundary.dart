@@ -47,8 +47,6 @@ final class ResourceManagerBoundaryTagFilter {
 /// Membership is recomputed asynchronously, so the projects inside a Boundary
 /// are not necessarily settled by the time the apply returns.
 final class GoogleResourceManagerBoundary extends Resource {
-  static const String tfType = 'google_resource_manager_boundary';
-
   GoogleResourceManagerBoundary(
     super.localName, {
     required TfArg<String> boundaryId,
@@ -71,6 +69,8 @@ final class GoogleResourceManagerBoundary extends Resource {
              'resource_filter': TfArg.literal(resourceFilter.encode()),
          },
        );
+
+  static const String tfType = 'google_resource_manager_boundary';
 
   @override
   Set<String> get sensitiveFields => _googleResourceManagerBoundarySensitive;

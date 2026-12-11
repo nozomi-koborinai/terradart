@@ -25,8 +25,6 @@ final class DataVpcsFilter {
 
 /// Factory wrapper for `aws_vpcs`.
 final class DataAwsVpcs extends Data {
-  static const String tfType = 'aws_vpcs';
-
   DataAwsVpcs(
     super.localName, {
     TfArg<String>? region,
@@ -44,6 +42,8 @@ final class DataAwsVpcs extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_vpcs';
 
   @override
   Set<String> get sensitiveFields => _awsVpcsSensitive;

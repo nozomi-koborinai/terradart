@@ -195,8 +195,6 @@ final class MssqlServerIdentity {
 ///
 /// Manages a Microsoft SQL Azure Database Server.
 final class AzurermMssqlServer extends Resource {
-  static const String tfType = 'azurerm_mssql_server';
-
   AzurermMssqlServer(
     super.localName, {
     TfArg<String>? administratorLogin,
@@ -249,6 +247,8 @@ final class AzurermMssqlServer extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_mssql_server';
 
   @override
   Set<String> get sensitiveFields => _azurermMssqlServerSensitive;

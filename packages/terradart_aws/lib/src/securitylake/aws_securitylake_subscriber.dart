@@ -159,8 +159,6 @@ final class SecuritylakeSubscriberIdentity {
 
 /// Factory wrapper for `aws_securitylake_subscriber`.
 final class AwsSecuritylakeSubscriber extends Resource {
-  static const String tfType = 'aws_securitylake_subscriber';
-
   AwsSecuritylakeSubscriber(
     super.localName, {
     SecuritylakeSubscriberAccessType? accessType,
@@ -190,6 +188,8 @@ final class AwsSecuritylakeSubscriber extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_securitylake_subscriber';
 
   @override
   Set<String> get sensitiveFields => _awsSecuritylakeSubscriberSensitive;

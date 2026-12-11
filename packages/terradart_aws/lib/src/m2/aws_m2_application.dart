@@ -80,8 +80,6 @@ final class M2ApplicationDefinitionS3Location extends M2ApplicationDefinition {
 
 /// Factory wrapper for `aws_m2_application`.
 final class AwsM2Application extends Resource {
-  static const String tfType = 'aws_m2_application';
-
   AwsM2Application(
     super.localName, {
     TfArg<String>? description,
@@ -112,6 +110,8 @@ final class AwsM2Application extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_m2_application';
 
   @override
   Set<String> get sensitiveFields => _awsM2ApplicationSensitive;

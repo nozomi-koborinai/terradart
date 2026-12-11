@@ -32,8 +32,6 @@ final class DirectoryServiceIpRoutesExclusiveIpRoute {
 
 /// Factory wrapper for `aws_directory_service_ip_routes_exclusive`.
 final class AwsDirectoryServiceIpRoutesExclusive extends Resource {
-  static const String tfType = 'aws_directory_service_ip_routes_exclusive';
-
   AwsDirectoryServiceIpRoutesExclusive(
     super.localName, {
     required TfArg<String> directoryId,
@@ -55,6 +53,8 @@ final class AwsDirectoryServiceIpRoutesExclusive extends Resource {
              'ip_route': TfArg.literal([for (final e in ipRoute) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_directory_service_ip_routes_exclusive';
 
   @override
   Set<String> get sensitiveFields =>

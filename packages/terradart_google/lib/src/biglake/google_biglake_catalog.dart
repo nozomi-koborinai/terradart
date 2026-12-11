@@ -9,8 +9,6 @@ const Set<String> _googleBiglakeCatalogSensitive = <String>{};
 ///
 /// Catalogs are top-level containers for Databases and Tables.
 final class GoogleBiglakeCatalog extends Resource {
-  static const String tfType = 'google_biglake_catalog';
-
   GoogleBiglakeCatalog(
     super.localName, {
     required TfArg<String> name,
@@ -30,6 +28,8 @@ final class GoogleBiglakeCatalog extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_biglake_catalog';
 
   @override
   Set<String> get sensitiveFields => _googleBiglakeCatalogSensitive;

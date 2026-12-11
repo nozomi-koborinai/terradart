@@ -7,8 +7,6 @@ const Set<String> _awsAthenaCapacityReservationSensitive = <String>{};
 
 /// Factory wrapper for `aws_athena_capacity_reservation`.
 final class AwsAthenaCapacityReservation extends Resource {
-  static const String tfType = 'aws_athena_capacity_reservation';
-
   AwsAthenaCapacityReservation(
     super.localName, {
     required TfArg<String> name,
@@ -28,6 +26,8 @@ final class AwsAthenaCapacityReservation extends Resource {
            'target_dpus': targetDpus,
          },
        );
+
+  static const String tfType = 'aws_athena_capacity_reservation';
 
   @override
   Set<String> get sensitiveFields => _awsAthenaCapacityReservationSensitive;

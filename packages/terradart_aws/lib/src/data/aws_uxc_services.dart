@@ -7,14 +7,14 @@ const Set<String> _awsUxcServicesSensitive = <String>{};
 
 /// Factory wrapper for `aws_uxc_services`.
 final class DataAwsUxcServices extends Data {
-  static const String tfType = 'aws_uxc_services';
-
   DataAwsUxcServices(
     super.localName, {
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {});
+
+  static const String tfType = 'aws_uxc_services';
 
   @override
   Set<String> get sensitiveFields => _awsUxcServicesSensitive;

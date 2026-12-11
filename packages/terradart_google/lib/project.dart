@@ -5,6 +5,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/google_project.dart' show DataGoogleProject;
 export 'src/data/google_project_ancestry.dart' show DataGoogleProjectAncestry;
 export 'src/data/google_project_iam_custom_roles.dart'
@@ -13,6 +14,8 @@ export 'src/data/google_project_organization_policy.dart'
     show DataGoogleProjectOrganizationPolicy;
 export 'src/data/google_project_service.dart' show DataGoogleProjectService;
 export 'src/data/google_projects.dart' show DataGoogleProjects;
+export 'src/project/google_api.dart'
+    show GoogleApi, requiredApiForTerraformType;
 export 'src/project/google_project_access_approval_settings.dart'
     show
         GoogleProjectAccessApprovalSettings,
@@ -50,5 +53,3 @@ export 'src/project/google_resource_manager_capability_config.dart'
         ResourceManagerCapabilityConfigTypes;
 export 'src/project/google_resource_manager_lien.dart'
     show GoogleResourceManagerLien;
-export 'src/project/google_api.dart'
-    show GoogleApi, requiredApiForTerraformType;

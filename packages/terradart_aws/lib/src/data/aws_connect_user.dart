@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../connect/aws_connect_user.dart';
 
 /// Sensitive field paths for `aws_connect_user`.
@@ -8,8 +9,6 @@ const Set<String> _awsConnectUserSensitive = <String>{};
 
 /// Factory wrapper for `aws_connect_user`.
 final class DataAwsConnectUser extends Data {
-  static const String tfType = 'aws_connect_user';
-
   DataAwsConnectUser(
     super.localName, {
     required TfArg<String> instanceId,
@@ -31,13 +30,14 @@ final class DataAwsConnectUser extends Data {
          },
        );
 
+  static const String tfType = 'aws_connect_user';
+
   @override
   Set<String> get sensitiveFields => _awsConnectUserSensitive;
 
   /// A reference to the `aws_connect_user` this data source reads, for
   /// arguments typed `RefTo<AwsConnectUser>`.
-  RefTo<AwsConnectUser> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsConnectUser> get ref => refAs<AwsConnectUser>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

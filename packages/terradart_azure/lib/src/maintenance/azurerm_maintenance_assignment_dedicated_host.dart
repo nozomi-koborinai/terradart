@@ -8,8 +8,6 @@ const Set<String> _azurermMaintenanceAssignmentDedicatedHostSensitive =
 
 /// Factory wrapper for `azurerm_maintenance_assignment_dedicated_host`.
 final class AzurermMaintenanceAssignmentDedicatedHost extends Resource {
-  static const String tfType = 'azurerm_maintenance_assignment_dedicated_host';
-
   AzurermMaintenanceAssignmentDedicatedHost(
     super.localName, {
     required TfArg<String> dedicatedHostId,
@@ -27,6 +25,8 @@ final class AzurermMaintenanceAssignmentDedicatedHost extends Resource {
            'maintenance_configuration_id': maintenanceConfigurationId,
          },
        );
+
+  static const String tfType = 'azurerm_maintenance_assignment_dedicated_host';
 
   @override
   Set<String> get sensitiveFields =>

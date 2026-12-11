@@ -34,9 +34,6 @@ extension type const ArczonalshiftAutoshiftObserverNotificationStatus._(
 /// Factory wrapper for `aws_arczonalshift_autoshift_observer_notification_status`.
 final class AwsArczonalshiftAutoshiftObserverNotificationStatus
     extends Resource {
-  static const String tfType =
-      'aws_arczonalshift_autoshift_observer_notification_status';
-
   AwsArczonalshiftAutoshiftObserverNotificationStatus(
     super.localName, {
     TfArg<String>? region,
@@ -49,6 +46,9 @@ final class AwsArczonalshiftAutoshiftObserverNotificationStatus
          terraformType: tfType,
          argMap: {'region': ?region, 'status': status},
        );
+
+  static const String tfType =
+      'aws_arczonalshift_autoshift_observer_notification_status';
 
   @override
   Set<String> get sensitiveFields =>

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../redis/google_redis_cluster_token_auth_user.dart';
 
 /// Sensitive field paths for `google_redis_cluster_token_auth_user`.
@@ -11,8 +12,6 @@ const Set<String> _googleRedisClusterTokenAuthUserSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleRedisClusterTokenAuthUser extends Data {
-  static const String tfType = 'google_redis_cluster_token_auth_user';
-
   DataGoogleRedisClusterTokenAuthUser(
     super.localName, {
     required TfArg<String> cluster,
@@ -32,13 +31,15 @@ final class DataGoogleRedisClusterTokenAuthUser extends Data {
          },
        );
 
+  static const String tfType = 'google_redis_cluster_token_auth_user';
+
   @override
   Set<String> get sensitiveFields => _googleRedisClusterTokenAuthUserSensitive;
 
   /// A reference to the `google_redis_cluster_token_auth_user` this data source reads, for
   /// arguments typed `RefTo<GoogleRedisClusterTokenAuthUser>`.
   RefTo<GoogleRedisClusterTokenAuthUser> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleRedisClusterTokenAuthUser>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

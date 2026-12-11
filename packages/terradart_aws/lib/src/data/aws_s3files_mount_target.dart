@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../s3files/aws_s3files_mount_target.dart';
 
 /// Sensitive field paths for `aws_s3files_mount_target`.
@@ -8,8 +9,6 @@ const Set<String> _awsS3filesMountTargetSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3files_mount_target`.
 final class DataAwsS3filesMountTarget extends Data {
-  static const String tfType = 'aws_s3files_mount_target';
-
   DataAwsS3filesMountTarget(
     super.localName, {
     required TfArg<String> id,
@@ -19,13 +18,14 @@ final class DataAwsS3filesMountTarget extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'id': id, 'region': ?region});
 
+  static const String tfType = 'aws_s3files_mount_target';
+
   @override
   Set<String> get sensitiveFields => _awsS3filesMountTargetSensitive;
 
   /// A reference to the `aws_s3files_mount_target` this data source reads, for
   /// arguments typed `RefTo<AwsS3filesMountTarget>`.
-  RefTo<AwsS3filesMountTarget> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsS3filesMountTarget> get ref => refAs<AwsS3filesMountTarget>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

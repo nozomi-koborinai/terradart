@@ -62,8 +62,6 @@ final class CloudIdentityGroupKey {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleCloudIdentityGroup extends Resource {
-  static const String tfType = 'google_cloud_identity_group';
-
   GoogleCloudIdentityGroup(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -89,6 +87,8 @@ final class GoogleCloudIdentityGroup extends Resource {
            'group_key': TfArg.literal(groupKey.encode()),
          },
        );
+
+  static const String tfType = 'google_cloud_identity_group';
 
   @override
   Set<String> get sensitiveFields => _googleCloudIdentityGroupSensitive;

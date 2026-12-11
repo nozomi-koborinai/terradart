@@ -112,8 +112,6 @@ extension type const Ec2TransitGatewayVpcAttachmentSecurityGroupReferencingSuppo
 
 /// Factory wrapper for `aws_ec2_transit_gateway_vpc_attachment`.
 final class AwsEc2TransitGatewayVpcAttachment extends Resource {
-  static const String tfType = 'aws_ec2_transit_gateway_vpc_attachment';
-
   AwsEc2TransitGatewayVpcAttachment(
     super.localName, {
     Ec2TransitGatewayVpcAttachmentApplianceModeSupport? applianceModeSupport,
@@ -151,6 +149,8 @@ final class AwsEc2TransitGatewayVpcAttachment extends Resource {
            'vpc_id': vpcId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_ec2_transit_gateway_vpc_attachment';
 
   @override
   Set<String> get sensitiveFields =>

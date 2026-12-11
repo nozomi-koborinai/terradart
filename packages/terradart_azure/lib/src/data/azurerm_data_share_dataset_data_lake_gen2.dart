@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../data_share/azurerm_data_share_dataset_data_lake_gen2.dart';
 
 /// Sensitive field paths for `azurerm_data_share_dataset_data_lake_gen2`.
@@ -11,8 +12,6 @@ const Set<String> _azurermDataShareDatasetDataLakeGen2Sensitive = <String>{};
 /// Use this data source to access information about an existing Data Share Data
 /// Lake Gen2 Dataset.
 final class DataAzurermDataShareDatasetDataLakeGen2 extends Data {
-  static const String tfType = 'azurerm_data_share_dataset_data_lake_gen2';
-
   DataAzurermDataShareDatasetDataLakeGen2(
     super.localName, {
     required TfArg<String> name,
@@ -25,6 +24,8 @@ final class DataAzurermDataShareDatasetDataLakeGen2 extends Data {
          argMap: {'name': name, 'share_id': shareId},
        );
 
+  static const String tfType = 'azurerm_data_share_dataset_data_lake_gen2';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermDataShareDatasetDataLakeGen2Sensitive;
@@ -32,7 +33,7 @@ final class DataAzurermDataShareDatasetDataLakeGen2 extends Data {
   /// A reference to the `azurerm_data_share_dataset_data_lake_gen2` this data source reads, for
   /// arguments typed `RefTo<AzurermDataShareDatasetDataLakeGen2>`.
   RefTo<AzurermDataShareDatasetDataLakeGen2> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermDataShareDatasetDataLakeGen2>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

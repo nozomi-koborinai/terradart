@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloudfront/aws_cloudfront_origin_request_policy.dart';
 
 /// Sensitive field paths for `aws_cloudfront_origin_request_policy`.
@@ -8,8 +9,6 @@ const Set<String> _awsCloudfrontOriginRequestPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudfront_origin_request_policy`.
 final class DataAwsCloudfrontOriginRequestPolicy extends Data {
-  static const String tfType = 'aws_cloudfront_origin_request_policy';
-
   DataAwsCloudfrontOriginRequestPolicy(
     super.localName, {
     TfArg<String>? name,
@@ -18,13 +17,15 @@ final class DataAwsCloudfrontOriginRequestPolicy extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': ?name});
 
+  static const String tfType = 'aws_cloudfront_origin_request_policy';
+
   @override
   Set<String> get sensitiveFields => _awsCloudfrontOriginRequestPolicySensitive;
 
   /// A reference to the `aws_cloudfront_origin_request_policy` this data source reads, for
   /// arguments typed `RefTo<AwsCloudfrontOriginRequestPolicy>`.
   RefTo<AwsCloudfrontOriginRequestPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsCloudfrontOriginRequestPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

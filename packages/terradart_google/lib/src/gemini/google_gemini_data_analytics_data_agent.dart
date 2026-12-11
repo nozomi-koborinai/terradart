@@ -884,8 +884,6 @@ final class GeminiDataAnalyticsDataAgentStagingContext {
 /// `data_agent_id` therefore fails with an `ALREADY_EXISTS` error; use a new
 /// `data_agent_id` instead.
 final class GoogleGeminiDataAnalyticsDataAgent extends Resource {
-  static const String tfType = 'google_gemini_data_analytics_data_agent';
-
   GoogleGeminiDataAnalyticsDataAgent(
     super.localName, {
     required TfArg<String> dataAgentId,
@@ -916,6 +914,8 @@ final class GoogleGeminiDataAnalyticsDataAgent extends Resource {
              'data_analytics_agent': TfArg.literal(dataAnalyticsAgent.encode()),
          },
        );
+
+  static const String tfType = 'google_gemini_data_analytics_data_agent';
 
   @override
   Set<String> get sensitiveFields =>

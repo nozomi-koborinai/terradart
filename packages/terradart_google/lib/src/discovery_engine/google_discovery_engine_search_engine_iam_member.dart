@@ -37,9 +37,6 @@ final class DiscoveryEngineSearchEngineIamMemberCondition {
 
 /// Factory wrapper for `google_discovery_engine_search_engine_iam_member`.
 final class GoogleDiscoveryEngineSearchEngineIamMember extends Resource {
-  static const String tfType =
-      'google_discovery_engine_search_engine_iam_member';
-
   GoogleDiscoveryEngineSearchEngineIamMember(
     super.localName, {
     TfArg<String>? location,
@@ -66,6 +63,9 @@ final class GoogleDiscoveryEngineSearchEngineIamMember extends Resource {
            'project': ?(project ?? engine.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_discovery_engine_search_engine_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

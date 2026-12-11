@@ -6,6 +6,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/google_storage_bucket.dart' show DataGoogleStorageBucket;
 export 'src/data/google_storage_bucket_iam_policy.dart'
     show DataGoogleStorageBucketIamPolicy;

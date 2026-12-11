@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ssmincidents/aws_ssmincidents_response_plan.dart';
 
 /// Sensitive field paths for `aws_ssmincidents_response_plan`.
@@ -8,8 +9,6 @@ const Set<String> _awsSsmincidentsResponsePlanSensitive = <String>{};
 
 /// Factory wrapper for `aws_ssmincidents_response_plan`.
 final class DataAwsSsmincidentsResponsePlan extends Data {
-  static const String tfType = 'aws_ssmincidents_response_plan';
-
   DataAwsSsmincidentsResponsePlan(
     super.localName, {
     required TfArg<String> arn,
@@ -23,13 +22,15 @@ final class DataAwsSsmincidentsResponsePlan extends Data {
          argMap: {'arn': arn, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_ssmincidents_response_plan';
+
   @override
   Set<String> get sensitiveFields => _awsSsmincidentsResponsePlanSensitive;
 
   /// A reference to the `aws_ssmincidents_response_plan` this data source reads, for
   /// arguments typed `RefTo<AwsSsmincidentsResponsePlan>`.
   RefTo<AwsSsmincidentsResponsePlan> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsSsmincidentsResponsePlan>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

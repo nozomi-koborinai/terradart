@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../dns/cloudflare_dns_zone_transfers_acl.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../dns/cloudflare_dns_zone_transfers_acl.dart';
 
 /// Sensitive field paths for `cloudflare_dns_zone_transfers_acl`.
 const Set<String> _cloudflareDnsZoneTransfersAclSensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _cloudflareDnsZoneTransfersAclSensitive = <String>{};
 ///
 /// - `Account Settings Read` - `Account Settings Write`
 final class DataCloudflareDnsZoneTransfersAcl extends Data {
-  static const String tfType = 'cloudflare_dns_zone_transfers_acl';
-
   DataCloudflareDnsZoneTransfersAcl(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -27,13 +26,15 @@ final class DataCloudflareDnsZoneTransfersAcl extends Data {
          argMap: {'account_id': ?accountId?.encodeAs('id'), 'acl_id': aclId},
        );
 
+  static const String tfType = 'cloudflare_dns_zone_transfers_acl';
+
   @override
   Set<String> get sensitiveFields => _cloudflareDnsZoneTransfersAclSensitive;
 
   /// A reference to the `cloudflare_dns_zone_transfers_acl` this data source reads, for
   /// arguments typed `RefTo<CloudflareDnsZoneTransfersAcl>`.
   RefTo<CloudflareDnsZoneTransfersAcl> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareDnsZoneTransfersAcl>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

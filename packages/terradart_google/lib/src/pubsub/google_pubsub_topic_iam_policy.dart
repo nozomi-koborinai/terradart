@@ -14,8 +14,6 @@ const Set<String> _googlePubsubTopicIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GooglePubsubTopicIamMember] for single-principal grants.
 final class GooglePubsubTopicIamPolicy extends Resource {
-  static const String tfType = 'google_pubsub_topic_iam_policy';
-
   GooglePubsubTopicIamPolicy(
     super.localName, {
     required RefTo<GooglePubsubTopic> topic,
@@ -33,6 +31,8 @@ final class GooglePubsubTopicIamPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_pubsub_topic_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googlePubsubTopicIamPolicySensitive;

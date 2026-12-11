@@ -33,8 +33,6 @@ extension type const StorageSyncIncomingTrafficPolicy._(TfArg<String> _)
 ///
 /// Manages a Storage Sync.
 final class AzurermStorageSync extends Resource {
-  static const String tfType = 'azurerm_storage_sync';
-
   AzurermStorageSync(
     super.localName, {
     StorageSyncIncomingTrafficPolicy? incomingTrafficPolicy,
@@ -56,6 +54,8 @@ final class AzurermStorageSync extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_storage_sync';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageSyncSensitive;

@@ -14,8 +14,6 @@ const Set<String> _cloudflareCallsSfuAppSensitive = <String>{'secret'};
 /// - `Calls Read` - `Calls Write` - `Realtime` - `Realtime Admin` - `Realtime
 /// Read`
 final class CloudflareCallsSfuApp extends Resource {
-  static const String tfType = 'cloudflare_calls_sfu_app';
-
   CloudflareCallsSfuApp(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -33,6 +31,8 @@ final class CloudflareCallsSfuApp extends Resource {
            'name': ?name,
          },
        );
+
+  static const String tfType = 'cloudflare_calls_sfu_app';
 
   @override
   Set<String> get sensitiveFields => _cloudflareCallsSfuAppSensitive;

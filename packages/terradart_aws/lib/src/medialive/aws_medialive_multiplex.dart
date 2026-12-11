@@ -38,8 +38,6 @@ final class MedialiveMultiplexSettings {
 
 /// Factory wrapper for `aws_medialive_multiplex`.
 final class AwsMedialiveMultiplex extends Resource {
-  static const String tfType = 'aws_medialive_multiplex';
-
   AwsMedialiveMultiplex(
     super.localName, {
     required TfArg<List<String>> availabilityZones,
@@ -64,6 +62,8 @@ final class AwsMedialiveMultiplex extends Resource {
              'multiplex_settings': TfArg.literal(multiplexSettings.encode()),
          },
        );
+
+  static const String tfType = 'aws_medialive_multiplex';
 
   @override
   Set<String> get sensitiveFields => _awsMedialiveMultiplexSensitive;

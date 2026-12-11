@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../identitystore/aws_identitystore_group.dart';
 
 /// Sensitive field paths for `aws_identitystore_group`.
@@ -69,8 +70,6 @@ final class DataIdentitystoreGroupUniqueAttribute {
 
 /// Factory wrapper for `aws_identitystore_group`.
 final class DataAwsIdentitystoreGroup extends Data {
-  static const String tfType = 'aws_identitystore_group';
-
   DataAwsIdentitystoreGroup(
     super.localName, {
     TfArg<String>? groupId,
@@ -93,13 +92,14 @@ final class DataAwsIdentitystoreGroup extends Data {
          },
        );
 
+  static const String tfType = 'aws_identitystore_group';
+
   @override
   Set<String> get sensitiveFields => _awsIdentitystoreGroupSensitive;
 
   /// A reference to the `aws_identitystore_group` this data source reads, for
   /// arguments typed `RefTo<AwsIdentitystoreGroup>`.
-  RefTo<AwsIdentitystoreGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsIdentitystoreGroup> get ref => refAs<AwsIdentitystoreGroup>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -32,8 +32,6 @@ final class SagemakerCodeRepositoryGitConfig {
 
 /// Factory wrapper for `aws_sagemaker_code_repository`.
 final class AwsSagemakerCodeRepository extends Resource {
-  static const String tfType = 'aws_sagemaker_code_repository';
-
   AwsSagemakerCodeRepository(
     super.localName, {
     required TfArg<String> codeRepositoryName,
@@ -53,6 +51,8 @@ final class AwsSagemakerCodeRepository extends Resource {
            'git_config': TfArg.literal(gitConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_code_repository';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerCodeRepositorySensitive;

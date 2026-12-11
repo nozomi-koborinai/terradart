@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../oracle/google_oracle_database_odb_subnet.dart';
 
 /// Sensitive field paths for `google_oracle_database_odb_subnet`.
@@ -11,8 +12,6 @@ const Set<String> _googleOracleDatabaseOdbSubnetSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleOracleDatabaseOdbSubnet extends Data {
-  static const String tfType = 'google_oracle_database_odb_subnet';
-
   DataGoogleOracleDatabaseOdbSubnet(
     super.localName, {
     required TfArg<String> location,
@@ -32,13 +31,15 @@ final class DataGoogleOracleDatabaseOdbSubnet extends Data {
          },
        );
 
+  static const String tfType = 'google_oracle_database_odb_subnet';
+
   @override
   Set<String> get sensitiveFields => _googleOracleDatabaseOdbSubnetSensitive;
 
   /// A reference to the `google_oracle_database_odb_subnet` this data source reads, for
   /// arguments typed `RefTo<GoogleOracleDatabaseOdbSubnet>`.
   RefTo<GoogleOracleDatabaseOdbSubnet> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleOracleDatabaseOdbSubnet>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

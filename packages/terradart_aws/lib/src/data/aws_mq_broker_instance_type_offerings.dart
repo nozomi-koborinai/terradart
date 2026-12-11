@@ -7,8 +7,6 @@ const Set<String> _awsMqBrokerInstanceTypeOfferingsSensitive = <String>{};
 
 /// Factory wrapper for `aws_mq_broker_instance_type_offerings`.
 final class DataAwsMqBrokerInstanceTypeOfferings extends Data {
-  static const String tfType = 'aws_mq_broker_instance_type_offerings';
-
   DataAwsMqBrokerInstanceTypeOfferings(
     super.localName, {
     TfArg<String>? engineType,
@@ -27,6 +25,8 @@ final class DataAwsMqBrokerInstanceTypeOfferings extends Data {
            'storage_type': ?storageType,
          },
        );
+
+  static const String tfType = 'aws_mq_broker_instance_type_offerings';
 
   @override
   Set<String> get sensitiveFields => _awsMqBrokerInstanceTypeOfferingsSensitive;

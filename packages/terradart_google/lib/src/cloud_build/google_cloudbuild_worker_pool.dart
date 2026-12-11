@@ -165,8 +165,6 @@ class CloudbuildWorkerPoolPrivateServiceConnect {
 ///   `build.options.pool = <pool.id>` (regional pools require the trigger
 ///   to be in the same `location`).
 final class GoogleCloudbuildWorkerPool extends Resource {
-  static const String tfType = 'google_cloudbuild_worker_pool';
-
   GoogleCloudbuildWorkerPool(
     super.localName, {
     required TfArg<String> name,
@@ -199,6 +197,8 @@ final class GoogleCloudbuildWorkerPool extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_cloudbuild_worker_pool';
 
   @override
   Set<String> get sensitiveFields => _googleCloudbuildWorkerPoolSensitive;

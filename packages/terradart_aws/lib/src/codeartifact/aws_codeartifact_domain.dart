@@ -7,8 +7,6 @@ const Set<String> _awsCodeartifactDomainSensitive = <String>{};
 
 /// Factory wrapper for `aws_codeartifact_domain`.
 final class AwsCodeartifactDomain extends Resource {
-  static const String tfType = 'aws_codeartifact_domain';
-
   AwsCodeartifactDomain(
     super.localName, {
     required TfArg<String> domain,
@@ -28,6 +26,8 @@ final class AwsCodeartifactDomain extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_codeartifact_domain';
 
   @override
   Set<String> get sensitiveFields => _awsCodeartifactDomainSensitive;

@@ -25,8 +25,6 @@ final class DataVpcIpamsFilter {
 
 /// Factory wrapper for `aws_vpc_ipams`.
 final class DataAwsVpcIpams extends Data {
-  static const String tfType = 'aws_vpc_ipams';
-
   DataAwsVpcIpams(
     super.localName, {
     TfArg<List<String>>? ipamIds,
@@ -44,6 +42,8 @@ final class DataAwsVpcIpams extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_vpc_ipams';
 
   @override
   Set<String> get sensitiveFields => _awsVpcIpamsSensitive;

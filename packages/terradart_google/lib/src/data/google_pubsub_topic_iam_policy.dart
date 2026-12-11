@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../pubsub/google_pubsub_topic_iam_policy.dart';
+
 import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
+import '../pubsub/google_pubsub_topic_iam_policy.dart';
 
 /// Sensitive field paths for `google_pubsub_topic_iam_policy`.
 const Set<String> _googlePubsubTopicIamPolicySensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _googlePubsubTopicIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGooglePubsubTopicIamPolicy extends Data {
-  static const String tfType = 'google_pubsub_topic_iam_policy';
-
   DataGooglePubsubTopicIamPolicy(
     super.localName, {
     TfArg<String>? project,
@@ -26,13 +25,15 @@ final class DataGooglePubsubTopicIamPolicy extends Data {
          argMap: {'project': ?project, 'topic': topic.encodeAs('id')},
        );
 
+  static const String tfType = 'google_pubsub_topic_iam_policy';
+
   @override
   Set<String> get sensitiveFields => _googlePubsubTopicIamPolicySensitive;
 
   /// A reference to the `google_pubsub_topic_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GooglePubsubTopicIamPolicy>`.
   RefTo<GooglePubsubTopicIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GooglePubsubTopicIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

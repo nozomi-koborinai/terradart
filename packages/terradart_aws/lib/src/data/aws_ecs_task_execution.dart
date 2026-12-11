@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_security_group.dart' show AwsSecurityGroup;
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ecs/aws_ecs_cluster.dart' show AwsEcsCluster;
@@ -214,8 +215,6 @@ final class DataEcsTaskExecutionPlacementStrategy {
 
 /// Factory wrapper for `aws_ecs_task_execution`.
 final class DataAwsEcsTaskExecution extends Data {
-  static const String tfType = 'aws_ecs_task_execution';
-
   DataAwsEcsTaskExecution(
     super.localName, {
     TfArg<String>? clientToken,
@@ -278,6 +277,8 @@ final class DataAwsEcsTaskExecution extends Data {
              ]),
          },
        );
+
+  static const String tfType = 'aws_ecs_task_execution';
 
   @override
   Set<String> get sensitiveFields => _awsEcsTaskExecutionSensitive;

@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/directoryservicedata/aws_directoryservicedata_group.dart'
     show
         AwsDirectoryservicedataGroup,

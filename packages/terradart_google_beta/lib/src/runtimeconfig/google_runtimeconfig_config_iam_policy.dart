@@ -15,8 +15,6 @@ const Set<String> _googleRuntimeconfigConfigIamPolicySensitive = <String>{};
 /// Overwrites every role binding on the resource. Prefer
 /// [GoogleRuntimeconfigConfigIamMember] for additive grants.
 final class GoogleRuntimeconfigConfigIamPolicy extends Resource {
-  static const String tfType = 'google_runtimeconfig_config_iam_policy';
-
   GoogleRuntimeconfigConfigIamPolicy(
     super.localName, {
     required RefTo<GoogleRuntimeconfigConfig> config,
@@ -34,6 +32,8 @@ final class GoogleRuntimeconfigConfigIamPolicy extends Resource {
            'project': ?(project ?? config.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_runtimeconfig_config_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

@@ -11,9 +11,6 @@ const Set<String> _awsOdbAutonomousDatabaseSecretsManagerIntegrationSensitive =
 /// Enables the Oracle Database@AWS Autonomous Database Serverless integration
 /// with AWS Secrets Manager.
 final class AwsOdbAutonomousDatabaseSecretsManagerIntegration extends Resource {
-  static const String tfType =
-      'aws_odb_autonomous_database_secrets_manager_integration';
-
   AwsOdbAutonomousDatabaseSecretsManagerIntegration(
     super.localName, {
     TfArg<String>? region,
@@ -22,6 +19,9 @@ final class AwsOdbAutonomousDatabaseSecretsManagerIntegration extends Resource {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType =
+      'aws_odb_autonomous_database_secrets_manager_integration';
 
   @override
   Set<String> get sensitiveFields =>

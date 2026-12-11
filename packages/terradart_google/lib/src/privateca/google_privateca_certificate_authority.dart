@@ -745,8 +745,6 @@ final class PrivatecaCertificateAuthorityUserDefinedAccessUrls {
 /// );
 /// ```
 final class GooglePrivatecaCertificateAuthority extends Resource {
-  static const String tfType = 'google_privateca_certificate_authority';
-
   GooglePrivatecaCertificateAuthority(
     super.localName, {
     required TfArg<String> certificateAuthorityId,
@@ -799,6 +797,8 @@ final class GooglePrivatecaCertificateAuthority extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_privateca_certificate_authority';
 
   @override
   Set<String> get sensitiveFields =>

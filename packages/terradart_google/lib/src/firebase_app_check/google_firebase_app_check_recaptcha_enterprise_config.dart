@@ -40,9 +40,6 @@ const Set<String> _googleFirebaseAppCheckRecaptchaEnterpriseConfigSensitive =
 /// (iOS). There are no nested blocks aside from the meta-arg `timeouts`,
 /// which is intentionally not surfaced (a Terraform meta-arg).
 final class GoogleFirebaseAppCheckRecaptchaEnterpriseConfig extends Resource {
-  static const String tfType =
-      'google_firebase_app_check_recaptcha_enterprise_config';
-
   GoogleFirebaseAppCheckRecaptchaEnterpriseConfig(
     super.localName, {
     required TfArg<String> appId,
@@ -62,6 +59,9 @@ final class GoogleFirebaseAppCheckRecaptchaEnterpriseConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_firebase_app_check_recaptcha_enterprise_config';
 
   @override
   Set<String> get sensitiveFields =>

@@ -16,8 +16,6 @@ const Set<String> _cloudflareZeroTrustAccessMtlsCertificateSensitive =
 /// - `Access: Mutual TLS Certificates Read` - `Access: Mutual TLS Certificates
 /// Write` - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustAccessMtlsCertificate extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_access_mtls_certificate';
-
   CloudflareZeroTrustAccessMtlsCertificate(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -39,6 +37,8 @@ final class CloudflareZeroTrustAccessMtlsCertificate extends Resource {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_access_mtls_certificate';
 
   @override
   Set<String> get sensitiveFields =>

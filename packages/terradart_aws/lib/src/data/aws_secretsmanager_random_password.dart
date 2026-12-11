@@ -7,8 +7,6 @@ const Set<String> _awsSecretsmanagerRandomPasswordSensitive = <String>{};
 
 /// Factory wrapper for `aws_secretsmanager_random_password`.
 final class DataAwsSecretsmanagerRandomPassword extends Data {
-  static const String tfType = 'aws_secretsmanager_random_password';
-
   DataAwsSecretsmanagerRandomPassword(
     super.localName, {
     TfArg<String>? excludeCharacters,
@@ -37,6 +35,8 @@ final class DataAwsSecretsmanagerRandomPassword extends Data {
            'require_each_included_type': ?requireEachIncludedType,
          },
        );
+
+  static const String tfType = 'aws_secretsmanager_random_password';
 
   @override
   Set<String> get sensitiveFields => _awsSecretsmanagerRandomPasswordSensitive;

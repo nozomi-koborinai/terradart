@@ -26,8 +26,6 @@ final class VertexAiDatasetEncryptionSpec {
 ///
 /// A collection of DataItems and Annotations on them.
 final class GoogleVertexAiDataset extends Resource {
-  static const String tfType = 'google_vertex_ai_dataset';
-
   GoogleVertexAiDataset(
     super.localName, {
     required TfArg<String> displayName,
@@ -54,6 +52,8 @@ final class GoogleVertexAiDataset extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_vertex_ai_dataset';
 
   @override
   Set<String> get sensitiveFields => _googleVertexAiDatasetSensitive;

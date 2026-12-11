@@ -583,8 +583,6 @@ class ComputeRegionHealthCheckLogConfig {
 /// Composition pattern: extends `Resource`
 /// for runtime behavior.
 final class GoogleComputeRegionHealthCheck extends Resource {
-  static const String tfType = 'google_compute_region_health_check';
-
   GoogleComputeRegionHealthCheck(
     super.localName, {
     required TfArg<String> name,
@@ -617,6 +615,8 @@ final class GoogleComputeRegionHealthCheck extends Resource {
            protocol.blockKey: TfArg.literal(protocol.encode()),
          },
        );
+
+  static const String tfType = 'google_compute_region_health_check';
 
   @override
   Set<String> get sensitiveFields => _googleComputeRegionHealthCheckSensitive;

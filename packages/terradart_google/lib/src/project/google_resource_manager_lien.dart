@@ -17,8 +17,6 @@ const Set<String> _googleResourceManagerLienSensitive = <String>{};
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleResourceManagerLien extends Resource {
-  static const String tfType = 'google_resource_manager_lien';
-
   GoogleResourceManagerLien(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -40,6 +38,8 @@ final class GoogleResourceManagerLien extends Resource {
            'restrictions': restrictions,
          },
        );
+
+  static const String tfType = 'google_resource_manager_lien';
 
   @override
   Set<String> get sensitiveFields => _googleResourceManagerLienSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../healthcheck/cloudflare_healthcheck.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -13,8 +14,6 @@ const Set<String> _cloudflareHealthcheckSensitive = <String>{};
 ///
 /// - `Health Checks Read` - `Health Checks Write`
 final class DataCloudflareHealthcheck extends Data {
-  static const String tfType = 'cloudflare_healthcheck';
-
   DataCloudflareHealthcheck(
     super.localName, {
     required TfArg<String> healthcheckId,
@@ -30,13 +29,14 @@ final class DataCloudflareHealthcheck extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_healthcheck';
+
   @override
   Set<String> get sensitiveFields => _cloudflareHealthcheckSensitive;
 
   /// A reference to the `cloudflare_healthcheck` this data source reads, for
   /// arguments typed `RefTo<CloudflareHealthcheck>`.
-  RefTo<CloudflareHealthcheck> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareHealthcheck> get ref => refAs<CloudflareHealthcheck>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

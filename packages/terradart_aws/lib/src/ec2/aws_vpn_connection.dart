@@ -557,8 +557,6 @@ final class VpnConnectionTunnel2LogOptions {
 
 /// Factory wrapper for `aws_vpn_connection`.
 final class AwsVpnConnection extends Resource {
-  static const String tfType = 'aws_vpn_connection';
-
   AwsVpnConnection(
     super.localName, {
     required TfArg<String> customerGatewayId,
@@ -707,6 +705,8 @@ final class AwsVpnConnection extends Resource {
              'tunnel2_log_options': TfArg.literal(tunnel2LogOptions.encode()),
          },
        );
+
+  static const String tfType = 'aws_vpn_connection';
 
   @override
   Set<String> get sensitiveFields => _awsVpnConnectionSensitive;

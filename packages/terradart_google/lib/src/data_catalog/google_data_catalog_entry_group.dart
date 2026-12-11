@@ -31,8 +31,6 @@ const Set<String> _googleDataCatalogEntryGroupSensitive = <String>{};
 /// );
 /// ```
 final class GoogleDataCatalogEntryGroup extends Resource {
-  static const String tfType = 'google_data_catalog_entry_group';
-
   GoogleDataCatalogEntryGroup(
     super.localName, {
     required TfArg<String> entryGroupId,
@@ -56,6 +54,8 @@ final class GoogleDataCatalogEntryGroup extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_data_catalog_entry_group';
 
   @override
   Set<String> get sensitiveFields => _googleDataCatalogEntryGroupSensitive;

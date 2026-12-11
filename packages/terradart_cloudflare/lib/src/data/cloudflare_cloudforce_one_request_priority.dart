@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../cloudforce_one/cloudflare_cloudforce_one_request_priority.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../cloudforce_one/cloudflare_cloudforce_one_request_priority.dart';
 
 /// Sensitive field paths for `cloudflare_cloudforce_one_request_priority`.
 const Set<String> _cloudflareCloudforceOneRequestPrioritySensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _cloudflareCloudforceOneRequestPrioritySensitive = <String>{};
 ///
 /// - `Cloudforce One Read` - `Cloudforce One Write`
 final class DataCloudflareCloudforceOneRequestPriority extends Data {
-  static const String tfType = 'cloudflare_cloudforce_one_request_priority';
-
   DataCloudflareCloudforceOneRequestPriority(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -30,6 +29,8 @@ final class DataCloudflareCloudforceOneRequestPriority extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_cloudforce_one_request_priority';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareCloudforceOneRequestPrioritySensitive;
@@ -37,7 +38,7 @@ final class DataCloudflareCloudforceOneRequestPriority extends Data {
   /// A reference to the `cloudflare_cloudforce_one_request_priority` this data source reads, for
   /// arguments typed `RefTo<CloudflareCloudforceOneRequestPriority>`.
   RefTo<CloudflareCloudforceOneRequestPriority> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareCloudforceOneRequestPriority>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

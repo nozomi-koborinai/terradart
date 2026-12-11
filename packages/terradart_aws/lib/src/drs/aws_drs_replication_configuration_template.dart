@@ -160,8 +160,6 @@ extension type const DrsReplicationConfigurationTemplateUnits._(TfArg<String> _)
 
 /// Factory wrapper for `aws_drs_replication_configuration_template`.
 final class AwsDrsReplicationConfigurationTemplate extends Resource {
-  static const String tfType = 'aws_drs_replication_configuration_template';
-
   AwsDrsReplicationConfigurationTemplate(
     super.localName, {
     required TfArg<bool> associateDefaultSecurityGroup,
@@ -211,6 +209,8 @@ final class AwsDrsReplicationConfigurationTemplate extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_drs_replication_configuration_template';
 
   @override
   Set<String> get sensitiveFields =>

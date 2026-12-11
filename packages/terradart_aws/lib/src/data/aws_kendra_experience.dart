@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../kendra/aws_kendra_experience.dart';
 
 /// Sensitive field paths for `aws_kendra_experience`.
@@ -8,8 +9,6 @@ const Set<String> _awsKendraExperienceSensitive = <String>{};
 
 /// Factory wrapper for `aws_kendra_experience`.
 final class DataAwsKendraExperience extends Data {
-  static const String tfType = 'aws_kendra_experience';
-
   DataAwsKendraExperience(
     super.localName, {
     required TfArg<String> experienceId,
@@ -27,13 +26,14 @@ final class DataAwsKendraExperience extends Data {
          },
        );
 
+  static const String tfType = 'aws_kendra_experience';
+
   @override
   Set<String> get sensitiveFields => _awsKendraExperienceSensitive;
 
   /// A reference to the `aws_kendra_experience` this data source reads, for
   /// arguments typed `RefTo<AwsKendraExperience>`.
-  RefTo<AwsKendraExperience> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsKendraExperience> get ref => refAs<AwsKendraExperience>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

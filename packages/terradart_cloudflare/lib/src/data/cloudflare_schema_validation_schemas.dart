@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../api_shield/cloudflare_schema_validation_schemas.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -29,8 +30,6 @@ final class DataSchemaValidationSchemasFilter {
 /// - `Account API Gateway` - `Account API Gateway Read` - `Domain API Gateway`
 /// - `Domain API Gateway Read`
 final class DataCloudflareSchemaValidationSchemas extends Data {
-  static const String tfType = 'cloudflare_schema_validation_schemas';
-
   DataCloudflareSchemaValidationSchemas(
     super.localName, {
     TfArg<bool>? omitSource,
@@ -50,6 +49,8 @@ final class DataCloudflareSchemaValidationSchemas extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_schema_validation_schemas';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareSchemaValidationSchemasSensitive;
@@ -57,7 +58,7 @@ final class DataCloudflareSchemaValidationSchemas extends Data {
   /// A reference to the `cloudflare_schema_validation_schemas` this data source reads, for
   /// arguments typed `RefTo<CloudflareSchemaValidationSchemas>`.
   RefTo<CloudflareSchemaValidationSchemas> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareSchemaValidationSchemas>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -12,8 +12,6 @@ const Set<String> _azurermSubnetNatGatewayAssociationSensitive = <String>{};
 /// Associates a [NAT Gateway](nat_gateway.html) with a [Subnet](subnet.html)
 /// within a [Virtual Network](virtual_network.html).
 final class AzurermSubnetNatGatewayAssociation extends Resource {
-  static const String tfType = 'azurerm_subnet_nat_gateway_association';
-
   AzurermSubnetNatGatewayAssociation(
     super.localName, {
     required TfArg<String> natGatewayId,
@@ -29,6 +27,8 @@ final class AzurermSubnetNatGatewayAssociation extends Resource {
            'subnet_id': subnetId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'azurerm_subnet_nat_gateway_association';
 
   @override
   Set<String> get sensitiveFields =>

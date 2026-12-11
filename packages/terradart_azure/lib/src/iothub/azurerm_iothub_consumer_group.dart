@@ -11,8 +11,6 @@ const Set<String> _azurermIothubConsumerGroupSensitive = <String>{};
 ///
 /// Manages a Consumer Group within an IotHub.
 final class AzurermIothubConsumerGroup extends Resource {
-  static const String tfType = 'azurerm_iothub_consumer_group';
-
   AzurermIothubConsumerGroup(
     super.localName, {
     required TfArg<String> eventhubEndpointName,
@@ -32,6 +30,8 @@ final class AzurermIothubConsumerGroup extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_iothub_consumer_group';
 
   @override
   Set<String> get sensitiveFields => _azurermIothubConsumerGroupSensitive;

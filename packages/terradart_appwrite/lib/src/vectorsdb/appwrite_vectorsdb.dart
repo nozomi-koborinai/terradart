@@ -34,8 +34,6 @@ extension type const VectorsdbSyncMode._(TfArg<String> _)
 /// `dedicated_database_required`, and a `specification` becomes mandatory. Read
 /// the available slugs from the matching specifications data source.
 final class AppwriteVectorsdb extends Resource {
-  static const String tfType = 'appwrite_vectorsdb';
-
   AppwriteVectorsdb(
     super.localName, {
     TfArg<bool>? enabled,
@@ -59,6 +57,8 @@ final class AppwriteVectorsdb extends Resource {
            'sync_mode': ?syncMode,
          },
        );
+
+  static const String tfType = 'appwrite_vectorsdb';
 
   @override
   Set<String> get sensitiveFields => _appwriteVectorsdbSensitive;

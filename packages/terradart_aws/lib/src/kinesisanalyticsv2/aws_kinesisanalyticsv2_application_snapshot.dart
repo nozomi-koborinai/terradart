@@ -8,8 +8,6 @@ const Set<String> _awsKinesisanalyticsv2ApplicationSnapshotSensitive =
 
 /// Factory wrapper for `aws_kinesisanalyticsv2_application_snapshot`.
 final class AwsKinesisanalyticsv2ApplicationSnapshot extends Resource {
-  static const String tfType = 'aws_kinesisanalyticsv2_application_snapshot';
-
   AwsKinesisanalyticsv2ApplicationSnapshot(
     super.localName, {
     required TfArg<String> applicationName,
@@ -27,6 +25,8 @@ final class AwsKinesisanalyticsv2ApplicationSnapshot extends Resource {
            'snapshot_name': snapshotName,
          },
        );
+
+  static const String tfType = 'aws_kinesisanalyticsv2_application_snapshot';
 
   @override
   Set<String> get sensitiveFields =>

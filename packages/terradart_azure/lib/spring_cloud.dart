@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_spring_cloud_app.dart' show DataAzurermSpringCloudApp;
 export 'src/data/azurerm_spring_cloud_service.dart'
     show DataAzurermSpringCloudService;

@@ -16,9 +16,6 @@ const Set<String> _googleDataprocMetastoreFederationIamPolicySensitive =
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleDataprocMetastoreFederationIamMember] for single-principal grants.
 final class GoogleDataprocMetastoreFederationIamPolicy extends Resource {
-  static const String tfType =
-      'google_dataproc_metastore_federation_iam_policy';
-
   GoogleDataprocMetastoreFederationIamPolicy(
     super.localName, {
     required RefTo<GoogleDataprocMetastoreFederation> federation,
@@ -38,6 +35,9 @@ final class GoogleDataprocMetastoreFederationIamPolicy extends Resource {
            'project': ?(project ?? federation.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_dataproc_metastore_federation_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

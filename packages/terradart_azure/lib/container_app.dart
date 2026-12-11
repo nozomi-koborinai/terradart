@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/container_app/azurerm_container_app.dart'
     show
         AzurermContainerApp,

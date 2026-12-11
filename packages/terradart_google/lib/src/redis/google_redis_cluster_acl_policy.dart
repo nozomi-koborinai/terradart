@@ -30,8 +30,6 @@ final class RedisClusterAclPolicyRules {
 ///
 /// A Google Cloud Redis Cluster ACL policy.
 final class GoogleRedisClusterAclPolicy extends Resource {
-  static const String tfType = 'google_redis_cluster_acl_policy';
-
   GoogleRedisClusterAclPolicy(
     super.localName, {
     required TfArg<String> aclPolicyId,
@@ -53,6 +51,8 @@ final class GoogleRedisClusterAclPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_redis_cluster_acl_policy';
 
   @override
   Set<String> get sensitiveFields => _googleRedisClusterAclPolicySensitive;

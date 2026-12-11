@@ -28,8 +28,6 @@ extension type const QuicksightIngestionType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_quicksight_ingestion`.
 final class AwsQuicksightIngestion extends Resource {
-  static const String tfType = 'aws_quicksight_ingestion';
-
   AwsQuicksightIngestion(
     super.localName, {
     TfArg<String>? awsAccountId,
@@ -51,6 +49,8 @@ final class AwsQuicksightIngestion extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_quicksight_ingestion';
 
   @override
   Set<String> get sensitiveFields => _awsQuicksightIngestionSensitive;

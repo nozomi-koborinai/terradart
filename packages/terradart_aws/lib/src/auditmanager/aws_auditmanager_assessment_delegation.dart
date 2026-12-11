@@ -32,8 +32,6 @@ extension type const AuditmanagerAssessmentDelegationRoleType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_auditmanager_assessment_delegation`.
 final class AwsAuditmanagerAssessmentDelegation extends Resource {
-  static const String tfType = 'aws_auditmanager_assessment_delegation';
-
   AwsAuditmanagerAssessmentDelegation(
     super.localName, {
     required TfArg<String> assessmentId,
@@ -57,6 +55,8 @@ final class AwsAuditmanagerAssessmentDelegation extends Resource {
            'role_type': roleType,
          },
        );
+
+  static const String tfType = 'aws_auditmanager_assessment_delegation';
 
   @override
   Set<String> get sensitiveFields =>

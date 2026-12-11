@@ -7,8 +7,6 @@ const Set<String> _awsNeptuneClusterSnapshotSensitive = <String>{};
 
 /// Factory wrapper for `aws_neptune_cluster_snapshot`.
 final class AwsNeptuneClusterSnapshot extends Resource {
-  static const String tfType = 'aws_neptune_cluster_snapshot';
-
   AwsNeptuneClusterSnapshot(
     super.localName, {
     required TfArg<String> dbClusterIdentifier,
@@ -26,6 +24,8 @@ final class AwsNeptuneClusterSnapshot extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_neptune_cluster_snapshot';
 
   @override
   Set<String> get sensitiveFields => _awsNeptuneClusterSnapshotSensitive;

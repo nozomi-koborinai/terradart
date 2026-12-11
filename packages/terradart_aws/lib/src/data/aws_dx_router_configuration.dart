@@ -7,8 +7,6 @@ const Set<String> _awsDxRouterConfigurationSensitive = <String>{};
 
 /// Factory wrapper for `aws_dx_router_configuration`.
 final class DataAwsDxRouterConfiguration extends Data {
-  static const String tfType = 'aws_dx_router_configuration';
-
   DataAwsDxRouterConfiguration(
     super.localName, {
     TfArg<String>? region,
@@ -25,6 +23,8 @@ final class DataAwsDxRouterConfiguration extends Data {
            'virtual_interface_id': virtualInterfaceId,
          },
        );
+
+  static const String tfType = 'aws_dx_router_configuration';
 
   @override
   Set<String> get sensitiveFields => _awsDxRouterConfigurationSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -14,8 +15,6 @@ const Set<String> _cloudflareCustomCsrsSensitive = <String>{};
 /// - `Account: SSL and Certificates Read` - `Account: SSL and Certificates
 /// Write`
 final class DataCloudflareCustomCsrs extends Data {
-  static const String tfType = 'cloudflare_custom_csrs';
-
   DataCloudflareCustomCsrs(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -32,6 +31,8 @@ final class DataCloudflareCustomCsrs extends Data {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_custom_csrs';
 
   @override
   Set<String> get sensitiveFields => _cloudflareCustomCsrsSensitive;

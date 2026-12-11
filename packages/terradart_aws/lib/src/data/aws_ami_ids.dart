@@ -25,8 +25,6 @@ final class DataAmiIdsFilter {
 
 /// Factory wrapper for `aws_ami_ids`.
 final class DataAwsAmiIds extends Data {
-  static const String tfType = 'aws_ami_ids';
-
   DataAwsAmiIds(
     super.localName, {
     TfArg<List<String>>? executableUsers,
@@ -52,6 +50,8 @@ final class DataAwsAmiIds extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ami_ids';
 
   @override
   Set<String> get sensitiveFields => _awsAmiIdsSensitive;

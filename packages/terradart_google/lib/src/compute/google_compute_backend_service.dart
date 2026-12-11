@@ -1395,8 +1395,6 @@ final class ComputeBackendServiceSubjectAltNames {
 /// set): `iap.oauth2_client_secret`, `iap.oauth2_client_secret_sha256`
 /// (computed), and `security_settings.aws_v4_authentication.access_key`.
 final class GoogleComputeBackendService extends Resource {
-  static const String tfType = 'google_compute_backend_service';
-
   GoogleComputeBackendService(
     super.localName, {
     required TfArg<String> name,
@@ -1500,6 +1498,8 @@ final class GoogleComputeBackendService extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_backend_service';
 
   @override
   Set<String> get sensitiveFields => _googleComputeBackendServiceSensitive;

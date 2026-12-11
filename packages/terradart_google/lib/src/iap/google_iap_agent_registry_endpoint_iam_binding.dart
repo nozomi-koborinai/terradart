@@ -42,8 +42,6 @@ final class IapAgentRegistryEndpointIamBindingCondition {
 /// [GoogleIapAgentRegistryEndpointIamMember] for additive grants. Deferred
 /// with the Agent Identity registry endpoint parent (skip-noted).
 final class GoogleIapAgentRegistryEndpointIamBinding extends Resource {
-  static const String tfType = 'google_iap_agent_registry_endpoint_iam_binding';
-
   GoogleIapAgentRegistryEndpointIamBinding(
     super.localName, {
     required TfArg<String> endpointId,
@@ -68,6 +66,8 @@ final class GoogleIapAgentRegistryEndpointIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_iap_agent_registry_endpoint_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../elb/aws_lb_listener_rule.dart';
 
 /// Sensitive field paths for `aws_lb_listener_rule`.
@@ -334,8 +335,6 @@ final class DataLbListenerRuleUrlRewriteConfig {
 
 /// Factory wrapper for `aws_lb_listener_rule`.
 final class DataAwsLbListenerRule extends Data {
-  static const String tfType = 'aws_lb_listener_rule';
-
   DataAwsLbListenerRule(
     super.localName, {
     TfArg<String>? arn,
@@ -368,13 +367,14 @@ final class DataAwsLbListenerRule extends Data {
          },
        );
 
+  static const String tfType = 'aws_lb_listener_rule';
+
   @override
   Set<String> get sensitiveFields => _awsLbListenerRuleSensitive;
 
   /// A reference to the `aws_lb_listener_rule` this data source reads, for
   /// arguments typed `RefTo<AwsLbListenerRule>`.
-  RefTo<AwsLbListenerRule> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsLbListenerRule> get ref => refAs<AwsLbListenerRule>();
 
   /// Reference to `tags` attribute.
   TfRef<Map<String, String>> get tags =>

@@ -651,8 +651,6 @@ final class WorkbenchInstanceVmImage {
 /// );
 /// ```
 final class GoogleWorkbenchInstance extends Resource {
-  static const String tfType = 'google_workbench_instance';
-
   GoogleWorkbenchInstance(
     super.localName, {
     required TfArg<String> name,
@@ -688,6 +686,8 @@ final class GoogleWorkbenchInstance extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_workbench_instance';
 
   @override
   Set<String> get sensitiveFields => _googleWorkbenchInstanceSensitive;

@@ -66,8 +66,6 @@ final class DevopsguruResourceCollectionTags {
 
 /// Factory wrapper for `aws_devopsguru_resource_collection`.
 final class AwsDevopsguruResourceCollection extends Resource {
-  static const String tfType = 'aws_devopsguru_resource_collection';
-
   AwsDevopsguruResourceCollection(
     super.localName, {
     TfArg<String>? region,
@@ -91,6 +89,8 @@ final class AwsDevopsguruResourceCollection extends Resource {
              'tags': TfArg.literal([for (final e in tags) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_devopsguru_resource_collection';
 
   @override
   Set<String> get sensitiveFields => _awsDevopsguruResourceCollectionSensitive;

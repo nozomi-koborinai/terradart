@@ -1049,8 +1049,6 @@ final class ZeroTrustAccessPolicyRequire {
 /// Policy Admin` - `Individual Access Policy Read` - `Zero Trust Read` - `Zero
 /// Trust Write`
 final class CloudflareZeroTrustAccessPolicy extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_access_policy';
-
   CloudflareZeroTrustAccessPolicy(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -1100,6 +1098,8 @@ final class CloudflareZeroTrustAccessPolicy extends Resource {
              'require': TfArg.literal([for (final e in require) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_access_policy';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustAccessPolicySensitive;

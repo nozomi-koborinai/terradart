@@ -9,8 +9,6 @@ const Set<String> _awsCloudwatchEventArchiveSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudwatch_event_archive`.
 final class AwsCloudwatchEventArchive extends Resource {
-  static const String tfType = 'aws_cloudwatch_event_archive';
-
   AwsCloudwatchEventArchive(
     super.localName, {
     TfArg<String>? description,
@@ -36,6 +34,8 @@ final class AwsCloudwatchEventArchive extends Resource {
            'retention_days': ?retentionDays,
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_event_archive';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchEventArchiveSensitive;

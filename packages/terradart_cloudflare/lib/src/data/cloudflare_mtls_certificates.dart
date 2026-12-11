@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_mtls_certificates`.
@@ -8,8 +9,6 @@ const Set<String> _cloudflareMtlsCertificatesSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_mtls_certificates`.
 final class DataCloudflareMtlsCertificates extends Data {
-  static const String tfType = 'cloudflare_mtls_certificates';
-
   DataCloudflareMtlsCertificates(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -24,6 +23,8 @@ final class DataCloudflareMtlsCertificates extends Data {
            'max_items': ?maxItems,
          },
        );
+
+  static const String tfType = 'cloudflare_mtls_certificates';
 
   @override
   Set<String> get sensitiveFields => _cloudflareMtlsCertificatesSensitive;

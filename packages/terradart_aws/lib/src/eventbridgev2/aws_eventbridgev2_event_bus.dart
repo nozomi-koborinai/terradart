@@ -7,8 +7,6 @@ const Set<String> _awsEventbridgev2EventBusSensitive = <String>{};
 
 /// Factory wrapper for `aws_eventbridgev2_event_bus`.
 final class AwsEventbridgev2EventBus extends Resource {
-  static const String tfType = 'aws_eventbridgev2_event_bus';
-
   AwsEventbridgev2EventBus(
     super.localName, {
     TfArg<String>? description,
@@ -32,6 +30,8 @@ final class AwsEventbridgev2EventBus extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_eventbridgev2_event_bus';
 
   @override
   Set<String> get sensitiveFields => _awsEventbridgev2EventBusSensitive;

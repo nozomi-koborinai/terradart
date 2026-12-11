@@ -121,8 +121,6 @@ extension type const DbParameterGroupApplyMethod._(TfArg<String> _)
 
 /// Factory wrapper for `aws_db_parameter_group`.
 final class AwsDbParameterGroup extends Resource {
-  static const String tfType = 'aws_db_parameter_group';
-
   AwsDbParameterGroup(
     super.localName, {
     TfArg<String>? description,
@@ -151,6 +149,8 @@ final class AwsDbParameterGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_db_parameter_group';
 
   @override
   Set<String> get sensitiveFields => _awsDbParameterGroupSensitive;

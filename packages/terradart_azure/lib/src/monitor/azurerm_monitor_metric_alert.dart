@@ -480,8 +480,6 @@ extension type const MonitorMetricAlertDynamicCriteriaOperator._(
 ///
 /// Manages a Metric Alert within Azure Monitor.
 final class AzurermMonitorMetricAlert extends Resource {
-  static const String tfType = 'azurerm_monitor_metric_alert';
-
   AzurermMonitorMetricAlert(
     super.localName, {
     TfArg<bool>? autoMitigate,
@@ -522,6 +520,8 @@ final class AzurermMonitorMetricAlert extends Resource {
            ...signal.argMap,
          },
        );
+
+  static const String tfType = 'azurerm_monitor_metric_alert';
 
   @override
   Set<String> get sensitiveFields => _azurermMonitorMetricAlertSensitive;

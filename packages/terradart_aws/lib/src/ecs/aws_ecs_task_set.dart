@@ -248,8 +248,6 @@ final class EcsTaskSetServiceRegistries {
 
 /// Factory wrapper for `aws_ecs_task_set`.
 final class AwsEcsTaskSet extends Resource {
-  static const String tfType = 'aws_ecs_task_set';
-
   AwsEcsTaskSet(
     super.localName, {
     required RefTo<AwsEcsCluster> cluster,
@@ -298,6 +296,8 @@ final class AwsEcsTaskSet extends Resource {
              'service_registries': TfArg.literal(serviceRegistries.encode()),
          },
        );
+
+  static const String tfType = 'aws_ecs_task_set';
 
   @override
   Set<String> get sensitiveFields => _awsEcsTaskSetSensitive;

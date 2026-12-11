@@ -2097,8 +2097,6 @@ final class PipesPipeStepFunctionStateMachineParameters {
 
 /// Factory wrapper for `aws_pipes_pipe`.
 final class AwsPipesPipe extends Resource {
-  static const String tfType = 'aws_pipes_pipe';
-
   AwsPipesPipe(
     super.localName, {
     TfArg<String>? description,
@@ -2144,6 +2142,8 @@ final class AwsPipesPipe extends Resource {
              'target_parameters': TfArg.literal(targetParameters.encode()),
          },
        );
+
+  static const String tfType = 'aws_pipes_pipe';
 
   @override
   Set<String> get sensitiveFields => _awsPipesPipeSensitive;

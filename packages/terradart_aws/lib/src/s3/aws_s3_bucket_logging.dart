@@ -212,8 +212,6 @@ final class S3BucketLoggingSimplePrefix {
 
 /// Factory wrapper for `aws_s3_bucket_logging`.
 final class AwsS3BucketLogging extends Resource {
-  static const String tfType = 'aws_s3_bucket_logging';
-
   AwsS3BucketLogging(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -245,6 +243,8 @@ final class AwsS3BucketLogging extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_s3_bucket_logging';
 
   @override
   Set<String> get sensitiveFields => _awsS3BucketLoggingSensitive;

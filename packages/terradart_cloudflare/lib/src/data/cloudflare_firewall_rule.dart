@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../security/cloudflare_firewall_rule.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -13,8 +14,6 @@ const Set<String> _cloudflareFirewallRuleSensitive = <String>{};
 ///
 /// - `Firewall Services Read` - `Firewall Services Write`
 final class DataCloudflareFirewallRule extends Data {
-  static const String tfType = 'cloudflare_firewall_rule';
-
   DataCloudflareFirewallRule(
     super.localName, {
     TfArg<String>? ruleId,
@@ -27,13 +26,14 @@ final class DataCloudflareFirewallRule extends Data {
          argMap: {'rule_id': ?ruleId, 'zone_id': ?zoneId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_firewall_rule';
+
   @override
   Set<String> get sensitiveFields => _cloudflareFirewallRuleSensitive;
 
   /// A reference to the `cloudflare_firewall_rule` this data source reads, for
   /// arguments typed `RefTo<CloudflareFirewallRule>`.
-  RefTo<CloudflareFirewallRule> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareFirewallRule> get ref => refAs<CloudflareFirewallRule>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

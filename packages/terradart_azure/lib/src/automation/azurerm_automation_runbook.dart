@@ -180,8 +180,6 @@ final class AutomationRunbookPublishContentLink {
 ///
 /// Manages an Automation Runbook.
 final class AzurermAutomationRunbook extends Resource {
-  static const String tfType = 'azurerm_automation_runbook';
-
   AzurermAutomationRunbook(
     super.localName, {
     required TfArg<String> automationAccountName,
@@ -224,6 +222,8 @@ final class AzurermAutomationRunbook extends Resource {
              'publish_content_link': TfArg.literal(publishContentLink.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_automation_runbook';
 
   @override
   Set<String> get sensitiveFields => _azurermAutomationRunbookSensitive;

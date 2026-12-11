@@ -170,8 +170,6 @@ final class HealthcareFhirServiceOciArtifact {
 /// Manages a Healthcare FHIR (Fast Healthcare Interoperability Resources)
 /// Service.
 final class AzurermHealthcareFhirService extends Resource {
-  static const String tfType = 'azurerm_healthcare_fhir_service';
-
   AzurermHealthcareFhirService(
     super.localName, {
     TfArg<List<String>>? accessPolicyObjectIds,
@@ -214,6 +212,8 @@ final class AzurermHealthcareFhirService extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_healthcare_fhir_service';
 
   @override
   Set<String> get sensitiveFields => _azurermHealthcareFhirServiceSensitive;

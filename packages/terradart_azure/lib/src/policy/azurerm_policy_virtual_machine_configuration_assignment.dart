@@ -101,9 +101,6 @@ final class PolicyVirtualMachineConfigurationAssignmentParameter {
 /// Applies a Guest Configuration Policy to a Virtual Machine.
 final class AzurermPolicyVirtualMachineConfigurationAssignment
     extends Resource {
-  static const String tfType =
-      'azurerm_policy_virtual_machine_configuration_assignment';
-
   AzurermPolicyVirtualMachineConfigurationAssignment(
     super.localName, {
     required TfArg<String> location,
@@ -124,6 +121,9 @@ final class AzurermPolicyVirtualMachineConfigurationAssignment
            'configuration': TfArg.literal(configuration.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_policy_virtual_machine_configuration_assignment';
 
   @override
   Set<String> get sensitiveFields =>

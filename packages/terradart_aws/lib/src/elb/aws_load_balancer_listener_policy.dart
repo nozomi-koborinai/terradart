@@ -7,8 +7,6 @@ const Set<String> _awsLoadBalancerListenerPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_load_balancer_listener_policy`.
 final class AwsLoadBalancerListenerPolicy extends Resource {
-  static const String tfType = 'aws_load_balancer_listener_policy';
-
   AwsLoadBalancerListenerPolicy(
     super.localName, {
     required TfArg<String> loadBalancerName,
@@ -30,6 +28,8 @@ final class AwsLoadBalancerListenerPolicy extends Resource {
            'triggers': ?triggers,
          },
        );
+
+  static const String tfType = 'aws_load_balancer_listener_policy';
 
   @override
   Set<String> get sensitiveFields => _awsLoadBalancerListenerPolicySensitive;

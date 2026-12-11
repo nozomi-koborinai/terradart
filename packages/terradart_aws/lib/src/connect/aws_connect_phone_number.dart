@@ -526,8 +526,6 @@ extension type const ConnectPhoneNumberType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_connect_phone_number`.
 final class AwsConnectPhoneNumber extends Resource {
-  static const String tfType = 'aws_connect_phone_number';
-
   AwsConnectPhoneNumber(
     super.localName, {
     required ConnectPhoneNumberCountryCode countryCode,
@@ -553,6 +551,8 @@ final class AwsConnectPhoneNumber extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'aws_connect_phone_number';
 
   @override
   Set<String> get sensitiveFields => _awsConnectPhoneNumberSensitive;

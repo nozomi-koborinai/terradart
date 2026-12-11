@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/appwrite_domain.dart' show DataAppwriteDomain;
 export 'src/domain/appwrite_domain.dart' show AppwriteDomain;
 export 'src/domain/appwrite_domain_nameservers.dart'

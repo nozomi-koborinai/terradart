@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cognitive/azurerm_cognitive_account_project.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermCognitiveAccountProjectSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_cognitive_account_project`.
 final class DataAzurermCognitiveAccountProject extends Data {
-  static const String tfType = 'azurerm_cognitive_account_project';
-
   DataAzurermCognitiveAccountProject(
     super.localName, {
     required TfArg<String> cognitiveAccountName,
@@ -28,13 +27,15 @@ final class DataAzurermCognitiveAccountProject extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_cognitive_account_project';
+
   @override
   Set<String> get sensitiveFields => _azurermCognitiveAccountProjectSensitive;
 
   /// A reference to the `azurerm_cognitive_account_project` this data source reads, for
   /// arguments typed `RefTo<AzurermCognitiveAccountProject>`.
   RefTo<AzurermCognitiveAccountProject> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermCognitiveAccountProject>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

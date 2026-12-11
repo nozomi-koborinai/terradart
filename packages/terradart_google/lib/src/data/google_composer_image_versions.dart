@@ -10,8 +10,6 @@ const Set<String> _googleComposerImageVersionsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComposerImageVersions extends Data {
-  static const String tfType = 'google_composer_image_versions';
-
   DataGoogleComposerImageVersions(
     super.localName, {
     TfArg<String>? project,
@@ -23,6 +21,8 @@ final class DataGoogleComposerImageVersions extends Data {
          terraformType: tfType,
          argMap: {'project': ?project, 'region': ?region},
        );
+
+  static const String tfType = 'google_composer_image_versions';
 
   @override
   Set<String> get sensitiveFields => _googleComposerImageVersionsSensitive;

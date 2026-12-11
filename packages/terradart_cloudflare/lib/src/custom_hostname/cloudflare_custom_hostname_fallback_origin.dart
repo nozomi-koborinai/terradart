@@ -13,8 +13,6 @@ const Set<String> _cloudflareCustomHostnameFallbackOriginSensitive = <String>{};
 ///
 /// - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class CloudflareCustomHostnameFallbackOrigin extends Resource {
-  static const String tfType = 'cloudflare_custom_hostname_fallback_origin';
-
   CloudflareCustomHostnameFallbackOrigin(
     super.localName, {
     required TfArg<String> origin,
@@ -27,6 +25,8 @@ final class CloudflareCustomHostnameFallbackOrigin extends Resource {
          terraformType: tfType,
          argMap: {'origin': origin, 'zone_id': zoneId.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_custom_hostname_fallback_origin';
 
   @override
   Set<String> get sensitiveFields =>

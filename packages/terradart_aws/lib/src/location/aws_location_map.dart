@@ -20,8 +20,6 @@ final class LocationMapConfiguration {
 
 /// Factory wrapper for `aws_location_map`.
 final class AwsLocationMap extends Resource {
-  static const String tfType = 'aws_location_map';
-
   AwsLocationMap(
     super.localName, {
     TfArg<String>? description,
@@ -43,6 +41,8 @@ final class AwsLocationMap extends Resource {
            'configuration': TfArg.literal(configuration.encode()),
          },
        );
+
+  static const String tfType = 'aws_location_map';
 
   @override
   Set<String> get sensitiveFields => _awsLocationMapSensitive;

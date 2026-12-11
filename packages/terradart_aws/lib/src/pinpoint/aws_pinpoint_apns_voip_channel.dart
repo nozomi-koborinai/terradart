@@ -14,8 +14,6 @@ const Set<String> _awsPinpointApnsVoipChannelSensitive = <String>{
 
 /// Factory wrapper for `aws_pinpoint_apns_voip_channel`.
 final class AwsPinpointApnsVoipChannel extends Resource {
-  static const String tfType = 'aws_pinpoint_apns_voip_channel';
-
   AwsPinpointApnsVoipChannel(
     super.localName, {
     required TfArg<String> applicationId,
@@ -47,6 +45,8 @@ final class AwsPinpointApnsVoipChannel extends Resource {
            'token_key_id': ?tokenKeyId,
          },
        );
+
+  static const String tfType = 'aws_pinpoint_apns_voip_channel';
 
   @override
   Set<String> get sensitiveFields => _awsPinpointApnsVoipChannelSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsEfsFileSystemPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_efs_file_system_policy`.
 final class AwsEfsFileSystemPolicy extends Resource {
-  static const String tfType = 'aws_efs_file_system_policy';
-
   AwsEfsFileSystemPolicy(
     super.localName, {
     TfArg<bool>? bypassPolicyLockoutSafetyCheck,
@@ -29,6 +27,8 @@ final class AwsEfsFileSystemPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_efs_file_system_policy';
 
   @override
   Set<String> get sensitiveFields => _awsEfsFileSystemPolicySensitive;

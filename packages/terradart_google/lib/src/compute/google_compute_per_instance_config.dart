@@ -270,8 +270,6 @@ final class ComputePerInstanceConfigInternalIp {
 /// preserves disks / IPs / metadata across recreation. For many members at
 /// once prefer [GoogleComputeBulkPerInstanceConfig].
 final class GoogleComputePerInstanceConfig extends Resource {
-  static const String tfType = 'google_compute_per_instance_config';
-
   GoogleComputePerInstanceConfig(
     super.localName, {
     required RefTo<GoogleComputeInstanceGroupManager> instanceGroupManager,
@@ -305,6 +303,8 @@ final class GoogleComputePerInstanceConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_per_instance_config';
 
   @override
   Set<String> get sensitiveFields => _googleComputePerInstanceConfigSensitive;

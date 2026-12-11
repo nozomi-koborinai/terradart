@@ -96,8 +96,6 @@ final class VirtualNetworkGatewayNatRuleInternalMapping {
 ///
 /// Manages a Virtual Network Gateway NAT Rule.
 final class AzurermVirtualNetworkGatewayNatRule extends Resource {
-  static const String tfType = 'azurerm_virtual_network_gateway_nat_rule';
-
   AzurermVirtualNetworkGatewayNatRule(
     super.localName, {
     TfArg<String>? ipConfigurationId,
@@ -129,6 +127,8 @@ final class AzurermVirtualNetworkGatewayNatRule extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'azurerm_virtual_network_gateway_nat_rule';
 
   @override
   Set<String> get sensitiveFields =>

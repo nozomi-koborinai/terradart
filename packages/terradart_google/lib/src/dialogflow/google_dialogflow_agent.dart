@@ -86,8 +86,6 @@ extension type const DialogflowAgentTier._(TfArg<String> _)
 /// understand. You design and build a Dialogflow agent to handle the types of
 /// conversations required for your system.
 final class GoogleDialogflowAgent extends Resource {
-  static const String tfType = 'google_dialogflow_agent';
-
   GoogleDialogflowAgent(
     super.localName, {
     required TfArg<String> displayName,
@@ -123,6 +121,8 @@ final class GoogleDialogflowAgent extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dialogflow_agent';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowAgentSensitive;

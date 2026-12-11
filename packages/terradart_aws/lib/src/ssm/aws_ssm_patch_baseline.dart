@@ -350,8 +350,6 @@ final class SsmPatchBaselineSource {
 
 /// Factory wrapper for `aws_ssm_patch_baseline`.
 final class AwsSsmPatchBaseline extends Resource {
-  static const String tfType = 'aws_ssm_patch_baseline';
-
   AwsSsmPatchBaseline(
     super.localName, {
     TfArg<List<String>>? approvedPatches,
@@ -402,6 +400,8 @@ final class AwsSsmPatchBaseline extends Resource {
              'source': TfArg.literal([for (final e in source) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ssm_patch_baseline';
 
   @override
   Set<String> get sensitiveFields => _awsSsmPatchBaselineSensitive;

@@ -181,8 +181,6 @@ final class CodepipelineCustomActionTypeSettings {
 
 /// Factory wrapper for `aws_codepipeline_custom_action_type`.
 final class AwsCodepipelineCustomActionType extends Resource {
-  static const String tfType = 'aws_codepipeline_custom_action_type';
-
   AwsCodepipelineCustomActionType(
     super.localName, {
     required CodepipelineCustomActionTypeCategory category,
@@ -222,6 +220,8 @@ final class AwsCodepipelineCustomActionType extends Resource {
            if (settings != null) 'settings': TfArg.literal(settings.encode()),
          },
        );
+
+  static const String tfType = 'aws_codepipeline_custom_action_type';
 
   @override
   Set<String> get sensitiveFields => _awsCodepipelineCustomActionTypeSensitive;

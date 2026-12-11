@@ -9,8 +9,6 @@ const Set<String> _awsLightsailBucketAccessKeySensitive = <String>{
 
 /// Factory wrapper for `aws_lightsail_bucket_access_key`.
 final class AwsLightsailBucketAccessKey extends Resource {
-  static const String tfType = 'aws_lightsail_bucket_access_key';
-
   AwsLightsailBucketAccessKey(
     super.localName, {
     required TfArg<String> bucketName,
@@ -23,6 +21,8 @@ final class AwsLightsailBucketAccessKey extends Resource {
          terraformType: tfType,
          argMap: {'bucket_name': bucketName, 'region': ?region},
        );
+
+  static const String tfType = 'aws_lightsail_bucket_access_key';
 
   @override
   Set<String> get sensitiveFields => _awsLightsailBucketAccessKeySensitive;

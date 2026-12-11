@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/cost/azurerm_cost_anomaly_alert.dart' show AzurermCostAnomalyAlert;
 export 'src/cost/azurerm_cost_management_scheduled_action.dart'
     show

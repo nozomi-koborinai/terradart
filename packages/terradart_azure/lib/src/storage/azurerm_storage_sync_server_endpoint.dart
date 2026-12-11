@@ -63,8 +63,6 @@ extension type const StorageSyncServerEndpointLocalCacheMode._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_storage_sync_server_endpoint`.
 final class AzurermStorageSyncServerEndpoint extends Resource {
-  static const String tfType = 'azurerm_storage_sync_server_endpoint';
-
   AzurermStorageSyncServerEndpoint(
     super.localName, {
     TfArg<bool>? cloudTieringEnabled,
@@ -94,6 +92,8 @@ final class AzurermStorageSyncServerEndpoint extends Resource {
            'volume_free_space_percent': ?volumeFreeSpacePercent,
          },
        );
+
+  static const String tfType = 'azurerm_storage_sync_server_endpoint';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageSyncServerEndpointSensitive;

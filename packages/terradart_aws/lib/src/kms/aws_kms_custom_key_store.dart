@@ -72,8 +72,6 @@ final class KmsCustomKeyStoreXksProxyAuthenticationCredential {
 
 /// Factory wrapper for `aws_kms_custom_key_store`.
 final class AwsKmsCustomKeyStore extends Resource {
-  static const String tfType = 'aws_kms_custom_key_store';
-
   AwsKmsCustomKeyStore(
     super.localName, {
     TfArg<String>? cloudHsmClusterId,
@@ -112,6 +110,8 @@ final class AwsKmsCustomKeyStore extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_kms_custom_key_store';
 
   @override
   Set<String> get sensitiveFields => _awsKmsCustomKeyStoreSensitive;

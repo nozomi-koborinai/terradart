@@ -77,8 +77,6 @@ final class MemorydbSnapshotNamePrefix extends MemorydbSnapshotName {
 
 /// Factory wrapper for `aws_memorydb_snapshot`.
 final class AwsMemorydbSnapshot extends Resource {
-  static const String tfType = 'aws_memorydb_snapshot';
-
   AwsMemorydbSnapshot(
     super.localName, {
     required TfArg<String> clusterName,
@@ -100,6 +98,8 @@ final class AwsMemorydbSnapshot extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_memorydb_snapshot';
 
   @override
   Set<String> get sensitiveFields => _awsMemorydbSnapshotSensitive;

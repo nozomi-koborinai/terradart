@@ -298,8 +298,6 @@ extension type const ContainerAttachedClusterVulnerabilityMode._(
 /// Enable `gkehub.googleapis.com` / attached APIs via [GoogleProjectService]
 /// before apply. [fleet] and [oidcConfig] are required.
 final class GoogleContainerAttachedCluster extends Resource {
-  static const String tfType = 'google_container_attached_cluster';
-
   GoogleContainerAttachedCluster(
     super.localName, {
     required TfArg<String> name,
@@ -351,6 +349,8 @@ final class GoogleContainerAttachedCluster extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_container_attached_cluster';
 
   @override
   Set<String> get sensitiveFields => _googleContainerAttachedClusterSensitive;

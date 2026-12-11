@@ -64,8 +64,6 @@ extension type const CloudwatchEventPermissionType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_cloudwatch_event_permission`.
 final class AwsCloudwatchEventPermission extends Resource {
-  static const String tfType = 'aws_cloudwatch_event_permission';
-
   AwsCloudwatchEventPermission(
     super.localName, {
     TfArg<String>? action,
@@ -90,6 +88,8 @@ final class AwsCloudwatchEventPermission extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_event_permission';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchEventPermissionSensitive;

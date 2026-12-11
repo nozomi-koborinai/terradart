@@ -26,8 +26,6 @@ final class CosmosdbMongoDatabaseAutoscaleSettings {
 ///
 /// Manages a Mongo Database within a Cosmos DB Account.
 final class AzurermCosmosdbMongoDatabase extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_mongo_database';
-
   AzurermCosmosdbMongoDatabase(
     super.localName, {
     required TfArg<String> accountName,
@@ -50,6 +48,8 @@ final class AzurermCosmosdbMongoDatabase extends Resource {
              'autoscale_settings': TfArg.literal(autoscaleSettings.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_cosmosdb_mongo_database';
 
   @override
   Set<String> get sensitiveFields => _azurermCosmosdbMongoDatabaseSensitive;

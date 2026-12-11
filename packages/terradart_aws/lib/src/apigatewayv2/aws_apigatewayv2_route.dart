@@ -56,8 +56,6 @@ final class Apigatewayv2RouteRequestParameter {
 
 /// Factory wrapper for `aws_apigatewayv2_route`.
 final class AwsApigatewayv2Route extends Resource {
-  static const String tfType = 'aws_apigatewayv2_route';
-
   AwsApigatewayv2Route(
     super.localName, {
     required TfArg<String> apiId,
@@ -99,6 +97,8 @@ final class AwsApigatewayv2Route extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_apigatewayv2_route';
 
   @override
   Set<String> get sensitiveFields => _awsApigatewayv2RouteSensitive;

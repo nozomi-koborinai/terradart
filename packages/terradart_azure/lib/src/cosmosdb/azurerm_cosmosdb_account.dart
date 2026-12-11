@@ -618,8 +618,6 @@ final class CosmosdbAccountVirtualNetworkRule {
 ///
 /// Manages a CosmosDB (formally DocumentDB) Account.
 final class AzurermCosmosdbAccount extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_account';
-
   AzurermCosmosdbAccount(
     super.localName, {
     TfArg<bool>? accessKeyMetadataWritesEnabled,
@@ -710,6 +708,8 @@ final class AzurermCosmosdbAccount extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_cosmosdb_account';
 
   @override
   Set<String> get sensitiveFields => _azurermCosmosdbAccountSensitive;

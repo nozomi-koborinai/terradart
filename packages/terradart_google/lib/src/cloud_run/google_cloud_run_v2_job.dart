@@ -1082,8 +1082,6 @@ final class CloudRunV2JobNetworkInterfaces {
 /// );
 /// ```
 final class GoogleCloudRunV2Job extends Resource {
-  static const String tfType = 'google_cloud_run_v2_job';
-
   GoogleCloudRunV2Job(
     super.localName, {
     required TfArg<String> name,
@@ -1124,6 +1122,8 @@ final class GoogleCloudRunV2Job extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'google_cloud_run_v2_job';
 
   @override
   Set<String> get sensitiveFields => _googleCloudRunV2JobSensitive;

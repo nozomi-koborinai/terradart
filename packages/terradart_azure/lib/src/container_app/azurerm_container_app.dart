@@ -1182,8 +1182,6 @@ extension type const ContainerAppStorageType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_container_app`.
 final class AzurermContainerApp extends Resource {
-  static const String tfType = 'azurerm_container_app';
-
   AzurermContainerApp(
     super.localName, {
     required TfArg<String> containerAppEnvironmentId,
@@ -1223,6 +1221,8 @@ final class AzurermContainerApp extends Resource {
            'template': TfArg.literal(template.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_container_app';
 
   @override
   Set<String> get sensitiveFields => _azurermContainerAppSensitive;

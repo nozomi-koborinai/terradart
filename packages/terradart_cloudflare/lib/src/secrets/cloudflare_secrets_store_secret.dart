@@ -46,8 +46,6 @@ extension type const SecretsStoreSecretScopes._(TfArg<String> _)
 ///
 /// - `Secrets Store Read` - `Secrets Store Write`
 final class CloudflareSecretsStoreSecret extends Resource {
-  static const String tfType = 'cloudflare_secrets_store_secret';
-
   CloudflareSecretsStoreSecret(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -71,6 +69,8 @@ final class CloudflareSecretsStoreSecret extends Resource {
            'value': value,
          },
        );
+
+  static const String tfType = 'cloudflare_secrets_store_secret';
 
   @override
   Set<String> get sensitiveFields => _cloudflareSecretsStoreSecretSensitive;

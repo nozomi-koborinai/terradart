@@ -42,8 +42,6 @@ final class ColabRuntimeTemplateIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleColabRuntimeTemplateIamMember] for additive grants.
 final class GoogleColabRuntimeTemplateIamBinding extends Resource {
-  static const String tfType = 'google_colab_runtime_template_iam_binding';
-
   GoogleColabRuntimeTemplateIamBinding(
     super.localName, {
     required RefTo<GoogleColabRuntimeTemplate> runtimeTemplate,
@@ -68,6 +66,8 @@ final class GoogleColabRuntimeTemplateIamBinding extends Resource {
            'project': ?(project ?? runtimeTemplate.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_colab_runtime_template_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

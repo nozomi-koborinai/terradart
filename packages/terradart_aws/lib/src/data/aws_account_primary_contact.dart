@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/aws_account_primary_contact.dart';
 
 /// Sensitive field paths for `aws_account_primary_contact`.
@@ -8,8 +9,6 @@ const Set<String> _awsAccountPrimaryContactSensitive = <String>{};
 
 /// Factory wrapper for `aws_account_primary_contact`.
 final class DataAwsAccountPrimaryContact extends Data {
-  static const String tfType = 'aws_account_primary_contact';
-
   DataAwsAccountPrimaryContact(
     super.localName, {
     TfArg<String>? accountId,
@@ -18,13 +17,14 @@ final class DataAwsAccountPrimaryContact extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'account_id': ?accountId});
 
+  static const String tfType = 'aws_account_primary_contact';
+
   @override
   Set<String> get sensitiveFields => _awsAccountPrimaryContactSensitive;
 
   /// A reference to the `aws_account_primary_contact` this data source reads, for
   /// arguments typed `RefTo<AwsAccountPrimaryContact>`.
-  RefTo<AwsAccountPrimaryContact> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsAccountPrimaryContact> get ref => refAs<AwsAccountPrimaryContact>();
 
   /// Reference to `address_line_1` attribute.
   TfRef<String> get addressLine1 =>

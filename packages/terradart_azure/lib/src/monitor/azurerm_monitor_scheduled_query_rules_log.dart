@@ -74,8 +74,6 @@ extension type const MonitorScheduledQueryRulesLogOperator._(TfArg<String> _)
 /// Manages a LogToMetricAction Scheduled Query Rules resource within Azure
 /// Monitor.
 final class AzurermMonitorScheduledQueryRulesLog extends Resource {
-  static const String tfType = 'azurerm_monitor_scheduled_query_rules_log';
-
   AzurermMonitorScheduledQueryRulesLog(
     super.localName, {
     TfArg<List<String>>? authorizedResourceIds,
@@ -105,6 +103,8 @@ final class AzurermMonitorScheduledQueryRulesLog extends Resource {
            'criteria': TfArg.literal(criteria.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_monitor_scheduled_query_rules_log';
 
   @override
   Set<String> get sensitiveFields =>

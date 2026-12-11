@@ -208,8 +208,6 @@ final class CloudfrontOriginRequestPolicyQueryStrings {
 
 /// Factory wrapper for `aws_cloudfront_origin_request_policy`.
 final class AwsCloudfrontOriginRequestPolicy extends Resource {
-  static const String tfType = 'aws_cloudfront_origin_request_policy';
-
   AwsCloudfrontOriginRequestPolicy(
     super.localName, {
     TfArg<String>? comment,
@@ -231,6 +229,8 @@ final class AwsCloudfrontOriginRequestPolicy extends Resource {
            'query_strings_config': TfArg.literal(queryStringsConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_cloudfront_origin_request_policy';
 
   @override
   Set<String> get sensitiveFields => _awsCloudfrontOriginRequestPolicySensitive;

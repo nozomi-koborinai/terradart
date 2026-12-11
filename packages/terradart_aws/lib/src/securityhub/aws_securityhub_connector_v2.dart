@@ -135,8 +135,6 @@ final class SecurityhubConnectorV2ServiceNow {
 
 /// Factory wrapper for `aws_securityhub_connector_v2`.
 final class AwsSecurityhubConnectorV2 extends Resource {
-  static const String tfType = 'aws_securityhub_connector_v2';
-
   AwsSecurityhubConnectorV2(
     super.localName, {
     TfArg<String>? description,
@@ -163,6 +161,8 @@ final class AwsSecurityhubConnectorV2 extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_securityhub_connector_v2';
 
   @override
   Set<String> get sensitiveFields => _awsSecurityhubConnectorV2Sensitive;

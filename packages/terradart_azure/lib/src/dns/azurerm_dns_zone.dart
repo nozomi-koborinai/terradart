@@ -54,8 +54,6 @@ final class DnsZoneSoaRecord {
 
 /// Factory wrapper for `azurerm_dns_zone`.
 final class AzurermDnsZone extends Resource {
-  static const String tfType = 'azurerm_dns_zone';
-
   AzurermDnsZone(
     super.localName, {
     required TfArg<String> name,
@@ -76,6 +74,8 @@ final class AzurermDnsZone extends Resource {
              'soa_record': TfArg.literal(soaRecord.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_dns_zone';
 
   @override
   Set<String> get sensitiveFields => _azurermDnsZoneSensitive;

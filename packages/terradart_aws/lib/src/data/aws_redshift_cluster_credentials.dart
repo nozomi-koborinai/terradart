@@ -9,8 +9,6 @@ const Set<String> _awsRedshiftClusterCredentialsSensitive = <String>{
 
 /// Factory wrapper for `aws_redshift_cluster_credentials`.
 final class DataAwsRedshiftClusterCredentials extends Data {
-  static const String tfType = 'aws_redshift_cluster_credentials';
-
   DataAwsRedshiftClusterCredentials(
     super.localName, {
     TfArg<bool>? autoCreate,
@@ -35,6 +33,8 @@ final class DataAwsRedshiftClusterCredentials extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_redshift_cluster_credentials';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftClusterCredentialsSensitive;

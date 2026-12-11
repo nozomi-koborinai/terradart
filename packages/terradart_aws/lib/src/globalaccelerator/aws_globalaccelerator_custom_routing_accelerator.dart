@@ -59,9 +59,6 @@ final class GlobalacceleratorCustomRoutingAcceleratorAttributes {
 
 /// Factory wrapper for `aws_globalaccelerator_custom_routing_accelerator`.
 final class AwsGlobalacceleratorCustomRoutingAccelerator extends Resource {
-  static const String tfType =
-      'aws_globalaccelerator_custom_routing_accelerator';
-
   AwsGlobalacceleratorCustomRoutingAccelerator(
     super.localName, {
     TfArg<bool>? enabled,
@@ -86,6 +83,9 @@ final class AwsGlobalacceleratorCustomRoutingAccelerator extends Resource {
              'attributes': TfArg.literal(attributes.encode()),
          },
        );
+
+  static const String tfType =
+      'aws_globalaccelerator_custom_routing_accelerator';
 
   @override
   Set<String> get sensitiveFields =>

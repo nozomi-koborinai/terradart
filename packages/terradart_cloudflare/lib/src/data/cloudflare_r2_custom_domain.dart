@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../r2/cloudflare_r2_custom_domain.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../r2/cloudflare_r2_custom_domain.dart';
 
 /// Sensitive field paths for `cloudflare_r2_custom_domain`.
 const Set<String> _cloudflareR2CustomDomainSensitive = <String>{};
@@ -15,8 +16,6 @@ const Set<String> _cloudflareR2CustomDomainSensitive = <String>{};
 /// Storage Metadata Read` - `Workers R2 Storage Read` - `Workers R2 Storage
 /// Write`
 final class DataCloudflareR2CustomDomain extends Data {
-  static const String tfType = 'cloudflare_r2_custom_domain';
-
   DataCloudflareR2CustomDomain(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -34,13 +33,14 @@ final class DataCloudflareR2CustomDomain extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_r2_custom_domain';
+
   @override
   Set<String> get sensitiveFields => _cloudflareR2CustomDomainSensitive;
 
   /// A reference to the `cloudflare_r2_custom_domain` this data source reads, for
   /// arguments typed `RefTo<CloudflareR2CustomDomain>`.
-  RefTo<CloudflareR2CustomDomain> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareR2CustomDomain> get ref => refAs<CloudflareR2CustomDomain>();
 
   /// Reference to `ciphers` attribute.
   TfRef<List<String>> get ciphers =>

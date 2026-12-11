@@ -11,9 +11,6 @@ const Set<String> _googleOracleDatabaseExascaleDbStorageVaultsSensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleOracleDatabaseExascaleDbStorageVaults extends Data {
-  static const String tfType =
-      'google_oracle_database_exascale_db_storage_vaults';
-
   DataGoogleOracleDatabaseExascaleDbStorageVaults(
     super.localName, {
     required TfArg<String> location,
@@ -25,6 +22,9 @@ final class DataGoogleOracleDatabaseExascaleDbStorageVaults extends Data {
          terraformType: tfType,
          argMap: {'location': location, 'project': ?project},
        );
+
+  static const String tfType =
+      'google_oracle_database_exascale_db_storage_vaults';
 
   @override
   Set<String> get sensitiveFields =>

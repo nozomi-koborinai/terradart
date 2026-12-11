@@ -24,8 +24,6 @@ extension type const ManagedDiskSasTokenAccessLevel._(TfArg<String> _)
 ///
 /// Manages a Disk SAS Token.
 final class AzurermManagedDiskSasToken extends Resource {
-  static const String tfType = 'azurerm_managed_disk_sas_token';
-
   AzurermManagedDiskSasToken(
     super.localName, {
     required ManagedDiskSasTokenAccessLevel accessLevel,
@@ -43,6 +41,8 @@ final class AzurermManagedDiskSasToken extends Resource {
            'managed_disk_id': managedDiskId,
          },
        );
+
+  static const String tfType = 'azurerm_managed_disk_sas_token';
 
   @override
   Set<String> get sensitiveFields => _azurermManagedDiskSasTokenSensitive;

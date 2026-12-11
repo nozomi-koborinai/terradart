@@ -11,8 +11,6 @@ const Set<String> _azurermBotChannelAlexaSensitive = <String>{};
 ///
 /// Manages an Alexa integration for a Bot Channel.
 final class AzurermBotChannelAlexa extends Resource {
-  static const String tfType = 'azurerm_bot_channel_alexa';
-
   AzurermBotChannelAlexa(
     super.localName, {
     required TfArg<String> botName,
@@ -32,6 +30,8 @@ final class AzurermBotChannelAlexa extends Resource {
            'skill_id': skillId,
          },
        );
+
+  static const String tfType = 'azurerm_bot_channel_alexa';
 
   @override
   Set<String> get sensitiveFields => _azurermBotChannelAlexaSensitive;

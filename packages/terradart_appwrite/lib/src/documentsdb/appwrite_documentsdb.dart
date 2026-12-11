@@ -34,8 +34,6 @@ extension type const DocumentsdbSyncMode._(TfArg<String> _)
 /// `dedicated_database_required`, and a `specification` becomes mandatory. Read
 /// the available slugs from the matching specifications data source.
 final class AppwriteDocumentsdb extends Resource {
-  static const String tfType = 'appwrite_documentsdb';
-
   AppwriteDocumentsdb(
     super.localName, {
     TfArg<bool>? enabled,
@@ -59,6 +57,8 @@ final class AppwriteDocumentsdb extends Resource {
            'sync_mode': ?syncMode,
          },
        );
+
+  static const String tfType = 'appwrite_documentsdb';
 
   @override
   Set<String> get sensitiveFields => _appwriteDocumentsdbSensitive;

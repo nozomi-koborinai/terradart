@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../elb/aws_lb_listener.dart';
 
 /// Sensitive field paths for `aws_lb_listener`.
@@ -8,8 +9,6 @@ const Set<String> _awsLbListenerSensitive = <String>{};
 
 /// Factory wrapper for `aws_lb_listener`.
 final class DataAwsLbListener extends Data {
-  static const String tfType = 'aws_lb_listener';
-
   DataAwsLbListener(
     super.localName, {
     TfArg<String>? arn,
@@ -31,13 +30,14 @@ final class DataAwsLbListener extends Data {
          },
        );
 
+  static const String tfType = 'aws_lb_listener';
+
   @override
   Set<String> get sensitiveFields => _awsLbListenerSensitive;
 
   /// A reference to the `aws_lb_listener` this data source reads, for
   /// arguments typed `RefTo<AwsLbListener>`.
-  RefTo<AwsLbListener> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsLbListener> get ref => refAs<AwsLbListener>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

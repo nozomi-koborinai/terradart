@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../private_dns/azurerm_private_dns_resolver_outbound_endpoint.dart';
 
 /// Sensitive field paths for `azurerm_private_dns_resolver_outbound_endpoint`.
@@ -9,8 +10,6 @@ const Set<String> _azurermPrivateDnsResolverOutboundEndpointSensitive =
 
 /// Factory wrapper for `azurerm_private_dns_resolver_outbound_endpoint`.
 final class DataAzurermPrivateDnsResolverOutboundEndpoint extends Data {
-  static const String tfType = 'azurerm_private_dns_resolver_outbound_endpoint';
-
   DataAzurermPrivateDnsResolverOutboundEndpoint(
     super.localName, {
     required TfArg<String> name,
@@ -26,6 +25,8 @@ final class DataAzurermPrivateDnsResolverOutboundEndpoint extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_private_dns_resolver_outbound_endpoint';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermPrivateDnsResolverOutboundEndpointSensitive;
@@ -33,7 +34,7 @@ final class DataAzurermPrivateDnsResolverOutboundEndpoint extends Data {
   /// A reference to the `azurerm_private_dns_resolver_outbound_endpoint` this data source reads, for
   /// arguments typed `RefTo<AzurermPrivateDnsResolverOutboundEndpoint>`.
   RefTo<AzurermPrivateDnsResolverOutboundEndpoint> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermPrivateDnsResolverOutboundEndpoint>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

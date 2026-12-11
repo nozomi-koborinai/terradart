@@ -14,8 +14,6 @@ const Set<String> _googleIamWorkforcePoolIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleIamWorkforcePoolIamMember] for single-principal grants.
 final class GoogleIamWorkforcePoolIamPolicy extends Resource {
-  static const String tfType = 'google_iam_workforce_pool_iam_policy';
-
   GoogleIamWorkforcePoolIamPolicy(
     super.localName, {
     required RefTo<GoogleIamWorkforcePool> workforcePool,
@@ -33,6 +31,8 @@ final class GoogleIamWorkforcePoolIamPolicy extends Resource {
            'location': ?(location ?? workforcePool.alsoAs('location')),
          },
        );
+
+  static const String tfType = 'google_iam_workforce_pool_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleIamWorkforcePoolIamPolicySensitive;

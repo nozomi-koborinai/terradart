@@ -7,8 +7,6 @@ const Set<String> _awsCloudwatchEventBusPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudwatch_event_bus_policy`.
 final class AwsCloudwatchEventBusPolicy extends Resource {
-  static const String tfType = 'aws_cloudwatch_event_bus_policy';
-
   AwsCloudwatchEventBusPolicy(
     super.localName, {
     TfArg<String>? eventBusName,
@@ -26,6 +24,8 @@ final class AwsCloudwatchEventBusPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_event_bus_policy';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchEventBusPolicySensitive;

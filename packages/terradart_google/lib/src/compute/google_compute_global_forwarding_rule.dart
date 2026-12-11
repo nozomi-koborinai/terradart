@@ -463,8 +463,6 @@ final class ComputeGlobalForwardingRuleTargetChoice
 /// Composition pattern: extends `Resource`
 /// for runtime behavior.
 final class GoogleComputeGlobalForwardingRule extends Resource {
-  static const String tfType = 'google_compute_global_forwarding_rule';
-
   GoogleComputeGlobalForwardingRule(
     super.localName, {
     required TfArg<String> name,
@@ -524,6 +522,8 @@ final class GoogleComputeGlobalForwardingRule extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_global_forwarding_rule';
 
   @override
   Set<String> get sensitiveFields =>

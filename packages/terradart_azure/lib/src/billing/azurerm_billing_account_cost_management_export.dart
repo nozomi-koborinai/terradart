@@ -49,8 +49,6 @@ final class BillingAccountCostManagementExportDataStorageLocation {
 
 /// Factory wrapper for `azurerm_billing_account_cost_management_export`.
 final class AzurermBillingAccountCostManagementExport extends Resource {
-  static const String tfType = 'azurerm_billing_account_cost_management_export';
-
   AzurermBillingAccountCostManagementExport(
     super.localName, {
     TfArg<bool>? active,
@@ -83,6 +81,8 @@ final class AzurermBillingAccountCostManagementExport extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'azurerm_billing_account_cost_management_export';
 
   @override
   Set<String> get sensitiveFields =>

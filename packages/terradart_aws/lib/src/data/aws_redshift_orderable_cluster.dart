@@ -7,8 +7,6 @@ const Set<String> _awsRedshiftOrderableClusterSensitive = <String>{};
 
 /// Factory wrapper for `aws_redshift_orderable_cluster`.
 final class DataAwsRedshiftOrderableCluster extends Data {
-  static const String tfType = 'aws_redshift_orderable_cluster';
-
   DataAwsRedshiftOrderableCluster(
     super.localName, {
     TfArg<String>? clusterType,
@@ -29,6 +27,8 @@ final class DataAwsRedshiftOrderableCluster extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_redshift_orderable_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftOrderableClusterSensitive;

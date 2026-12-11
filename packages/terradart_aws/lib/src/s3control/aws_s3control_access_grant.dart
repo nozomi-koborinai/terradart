@@ -104,8 +104,6 @@ extension type const S3controlAccessGrantGranteeType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_s3control_access_grant`.
 final class AwsS3controlAccessGrant extends Resource {
-  static const String tfType = 'aws_s3control_access_grant';
-
   AwsS3controlAccessGrant(
     super.localName, {
     required TfArg<String> accessGrantsLocationId,
@@ -138,6 +136,8 @@ final class AwsS3controlAccessGrant extends Resource {
              'grantee': TfArg.literal([for (final e in grantee) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_s3control_access_grant';
 
   @override
   Set<String> get sensitiveFields => _awsS3controlAccessGrantSensitive;

@@ -8,8 +8,6 @@ const Set<String> _azurermManagedRedisAccessPolicyAssignmentSensitive =
 
 /// Factory wrapper for `azurerm_managed_redis_access_policy_assignment`.
 final class AzurermManagedRedisAccessPolicyAssignment extends Resource {
-  static const String tfType = 'azurerm_managed_redis_access_policy_assignment';
-
   AzurermManagedRedisAccessPolicyAssignment(
     super.localName, {
     required TfArg<String> managedRedisId,
@@ -22,6 +20,8 @@ final class AzurermManagedRedisAccessPolicyAssignment extends Resource {
          terraformType: tfType,
          argMap: {'managed_redis_id': managedRedisId, 'object_id': objectId},
        );
+
+  static const String tfType = 'azurerm_managed_redis_access_policy_assignment';
 
   @override
   Set<String> get sensitiveFields =>

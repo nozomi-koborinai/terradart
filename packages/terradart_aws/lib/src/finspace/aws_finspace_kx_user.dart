@@ -7,8 +7,6 @@ const Set<String> _awsFinspaceKxUserSensitive = <String>{};
 
 /// Factory wrapper for `aws_finspace_kx_user`.
 final class AwsFinspaceKxUser extends Resource {
-  static const String tfType = 'aws_finspace_kx_user';
-
   AwsFinspaceKxUser(
     super.localName, {
     required TfArg<String> environmentId,
@@ -30,6 +28,8 @@ final class AwsFinspaceKxUser extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_finspace_kx_user';
 
   @override
   Set<String> get sensitiveFields => _awsFinspaceKxUserSensitive;

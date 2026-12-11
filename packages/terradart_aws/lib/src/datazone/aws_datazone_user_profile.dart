@@ -65,8 +65,6 @@ extension type const DatazoneUserProfileUserType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_datazone_user_profile`.
 final class AwsDatazoneUserProfile extends Resource {
-  static const String tfType = 'aws_datazone_user_profile';
-
   AwsDatazoneUserProfile(
     super.localName, {
     required TfArg<String> domainIdentifier,
@@ -88,6 +86,8 @@ final class AwsDatazoneUserProfile extends Resource {
            'user_type': ?userType,
          },
        );
+
+  static const String tfType = 'aws_datazone_user_profile';
 
   @override
   Set<String> get sensitiveFields => _awsDatazoneUserProfileSensitive;

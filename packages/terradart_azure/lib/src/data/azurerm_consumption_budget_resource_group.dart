@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../consumption/azurerm_consumption_budget_resource_group.dart';
 
 /// Sensitive field paths for `azurerm_consumption_budget_resource_group`.
@@ -11,8 +12,6 @@ const Set<String> _azurermConsumptionBudgetResourceGroupSensitive = <String>{};
 /// Use this data source to access information about an existing Consumption
 /// Budget for a specific Resource Group.
 final class DataAzurermConsumptionBudgetResourceGroup extends Data {
-  static const String tfType = 'azurerm_consumption_budget_resource_group';
-
   DataAzurermConsumptionBudgetResourceGroup(
     super.localName, {
     required TfArg<String> name,
@@ -25,6 +24,8 @@ final class DataAzurermConsumptionBudgetResourceGroup extends Data {
          argMap: {'name': name, 'resource_group_id': resourceGroupId},
        );
 
+  static const String tfType = 'azurerm_consumption_budget_resource_group';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermConsumptionBudgetResourceGroupSensitive;
@@ -32,7 +33,7 @@ final class DataAzurermConsumptionBudgetResourceGroup extends Data {
   /// A reference to the `azurerm_consumption_budget_resource_group` this data source reads, for
   /// arguments typed `RefTo<AzurermConsumptionBudgetResourceGroup>`.
   RefTo<AzurermConsumptionBudgetResourceGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermConsumptionBudgetResourceGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

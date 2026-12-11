@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../iam/aws_iam_role.dart' show AwsIamRole;
 
 /// Sensitive field paths for `aws_iam_role_policy_attachments`.
@@ -8,8 +9,6 @@ const Set<String> _awsIamRolePolicyAttachmentsSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_role_policy_attachments`.
 final class DataAwsIamRolePolicyAttachments extends Data {
-  static const String tfType = 'aws_iam_role_policy_attachments';
-
   DataAwsIamRolePolicyAttachments(
     super.localName, {
     TfArg<String>? pathPrefix,
@@ -24,6 +23,8 @@ final class DataAwsIamRolePolicyAttachments extends Data {
            'role_name': roleName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'aws_iam_role_policy_attachments';
 
   @override
   Set<String> get sensitiveFields => _awsIamRolePolicyAttachmentsSensitive;

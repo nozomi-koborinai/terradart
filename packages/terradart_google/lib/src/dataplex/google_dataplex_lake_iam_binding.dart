@@ -40,8 +40,6 @@ final class DataplexLakeIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleDataplexLakeIamMember] for additive grants.
 final class GoogleDataplexLakeIamBinding extends Resource {
-  static const String tfType = 'google_dataplex_lake_iam_binding';
-
   GoogleDataplexLakeIamBinding(
     super.localName, {
     required RefTo<GoogleDataplexLake> lake,
@@ -66,6 +64,8 @@ final class GoogleDataplexLakeIamBinding extends Resource {
            'project': ?(project ?? lake.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataplex_lake_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexLakeIamBindingSensitive;

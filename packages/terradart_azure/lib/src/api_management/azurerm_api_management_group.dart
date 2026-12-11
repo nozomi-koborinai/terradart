@@ -26,8 +26,6 @@ extension type const ApiManagementGroupType._(TfArg<String> _)
 ///
 /// Manages an API Management Group.
 final class AzurermApiManagementGroup extends Resource {
-  static const String tfType = 'azurerm_api_management_group';
-
   AzurermApiManagementGroup(
     super.localName, {
     required TfArg<String> apiManagementName,
@@ -53,6 +51,8 @@ final class AzurermApiManagementGroup extends Resource {
            'type': ?type,
          },
        );
+
+  static const String tfType = 'azurerm_api_management_group';
 
   @override
   Set<String> get sensitiveFields => _azurermApiManagementGroupSensitive;

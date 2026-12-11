@@ -32,8 +32,6 @@ final class CognitoIdentityPoolCognitoIdentityProviders {
 
 /// Factory wrapper for `aws_cognito_identity_pool`.
 final class AwsCognitoIdentityPool extends Resource {
-  static const String tfType = 'aws_cognito_identity_pool';
-
   AwsCognitoIdentityPool(
     super.localName, {
     TfArg<bool>? allowClassicFlow,
@@ -68,6 +66,8 @@ final class AwsCognitoIdentityPool extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cognito_identity_pool';
 
   @override
   Set<String> get sensitiveFields => _awsCognitoIdentityPoolSensitive;

@@ -1920,8 +1920,6 @@ final class ArcregionswitchPlanRecordSet {
 
 /// Factory wrapper for `aws_arcregionswitch_plan`.
 final class AwsArcregionswitchPlan extends Resource {
-  static const String tfType = 'aws_arcregionswitch_plan';
-
   AwsArcregionswitchPlan(
     super.localName, {
     TfArg<String>? description,
@@ -1969,6 +1967,8 @@ final class AwsArcregionswitchPlan extends Resource {
              'workflow': TfArg.literal([for (final e in workflow) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_arcregionswitch_plan';
 
   @override
   Set<String> get sensitiveFields => _awsArcregionswitchPlanSensitive;

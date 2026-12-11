@@ -12,8 +12,6 @@ const Set<String> _azurermStreamAnalyticsOutputTableSensitive = <String>{
 
 /// Factory wrapper for `azurerm_stream_analytics_output_table`.
 final class AzurermStreamAnalyticsOutputTable extends Resource {
-  static const String tfType = 'azurerm_stream_analytics_output_table';
-
   AzurermStreamAnalyticsOutputTable(
     super.localName, {
     required TfArg<num> batchSize,
@@ -45,6 +43,8 @@ final class AzurermStreamAnalyticsOutputTable extends Resource {
            'table': table,
          },
        );
+
+  static const String tfType = 'azurerm_stream_analytics_output_table';
 
   @override
   Set<String> get sensitiveFields =>

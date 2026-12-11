@@ -141,8 +141,6 @@ final class CloudAssetProjectFeedPubsubDestination {
 /// );
 /// ```
 final class GoogleCloudAssetProjectFeed extends Resource {
-  static const String tfType = 'google_cloud_asset_project_feed';
-
   GoogleCloudAssetProjectFeed(
     super.localName, {
     required TfArg<String> feedId,
@@ -173,6 +171,8 @@ final class GoogleCloudAssetProjectFeed extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_cloud_asset_project_feed';
 
   @override
   Set<String> get sensitiveFields => _googleCloudAssetProjectFeedSensitive;

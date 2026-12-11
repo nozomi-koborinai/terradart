@@ -9,8 +9,6 @@ const Set<String> _awsCloudwatchLogIndexPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudwatch_log_index_policy`.
 final class AwsCloudwatchLogIndexPolicy extends Resource {
-  static const String tfType = 'aws_cloudwatch_log_index_policy';
-
   AwsCloudwatchLogIndexPolicy(
     super.localName, {
     required RefTo<AwsCloudwatchLogGroup> logGroupName,
@@ -28,6 +26,8 @@ final class AwsCloudwatchLogIndexPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_log_index_policy';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchLogIndexPolicySensitive;

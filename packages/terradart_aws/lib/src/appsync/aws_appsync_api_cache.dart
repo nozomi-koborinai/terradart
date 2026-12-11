@@ -76,8 +76,6 @@ extension type const AppsyncApiCacheType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_appsync_api_cache`.
 final class AwsAppsyncApiCache extends Resource {
-  static const String tfType = 'aws_appsync_api_cache';
-
   AwsAppsyncApiCache(
     super.localName, {
     required AppsyncApiCacheApiCachingBehavior apiCachingBehavior,
@@ -103,6 +101,8 @@ final class AwsAppsyncApiCache extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'aws_appsync_api_cache';
 
   @override
   Set<String> get sensitiveFields => _awsAppsyncApiCacheSensitive;

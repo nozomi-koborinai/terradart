@@ -88,8 +88,6 @@ extension type const EmrManagedScalingPolicyUnitType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_emr_managed_scaling_policy`.
 final class AwsEmrManagedScalingPolicy extends Resource {
-  static const String tfType = 'aws_emr_managed_scaling_policy';
-
   AwsEmrManagedScalingPolicy(
     super.localName, {
     required TfArg<String> clusterId,
@@ -113,6 +111,8 @@ final class AwsEmrManagedScalingPolicy extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'aws_emr_managed_scaling_policy';
 
   @override
   Set<String> get sensitiveFields => _awsEmrManagedScalingPolicySensitive;

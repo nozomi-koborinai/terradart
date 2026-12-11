@@ -2,7 +2,6 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show GoogleVertexAiEndpoint, IamPrincipal;
 
@@ -40,8 +39,6 @@ final class VertexAiEndpointIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleVertexAiEndpointIamMember] for additive grants.
 final class GoogleVertexAiEndpointIamBinding extends Resource {
-  static const String tfType = 'google_vertex_ai_endpoint_iam_binding';
-
   GoogleVertexAiEndpointIamBinding(
     super.localName, {
     required RefTo<GoogleVertexAiEndpoint> endpoint,
@@ -66,6 +63,8 @@ final class GoogleVertexAiEndpointIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_vertex_ai_endpoint_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleVertexAiEndpointIamBindingSensitive;

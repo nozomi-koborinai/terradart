@@ -233,8 +233,6 @@ final class VpclatticeListenerRulePathMatchMatch {
 
 /// Factory wrapper for `aws_vpclattice_listener_rule`.
 final class AwsVpclatticeListenerRule extends Resource {
-  static const String tfType = 'aws_vpclattice_listener_rule';
-
   AwsVpclatticeListenerRule(
     super.localName, {
     required TfArg<String> listenerIdentifier,
@@ -262,6 +260,8 @@ final class AwsVpclatticeListenerRule extends Resource {
            'match': TfArg.literal(match.encode()),
          },
        );
+
+  static const String tfType = 'aws_vpclattice_listener_rule';
 
   @override
   Set<String> get sensitiveFields => _awsVpclatticeListenerRuleSensitive;

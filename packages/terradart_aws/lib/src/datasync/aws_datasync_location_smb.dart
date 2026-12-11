@@ -46,8 +46,6 @@ extension type const DatasyncLocationSmbVersion._(TfArg<String> _)
 
 /// Factory wrapper for `aws_datasync_location_smb`.
 final class AwsDatasyncLocationSmb extends Resource {
-  static const String tfType = 'aws_datasync_location_smb';
-
   AwsDatasyncLocationSmb(
     super.localName, {
     required TfArg<List<String>> agentArns,
@@ -78,6 +76,8 @@ final class AwsDatasyncLocationSmb extends Resource {
              'mount_options': TfArg.literal(mountOptions.encode()),
          },
        );
+
+  static const String tfType = 'aws_datasync_location_smb';
 
   @override
   Set<String> get sensitiveFields => _awsDatasyncLocationSmbSensitive;

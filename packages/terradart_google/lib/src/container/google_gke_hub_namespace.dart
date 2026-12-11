@@ -11,8 +11,6 @@ const Set<String> _googleGkeHubNamespaceSensitive = <String>{};
 ///
 /// Namespace represents a namespace across the Fleet.
 final class GoogleGkeHubNamespace extends Resource {
-  static const String tfType = 'google_gke_hub_namespace';
-
   GoogleGkeHubNamespace(
     super.localName, {
     required TfArg<String> scopeNamespaceId,
@@ -36,6 +34,8 @@ final class GoogleGkeHubNamespace extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gke_hub_namespace';
 
   @override
   Set<String> get sensitiveFields => _googleGkeHubNamespaceSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsLbsSensitive = <String>{};
 
 /// Factory wrapper for `aws_lbs`.
 final class DataAwsLbs extends Data {
-  static const String tfType = 'aws_lbs';
-
   DataAwsLbs(
     super.localName, {
     TfArg<String>? region,
@@ -17,6 +15,8 @@ final class DataAwsLbs extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region, 'tags': ?tags});
+
+  static const String tfType = 'aws_lbs';
 
   @override
   Set<String> get sensitiveFields => _awsLbsSensitive;

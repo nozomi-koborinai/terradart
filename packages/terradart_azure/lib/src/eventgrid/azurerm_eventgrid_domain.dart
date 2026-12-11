@@ -161,8 +161,6 @@ final class EventgridDomainInputMappingFields {
 ///
 /// Manages an EventGrid Domain.
 final class AzurermEventgridDomain extends Resource {
-  static const String tfType = 'azurerm_eventgrid_domain';
-
   AzurermEventgridDomain(
     super.localName, {
     TfArg<bool>? autoCreateTopicWithFirstSubscription,
@@ -210,6 +208,8 @@ final class AzurermEventgridDomain extends Resource {
              'input_mapping_fields': TfArg.literal(inputMappingFields.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_eventgrid_domain';
 
   @override
   Set<String> get sensitiveFields => _azurermEventgridDomainSensitive;

@@ -63,8 +63,6 @@ final class GlobalacceleratorListenerPortRange {
 
 /// Factory wrapper for `aws_globalaccelerator_listener`.
 final class AwsGlobalacceleratorListener extends Resource {
-  static const String tfType = 'aws_globalaccelerator_listener';
-
   AwsGlobalacceleratorListener(
     super.localName, {
     required TfArg<String> acceleratorArn,
@@ -84,6 +82,8 @@ final class AwsGlobalacceleratorListener extends Resource {
            'port_range': TfArg.literal([for (final e in portRange) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_globalaccelerator_listener';
 
   @override
   Set<String> get sensitiveFields => _awsGlobalacceleratorListenerSensitive;

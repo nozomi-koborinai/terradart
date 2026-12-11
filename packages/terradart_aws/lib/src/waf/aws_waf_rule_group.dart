@@ -48,8 +48,6 @@ final class WafRuleGroupAction {
 
 /// Factory wrapper for `aws_waf_rule_group`.
 final class AwsWafRuleGroup extends Resource {
-  static const String tfType = 'aws_waf_rule_group';
-
   AwsWafRuleGroup(
     super.localName, {
     required TfArg<String> metricName,
@@ -72,6 +70,8 @@ final class AwsWafRuleGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_waf_rule_group';
 
   @override
   Set<String> get sensitiveFields => _awsWafRuleGroupSensitive;

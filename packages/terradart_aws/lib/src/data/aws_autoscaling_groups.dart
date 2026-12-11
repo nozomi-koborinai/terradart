@@ -25,8 +25,6 @@ final class DataAutoscalingGroupsFilter {
 
 /// Factory wrapper for `aws_autoscaling_groups`.
 final class DataAwsAutoscalingGroups extends Data {
-  static const String tfType = 'aws_autoscaling_groups';
-
   DataAwsAutoscalingGroups(
     super.localName, {
     TfArg<List<String>>? names,
@@ -44,6 +42,8 @@ final class DataAwsAutoscalingGroups extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_autoscaling_groups';
 
   @override
   Set<String> get sensitiveFields => _awsAutoscalingGroupsSensitive;

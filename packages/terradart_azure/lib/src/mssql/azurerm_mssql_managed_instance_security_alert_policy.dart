@@ -62,9 +62,6 @@ extension type const MssqlManagedInstanceSecurityAlertPolicyDisabledAlerts._(
 ///
 /// Manages a Security Alert Policy for an MS SQL Managed Instance.
 final class AzurermMssqlManagedInstanceSecurityAlertPolicy extends Resource {
-  static const String tfType =
-      'azurerm_mssql_managed_instance_security_alert_policy';
-
   AzurermMssqlManagedInstanceSecurityAlertPolicy(
     super.localName, {
     EnumList<MssqlManagedInstanceSecurityAlertPolicyDisabledAlerts>?
@@ -95,6 +92,9 @@ final class AzurermMssqlManagedInstanceSecurityAlertPolicy extends Resource {
            'storage_endpoint': ?storageEndpoint,
          },
        );
+
+  static const String tfType =
+      'azurerm_mssql_managed_instance_security_alert_policy';
 
   @override
   Set<String> get sensitiveFields =>

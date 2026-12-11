@@ -9,8 +9,6 @@ const Set<String> _awsVpcRouteServerEndpointSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpc_route_server_endpoint`.
 final class AwsVpcRouteServerEndpoint extends Resource {
-  static const String tfType = 'aws_vpc_route_server_endpoint';
-
   AwsVpcRouteServerEndpoint(
     super.localName, {
     TfArg<String>? region,
@@ -30,6 +28,8 @@ final class AwsVpcRouteServerEndpoint extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_vpc_route_server_endpoint';
 
   @override
   Set<String> get sensitiveFields => _awsVpcRouteServerEndpointSensitive;

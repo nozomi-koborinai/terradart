@@ -36,8 +36,6 @@ final class BiglakeIcebergNamespaceIamMemberCondition {
 
 /// Factory wrapper for `google_biglake_iceberg_namespace_iam_member`.
 final class GoogleBiglakeIcebergNamespaceIamMember extends Resource {
-  static const String tfType = 'google_biglake_iceberg_namespace_iam_member';
-
   GoogleBiglakeIcebergNamespaceIamMember(
     super.localName, {
     TfArg<String>? catalog,
@@ -62,6 +60,8 @@ final class GoogleBiglakeIcebergNamespaceIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_biglake_iceberg_namespace_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

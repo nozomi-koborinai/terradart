@@ -475,8 +475,6 @@ final class S3ObjectDefaultTags {
 
 /// Factory wrapper for `aws_s3_object`.
 final class AwsS3Object extends Resource {
-  static const String tfType = 'aws_s3_object';
-
   AwsS3Object(
     super.localName, {
     S3ObjectAcl? acl,
@@ -541,6 +539,8 @@ final class AwsS3Object extends Resource {
              'override_provider': TfArg.literal(overrideProvider.encode()),
          },
        );
+
+  static const String tfType = 'aws_s3_object';
 
   @override
   Set<String> get sensitiveFields => _awsS3ObjectSensitive;

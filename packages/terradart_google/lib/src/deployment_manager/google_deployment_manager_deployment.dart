@@ -127,8 +127,6 @@ final class DeploymentManagerDeploymentImports {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleDeploymentManagerDeployment extends Resource {
-  static const String tfType = 'google_deployment_manager_deployment';
-
   GoogleDeploymentManagerDeployment(
     super.localName, {
     DeploymentManagerDeploymentCreatePolicy? createPolicy,
@@ -159,6 +157,8 @@ final class GoogleDeploymentManagerDeployment extends Resource {
            'target': TfArg.literal(target.encode()),
          },
        );
+
+  static const String tfType = 'google_deployment_manager_deployment';
 
   @override
   Set<String> get sensitiveFields =>

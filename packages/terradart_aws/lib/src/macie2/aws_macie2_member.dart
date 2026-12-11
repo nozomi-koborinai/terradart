@@ -21,8 +21,6 @@ extension type const Macie2MemberStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_macie2_member`.
 final class AwsMacie2Member extends Resource {
-  static const String tfType = 'aws_macie2_member';
-
   AwsMacie2Member(
     super.localName, {
     required TfArg<String> accountId,
@@ -51,6 +49,8 @@ final class AwsMacie2Member extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_macie2_member';
 
   @override
   Set<String> get sensitiveFields => _awsMacie2MemberSensitive;

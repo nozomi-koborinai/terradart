@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../nel/cloudflare_nel_setting.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -13,8 +14,6 @@ const Set<String> _cloudflareNelSettingSensitive = <String>{};
 ///
 /// - `Zone Settings Read`
 final class DataCloudflareNelSetting extends Data {
-  static const String tfType = 'cloudflare_nel_setting';
-
   DataCloudflareNelSetting(
     super.localName, {
     required RefTo<CloudflareZone> zoneId,
@@ -23,13 +22,14 @@ final class DataCloudflareNelSetting extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'zone_id': zoneId.encodeAs('id')});
 
+  static const String tfType = 'cloudflare_nel_setting';
+
   @override
   Set<String> get sensitiveFields => _cloudflareNelSettingSensitive;
 
   /// A reference to the `cloudflare_nel_setting` this data source reads, for
   /// arguments typed `RefTo<CloudflareNelSetting>`.
-  RefTo<CloudflareNelSetting> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareNelSetting> get ref => refAs<CloudflareNelSetting>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

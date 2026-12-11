@@ -24,8 +24,6 @@ const Set<String> _googleResourceManagerBoundaryConfigSensitive = <String>{};
 /// `google_resource_manager_boundary`'s `tag_filter.tag_key` (or use
 /// `depends_on`) so Terraform orders both the create and the destroy correctly.
 final class GoogleResourceManagerBoundaryConfig extends Resource {
-  static const String tfType = 'google_resource_manager_boundary_config';
-
   GoogleResourceManagerBoundaryConfig(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -43,6 +41,8 @@ final class GoogleResourceManagerBoundaryConfig extends Resource {
            'tag_key': tagKey,
          },
        );
+
+  static const String tfType = 'google_resource_manager_boundary_config';
 
   @override
   Set<String> get sensitiveFields =>

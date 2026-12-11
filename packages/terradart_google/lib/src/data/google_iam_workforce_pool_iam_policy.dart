@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../iam/google_iam_workforce_pool_iam_policy.dart';
 
 /// Sensitive field paths for `google_iam_workforce_pool_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleIamWorkforcePoolIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleIamWorkforcePoolIamPolicy extends Data {
-  static const String tfType = 'google_iam_workforce_pool_iam_policy';
-
   DataGoogleIamWorkforcePoolIamPolicy(
     super.localName, {
     TfArg<String>? location,
@@ -25,13 +24,15 @@ final class DataGoogleIamWorkforcePoolIamPolicy extends Data {
          argMap: {'location': ?location, 'workforce_pool_id': workforcePoolId},
        );
 
+  static const String tfType = 'google_iam_workforce_pool_iam_policy';
+
   @override
   Set<String> get sensitiveFields => _googleIamWorkforcePoolIamPolicySensitive;
 
   /// A reference to the `google_iam_workforce_pool_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleIamWorkforcePoolIamPolicy>`.
   RefTo<GoogleIamWorkforcePoolIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleIamWorkforcePoolIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../auditmanager/aws_auditmanager_framework.dart';
 
 /// Sensitive field paths for `aws_auditmanager_framework`.
@@ -8,8 +9,6 @@ const Set<String> _awsAuditmanagerFrameworkSensitive = <String>{};
 
 /// Factory wrapper for `aws_auditmanager_framework`.
 final class DataAwsAuditmanagerFramework extends Data {
-  static const String tfType = 'aws_auditmanager_framework';
-
   DataAwsAuditmanagerFramework(
     super.localName, {
     required TfArg<String> frameworkType,
@@ -27,13 +26,14 @@ final class DataAwsAuditmanagerFramework extends Data {
          },
        );
 
+  static const String tfType = 'aws_auditmanager_framework';
+
   @override
   Set<String> get sensitiveFields => _awsAuditmanagerFrameworkSensitive;
 
   /// A reference to the `aws_auditmanager_framework` this data source reads, for
   /// arguments typed `RefTo<AwsAuditmanagerFramework>`.
-  RefTo<AwsAuditmanagerFramework> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsAuditmanagerFramework> get ref => refAs<AwsAuditmanagerFramework>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

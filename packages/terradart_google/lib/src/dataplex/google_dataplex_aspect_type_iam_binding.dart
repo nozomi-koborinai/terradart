@@ -41,8 +41,6 @@ final class DataplexAspectTypeIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleDataplexAspectTypeIamMember] for additive grants.
 final class GoogleDataplexAspectTypeIamBinding extends Resource {
-  static const String tfType = 'google_dataplex_aspect_type_iam_binding';
-
   GoogleDataplexAspectTypeIamBinding(
     super.localName, {
     required RefTo<GoogleDataplexAspectType> aspectType,
@@ -67,6 +65,8 @@ final class GoogleDataplexAspectTypeIamBinding extends Resource {
            'project': ?(project ?? aspectType.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataplex_aspect_type_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

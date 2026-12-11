@@ -17,8 +17,6 @@ const Set<String> _googleVertexAiModelGardenEnableModelSensitive = <String>{};
 /// once it has been enabled, so destroying this resource only removes it from
 /// Terraform state and does not affect the project's enablement status.
 final class GoogleVertexAiModelGardenEnableModel extends Resource {
-  static const String tfType = 'google_vertex_ai_model_garden_enable_model';
-
   GoogleVertexAiModelGardenEnableModel(
     super.localName, {
     TfArg<String>? project,
@@ -34,6 +32,8 @@ final class GoogleVertexAiModelGardenEnableModel extends Resource {
            'publisher_model_name': publisherModelName,
          },
        );
+
+  static const String tfType = 'google_vertex_ai_model_garden_enable_model';
 
   @override
   Set<String> get sensitiveFields =>

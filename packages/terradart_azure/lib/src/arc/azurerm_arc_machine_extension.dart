@@ -9,8 +9,6 @@ const Set<String> _azurermArcMachineExtensionSensitive = <String>{
 
 /// Factory wrapper for `azurerm_arc_machine_extension`.
 final class AzurermArcMachineExtension extends Resource {
-  static const String tfType = 'azurerm_arc_machine_extension';
-
   AzurermArcMachineExtension(
     super.localName, {
     required TfArg<String> arcMachineId,
@@ -44,6 +42,8 @@ final class AzurermArcMachineExtension extends Resource {
            'type_handler_version': ?typeHandlerVersion,
          },
        );
+
+  static const String tfType = 'azurerm_arc_machine_extension';
 
   @override
   Set<String> get sensitiveFields => _azurermArcMachineExtensionSensitive;

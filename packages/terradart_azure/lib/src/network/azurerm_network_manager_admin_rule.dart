@@ -141,8 +141,6 @@ final class NetworkManagerAdminRuleSource {
 
 /// Factory wrapper for `azurerm_network_manager_admin_rule`.
 final class AzurermNetworkManagerAdminRule extends Resource {
-  static const String tfType = 'azurerm_network_manager_admin_rule';
-
   AzurermNetworkManagerAdminRule(
     super.localName, {
     required NetworkManagerAdminRuleAction action,
@@ -180,6 +178,8 @@ final class AzurermNetworkManagerAdminRule extends Resource {
              'source': TfArg.literal([for (final e in source) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_network_manager_admin_rule';
 
   @override
   Set<String> get sensitiveFields => _azurermNetworkManagerAdminRuleSensitive;

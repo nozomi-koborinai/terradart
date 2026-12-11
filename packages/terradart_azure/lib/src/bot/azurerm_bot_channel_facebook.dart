@@ -32,8 +32,6 @@ final class BotChannelFacebookPage {
 ///
 /// Manages a Facebook integration for a Bot Channel.
 final class AzurermBotChannelFacebook extends Resource {
-  static const String tfType = 'azurerm_bot_channel_facebook';
-
   AzurermBotChannelFacebook(
     super.localName, {
     required TfArg<String> botName,
@@ -57,6 +55,8 @@ final class AzurermBotChannelFacebook extends Resource {
            'page': TfArg.literal([for (final e in page) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_bot_channel_facebook';
 
   @override
   Set<String> get sensitiveFields => _azurermBotChannelFacebookSensitive;
