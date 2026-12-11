@@ -82,6 +82,58 @@ final class AuthUserPasswordWo extends AuthUserPassword {
   Map<String, TfArg<Object?>> get argMap => {'password_wo': passwordWo};
 }
 
+/// Typed helper for the `password_hash` block of
+/// `appwrite_auth_user` (derived from provider schema).
+@immutable
+final class AuthUserPasswordHash {
+  const AuthUserPasswordHash({
+    required this.algorithm,
+    this.cpuCost,
+    required this.hash,
+    this.length,
+    this.memoryCost,
+    this.parallelCost,
+    this.salt,
+    this.saltSeparator,
+    this.shaVersion,
+    this.signerKey,
+  });
+
+  final TfArg<String> algorithm;
+
+  final TfArg<num>? cpuCost;
+
+  final Sensitive<String> hash;
+
+  final TfArg<num>? length;
+
+  final TfArg<num>? memoryCost;
+
+  final TfArg<num>? parallelCost;
+
+  final Sensitive<String>? salt;
+
+  final Sensitive<String>? saltSeparator;
+
+  final TfArg<String>? shaVersion;
+
+  final Sensitive<String>? signerKey;
+
+  @internal
+  Map<String, Object?> encode() => {
+    'algorithm': algorithm.toTfJson(),
+    'cpu_cost': ?cpuCost?.toTfJson(),
+    'hash': hash.toTfJson(),
+    'length': ?length?.toTfJson(),
+    'memory_cost': ?memoryCost?.toTfJson(),
+    'parallel_cost': ?parallelCost?.toTfJson(),
+    'salt': ?salt?.toTfJson(),
+    'salt_separator': ?saltSeparator?.toTfJson(),
+    'sha_version': ?shaVersion?.toTfJson(),
+    'signer_key': ?signerKey?.toTfJson(),
+  };
+}
+
 /// Factory wrapper for `appwrite_auth_user`.
 ///
 /// Manages an Appwrite user.
@@ -102,7 +154,7 @@ final class AppwriteAuthUser extends Resource {
     TfArg<String>? prefs,
     RefTo<AppwriteProject>? projectId,
     TfArg<bool>? status,
-    TfArg<Map<String, dynamic>>? passwordHash,
+    AuthUserPasswordHash? passwordHash,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -122,7 +174,8 @@ final class AppwriteAuthUser extends Resource {
            'prefs': ?prefs,
            'project_id': ?projectId?.encodeAs('id'),
            'status': ?status,
-           'password_hash': ?passwordHash,
+           if (passwordHash != null)
+             'password_hash': TfArg.literal(passwordHash.encode()),
          },
        );
 

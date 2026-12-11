@@ -212,6 +212,7 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
       'AuthUserPassword',
       'AuthUserPasswordChoice',
       'AuthUserPasswordWo',
+      'AuthUserPasswordHash',
     ],
     sensitiveFields: <String>[
       'password',

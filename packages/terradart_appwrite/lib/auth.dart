@@ -21,6 +21,7 @@ export 'src/auth/appwrite_auth_user.dart'
         AppwriteAuthUser,
         AuthUserPassword,
         AuthUserPasswordChoice,
+        AuthUserPasswordHash,
         AuthUserPasswordWo;
 export 'src/auth/appwrite_auth_user_target.dart' show AppwriteAuthUserTarget;
 export 'src/data/appwrite_auth_team.dart' show DataAppwriteAuthTeam;
