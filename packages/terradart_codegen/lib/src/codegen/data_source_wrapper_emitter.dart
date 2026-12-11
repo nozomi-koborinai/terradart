@@ -2,6 +2,7 @@ import '../ir/resource_def.dart';
 import 'constructor_params.dart'
     show orderedDataSourceConstructorParams, skipDataSourceAttribute;
 import 'constructor_slots.dart';
+import 'directive_ordering.dart';
 import 'doc_comment_builder.dart';
 import 'enum_emitter.dart';
 import 'exactly_one_types.dart';
@@ -131,13 +132,6 @@ class DataSourceWrapperEmitter {
     final needsMeta =
         _metaAnnotation.hasMatch('$nestedTypes${prelude ?? ''}') &&
         !extraImports.any((i) => i.contains('package:meta/meta.dart'));
-    if (needsMeta) {
-      buf.writeln("import 'package:meta/meta.dart';");
-    }
-    for (final imp in extraImports) {
-      buf.writeln(imp);
-    }
-    buf.writeln("import 'package:terradart_core/terradart_core.dart';");
     final twinDir = resourceDirs[def.terraformType];
     final twinClass = twinDir == null ? null : snakeToPascal(def.terraformType);
     final derivedGetters = override.deriveOutputGetters
@@ -159,15 +153,16 @@ class DataSourceWrapperEmitter {
       ])
         if (!emitsRef || ref.target != def.terraformType) ref,
     ]);
-    refImports
-        .where((i) => i.startsWith("import 'package:"))
-        .forEach(buf.writeln);
-    if (emitsRef) {
-      buf.writeln("import '../$twinDir/${def.terraformType}.dart';");
+    final imports = orderDirectives([
+      if (needsMeta) "import 'package:meta/meta.dart';",
+      ...extraImports,
+      "import 'package:terradart_core/terradart_core.dart';",
+      if (emitsRef) "import '../$twinDir/${def.terraformType}.dart';",
+      ...refImports,
+    ]);
+    for (final line in imports) {
+      buf.writeln(line);
     }
-    refImports
-        .where((i) => !i.startsWith("import 'package:"))
-        .forEach(buf.writeln);
     buf.writeln();
 
     final fileLeadingComment = override.fileLeadingComment;
@@ -216,8 +211,6 @@ class DataSourceWrapperEmitter {
     }
 
     buf.writeln('final class $pascal extends Data {');
-    buf.writeln("  static const String tfType = '${def.terraformType}';");
-    buf.writeln();
 
     final argMapOrder = override.argMapOrder ?? paramOrder;
     final slots = ConstructorSlots.wrapper(
@@ -263,6 +256,9 @@ class DataSourceWrapperEmitter {
     }
     buf.writeln('         },');
     buf.writeln('       );');
+    buf.writeln();
+
+    buf.writeln("  static const String tfType = '${def.terraformType}';");
     buf.writeln();
 
     buf.writeln('  @override');

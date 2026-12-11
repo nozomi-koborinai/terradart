@@ -1,6 +1,7 @@
 import '../ir/resource_def.dart';
 import 'constructor_params.dart';
 import 'constructor_slots.dart';
+import 'directive_ordering.dart';
 import 'doc_comment_builder.dart';
 import 'enum_emitter.dart';
 import 'exactly_one_types.dart';
@@ -157,13 +158,6 @@ class WrapperEmitter {
     final needsMeta =
         _metaAnnotation.hasMatch('$nestedTypes${prelude ?? ''}') &&
         !extraImports.any((i) => i.contains('package:meta/meta.dart'));
-    if (needsMeta) {
-      buf.writeln("import 'package:meta/meta.dart';");
-    }
-    for (final imp in extraImports) {
-      buf.writeln(imp);
-    }
-    buf.writeln("import 'package:terradart_core/terradart_core.dart';");
     final refImports = referenceImports([
       for (final ref in [
         ...typedRefs.values,
@@ -171,9 +165,14 @@ class WrapperEmitter {
       ])
         if (ref.target != def.terraformType) ref,
     ]);
-    if (refImports.isNotEmpty) {
-      buf.writeln();
-      refImports.forEach(buf.writeln);
+    final imports = orderDirectives([
+      if (needsMeta) "import 'package:meta/meta.dart';",
+      ...extraImports,
+      "import 'package:terradart_core/terradart_core.dart';",
+      ...refImports,
+    ]);
+    for (final line in imports) {
+      buf.writeln(line);
     }
     buf.writeln();
 
@@ -214,8 +213,6 @@ class WrapperEmitter {
     }
 
     buf.writeln('final class $pascal extends Resource {');
-    buf.writeln("  static const String tfType = '${def.terraformType}';");
-    buf.writeln();
 
     final argMapOrder = override?.argMapOrder ?? paramOrder;
     final slots = ConstructorSlots.wrapper(
@@ -263,6 +260,9 @@ class WrapperEmitter {
     }
     buf.writeln('         },');
     buf.writeln('       );');
+    buf.writeln();
+
+    buf.writeln("  static const String tfType = '${def.terraformType}';");
     buf.writeln();
 
     buf.writeln('  @override');

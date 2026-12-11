@@ -24,8 +24,6 @@ const Set<String> _googleProjectSensitive = <String>{};
 /// );
 /// ```
 final class DataGoogleProject extends Data {
-  static const String tfType = 'google_project';
-
   DataGoogleProject(
     super.localName, {
     TfArg<String>? projectId,
@@ -33,6 +31,8 @@ final class DataGoogleProject extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'project_id': ?projectId});
+
+  static const String tfType = 'google_project';
 
   @override
   Set<String> get sensitiveFields => _googleProjectSensitive;
