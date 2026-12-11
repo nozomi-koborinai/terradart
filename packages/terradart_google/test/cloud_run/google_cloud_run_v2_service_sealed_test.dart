@@ -4,7 +4,7 @@ import 'package:test/test.dart';
 void main() {
   group('CloudRunV2ServiceEnvSource', () {
     test('.value encodes env.value and nothing else', () {
-      final env = const CloudRunV2ServiceEnv(
+      const env = CloudRunV2ServiceEnv(
         name: .literal('LOG_LEVEL'),
         source: .value(.literal('info')),
       );

@@ -7,7 +7,7 @@ import '../_helpers.dart';
 void main() {
   group('StorageBucketObjectBody', () {
     test('FromSource encodes under source only', () {
-      final body = const StorageBucketObjectBodySource(
+      const body = StorageBucketObjectBodySource(
         TfArg.literal('./config.json'),
       );
       expect(body.blockKey, equals('source'));

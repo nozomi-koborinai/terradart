@@ -335,16 +335,20 @@ void main() {
             ),
           );
       final json = stackWith(eu).synth().tfJson;
+      final topics =
+          (json['resource'] as Map<String, dynamic>)['google_pubsub_topic']
+              as Map<String, dynamic>;
       expect(
-        (json['resource'] as Map)['google_pubsub_topic']['orders']['provider'],
+        (topics['orders'] as Map<String, dynamic>)['provider'],
         equals('google.eu'),
       );
       final withData = stackWith(eu)
         ..add(FakeProjectData('current', argMap: const {}, provider: eu));
-      expect(
-        (withData.synth().tfJson['data'] as Map)['google_project']['current'],
-        equals({'provider': 'google.eu'}),
-      );
+      final dataProjects =
+          (withData.synth().tfJson['data']
+                  as Map<String, dynamic>)['google_project']
+              as Map<String, dynamic>;
+      expect(dataProjects['current'], equals({'provider': 'google.eu'}));
       expect(
         () =>
             (TestStack(providers: stackWith(null).providers)..add(
@@ -374,7 +378,7 @@ void main() {
       final stack =
           TestStack(
             providers: [
-              FakeStackProvider(
+              const FakeStackProvider(
                 providerName: 'google',
                 source: 'hashicorp/google',
                 versionConstraint: '~> 7.0',
@@ -385,7 +389,7 @@ void main() {
             FakePubsubTopic.withMeta(
               'orders',
               argMap: {'name': const TfArgLiteral<String>('orders')},
-              provider: FakeStackProvider(
+              provider: const FakeStackProvider(
                 providerName: 'google',
                 source: 'hashicorp/google',
                 versionConstraint: '~> 7.0',
@@ -444,8 +448,11 @@ void main() {
           'google': {'project': 'demo', 'region': 'us-central1'},
         }),
       );
+      final topics =
+          (json['resource'] as Map<String, dynamic>)['google_pubsub_topic']
+              as Map<String, dynamic>;
       expect(
-        (json['resource'] as Map)['google_pubsub_topic']['orders']['provider'],
+        (topics['orders'] as Map<String, dynamic>)['provider'],
         equals('google.eu'),
       );
     });
@@ -603,8 +610,11 @@ void main() {
       expect(stack.isExternalProvider(eu), isTrue);
       final json = stack.synth().tfJson;
       expect(json.containsKey('provider'), isFalse);
+      final topics =
+          (json['resource'] as Map<String, dynamic>)['google_pubsub_topic']
+              as Map<String, dynamic>;
       expect(
-        (json['resource'] as Map)['google_pubsub_topic']['orders']['provider'],
+        (topics['orders'] as Map<String, dynamic>)['provider'],
         equals('google.eu'),
       );
       final required = (json['terraform'] as Map)['required_providers'] as Map;
@@ -666,7 +676,7 @@ void main() {
     });
 
     test('literal Map is recursively encoded', () {
-      final arg = TfArgLiteral<Map<String, dynamic>>({
+      const arg = TfArgLiteral<Map<String, dynamic>>({
         'env': 'prod',
         'team': 'platform',
       });
@@ -1323,7 +1333,7 @@ void main() {
       stack.add(
         FakePubsubTopic.withMeta(
           't',
-          argMap: {'name': TfArg.literal('x')},
+          argMap: {'name': const TfArg.literal('x')},
           provider: betaProvider,
         ),
       );
@@ -1335,7 +1345,7 @@ void main() {
       stack.add(
         FakePubsubTopic.withMeta(
           't',
-          argMap: {'name': TfArg.literal('x')},
+          argMap: {'name': const TfArg.literal('x')},
           provider: const FakeStackProvider(
             providerName: 'google-beta',
             source: 'hashicorp/google-beta',
@@ -1390,7 +1400,9 @@ void main() {
       'without an explicit provider the implied prefix is still required',
       () {
         final stack = TestStack(providers: const [betaProvider]);
-        stack.add(FakePubsubTopic('t', argMap: {'name': TfArg.literal('x')}));
+        stack.add(
+          FakePubsubTopic('t', argMap: {'name': const TfArg.literal('x')}),
+        );
         expect(stack.validate(), [
           isA<MissingProvider>().having(
             (i) => i.provider,

@@ -230,27 +230,27 @@ void main() {
       final stack = _stack()
         ..addDartDefineOutput()
         ..addDartDefineOutput(name: 'admin_defines', only: ['b'])
-        ..addOutput('a', .literal('1'))
-        ..addOutput('b', .literal(2));
+        ..addOutput('a', const .literal('1'))
+        ..addOutput('b', const .literal(2));
       expect(applied(stack), {'A': '1', 'B': '2'});
       expect(applied(stack, 'admin_defines'), {'B': '2'});
     });
 
     test('works without appExports', () {
       final stack = TestStack(providers: const [_provider])
-        ..addOutput('a', .literal('1'))
+        ..addOutput('a', const .literal('1'))
         ..addDartDefineOutput();
       expect(applied(stack), {'A': '1'});
     });
 
     test('rejects a taken or invalid name', () {
       final stack = _stack()
-        ..addOutput('a', .literal('1'))
+        ..addOutput('a', const .literal('1'))
         ..addDartDefineOutput();
       expect(() => stack.addDartDefineOutput(name: 'a'), throwsArgumentError);
       expect(() => stack.addDartDefineOutput(), throwsArgumentError);
       expect(
-        () => stack.addOutput('dart_defines', .literal('x')),
+        () => stack.addOutput('dart_defines', const .literal('x')),
         throwsArgumentError,
       );
       expect(() => stack.addDartDefineOutput(name: '1x'), throwsArgumentError);
@@ -267,8 +267,8 @@ void main() {
       expect(
         issues(
           _stack()
-            ..addOutput('secret', .literal('s'), sensitive: true)
-            ..addOutput('none', TfArg<String?>.literal(null))
+            ..addOutput('secret', const .literal('s'), sensitive: true)
+            ..addOutput('none', const TfArg<String?>.literal(null))
             ..addDartDefineOutput(only: ['missing', 'secret', 'none']),
         ),
         [
@@ -280,8 +280,8 @@ void main() {
       expect(
         issues(
           TestStack(providers: const [_provider])
-            ..addOutput('a_b', .literal('1'))
-            ..addOutput('a-b', .literal('2'))
+            ..addOutput('a_b', const .literal('1'))
+            ..addOutput('a-b', const .literal('2'))
             ..addDartDefineOutput(),
         ),
         [contains('it carries the variable A_B twice')],
@@ -298,12 +298,15 @@ void main() {
         skip: web ? _noNode : null,
         () async {
           final stack = _stack()
-            ..addOutput('api_url', .literal('https://api.example.com/v1?a=b'))
-            ..addOutput('replicas', .literal(3))
-            ..addOutput('zones', .literal(['a', 'b']))
-            ..addOutput('limits', .literal({'cpu': 1}))
-            ..addOutput('unset', .literal('u'))
-            ..addOutput('secret', .literal('s'), sensitive: true)
+            ..addOutput(
+              'api_url',
+              const .literal('https://api.example.com/v1?a=b'),
+            )
+            ..addOutput('replicas', const .literal(3))
+            ..addOutput('zones', const .literal(['a', 'b']))
+            ..addOutput('limits', const .literal({'cpu': 1}))
+            ..addOutput('unset', const .literal('u'))
+            ..addOutput('secret', const .literal('s'), sensitive: true)
             ..addDartDefineOutput(only: ['api_url', 'replicas', 'zones']);
           final lines = await _run(
             stack.synth().dartSource!,
@@ -335,8 +338,8 @@ void main() {
 
     test('names the define file a missing define comes from', () async {
       final stack = _stack()
-        ..addOutput('api_url', .literal('a'))
-        ..addOutput('bucket', .literal('b'))
+        ..addOutput('api_url', const .literal('a'))
+        ..addOutput('bucket', const .literal('b'))
         ..addDartDefineOutput()
         ..addDartDefineOutput(name: 'mobile_defines', only: ['bucket']);
       final source = stack.synth().dartSource!;
@@ -368,8 +371,8 @@ void main() {
     test('reads only the defines of the reader getters', () {
       final source =
           (_stack()
-                ..addOutput('api_url', .literal('a'))
-                ..addOutput('secret', .literal('s'), sensitive: true))
+                ..addOutput('api_url', const .literal('a'))
+                ..addOutput('secret', const .literal('s'), sensitive: true))
               .synth()
               .dartSource!;
       expect(
@@ -423,8 +426,8 @@ void main() {
       });
       final literals =
           (_stack()
-                ..addOutput('region', .literal('us-central1'))
-                ..addOutput('replicas', .literal(3)))
+                ..addOutput('region', const .literal('us-central1'))
+                ..addOutput('replicas', const .literal(3)))
               .outputEnvironment();
       expect(literals.variables.toTfJson(), {
         'REGION': 'us-central1',
@@ -434,18 +437,18 @@ void main() {
 
     test('is what the generated reader reads', () async {
       final stack = _stack()
-        ..addOutput('region', .literal('us-central1'))
-        ..addOutput('replicas', .literal(3))
-        ..addOutput('ratio', .literal(2.5))
-        ..addOutput('zones', .literal(['a', 'b']))
-        ..addOutput('limits', .literal({'cpu': 1, 'memory': 2}))
+        ..addOutput('region', const .literal('us-central1'))
+        ..addOutput('replicas', const .literal(3))
+        ..addOutput('ratio', const .literal(2.5))
+        ..addOutput('zones', const .literal(['a', 'b']))
+        ..addOutput('limits', const .literal({'cpu': 1, 'memory': 2}))
         ..addOutput(
           'quotas',
-          .literal(<String, Map<String, int>>{
+          const .literal(<String, Map<String, int>>{
             'api': {'rpm': 100},
           }),
         )
-        ..addOutput('maybe', TfArg<List<int>?>.literal(null));
+        ..addOutput('maybe', const TfArg<List<int>?>.literal(null));
       final environment = encoded(stack.outputEnvironment());
       final lines = await _run(stack.synth().dartSource!, '''
   final o = OrdersOutputs.fromEnvironment(${jsonEncode(environment)});
@@ -457,9 +460,9 @@ void main() {
     });
 
     test('covers the outputs registered so far', () {
-      final stack = _stack()..addOutput('a', .literal('1'));
+      final stack = _stack()..addOutput('a', const .literal('1'));
       final environment = stack.outputEnvironment();
-      stack.addOutput('b', .literal('2'));
+      stack.addOutput('b', const .literal('2'));
       expect([for (final e in environment) e.name], ['A']);
     });
 
@@ -476,7 +479,7 @@ void main() {
 
     test('rejects an output with no environment value', () {
       final stack = _stack()
-        ..addOutput('secret', .literal('s'), sensitive: true)
+        ..addOutput('secret', const .literal('s'), sensitive: true)
         ..addOutput('pair', .expression<List<String>>(r'${a.b}-${c.d}'))
         ..addOutput('directive', .expression<List<String>>('%{ if true }'))
         ..addOutput('unclosed', .expression<List<String>>(r'${a.b'))
@@ -533,8 +536,8 @@ void main() {
     test('map to lowerCamel getters and SCREAMING_SNAKE variables', () {
       final source =
           (_stack()
-                ..addOutput('orders-topic-id', .literal('a'))
-                ..addOutput('serviceUrl', .literal('b')))
+                ..addOutput('orders-topic-id', const .literal('a'))
+                ..addOutput('serviceUrl', const .literal('b')))
               .synth()
               .dartSource!;
       expect(
@@ -556,7 +559,7 @@ void main() {
     test('reject a getter that is not a usable identifier', () {
       for (final name in ['class', '_1x', 'hash_code']) {
         expect(
-          () => _stack().addOutput(name, .literal('v')),
+          () => _stack().addOutput(name, const .literal('v')),
           throwsArgumentError,
           reason: name,
         );
@@ -564,9 +567,9 @@ void main() {
     });
 
     test('reject two outputs with one getter or variable', () {
-      final stack = _stack()..addOutput('topic_id', .literal('a'));
+      final stack = _stack()..addOutput('topic_id', const .literal('a'));
       expect(
-        () => stack.addOutput('topic-id', .literal('b')),
+        () => stack.addOutput('topic-id', const .literal('b')),
         throwsA(
           isA<ArgumentError>().having(
             (e) => e.message,
@@ -576,7 +579,7 @@ void main() {
         ),
       );
       expect(
-        () => stack.addOutput('TOPIC_ID', .literal('b')),
+        () => stack.addOutput('TOPIC_ID', const .literal('b')),
         throwsA(
           isA<ArgumentError>().having(
             (e) => e.message,
@@ -589,13 +592,13 @@ void main() {
 
     test('are not checked for a sensitive output or without appExports', () {
       _stack()
-        ..addOutput('class', .literal('v'), sensitive: true)
-        ..addOutput('topic_id', .literal('a'))
-        ..addOutput('topic-id', .literal('b'), sensitive: true);
+        ..addOutput('class', const .literal('v'), sensitive: true)
+        ..addOutput('topic_id', const .literal('a'))
+        ..addOutput('topic-id', const .literal('b'), sensitive: true);
       TestStack(providers: const [_provider])
-        ..addOutput('class', .literal('v'))
-        ..addOutput('topic_id', .literal('a'))
-        ..addOutput('topic-id', .literal('b'));
+        ..addOutput('class', const .literal('v'))
+        ..addOutput('topic_id', const .literal('a'))
+        ..addOutput('topic-id', const .literal('b'));
     });
   });
 }

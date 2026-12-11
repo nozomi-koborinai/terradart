@@ -446,12 +446,12 @@ void main() {
   group('a literal string is a Terraform template', () {
     test('its var.<name> must be declared', () {
       final stack = TestStack(providers: const [_google])
-        ..add(_reader('a', .literal(r'orders-${var.suffix}')))
+        ..add(_reader('a', const .literal(r'orders-${var.suffix}')))
         ..add(
           FakePubsubTopic(
             'b',
             argMap: {
-              'labels': TfArg.literal({'env': r'${var.env}'}),
+              'labels': const TfArg.literal({'env': r'${var.env}'}),
             },
           ),
         );
@@ -467,7 +467,7 @@ void main() {
 
     test(r'$${ is the text itself, not a reference', () {
       final stack = TestStack(providers: const [_google])
-        ..add(_reader('a', .literal(r'orders-$${var.suffix}')));
+        ..add(_reader('a', const .literal(r'orders-$${var.suffix}')));
       expect(stack.validate(), isEmpty);
     });
   });

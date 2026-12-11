@@ -16,7 +16,7 @@ void main() {
           ),
         ],
       );
-      stack.add(FakeResource('x', name: TfArg.literal('x')));
+      stack.add(FakeResource('x', name: const TfArg.literal('x')));
       expect(
         () => stack.synth(),
         throwsSynthIssue<MissingProvider>(
@@ -35,7 +35,7 @@ void main() {
           ),
         ],
       );
-      stack.add(FakeResource('x', name: TfArg.literal('x')));
+      stack.add(FakeResource('x', name: const TfArg.literal('x')));
       expect(stack.synth().tfJson, isA<Map<String, dynamic>>());
     });
 

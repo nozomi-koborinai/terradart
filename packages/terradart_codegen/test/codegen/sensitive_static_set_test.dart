@@ -9,7 +9,7 @@ import 'package:test/test.dart';
 void main() {
   group('emitSensitiveStaticSet', () {
     test('two sensitive fields produce a sorted snake_case top-level const', () {
-      final res = const ResourceDef(
+      const res = ResourceDef(
         terraformType: 'google_secret_manager_secret_version',
         root: BlockDef(
           attributes: [
@@ -46,7 +46,7 @@ void main() {
     });
 
     test('a map of blocks contributes a * segment', () {
-      final res = const ResourceDef(
+      const res = ResourceDef(
         terraformType: 'cloudflare_pages_project',
         root: BlockDef(
           nestedBlocks: [
@@ -71,7 +71,7 @@ void main() {
     });
 
     test('zero sensitive fields produces an empty top-level const', () {
-      final res = const ResourceDef(
+      const res = ResourceDef(
         terraformType: 'google_pubsub_topic',
         root: BlockDef(
           attributes: [
@@ -93,7 +93,7 @@ void main() {
     });
 
     test('nested block sensitive fields are surfaced with dotted path', () {
-      final res = const ResourceDef(
+      const res = ResourceDef(
         terraformType: 'google_pubsub_subscription',
         root: BlockDef(
           attributes: [],

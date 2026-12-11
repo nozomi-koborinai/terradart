@@ -1,0 +1,5 @@
+# Workspace-only analysis_options.yaml includes ../analysis_options.yaml,
+# which lives outside the published package tarball.
+/analysis_options.yaml
+.dart_tool/
+pubspec.lock

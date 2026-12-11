@@ -138,14 +138,12 @@ void main() {
     });
 
     test('PubsubSubscriptionNoWrapper round-trips write_metadata', () {
-      final w = const PubsubSubscriptionNoWrapper(
-        writeMetadata: .literal(true),
-      );
+      const w = PubsubSubscriptionNoWrapper(writeMetadata: .literal(true));
       expect(w.encode(), equals({'write_metadata': true}));
     });
 
     test('PubsubSubscriptionBigqueryConfig snake_case keys', () {
-      final cfg = const PubsubSubscriptionBigqueryConfig(
+      const cfg = PubsubSubscriptionBigqueryConfig(
         table: .literal('p:d.t'),
         useTopicSchema: .literal(true),
         dropUnknownFields: .literal(false),

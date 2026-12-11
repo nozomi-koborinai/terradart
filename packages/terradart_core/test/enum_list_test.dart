@@ -60,7 +60,7 @@ void main() {
       stack
         ..variable<List<String>>('modes')
         ..variable<String>('extra')
-        ..add(_FakeGrant('literal', modes: .literal([.read, .write])))
+        ..add(_FakeGrant('literal', modes: const .literal([.read, .write])))
         ..add(
           _FakeGrant('member', modes: .literal([.read, .variable('extra')])),
         )

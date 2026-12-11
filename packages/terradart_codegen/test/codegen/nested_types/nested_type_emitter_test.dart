@@ -43,28 +43,28 @@ void main() {
       test(
         'matches the hand-written helper idiom byte-for-byte (post-format)',
         () {
-          final certificateId = const NestedAttrSpec(
+          const certificateId = NestedAttrSpec(
             tfName: 'certificate_id',
             dartName: 'certificateId',
             dartType: 'String',
             required: false,
           );
-          final sslManagementType = const NestedAttrSpec(
+          const sslManagementType = NestedAttrSpec(
             tfName: 'ssl_management_type',
             dartName: 'sslManagementType',
             dartType: 'AppEngineDomainMappingSslManagementType',
             required: false,
             enumValues: ['AUTOMATIC', 'MANUAL'],
           );
-          final sslSettings = NestedBlockSpec(
+          const sslSettings = NestedBlockSpec(
             tfName: 'ssl_settings',
-            path: const ['ssl_settings'],
+            path: ['ssl_settings'],
             className: 'AppEngineDomainMappingSslSettings',
             repeated: false,
             required: false,
             attrs: [sslManagementType, certificateId],
-            children: const [],
-            excludedChildren: const [],
+            children: [],
+            excludedChildren: [],
           );
 
           final actual = renderNestedTypes([
@@ -186,7 +186,7 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
     test(
       'a repeated child block renders as List<Child>? and encodes via .encode()',
       () {
-        final conditions = const NestedBlockSpec(
+        const conditions = NestedBlockSpec(
           tfName: 'conditions',
           path: ['basic', 'conditions'],
           className: 'AccessLevelBasicConditions',
@@ -196,15 +196,15 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
           children: [],
           excludedChildren: [],
         );
-        final basic = NestedBlockSpec(
+        const basic = NestedBlockSpec(
           tfName: 'basic',
-          path: const ['basic'],
+          path: ['basic'],
           className: 'AccessLevelBasic',
           repeated: false,
           required: false,
-          attrs: const [],
+          attrs: [],
           children: [conditions],
-          excludedChildren: const [],
+          excludedChildren: [],
         );
 
         final formatted = _fmt(
@@ -230,21 +230,21 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
     test(
       'a required attr renders required this.x, non-nullable field, unconditional entry',
       () {
-        final requiredAttr = const NestedAttrSpec(
+        const requiredAttr = NestedAttrSpec(
           tfName: 'display_name',
           dartName: 'displayName',
           dartType: 'String',
           required: true,
         );
-        final spec = NestedBlockSpec(
+        const spec = NestedBlockSpec(
           tfName: 'thing',
-          path: const ['thing'],
+          path: ['thing'],
           className: 'FooThing',
           repeated: false,
           required: false,
           attrs: [requiredAttr],
-          children: const [],
-          excludedChildren: const [],
+          children: [],
+          excludedChildren: [],
         );
 
         final formatted = _fmt(
@@ -261,7 +261,7 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
 
     test('a scalar, optional excludedChildren entry renders a '
         'TfArg<Map<String, dynamic>>? passthrough', () {
-      final spec = const NestedBlockSpec(
+      const spec = NestedBlockSpec(
         tfName: 'thing',
         path: ['thing'],
         className: 'FooThing',
@@ -293,7 +293,7 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
       'a repeated excludedChildren entry renders TfArg<List<Map<String, '
       'dynamic>>>? (a single TfArg wrapping a list, not List<TfArg<...>>?)',
       () {
-        final spec = const NestedBlockSpec(
+        const spec = NestedBlockSpec(
           tfName: 'thing',
           path: ['thing'],
           className: 'FooThing',
@@ -327,7 +327,7 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
     test('a required, repeated excludedChildren entry renders a non-nullable '
         'field with an unconditional entry (google_os_config_os_policy_'
         'assignment\'s real os_policies.resource_groups.resources shape)', () {
-      final spec = const NestedBlockSpec(
+      const spec = NestedBlockSpec(
         tfName: 'thing',
         path: ['thing'],
         className: 'FooThing',
@@ -382,7 +382,7 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
     });
 
     test('a repeated enum attribute renders EnumList<EnumClass>?', () {
-      final repeatedEnumAttr = const NestedAttrSpec(
+      const repeatedEnumAttr = NestedAttrSpec(
         tfName: 'allowed_statuses',
         dartName: 'allowedStatuses',
         dartType: 'FooThingAllowedStatuses',
@@ -390,15 +390,15 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
         enumValues: ['ESSENTIAL', 'FULL'],
         repeated: true,
       );
-      final spec = NestedBlockSpec(
+      const spec = NestedBlockSpec(
         tfName: 'thing',
-        path: const ['thing'],
+        path: ['thing'],
         className: 'FooThing',
         repeated: false,
         required: false,
         attrs: [repeatedEnumAttr],
-        children: const [],
-        excludedChildren: const [],
+        children: [],
+        excludedChildren: [],
       );
 
       final formatted = _fmt(
@@ -422,7 +422,7 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
     });
 
     test('hyphenated schema enum values become legal Dart members', () {
-      final retryConditions = const NestedAttrSpec(
+      const retryConditions = NestedAttrSpec(
         tfName: 'retry_conditions',
         dartName: 'retryConditions',
         dartType: 'FooRetryConditions',
@@ -430,15 +430,15 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
         enumValues: ['connect-failure', 'deadline-exceeded'],
         repeated: true,
       );
-      final spec = NestedBlockSpec(
+      const spec = NestedBlockSpec(
         tfName: 'retry_policy',
-        path: const ['retry_policy'],
+        path: ['retry_policy'],
         className: 'FooRetryPolicy',
         repeated: false,
         required: false,
         attrs: [retryConditions],
-        children: const [],
-        excludedChildren: const [],
+        children: [],
+        excludedChildren: [],
       );
 
       final formatted = _fmt(
@@ -454,19 +454,19 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
 
     test('field order: attrs (alphabetical) first, then block-type children '
         '— derived and excluded merged (alphabetical) — second', () {
-      final zzzAttr = const NestedAttrSpec(
+      const zzzAttr = NestedAttrSpec(
         tfName: 'zzz_attr',
         dartName: 'zzzAttr',
         dartType: 'String',
         required: false,
       );
-      final aaaAttr = const NestedAttrSpec(
+      const aaaAttr = NestedAttrSpec(
         tfName: 'aaa_attr',
         dartName: 'aaaAttr',
         dartType: 'String',
         required: false,
       );
-      final mmmChild = const NestedBlockSpec(
+      const mmmChild = NestedBlockSpec(
         tfName: 'mmm_child',
         path: ['thing', 'mmm_child'],
         className: 'FooThingMmmChild',
@@ -476,15 +476,15 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
         children: [],
         excludedChildren: [],
       );
-      final spec = NestedBlockSpec(
+      const spec = NestedBlockSpec(
         tfName: 'thing',
-        path: const ['thing'],
+        path: ['thing'],
         className: 'FooThing',
         repeated: false,
         required: false,
         attrs: [zzzAttr, aaaAttr],
         children: [mmmChild],
-        excludedChildren: const [
+        excludedChildren: [
           ExcludedNestedBlock(
             tfName: 'bbb_excluded',
             repeated: false,
@@ -510,7 +510,7 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
 
   group('renderNestedTypes: determinism', () {
     test('same specs produce identical output on repeated calls', () {
-      final a = const NestedBlockSpec(
+      const a = NestedBlockSpec(
         tfName: 'aaa',
         path: ['aaa'],
         className: 'FooAaa',
@@ -520,7 +520,7 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
         children: [],
         excludedChildren: [],
       );
-      final b = const NestedBlockSpec(
+      const b = NestedBlockSpec(
         tfName: 'bbb',
         path: ['bbb'],
         className: 'FooBbb',
@@ -543,7 +543,7 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
     });
 
     test('output is stable across input list-order permutations', () {
-      final a = const NestedBlockSpec(
+      const a = NestedBlockSpec(
         tfName: 'aaa',
         path: ['aaa'],
         className: 'FooAaa',
@@ -553,7 +553,7 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
         children: [],
         excludedChildren: [],
       );
-      final b = const NestedBlockSpec(
+      const b = NestedBlockSpec(
         tfName: 'bbb',
         path: ['bbb'],
         className: 'FooBbb',
@@ -563,7 +563,7 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
         children: [],
         excludedChildren: [],
       );
-      final c = const NestedBlockSpec(
+      const c = NestedBlockSpec(
         tfName: 'ccc',
         path: ['ccc'],
         className: 'FooCcc',
@@ -596,7 +596,7 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
 
   group('nestedParamType', () {
     test('single block -> "ClassName?"', () {
-      final spec = const NestedBlockSpec(
+      const spec = NestedBlockSpec(
         tfName: 'ssl_settings',
         path: ['ssl_settings'],
         className: 'AppEngineDomainMappingSslSettings',
@@ -613,7 +613,7 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
     });
 
     test('repeated block -> "List<ClassName>?"', () {
-      final spec = const NestedBlockSpec(
+      const spec = NestedBlockSpec(
         tfName: 'conditions',
         path: ['basic', 'conditions'],
         className: 'AccessLevelBasicConditions',
@@ -630,7 +630,7 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
     });
 
     test('keyed block -> "Map<String, ClassName>?"', () {
-      final spec = const NestedBlockSpec(
+      const spec = NestedBlockSpec(
         tfName: 'behaviors',
         path: ['behaviors'],
         className: 'RiskBehaviorBehaviors',
@@ -663,7 +663,7 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
 
   group('keyed children', () {
     test('a map child encodes each helper under its own key', () {
-      final spec = const NestedBlockSpec(
+      const spec = NestedBlockSpec(
         tfName: 'preview',
         path: ['preview'],
         className: 'PagesPreview',
@@ -712,7 +712,7 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
 
   group('reserved Dart identifiers', () {
     test('field named default encodes as defaultCase, tf key stays default', () {
-      final spec = const NestedBlockSpec(
+      const spec = NestedBlockSpec(
         tfName: 'schema',
         path: ['schema'],
         className: 'CesToolSchema',

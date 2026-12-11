@@ -1,4 +1,4 @@
-include: package:lints/recommended.yaml
+include: ../analysis_options.yaml
 
 analyzer:
   exclude:
@@ -6,15 +6,9 @@ analyzer:
     # They contain `# ignore` directives and other stylistic markers that the
     # analyser would otherwise flag.
     - 'test/golden/**'
-  language:
-    strict-casts: true
-    strict-inference: true
-    strict-raw-types: true
 
+# Hand-written package (no wrap-generated wrappers, which emit directive
+# sections in emitter order).
 linter:
   rules:
-    - prefer_relative_imports
     - directives_ordering
-    - prefer_const_constructors
-    - avoid_print
-    - unnecessary_ignore

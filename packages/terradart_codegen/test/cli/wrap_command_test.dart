@@ -1132,7 +1132,7 @@ barrels:
     });
 
     test('umbrellaFile defaults to terradart_google when absent', () {
-      final manifest = const BarrelManifest(
+      const manifest = BarrelManifest(
         umbrellaDoc: '/// Umbrella.',
         umbrellaExtraExports: [],
         barrels: {'app': BarrelSpec(doc: '/// App.')},
@@ -1805,22 +1805,27 @@ add(DataXThing('both', lookup: .lookupId(.literal('i')), sourceBucket: .literal(
 add(DataXClient('c', region: .west));
 '''),
       );
-      expect(tf['resource']['x_thing']['r'], {
+      final resources = tf['resource'] as Map<String, dynamic>;
+      final data = tf['data'] as Map<String, dynamic>;
+      final xThingData = data['x_thing'] as Map<String, dynamic>;
+      expect((resources['x_thing'] as Map<String, dynamic>)['r'], {
         'name': 'n',
         'tier': 'legacy',
         'source_bucket': 'b',
       });
-      expect(tf['data']['x_thing']['d'], {
+      expect(xThingData['d'], {
         'tier': 'premium',
         'lookup_name': 'n',
         'settings': {'level': 'high'},
       });
-      expect(tf['data']['x_thing']['both'], {
+      expect(xThingData['both'], {
         'lookup_id': 'i',
         'source_bucket': 'b',
         'source_image': 'i',
       });
-      expect(tf['data']['x_client']['c'], {'region': 'west'});
+      expect((data['x_client'] as Map<String, dynamic>)['c'], {
+        'region': 'west',
+      });
       expect(await wrap(check: true), CliExitCodes.success);
     });
 
@@ -1846,7 +1851,8 @@ add(XThing('r', name: .literal('n'), tier: .premium, source: .sourceBucket(.lite
 add(DataXThing('d', tier: .literal('premium'), lookupId: .literal('i')));
 '''),
         );
-        expect(tf['data']['x_thing']['d'], {
+        final data = tf['data'] as Map<String, dynamic>;
+        expect((data['x_thing'] as Map<String, dynamic>)['d'], {
           'tier': 'premium',
           'lookup_id': 'i',
         });
