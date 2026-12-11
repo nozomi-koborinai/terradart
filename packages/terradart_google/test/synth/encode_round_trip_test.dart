@@ -408,7 +408,7 @@ void main() {
               isNotNull,
               reason:
                   'Gate 6 lookup table missing entry for ${member.name}. '
-                  'Add a constructor thunk to _syntheticInstances in '
+                  'Add an encoding thunk to _syntheticInstances in '
                   'encode_round_trip_test.dart. See Plan 5.D PR 2 Task 10.',
             );
 
