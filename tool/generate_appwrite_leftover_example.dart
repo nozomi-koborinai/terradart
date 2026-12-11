@@ -156,7 +156,7 @@ List<_Factory> _parseFactories(String srcRoot) {
     if (_skipFiles.contains(_basename(file.path))) continue;
     final src = file.readAsStringSync();
     final classes = RegExp(
-      r'final class (\w+) extends (Resource|Data)\b',
+      r'final class (\w+)\s+extends\s+(Resource|Data)\b',
     ).allMatches(src).toList();
     for (var i = 0; i < classes.length; i++) {
       final match = classes[i];
@@ -242,7 +242,7 @@ final class _SealedMember {
 
 Map<String, List<_SealedMember>> _parseSealed(String srcRoot) {
   final variant = RegExp(
-    r'final class (\w+) extends (\w+) \{\s*'
+    r'final class (\w+)\s+extends\s+(\w+)\s*\{\s*'
     r'const \1\(this\.(\w+)\);\s*'
     r'final ([^;]+?) \3;',
   );

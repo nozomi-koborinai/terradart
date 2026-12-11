@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+export 'src/data/appwrite_project.dart' show DataAppwriteProject;
 export 'src/project/appwrite_project.dart' show AppwriteProject;
 export 'src/project/appwrite_project_auth_methods.dart'
     show AppwriteProjectAuthMethods;
@@ -13,10 +14,15 @@ export 'src/project/appwrite_project_auth_policies.dart'
         ProjectAuthPoliciesMembershipPrivacy,
         ProjectAuthPoliciesMfaFactors,
         ProjectAuthPoliciesPasswordPwned,
+        ProjectAuthPoliciesPasswordRotation,
         ProjectAuthPoliciesPasswordStrength;
 export 'src/project/appwrite_project_email_template.dart'
     show AppwriteProjectEmailTemplate;
+export 'src/project/appwrite_project_environment.dart'
+    show AppwriteProjectEnvironment;
 export 'src/project/appwrite_project_key.dart' show AppwriteProjectKey;
+export 'src/project/appwrite_project_labels.dart' show AppwriteProjectLabels;
+export 'src/project/appwrite_project_ldap.dart' show AppwriteProjectLdap;
 export 'src/project/appwrite_project_mock_phone.dart'
     show AppwriteProjectMockPhone;
 export 'src/project/appwrite_project_oauth_provider.dart'
@@ -27,6 +33,7 @@ export 'src/project/appwrite_project_oauth_provider.dart'
         ProjectOauthProviderClientSecretWo;
 export 'src/project/appwrite_project_platform.dart'
     show AppwriteProjectPlatform;
+export 'src/project/appwrite_project_prefs.dart' show AppwriteProjectPrefs;
 export 'src/project/appwrite_project_protocols.dart'
     show AppwriteProjectProtocols;
 export 'src/project/appwrite_project_services.dart'

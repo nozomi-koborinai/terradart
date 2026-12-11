@@ -4,7 +4,7 @@ terraform {
   required_providers {
     appwrite = {
       source  = "appwrite/appwrite"
-      version = "2.8.1"
+      version = "2.9.0"
     }
   }
 }

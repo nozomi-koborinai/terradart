@@ -240,8 +240,13 @@ final List<DiagnosticFamily> kDiagnosticFamilies = [
   ),
   DiagnosticFamily(
     'rfc3339',
-    RegExp('valid RFC3339|invalid ISO8601 date'),
+    RegExp('valid RFC3339|RFC 3339|invalid ISO8601 date'),
     (_) => [LiteralDummy('2024-01-01T00:00:00Z')],
+  ),
+  DiagnosticFamily(
+    'json-object',
+    RegExp('must be a JSON object'),
+    (_) => [LiteralDummy('{}')],
   ),
   DiagnosticFamily(
     'cidr',

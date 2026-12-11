@@ -238,6 +238,18 @@ void main() {
       );
       expect(
         shapes(
+          'Expected an RFC 3339 timestamp, such as 2030-01-01T00:00:00Z, got "leftover".',
+        ),
+        [('2024-01-01T00:00:00Z', 'family rfc3339')],
+      );
+      expect(
+        shapes(
+          'prefs must be a JSON object, such as the output of jsonencode({...}), but invalid character \'l\' looking for beginning of value.',
+        ),
+        [('{}', 'family json-object')],
+      );
+      expect(
+        shapes(
           'expected "address_prefixes.0" to be a valid CIDR Value, got leftover',
         ),
         [('10.0.0.0/24', 'family cidr')],

@@ -8,6 +8,10 @@ import '../project/appwrite_project.dart' show AppwriteProject;
 /// Sensitive field paths for `appwrite_auth_user`.
 const Set<String> _appwriteAuthUserSensitive = <String>{
   'password',
+  'password_hash.hash',
+  'password_hash.salt',
+  'password_hash.salt_separator',
+  'password_hash.signer_key',
   'password_wo',
 };
 
@@ -78,6 +82,58 @@ final class AuthUserPasswordWo extends AuthUserPassword {
   Map<String, TfArg<Object?>> get argMap => {'password_wo': passwordWo};
 }
 
+/// Typed helper for the `password_hash` block of
+/// `appwrite_auth_user` (derived from provider schema).
+@immutable
+final class AuthUserPasswordHash {
+  const AuthUserPasswordHash({
+    required this.algorithm,
+    this.cpuCost,
+    required this.hash,
+    this.length,
+    this.memoryCost,
+    this.parallelCost,
+    this.salt,
+    this.saltSeparator,
+    this.shaVersion,
+    this.signerKey,
+  });
+
+  final TfArg<String> algorithm;
+
+  final TfArg<num>? cpuCost;
+
+  final Sensitive<String> hash;
+
+  final TfArg<num>? length;
+
+  final TfArg<num>? memoryCost;
+
+  final TfArg<num>? parallelCost;
+
+  final Sensitive<String>? salt;
+
+  final Sensitive<String>? saltSeparator;
+
+  final TfArg<String>? shaVersion;
+
+  final Sensitive<String>? signerKey;
+
+  @internal
+  Map<String, Object?> encode() => {
+    'algorithm': algorithm.toTfJson(),
+    'cpu_cost': ?cpuCost?.toTfJson(),
+    'hash': hash.toTfJson(),
+    'length': ?length?.toTfJson(),
+    'memory_cost': ?memoryCost?.toTfJson(),
+    'parallel_cost': ?parallelCost?.toTfJson(),
+    'salt': ?salt?.toTfJson(),
+    'salt_separator': ?saltSeparator?.toTfJson(),
+    'sha_version': ?shaVersion?.toTfJson(),
+    'signer_key': ?signerKey?.toTfJson(),
+  };
+}
+
 /// Factory wrapper for `appwrite_auth_user`.
 ///
 /// Manages an Appwrite user.
@@ -89,13 +145,16 @@ final class AppwriteAuthUser extends Resource {
     TfArg<String>? email,
     TfArg<bool>? emailVerification,
     TfArg<List<String>>? labels,
+    TfArg<bool>? mfa,
     TfArg<String>? name,
     AuthUserPassword? password,
     TfArg<num>? passwordWoVersion,
     TfArg<String>? phone,
     TfArg<bool>? phoneVerification,
+    TfArg<String>? prefs,
     RefTo<AppwriteProject>? projectId,
     TfArg<bool>? status,
+    AuthUserPasswordHash? passwordHash,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -106,13 +165,17 @@ final class AppwriteAuthUser extends Resource {
            'email': ?email,
            'email_verification': ?emailVerification,
            'labels': ?labels,
+           'mfa': ?mfa,
            'name': ?name,
            ...?password?.argMap,
            'password_wo_version': ?passwordWoVersion,
            'phone': ?phone,
            'phone_verification': ?phoneVerification,
+           'prefs': ?prefs,
            'project_id': ?projectId?.encodeAs('id'),
            'status': ?status,
+           if (passwordHash != null)
+             'password_hash': TfArg.literal(passwordHash.encode()),
          },
        );
 
@@ -146,6 +209,9 @@ final class AppwriteAuthUser extends Resource {
   TfRef<List<String>> get labels =>
       TfRef.attribute<List<String>>(this, 'labels');
 
+  /// Reference to `mfa` attribute.
+  TfRef<bool> get mfa => TfRef.attribute<bool>(this, 'mfa');
+
   /// Reference to `password` attribute.
   TfRef<String> get password => TfRef.attribute<String>(this, 'password');
 
@@ -159,6 +225,9 @@ final class AppwriteAuthUser extends Resource {
   /// Reference to `phone_verification` attribute.
   TfRef<bool> get phoneVerification =>
       TfRef.attribute<bool>(this, 'phone_verification');
+
+  /// Reference to `prefs` attribute.
+  TfRef<String> get prefs => TfRef.attribute<String>(this, 'prefs');
 
   /// Reference to `project_id` attribute.
   TfRef<String> get projectId => TfRef.attribute<String>(this, 'project_id');
