@@ -8,9 +8,13 @@ import 'check_docs_consistency.dart'
         betaCatalogCountViolations,
         caretMinorDocFiles,
         exampleReadmeVersionViolations,
+        existingGitBranches,
         kNoStaleVersionLineFiles,
         kNoStaleVersionLineGlobs,
-        pubspecTerradartCaretViolations;
+        parseGitBranchRefs,
+        placeholderDocFiles,
+        pubspecTerradartCaretViolations,
+        stalePlaceholderViolations;
 import 'wrap_lanes.dart' show WrapLane, parseWrapLanes, providersPath;
 
 Set<String> _shellPathTokens(String raw) {
@@ -520,5 +524,108 @@ dependencies:
         contains('does not match cookbook/lunch-concierge/infra/pubspec.yaml'),
       ]),
     );
+  });
+
+  test('parseGitBranchRefs extracts local and origin branches only', () {
+    const raw = '''
+refs/heads/main
+refs/heads/feature/demo
+refs/remotes/origin/HEAD
+refs/remotes/origin/main
+refs/remotes/origin/chore/schema-bump-appwrite
+refs/tags/v0.9.0
+''';
+    expect(parseGitBranchRefs(raw), {
+      'main',
+      'feature/demo',
+      'chore/schema-bump-appwrite',
+    });
+  });
+
+  test(
+    'stalePlaceholderViolations catches placeholders and missing branches',
+    () {
+      final sample = [
+        '# Historical log',
+        '',
+        'Resolved in v0.9.0 (link TBD post-tag). Migrated on branch `migrate/v0.9`.',
+        'Also see the `stale/branch` branch and branch `origin/gone`.',
+        'See issue TBD and URL TBD.',
+        '',
+        '```markdown',
+        '**Tracked:** terradart#XXX (added after issue is filed).',
+        'Also #TBD and #TODO.',
+        '```',
+        '',
+        '(filled in during the D1b apply cycle.)',
+      ].join('\n');
+      final violations = stalePlaceholderViolations(
+        'cookbook/demo/FRICTIONS.md',
+        sample,
+        existingBranches: const {'main'},
+      );
+      expect(violations, [
+        contains(':3: placeholder "link TBD post-tag"'),
+        contains(':3: reference to non-existent branch "migrate/v0.9"'),
+        contains(':4: reference to non-existent branch "stale/branch"'),
+        contains(':4: reference to non-existent branch "origin/gone"'),
+        contains(':5: placeholder "issue TBD"'),
+        contains(':5: placeholder "URL TBD"'),
+        contains(':8: placeholder issue reference "terradart#XXX"'),
+        contains(':9: placeholder issue reference "#TBD"'),
+        contains(':9: placeholder issue reference "#TODO"'),
+        contains(
+          ':12: unfilled placeholder "(filled in during the D1b apply cycle.)"',
+        ),
+      ]);
+    },
+  );
+
+  test(
+    'stalePlaceholderViolations allows valid docs, tables, and non-md fences',
+    () {
+      const valid = '''
+| **Beta** | TBD | Planned milestone. |
+| Future beta line (TBD) | Best-effort |
+
+Resolved in [v0.9.0](https://example.com) (#52) on branch `main`.
+See the `main` branch, branch `origin/main`, branch `chore/schema-bump-*`,
+and branch `cursor/<name>` (or `HEAD` branch). Also [jump](#todo).
+
+```dart
+// #XXX and link TBD post-tag inside a Dart fence are ignored.
+final note = 'on branch `not-a-branch`';
+```
+''';
+      expect(
+        stalePlaceholderViolations(
+          'docs/example.md',
+          valid,
+          existingBranches: const {'main'},
+        ),
+        isEmpty,
+      );
+    },
+  );
+
+  test('repo docs have no stale placeholders or missing branch references', () {
+    final docs = placeholderDocFiles();
+    expect(
+      docs,
+      containsAll([
+        'cookbook/single-project-app/FRICTIONS.md',
+        'cookbook/remote-backend/FRICTIONS.md',
+      ]),
+    );
+    final branches = existingGitBranches();
+    final violations = <String>[
+      for (final path in docs)
+        ...stalePlaceholderViolations(
+          path,
+          File(path).readAsStringSync(),
+          existingBranches: branches,
+        ),
+    ];
+    expect(violations, isEmpty, reason: violations.join('\n'));
   });
 }

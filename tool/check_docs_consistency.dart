@@ -154,6 +154,197 @@ List<String> exampleReadmeVersionViolations(
   return errors;
 }
 
+final _placeholderFenceOpen = RegExp(r'^\s*(`{3,}|~{3,})(.*)$');
+final _placeholderIssuePattern = RegExp(
+  r'(?:[A-Za-z0-9_.-]+/)?[A-Za-z0-9_.-]*#(?:[Xx]{3,}|TBD|TODO)\b',
+);
+final _placeholderTbdPattern = RegExp(
+  r'\b(?:(?:link|url|issue|pr)\s+TBD(?:\s+post-tag)?|TBD\s+post-tag)\b',
+  caseSensitive: false,
+);
+final _unfilledStubPattern = RegExp(
+  r'\(filled in during\b[^)]*\)',
+  caseSensitive: false,
+);
+final _branchRefPattern = RegExp(
+  r'\bbranch\s+`([^`\s]+)`|`([^`\s]+)`\s+branch\b',
+  caseSensitive: false,
+);
+
+bool _isTemplateBranchName(String name) =>
+    name == 'HEAD' ||
+    name.contains('*') ||
+    name.contains('<') ||
+    name.contains('>') ||
+    name.contains('{') ||
+    name.contains('}') ||
+    name.contains(r'$') ||
+    name.contains('...');
+
+/// Parses `git for-each-ref --format=%(refname) refs/heads refs/remotes/origin`
+/// output into short branch names (excluding `refs/remotes/origin/HEAD`).
+Set<String> parseGitBranchRefs(String output) {
+  final branches = <String>{};
+  for (final rawLine in output.split('\n')) {
+    final ref = rawLine.trim();
+    if (ref.startsWith('refs/heads/')) {
+      branches.add(ref.substring('refs/heads/'.length));
+    } else if (ref.startsWith('refs/remotes/origin/') &&
+        ref != 'refs/remotes/origin/HEAD') {
+      branches.add(ref.substring('refs/remotes/origin/'.length));
+    }
+  }
+  return branches;
+}
+
+/// Returns branch names known to exist in the local checkout (always including
+/// `main` and CI head/base refs when present so shallow PR clones work).
+Set<String> existingGitBranches({String? workingDirectory}) {
+  final branches = <String>{'main'};
+  for (final envVar in const ['GITHUB_BASE_REF', 'GITHUB_HEAD_REF']) {
+    final value = Platform.environment[envVar]?.trim();
+    if (value != null && value.isNotEmpty) {
+      branches.add(value);
+    }
+  }
+  try {
+    final result = Process.runSync('git', const [
+      'for-each-ref',
+      '--format=%(refname)',
+      'refs/heads',
+      'refs/remotes/origin',
+    ], workingDirectory: workingDirectory);
+    if (result.exitCode == 0) {
+      branches.addAll(parseGitBranchRefs(result.stdout as String));
+    }
+  } on ProcessException {
+    // Keep the fallback set when git is unavailable.
+  }
+  return branches;
+}
+
+/// Returns stale placeholder violations in markdown/MDX prose and
+/// `markdown`/`md` fences: placeholder issue numbers (`#XXX`, `#TBD`, `#TODO`),
+/// `TBD post-tag` / `link TBD` placeholders, `(filled in during ...)` stubs,
+/// and (when [existingBranches] is supplied) references to non-existent git
+/// branches.
+List<String> stalePlaceholderViolations(
+  String path,
+  String text, {
+  Set<String>? existingBranches,
+}) {
+  final errors = <String>[];
+  final lines = text.split('\n');
+  String? fenceChar;
+  var fenceLen = 0;
+  var fenceLang = '';
+
+  for (var i = 0; i < lines.length; i++) {
+    final line = lines[i].replaceFirst(RegExp(r'\r$'), '');
+    final lineNumber = i + 1;
+    if (fenceChar != null) {
+      final close = RegExp(
+        '^\\s*${RegExp.escape(fenceChar)}{$fenceLen,}\\s*\$',
+      );
+      if (close.hasMatch(line)) {
+        fenceChar = null;
+        fenceLen = 0;
+        fenceLang = '';
+        continue;
+      }
+      if (fenceLang != 'markdown' && fenceLang != 'md') continue;
+    } else {
+      final open = _placeholderFenceOpen.firstMatch(line);
+      if (open != null) {
+        final marker = open.group(1)!;
+        final info = open.group(2)!;
+        if (!(marker.startsWith('`') && info.contains('`'))) {
+          fenceChar = marker[0];
+          fenceLen = marker.length;
+          final trimmed = info.trim();
+          fenceLang = trimmed.isEmpty
+              ? ''
+              : trimmed.split(RegExp(r'\s+')).first.toLowerCase();
+          continue;
+        }
+      }
+    }
+
+    for (final match in _placeholderIssuePattern.allMatches(line)) {
+      errors.add(
+        '$path:$lineNumber: placeholder issue reference "${match.group(0)}" — '
+        'replace with a real issue link or remove the placeholder',
+      );
+    }
+    for (final match in _placeholderTbdPattern.allMatches(line)) {
+      errors.add(
+        '$path:$lineNumber: placeholder "${match.group(0)}" — '
+        'resolve to a real link or remove',
+      );
+    }
+    for (final match in _unfilledStubPattern.allMatches(line)) {
+      errors.add(
+        '$path:$lineNumber: unfilled placeholder "${match.group(0)}" — '
+        'fill in or link to the completed section',
+      );
+    }
+    if (existingBranches != null) {
+      final reportedBranches = <String>{};
+      for (final match in _branchRefPattern.allMatches(line)) {
+        final branch = match.group(1) ?? match.group(2)!;
+        if (_isTemplateBranchName(branch)) continue;
+        final normalized = branch.startsWith('origin/')
+            ? branch.substring('origin/'.length)
+            : branch;
+        if (!existingBranches.contains(branch) &&
+            !existingBranches.contains(normalized) &&
+            reportedBranches.add(branch)) {
+          errors.add(
+            '$path:$lineNumber: reference to non-existent branch "$branch" '
+            '— update to an existing branch or remove',
+          );
+        }
+      }
+    }
+  }
+  return errors;
+}
+
+/// Every markdown/MDX doc file scanned for stale placeholders (excluding
+/// `CHANGELOG.md`, `MIGRATING.md`, and generated coverage pages).
+List<String> placeholderDocFiles() {
+  final files = <String>{
+    for (final name in [
+      'README.md',
+      'AGENTS.md',
+      'CONTEXT.md',
+      'CONTRIBUTING.md',
+      'RELEASE.md',
+      'SECURITY.md',
+    ])
+      if (File(name).existsSync()) name,
+    ..._filesUnder('cookbook', (p) => p.endsWith('.md')),
+    ..._filesUnder('packages/terradart_cli/help', (p) => p.endsWith('.md')),
+    ..._filesUnder('.agents/skills', (p) => p.endsWith('.md')),
+    ..._filesUnder('skills', (p) => p.endsWith('.md')),
+    ..._filesUnder(
+      'website/src/content/docs',
+      (p) =>
+          !p.startsWith('website/src/content/docs/docs/coverage/') &&
+          (p.endsWith('.md') || p.endsWith('.mdx')),
+    ),
+  };
+  for (final dir in const ['packages', 'examples']) {
+    final base = Directory(dir);
+    if (!base.existsSync()) continue;
+    for (final entry in base.listSync().whereType<Directory>()) {
+      final readme = '${entry.path.replaceAll(r'\', '/')}/README.md';
+      if (File(readme).existsSync()) files.add(readme);
+    }
+  }
+  return files.toList()..sort();
+}
+
 Future<void> main(List<String> args) async {
   if (args.contains('--fix')) {
     for (final path in googleCountPages) {
@@ -259,6 +450,16 @@ Future<void> main(List<String> args) async {
   }
   _checkCopyPasteConstraints(errors);
   _checkBumpSchedule(errors);
+  final branches = existingGitBranches();
+  for (final path in placeholderDocFiles()) {
+    errors.addAll(
+      stalePlaceholderViolations(
+        path,
+        File(path).readAsStringSync(),
+        existingBranches: branches,
+      ),
+    );
+  }
   for (final template in [
     '.github/ISSUE_TEMPLATE/bug.yml',
     '.github/ISSUE_TEMPLATE/feature.yml',
@@ -514,13 +715,17 @@ void _checkCopyPasteConstraints(List<String> errors) {
 List<String> _filesUnder(String root, bool Function(String) keep) {
   final d = Directory(root);
   if (!d.existsSync()) return const [];
-  return [
-    for (final f in d.listSync(recursive: true).whereType<File>())
-      if (!f.path.contains('/.dart_tool/') &&
-          !f.path.contains('/build/') &&
-          keep(f.path))
-        f.path,
-  ];
+  final out = <String>[];
+  for (final f in d.listSync(recursive: true).whereType<File>()) {
+    final normalized = f.path.replaceAll(r'\', '/');
+    if (!normalized.contains('/.dart_tool/') &&
+        !normalized.contains('/build/') &&
+        !normalized.contains('/tf-out/') &&
+        keep(normalized)) {
+      out.add(normalized);
+    }
+  }
+  return out;
 }
 
 List<String> _proseFiles() {
