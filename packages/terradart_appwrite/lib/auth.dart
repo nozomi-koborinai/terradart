@@ -7,6 +7,8 @@ library;
 
 export 'package:terradart_core/terradart_core.dart';
 export 'src/auth/appwrite_auth_team.dart' show AppwriteAuthTeam;
+export 'src/auth/appwrite_auth_team_installation.dart'
+    show AppwriteAuthTeamInstallation;
 export 'src/auth/appwrite_auth_team_membership.dart'
     show
         AppwriteAuthTeamMembership,
@@ -19,6 +21,7 @@ export 'src/auth/appwrite_auth_user.dart'
         AppwriteAuthUser,
         AuthUserPassword,
         AuthUserPasswordChoice,
+        AuthUserPasswordHash,
         AuthUserPasswordWo;
 export 'src/auth/appwrite_auth_user_target.dart' show AppwriteAuthUserTarget;
 export 'src/data/appwrite_auth_team.dart' show DataAppwriteAuthTeam;

@@ -7,4 +7,5 @@
 # `sealedNames: {"<members>": <concept>}` to the override and
 # re-running wrap, which drops the entry. `wrap --check` fails
 # on a missing or stale entry.
-{}
+appwrite_organization_membership:
+  "email, user_id": "awaiting-name: appwrite/appwrite 2.9.0"

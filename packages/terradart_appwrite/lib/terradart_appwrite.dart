@@ -95,6 +95,7 @@
 library;
 
 export 'analytics.dart';
+export 'app.dart';
 export 'auth.dart';
 export 'backups.dart';
 export 'data.dart';
@@ -106,6 +107,7 @@ export 'messaging.dart';
 export 'mongo.dart';
 export 'monitor.dart';
 export 'mysql.dart';
+export 'organization.dart';
 export 'postgresql.dart';
 export 'project.dart';
 export 'provider.dart';

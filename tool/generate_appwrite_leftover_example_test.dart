@@ -18,12 +18,16 @@ void main() {
         exclude: lane.debtListed,
       );
       expect(rendered.unplaceable, isEmpty);
+      expect(rendered.source, contains('AppwriteAnalyticsAnnotation('));
       expect(rendered.source, contains('AppwriteDocumentsdb('));
       expect(rendered.source, contains('AppwriteDomainRecord('));
+      expect(rendered.source, contains('AppwriteOrganizationMembership('));
+      expect(rendered.source, contains('AppwriteProjectPrefs('));
       expect(rendered.source, contains('AppwriteVectorsdb('));
       expect(rendered.source, contains('AppwriteWafRule('));
       expect(rendered.source, contains('DataAppwriteDocumentsdb('));
       expect(rendered.source, contains('DataAppwriteDomain('));
+      expect(rendered.source, contains('DataAppwriteProxyRule('));
       expect(rendered.source, contains('DataAppwriteVectorsdb('));
     },
   );

@@ -4,4 +4,11 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
-export 'src/waf/appwrite_waf_rule.dart' show AppwriteWafRule, WafRuleKey;
+export 'src/data/appwrite_waf_rule.dart' show DataAppwriteWafRule;
+export 'src/waf/appwrite_waf_rule.dart'
+    show
+        AppwriteWafRule,
+        WafRuleKey,
+        WafRulePassword,
+        WafRulePasswordChoice,
+        WafRulePasswordWo;

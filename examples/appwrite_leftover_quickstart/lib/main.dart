@@ -11,9 +11,33 @@ import 'package:terradart_appwrite/terradart_appwrite.dart';
 final class AppwriteLeftoverStack extends Stack {
   AppwriteLeftoverStack() : super(providers: [const AppwriteProvider()]) {
     add(
+      AppwriteAnalyticsAnnotation(
+        'analytics_annotation',
+        content: .literal('leftover'),
+        date: .literal('2024-01-01T00:00:00Z'),
+        propertyId: .literal('leftover'),
+      ),
+    );
+    add(
       AppwriteAnalyticsProperty(
         'analytics_property',
         name: .literal('leftover'),
+      ),
+    );
+    add(
+      AppwriteApp(
+        'app',
+        name: .literal('leftover'),
+        redirectUris: .literal(['leftover']),
+      ),
+    );
+    add(AppwriteAppKey('app_key', appId: .literal('leftover')));
+    add(AppwriteAppSecret('app_secret', appId: .literal('leftover')));
+    add(
+      AppwriteAuthTeamInstallation(
+        'auth_team_installation',
+        appId: .literal('leftover'),
+        teamId: .literal('leftover'),
       ),
     );
     add(
@@ -80,6 +104,19 @@ final class AppwriteLeftoverStack extends Stack {
         value: .literal('10.0.0.1'),
       ),
     );
+    add(
+      AppwriteOrganizationInstallation(
+        'organization_installation',
+        appId: .literal('leftover'),
+      ),
+    );
+    add(
+      AppwriteOrganizationMembership(
+        'organization_membership',
+        userIdOrEmail: .userId(.literal('leftover')),
+        roles: .literal(['leftover']),
+      ),
+    );
     add(AppwriteProjectAuthMethods('project_auth_methods'));
     add(AppwriteProjectAuthPolicies('project_auth_policies'));
     add(
@@ -89,6 +126,22 @@ final class AppwriteLeftoverStack extends Stack {
         message: .literal('leftover'),
         subject: .literal('leftover'),
         type: .literal('verification'),
+      ),
+    );
+    add(
+      AppwriteProjectEnvironment(
+        'project_environment',
+        name: .literal('leftover'),
+      ),
+    );
+    add(
+      AppwriteProjectLabels('project_labels', labels: .literal(['leftover'])),
+    );
+    add(
+      AppwriteProjectLdap(
+        'project_ldap',
+        baseDn: .literal('leftover'),
+        hosts: .literal(['leftover']),
       ),
     );
     add(
@@ -112,6 +165,7 @@ final class AppwriteLeftoverStack extends Stack {
         type: .literal('web'),
       ),
     );
+    add(AppwriteProjectPrefs('project_prefs', prefs: .literal('{}')));
     add(AppwriteProjectProtocols('project_protocols'));
     add(AppwriteProjectServices('project_services'));
     add(
@@ -127,6 +181,13 @@ final class AppwriteLeftoverStack extends Stack {
         'project_variable',
         key: .literal('leftover'),
         value: .value(Sensitive.expression(r'${sensitive("leftover")}')),
+      ),
+    );
+    add(
+      AppwriteStorageFileToken(
+        'storage_file_token',
+        bucketId: .literal('leftover'),
+        fileId: .literal('leftover'),
       ),
     );
     add(AppwriteVectorsdb('vectorsdb', name: .literal('leftover')));
@@ -163,10 +224,26 @@ final class AppwriteLeftoverStack extends Stack {
         type: .literal('bypass'),
       ),
     );
+    add(
+      DataAppwriteAnalyticsProperty(
+        'analytics_property',
+        id: .literal('leftover'),
+      ),
+    );
     add(DataAppwriteDocumentsdb('documentsdb', id: .literal('leftover')));
     add(DataAppwriteDocumentsdbSpecifications('documentsdb_specifications'));
     add(DataAppwriteDomain('domain', domain: .literal('leftover.example.com')));
+    add(DataAppwriteEscalation('escalation', id: .literal('leftover')));
+    add(DataAppwriteMonitor('monitor', id: .literal('leftover')));
+    add(DataAppwriteProject('project', id: .literal('leftover')));
+    add(
+      DataAppwriteProxyRule(
+        'proxy_rule',
+        domain: .literal('leftover.example.com'),
+      ),
+    );
     add(DataAppwriteVectorsdb('vectorsdb', id: .literal('leftover')));
     add(DataAppwriteVectorsdbSpecifications('vectorsdb_specifications'));
+    add(DataAppwriteWafRule('waf_rule', id: .literal('leftover')));
   }
 }

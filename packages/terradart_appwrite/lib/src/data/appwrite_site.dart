@@ -39,6 +39,9 @@ final class DataAppwriteSite extends Data {
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');
 
+  /// Reference to `analytics` attribute.
+  TfRef<bool> get analytics => TfRef.attribute<bool>(this, 'analytics');
+
   /// Reference to `build_command` attribute.
   TfRef<String> get buildCommand =>
       TfRef.attribute<String>(this, 'build_command');
