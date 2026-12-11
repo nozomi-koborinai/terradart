@@ -15,12 +15,10 @@ Findings from authoring + dogfooding the `remote-backend` recipe. Separate from 
 
 **Proposed fix:** rename / add abstraction / docs update / etc.
 
-**Tracked:** terradart#XXX (added after issue is filed).
+**Tracked:** GitHub issue link once filed, or `none` if memo-only.
 ```
 
 ## D1b (GCS backend — Stage 0 + migration)
-
-(filled in during the GCS backend dogfood cycle.)
 
 ### `terraform init -migrate-state` fails with 404 when ADC quota project differs from the GCS bucket's project
 
@@ -40,4 +38,4 @@ This is a Terraform / Google provider behavior, not a terradart bug. But terrada
 > ```
 > or set `GOOGLE_CLOUD_PROJECT=<BUCKET_PROJECT_ID>` per session. Otherwise terraform's GCS backend lookup will hit a 404 "project not found" against your default quota project.
 
-**Tracked:** Documented in cookbook (no terradart code issue).
+**Tracked:** Documented in [README.md](./README.md) (no terradart code issue).
