@@ -5,6 +5,8 @@ import 'package:terradart_migrate/terradart_migrate.dart';
 import 'package:test/test.dart';
 import 'package:yaml/yaml.dart';
 
+import 'test_support.dart';
+
 const maxTypeNameLength = 80;
 
 const _ledgerPath = 'tool/type_name_length_debt.yaml';
@@ -18,11 +20,6 @@ List<String> lanePackages() {
   ];
 }
 
-String _pascal(String snake) => [
-  for (final p in snake.split('_'))
-    if (p.isNotEmpty) p[0].toUpperCase() + p.substring(1),
-].join();
-
 Iterable<String> _wordRuns(String snake) sync* {
   final words = [
     for (final w in snake.split('_'))
@@ -30,7 +27,7 @@ Iterable<String> _wordRuns(String snake) sync* {
   ];
   for (var i = 0; i < words.length; i++) {
     for (var j = i + 1; j <= words.length; j++) {
-      yield _pascal(words.sublist(i, j).join('_'));
+      yield snakeToPascal(words.sublist(i, j).join('_'));
     }
   }
 }
@@ -154,15 +151,6 @@ List<TypeName> declaredTypes(String package, Set<String> segments) {
   return out;
 }
 
-Map<String, String> _ledger() {
-  final doc = loadYaml(File(_ledgerPath).readAsStringSync());
-  if (doc == null) return const {};
-  return {
-    for (final MapEntry(:key, :value) in (doc as YamlMap).entries)
-      key as String: value as String,
-  };
-}
-
 void main() {
   test('a type one segment past what it is named after is irreducible', () {
     const src = '''
@@ -201,7 +189,7 @@ sealed class LambdaFunctionImageUriTarget {}
     );
   });
 
-  final ledger = _ledger();
+  final ledger = loadStringLedger(_ledgerPath);
   final over = <String, TypeName>{};
   final packages = lanePackages();
   final manifests = {for (final m in allMigrateManifests) m.package: m};

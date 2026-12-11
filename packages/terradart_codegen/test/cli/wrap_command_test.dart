@@ -18,6 +18,8 @@ import 'package:terradart_codegen/src/codegen/wrapper_overrides/yaml_loader.dart
 import 'package:terradart_codegen/src/parser/schema_parser.dart';
 import 'package:test/test.dart';
 
+import '../support/test_helpers.dart';
+
 String _libSrcOut(Directory tmp) => p.join(tmp.path, 'lib', 'src');
 
 void _writePubspec(Directory root, String name) {
@@ -946,7 +948,7 @@ paramOrder:
         final emitter = WrapperEmitter(
           overrides: loaded,
           rawResourceSchemas: {
-            terraformType: _rawBlockOf(schemaSrc, terraformType),
+            terraformType: rawResourceBlockFromJson(schemaSrc, terraformType),
           },
         );
         final raw = emitter.emit(def, providerSource: 'hashicorp/google');
@@ -2322,19 +2324,6 @@ hashicorp/google-beta:
       },
     );
   });
-}
-
-Map<String, dynamic> _rawBlockOf(String schemaJson, String terraformType) {
-  final decoded = jsonDecode(schemaJson) as Map<String, dynamic>;
-  final providerSchemas = (decoded['provider_schemas'] as Map)
-      .cast<String, dynamic>();
-  final providerBody = (providerSchemas.values.single as Map)
-      .cast<String, dynamic>();
-  final resourceSchemas = (providerBody['resource_schemas'] as Map)
-      .cast<String, dynamic>();
-  final resource = (resourceSchemas[terraformType] as Map)
-      .cast<String, dynamic>();
-  return (resource['block'] as Map).cast<String, dynamic>();
 }
 
 class _BufferSink implements Stdout {

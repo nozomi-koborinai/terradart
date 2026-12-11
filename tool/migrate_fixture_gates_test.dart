@@ -6,11 +6,12 @@ import 'package:terradart_hcl/terradart_hcl.dart';
 import 'package:test/test.dart';
 
 import 'migrate_fixture_gates.dart';
+import 'test_support.dart';
 import 'wrap_lanes.dart';
 
 void main() {
   test('a yaml lane with no fixture directory fails', () {
-    final lanes = [_lane('oci')];
+    final lanes = [fakeWrapLane('oci')];
     final plan = planFixtures(
       lanes: lanes,
       onDisk: _covering(lanes)..remove('lanes/oci'),
@@ -21,7 +22,7 @@ void main() {
   });
 
   test('an unlisted lanes directory fails', () {
-    final lanes = [_lane('google')];
+    final lanes = [fakeWrapLane('google')];
     final plan = planFixtures(
       lanes: lanes,
       onDisk: _covering(lanes)..add('lanes/aws_azure'),
@@ -31,7 +32,7 @@ void main() {
   });
 
   test('a shared fixture name that a lane also owns is listed twice', () {
-    final lanes = [_lane('time')];
+    final lanes = [fakeWrapLane('time')];
     final plan = planFixtures(lanes: lanes, onDisk: _covering(lanes));
     expect(plan.failures, hasLength(1));
     expect(plan.failures.single, contains('lanes/time'));
@@ -215,17 +216,6 @@ void main() {
     });
   });
 }
-
-WrapLane _lane(String name) => WrapLane(
-  name: name,
-  source: 'example/$name',
-  schemaDir: 's',
-  outputPackage: 'o',
-  overridesRoot: 'r',
-  barrelsManifest: 'b',
-  resourceProvider: null,
-  migrateManifest: 'm',
-);
 
 List<WrapLane> _realLanes() =>
     parseWrapLanes(File(providersPath).readAsStringSync());

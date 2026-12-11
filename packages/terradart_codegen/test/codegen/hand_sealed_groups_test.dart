@@ -4,13 +4,13 @@ import 'package:terradart_codegen/src/codegen/provider_enums.dart';
 import 'package:terradart_codegen/src/codegen/wrapper_overrides/_registry.dart';
 import 'package:terradart_codegen/src/codegen/wrapper_overrides/wrapper_override.dart';
 import 'package:terradart_codegen/src/codegen/wrapper_overrides/yaml_loader.dart';
-import 'package:terradart_codegen/src/ir/attribute.dart';
 import 'package:terradart_codegen/src/ir/constraints.dart';
 import 'package:terradart_codegen/src/ir/nested_block.dart';
 import 'package:terradart_codegen/src/ir/provider_schema_ir.dart';
 import 'package:terradart_codegen/src/ir/resource_def.dart';
-import 'package:terradart_codegen/src/ir/type_def.dart';
 import 'package:test/test.dart';
+
+import '../support/test_helpers.dart';
 
 const _backendPrelude = '''
 sealed class Backend {
@@ -85,12 +85,6 @@ const _connection = WrapperOverride(
   prelude: _backendPrelude,
 );
 
-Attribute _optional(String name) => Attribute(
-  name: name,
-  type: const StringType(),
-  constraints: const Constraints(optional: true),
-);
-
 NestedBlockDef _block(String name, {List<NestedBlockDef> nested = const []}) =>
     NestedBlockDef(
       name: name,
@@ -103,7 +97,7 @@ NestedBlockDef _block(String name, {List<NestedBlockDef> nested = const []}) =>
 final _connectionDef = ResourceDef(
   terraformType: 'google_connection',
   root: BlockDef(
-    attributes: [_optional('name')],
+    attributes: [optionalStringAttr('name')],
     nestedBlocks: [
       _block('cloud_sql', nested: [_block('credential')]),
       _block('aws'),

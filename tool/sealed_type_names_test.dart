@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:terradart_codegen/src/codegen/naming.dart' show snakeToPascal;
 import 'package:terradart_migrate/terradart_migrate.dart';
 import 'package:test/test.dart';
 
@@ -53,11 +54,6 @@ String? _stem(String owner, String sealed) {
   return null;
 }
 
-String _pascal(String snake) => [
-  for (final p in snake.split('_'))
-    if (p.isNotEmpty) p[0].toUpperCase() + p.substring(1),
-].join();
-
 List<String> repeatedJoins(MigrateManifest manifest) {
   final parents = _sealedParents(manifest.package);
   final out = <String>[];
@@ -69,7 +65,7 @@ List<String> repeatedJoins(MigrateManifest manifest) {
       final stem = _stem(owner, sealed);
       if (stem != null &&
           (slot.merged ||
-              sealed != stem + _pascal(slot.tfName.split('.').last))) {
+              sealed != stem + snakeToPascal(slot.tfName.split('.').last))) {
         final concept = sealed.substring(stem.length);
         if (concept.isEmpty || repeatsAcrossJoin(stem, concept)) {
           out.add('$owner.${slot.dartName}: $sealed repeats $stem');

@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:terradart_azure/catalog.dart';
@@ -8,6 +7,8 @@ import 'package:terradart_azure/provider.dart';
 import 'package:terradart_azure/resource.dart';
 import 'package:terradart_azure/site_recovery.dart';
 import 'package:test/test.dart';
+
+import '../../terradart_core/test/helpers/provider_synth_helpers.dart';
 
 const _credentialArgs = {
   'client_id',
@@ -194,36 +195,7 @@ AzurermSiteRecoveryVmwareReplicatedVm _vmwareVm(
   targetVmName: const .literal('target'),
 );
 
-Map<String, dynamic> _providerBlock() =>
-    (_TestStack().synth().tfJson['provider'] as Map<String, dynamic>)['azurerm']
-        as Map<String, dynamic>;
-
-Iterable<String> _keysDeep(Object? value) sync* {
-  if (value is Map) {
-    for (final e in value.entries) {
-      yield e.key as String;
-      yield* _keysDeep(e.value);
-    }
-  } else if (value is List) {
-    for (final v in value) {
-      yield* _keysDeep(v);
-    }
-  }
-}
-
-const _fixtureDir = '../terradart_codegen/test/fixtures/wrap/source_azure';
-
-Map<String, dynamic> _fixtureSchema() {
-  final root =
-      jsonDecode(File('$_fixtureDir/schema.json').readAsStringSync())
-          as Map<String, dynamic>;
-  return (root['provider_schemas'] as Map<String, dynamic>).values.single
-      as Map<String, dynamic>;
-}
-
-Set<String> _catalogTypes(CatalogKind kind) => {
-  for (final e in terradartAzureCatalog.where((e) => e.kind == kind)) e.tfType,
-};
+final _fixtureDir = providerFixtureDir('source_azure');
 
 void main() {
   test('synths the azurerm provider with the exact fixture pin', () {
@@ -245,19 +217,19 @@ void main() {
   });
 
   test('catalog lists every resource and data source at the pin', () {
-    final schema = _fixtureSchema();
+    final schema = providerFixtureSchema(_fixtureDir);
     expect(
-      _catalogTypes(CatalogKind.resource),
+      catalogTypes(terradartAzureCatalog, CatalogKind.resource),
       (schema['resource_schemas'] as Map).keys.toSet(),
     );
     expect(
-      _catalogTypes(CatalogKind.dataSource),
+      catalogTypes(terradartAzureCatalog, CatalogKind.dataSource),
       (schema['data_source_schemas'] as Map).keys.toSet(),
     );
   });
 
   test('credentials cannot appear in synth output by construction', () {
-    final keys = _keysDeep(_TestStack().synth().tfJson).toSet();
+    final keys = jsonKeysDeep(_TestStack().synth().tfJson).toSet();
     expect(keys.intersection(_credentialArgs), isEmpty);
     final source = File('lib/src/azure_provider.dart').readAsStringSync();
     for (final key in _credentialArgs) {
@@ -280,7 +252,7 @@ void main() {
   });
 
   test('features is always emitted, including when omitted', () {
-    expect(_providerBlock()['features'], [
+    expect(providerBlockOf(_TestStack(), 'azurerm')['features'], [
       {
         'key_vault': [
           {'purge_soft_delete_on_destroy': false},
@@ -325,7 +297,7 @@ void main() {
   });
 
   test('environment and resource provider registrations emit wire values', () {
-    final block = _providerBlock();
+    final block = providerBlockOf(_TestStack(), 'azurerm');
     expect(block['environment'], 'usgovernment');
     expect(block['resource_provider_registrations'], 'none');
     expect(

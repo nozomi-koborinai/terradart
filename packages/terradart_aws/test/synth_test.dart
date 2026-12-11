@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:terradart_aws/catalog.dart';
@@ -6,6 +5,8 @@ import 'package:terradart_aws/iam.dart';
 import 'package:terradart_aws/lambda.dart';
 import 'package:terradart_aws/provider.dart';
 import 'package:test/test.dart';
+
+import '../../terradart_core/test/helpers/provider_synth_helpers.dart';
 
 // The AWS provider schema omits `sensitive` on credential arguments, so this
 // list enforces keeping them out of AwsProvider.
@@ -86,36 +87,7 @@ final class _TestStack extends Stack {
   }
 }
 
-Map<String, dynamic> _providerBlock() =>
-    (_TestStack().synth().tfJson['provider'] as Map<String, dynamic>)['aws']
-        as Map<String, dynamic>;
-
-Iterable<String> _keysDeep(Object? value) sync* {
-  if (value is Map) {
-    for (final e in value.entries) {
-      yield e.key as String;
-      yield* _keysDeep(e.value);
-    }
-  } else if (value is List) {
-    for (final v in value) {
-      yield* _keysDeep(v);
-    }
-  }
-}
-
-const _fixtureDir = '../terradart_codegen/test/fixtures/wrap/source_aws';
-
-Map<String, dynamic> _fixtureSchema() {
-  final root =
-      jsonDecode(File('$_fixtureDir/schema.json').readAsStringSync())
-          as Map<String, dynamic>;
-  return (root['provider_schemas'] as Map<String, dynamic>).values.single
-      as Map<String, dynamic>;
-}
-
-Set<String> _catalogTypes(CatalogKind kind) => {
-  for (final e in terradartAwsCatalog.where((e) => e.kind == kind)) e.tfType,
-};
+final _fixtureDir = providerFixtureDir('source_aws');
 
 void main() {
   test('synths the aws provider with the exact fixture pin', () {
@@ -134,19 +106,19 @@ void main() {
   });
 
   test('catalog lists every resource and data source at the pin', () {
-    final schema = _fixtureSchema();
+    final schema = providerFixtureSchema(_fixtureDir);
     expect(
-      _catalogTypes(CatalogKind.resource),
+      catalogTypes(terradartAwsCatalog, CatalogKind.resource),
       (schema['resource_schemas'] as Map).keys.toSet(),
     );
     expect(
-      _catalogTypes(CatalogKind.dataSource),
+      catalogTypes(terradartAwsCatalog, CatalogKind.dataSource),
       (schema['data_source_schemas'] as Map).keys.toSet(),
     );
   });
 
   test('credentials cannot appear in synth output by construction', () {
-    final keys = _keysDeep(_TestStack().synth().tfJson).toSet();
+    final keys = jsonKeysDeep(_TestStack().synth().tfJson).toSet();
     expect(keys.intersection(_credentialArgs), isEmpty);
     final source = File('lib/src/aws_provider.dart').readAsStringSync();
     for (final key in _credentialArgs) {
@@ -159,7 +131,7 @@ void main() {
   });
 
   test('nested provider settings synth as Terraform blocks', () {
-    expect(_providerBlock(), {
+    expect(providerBlockOf(_TestStack(), 'aws'), {
       'region': 'eu-west-1',
       'profile': 'deploy',
       'allowed_account_ids': ['111111111111'],

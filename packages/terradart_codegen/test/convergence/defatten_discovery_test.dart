@@ -7,42 +7,11 @@ import 'package:path/path.dart' as p;
 import 'package:terradart_codegen/src/codegen/getter_emitter.dart';
 import 'package:terradart_codegen/src/codegen/naming.dart';
 import 'package:terradart_codegen/src/codegen/universal_invariants/enum_extractor.dart';
-import 'package:terradart_codegen/src/codegen/wrapper_overrides/_registry.dart';
 import 'package:terradart_codegen/src/codegen/wrapper_overrides/wrapper_override.dart';
-import 'package:terradart_codegen/src/codegen/wrapper_overrides/yaml_loader.dart';
 import 'package:terradart_codegen/src/ir/resource_def.dart';
-import 'package:terradart_codegen/src/parser/ir_merger.dart';
-import 'package:terradart_codegen/src/parser/mm_yaml_parser.dart';
-import 'package:terradart_codegen/src/parser/schema_parser.dart';
 import 'package:test/test.dart';
 
-const _overrideRoot = 'lib/src/codegen/wrapper_overrides/yaml';
-const _schemaPath = 'test/fixtures/wrap/source/schema.json';
-const _mmDir = 'test/fixtures/wrap/source/mm';
-
-typedef _Setup = ({Map<String, ResourceDef> resources, LoadedOverrides loaded});
-
-_Setup _setup() {
-  final schemaSrc = File(_schemaPath).readAsStringSync();
-  final baseIr = const SchemaJsonParser().parseString(schemaSrc);
-
-  final mm = <String, MmResourceOverrides>{};
-  final mmDirRef = Directory(_mmDir);
-  if (mmDirRef.existsSync()) {
-    for (final file in mmDirRef.listSync().whereType<File>().where(
-      (f) => f.path.endsWith('.yaml'),
-    )) {
-      final key = p.basenameWithoutExtension(file.path);
-      mm[key] = const MmYamlParser().parseString(file.readAsStringSync());
-    }
-  }
-
-  final ir = mm.isEmpty
-      ? baseIr
-      : const IrMerger().merge(base: baseIr, overrides: mm);
-  final loaded = loadWrapperOverrides(rootDir: _overrideRoot);
-  return (resources: ir.resources, loaded: loaded);
-}
+import '../support/test_helpers.dart';
 
 Set<String> derivableEnumNames(ResourceDef def) => {
   for (final a in def.root.attributes)
@@ -75,7 +44,7 @@ String classifyDoc(WrapperOverride o) {
 
 void main() {
   test('discovery harness loads overrides and IR', () {
-    final result = _setup();
+    final result = loadConvergenceSetup();
     expect(
       result.loaded.resources,
       isNotEmpty,
@@ -89,7 +58,7 @@ void main() {
   });
 
   test('classification splits covered vs curated-only', () {
-    final result = _setup();
+    final result = loadConvergenceSetup();
 
     const capacityType = 'google_bigquery_capacity_commitment';
     final capacityDef = result.resources[capacityType];
@@ -141,7 +110,7 @@ void main() {
   });
 
   test('classifyDoc keys on derive gates, not null classDocComment', () {
-    final result = _setup();
+    final result = loadConvergenceSetup();
 
     final schema = result.loaded.resources['google_pubsub_schema'];
     expect(schema, isNotNull, reason: 'pubsub schema override must load');
@@ -165,7 +134,7 @@ void main() {
   });
 
   test('emit de-fatten discovery report', () {
-    final result = _setup();
+    final result = loadConvergenceSetup();
 
     final rows = <String>[];
     var skipped = 0;

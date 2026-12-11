@@ -7,11 +7,7 @@ import 'package:terradart_codegen/src/ir/resource_def.dart';
 import 'package:terradart_codegen/src/ir/type_def.dart';
 import 'package:test/test.dart';
 
-Attribute _attr(String name) => Attribute(
-  name: name,
-  type: const StringType(),
-  constraints: const Constraints(optional: true),
-);
+import '../support/test_helpers.dart';
 
 NestedBlockDef _block(String name) => NestedBlockDef(
   name: name,
@@ -38,7 +34,10 @@ void main() {
       () {
         final def = _def(
           tfType: 'google_pubsub_topic',
-          attributes: [_attr('name'), _attr('kms_key_name')],
+          attributes: [
+            optionalStringAttr('name'),
+            optionalStringAttr('kms_key_name'),
+          ],
           nestedBlocks: [_block('message_storage_policy')],
         );
         const override = WrapperOverride(outputDir: 'pubsub');
@@ -61,7 +60,7 @@ void main() {
         'snakeToCamel(slotName)', () {
       final def = _def(
         tfType: 'google_compute_url_map',
-        attributes: [_attr('name')],
+        attributes: [optionalStringAttr('name')],
       );
       const override = WrapperOverride(
         outputDir: 'compute',
@@ -90,7 +89,10 @@ void main() {
       () {
         final def = _def(
           tfType: 'google_cloud_scheduler_job',
-          attributes: [_attr('name'), _attr('region')],
+          attributes: [
+            optionalStringAttr('name'),
+            optionalStringAttr('region'),
+          ],
         );
         const override = WrapperOverride(
           outputDir: 'cloud_scheduler',
@@ -114,9 +116,9 @@ void main() {
       final def = _def(
         tfType: 'aws_thing',
         attributes: [
-          _attr('name'),
-          _attr('mysql_source_config'),
-          _attr('oracle_source_config'),
+          optionalStringAttr('name'),
+          optionalStringAttr('mysql_source_config'),
+          optionalStringAttr('oracle_source_config'),
         ],
       );
       ExactlyOneVariant variant(String m) => (
@@ -308,7 +310,7 @@ final class GoogleZ extends Resource {
       final def = _def(
         tfType: 'google_demo_thing',
         attributes: [
-          _attr('name'),
+          optionalStringAttr('name'),
           const Attribute(
             name: 'token',
             type: StringType(),
@@ -351,7 +353,7 @@ class DemoHelper {}
       () {
         final def = _def(
           tfType: 'google_project',
-          attributes: [_attr('project_id')],
+          attributes: [optionalStringAttr('project_id')],
           description: 'Retrieve project metadata. Use downstream.',
         );
         const override = WrapperOverride(
@@ -385,7 +387,7 @@ class DemoHelper {}
             type: StringType(),
             constraints: Constraints(required: true, computed: true),
           ),
-          _attr('project_id'),
+          optionalStringAttr('project_id'),
         ],
       );
       const override = WrapperOverride(
@@ -407,7 +409,7 @@ class DemoHelper {}
     test('data-source twins get a Data-prefixed className', () {
       final def = _def(
         tfType: 'google_compute_network',
-        attributes: [_attr('name')],
+        attributes: [optionalStringAttr('name')],
       );
       const override = WrapperOverride(
         outputDir: 'data',
@@ -429,7 +431,7 @@ class DemoHelper {}
         'curatedDoc', () {
       final def = _def(
         tfType: 'google_pubsub_schema',
-        attributes: [_attr('name')],
+        attributes: [optionalStringAttr('name')],
         description: 'A schema is a format. Messages follow it.',
       );
       const override = WrapperOverride(
