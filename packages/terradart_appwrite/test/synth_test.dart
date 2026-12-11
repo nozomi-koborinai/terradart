@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:terradart_appwrite/auth.dart';
@@ -7,6 +6,8 @@ import 'package:terradart_appwrite/project.dart';
 import 'package:terradart_appwrite/provider.dart';
 import 'package:terradart_appwrite/storage.dart';
 import 'package:test/test.dart';
+
+import '../../terradart_core/test/helpers/provider_synth_helpers.dart';
 
 final class _TestStack extends Stack {
   _TestStack()
@@ -55,28 +56,7 @@ final class _PermissionStack extends Stack {
   }
 }
 
-String get _fixtureDir {
-  const fromPackage = '../terradart_codegen/test/fixtures/wrap/source_appwrite';
-  const fromRepo =
-      'packages/terradart_codegen/test/fixtures/wrap/source_appwrite';
-  if (File('$fromPackage/provider_version.txt').existsSync()) {
-    return fromPackage;
-  }
-  return fromRepo;
-}
-
-Map<String, dynamic> _fixtureSchema() {
-  final root =
-      jsonDecode(File('$_fixtureDir/schema.json').readAsStringSync())
-          as Map<String, dynamic>;
-  return (root['provider_schemas'] as Map<String, dynamic>).values.single
-      as Map<String, dynamic>;
-}
-
-Set<String> _catalogTypes(CatalogKind kind) => {
-  for (final e in terradartAppwriteCatalog.where((e) => e.kind == kind))
-    e.tfType,
-};
+final _fixtureDir = providerFixtureDir('source_appwrite');
 
 void main() {
   test('synths the appwrite provider block and both resources', () {
@@ -110,13 +90,13 @@ void main() {
   });
 
   test('catalog lists every resource and data source at the pin', () {
-    final schema = _fixtureSchema();
+    final schema = providerFixtureSchema(_fixtureDir);
     expect(
-      _catalogTypes(CatalogKind.resource),
+      catalogTypes(terradartAppwriteCatalog, CatalogKind.resource),
       (schema['resource_schemas'] as Map).keys.toSet(),
     );
     expect(
-      _catalogTypes(CatalogKind.dataSource),
+      catalogTypes(terradartAppwriteCatalog, CatalogKind.dataSource),
       (schema['data_source_schemas'] as Map).keys.toSet(),
     );
   });

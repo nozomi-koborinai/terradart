@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:terradart_codegen/src/codegen/exactly_one_types.dart';
 import 'package:terradart_codegen/src/codegen/naming.dart';
 import 'package:test/test.dart';
-import 'package:yaml/yaml.dart';
 
+import 'test_support.dart';
 import 'type_name_length_test.dart' show lanePackages;
 
 const _ledgerPath = 'tool/type_name_stutter_debt.yaml';
@@ -60,15 +60,6 @@ Map<String, bool> doubledTypes(String package) {
   };
 }
 
-Map<String, String> _ledger() {
-  final doc = loadYaml(File(_ledgerPath).readAsStringSync());
-  if (doc == null) return const {};
-  return {
-    for (final MapEntry(:key, :value) in (doc as YamlMap).entries)
-      key as String: value as String,
-  };
-}
-
 void main() {
   test('dedupedNames drops a run repeated across the stem join', () {
     expect(dedupedNames('ComputeSnapshot', 'ComputeSnapshotSnapshotType'), [
@@ -94,7 +85,7 @@ void main() {
     expect(dedupedNames('ComputeSnapshot', 'OtherSnapshotSnapshot'), isEmpty);
   });
 
-  final ledger = _ledger();
+  final ledger = loadStringLedger(_ledgerPath);
   final unjustified = <String>{};
   for (final package in lanePackages()) {
     final doubled = doubledTypes(package);

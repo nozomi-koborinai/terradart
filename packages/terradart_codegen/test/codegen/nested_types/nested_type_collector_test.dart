@@ -1,39 +1,10 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:terradart_codegen/src/codegen/exactly_one_placement.dart';
-import 'package:terradart_codegen/src/codegen/naming.dart';
 import 'package:terradart_codegen/src/codegen/nested_types/nested_type_collector.dart';
 import 'package:terradart_codegen/src/codegen/nested_types/nested_type_emitter.dart';
 import 'package:terradart_codegen/src/codegen/nested_types/nested_type_names.dart';
 import 'package:test/test.dart';
 
-const _schemaPath = 'test/fixtures/wrap/source/schema.json';
-
-Map<String, dynamic> _blockOf(
-  String terraformType, {
-  String schemaPath = _schemaPath,
-}) {
-  final decoded =
-      jsonDecode(File(schemaPath).readAsStringSync()) as Map<String, dynamic>;
-  final providerSchemas = (decoded['provider_schemas'] as Map)
-      .cast<String, dynamic>();
-  final providerBody = (providerSchemas.values.single as Map)
-      .cast<String, dynamic>();
-  final resourceSchemas = (providerBody['resource_schemas'] as Map)
-      .cast<String, dynamic>();
-  final resource = (resourceSchemas[terraformType] as Map)
-      .cast<String, dynamic>();
-  return (resource['block'] as Map).cast<String, dynamic>();
-}
-
-String _resourcePrefixOf(String terraformType) {
-  const providerPrefix = 'google_';
-  final short = terraformType.startsWith(providerPrefix)
-      ? terraformType.substring(providerPrefix.length)
-      : terraformType;
-  return snakeToPascal(short);
-}
+import '../../support/test_helpers.dart';
 
 void main() {
   test('google_app_engine_domain_mapping: ssl_settings becomes the only '
@@ -41,8 +12,8 @@ void main() {
       'detected)', () {
     const terraformType = 'google_app_engine_domain_mapping';
     final specs = collectNestedTypes(
-      resourceBlock: _blockOf(terraformType),
-      resourcePrefix: _resourcePrefixOf(terraformType),
+      resourceBlock: rawResourceBlock(terraformType),
+      resourcePrefix: googleResourcePrefixOf(terraformType),
       customSlotKeys: const {},
       excludedPaths: const {},
     );
@@ -88,8 +59,8 @@ void main() {
       'out of the enum and reference derivations', () {
     const terraformType = 'google_app_engine_domain_mapping';
     final specs = collectNestedTypes(
-      resourceBlock: _blockOf(terraformType),
-      resourcePrefix: _resourcePrefixOf(terraformType),
+      resourceBlock: rawResourceBlock(terraformType),
+      resourcePrefix: googleResourcePrefixOf(terraformType),
       customSlotKeys: const {},
       excludedPaths: const {},
       typeOverrides: const {
@@ -107,8 +78,8 @@ void main() {
   test('a typeOverrides entry on a list-of-string input stays repeated', () {
     const terraformType = 'google_access_context_manager_access_level';
     final specs = collectNestedTypes(
-      resourceBlock: _blockOf(terraformType),
-      resourcePrefix: _resourcePrefixOf(terraformType),
+      resourceBlock: rawResourceBlock(terraformType),
+      resourcePrefix: googleResourcePrefixOf(terraformType),
       customSlotKeys: const {},
       excludedPaths: const {},
       typeOverrides: const {
@@ -134,8 +105,8 @@ void main() {
       'the child by name without descending, customSlot keys hide the '
       'whole subtree, and a max_items-less list block is repeated', () {
     const terraformType = 'google_access_context_manager_access_level';
-    final block = _blockOf(terraformType);
-    final resourcePrefix = _resourcePrefixOf(terraformType);
+    final block = rawResourceBlock(terraformType);
+    final resourcePrefix = googleResourcePrefixOf(terraformType);
 
     final specs = collectNestedTypes(
       resourceBlock: block,
@@ -200,8 +171,8 @@ void main() {
       'description becomes a first-class repeated enum, not a scalar one', () {
     const terraformType = 'google_os_config_patch_deployment';
     final specs = collectNestedTypes(
-      resourceBlock: _blockOf(terraformType),
-      resourcePrefix: _resourcePrefixOf(terraformType),
+      resourceBlock: rawResourceBlock(terraformType),
+      resourcePrefix: googleResourcePrefixOf(terraformType),
       customSlotKeys: const {},
       excludedPaths: const {},
     );
@@ -238,8 +209,8 @@ void main() {
       'not excluded', () {
     const terraformType = 'google_access_context_manager_access_level';
     final specs = collectNestedTypes(
-      resourceBlock: _blockOf(terraformType),
-      resourcePrefix: _resourcePrefixOf(terraformType),
+      resourceBlock: rawResourceBlock(terraformType),
+      resourcePrefix: googleResourcePrefixOf(terraformType),
       customSlotKeys: const {},
       excludedPaths: const {},
     );
@@ -299,8 +270,8 @@ void main() {
       'the real nestedTypeExcludes target)', () {
     const terraformType = 'google_os_config_os_policy_assignment';
     final specs = collectNestedTypes(
-      resourceBlock: _blockOf(terraformType),
-      resourcePrefix: _resourcePrefixOf(terraformType),
+      resourceBlock: rawResourceBlock(terraformType),
+      resourcePrefix: googleResourcePrefixOf(terraformType),
       customSlotKeys: const {},
       excludedPaths: const {'os_policies.resource_groups.resources'},
     );
@@ -539,7 +510,7 @@ void main() {
   test('aws_emr_cluster exposes nested configurations blocks when the sealed '
       'slot reuses that name', () {
     final specs = collectNestedTypes(
-      resourceBlock: _blockOf(
+      resourceBlock: rawResourceBlock(
         'aws_emr_cluster',
         schemaPath: 'test/fixtures/wrap/source_aws/schema.json',
       ),

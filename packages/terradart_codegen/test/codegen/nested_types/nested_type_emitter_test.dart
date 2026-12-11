@@ -1,40 +1,14 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:terradart_codegen/src/codegen/constructor_slots.dart';
-import 'package:terradart_codegen/src/codegen/naming.dart';
 import 'package:terradart_codegen/src/codegen/nested_types/nested_type_collector.dart';
 import 'package:terradart_codegen/src/codegen/nested_types/nested_type_emitter.dart';
 import 'package:terradart_codegen/src/codegen/package_formatter.dart';
 import 'package:test/test.dart';
 
+import '../../support/test_helpers.dart';
+
 final _formatter = packageFormatter('../terradart_google');
 
 String _fmt(String source) => _formatter.format(source);
-
-const _schemaPath = 'test/fixtures/wrap/source/schema.json';
-
-Map<String, dynamic> _blockOf(String terraformType) {
-  final decoded =
-      jsonDecode(File(_schemaPath).readAsStringSync()) as Map<String, dynamic>;
-  final providerSchemas = (decoded['provider_schemas'] as Map)
-      .cast<String, dynamic>();
-  final providerBody = (providerSchemas.values.single as Map)
-      .cast<String, dynamic>();
-  final resourceSchemas = (providerBody['resource_schemas'] as Map)
-      .cast<String, dynamic>();
-  final resource = (resourceSchemas[terraformType] as Map)
-      .cast<String, dynamic>();
-  return (resource['block'] as Map).cast<String, dynamic>();
-}
-
-String _resourcePrefixOf(String terraformType) {
-  const providerPrefix = 'google_';
-  final short = terraformType.startsWith(providerPrefix)
-      ? terraformType.substring(providerPrefix.length)
-      : terraformType;
-  return snakeToPascal(short);
-}
 
 void main() {
   group(
@@ -118,8 +92,8 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
       () {
         const terraformType = 'google_app_engine_domain_mapping';
         final specs = collectNestedTypes(
-          resourceBlock: _blockOf(terraformType),
-          resourcePrefix: _resourcePrefixOf(terraformType),
+          resourceBlock: rawResourceBlock(terraformType),
+          resourcePrefix: googleResourcePrefixOf(terraformType),
           customSlotKeys: const {},
           excludedPaths: const {},
         );
@@ -151,8 +125,8 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
         'real data)', () {
       const terraformType = 'google_access_context_manager_access_level';
       final specs = collectNestedTypes(
-        resourceBlock: _blockOf(terraformType),
-        resourcePrefix: _resourcePrefixOf(terraformType),
+        resourceBlock: rawResourceBlock(terraformType),
+        resourcePrefix: googleResourcePrefixOf(terraformType),
         customSlotKeys: const {},
         excludedPaths: const {},
       );
@@ -363,8 +337,8 @@ extension type const AppEngineDomainMappingSslManagementType._(TfArg<String> _) 
         '(real collector output, not a hand-built spec)', () {
       const terraformType = 'google_os_config_os_policy_assignment';
       final specs = collectNestedTypes(
-        resourceBlock: _blockOf(terraformType),
-        resourcePrefix: _resourcePrefixOf(terraformType),
+        resourceBlock: rawResourceBlock(terraformType),
+        resourcePrefix: googleResourcePrefixOf(terraformType),
         customSlotKeys: const {},
         excludedPaths: const {'os_policies.resource_groups.resources'},
       );

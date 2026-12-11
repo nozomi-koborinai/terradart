@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:terradart_cloudflare/catalog.dart';
@@ -6,6 +5,8 @@ import 'package:terradart_cloudflare/dns.dart';
 import 'package:terradart_cloudflare/provider.dart';
 import 'package:terradart_cloudflare/zone.dart';
 import 'package:test/test.dart';
+
+import '../../terradart_core/test/helpers/provider_synth_helpers.dart';
 
 final class _TestStack extends Stack {
   _TestStack()
@@ -36,20 +37,7 @@ final class _TestStack extends Stack {
   }
 }
 
-const _fixtureDir = '../terradart_codegen/test/fixtures/wrap/source_cloudflare';
-
-Map<String, dynamic> _fixtureSchema() {
-  final root =
-      jsonDecode(File('$_fixtureDir/schema.json').readAsStringSync())
-          as Map<String, dynamic>;
-  return (root['provider_schemas'] as Map<String, dynamic>).values.single
-      as Map<String, dynamic>;
-}
-
-Set<String> _catalogTypes(CatalogKind kind) => {
-  for (final e in terradartCloudflareCatalog.where((e) => e.kind == kind))
-    e.tfType,
-};
+final _fixtureDir = providerFixtureDir('source_cloudflare');
 
 void main() {
   test('synths the cloudflare provider block with the exact fixture pin', () {
@@ -71,13 +59,13 @@ void main() {
   });
 
   test('catalog lists every resource and data source at the pin', () {
-    final schema = _fixtureSchema();
+    final schema = providerFixtureSchema(_fixtureDir);
     expect(
-      _catalogTypes(CatalogKind.resource),
+      catalogTypes(terradartCloudflareCatalog, CatalogKind.resource),
       (schema['resource_schemas'] as Map).keys.toSet(),
     );
     expect(
-      _catalogTypes(CatalogKind.dataSource),
+      catalogTypes(terradartCloudflareCatalog, CatalogKind.dataSource),
       (schema['data_source_schemas'] as Map).keys.toSet(),
     );
   });

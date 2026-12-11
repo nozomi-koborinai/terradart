@@ -4,6 +4,7 @@ import 'package:test/test.dart';
 
 import 'bump_plan.dart';
 import 'doc_expectations.dart';
+import 'test_support.dart';
 import 'wrap_lanes.dart';
 
 void main() {
@@ -47,7 +48,7 @@ outro
           siteTitle: 'Ay',
           weekday: Weekday.sunday,
           mode: 'auto',
-          rideAlong: _wrap('a-beta'),
+          rideAlong: fakeWrapLane('a-beta'),
         ),
       ]),
       '''
@@ -98,18 +99,6 @@ outro
   });
 }
 
-WrapLane _wrap(String name, {String? siteTitle}) => WrapLane(
-  name: name,
-  source: 'example/$name',
-  schemaDir: 's',
-  outputPackage: 'o',
-  overridesRoot: 'r',
-  barrelsManifest: 'b',
-  resourceProvider: null,
-  migrateManifest: 'm',
-  siteTitle: siteTitle,
-);
-
 BumpLane _bump({
   required String name,
   required String? siteTitle,
@@ -117,7 +106,7 @@ BumpLane _bump({
   required String mode,
   WrapLane? rideAlong,
 }) => BumpLane(
-  lane: _wrap(name, siteTitle: siteTitle),
+  lane: fakeWrapLane(name, siteTitle: siteTitle),
   mode: mode,
   cron: '0 0 * * ${weekday.index}',
   refresh: 'dump',
