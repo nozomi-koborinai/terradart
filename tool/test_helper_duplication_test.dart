@@ -288,6 +288,61 @@ class _Box {
     );
   });
 
+  test('duplicatePrivateTestHelperViolations catches duplicate private getters '
+      'and keeps declaration kinds distinct', () {
+    final violations = duplicatePrivateTestHelperViolations({
+      'tool/a_test.dart': '''
+String get _fixtureDir => 'fixtures/a';
+String get _sameBody => 'x';
+''',
+      'tool/b_test.dart': '''
+String get _fixtureDir => 'fixtures/a';
+String _sameBody() => 'x';
+''',
+    });
+
+    expect(violations, hasLength(1));
+    expect(
+      violations.single,
+      allOf(
+        contains('duplicate private top-level getter `_fixtureDir`'),
+        contains('tool/a_test.dart:1'),
+        contains('tool/b_test.dart:1'),
+        contains('tool/test_support.dart'),
+      ),
+    );
+  });
+
+  test(
+    'loadRepoTestSources collects test files and skips ignored directories',
+    () {
+      final tmp = Directory.systemTemp.createTempSync('test_helper_dup_');
+      addTearDown(() => tmp.deleteSync(recursive: true));
+
+      void write(String rel, String content) {
+        final file = File('${tmp.path}/$rel')
+          ..parent.createSync(recursive: true);
+        file.writeAsStringSync(content);
+      }
+
+      write('packages/demo/test/a_test.dart', 'void main() {}');
+      write('packages/demo/test/support/helper.dart', 'void h() {}');
+      write('packages/demo/test/fixtures/f_test.dart', 'void main() {}');
+      write('packages/demo/test/golden/g_test.dart', 'void main() {}');
+      write('tool/check_test.dart', 'void main() {}');
+      write('tool/spike/scratch_test.dart', 'void main() {}');
+
+      final sources = loadRepoTestSources('${tmp.path}/');
+      expect(
+        sources.keys,
+        unorderedEquals([
+          'packages/demo/test/a_test.dart',
+          'tool/check_test.dart',
+        ]),
+      );
+    },
+  );
+
   test('no private top-level test helper is copy-pasted across test files', () {
     final sources = loadRepoTestSources();
     expect(sources, isNotEmpty);
