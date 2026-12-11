@@ -8,8 +8,6 @@ const Set<String> _awsServicecatalogappregistryAttributeGroupSensitive =
 
 /// Factory wrapper for `aws_servicecatalogappregistry_attribute_group`.
 final class AwsServicecatalogappregistryAttributeGroup extends Resource {
-  static const String tfType = 'aws_servicecatalogappregistry_attribute_group';
-
   AwsServicecatalogappregistryAttributeGroup(
     super.localName, {
     required TfArg<String> attributes,
@@ -31,6 +29,8 @@ final class AwsServicecatalogappregistryAttributeGroup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_servicecatalogappregistry_attribute_group';
 
   @override
   Set<String> get sensitiveFields =>

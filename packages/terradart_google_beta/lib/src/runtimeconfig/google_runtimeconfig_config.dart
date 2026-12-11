@@ -7,8 +7,6 @@ const Set<String> _googleRuntimeconfigConfigSensitive = <String>{};
 
 /// Factory wrapper for `google_runtimeconfig_config`.
 final class GoogleRuntimeconfigConfig extends Resource {
-  static const String tfType = 'google_runtimeconfig_config';
-
   GoogleRuntimeconfigConfig(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -28,6 +26,8 @@ final class GoogleRuntimeconfigConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_runtimeconfig_config';
 
   @override
   Set<String> get sensitiveFields => _googleRuntimeconfigConfigSensitive;

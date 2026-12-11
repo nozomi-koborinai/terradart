@@ -36,8 +36,6 @@ final class NetworkConnectivityHubIamMemberCondition {
 
 /// Factory wrapper for `google_network_connectivity_hub_iam_member`.
 final class GoogleNetworkConnectivityHubIamMember extends Resource {
-  static const String tfType = 'google_network_connectivity_hub_iam_member';
-
   GoogleNetworkConnectivityHubIamMember(
     super.localName, {
     required RefTo<GoogleNetworkConnectivityHub> hub,
@@ -60,6 +58,8 @@ final class GoogleNetworkConnectivityHubIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_network_connectivity_hub_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

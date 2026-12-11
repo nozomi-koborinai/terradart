@@ -12,8 +12,6 @@ const Set<String> _googleSecretManagerSecretVersionAccessSensitive = <String>{
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleSecretManagerSecretVersionAccess extends Data {
-  static const String tfType = 'google_secret_manager_secret_version_access';
-
   DataGoogleSecretManagerSecretVersionAccess(
     super.localName, {
     TfArg<bool>? isSecretDataBase64,
@@ -32,6 +30,8 @@ final class DataGoogleSecretManagerSecretVersionAccess extends Data {
            'version': ?version,
          },
        );
+
+  static const String tfType = 'google_secret_manager_secret_version_access';
 
   @override
   Set<String> get sensitiveFields =>

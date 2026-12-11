@@ -2238,8 +2238,6 @@ final class KubernetesClusterWorkloadAutoscalerProfile {
 /// Manages a Managed Kubernetes Cluster (also known as AKS / Azure Kubernetes
 /// Service).
 final class AzurermKubernetesCluster extends Resource {
-  static const String tfType = 'azurerm_kubernetes_cluster';
-
   AzurermKubernetesCluster(
     super.localName, {
     TfArg<bool>? aiToolchainOperatorEnabled,
@@ -2412,6 +2410,8 @@ final class AzurermKubernetesCluster extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'azurerm_kubernetes_cluster';
 
   @override
   Set<String> get sensitiveFields => _azurermKubernetesClusterSensitive;

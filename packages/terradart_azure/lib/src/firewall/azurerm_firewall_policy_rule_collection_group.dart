@@ -451,8 +451,6 @@ extension type const FirewallPolicyRuleCollectionGroupNetworkRuleCollectionProto
 ///
 /// Manages a Firewall Policy Rule Collection Group.
 final class AzurermFirewallPolicyRuleCollectionGroup extends Resource {
-  static const String tfType = 'azurerm_firewall_policy_rule_collection_group';
-
   AzurermFirewallPolicyRuleCollectionGroup(
     super.localName, {
     required TfArg<String> firewallPolicyId,
@@ -487,6 +485,8 @@ final class AzurermFirewallPolicyRuleCollectionGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_firewall_policy_rule_collection_group';
 
   @override
   Set<String> get sensitiveFields =>

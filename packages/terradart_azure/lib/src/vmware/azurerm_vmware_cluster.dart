@@ -42,8 +42,6 @@ extension type const VmwareClusterSkuName._(TfArg<String> _)
 ///
 /// Manages an Azure VMware Solution Cluster.
 final class AzurermVmwareCluster extends Resource {
-  static const String tfType = 'azurerm_vmware_cluster';
-
   AzurermVmwareCluster(
     super.localName, {
     required TfArg<num> clusterNodeCount,
@@ -63,6 +61,8 @@ final class AzurermVmwareCluster extends Resource {
            'vmware_cloud_id': vmwareCloudId,
          },
        );
+
+  static const String tfType = 'azurerm_vmware_cluster';
 
   @override
   Set<String> get sensitiveFields => _azurermVmwareClusterSensitive;

@@ -40,8 +40,6 @@ final class PubsubTopicIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GooglePubsubTopicIamMember] for additive grants.
 final class GooglePubsubTopicIamBinding extends Resource {
-  static const String tfType = 'google_pubsub_topic_iam_binding';
-
   GooglePubsubTopicIamBinding(
     super.localName, {
     required RefTo<GooglePubsubTopic> topic,
@@ -64,6 +62,8 @@ final class GooglePubsubTopicIamBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_pubsub_topic_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googlePubsubTopicIamBindingSensitive;

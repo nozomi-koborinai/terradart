@@ -100,9 +100,6 @@ final class ZeroTrustAccessAiControlsMcpServerUpdatedTools {
 ///
 /// - `MCP Portals Read` - `MCP Portals Write`
 final class CloudflareZeroTrustAccessAiControlsMcpServer extends Resource {
-  static const String tfType =
-      'cloudflare_zero_trust_access_ai_controls_mcp_server';
-
   CloudflareZeroTrustAccessAiControlsMcpServer(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -144,6 +141,9 @@ final class CloudflareZeroTrustAccessAiControlsMcpServer extends Resource {
              ]),
          },
        );
+
+  static const String tfType =
+      'cloudflare_zero_trust_access_ai_controls_mcp_server';
 
   @override
   Set<String> get sensitiveFields =>

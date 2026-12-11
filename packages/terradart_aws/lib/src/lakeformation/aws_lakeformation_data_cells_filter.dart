@@ -195,8 +195,6 @@ final class LakeformationDataCellsFilterAllRowsWildcard {
 
 /// Factory wrapper for `aws_lakeformation_data_cells_filter`.
 final class AwsLakeformationDataCellsFilter extends Resource {
-  static const String tfType = 'aws_lakeformation_data_cells_filter';
-
   AwsLakeformationDataCellsFilter(
     super.localName, {
     TfArg<String>? region,
@@ -215,6 +213,8 @@ final class AwsLakeformationDataCellsFilter extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_lakeformation_data_cells_filter';
 
   @override
   Set<String> get sensitiveFields => _awsLakeformationDataCellsFilterSensitive;

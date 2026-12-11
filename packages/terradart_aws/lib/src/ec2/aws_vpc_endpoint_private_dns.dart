@@ -7,8 +7,6 @@ const Set<String> _awsVpcEndpointPrivateDnsSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpc_endpoint_private_dns`.
 final class AwsVpcEndpointPrivateDns extends Resource {
-  static const String tfType = 'aws_vpc_endpoint_private_dns';
-
   AwsVpcEndpointPrivateDns(
     super.localName, {
     required TfArg<bool> privateDnsEnabled,
@@ -26,6 +24,8 @@ final class AwsVpcEndpointPrivateDns extends Resource {
            'vpc_endpoint_id': vpcEndpointId,
          },
        );
+
+  static const String tfType = 'aws_vpc_endpoint_private_dns';
 
   @override
   Set<String> get sensitiveFields => _awsVpcEndpointPrivateDnsSensitive;

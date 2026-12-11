@@ -96,9 +96,6 @@ extension type const IdentityPlatformTenantDefaultSupportedIdpConfigIdpId._(
 /// cannot supply. Do not apply.
 final class GoogleIdentityPlatformTenantDefaultSupportedIdpConfig
     extends Resource {
-  static const String tfType =
-      'google_identity_platform_tenant_default_supported_idp_config';
-
   GoogleIdentityPlatformTenantDefaultSupportedIdpConfig(
     super.localName, {
     required TfArg<String> clientId,
@@ -124,6 +121,9 @@ final class GoogleIdentityPlatformTenantDefaultSupportedIdpConfig
            'tenant': tenant.encodeAs('name'),
          },
        );
+
+  static const String tfType =
+      'google_identity_platform_tenant_default_supported_idp_config';
 
   @override
   Set<String> get sensitiveFields =>

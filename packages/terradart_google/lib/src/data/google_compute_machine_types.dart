@@ -10,8 +10,6 @@ const Set<String> _googleComputeMachineTypesSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeMachineTypes extends Data {
-  static const String tfType = 'google_compute_machine_types';
-
   DataGoogleComputeMachineTypes(
     super.localName, {
     TfArg<String>? filter,
@@ -24,6 +22,8 @@ final class DataGoogleComputeMachineTypes extends Data {
          terraformType: tfType,
          argMap: {'filter': ?filter, 'project': ?project, 'zone': ?zone},
        );
+
+  static const String tfType = 'google_compute_machine_types';
 
   @override
   Set<String> get sensitiveFields => _googleComputeMachineTypesSensitive;

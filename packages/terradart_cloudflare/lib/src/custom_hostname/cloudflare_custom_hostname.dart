@@ -270,8 +270,6 @@ extension type const CustomHostnameTls13._(TfArg<String> _)
 ///
 /// - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class CloudflareCustomHostname extends Resource {
-  static const String tfType = 'cloudflare_custom_hostname';
-
   CloudflareCustomHostname(
     super.localName, {
     TfArg<Map<String, String>>? customMetadata,
@@ -295,6 +293,8 @@ final class CloudflareCustomHostname extends Resource {
            if (ssl != null) 'ssl': TfArg.literal(ssl.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_custom_hostname';
 
   @override
   Set<String> get sensitiveFields => _cloudflareCustomHostnameSensitive;

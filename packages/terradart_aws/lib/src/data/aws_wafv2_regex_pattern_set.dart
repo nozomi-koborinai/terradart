@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../wafv2/aws_wafv2_regex_pattern_set.dart';
 
 /// Sensitive field paths for `aws_wafv2_regex_pattern_set`.
@@ -8,8 +9,6 @@ const Set<String> _awsWafv2RegexPatternSetSensitive = <String>{};
 
 /// Factory wrapper for `aws_wafv2_regex_pattern_set`.
 final class DataAwsWafv2RegexPatternSet extends Data {
-  static const String tfType = 'aws_wafv2_regex_pattern_set';
-
   DataAwsWafv2RegexPatternSet(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsWafv2RegexPatternSet extends Data {
          argMap: {'name': name, 'region': ?region, 'scope': scope},
        );
 
+  static const String tfType = 'aws_wafv2_regex_pattern_set';
+
   @override
   Set<String> get sensitiveFields => _awsWafv2RegexPatternSetSensitive;
 
   /// A reference to the `aws_wafv2_regex_pattern_set` this data source reads, for
   /// arguments typed `RefTo<AwsWafv2RegexPatternSet>`.
-  RefTo<AwsWafv2RegexPatternSet> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsWafv2RegexPatternSet> get ref => refAs<AwsWafv2RegexPatternSet>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

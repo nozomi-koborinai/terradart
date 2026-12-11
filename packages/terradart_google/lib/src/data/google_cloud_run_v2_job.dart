@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloud_run/google_cloud_run_v2_job.dart';
 
 /// Sensitive field paths for `google_cloud_run_v2_job`.
@@ -11,8 +12,6 @@ const Set<String> _googleCloudRunV2JobSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleCloudRunV2Job extends Data {
-  static const String tfType = 'google_cloud_run_v2_job';
-
   DataGoogleCloudRunV2Job(
     super.localName, {
     TfArg<String>? location,
@@ -26,13 +25,14 @@ final class DataGoogleCloudRunV2Job extends Data {
          argMap: {'location': ?location, 'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_cloud_run_v2_job';
+
   @override
   Set<String> get sensitiveFields => _googleCloudRunV2JobSensitive;
 
   /// A reference to the `google_cloud_run_v2_job` this data source reads, for
   /// arguments typed `RefTo<GoogleCloudRunV2Job>`.
-  RefTo<GoogleCloudRunV2Job> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleCloudRunV2Job> get ref => refAs<GoogleCloudRunV2Job>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

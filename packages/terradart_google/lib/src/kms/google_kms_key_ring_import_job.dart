@@ -103,8 +103,6 @@ extension type const KmsKeyRingImportJobProtectionLevel._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleKmsKeyRingImportJob extends Resource {
-  static const String tfType = 'google_kms_key_ring_import_job';
-
   GoogleKmsKeyRingImportJob(
     super.localName, {
     required RefTo<GoogleKmsKeyRing> keyRing,
@@ -126,6 +124,8 @@ final class GoogleKmsKeyRingImportJob extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_kms_key_ring_import_job';
 
   @override
   Set<String> get sensitiveFields => _googleKmsKeyRingImportJobSensitive;

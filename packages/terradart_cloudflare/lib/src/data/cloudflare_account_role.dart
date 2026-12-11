@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_account_role`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareAccountRoleSensitive = <String>{};
 ///
 /// - `Account Settings Read` - `Account Settings Write` - `SCIM Provisioning`
 final class DataCloudflareAccountRole extends Data {
-  static const String tfType = 'cloudflare_account_role';
-
   DataCloudflareAccountRole(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -25,6 +24,8 @@ final class DataCloudflareAccountRole extends Data {
          terraformType: tfType,
          argMap: {'account_id': accountId.encodeAs('id'), 'role_id': roleId},
        );
+
+  static const String tfType = 'cloudflare_account_role';
 
   @override
   Set<String> get sensitiveFields => _cloudflareAccountRoleSensitive;

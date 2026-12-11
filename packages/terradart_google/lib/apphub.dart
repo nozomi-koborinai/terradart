@@ -5,6 +5,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/apphub/google_apphub_application.dart'
     show
         ApphubApplicationAttributes,

@@ -512,8 +512,6 @@ extension type const ZeroTrustGatewaySettingsFallbackAction._(TfArg<String> _)
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustGatewaySettings extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_gateway_settings';
-
   CloudflareZeroTrustGatewaySettings(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -529,6 +527,8 @@ final class CloudflareZeroTrustGatewaySettings extends Resource {
            if (settings != null) 'settings': TfArg.literal(settings.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_gateway_settings';
 
   @override
   Set<String> get sensitiveFields =>

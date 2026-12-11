@@ -7,8 +7,6 @@ const Set<String> _awsPrometheusRuleGroupNamespaceSensitive = <String>{};
 
 /// Factory wrapper for `aws_prometheus_rule_group_namespace`.
 final class AwsPrometheusRuleGroupNamespace extends Resource {
-  static const String tfType = 'aws_prometheus_rule_group_namespace';
-
   AwsPrometheusRuleGroupNamespace(
     super.localName, {
     required TfArg<String> data,
@@ -30,6 +28,8 @@ final class AwsPrometheusRuleGroupNamespace extends Resource {
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType = 'aws_prometheus_rule_group_namespace';
 
   @override
   Set<String> get sensitiveFields => _awsPrometheusRuleGroupNamespaceSensitive;

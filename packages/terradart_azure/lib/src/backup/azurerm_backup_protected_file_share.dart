@@ -12,8 +12,6 @@ const Set<String> _azurermBackupProtectedFileShareSensitive = <String>{};
 /// Manages an Azure Backup Protected File Share to enable backups for file
 /// shares within an Azure Storage Account.
 final class AzurermBackupProtectedFileShare extends Resource {
-  static const String tfType = 'azurerm_backup_protected_file_share';
-
   AzurermBackupProtectedFileShare(
     super.localName, {
     required TfArg<String> backupPolicyId,
@@ -35,6 +33,8 @@ final class AzurermBackupProtectedFileShare extends Resource {
            'source_storage_account_id': sourceStorageAccountId,
          },
        );
+
+  static const String tfType = 'azurerm_backup_protected_file_share';
 
   @override
   Set<String> get sensitiveFields => _azurermBackupProtectedFileShareSensitive;

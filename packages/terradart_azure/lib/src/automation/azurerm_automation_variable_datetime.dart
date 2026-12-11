@@ -11,8 +11,6 @@ const Set<String> _azurermAutomationVariableDatetimeSensitive = <String>{};
 ///
 /// Manages a DateTime variable in Azure Automation.
 final class AzurermAutomationVariableDatetime extends Resource {
-  static const String tfType = 'azurerm_automation_variable_datetime';
-
   AzurermAutomationVariableDatetime(
     super.localName, {
     required TfArg<String> automationAccountName,
@@ -36,6 +34,8 @@ final class AzurermAutomationVariableDatetime extends Resource {
            'value': ?value,
          },
        );
+
+  static const String tfType = 'azurerm_automation_variable_datetime';
 
   @override
   Set<String> get sensitiveFields =>

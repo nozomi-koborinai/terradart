@@ -7,8 +7,6 @@ const Set<String> _awsRedshiftDataSharesSensitive = <String>{};
 
 /// Factory wrapper for `aws_redshift_data_shares`.
 final class DataAwsRedshiftDataShares extends Data {
-  static const String tfType = 'aws_redshift_data_shares';
-
   DataAwsRedshiftDataShares(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsRedshiftDataShares extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_redshift_data_shares';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftDataSharesSensitive;

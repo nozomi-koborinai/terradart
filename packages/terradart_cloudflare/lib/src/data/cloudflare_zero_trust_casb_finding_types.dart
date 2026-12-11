@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_zero_trust_casb_finding_types`.
@@ -81,8 +82,6 @@ extension type const DataZeroTrustCasbFindingTypesOrder._(TfArg<String> _)
 ///
 /// - `CASB Read` - `CASB Write` - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustCasbFindingTypes extends Data {
-  static const String tfType = 'cloudflare_zero_trust_casb_finding_types';
-
   DataCloudflareZeroTrustCasbFindingTypes(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -117,6 +116,8 @@ final class DataCloudflareZeroTrustCasbFindingTypes extends Data {
            'vendors': ?vendors,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_casb_finding_types';
 
   @override
   Set<String> get sensitiveFields =>

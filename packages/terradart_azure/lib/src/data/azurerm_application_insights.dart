@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../application_insights/azurerm_application_insights.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -14,8 +15,6 @@ const Set<String> _azurermApplicationInsightsSensitive = <String>{
 /// Use this data source to access information about an existing Application
 /// Insights component.
 final class DataAzurermApplicationInsights extends Data {
-  static const String tfType = 'azurerm_application_insights';
-
   DataAzurermApplicationInsights(
     super.localName, {
     required TfArg<String> name,
@@ -31,13 +30,15 @@ final class DataAzurermApplicationInsights extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_application_insights';
+
   @override
   Set<String> get sensitiveFields => _azurermApplicationInsightsSensitive;
 
   /// A reference to the `azurerm_application_insights` this data source reads, for
   /// arguments typed `RefTo<AzurermApplicationInsights>`.
   RefTo<AzurermApplicationInsights> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermApplicationInsights>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

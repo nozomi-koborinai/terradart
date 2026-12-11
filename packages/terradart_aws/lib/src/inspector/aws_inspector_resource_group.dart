@@ -7,8 +7,6 @@ const Set<String> _awsInspectorResourceGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_inspector_resource_group`.
 final class AwsInspectorResourceGroup extends Resource {
-  static const String tfType = 'aws_inspector_resource_group';
-
   AwsInspectorResourceGroup(
     super.localName, {
     TfArg<String>? region,
@@ -18,6 +16,8 @@ final class AwsInspectorResourceGroup extends Resource {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region, 'tags': tags});
+
+  static const String tfType = 'aws_inspector_resource_group';
 
   @override
   Set<String> get sensitiveFields => _awsInspectorResourceGroupSensitive;

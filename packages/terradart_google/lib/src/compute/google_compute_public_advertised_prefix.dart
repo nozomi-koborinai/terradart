@@ -64,8 +64,6 @@ extension type const ComputePublicAdvertisedPrefixPdpScope._(TfArg<String> _)
 /// Needs an organization / folder / external artifact that
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleComputePublicAdvertisedPrefix extends Resource {
-  static const String tfType = 'google_compute_public_advertised_prefix';
-
   GoogleComputePublicAdvertisedPrefix(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -93,6 +91,8 @@ final class GoogleComputePublicAdvertisedPrefix extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_public_advertised_prefix';
 
   @override
   Set<String> get sensitiveFields =>

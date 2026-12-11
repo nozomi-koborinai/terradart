@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/cognito/aws_cognito_identity_pool.dart'
     show AwsCognitoIdentityPool, CognitoIdentityPoolCognitoIdentityProviders;
 export 'src/cognito/aws_cognito_identity_pool_provider_principal_tag.dart'

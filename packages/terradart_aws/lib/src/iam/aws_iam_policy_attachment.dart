@@ -10,8 +10,6 @@ const Set<String> _awsIamPolicyAttachmentSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_policy_attachment`.
 final class AwsIamPolicyAttachment extends Resource {
-  static const String tfType = 'aws_iam_policy_attachment';
-
   AwsIamPolicyAttachment(
     super.localName, {
     TfArg<List<String>>? groups,
@@ -33,6 +31,8 @@ final class AwsIamPolicyAttachment extends Resource {
            'users': ?users,
          },
        );
+
+  static const String tfType = 'aws_iam_policy_attachment';
 
   @override
   Set<String> get sensitiveFields => _awsIamPolicyAttachmentSensitive;

@@ -88,8 +88,6 @@ final class CodecatalystDevEnvironmentRepositories {
 
 /// Factory wrapper for `aws_codecatalyst_dev_environment`.
 final class AwsCodecatalystDevEnvironment extends Resource {
-  static const String tfType = 'aws_codecatalyst_dev_environment';
-
   AwsCodecatalystDevEnvironment(
     super.localName, {
     TfArg<String>? alias,
@@ -122,6 +120,8 @@ final class AwsCodecatalystDevEnvironment extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_codecatalyst_dev_environment';
 
   @override
   Set<String> get sensitiveFields => _awsCodecatalystDevEnvironmentSensitive;

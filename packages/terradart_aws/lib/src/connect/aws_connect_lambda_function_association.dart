@@ -9,8 +9,6 @@ const Set<String> _awsConnectLambdaFunctionAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_connect_lambda_function_association`.
 final class AwsConnectLambdaFunctionAssociation extends Resource {
-  static const String tfType = 'aws_connect_lambda_function_association';
-
   AwsConnectLambdaFunctionAssociation(
     super.localName, {
     required RefTo<AwsLambdaFunction> functionArn,
@@ -28,6 +26,8 @@ final class AwsConnectLambdaFunctionAssociation extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_connect_lambda_function_association';
 
   @override
   Set<String> get sensitiveFields =>

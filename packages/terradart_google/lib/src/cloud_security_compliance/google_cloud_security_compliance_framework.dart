@@ -158,8 +158,6 @@ final class CloudSecurityComplianceFrameworkStringListValue {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleCloudSecurityComplianceFramework extends Resource {
-  static const String tfType = 'google_cloud_security_compliance_framework';
-
   GoogleCloudSecurityComplianceFramework(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -189,6 +187,8 @@ final class GoogleCloudSecurityComplianceFramework extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_cloud_security_compliance_framework';
 
   @override
   Set<String> get sensitiveFields =>

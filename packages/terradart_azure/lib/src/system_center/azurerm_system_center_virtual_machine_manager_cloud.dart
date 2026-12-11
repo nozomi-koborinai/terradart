@@ -10,9 +10,6 @@ const Set<String> _azurermSystemCenterVirtualMachineManagerCloudSensitive =
 
 /// Factory wrapper for `azurerm_system_center_virtual_machine_manager_cloud`.
 final class AzurermSystemCenterVirtualMachineManagerCloud extends Resource {
-  static const String tfType =
-      'azurerm_system_center_virtual_machine_manager_cloud';
-
   AzurermSystemCenterVirtualMachineManagerCloud(
     super.localName, {
     required TfArg<String> customLocationId,
@@ -38,6 +35,9 @@ final class AzurermSystemCenterVirtualMachineManagerCloud extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType =
+      'azurerm_system_center_virtual_machine_manager_cloud';
 
   @override
   Set<String> get sensitiveFields =>

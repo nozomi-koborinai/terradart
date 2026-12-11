@@ -10,8 +10,6 @@ const Set<String> _googleComputeNetworkPeeringRoutesConfigSensitive =
 
 /// Factory wrapper for `google_compute_network_peering_routes_config`.
 final class GoogleComputeNetworkPeeringRoutesConfig extends Resource {
-  static const String tfType = 'google_compute_network_peering_routes_config';
-
   GoogleComputeNetworkPeeringRoutesConfig(
     super.localName, {
     required RefTo<GoogleComputeNetwork> network,
@@ -39,6 +37,8 @@ final class GoogleComputeNetworkPeeringRoutesConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_network_peering_routes_config';
 
   @override
   Set<String> get sensitiveFields =>

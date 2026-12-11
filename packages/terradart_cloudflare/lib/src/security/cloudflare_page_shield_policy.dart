@@ -35,8 +35,6 @@ extension type const PageShieldPolicyAction._(TfArg<String> _)
 /// - `Domain Page Shield` - `Domain Page Shield Read` - `Page Shield` - `Page
 /// Shield Read` - `Zone Settings Read` - `Zone Settings Write`
 final class CloudflarePageShieldPolicy extends Resource {
-  static const String tfType = 'cloudflare_page_shield_policy';
-
   CloudflarePageShieldPolicy(
     super.localName, {
     required PageShieldPolicyAction action,
@@ -60,6 +58,8 @@ final class CloudflarePageShieldPolicy extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_page_shield_policy';
 
   @override
   Set<String> get sensitiveFields => _cloudflarePageShieldPolicySensitive;

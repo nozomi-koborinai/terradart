@@ -26,8 +26,6 @@ extension type const TrustedSigningAccountSkuName._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_trusted_signing_account`.
 final class AzurermTrustedSigningAccount extends Resource {
-  static const String tfType = 'azurerm_trusted_signing_account';
-
   AzurermTrustedSigningAccount(
     super.localName, {
     required TfArg<String> location,
@@ -49,6 +47,8 @@ final class AzurermTrustedSigningAccount extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_trusted_signing_account';
 
   @override
   Set<String> get sensitiveFields => _azurermTrustedSigningAccountSensitive;

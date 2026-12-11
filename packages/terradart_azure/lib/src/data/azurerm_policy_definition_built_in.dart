@@ -81,8 +81,6 @@ final class DataPolicyDefinitionBuiltInIdentifierName
 /// Definition. Retrieves Policy Definitions from your current subscription by
 /// default.
 final class DataAzurermPolicyDefinitionBuiltIn extends Data {
-  static const String tfType = 'azurerm_policy_definition_built_in';
-
   DataAzurermPolicyDefinitionBuiltIn(
     super.localName, {
     required DataPolicyDefinitionBuiltInIdentifier identifier,
@@ -97,6 +95,8 @@ final class DataAzurermPolicyDefinitionBuiltIn extends Data {
            'management_group_name': ?managementGroupName,
          },
        );
+
+  static const String tfType = 'azurerm_policy_definition_built_in';
 
   @override
   Set<String> get sensitiveFields => _azurermPolicyDefinitionBuiltInSensitive;

@@ -2,7 +2,6 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show GoogleCesApp, GoogleCesToolset;
 
@@ -687,8 +686,6 @@ final class CesEvaluationUserFacts {
 ///
 /// Customer Engagement Suite Evaluation
 final class GoogleCesEvaluation extends Resource {
-  static const String tfType = 'google_ces_evaluation';
-
   GoogleCesEvaluation(
     super.localName, {
     required RefTo<GoogleCesApp> app,
@@ -720,6 +717,8 @@ final class GoogleCesEvaluation extends Resource {
            if (scenario != null) 'scenario': TfArg.literal(scenario.encode()),
          },
        );
+
+  static const String tfType = 'google_ces_evaluation';
 
   @override
   Set<String> get sensitiveFields => _googleCesEvaluationSensitive;

@@ -211,8 +211,6 @@ extension type const Route53VpcAssociationAuthorizationVpcRegion._(
 
 /// Factory wrapper for `aws_route53_vpc_association_authorization`.
 final class AwsRoute53VpcAssociationAuthorization extends Resource {
-  static const String tfType = 'aws_route53_vpc_association_authorization';
-
   AwsRoute53VpcAssociationAuthorization(
     super.localName, {
     required RefTo<AwsVpc> vpcId,
@@ -230,6 +228,8 @@ final class AwsRoute53VpcAssociationAuthorization extends Resource {
            'zone_id': zoneId.encodeAs('zone_id'),
          },
        );
+
+  static const String tfType = 'aws_route53_vpc_association_authorization';
 
   @override
   Set<String> get sensitiveFields =>

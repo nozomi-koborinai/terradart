@@ -7,8 +7,6 @@ const Set<String> _awsRoute53recoveryreadinessCellSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53recoveryreadiness_cell`.
 final class AwsRoute53recoveryreadinessCell extends Resource {
-  static const String tfType = 'aws_route53recoveryreadiness_cell';
-
   AwsRoute53recoveryreadinessCell(
     super.localName, {
     required TfArg<String> cellName,
@@ -22,6 +20,8 @@ final class AwsRoute53recoveryreadinessCell extends Resource {
          terraformType: tfType,
          argMap: {'cell_name': cellName, 'cells': ?cells, 'tags': ?tags},
        );
+
+  static const String tfType = 'aws_route53recoveryreadiness_cell';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53recoveryreadinessCellSensitive;

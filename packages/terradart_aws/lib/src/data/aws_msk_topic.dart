@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../msk/aws_msk_topic.dart';
 
 /// Sensitive field paths for `aws_msk_topic`.
@@ -8,8 +9,6 @@ const Set<String> _awsMskTopicSensitive = <String>{};
 
 /// Factory wrapper for `aws_msk_topic`.
 final class DataAwsMskTopic extends Data {
-  static const String tfType = 'aws_msk_topic';
-
   DataAwsMskTopic(
     super.localName, {
     required TfArg<String> clusterArn,
@@ -23,13 +22,14 @@ final class DataAwsMskTopic extends Data {
          argMap: {'cluster_arn': clusterArn, 'name': name, 'region': ?region},
        );
 
+  static const String tfType = 'aws_msk_topic';
+
   @override
   Set<String> get sensitiveFields => _awsMskTopicSensitive;
 
   /// A reference to the `aws_msk_topic` this data source reads, for
   /// arguments typed `RefTo<AwsMskTopic>`.
-  RefTo<AwsMskTopic> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsMskTopic> get ref => refAs<AwsMskTopic>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -106,8 +106,6 @@ final class DmsReplicationTaskCdcStartTime extends DmsReplicationTaskCdcStart {
 
 /// Factory wrapper for `aws_dms_replication_task`.
 final class AwsDmsReplicationTask extends Resource {
-  static const String tfType = 'aws_dms_replication_task';
-
   AwsDmsReplicationTask(
     super.localName, {
     DmsReplicationTaskCdcStart? cdcStart,
@@ -143,6 +141,8 @@ final class AwsDmsReplicationTask extends Resource {
            'target_endpoint_arn': targetEndpointArn,
          },
        );
+
+  static const String tfType = 'aws_dms_replication_task';
 
   @override
   Set<String> get sensitiveFields => _awsDmsReplicationTaskSensitive;

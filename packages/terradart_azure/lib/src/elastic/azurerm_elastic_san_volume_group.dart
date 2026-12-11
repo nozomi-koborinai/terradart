@@ -117,8 +117,6 @@ extension type const ElasticSanVolumeGroupAction._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_elastic_san_volume_group`.
 final class AzurermElasticSanVolumeGroup extends Resource {
-  static const String tfType = 'azurerm_elastic_san_volume_group';
-
   AzurermElasticSanVolumeGroup(
     super.localName, {
     required TfArg<String> elasticSanId,
@@ -148,6 +146,8 @@ final class AzurermElasticSanVolumeGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_elastic_san_volume_group';
 
   @override
   Set<String> get sensitiveFields => _azurermElasticSanVolumeGroupSensitive;

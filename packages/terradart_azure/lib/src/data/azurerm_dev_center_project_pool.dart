@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dev_center/azurerm_dev_center_project_pool.dart';
 
 /// Sensitive field paths for `azurerm_dev_center_project_pool`.
@@ -8,8 +9,6 @@ const Set<String> _azurermDevCenterProjectPoolSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_dev_center_project_pool`.
 final class DataAzurermDevCenterProjectPool extends Data {
-  static const String tfType = 'azurerm_dev_center_project_pool';
-
   DataAzurermDevCenterProjectPool(
     super.localName, {
     required TfArg<String> devCenterProjectId,
@@ -22,13 +21,15 @@ final class DataAzurermDevCenterProjectPool extends Data {
          argMap: {'dev_center_project_id': devCenterProjectId, 'name': name},
        );
 
+  static const String tfType = 'azurerm_dev_center_project_pool';
+
   @override
   Set<String> get sensitiveFields => _azurermDevCenterProjectPoolSensitive;
 
   /// A reference to the `azurerm_dev_center_project_pool` this data source reads, for
   /// arguments typed `RefTo<AzurermDevCenterProjectPool>`.
   RefTo<AzurermDevCenterProjectPool> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermDevCenterProjectPool>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

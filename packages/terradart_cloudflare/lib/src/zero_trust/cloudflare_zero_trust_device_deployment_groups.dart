@@ -35,8 +35,6 @@ final class ZeroTrustDeviceDeploymentGroupsVersionConfig {
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustDeviceDeploymentGroups extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_device_deployment_groups';
-
   CloudflareZeroTrustDeviceDeploymentGroups(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -58,6 +56,8 @@ final class CloudflareZeroTrustDeviceDeploymentGroups extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_device_deployment_groups';
 
   @override
   Set<String> get sensitiveFields =>

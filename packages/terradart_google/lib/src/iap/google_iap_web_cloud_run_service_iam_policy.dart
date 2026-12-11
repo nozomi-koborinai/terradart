@@ -13,8 +13,6 @@ const Set<String> _googleIapWebCloudRunServiceIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleIapWebCloudRunServiceIamMember] for single-principal grants.
 final class GoogleIapWebCloudRunServiceIamPolicy extends Resource {
-  static const String tfType = 'google_iap_web_cloud_run_service_iam_policy';
-
   GoogleIapWebCloudRunServiceIamPolicy(
     super.localName, {
     required TfArg<String> cloudRunServiceName,
@@ -34,6 +32,8 @@ final class GoogleIapWebCloudRunServiceIamPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iap_web_cloud_run_service_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

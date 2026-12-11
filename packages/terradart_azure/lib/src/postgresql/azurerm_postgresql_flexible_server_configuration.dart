@@ -11,9 +11,6 @@ const Set<String> _azurermPostgresqlFlexibleServerConfigurationSensitive =
 /// Sets a PostgreSQL Configuration value on an Azure PostgreSQL Flexible
 /// Server.
 final class AzurermPostgresqlFlexibleServerConfiguration extends Resource {
-  static const String tfType =
-      'azurerm_postgresql_flexible_server_configuration';
-
   AzurermPostgresqlFlexibleServerConfiguration(
     super.localName, {
     required TfArg<String> name,
@@ -27,6 +24,9 @@ final class AzurermPostgresqlFlexibleServerConfiguration extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'server_id': serverId, 'value': value},
        );
+
+  static const String tfType =
+      'azurerm_postgresql_flexible_server_configuration';
 
   @override
   Set<String> get sensitiveFields =>

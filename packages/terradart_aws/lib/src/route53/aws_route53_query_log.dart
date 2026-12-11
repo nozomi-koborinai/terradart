@@ -10,8 +10,6 @@ const Set<String> _awsRoute53QueryLogSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53_query_log`.
 final class AwsRoute53QueryLog extends Resource {
-  static const String tfType = 'aws_route53_query_log';
-
   AwsRoute53QueryLog(
     super.localName, {
     required RefTo<AwsCloudwatchLogGroup> cloudwatchLogGroupArn,
@@ -27,6 +25,8 @@ final class AwsRoute53QueryLog extends Resource {
            'zone_id': zoneId.encodeAs('zone_id'),
          },
        );
+
+  static const String tfType = 'aws_route53_query_log';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53QueryLogSensitive;

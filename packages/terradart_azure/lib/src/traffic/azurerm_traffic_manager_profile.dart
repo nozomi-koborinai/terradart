@@ -172,8 +172,6 @@ final class TrafficManagerProfileCustomHeader {
 /// Manages a Traffic Manager Profile to which multiple endpoints can be
 /// attached.
 final class AzurermTrafficManagerProfile extends Resource {
-  static const String tfType = 'azurerm_traffic_manager_profile';
-
   AzurermTrafficManagerProfile(
     super.localName, {
     TfArg<num>? maxReturn,
@@ -203,6 +201,8 @@ final class AzurermTrafficManagerProfile extends Resource {
            'monitor_config': TfArg.literal(monitorConfig.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_traffic_manager_profile';
 
   @override
   Set<String> get sensitiveFields => _azurermTrafficManagerProfileSensitive;

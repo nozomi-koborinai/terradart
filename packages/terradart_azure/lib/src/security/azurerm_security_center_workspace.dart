@@ -9,8 +9,6 @@ const Set<String> _azurermSecurityCenterWorkspaceSensitive = <String>{};
 ///
 /// Manages the subscription's Security Center Workspace.
 final class AzurermSecurityCenterWorkspace extends Resource {
-  static const String tfType = 'azurerm_security_center_workspace';
-
   AzurermSecurityCenterWorkspace(
     super.localName, {
     required TfArg<String> scope,
@@ -23,6 +21,8 @@ final class AzurermSecurityCenterWorkspace extends Resource {
          terraformType: tfType,
          argMap: {'scope': scope, 'workspace_id': workspaceId},
        );
+
+  static const String tfType = 'azurerm_security_center_workspace';
 
   @override
   Set<String> get sensitiveFields => _azurermSecurityCenterWorkspaceSensitive;

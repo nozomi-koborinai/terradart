@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../secure/google_secure_source_manager_repository_iam_policy.dart';
 
 /// Sensitive field paths for `google_secure_source_manager_repository_iam_policy`.
@@ -12,9 +13,6 @@ const Set<String> _googleSecureSourceManagerRepositoryIamPolicySensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleSecureSourceManagerRepositoryIamPolicy extends Data {
-  static const String tfType =
-      'google_secure_source_manager_repository_iam_policy';
-
   DataGoogleSecureSourceManagerRepositoryIamPolicy(
     super.localName, {
     TfArg<String>? location,
@@ -32,6 +30,9 @@ final class DataGoogleSecureSourceManagerRepositoryIamPolicy extends Data {
          },
        );
 
+  static const String tfType =
+      'google_secure_source_manager_repository_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleSecureSourceManagerRepositoryIamPolicySensitive;
@@ -39,7 +40,7 @@ final class DataGoogleSecureSourceManagerRepositoryIamPolicy extends Data {
   /// A reference to the `google_secure_source_manager_repository_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleSecureSourceManagerRepositoryIamPolicy>`.
   RefTo<GoogleSecureSourceManagerRepositoryIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleSecureSourceManagerRepositoryIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

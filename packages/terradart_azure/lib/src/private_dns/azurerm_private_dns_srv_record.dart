@@ -38,8 +38,6 @@ final class PrivateDnsSrvRecord {
 ///
 /// Enables you to manage DNS SRV Records within Azure Private DNS.
 final class AzurermPrivateDnsSrvRecord extends Resource {
-  static const String tfType = 'azurerm_private_dns_srv_record';
-
   AzurermPrivateDnsSrvRecord(
     super.localName, {
     required TfArg<String> name,
@@ -61,6 +59,8 @@ final class AzurermPrivateDnsSrvRecord extends Resource {
            'record': TfArg.literal([for (final e in record) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_private_dns_srv_record';
 
   @override
   Set<String> get sensitiveFields => _azurermPrivateDnsSrvRecordSensitive;

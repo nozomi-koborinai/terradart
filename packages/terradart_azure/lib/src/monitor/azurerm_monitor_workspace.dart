@@ -9,8 +9,6 @@ const Set<String> _azurermMonitorWorkspaceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_monitor_workspace`.
 final class AzurermMonitorWorkspace extends Resource {
-  static const String tfType = 'azurerm_monitor_workspace';
-
   AzurermMonitorWorkspace(
     super.localName, {
     required TfArg<String> location,
@@ -32,6 +30,8 @@ final class AzurermMonitorWorkspace extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_monitor_workspace';
 
   @override
   Set<String> get sensitiveFields => _azurermMonitorWorkspaceSensitive;

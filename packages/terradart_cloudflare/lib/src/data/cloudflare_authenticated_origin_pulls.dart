@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ssl/cloudflare_authenticated_origin_pulls.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -9,8 +10,6 @@ const Set<String> _cloudflareAuthenticatedOriginPullsSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_authenticated_origin_pulls`.
 final class DataCloudflareAuthenticatedOriginPulls extends Data {
-  static const String tfType = 'cloudflare_authenticated_origin_pulls';
-
   DataCloudflareAuthenticatedOriginPulls(
     super.localName, {
     required TfArg<String> hostname,
@@ -23,6 +22,8 @@ final class DataCloudflareAuthenticatedOriginPulls extends Data {
          argMap: {'hostname': hostname, 'zone_id': zoneId.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_authenticated_origin_pulls';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareAuthenticatedOriginPullsSensitive;
@@ -30,7 +31,7 @@ final class DataCloudflareAuthenticatedOriginPulls extends Data {
   /// A reference to the `cloudflare_authenticated_origin_pulls` this data source reads, for
   /// arguments typed `RefTo<CloudflareAuthenticatedOriginPulls>`.
   RefTo<CloudflareAuthenticatedOriginPulls> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareAuthenticatedOriginPulls>();
 
   /// Reference to `cert_id` attribute.
   TfRef<String> get certId => TfRef.attribute<String>(this, 'cert_id');

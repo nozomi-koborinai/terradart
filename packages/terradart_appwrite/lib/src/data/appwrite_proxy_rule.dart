@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../proxy/appwrite_proxy_rule.dart';
+
 import '../project/appwrite_project.dart' show AppwriteProject;
+import '../proxy/appwrite_proxy_rule.dart';
 
 /// Sensitive field paths for `appwrite_proxy_rule`.
 const Set<String> _appwriteProxyRuleSensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _appwriteProxyRuleSensitive = <String>{};
 /// Fetches a custom domain proxy rule of an Appwrite project by ID or by
 /// domain.
 final class DataAppwriteProxyRule extends Data {
-  static const String tfType = 'appwrite_proxy_rule';
-
   DataAppwriteProxyRule(
     super.localName, {
     TfArg<String>? domain,
@@ -26,13 +25,14 @@ final class DataAppwriteProxyRule extends Data {
          argMap: {'domain': ?domain, 'project_id': ?projectId?.encodeAs('id')},
        );
 
+  static const String tfType = 'appwrite_proxy_rule';
+
   @override
   Set<String> get sensitiveFields => _appwriteProxyRuleSensitive;
 
   /// A reference to the `appwrite_proxy_rule` this data source reads, for
   /// arguments typed `RefTo<AppwriteProxyRule>`.
-  RefTo<AppwriteProxyRule> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AppwriteProxyRule> get ref => refAs<AppwriteProxyRule>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

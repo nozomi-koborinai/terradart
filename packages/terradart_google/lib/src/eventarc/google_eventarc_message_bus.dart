@@ -65,8 +65,6 @@ class EventarcMessageBusLoggingConfig {
 ///
 /// The Eventarc MessageBus resource
 final class GoogleEventarcMessageBus extends Resource {
-  static const String tfType = 'google_eventarc_message_bus';
-
   GoogleEventarcMessageBus(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
@@ -95,6 +93,8 @@ final class GoogleEventarcMessageBus extends Resource {
              'logging_config': TfArg.literal([loggingConfig.encode()]),
          },
        );
+
+  static const String tfType = 'google_eventarc_message_bus';
 
   @override
   Set<String> get sensitiveFields => _googleEventarcMessageBusSensitive;

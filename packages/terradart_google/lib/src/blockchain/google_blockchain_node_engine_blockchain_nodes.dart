@@ -262,8 +262,6 @@ final class BlockchainNodeEngineBlockchainNodesValidatorConfig {
 ///
 /// Enable `blockchainnodeengine.googleapis.com` before apply.
 final class GoogleBlockchainNodeEngineBlockchainNodes extends Resource {
-  static const String tfType = 'google_blockchain_node_engine_blockchain_nodes';
-
   GoogleBlockchainNodeEngineBlockchainNodes(
     super.localName, {
     required TfArg<String> blockchainNodeId,
@@ -290,6 +288,8 @@ final class GoogleBlockchainNodeEngineBlockchainNodes extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_blockchain_node_engine_blockchain_nodes';
 
   @override
   Set<String> get sensitiveFields =>

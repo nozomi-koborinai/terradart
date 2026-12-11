@@ -40,8 +40,6 @@ final class IapLocationWebIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleIapLocationWebIamMember] for additive grants.
 final class GoogleIapLocationWebIamBinding extends Resource {
-  static const String tfType = 'google_iap_location_web_iam_binding';
-
   GoogleIapLocationWebIamBinding(
     super.localName, {
     required TfArg<String> location,
@@ -64,6 +62,8 @@ final class GoogleIapLocationWebIamBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iap_location_web_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleIapLocationWebIamBindingSensitive;

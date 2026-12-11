@@ -51,8 +51,6 @@ extension type const DialogflowSipTrunkDeletionPolicy._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleDialogflowSipTrunk extends Resource {
-  static const String tfType = 'google_dialogflow_sip_trunk';
-
   GoogleDialogflowSipTrunk(
     super.localName, {
     required TfArg<String> location,
@@ -74,6 +72,8 @@ final class GoogleDialogflowSipTrunk extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dialogflow_sip_trunk';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowSipTrunkSensitive;

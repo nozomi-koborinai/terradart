@@ -36,8 +36,6 @@ final class HealthcareDicomStoreNotificationConfig {
 /// DICOM (https://www.dicomstandard.org/about/) standard for Healthcare
 /// information exchange
 final class GoogleHealthcareDicomStore extends Resource {
-  static const String tfType = 'google_healthcare_dicom_store';
-
   GoogleHealthcareDicomStore(
     super.localName, {
     required TfArg<String> name,
@@ -58,6 +56,8 @@ final class GoogleHealthcareDicomStore extends Resource {
              'notification_config': TfArg.literal(notificationConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_healthcare_dicom_store';
 
   @override
   Set<String> get sensitiveFields => _googleHealthcareDicomStoreSensitive;

@@ -92,8 +92,6 @@ final class ComputeStoragePoolParams {
 /// Enable `compute.googleapis.com` before apply. [storagePoolType] is typically
 /// a Hyperdisk pool type URL (e.g. `hyperdisk-balanced`).
 final class GoogleComputeStoragePool extends Resource {
-  static const String tfType = 'google_compute_storage_pool';
-
   GoogleComputeStoragePool(
     super.localName, {
     required TfArg<String> name,
@@ -133,6 +131,8 @@ final class GoogleComputeStoragePool extends Resource {
            if (params != null) 'params': TfArg.literal(params.encode()),
          },
        );
+
+  static const String tfType = 'google_compute_storage_pool';
 
   @override
   Set<String> get sensitiveFields => _googleComputeStoragePoolSensitive;

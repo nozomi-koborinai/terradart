@@ -42,8 +42,6 @@ final class HealthcareHl7V2StoreIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleHealthcareHl7V2StoreIamMember] for additive grants.
 final class GoogleHealthcareHl7V2StoreIamBinding extends Resource {
-  static const String tfType = 'google_healthcare_hl7_v2_store_iam_binding';
-
   GoogleHealthcareHl7V2StoreIamBinding(
     super.localName, {
     required RefTo<GoogleHealthcareHl7V2Store> hl7V2Store,
@@ -64,6 +62,8 @@ final class GoogleHealthcareHl7V2StoreIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_healthcare_hl7_v2_store_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

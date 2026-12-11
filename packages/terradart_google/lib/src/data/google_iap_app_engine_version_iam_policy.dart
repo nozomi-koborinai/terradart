@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../iap/google_iap_app_engine_version_iam_policy.dart';
 
 /// Sensitive field paths for `google_iap_app_engine_version_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleIapAppEngineVersionIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleIapAppEngineVersionIamPolicy extends Data {
-  static const String tfType = 'google_iap_app_engine_version_iam_policy';
-
   DataGoogleIapAppEngineVersionIamPolicy(
     super.localName, {
     required TfArg<String> appId,
@@ -32,6 +31,8 @@ final class DataGoogleIapAppEngineVersionIamPolicy extends Data {
          },
        );
 
+  static const String tfType = 'google_iap_app_engine_version_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleIapAppEngineVersionIamPolicySensitive;
@@ -39,7 +40,7 @@ final class DataGoogleIapAppEngineVersionIamPolicy extends Data {
   /// A reference to the `google_iap_app_engine_version_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleIapAppEngineVersionIamPolicy>`.
   RefTo<GoogleIapAppEngineVersionIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleIapAppEngineVersionIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

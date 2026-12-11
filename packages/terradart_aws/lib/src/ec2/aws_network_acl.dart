@@ -10,8 +10,6 @@ const Set<String> _awsNetworkAclSensitive = <String>{};
 
 /// Factory wrapper for `aws_network_acl`.
 final class AwsNetworkAcl extends Resource {
-  static const String tfType = 'aws_network_acl';
-
   AwsNetworkAcl(
     super.localName, {
     TfArg<List<Map<String, Object?>>>? egress,
@@ -35,6 +33,8 @@ final class AwsNetworkAcl extends Resource {
            'vpc_id': vpcId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_network_acl';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkAclSensitive;

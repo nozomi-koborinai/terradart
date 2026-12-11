@@ -578,8 +578,6 @@ final class DiscoveryEngineControlSynonymsAction {
 /// billing-behavior: controls are design-time ranking rules; query SKUs
 /// fire only on Search API requests. This factory never queries.
 final class GoogleDiscoveryEngineControl extends Resource {
-  static const String tfType = 'google_discovery_engine_control';
-
   GoogleDiscoveryEngineControl(
     super.localName, {
     required DiscoveryEngineControlLocation location,
@@ -616,6 +614,8 @@ final class GoogleDiscoveryEngineControl extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_discovery_engine_control';
 
   @override
   Set<String> get sensitiveFields => _googleDiscoveryEngineControlSensitive;

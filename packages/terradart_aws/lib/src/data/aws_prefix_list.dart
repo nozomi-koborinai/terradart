@@ -25,8 +25,6 @@ final class DataPrefixListFilter {
 
 /// Factory wrapper for `aws_prefix_list`.
 final class DataAwsPrefixList extends Data {
-  static const String tfType = 'aws_prefix_list';
-
   DataAwsPrefixList(
     super.localName, {
     TfArg<String>? name,
@@ -46,6 +44,8 @@ final class DataAwsPrefixList extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_prefix_list';
 
   @override
   Set<String> get sensitiveFields => _awsPrefixListSensitive;

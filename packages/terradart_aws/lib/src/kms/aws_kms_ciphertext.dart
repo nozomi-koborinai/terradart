@@ -80,8 +80,6 @@ final class KmsCiphertextPlaintextWo extends KmsCiphertextPlaintext {
 
 /// Factory wrapper for `aws_kms_ciphertext`.
 final class AwsKmsCiphertext extends Resource {
-  static const String tfType = 'aws_kms_ciphertext';
-
   AwsKmsCiphertext(
     super.localName, {
     TfArg<Map<String, String>>? context,
@@ -103,6 +101,8 @@ final class AwsKmsCiphertext extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_kms_ciphertext';
 
   @override
   Set<String> get sensitiveFields => _awsKmsCiphertextSensitive;

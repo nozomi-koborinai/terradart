@@ -41,8 +41,6 @@ const Set<String> _googleFirestoreUserCredsSensitive = <String>{
 /// );
 /// ```
 final class GoogleFirestoreUserCreds extends Resource {
-  static const String tfType = 'google_firestore_user_creds';
-
   GoogleFirestoreUserCreds(
     super.localName, {
     required TfArg<String> name,
@@ -60,6 +58,8 @@ final class GoogleFirestoreUserCreds extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_firestore_user_creds';
 
   @override
   Set<String> get sensitiveFields => _googleFirestoreUserCredsSensitive;

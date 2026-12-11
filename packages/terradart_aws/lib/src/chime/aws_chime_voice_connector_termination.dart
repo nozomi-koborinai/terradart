@@ -7,8 +7,6 @@ const Set<String> _awsChimeVoiceConnectorTerminationSensitive = <String>{};
 
 /// Factory wrapper for `aws_chime_voice_connector_termination`.
 final class AwsChimeVoiceConnectorTermination extends Resource {
-  static const String tfType = 'aws_chime_voice_connector_termination';
-
   AwsChimeVoiceConnectorTermination(
     super.localName, {
     required TfArg<List<String>> callingRegions,
@@ -34,6 +32,8 @@ final class AwsChimeVoiceConnectorTermination extends Resource {
            'voice_connector_id': voiceConnectorId,
          },
        );
+
+  static const String tfType = 'aws_chime_voice_connector_termination';
 
   @override
   Set<String> get sensitiveFields =>

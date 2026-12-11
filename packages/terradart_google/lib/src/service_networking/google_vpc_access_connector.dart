@@ -205,8 +205,6 @@ final class VpcAccessConnectorMaxCapacityMaxThroughput
 /// );
 /// ```
 final class GoogleVpcAccessConnector extends Resource {
-  static const String tfType = 'google_vpc_access_connector';
-
   GoogleVpcAccessConnector(
     super.localName, {
     required TfArg<String> name,
@@ -236,6 +234,8 @@ final class GoogleVpcAccessConnector extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_vpc_access_connector';
 
   @override
   Set<String> get sensitiveFields => _googleVpcAccessConnectorSensitive;

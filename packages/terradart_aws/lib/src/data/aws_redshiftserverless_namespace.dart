@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../redshiftserverless/aws_redshiftserverless_namespace.dart';
 
 /// Sensitive field paths for `aws_redshiftserverless_namespace`.
@@ -8,8 +9,6 @@ const Set<String> _awsRedshiftserverlessNamespaceSensitive = <String>{};
 
 /// Factory wrapper for `aws_redshiftserverless_namespace`.
 final class DataAwsRedshiftserverlessNamespace extends Data {
-  static const String tfType = 'aws_redshiftserverless_namespace';
-
   DataAwsRedshiftserverlessNamespace(
     super.localName, {
     required TfArg<String> namespaceName,
@@ -22,13 +21,15 @@ final class DataAwsRedshiftserverlessNamespace extends Data {
          argMap: {'namespace_name': namespaceName, 'region': ?region},
        );
 
+  static const String tfType = 'aws_redshiftserverless_namespace';
+
   @override
   Set<String> get sensitiveFields => _awsRedshiftserverlessNamespaceSensitive;
 
   /// A reference to the `aws_redshiftserverless_namespace` this data source reads, for
   /// arguments typed `RefTo<AwsRedshiftserverlessNamespace>`.
   RefTo<AwsRedshiftserverlessNamespace> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsRedshiftserverlessNamespace>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

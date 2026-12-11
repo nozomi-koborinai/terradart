@@ -846,8 +846,6 @@ final class BigqueryConnectionSalesforceDataCloud
 /// - [hasCredential]: `true` once the credential block is materialized
 ///   server-side.
 final class GoogleBigqueryConnection extends Resource {
-  static const String tfType = 'google_bigquery_connection';
-
   GoogleBigqueryConnection(
     super.localName, {
     TfArg<String>? connectionId,
@@ -873,6 +871,8 @@ final class GoogleBigqueryConnection extends Resource {
            backend.blockKey: TfArg.literal(backend.encode()),
          },
        );
+
+  static const String tfType = 'google_bigquery_connection';
 
   @override
   Set<String> get sensitiveFields => _googleBigqueryConnectionSensitive;

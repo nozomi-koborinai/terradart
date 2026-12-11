@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../extended/azurerm_extended_location_custom_location.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermExtendedLocationCustomLocationSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_extended_location_custom_location`.
 final class DataAzurermExtendedLocationCustomLocation extends Data {
-  static const String tfType = 'azurerm_extended_location_custom_location';
-
   DataAzurermExtendedLocationCustomLocation(
     super.localName, {
     required TfArg<String> name,
@@ -26,6 +25,8 @@ final class DataAzurermExtendedLocationCustomLocation extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_extended_location_custom_location';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermExtendedLocationCustomLocationSensitive;
@@ -33,7 +34,7 @@ final class DataAzurermExtendedLocationCustomLocation extends Data {
   /// A reference to the `azurerm_extended_location_custom_location` this data source reads, for
   /// arguments typed `RefTo<AzurermExtendedLocationCustomLocation>`.
   RefTo<AzurermExtendedLocationCustomLocation> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermExtendedLocationCustomLocation>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

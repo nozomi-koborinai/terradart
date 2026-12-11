@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../tags/google_tags_tag_value.dart';
+
 import '../tags/google_tags_tag_key.dart' show GoogleTagsTagKey;
+import '../tags/google_tags_tag_value.dart';
 
 /// Sensitive field paths for `google_tags_tag_value`.
 const Set<String> _googleTagsTagValueSensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _googleTagsTagValueSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleTagsTagValue extends Data {
-  static const String tfType = 'google_tags_tag_value';
-
   DataGoogleTagsTagValue(
     super.localName, {
     required RefTo<GoogleTagsTagKey> parent,
@@ -26,13 +25,14 @@ final class DataGoogleTagsTagValue extends Data {
          argMap: {'parent': parent.encodeAs('id'), 'short_name': shortName},
        );
 
+  static const String tfType = 'google_tags_tag_value';
+
   @override
   Set<String> get sensitiveFields => _googleTagsTagValueSensitive;
 
   /// A reference to the `google_tags_tag_value` this data source reads, for
   /// arguments typed `RefTo<GoogleTagsTagValue>`.
-  RefTo<GoogleTagsTagValue> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleTagsTagValue> get ref => refAs<GoogleTagsTagValue>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

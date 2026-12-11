@@ -17,8 +17,6 @@ const Set<String> _googleGkeBackupRestorePlanIamPolicySensitive = <String>{};
 /// Resource-level setIamPolicy on restore plans has failed apply-smoke with
 /// 400; ships debt-only with the sibling member.
 final class GoogleGkeBackupRestorePlanIamPolicy extends Resource {
-  static const String tfType = 'google_gke_backup_restore_plan_iam_policy';
-
   GoogleGkeBackupRestorePlanIamPolicy(
     super.localName, {
     required RefTo<GoogleGkeBackupRestorePlan> restorePlan,
@@ -38,6 +36,8 @@ final class GoogleGkeBackupRestorePlanIamPolicy extends Resource {
            'project': ?(project ?? restorePlan.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_gke_backup_restore_plan_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

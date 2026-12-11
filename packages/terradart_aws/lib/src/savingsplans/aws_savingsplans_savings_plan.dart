@@ -7,8 +7,6 @@ const Set<String> _awsSavingsplansSavingsPlanSensitive = <String>{};
 
 /// Factory wrapper for `aws_savingsplans_savings_plan`.
 final class AwsSavingsplansSavingsPlan extends Resource {
-  static const String tfType = 'aws_savingsplans_savings_plan';
-
   AwsSavingsplansSavingsPlan(
     super.localName, {
     required TfArg<String> commitment,
@@ -30,6 +28,8 @@ final class AwsSavingsplansSavingsPlan extends Resource {
            'upfront_payment_amount': ?upfrontPaymentAmount,
          },
        );
+
+  static const String tfType = 'aws_savingsplans_savings_plan';
 
   @override
   Set<String> get sensitiveFields => _awsSavingsplansSavingsPlanSensitive;

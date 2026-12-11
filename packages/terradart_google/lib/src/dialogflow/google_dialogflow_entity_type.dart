@@ -63,8 +63,6 @@ final class DialogflowEntityTypeEntities {
 /// `dialogflow.googleapis.com` before apply. The ES agent is a
 /// per-project singleton — create [GoogleDialogflowAgent] first.
 final class GoogleDialogflowEntityType extends Resource {
-  static const String tfType = 'google_dialogflow_entity_type';
-
   GoogleDialogflowEntityType(
     super.localName, {
     required TfArg<String> displayName,
@@ -89,6 +87,8 @@ final class GoogleDialogflowEntityType extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dialogflow_entity_type';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowEntityTypeSensitive;

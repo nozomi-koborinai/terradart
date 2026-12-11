@@ -78,8 +78,6 @@ final class ApigeeDatastoreConfig {
 /// export destinations for Apigee Analytics data, supporting either Google
 /// Cloud Storage (GCS) or BigQuery as targets.
 final class GoogleApigeeDatastore extends Resource {
-  static const String tfType = 'google_apigee_datastore';
-
   GoogleApigeeDatastore(
     super.localName, {
     required TfArg<String> orgId,
@@ -101,6 +99,8 @@ final class GoogleApigeeDatastore extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_apigee_datastore';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeDatastoreSensitive;

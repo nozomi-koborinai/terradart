@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/google_compute_storage_pool_iam_policy.dart';
 
 /// Sensitive field paths for `google_compute_storage_pool_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleComputeStoragePoolIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeStoragePoolIamPolicy extends Data {
-  static const String tfType = 'google_compute_storage_pool_iam_policy';
-
   DataGoogleComputeStoragePoolIamPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -26,6 +25,8 @@ final class DataGoogleComputeStoragePoolIamPolicy extends Data {
          argMap: {'name': name, 'project': ?project, 'zone': ?zone},
        );
 
+  static const String tfType = 'google_compute_storage_pool_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleComputeStoragePoolIamPolicySensitive;
@@ -33,7 +34,7 @@ final class DataGoogleComputeStoragePoolIamPolicy extends Data {
   /// A reference to the `google_compute_storage_pool_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleComputeStoragePoolIamPolicy>`.
   RefTo<GoogleComputeStoragePoolIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleComputeStoragePoolIamPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

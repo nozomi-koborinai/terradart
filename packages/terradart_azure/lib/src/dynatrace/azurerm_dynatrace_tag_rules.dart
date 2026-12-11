@@ -98,8 +98,6 @@ final class DynatraceTagRulesMetricRule {
 
 /// Factory wrapper for `azurerm_dynatrace_tag_rules`.
 final class AzurermDynatraceTagRules extends Resource {
-  static const String tfType = 'azurerm_dynatrace_tag_rules';
-
   AzurermDynatraceTagRules(
     super.localName, {
     required TfArg<String> monitorId,
@@ -120,6 +118,8 @@ final class AzurermDynatraceTagRules extends Resource {
              'metric_rule': TfArg.literal(metricRule.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_dynatrace_tag_rules';
 
   @override
   Set<String> get sensitiveFields => _azurermDynatraceTagRulesSensitive;

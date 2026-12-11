@@ -2666,8 +2666,6 @@ final class RulesetRatelimit {
 
 /// Factory wrapper for `cloudflare_ruleset`.
 final class CloudflareRuleset extends Resource {
-  static const String tfType = 'cloudflare_ruleset';
-
   CloudflareRuleset(
     super.localName, {
     required RulesetScope scope,
@@ -2692,6 +2690,8 @@ final class CloudflareRuleset extends Resource {
              'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_ruleset';
 
   @override
   Set<String> get sensitiveFields => _cloudflareRulesetSensitive;

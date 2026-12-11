@@ -199,8 +199,6 @@ extension type const S3BucketMetadataConfigurationExpiration._(TfArg<String> _)
 
 /// Factory wrapper for `aws_s3_bucket_metadata_configuration`.
 final class AwsS3BucketMetadataConfiguration extends Resource {
-  static const String tfType = 'aws_s3_bucket_metadata_configuration';
-
   AwsS3BucketMetadataConfiguration(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -223,6 +221,8 @@ final class AwsS3BucketMetadataConfiguration extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_s3_bucket_metadata_configuration';
 
   @override
   Set<String> get sensitiveFields => _awsS3BucketMetadataConfigurationSensitive;

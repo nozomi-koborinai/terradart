@@ -9,8 +9,6 @@ const Set<String> _googleFirebaseWebAppSensitive = <String>{};
 ///
 /// A Google Cloud Firebase web application instance
 final class GoogleFirebaseWebApp extends Resource {
-  static const String tfType = 'google_firebase_web_app';
-
   GoogleFirebaseWebApp(
     super.localName, {
     TfArg<String>? apiKeyId,
@@ -30,6 +28,8 @@ final class GoogleFirebaseWebApp extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_firebase_web_app';
 
   @override
   Set<String> get sensitiveFields => _googleFirebaseWebAppSensitive;

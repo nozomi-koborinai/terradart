@@ -7,8 +7,6 @@ const Set<String> _awsQuicksightGroupMembershipSensitive = <String>{};
 
 /// Factory wrapper for `aws_quicksight_group_membership`.
 final class AwsQuicksightGroupMembership extends Resource {
-  static const String tfType = 'aws_quicksight_group_membership';
-
   AwsQuicksightGroupMembership(
     super.localName, {
     TfArg<String>? awsAccountId,
@@ -30,6 +28,8 @@ final class AwsQuicksightGroupMembership extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_quicksight_group_membership';
 
   @override
   Set<String> get sensitiveFields => _awsQuicksightGroupMembershipSensitive;

@@ -9,8 +9,6 @@ const Set<String> _azurermCosmosdbCassandraDatacenterSensitive = <String>{};
 ///
 /// Manages a Cassandra Datacenter.
 final class AzurermCosmosdbCassandraDatacenter extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_cassandra_datacenter';
-
   AzurermCosmosdbCassandraDatacenter(
     super.localName, {
     TfArg<bool>? availabilityZonesEnabled,
@@ -46,6 +44,8 @@ final class AzurermCosmosdbCassandraDatacenter extends Resource {
            'sku_name': ?skuName,
          },
        );
+
+  static const String tfType = 'azurerm_cosmosdb_cassandra_datacenter';
 
   @override
   Set<String> get sensitiveFields =>

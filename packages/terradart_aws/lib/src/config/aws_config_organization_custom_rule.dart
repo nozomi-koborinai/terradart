@@ -78,8 +78,6 @@ extension type const ConfigOrganizationCustomRuleTriggerTypes._(TfArg<String> _)
 
 /// Factory wrapper for `aws_config_organization_custom_rule`.
 final class AwsConfigOrganizationCustomRule extends Resource {
-  static const String tfType = 'aws_config_organization_custom_rule';
-
   AwsConfigOrganizationCustomRule(
     super.localName, {
     TfArg<String>? description,
@@ -116,6 +114,8 @@ final class AwsConfigOrganizationCustomRule extends Resource {
            'trigger_types': triggerTypes,
          },
        );
+
+  static const String tfType = 'aws_config_organization_custom_rule';
 
   @override
   Set<String> get sensitiveFields => _awsConfigOrganizationCustomRuleSensitive;

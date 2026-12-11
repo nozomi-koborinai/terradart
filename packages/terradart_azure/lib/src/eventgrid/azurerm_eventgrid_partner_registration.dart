@@ -9,8 +9,6 @@ const Set<String> _azurermEventgridPartnerRegistrationSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_eventgrid_partner_registration`.
 final class AzurermEventgridPartnerRegistration extends Resource {
-  static const String tfType = 'azurerm_eventgrid_partner_registration';
-
   AzurermEventgridPartnerRegistration(
     super.localName, {
     required TfArg<String> name,
@@ -28,6 +26,8 @@ final class AzurermEventgridPartnerRegistration extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_eventgrid_partner_registration';
 
   @override
   Set<String> get sensitiveFields =>

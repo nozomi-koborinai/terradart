@@ -12,8 +12,6 @@ const Set<String> _googleObservabilityOrganizationSettingsSensitive =
 ///
 /// Manages Cloud Observability settings for an organization.
 final class GoogleObservabilityOrganizationSettings extends Resource {
-  static const String tfType = 'google_observability_organization_settings';
-
   GoogleObservabilityOrganizationSettings(
     super.localName, {
     TfArg<String>? defaultStorageLocation,
@@ -33,6 +31,8 @@ final class GoogleObservabilityOrganizationSettings extends Resource {
            'organization': organization,
          },
        );
+
+  static const String tfType = 'google_observability_organization_settings';
 
   @override
   Set<String> get sensitiveFields =>

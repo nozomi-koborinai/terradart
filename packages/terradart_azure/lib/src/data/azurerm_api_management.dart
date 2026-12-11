@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../api_management/azurerm_api_management.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermApiManagementSensitive = <String>{};
 /// Use this data source to access information about an existing API Management
 /// Service.
 final class DataAzurermApiManagement extends Data {
-  static const String tfType = 'azurerm_api_management';
-
   DataAzurermApiManagement(
     super.localName, {
     required TfArg<String> name,
@@ -31,13 +30,14 @@ final class DataAzurermApiManagement extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_api_management';
+
   @override
   Set<String> get sensitiveFields => _azurermApiManagementSensitive;
 
   /// A reference to the `azurerm_api_management` this data source reads, for
   /// arguments typed `RefTo<AzurermApiManagement>`.
-  RefTo<AzurermApiManagement> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermApiManagement> get ref => refAs<AzurermApiManagement>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

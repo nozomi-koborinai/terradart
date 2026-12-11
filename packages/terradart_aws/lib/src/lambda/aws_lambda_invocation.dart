@@ -26,8 +26,6 @@ extension type const LambdaInvocationLifecycleScope._(TfArg<String> _)
 
 /// Factory wrapper for `aws_lambda_invocation`.
 final class AwsLambdaInvocation extends Resource {
-  static const String tfType = 'aws_lambda_invocation';
-
   AwsLambdaInvocation(
     super.localName, {
     required RefTo<AwsLambdaFunction> functionName,
@@ -55,6 +53,8 @@ final class AwsLambdaInvocation extends Resource {
            'triggers': ?triggers,
          },
        );
+
+  static const String tfType = 'aws_lambda_invocation';
 
   @override
   Set<String> get sensitiveFields => _awsLambdaInvocationSensitive;

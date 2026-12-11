@@ -43,8 +43,6 @@ final class StorageTransferAgentPoolBandwidthLimit {
 /// );
 /// ```
 final class GoogleStorageTransferAgentPool extends Resource {
-  static const String tfType = 'google_storage_transfer_agent_pool';
-
   GoogleStorageTransferAgentPool(
     super.localName, {
     required TfArg<String> name,
@@ -67,6 +65,8 @@ final class GoogleStorageTransferAgentPool extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_storage_transfer_agent_pool';
 
   @override
   Set<String> get sensitiveFields => _googleStorageTransferAgentPoolSensitive;

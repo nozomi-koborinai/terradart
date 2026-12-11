@@ -93,8 +93,6 @@ final class ApiManagementWorkspaceCertificateSourceKeyVaultSecretId
 
 /// Factory wrapper for `azurerm_api_management_workspace_certificate`.
 final class AzurermApiManagementWorkspaceCertificate extends Resource {
-  static const String tfType = 'azurerm_api_management_workspace_certificate';
-
   AzurermApiManagementWorkspaceCertificate(
     super.localName, {
     required TfArg<String> apiManagementWorkspaceId,
@@ -116,6 +114,8 @@ final class AzurermApiManagementWorkspaceCertificate extends Resource {
            'user_assigned_identity_client_id': ?userAssignedIdentityClientId,
          },
        );
+
+  static const String tfType = 'azurerm_api_management_workspace_certificate';
 
   @override
   Set<String> get sensitiveFields =>

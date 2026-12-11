@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -13,8 +14,6 @@ const Set<String> _cloudflareWaitingRoomsSensitive = <String>{};
 ///
 /// - `Account Waiting Rooms Read`
 final class DataCloudflareWaitingRooms extends Data {
-  static const String tfType = 'cloudflare_waiting_rooms';
-
   DataCloudflareWaitingRooms(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -31,6 +30,8 @@ final class DataCloudflareWaitingRooms extends Data {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_waiting_rooms';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWaitingRoomsSensitive;

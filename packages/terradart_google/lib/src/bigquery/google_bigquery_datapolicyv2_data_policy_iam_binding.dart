@@ -44,9 +44,6 @@ final class BigqueryDatapolicyv2DataPolicyIamBindingCondition {
 /// [GoogleBigqueryDatapolicyv2DataPolicyIamMember] when adding one principal
 /// without touching existing bindings.
 final class GoogleBigqueryDatapolicyv2DataPolicyIamBinding extends Resource {
-  static const String tfType =
-      'google_bigquery_datapolicyv2_data_policy_iam_binding';
-
   GoogleBigqueryDatapolicyv2DataPolicyIamBinding(
     super.localName, {
     required RefTo<GoogleBigqueryDatapolicyv2DataPolicy> dataPolicy,
@@ -71,6 +68,9 @@ final class GoogleBigqueryDatapolicyv2DataPolicyIamBinding extends Resource {
            'project': ?(project ?? dataPolicy.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_bigquery_datapolicyv2_data_policy_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

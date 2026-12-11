@@ -174,8 +174,6 @@ extension type const DashboardGrafanaStartTlsPolicy._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_dashboard_grafana`.
 final class AzurermDashboardGrafana extends Resource {
-  static const String tfType = 'azurerm_dashboard_grafana';
-
   AzurermDashboardGrafana(
     super.localName, {
     TfArg<bool>? apiKeyEnabled,
@@ -223,6 +221,8 @@ final class AzurermDashboardGrafana extends Resource {
            if (smtp != null) 'smtp': TfArg.literal(smtp.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_dashboard_grafana';
 
   @override
   Set<String> get sensitiveFields => _azurermDashboardGrafanaSensitive;

@@ -49,8 +49,6 @@ final class SubscriptionCostManagementExportDataStorageLocation {
 
 /// Factory wrapper for `azurerm_subscription_cost_management_export`.
 final class AzurermSubscriptionCostManagementExport extends Resource {
-  static const String tfType = 'azurerm_subscription_cost_management_export';
-
   AzurermSubscriptionCostManagementExport(
     super.localName, {
     TfArg<bool>? active,
@@ -83,6 +81,8 @@ final class AzurermSubscriptionCostManagementExport extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'azurerm_subscription_cost_management_export';
 
   @override
   Set<String> get sensitiveFields =>

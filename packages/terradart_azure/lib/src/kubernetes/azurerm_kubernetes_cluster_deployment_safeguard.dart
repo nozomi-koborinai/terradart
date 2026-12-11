@@ -67,9 +67,6 @@ extension type const KubernetesClusterDeploymentSafeguardPodSecurityStandardsLev
 
 /// Factory wrapper for `azurerm_kubernetes_cluster_deployment_safeguard`.
 final class AzurermKubernetesClusterDeploymentSafeguard extends Resource {
-  static const String tfType =
-      'azurerm_kubernetes_cluster_deployment_safeguard';
-
   AzurermKubernetesClusterDeploymentSafeguard(
     super.localName, {
     TfArg<List<String>>? excludedNamespaces,
@@ -90,6 +87,9 @@ final class AzurermKubernetesClusterDeploymentSafeguard extends Resource {
            'pod_security_standards_level': ?podSecurityStandardsLevel,
          },
        );
+
+  static const String tfType =
+      'azurerm_kubernetes_cluster_deployment_safeguard';
 
   @override
   Set<String> get sensitiveFields =>

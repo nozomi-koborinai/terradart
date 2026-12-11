@@ -33,8 +33,6 @@ final class Route53domainsDelegationSignerRecordSigningAttributes {
 
 /// Factory wrapper for `aws_route53domains_delegation_signer_record`.
 final class AwsRoute53domainsDelegationSignerRecord extends Resource {
-  static const String tfType = 'aws_route53domains_delegation_signer_record';
-
   AwsRoute53domainsDelegationSignerRecord(
     super.localName, {
     required TfArg<String> domainName,
@@ -54,6 +52,8 @@ final class AwsRoute53domainsDelegationSignerRecord extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_route53domains_delegation_signer_record';
 
   @override
   Set<String> get sensitiveFields =>

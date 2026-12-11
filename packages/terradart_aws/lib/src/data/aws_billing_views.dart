@@ -7,8 +7,6 @@ const Set<String> _awsBillingViewsSensitive = <String>{};
 
 /// Factory wrapper for `aws_billing_views`.
 final class DataAwsBillingViews extends Data {
-  static const String tfType = 'aws_billing_views';
-
   DataAwsBillingViews(
     super.localName, {
     TfArg<List<String>>? billingViewTypes,
@@ -19,6 +17,8 @@ final class DataAwsBillingViews extends Data {
          terraformType: tfType,
          argMap: {'billing_view_types': ?billingViewTypes},
        );
+
+  static const String tfType = 'aws_billing_views';
 
   @override
   Set<String> get sensitiveFields => _awsBillingViewsSensitive;

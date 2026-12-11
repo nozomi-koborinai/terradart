@@ -9,8 +9,6 @@ const Set<String> _awsVpnGatewayAttachmentSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpn_gateway_attachment`.
 final class AwsVpnGatewayAttachment extends Resource {
-  static const String tfType = 'aws_vpn_gateway_attachment';
-
   AwsVpnGatewayAttachment(
     super.localName, {
     TfArg<String>? region,
@@ -28,6 +26,8 @@ final class AwsVpnGatewayAttachment extends Resource {
            'vpn_gateway_id': vpnGatewayId,
          },
        );
+
+  static const String tfType = 'aws_vpn_gateway_attachment';
 
   @override
   Set<String> get sensitiveFields => _awsVpnGatewayAttachmentSensitive;

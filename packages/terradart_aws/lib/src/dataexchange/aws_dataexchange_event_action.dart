@@ -131,8 +131,6 @@ final class DataexchangeEventActionRevisionPublished {
 
 /// Factory wrapper for `aws_dataexchange_event_action`.
 final class AwsDataexchangeEventAction extends Resource {
-  static const String tfType = 'aws_dataexchange_event_action';
-
   AwsDataexchangeEventAction(
     super.localName, {
     TfArg<String>? region,
@@ -152,6 +150,8 @@ final class AwsDataexchangeEventAction extends Resource {
              'event': TfArg.literal([for (final e in event) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_dataexchange_event_action';
 
   @override
   Set<String> get sensitiveFields => _awsDataexchangeEventActionSensitive;

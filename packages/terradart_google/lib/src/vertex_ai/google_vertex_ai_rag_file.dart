@@ -301,8 +301,6 @@ final class VertexAiRagFileFixedLengthChunking {
 /// able to read the source file. If the source file content already exists in
 /// the RagCorpus, the import is skipped by the API and resource creation fails.
 final class GoogleVertexAiRagFile extends Resource {
-  static const String tfType = 'google_vertex_ai_rag_file';
-
   GoogleVertexAiRagFile(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -336,6 +334,8 @@ final class GoogleVertexAiRagFile extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_vertex_ai_rag_file';
 
   @override
   Set<String> get sensitiveFields => _googleVertexAiRagFileSensitive;

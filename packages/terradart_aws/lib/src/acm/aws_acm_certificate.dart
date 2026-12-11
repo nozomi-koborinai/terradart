@@ -228,8 +228,6 @@ final class AcmCertificateValidationOption {
 
 /// Factory wrapper for `aws_acm_certificate`.
 final class AwsAcmCertificate extends Resource {
-  static const String tfType = 'aws_acm_certificate';
-
   AwsAcmCertificate(
     super.localName, {
     TfArg<String>? certificateAuthorityArn,
@@ -270,6 +268,8 @@ final class AwsAcmCertificate extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_acm_certificate';
 
   @override
   Set<String> get sensitiveFields => _awsAcmCertificateSensitive;

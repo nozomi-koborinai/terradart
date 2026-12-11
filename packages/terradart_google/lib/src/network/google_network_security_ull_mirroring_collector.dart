@@ -46,9 +46,6 @@ extension type const NetworkSecurityUllMirroringCollectorDeletionPolicy._(
 /// Set [engine] to `engine.name` and [forwardingRule] to a regional
 /// internal forwarding rule self-link receiving mirrored traffic.
 final class GoogleNetworkSecurityUllMirroringCollector extends Resource {
-  static const String tfType =
-      'google_network_security_ull_mirroring_collector';
-
   GoogleNetworkSecurityUllMirroringCollector(
     super.localName, {
     required TfArg<String> location,
@@ -74,6 +71,9 @@ final class GoogleNetworkSecurityUllMirroringCollector extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_network_security_ull_mirroring_collector';
 
   @override
   Set<String> get sensitiveFields =>

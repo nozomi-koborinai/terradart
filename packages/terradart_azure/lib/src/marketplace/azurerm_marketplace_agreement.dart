@@ -9,8 +9,6 @@ const Set<String> _azurermMarketplaceAgreementSensitive = <String>{};
 ///
 /// Allows accepting the Legal Terms for a Marketplace Image.
 final class AzurermMarketplaceAgreement extends Resource {
-  static const String tfType = 'azurerm_marketplace_agreement';
-
   AzurermMarketplaceAgreement(
     super.localName, {
     required TfArg<String> offer,
@@ -24,6 +22,8 @@ final class AzurermMarketplaceAgreement extends Resource {
          terraformType: tfType,
          argMap: {'offer': offer, 'plan': plan, 'publisher': publisher},
        );
+
+  static const String tfType = 'azurerm_marketplace_agreement';
 
   @override
   Set<String> get sensitiveFields => _azurermMarketplaceAgreementSensitive;

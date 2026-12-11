@@ -186,8 +186,6 @@ final class DataFactoryTriggerScheduleMonthly {
 ///
 /// Manages a Trigger Schedule inside an Azure Data Factory.
 final class AzurermDataFactoryTriggerSchedule extends Resource {
-  static const String tfType = 'azurerm_data_factory_trigger_schedule';
-
   AzurermDataFactoryTriggerSchedule(
     super.localName, {
     TfArg<bool>? activated,
@@ -225,6 +223,8 @@ final class AzurermDataFactoryTriggerSchedule extends Resource {
            if (schedule != null) 'schedule': TfArg.literal(schedule.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_trigger_schedule';
 
   @override
   Set<String> get sensitiveFields =>

@@ -92,8 +92,6 @@ final class DialogflowCxPlaybookLlmModelSettings {
 /// playbooks sit on the never_apply [GoogleDialogflowCxAgent] generative
 /// session path. **Never** wire into apply-smoke.
 final class GoogleDialogflowCxPlaybook extends Resource {
-  static const String tfType = 'google_dialogflow_cx_playbook';
-
   GoogleDialogflowCxPlaybook(
     super.localName, {
     required TfArg<String> displayName,
@@ -123,6 +121,8 @@ final class GoogleDialogflowCxPlaybook extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_dialogflow_cx_playbook';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowCxPlaybookSensitive;

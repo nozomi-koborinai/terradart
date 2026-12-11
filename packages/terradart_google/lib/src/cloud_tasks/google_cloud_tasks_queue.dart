@@ -353,8 +353,6 @@ final class CloudTasksQueueStackdriverLoggingConfig {
 ///
 /// A named resource to which messages are sent by publishers.
 final class GoogleCloudTasksQueue extends Resource {
-  static const String tfType = 'google_cloud_tasks_queue';
-
   GoogleCloudTasksQueue(
     super.localName, {
     required TfArg<String> name,
@@ -393,6 +391,8 @@ final class GoogleCloudTasksQueue extends Resource {
            'desired_state': ?desiredState,
          },
        );
+
+  static const String tfType = 'google_cloud_tasks_queue';
 
   @override
   Set<String> get sensitiveFields => _googleCloudTasksQueueSensitive;

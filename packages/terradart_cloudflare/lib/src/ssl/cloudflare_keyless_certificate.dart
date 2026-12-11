@@ -77,8 +77,6 @@ final class KeylessCertificateTunnel {
 /// Security Center Insights Write` - `Zone Security Insights Partner Assets
 /// Read` - `Zone Settings Read` - `Zone Settings Write` - `Zone Write`
 final class CloudflareKeylessCertificate extends Resource {
-  static const String tfType = 'cloudflare_keyless_certificate';
-
   CloudflareKeylessCertificate(
     super.localName, {
     KeylessCertificateBundleMethod? bundleMethod,
@@ -106,6 +104,8 @@ final class CloudflareKeylessCertificate extends Resource {
            if (tunnel != null) 'tunnel': TfArg.literal(tunnel.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_keyless_certificate';
 
   @override
   Set<String> get sensitiveFields => _cloudflareKeylessCertificateSensitive;

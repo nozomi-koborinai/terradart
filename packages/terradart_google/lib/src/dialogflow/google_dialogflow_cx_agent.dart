@@ -282,8 +282,6 @@ final class DialogflowCxAgentTextToSpeechSettings {
 ///
 /// Enable `dialogflow.googleapis.com` before apply.
 final class GoogleDialogflowCxAgent extends Resource {
-  static const String tfType = 'google_dialogflow_cx_agent';
-
   GoogleDialogflowCxAgent(
     super.localName, {
     required TfArg<String> displayName,
@@ -365,6 +363,8 @@ final class GoogleDialogflowCxAgent extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dialogflow_cx_agent';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowCxAgentSensitive;

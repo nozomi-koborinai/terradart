@@ -93,8 +93,6 @@ extension type const Pinpointsmsvoicev2PhoneNumberType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_pinpointsmsvoicev2_phone_number`.
 final class AwsPinpointsmsvoicev2PhoneNumber extends Resource {
-  static const String tfType = 'aws_pinpointsmsvoicev2_phone_number';
-
   AwsPinpointsmsvoicev2PhoneNumber(
     super.localName, {
     TfArg<bool>? deletionProtectionEnabled,
@@ -137,6 +135,8 @@ final class AwsPinpointsmsvoicev2PhoneNumber extends Resource {
            'wait_for_active': ?waitForActive,
          },
        );
+
+  static const String tfType = 'aws_pinpointsmsvoicev2_phone_number';
 
   @override
   Set<String> get sensitiveFields => _awsPinpointsmsvoicev2PhoneNumberSensitive;

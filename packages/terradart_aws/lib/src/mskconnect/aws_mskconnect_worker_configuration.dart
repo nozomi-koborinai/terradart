@@ -7,8 +7,6 @@ const Set<String> _awsMskconnectWorkerConfigurationSensitive = <String>{};
 
 /// Factory wrapper for `aws_mskconnect_worker_configuration`.
 final class AwsMskconnectWorkerConfiguration extends Resource {
-  static const String tfType = 'aws_mskconnect_worker_configuration';
-
   AwsMskconnectWorkerConfiguration(
     super.localName, {
     TfArg<String>? description,
@@ -30,6 +28,8 @@ final class AwsMskconnectWorkerConfiguration extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_mskconnect_worker_configuration';
 
   @override
   Set<String> get sensitiveFields => _awsMskconnectWorkerConfigurationSensitive;

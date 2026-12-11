@@ -68,8 +68,6 @@ final class AmplifyDomainAssociationSubDomain {
 
 /// Factory wrapper for `aws_amplify_domain_association`.
 final class AwsAmplifyDomainAssociation extends Resource {
-  static const String tfType = 'aws_amplify_domain_association';
-
   AwsAmplifyDomainAssociation(
     super.localName, {
     required TfArg<String> appId,
@@ -98,6 +96,8 @@ final class AwsAmplifyDomainAssociation extends Resource {
            'sub_domain': TfArg.literal([for (final e in subDomain) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_amplify_domain_association';
 
   @override
   Set<String> get sensitiveFields => _awsAmplifyDomainAssociationSensitive;

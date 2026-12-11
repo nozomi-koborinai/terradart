@@ -21,8 +21,6 @@ extension type const Ec2TransitGatewayConnectProtocol._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ec2_transit_gateway_connect`.
 final class AwsEc2TransitGatewayConnect extends Resource {
-  static const String tfType = 'aws_ec2_transit_gateway_connect';
-
   AwsEc2TransitGatewayConnect(
     super.localName, {
     Ec2TransitGatewayConnectProtocol? protocol,
@@ -50,6 +48,8 @@ final class AwsEc2TransitGatewayConnect extends Resource {
            'transport_attachment_id': transportAttachmentId,
          },
        );
+
+  static const String tfType = 'aws_ec2_transit_gateway_connect';
 
   @override
   Set<String> get sensitiveFields => _awsEc2TransitGatewayConnectSensitive;

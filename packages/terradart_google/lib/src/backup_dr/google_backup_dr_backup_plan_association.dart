@@ -19,8 +19,6 @@ const Set<String> _googleBackupDrBackupPlanAssociationSensitive = <String>{};
 ///
 /// Enable `backupdr.googleapis.com` via [GoogleProjectService] before apply.
 final class GoogleBackupDrBackupPlanAssociation extends Resource {
-  static const String tfType = 'google_backup_dr_backup_plan_association';
-
   GoogleBackupDrBackupPlanAssociation(
     super.localName, {
     required TfArg<String> backupPlanAssociationId,
@@ -46,6 +44,8 @@ final class GoogleBackupDrBackupPlanAssociation extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_backup_dr_backup_plan_association';
 
   @override
   Set<String> get sensitiveFields =>

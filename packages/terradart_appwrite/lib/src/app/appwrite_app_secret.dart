@@ -13,8 +13,6 @@ const Set<String> _appwriteAppSecretSensitive = <String>{'secret'};
 /// presents as its client_secret to the project's OAuth2 token endpoint.
 /// Destroying it revokes it.
 final class AppwriteAppSecret extends Resource {
-  static const String tfType = 'appwrite_app_secret';
-
   AppwriteAppSecret(
     super.localName, {
     required TfArg<String> appId,
@@ -27,6 +25,8 @@ final class AppwriteAppSecret extends Resource {
          terraformType: tfType,
          argMap: {'app_id': appId, 'project_id': ?projectId?.encodeAs('id')},
        );
+
+  static const String tfType = 'appwrite_app_secret';
 
   @override
   Set<String> get sensitiveFields => _appwriteAppSecretSensitive;

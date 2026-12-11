@@ -37,8 +37,6 @@ const Set<String> _googleVertexAiFeatureGroupFeatureSensitive = <String>{};
 /// );
 /// ```
 final class GoogleVertexAiFeatureGroupFeature extends Resource {
-  static const String tfType = 'google_vertex_ai_feature_group_feature';
-
   GoogleVertexAiFeatureGroupFeature(
     super.localName, {
     required RefTo<GoogleVertexAiFeatureGroup> featureGroup,
@@ -66,6 +64,8 @@ final class GoogleVertexAiFeatureGroupFeature extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_vertex_ai_feature_group_feature';
 
   @override
   Set<String> get sensitiveFields =>

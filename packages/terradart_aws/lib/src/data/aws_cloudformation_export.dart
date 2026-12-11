@@ -7,8 +7,6 @@ const Set<String> _awsCloudformationExportSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudformation_export`.
 final class DataAwsCloudformationExport extends Data {
-  static const String tfType = 'aws_cloudformation_export';
-
   DataAwsCloudformationExport(
     super.localName, {
     required TfArg<String> name,
@@ -17,6 +15,8 @@ final class DataAwsCloudformationExport extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name, 'region': ?region});
+
+  static const String tfType = 'aws_cloudformation_export';
 
   @override
   Set<String> get sensitiveFields => _awsCloudformationExportSensitive;

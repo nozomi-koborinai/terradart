@@ -21,8 +21,6 @@ extension type const SesReceiptFilterPolicy._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ses_receipt_filter`.
 final class AwsSesReceiptFilter extends Resource {
-  static const String tfType = 'aws_ses_receipt_filter';
-
   AwsSesReceiptFilter(
     super.localName, {
     required TfArg<String> cidr,
@@ -42,6 +40,8 @@ final class AwsSesReceiptFilter extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_ses_receipt_filter';
 
   @override
   Set<String> get sensitiveFields => _awsSesReceiptFilterSensitive;

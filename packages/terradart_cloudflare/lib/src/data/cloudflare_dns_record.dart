@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dns/cloudflare_dns_record.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -340,8 +341,6 @@ final class DataDnsRecordTag {
 ///
 /// - `DNS Read` - `DNS Write`
 final class DataCloudflareDnsRecord extends Data {
-  static const String tfType = 'cloudflare_dns_record';
-
   DataCloudflareDnsRecord(
     super.localName, {
     TfArg<String>? dnsRecordId,
@@ -361,13 +360,14 @@ final class DataCloudflareDnsRecord extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_dns_record';
+
   @override
   Set<String> get sensitiveFields => _cloudflareDnsRecordSensitive;
 
   /// A reference to the `cloudflare_dns_record` this data source reads, for
   /// arguments typed `RefTo<CloudflareDnsRecord>`.
-  RefTo<CloudflareDnsRecord> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareDnsRecord> get ref => refAs<CloudflareDnsRecord>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

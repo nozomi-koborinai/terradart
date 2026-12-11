@@ -27,8 +27,6 @@ final class PrivateDnsMxRecord {
 ///
 /// Enables you to manage DNS MX Records within Azure Private DNS.
 final class AzurermPrivateDnsMxRecord extends Resource {
-  static const String tfType = 'azurerm_private_dns_mx_record';
-
   AzurermPrivateDnsMxRecord(
     super.localName, {
     TfArg<String>? name,
@@ -50,6 +48,8 @@ final class AzurermPrivateDnsMxRecord extends Resource {
            'record': TfArg.literal([for (final e in record) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_private_dns_mx_record';
 
   @override
   Set<String> get sensitiveFields => _azurermPrivateDnsMxRecordSensitive;

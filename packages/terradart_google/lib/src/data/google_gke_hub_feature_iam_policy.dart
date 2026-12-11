@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../container/google_gke_hub_feature_iam_policy.dart';
 
 /// Sensitive field paths for `google_gke_hub_feature_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleGkeHubFeatureIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleGkeHubFeatureIamPolicy extends Data {
-  static const String tfType = 'google_gke_hub_feature_iam_policy';
-
   DataGoogleGkeHubFeatureIamPolicy(
     super.localName, {
     TfArg<String>? location,
@@ -26,13 +25,15 @@ final class DataGoogleGkeHubFeatureIamPolicy extends Data {
          argMap: {'location': ?location, 'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_gke_hub_feature_iam_policy';
+
   @override
   Set<String> get sensitiveFields => _googleGkeHubFeatureIamPolicySensitive;
 
   /// A reference to the `google_gke_hub_feature_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleGkeHubFeatureIamPolicy>`.
   RefTo<GoogleGkeHubFeatureIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleGkeHubFeatureIamPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

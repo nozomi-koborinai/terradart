@@ -7,8 +7,6 @@ const Set<String> _awsEc2ManagedPrefixListEntrySensitive = <String>{};
 
 /// Factory wrapper for `aws_ec2_managed_prefix_list_entry`.
 final class AwsEc2ManagedPrefixListEntry extends Resource {
-  static const String tfType = 'aws_ec2_managed_prefix_list_entry';
-
   AwsEc2ManagedPrefixListEntry(
     super.localName, {
     required TfArg<String> cidr,
@@ -28,6 +26,8 @@ final class AwsEc2ManagedPrefixListEntry extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_ec2_managed_prefix_list_entry';
 
   @override
   Set<String> get sensitiveFields => _awsEc2ManagedPrefixListEntrySensitive;

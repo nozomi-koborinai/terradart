@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../container_registry/azurerm_container_registry_scope_map.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermContainerRegistryScopeMapSensitive = <String>{};
 /// Use this data source to access information about an existing Container
 /// Registry scope map.
 final class DataAzurermContainerRegistryScopeMap extends Data {
-  static const String tfType = 'azurerm_container_registry_scope_map';
-
   DataAzurermContainerRegistryScopeMap(
     super.localName, {
     required TfArg<String> containerRegistryName,
@@ -31,13 +30,15 @@ final class DataAzurermContainerRegistryScopeMap extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_container_registry_scope_map';
+
   @override
   Set<String> get sensitiveFields => _azurermContainerRegistryScopeMapSensitive;
 
   /// A reference to the `azurerm_container_registry_scope_map` this data source reads, for
   /// arguments typed `RefTo<AzurermContainerRegistryScopeMap>`.
   RefTo<AzurermContainerRegistryScopeMap> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermContainerRegistryScopeMap>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../quicksight/aws_quicksight_user.dart';
 
 /// Sensitive field paths for `aws_quicksight_user`.
@@ -8,8 +9,6 @@ const Set<String> _awsQuicksightUserSensitive = <String>{};
 
 /// Factory wrapper for `aws_quicksight_user`.
 final class DataAwsQuicksightUser extends Data {
-  static const String tfType = 'aws_quicksight_user';
-
   DataAwsQuicksightUser(
     super.localName, {
     TfArg<String>? awsAccountId,
@@ -29,13 +28,14 @@ final class DataAwsQuicksightUser extends Data {
          },
        );
 
+  static const String tfType = 'aws_quicksight_user';
+
   @override
   Set<String> get sensitiveFields => _awsQuicksightUserSensitive;
 
   /// A reference to the `aws_quicksight_user` this data source reads, for
   /// arguments typed `RefTo<AwsQuicksightUser>`.
-  RefTo<AwsQuicksightUser> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsQuicksightUser> get ref => refAs<AwsQuicksightUser>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

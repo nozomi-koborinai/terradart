@@ -2,7 +2,6 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show GoogleStorageBucket;
 
@@ -727,8 +726,6 @@ final class OsConfigGuestPoliciesUpdateStepsFileExec {
 /// including packages to install or remove, package repository configurations,
 /// and software to install.
 final class GoogleOsConfigGuestPolicies extends Resource {
-  static const String tfType = 'google_os_config_guest_policies';
-
   GoogleOsConfigGuestPolicies(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -763,6 +760,8 @@ final class GoogleOsConfigGuestPolicies extends Resource {
              'recipes': TfArg.literal([for (final e in recipes) e.encode()]),
          },
        );
+
+  static const String tfType = 'google_os_config_guest_policies';
 
   @override
   Set<String> get sensitiveFields => _googleOsConfigGuestPoliciesSensitive;

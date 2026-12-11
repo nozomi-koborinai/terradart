@@ -40,8 +40,6 @@ final class ApiGatewayDocumentationPartLocation {
 
 /// Factory wrapper for `aws_api_gateway_documentation_part`.
 final class AwsApiGatewayDocumentationPart extends Resource {
-  static const String tfType = 'aws_api_gateway_documentation_part';
-
   AwsApiGatewayDocumentationPart(
     super.localName, {
     required TfArg<String> properties,
@@ -61,6 +59,8 @@ final class AwsApiGatewayDocumentationPart extends Resource {
            'location': TfArg.literal(location.encode()),
          },
        );
+
+  static const String tfType = 'aws_api_gateway_documentation_part';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewayDocumentationPartSensitive;

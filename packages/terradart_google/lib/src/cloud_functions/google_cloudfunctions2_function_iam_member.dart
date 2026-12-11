@@ -36,8 +36,6 @@ final class Cloudfunctions2FunctionIamMemberCondition {
 
 /// Factory wrapper for `google_cloudfunctions2_function_iam_member`.
 final class GoogleCloudfunctions2FunctionIamMember extends Resource {
-  static const String tfType = 'google_cloudfunctions2_function_iam_member';
-
   GoogleCloudfunctions2FunctionIamMember(
     super.localName, {
     required RefTo<GoogleCloudfunctions2Function> function,
@@ -62,6 +60,8 @@ final class GoogleCloudfunctions2FunctionIamMember extends Resource {
            'project': ?(project ?? function.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_cloudfunctions2_function_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

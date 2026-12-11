@@ -41,8 +41,6 @@ final class BigqueryDatasetIamBindingCondition {
 /// [GoogleBigqueryDatasetIamMember] when adding one principal without
 /// touching existing bindings.
 final class GoogleBigqueryDatasetIamBinding extends Resource {
-  static const String tfType = 'google_bigquery_dataset_iam_binding';
-
   GoogleBigqueryDatasetIamBinding(
     super.localName, {
     required RefTo<GoogleBigqueryDataset> dataset,
@@ -65,6 +63,8 @@ final class GoogleBigqueryDatasetIamBinding extends Resource {
            'project': ?(project ?? dataset.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_bigquery_dataset_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleBigqueryDatasetIamBindingSensitive;

@@ -10,9 +10,6 @@ _awsOrganizationsOrganizationalUnitDescendantOrganizationalUnitsSensitive =
 /// Factory wrapper for `aws_organizations_organizational_unit_descendant_organizational_units`.
 final class DataAwsOrganizationsOrganizationalUnitDescendantOrganizationalUnits
     extends Data {
-  static const String tfType =
-      'aws_organizations_organizational_unit_descendant_organizational_units';
-
   DataAwsOrganizationsOrganizationalUnitDescendantOrganizationalUnits(
     super.localName, {
     required TfArg<String> parentId,
@@ -20,6 +17,9 @@ final class DataAwsOrganizationsOrganizationalUnitDescendantOrganizationalUnits
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'parent_id': parentId});
+
+  static const String tfType =
+      'aws_organizations_organizational_unit_descendant_organizational_units';
 
   @override
   Set<String> get sensitiveFields =>

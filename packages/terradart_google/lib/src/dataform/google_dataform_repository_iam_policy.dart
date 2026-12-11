@@ -16,8 +16,6 @@ const Set<String> _googleDataformRepositoryIamPolicySensitive = <String>{};
 /// outside Terraform. Prefer [GoogleDataformRepositoryIamMember] for
 /// single-principal grants.
 final class GoogleDataformRepositoryIamPolicy extends Resource {
-  static const String tfType = 'google_dataform_repository_iam_policy';
-
   GoogleDataformRepositoryIamPolicy(
     super.localName, {
     required RefTo<GoogleDataformRepository> repository,
@@ -37,6 +35,8 @@ final class GoogleDataformRepositoryIamPolicy extends Resource {
            'project': ?(project ?? repository.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataform_repository_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

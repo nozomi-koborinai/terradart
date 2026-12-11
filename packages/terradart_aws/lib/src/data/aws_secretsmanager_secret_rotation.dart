@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../secretsmanager/aws_secretsmanager_secret_rotation.dart';
 
 /// Sensitive field paths for `aws_secretsmanager_secret_rotation`.
@@ -8,8 +9,6 @@ const Set<String> _awsSecretsmanagerSecretRotationSensitive = <String>{};
 
 /// Factory wrapper for `aws_secretsmanager_secret_rotation`.
 final class DataAwsSecretsmanagerSecretRotation extends Data {
-  static const String tfType = 'aws_secretsmanager_secret_rotation';
-
   DataAwsSecretsmanagerSecretRotation(
     super.localName, {
     TfArg<String>? region,
@@ -22,13 +21,15 @@ final class DataAwsSecretsmanagerSecretRotation extends Data {
          argMap: {'region': ?region, 'secret_id': secretId},
        );
 
+  static const String tfType = 'aws_secretsmanager_secret_rotation';
+
   @override
   Set<String> get sensitiveFields => _awsSecretsmanagerSecretRotationSensitive;
 
   /// A reference to the `aws_secretsmanager_secret_rotation` this data source reads, for
   /// arguments typed `RefTo<AwsSecretsmanagerSecretRotation>`.
   RefTo<AwsSecretsmanagerSecretRotation> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsSecretsmanagerSecretRotation>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

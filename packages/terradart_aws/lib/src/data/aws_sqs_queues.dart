@@ -7,8 +7,6 @@ const Set<String> _awsSqsQueuesSensitive = <String>{};
 
 /// Factory wrapper for `aws_sqs_queues`.
 final class DataAwsSqsQueues extends Data {
-  static const String tfType = 'aws_sqs_queues';
-
   DataAwsSqsQueues(
     super.localName, {
     TfArg<String>? queueNamePrefix,
@@ -20,6 +18,8 @@ final class DataAwsSqsQueues extends Data {
          terraformType: tfType,
          argMap: {'queue_name_prefix': ?queueNamePrefix, 'region': ?region},
        );
+
+  static const String tfType = 'aws_sqs_queues';
 
   @override
   Set<String> get sensitiveFields => _awsSqsQueuesSensitive;

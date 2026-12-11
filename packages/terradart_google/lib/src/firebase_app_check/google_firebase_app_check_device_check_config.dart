@@ -53,8 +53,6 @@ const Set<String> _googleFirebaseAppCheckDeviceCheckConfigSensitive = <String>{
 ///
 /// No nested blocks aside from the meta-arg `timeouts`.
 final class GoogleFirebaseAppCheckDeviceCheckConfig extends Resource {
-  static const String tfType = 'google_firebase_app_check_device_check_config';
-
   GoogleFirebaseAppCheckDeviceCheckConfig(
     super.localName, {
     required TfArg<String> appId,
@@ -76,6 +74,8 @@ final class GoogleFirebaseAppCheckDeviceCheckConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_firebase_app_check_device_check_config';
 
   @override
   Set<String> get sensitiveFields =>

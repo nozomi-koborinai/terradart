@@ -7,8 +7,6 @@ const Set<String> _awsWafregionalRegexPatternSetSensitive = <String>{};
 
 /// Factory wrapper for `aws_wafregional_regex_pattern_set`.
 final class AwsWafregionalRegexPatternSet extends Resource {
-  static const String tfType = 'aws_wafregional_regex_pattern_set';
-
   AwsWafregionalRegexPatternSet(
     super.localName, {
     required TfArg<String> name,
@@ -26,6 +24,8 @@ final class AwsWafregionalRegexPatternSet extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_wafregional_regex_pattern_set';
 
   @override
   Set<String> get sensitiveFields => _awsWafregionalRegexPatternSetSensitive;

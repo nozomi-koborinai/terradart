@@ -37,8 +37,6 @@ extension type const NetworkSecurityPerimeterAssociationAccessMode._(
 
 /// Factory wrapper for `azurerm_network_security_perimeter_association`.
 final class AzurermNetworkSecurityPerimeterAssociation extends Resource {
-  static const String tfType = 'azurerm_network_security_perimeter_association';
-
   AzurermNetworkSecurityPerimeterAssociation(
     super.localName, {
     required NetworkSecurityPerimeterAssociationAccessMode accessMode,
@@ -59,6 +57,8 @@ final class AzurermNetworkSecurityPerimeterAssociation extends Resource {
            'resource_id': resourceId,
          },
        );
+
+  static const String tfType = 'azurerm_network_security_perimeter_association';
 
   @override
   Set<String> get sensitiveFields =>

@@ -11,8 +11,6 @@ const Set<String> _azurermAutomationVariableObjectSensitive = <String>{};
 ///
 /// Manages an object variable in Azure Automation.
 final class AzurermAutomationVariableObject extends Resource {
-  static const String tfType = 'azurerm_automation_variable_object';
-
   AzurermAutomationVariableObject(
     super.localName, {
     required TfArg<String> automationAccountName,
@@ -36,6 +34,8 @@ final class AzurermAutomationVariableObject extends Resource {
            'value': ?value,
          },
        );
+
+  static const String tfType = 'azurerm_automation_variable_object';
 
   @override
   Set<String> get sensitiveFields => _azurermAutomationVariableObjectSensitive;

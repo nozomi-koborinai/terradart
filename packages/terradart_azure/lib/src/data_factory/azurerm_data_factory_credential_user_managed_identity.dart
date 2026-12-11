@@ -8,9 +8,6 @@ const Set<String> _azurermDataFactoryCredentialUserManagedIdentitySensitive =
 
 /// Factory wrapper for `azurerm_data_factory_credential_user_managed_identity`.
 final class AzurermDataFactoryCredentialUserManagedIdentity extends Resource {
-  static const String tfType =
-      'azurerm_data_factory_credential_user_managed_identity';
-
   AzurermDataFactoryCredentialUserManagedIdentity(
     super.localName, {
     TfArg<List<String>>? annotations,
@@ -32,6 +29,9 @@ final class AzurermDataFactoryCredentialUserManagedIdentity extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType =
+      'azurerm_data_factory_credential_user_managed_identity';
 
   @override
   Set<String> get sensitiveFields =>

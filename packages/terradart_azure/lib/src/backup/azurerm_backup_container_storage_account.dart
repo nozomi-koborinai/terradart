@@ -18,8 +18,6 @@ const Set<String> _azurermBackupContainerStorageAccountSensitive = <String>{};
 /// Storage Account can be backed up using the
 /// `azurerm_backup_protected_file_share` resource.
 final class AzurermBackupContainerStorageAccount extends Resource {
-  static const String tfType = 'azurerm_backup_container_storage_account';
-
   AzurermBackupContainerStorageAccount(
     super.localName, {
     required TfArg<String> recoveryVaultName,
@@ -37,6 +35,8 @@ final class AzurermBackupContainerStorageAccount extends Resource {
            'storage_account_id': storageAccountId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'azurerm_backup_container_storage_account';
 
   @override
   Set<String> get sensitiveFields =>

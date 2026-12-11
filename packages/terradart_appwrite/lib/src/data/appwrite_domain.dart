@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../domain/appwrite_domain.dart';
 
 /// Sensitive field paths for `appwrite_domain`.
@@ -12,8 +13,6 @@ const Set<String> _appwriteDomainSensitive = <String>{};
 /// manage the DNS records of a domain that Terraform does not own, such as one
 /// bought through the Console.
 final class DataAppwriteDomain extends Data {
-  static const String tfType = 'appwrite_domain';
-
   DataAppwriteDomain(
     super.localName, {
     TfArg<String>? domain,
@@ -26,13 +25,14 @@ final class DataAppwriteDomain extends Data {
          argMap: {'domain': ?domain, 'organization_id': ?organizationId},
        );
 
+  static const String tfType = 'appwrite_domain';
+
   @override
   Set<String> get sensitiveFields => _appwriteDomainSensitive;
 
   /// A reference to the `appwrite_domain` this data source reads, for
   /// arguments typed `RefTo<AppwriteDomain>`.
-  RefTo<AppwriteDomain> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AppwriteDomain> get ref => refAs<AppwriteDomain>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

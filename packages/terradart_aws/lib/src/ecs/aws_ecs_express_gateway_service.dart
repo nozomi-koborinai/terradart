@@ -135,8 +135,6 @@ final class EcsExpressGatewayServiceSecret {
 
 /// Factory wrapper for `aws_ecs_express_gateway_service`.
 final class AwsEcsExpressGatewayService extends Resource {
-  static const String tfType = 'aws_ecs_express_gateway_service';
-
   AwsEcsExpressGatewayService(
     super.localName, {
     RefTo<AwsEcsCluster>? cluster,
@@ -181,6 +179,8 @@ final class AwsEcsExpressGatewayService extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_ecs_express_gateway_service';
 
   @override
   Set<String> get sensitiveFields => _awsEcsExpressGatewayServiceSensitive;

@@ -14,8 +14,6 @@ const Set<String> _googleLoggingOrganizationExclusionSensitive = <String>{};
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleLoggingOrganizationExclusion extends Resource {
-  static const String tfType = 'google_logging_organization_exclusion';
-
   GoogleLoggingOrganizationExclusion(
     super.localName, {
     TfArg<String>? description,
@@ -37,6 +35,8 @@ final class GoogleLoggingOrganizationExclusion extends Resource {
            'org_id': orgId,
          },
        );
+
+  static const String tfType = 'google_logging_organization_exclusion';
 
   @override
   Set<String> get sensitiveFields =>

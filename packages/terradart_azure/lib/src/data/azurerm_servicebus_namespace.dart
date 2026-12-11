@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../servicebus/azurerm_servicebus_namespace.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../servicebus/azurerm_servicebus_namespace.dart';
 
 /// Sensitive field paths for `azurerm_servicebus_namespace`.
 const Set<String> _azurermServicebusNamespaceSensitive = <String>{
@@ -17,8 +18,6 @@ const Set<String> _azurermServicebusNamespaceSensitive = <String>{
 /// Use this data source to access information about an existing ServiceBus
 /// Namespace.
 final class DataAzurermServicebusNamespace extends Data {
-  static const String tfType = 'azurerm_servicebus_namespace';
-
   DataAzurermServicebusNamespace(
     super.localName, {
     required TfArg<String> name,
@@ -34,13 +33,15 @@ final class DataAzurermServicebusNamespace extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_servicebus_namespace';
+
   @override
   Set<String> get sensitiveFields => _azurermServicebusNamespaceSensitive;
 
   /// A reference to the `azurerm_servicebus_namespace` this data source reads, for
   /// arguments typed `RefTo<AzurermServicebusNamespace>`.
   RefTo<AzurermServicebusNamespace> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermServicebusNamespace>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -10,8 +10,6 @@ const Set<String> _googleAgentRegistryMcpServerSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleAgentRegistryMcpServer extends Data {
-  static const String tfType = 'google_agent_registry_mcp_server';
-
   DataGoogleAgentRegistryMcpServer(
     super.localName, {
     TfArg<String>? filter,
@@ -30,6 +28,8 @@ final class DataGoogleAgentRegistryMcpServer extends Data {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_agent_registry_mcp_server';
 
   @override
   Set<String> get sensitiveFields => _googleAgentRegistryMcpServerSensitive;

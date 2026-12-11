@@ -262,8 +262,6 @@ final class ContainerAzureClusterNetworking {
 /// apply. [authorization], [controlPlane], [fleet], and [networking] are
 /// required.
 final class GoogleContainerAzureCluster extends Resource {
-  static const String tfType = 'google_container_azure_cluster';
-
   GoogleContainerAzureCluster(
     super.localName, {
     required TfArg<String> name,
@@ -305,6 +303,8 @@ final class GoogleContainerAzureCluster extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_container_azure_cluster';
 
   @override
   Set<String> get sensitiveFields => _googleContainerAzureClusterSensitive;

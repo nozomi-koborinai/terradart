@@ -7,8 +7,6 @@ const Set<String> _azurermDevCenterGallerySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_dev_center_gallery`.
 final class AzurermDevCenterGallery extends Resource {
-  static const String tfType = 'azurerm_dev_center_gallery';
-
   AzurermDevCenterGallery(
     super.localName, {
     required TfArg<String> devCenterId,
@@ -26,6 +24,8 @@ final class AzurermDevCenterGallery extends Resource {
            'shared_gallery_id': sharedGalleryId,
          },
        );
+
+  static const String tfType = 'azurerm_dev_center_gallery';
 
   @override
   Set<String> get sensitiveFields => _azurermDevCenterGallerySensitive;

@@ -53,8 +53,6 @@ final class SesConfigurationSetTrackingOptions {
 
 /// Factory wrapper for `aws_ses_configuration_set`.
 final class AwsSesConfigurationSet extends Resource {
-  static const String tfType = 'aws_ses_configuration_set';
-
   AwsSesConfigurationSet(
     super.localName, {
     required TfArg<String> name,
@@ -80,6 +78,8 @@ final class AwsSesConfigurationSet extends Resource {
              'tracking_options': TfArg.literal(trackingOptions.encode()),
          },
        );
+
+  static const String tfType = 'aws_ses_configuration_set';
 
   @override
   Set<String> get sensitiveFields => _awsSesConfigurationSetSensitive;

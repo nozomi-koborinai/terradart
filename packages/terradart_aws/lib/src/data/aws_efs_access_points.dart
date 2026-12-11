@@ -7,8 +7,6 @@ const Set<String> _awsEfsAccessPointsSensitive = <String>{};
 
 /// Factory wrapper for `aws_efs_access_points`.
 final class DataAwsEfsAccessPoints extends Data {
-  static const String tfType = 'aws_efs_access_points';
-
   DataAwsEfsAccessPoints(
     super.localName, {
     required TfArg<String> fileSystemId,
@@ -20,6 +18,8 @@ final class DataAwsEfsAccessPoints extends Data {
          terraformType: tfType,
          argMap: {'file_system_id': fileSystemId, 'region': ?region},
        );
+
+  static const String tfType = 'aws_efs_access_points';
 
   @override
   Set<String> get sensitiveFields => _awsEfsAccessPointsSensitive;

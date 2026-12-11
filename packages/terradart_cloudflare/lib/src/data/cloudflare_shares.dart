@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_shares`.
@@ -100,8 +101,6 @@ extension type const DataSharesTargetType._(TfArg<String> _)
 ///
 /// - `Resource Sharing Read`
 final class DataCloudflareShares extends Data {
-  static const String tfType = 'cloudflare_shares';
-
   DataCloudflareShares(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -136,6 +135,8 @@ final class DataCloudflareShares extends Data {
            'target_type': ?targetType,
          },
        );
+
+  static const String tfType = 'cloudflare_shares';
 
   @override
   Set<String> get sensitiveFields => _cloudflareSharesSensitive;

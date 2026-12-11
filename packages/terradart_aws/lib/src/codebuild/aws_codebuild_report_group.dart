@@ -114,8 +114,6 @@ extension type const CodebuildReportGroupPackaging._(TfArg<String> _)
 
 /// Factory wrapper for `aws_codebuild_report_group`.
 final class AwsCodebuildReportGroup extends Resource {
-  static const String tfType = 'aws_codebuild_report_group';
-
   AwsCodebuildReportGroup(
     super.localName, {
     TfArg<bool>? deleteReports,
@@ -139,6 +137,8 @@ final class AwsCodebuildReportGroup extends Resource {
            'export_config': TfArg.literal(exportConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_codebuild_report_group';
 
   @override
   Set<String> get sensitiveFields => _awsCodebuildReportGroupSensitive;

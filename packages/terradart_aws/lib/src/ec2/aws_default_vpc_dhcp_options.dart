@@ -7,8 +7,6 @@ const Set<String> _awsDefaultVpcDhcpOptionsSensitive = <String>{};
 
 /// Factory wrapper for `aws_default_vpc_dhcp_options`.
 final class AwsDefaultVpcDhcpOptions extends Resource {
-  static const String tfType = 'aws_default_vpc_dhcp_options';
-
   AwsDefaultVpcDhcpOptions(
     super.localName, {
     TfArg<String>? ownerId,
@@ -22,6 +20,8 @@ final class AwsDefaultVpcDhcpOptions extends Resource {
          terraformType: tfType,
          argMap: {'owner_id': ?ownerId, 'region': ?region, 'tags': ?tags},
        );
+
+  static const String tfType = 'aws_default_vpc_dhcp_options';
 
   @override
   Set<String> get sensitiveFields => _awsDefaultVpcDhcpOptionsSensitive;

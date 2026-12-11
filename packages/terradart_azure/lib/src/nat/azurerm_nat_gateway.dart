@@ -25,8 +25,6 @@ extension type const NatGatewaySkuName._(TfArg<String> _)
 ///
 /// Manages an Azure NAT Gateway.
 final class AzurermNatGateway extends Resource {
-  static const String tfType = 'azurerm_nat_gateway';
-
   AzurermNatGateway(
     super.localName, {
     TfArg<num>? idleTimeoutInMinutes,
@@ -52,6 +50,8 @@ final class AzurermNatGateway extends Resource {
            'zones': ?zones,
          },
        );
+
+  static const String tfType = 'azurerm_nat_gateway';
 
   @override
   Set<String> get sensitiveFields => _azurermNatGatewaySensitive;

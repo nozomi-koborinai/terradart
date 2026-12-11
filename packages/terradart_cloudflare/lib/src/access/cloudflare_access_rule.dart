@@ -75,8 +75,6 @@ extension type const AccessRuleTarget._(TfArg<String> _)
 /// - `Account Firewall Access Rules Read` - `Account Firewall Access Rules
 /// Write`
 final class CloudflareAccessRule extends Resource {
-  static const String tfType = 'cloudflare_access_rule';
-
   CloudflareAccessRule(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -98,6 +96,8 @@ final class CloudflareAccessRule extends Resource {
            'configuration': TfArg.literal(configuration.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_access_rule';
 
   @override
   Set<String> get sensitiveFields => _cloudflareAccessRuleSensitive;

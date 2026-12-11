@@ -105,9 +105,6 @@ final class ApigeeKeystoresAliasesSelfSignedCertSubjectAlternativeDnsNames {
 /// [GoogleApigeeEnvironment] / [GoogleApigeeEnvKeystore]. Debt-only on
 /// `terradart-validate`. **Never** wire into apply-smoke.
 final class GoogleApigeeKeystoresAliasesSelfSignedCert extends Resource {
-  static const String tfType =
-      'google_apigee_keystores_aliases_self_signed_cert';
-
   GoogleApigeeKeystoresAliasesSelfSignedCert(
     super.localName, {
     required TfArg<String> alias,
@@ -143,6 +140,9 @@ final class GoogleApigeeKeystoresAliasesSelfSignedCert extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType =
+      'google_apigee_keystores_aliases_self_signed_cert';
 
   @override
   Set<String> get sensitiveFields =>

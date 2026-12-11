@@ -88,8 +88,6 @@ extension type const AppmeshMeshIpPreference._(TfArg<String> _)
 
 /// Factory wrapper for `aws_appmesh_mesh`.
 final class AwsAppmeshMesh extends Resource {
-  static const String tfType = 'aws_appmesh_mesh';
-
   AwsAppmeshMesh(
     super.localName, {
     required TfArg<String> name,
@@ -109,6 +107,8 @@ final class AwsAppmeshMesh extends Resource {
            if (spec != null) 'spec': TfArg.literal(spec.encode()),
          },
        );
+
+  static const String tfType = 'aws_appmesh_mesh';
 
   @override
   Set<String> get sensitiveFields => _awsAppmeshMeshSensitive;

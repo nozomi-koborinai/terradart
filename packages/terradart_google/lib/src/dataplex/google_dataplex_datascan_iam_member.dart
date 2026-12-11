@@ -35,8 +35,6 @@ final class DataplexDatascanIamMemberCondition {
 
 /// Factory wrapper for `google_dataplex_datascan_iam_member`.
 final class GoogleDataplexDatascanIamMember extends Resource {
-  static const String tfType = 'google_dataplex_datascan_iam_member';
-
   GoogleDataplexDatascanIamMember(
     super.localName, {
     required RefTo<GoogleDataplexDatascan> dataScan,
@@ -61,6 +59,8 @@ final class GoogleDataplexDatascanIamMember extends Resource {
            'project': ?(project ?? dataScan.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataplex_datascan_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexDatascanIamMemberSensitive;

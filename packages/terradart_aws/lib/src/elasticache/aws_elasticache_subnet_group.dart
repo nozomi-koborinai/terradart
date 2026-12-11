@@ -9,8 +9,6 @@ const Set<String> _awsElasticacheSubnetGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_elasticache_subnet_group`.
 final class AwsElasticacheSubnetGroup extends Resource {
-  static const String tfType = 'aws_elasticache_subnet_group';
-
   AwsElasticacheSubnetGroup(
     super.localName, {
     TfArg<String>? description,
@@ -32,6 +30,8 @@ final class AwsElasticacheSubnetGroup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_elasticache_subnet_group';
 
   @override
   Set<String> get sensitiveFields => _awsElasticacheSubnetGroupSensitive;

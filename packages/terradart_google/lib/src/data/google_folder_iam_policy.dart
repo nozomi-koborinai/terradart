@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../folder/google_folder_iam_policy.dart';
 
 /// Sensitive field paths for `google_folder_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleFolderIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleFolderIamPolicy extends Data {
-  static const String tfType = 'google_folder_iam_policy';
-
   DataGoogleFolderIamPolicy(
     super.localName, {
     required TfArg<String> folder,
@@ -21,13 +20,14 @@ final class DataGoogleFolderIamPolicy extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'folder': folder});
 
+  static const String tfType = 'google_folder_iam_policy';
+
   @override
   Set<String> get sensitiveFields => _googleFolderIamPolicySensitive;
 
   /// A reference to the `google_folder_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleFolderIamPolicy>`.
-  RefTo<GoogleFolderIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleFolderIamPolicy> get ref => refAs<GoogleFolderIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -56,8 +56,6 @@ final class NetappVolumeBucketKeyVault {
 
 /// Factory wrapper for `azurerm_netapp_volume_bucket`.
 final class AzurermNetappVolumeBucket extends Resource {
-  static const String tfType = 'azurerm_netapp_volume_bucket';
-
   AzurermNetappVolumeBucket(
     super.localName, {
     TfArg<String>? fileSystemCifsUsername,
@@ -84,6 +82,8 @@ final class AzurermNetappVolumeBucket extends Resource {
            if (keyVault != null) 'key_vault': TfArg.literal(keyVault.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_netapp_volume_bucket';
 
   @override
   Set<String> get sensitiveFields => _azurermNetappVolumeBucketSensitive;

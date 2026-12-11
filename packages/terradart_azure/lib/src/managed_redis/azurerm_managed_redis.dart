@@ -572,8 +572,6 @@ final class ManagedRedisIdentity {
 
 /// Factory wrapper for `azurerm_managed_redis`.
 final class AzurermManagedRedis extends Resource {
-  static const String tfType = 'azurerm_managed_redis';
-
   AzurermManagedRedis(
     super.localName, {
     TfArg<bool>? highAvailabilityEnabled,
@@ -607,6 +605,8 @@ final class AzurermManagedRedis extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_managed_redis';
 
   @override
   Set<String> get sensitiveFields => _azurermManagedRedisSensitive;

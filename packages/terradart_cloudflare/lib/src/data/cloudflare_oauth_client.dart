@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../account/cloudflare_oauth_client.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../account/cloudflare_oauth_client.dart';
 
 /// Sensitive field paths for `cloudflare_oauth_client`.
 const Set<String> _cloudflareOauthClientSensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _cloudflareOauthClientSensitive = <String>{};
 ///
 /// - `OAuth Client Read`
 final class DataCloudflareOauthClient extends Data {
-  static const String tfType = 'cloudflare_oauth_client';
-
   DataCloudflareOauthClient(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -30,13 +29,14 @@ final class DataCloudflareOauthClient extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_oauth_client';
+
   @override
   Set<String> get sensitiveFields => _cloudflareOauthClientSensitive;
 
   /// A reference to the `cloudflare_oauth_client` this data source reads, for
   /// arguments typed `RefTo<CloudflareOauthClient>`.
-  RefTo<CloudflareOauthClient> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareOauthClient> get ref => refAs<CloudflareOauthClient>();
 
   /// Reference to `allowed_cors_origins` attribute.
   TfRef<List<String>> get allowedCorsOrigins =>

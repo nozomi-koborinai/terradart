@@ -7,8 +7,6 @@ const Set<String> _azurermStorageMoverAgentSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_storage_mover_agent`.
 final class AzurermStorageMoverAgent extends Resource {
-  static const String tfType = 'azurerm_storage_mover_agent';
-
   AzurermStorageMoverAgent(
     super.localName, {
     required TfArg<String> arcVirtualMachineId,
@@ -30,6 +28,8 @@ final class AzurermStorageMoverAgent extends Resource {
            'storage_mover_id': storageMoverId,
          },
        );
+
+  static const String tfType = 'azurerm_storage_mover_agent';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageMoverAgentSensitive;

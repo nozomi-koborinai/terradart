@@ -7,8 +7,6 @@ const Set<String> _awsIamRolesSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_roles`.
 final class DataAwsIamRoles extends Data {
-  static const String tfType = 'aws_iam_roles';
-
   DataAwsIamRoles(
     super.localName, {
     TfArg<String>? nameRegex,
@@ -20,6 +18,8 @@ final class DataAwsIamRoles extends Data {
          terraformType: tfType,
          argMap: {'name_regex': ?nameRegex, 'path_prefix': ?pathPrefix},
        );
+
+  static const String tfType = 'aws_iam_roles';
 
   @override
   Set<String> get sensitiveFields => _awsIamRolesSensitive;

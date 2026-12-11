@@ -44,8 +44,6 @@ class LoggingLinkedDatasetBigqueryDataset {
 /// );
 /// ```
 final class GoogleLoggingLinkedDataset extends Resource {
-  static const String tfType = 'google_logging_linked_dataset';
-
   GoogleLoggingLinkedDataset(
     super.localName, {
     required RefTo<GoogleLoggingProjectBucketConfig> bucket,
@@ -66,6 +64,8 @@ final class GoogleLoggingLinkedDataset extends Resource {
              'bigquery_dataset': TfArg.literal([bigqueryDataset.toArgMap()]),
          },
        );
+
+  static const String tfType = 'google_logging_linked_dataset';
 
   @override
   Set<String> get sensitiveFields => _googleLoggingLinkedDatasetSensitive;

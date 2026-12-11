@@ -2797,8 +2797,6 @@ extension type const AppflowFlowDataPullMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_appflow_flow`.
 final class AwsAppflowFlow extends Resource {
-  static const String tfType = 'aws_appflow_flow';
-
   AwsAppflowFlow(
     super.localName, {
     TfArg<String>? description,
@@ -2835,6 +2833,8 @@ final class AwsAppflowFlow extends Resource {
            'trigger_config': TfArg.literal(triggerConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_appflow_flow';
 
   @override
   Set<String> get sensitiveFields => _awsAppflowFlowSensitive;

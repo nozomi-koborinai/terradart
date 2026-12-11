@@ -16,9 +16,6 @@ const Set<String> _googleBigqueryAnalyticsHubListingIamPolicySensitive =
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleBigqueryAnalyticsHubListingIamMember] for single-principal grants.
 final class GoogleBigqueryAnalyticsHubListingIamPolicy extends Resource {
-  static const String tfType =
-      'google_bigquery_analytics_hub_listing_iam_policy';
-
   GoogleBigqueryAnalyticsHubListingIamPolicy(
     super.localName, {
     TfArg<String>? dataExchangeId,
@@ -41,6 +38,9 @@ final class GoogleBigqueryAnalyticsHubListingIamPolicy extends Resource {
            'project': ?(project ?? listing.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_bigquery_analytics_hub_listing_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

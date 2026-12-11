@@ -7,8 +7,6 @@ const Set<String> _awsCodecatalystSourceRepositorySensitive = <String>{};
 
 /// Factory wrapper for `aws_codecatalyst_source_repository`.
 final class AwsCodecatalystSourceRepository extends Resource {
-  static const String tfType = 'aws_codecatalyst_source_repository';
-
   AwsCodecatalystSourceRepository(
     super.localName, {
     TfArg<String>? description,
@@ -30,6 +28,8 @@ final class AwsCodecatalystSourceRepository extends Resource {
            'space_name': spaceName,
          },
        );
+
+  static const String tfType = 'aws_codecatalyst_source_repository';
 
   @override
   Set<String> get sensitiveFields => _awsCodecatalystSourceRepositorySensitive;

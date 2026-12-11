@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../private_dns/azurerm_private_dns_zone.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermPrivateDnsZoneSensitive = <String>{};
 /// Use this data source to access information about an existing Private DNS
 /// Zone.
 final class DataAzurermPrivateDnsZone extends Data {
-  static const String tfType = 'azurerm_private_dns_zone';
-
   DataAzurermPrivateDnsZone(
     super.localName, {
     required TfArg<String> name,
@@ -31,13 +30,14 @@ final class DataAzurermPrivateDnsZone extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_private_dns_zone';
+
   @override
   Set<String> get sensitiveFields => _azurermPrivateDnsZoneSensitive;
 
   /// A reference to the `azurerm_private_dns_zone` this data source reads, for
   /// arguments typed `RefTo<AzurermPrivateDnsZone>`.
-  RefTo<AzurermPrivateDnsZone> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermPrivateDnsZone> get ref => refAs<AzurermPrivateDnsZone>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

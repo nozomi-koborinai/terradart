@@ -411,8 +411,6 @@ extension type const GlueCrawlerUpdateBehavior._(TfArg<String> _)
 
 /// Factory wrapper for `aws_glue_crawler`.
 final class AwsGlueCrawler extends Resource {
-  static const String tfType = 'aws_glue_crawler';
-
   AwsGlueCrawler(
     super.localName, {
     TfArg<List<String>>? classifiers,
@@ -500,6 +498,8 @@ final class AwsGlueCrawler extends Resource {
              'schema_change_policy': TfArg.literal(schemaChangePolicy.encode()),
          },
        );
+
+  static const String tfType = 'aws_glue_crawler';
 
   @override
   Set<String> get sensitiveFields => _awsGlueCrawlerSensitive;

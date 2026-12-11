@@ -12,8 +12,6 @@ const Set<String> _googleComputeProjectMetadataSensitive = <String>{};
 /// `google_compute_project_metadata` in Terraform). Prefer
 /// [GoogleComputeProjectMetadataItem] for an additive single key.
 final class GoogleComputeProjectMetadata extends Resource {
-  static const String tfType = 'google_compute_project_metadata';
-
   GoogleComputeProjectMetadata(
     super.localName, {
     required TfArg<Map<String, String>> metadata,
@@ -31,6 +29,8 @@ final class GoogleComputeProjectMetadata extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_project_metadata';
 
   @override
   Set<String> get sensitiveFields => _googleComputeProjectMetadataSensitive;

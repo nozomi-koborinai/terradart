@@ -36,8 +36,6 @@ final class VertexAiReasoningEngineIamMemberCondition {
 
 /// Factory wrapper for `google_vertex_ai_reasoning_engine_iam_member`.
 final class GoogleVertexAiReasoningEngineIamMember extends Resource {
-  static const String tfType = 'google_vertex_ai_reasoning_engine_iam_member';
-
   GoogleVertexAiReasoningEngineIamMember(
     super.localName, {
     required RefTo<GoogleVertexAiReasoningEngine> reasoningEngine,
@@ -62,6 +60,8 @@ final class GoogleVertexAiReasoningEngineIamMember extends Resource {
            'project': ?(project ?? reasoningEngine.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_vertex_ai_reasoning_engine_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

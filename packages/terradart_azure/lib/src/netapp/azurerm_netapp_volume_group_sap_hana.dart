@@ -405,8 +405,6 @@ final class NetappVolumeGroupSapHanaExportPolicyRule {
 
 /// Factory wrapper for `azurerm_netapp_volume_group_sap_hana`.
 final class AzurermNetappVolumeGroupSapHana extends Resource {
-  static const String tfType = 'azurerm_netapp_volume_group_sap_hana';
-
   AzurermNetappVolumeGroupSapHana(
     super.localName, {
     required TfArg<String> accountName,
@@ -432,6 +430,8 @@ final class AzurermNetappVolumeGroupSapHana extends Resource {
            'volume': TfArg.literal([for (final e in volume) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_netapp_volume_group_sap_hana';
 
   @override
   Set<String> get sensitiveFields => _azurermNetappVolumeGroupSapHanaSensitive;

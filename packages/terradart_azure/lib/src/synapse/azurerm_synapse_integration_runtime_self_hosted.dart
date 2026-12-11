@@ -10,9 +10,6 @@ const Set<String> _azurermSynapseIntegrationRuntimeSelfHostedSensitive =
 ///
 /// Manages a Synapse Self-hosted Integration Runtime.
 final class AzurermSynapseIntegrationRuntimeSelfHosted extends Resource {
-  static const String tfType =
-      'azurerm_synapse_integration_runtime_self_hosted';
-
   AzurermSynapseIntegrationRuntimeSelfHosted(
     super.localName, {
     TfArg<String>? description,
@@ -30,6 +27,9 @@ final class AzurermSynapseIntegrationRuntimeSelfHosted extends Resource {
            'synapse_workspace_id': synapseWorkspaceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_synapse_integration_runtime_self_hosted';
 
   @override
   Set<String> get sensitiveFields =>

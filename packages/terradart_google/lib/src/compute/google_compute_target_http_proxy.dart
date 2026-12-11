@@ -46,8 +46,6 @@ const Set<String> _googleComputeTargetHttpProxySensitive = <String>{};
 /// Composition pattern: extends `Resource`
 /// for runtime behavior.
 final class GoogleComputeTargetHttpProxy extends Resource {
-  static const String tfType = 'google_compute_target_http_proxy';
-
   GoogleComputeTargetHttpProxy(
     super.localName, {
     required TfArg<String> name,
@@ -71,6 +69,8 @@ final class GoogleComputeTargetHttpProxy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_target_http_proxy';
 
   @override
   Set<String> get sensitiveFields => _googleComputeTargetHttpProxySensitive;

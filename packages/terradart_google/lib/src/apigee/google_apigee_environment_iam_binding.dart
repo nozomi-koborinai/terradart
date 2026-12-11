@@ -40,8 +40,6 @@ final class ApigeeEnvironmentIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleApigeeEnvironmentIamMember] for additive grants.
 final class GoogleApigeeEnvironmentIamBinding extends Resource {
-  static const String tfType = 'google_apigee_environment_iam_binding';
-
   GoogleApigeeEnvironmentIamBinding(
     super.localName, {
     TfArg<String>? orgId,
@@ -64,6 +62,8 @@ final class GoogleApigeeEnvironmentIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_apigee_environment_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

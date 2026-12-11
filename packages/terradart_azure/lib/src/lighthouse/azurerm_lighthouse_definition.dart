@@ -160,8 +160,6 @@ final class LighthouseDefinitionPlan {
 /// Manages a [Lighthouse](https://learn.microsoft.com/azure/lighthouse)
 /// Definition.
 final class AzurermLighthouseDefinition extends Resource {
-  static const String tfType = 'azurerm_lighthouse_definition';
-
   AzurermLighthouseDefinition(
     super.localName, {
     TfArg<String>? description,
@@ -194,6 +192,8 @@ final class AzurermLighthouseDefinition extends Resource {
            if (plan != null) 'plan': TfArg.literal(plan.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_lighthouse_definition';
 
   @override
   Set<String> get sensitiveFields => _azurermLighthouseDefinitionSensitive;

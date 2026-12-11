@@ -1,7 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show GoogleVertexAiFeatureOnlineStoreFeatureview;
 
@@ -17,9 +16,6 @@ _googleVertexAiFeatureOnlineStoreFeatureviewIamPolicySensitive = <String>{};
 /// [GoogleVertexAiFeatureOnlineStoreFeatureviewIamMember] for additive grants.
 final class GoogleVertexAiFeatureOnlineStoreFeatureviewIamPolicy
     extends Resource {
-  static const String tfType =
-      'google_vertex_ai_feature_online_store_featureview_iam_policy';
-
   GoogleVertexAiFeatureOnlineStoreFeatureviewIamPolicy(
     super.localName, {
     TfArg<String>? featureOnlineStore,
@@ -43,6 +39,9 @@ final class GoogleVertexAiFeatureOnlineStoreFeatureviewIamPolicy
            'region': ?(region ?? featureView.alsoAs('region')),
          },
        );
+
+  static const String tfType =
+      'google_vertex_ai_feature_online_store_featureview_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

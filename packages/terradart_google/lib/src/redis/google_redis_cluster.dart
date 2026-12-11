@@ -682,8 +682,6 @@ extension type const RedisClusterZoneDistributionConfigMode._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleRedisCluster extends Resource {
-  static const String tfType = 'google_redis_cluster';
-
   GoogleRedisCluster(
     super.localName, {
     TfArg<String>? name,
@@ -757,6 +755,8 @@ final class GoogleRedisCluster extends Resource {
            ...?source?.argMap,
          },
        );
+
+  static const String tfType = 'google_redis_cluster';
 
   @override
   Set<String> get sensitiveFields => _googleRedisClusterSensitive;

@@ -247,8 +247,6 @@ final class CloudfrontDistributionTenantParameter {
 
 /// Factory wrapper for `aws_cloudfront_distribution_tenant`.
 final class AwsCloudfrontDistributionTenant extends Resource {
-  static const String tfType = 'aws_cloudfront_distribution_tenant';
-
   AwsCloudfrontDistributionTenant(
     super.localName, {
     TfArg<String>? connectionGroupId,
@@ -291,6 +289,8 @@ final class AwsCloudfrontDistributionTenant extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cloudfront_distribution_tenant';
 
   @override
   Set<String> get sensitiveFields => _awsCloudfrontDistributionTenantSensitive;

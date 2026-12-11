@@ -25,8 +25,6 @@ extension type const ComputeNetworkFirewallPolicyType._(TfArg<String> _)
 ///
 /// The Compute NetworkFirewallPolicy resource
 final class GoogleComputeNetworkFirewallPolicy extends Resource {
-  static const String tfType = 'google_compute_network_firewall_policy';
-
   GoogleComputeNetworkFirewallPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -46,6 +44,8 @@ final class GoogleComputeNetworkFirewallPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_network_firewall_policy';
 
   @override
   Set<String> get sensitiveFields =>

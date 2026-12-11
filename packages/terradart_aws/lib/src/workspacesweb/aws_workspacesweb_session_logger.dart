@@ -260,8 +260,6 @@ extension type const WorkspaceswebSessionLoggerLogFileFormat._(TfArg<String> _)
 
 /// Factory wrapper for `aws_workspacesweb_session_logger`.
 final class AwsWorkspaceswebSessionLogger extends Resource {
-  static const String tfType = 'aws_workspacesweb_session_logger';
-
   AwsWorkspaceswebSessionLogger(
     super.localName, {
     TfArg<Map<String, String>>? additionalEncryptionContext,
@@ -293,6 +291,8 @@ final class AwsWorkspaceswebSessionLogger extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_workspacesweb_session_logger';
 
   @override
   Set<String> get sensitiveFields => _awsWorkspaceswebSessionLoggerSensitive;

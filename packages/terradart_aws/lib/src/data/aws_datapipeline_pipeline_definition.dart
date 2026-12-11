@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../datapipeline/aws_datapipeline_pipeline_definition.dart';
 
 /// Sensitive field paths for `aws_datapipeline_pipeline_definition`.
@@ -19,8 +20,6 @@ final class DataDatapipelinePipelineDefinitionParameterValue {
 
 /// Factory wrapper for `aws_datapipeline_pipeline_definition`.
 final class DataAwsDatapipelinePipelineDefinition extends Data {
-  static const String tfType = 'aws_datapipeline_pipeline_definition';
-
   DataAwsDatapipelinePipelineDefinition(
     super.localName, {
     required TfArg<String> pipelineId,
@@ -41,6 +40,8 @@ final class DataAwsDatapipelinePipelineDefinition extends Data {
          },
        );
 
+  static const String tfType = 'aws_datapipeline_pipeline_definition';
+
   @override
   Set<String> get sensitiveFields =>
       _awsDatapipelinePipelineDefinitionSensitive;
@@ -48,7 +49,7 @@ final class DataAwsDatapipelinePipelineDefinition extends Data {
   /// A reference to the `aws_datapipeline_pipeline_definition` this data source reads, for
   /// arguments typed `RefTo<AwsDatapipelinePipelineDefinition>`.
   RefTo<AwsDatapipelinePipelineDefinition> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsDatapipelinePipelineDefinition>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

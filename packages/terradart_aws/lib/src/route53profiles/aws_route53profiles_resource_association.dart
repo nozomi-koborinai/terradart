@@ -7,8 +7,6 @@ const Set<String> _awsRoute53profilesResourceAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53profiles_resource_association`.
 final class AwsRoute53profilesResourceAssociation extends Resource {
-  static const String tfType = 'aws_route53profiles_resource_association';
-
   AwsRoute53profilesResourceAssociation(
     super.localName, {
     required TfArg<String> name,
@@ -30,6 +28,8 @@ final class AwsRoute53profilesResourceAssociation extends Resource {
            'resource_properties': ?resourceProperties,
          },
        );
+
+  static const String tfType = 'aws_route53profiles_resource_association';
 
   @override
   Set<String> get sensitiveFields =>

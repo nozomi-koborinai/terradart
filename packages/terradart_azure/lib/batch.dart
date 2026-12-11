@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/batch/azurerm_batch_account.dart'
     show
         AzurermBatchAccount,

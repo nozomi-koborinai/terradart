@@ -7,8 +7,6 @@ const Set<String> _awsIamSessionContextSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_session_context`.
 final class DataAwsIamSessionContext extends Data {
-  static const String tfType = 'aws_iam_session_context';
-
   DataAwsIamSessionContext(
     super.localName, {
     required TfArg<String> arn,
@@ -16,6 +14,8 @@ final class DataAwsIamSessionContext extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'arn': arn});
+
+  static const String tfType = 'aws_iam_session_context';
 
   @override
   Set<String> get sensitiveFields => _awsIamSessionContextSensitive;

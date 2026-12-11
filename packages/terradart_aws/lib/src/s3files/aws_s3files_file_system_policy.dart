@@ -7,8 +7,6 @@ const Set<String> _awsS3filesFileSystemPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_s3files_file_system_policy`.
 final class AwsS3filesFileSystemPolicy extends Resource {
-  static const String tfType = 'aws_s3files_file_system_policy';
-
   AwsS3filesFileSystemPolicy(
     super.localName, {
     required TfArg<String> fileSystemId,
@@ -26,6 +24,8 @@ final class AwsS3filesFileSystemPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_s3files_file_system_policy';
 
   @override
   Set<String> get sensitiveFields => _awsS3filesFileSystemPolicySensitive;

@@ -11,8 +11,6 @@ const Set<String> _azurermRedisFirewallRuleSensitive = <String>{};
 ///
 /// Manages a Firewall Rule associated with a Redis Cache.
 final class AzurermRedisFirewallRule extends Resource {
-  static const String tfType = 'azurerm_redis_firewall_rule';
-
   AzurermRedisFirewallRule(
     super.localName, {
     required TfArg<String> endIp,
@@ -34,6 +32,8 @@ final class AzurermRedisFirewallRule extends Resource {
            'start_ip': startIp,
          },
        );
+
+  static const String tfType = 'azurerm_redis_firewall_rule';
 
   @override
   Set<String> get sensitiveFields => _azurermRedisFirewallRuleSensitive;

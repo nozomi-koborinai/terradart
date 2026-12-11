@@ -101,9 +101,6 @@ final class LightsailContainerServiceDeploymentVersionHealthCheck {
 
 /// Factory wrapper for `aws_lightsail_container_service_deployment_version`.
 final class AwsLightsailContainerServiceDeploymentVersion extends Resource {
-  static const String tfType =
-      'aws_lightsail_container_service_deployment_version';
-
   AwsLightsailContainerServiceDeploymentVersion(
     super.localName, {
     TfArg<String>? region,
@@ -125,6 +122,9 @@ final class AwsLightsailContainerServiceDeploymentVersion extends Resource {
              'public_endpoint': TfArg.literal(publicEndpoint.encode()),
          },
        );
+
+  static const String tfType =
+      'aws_lightsail_container_service_deployment_version';
 
   @override
   Set<String> get sensitiveFields =>

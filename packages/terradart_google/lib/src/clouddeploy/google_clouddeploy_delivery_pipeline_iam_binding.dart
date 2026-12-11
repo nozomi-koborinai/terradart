@@ -43,9 +43,6 @@ final class ClouddeployDeliveryPipelineIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleClouddeployDeliveryPipelineIamMember] for additive grants.
 final class GoogleClouddeployDeliveryPipelineIamBinding extends Resource {
-  static const String tfType =
-      'google_clouddeploy_delivery_pipeline_iam_binding';
-
   GoogleClouddeployDeliveryPipelineIamBinding(
     super.localName, {
     required RefTo<GoogleClouddeployDeliveryPipeline> deliveryPipeline,
@@ -70,6 +67,9 @@ final class GoogleClouddeployDeliveryPipelineIamBinding extends Resource {
            'project': ?(project ?? deliveryPipeline.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_clouddeploy_delivery_pipeline_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

@@ -160,8 +160,6 @@ final class BackupRestoreTestingSelectionStringNotEquals {
 
 /// Factory wrapper for `aws_backup_restore_testing_selection`.
 final class AwsBackupRestoreTestingSelection extends Resource {
-  static const String tfType = 'aws_backup_restore_testing_selection';
-
   AwsBackupRestoreTestingSelection(
     super.localName, {
     required RefTo<AwsIamRole> iamRoleArn,
@@ -189,6 +187,8 @@ final class AwsBackupRestoreTestingSelection extends Resource {
            'validation_window_hours': ?validationWindowHours,
          },
        );
+
+  static const String tfType = 'aws_backup_restore_testing_selection';
 
   @override
   Set<String> get sensitiveFields => _awsBackupRestoreTestingSelectionSensitive;

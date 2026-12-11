@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../storage/azurerm_storage_sync.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_sync.dart';
 
 /// Sensitive field paths for `azurerm_storage_sync`.
 const Set<String> _azurermStorageSyncSensitive = <String>{};
@@ -11,8 +12,6 @@ const Set<String> _azurermStorageSyncSensitive = <String>{};
 ///
 /// Use this data source to access information about an existing Storage Sync.
 final class DataAzurermStorageSync extends Data {
-  static const String tfType = 'azurerm_storage_sync';
-
   DataAzurermStorageSync(
     super.localName, {
     required TfArg<String> name,
@@ -28,13 +27,14 @@ final class DataAzurermStorageSync extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_storage_sync';
+
   @override
   Set<String> get sensitiveFields => _azurermStorageSyncSensitive;
 
   /// A reference to the `azurerm_storage_sync` this data source reads, for
   /// arguments typed `RefTo<AzurermStorageSync>`.
-  RefTo<AzurermStorageSync> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermStorageSync> get ref => refAs<AzurermStorageSync>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -17,8 +17,6 @@ const Set<String> _appwriteProjectSensitive = <String>{};
 /// provider's `organization_api_key`) and an organization id. Synth output
 /// never contains credentials — see [AppwriteProvider].
 final class AppwriteProject extends Resource {
-  static const String tfType = 'appwrite_project';
-
   AppwriteProject(
     super.localName, {
     required TfArg<String> name,
@@ -36,6 +34,8 @@ final class AppwriteProject extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'appwrite_project';
 
   @override
   Set<String> get sensitiveFields => _appwriteProjectSensitive;

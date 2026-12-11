@@ -99,8 +99,6 @@ final class ImagebuilderWorkflowDocumentUri
 
 /// Factory wrapper for `aws_imagebuilder_workflow`.
 final class AwsImagebuilderWorkflow extends Resource {
-  static const String tfType = 'aws_imagebuilder_workflow';
-
   AwsImagebuilderWorkflow(
     super.localName, {
     TfArg<String>? changeDescription,
@@ -130,6 +128,8 @@ final class AwsImagebuilderWorkflow extends Resource {
            'version': version,
          },
        );
+
+  static const String tfType = 'aws_imagebuilder_workflow';
 
   @override
   Set<String> get sensitiveFields => _awsImagebuilderWorkflowSensitive;

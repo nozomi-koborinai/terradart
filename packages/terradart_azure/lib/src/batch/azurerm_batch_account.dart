@@ -223,8 +223,6 @@ final class BatchAccountNodeManagementAccess {
 ///
 /// Manages an Azure Batch Account.
 final class AzurermBatchAccount extends Resource {
-  static const String tfType = 'azurerm_batch_account';
-
   AzurermBatchAccount(
     super.localName, {
     EnumList<BatchAccountAllowedAuthenticationModes>?
@@ -269,6 +267,8 @@ final class AzurermBatchAccount extends Resource {
              'network_profile': TfArg.literal(networkProfile.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_batch_account';
 
   @override
   Set<String> get sensitiveFields => _azurermBatchAccountSensitive;

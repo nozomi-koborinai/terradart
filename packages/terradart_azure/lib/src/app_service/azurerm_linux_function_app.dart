@@ -2687,8 +2687,6 @@ extension type const LinuxFunctionAppStorageAccountType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_linux_function_app`.
 final class AzurermLinuxFunctionApp extends Resource {
-  static const String tfType = 'azurerm_linux_function_app';
-
   AzurermLinuxFunctionApp(
     super.localName, {
     TfArg<Map<String, String>>? appSettings,
@@ -2781,6 +2779,8 @@ final class AzurermLinuxFunctionApp extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_linux_function_app';
 
   @override
   Set<String> get sensitiveFields => _azurermLinuxFunctionAppSensitive;

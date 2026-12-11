@@ -7,8 +7,6 @@ const Set<String> _awsServicecatalogPortfolioConstraintsSensitive = <String>{};
 
 /// Factory wrapper for `aws_servicecatalog_portfolio_constraints`.
 final class DataAwsServicecatalogPortfolioConstraints extends Data {
-  static const String tfType = 'aws_servicecatalog_portfolio_constraints';
-
   DataAwsServicecatalogPortfolioConstraints(
     super.localName, {
     TfArg<String>? acceptLanguage,
@@ -27,6 +25,8 @@ final class DataAwsServicecatalogPortfolioConstraints extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_servicecatalog_portfolio_constraints';
 
   @override
   Set<String> get sensitiveFields =>

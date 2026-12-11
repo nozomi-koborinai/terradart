@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_location_geofence_collection.dart'
     show DataAwsLocationGeofenceCollection;
 export 'src/data/aws_location_map.dart' show DataAwsLocationMap;

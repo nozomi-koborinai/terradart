@@ -74,8 +74,6 @@ final class SwfDomainNamePrefix extends SwfDomainName {
 
 /// Factory wrapper for `aws_swf_domain`.
 final class AwsSwfDomain extends Resource {
-  static const String tfType = 'aws_swf_domain';
-
   AwsSwfDomain(
     super.localName, {
     TfArg<String>? description,
@@ -98,6 +96,8 @@ final class AwsSwfDomain extends Resource {
                workflowExecutionRetentionPeriodInDays,
          },
        );
+
+  static const String tfType = 'aws_swf_domain';
 
   @override
   Set<String> get sensitiveFields => _awsSwfDomainSensitive;

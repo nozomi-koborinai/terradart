@@ -7,8 +7,6 @@ const Set<String> _awsSesEmailIdentitySensitive = <String>{};
 
 /// Factory wrapper for `aws_ses_email_identity`.
 final class AwsSesEmailIdentity extends Resource {
-  static const String tfType = 'aws_ses_email_identity';
-
   AwsSesEmailIdentity(
     super.localName, {
     required TfArg<String> email,
@@ -21,6 +19,8 @@ final class AwsSesEmailIdentity extends Resource {
          terraformType: tfType,
          argMap: {'email': email, 'region': ?region},
        );
+
+  static const String tfType = 'aws_ses_email_identity';
 
   @override
   Set<String> get sensitiveFields => _awsSesEmailIdentitySensitive;

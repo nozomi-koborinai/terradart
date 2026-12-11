@@ -98,8 +98,6 @@ final class ComputeSnapshotSettingsLocations {
 /// );
 /// ```
 final class GoogleComputeSnapshotSettings extends Resource {
-  static const String tfType = 'google_compute_snapshot_settings';
-
   GoogleComputeSnapshotSettings(
     super.localName, {
     required ComputeSnapshotSettingsStorageLocation storageLocation,
@@ -115,6 +113,8 @@ final class GoogleComputeSnapshotSettings extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_snapshot_settings';
 
   @override
   Set<String> get sensitiveFields => _googleComputeSnapshotSettingsSensitive;

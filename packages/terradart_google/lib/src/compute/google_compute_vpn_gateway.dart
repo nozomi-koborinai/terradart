@@ -27,8 +27,6 @@ final class ComputeVpnGatewayParams {
 /// Represents a VPN gateway running in GCP. This virtual device is managed by
 /// Google, but used only by you.
 final class GoogleComputeVpnGateway extends Resource {
-  static const String tfType = 'google_compute_vpn_gateway';
-
   GoogleComputeVpnGateway(
     super.localName, {
     required TfArg<String> name,
@@ -54,6 +52,8 @@ final class GoogleComputeVpnGateway extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_vpn_gateway';
 
   @override
   Set<String> get sensitiveFields => _googleComputeVpnGatewaySensitive;

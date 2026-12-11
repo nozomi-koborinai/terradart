@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../opensearchserverless/aws_opensearchserverless_access_policy.dart';
 
 /// Sensitive field paths for `aws_opensearchserverless_access_policy`.
@@ -8,8 +9,6 @@ const Set<String> _awsOpensearchserverlessAccessPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_opensearchserverless_access_policy`.
 final class DataAwsOpensearchserverlessAccessPolicy extends Data {
-  static const String tfType = 'aws_opensearchserverless_access_policy';
-
   DataAwsOpensearchserverlessAccessPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -23,6 +22,8 @@ final class DataAwsOpensearchserverlessAccessPolicy extends Data {
          argMap: {'name': name, 'region': ?region, 'type': type},
        );
 
+  static const String tfType = 'aws_opensearchserverless_access_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _awsOpensearchserverlessAccessPolicySensitive;
@@ -30,7 +31,7 @@ final class DataAwsOpensearchserverlessAccessPolicy extends Data {
   /// A reference to the `aws_opensearchserverless_access_policy` this data source reads, for
   /// arguments typed `RefTo<AwsOpensearchserverlessAccessPolicy>`.
   RefTo<AwsOpensearchserverlessAccessPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsOpensearchserverlessAccessPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

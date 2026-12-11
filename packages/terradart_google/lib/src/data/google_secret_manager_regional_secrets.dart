@@ -10,8 +10,6 @@ const Set<String> _googleSecretManagerRegionalSecretsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleSecretManagerRegionalSecrets extends Data {
-  static const String tfType = 'google_secret_manager_regional_secrets';
-
   DataGoogleSecretManagerRegionalSecrets(
     super.localName, {
     TfArg<String>? filter,
@@ -24,6 +22,8 @@ final class DataGoogleSecretManagerRegionalSecrets extends Data {
          terraformType: tfType,
          argMap: {'filter': ?filter, 'location': location, 'project': ?project},
        );
+
+  static const String tfType = 'google_secret_manager_regional_secrets';
 
   @override
   Set<String> get sensitiveFields =>

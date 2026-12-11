@@ -204,8 +204,6 @@ final class AppsyncChannelNamespaceSubscribeAuthMode {
 
 /// Factory wrapper for `aws_appsync_channel_namespace`.
 final class AwsAppsyncChannelNamespace extends Resource {
-  static const String tfType = 'aws_appsync_channel_namespace';
-
   AwsAppsyncChannelNamespace(
     super.localName, {
     required TfArg<String> apiId,
@@ -242,6 +240,8 @@ final class AwsAppsyncChannelNamespace extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_appsync_channel_namespace';
 
   @override
   Set<String> get sensitiveFields => _awsAppsyncChannelNamespaceSensitive;

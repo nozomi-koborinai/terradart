@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../eventgrid/azurerm_eventgrid_partner_registration.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermEventgridPartnerRegistrationSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_eventgrid_partner_registration`.
 final class DataAzurermEventgridPartnerRegistration extends Data {
-  static const String tfType = 'azurerm_eventgrid_partner_registration';
-
   DataAzurermEventgridPartnerRegistration(
     super.localName, {
     required TfArg<String> name,
@@ -26,6 +25,8 @@ final class DataAzurermEventgridPartnerRegistration extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_eventgrid_partner_registration';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermEventgridPartnerRegistrationSensitive;
@@ -33,7 +34,7 @@ final class DataAzurermEventgridPartnerRegistration extends Data {
   /// A reference to the `azurerm_eventgrid_partner_registration` this data source reads, for
   /// arguments typed `RefTo<AzurermEventgridPartnerRegistration>`.
   RefTo<AzurermEventgridPartnerRegistration> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermEventgridPartnerRegistration>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

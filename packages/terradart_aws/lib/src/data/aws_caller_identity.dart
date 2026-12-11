@@ -10,14 +10,14 @@ const Set<String> _awsCallerIdentitySensitive = <String>{};
 /// The AWS account, user ID and ARN the provider authenticated as. Read
 /// [accountId] instead of hard-coding the account number in ARNs.
 final class DataAwsCallerIdentity extends Data {
-  static const String tfType = 'aws_caller_identity';
-
   DataAwsCallerIdentity(
     super.localName, {
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {});
+
+  static const String tfType = 'aws_caller_identity';
 
   @override
   Set<String> get sensitiveFields => _awsCallerIdentitySensitive;

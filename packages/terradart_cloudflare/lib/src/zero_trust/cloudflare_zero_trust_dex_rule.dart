@@ -14,8 +14,6 @@ const Set<String> _cloudflareZeroTrustDexRuleSensitive = <String>{};
 /// - `Cloudflare DEX Read` - `Cloudflare DEX Write` - `Zero Trust Read` - `Zero
 /// Trust Report`
 final class CloudflareZeroTrustDexRule extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_dex_rule';
-
   CloudflareZeroTrustDexRule(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -35,6 +33,8 @@ final class CloudflareZeroTrustDexRule extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_dex_rule';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustDexRuleSensitive;

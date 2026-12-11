@@ -36,8 +36,6 @@ final class BiglakeHiveDatabaseIamMemberCondition {
 
 /// Factory wrapper for `google_biglake_hive_database_iam_member`.
 final class GoogleBiglakeHiveDatabaseIamMember extends Resource {
-  static const String tfType = 'google_biglake_hive_database_iam_member';
-
   GoogleBiglakeHiveDatabaseIamMember(
     super.localName, {
     TfArg<String>? catalog,
@@ -62,6 +60,8 @@ final class GoogleBiglakeHiveDatabaseIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_biglake_hive_database_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

@@ -105,8 +105,6 @@ final class PinpointGcmChannelCredentialsServiceJson
 
 /// Factory wrapper for `aws_pinpoint_gcm_channel`.
 final class AwsPinpointGcmChannel extends Resource {
-  static const String tfType = 'aws_pinpoint_gcm_channel';
-
   AwsPinpointGcmChannel(
     super.localName, {
     required PinpointGcmChannelCredentials credentials,
@@ -128,6 +126,8 @@ final class AwsPinpointGcmChannel extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_pinpoint_gcm_channel';
 
   @override
   Set<String> get sensitiveFields => _awsPinpointGcmChannelSensitive;

@@ -466,8 +466,6 @@ class ComputeAutoscalerScalingSchedule {
 /// with the parallel `RegionAutoscaler...` family on the regional
 /// sibling.
 final class GoogleComputeAutoscaler extends Resource {
-  static const String tfType = 'google_compute_autoscaler';
-
   GoogleComputeAutoscaler(
     super.localName, {
     required TfArg<String> name,
@@ -491,6 +489,8 @@ final class GoogleComputeAutoscaler extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_autoscaler';
 
   @override
   Set<String> get sensitiveFields => _googleComputeAutoscalerSensitive;

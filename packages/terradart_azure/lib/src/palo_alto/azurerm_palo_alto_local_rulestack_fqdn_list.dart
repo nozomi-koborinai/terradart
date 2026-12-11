@@ -7,8 +7,6 @@ const Set<String> _azurermPaloAltoLocalRulestackFqdnListSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_palo_alto_local_rulestack_fqdn_list`.
 final class AzurermPaloAltoLocalRulestackFqdnList extends Resource {
-  static const String tfType = 'azurerm_palo_alto_local_rulestack_fqdn_list';
-
   AzurermPaloAltoLocalRulestackFqdnList(
     super.localName, {
     TfArg<String>? auditComment,
@@ -30,6 +28,8 @@ final class AzurermPaloAltoLocalRulestackFqdnList extends Resource {
            'rulestack_id': rulestackId,
          },
        );
+
+  static const String tfType = 'azurerm_palo_alto_local_rulestack_fqdn_list';
 
   @override
   Set<String> get sensitiveFields =>

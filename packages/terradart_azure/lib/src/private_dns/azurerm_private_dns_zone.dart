@@ -53,8 +53,6 @@ final class PrivateDnsZoneSoaRecord {
 /// Enables you to manage Private DNS zones within Azure DNS. These zones are
 /// hosted on Azure's name servers.
 final class AzurermPrivateDnsZone extends Resource {
-  static const String tfType = 'azurerm_private_dns_zone';
-
   AzurermPrivateDnsZone(
     super.localName, {
     required TfArg<String> name,
@@ -75,6 +73,8 @@ final class AzurermPrivateDnsZone extends Resource {
              'soa_record': TfArg.literal(soaRecord.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_private_dns_zone';
 
   @override
   Set<String> get sensitiveFields => _azurermPrivateDnsZoneSensitive;

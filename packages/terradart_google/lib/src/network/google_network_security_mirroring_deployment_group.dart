@@ -24,9 +24,6 @@ const Set<String> _googleNetworkSecurityMirroringDeploymentGroupSensitive =
 /// exists; destroy stops deployment-hour charges. **Never** wire into
 /// apply-smoke.
 final class GoogleNetworkSecurityMirroringDeploymentGroup extends Resource {
-  static const String tfType =
-      'google_network_security_mirroring_deployment_group';
-
   GoogleNetworkSecurityMirroringDeploymentGroup(
     super.localName, {
     required TfArg<String> location,
@@ -52,6 +49,9 @@ final class GoogleNetworkSecurityMirroringDeploymentGroup extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType =
+      'google_network_security_mirroring_deployment_group';
 
   @override
   Set<String> get sensitiveFields =>

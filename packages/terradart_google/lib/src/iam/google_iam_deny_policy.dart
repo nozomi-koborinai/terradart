@@ -131,8 +131,6 @@ final class IamDenyPolicyDenialCondition {
 /// );
 /// ```
 final class GoogleIamDenyPolicy extends Resource {
-  static const String tfType = 'google_iam_deny_policy';
-
   GoogleIamDenyPolicy(
     super.localName, {
     required TfArg<String> parent,
@@ -154,6 +152,8 @@ final class GoogleIamDenyPolicy extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_iam_deny_policy';
 
   @override
   Set<String> get sensitiveFields => _googleIamDenyPolicySensitive;

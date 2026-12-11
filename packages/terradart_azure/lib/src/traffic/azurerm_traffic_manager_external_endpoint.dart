@@ -54,8 +54,6 @@ final class TrafficManagerExternalEndpointSubnet {
 ///
 /// Manages an External Endpoint within a Traffic Manager Profile.
 final class AzurermTrafficManagerExternalEndpoint extends Resource {
-  static const String tfType = 'azurerm_traffic_manager_external_endpoint';
-
   AzurermTrafficManagerExternalEndpoint(
     super.localName, {
     TfArg<bool>? alwaysServeEnabled,
@@ -93,6 +91,8 @@ final class AzurermTrafficManagerExternalEndpoint extends Resource {
              'subnet': TfArg.literal([for (final e in subnet) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_traffic_manager_external_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

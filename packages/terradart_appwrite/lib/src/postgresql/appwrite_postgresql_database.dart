@@ -98,8 +98,6 @@ extension type const PostgresqlDatabaseSyncMode._(TfArg<String> _)
 /// Dedicated PostgreSQL database (reserved compute, billed while it
 /// exists). Provisioning takes several minutes; apply waits for settle.
 final class AppwritePostgresqlDatabase extends Resource {
-  static const String tfType = 'appwrite_postgresql_database';
-
   AppwritePostgresqlDatabase(
     super.localName, {
     TfArg<num>? idleTimeoutMinutes,
@@ -156,6 +154,8 @@ final class AppwritePostgresqlDatabase extends Resource {
            'version': ?version,
          },
        );
+
+  static const String tfType = 'appwrite_postgresql_database';
 
   @override
   Set<String> get sensitiveFields => _appwritePostgresqlDatabaseSensitive;

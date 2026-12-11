@@ -8,8 +8,6 @@ const Set<String> _awsWorkspaceswebUserSettingsAssociationSensitive =
 
 /// Factory wrapper for `aws_workspacesweb_user_settings_association`.
 final class AwsWorkspaceswebUserSettingsAssociation extends Resource {
-  static const String tfType = 'aws_workspacesweb_user_settings_association';
-
   AwsWorkspaceswebUserSettingsAssociation(
     super.localName, {
     required TfArg<String> portalArn,
@@ -27,6 +25,8 @@ final class AwsWorkspaceswebUserSettingsAssociation extends Resource {
            'user_settings_arn': userSettingsArn,
          },
        );
+
+  static const String tfType = 'aws_workspacesweb_user_settings_association';
 
   @override
   Set<String> get sensitiveFields =>

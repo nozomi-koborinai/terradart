@@ -9,8 +9,6 @@ const Set<String> _awsAppconfigDeploymentSensitive = <String>{};
 
 /// Factory wrapper for `aws_appconfig_deployment`.
 final class AwsAppconfigDeployment extends Resource {
-  static const String tfType = 'aws_appconfig_deployment';
-
   AwsAppconfigDeployment(
     super.localName, {
     required TfArg<String> applicationId,
@@ -40,6 +38,8 @@ final class AwsAppconfigDeployment extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_appconfig_deployment';
 
   @override
   Set<String> get sensitiveFields => _awsAppconfigDeploymentSensitive;

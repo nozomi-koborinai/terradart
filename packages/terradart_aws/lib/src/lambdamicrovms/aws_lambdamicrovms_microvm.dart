@@ -80,8 +80,6 @@ final class LambdamicrovmsMicrovmDisabled {
 
 /// Factory wrapper for `aws_lambdamicrovms_microvm`.
 final class AwsLambdamicrovmsMicrovm extends Resource {
-  static const String tfType = 'aws_lambdamicrovms_microvm';
-
   AwsLambdamicrovmsMicrovm(
     super.localName, {
     TfArg<List<String>>? egressNetworkConnectors,
@@ -117,6 +115,8 @@ final class AwsLambdamicrovmsMicrovm extends Resource {
              'logging': TfArg.literal([for (final e in logging) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_lambdamicrovms_microvm';
 
   @override
   Set<String> get sensitiveFields => _awsLambdamicrovmsMicrovmSensitive;

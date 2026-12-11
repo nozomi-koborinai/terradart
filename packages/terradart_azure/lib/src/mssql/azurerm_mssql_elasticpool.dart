@@ -580,8 +580,6 @@ extension type const MssqlElasticpoolTier._(TfArg<String> _)
 ///
 /// Allows you to manage an Azure SQL Elastic Pool.
 final class AzurermMssqlElasticpool extends Resource {
-  static const String tfType = 'azurerm_mssql_elasticpool';
-
   AzurermMssqlElasticpool(
     super.localName, {
     MssqlElasticpoolEnclaveType? enclaveType,
@@ -619,6 +617,8 @@ final class AzurermMssqlElasticpool extends Resource {
            'sku': TfArg.literal(sku.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_mssql_elasticpool';
 
   @override
   Set<String> get sensitiveFields => _azurermMssqlElasticpoolSensitive;

@@ -10,8 +10,6 @@ const Set<String> _googleKmsKeyHandlesSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleKmsKeyHandles extends Data {
-  static const String tfType = 'google_kms_key_handles';
-
   DataGoogleKmsKeyHandles(
     super.localName, {
     required TfArg<String> location,
@@ -28,6 +26,8 @@ final class DataGoogleKmsKeyHandles extends Data {
            'resource_type_selector': resourceTypeSelector,
          },
        );
+
+  static const String tfType = 'google_kms_key_handles';
 
   @override
   Set<String> get sensitiveFields => _googleKmsKeyHandlesSensitive;

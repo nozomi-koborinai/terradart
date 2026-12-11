@@ -16,9 +16,6 @@ const Set<String> _googleDiscoveryEngineSearchEngineIamPolicySensitive =
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleDiscoveryEngineSearchEngineIamMember] for single-principal grants.
 final class GoogleDiscoveryEngineSearchEngineIamPolicy extends Resource {
-  static const String tfType =
-      'google_discovery_engine_search_engine_iam_policy';
-
   GoogleDiscoveryEngineSearchEngineIamPolicy(
     super.localName, {
     TfArg<String>? location,
@@ -40,6 +37,9 @@ final class GoogleDiscoveryEngineSearchEngineIamPolicy extends Resource {
            'project': ?(project ?? engine.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_discovery_engine_search_engine_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

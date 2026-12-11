@@ -82,8 +82,6 @@ extension type const SsmDefaultPatchBaselineOperatingSystem._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ssm_default_patch_baseline`.
 final class AwsSsmDefaultPatchBaseline extends Resource {
-  static const String tfType = 'aws_ssm_default_patch_baseline';
-
   AwsSsmDefaultPatchBaseline(
     super.localName, {
     required TfArg<String> baselineId,
@@ -101,6 +99,8 @@ final class AwsSsmDefaultPatchBaseline extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_ssm_default_patch_baseline';
 
   @override
   Set<String> get sensitiveFields => _awsSsmDefaultPatchBaselineSensitive;

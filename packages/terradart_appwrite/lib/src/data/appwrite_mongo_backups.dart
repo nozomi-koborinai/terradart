@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../mongo/appwrite_mongo_database.dart' show AppwriteMongoDatabase;
 import '../project/appwrite_project.dart' show AppwriteProject;
 
@@ -13,8 +14,6 @@ const Set<String> _appwriteMongoBackupsSensitive = <String>{};
 /// is not a Terraform operation, so this is how a backup ID is found for a
 /// restore run through the Console or API.
 final class DataAppwriteMongoBackups extends Data {
-  static const String tfType = 'appwrite_mongo_backups';
-
   DataAppwriteMongoBackups(
     super.localName, {
     required RefTo<AppwriteMongoDatabase> databaseId,
@@ -31,6 +30,8 @@ final class DataAppwriteMongoBackups extends Data {
            'queries': ?queries,
          },
        );
+
+  static const String tfType = 'appwrite_mongo_backups';
 
   @override
   Set<String> get sensitiveFields => _appwriteMongoBackupsSensitive;

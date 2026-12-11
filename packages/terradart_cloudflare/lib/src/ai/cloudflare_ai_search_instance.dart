@@ -713,8 +713,6 @@ final class AiSearchInstanceContentSelector {
 /// - `AI Search Metadata Read` - `AI Search Read` - `AI Search Write` - `Auto
 /// Rag Read` - `Auto Rag Write`
 final class CloudflareAiSearchInstance extends Resource {
-  static const String tfType = 'cloudflare_ai_search_instance';
-
   CloudflareAiSearchInstance(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -810,6 +808,8 @@ final class CloudflareAiSearchInstance extends Resource {
              'source_params': TfArg.literal(sourceParams.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_ai_search_instance';
 
   @override
   Set<String> get sensitiveFields => _cloudflareAiSearchInstanceSensitive;

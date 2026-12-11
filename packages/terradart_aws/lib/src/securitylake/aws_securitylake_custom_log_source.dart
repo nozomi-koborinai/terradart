@@ -71,8 +71,6 @@ final class SecuritylakeCustomLogSourceProviderIdentity {
 
 /// Factory wrapper for `aws_securitylake_custom_log_source`.
 final class AwsSecuritylakeCustomLogSource extends Resource {
-  static const String tfType = 'aws_securitylake_custom_log_source';
-
   AwsSecuritylakeCustomLogSource(
     super.localName, {
     TfArg<List<String>>? eventClasses,
@@ -97,6 +95,8 @@ final class AwsSecuritylakeCustomLogSource extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_securitylake_custom_log_source';
 
   @override
   Set<String> get sensitiveFields => _awsSecuritylakeCustomLogSourceSensitive;

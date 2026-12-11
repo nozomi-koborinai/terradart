@@ -147,8 +147,6 @@ final class GuarddutyOrganizationConfigurationS3Logs {
 
 /// Factory wrapper for `aws_guardduty_organization_configuration`.
 final class AwsGuarddutyOrganizationConfiguration extends Resource {
-  static const String tfType = 'aws_guardduty_organization_configuration';
-
   AwsGuarddutyOrganizationConfiguration(
     super.localName, {
     required GuarddutyOrganizationConfigurationAutoEnableOrganizationMembers
@@ -170,6 +168,8 @@ final class AwsGuarddutyOrganizationConfiguration extends Resource {
              'datasources': TfArg.literal(datasources.encode()),
          },
        );
+
+  static const String tfType = 'aws_guardduty_organization_configuration';
 
   @override
   Set<String> get sensitiveFields =>

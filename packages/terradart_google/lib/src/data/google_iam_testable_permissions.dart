@@ -10,8 +10,6 @@ const Set<String> _googleIamTestablePermissionsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleIamTestablePermissions extends Data {
-  static const String tfType = 'google_iam_testable_permissions';
-
   DataGoogleIamTestablePermissions(
     super.localName, {
     TfArg<String>? customSupportLevel,
@@ -28,6 +26,8 @@ final class DataGoogleIamTestablePermissions extends Data {
            'stages': ?stages,
          },
        );
+
+  static const String tfType = 'google_iam_testable_permissions';
 
   @override
   Set<String> get sensitiveFields => _googleIamTestablePermissionsSensitive;

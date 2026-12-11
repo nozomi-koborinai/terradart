@@ -17,9 +17,6 @@ const Set<String> _googleSecretManagerRegionalSecretIamPolicySensitive =
 /// [GoogleSecretManagerRegionalSecretIamMember] for single-principal
 /// grants.
 final class GoogleSecretManagerRegionalSecretIamPolicy extends Resource {
-  static const String tfType =
-      'google_secret_manager_regional_secret_iam_policy';
-
   GoogleSecretManagerRegionalSecretIamPolicy(
     super.localName, {
     required RefTo<GoogleSecretManagerRegionalSecret> secret,
@@ -39,6 +36,9 @@ final class GoogleSecretManagerRegionalSecretIamPolicy extends Resource {
            'project': ?(project ?? secret.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_secret_manager_regional_secret_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

@@ -9,8 +9,6 @@ const Set<String> _awsEbsDefaultKmsKeySensitive = <String>{};
 
 /// Factory wrapper for `aws_ebs_default_kms_key`.
 final class AwsEbsDefaultKmsKey extends Resource {
-  static const String tfType = 'aws_ebs_default_kms_key';
-
   AwsEbsDefaultKmsKey(
     super.localName, {
     required RefTo<AwsKmsKey> keyArn,
@@ -23,6 +21,8 @@ final class AwsEbsDefaultKmsKey extends Resource {
          terraformType: tfType,
          argMap: {'key_arn': keyArn.encodeAs('arn'), 'region': ?region},
        );
+
+  static const String tfType = 'aws_ebs_default_kms_key';
 
   @override
   Set<String> get sensitiveFields => _awsEbsDefaultKmsKeySensitive;

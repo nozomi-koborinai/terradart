@@ -77,8 +77,6 @@ final class NeptuneSubnetGroupNamePrefix extends NeptuneSubnetGroupName {
 
 /// Factory wrapper for `aws_neptune_subnet_group`.
 final class AwsNeptuneSubnetGroup extends Resource {
-  static const String tfType = 'aws_neptune_subnet_group';
-
   AwsNeptuneSubnetGroup(
     super.localName, {
     TfArg<String>? description,
@@ -100,6 +98,8 @@ final class AwsNeptuneSubnetGroup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_neptune_subnet_group';
 
   @override
   Set<String> get sensitiveFields => _awsNeptuneSubnetGroupSensitive;

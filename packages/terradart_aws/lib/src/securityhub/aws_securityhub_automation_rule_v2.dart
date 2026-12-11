@@ -143,8 +143,6 @@ final class SecurityhubAutomationRuleV2Criteria {
 
 /// Factory wrapper for `aws_securityhub_automation_rule_v2`.
 final class AwsSecurityhubAutomationRuleV2 extends Resource {
-  static const String tfType = 'aws_securityhub_automation_rule_v2';
-
   AwsSecurityhubAutomationRuleV2(
     super.localName, {
     required TfArg<String> description,
@@ -174,6 +172,8 @@ final class AwsSecurityhubAutomationRuleV2 extends Resource {
              'criteria': TfArg.literal([for (final e in criteria) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_securityhub_automation_rule_v2';
 
   @override
   Set<String> get sensitiveFields => _awsSecurityhubAutomationRuleV2Sensitive;

@@ -35,8 +35,6 @@ final class KmsEkmConnectionIamMemberCondition {
 
 /// Factory wrapper for `google_kms_ekm_connection_iam_member`.
 final class GoogleKmsEkmConnectionIamMember extends Resource {
-  static const String tfType = 'google_kms_ekm_connection_iam_member';
-
   GoogleKmsEkmConnectionIamMember(
     super.localName, {
     required RefTo<GoogleKmsEkmConnection> connection,
@@ -61,6 +59,8 @@ final class GoogleKmsEkmConnectionIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_kms_ekm_connection_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleKmsEkmConnectionIamMemberSensitive;

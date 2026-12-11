@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../private_dns/azurerm_private_dns_resolver.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermPrivateDnsResolverSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_private_dns_resolver`.
 final class DataAzurermPrivateDnsResolver extends Data {
-  static const String tfType = 'azurerm_private_dns_resolver';
-
   DataAzurermPrivateDnsResolver(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataAzurermPrivateDnsResolver extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_private_dns_resolver';
+
   @override
   Set<String> get sensitiveFields => _azurermPrivateDnsResolverSensitive;
 
   /// A reference to the `azurerm_private_dns_resolver` this data source reads, for
   /// arguments typed `RefTo<AzurermPrivateDnsResolver>`.
   RefTo<AzurermPrivateDnsResolver> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermPrivateDnsResolver>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

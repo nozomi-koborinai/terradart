@@ -448,8 +448,6 @@ final class DialogflowCxToolVersionCaCerts {
 /// never_apply [GoogleDialogflowCxAgent] / tool path. **Never** wire
 /// into apply-smoke.
 final class GoogleDialogflowCxToolVersion extends Resource {
-  static const String tfType = 'google_dialogflow_cx_tool_version';
-
   GoogleDialogflowCxToolVersion(
     super.localName, {
     required TfArg<String> displayName,
@@ -469,6 +467,8 @@ final class GoogleDialogflowCxToolVersion extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_dialogflow_cx_tool_version';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowCxToolVersionSensitive;

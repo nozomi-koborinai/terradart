@@ -33,8 +33,6 @@ final class DataplexDataProductDataAssetAccessGroupConfigs {
 ///
 /// A data asset resource that can be packaged and shared via a data product.
 final class GoogleDataplexDataProductDataAsset extends Resource {
-  static const String tfType = 'google_dataplex_data_product_data_asset';
-
   GoogleDataplexDataProductDataAsset(
     super.localName, {
     required RefTo<GoogleDataplexDataProduct> dataProductId,
@@ -65,6 +63,8 @@ final class GoogleDataplexDataProductDataAsset extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataplex_data_product_data_asset';
 
   @override
   Set<String> get sensitiveFields =>

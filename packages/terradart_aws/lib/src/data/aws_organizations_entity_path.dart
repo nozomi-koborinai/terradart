@@ -7,8 +7,6 @@ const Set<String> _awsOrganizationsEntityPathSensitive = <String>{};
 
 /// Factory wrapper for `aws_organizations_entity_path`.
 final class DataAwsOrganizationsEntityPath extends Data {
-  static const String tfType = 'aws_organizations_entity_path';
-
   DataAwsOrganizationsEntityPath(
     super.localName, {
     required TfArg<String> entityId,
@@ -16,6 +14,8 @@ final class DataAwsOrganizationsEntityPath extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'entity_id': entityId});
+
+  static const String tfType = 'aws_organizations_entity_path';
 
   @override
   Set<String> get sensitiveFields => _awsOrganizationsEntityPathSensitive;

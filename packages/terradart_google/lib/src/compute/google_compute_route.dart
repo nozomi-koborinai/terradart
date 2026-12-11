@@ -170,8 +170,6 @@ final class ComputeRouteParams {
 /// the factory when the instance is specified by name only (not a full
 /// self-link).
 final class GoogleComputeRoute extends Resource {
-  static const String tfType = 'google_compute_route';
-
   GoogleComputeRoute(
     super.localName, {
     required TfArg<String> name,
@@ -203,6 +201,8 @@ final class GoogleComputeRoute extends Resource {
            nextHop.blockKey: nextHop.value,
          },
        );
+
+  static const String tfType = 'google_compute_route';
 
   @override
   Set<String> get sensitiveFields => _googleComputeRouteSensitive;

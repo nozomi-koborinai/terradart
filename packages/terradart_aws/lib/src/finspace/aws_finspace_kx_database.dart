@@ -7,8 +7,6 @@ const Set<String> _awsFinspaceKxDatabaseSensitive = <String>{};
 
 /// Factory wrapper for `aws_finspace_kx_database`.
 final class AwsFinspaceKxDatabase extends Resource {
-  static const String tfType = 'aws_finspace_kx_database';
-
   AwsFinspaceKxDatabase(
     super.localName, {
     TfArg<String>? description,
@@ -30,6 +28,8 @@ final class AwsFinspaceKxDatabase extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_finspace_kx_database';
 
   @override
   Set<String> get sensitiveFields => _awsFinspaceKxDatabaseSensitive;

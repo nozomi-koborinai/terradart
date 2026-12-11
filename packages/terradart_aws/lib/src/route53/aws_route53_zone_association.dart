@@ -208,8 +208,6 @@ extension type const Route53ZoneAssociationVpcRegion._(TfArg<String> _)
 
 /// Factory wrapper for `aws_route53_zone_association`.
 final class AwsRoute53ZoneAssociation extends Resource {
-  static const String tfType = 'aws_route53_zone_association';
-
   AwsRoute53ZoneAssociation(
     super.localName, {
     required RefTo<AwsVpc> vpcId,
@@ -227,6 +225,8 @@ final class AwsRoute53ZoneAssociation extends Resource {
            'zone_id': zoneId.encodeAs('zone_id'),
          },
        );
+
+  static const String tfType = 'aws_route53_zone_association';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53ZoneAssociationSensitive;

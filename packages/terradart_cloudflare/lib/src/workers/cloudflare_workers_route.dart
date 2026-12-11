@@ -14,8 +14,6 @@ const Set<String> _cloudflareWorkersRouteSensitive = <String>{};
 /// - `Workers Metadata Read-Only` - `Workers Routes Read` - `Workers Routes
 /// Write`
 final class CloudflareWorkersRoute extends Resource {
-  static const String tfType = 'cloudflare_workers_route';
-
   CloudflareWorkersRoute(
     super.localName, {
     required TfArg<String> pattern,
@@ -33,6 +31,8 @@ final class CloudflareWorkersRoute extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_workers_route';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWorkersRouteSensitive;

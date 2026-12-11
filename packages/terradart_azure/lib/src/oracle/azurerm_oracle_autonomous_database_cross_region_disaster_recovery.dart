@@ -13,9 +13,6 @@ _azurermOracleAutonomousDatabaseCrossRegionDisasterRecoverySensitive =
 /// Factory wrapper for `azurerm_oracle_autonomous_database_cross_region_disaster_recovery`.
 final class AzurermOracleAutonomousDatabaseCrossRegionDisasterRecovery
     extends Resource {
-  static const String tfType =
-      'azurerm_oracle_autonomous_database_cross_region_disaster_recovery';
-
   AzurermOracleAutonomousDatabaseCrossRegionDisasterRecovery(
     super.localName, {
     required TfArg<String> displayName,
@@ -44,6 +41,9 @@ final class AzurermOracleAutonomousDatabaseCrossRegionDisasterRecovery
            'tags': ?tags,
          },
        );
+
+  static const String tfType =
+      'azurerm_oracle_autonomous_database_cross_region_disaster_recovery';
 
   @override
   Set<String> get sensitiveFields =>

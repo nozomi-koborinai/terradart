@@ -38,8 +38,6 @@ extension type const SagemakerStudioLifecycleConfigAppType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_sagemaker_studio_lifecycle_config`.
 final class AwsSagemakerStudioLifecycleConfig extends Resource {
-  static const String tfType = 'aws_sagemaker_studio_lifecycle_config';
-
   AwsSagemakerStudioLifecycleConfig(
     super.localName, {
     TfArg<String>? region,
@@ -61,6 +59,8 @@ final class AwsSagemakerStudioLifecycleConfig extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_sagemaker_studio_lifecycle_config';
 
   @override
   Set<String> get sensitiveFields =>

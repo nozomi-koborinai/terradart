@@ -19,8 +19,6 @@ const Set<String> _googleApigeeSyncAuthorizationSensitive = <String>{};
 /// (Gateway Node Hours `0136-18C1-DD41` **$1.025/h**). Debt-only on
 /// `terradart-validate`. **Never** wire into apply-smoke.
 final class GoogleApigeeSyncAuthorization extends Resource {
-  static const String tfType = 'google_apigee_sync_authorization';
-
   GoogleApigeeSyncAuthorization(
     super.localName, {
     required TfArg<String> name,
@@ -33,6 +31,8 @@ final class GoogleApigeeSyncAuthorization extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'identities': identities},
        );
+
+  static const String tfType = 'google_apigee_sync_authorization';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeSyncAuthorizationSensitive;

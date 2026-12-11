@@ -16,8 +16,6 @@ const Set<String> _googleComputeFirewallPolicyIamPolicySensitive = <String>{};
 /// [GoogleComputeFirewallPolicyIamMember] for single-principal grants.
 /// Deferred with the org-scoped policy (no apply-smoke quickstart).
 final class GoogleComputeFirewallPolicyIamPolicy extends Resource {
-  static const String tfType = 'google_compute_firewall_policy_iam_policy';
-
   GoogleComputeFirewallPolicyIamPolicy(
     super.localName, {
     required RefTo<GoogleComputeFirewallPolicy> firewallPolicy,
@@ -33,6 +31,8 @@ final class GoogleComputeFirewallPolicyIamPolicy extends Resource {
            'policy_data': policyData,
          },
        );
+
+  static const String tfType = 'google_compute_firewall_policy_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

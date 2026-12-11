@@ -64,9 +64,6 @@ final class ContactCenterInsightsAutoLabelingRuleConditions {
 /// before apply. Keep [active] false in examples so apply does not label
 /// live conversations.
 final class GoogleContactCenterInsightsAutoLabelingRule extends Resource {
-  static const String tfType =
-      'google_contact_center_insights_auto_labeling_rule';
-
   GoogleContactCenterInsightsAutoLabelingRule(
     super.localName, {
     required TfArg<String> location,
@@ -101,6 +98,9 @@ final class GoogleContactCenterInsightsAutoLabelingRule extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType =
+      'google_contact_center_insights_auto_labeling_rule';
 
   @override
   Set<String> get sensitiveFields =>

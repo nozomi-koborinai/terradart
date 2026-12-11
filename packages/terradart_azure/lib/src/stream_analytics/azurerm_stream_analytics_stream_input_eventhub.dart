@@ -146,8 +146,6 @@ extension type const StreamAnalyticsStreamInputEventhubType._(TfArg<String> _)
 ///
 /// Manages a Stream Analytics Stream Input EventHub.
 final class AzurermStreamAnalyticsStreamInputEventhub extends Resource {
-  static const String tfType = 'azurerm_stream_analytics_stream_input_eventhub';
-
   AzurermStreamAnalyticsStreamInputEventhub(
     super.localName, {
     StreamAnalyticsStreamInputEventhubAuthenticationMode? authenticationMode,
@@ -181,6 +179,8 @@ final class AzurermStreamAnalyticsStreamInputEventhub extends Resource {
            'serialization': TfArg.literal(serialization.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_stream_analytics_stream_input_eventhub';
 
   @override
   Set<String> get sensitiveFields =>

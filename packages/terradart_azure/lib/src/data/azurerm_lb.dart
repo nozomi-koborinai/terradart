@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../lb/azurerm_lb.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -11,8 +12,6 @@ const Set<String> _azurermLbSensitive = <String>{};
 ///
 /// Use this data source to access information about an existing Load Balancer.
 final class DataAzurermLb extends Data {
-  static const String tfType = 'azurerm_lb';
-
   DataAzurermLb(
     super.localName, {
     required TfArg<String> name,
@@ -28,13 +27,14 @@ final class DataAzurermLb extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_lb';
+
   @override
   Set<String> get sensitiveFields => _azurermLbSensitive;
 
   /// A reference to the `azurerm_lb` this data source reads, for
   /// arguments typed `RefTo<AzurermLb>`.
-  RefTo<AzurermLb> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermLb> get ref => refAs<AzurermLb>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

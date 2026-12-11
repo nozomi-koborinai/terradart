@@ -13,14 +13,14 @@ const Set<String> _googleClientConfigSensitive = <String>{'access_token'};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleClientConfig extends Data {
-  static const String tfType = 'google_client_config';
-
   DataGoogleClientConfig(
     super.localName, {
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {});
+
+  static const String tfType = 'google_client_config';
 
   @override
   Set<String> get sensitiveFields => _googleClientConfigSensitive;

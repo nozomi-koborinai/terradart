@@ -14,8 +14,6 @@ const Set<String> _googleContactCenterInsightsViewSensitive = <String>{};
 /// Enable `contactcenterinsights.googleapis.com` via [GoogleProjectService]
 /// before apply. [value] is a Conversational Insights filter expression.
 final class GoogleContactCenterInsightsView extends Resource {
-  static const String tfType = 'google_contact_center_insights_view';
-
   GoogleContactCenterInsightsView(
     super.localName, {
     required TfArg<String> location,
@@ -37,6 +35,8 @@ final class GoogleContactCenterInsightsView extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_contact_center_insights_view';
 
   @override
   Set<String> get sensitiveFields => _googleContactCenterInsightsViewSensitive;

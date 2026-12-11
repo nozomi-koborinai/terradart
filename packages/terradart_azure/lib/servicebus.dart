@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_servicebus_namespace.dart'
     show DataAzurermServicebusNamespace;
 export 'src/data/azurerm_servicebus_namespace_authorization_rule.dart'

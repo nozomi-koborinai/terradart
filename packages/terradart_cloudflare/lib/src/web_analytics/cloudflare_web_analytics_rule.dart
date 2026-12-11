@@ -9,8 +9,6 @@ const Set<String> _cloudflareWebAnalyticsRuleSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_web_analytics_rule`.
 final class CloudflareWebAnalyticsRule extends Resource {
-  static const String tfType = 'cloudflare_web_analytics_rule';
-
   CloudflareWebAnalyticsRule(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -34,6 +32,8 @@ final class CloudflareWebAnalyticsRule extends Resource {
            'ruleset_id': rulesetId,
          },
        );
+
+  static const String tfType = 'cloudflare_web_analytics_rule';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWebAnalyticsRuleSensitive;

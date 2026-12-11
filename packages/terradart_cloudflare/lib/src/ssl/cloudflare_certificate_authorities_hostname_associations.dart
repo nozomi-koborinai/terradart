@@ -15,9 +15,6 @@ _cloudflareCertificateAuthoritiesHostnameAssociationsSensitive = <String>{};
 /// - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class CloudflareCertificateAuthoritiesHostnameAssociations
     extends Resource {
-  static const String tfType =
-      'cloudflare_certificate_authorities_hostname_associations';
-
   CloudflareCertificateAuthoritiesHostnameAssociations(
     super.localName, {
     TfArg<List<String>>? hostnames,
@@ -35,6 +32,9 @@ final class CloudflareCertificateAuthoritiesHostnameAssociations
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType =
+      'cloudflare_certificate_authorities_hostname_associations';
 
   @override
   Set<String> get sensitiveFields =>

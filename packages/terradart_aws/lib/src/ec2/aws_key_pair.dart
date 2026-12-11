@@ -77,8 +77,6 @@ final class KeyPairKeyNamePrefix extends KeyPairKeyName {
 
 /// Factory wrapper for `aws_key_pair`.
 final class AwsKeyPair extends Resource {
-  static const String tfType = 'aws_key_pair';
-
   AwsKeyPair(
     super.localName, {
     KeyPairKeyName? keyName,
@@ -98,6 +96,8 @@ final class AwsKeyPair extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_key_pair';
 
   @override
   Set<String> get sensitiveFields => _awsKeyPairSensitive;

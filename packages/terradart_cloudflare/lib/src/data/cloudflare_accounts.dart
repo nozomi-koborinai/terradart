@@ -21,8 +21,6 @@ extension type const DataAccountsDirection._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_accounts`.
 final class DataCloudflareAccounts extends Data {
-  static const String tfType = 'cloudflare_accounts';
-
   DataCloudflareAccounts(
     super.localName, {
     DataAccountsDirection? direction,
@@ -39,6 +37,8 @@ final class DataCloudflareAccounts extends Data {
            'name': ?name,
          },
        );
+
+  static const String tfType = 'cloudflare_accounts';
 
   @override
   Set<String> get sensitiveFields => _cloudflareAccountsSensitive;

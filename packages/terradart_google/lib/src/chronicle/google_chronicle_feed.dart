@@ -4763,8 +4763,6 @@ extension type const ChronicleFeedProjectionType._(TfArg<String> _)
 /// Enable `chronicle.googleapis.com` before apply. [instance] is the
 /// Chronicle instance ID in [location] (e.g. `us`).
 final class GoogleChronicleFeed extends Resource {
-  static const String tfType = 'google_chronicle_feed';
-
   GoogleChronicleFeed(
     super.localName, {
     required TfArg<String> location,
@@ -4792,6 +4790,8 @@ final class GoogleChronicleFeed extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_feed';
 
   @override
   Set<String> get sensitiveFields => _googleChronicleFeedSensitive;

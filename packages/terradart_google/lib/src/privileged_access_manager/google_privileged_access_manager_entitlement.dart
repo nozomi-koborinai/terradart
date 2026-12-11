@@ -272,8 +272,6 @@ final class PrivilegedAccessManagerEntitlementUnstructured {
 /// );
 /// ```
 final class GooglePrivilegedAccessManagerEntitlement extends Resource {
-  static const String tfType = 'google_privileged_access_manager_entitlement';
-
   GooglePrivilegedAccessManagerEntitlement(
     super.localName, {
     required TfArg<String> location,
@@ -317,6 +315,8 @@ final class GooglePrivilegedAccessManagerEntitlement extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_privileged_access_manager_entitlement';
 
   @override
   Set<String> get sensitiveFields =>

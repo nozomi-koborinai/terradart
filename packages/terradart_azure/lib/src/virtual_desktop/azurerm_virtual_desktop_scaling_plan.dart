@@ -301,8 +301,6 @@ extension type const VirtualDesktopScalingPlanRampUpLoadBalancingAlgorithm._(
 ///
 /// Manages a Virtual Desktop Scaling Plan.
 final class AzurermVirtualDesktopScalingPlan extends Resource {
-  static const String tfType = 'azurerm_virtual_desktop_scaling_plan';
-
   AzurermVirtualDesktopScalingPlan(
     super.localName, {
     TfArg<String>? description,
@@ -335,6 +333,8 @@ final class AzurermVirtualDesktopScalingPlan extends Resource {
            'schedule': TfArg.literal([for (final e in schedule) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_virtual_desktop_scaling_plan';
 
   @override
   Set<String> get sensitiveFields => _azurermVirtualDesktopScalingPlanSensitive;

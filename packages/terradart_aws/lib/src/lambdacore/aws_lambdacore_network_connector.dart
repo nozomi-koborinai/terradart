@@ -111,8 +111,6 @@ extension type const LambdacoreNetworkConnectorNetworkProtocol._(
 
 /// Factory wrapper for `aws_lambdacore_network_connector`.
 final class AwsLambdacoreNetworkConnector extends Resource {
-  static const String tfType = 'aws_lambdacore_network_connector';
-
   AwsLambdacoreNetworkConnector(
     super.localName, {
     required TfArg<String> name,
@@ -135,6 +133,8 @@ final class AwsLambdacoreNetworkConnector extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_lambdacore_network_connector';
 
   @override
   Set<String> get sensitiveFields => _awsLambdacoreNetworkConnectorSensitive;

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_ec2_network_insights_analysis.dart';
 
 /// Sensitive field paths for `aws_ec2_network_insights_analysis`.
@@ -29,8 +30,6 @@ final class DataEc2NetworkInsightsAnalysisFilter {
 
 /// Factory wrapper for `aws_ec2_network_insights_analysis`.
 final class DataAwsEc2NetworkInsightsAnalysis extends Data {
-  static const String tfType = 'aws_ec2_network_insights_analysis';
-
   DataAwsEc2NetworkInsightsAnalysis(
     super.localName, {
     TfArg<String>? networkInsightsAnalysisId,
@@ -51,13 +50,15 @@ final class DataAwsEc2NetworkInsightsAnalysis extends Data {
          },
        );
 
+  static const String tfType = 'aws_ec2_network_insights_analysis';
+
   @override
   Set<String> get sensitiveFields => _awsEc2NetworkInsightsAnalysisSensitive;
 
   /// A reference to the `aws_ec2_network_insights_analysis` this data source reads, for
   /// arguments typed `RefTo<AwsEc2NetworkInsightsAnalysis>`.
   RefTo<AwsEc2NetworkInsightsAnalysis> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsEc2NetworkInsightsAnalysis>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

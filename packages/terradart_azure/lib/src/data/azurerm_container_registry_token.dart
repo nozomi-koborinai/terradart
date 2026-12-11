@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../container_registry/azurerm_container_registry_token.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermContainerRegistryTokenSensitive = <String>{};
 /// Use this data source to access information about an existing Container
 /// Registry token.
 final class DataAzurermContainerRegistryToken extends Data {
-  static const String tfType = 'azurerm_container_registry_token';
-
   DataAzurermContainerRegistryToken(
     super.localName, {
     required TfArg<String> containerRegistryName,
@@ -31,13 +30,15 @@ final class DataAzurermContainerRegistryToken extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_container_registry_token';
+
   @override
   Set<String> get sensitiveFields => _azurermContainerRegistryTokenSensitive;
 
   /// A reference to the `azurerm_container_registry_token` this data source reads, for
   /// arguments typed `RefTo<AzurermContainerRegistryToken>`.
   RefTo<AzurermContainerRegistryToken> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermContainerRegistryToken>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

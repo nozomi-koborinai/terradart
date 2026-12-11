@@ -16,9 +16,6 @@ const Set<String> _googleComputeRegionBackendBucketIamPolicySensitive =
 /// Overwrites every role binding on the resource. Prefer
 /// [GoogleComputeRegionBackendBucketIamMember] for additive grants.
 final class GoogleComputeRegionBackendBucketIamPolicy extends Resource {
-  static const String tfType =
-      'google_compute_region_backend_bucket_iam_policy';
-
   GoogleComputeRegionBackendBucketIamPolicy(
     super.localName, {
     required RefTo<GoogleComputeRegionBackendBucket> backendBucket,
@@ -38,6 +35,9 @@ final class GoogleComputeRegionBackendBucketIamPolicy extends Resource {
            'region': ?(region ?? backendBucket.alsoAs('region')),
          },
        );
+
+  static const String tfType =
+      'google_compute_region_backend_bucket_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

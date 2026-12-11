@@ -39,8 +39,6 @@ final class IotcentralApplicationIdentity {
 ///
 /// Manages an IoT Central Application.
 final class AzurermIotcentralApplication extends Resource {
-  static const String tfType = 'azurerm_iotcentral_application';
-
   AzurermIotcentralApplication(
     super.localName, {
     TfArg<String>? displayName,
@@ -72,6 +70,8 @@ final class AzurermIotcentralApplication extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_iotcentral_application';
 
   @override
   Set<String> get sensitiveFields => _azurermIotcentralApplicationSensitive;

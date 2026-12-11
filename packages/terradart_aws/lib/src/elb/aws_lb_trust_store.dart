@@ -75,8 +75,6 @@ final class LbTrustStoreNamePrefix extends LbTrustStoreName {
 
 /// Factory wrapper for `aws_lb_trust_store`.
 final class AwsLbTrustStore extends Resource {
-  static const String tfType = 'aws_lb_trust_store';
-
   AwsLbTrustStore(
     super.localName, {
     required TfArg<String> caCertificatesBundleS3Bucket,
@@ -101,6 +99,8 @@ final class AwsLbTrustStore extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_lb_trust_store';
 
   @override
   Set<String> get sensitiveFields => _awsLbTrustStoreSensitive;

@@ -28,8 +28,6 @@ extension type const DbProxyEndpointTargetRole._(TfArg<String> _)
 
 /// Factory wrapper for `aws_db_proxy_endpoint`.
 final class AwsDbProxyEndpoint extends Resource {
-  static const String tfType = 'aws_db_proxy_endpoint';
-
   AwsDbProxyEndpoint(
     super.localName, {
     required TfArg<String> dbProxyEndpointName,
@@ -55,6 +53,8 @@ final class AwsDbProxyEndpoint extends Resource {
            'vpc_subnet_ids': vpcSubnetIds,
          },
        );
+
+  static const String tfType = 'aws_db_proxy_endpoint';
 
   @override
   Set<String> get sensitiveFields => _awsDbProxyEndpointSensitive;

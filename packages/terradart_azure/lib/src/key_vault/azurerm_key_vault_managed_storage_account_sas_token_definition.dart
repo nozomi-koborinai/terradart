@@ -38,9 +38,6 @@ extension type const KeyVaultManagedStorageAccountSasTokenDefinitionSasType._(
 /// Manages a Key Vault Managed Storage Account SAS Definition.
 final class AzurermKeyVaultManagedStorageAccountSasTokenDefinition
     extends Resource {
-  static const String tfType =
-      'azurerm_key_vault_managed_storage_account_sas_token_definition';
-
   AzurermKeyVaultManagedStorageAccountSasTokenDefinition(
     super.localName, {
     required TfArg<String> managedStorageAccountId,
@@ -64,6 +61,9 @@ final class AzurermKeyVaultManagedStorageAccountSasTokenDefinition
            'validity_period': validityPeriod,
          },
        );
+
+  static const String tfType =
+      'azurerm_key_vault_managed_storage_account_sas_token_definition';
 
   @override
   Set<String> get sensitiveFields =>

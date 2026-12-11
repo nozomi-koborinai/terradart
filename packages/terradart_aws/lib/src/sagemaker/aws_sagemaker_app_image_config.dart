@@ -139,8 +139,6 @@ final class SagemakerAppImageConfigKernelSpec {
 
 /// Factory wrapper for `aws_sagemaker_app_image_config`.
 final class AwsSagemakerAppImageConfig extends Resource {
-  static const String tfType = 'aws_sagemaker_app_image_config';
-
   AwsSagemakerAppImageConfig(
     super.localName, {
     required TfArg<String> appImageConfigName,
@@ -173,6 +171,8 @@ final class AwsSagemakerAppImageConfig extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_app_image_config';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerAppImageConfigSensitive;

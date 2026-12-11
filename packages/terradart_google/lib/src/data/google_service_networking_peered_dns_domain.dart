@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../service_networking/google_service_networking_peered_dns_domain.dart';
+
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../service_networking/google_service_networking_peered_dns_domain.dart';
 
 /// Sensitive field paths for `google_service_networking_peered_dns_domain`.
 const Set<String> _googleServiceNetworkingPeeredDnsDomainSensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _googleServiceNetworkingPeeredDnsDomainSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleServiceNetworkingPeeredDnsDomain extends Data {
-  static const String tfType = 'google_service_networking_peered_dns_domain';
-
   DataGoogleServiceNetworkingPeeredDnsDomain(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -35,6 +34,8 @@ final class DataGoogleServiceNetworkingPeeredDnsDomain extends Data {
          },
        );
 
+  static const String tfType = 'google_service_networking_peered_dns_domain';
+
   @override
   Set<String> get sensitiveFields =>
       _googleServiceNetworkingPeeredDnsDomainSensitive;
@@ -42,7 +43,7 @@ final class DataGoogleServiceNetworkingPeeredDnsDomain extends Data {
   /// A reference to the `google_service_networking_peered_dns_domain` this data source reads, for
   /// arguments typed `RefTo<GoogleServiceNetworkingPeeredDnsDomain>`.
   RefTo<GoogleServiceNetworkingPeeredDnsDomain> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleServiceNetworkingPeeredDnsDomain>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

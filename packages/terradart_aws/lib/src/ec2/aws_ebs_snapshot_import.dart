@@ -153,8 +153,6 @@ final class EbsSnapshotImportUserBucket {
 
 /// Factory wrapper for `aws_ebs_snapshot_import`.
 final class AwsEbsSnapshotImport extends Resource {
-  static const String tfType = 'aws_ebs_snapshot_import';
-
   AwsEbsSnapshotImport(
     super.localName, {
     TfArg<String>? description,
@@ -189,6 +187,8 @@ final class AwsEbsSnapshotImport extends Resource {
            'disk_container': TfArg.literal(diskContainer.encode()),
          },
        );
+
+  static const String tfType = 'aws_ebs_snapshot_import';
 
   @override
   Set<String> get sensitiveFields => _awsEbsSnapshotImportSensitive;

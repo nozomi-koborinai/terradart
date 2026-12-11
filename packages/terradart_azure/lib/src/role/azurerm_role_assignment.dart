@@ -125,8 +125,6 @@ final class RoleAssignmentRoleDefinitionName
 ///
 /// Assigns a given Principal (User or Group) to a given Role.
 final class AzurermRoleAssignment extends Resource {
-  static const String tfType = 'azurerm_role_assignment';
-
   AzurermRoleAssignment(
     super.localName, {
     TfArg<String>? condition,
@@ -159,6 +157,8 @@ final class AzurermRoleAssignment extends Resource {
            'skip_service_principal_aad_check': ?skipServicePrincipalAadCheck,
          },
        );
+
+  static const String tfType = 'azurerm_role_assignment';
 
   @override
   Set<String> get sensitiveFields => _azurermRoleAssignmentSensitive;

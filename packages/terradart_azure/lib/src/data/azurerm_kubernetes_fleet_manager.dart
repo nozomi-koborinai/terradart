@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../kubernetes/azurerm_kubernetes_fleet_manager.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermKubernetesFleetManagerSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_kubernetes_fleet_manager`.
 final class DataAzurermKubernetesFleetManager extends Data {
-  static const String tfType = 'azurerm_kubernetes_fleet_manager';
-
   DataAzurermKubernetesFleetManager(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataAzurermKubernetesFleetManager extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_kubernetes_fleet_manager';
+
   @override
   Set<String> get sensitiveFields => _azurermKubernetesFleetManagerSensitive;
 
   /// A reference to the `azurerm_kubernetes_fleet_manager` this data source reads, for
   /// arguments typed `RefTo<AzurermKubernetesFleetManager>`.
   RefTo<AzurermKubernetesFleetManager> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermKubernetesFleetManager>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

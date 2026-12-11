@@ -361,8 +361,6 @@ final class CustomerprofilesDomainMatchingRules {
 
 /// Factory wrapper for `aws_customerprofiles_domain`.
 final class AwsCustomerprofilesDomain extends Resource {
-  static const String tfType = 'aws_customerprofiles_domain';
-
   AwsCustomerprofilesDomain(
     super.localName, {
     TfArg<String>? deadLetterQueueUrl,
@@ -391,6 +389,8 @@ final class AwsCustomerprofilesDomain extends Resource {
              'rule_based_matching': TfArg.literal(ruleBasedMatching.encode()),
          },
        );
+
+  static const String tfType = 'aws_customerprofiles_domain';
 
   @override
   Set<String> get sensitiveFields => _awsCustomerprofilesDomainSensitive;

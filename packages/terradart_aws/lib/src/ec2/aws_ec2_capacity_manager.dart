@@ -7,8 +7,6 @@ const Set<String> _awsEc2CapacityManagerSensitive = <String>{};
 
 /// Factory wrapper for `aws_ec2_capacity_manager`.
 final class AwsEc2CapacityManager extends Resource {
-  static const String tfType = 'aws_ec2_capacity_manager';
-
   AwsEc2CapacityManager(
     super.localName, {
     required TfArg<bool> enabled,
@@ -26,6 +24,8 @@ final class AwsEc2CapacityManager extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_ec2_capacity_manager';
 
   @override
   Set<String> get sensitiveFields => _awsEc2CapacityManagerSensitive;

@@ -42,8 +42,6 @@ extension type const GeminiCodeToolsSettingBindingProduct._(TfArg<String> _)
 ///
 /// Enable `cloudaicompanion.googleapis.com` before apply.
 final class GoogleGeminiCodeToolsSettingBinding extends Resource {
-  static const String tfType = 'google_gemini_code_tools_setting_binding';
-
   GoogleGeminiCodeToolsSettingBinding(
     super.localName, {
     required RefTo<GoogleGeminiCodeToolsSetting> codeToolsSettingId,
@@ -73,6 +71,8 @@ final class GoogleGeminiCodeToolsSettingBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gemini_code_tools_setting_binding';
 
   @override
   Set<String> get sensitiveFields =>

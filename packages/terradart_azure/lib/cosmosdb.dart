@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/cosmosdb/azurerm_cosmosdb_account.dart'
     show
         AzurermCosmosdbAccount,

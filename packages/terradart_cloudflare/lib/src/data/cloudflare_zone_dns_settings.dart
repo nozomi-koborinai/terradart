@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zone/cloudflare_zone_dns_settings.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
+import '../zone/cloudflare_zone_dns_settings.dart';
 
 /// Sensitive field paths for `cloudflare_zone_dns_settings`.
 const Set<String> _cloudflareZoneDnsSettingsSensitive = <String>{};
@@ -14,8 +15,6 @@ const Set<String> _cloudflareZoneDnsSettingsSensitive = <String>{};
 /// - `DNS Read` - `DNS Write` - `Zone DNS Settings Read` - `Zone DNS Settings
 /// Write`
 final class DataCloudflareZoneDnsSettings extends Data {
-  static const String tfType = 'cloudflare_zone_dns_settings';
-
   DataCloudflareZoneDnsSettings(
     super.localName, {
     RefTo<CloudflareZone>? zoneId,
@@ -27,13 +26,15 @@ final class DataCloudflareZoneDnsSettings extends Data {
          argMap: {'zone_id': ?zoneId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_zone_dns_settings';
+
   @override
   Set<String> get sensitiveFields => _cloudflareZoneDnsSettingsSensitive;
 
   /// A reference to the `cloudflare_zone_dns_settings` this data source reads, for
   /// arguments typed `RefTo<CloudflareZoneDnsSettings>`.
   RefTo<CloudflareZoneDnsSettings> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZoneDnsSettings>();
 
   /// Reference to `flatten_all_cnames` attribute.
   TfRef<bool> get flattenAllCnames =>

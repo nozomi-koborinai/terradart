@@ -10,8 +10,6 @@ const Set<String> _azurermBillingEnrollmentAccountScopeSensitive = <String>{};
 /// Use this data source to access information about an existing Enrollment
 /// Account Billing Scope.
 final class DataAzurermBillingEnrollmentAccountScope extends Data {
-  static const String tfType = 'azurerm_billing_enrollment_account_scope';
-
   DataAzurermBillingEnrollmentAccountScope(
     super.localName, {
     required TfArg<String> billingAccountName,
@@ -26,6 +24,8 @@ final class DataAzurermBillingEnrollmentAccountScope extends Data {
            'enrollment_account_name': enrollmentAccountName,
          },
        );
+
+  static const String tfType = 'azurerm_billing_enrollment_account_scope';
 
   @override
   Set<String> get sensitiveFields =>

@@ -11,8 +11,6 @@ const Set<String> _azurermEventhubClusterSensitive = <String>{};
 ///
 /// Manages an EventHub Cluster.
 final class AzurermEventhubCluster extends Resource {
-  static const String tfType = 'azurerm_eventhub_cluster';
-
   AzurermEventhubCluster(
     super.localName, {
     required TfArg<String> location,
@@ -34,6 +32,8 @@ final class AzurermEventhubCluster extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_eventhub_cluster';
 
   @override
   Set<String> get sensitiveFields => _azurermEventhubClusterSensitive;

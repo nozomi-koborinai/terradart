@@ -12,8 +12,6 @@ const Set<String> _googleObservabilityLinkSensitive = <String>{};
 ///
 /// Link configuration for exposing observability dataset data.
 final class GoogleObservabilityLink extends Resource {
-  static const String tfType = 'google_observability_link';
-
   GoogleObservabilityLink(
     super.localName, {
     required TfArg<String> linkId,
@@ -41,6 +39,8 @@ final class GoogleObservabilityLink extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_observability_link';
 
   @override
   Set<String> get sensitiveFields => _googleObservabilityLinkSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../mysql/appwrite_mysql_database.dart' show AppwriteMysqlDatabase;
 import '../project/appwrite_project.dart' show AppwriteProject;
 
@@ -13,8 +14,6 @@ const Set<String> _appwriteMysqlBackupsSensitive = <String>{};
 /// not a Terraform operation, so this is how a backup ID is found for a restore
 /// run through the Console or API.
 final class DataAppwriteMysqlBackups extends Data {
-  static const String tfType = 'appwrite_mysql_backups';
-
   DataAppwriteMysqlBackups(
     super.localName, {
     required RefTo<AppwriteMysqlDatabase> databaseId,
@@ -31,6 +30,8 @@ final class DataAppwriteMysqlBackups extends Data {
            'queries': ?queries,
          },
        );
+
+  static const String tfType = 'appwrite_mysql_backups';
 
   @override
   Set<String> get sensitiveFields => _appwriteMysqlBackupsSensitive;

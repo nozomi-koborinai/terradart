@@ -102,8 +102,6 @@ final class VpnGatewayNatRuleInternalMapping {
 ///
 /// Manages a VPN Gateway NAT Rule.
 final class AzurermVpnGatewayNatRule extends Resource {
-  static const String tfType = 'azurerm_vpn_gateway_nat_rule';
-
   AzurermVpnGatewayNatRule(
     super.localName, {
     VpnGatewayNatRuleIpConfigurationId? ipConfigurationId,
@@ -135,6 +133,8 @@ final class AzurermVpnGatewayNatRule extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_vpn_gateway_nat_rule';
 
   @override
   Set<String> get sensitiveFields => _azurermVpnGatewayNatRuleSensitive;

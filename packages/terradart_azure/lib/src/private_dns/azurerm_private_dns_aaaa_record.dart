@@ -9,8 +9,6 @@ const Set<String> _azurermPrivateDnsAaaaRecordSensitive = <String>{};
 ///
 /// Enables you to manage DNS AAAA Records within Azure Private DNS.
 final class AzurermPrivateDnsAaaaRecord extends Resource {
-  static const String tfType = 'azurerm_private_dns_aaaa_record';
-
   AzurermPrivateDnsAaaaRecord(
     super.localName, {
     required TfArg<String> name,
@@ -32,6 +30,8 @@ final class AzurermPrivateDnsAaaaRecord extends Resource {
            'ttl': ttl,
          },
        );
+
+  static const String tfType = 'azurerm_private_dns_aaaa_record';
 
   @override
   Set<String> get sensitiveFields => _azurermPrivateDnsAaaaRecordSensitive;

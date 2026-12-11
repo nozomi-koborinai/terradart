@@ -88,8 +88,6 @@ extension type const AppCheckEnforcementMode._(TfArg<String> _)
 ///
 /// No nested blocks aside from the meta-arg `timeouts`.
 final class GoogleFirebaseAppCheckServiceConfig extends Resource {
-  static const String tfType = 'google_firebase_app_check_service_config';
-
   GoogleFirebaseAppCheckServiceConfig(
     super.localName, {
     required TfArg<String> serviceId,
@@ -109,6 +107,8 @@ final class GoogleFirebaseAppCheckServiceConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_firebase_app_check_service_config';
 
   @override
   Set<String> get sensitiveFields =>

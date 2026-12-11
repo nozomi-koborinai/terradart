@@ -9,9 +9,6 @@ _awsPinpointsmsvoicev2ProtectConfigurationAssociationSensitive = <String>{};
 /// Factory wrapper for `aws_pinpointsmsvoicev2_protect_configuration_association`.
 final class AwsPinpointsmsvoicev2ProtectConfigurationAssociation
     extends Resource {
-  static const String tfType =
-      'aws_pinpointsmsvoicev2_protect_configuration_association';
-
   AwsPinpointsmsvoicev2ProtectConfigurationAssociation(
     super.localName, {
     required TfArg<String> configurationSetName,
@@ -29,6 +26,9 @@ final class AwsPinpointsmsvoicev2ProtectConfigurationAssociation
            'region': ?region,
          },
        );
+
+  static const String tfType =
+      'aws_pinpointsmsvoicev2_protect_configuration_association';
 
   @override
   Set<String> get sensitiveFields =>

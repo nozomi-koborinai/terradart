@@ -7,8 +7,6 @@ const Set<String> _awsNotificationsNotificationHubSensitive = <String>{};
 
 /// Factory wrapper for `aws_notifications_notification_hub`.
 final class AwsNotificationsNotificationHub extends Resource {
-  static const String tfType = 'aws_notifications_notification_hub';
-
   AwsNotificationsNotificationHub(
     super.localName, {
     required TfArg<String> notificationHubRegion,
@@ -20,6 +18,8 @@ final class AwsNotificationsNotificationHub extends Resource {
          terraformType: tfType,
          argMap: {'notification_hub_region': notificationHubRegion},
        );
+
+  static const String tfType = 'aws_notifications_notification_hub';
 
   @override
   Set<String> get sensitiveFields => _awsNotificationsNotificationHubSensitive;

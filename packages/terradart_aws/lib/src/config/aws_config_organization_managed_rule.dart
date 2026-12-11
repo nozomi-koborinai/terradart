@@ -46,8 +46,6 @@ extension type const ConfigOrganizationManagedRuleMaximumExecutionFrequency._(
 
 /// Factory wrapper for `aws_config_organization_managed_rule`.
 final class AwsConfigOrganizationManagedRule extends Resource {
-  static const String tfType = 'aws_config_organization_managed_rule';
-
   AwsConfigOrganizationManagedRule(
     super.localName, {
     TfArg<String>? description,
@@ -82,6 +80,8 @@ final class AwsConfigOrganizationManagedRule extends Resource {
            'tag_value_scope': ?tagValueScope,
          },
        );
+
+  static const String tfType = 'aws_config_organization_managed_rule';
 
   @override
   Set<String> get sensitiveFields => _awsConfigOrganizationManagedRuleSensitive;

@@ -89,8 +89,6 @@ final class WebhookAuthPasswordWo extends WebhookAuthPassword {
 ///
 /// Manages an Appwrite webhook.
 final class AppwriteWebhook extends Resource {
-  static const String tfType = 'appwrite_webhook';
-
   AppwriteWebhook(
     super.localName, {
     WebhookAuthPassword? authPassword,
@@ -120,6 +118,8 @@ final class AppwriteWebhook extends Resource {
            'url': url,
          },
        );
+
+  static const String tfType = 'appwrite_webhook';
 
   @override
   Set<String> get sensitiveFields => _appwriteWebhookSensitive;

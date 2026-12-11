@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../workers/cloudflare_worker_version.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../workers/cloudflare_worker_version.dart';
 
 /// Sensitive field paths for `cloudflare_worker_version`.
 const Set<String> _cloudflareWorkerVersionSensitive = <String>{
@@ -34,8 +35,6 @@ extension type const DataWorkerVersionInclude._(TfArg<String> _)
 /// - `Workers Editor` - `Workers Scripts Read` - `Workers Scripts Write` -
 /// `Workers Tail Read`
 final class DataCloudflareWorkerVersion extends Data {
-  static const String tfType = 'cloudflare_worker_version';
-
   DataCloudflareWorkerVersion(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -55,13 +54,14 @@ final class DataCloudflareWorkerVersion extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_worker_version';
+
   @override
   Set<String> get sensitiveFields => _cloudflareWorkerVersionSensitive;
 
   /// A reference to the `cloudflare_worker_version` this data source reads, for
   /// arguments typed `RefTo<CloudflareWorkerVersion>`.
-  RefTo<CloudflareWorkerVersion> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareWorkerVersion> get ref => refAs<CloudflareWorkerVersion>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

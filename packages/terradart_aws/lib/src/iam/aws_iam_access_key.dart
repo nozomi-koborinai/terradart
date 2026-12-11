@@ -25,8 +25,6 @@ extension type const IamAccessKeyStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_iam_access_key`.
 final class AwsIamAccessKey extends Resource {
-  static const String tfType = 'aws_iam_access_key';
-
   AwsIamAccessKey(
     super.localName, {
     TfArg<String>? pgpKey,
@@ -40,6 +38,8 @@ final class AwsIamAccessKey extends Resource {
          terraformType: tfType,
          argMap: {'pgp_key': ?pgpKey, 'status': ?status, 'user': user},
        );
+
+  static const String tfType = 'aws_iam_access_key';
 
   @override
   Set<String> get sensitiveFields => _awsIamAccessKeySensitive;

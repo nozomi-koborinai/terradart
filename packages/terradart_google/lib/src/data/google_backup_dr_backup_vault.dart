@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../backup_dr/google_backup_dr_backup_vault.dart';
 
 /// Sensitive field paths for `google_backup_dr_backup_vault`.
@@ -11,8 +12,6 @@ const Set<String> _googleBackupDrBackupVaultSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleBackupDrBackupVault extends Data {
-  static const String tfType = 'google_backup_dr_backup_vault';
-
   DataGoogleBackupDrBackupVault(
     super.localName, {
     required TfArg<String> backupVaultId,
@@ -30,13 +29,15 @@ final class DataGoogleBackupDrBackupVault extends Data {
          },
        );
 
+  static const String tfType = 'google_backup_dr_backup_vault';
+
   @override
   Set<String> get sensitiveFields => _googleBackupDrBackupVaultSensitive;
 
   /// A reference to the `google_backup_dr_backup_vault` this data source reads, for
   /// arguments typed `RefTo<GoogleBackupDrBackupVault>`.
   RefTo<GoogleBackupDrBackupVault> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleBackupDrBackupVault>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

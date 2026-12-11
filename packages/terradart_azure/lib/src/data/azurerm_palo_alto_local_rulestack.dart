@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../palo_alto/azurerm_palo_alto_local_rulestack.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermPaloAltoLocalRulestackSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_palo_alto_local_rulestack`.
 final class DataAzurermPaloAltoLocalRulestack extends Data {
-  static const String tfType = 'azurerm_palo_alto_local_rulestack';
-
   DataAzurermPaloAltoLocalRulestack(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataAzurermPaloAltoLocalRulestack extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_palo_alto_local_rulestack';
+
   @override
   Set<String> get sensitiveFields => _azurermPaloAltoLocalRulestackSensitive;
 
   /// A reference to the `azurerm_palo_alto_local_rulestack` this data source reads, for
   /// arguments typed `RefTo<AzurermPaloAltoLocalRulestack>`.
   RefTo<AzurermPaloAltoLocalRulestack> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermPaloAltoLocalRulestack>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

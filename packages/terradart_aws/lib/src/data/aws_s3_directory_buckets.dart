@@ -7,8 +7,6 @@ const Set<String> _awsS3DirectoryBucketsSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3_directory_buckets`.
 final class DataAwsS3DirectoryBuckets extends Data {
-  static const String tfType = 'aws_s3_directory_buckets';
-
   DataAwsS3DirectoryBuckets(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsS3DirectoryBuckets extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_s3_directory_buckets';
 
   @override
   Set<String> get sensitiveFields => _awsS3DirectoryBucketsSensitive;

@@ -615,8 +615,6 @@ final class DatazonePolicyGrantAllUsersGrantFilter {
 
 /// Factory wrapper for `aws_datazone_policy_grant`.
 final class AwsDatazonePolicyGrant extends Resource {
-  static const String tfType = 'aws_datazone_policy_grant';
-
   AwsDatazonePolicyGrant(
     super.localName, {
     required TfArg<String> domainIdentifier,
@@ -646,6 +644,8 @@ final class AwsDatazonePolicyGrant extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_datazone_policy_grant';
 
   @override
   Set<String> get sensitiveFields => _awsDatazonePolicyGrantSensitive;

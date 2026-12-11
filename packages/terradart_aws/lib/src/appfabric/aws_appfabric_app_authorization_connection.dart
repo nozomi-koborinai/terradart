@@ -28,8 +28,6 @@ final class AppfabricAppAuthorizationConnectionAuthRequest {
 
 /// Factory wrapper for `aws_appfabric_app_authorization_connection`.
 final class AwsAppfabricAppAuthorizationConnection extends Resource {
-  static const String tfType = 'aws_appfabric_app_authorization_connection';
-
   AwsAppfabricAppAuthorizationConnection(
     super.localName, {
     required TfArg<String> appAuthorizationArn,
@@ -52,6 +50,8 @@ final class AwsAppfabricAppAuthorizationConnection extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_appfabric_app_authorization_connection';
 
   @override
   Set<String> get sensitiveFields =>

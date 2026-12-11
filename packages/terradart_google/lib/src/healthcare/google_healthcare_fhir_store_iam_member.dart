@@ -41,8 +41,6 @@ final class HealthcareFhirStoreIamMemberCondition {
 /// Prefer [GoogleHealthcareFhirStoreIamMember] over binding/policy adjuncts —
 /// those overwrite grants made outside Terraform.
 final class GoogleHealthcareFhirStoreIamMember extends Resource {
-  static const String tfType = 'google_healthcare_fhir_store_iam_member';
-
   GoogleHealthcareFhirStoreIamMember(
     super.localName, {
     required RefTo<GoogleHealthcareFhirStore> fhirStore,
@@ -63,6 +61,8 @@ final class GoogleHealthcareFhirStoreIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_healthcare_fhir_store_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

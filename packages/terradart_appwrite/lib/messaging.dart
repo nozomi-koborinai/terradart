@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/appwrite_messaging_topic.dart' show DataAppwriteMessagingTopic;
 export 'src/messaging/appwrite_messaging_provider.dart'
     show AppwriteMessagingProvider, MessagingProviderType;

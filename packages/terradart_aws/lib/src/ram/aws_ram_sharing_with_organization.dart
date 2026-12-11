@@ -7,8 +7,6 @@ const Set<String> _awsRamSharingWithOrganizationSensitive = <String>{};
 
 /// Factory wrapper for `aws_ram_sharing_with_organization`.
 final class AwsRamSharingWithOrganization extends Resource {
-  static const String tfType = 'aws_ram_sharing_with_organization';
-
   AwsRamSharingWithOrganization(
     super.localName, {
     super.lifecycle,
@@ -16,6 +14,8 @@ final class AwsRamSharingWithOrganization extends Resource {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {});
+
+  static const String tfType = 'aws_ram_sharing_with_organization';
 
   @override
   Set<String> get sensitiveFields => _awsRamSharingWithOrganizationSensitive;

@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_kusto_cluster.dart' show DataAzurermKustoCluster;
 export 'src/data/azurerm_kusto_database.dart' show DataAzurermKustoDatabase;
 export 'src/kusto/azurerm_kusto_attached_database_configuration.dart'

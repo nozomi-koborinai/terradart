@@ -7,8 +7,6 @@ const Set<String> _awsNetworkfirewallResourcePolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_networkfirewall_resource_policy`.
 final class AwsNetworkfirewallResourcePolicy extends Resource {
-  static const String tfType = 'aws_networkfirewall_resource_policy';
-
   AwsNetworkfirewallResourcePolicy(
     super.localName, {
     required TfArg<String> policy,
@@ -26,6 +24,8 @@ final class AwsNetworkfirewallResourcePolicy extends Resource {
            'resource_arn': resourceArn,
          },
        );
+
+  static const String tfType = 'aws_networkfirewall_resource_policy';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkfirewallResourcePolicySensitive;

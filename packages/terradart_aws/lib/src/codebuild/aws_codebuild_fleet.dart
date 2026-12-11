@@ -303,8 +303,6 @@ final class CodebuildFleetVpcConfig {
 
 /// Factory wrapper for `aws_codebuild_fleet`.
 final class AwsCodebuildFleet extends Resource {
-  static const String tfType = 'aws_codebuild_fleet';
-
   AwsCodebuildFleet(
     super.localName, {
     required TfArg<num> baseCapacity,
@@ -349,6 +347,8 @@ final class AwsCodebuildFleet extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_codebuild_fleet';
 
   @override
   Set<String> get sensitiveFields => _awsCodebuildFleetSensitive;

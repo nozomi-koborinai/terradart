@@ -123,8 +123,6 @@ final class ApiManagementSubscriptionScopeProductId
 ///
 /// Manages a Subscription within an API Management Service.
 final class AzurermApiManagementSubscription extends Resource {
-  static const String tfType = 'azurerm_api_management_subscription';
-
   AzurermApiManagementSubscription(
     super.localName, {
     TfArg<bool>? allowTracing,
@@ -156,6 +154,8 @@ final class AzurermApiManagementSubscription extends Resource {
            'user_id': ?userId,
          },
        );
+
+  static const String tfType = 'azurerm_api_management_subscription';
 
   @override
   Set<String> get sensitiveFields => _azurermApiManagementSubscriptionSensitive;

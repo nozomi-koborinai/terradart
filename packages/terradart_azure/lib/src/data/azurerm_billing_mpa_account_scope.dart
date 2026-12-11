@@ -9,8 +9,6 @@ const Set<String> _azurermBillingMpaAccountScopeSensitive = <String>{};
 ///
 /// Use this data source to access an ID for your MPA Account billing scope.
 final class DataAzurermBillingMpaAccountScope extends Data {
-  static const String tfType = 'azurerm_billing_mpa_account_scope';
-
   DataAzurermBillingMpaAccountScope(
     super.localName, {
     required TfArg<String> billingAccountName,
@@ -25,6 +23,8 @@ final class DataAzurermBillingMpaAccountScope extends Data {
            'customer_name': customerName,
          },
        );
+
+  static const String tfType = 'azurerm_billing_mpa_account_scope';
 
   @override
   Set<String> get sensitiveFields => _azurermBillingMpaAccountScopeSensitive;

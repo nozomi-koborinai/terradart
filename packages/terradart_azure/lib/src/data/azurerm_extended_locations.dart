@@ -10,8 +10,6 @@ const Set<String> _azurermExtendedLocationsSensitive = <String>{};
 /// This data source returns the available Extended Locations for a specific
 /// Azure Region.
 final class DataAzurermExtendedLocations extends Data {
-  static const String tfType = 'azurerm_extended_locations';
-
   DataAzurermExtendedLocations(
     super.localName, {
     required TfArg<String> location,
@@ -19,6 +17,8 @@ final class DataAzurermExtendedLocations extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'location': location});
+
+  static const String tfType = 'azurerm_extended_locations';
 
   @override
   Set<String> get sensitiveFields => _azurermExtendedLocationsSensitive;

@@ -29,9 +29,6 @@ _googleNetworkSecurityInterceptEndpointGroupAssociationSensitive = <String>{};
 /// apply-smoke.
 final class GoogleNetworkSecurityInterceptEndpointGroupAssociation
     extends Resource {
-  static const String tfType =
-      'google_network_security_intercept_endpoint_group_association';
-
   GoogleNetworkSecurityInterceptEndpointGroupAssociation(
     super.localName, {
     required TfArg<String> location,
@@ -58,6 +55,9 @@ final class GoogleNetworkSecurityInterceptEndpointGroupAssociation
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType =
+      'google_network_security_intercept_endpoint_group_association';
 
   @override
   Set<String> get sensitiveFields =>

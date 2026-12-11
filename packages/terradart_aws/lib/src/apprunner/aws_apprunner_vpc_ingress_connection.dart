@@ -30,8 +30,6 @@ final class ApprunnerVpcIngressConnectionIngressVpcConfiguration {
 
 /// Factory wrapper for `aws_apprunner_vpc_ingress_connection`.
 final class AwsApprunnerVpcIngressConnection extends Resource {
-  static const String tfType = 'aws_apprunner_vpc_ingress_connection';
-
   AwsApprunnerVpcIngressConnection(
     super.localName, {
     required TfArg<String> name,
@@ -56,6 +54,8 @@ final class AwsApprunnerVpcIngressConnection extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'aws_apprunner_vpc_ingress_connection';
 
   @override
   Set<String> get sensitiveFields => _awsApprunnerVpcIngressConnectionSensitive;

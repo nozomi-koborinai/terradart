@@ -36,8 +36,6 @@ final class EdgecontainerVpnConnectionVpcProject {
 /// apply. [cluster] is the parent cluster resource name; [vpc] / [router]
 /// identify the Cloud side.
 final class GoogleEdgecontainerVpnConnection extends Resource {
-  static const String tfType = 'google_edgecontainer_vpn_connection';
-
   GoogleEdgecontainerVpnConnection(
     super.localName, {
     required TfArg<String> name,
@@ -72,6 +70,8 @@ final class GoogleEdgecontainerVpnConnection extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_edgecontainer_vpn_connection';
 
   @override
   Set<String> get sensitiveFields => _googleEdgecontainerVpnConnectionSensitive;

@@ -197,8 +197,6 @@ final class SagemakerWorkforceVpcConfig {
 
 /// Factory wrapper for `aws_sagemaker_workforce`.
 final class AwsSagemakerWorkforce extends Resource {
-  static const String tfType = 'aws_sagemaker_workforce';
-
   AwsSagemakerWorkforce(
     super.localName, {
     TfArg<String>? region,
@@ -222,6 +220,8 @@ final class AwsSagemakerWorkforce extends Resource {
              'workforce_vpc_config': TfArg.literal(workforceVpcConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_workforce';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerWorkforceSensitive;

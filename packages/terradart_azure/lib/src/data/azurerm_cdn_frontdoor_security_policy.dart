@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cdn/azurerm_cdn_frontdoor_security_policy.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermCdnFrontdoorSecurityPolicySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_cdn_frontdoor_security_policy`.
 final class DataAzurermCdnFrontdoorSecurityPolicy extends Data {
-  static const String tfType = 'azurerm_cdn_frontdoor_security_policy';
-
   DataAzurermCdnFrontdoorSecurityPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -28,6 +27,8 @@ final class DataAzurermCdnFrontdoorSecurityPolicy extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_cdn_frontdoor_security_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermCdnFrontdoorSecurityPolicySensitive;
@@ -35,7 +36,7 @@ final class DataAzurermCdnFrontdoorSecurityPolicy extends Data {
   /// A reference to the `azurerm_cdn_frontdoor_security_policy` this data source reads, for
   /// arguments typed `RefTo<AzurermCdnFrontdoorSecurityPolicy>`.
   RefTo<AzurermCdnFrontdoorSecurityPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermCdnFrontdoorSecurityPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

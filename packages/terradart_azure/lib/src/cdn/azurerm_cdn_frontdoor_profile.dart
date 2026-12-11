@@ -90,8 +90,6 @@ extension type const CdnFrontdoorProfileMatchVariable._(TfArg<String> _)
 /// Manages a Front Door (standard/premium) Profile which contains a collection
 /// of endpoints and origin groups.
 final class AzurermCdnFrontdoorProfile extends Resource {
-  static const String tfType = 'azurerm_cdn_frontdoor_profile';
-
   AzurermCdnFrontdoorProfile(
     super.localName, {
     required TfArg<String> name,
@@ -120,6 +118,8 @@ final class AzurermCdnFrontdoorProfile extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_cdn_frontdoor_profile';
 
   @override
   Set<String> get sensitiveFields => _azurermCdnFrontdoorProfileSensitive;

@@ -275,8 +275,6 @@ final class EventarcTriggerPubsub {
 /// resources (channels, connections) and other event-delivery wrappers
 /// (Pub/Sub subscriptions, Cloud Scheduler).
 final class GoogleEventarcTrigger extends Resource {
-  static const String tfType = 'google_eventarc_trigger';
-
   GoogleEventarcTrigger(
     super.localName, {
     required TfArg<String> name,
@@ -314,6 +312,8 @@ final class GoogleEventarcTrigger extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_eventarc_trigger';
 
   @override
   Set<String> get sensitiveFields => _googleEventarcTriggerSensitive;

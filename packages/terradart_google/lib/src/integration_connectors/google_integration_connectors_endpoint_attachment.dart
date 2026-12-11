@@ -23,9 +23,6 @@ const Set<String> _googleIntegrationConnectorsEndpointAttachmentSensitive =
 ///
 /// Enable `connectors.googleapis.com` before apply.
 final class GoogleIntegrationConnectorsEndpointAttachment extends Resource {
-  static const String tfType =
-      'google_integration_connectors_endpoint_attachment';
-
   GoogleIntegrationConnectorsEndpointAttachment(
     super.localName, {
     required TfArg<String> name,
@@ -53,6 +50,9 @@ final class GoogleIntegrationConnectorsEndpointAttachment extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_integration_connectors_endpoint_attachment';
 
   @override
   Set<String> get sensitiveFields =>

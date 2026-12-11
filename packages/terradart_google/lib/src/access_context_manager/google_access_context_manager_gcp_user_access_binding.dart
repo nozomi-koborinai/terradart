@@ -312,9 +312,6 @@ final class AccessContextManagerGcpUserAccessBindingRestrictedProject {
 /// Needs an organization / folder / external artifact that
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleAccessContextManagerGcpUserAccessBinding extends Resource {
-  static const String tfType =
-      'google_access_context_manager_gcp_user_access_binding';
-
   GoogleAccessContextManagerGcpUserAccessBinding(
     super.localName, {
     TfArg<List<String>>? accessLevels,
@@ -345,6 +342,9 @@ final class GoogleAccessContextManagerGcpUserAccessBinding extends Resource {
            'dry_run_access_levels': ?dryRunAccessLevels,
          },
        );
+
+  static const String tfType =
+      'google_access_context_manager_gcp_user_access_binding';
 
   @override
   Set<String> get sensitiveFields =>

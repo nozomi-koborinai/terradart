@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../monitor/azurerm_monitor_action_group.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -11,8 +12,6 @@ const Set<String> _azurermMonitorActionGroupSensitive = <String>{};
 ///
 /// Use this data source to access the properties of an Action Group.
 final class DataAzurermMonitorActionGroup extends Data {
-  static const String tfType = 'azurerm_monitor_action_group';
-
   DataAzurermMonitorActionGroup(
     super.localName, {
     required TfArg<String> name,
@@ -28,13 +27,15 @@ final class DataAzurermMonitorActionGroup extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_monitor_action_group';
+
   @override
   Set<String> get sensitiveFields => _azurermMonitorActionGroupSensitive;
 
   /// A reference to the `azurerm_monitor_action_group` this data source reads, for
   /// arguments typed `RefTo<AzurermMonitorActionGroup>`.
   RefTo<AzurermMonitorActionGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermMonitorActionGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../rds/aws_rds_cluster.dart';
 
 /// Sensitive field paths for `aws_rds_cluster`.
@@ -8,8 +9,6 @@ const Set<String> _awsRdsClusterSensitive = <String>{};
 
 /// Factory wrapper for `aws_rds_cluster`.
 final class DataAwsRdsCluster extends Data {
-  static const String tfType = 'aws_rds_cluster';
-
   DataAwsRdsCluster(
     super.localName, {
     required TfArg<String> clusterIdentifier,
@@ -27,13 +26,14 @@ final class DataAwsRdsCluster extends Data {
          },
        );
 
+  static const String tfType = 'aws_rds_cluster';
+
   @override
   Set<String> get sensitiveFields => _awsRdsClusterSensitive;
 
   /// A reference to the `aws_rds_cluster` this data source reads, for
   /// arguments typed `RefTo<AwsRdsCluster>`.
-  RefTo<AwsRdsCluster> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsRdsCluster> get ref => refAs<AwsRdsCluster>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

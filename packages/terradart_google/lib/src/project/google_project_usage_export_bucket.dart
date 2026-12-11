@@ -35,8 +35,6 @@ const Set<String> _googleProjectUsageExportBucketSensitive = <String>{};
 /// );
 /// ```
 final class GoogleProjectUsageExportBucket extends Resource {
-  static const String tfType = 'google_project_usage_export_bucket';
-
   GoogleProjectUsageExportBucket(
     super.localName, {
     required RefTo<GoogleStorageBucket> bucketName,
@@ -56,6 +54,8 @@ final class GoogleProjectUsageExportBucket extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_project_usage_export_bucket';
 
   @override
   Set<String> get sensitiveFields => _googleProjectUsageExportBucketSensitive;

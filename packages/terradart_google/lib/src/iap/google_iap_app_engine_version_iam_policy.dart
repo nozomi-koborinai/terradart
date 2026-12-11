@@ -12,8 +12,6 @@ const Set<String> _googleIapAppEngineVersionIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleIapAppEngineVersionIamMember] for single-principal grants.
 final class GoogleIapAppEngineVersionIamPolicy extends Resource {
-  static const String tfType = 'google_iap_app_engine_version_iam_policy';
-
   GoogleIapAppEngineVersionIamPolicy(
     super.localName, {
     required TfArg<String> appId,
@@ -35,6 +33,8 @@ final class GoogleIapAppEngineVersionIamPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iap_app_engine_version_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

@@ -196,8 +196,6 @@ final class VerifiedpermissionsIdentitySourceIdentityTokenOnly {
 
 /// Factory wrapper for `aws_verifiedpermissions_identity_source`.
 final class AwsVerifiedpermissionsIdentitySource extends Resource {
-  static const String tfType = 'aws_verifiedpermissions_identity_source';
-
   AwsVerifiedpermissionsIdentitySource(
     super.localName, {
     required TfArg<String> policyStoreId,
@@ -220,6 +218,8 @@ final class AwsVerifiedpermissionsIdentitySource extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_verifiedpermissions_identity_source';
 
   @override
   Set<String> get sensitiveFields =>

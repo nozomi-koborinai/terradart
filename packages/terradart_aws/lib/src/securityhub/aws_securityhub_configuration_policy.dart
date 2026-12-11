@@ -291,8 +291,6 @@ final class SecurityhubConfigurationPolicyStringList {
 
 /// Factory wrapper for `aws_securityhub_configuration_policy`.
 final class AwsSecurityhubConfigurationPolicy extends Resource {
-  static const String tfType = 'aws_securityhub_configuration_policy';
-
   AwsSecurityhubConfigurationPolicy(
     super.localName, {
     TfArg<String>? description,
@@ -312,6 +310,8 @@ final class AwsSecurityhubConfigurationPolicy extends Resource {
            'configuration_policy': TfArg.literal(configurationPolicy.encode()),
          },
        );
+
+  static const String tfType = 'aws_securityhub_configuration_policy';
 
   @override
   Set<String> get sensitiveFields =>

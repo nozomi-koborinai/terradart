@@ -7,8 +7,6 @@ const Set<String> _awsEksClusterAuthSensitive = <String>{'token'};
 
 /// Factory wrapper for `aws_eks_cluster_auth`.
 final class DataAwsEksClusterAuth extends Data {
-  static const String tfType = 'aws_eks_cluster_auth';
-
   DataAwsEksClusterAuth(
     super.localName, {
     required TfArg<String> name,
@@ -17,6 +15,8 @@ final class DataAwsEksClusterAuth extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name, 'region': ?region});
+
+  static const String tfType = 'aws_eks_cluster_auth';
 
   @override
   Set<String> get sensitiveFields => _awsEksClusterAuthSensitive;

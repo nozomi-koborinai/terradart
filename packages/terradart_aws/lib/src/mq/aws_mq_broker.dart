@@ -297,8 +297,6 @@ final class MqBrokerUser {
 
 /// Factory wrapper for `aws_mq_broker`.
 final class AwsMqBroker extends Resource {
-  static const String tfType = 'aws_mq_broker';
-
   AwsMqBroker(
     super.localName, {
     TfArg<bool>? applyImmediately,
@@ -364,6 +362,8 @@ final class AwsMqBroker extends Resource {
              'user': TfArg.literal([for (final e in user) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_mq_broker';
 
   @override
   Set<String> get sensitiveFields => _awsMqBrokerSensitive;

@@ -7,8 +7,6 @@ const Set<String> _cloudflareOauthScopesSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_oauth_scopes`.
 final class DataCloudflareOauthScopes extends Data {
-  static const String tfType = 'cloudflare_oauth_scopes';
-
   DataCloudflareOauthScopes(
     super.localName, {
     TfArg<num>? maxItems,
@@ -16,6 +14,8 @@ final class DataCloudflareOauthScopes extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'max_items': ?maxItems});
+
+  static const String tfType = 'cloudflare_oauth_scopes';
 
   @override
   Set<String> get sensitiveFields => _cloudflareOauthScopesSensitive;

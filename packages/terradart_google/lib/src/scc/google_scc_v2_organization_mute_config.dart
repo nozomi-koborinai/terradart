@@ -37,8 +37,6 @@ extension type const SccV2OrganizationMuteConfigType._(TfArg<String> _)
 /// Needs an organization / folder / external artifact that
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleSccV2OrganizationMuteConfig extends Resource {
-  static const String tfType = 'google_scc_v2_organization_mute_config';
-
   GoogleSccV2OrganizationMuteConfig(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -64,6 +62,8 @@ final class GoogleSccV2OrganizationMuteConfig extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'google_scc_v2_organization_mute_config';
 
   @override
   Set<String> get sensitiveFields =>

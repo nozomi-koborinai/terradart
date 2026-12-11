@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../magic/cloudflare_magic_transit_connector.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../magic/cloudflare_magic_transit_connector.dart';
 
 /// Sensitive field paths for `cloudflare_magic_transit_connector`.
 const Set<String> _cloudflareMagicTransitConnectorSensitive = <String>{};
@@ -49,8 +50,6 @@ extension type const DataMagicTransitConnectorDeviceType._(TfArg<String> _)
 ///
 /// - `Magic WAN Read` - `Magic WAN Write`
 final class DataCloudflareMagicTransitConnector extends Data {
-  static const String tfType = 'cloudflare_magic_transit_connector';
-
   DataCloudflareMagicTransitConnector(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -68,13 +67,15 @@ final class DataCloudflareMagicTransitConnector extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_magic_transit_connector';
+
   @override
   Set<String> get sensitiveFields => _cloudflareMagicTransitConnectorSensitive;
 
   /// A reference to the `cloudflare_magic_transit_connector` this data source reads, for
   /// arguments typed `RefTo<CloudflareMagicTransitConnector>`.
   RefTo<CloudflareMagicTransitConnector> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareMagicTransitConnector>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

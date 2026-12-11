@@ -99,8 +99,6 @@ final class ComputeRegionSslCertificatePrivateKeyWo
 /// );
 /// ```
 final class GoogleComputeRegionSslCertificate extends Resource {
-  static const String tfType = 'google_compute_region_ssl_certificate';
-
   GoogleComputeRegionSslCertificate(
     super.localName, {
     required Sensitive<String> certificate,
@@ -126,6 +124,8 @@ final class GoogleComputeRegionSslCertificate extends Resource {
            'private_key_wo_version': ?privateKeyWoVersion,
          },
        );
+
+  static const String tfType = 'google_compute_region_ssl_certificate';
 
   @override
   Set<String> get sensitiveFields =>

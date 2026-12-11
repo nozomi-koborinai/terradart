@@ -10,9 +10,6 @@ const Set<String> _azurermSentinelDataConnectorThreatIntelligenceSensitive =
 ///
 /// Manages a Threat Intelligence Data Connector.
 final class AzurermSentinelDataConnectorThreatIntelligence extends Resource {
-  static const String tfType =
-      'azurerm_sentinel_data_connector_threat_intelligence';
-
   AzurermSentinelDataConnectorThreatIntelligence(
     super.localName, {
     required TfArg<String> logAnalyticsWorkspaceId,
@@ -32,6 +29,9 @@ final class AzurermSentinelDataConnectorThreatIntelligence extends Resource {
            'tenant_id': ?tenantId,
          },
        );
+
+  static const String tfType =
+      'azurerm_sentinel_data_connector_threat_intelligence';
 
   @override
   Set<String> get sensitiveFields =>

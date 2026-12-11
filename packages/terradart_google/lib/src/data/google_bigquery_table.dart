@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../bigquery/google_bigquery_table.dart';
+
 import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
+import '../bigquery/google_bigquery_table.dart';
 
 /// Sensitive field paths for `google_bigquery_table`.
 const Set<String> _googleBigqueryTableSensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _googleBigqueryTableSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleBigqueryTable extends Data {
-  static const String tfType = 'google_bigquery_table';
-
   DataGoogleBigqueryTable(
     super.localName, {
     required RefTo<GoogleBigqueryDataset> datasetId,
@@ -31,13 +30,14 @@ final class DataGoogleBigqueryTable extends Data {
          },
        );
 
+  static const String tfType = 'google_bigquery_table';
+
   @override
   Set<String> get sensitiveFields => _googleBigqueryTableSensitive;
 
   /// A reference to the `google_bigquery_table` this data source reads, for
   /// arguments typed `RefTo<GoogleBigqueryTable>`.
-  RefTo<GoogleBigqueryTable> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleBigqueryTable> get ref => refAs<GoogleBigqueryTable>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

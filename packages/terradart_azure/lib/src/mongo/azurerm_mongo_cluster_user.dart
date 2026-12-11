@@ -77,8 +77,6 @@ extension type const MongoClusterUserName._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_mongo_cluster_user`.
 final class AzurermMongoClusterUser extends Resource {
-  static const String tfType = 'azurerm_mongo_cluster_user';
-
   AzurermMongoClusterUser(
     super.localName, {
     required MongoClusterUserIdentityProviderType identityProviderType,
@@ -100,6 +98,8 @@ final class AzurermMongoClusterUser extends Resource {
            'role': TfArg.literal([for (final e in role) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_mongo_cluster_user';
 
   @override
   Set<String> get sensitiveFields => _azurermMongoClusterUserSensitive;

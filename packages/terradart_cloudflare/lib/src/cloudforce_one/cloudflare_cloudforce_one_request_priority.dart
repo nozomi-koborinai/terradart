@@ -39,8 +39,6 @@ extension type const CloudforceOneRequestPriorityTlp._(TfArg<String> _)
 ///
 /// - `Cloudforce One Read` - `Cloudforce One Write`
 final class CloudflareCloudforceOneRequestPriority extends Resource {
-  static const String tfType = 'cloudflare_cloudforce_one_request_priority';
-
   CloudflareCloudforceOneRequestPriority(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -62,6 +60,8 @@ final class CloudflareCloudforceOneRequestPriority extends Resource {
            'tlp': tlp,
          },
        );
+
+  static const String tfType = 'cloudflare_cloudforce_one_request_priority';
 
   @override
   Set<String> get sensitiveFields =>

@@ -10,8 +10,6 @@ const Set<String> _azurermWebPubsubPrivateLinkResourceSensitive = <String>{};
 /// Use this data source to access information about the Private Link Resource
 /// supported by the Web Pubsub Resource.
 final class DataAzurermWebPubsubPrivateLinkResource extends Data {
-  static const String tfType = 'azurerm_web_pubsub_private_link_resource';
-
   DataAzurermWebPubsubPrivateLinkResource(
     super.localName, {
     required TfArg<String> webPubsubId,
@@ -19,6 +17,8 @@ final class DataAzurermWebPubsubPrivateLinkResource extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'web_pubsub_id': webPubsubId});
+
+  static const String tfType = 'azurerm_web_pubsub_private_link_resource';
 
   @override
   Set<String> get sensitiveFields =>

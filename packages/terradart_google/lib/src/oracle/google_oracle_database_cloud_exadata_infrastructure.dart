@@ -307,9 +307,6 @@ extension type const OracleDatabaseCloudExadataInfrastructurePreference._(
 /// with `shape`, `compute_count`, and `storage_count`. Downstream
 /// [GoogleOracleDatabaseCloudVmCluster] references [name].
 final class GoogleOracleDatabaseCloudExadataInfrastructure extends Resource {
-  static const String tfType =
-      'google_oracle_database_cloud_exadata_infrastructure';
-
   GoogleOracleDatabaseCloudExadataInfrastructure(
     super.localName, {
     required TfArg<String> location,
@@ -338,6 +335,9 @@ final class GoogleOracleDatabaseCloudExadataInfrastructure extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_oracle_database_cloud_exadata_infrastructure';
 
   @override
   Set<String> get sensitiveFields =>

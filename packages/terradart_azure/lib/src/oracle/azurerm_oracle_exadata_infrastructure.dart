@@ -73,8 +73,6 @@ extension type const OracleExadataInfrastructurePatchingMode._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_oracle_exadata_infrastructure`.
 final class AzurermOracleExadataInfrastructure extends Resource {
-  static const String tfType = 'azurerm_oracle_exadata_infrastructure';
-
   AzurermOracleExadataInfrastructure(
     super.localName, {
     required TfArg<num> computeCount,
@@ -115,6 +113,8 @@ final class AzurermOracleExadataInfrastructure extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_oracle_exadata_infrastructure';
 
   @override
   Set<String> get sensitiveFields =>

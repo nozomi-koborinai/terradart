@@ -27,8 +27,6 @@ extension type const XrayTraceSegmentDestination._(TfArg<String> _)
 
 /// Factory wrapper for `aws_xray_trace_segment_destination`.
 final class AwsXrayTraceSegmentDestination extends Resource {
-  static const String tfType = 'aws_xray_trace_segment_destination';
-
   AwsXrayTraceSegmentDestination(
     super.localName, {
     required XrayTraceSegmentDestination destination,
@@ -41,6 +39,8 @@ final class AwsXrayTraceSegmentDestination extends Resource {
          terraformType: tfType,
          argMap: {'destination': destination, 'region': ?region},
        );
+
+  static const String tfType = 'aws_xray_trace_segment_destination';
 
   @override
   Set<String> get sensitiveFields => _awsXrayTraceSegmentDestinationSensitive;

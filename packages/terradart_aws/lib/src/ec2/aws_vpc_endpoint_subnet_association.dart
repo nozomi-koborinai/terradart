@@ -9,8 +9,6 @@ const Set<String> _awsVpcEndpointSubnetAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpc_endpoint_subnet_association`.
 final class AwsVpcEndpointSubnetAssociation extends Resource {
-  static const String tfType = 'aws_vpc_endpoint_subnet_association';
-
   AwsVpcEndpointSubnetAssociation(
     super.localName, {
     TfArg<String>? region,
@@ -28,6 +26,8 @@ final class AwsVpcEndpointSubnetAssociation extends Resource {
            'vpc_endpoint_id': vpcEndpointId,
          },
        );
+
+  static const String tfType = 'aws_vpc_endpoint_subnet_association';
 
   @override
   Set<String> get sensitiveFields => _awsVpcEndpointSubnetAssociationSensitive;

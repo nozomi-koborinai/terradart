@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../elasticache/aws_elasticache_user.dart';
 
 /// Sensitive field paths for `aws_elasticache_user`.
@@ -26,8 +27,6 @@ final class DataElasticacheUserAuthenticationMode {
 
 /// Factory wrapper for `aws_elasticache_user`.
 final class DataAwsElasticacheUser extends Data {
-  static const String tfType = 'aws_elasticache_user';
-
   DataAwsElasticacheUser(
     super.localName, {
     TfArg<String>? accessString,
@@ -58,13 +57,14 @@ final class DataAwsElasticacheUser extends Data {
          },
        );
 
+  static const String tfType = 'aws_elasticache_user';
+
   @override
   Set<String> get sensitiveFields => _awsElasticacheUserSensitive;
 
   /// A reference to the `aws_elasticache_user` this data source reads, for
   /// arguments typed `RefTo<AwsElasticacheUser>`.
-  RefTo<AwsElasticacheUser> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsElasticacheUser> get ref => refAs<AwsElasticacheUser>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

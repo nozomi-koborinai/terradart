@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../iap/google_iap_web_iam_policy.dart';
 
 /// Sensitive field paths for `google_iap_web_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleIapWebIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleIapWebIamPolicy extends Data {
-  static const String tfType = 'google_iap_web_iam_policy';
-
   DataGoogleIapWebIamPolicy(
     super.localName, {
     TfArg<String>? project,
@@ -21,13 +20,14 @@ final class DataGoogleIapWebIamPolicy extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'project': ?project});
 
+  static const String tfType = 'google_iap_web_iam_policy';
+
   @override
   Set<String> get sensitiveFields => _googleIapWebIamPolicySensitive;
 
   /// A reference to the `google_iap_web_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleIapWebIamPolicy>`.
-  RefTo<GoogleIapWebIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleIapWebIamPolicy> get ref => refAs<GoogleIapWebIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

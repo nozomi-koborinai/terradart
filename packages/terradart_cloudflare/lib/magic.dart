@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/cloudflare_magic_network_monitoring_configuration.dart'
     show DataCloudflareMagicNetworkMonitoringConfiguration;
 export 'src/data/cloudflare_magic_network_monitoring_rule.dart'

@@ -76,8 +76,6 @@ extension type const CustomPagesState._(TfArg<String> _)
 /// - `Account Custom Pages Read` - `Account Custom Pages Write` - `Account
 /// Settings Read` - `Account Settings Write` - `Zero Trust: PII Read`
 final class CloudflareCustomPages extends Resource {
-  static const String tfType = 'cloudflare_custom_pages';
-
   CloudflareCustomPages(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -99,6 +97,8 @@ final class CloudflareCustomPages extends Resource {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_custom_pages';
 
   @override
   Set<String> get sensitiveFields => _cloudflareCustomPagesSensitive;

@@ -154,8 +154,6 @@ extension type const WorkspaceswebDataProtectionSettingsRedactionPlaceHolderType
 
 /// Factory wrapper for `aws_workspacesweb_data_protection_settings`.
 final class AwsWorkspaceswebDataProtectionSettings extends Resource {
-  static const String tfType = 'aws_workspacesweb_data_protection_settings';
-
   AwsWorkspaceswebDataProtectionSettings(
     super.localName, {
     TfArg<Map<String, String>>? additionalEncryptionContext,
@@ -185,6 +183,8 @@ final class AwsWorkspaceswebDataProtectionSettings extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_workspacesweb_data_protection_settings';
 
   @override
   Set<String> get sensitiveFields =>

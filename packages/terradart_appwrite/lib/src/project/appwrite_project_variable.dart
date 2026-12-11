@@ -82,8 +82,6 @@ final class ProjectVariableValueWo extends ProjectVariableValue {
 /// Manages an Appwrite project environment variable, shared by every function
 /// and site in the project.
 final class AppwriteProjectVariable extends Resource {
-  static const String tfType = 'appwrite_project_variable';
-
   AppwriteProjectVariable(
     super.localName, {
     required TfArg<String> key,
@@ -105,6 +103,8 @@ final class AppwriteProjectVariable extends Resource {
            'value_wo_version': ?valueWoVersion,
          },
        );
+
+  static const String tfType = 'appwrite_project_variable';
 
   @override
   Set<String> get sensitiveFields => _appwriteProjectVariableSensitive;

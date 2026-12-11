@@ -18,9 +18,6 @@ const Set<String> _googleSecureSourceManagerInstanceIamPolicySensitive =
 /// grants. Deferred with the never_apply SSM instance (no apply-smoke
 /// quickstart).
 final class GoogleSecureSourceManagerInstanceIamPolicy extends Resource {
-  static const String tfType =
-      'google_secure_source_manager_instance_iam_policy';
-
   GoogleSecureSourceManagerInstanceIamPolicy(
     super.localName, {
     required RefTo<GoogleSecureSourceManagerInstance> instance,
@@ -40,6 +37,9 @@ final class GoogleSecureSourceManagerInstanceIamPolicy extends Resource {
            'project': ?(project ?? instance.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_secure_source_manager_instance_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

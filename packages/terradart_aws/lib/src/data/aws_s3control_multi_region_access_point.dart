@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../s3control/aws_s3control_multi_region_access_point.dart';
 
 /// Sensitive field paths for `aws_s3control_multi_region_access_point`.
@@ -8,8 +9,6 @@ const Set<String> _awsS3controlMultiRegionAccessPointSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3control_multi_region_access_point`.
 final class DataAwsS3controlMultiRegionAccessPoint extends Data {
-  static const String tfType = 'aws_s3control_multi_region_access_point';
-
   DataAwsS3controlMultiRegionAccessPoint(
     super.localName, {
     TfArg<String>? accountId,
@@ -23,6 +22,8 @@ final class DataAwsS3controlMultiRegionAccessPoint extends Data {
          argMap: {'account_id': ?accountId, 'name': name, 'region': ?region},
        );
 
+  static const String tfType = 'aws_s3control_multi_region_access_point';
+
   @override
   Set<String> get sensitiveFields =>
       _awsS3controlMultiRegionAccessPointSensitive;
@@ -30,7 +31,7 @@ final class DataAwsS3controlMultiRegionAccessPoint extends Data {
   /// A reference to the `aws_s3control_multi_region_access_point` this data source reads, for
   /// arguments typed `RefTo<AwsS3controlMultiRegionAccessPoint>`.
   RefTo<AwsS3controlMultiRegionAccessPoint> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsS3controlMultiRegionAccessPoint>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

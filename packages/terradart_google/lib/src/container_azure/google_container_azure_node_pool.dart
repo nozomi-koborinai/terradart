@@ -142,8 +142,6 @@ final class ContainerAzureNodePoolMaxPodsConstraint {
 /// Requires never_apply parent cluster / Azure tenant — debt-only. **Never**
 /// wire into apply-smoke.
 final class GoogleContainerAzureNodePool extends Resource {
-  static const String tfType = 'google_container_azure_node_pool';
-
   GoogleContainerAzureNodePool(
     super.localName, {
     required TfArg<String> name,
@@ -178,6 +176,8 @@ final class GoogleContainerAzureNodePool extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_container_azure_node_pool';
 
   @override
   Set<String> get sensitiveFields => _googleContainerAzureNodePoolSensitive;

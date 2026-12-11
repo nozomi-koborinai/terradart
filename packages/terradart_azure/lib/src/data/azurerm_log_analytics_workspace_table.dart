@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../log_analytics/azurerm_log_analytics_workspace_table.dart';
 
 /// Sensitive field paths for `azurerm_log_analytics_workspace_table`.
@@ -8,8 +9,6 @@ const Set<String> _azurermLogAnalyticsWorkspaceTableSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_log_analytics_workspace_table`.
 final class DataAzurermLogAnalyticsWorkspaceTable extends Data {
-  static const String tfType = 'azurerm_log_analytics_workspace_table';
-
   DataAzurermLogAnalyticsWorkspaceTable(
     super.localName, {
     required TfArg<String> name,
@@ -22,6 +21,8 @@ final class DataAzurermLogAnalyticsWorkspaceTable extends Data {
          argMap: {'name': name, 'workspace_id': workspaceId},
        );
 
+  static const String tfType = 'azurerm_log_analytics_workspace_table';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermLogAnalyticsWorkspaceTableSensitive;
@@ -29,7 +30,7 @@ final class DataAzurermLogAnalyticsWorkspaceTable extends Data {
   /// A reference to the `azurerm_log_analytics_workspace_table` this data source reads, for
   /// arguments typed `RefTo<AzurermLogAnalyticsWorkspaceTable>`.
   RefTo<AzurermLogAnalyticsWorkspaceTable> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermLogAnalyticsWorkspaceTable>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -235,8 +235,6 @@ final class ZeroTrustDeviceDefaultProfileVirtualNetworks {
 ///
 /// - `Zero Trust Write`
 final class CloudflareZeroTrustDeviceDefaultProfile extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_device_default_profile';
-
   CloudflareZeroTrustDeviceDefaultProfile(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -309,6 +307,8 @@ final class CloudflareZeroTrustDeviceDefaultProfile extends Resource {
              'virtual_networks': TfArg.literal(virtualNetworks.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_device_default_profile';
 
   @override
   Set<String> get sensitiveFields =>

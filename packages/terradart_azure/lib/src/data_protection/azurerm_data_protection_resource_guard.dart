@@ -11,8 +11,6 @@ const Set<String> _azurermDataProtectionResourceGuardSensitive = <String>{};
 ///
 /// Manages a Resource Guard.
 final class AzurermDataProtectionResourceGuard extends Resource {
-  static const String tfType = 'azurerm_data_protection_resource_guard';
-
   AzurermDataProtectionResourceGuard(
     super.localName, {
     required TfArg<String> location,
@@ -35,6 +33,8 @@ final class AzurermDataProtectionResourceGuard extends Resource {
                ?vaultCriticalOperationExclusionList,
          },
        );
+
+  static const String tfType = 'azurerm_data_protection_resource_guard';
 
   @override
   Set<String> get sensitiveFields =>

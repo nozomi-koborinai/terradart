@@ -166,8 +166,6 @@ extension type const BedrockagentcoreMemoryContentConfigurationType._(
 
 /// Factory wrapper for `aws_bedrockagentcore_memory`.
 final class AwsBedrockagentcoreMemory extends Resource {
-  static const String tfType = 'aws_bedrockagentcore_memory';
-
   AwsBedrockagentcoreMemory(
     super.localName, {
     TfArg<String>? description,
@@ -204,6 +202,8 @@ final class AwsBedrockagentcoreMemory extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrockagentcore_memory';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockagentcoreMemorySensitive;

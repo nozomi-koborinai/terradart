@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_load_balancer_monitors`.
@@ -13,8 +14,6 @@ const Set<String> _cloudflareLoadBalancerMonitorsSensitive = <String>{};
 /// - `Load Balancing: Monitors and Pools Read` - `Load Balancing: Monitors and
 /// Pools Write`
 final class DataCloudflareLoadBalancerMonitors extends Data {
-  static const String tfType = 'cloudflare_load_balancer_monitors';
-
   DataCloudflareLoadBalancerMonitors(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -29,6 +28,8 @@ final class DataCloudflareLoadBalancerMonitors extends Data {
            'max_items': ?maxItems,
          },
        );
+
+  static const String tfType = 'cloudflare_load_balancer_monitors';
 
   @override
   Set<String> get sensitiveFields => _cloudflareLoadBalancerMonitorsSensitive;

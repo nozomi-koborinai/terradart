@@ -7,8 +7,6 @@ const Set<String> _awsLightsailDomainSensitive = <String>{};
 
 /// Factory wrapper for `aws_lightsail_domain`.
 final class AwsLightsailDomain extends Resource {
-  static const String tfType = 'aws_lightsail_domain';
-
   AwsLightsailDomain(
     super.localName, {
     required TfArg<String> domainName,
@@ -21,6 +19,8 @@ final class AwsLightsailDomain extends Resource {
          terraformType: tfType,
          argMap: {'domain_name': domainName, 'region': ?region},
        );
+
+  static const String tfType = 'aws_lightsail_domain';
 
   @override
   Set<String> get sensitiveFields => _awsLightsailDomainSensitive;

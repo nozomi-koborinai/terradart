@@ -50,8 +50,6 @@ final class IamWorkforcePoolAllowedServices {
 /// Needs an organization / folder / external artifact that
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleIamWorkforcePool extends Resource {
-  static const String tfType = 'google_iam_workforce_pool';
-
   GoogleIamWorkforcePool(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -82,6 +80,8 @@ final class GoogleIamWorkforcePool extends Resource {
              'access_restrictions': TfArg.literal(accessRestrictions.encode()),
          },
        );
+
+  static const String tfType = 'google_iam_workforce_pool';
 
   @override
   Set<String> get sensitiveFields => _googleIamWorkforcePoolSensitive;

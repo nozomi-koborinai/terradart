@@ -15,8 +15,6 @@ const Set<String> _googleDataCatalogEntryGroupIamPolicySensitive = <String>{};
 /// Replaces the entry group's whole IAM policy. Prefer
 /// [GoogleDataCatalogEntryGroupIamMember] when an additive grant is enough.
 final class GoogleDataCatalogEntryGroupIamPolicy extends Resource {
-  static const String tfType = 'google_data_catalog_entry_group_iam_policy';
-
   GoogleDataCatalogEntryGroupIamPolicy(
     super.localName, {
     required RefTo<GoogleDataCatalogEntryGroup> entryGroup,
@@ -36,6 +34,8 @@ final class GoogleDataCatalogEntryGroupIamPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_data_catalog_entry_group_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

@@ -7,8 +7,6 @@ const Set<String> _awsRoute53profilesProfilesSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53profiles_profiles`.
 final class DataAwsRoute53profilesProfiles extends Data {
-  static const String tfType = 'aws_route53profiles_profiles';
-
   DataAwsRoute53profilesProfiles(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsRoute53profilesProfiles extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_route53profiles_profiles';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53profilesProfilesSensitive;

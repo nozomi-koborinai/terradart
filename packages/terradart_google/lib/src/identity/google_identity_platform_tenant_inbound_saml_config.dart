@@ -90,9 +90,6 @@ final class IdentityPlatformTenantInboundSamlConfigSpConfig {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleIdentityPlatformTenantInboundSamlConfig extends Resource {
-  static const String tfType =
-      'google_identity_platform_tenant_inbound_saml_config';
-
   GoogleIdentityPlatformTenantInboundSamlConfig(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -120,6 +117,9 @@ final class GoogleIdentityPlatformTenantInboundSamlConfig extends Resource {
            'sp_config': TfArg.literal(spConfig.encode()),
          },
        );
+
+  static const String tfType =
+      'google_identity_platform_tenant_inbound_saml_config';
 
   @override
   Set<String> get sensitiveFields =>

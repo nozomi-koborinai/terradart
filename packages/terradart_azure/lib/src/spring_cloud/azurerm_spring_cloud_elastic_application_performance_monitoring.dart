@@ -10,9 +10,6 @@ _azurermSpringCloudElasticApplicationPerformanceMonitoringSensitive =
 /// Factory wrapper for `azurerm_spring_cloud_elastic_application_performance_monitoring`.
 final class AzurermSpringCloudElasticApplicationPerformanceMonitoring
     extends Resource {
-  static const String tfType =
-      'azurerm_spring_cloud_elastic_application_performance_monitoring';
-
   AzurermSpringCloudElasticApplicationPerformanceMonitoring(
     super.localName, {
     required TfArg<List<String>> applicationPackages,
@@ -36,6 +33,9 @@ final class AzurermSpringCloudElasticApplicationPerformanceMonitoring
            'spring_cloud_service_id': springCloudServiceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_spring_cloud_elastic_application_performance_monitoring';
 
   @override
   Set<String> get sensitiveFields =>

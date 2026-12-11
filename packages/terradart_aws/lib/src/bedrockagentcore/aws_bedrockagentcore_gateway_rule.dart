@@ -499,8 +499,6 @@ extension type const BedrockagentcoreGatewayRuleOperator._(TfArg<String> _)
 
 /// Factory wrapper for `aws_bedrockagentcore_gateway_rule`.
 final class AwsBedrockagentcoreGatewayRule extends Resource {
-  static const String tfType = 'aws_bedrockagentcore_gateway_rule';
-
   AwsBedrockagentcoreGatewayRule(
     super.localName, {
     TfArg<String>? description,
@@ -528,6 +526,8 @@ final class AwsBedrockagentcoreGatewayRule extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrockagentcore_gateway_rule';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockagentcoreGatewayRuleSensitive;

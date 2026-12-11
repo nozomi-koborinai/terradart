@@ -9,9 +9,6 @@ _azurermDataProtectionBackupInstanceMysqlFlexibleServerSensitive = <String>{};
 /// Factory wrapper for `azurerm_data_protection_backup_instance_mysql_flexible_server`.
 final class AzurermDataProtectionBackupInstanceMysqlFlexibleServer
     extends Resource {
-  static const String tfType =
-      'azurerm_data_protection_backup_instance_mysql_flexible_server';
-
   AzurermDataProtectionBackupInstanceMysqlFlexibleServer(
     super.localName, {
     required TfArg<String> backupPolicyId,
@@ -33,6 +30,9 @@ final class AzurermDataProtectionBackupInstanceMysqlFlexibleServer
            'vault_id': vaultId,
          },
        );
+
+  static const String tfType =
+      'azurerm_data_protection_backup_instance_mysql_flexible_server';
 
   @override
   Set<String> get sensitiveFields =>

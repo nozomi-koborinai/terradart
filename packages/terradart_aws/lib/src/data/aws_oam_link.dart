@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../oam/aws_oam_link.dart';
 
 /// Sensitive field paths for `aws_oam_link`.
@@ -8,8 +9,6 @@ const Set<String> _awsOamLinkSensitive = <String>{};
 
 /// Factory wrapper for `aws_oam_link`.
 final class DataAwsOamLink extends Data {
-  static const String tfType = 'aws_oam_link';
-
   DataAwsOamLink(
     super.localName, {
     required TfArg<String> linkIdentifier,
@@ -27,13 +26,14 @@ final class DataAwsOamLink extends Data {
          },
        );
 
+  static const String tfType = 'aws_oam_link';
+
   @override
   Set<String> get sensitiveFields => _awsOamLinkSensitive;
 
   /// A reference to the `aws_oam_link` this data source reads, for
   /// arguments typed `RefTo<AwsOamLink>`.
-  RefTo<AwsOamLink> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsOamLink> get ref => refAs<AwsOamLink>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

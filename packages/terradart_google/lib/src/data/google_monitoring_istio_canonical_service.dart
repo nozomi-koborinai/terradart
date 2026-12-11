@@ -10,8 +10,6 @@ const Set<String> _googleMonitoringIstioCanonicalServiceSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleMonitoringIstioCanonicalService extends Data {
-  static const String tfType = 'google_monitoring_istio_canonical_service';
-
   DataGoogleMonitoringIstioCanonicalService(
     super.localName, {
     required TfArg<String> canonicalService,
@@ -30,6 +28,8 @@ final class DataGoogleMonitoringIstioCanonicalService extends Data {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_monitoring_istio_canonical_service';
 
   @override
   Set<String> get sensitiveFields =>

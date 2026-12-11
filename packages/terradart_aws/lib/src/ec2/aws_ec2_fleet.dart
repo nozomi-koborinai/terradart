@@ -927,8 +927,6 @@ extension type const Ec2FleetTargetCapacityUnitType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ec2_fleet`.
 final class AwsEc2Fleet extends Resource {
-  static const String tfType = 'aws_ec2_fleet';
-
   AwsEc2Fleet(
     super.localName, {
     TfArg<String>? context,
@@ -987,6 +985,8 @@ final class AwsEc2Fleet extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'aws_ec2_fleet';
 
   @override
   Set<String> get sensitiveFields => _awsEc2FleetSensitive;

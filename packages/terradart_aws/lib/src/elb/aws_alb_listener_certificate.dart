@@ -7,8 +7,6 @@ const Set<String> _awsAlbListenerCertificateSensitive = <String>{};
 
 /// Factory wrapper for `aws_alb_listener_certificate`.
 final class AwsAlbListenerCertificate extends Resource {
-  static const String tfType = 'aws_alb_listener_certificate';
-
   AwsAlbListenerCertificate(
     super.localName, {
     required TfArg<String> certificateArn,
@@ -26,6 +24,8 @@ final class AwsAlbListenerCertificate extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_alb_listener_certificate';
 
   @override
   Set<String> get sensitiveFields => _awsAlbListenerCertificateSensitive;

@@ -255,8 +255,6 @@ extension type const EmrInstanceFleetTimeoutAction._(TfArg<String> _)
 
 /// Factory wrapper for `aws_emr_instance_fleet`.
 final class AwsEmrInstanceFleet extends Resource {
-  static const String tfType = 'aws_emr_instance_fleet';
-
   AwsEmrInstanceFleet(
     super.localName, {
     required TfArg<String> clusterId,
@@ -288,6 +286,8 @@ final class AwsEmrInstanceFleet extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_emr_instance_fleet';
 
   @override
   Set<String> get sensitiveFields => _awsEmrInstanceFleetSensitive;

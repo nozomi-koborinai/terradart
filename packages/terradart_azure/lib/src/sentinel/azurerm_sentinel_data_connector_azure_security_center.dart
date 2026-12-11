@@ -10,9 +10,6 @@ const Set<String> _azurermSentinelDataConnectorAzureSecurityCenterSensitive =
 ///
 /// Manages an Azure Security Center Data Connector.
 final class AzurermSentinelDataConnectorAzureSecurityCenter extends Resource {
-  static const String tfType =
-      'azurerm_sentinel_data_connector_azure_security_center';
-
   AzurermSentinelDataConnectorAzureSecurityCenter(
     super.localName, {
     required TfArg<String> logAnalyticsWorkspaceId,
@@ -30,6 +27,9 @@ final class AzurermSentinelDataConnectorAzureSecurityCenter extends Resource {
            'subscription_id': ?subscriptionId,
          },
        );
+
+  static const String tfType =
+      'azurerm_sentinel_data_connector_azure_security_center';
 
   @override
   Set<String> get sensitiveFields =>

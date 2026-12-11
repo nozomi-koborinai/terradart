@@ -10,8 +10,6 @@ const Set<String> _googleCloudIdentityPoliciesSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleCloudIdentityPolicies extends Data {
-  static const String tfType = 'google_cloud_identity_policies';
-
   DataGoogleCloudIdentityPolicies(
     super.localName, {
     TfArg<String>? filter,
@@ -19,6 +17,8 @@ final class DataGoogleCloudIdentityPolicies extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'filter': ?filter});
+
+  static const String tfType = 'google_cloud_identity_policies';
 
   @override
   Set<String> get sensitiveFields => _googleCloudIdentityPoliciesSensitive;

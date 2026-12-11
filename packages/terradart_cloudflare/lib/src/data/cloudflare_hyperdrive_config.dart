@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../hyperdrive/cloudflare_hyperdrive_config.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../hyperdrive/cloudflare_hyperdrive_config.dart';
 
 /// Sensitive field paths for `cloudflare_hyperdrive_config`.
 const Set<String> _cloudflareHyperdriveConfigSensitive = <String>{
@@ -16,8 +17,6 @@ const Set<String> _cloudflareHyperdriveConfigSensitive = <String>{
 ///
 /// - `Hyperdrive Read` - `Hyperdrive Write`
 final class DataCloudflareHyperdriveConfig extends Data {
-  static const String tfType = 'cloudflare_hyperdrive_config';
-
   DataCloudflareHyperdriveConfig(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -33,13 +32,15 @@ final class DataCloudflareHyperdriveConfig extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_hyperdrive_config';
+
   @override
   Set<String> get sensitiveFields => _cloudflareHyperdriveConfigSensitive;
 
   /// A reference to the `cloudflare_hyperdrive_config` this data source reads, for
   /// arguments typed `RefTo<CloudflareHyperdriveConfig>`.
   RefTo<CloudflareHyperdriveConfig> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareHyperdriveConfig>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

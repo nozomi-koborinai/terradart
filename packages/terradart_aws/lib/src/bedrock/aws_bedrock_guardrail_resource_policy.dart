@@ -7,8 +7,6 @@ const Set<String> _awsBedrockGuardrailResourcePolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_bedrock_guardrail_resource_policy`.
 final class AwsBedrockGuardrailResourcePolicy extends Resource {
-  static const String tfType = 'aws_bedrock_guardrail_resource_policy';
-
   AwsBedrockGuardrailResourcePolicy(
     super.localName, {
     required TfArg<String> policy,
@@ -26,6 +24,8 @@ final class AwsBedrockGuardrailResourcePolicy extends Resource {
            'resource_arn': resourceArn,
          },
        );
+
+  static const String tfType = 'aws_bedrock_guardrail_resource_policy';
 
   @override
   Set<String> get sensitiveFields =>

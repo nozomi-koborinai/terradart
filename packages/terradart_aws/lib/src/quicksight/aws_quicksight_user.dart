@@ -64,8 +64,6 @@ extension type const QuicksightUserRole._(TfArg<String> _)
 
 /// Factory wrapper for `aws_quicksight_user`.
 final class AwsQuicksightUser extends Resource {
-  static const String tfType = 'aws_quicksight_user';
-
   AwsQuicksightUser(
     super.localName, {
     TfArg<String>? awsAccountId,
@@ -95,6 +93,8 @@ final class AwsQuicksightUser extends Resource {
            'user_role': userRole,
          },
        );
+
+  static const String tfType = 'aws_quicksight_user';
 
   @override
   Set<String> get sensitiveFields => _awsQuicksightUserSensitive;

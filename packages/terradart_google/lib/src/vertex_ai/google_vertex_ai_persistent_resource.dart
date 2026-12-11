@@ -349,8 +349,6 @@ final class VertexAiPersistentResourceServiceAccountSpec {
 /// Requires [name] and at least one [resourcePools] entry. Enable
 /// `aiplatform.googleapis.com` via [GoogleProjectService] before apply.
 final class GoogleVertexAiPersistentResource extends Resource {
-  static const String tfType = 'google_vertex_ai_persistent_resource';
-
   GoogleVertexAiPersistentResource(
     super.localName, {
     required TfArg<String> name,
@@ -393,6 +391,8 @@ final class GoogleVertexAiPersistentResource extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_vertex_ai_persistent_resource';
 
   @override
   Set<String> get sensitiveFields => _googleVertexAiPersistentResourceSensitive;

@@ -9,9 +9,6 @@ const Set<String> _awsSagemakerNotebookInstanceLifecycleConfigurationSensitive =
 /// Factory wrapper for `aws_sagemaker_notebook_instance_lifecycle_configuration`.
 final class AwsSagemakerNotebookInstanceLifecycleConfiguration
     extends Resource {
-  static const String tfType =
-      'aws_sagemaker_notebook_instance_lifecycle_configuration';
-
   AwsSagemakerNotebookInstanceLifecycleConfiguration(
     super.localName, {
     TfArg<String>? name,
@@ -33,6 +30,9 @@ final class AwsSagemakerNotebookInstanceLifecycleConfiguration
            'tags': ?tags,
          },
        );
+
+  static const String tfType =
+      'aws_sagemaker_notebook_instance_lifecycle_configuration';
 
   @override
   Set<String> get sensitiveFields =>

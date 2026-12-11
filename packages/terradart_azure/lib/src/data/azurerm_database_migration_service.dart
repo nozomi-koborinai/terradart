@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../database/azurerm_database_migration_service.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermDatabaseMigrationServiceSensitive = <String>{};
 /// Use this data source to access information about an existing Database
 /// Migration Service.
 final class DataAzurermDatabaseMigrationService extends Data {
-  static const String tfType = 'azurerm_database_migration_service';
-
   DataAzurermDatabaseMigrationService(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,15 @@ final class DataAzurermDatabaseMigrationService extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_database_migration_service';
+
   @override
   Set<String> get sensitiveFields => _azurermDatabaseMigrationServiceSensitive;
 
   /// A reference to the `azurerm_database_migration_service` this data source reads, for
   /// arguments typed `RefTo<AzurermDatabaseMigrationService>`.
   RefTo<AzurermDatabaseMigrationService> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermDatabaseMigrationService>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../pages/cloudflare_pages_project.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../pages/cloudflare_pages_project.dart';
 
 /// Sensitive field paths for `cloudflare_pages_project`.
 const Set<String> _cloudflarePagesProjectSensitive = <String>{
@@ -21,8 +22,6 @@ const Set<String> _cloudflarePagesProjectSensitive = <String>{
 ///
 /// - `Pages Metadata Read` - `Pages Read` - `Pages Write`
 final class DataCloudflarePagesProject extends Data {
-  static const String tfType = 'cloudflare_pages_project';
-
   DataCloudflarePagesProject(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -38,13 +37,14 @@ final class DataCloudflarePagesProject extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_pages_project';
+
   @override
   Set<String> get sensitiveFields => _cloudflarePagesProjectSensitive;
 
   /// A reference to the `cloudflare_pages_project` this data source reads, for
   /// arguments typed `RefTo<CloudflarePagesProject>`.
-  RefTo<CloudflarePagesProject> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflarePagesProject> get ref => refAs<CloudflarePagesProject>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

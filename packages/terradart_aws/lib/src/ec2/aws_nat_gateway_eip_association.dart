@@ -7,8 +7,6 @@ const Set<String> _awsNatGatewayEipAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_nat_gateway_eip_association`.
 final class AwsNatGatewayEipAssociation extends Resource {
-  static const String tfType = 'aws_nat_gateway_eip_association';
-
   AwsNatGatewayEipAssociation(
     super.localName, {
     required TfArg<String> allocationId,
@@ -26,6 +24,8 @@ final class AwsNatGatewayEipAssociation extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_nat_gateway_eip_association';
 
   @override
   Set<String> get sensitiveFields => _awsNatGatewayEipAssociationSensitive;

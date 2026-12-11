@@ -24,8 +24,6 @@ const Set<String> _googleChronicleRuleSensitive = <String>{};
 /// Chronicle instance ID in [location] (e.g. `us`). Set [text] to the
 /// rule body; [ruleId] is optional (server may assign).
 final class GoogleChronicleRule extends Resource {
-  static const String tfType = 'google_chronicle_rule';
-
   GoogleChronicleRule(
     super.localName, {
     TfArg<String>? text,
@@ -53,6 +51,8 @@ final class GoogleChronicleRule extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_rule';
 
   @override
   Set<String> get sensitiveFields => _googleChronicleRuleSensitive;

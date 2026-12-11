@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dynamodb/aws_dynamodb_table.dart';
 
 /// Sensitive field paths for `aws_dynamodb_table`.
@@ -19,8 +20,6 @@ final class DataDynamodbTableServerSideEncryption {
 
 /// Factory wrapper for `aws_dynamodb_table`.
 final class DataAwsDynamodbTable extends Data {
-  static const String tfType = 'aws_dynamodb_table';
-
   DataAwsDynamodbTable(
     super.localName, {
     required TfArg<String> name,
@@ -43,13 +42,14 @@ final class DataAwsDynamodbTable extends Data {
          },
        );
 
+  static const String tfType = 'aws_dynamodb_table';
+
   @override
   Set<String> get sensitiveFields => _awsDynamodbTableSensitive;
 
   /// A reference to the `aws_dynamodb_table` this data source reads, for
   /// arguments typed `RefTo<AwsDynamodbTable>`.
-  RefTo<AwsDynamodbTable> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsDynamodbTable> get ref => refAs<AwsDynamodbTable>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

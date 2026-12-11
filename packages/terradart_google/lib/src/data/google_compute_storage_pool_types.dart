@@ -10,8 +10,6 @@ const Set<String> _googleComputeStoragePoolTypesSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeStoragePoolTypes extends Data {
-  static const String tfType = 'google_compute_storage_pool_types';
-
   DataGoogleComputeStoragePoolTypes(
     super.localName, {
     TfArg<String>? project,
@@ -28,6 +26,8 @@ final class DataGoogleComputeStoragePoolTypes extends Data {
            'zone': zone,
          },
        );
+
+  static const String tfType = 'google_compute_storage_pool_types';
 
   @override
   Set<String> get sensitiveFields => _googleComputeStoragePoolTypesSensitive;

@@ -538,8 +538,6 @@ final class TranscribeLanguageModelInputDataConfig {
 
 /// Factory wrapper for `aws_transcribe_language_model`.
 final class AwsTranscribeLanguageModel extends Resource {
-  static const String tfType = 'aws_transcribe_language_model';
-
   AwsTranscribeLanguageModel(
     super.localName, {
     required TranscribeLanguageModelBaseModelName baseModelName,
@@ -563,6 +561,8 @@ final class AwsTranscribeLanguageModel extends Resource {
            'input_data_config': TfArg.literal(inputDataConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_transcribe_language_model';
 
   @override
   Set<String> get sensitiveFields => _awsTranscribeLanguageModelSensitive;

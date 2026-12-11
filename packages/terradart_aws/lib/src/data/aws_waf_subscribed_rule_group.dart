@@ -7,8 +7,6 @@ const Set<String> _awsWafSubscribedRuleGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_waf_subscribed_rule_group`.
 final class DataAwsWafSubscribedRuleGroup extends Data {
-  static const String tfType = 'aws_waf_subscribed_rule_group';
-
   DataAwsWafSubscribedRuleGroup(
     super.localName, {
     TfArg<String>? metricName,
@@ -20,6 +18,8 @@ final class DataAwsWafSubscribedRuleGroup extends Data {
          terraformType: tfType,
          argMap: {'metric_name': ?metricName, 'name': ?name},
        );
+
+  static const String tfType = 'aws_waf_subscribed_rule_group';
 
   @override
   Set<String> get sensitiveFields => _awsWafSubscribedRuleGroupSensitive;

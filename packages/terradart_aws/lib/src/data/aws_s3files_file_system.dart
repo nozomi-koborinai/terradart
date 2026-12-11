@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../s3files/aws_s3files_file_system.dart';
 
 /// Sensitive field paths for `aws_s3files_file_system`.
@@ -8,8 +9,6 @@ const Set<String> _awsS3filesFileSystemSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3files_file_system`.
 final class DataAwsS3filesFileSystem extends Data {
-  static const String tfType = 'aws_s3files_file_system';
-
   DataAwsS3filesFileSystem(
     super.localName, {
     required TfArg<String> id,
@@ -19,13 +18,14 @@ final class DataAwsS3filesFileSystem extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'id': id, 'region': ?region});
 
+  static const String tfType = 'aws_s3files_file_system';
+
   @override
   Set<String> get sensitiveFields => _awsS3filesFileSystemSensitive;
 
   /// A reference to the `aws_s3files_file_system` this data source reads, for
   /// arguments typed `RefTo<AwsS3filesFileSystem>`.
-  RefTo<AwsS3filesFileSystem> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsS3filesFileSystem> get ref => refAs<AwsS3filesFileSystem>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

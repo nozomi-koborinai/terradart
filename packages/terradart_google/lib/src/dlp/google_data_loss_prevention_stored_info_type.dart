@@ -392,8 +392,6 @@ final class DataLossPreventionStoredInfoTypeRegex {
 /// Enable `dlp.googleapis.com` via [GoogleProjectService] before apply.
 /// Pass exactly one [definition] variant.
 final class GoogleDataLossPreventionStoredInfoType extends Resource {
-  static const String tfType = 'google_data_loss_prevention_stored_info_type';
-
   GoogleDataLossPreventionStoredInfoType(
     super.localName, {
     required TfArg<String> parent,
@@ -417,6 +415,8 @@ final class GoogleDataLossPreventionStoredInfoType extends Resource {
            ...definition.argMap,
          },
        );
+
+  static const String tfType = 'google_data_loss_prevention_stored_info_type';
 
   @override
   Set<String> get sensitiveFields =>

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_hostname_tls_settings`.
@@ -34,8 +35,6 @@ extension type const DataHostnameTlsSettingsName._(TfArg<String> _)
 ///
 /// - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class DataCloudflareHostnameTlsSettings extends Data {
-  static const String tfType = 'cloudflare_hostname_tls_settings';
-
   DataCloudflareHostnameTlsSettings(
     super.localName, {
     TfArg<num>? limit,
@@ -56,6 +55,8 @@ final class DataCloudflareHostnameTlsSettings extends Data {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_hostname_tls_settings';
 
   @override
   Set<String> get sensitiveFields => _cloudflareHostnameTlsSettingsSensitive;

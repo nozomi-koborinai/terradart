@@ -989,8 +989,6 @@ extension type const AppEngineStandardAppVersionEgressSetting._(TfArg<String> _)
 /// https://cloud.google.com/appengine/docs/the-appengine-environments.
 /// Currently supporting Zip and File Containers.
 final class GoogleAppEngineStandardAppVersion extends Resource {
-  static const String tfType = 'google_app_engine_standard_app_version';
-
   GoogleAppEngineStandardAppVersion(
     super.localName, {
     required TfArg<String> service,
@@ -1046,6 +1044,8 @@ final class GoogleAppEngineStandardAppVersion extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_app_engine_standard_app_version';
 
   @override
   Set<String> get sensitiveFields =>

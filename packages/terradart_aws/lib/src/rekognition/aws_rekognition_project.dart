@@ -48,8 +48,6 @@ extension type const RekognitionProjectFeature._(TfArg<String> _)
 
 /// Factory wrapper for `aws_rekognition_project`.
 final class AwsRekognitionProject extends Resource {
-  static const String tfType = 'aws_rekognition_project';
-
   AwsRekognitionProject(
     super.localName, {
     RekognitionProjectAutoUpdate? autoUpdate,
@@ -71,6 +69,8 @@ final class AwsRekognitionProject extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_rekognition_project';
 
   @override
   Set<String> get sensitiveFields => _awsRekognitionProjectSensitive;

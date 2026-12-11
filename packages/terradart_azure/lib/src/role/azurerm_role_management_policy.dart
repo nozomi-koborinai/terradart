@@ -636,8 +636,6 @@ final class RoleManagementPolicyEligibleAssignments {
 
 /// Factory wrapper for `azurerm_role_management_policy`.
 final class AzurermRoleManagementPolicy extends Resource {
-  static const String tfType = 'azurerm_role_management_policy';
-
   AzurermRoleManagementPolicy(
     super.localName, {
     required TfArg<String> roleDefinitionId,
@@ -669,6 +667,8 @@ final class AzurermRoleManagementPolicy extends Resource {
              'notification_rules': TfArg.literal(notificationRules.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_role_management_policy';
 
   @override
   Set<String> get sensitiveFields => _azurermRoleManagementPolicySensitive;

@@ -223,8 +223,6 @@ extension type const QuicksightRefreshScheduleDayOfWeek._(TfArg<String> _)
 
 /// Factory wrapper for `aws_quicksight_refresh_schedule`.
 final class AwsQuicksightRefreshSchedule extends Resource {
-  static const String tfType = 'aws_quicksight_refresh_schedule';
-
   AwsQuicksightRefreshSchedule(
     super.localName, {
     TfArg<String>? awsAccountId,
@@ -247,6 +245,8 @@ final class AwsQuicksightRefreshSchedule extends Resource {
              'schedule': TfArg.literal([for (final e in schedule) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_quicksight_refresh_schedule';
 
   @override
   Set<String> get sensitiveFields => _awsQuicksightRefreshScheduleSensitive;

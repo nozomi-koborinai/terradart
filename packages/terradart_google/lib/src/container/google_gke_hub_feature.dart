@@ -805,8 +805,6 @@ final class GkeHubFeatureWorkloadidentity {
 /// );
 /// ```
 final class GoogleGkeHubFeature extends Resource {
-  static const String tfType = 'google_gke_hub_feature';
-
   GoogleGkeHubFeature(
     super.localName, {
     TfArg<String>? name,
@@ -835,6 +833,8 @@ final class GoogleGkeHubFeature extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_gke_hub_feature';
 
   @override
   Set<String> get sensitiveFields => _googleGkeHubFeatureSensitive;

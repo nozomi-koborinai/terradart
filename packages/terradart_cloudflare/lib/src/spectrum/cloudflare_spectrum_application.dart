@@ -214,8 +214,6 @@ extension type const SpectrumApplicationOriginDnsType._(TfArg<String> _)
 ///
 /// - `Zone Settings Read` - `Zone Settings Write`
 final class CloudflareSpectrumApplication extends Resource {
-  static const String tfType = 'cloudflare_spectrum_application';
-
   CloudflareSpectrumApplication(
     super.localName, {
     TfArg<bool>? argoSmartRouting,
@@ -258,6 +256,8 @@ final class CloudflareSpectrumApplication extends Resource {
              'origin_dns': TfArg.literal(originDns.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_spectrum_application';
 
   @override
   Set<String> get sensitiveFields => _cloudflareSpectrumApplicationSensitive;

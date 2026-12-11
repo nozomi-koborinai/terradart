@@ -86,8 +86,6 @@ final class DbProxyTargetDatabaseDbInstanceIdentifier
 
 /// Factory wrapper for `aws_db_proxy_target`.
 final class AwsDbProxyTarget extends Resource {
-  static const String tfType = 'aws_db_proxy_target';
-
   AwsDbProxyTarget(
     super.localName, {
     required DbProxyTargetDatabase database,
@@ -107,6 +105,8 @@ final class AwsDbProxyTarget extends Resource {
            'target_group_name': targetGroupName,
          },
        );
+
+  static const String tfType = 'aws_db_proxy_target';
 
   @override
   Set<String> get sensitiveFields => _awsDbProxyTargetSensitive;

@@ -10,9 +10,6 @@ const Set<String> _azurermManagementGroupSubscriptionAssociationSensitive =
 ///
 /// Manages a Management Group Subscription Association.
 final class AzurermManagementGroupSubscriptionAssociation extends Resource {
-  static const String tfType =
-      'azurerm_management_group_subscription_association';
-
   AzurermManagementGroupSubscriptionAssociation(
     super.localName, {
     required TfArg<String> managementGroupId,
@@ -28,6 +25,9 @@ final class AzurermManagementGroupSubscriptionAssociation extends Resource {
            'subscription_id': subscriptionId,
          },
        );
+
+  static const String tfType =
+      'azurerm_management_group_subscription_association';
 
   @override
   Set<String> get sensitiveFields =>

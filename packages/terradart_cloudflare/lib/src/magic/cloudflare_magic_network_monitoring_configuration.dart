@@ -40,9 +40,6 @@ final class MagicNetworkMonitoringConfigurationWarpDevices {
 /// - `Magic Network Monitoring Admin` - `Magic Network Monitoring Config Read`
 /// - `Magic Network Monitoring Config Write`
 final class CloudflareMagicNetworkMonitoringConfiguration extends Resource {
-  static const String tfType =
-      'cloudflare_magic_network_monitoring_configuration';
-
   CloudflareMagicNetworkMonitoringConfiguration(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -67,6 +64,9 @@ final class CloudflareMagicNetworkMonitoringConfiguration extends Resource {
              ]),
          },
        );
+
+  static const String tfType =
+      'cloudflare_magic_network_monitoring_configuration';
 
   @override
   Set<String> get sensitiveFields =>

@@ -90,8 +90,6 @@ final class S3tablesTableField {
 
 /// Factory wrapper for `aws_s3tables_table`.
 final class AwsS3tablesTable extends Resource {
-  static const String tfType = 'aws_s3tables_table';
-
   AwsS3tablesTable(
     super.localName, {
     TfArg<Map<String, Object?>>? encryptionConfiguration,
@@ -122,6 +120,8 @@ final class AwsS3tablesTable extends Resource {
              'metadata': TfArg.literal([for (final e in metadata) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_s3tables_table';
 
   @override
   Set<String> get sensitiveFields => _awsS3tablesTableSensitive;

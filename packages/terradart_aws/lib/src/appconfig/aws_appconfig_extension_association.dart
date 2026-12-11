@@ -7,8 +7,6 @@ const Set<String> _awsAppconfigExtensionAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_appconfig_extension_association`.
 final class AwsAppconfigExtensionAssociation extends Resource {
-  static const String tfType = 'aws_appconfig_extension_association';
-
   AwsAppconfigExtensionAssociation(
     super.localName, {
     required TfArg<String> extensionArn,
@@ -28,6 +26,8 @@ final class AwsAppconfigExtensionAssociation extends Resource {
            'resource_arn': resourceArn,
          },
        );
+
+  static const String tfType = 'aws_appconfig_extension_association';
 
   @override
   Set<String> get sensitiveFields => _awsAppconfigExtensionAssociationSensitive;

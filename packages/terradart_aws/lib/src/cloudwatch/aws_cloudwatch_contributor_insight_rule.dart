@@ -30,8 +30,6 @@ extension type const CloudwatchContributorInsightRuleState._(TfArg<String> _)
 
 /// Factory wrapper for `aws_cloudwatch_contributor_insight_rule`.
 final class AwsCloudwatchContributorInsightRule extends Resource {
-  static const String tfType = 'aws_cloudwatch_contributor_insight_rule';
-
   AwsCloudwatchContributorInsightRule(
     super.localName, {
     TfArg<String>? region,
@@ -53,6 +51,8 @@ final class AwsCloudwatchContributorInsightRule extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_contributor_insight_rule';
 
   @override
   Set<String> get sensitiveFields =>

@@ -9,8 +9,6 @@ const Set<String> _awsRedshiftEndpointAccessSensitive = <String>{};
 
 /// Factory wrapper for `aws_redshift_endpoint_access`.
 final class AwsRedshiftEndpointAccess extends Resource {
-  static const String tfType = 'aws_redshift_endpoint_access';
-
   AwsRedshiftEndpointAccess(
     super.localName, {
     required TfArg<String> clusterIdentifier,
@@ -34,6 +32,8 @@ final class AwsRedshiftEndpointAccess extends Resource {
            'vpc_security_group_ids': ?vpcSecurityGroupIds?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_redshift_endpoint_access';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftEndpointAccessSensitive;

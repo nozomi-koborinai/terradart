@@ -171,8 +171,6 @@ extension type const EcsClusterSettingName._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ecs_cluster`.
 final class AwsEcsCluster extends Resource {
-  static const String tfType = 'aws_ecs_cluster';
-
   AwsEcsCluster(
     super.localName, {
     required TfArg<String> name,
@@ -201,6 +199,8 @@ final class AwsEcsCluster extends Resource {
              'setting': TfArg.literal([for (final e in setting) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ecs_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsEcsClusterSensitive;

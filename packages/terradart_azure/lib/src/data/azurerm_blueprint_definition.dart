@@ -10,8 +10,6 @@ const Set<String> _azurermBlueprintDefinitionSensitive = <String>{};
 /// Use this data source to access information about an existing Azure Blueprint
 /// Definition.
 final class DataAzurermBlueprintDefinition extends Data {
-  static const String tfType = 'azurerm_blueprint_definition';
-
   DataAzurermBlueprintDefinition(
     super.localName, {
     required TfArg<String> name,
@@ -23,6 +21,8 @@ final class DataAzurermBlueprintDefinition extends Data {
          terraformType: tfType,
          argMap: {'name': name, 'scope_id': scopeId},
        );
+
+  static const String tfType = 'azurerm_blueprint_definition';
 
   @override
   Set<String> get sensitiveFields => _azurermBlueprintDefinitionSensitive;

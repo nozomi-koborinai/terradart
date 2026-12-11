@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/frontdoor/azurerm_frontdoor.dart'
     show
         AzurermFrontdoor,

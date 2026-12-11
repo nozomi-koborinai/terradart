@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_ssoadmin_application.dart' show DataAwsSsoadminApplication;
 export 'src/data/aws_ssoadmin_application_assignments.dart'
     show DataAwsSsoadminApplicationAssignments;

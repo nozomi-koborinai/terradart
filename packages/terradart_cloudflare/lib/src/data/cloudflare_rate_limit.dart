@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../security/cloudflare_rate_limit.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -13,8 +14,6 @@ const Set<String> _cloudflareRateLimitSensitive = <String>{};
 ///
 /// - `Firewall Services Read` - `Firewall Services Write`
 final class DataCloudflareRateLimit extends Data {
-  static const String tfType = 'cloudflare_rate_limit';
-
   DataCloudflareRateLimit(
     super.localName, {
     required TfArg<String> rateLimitId,
@@ -30,13 +29,14 @@ final class DataCloudflareRateLimit extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_rate_limit';
+
   @override
   Set<String> get sensitiveFields => _cloudflareRateLimitSensitive;
 
   /// A reference to the `cloudflare_rate_limit` this data source reads, for
   /// arguments typed `RefTo<CloudflareRateLimit>`.
-  RefTo<CloudflareRateLimit> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareRateLimit> get ref => refAs<CloudflareRateLimit>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

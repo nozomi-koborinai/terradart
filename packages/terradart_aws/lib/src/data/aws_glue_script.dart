@@ -84,8 +84,6 @@ final class DataGlueScriptArgs {
 
 /// Factory wrapper for `aws_glue_script`.
 final class DataAwsGlueScript extends Data {
-  static const String tfType = 'aws_glue_script';
-
   DataAwsGlueScript(
     super.localName, {
     TfArg<String>? language,
@@ -104,6 +102,8 @@ final class DataAwsGlueScript extends Data {
            'dag_node': TfArg.literal([for (final e in dagNode) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_glue_script';
 
   @override
   Set<String> get sensitiveFields => _awsGlueScriptSensitive;

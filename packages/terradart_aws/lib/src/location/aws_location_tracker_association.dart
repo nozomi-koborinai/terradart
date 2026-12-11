@@ -7,8 +7,6 @@ const Set<String> _awsLocationTrackerAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_location_tracker_association`.
 final class AwsLocationTrackerAssociation extends Resource {
-  static const String tfType = 'aws_location_tracker_association';
-
   AwsLocationTrackerAssociation(
     super.localName, {
     required TfArg<String> consumerArn,
@@ -26,6 +24,8 @@ final class AwsLocationTrackerAssociation extends Resource {
            'tracker_name': trackerName,
          },
        );
+
+  static const String tfType = 'aws_location_tracker_association';
 
   @override
   Set<String> get sensitiveFields => _awsLocationTrackerAssociationSensitive;

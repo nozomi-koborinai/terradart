@@ -13,8 +13,6 @@ const Set<String> _cloudflareZeroTrustDlpSensitivityGroupSensitive = <String>{};
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustDlpSensitivityGroup extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_dlp_sensitivity_group';
-
   CloudflareZeroTrustDlpSensitivityGroup(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -32,6 +30,8 @@ final class CloudflareZeroTrustDlpSensitivityGroup extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_dlp_sensitivity_group';
 
   @override
   Set<String> get sensitiveFields =>

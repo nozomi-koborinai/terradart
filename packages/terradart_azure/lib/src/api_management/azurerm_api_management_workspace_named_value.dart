@@ -106,8 +106,6 @@ final class ApiManagementWorkspaceNamedValueFromKeyVault {
 
 /// Factory wrapper for `azurerm_api_management_workspace_named_value`.
 final class AzurermApiManagementWorkspaceNamedValue extends Resource {
-  static const String tfType = 'azurerm_api_management_workspace_named_value';
-
   AzurermApiManagementWorkspaceNamedValue(
     super.localName, {
     required TfArg<String> apiManagementWorkspaceId,
@@ -131,6 +129,8 @@ final class AzurermApiManagementWorkspaceNamedValue extends Resource {
            ...source.argMap,
          },
        );
+
+  static const String tfType = 'azurerm_api_management_workspace_named_value';
 
   @override
   Set<String> get sensitiveFields =>

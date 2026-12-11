@@ -11,8 +11,6 @@ const Set<String> _azurermAutomationConnectionSensitive = <String>{};
 ///
 /// Manages an Automation Connection.
 final class AzurermAutomationConnection extends Resource {
-  static const String tfType = 'azurerm_automation_connection';
-
   AzurermAutomationConnection(
     super.localName, {
     required TfArg<String> automationAccountName,
@@ -36,6 +34,8 @@ final class AzurermAutomationConnection extends Resource {
            'values': values,
          },
        );
+
+  static const String tfType = 'azurerm_automation_connection';
 
   @override
   Set<String> get sensitiveFields => _azurermAutomationConnectionSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsSesIdentityPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_ses_identity_policy`.
 final class AwsSesIdentityPolicy extends Resource {
-  static const String tfType = 'aws_ses_identity_policy';
-
   AwsSesIdentityPolicy(
     super.localName, {
     required TfArg<String> identity,
@@ -28,6 +26,8 @@ final class AwsSesIdentityPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_ses_identity_policy';
 
   @override
   Set<String> get sensitiveFields => _awsSesIdentityPolicySensitive;

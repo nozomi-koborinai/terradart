@@ -50,8 +50,6 @@ const Set<String> _googleKmsSecretCiphertextSensitive = <String>{
 /// );
 /// ```
 final class GoogleKmsSecretCiphertext extends Resource {
-  static const String tfType = 'google_kms_secret_ciphertext';
-
   GoogleKmsSecretCiphertext(
     super.localName, {
     required RefTo<GoogleKmsCryptoKey> cryptoKey,
@@ -69,6 +67,8 @@ final class GoogleKmsSecretCiphertext extends Resource {
            'additional_authenticated_data': ?additionalAuthenticatedData,
          },
        );
+
+  static const String tfType = 'google_kms_secret_ciphertext';
 
   @override
   Set<String> get sensitiveFields => _googleKmsSecretCiphertextSensitive;

@@ -14,8 +14,6 @@ const Set<String> _cloudflareStreamAudioTrackSensitive = <String>{};
 /// - `AI Search Index Engine` - `Stream Metadata Read` - `Stream Read` -
 /// `Stream Write`
 final class CloudflareStreamAudioTrack extends Resource {
-  static const String tfType = 'cloudflare_stream_audio_track';
-
   CloudflareStreamAudioTrack(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -37,6 +35,8 @@ final class CloudflareStreamAudioTrack extends Resource {
            'label': ?label,
          },
        );
+
+  static const String tfType = 'cloudflare_stream_audio_track';
 
   @override
   Set<String> get sensitiveFields => _cloudflareStreamAudioTrackSensitive;

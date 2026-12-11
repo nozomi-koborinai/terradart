@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../glue/aws_glue_connection.dart';
 
 /// Sensitive field paths for `aws_glue_connection`.
@@ -11,8 +12,6 @@ const Set<String> _awsGlueConnectionSensitive = <String>{
 
 /// Factory wrapper for `aws_glue_connection`.
 final class DataAwsGlueConnection extends Data {
-  static const String tfType = 'aws_glue_connection';
-
   DataAwsGlueConnection(
     super.localName, {
     required TfArg<String> id,
@@ -26,13 +25,14 @@ final class DataAwsGlueConnection extends Data {
          argMap: {'id': id, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_glue_connection';
+
   @override
   Set<String> get sensitiveFields => _awsGlueConnectionSensitive;
 
   /// A reference to the `aws_glue_connection` this data source reads, for
   /// arguments typed `RefTo<AwsGlueConnection>`.
-  RefTo<AwsGlueConnection> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsGlueConnection> get ref => refAs<AwsGlueConnection>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

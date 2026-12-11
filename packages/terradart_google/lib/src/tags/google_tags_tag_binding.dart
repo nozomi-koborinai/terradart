@@ -13,8 +13,6 @@ const Set<String> _googleTagsTagBindingSensitive = <String>{};
 /// (currently project, folder, or organization). Once a TagBinding is created,
 /// the TagValue is applied to all the descendants of the cloud resource.
 final class GoogleTagsTagBinding extends Resource {
-  static const String tfType = 'google_tags_tag_binding';
-
   GoogleTagsTagBinding(
     super.localName, {
     required TfArg<String> parent,
@@ -27,6 +25,8 @@ final class GoogleTagsTagBinding extends Resource {
          terraformType: tfType,
          argMap: {'parent': parent, 'tag_value': tagValue.encodeAs('id')},
        );
+
+  static const String tfType = 'google_tags_tag_binding';
 
   @override
   Set<String> get sensitiveFields => _googleTagsTagBindingSensitive;

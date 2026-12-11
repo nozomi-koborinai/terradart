@@ -8,9 +8,6 @@ const Set<String> _azurermKubernetesClusterTrustedAccessRoleBindingSensitive =
 
 /// Factory wrapper for `azurerm_kubernetes_cluster_trusted_access_role_binding`.
 final class AzurermKubernetesClusterTrustedAccessRoleBinding extends Resource {
-  static const String tfType =
-      'azurerm_kubernetes_cluster_trusted_access_role_binding';
-
   AzurermKubernetesClusterTrustedAccessRoleBinding(
     super.localName, {
     required TfArg<String> kubernetesClusterId,
@@ -30,6 +27,9 @@ final class AzurermKubernetesClusterTrustedAccessRoleBinding extends Resource {
            'source_resource_id': sourceResourceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_kubernetes_cluster_trusted_access_role_binding';
 
   @override
   Set<String> get sensitiveFields =>

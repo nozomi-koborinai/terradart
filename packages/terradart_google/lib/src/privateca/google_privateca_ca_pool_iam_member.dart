@@ -59,8 +59,6 @@ final class PrivatecaCaPoolIamMemberCondition {
 /// );
 /// ```
 final class GooglePrivatecaCaPoolIamMember extends Resource {
-  static const String tfType = 'google_privateca_ca_pool_iam_member';
-
   GooglePrivatecaCaPoolIamMember(
     super.localName, {
     required RefTo<GooglePrivatecaCaPool> caPool,
@@ -81,6 +79,8 @@ final class GooglePrivatecaCaPoolIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_privateca_ca_pool_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googlePrivatecaCaPoolIamMemberSensitive;

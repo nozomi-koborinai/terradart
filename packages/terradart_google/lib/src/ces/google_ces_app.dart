@@ -1127,8 +1127,6 @@ final class CesAppVpcScSettings {
 /// );
 /// ```
 final class GoogleCesApp extends Resource {
-  static const String tfType = 'google_ces_app';
-
   GoogleCesApp(
     super.localName, {
     required TfArg<String> location,
@@ -1211,6 +1209,8 @@ final class GoogleCesApp extends Resource {
              'vpc_sc_settings': TfArg.literal(vpcScSettings.encode()),
          },
        );
+
+  static const String tfType = 'google_ces_app';
 
   @override
   Set<String> get sensitiveFields => _googleCesAppSensitive;

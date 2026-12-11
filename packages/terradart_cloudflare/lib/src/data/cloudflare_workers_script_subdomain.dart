@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../workers/cloudflare_workers_script_subdomain.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../workers/cloudflare_workers_script_subdomain.dart';
 
 /// Sensitive field paths for `cloudflare_workers_script_subdomain`.
 const Set<String> _cloudflareWorkersScriptSubdomainSensitive = <String>{};
@@ -17,8 +18,6 @@ const Set<String> _cloudflareWorkersScriptSubdomainSensitive = <String>{};
 /// Metadata Read-Only` - `Workers Scripts Read` - `Workers Scripts Write` -
 /// `Workers Tail Read`
 final class DataCloudflareWorkersScriptSubdomain extends Data {
-  static const String tfType = 'cloudflare_workers_script_subdomain';
-
   DataCloudflareWorkersScriptSubdomain(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -34,13 +33,15 @@ final class DataCloudflareWorkersScriptSubdomain extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_workers_script_subdomain';
+
   @override
   Set<String> get sensitiveFields => _cloudflareWorkersScriptSubdomainSensitive;
 
   /// A reference to the `cloudflare_workers_script_subdomain` this data source reads, for
   /// arguments typed `RefTo<CloudflareWorkersScriptSubdomain>`.
   RefTo<CloudflareWorkersScriptSubdomain> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareWorkersScriptSubdomain>();
 
   /// Reference to `enabled` attribute.
   TfRef<bool> get enabled => TfRef.attribute<bool>(this, 'enabled');

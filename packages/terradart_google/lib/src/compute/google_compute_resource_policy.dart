@@ -670,8 +670,6 @@ final class ComputeResourcePolicyWorkloadPolicy {
 /// );
 /// ```
 final class GoogleComputeResourcePolicy extends Resource {
-  static const String tfType = 'google_compute_resource_policy';
-
   GoogleComputeResourcePolicy(
     super.localName, {
     required TfArg<String> name,
@@ -698,6 +696,8 @@ final class GoogleComputeResourcePolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_resource_policy';
 
   @override
   Set<String> get sensitiveFields => _googleComputeResourcePolicySensitive;

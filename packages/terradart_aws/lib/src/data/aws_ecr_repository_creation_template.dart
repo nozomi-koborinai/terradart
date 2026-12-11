@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ecr/aws_ecr_repository_creation_template.dart';
 
 /// Sensitive field paths for `aws_ecr_repository_creation_template`.
@@ -8,8 +9,6 @@ const Set<String> _awsEcrRepositoryCreationTemplateSensitive = <String>{};
 
 /// Factory wrapper for `aws_ecr_repository_creation_template`.
 final class DataAwsEcrRepositoryCreationTemplate extends Data {
-  static const String tfType = 'aws_ecr_repository_creation_template';
-
   DataAwsEcrRepositoryCreationTemplate(
     super.localName, {
     required TfArg<String> prefix,
@@ -27,13 +26,15 @@ final class DataAwsEcrRepositoryCreationTemplate extends Data {
          },
        );
 
+  static const String tfType = 'aws_ecr_repository_creation_template';
+
   @override
   Set<String> get sensitiveFields => _awsEcrRepositoryCreationTemplateSensitive;
 
   /// A reference to the `aws_ecr_repository_creation_template` this data source reads, for
   /// arguments typed `RefTo<AwsEcrRepositoryCreationTemplate>`.
   RefTo<AwsEcrRepositoryCreationTemplate> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsEcrRepositoryCreationTemplate>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

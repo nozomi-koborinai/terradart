@@ -53,8 +53,6 @@ extension type const GeminiLoggingSettingBindingProduct._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleGeminiLoggingSettingBinding extends Resource {
-  static const String tfType = 'google_gemini_logging_setting_binding';
-
   GoogleGeminiLoggingSettingBinding(
     super.localName, {
     required RefTo<GoogleGeminiLoggingSetting> loggingSettingId,
@@ -84,6 +82,8 @@ final class GoogleGeminiLoggingSettingBinding extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_gemini_logging_setting_binding';
 
   @override
   Set<String> get sensitiveFields =>

@@ -7,8 +7,6 @@ const Set<String> _awsServicecatalogOrganizationsAccessSensitive = <String>{};
 
 /// Factory wrapper for `aws_servicecatalog_organizations_access`.
 final class AwsServicecatalogOrganizationsAccess extends Resource {
-  static const String tfType = 'aws_servicecatalog_organizations_access';
-
   AwsServicecatalogOrganizationsAccess(
     super.localName, {
     required TfArg<bool> enabled,
@@ -17,6 +15,8 @@ final class AwsServicecatalogOrganizationsAccess extends Resource {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'enabled': enabled});
+
+  static const String tfType = 'aws_servicecatalog_organizations_access';
 
   @override
   Set<String> get sensitiveFields =>

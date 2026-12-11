@@ -31,8 +31,6 @@ extension type const ZeroTrustGatewayProxyEndpointKind._(TfArg<String> _)
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustGatewayProxyEndpoint extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_gateway_proxy_endpoint';
-
   CloudflareZeroTrustGatewayProxyEndpoint(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -52,6 +50,8 @@ final class CloudflareZeroTrustGatewayProxyEndpoint extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_gateway_proxy_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

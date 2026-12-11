@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../email/cloudflare_email_security_impersonation_registry.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../email/cloudflare_email_security_impersonation_registry.dart';
 
 /// Sensitive field paths for `cloudflare_email_security_impersonation_registry`.
 const Set<String> _cloudflareEmailSecurityImpersonationRegistrySensitive =
@@ -137,9 +138,6 @@ extension type const DataEmailSecurityImpersonationRegistryFilterProvenance._(
 ///
 /// - `Cloud Email Security: Read` - `Cloud Email Security: Write`
 final class DataCloudflareEmailSecurityImpersonationRegistry extends Data {
-  static const String tfType =
-      'cloudflare_email_security_impersonation_registry';
-
   DataCloudflareEmailSecurityImpersonationRegistry(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -157,6 +155,9 @@ final class DataCloudflareEmailSecurityImpersonationRegistry extends Data {
          },
        );
 
+  static const String tfType =
+      'cloudflare_email_security_impersonation_registry';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareEmailSecurityImpersonationRegistrySensitive;
@@ -164,7 +165,7 @@ final class DataCloudflareEmailSecurityImpersonationRegistry extends Data {
   /// A reference to the `cloudflare_email_security_impersonation_registry` this data source reads, for
   /// arguments typed `RefTo<CloudflareEmailSecurityImpersonationRegistry>`.
   RefTo<CloudflareEmailSecurityImpersonationRegistry> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareEmailSecurityImpersonationRegistry>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

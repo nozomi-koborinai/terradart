@@ -66,8 +66,6 @@ extension type const ServicecatalogPortfolioShareType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_servicecatalog_portfolio_share`.
 final class AwsServicecatalogPortfolioShare extends Resource {
-  static const String tfType = 'aws_servicecatalog_portfolio_share';
-
   AwsServicecatalogPortfolioShare(
     super.localName, {
     ServicecatalogPortfolioShareAcceptLanguage? acceptLanguage,
@@ -95,6 +93,8 @@ final class AwsServicecatalogPortfolioShare extends Resource {
            'wait_for_acceptance': ?waitForAcceptance,
          },
        );
+
+  static const String tfType = 'aws_servicecatalog_portfolio_share';
 
   @override
   Set<String> get sensitiveFields => _awsServicecatalogPortfolioShareSensitive;

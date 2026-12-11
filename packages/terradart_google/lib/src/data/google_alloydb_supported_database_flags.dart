@@ -10,8 +10,6 @@ const Set<String> _googleAlloydbSupportedDatabaseFlagsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleAlloydbSupportedDatabaseFlags extends Data {
-  static const String tfType = 'google_alloydb_supported_database_flags';
-
   DataGoogleAlloydbSupportedDatabaseFlags(
     super.localName, {
     required TfArg<String> location,
@@ -23,6 +21,8 @@ final class DataGoogleAlloydbSupportedDatabaseFlags extends Data {
          terraformType: tfType,
          argMap: {'location': location, 'project': ?project},
        );
+
+  static const String tfType = 'google_alloydb_supported_database_flags';
 
   @override
   Set<String> get sensitiveFields =>

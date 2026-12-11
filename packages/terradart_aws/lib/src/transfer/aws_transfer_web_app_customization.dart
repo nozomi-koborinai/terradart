@@ -7,8 +7,6 @@ const Set<String> _awsTransferWebAppCustomizationSensitive = <String>{};
 
 /// Factory wrapper for `aws_transfer_web_app_customization`.
 final class AwsTransferWebAppCustomization extends Resource {
-  static const String tfType = 'aws_transfer_web_app_customization';
-
   AwsTransferWebAppCustomization(
     super.localName, {
     TfArg<String>? faviconFile,
@@ -30,6 +28,8 @@ final class AwsTransferWebAppCustomization extends Resource {
            'web_app_id': webAppId,
          },
        );
+
+  static const String tfType = 'aws_transfer_web_app_customization';
 
   @override
   Set<String> get sensitiveFields => _awsTransferWebAppCustomizationSensitive;

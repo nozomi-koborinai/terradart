@@ -20,8 +20,6 @@ final class NetworkmanagerConnectPeerBgpOptions {
 
 /// Factory wrapper for `aws_networkmanager_connect_peer`.
 final class AwsNetworkmanagerConnectPeer extends Resource {
-  static const String tfType = 'aws_networkmanager_connect_peer';
-
   AwsNetworkmanagerConnectPeer(
     super.localName, {
     required TfArg<String> connectAttachmentId,
@@ -48,6 +46,8 @@ final class AwsNetworkmanagerConnectPeer extends Resource {
              'bgp_options': TfArg.literal(bgpOptions.encode()),
          },
        );
+
+  static const String tfType = 'aws_networkmanager_connect_peer';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkmanagerConnectPeerSensitive;

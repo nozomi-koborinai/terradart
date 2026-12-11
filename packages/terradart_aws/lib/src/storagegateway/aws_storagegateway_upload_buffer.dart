@@ -77,8 +77,6 @@ final class StoragegatewayUploadBufferDiskPath
 
 /// Factory wrapper for `aws_storagegateway_upload_buffer`.
 final class AwsStoragegatewayUploadBuffer extends Resource {
-  static const String tfType = 'aws_storagegateway_upload_buffer';
-
   AwsStoragegatewayUploadBuffer(
     super.localName, {
     required StoragegatewayUploadBufferDisk disk,
@@ -92,6 +90,8 @@ final class AwsStoragegatewayUploadBuffer extends Resource {
          terraformType: tfType,
          argMap: {...disk.argMap, 'gateway_arn': gatewayArn, 'region': ?region},
        );
+
+  static const String tfType = 'aws_storagegateway_upload_buffer';
 
   @override
   Set<String> get sensitiveFields => _awsStoragegatewayUploadBufferSensitive;

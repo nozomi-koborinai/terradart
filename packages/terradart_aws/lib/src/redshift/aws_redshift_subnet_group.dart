@@ -9,8 +9,6 @@ const Set<String> _awsRedshiftSubnetGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_redshift_subnet_group`.
 final class AwsRedshiftSubnetGroup extends Resource {
-  static const String tfType = 'aws_redshift_subnet_group';
-
   AwsRedshiftSubnetGroup(
     super.localName, {
     TfArg<String>? description,
@@ -32,6 +30,8 @@ final class AwsRedshiftSubnetGroup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_redshift_subnet_group';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftSubnetGroupSensitive;

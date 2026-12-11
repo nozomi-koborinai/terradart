@@ -21,8 +21,6 @@ extension type const IamUserSshKeyEncoding._(TfArg<String> _)
 
 /// Factory wrapper for `aws_iam_user_ssh_key`.
 final class AwsIamUserSshKey extends Resource {
-  static const String tfType = 'aws_iam_user_ssh_key';
-
   AwsIamUserSshKey(
     super.localName, {
     required IamUserSshKeyEncoding encoding,
@@ -42,6 +40,8 @@ final class AwsIamUserSshKey extends Resource {
            'username': username,
          },
        );
+
+  static const String tfType = 'aws_iam_user_ssh_key';
 
   @override
   Set<String> get sensitiveFields => _awsIamUserSshKeySensitive;

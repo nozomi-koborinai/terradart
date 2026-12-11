@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_dns_records`.
@@ -265,8 +266,6 @@ final class DataDnsRecordsTag {
 ///
 /// - `DNS Read` - `DNS Write`
 final class DataCloudflareDnsRecords extends Data {
-  static const String tfType = 'cloudflare_dns_records';
-
   DataCloudflareDnsRecords(
     super.localName, {
     TfArg<String>? cursor,
@@ -313,6 +312,8 @@ final class DataCloudflareDnsRecords extends Data {
            if (tag != null) 'tag': TfArg.literal(tag.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_dns_records';
 
   @override
   Set<String> get sensitiveFields => _cloudflareDnsRecordsSensitive;

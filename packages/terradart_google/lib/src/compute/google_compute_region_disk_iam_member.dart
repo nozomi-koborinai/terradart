@@ -36,8 +36,6 @@ final class ComputeRegionDiskIamMemberCondition {
 
 /// Factory wrapper for `google_compute_region_disk_iam_member`.
 final class GoogleComputeRegionDiskIamMember extends Resource {
-  static const String tfType = 'google_compute_region_disk_iam_member';
-
   GoogleComputeRegionDiskIamMember(
     super.localName, {
     required RefTo<GoogleComputeRegionDisk> disk,
@@ -62,6 +60,8 @@ final class GoogleComputeRegionDiskIamMember extends Resource {
            'project': ?(project ?? disk.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_compute_region_disk_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleComputeRegionDiskIamMemberSensitive;

@@ -33,8 +33,6 @@ extension type const BedrockagentAgentCollaboration._(TfArg<String> _)
 
 /// Factory wrapper for `aws_bedrockagent_agent`.
 final class AwsBedrockagentAgent extends Resource {
-  static const String tfType = 'aws_bedrockagent_agent';
-
   AwsBedrockagentAgent(
     super.localName, {
     BedrockagentAgentCollaboration? agentCollaboration,
@@ -76,6 +74,8 @@ final class AwsBedrockagentAgent extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_bedrockagent_agent';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockagentAgentSensitive;

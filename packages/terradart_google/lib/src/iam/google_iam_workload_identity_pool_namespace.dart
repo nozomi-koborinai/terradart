@@ -32,8 +32,6 @@ const Set<String> _googleIamWorkloadIdentityPoolNamespaceSensitive = <String>{};
 /// );
 /// ```
 final class GoogleIamWorkloadIdentityPoolNamespace extends Resource {
-  static const String tfType = 'google_iam_workload_identity_pool_namespace';
-
   GoogleIamWorkloadIdentityPoolNamespace(
     super.localName, {
     required RefTo<GoogleIamWorkloadIdentityPool> workloadIdentityPoolId,
@@ -60,6 +58,8 @@ final class GoogleIamWorkloadIdentityPoolNamespace extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iam_workload_identity_pool_namespace';
 
   @override
   Set<String> get sensitiveFields =>

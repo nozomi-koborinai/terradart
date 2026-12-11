@@ -11,8 +11,6 @@ const Set<String> _azurermAutomationCredentialSensitive = <String>{'password'};
 ///
 /// Manages an Automation Credential.
 final class AzurermAutomationCredential extends Resource {
-  static const String tfType = 'azurerm_automation_credential';
-
   AzurermAutomationCredential(
     super.localName, {
     required TfArg<String> automationAccountName,
@@ -36,6 +34,8 @@ final class AzurermAutomationCredential extends Resource {
            'username': username,
          },
        );
+
+  static const String tfType = 'azurerm_automation_credential';
 
   @override
   Set<String> get sensitiveFields => _azurermAutomationCredentialSensitive;

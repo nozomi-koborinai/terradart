@@ -13,8 +13,6 @@ const Set<String> _googleFirebaseProjectSensitive = <String>{};
 /// projectId) as its own for easy interop with GCP APIs. Once Firebase has been
 /// added to a Google Project it cannot be removed.
 final class GoogleFirebaseProject extends Resource {
-  static const String tfType = 'google_firebase_project';
-
   GoogleFirebaseProject(
     super.localName, {
     TfArg<String>? project,
@@ -23,6 +21,8 @@ final class GoogleFirebaseProject extends Resource {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'project': ?project});
+
+  static const String tfType = 'google_firebase_project';
 
   @override
   Set<String> get sensitiveFields => _googleFirebaseProjectSensitive;

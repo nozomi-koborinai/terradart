@@ -219,8 +219,6 @@ final class PaloAltoLocalRulestackRuleSource {
 
 /// Factory wrapper for `azurerm_palo_alto_local_rulestack_rule`.
 final class AzurermPaloAltoLocalRulestackRule extends Resource {
-  static const String tfType = 'azurerm_palo_alto_local_rulestack_rule';
-
   AzurermPaloAltoLocalRulestackRule(
     super.localName, {
     required PaloAltoLocalRulestackRuleAction action,
@@ -268,6 +266,8 @@ final class AzurermPaloAltoLocalRulestackRule extends Resource {
            'source': TfArg.literal(source.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_palo_alto_local_rulestack_rule';
 
   @override
   Set<String> get sensitiveFields =>

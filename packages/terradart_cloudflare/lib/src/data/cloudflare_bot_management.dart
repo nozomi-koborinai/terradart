@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../security/cloudflare_bot_management.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -13,8 +14,6 @@ const Set<String> _cloudflareBotManagementSensitive = <String>{};
 ///
 /// - `Bot Management Read` - `Bot Management Write`
 final class DataCloudflareBotManagement extends Data {
-  static const String tfType = 'cloudflare_bot_management';
-
   DataCloudflareBotManagement(
     super.localName, {
     RefTo<CloudflareZone>? zoneId,
@@ -26,13 +25,14 @@ final class DataCloudflareBotManagement extends Data {
          argMap: {'zone_id': ?zoneId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_bot_management';
+
   @override
   Set<String> get sensitiveFields => _cloudflareBotManagementSensitive;
 
   /// A reference to the `cloudflare_bot_management` this data source reads, for
   /// arguments typed `RefTo<CloudflareBotManagement>`.
-  RefTo<CloudflareBotManagement> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareBotManagement> get ref => refAs<CloudflareBotManagement>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

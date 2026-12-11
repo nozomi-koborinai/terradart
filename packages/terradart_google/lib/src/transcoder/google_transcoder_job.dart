@@ -654,8 +654,6 @@ final class TranscoderJobPubsubDestination {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleTranscoderJob extends Resource {
-  static const String tfType = 'google_transcoder_job';
-
   GoogleTranscoderJob(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -679,6 +677,8 @@ final class GoogleTranscoderJob extends Resource {
            if (config != null) 'config': TfArg.literal(config.encode()),
          },
        );
+
+  static const String tfType = 'google_transcoder_job';
 
   @override
   Set<String> get sensitiveFields => _googleTranscoderJobSensitive;

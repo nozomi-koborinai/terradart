@@ -15,8 +15,6 @@ const Set<String> _googleHealthcareDatasetIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleHealthcareDatasetIamMember] for single-principal grants.
 final class GoogleHealthcareDatasetIamPolicy extends Resource {
-  static const String tfType = 'google_healthcare_dataset_iam_policy';
-
   GoogleHealthcareDatasetIamPolicy(
     super.localName, {
     required RefTo<GoogleHealthcareDataset> dataset,
@@ -32,6 +30,8 @@ final class GoogleHealthcareDatasetIamPolicy extends Resource {
            'policy_data': policyData,
          },
        );
+
+  static const String tfType = 'google_healthcare_dataset_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleHealthcareDatasetIamPolicySensitive;

@@ -10,8 +10,6 @@ const Set<String> _googleBillingAccountSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleBillingAccount extends Data {
-  static const String tfType = 'google_billing_account';
-
   DataGoogleBillingAccount(
     super.localName, {
     TfArg<String>? billingAccount,
@@ -30,6 +28,8 @@ final class DataGoogleBillingAccount extends Data {
            'open': ?open,
          },
        );
+
+  static const String tfType = 'google_billing_account';
 
   @override
   Set<String> get sensitiveFields => _googleBillingAccountSensitive;

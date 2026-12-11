@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../codebuild/aws_codebuild_fleet.dart';
 
 /// Sensitive field paths for `aws_codebuild_fleet`.
@@ -8,8 +9,6 @@ const Set<String> _awsCodebuildFleetSensitive = <String>{};
 
 /// Factory wrapper for `aws_codebuild_fleet`.
 final class DataAwsCodebuildFleet extends Data {
-  static const String tfType = 'aws_codebuild_fleet';
-
   DataAwsCodebuildFleet(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsCodebuildFleet extends Data {
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_codebuild_fleet';
+
   @override
   Set<String> get sensitiveFields => _awsCodebuildFleetSensitive;
 
   /// A reference to the `aws_codebuild_fleet` this data source reads, for
   /// arguments typed `RefTo<AwsCodebuildFleet>`.
-  RefTo<AwsCodebuildFleet> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsCodebuildFleet> get ref => refAs<AwsCodebuildFleet>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

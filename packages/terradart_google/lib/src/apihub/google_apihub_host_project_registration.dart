@@ -23,8 +23,6 @@ const Set<String> _googleApihubHostProjectRegistrationSensitive = <String>{};
 /// would strand it forever (`never_apply`). Ships without a quickstart
 /// (`tool/example_debt.yaml`).
 final class GoogleApihubHostProjectRegistration extends Resource {
-  static const String tfType = 'google_apihub_host_project_registration';
-
   GoogleApihubHostProjectRegistration(
     super.localName, {
     required TfArg<String> location,
@@ -44,6 +42,8 @@ final class GoogleApihubHostProjectRegistration extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_apihub_host_project_registration';
 
   @override
   Set<String> get sensitiveFields =>

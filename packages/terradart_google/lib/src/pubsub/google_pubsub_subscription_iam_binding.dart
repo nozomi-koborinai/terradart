@@ -41,8 +41,6 @@ final class PubsubSubscriptionIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GooglePubsubSubscriptionIamMember] for additive grants.
 final class GooglePubsubSubscriptionIamBinding extends Resource {
-  static const String tfType = 'google_pubsub_subscription_iam_binding';
-
   GooglePubsubSubscriptionIamBinding(
     super.localName, {
     required RefTo<GooglePubsubSubscription> subscription,
@@ -65,6 +63,8 @@ final class GooglePubsubSubscriptionIamBinding extends Resource {
            'project': ?(project ?? subscription.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_pubsub_subscription_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

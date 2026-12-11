@@ -10,8 +10,6 @@ const Set<String> _awsEcrAuthorizationTokenSensitive = <String>{
 
 /// Factory wrapper for `aws_ecr_authorization_token`.
 final class DataAwsEcrAuthorizationToken extends Data {
-  static const String tfType = 'aws_ecr_authorization_token';
-
   DataAwsEcrAuthorizationToken(
     super.localName, {
     TfArg<String>? region,
@@ -23,6 +21,8 @@ final class DataAwsEcrAuthorizationToken extends Data {
          terraformType: tfType,
          argMap: {'region': ?region, 'registry_id': ?registryId},
        );
+
+  static const String tfType = 'aws_ecr_authorization_token';
 
   @override
   Set<String> get sensitiveFields => _awsEcrAuthorizationTokenSensitive;

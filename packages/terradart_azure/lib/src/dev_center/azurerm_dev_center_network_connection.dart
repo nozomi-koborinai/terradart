@@ -39,8 +39,6 @@ extension type const DevCenterNetworkConnectionDomainJoinType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_dev_center_network_connection`.
 final class AzurermDevCenterNetworkConnection extends Resource {
-  static const String tfType = 'azurerm_dev_center_network_connection';
-
   AzurermDevCenterNetworkConnection(
     super.localName, {
     required DevCenterNetworkConnectionDomainJoinType domainJoinType,
@@ -72,6 +70,8 @@ final class AzurermDevCenterNetworkConnection extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_dev_center_network_connection';
 
   @override
   Set<String> get sensitiveFields =>

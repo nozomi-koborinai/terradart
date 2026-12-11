@@ -41,8 +41,6 @@ final class BigqueryRoutineIamBindingCondition {
 /// [GoogleBigqueryRoutineIamMember] when adding one principal without
 /// touching existing bindings.
 final class GoogleBigqueryRoutineIamBinding extends Resource {
-  static const String tfType = 'google_bigquery_routine_iam_binding';
-
   GoogleBigqueryRoutineIamBinding(
     super.localName, {
     TfArg<String>? datasetId,
@@ -67,6 +65,8 @@ final class GoogleBigqueryRoutineIamBinding extends Resource {
            'project': ?(project ?? routine.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_bigquery_routine_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleBigqueryRoutineIamBindingSensitive;

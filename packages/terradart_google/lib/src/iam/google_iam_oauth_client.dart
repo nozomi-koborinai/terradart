@@ -84,8 +84,6 @@ extension type const IamOauthClientType._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleIamOauthClient extends Resource {
-  static const String tfType = 'google_iam_oauth_client';
-
   GoogleIamOauthClient(
     super.localName, {
     required TfArg<String> oauthClientId,
@@ -119,6 +117,8 @@ final class GoogleIamOauthClient extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_iam_oauth_client';
 
   @override
   Set<String> get sensitiveFields => _googleIamOauthClientSensitive;

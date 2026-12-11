@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../policy/azurerm_policy_definition.dart';
 
 /// Sensitive field paths for `azurerm_policy_definition`.
@@ -82,8 +83,6 @@ final class DataPolicyDefinitionIdentifierName
 /// custom and built in. Retrieves Policy Definitions from your current
 /// subscription by default.
 final class DataAzurermPolicyDefinition extends Data {
-  static const String tfType = 'azurerm_policy_definition';
-
   DataAzurermPolicyDefinition(
     super.localName, {
     required DataPolicyDefinitionIdentifier identifier,
@@ -99,13 +98,14 @@ final class DataAzurermPolicyDefinition extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_policy_definition';
+
   @override
   Set<String> get sensitiveFields => _azurermPolicyDefinitionSensitive;
 
   /// A reference to the `azurerm_policy_definition` this data source reads, for
   /// arguments typed `RefTo<AzurermPolicyDefinition>`.
-  RefTo<AzurermPolicyDefinition> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermPolicyDefinition> get ref => refAs<AzurermPolicyDefinition>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -23,8 +23,6 @@ const Set<String> _googleLoggingLogScopeSensitive = <String>{};
 /// );
 /// ```
 final class GoogleLoggingLogScope extends Resource {
-  static const String tfType = 'google_logging_log_scope';
-
   GoogleLoggingLogScope(
     super.localName, {
     required TfArg<String> name,
@@ -46,6 +44,8 @@ final class GoogleLoggingLogScope extends Resource {
            'parent': ?parent,
          },
        );
+
+  static const String tfType = 'google_logging_log_scope';
 
   @override
   Set<String> get sensitiveFields => _googleLoggingLogScopeSensitive;

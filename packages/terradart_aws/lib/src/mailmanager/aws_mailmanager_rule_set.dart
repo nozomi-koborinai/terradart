@@ -1495,8 +1495,6 @@ final class MailmanagerRuleSetUnless {
 
 /// Factory wrapper for `aws_mailmanager_rule_set`.
 final class AwsMailmanagerRuleSet extends Resource {
-  static const String tfType = 'aws_mailmanager_rule_set';
-
   AwsMailmanagerRuleSet(
     super.localName, {
     required TfArg<String> name,
@@ -1517,6 +1515,8 @@ final class AwsMailmanagerRuleSet extends Resource {
              'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_mailmanager_rule_set';
 
   @override
   Set<String> get sensitiveFields => _awsMailmanagerRuleSetSensitive;

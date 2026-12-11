@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_share_recipients`.
@@ -8,8 +9,6 @@ const Set<String> _cloudflareShareRecipientsSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_share_recipients`.
 final class DataCloudflareShareRecipients extends Data {
-  static const String tfType = 'cloudflare_share_recipients';
-
   DataCloudflareShareRecipients(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -28,6 +27,8 @@ final class DataCloudflareShareRecipients extends Data {
            'share_id': shareId,
          },
        );
+
+  static const String tfType = 'cloudflare_share_recipients';
 
   @override
   Set<String> get sensitiveFields => _cloudflareShareRecipientsSensitive;

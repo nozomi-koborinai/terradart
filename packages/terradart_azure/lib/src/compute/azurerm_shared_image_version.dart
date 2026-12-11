@@ -336,8 +336,6 @@ final class SharedImageVersionPk {
 ///
 /// Manages a Version of a Shared Image within a Shared Image Gallery.
 final class AzurermSharedImageVersion extends Resource {
-  static const String tfType = 'azurerm_shared_image_version';
-
   AzurermSharedImageVersion(
     super.localName, {
     required SharedImageVersionSource source,
@@ -380,6 +378,8 @@ final class AzurermSharedImageVersion extends Resource {
            if (uefi != null) 'uefi': TfArg.literal(uefi.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_shared_image_version';
 
   @override
   Set<String> get sensitiveFields => _azurermSharedImageVersionSensitive;

@@ -22,8 +22,6 @@ const Set<String> _googleNetworkServicesMulticastDomainGroupSensitive =
 /// traffic). Allowlisted GA product. billing-behavior: existence / usage
 /// billed from activation. **Never** wire into apply-smoke.
 final class GoogleNetworkServicesMulticastDomainGroup extends Resource {
-  static const String tfType = 'google_network_services_multicast_domain_group';
-
   GoogleNetworkServicesMulticastDomainGroup(
     super.localName, {
     required TfArg<String> location,
@@ -47,6 +45,8 @@ final class GoogleNetworkServicesMulticastDomainGroup extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_network_services_multicast_domain_group';
 
   @override
   Set<String> get sensitiveFields =>

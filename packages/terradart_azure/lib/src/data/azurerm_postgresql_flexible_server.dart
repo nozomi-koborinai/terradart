@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../postgresql/azurerm_postgresql_flexible_server.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermPostgresqlFlexibleServerSensitive = <String>{};
 /// Use this data source to access information about an existing PostgreSQL
 /// Flexible Server.
 final class DataAzurermPostgresqlFlexibleServer extends Data {
-  static const String tfType = 'azurerm_postgresql_flexible_server';
-
   DataAzurermPostgresqlFlexibleServer(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,15 @@ final class DataAzurermPostgresqlFlexibleServer extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_postgresql_flexible_server';
+
   @override
   Set<String> get sensitiveFields => _azurermPostgresqlFlexibleServerSensitive;
 
   /// A reference to the `azurerm_postgresql_flexible_server` this data source reads, for
   /// arguments typed `RefTo<AzurermPostgresqlFlexibleServer>`.
   RefTo<AzurermPostgresqlFlexibleServer> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermPostgresqlFlexibleServer>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

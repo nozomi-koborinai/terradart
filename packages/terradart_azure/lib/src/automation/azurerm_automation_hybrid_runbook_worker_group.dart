@@ -10,8 +10,6 @@ const Set<String> _azurermAutomationHybridRunbookWorkerGroupSensitive =
 
 /// Factory wrapper for `azurerm_automation_hybrid_runbook_worker_group`.
 final class AzurermAutomationHybridRunbookWorkerGroup extends Resource {
-  static const String tfType = 'azurerm_automation_hybrid_runbook_worker_group';
-
   AzurermAutomationHybridRunbookWorkerGroup(
     super.localName, {
     required TfArg<String> automationAccountName,
@@ -31,6 +29,8 @@ final class AzurermAutomationHybridRunbookWorkerGroup extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_automation_hybrid_runbook_worker_group';
 
   @override
   Set<String> get sensitiveFields =>

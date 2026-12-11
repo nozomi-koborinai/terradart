@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/google_compute_region_target_https_proxy.dart';
 
 /// Sensitive field paths for `google_compute_region_target_https_proxy`.
@@ -11,8 +12,6 @@ const Set<String> _googleComputeRegionTargetHttpsProxySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeRegionTargetHttpsProxy extends Data {
-  static const String tfType = 'google_compute_region_target_https_proxy';
-
   DataGoogleComputeRegionTargetHttpsProxy(
     super.localName, {
     required TfArg<String> name,
@@ -26,6 +25,8 @@ final class DataGoogleComputeRegionTargetHttpsProxy extends Data {
          argMap: {'name': name, 'project': ?project, 'region': ?region},
        );
 
+  static const String tfType = 'google_compute_region_target_https_proxy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleComputeRegionTargetHttpsProxySensitive;
@@ -33,7 +34,7 @@ final class DataGoogleComputeRegionTargetHttpsProxy extends Data {
   /// A reference to the `google_compute_region_target_https_proxy` this data source reads, for
   /// arguments typed `RefTo<GoogleComputeRegionTargetHttpsProxy>`.
   RefTo<GoogleComputeRegionTargetHttpsProxy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleComputeRegionTargetHttpsProxy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

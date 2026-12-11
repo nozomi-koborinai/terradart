@@ -12,9 +12,6 @@ const Set<String> _azurermAutomationConnectionServicePrincipalSensitive =
 ///
 /// Manages an Automation Connection with type `AzureServicePrincipal`.
 final class AzurermAutomationConnectionServicePrincipal extends Resource {
-  static const String tfType =
-      'azurerm_automation_connection_service_principal';
-
   AzurermAutomationConnectionServicePrincipal(
     super.localName, {
     required TfArg<String> applicationId,
@@ -42,6 +39,9 @@ final class AzurermAutomationConnectionServicePrincipal extends Resource {
            'tenant_id': tenantId,
          },
        );
+
+  static const String tfType =
+      'azurerm_automation_connection_service_principal';
 
   @override
   Set<String> get sensitiveFields =>

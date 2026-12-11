@@ -409,8 +409,6 @@ final class DialogflowCxToolCaCerts {
 /// applyable without that agent on `terradart-validate`. **Never** wire
 /// into apply-smoke.
 final class GoogleDialogflowCxTool extends Resource {
-  static const String tfType = 'google_dialogflow_cx_tool';
-
   GoogleDialogflowCxTool(
     super.localName, {
     required TfArg<String> displayName,
@@ -439,6 +437,8 @@ final class GoogleDialogflowCxTool extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_dialogflow_cx_tool';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowCxToolSensitive;

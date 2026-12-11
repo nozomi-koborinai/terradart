@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../notifications/cloudflare_notification_policy_webhooks.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../notifications/cloudflare_notification_policy_webhooks.dart';
 
 /// Sensitive field paths for `cloudflare_notification_policy_webhooks`.
 const Set<String> _cloudflareNotificationPolicyWebhooksSensitive = <String>{
@@ -17,8 +18,6 @@ const Set<String> _cloudflareNotificationPolicyWebhooksSensitive = <String>{
 /// - `Notifications Write` - `Observability Read` - `Observability Write` -
 /// `Zero Trust: PII Read`
 final class DataCloudflareNotificationPolicyWebhooks extends Data {
-  static const String tfType = 'cloudflare_notification_policy_webhooks';
-
   DataCloudflareNotificationPolicyWebhooks(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -34,6 +33,8 @@ final class DataCloudflareNotificationPolicyWebhooks extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_notification_policy_webhooks';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareNotificationPolicyWebhooksSensitive;
@@ -41,7 +42,7 @@ final class DataCloudflareNotificationPolicyWebhooks extends Data {
   /// A reference to the `cloudflare_notification_policy_webhooks` this data source reads, for
   /// arguments typed `RefTo<CloudflareNotificationPolicyWebhooks>`.
   RefTo<CloudflareNotificationPolicyWebhooks> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareNotificationPolicyWebhooks>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

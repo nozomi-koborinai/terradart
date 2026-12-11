@@ -38,9 +38,6 @@ const Set<String> _googleFirebaseAppCheckPlayIntegrityConfigSensitive =
 /// [GoogleFirebaseAppCheckDeviceCheckConfig]). No nested blocks aside
 /// from the meta-arg `timeouts`.
 final class GoogleFirebaseAppCheckPlayIntegrityConfig extends Resource {
-  static const String tfType =
-      'google_firebase_app_check_play_integrity_config';
-
   GoogleFirebaseAppCheckPlayIntegrityConfig(
     super.localName, {
     required TfArg<String> appId,
@@ -54,6 +51,9 @@ final class GoogleFirebaseAppCheckPlayIntegrityConfig extends Resource {
          terraformType: tfType,
          argMap: {'app_id': appId, 'token_ttl': ?tokenTtl, 'project': ?project},
        );
+
+  static const String tfType =
+      'google_firebase_app_check_play_integrity_config';
 
   @override
   Set<String> get sensitiveFields =>

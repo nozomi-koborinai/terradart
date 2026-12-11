@@ -203,8 +203,6 @@ final class DocumentAiSchemaVersionMetadata {
 ///
 /// SchemaVersion is a version of the Schema which is created in Schema.
 final class GoogleDocumentAiSchemaVersion extends Resource {
-  static const String tfType = 'google_document_ai_schema_version';
-
   GoogleDocumentAiSchemaVersion(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -230,6 +228,8 @@ final class GoogleDocumentAiSchemaVersion extends Resource {
            'schema': TfArg.literal(schema.encode()),
          },
        );
+
+  static const String tfType = 'google_document_ai_schema_version';
 
   @override
   Set<String> get sensitiveFields => _googleDocumentAiSchemaVersionSensitive;

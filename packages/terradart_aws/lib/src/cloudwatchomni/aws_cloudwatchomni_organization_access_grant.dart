@@ -109,8 +109,6 @@ final class CloudwatchomniOrganizationAccessGrantPrincipalAttribute {
 
 /// Factory wrapper for `aws_cloudwatchomni_organization_access_grant`.
 final class AwsCloudwatchomniOrganizationAccessGrant extends Resource {
-  static const String tfType = 'aws_cloudwatchomni_organization_access_grant';
-
   AwsCloudwatchomniOrganizationAccessGrant(
     super.localName, {
     required TfArg<String> domainId,
@@ -137,6 +135,8 @@ final class AwsCloudwatchomniOrganizationAccessGrant extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cloudwatchomni_organization_access_grant';
 
   @override
   Set<String> get sensitiveFields =>

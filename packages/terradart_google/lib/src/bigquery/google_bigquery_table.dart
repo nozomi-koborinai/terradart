@@ -1121,8 +1121,6 @@ final class BigqueryTableView {
 /// );
 /// ```
 final class GoogleBigqueryTable extends Resource {
-  static const String tfType = 'google_bigquery_table';
-
   GoogleBigqueryTable(
     super.localName, {
     required RefTo<GoogleBigqueryDataset> datasetId,
@@ -1210,6 +1208,8 @@ final class GoogleBigqueryTable extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_bigquery_table';
 
   @override
   Set<String> get sensitiveFields => _googleBigqueryTableSensitive;

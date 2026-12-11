@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/analytics/appwrite_analytics_annotation.dart'
     show AppwriteAnalyticsAnnotation;
 export 'src/analytics/appwrite_analytics_property.dart'

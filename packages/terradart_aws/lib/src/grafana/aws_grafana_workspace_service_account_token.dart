@@ -9,8 +9,6 @@ const Set<String> _awsGrafanaWorkspaceServiceAccountTokenSensitive = <String>{
 
 /// Factory wrapper for `aws_grafana_workspace_service_account_token`.
 final class AwsGrafanaWorkspaceServiceAccountToken extends Resource {
-  static const String tfType = 'aws_grafana_workspace_service_account_token';
-
   AwsGrafanaWorkspaceServiceAccountToken(
     super.localName, {
     required TfArg<String> name,
@@ -32,6 +30,8 @@ final class AwsGrafanaWorkspaceServiceAccountToken extends Resource {
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType = 'aws_grafana_workspace_service_account_token';
 
   @override
   Set<String> get sensitiveFields =>

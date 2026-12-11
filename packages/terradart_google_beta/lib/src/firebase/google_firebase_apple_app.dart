@@ -9,8 +9,6 @@ const Set<String> _googleFirebaseAppleAppSensitive = <String>{};
 ///
 /// A Google Cloud Firebase Apple application instance
 final class GoogleFirebaseAppleApp extends Resource {
-  static const String tfType = 'google_firebase_apple_app';
-
   GoogleFirebaseAppleApp(
     super.localName, {
     TfArg<String>? apiKeyId,
@@ -36,6 +34,8 @@ final class GoogleFirebaseAppleApp extends Resource {
            'team_id': ?teamId,
          },
        );
+
+  static const String tfType = 'google_firebase_apple_app';
 
   @override
   Set<String> get sensitiveFields => _googleFirebaseAppleAppSensitive;

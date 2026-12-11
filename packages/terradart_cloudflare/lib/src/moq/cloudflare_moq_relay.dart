@@ -77,8 +77,6 @@ final class MoqRelayUpstreamsUpstreams {
 
 /// Factory wrapper for `cloudflare_moq_relay`.
 final class CloudflareMoqRelay extends Resource {
-  static const String tfType = 'cloudflare_moq_relay';
-
   CloudflareMoqRelay(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -96,6 +94,8 @@ final class CloudflareMoqRelay extends Resource {
            if (config != null) 'config': TfArg.literal(config.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_moq_relay';
 
   @override
   Set<String> get sensitiveFields => _cloudflareMoqRelaySensitive;

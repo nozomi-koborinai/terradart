@@ -30,8 +30,6 @@ final class LambdaFunctionScalingConfig {
 
 /// Factory wrapper for `aws_lambda_function_scaling_config`.
 final class AwsLambdaFunctionScalingConfig extends Resource {
-  static const String tfType = 'aws_lambda_function_scaling_config';
-
   AwsLambdaFunctionScalingConfig(
     super.localName, {
     required RefTo<AwsLambdaFunction> functionName,
@@ -54,6 +52,8 @@ final class AwsLambdaFunctionScalingConfig extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_lambda_function_scaling_config';
 
   @override
   Set<String> get sensitiveFields => _awsLambdaFunctionScalingConfigSensitive;

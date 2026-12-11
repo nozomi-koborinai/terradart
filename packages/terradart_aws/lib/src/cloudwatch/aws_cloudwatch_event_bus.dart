@@ -70,8 +70,6 @@ extension type const CloudwatchEventBusLevel._(TfArg<String> _)
 
 /// Factory wrapper for `aws_cloudwatch_event_bus`.
 final class AwsCloudwatchEventBus extends Resource {
-  static const String tfType = 'aws_cloudwatch_event_bus';
-
   AwsCloudwatchEventBus(
     super.localName, {
     TfArg<String>? description,
@@ -101,6 +99,8 @@ final class AwsCloudwatchEventBus extends Resource {
              'log_config': TfArg.literal(logConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_event_bus';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchEventBusSensitive;

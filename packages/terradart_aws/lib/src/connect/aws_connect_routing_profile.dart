@@ -116,8 +116,6 @@ final class ConnectRoutingProfileQueueConfigs {
 
 /// Factory wrapper for `aws_connect_routing_profile`.
 final class AwsConnectRoutingProfile extends Resource {
-  static const String tfType = 'aws_connect_routing_profile';
-
   AwsConnectRoutingProfile(
     super.localName, {
     required TfArg<String> defaultOutboundQueueId,
@@ -150,6 +148,8 @@ final class AwsConnectRoutingProfile extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_connect_routing_profile';
 
   @override
   Set<String> get sensitiveFields => _awsConnectRoutingProfileSensitive;

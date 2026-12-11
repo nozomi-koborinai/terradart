@@ -36,8 +36,6 @@ extension type const S3filesMountTargetIpAddressType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_s3files_mount_target`.
 final class AwsS3filesMountTarget extends Resource {
-  static const String tfType = 'aws_s3files_mount_target';
-
   AwsS3filesMountTarget(
     super.localName, {
     required TfArg<String> fileSystemId,
@@ -63,6 +61,8 @@ final class AwsS3filesMountTarget extends Resource {
            'subnet_id': subnetId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_s3files_mount_target';
 
   @override
   Set<String> get sensitiveFields => _awsS3filesMountTargetSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsDetectiveGraphSensitive = <String>{};
 
 /// Factory wrapper for `aws_detective_graph`.
 final class AwsDetectiveGraph extends Resource {
-  static const String tfType = 'aws_detective_graph';
-
   AwsDetectiveGraph(
     super.localName, {
     TfArg<String>? region,
@@ -18,6 +16,8 @@ final class AwsDetectiveGraph extends Resource {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region, 'tags': ?tags});
+
+  static const String tfType = 'aws_detective_graph';
 
   @override
   Set<String> get sensitiveFields => _awsDetectiveGraphSensitive;

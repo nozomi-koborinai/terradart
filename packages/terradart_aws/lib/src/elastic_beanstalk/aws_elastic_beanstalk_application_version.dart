@@ -9,8 +9,6 @@ const Set<String> _awsElasticBeanstalkApplicationVersionSensitive = <String>{};
 
 /// Factory wrapper for `aws_elastic_beanstalk_application_version`.
 final class AwsElasticBeanstalkApplicationVersion extends Resource {
-  static const String tfType = 'aws_elastic_beanstalk_application_version';
-
   AwsElasticBeanstalkApplicationVersion(
     super.localName, {
     required TfArg<String> application,
@@ -40,6 +38,8 @@ final class AwsElasticBeanstalkApplicationVersion extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_elastic_beanstalk_application_version';
 
   @override
   Set<String> get sensitiveFields =>

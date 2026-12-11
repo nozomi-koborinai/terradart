@@ -31,8 +31,6 @@ final class DataCloudIdentityGroupLookupGroupKey {
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleCloudIdentityGroupLookup extends Data {
-  static const String tfType = 'google_cloud_identity_group_lookup';
-
   DataGoogleCloudIdentityGroupLookup(
     super.localName, {
     required DataCloudIdentityGroupLookupGroupKey groupKey,
@@ -43,6 +41,8 @@ final class DataGoogleCloudIdentityGroupLookup extends Data {
          terraformType: tfType,
          argMap: {'group_key': TfArg.literal(groupKey.encode())},
        );
+
+  static const String tfType = 'google_cloud_identity_group_lookup';
 
   @override
   Set<String> get sensitiveFields => _googleCloudIdentityGroupLookupSensitive;

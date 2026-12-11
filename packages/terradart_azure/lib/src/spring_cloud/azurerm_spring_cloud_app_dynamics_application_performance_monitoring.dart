@@ -10,9 +10,6 @@ _azurermSpringCloudAppDynamicsApplicationPerformanceMonitoringSensitive =
 /// Factory wrapper for `azurerm_spring_cloud_app_dynamics_application_performance_monitoring`.
 final class AzurermSpringCloudAppDynamicsApplicationPerformanceMonitoring
     extends Resource {
-  static const String tfType =
-      'azurerm_spring_cloud_app_dynamics_application_performance_monitoring';
-
   AzurermSpringCloudAppDynamicsApplicationPerformanceMonitoring(
     super.localName, {
     required Sensitive<String> agentAccountAccessKey,
@@ -48,6 +45,9 @@ final class AzurermSpringCloudAppDynamicsApplicationPerformanceMonitoring
            'spring_cloud_service_id': springCloudServiceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_spring_cloud_app_dynamics_application_performance_monitoring';
 
   @override
   Set<String> get sensitiveFields =>

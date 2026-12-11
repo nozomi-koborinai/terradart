@@ -297,8 +297,6 @@ extension type const LogpushJobTimestampFormat._(TfArg<String> _)
 ///
 /// - `Logs Write`
 final class CloudflareLogpushJob extends Resource {
-  static const String tfType = 'cloudflare_logpush_job';
-
   CloudflareLogpushJob(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -343,6 +341,8 @@ final class CloudflareLogpushJob extends Resource {
              'output_options': TfArg.literal(outputOptions.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_logpush_job';
 
   @override
   Set<String> get sensitiveFields => _cloudflareLogpushJobSensitive;

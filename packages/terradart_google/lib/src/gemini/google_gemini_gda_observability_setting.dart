@@ -38,8 +38,6 @@ final class GeminiGdaObservabilitySettingConversationalAnalyticsSetting {
 ///
 /// The resource for managing GdaObservability settings for Admin Control.
 final class GoogleGeminiGdaObservabilitySetting extends Resource {
-  static const String tfType = 'google_gemini_gda_observability_setting';
-
   GoogleGeminiGdaObservabilitySetting(
     super.localName, {
     required TfArg<String> gdaObservabilitySettingId,
@@ -67,6 +65,8 @@ final class GoogleGeminiGdaObservabilitySetting extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gemini_gda_observability_setting';
 
   @override
   Set<String> get sensitiveFields =>

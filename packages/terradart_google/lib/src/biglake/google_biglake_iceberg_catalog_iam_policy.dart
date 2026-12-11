@@ -16,8 +16,6 @@ const Set<String> _googleBiglakeIcebergCatalogIamPolicySensitive = <String>{};
 /// outside Terraform. Prefer [GoogleBiglakeIcebergCatalogIamMember] for
 /// single-principal grants.
 final class GoogleBiglakeIcebergCatalogIamPolicy extends Resource {
-  static const String tfType = 'google_biglake_iceberg_catalog_iam_policy';
-
   GoogleBiglakeIcebergCatalogIamPolicy(
     super.localName, {
     required RefTo<GoogleBiglakeIcebergCatalog> catalog,
@@ -35,6 +33,8 @@ final class GoogleBiglakeIcebergCatalogIamPolicy extends Resource {
            'project': ?(project ?? catalog.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_biglake_iceberg_catalog_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

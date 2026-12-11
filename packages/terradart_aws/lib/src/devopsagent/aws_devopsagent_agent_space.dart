@@ -9,8 +9,6 @@ const Set<String> _awsDevopsagentAgentSpaceSensitive = <String>{};
 
 /// Factory wrapper for `aws_devopsagent_agent_space`.
 final class AwsDevopsagentAgentSpace extends Resource {
-  static const String tfType = 'aws_devopsagent_agent_space';
-
   AwsDevopsagentAgentSpace(
     super.localName, {
     TfArg<String>? description,
@@ -34,6 +32,8 @@ final class AwsDevopsagentAgentSpace extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_devopsagent_agent_space';
 
   @override
   Set<String> get sensitiveFields => _awsDevopsagentAgentSpaceSensitive;

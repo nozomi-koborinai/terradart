@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloud_connector/cloudflare_cloud_connector_rules.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -13,8 +14,6 @@ const Set<String> _cloudflareCloudConnectorRulesSensitive = <String>{};
 ///
 /// - `Cloud Connector Read` - `Cloud Connector Write`
 final class DataCloudflareCloudConnectorRules extends Data {
-  static const String tfType = 'cloudflare_cloud_connector_rules';
-
   DataCloudflareCloudConnectorRules(
     super.localName, {
     required RefTo<CloudflareZone> zoneId,
@@ -23,13 +22,15 @@ final class DataCloudflareCloudConnectorRules extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'zone_id': zoneId.encodeAs('id')});
 
+  static const String tfType = 'cloudflare_cloud_connector_rules';
+
   @override
   Set<String> get sensitiveFields => _cloudflareCloudConnectorRulesSensitive;
 
   /// A reference to the `cloudflare_cloud_connector_rules` this data source reads, for
   /// arguments typed `RefTo<CloudflareCloudConnectorRules>`.
   RefTo<CloudflareCloudConnectorRules> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareCloudConnectorRules>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

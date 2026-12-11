@@ -194,8 +194,6 @@ final class KeyVaultKeyAutomatic {
 ///
 /// Manages a Key Vault Key.
 final class AzurermKeyVaultKey extends Resource {
-  static const String tfType = 'azurerm_key_vault_key';
-
   AzurermKeyVaultKey(
     super.localName, {
     KeyVaultKeyParameter? keyParameter,
@@ -229,6 +227,8 @@ final class AzurermKeyVaultKey extends Resource {
              'rotation_policy': TfArg.literal(rotationPolicy.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_key_vault_key';
 
   @override
   Set<String> get sensitiveFields => _azurermKeyVaultKeySensitive;

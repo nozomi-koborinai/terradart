@@ -265,8 +265,6 @@ final class QuicksightThemePermissions {
 
 /// Factory wrapper for `aws_quicksight_theme`.
 final class AwsQuicksightTheme extends Resource {
-  static const String tfType = 'aws_quicksight_theme';
-
   AwsQuicksightTheme(
     super.localName, {
     TfArg<String>? awsAccountId,
@@ -300,6 +298,8 @@ final class AwsQuicksightTheme extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_quicksight_theme';
 
   @override
   Set<String> get sensitiveFields => _awsQuicksightThemeSensitive;

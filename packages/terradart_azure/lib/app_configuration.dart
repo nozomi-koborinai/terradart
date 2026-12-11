@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/app_configuration/azurerm_app_configuration.dart'
     show
         AppConfigurationDataPlaneProxyAuthenticationMode,

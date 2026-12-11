@@ -8,9 +8,6 @@ const Set<String> _awsDatazoneEnvironmentBlueprintConfigurationSensitive =
 
 /// Factory wrapper for `aws_datazone_environment_blueprint_configuration`.
 final class AwsDatazoneEnvironmentBlueprintConfiguration extends Resource {
-  static const String tfType =
-      'aws_datazone_environment_blueprint_configuration';
-
   AwsDatazoneEnvironmentBlueprintConfiguration(
     super.localName, {
     required TfArg<String> domainId,
@@ -38,6 +35,9 @@ final class AwsDatazoneEnvironmentBlueprintConfiguration extends Resource {
            'regional_parameters': ?regionalParameters,
          },
        );
+
+  static const String tfType =
+      'aws_datazone_environment_blueprint_configuration';
 
   @override
   Set<String> get sensitiveFields =>

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -15,8 +16,6 @@ const Set<String> _cloudflareWorkersCustomDomainsSensitive = <String>{};
 /// `Workers Metadata Read-Only` - `Workers Scripts Read` - `Workers Scripts
 /// Write`
 final class DataCloudflareWorkersCustomDomains extends Data {
-  static const String tfType = 'cloudflare_workers_custom_domains';
-
   DataCloudflareWorkersCustomDomains(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -45,6 +44,8 @@ final class DataCloudflareWorkersCustomDomains extends Data {
            'zone_name': ?zoneName,
          },
        );
+
+  static const String tfType = 'cloudflare_workers_custom_domains';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWorkersCustomDomainsSensitive;

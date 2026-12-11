@@ -347,8 +347,6 @@ extension type const NetworkSecurityFirewallEndpointTimeoutAction._(
 /// Enable `networksecurity.googleapis.com` before apply. Organization-scoped
 /// creates also need [billingProjectId] (+ provider `user_project_override`).
 final class GoogleNetworkSecurityFirewallEndpoint extends Resource {
-  static const String tfType = 'google_network_security_firewall_endpoint';
-
   GoogleNetworkSecurityFirewallEndpoint(
     super.localName, {
     required TfArg<String> name,
@@ -378,6 +376,8 @@ final class GoogleNetworkSecurityFirewallEndpoint extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_network_security_firewall_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

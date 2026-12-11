@@ -31,8 +31,6 @@ extension type const Sesv2AccountSuppressionAttributesSuppressedReasons._(
 
 /// Factory wrapper for `aws_sesv2_account_suppression_attributes`.
 final class AwsSesv2AccountSuppressionAttributes extends Resource {
-  static const String tfType = 'aws_sesv2_account_suppression_attributes';
-
   AwsSesv2AccountSuppressionAttributes(
     super.localName, {
     TfArg<String>? region,
@@ -46,6 +44,8 @@ final class AwsSesv2AccountSuppressionAttributes extends Resource {
          terraformType: tfType,
          argMap: {'region': ?region, 'suppressed_reasons': suppressedReasons},
        );
+
+  static const String tfType = 'aws_sesv2_account_suppression_attributes';
 
   @override
   Set<String> get sensitiveFields =>

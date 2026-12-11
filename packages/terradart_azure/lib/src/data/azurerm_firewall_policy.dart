@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../firewall/azurerm_firewall_policy.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermFirewallPolicySensitive = <String>{};
 /// Use this data source to access information about an existing Firewall
 /// Policy.
 final class DataAzurermFirewallPolicy extends Data {
-  static const String tfType = 'azurerm_firewall_policy';
-
   DataAzurermFirewallPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,14 @@ final class DataAzurermFirewallPolicy extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_firewall_policy';
+
   @override
   Set<String> get sensitiveFields => _azurermFirewallPolicySensitive;
 
   /// A reference to the `azurerm_firewall_policy` this data source reads, for
   /// arguments typed `RefTo<AzurermFirewallPolicy>`.
-  RefTo<AzurermFirewallPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermFirewallPolicy> get ref => refAs<AzurermFirewallPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

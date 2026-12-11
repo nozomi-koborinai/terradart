@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_managed_disks`.
@@ -8,8 +9,6 @@ const Set<String> _azurermManagedDisksSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_managed_disks`.
 final class DataAzurermManagedDisks extends Data {
-  static const String tfType = 'azurerm_managed_disks';
-
   DataAzurermManagedDisks(
     super.localName, {
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -20,6 +19,8 @@ final class DataAzurermManagedDisks extends Data {
          terraformType: tfType,
          argMap: {'resource_group_name': resourceGroupName.encodeAs('name')},
        );
+
+  static const String tfType = 'azurerm_managed_disks';
 
   @override
   Set<String> get sensitiveFields => _azurermManagedDisksSensitive;

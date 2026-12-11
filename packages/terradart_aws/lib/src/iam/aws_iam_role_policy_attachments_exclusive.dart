@@ -10,8 +10,6 @@ const Set<String> _awsIamRolePolicyAttachmentsExclusiveSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_role_policy_attachments_exclusive`.
 final class AwsIamRolePolicyAttachmentsExclusive extends Resource {
-  static const String tfType = 'aws_iam_role_policy_attachments_exclusive';
-
   AwsIamRolePolicyAttachmentsExclusive(
     super.localName, {
     required TfArg<List<RefTo<AwsIamPolicy>>> policyArns,
@@ -27,6 +25,8 @@ final class AwsIamRolePolicyAttachmentsExclusive extends Resource {
            'role_name': roleName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'aws_iam_role_policy_attachments_exclusive';
 
   @override
   Set<String> get sensitiveFields =>

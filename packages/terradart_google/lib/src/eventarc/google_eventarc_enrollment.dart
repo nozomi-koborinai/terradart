@@ -13,8 +13,6 @@ const Set<String> _googleEventarcEnrollmentSensitive = <String>{};
 ///
 /// The Eventarc Enrollment resource
 final class GoogleEventarcEnrollment extends Resource {
-  static const String tfType = 'google_eventarc_enrollment';
-
   GoogleEventarcEnrollment(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
@@ -44,6 +42,8 @@ final class GoogleEventarcEnrollment extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_eventarc_enrollment';
 
   @override
   Set<String> get sensitiveFields => _googleEventarcEnrollmentSensitive;

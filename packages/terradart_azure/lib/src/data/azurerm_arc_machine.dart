@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../arc/azurerm_arc_machine.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermArcMachineSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_arc_machine`.
 final class DataAzurermArcMachine extends Data {
-  static const String tfType = 'azurerm_arc_machine';
-
   DataAzurermArcMachine(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,14 @@ final class DataAzurermArcMachine extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_arc_machine';
+
   @override
   Set<String> get sensitiveFields => _azurermArcMachineSensitive;
 
   /// A reference to the `azurerm_arc_machine` this data source reads, for
   /// arguments typed `RefTo<AzurermArcMachine>`.
-  RefTo<AzurermArcMachine> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermArcMachine> get ref => refAs<AzurermArcMachine>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

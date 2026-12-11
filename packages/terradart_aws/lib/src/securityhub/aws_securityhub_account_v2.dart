@@ -7,8 +7,6 @@ const Set<String> _awsSecurityhubAccountV2Sensitive = <String>{};
 
 /// Factory wrapper for `aws_securityhub_account_v2`.
 final class AwsSecurityhubAccountV2 extends Resource {
-  static const String tfType = 'aws_securityhub_account_v2';
-
   AwsSecurityhubAccountV2(
     super.localName, {
     TfArg<String>? region,
@@ -18,6 +16,8 @@ final class AwsSecurityhubAccountV2 extends Resource {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region, 'tags': ?tags});
+
+  static const String tfType = 'aws_securityhub_account_v2';
 
   @override
   Set<String> get sensitiveFields => _awsSecurityhubAccountV2Sensitive;

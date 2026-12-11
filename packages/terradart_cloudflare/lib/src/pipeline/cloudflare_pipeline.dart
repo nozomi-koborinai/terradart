@@ -13,8 +13,6 @@ const Set<String> _cloudflarePipelineSensitive = <String>{};
 ///
 /// - `Pipelines Read` - `Pipelines Write`
 final class CloudflarePipeline extends Resource {
-  static const String tfType = 'cloudflare_pipeline';
-
   CloudflarePipeline(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -32,6 +30,8 @@ final class CloudflarePipeline extends Resource {
            'sql': sql,
          },
        );
+
+  static const String tfType = 'cloudflare_pipeline';
 
   @override
   Set<String> get sensitiveFields => _cloudflarePipelineSensitive;

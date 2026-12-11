@@ -51,8 +51,6 @@ final class S3AccessPointVpcConfiguration {
 
 /// Factory wrapper for `aws_s3_access_point`.
 final class AwsS3AccessPoint extends Resource {
-  static const String tfType = 'aws_s3_access_point';
-
   AwsS3AccessPoint(
     super.localName, {
     TfArg<String>? accountId,
@@ -86,6 +84,8 @@ final class AwsS3AccessPoint extends Resource {
              'vpc_configuration': TfArg.literal(vpcConfiguration.encode()),
          },
        );
+
+  static const String tfType = 'aws_s3_access_point';
 
   @override
   Set<String> get sensitiveFields => _awsS3AccessPointSensitive;

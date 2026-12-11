@@ -13,8 +13,6 @@ const Set<String> _azurermDataFactoryLinkedServiceCosmosdbSensitive = <String>{
 /// Manages a Linked Service (connection) between a CosmosDB and Azure Data
 /// Factory using SQL API.
 final class AzurermDataFactoryLinkedServiceCosmosdb extends Resource {
-  static const String tfType = 'azurerm_data_factory_linked_service_cosmosdb';
-
   AzurermDataFactoryLinkedServiceCosmosdb(
     super.localName, {
     TfArg<String>? accountEndpoint,
@@ -48,6 +46,8 @@ final class AzurermDataFactoryLinkedServiceCosmosdb extends Resource {
            'parameters': ?parameters,
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_linked_service_cosmosdb';
 
   @override
   Set<String> get sensitiveFields =>

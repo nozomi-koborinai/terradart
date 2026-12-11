@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../scc/google_scc_v2_organization_source_iam_policy.dart';
 
 /// Sensitive field paths for `google_scc_v2_organization_source_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleSccV2OrganizationSourceIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleSccV2OrganizationSourceIamPolicy extends Data {
-  static const String tfType = 'google_scc_v2_organization_source_iam_policy';
-
   DataGoogleSccV2OrganizationSourceIamPolicy(
     super.localName, {
     required TfArg<String> organization,
@@ -25,6 +24,8 @@ final class DataGoogleSccV2OrganizationSourceIamPolicy extends Data {
          argMap: {'organization': organization, 'source': source},
        );
 
+  static const String tfType = 'google_scc_v2_organization_source_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleSccV2OrganizationSourceIamPolicySensitive;
@@ -32,7 +33,7 @@ final class DataGoogleSccV2OrganizationSourceIamPolicy extends Data {
   /// A reference to the `google_scc_v2_organization_source_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleSccV2OrganizationSourceIamPolicy>`.
   RefTo<GoogleSccV2OrganizationSourceIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleSccV2OrganizationSourceIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

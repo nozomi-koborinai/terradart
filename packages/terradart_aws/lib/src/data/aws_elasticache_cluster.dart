@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../elasticache/aws_elasticache_cluster.dart';
 
 /// Sensitive field paths for `aws_elasticache_cluster`.
@@ -8,8 +9,6 @@ const Set<String> _awsElasticacheClusterSensitive = <String>{};
 
 /// Factory wrapper for `aws_elasticache_cluster`.
 final class DataAwsElasticacheCluster extends Data {
-  static const String tfType = 'aws_elasticache_cluster';
-
   DataAwsElasticacheCluster(
     super.localName, {
     required TfArg<String> clusterId,
@@ -23,13 +22,14 @@ final class DataAwsElasticacheCluster extends Data {
          argMap: {'cluster_id': clusterId, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_elasticache_cluster';
+
   @override
   Set<String> get sensitiveFields => _awsElasticacheClusterSensitive;
 
   /// A reference to the `aws_elasticache_cluster` this data source reads, for
   /// arguments typed `RefTo<AwsElasticacheCluster>`.
-  RefTo<AwsElasticacheCluster> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsElasticacheCluster> get ref => refAs<AwsElasticacheCluster>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

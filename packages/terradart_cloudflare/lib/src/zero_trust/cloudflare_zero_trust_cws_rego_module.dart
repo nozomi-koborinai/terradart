@@ -9,8 +9,6 @@ const Set<String> _cloudflareZeroTrustCwsRegoModuleSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_zero_trust_cws_rego_module`.
 final class CloudflareZeroTrustCwsRegoModule extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_cws_rego_module';
-
   CloudflareZeroTrustCwsRegoModule(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -28,6 +26,8 @@ final class CloudflareZeroTrustCwsRegoModule extends Resource {
            'rego_source': regoSource,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_cws_rego_module';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustCwsRegoModuleSensitive;

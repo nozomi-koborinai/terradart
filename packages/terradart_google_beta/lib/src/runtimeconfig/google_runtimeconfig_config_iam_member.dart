@@ -2,8 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart' show IamPrincipal;
+
 import '../runtimeconfig/google_runtimeconfig_config.dart'
     show GoogleRuntimeconfigConfig;
 
@@ -36,8 +36,6 @@ final class RuntimeconfigConfigIamMemberCondition {
 
 /// Factory wrapper for `google_runtimeconfig_config_iam_member`.
 final class GoogleRuntimeconfigConfigIamMember extends Resource {
-  static const String tfType = 'google_runtimeconfig_config_iam_member';
-
   GoogleRuntimeconfigConfigIamMember(
     super.localName, {
     required RefTo<GoogleRuntimeconfigConfig> config,
@@ -60,6 +58,8 @@ final class GoogleRuntimeconfigConfigIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_runtimeconfig_config_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

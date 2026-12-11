@@ -58,8 +58,6 @@ final class ComputeZoneVmExtensionPolicyLabelSelector {
 
 /// Factory wrapper for `google_compute_zone_vm_extension_policy`.
 final class GoogleComputeZoneVmExtensionPolicy extends Resource {
-  static const String tfType = 'google_compute_zone_vm_extension_policy';
-
   GoogleComputeZoneVmExtensionPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -93,6 +91,8 @@ final class GoogleComputeZoneVmExtensionPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_zone_vm_extension_policy';
 
   @override
   Set<String> get sensitiveFields =>

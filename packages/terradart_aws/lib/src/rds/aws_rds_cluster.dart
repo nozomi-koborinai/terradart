@@ -623,8 +623,6 @@ final class RdsClusterServerlessv2ScalingConfiguration {
 
 /// Factory wrapper for `aws_rds_cluster`.
 final class AwsRdsCluster extends Resource {
-  static const String tfType = 'aws_rds_cluster';
-
   AwsRdsCluster(
     super.localName, {
     TfArg<num>? allocatedStorage,
@@ -780,6 +778,8 @@ final class AwsRdsCluster extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_rds_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsRdsClusterSensitive;

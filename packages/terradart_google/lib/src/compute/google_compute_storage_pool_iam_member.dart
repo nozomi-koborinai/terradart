@@ -36,8 +36,6 @@ final class ComputeStoragePoolIamMemberCondition {
 
 /// Factory wrapper for `google_compute_storage_pool_iam_member`.
 final class GoogleComputeStoragePoolIamMember extends Resource {
-  static const String tfType = 'google_compute_storage_pool_iam_member';
-
   GoogleComputeStoragePoolIamMember(
     super.localName, {
     required RefTo<GoogleComputeStoragePool> storagePool,
@@ -62,6 +60,8 @@ final class GoogleComputeStoragePoolIamMember extends Resource {
            'project': ?(project ?? storagePool.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_compute_storage_pool_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

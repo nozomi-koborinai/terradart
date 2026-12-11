@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../memorydb/aws_memorydb_user.dart';
 
 /// Sensitive field paths for `aws_memorydb_user`.
@@ -8,8 +9,6 @@ const Set<String> _awsMemorydbUserSensitive = <String>{};
 
 /// Factory wrapper for `aws_memorydb_user`.
 final class DataAwsMemorydbUser extends Data {
-  static const String tfType = 'aws_memorydb_user';
-
   DataAwsMemorydbUser(
     super.localName, {
     TfArg<String>? region,
@@ -23,13 +22,14 @@ final class DataAwsMemorydbUser extends Data {
          argMap: {'region': ?region, 'tags': ?tags, 'user_name': userName},
        );
 
+  static const String tfType = 'aws_memorydb_user';
+
   @override
   Set<String> get sensitiveFields => _awsMemorydbUserSensitive;
 
   /// A reference to the `aws_memorydb_user` this data source reads, for
   /// arguments typed `RefTo<AwsMemorydbUser>`.
-  RefTo<AwsMemorydbUser> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsMemorydbUser> get ref => refAs<AwsMemorydbUser>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

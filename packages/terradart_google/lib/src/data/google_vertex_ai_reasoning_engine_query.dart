@@ -10,8 +10,6 @@ const Set<String> _googleVertexAiReasoningEngineQuerySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleVertexAiReasoningEngineQuery extends Data {
-  static const String tfType = 'google_vertex_ai_reasoning_engine_query';
-
   DataGoogleVertexAiReasoningEngineQuery(
     super.localName, {
     TfArg<String>? classMethod,
@@ -32,6 +30,8 @@ final class DataGoogleVertexAiReasoningEngineQuery extends Data {
            'region': region,
          },
        );
+
+  static const String tfType = 'google_vertex_ai_reasoning_engine_query';
 
   @override
   Set<String> get sensitiveFields =>

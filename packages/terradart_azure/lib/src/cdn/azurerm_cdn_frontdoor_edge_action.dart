@@ -9,8 +9,6 @@ const Set<String> _azurermCdnFrontdoorEdgeActionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_cdn_frontdoor_edge_action`.
 final class AzurermCdnFrontdoorEdgeAction extends Resource {
-  static const String tfType = 'azurerm_cdn_frontdoor_edge_action';
-
   AzurermCdnFrontdoorEdgeAction(
     super.localName, {
     required TfArg<String> name,
@@ -28,6 +26,8 @@ final class AzurermCdnFrontdoorEdgeAction extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_cdn_frontdoor_edge_action';
 
   @override
   Set<String> get sensitiveFields => _azurermCdnFrontdoorEdgeActionSensitive;

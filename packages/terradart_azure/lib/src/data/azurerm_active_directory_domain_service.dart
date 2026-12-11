@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../active_directory/azurerm_active_directory_domain_service.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -11,8 +12,6 @@ const Set<String> _azurermActiveDirectoryDomainServiceSensitive = <String>{};
 ///
 /// Gets information about an Active Directory Domain Service.
 final class DataAzurermActiveDirectoryDomainService extends Data {
-  static const String tfType = 'azurerm_active_directory_domain_service';
-
   DataAzurermActiveDirectoryDomainService(
     super.localName, {
     required TfArg<String> name,
@@ -30,6 +29,8 @@ final class DataAzurermActiveDirectoryDomainService extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_active_directory_domain_service';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermActiveDirectoryDomainServiceSensitive;
@@ -37,7 +38,7 @@ final class DataAzurermActiveDirectoryDomainService extends Data {
   /// A reference to the `azurerm_active_directory_domain_service` this data source reads, for
   /// arguments typed `RefTo<AzurermActiveDirectoryDomainService>`.
   RefTo<AzurermActiveDirectoryDomainService> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermActiveDirectoryDomainService>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -62,8 +62,6 @@ final class ZeroTrustListItems {
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustList extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_list';
-
   CloudflareZeroTrustList(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -86,6 +84,8 @@ final class CloudflareZeroTrustList extends Resource {
              'items': TfArg.literal([for (final e in items) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_list';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustListSensitive;

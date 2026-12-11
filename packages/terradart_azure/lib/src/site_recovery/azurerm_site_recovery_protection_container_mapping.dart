@@ -63,9 +63,6 @@ extension type const SiteRecoveryProtectionContainerMappingAuthenticationType._(
 /// container mapping decides how to translate the protection container when a
 /// VM is migrated from one region to another.
 final class AzurermSiteRecoveryProtectionContainerMapping extends Resource {
-  static const String tfType =
-      'azurerm_site_recovery_protection_container_mapping';
-
   AzurermSiteRecoveryProtectionContainerMapping(
     super.localName, {
     required TfArg<String> name,
@@ -96,6 +93,9 @@ final class AzurermSiteRecoveryProtectionContainerMapping extends Resource {
              'automatic_update': TfArg.literal(automaticUpdate.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_site_recovery_protection_container_mapping';
 
   @override
   Set<String> get sensitiveFields =>

@@ -106,8 +106,6 @@ extension type const InternetmonitorMonitorLogDeliveryStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_internetmonitor_monitor`.
 final class AwsInternetmonitorMonitor extends Resource {
-  static const String tfType = 'aws_internetmonitor_monitor';
-
   AwsInternetmonitorMonitor(
     super.localName, {
     TfArg<num>? maxCityNetworksToMonitor,
@@ -142,6 +140,8 @@ final class AwsInternetmonitorMonitor extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_internetmonitor_monitor';
 
   @override
   Set<String> get sensitiveFields => _awsInternetmonitorMonitorSensitive;

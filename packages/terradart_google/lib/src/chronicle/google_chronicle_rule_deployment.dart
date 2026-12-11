@@ -78,8 +78,6 @@ final class ChronicleRuleDeploymentScheduleCustomizations {
 /// Enable `chronicle.googleapis.com` before apply. [rule] is the rule
 /// resource name; [instance] / [location] must match the parent rule.
 final class GoogleChronicleRuleDeployment extends Resource {
-  static const String tfType = 'google_chronicle_rule_deployment';
-
   GoogleChronicleRuleDeployment(
     super.localName, {
     required TfArg<String> rule,
@@ -112,6 +110,8 @@ final class GoogleChronicleRuleDeployment extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_chronicle_rule_deployment';
 
   @override
   Set<String> get sensitiveFields => _googleChronicleRuleDeploymentSensitive;

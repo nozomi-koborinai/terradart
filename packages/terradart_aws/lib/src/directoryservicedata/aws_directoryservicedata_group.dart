@@ -59,8 +59,6 @@ extension type const DirectoryservicedataGroupType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_directoryservicedata_group`.
 final class AwsDirectoryservicedataGroup extends Resource {
-  static const String tfType = 'aws_directoryservicedata_group';
-
   AwsDirectoryservicedataGroup(
     super.localName, {
     required TfArg<String> directoryId,
@@ -82,6 +80,8 @@ final class AwsDirectoryservicedataGroup extends Resource {
            'sam_account_name': samAccountName,
          },
        );
+
+  static const String tfType = 'aws_directoryservicedata_group';
 
   @override
   Set<String> get sensitiveFields => _awsDirectoryservicedataGroupSensitive;

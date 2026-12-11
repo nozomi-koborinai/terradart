@@ -42,8 +42,6 @@ extension type const QuicksightFolderMembershipMemberType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_quicksight_folder_membership`.
 final class AwsQuicksightFolderMembership extends Resource {
-  static const String tfType = 'aws_quicksight_folder_membership';
-
   AwsQuicksightFolderMembership(
     super.localName, {
     TfArg<String>? awsAccountId,
@@ -65,6 +63,8 @@ final class AwsQuicksightFolderMembership extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_quicksight_folder_membership';
 
   @override
   Set<String> get sensitiveFields => _awsQuicksightFolderMembershipSensitive;

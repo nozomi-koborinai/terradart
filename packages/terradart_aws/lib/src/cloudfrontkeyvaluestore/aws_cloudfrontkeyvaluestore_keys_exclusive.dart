@@ -29,8 +29,6 @@ final class CloudfrontkeyvaluestoreKeysExclusiveResourceKeyValuePair {
 
 /// Factory wrapper for `aws_cloudfrontkeyvaluestore_keys_exclusive`.
 final class AwsCloudfrontkeyvaluestoreKeysExclusive extends Resource {
-  static const String tfType = 'aws_cloudfrontkeyvaluestore_keys_exclusive';
-
   AwsCloudfrontkeyvaluestoreKeysExclusive(
     super.localName, {
     required TfArg<String> keyValueStoreArn,
@@ -52,6 +50,8 @@ final class AwsCloudfrontkeyvaluestoreKeysExclusive extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cloudfrontkeyvaluestore_keys_exclusive';
 
   @override
   Set<String> get sensitiveFields =>

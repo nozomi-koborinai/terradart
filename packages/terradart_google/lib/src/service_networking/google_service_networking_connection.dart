@@ -61,8 +61,6 @@ const Set<String> _googleServiceNetworkingConnectionSensitive = <String>{};
 /// );
 /// ```
 final class GoogleServiceNetworkingConnection extends Resource {
-  static const String tfType = 'google_service_networking_connection';
-
   GoogleServiceNetworkingConnection(
     super.localName, {
     required RefTo<GoogleComputeNetwork> network,
@@ -84,6 +82,8 @@ final class GoogleServiceNetworkingConnection extends Resource {
            'update_on_creation_fail': ?updateOnCreationFail,
          },
        );
+
+  static const String tfType = 'google_service_networking_connection';
 
   @override
   Set<String> get sensitiveFields =>

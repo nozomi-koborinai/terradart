@@ -12,8 +12,6 @@ const Set<String> _azurermSubnetRouteTableAssociationSensitive = <String>{};
 /// Associates a [Route Table](route_table.html) with a [Subnet](subnet.html)
 /// within a [Virtual Network](virtual_network.html).
 final class AzurermSubnetRouteTableAssociation extends Resource {
-  static const String tfType = 'azurerm_subnet_route_table_association';
-
   AzurermSubnetRouteTableAssociation(
     super.localName, {
     required TfArg<String> routeTableId,
@@ -29,6 +27,8 @@ final class AzurermSubnetRouteTableAssociation extends Resource {
            'subnet_id': subnetId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'azurerm_subnet_route_table_association';
 
   @override
   Set<String> get sensitiveFields =>

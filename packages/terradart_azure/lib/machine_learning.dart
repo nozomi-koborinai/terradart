@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_machine_learning_registry.dart'
     show DataAzurermMachineLearningRegistry;
 export 'src/data/azurerm_machine_learning_workspace.dart'

@@ -43,8 +43,6 @@ final class CosmosdbMongoCollectionIndex {
 ///
 /// Manages a Mongo Collection within a Cosmos DB Account.
 final class AzurermCosmosdbMongoCollection extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_mongo_collection';
-
   AzurermCosmosdbMongoCollection(
     super.localName, {
     required TfArg<String> accountName,
@@ -78,6 +76,8 @@ final class AzurermCosmosdbMongoCollection extends Resource {
              'index': TfArg.literal([for (final e in index) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_cosmosdb_mongo_collection';
 
   @override
   Set<String> get sensitiveFields => _azurermCosmosdbMongoCollectionSensitive;

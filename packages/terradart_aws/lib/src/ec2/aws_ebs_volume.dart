@@ -9,8 +9,6 @@ const Set<String> _awsEbsVolumeSensitive = <String>{};
 
 /// Factory wrapper for `aws_ebs_volume`.
 final class AwsEbsVolume extends Resource {
-  static const String tfType = 'aws_ebs_volume';
-
   AwsEbsVolume(
     super.localName, {
     required TfArg<String> availabilityZone,
@@ -50,6 +48,8 @@ final class AwsEbsVolume extends Resource {
            'volume_initialization_rate': ?volumeInitializationRate,
          },
        );
+
+  static const String tfType = 'aws_ebs_volume';
 
   @override
   Set<String> get sensitiveFields => _awsEbsVolumeSensitive;

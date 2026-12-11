@@ -7,8 +7,6 @@ const Set<String> _awsNotificationsOrganizationsAccessSensitive = <String>{};
 
 /// Factory wrapper for `aws_notifications_organizations_access`.
 final class AwsNotificationsOrganizationsAccess extends Resource {
-  static const String tfType = 'aws_notifications_organizations_access';
-
   AwsNotificationsOrganizationsAccess(
     super.localName, {
     required TfArg<bool> enabled,
@@ -17,6 +15,8 @@ final class AwsNotificationsOrganizationsAccess extends Resource {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'enabled': enabled});
+
+  static const String tfType = 'aws_notifications_organizations_access';
 
   @override
   Set<String> get sensitiveFields =>

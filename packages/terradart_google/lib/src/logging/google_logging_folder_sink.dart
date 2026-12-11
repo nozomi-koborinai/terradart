@@ -58,8 +58,6 @@ class LoggingFolderSinkExclusion {
 /// );
 /// ```
 final class GoogleLoggingFolderSink extends Resource {
-  static const String tfType = 'google_logging_folder_sink';
-
   GoogleLoggingFolderSink(
     super.localName, {
     required TfArg<String> name,
@@ -95,6 +93,8 @@ final class GoogleLoggingFolderSink extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_logging_folder_sink';
 
   @override
   Set<String> get sensitiveFields => _googleLoggingFolderSinkSensitive;

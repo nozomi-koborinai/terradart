@@ -117,8 +117,6 @@ final class MonitorSmartDetectorAlertRuleActionGroup {
 ///
 /// Manages a Monitor Smart Detector Alert Rule.
 final class AzurermMonitorSmartDetectorAlertRule extends Resource {
-  static const String tfType = 'azurerm_monitor_smart_detector_alert_rule';
-
   AzurermMonitorSmartDetectorAlertRule(
     super.localName, {
     TfArg<String>? description,
@@ -152,6 +150,8 @@ final class AzurermMonitorSmartDetectorAlertRule extends Resource {
            'action_group': TfArg.literal(actionGroup.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_monitor_smart_detector_alert_rule';
 
   @override
   Set<String> get sensitiveFields =>

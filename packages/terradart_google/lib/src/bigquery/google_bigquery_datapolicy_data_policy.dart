@@ -141,8 +141,6 @@ final class BigqueryDatapolicyDataPolicyDataMaskingPolicyRoutine
 ///
 /// A BigQuery Data Policy
 final class GoogleBigqueryDatapolicyDataPolicy extends Resource {
-  static const String tfType = 'google_bigquery_datapolicy_data_policy';
-
   GoogleBigqueryDatapolicyDataPolicy(
     super.localName, {
     required TfArg<String> dataPolicyId,
@@ -167,6 +165,8 @@ final class GoogleBigqueryDatapolicyDataPolicy extends Resource {
              'data_masking_policy': TfArg.literal(dataMaskingPolicy.encode()),
          },
        );
+
+  static const String tfType = 'google_bigquery_datapolicy_data_policy';
 
   @override
   Set<String> get sensitiveFields =>

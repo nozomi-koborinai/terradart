@@ -48,8 +48,6 @@ final class VmwareengineNetworkPolicyInternetAccess {
 /// Enable `vmwareengine.googleapis.com` via [GoogleProjectService] before
 /// apply. [edgeServicesCidr] and [vmwareEngineNetwork] are required.
 final class GoogleVmwareengineNetworkPolicy extends Resource {
-  static const String tfType = 'google_vmwareengine_network_policy';
-
   GoogleVmwareengineNetworkPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -81,6 +79,8 @@ final class GoogleVmwareengineNetworkPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_vmwareengine_network_policy';
 
   @override
   Set<String> get sensitiveFields => _googleVmwareengineNetworkPolicySensitive;

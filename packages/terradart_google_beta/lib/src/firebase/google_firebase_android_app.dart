@@ -9,8 +9,6 @@ const Set<String> _googleFirebaseAndroidAppSensitive = <String>{};
 ///
 /// A Google Cloud Firebase Android application instance
 final class GoogleFirebaseAndroidApp extends Resource {
-  static const String tfType = 'google_firebase_android_app';
-
   GoogleFirebaseAndroidApp(
     super.localName, {
     TfArg<String>? apiKeyId,
@@ -36,6 +34,8 @@ final class GoogleFirebaseAndroidApp extends Resource {
            'sha256_hashes': ?sha256Hashes,
          },
        );
+
+  static const String tfType = 'google_firebase_android_app';
 
   @override
   Set<String> get sensitiveFields => _googleFirebaseAndroidAppSensitive;

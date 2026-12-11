@@ -42,8 +42,6 @@ extension type const ZeroTrustTunnelCloudflaredConfigSrc._(TfArg<String> _)
 /// `Connectivity Directory Admin` - `Connectivity Directory Bind` -
 /// `Connectivity Directory Read`
 final class CloudflareZeroTrustTunnelCloudflared extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_tunnel_cloudflared';
-
   CloudflareZeroTrustTunnelCloudflared(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -63,6 +61,8 @@ final class CloudflareZeroTrustTunnelCloudflared extends Resource {
            'tunnel_secret': ?tunnelSecret,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_tunnel_cloudflared';
 
   @override
   Set<String> get sensitiveFields =>

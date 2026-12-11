@@ -7,8 +7,6 @@ const Set<String> _awsEcsTagSensitive = <String>{};
 
 /// Factory wrapper for `aws_ecs_tag`.
 final class AwsEcsTag extends Resource {
-  static const String tfType = 'aws_ecs_tag';
-
   AwsEcsTag(
     super.localName, {
     required TfArg<String> key,
@@ -28,6 +26,8 @@ final class AwsEcsTag extends Resource {
            'value': value,
          },
        );
+
+  static const String tfType = 'aws_ecs_tag';
 
   @override
   Set<String> get sensitiveFields => _awsEcsTagSensitive;

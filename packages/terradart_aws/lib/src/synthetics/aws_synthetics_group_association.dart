@@ -7,8 +7,6 @@ const Set<String> _awsSyntheticsGroupAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_synthetics_group_association`.
 final class AwsSyntheticsGroupAssociation extends Resource {
-  static const String tfType = 'aws_synthetics_group_association';
-
   AwsSyntheticsGroupAssociation(
     super.localName, {
     required TfArg<String> canaryArn,
@@ -26,6 +24,8 @@ final class AwsSyntheticsGroupAssociation extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_synthetics_group_association';
 
   @override
   Set<String> get sensitiveFields => _awsSyntheticsGroupAssociationSensitive;

@@ -11,8 +11,6 @@ const Set<String> _googleSaasRuntimeTenantSensitive = <String>{};
 /// instance created for a consumer. It enables the association between the
 /// service producer's managed resources and the end consumer.
 final class GoogleSaasRuntimeTenant extends Resource {
-  static const String tfType = 'google_saas_runtime_tenant';
-
   GoogleSaasRuntimeTenant(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
@@ -40,6 +38,8 @@ final class GoogleSaasRuntimeTenant extends Resource {
            'tenant_id': tenantId,
          },
        );
+
+  static const String tfType = 'google_saas_runtime_tenant';
 
   @override
   Set<String> get sensitiveFields => _googleSaasRuntimeTenantSensitive;

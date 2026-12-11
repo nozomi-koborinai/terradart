@@ -950,8 +950,6 @@ final class S3BucketModeRedirectAllRequestsTo extends S3BucketMode {
 
 /// Factory wrapper for `aws_s3_bucket`.
 final class AwsS3Bucket extends Resource {
-  static const String tfType = 'aws_s3_bucket';
-
   AwsS3Bucket(
     super.localName, {
     S3BucketAccelerationStatus? accelerationStatus,
@@ -1006,6 +1004,8 @@ final class AwsS3Bucket extends Resource {
            if (website != null) 'website': TfArg.literal(website.encode()),
          },
        );
+
+  static const String tfType = 'aws_s3_bucket';
 
   @override
   Set<String> get sensitiveFields => _awsS3BucketSensitive;

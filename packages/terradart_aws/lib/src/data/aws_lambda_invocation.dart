@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../lambda/aws_lambda_invocation.dart';
+
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
+import '../lambda/aws_lambda_invocation.dart';
 
 /// Sensitive field paths for `aws_lambda_invocation`.
 const Set<String> _awsLambdaInvocationSensitive = <String>{};
 
 /// Factory wrapper for `aws_lambda_invocation`.
 final class DataAwsLambdaInvocation extends Data {
-  static const String tfType = 'aws_lambda_invocation';
-
   DataAwsLambdaInvocation(
     super.localName, {
     required RefTo<AwsLambdaFunction> functionName,
@@ -32,13 +31,14 @@ final class DataAwsLambdaInvocation extends Data {
          },
        );
 
+  static const String tfType = 'aws_lambda_invocation';
+
   @override
   Set<String> get sensitiveFields => _awsLambdaInvocationSensitive;
 
   /// A reference to the `aws_lambda_invocation` this data source reads, for
   /// arguments typed `RefTo<AwsLambdaInvocation>`.
-  RefTo<AwsLambdaInvocation> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsLambdaInvocation> get ref => refAs<AwsLambdaInvocation>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -36,9 +36,6 @@ extension type const ServicecatalogProductPortfolioAssociationAcceptLanguage._(
 
 /// Factory wrapper for `aws_servicecatalog_product_portfolio_association`.
 final class AwsServicecatalogProductPortfolioAssociation extends Resource {
-  static const String tfType =
-      'aws_servicecatalog_product_portfolio_association';
-
   AwsServicecatalogProductPortfolioAssociation(
     super.localName, {
     ServicecatalogProductPortfolioAssociationAcceptLanguage? acceptLanguage,
@@ -60,6 +57,9 @@ final class AwsServicecatalogProductPortfolioAssociation extends Resource {
            'source_portfolio_id': ?sourcePortfolioId,
          },
        );
+
+  static const String tfType =
+      'aws_servicecatalog_product_portfolio_association';
 
   @override
   Set<String> get sensitiveFields =>

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_queue_consumers`.
@@ -14,8 +15,6 @@ const Set<String> _cloudflareQueueConsumersSensitive = <String>{};
 /// - `Workers Content Read-Only` - `Workers Editor` - `Workers Metadata
 /// Read-Only` - `Workers Scripts Read` - `Workers Scripts Write`
 final class DataCloudflareQueueConsumers extends Data {
-  static const String tfType = 'cloudflare_queue_consumers';
-
   DataCloudflareQueueConsumers(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -32,6 +31,8 @@ final class DataCloudflareQueueConsumers extends Data {
            'queue_id': queueId,
          },
        );
+
+  static const String tfType = 'cloudflare_queue_consumers';
 
   @override
   Set<String> get sensitiveFields => _cloudflareQueueConsumersSensitive;

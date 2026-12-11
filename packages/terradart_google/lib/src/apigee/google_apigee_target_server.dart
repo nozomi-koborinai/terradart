@@ -117,8 +117,6 @@ final class ApigeeTargetServerCommonName {
 /// (Active Base Environment Usage Hours `C112-9373-5FC4` **$0.50/h**+).
 /// Debt-only on `terradart-validate`. **Never** wire into apply-smoke.
 final class GoogleApigeeTargetServer extends Resource {
-  static const String tfType = 'google_apigee_target_server';
-
   GoogleApigeeTargetServer(
     super.localName, {
     required TfArg<String> name,
@@ -148,6 +146,8 @@ final class GoogleApigeeTargetServer extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_apigee_target_server';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeTargetServerSensitive;

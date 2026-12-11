@@ -9,8 +9,6 @@ const Set<String> _awsIamRolePoliciesExclusiveSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_role_policies_exclusive`.
 final class AwsIamRolePoliciesExclusive extends Resource {
-  static const String tfType = 'aws_iam_role_policies_exclusive';
-
   AwsIamRolePoliciesExclusive(
     super.localName, {
     required TfArg<List<String>> policyNames,
@@ -26,6 +24,8 @@ final class AwsIamRolePoliciesExclusive extends Resource {
            'role_name': roleName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'aws_iam_role_policies_exclusive';
 
   @override
   Set<String> get sensitiveFields => _awsIamRolePoliciesExclusiveSensitive;

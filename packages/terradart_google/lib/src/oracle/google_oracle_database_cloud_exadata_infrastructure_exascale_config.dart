@@ -37,9 +37,6 @@ _googleOracleDatabaseCloudExadataInfrastructureExascaleConfigSensitive =
 /// Enable `oracledatabase.googleapis.com` before apply.
 final class GoogleOracleDatabaseCloudExadataInfrastructureExascaleConfig
     extends Resource {
-  static const String tfType =
-      'google_oracle_database_cloud_exadata_infrastructure_exascale_config';
-
   GoogleOracleDatabaseCloudExadataInfrastructureExascaleConfig(
     super.localName, {
     required RefTo<GoogleOracleDatabaseCloudExadataInfrastructure>
@@ -64,6 +61,9 @@ final class GoogleOracleDatabaseCloudExadataInfrastructureExascaleConfig
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_oracle_database_cloud_exadata_infrastructure_exascale_config';
 
   @override
   Set<String> get sensitiveFields =>

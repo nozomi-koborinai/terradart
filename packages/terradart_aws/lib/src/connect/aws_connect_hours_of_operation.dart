@@ -106,8 +106,6 @@ final class ConnectHoursOfOperationStartTime {
 
 /// Factory wrapper for `aws_connect_hours_of_operation`.
 final class AwsConnectHoursOfOperation extends Resource {
-  static const String tfType = 'aws_connect_hours_of_operation';
-
   AwsConnectHoursOfOperation(
     super.localName, {
     TfArg<String>? description,
@@ -133,6 +131,8 @@ final class AwsConnectHoursOfOperation extends Resource {
            'config': TfArg.literal([for (final e in config) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_connect_hours_of_operation';
 
   @override
   Set<String> get sensitiveFields => _awsConnectHoursOfOperationSensitive;

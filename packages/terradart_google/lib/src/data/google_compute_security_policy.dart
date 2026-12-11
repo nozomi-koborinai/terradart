@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/google_compute_security_policy.dart';
 
 /// Sensitive field paths for `google_compute_security_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleComputeSecurityPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeSecurityPolicy extends Data {
-  static const String tfType = 'google_compute_security_policy';
-
   DataGoogleComputeSecurityPolicy(
     super.localName, {
     TfArg<String>? name,
@@ -26,13 +25,15 @@ final class DataGoogleComputeSecurityPolicy extends Data {
          argMap: {'name': ?name, 'project': ?project, 'self_link': ?selfLink},
        );
 
+  static const String tfType = 'google_compute_security_policy';
+
   @override
   Set<String> get sensitiveFields => _googleComputeSecurityPolicySensitive;
 
   /// A reference to the `google_compute_security_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleComputeSecurityPolicy>`.
   RefTo<GoogleComputeSecurityPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleComputeSecurityPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

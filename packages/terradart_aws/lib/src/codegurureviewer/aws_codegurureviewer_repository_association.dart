@@ -168,8 +168,6 @@ final class CodegurureviewerRepositoryAssociationS3Bucket {
 
 /// Factory wrapper for `aws_codegurureviewer_repository_association`.
 final class AwsCodegurureviewerRepositoryAssociation extends Resource {
-  static const String tfType = 'aws_codegurureviewer_repository_association';
-
   AwsCodegurureviewerRepositoryAssociation(
     super.localName, {
     TfArg<String>? region,
@@ -190,6 +188,8 @@ final class AwsCodegurureviewerRepositoryAssociation extends Resource {
            'repository': TfArg.literal(repository.encode()),
          },
        );
+
+  static const String tfType = 'aws_codegurureviewer_repository_association';
 
   @override
   Set<String> get sensitiveFields =>

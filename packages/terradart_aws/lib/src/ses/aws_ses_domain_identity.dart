@@ -7,8 +7,6 @@ const Set<String> _awsSesDomainIdentitySensitive = <String>{};
 
 /// Factory wrapper for `aws_ses_domain_identity`.
 final class AwsSesDomainIdentity extends Resource {
-  static const String tfType = 'aws_ses_domain_identity';
-
   AwsSesDomainIdentity(
     super.localName, {
     required TfArg<String> domain,
@@ -21,6 +19,8 @@ final class AwsSesDomainIdentity extends Resource {
          terraformType: tfType,
          argMap: {'domain': domain, 'region': ?region},
        );
+
+  static const String tfType = 'aws_ses_domain_identity';
 
   @override
   Set<String> get sensitiveFields => _awsSesDomainIdentitySensitive;

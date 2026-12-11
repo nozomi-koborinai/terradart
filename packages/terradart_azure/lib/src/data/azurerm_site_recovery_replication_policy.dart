@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../site_recovery/azurerm_site_recovery_replication_policy.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../site_recovery/azurerm_site_recovery_replication_policy.dart';
 
 /// Sensitive field paths for `azurerm_site_recovery_replication_policy`.
 const Set<String> _azurermSiteRecoveryReplicationPolicySensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _azurermSiteRecoveryReplicationPolicySensitive = <String>{};
 /// Use this data source to access information about an existing Azure Site
 /// Recovery replication policy.
 final class DataAzurermSiteRecoveryReplicationPolicy extends Data {
-  static const String tfType = 'azurerm_site_recovery_replication_policy';
-
   DataAzurermSiteRecoveryReplicationPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -31,6 +30,8 @@ final class DataAzurermSiteRecoveryReplicationPolicy extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_site_recovery_replication_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermSiteRecoveryReplicationPolicySensitive;
@@ -38,7 +39,7 @@ final class DataAzurermSiteRecoveryReplicationPolicy extends Data {
   /// A reference to the `azurerm_site_recovery_replication_policy` this data source reads, for
   /// arguments typed `RefTo<AzurermSiteRecoveryReplicationPolicy>`.
   RefTo<AzurermSiteRecoveryReplicationPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermSiteRecoveryReplicationPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

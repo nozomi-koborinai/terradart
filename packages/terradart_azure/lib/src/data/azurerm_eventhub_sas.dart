@@ -10,8 +10,6 @@ const Set<String> _azurermEventhubSasSensitive = <String>{
 
 /// Factory wrapper for `azurerm_eventhub_sas`.
 final class DataAzurermEventhubSas extends Data {
-  static const String tfType = 'azurerm_eventhub_sas';
-
   DataAzurermEventhubSas(
     super.localName, {
     required Sensitive<String> connectionString,
@@ -23,6 +21,8 @@ final class DataAzurermEventhubSas extends Data {
          terraformType: tfType,
          argMap: {'connection_string': connectionString, 'expiry': expiry},
        );
+
+  static const String tfType = 'azurerm_eventhub_sas';
 
   @override
   Set<String> get sensitiveFields => _azurermEventhubSasSensitive;

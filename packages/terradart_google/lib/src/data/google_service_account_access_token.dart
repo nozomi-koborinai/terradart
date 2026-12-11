@@ -12,8 +12,6 @@ const Set<String> _googleServiceAccountAccessTokenSensitive = <String>{
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleServiceAccountAccessToken extends Data {
-  static const String tfType = 'google_service_account_access_token';
-
   DataGoogleServiceAccountAccessToken(
     super.localName, {
     TfArg<List<String>>? delegates,
@@ -32,6 +30,8 @@ final class DataGoogleServiceAccountAccessToken extends Data {
            'target_service_account': targetServiceAccount,
          },
        );
+
+  static const String tfType = 'google_service_account_access_token';
 
   @override
   Set<String> get sensitiveFields => _googleServiceAccountAccessTokenSensitive;

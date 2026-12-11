@@ -7,8 +7,6 @@ const Set<String> _awsAppfabricAppBundleSensitive = <String>{};
 
 /// Factory wrapper for `aws_appfabric_app_bundle`.
 final class AwsAppfabricAppBundle extends Resource {
-  static const String tfType = 'aws_appfabric_app_bundle';
-
   AwsAppfabricAppBundle(
     super.localName, {
     TfArg<String>? customerManagedKeyArn,
@@ -26,6 +24,8 @@ final class AwsAppfabricAppBundle extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_appfabric_app_bundle';
 
   @override
   Set<String> get sensitiveFields => _awsAppfabricAppBundleSensitive;

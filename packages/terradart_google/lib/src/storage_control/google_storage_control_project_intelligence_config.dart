@@ -296,9 +296,6 @@ final class StorageControlProjectIntelligenceConfigIncludedCloudStorageLocations
 /// );
 /// ```
 final class GoogleStorageControlProjectIntelligenceConfig extends Resource {
-  static const String tfType =
-      'google_storage_control_project_intelligence_config';
-
   GoogleStorageControlProjectIntelligenceConfig(
     super.localName, {
     required TfArg<String> name,
@@ -316,6 +313,9 @@ final class GoogleStorageControlProjectIntelligenceConfig extends Resource {
            if (filter != null) 'filter': TfArg.literal(filter.encode()),
          },
        );
+
+  static const String tfType =
+      'google_storage_control_project_intelligence_config';
 
   @override
   Set<String> get sensitiveFields =>

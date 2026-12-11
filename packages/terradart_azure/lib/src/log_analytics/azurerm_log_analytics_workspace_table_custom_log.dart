@@ -107,9 +107,6 @@ extension type const LogAnalyticsWorkspaceTableCustomLogType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_log_analytics_workspace_table_custom_log`.
 final class AzurermLogAnalyticsWorkspaceTableCustomLog extends Resource {
-  static const String tfType =
-      'azurerm_log_analytics_workspace_table_custom_log';
-
   AzurermLogAnalyticsWorkspaceTableCustomLog(
     super.localName, {
     TfArg<String>? description,
@@ -137,6 +134,9 @@ final class AzurermLogAnalyticsWorkspaceTableCustomLog extends Resource {
            'column': TfArg.literal([for (final e in column) e.encode()]),
          },
        );
+
+  static const String tfType =
+      'azurerm_log_analytics_workspace_table_custom_log';
 
   @override
   Set<String> get sensitiveFields =>

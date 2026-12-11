@@ -39,8 +39,6 @@ final class DataCatalogTaxonomyIamMemberCondition {
 /// Additive IAM grant on a [GoogleDataCatalogTaxonomy]. Prefer this over
 /// binding/policy when adding one (`role`, `member`) tuple.
 final class GoogleDataCatalogTaxonomyIamMember extends Resource {
-  static const String tfType = 'google_data_catalog_taxonomy_iam_member';
-
   GoogleDataCatalogTaxonomyIamMember(
     super.localName, {
     required RefTo<GoogleDataCatalogTaxonomy> taxonomy,
@@ -65,6 +63,8 @@ final class GoogleDataCatalogTaxonomyIamMember extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_data_catalog_taxonomy_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

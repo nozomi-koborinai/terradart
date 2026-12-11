@@ -42,8 +42,6 @@ final class QuicksightFolderPermissions {
 
 /// Factory wrapper for `aws_quicksight_folder`.
 final class AwsQuicksightFolder extends Resource {
-  static const String tfType = 'aws_quicksight_folder';
-
   AwsQuicksightFolder(
     super.localName, {
     TfArg<String>? awsAccountId,
@@ -74,6 +72,8 @@ final class AwsQuicksightFolder extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_quicksight_folder';
 
   @override
   Set<String> get sensitiveFields => _awsQuicksightFolderSensitive;

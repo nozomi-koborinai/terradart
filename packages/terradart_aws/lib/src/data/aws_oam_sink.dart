@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../oam/aws_oam_sink.dart';
 
 /// Sensitive field paths for `aws_oam_sink`.
@@ -8,8 +9,6 @@ const Set<String> _awsOamSinkSensitive = <String>{};
 
 /// Factory wrapper for `aws_oam_sink`.
 final class DataAwsOamSink extends Data {
-  static const String tfType = 'aws_oam_sink';
-
   DataAwsOamSink(
     super.localName, {
     TfArg<String>? region,
@@ -27,13 +26,14 @@ final class DataAwsOamSink extends Data {
          },
        );
 
+  static const String tfType = 'aws_oam_sink';
+
   @override
   Set<String> get sensitiveFields => _awsOamSinkSensitive;
 
   /// A reference to the `aws_oam_sink` this data source reads, for
   /// arguments typed `RefTo<AwsOamSink>`.
-  RefTo<AwsOamSink> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsOamSink> get ref => refAs<AwsOamSink>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

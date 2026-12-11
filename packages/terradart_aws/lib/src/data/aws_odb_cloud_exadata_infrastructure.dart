@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../odb/aws_odb_cloud_exadata_infrastructure.dart';
 
 /// Sensitive field paths for `aws_odb_cloud_exadata_infrastructure`.
@@ -8,8 +9,6 @@ const Set<String> _awsOdbCloudExadataInfrastructureSensitive = <String>{};
 
 /// Factory wrapper for `aws_odb_cloud_exadata_infrastructure`.
 final class DataAwsOdbCloudExadataInfrastructure extends Data {
-  static const String tfType = 'aws_odb_cloud_exadata_infrastructure';
-
   DataAwsOdbCloudExadataInfrastructure(
     super.localName, {
     required TfArg<String> id,
@@ -19,13 +18,15 @@ final class DataAwsOdbCloudExadataInfrastructure extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'id': id, 'region': ?region});
 
+  static const String tfType = 'aws_odb_cloud_exadata_infrastructure';
+
   @override
   Set<String> get sensitiveFields => _awsOdbCloudExadataInfrastructureSensitive;
 
   /// A reference to the `aws_odb_cloud_exadata_infrastructure` this data source reads, for
   /// arguments typed `RefTo<AwsOdbCloudExadataInfrastructure>`.
   RefTo<AwsOdbCloudExadataInfrastructure> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsOdbCloudExadataInfrastructure>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

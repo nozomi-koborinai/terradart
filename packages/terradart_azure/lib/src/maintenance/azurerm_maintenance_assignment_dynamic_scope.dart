@@ -140,8 +140,6 @@ final class MaintenanceAssignmentDynamicScopeTags {
 
 /// Factory wrapper for `azurerm_maintenance_assignment_dynamic_scope`.
 final class AzurermMaintenanceAssignmentDynamicScope extends Resource {
-  static const String tfType = 'azurerm_maintenance_assignment_dynamic_scope';
-
   AzurermMaintenanceAssignmentDynamicScope(
     super.localName, {
     required TfArg<String> maintenanceConfigurationId,
@@ -159,6 +157,8 @@ final class AzurermMaintenanceAssignmentDynamicScope extends Resource {
            'filter': TfArg.literal(filter.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_maintenance_assignment_dynamic_scope';
 
   @override
   Set<String> get sensitiveFields =>

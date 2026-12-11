@@ -20,8 +20,6 @@ final class WorkspaceswebTrustStoreCertificate {
 
 /// Factory wrapper for `aws_workspacesweb_trust_store`.
 final class AwsWorkspaceswebTrustStore extends Resource {
-  static const String tfType = 'aws_workspacesweb_trust_store';
-
   AwsWorkspaceswebTrustStore(
     super.localName, {
     TfArg<String>? region,
@@ -42,6 +40,8 @@ final class AwsWorkspaceswebTrustStore extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_workspacesweb_trust_store';
 
   @override
   Set<String> get sensitiveFields => _awsWorkspaceswebTrustStoreSensitive;

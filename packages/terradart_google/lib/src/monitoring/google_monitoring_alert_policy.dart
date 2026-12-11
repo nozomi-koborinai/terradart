@@ -860,8 +860,6 @@ final class MonitoringAlertPolicyLinks {
 /// );
 /// ```
 final class GoogleMonitoringAlertPolicy extends Resource {
-  static const String tfType = 'google_monitoring_alert_policy';
-
   GoogleMonitoringAlertPolicy(
     super.localName, {
     required TfArg<String> displayName,
@@ -897,6 +895,8 @@ final class GoogleMonitoringAlertPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_monitoring_alert_policy';
 
   @override
   Set<String> get sensitiveFields => _googleMonitoringAlertPolicySensitive;

@@ -213,8 +213,6 @@ extension type const VertexAiDeploymentResourcePoolAcceleratorType._(
 /// );
 /// ```
 final class GoogleVertexAiDeploymentResourcePool extends Resource {
-  static const String tfType = 'google_vertex_ai_deployment_resource_pool';
-
   GoogleVertexAiDeploymentResourcePool(
     super.localName, {
     required TfArg<String> name,
@@ -237,6 +235,8 @@ final class GoogleVertexAiDeploymentResourcePool extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_vertex_ai_deployment_resource_pool';
 
   @override
   Set<String> get sensitiveFields =>

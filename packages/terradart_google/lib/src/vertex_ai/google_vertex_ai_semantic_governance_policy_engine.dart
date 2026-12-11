@@ -80,9 +80,6 @@ final class VertexAiSemanticGovernancePolicyEngineGatewayConfigs {
 /// via [GoogleProjectService] before apply. Semantic Governance Policies
 /// and Agent Gateway routing are configured separately.
 final class GoogleVertexAiSemanticGovernancePolicyEngine extends Resource {
-  static const String tfType =
-      'google_vertex_ai_semantic_governance_policy_engine';
-
   GoogleVertexAiSemanticGovernancePolicyEngine(
     super.localName, {
     TfArg<String>? region,
@@ -105,6 +102,9 @@ final class GoogleVertexAiSemanticGovernancePolicyEngine extends Resource {
              ]),
          },
        );
+
+  static const String tfType =
+      'google_vertex_ai_semantic_governance_policy_engine';
 
   @override
   Set<String> get sensitiveFields =>

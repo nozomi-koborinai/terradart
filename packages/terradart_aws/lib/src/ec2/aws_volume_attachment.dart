@@ -7,8 +7,6 @@ const Set<String> _awsVolumeAttachmentSensitive = <String>{};
 
 /// Factory wrapper for `aws_volume_attachment`.
 final class AwsVolumeAttachment extends Resource {
-  static const String tfType = 'aws_volume_attachment';
-
   AwsVolumeAttachment(
     super.localName, {
     required TfArg<String> deviceName,
@@ -34,6 +32,8 @@ final class AwsVolumeAttachment extends Resource {
            'volume_id': volumeId,
          },
        );
+
+  static const String tfType = 'aws_volume_attachment';
 
   @override
   Set<String> get sensitiveFields => _awsVolumeAttachmentSensitive;

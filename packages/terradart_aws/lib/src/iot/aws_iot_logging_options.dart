@@ -39,8 +39,6 @@ extension type const IotLoggingOptionsDefaultLogLevel._(TfArg<String> _)
 
 /// Factory wrapper for `aws_iot_logging_options`.
 final class AwsIotLoggingOptions extends Resource {
-  static const String tfType = 'aws_iot_logging_options';
-
   AwsIotLoggingOptions(
     super.localName, {
     required IotLoggingOptionsDefaultLogLevel defaultLogLevel,
@@ -60,6 +58,8 @@ final class AwsIotLoggingOptions extends Resource {
            'role_arn': roleArn.encodeAs('arn'),
          },
        );
+
+  static const String tfType = 'aws_iot_logging_options';
 
   @override
   Set<String> get sensitiveFields => _awsIotLoggingOptionsSensitive;

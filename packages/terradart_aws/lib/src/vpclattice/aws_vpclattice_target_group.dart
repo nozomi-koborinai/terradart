@@ -247,8 +247,6 @@ final class VpclatticeTargetGroupMatcher {
 
 /// Factory wrapper for `aws_vpclattice_target_group`.
 final class AwsVpclatticeTargetGroup extends Resource {
-  static const String tfType = 'aws_vpclattice_target_group';
-
   AwsVpclatticeTargetGroup(
     super.localName, {
     required TfArg<String> name,
@@ -270,6 +268,8 @@ final class AwsVpclatticeTargetGroup extends Resource {
            if (config != null) 'config': TfArg.literal(config.encode()),
          },
        );
+
+  static const String tfType = 'aws_vpclattice_target_group';
 
   @override
   Set<String> get sensitiveFields => _awsVpclatticeTargetGroupSensitive;

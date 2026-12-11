@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../postgresql/appwrite_postgresql_database.dart'
     show AppwritePostgresqlDatabase;
 import '../project/appwrite_project.dart' show AppwriteProject;
@@ -14,8 +15,6 @@ const Set<String> _appwritePostgresqlBackupsSensitive = <String>{};
 /// Restoring is not a Terraform operation, so this is how a backup ID is found
 /// for a restore run through the Console or API.
 final class DataAppwritePostgresqlBackups extends Data {
-  static const String tfType = 'appwrite_postgresql_backups';
-
   DataAppwritePostgresqlBackups(
     super.localName, {
     required RefTo<AppwritePostgresqlDatabase> databaseId,
@@ -32,6 +31,8 @@ final class DataAppwritePostgresqlBackups extends Data {
            'queries': ?queries,
          },
        );
+
+  static const String tfType = 'appwrite_postgresql_backups';
 
   @override
   Set<String> get sensitiveFields => _appwritePostgresqlBackupsSensitive;

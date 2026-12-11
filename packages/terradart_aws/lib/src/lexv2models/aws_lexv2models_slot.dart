@@ -707,8 +707,6 @@ final class Lexv2modelsSlotResolutionSetting {
 
 /// Factory wrapper for `aws_lexv2models_slot`.
 final class AwsLexv2modelsSlot extends Resource {
-  static const String tfType = 'aws_lexv2models_slot';
-
   AwsLexv2modelsSlot(
     super.localName, {
     required TfArg<String> botId,
@@ -756,6 +754,8 @@ final class AwsLexv2modelsSlot extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_lexv2models_slot';
 
   @override
   Set<String> get sensitiveFields => _awsLexv2modelsSlotSensitive;

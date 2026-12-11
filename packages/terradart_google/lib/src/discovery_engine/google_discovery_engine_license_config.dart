@@ -213,8 +213,6 @@ final class DiscoveryEngineLicenseConfigStartDate {
 /// Project-level license-config creation is deprecated for Gemini
 /// Enterprise upstream (MM sample `exclude_test: true`).
 final class GoogleDiscoveryEngineLicenseConfig extends Resource {
-  static const String tfType = 'google_discovery_engine_license_config';
-
   GoogleDiscoveryEngineLicenseConfig(
     super.localName, {
     required TfArg<String> licenseConfigId,
@@ -246,6 +244,8 @@ final class GoogleDiscoveryEngineLicenseConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_discovery_engine_license_config';
 
   @override
   Set<String> get sensitiveFields =>

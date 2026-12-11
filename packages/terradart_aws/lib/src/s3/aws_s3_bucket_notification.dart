@@ -108,8 +108,6 @@ final class S3BucketNotificationTopic {
 
 /// Factory wrapper for `aws_s3_bucket_notification`.
 final class AwsS3BucketNotification extends Resource {
-  static const String tfType = 'aws_s3_bucket_notification';
-
   AwsS3BucketNotification(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -138,6 +136,8 @@ final class AwsS3BucketNotification extends Resource {
              'topic': TfArg.literal([for (final e in topic) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_s3_bucket_notification';
 
   @override
   Set<String> get sensitiveFields => _awsS3BucketNotificationSensitive;

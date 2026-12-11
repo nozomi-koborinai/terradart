@@ -55,8 +55,6 @@ class BigtableSchemaBundleProtoSchema {
 /// );
 /// ```
 final class GoogleBigtableSchemaBundle extends Resource {
-  static const String tfType = 'google_bigtable_schema_bundle';
-
   GoogleBigtableSchemaBundle(
     super.localName, {
     required TfArg<String> schemaBundleId,
@@ -82,6 +80,8 @@ final class GoogleBigtableSchemaBundle extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_bigtable_schema_bundle';
 
   @override
   Set<String> get sensitiveFields => _googleBigtableSchemaBundleSensitive;

@@ -6156,8 +6156,6 @@ extension type const SagemakerAlgorithmTransformResourcesInstanceType._(
 
 /// Factory wrapper for `aws_sagemaker_algorithm`.
 final class AwsSagemakerAlgorithm extends Resource {
-  static const String tfType = 'aws_sagemaker_algorithm';
-
   AwsSagemakerAlgorithm(
     super.localName, {
     TfArg<String>? algorithmDescription,
@@ -6194,6 +6192,8 @@ final class AwsSagemakerAlgorithm extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_algorithm';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerAlgorithmSensitive;

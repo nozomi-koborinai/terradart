@@ -167,8 +167,6 @@ final class FirestoreFieldTtlConfig {
 /// );
 /// ```
 final class GoogleFirestoreField extends Resource {
-  static const String tfType = 'google_firestore_field';
-
   GoogleFirestoreField(
     super.localName, {
     required TfArg<String> collection,
@@ -196,6 +194,8 @@ final class GoogleFirestoreField extends Resource {
            'skip_wait': ?skipWait,
          },
        );
+
+  static const String tfType = 'google_firestore_field';
 
   @override
   Set<String> get sensitiveFields => _googleFirestoreFieldSensitive;

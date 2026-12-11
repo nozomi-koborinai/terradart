@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../api_management/azurerm_api_management_subscription.dart';
 
 /// Sensitive field paths for `azurerm_api_management_subscription`.
@@ -11,8 +12,6 @@ const Set<String> _azurermApiManagementSubscriptionSensitive = <String>{
 
 /// Factory wrapper for `azurerm_api_management_subscription`.
 final class DataAzurermApiManagementSubscription extends Data {
-  static const String tfType = 'azurerm_api_management_subscription';
-
   DataAzurermApiManagementSubscription(
     super.localName, {
     required TfArg<String> apiManagementId,
@@ -28,13 +27,15 @@ final class DataAzurermApiManagementSubscription extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_api_management_subscription';
+
   @override
   Set<String> get sensitiveFields => _azurermApiManagementSubscriptionSensitive;
 
   /// A reference to the `azurerm_api_management_subscription` this data source reads, for
   /// arguments typed `RefTo<AzurermApiManagementSubscription>`.
   RefTo<AzurermApiManagementSubscription> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermApiManagementSubscription>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

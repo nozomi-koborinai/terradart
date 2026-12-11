@@ -12,9 +12,6 @@ const Set<String> _googleGeminiDataAnalyticsDataAgentIamMemberSensitive =
 
 /// Factory wrapper for `google_gemini_data_analytics_data_agent_iam_member`.
 final class GoogleGeminiDataAnalyticsDataAgentIamMember extends Resource {
-  static const String tfType =
-      'google_gemini_data_analytics_data_agent_iam_member';
-
   GoogleGeminiDataAnalyticsDataAgentIamMember(
     super.localName, {
     required RefTo<GoogleGeminiDataAnalyticsDataAgent> dataAgent,
@@ -38,6 +35,9 @@ final class GoogleGeminiDataAnalyticsDataAgentIamMember extends Resource {
            'condition': ?condition,
          },
        );
+
+  static const String tfType =
+      'google_gemini_data_analytics_data_agent_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

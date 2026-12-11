@@ -35,8 +35,6 @@ extension type const StreamAnalyticsOutputCosmosdbAuthenticationMode._(
 
 /// Factory wrapper for `azurerm_stream_analytics_output_cosmosdb`.
 final class AzurermStreamAnalyticsOutputCosmosdb extends Resource {
-  static const String tfType = 'azurerm_stream_analytics_output_cosmosdb';
-
   AzurermStreamAnalyticsOutputCosmosdb(
     super.localName, {
     StreamAnalyticsOutputCosmosdbAuthenticationMode? authenticationMode,
@@ -64,6 +62,8 @@ final class AzurermStreamAnalyticsOutputCosmosdb extends Resource {
            'stream_analytics_job_id': streamAnalyticsJobId,
          },
        );
+
+  static const String tfType = 'azurerm_stream_analytics_output_cosmosdb';
 
   @override
   Set<String> get sensitiveFields =>

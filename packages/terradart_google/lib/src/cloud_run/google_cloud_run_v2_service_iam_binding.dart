@@ -41,8 +41,6 @@ final class CloudRunV2ServiceIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleCloudRunV2ServiceIamMember] for additive grants.
 final class GoogleCloudRunV2ServiceIamBinding extends Resource {
-  static const String tfType = 'google_cloud_run_v2_service_iam_binding';
-
   GoogleCloudRunV2ServiceIamBinding(
     super.localName, {
     required RefTo<GoogleCloudRunV2Service> service,
@@ -67,6 +65,8 @@ final class GoogleCloudRunV2ServiceIamBinding extends Resource {
            'project': ?(project ?? service.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_cloud_run_v2_service_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

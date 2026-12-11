@@ -9,8 +9,6 @@ const Set<String> _googleGeminiLoggingSettingSensitive = <String>{};
 ///
 /// The resource for managing Logging settings for Admin Control.
 final class GoogleGeminiLoggingSetting extends Resource {
-  static const String tfType = 'google_gemini_logging_setting';
-
   GoogleGeminiLoggingSetting(
     super.localName, {
     required TfArg<String> loggingSettingId,
@@ -34,6 +32,8 @@ final class GoogleGeminiLoggingSetting extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gemini_logging_setting';
 
   @override
   Set<String> get sensitiveFields => _googleGeminiLoggingSettingSensitive;

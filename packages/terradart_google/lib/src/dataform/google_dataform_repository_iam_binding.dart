@@ -42,8 +42,6 @@ final class DataformRepositoryIamBindingCondition {
 /// outside Terraform. Prefer [GoogleDataformRepositoryIamMember] for
 /// additive grants.
 final class GoogleDataformRepositoryIamBinding extends Resource {
-  static const String tfType = 'google_dataform_repository_iam_binding';
-
   GoogleDataformRepositoryIamBinding(
     super.localName, {
     required RefTo<GoogleDataformRepository> repository,
@@ -68,6 +66,8 @@ final class GoogleDataformRepositoryIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_dataform_repository_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

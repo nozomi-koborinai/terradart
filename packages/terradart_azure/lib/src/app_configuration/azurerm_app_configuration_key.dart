@@ -95,8 +95,6 @@ final class AppConfigurationKeySourceVaultKeyReference
 
 /// Factory wrapper for `azurerm_app_configuration_key`.
 final class AzurermAppConfigurationKey extends Resource {
-  static const String tfType = 'azurerm_app_configuration_key';
-
   AzurermAppConfigurationKey(
     super.localName, {
     required TfArg<String> configurationStoreId,
@@ -126,6 +124,8 @@ final class AzurermAppConfigurationKey extends Resource {
            ...?source?.argMap,
          },
        );
+
+  static const String tfType = 'azurerm_app_configuration_key';
 
   @override
   Set<String> get sensitiveFields => _azurermAppConfigurationKeySensitive;

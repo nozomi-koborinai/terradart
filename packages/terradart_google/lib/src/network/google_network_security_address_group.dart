@@ -25,8 +25,6 @@ extension type const NetworkSecurityAddressGroupType._(TfArg<String> _)
 /// AddressGroup is a resource that specifies how a collection of IP/DNS used in
 /// Firewall Policy.
 final class GoogleNetworkSecurityAddressGroup extends Resource {
-  static const String tfType = 'google_network_security_address_group';
-
   GoogleNetworkSecurityAddressGroup(
     super.localName, {
     required TfArg<String> name,
@@ -54,6 +52,8 @@ final class GoogleNetworkSecurityAddressGroup extends Resource {
            'labels': ?labels,
          },
        );
+
+  static const String tfType = 'google_network_security_address_group';
 
   @override
   Set<String> get sensitiveFields =>

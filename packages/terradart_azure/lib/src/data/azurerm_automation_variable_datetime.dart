@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../automation/azurerm_automation_variable_datetime.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermAutomationVariableDatetimeSensitive = <String>{};
 /// Use this data source to access information about an existing Automation
 /// Datetime Variable.
 final class DataAzurermAutomationVariableDatetime extends Data {
-  static const String tfType = 'azurerm_automation_variable_datetime';
-
   DataAzurermAutomationVariableDatetime(
     super.localName, {
     required TfArg<String> automationAccountName,
@@ -31,6 +30,8 @@ final class DataAzurermAutomationVariableDatetime extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_automation_variable_datetime';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermAutomationVariableDatetimeSensitive;
@@ -38,7 +39,7 @@ final class DataAzurermAutomationVariableDatetime extends Data {
   /// A reference to the `azurerm_automation_variable_datetime` this data source reads, for
   /// arguments typed `RefTo<AzurermAutomationVariableDatetime>`.
   RefTo<AzurermAutomationVariableDatetime> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermAutomationVariableDatetime>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

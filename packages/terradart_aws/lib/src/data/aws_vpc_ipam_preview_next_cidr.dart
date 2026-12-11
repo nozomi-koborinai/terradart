@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_vpc_ipam_preview_next_cidr.dart';
 
 /// Sensitive field paths for `aws_vpc_ipam_preview_next_cidr`.
@@ -8,8 +9,6 @@ const Set<String> _awsVpcIpamPreviewNextCidrSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpc_ipam_preview_next_cidr`.
 final class DataAwsVpcIpamPreviewNextCidr extends Data {
-  static const String tfType = 'aws_vpc_ipam_preview_next_cidr';
-
   DataAwsVpcIpamPreviewNextCidr(
     super.localName, {
     TfArg<List<String>>? disallowedCidrs,
@@ -29,13 +28,15 @@ final class DataAwsVpcIpamPreviewNextCidr extends Data {
          },
        );
 
+  static const String tfType = 'aws_vpc_ipam_preview_next_cidr';
+
   @override
   Set<String> get sensitiveFields => _awsVpcIpamPreviewNextCidrSensitive;
 
   /// A reference to the `aws_vpc_ipam_preview_next_cidr` this data source reads, for
   /// arguments typed `RefTo<AwsVpcIpamPreviewNextCidr>`.
   RefTo<AwsVpcIpamPreviewNextCidr> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsVpcIpamPreviewNextCidr>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../connect/aws_connect_contact_flow.dart';
 
 /// Sensitive field paths for `aws_connect_contact_flow`.
@@ -8,8 +9,6 @@ const Set<String> _awsConnectContactFlowSensitive = <String>{};
 
 /// Factory wrapper for `aws_connect_contact_flow`.
 final class DataAwsConnectContactFlow extends Data {
-  static const String tfType = 'aws_connect_contact_flow';
-
   DataAwsConnectContactFlow(
     super.localName, {
     TfArg<String>? contactFlowId,
@@ -33,13 +32,14 @@ final class DataAwsConnectContactFlow extends Data {
          },
        );
 
+  static const String tfType = 'aws_connect_contact_flow';
+
   @override
   Set<String> get sensitiveFields => _awsConnectContactFlowSensitive;
 
   /// A reference to the `aws_connect_contact_flow` this data source reads, for
   /// arguments typed `RefTo<AwsConnectContactFlow>`.
-  RefTo<AwsConnectContactFlow> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsConnectContactFlow> get ref => refAs<AwsConnectContactFlow>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

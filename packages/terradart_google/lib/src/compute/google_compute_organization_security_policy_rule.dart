@@ -353,9 +353,6 @@ extension type const ComputeOrganizationSecurityPolicyRuleType._(
 /// Needs an organization / folder / external artifact that
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleComputeOrganizationSecurityPolicyRule extends Resource {
-  static const String tfType =
-      'google_compute_organization_security_policy_rule';
-
   GoogleComputeOrganizationSecurityPolicyRule(
     super.localName, {
     required TfArg<String> action,
@@ -393,6 +390,9 @@ final class GoogleComputeOrganizationSecurityPolicyRule extends Resource {
              'redirect_options': TfArg.literal(redirectOptions.encode()),
          },
        );
+
+  static const String tfType =
+      'google_compute_organization_security_policy_rule';
 
   @override
   Set<String> get sensitiveFields =>

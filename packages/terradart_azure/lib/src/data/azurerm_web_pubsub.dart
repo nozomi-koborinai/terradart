@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../web_pubsub/azurerm_web_pubsub.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../web_pubsub/azurerm_web_pubsub.dart';
 
 /// Sensitive field paths for `azurerm_web_pubsub`.
 const Set<String> _azurermWebPubsubSensitive = <String>{
@@ -17,8 +18,6 @@ const Set<String> _azurermWebPubsubSensitive = <String>{
 /// Use this data source to access information about an existing Azure Web
 /// Pubsub service.
 final class DataAzurermWebPubsub extends Data {
-  static const String tfType = 'azurerm_web_pubsub';
-
   DataAzurermWebPubsub(
     super.localName, {
     required TfArg<String> name,
@@ -34,13 +33,14 @@ final class DataAzurermWebPubsub extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_web_pubsub';
+
   @override
   Set<String> get sensitiveFields => _azurermWebPubsubSensitive;
 
   /// A reference to the `azurerm_web_pubsub` this data source reads, for
   /// arguments typed `RefTo<AzurermWebPubsub>`.
-  RefTo<AzurermWebPubsub> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermWebPubsub> get ref => refAs<AzurermWebPubsub>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

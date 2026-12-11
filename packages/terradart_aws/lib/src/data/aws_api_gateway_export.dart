@@ -7,8 +7,6 @@ const Set<String> _awsApiGatewayExportSensitive = <String>{};
 
 /// Factory wrapper for `aws_api_gateway_export`.
 final class DataAwsApiGatewayExport extends Data {
-  static const String tfType = 'aws_api_gateway_export';
-
   DataAwsApiGatewayExport(
     super.localName, {
     TfArg<String>? accepts,
@@ -31,6 +29,8 @@ final class DataAwsApiGatewayExport extends Data {
            'stage_name': stageName,
          },
        );
+
+  static const String tfType = 'aws_api_gateway_export';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewayExportSensitive;

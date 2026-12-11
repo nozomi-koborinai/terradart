@@ -38,8 +38,6 @@ const Set<String> _googleOsLoginSshPublicKeySensitive = <String>{};
 /// );
 /// ```
 final class GoogleOsLoginSshPublicKey extends Resource {
-  static const String tfType = 'google_os_login_ssh_public_key';
-
   GoogleOsLoginSshPublicKey(
     super.localName, {
     required TfArg<String> user,
@@ -61,6 +59,8 @@ final class GoogleOsLoginSshPublicKey extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_os_login_ssh_public_key';
 
   @override
   Set<String> get sensitiveFields => _googleOsLoginSshPublicKeySensitive;

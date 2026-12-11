@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../odb/aws_odb_iam_role_association.dart';
+
 import '../iam/aws_iam_role.dart' show AwsIamRole;
+import '../odb/aws_odb_iam_role_association.dart';
 
 /// Sensitive field paths for `aws_odb_iam_role_association`.
 const Set<String> _awsOdbIamRoleAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_odb_iam_role_association`.
 final class DataAwsOdbIamRoleAssociation extends Data {
-  static const String tfType = 'aws_odb_iam_role_association';
-
   DataAwsOdbIamRoleAssociation(
     super.localName, {
     required RefTo<AwsIamRole> iamRoleArn,
@@ -28,13 +27,14 @@ final class DataAwsOdbIamRoleAssociation extends Data {
          },
        );
 
+  static const String tfType = 'aws_odb_iam_role_association';
+
   @override
   Set<String> get sensitiveFields => _awsOdbIamRoleAssociationSensitive;
 
   /// A reference to the `aws_odb_iam_role_association` this data source reads, for
   /// arguments typed `RefTo<AwsOdbIamRoleAssociation>`.
-  RefTo<AwsOdbIamRoleAssociation> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsOdbIamRoleAssociation> get ref => refAs<AwsOdbIamRoleAssociation>();
 
   /// Reference to `aws_integration` attribute.
   TfRef<String> get awsIntegration =>

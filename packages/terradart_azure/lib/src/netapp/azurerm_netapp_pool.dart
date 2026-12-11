@@ -60,8 +60,6 @@ extension type const NetappPoolServiceLevel._(TfArg<String> _)
 ///
 /// Manages a Pool within a NetApp Account.
 final class AzurermNetappPool extends Resource {
-  static const String tfType = 'azurerm_netapp_pool';
-
   AzurermNetappPool(
     super.localName, {
     required TfArg<String> accountName,
@@ -95,6 +93,8 @@ final class AzurermNetappPool extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_netapp_pool';
 
   @override
   Set<String> get sensitiveFields => _azurermNetappPoolSensitive;

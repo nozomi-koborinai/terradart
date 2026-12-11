@@ -530,8 +530,6 @@ final class EcsTaskDefinitionS3filesVolumeConfiguration {
 
 /// Factory wrapper for `aws_ecs_task_definition`.
 final class AwsEcsTaskDefinition extends Resource {
-  static const String tfType = 'aws_ecs_task_definition';
-
   AwsEcsTaskDefinition(
     super.localName, {
     required TfArg<String> containerDefinitions,
@@ -590,6 +588,8 @@ final class AwsEcsTaskDefinition extends Resource {
              'volume': TfArg.literal([for (final e in volume) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ecs_task_definition';
 
   @override
   Set<String> get sensitiveFields => _awsEcsTaskDefinitionSensitive;

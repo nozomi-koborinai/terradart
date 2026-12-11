@@ -7,8 +7,6 @@ const Set<String> _awsS3BucketsSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3_buckets`.
 final class DataAwsS3Buckets extends Data {
-  static const String tfType = 'aws_s3_buckets';
-
   DataAwsS3Buckets(
     super.localName, {
     TfArg<String>? bucketRegion,
@@ -27,6 +25,8 @@ final class DataAwsS3Buckets extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_s3_buckets';
 
   @override
   Set<String> get sensitiveFields => _awsS3BucketsSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsKinesisResourcePolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_kinesis_resource_policy`.
 final class AwsKinesisResourcePolicy extends Resource {
-  static const String tfType = 'aws_kinesis_resource_policy';
-
   AwsKinesisResourcePolicy(
     super.localName, {
     required TfArg<String> policy,
@@ -26,6 +24,8 @@ final class AwsKinesisResourcePolicy extends Resource {
            'resource_arn': resourceArn,
          },
        );
+
+  static const String tfType = 'aws_kinesis_resource_policy';
 
   @override
   Set<String> get sensitiveFields => _awsKinesisResourcePolicySensitive;

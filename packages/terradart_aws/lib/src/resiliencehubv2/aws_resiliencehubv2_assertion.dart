@@ -7,8 +7,6 @@ const Set<String> _awsResiliencehubv2AssertionSensitive = <String>{};
 
 /// Factory wrapper for `aws_resiliencehubv2_assertion`.
 final class AwsResiliencehubv2Assertion extends Resource {
-  static const String tfType = 'aws_resiliencehubv2_assertion';
-
   AwsResiliencehubv2Assertion(
     super.localName, {
     TfArg<String>? region,
@@ -22,6 +20,8 @@ final class AwsResiliencehubv2Assertion extends Resource {
          terraformType: tfType,
          argMap: {'region': ?region, 'service_arn': serviceArn, 'text': text},
        );
+
+  static const String tfType = 'aws_resiliencehubv2_assertion';
 
   @override
   Set<String> get sensitiveFields => _awsResiliencehubv2AssertionSensitive;

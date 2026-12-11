@@ -875,9 +875,6 @@ final class WorkloadsSapThreeTierVirtualInstanceTransportCreateAndMount {
 
 /// Factory wrapper for `azurerm_workloads_sap_three_tier_virtual_instance`.
 final class AzurermWorkloadsSapThreeTierVirtualInstance extends Resource {
-  static const String tfType =
-      'azurerm_workloads_sap_three_tier_virtual_instance';
-
   AzurermWorkloadsSapThreeTierVirtualInstance(
     super.localName, {
     required TfArg<String> appLocation,
@@ -918,6 +915,9 @@ final class AzurermWorkloadsSapThreeTierVirtualInstance extends Resource {
            ),
          },
        );
+
+  static const String tfType =
+      'azurerm_workloads_sap_three_tier_virtual_instance';
 
   @override
   Set<String> get sensitiveFields =>

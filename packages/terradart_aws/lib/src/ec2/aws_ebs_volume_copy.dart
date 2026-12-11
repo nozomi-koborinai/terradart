@@ -34,8 +34,6 @@ extension type const EbsVolumeCopyVolumeType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ebs_volume_copy`.
 final class AwsEbsVolumeCopy extends Resource {
-  static const String tfType = 'aws_ebs_volume_copy';
-
   AwsEbsVolumeCopy(
     super.localName, {
     TfArg<num>? iops,
@@ -61,6 +59,8 @@ final class AwsEbsVolumeCopy extends Resource {
            'volume_type': ?volumeType,
          },
        );
+
+  static const String tfType = 'aws_ebs_volume_copy';
 
   @override
   Set<String> get sensitiveFields => _awsEbsVolumeCopySensitive;

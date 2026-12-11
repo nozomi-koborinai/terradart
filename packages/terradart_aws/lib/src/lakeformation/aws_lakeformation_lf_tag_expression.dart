@@ -30,8 +30,6 @@ final class LakeformationLfTagExpression {
 ///
 /// Manages an AWS Lake Formation Tag Expression.
 final class AwsLakeformationLfTagExpression extends Resource {
-  static const String tfType = 'aws_lakeformation_lf_tag_expression';
-
   AwsLakeformationLfTagExpression(
     super.localName, {
     TfArg<String>? catalogId,
@@ -56,6 +54,8 @@ final class AwsLakeformationLfTagExpression extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_lakeformation_lf_tag_expression';
 
   @override
   Set<String> get sensitiveFields => _awsLakeformationLfTagExpressionSensitive;

@@ -352,8 +352,6 @@ final class ModelArmorFloorsettingGoogleMcpServerFloorSetting {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleModelArmorFloorsetting extends Resource {
-  static const String tfType = 'google_model_armor_floorsetting';
-
   GoogleModelArmorFloorsetting(
     super.localName, {
     TfArg<bool>? enableFloorSettingEnforcement,
@@ -391,6 +389,8 @@ final class GoogleModelArmorFloorsetting extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_model_armor_floorsetting';
 
   @override
   Set<String> get sensitiveFields => _googleModelArmorFloorsettingSensitive;

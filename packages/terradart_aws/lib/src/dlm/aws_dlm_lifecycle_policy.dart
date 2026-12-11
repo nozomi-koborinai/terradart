@@ -925,8 +925,6 @@ extension type const DlmLifecyclePolicyUnshareIntervalUnit._(TfArg<String> _)
 
 /// Factory wrapper for `aws_dlm_lifecycle_policy`.
 final class AwsDlmLifecyclePolicy extends Resource {
-  static const String tfType = 'aws_dlm_lifecycle_policy';
-
   AwsDlmLifecyclePolicy(
     super.localName, {
     DlmLifecyclePolicyDefaultPolicy? defaultPolicy,
@@ -952,6 +950,8 @@ final class AwsDlmLifecyclePolicy extends Resource {
            'policy_details': TfArg.literal(policyDetails.encode()),
          },
        );
+
+  static const String tfType = 'aws_dlm_lifecycle_policy';
 
   @override
   Set<String> get sensitiveFields => _awsDlmLifecyclePolicySensitive;

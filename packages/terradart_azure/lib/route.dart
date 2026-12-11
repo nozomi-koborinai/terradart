@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_route_filter.dart' show DataAzurermRouteFilter;
 export 'src/data/azurerm_route_table.dart' show DataAzurermRouteTable;
 export 'src/route/azurerm_route.dart' show AzurermRoute, RouteNextHopType;

@@ -48,8 +48,6 @@ extension type const AcmpcaPermissionPrincipal._(TfArg<String> _)
 
 /// Factory wrapper for `aws_acmpca_permission`.
 final class AwsAcmpcaPermission extends Resource {
-  static const String tfType = 'aws_acmpca_permission';
-
   AwsAcmpcaPermission(
     super.localName, {
     required EnumList<AcmpcaPermissionActions> actions,
@@ -71,6 +69,8 @@ final class AwsAcmpcaPermission extends Resource {
            'source_account': ?sourceAccount,
          },
        );
+
+  static const String tfType = 'aws_acmpca_permission';
 
   @override
   Set<String> get sensitiveFields => _awsAcmpcaPermissionSensitive;

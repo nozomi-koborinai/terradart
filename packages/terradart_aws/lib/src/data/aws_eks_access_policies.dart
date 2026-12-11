@@ -7,8 +7,6 @@ const Set<String> _awsEksAccessPoliciesSensitive = <String>{};
 
 /// Factory wrapper for `aws_eks_access_policies`.
 final class DataAwsEksAccessPolicies extends Data {
-  static const String tfType = 'aws_eks_access_policies';
-
   DataAwsEksAccessPolicies(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsEksAccessPolicies extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_eks_access_policies';
 
   @override
   Set<String> get sensitiveFields => _awsEksAccessPoliciesSensitive;

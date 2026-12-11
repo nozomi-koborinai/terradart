@@ -5,6 +5,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/google_service_directory_namespace_iam_policy.dart'
     show DataGoogleServiceDirectoryNamespaceIamPolicy;
 export 'src/data/google_service_directory_service_iam_policy.dart'

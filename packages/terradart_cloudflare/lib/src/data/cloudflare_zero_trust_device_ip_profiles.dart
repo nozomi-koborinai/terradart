@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_zero_trust_device_ip_profiles`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareZeroTrustDeviceIpProfilesSensitive = <String>{};
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustDeviceIpProfiles extends Data {
-  static const String tfType = 'cloudflare_zero_trust_device_ip_profiles';
-
   DataCloudflareZeroTrustDeviceIpProfiles(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -30,6 +29,8 @@ final class DataCloudflareZeroTrustDeviceIpProfiles extends Data {
            'per_page': ?perPage,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_device_ip_profiles';
 
   @override
   Set<String> get sensitiveFields =>

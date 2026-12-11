@@ -10,9 +10,6 @@ const Set<String> _azurermApiManagementGatewayCertificateAuthoritySensitive =
 ///
 /// Manages an API Management Gateway Certificate Authority.
 final class AzurermApiManagementGatewayCertificateAuthority extends Resource {
-  static const String tfType =
-      'azurerm_api_management_gateway_certificate_authority';
-
   AzurermApiManagementGatewayCertificateAuthority(
     super.localName, {
     required TfArg<String> apiManagementId,
@@ -32,6 +29,9 @@ final class AzurermApiManagementGatewayCertificateAuthority extends Resource {
            'is_trusted': ?isTrusted,
          },
        );
+
+  static const String tfType =
+      'azurerm_api_management_gateway_certificate_authority';
 
   @override
   Set<String> get sensitiveFields =>

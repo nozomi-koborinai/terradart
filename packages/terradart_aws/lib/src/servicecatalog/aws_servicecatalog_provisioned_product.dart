@@ -442,8 +442,6 @@ final class ServicecatalogProvisionedProductMaxConcurrencyPercentage
 
 /// Factory wrapper for `aws_servicecatalog_provisioned_product`.
 final class AwsServicecatalogProvisionedProduct extends Resource {
-  static const String tfType = 'aws_servicecatalog_provisioned_product';
-
   AwsServicecatalogProvisionedProduct(
     super.localName, {
     ServicecatalogProvisionedProductAcceptLanguage? acceptLanguage,
@@ -488,6 +486,8 @@ final class AwsServicecatalogProvisionedProduct extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_servicecatalog_provisioned_product';
 
   @override
   Set<String> get sensitiveFields =>

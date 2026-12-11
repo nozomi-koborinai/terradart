@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../storage/azurerm_storage_account_static_website.dart';
+
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_account_static_website.dart';
 
 /// Sensitive field paths for `azurerm_storage_account_static_website`.
 const Set<String> _azurermStorageAccountStaticWebsiteSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_storage_account_static_website`.
 final class DataAzurermStorageAccountStaticWebsite extends Data {
-  static const String tfType = 'azurerm_storage_account_static_website';
-
   DataAzurermStorageAccountStaticWebsite(
     super.localName, {
     required RefTo<AzurermStorageAccount> storageAccountId,
@@ -22,6 +21,8 @@ final class DataAzurermStorageAccountStaticWebsite extends Data {
          argMap: {'storage_account_id': storageAccountId.encodeAs('id')},
        );
 
+  static const String tfType = 'azurerm_storage_account_static_website';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermStorageAccountStaticWebsiteSensitive;
@@ -29,7 +30,7 @@ final class DataAzurermStorageAccountStaticWebsite extends Data {
   /// A reference to the `azurerm_storage_account_static_website` this data source reads, for
   /// arguments typed `RefTo<AzurermStorageAccountStaticWebsite>`.
   RefTo<AzurermStorageAccountStaticWebsite> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermStorageAccountStaticWebsite>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -10,8 +10,6 @@ const Set<String> _googleLoggingProjectSettingsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleLoggingProjectSettings extends Data {
-  static const String tfType = 'google_logging_project_settings';
-
   DataGoogleLoggingProjectSettings(
     super.localName, {
     required TfArg<String> project,
@@ -19,6 +17,8 @@ final class DataGoogleLoggingProjectSettings extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'project': project});
+
+  static const String tfType = 'google_logging_project_settings';
 
   @override
   Set<String> get sensitiveFields => _googleLoggingProjectSettingsSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsOpensearchDomainPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_opensearch_domain_policy`.
 final class AwsOpensearchDomainPolicy extends Resource {
-  static const String tfType = 'aws_opensearch_domain_policy';
-
   AwsOpensearchDomainPolicy(
     super.localName, {
     required TfArg<String> accessPolicies,
@@ -26,6 +24,8 @@ final class AwsOpensearchDomainPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_opensearch_domain_policy';
 
   @override
   Set<String> get sensitiveFields => _awsOpensearchDomainPolicySensitive;

@@ -14,8 +14,6 @@ const Set<String> _googleTagsTagValueIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleTagsTagValueIamMember] for single-principal grants.
 final class GoogleTagsTagValueIamPolicy extends Resource {
-  static const String tfType = 'google_tags_tag_value_iam_policy';
-
   GoogleTagsTagValueIamPolicy(
     super.localName, {
     required RefTo<GoogleTagsTagValue> tagValue,
@@ -31,6 +29,8 @@ final class GoogleTagsTagValueIamPolicy extends Resource {
            'policy_data': policyData,
          },
        );
+
+  static const String tfType = 'google_tags_tag_value_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleTagsTagValueIamPolicySensitive;

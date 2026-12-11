@@ -168,8 +168,6 @@ final class DeveloperConnectInsightsConfigTargetProjects {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleDeveloperConnectInsightsConfig extends Resource {
-  static const String tfType = 'google_developer_connect_insights_config';
-
   GoogleDeveloperConnectInsightsConfig(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
@@ -200,6 +198,8 @@ final class GoogleDeveloperConnectInsightsConfig extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_developer_connect_insights_config';
 
   @override
   Set<String> get sensitiveFields =>

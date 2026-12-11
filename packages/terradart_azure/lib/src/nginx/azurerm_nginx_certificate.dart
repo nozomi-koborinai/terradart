@@ -7,8 +7,6 @@ const Set<String> _azurermNginxCertificateSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_nginx_certificate`.
 final class AzurermNginxCertificate extends Resource {
-  static const String tfType = 'azurerm_nginx_certificate';
-
   AzurermNginxCertificate(
     super.localName, {
     required TfArg<String> certificateVirtualPath,
@@ -30,6 +28,8 @@ final class AzurermNginxCertificate extends Resource {
            'nginx_deployment_id': nginxDeploymentId,
          },
        );
+
+  static const String tfType = 'azurerm_nginx_certificate';
 
   @override
   Set<String> get sensitiveFields => _azurermNginxCertificateSensitive;

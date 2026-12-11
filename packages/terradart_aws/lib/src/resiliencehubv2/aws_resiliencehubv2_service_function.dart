@@ -32,8 +32,6 @@ extension type const Resiliencehubv2ServiceFunctionCriticality._(
 
 /// Factory wrapper for `aws_resiliencehubv2_service_function`.
 final class AwsResiliencehubv2ServiceFunction extends Resource {
-  static const String tfType = 'aws_resiliencehubv2_service_function';
-
   AwsResiliencehubv2ServiceFunction(
     super.localName, {
     required Resiliencehubv2ServiceFunctionCriticality criticality,
@@ -55,6 +53,8 @@ final class AwsResiliencehubv2ServiceFunction extends Resource {
            'service_arn': serviceArn,
          },
        );
+
+  static const String tfType = 'aws_resiliencehubv2_service_function';
 
   @override
   Set<String> get sensitiveFields =>

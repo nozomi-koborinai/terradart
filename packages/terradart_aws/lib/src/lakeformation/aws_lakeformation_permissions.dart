@@ -614,8 +614,6 @@ final class LakeformationPermissionsTableWithColumns {
 
 /// Factory wrapper for `aws_lakeformation_permissions`.
 final class AwsLakeformationPermissions extends Resource {
-  static const String tfType = 'aws_lakeformation_permissions';
-
   AwsLakeformationPermissions(
     super.localName, {
     TfArg<String>? catalogId,
@@ -640,6 +638,8 @@ final class AwsLakeformationPermissions extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_lakeformation_permissions';
 
   @override
   Set<String> get sensitiveFields => _awsLakeformationPermissionsSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_flagship_apps`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareFlagshipAppsSensitive = <String>{};
 ///
 /// - `Flagship Read`
 final class DataCloudflareFlagshipApps extends Data {
-  static const String tfType = 'cloudflare_flagship_apps';
-
   DataCloudflareFlagshipApps(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -28,6 +27,8 @@ final class DataCloudflareFlagshipApps extends Data {
            'max_items': ?maxItems,
          },
        );
+
+  static const String tfType = 'cloudflare_flagship_apps';
 
   @override
   Set<String> get sensitiveFields => _cloudflareFlagshipAppsSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsPrometheusAlertManagerDefinitionSensitive = <String>{};
 
 /// Factory wrapper for `aws_prometheus_alert_manager_definition`.
 final class AwsPrometheusAlertManagerDefinition extends Resource {
-  static const String tfType = 'aws_prometheus_alert_manager_definition';
-
   AwsPrometheusAlertManagerDefinition(
     super.localName, {
     required TfArg<String> definition,
@@ -26,6 +24,8 @@ final class AwsPrometheusAlertManagerDefinition extends Resource {
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType = 'aws_prometheus_alert_manager_definition';
 
   @override
   Set<String> get sensitiveFields =>

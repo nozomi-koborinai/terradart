@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../oracle/google_oracle_database_exascale_db_storage_vault.dart';
 
 /// Sensitive field paths for `google_oracle_database_exascale_db_storage_vault`.
@@ -12,9 +13,6 @@ const Set<String> _googleOracleDatabaseExascaleDbStorageVaultSensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleOracleDatabaseExascaleDbStorageVault extends Data {
-  static const String tfType =
-      'google_oracle_database_exascale_db_storage_vault';
-
   DataGoogleOracleDatabaseExascaleDbStorageVault(
     super.localName, {
     required TfArg<String> exascaleDbStorageVaultId,
@@ -32,6 +30,9 @@ final class DataGoogleOracleDatabaseExascaleDbStorageVault extends Data {
          },
        );
 
+  static const String tfType =
+      'google_oracle_database_exascale_db_storage_vault';
+
   @override
   Set<String> get sensitiveFields =>
       _googleOracleDatabaseExascaleDbStorageVaultSensitive;
@@ -39,7 +40,7 @@ final class DataGoogleOracleDatabaseExascaleDbStorageVault extends Data {
   /// A reference to the `google_oracle_database_exascale_db_storage_vault` this data source reads, for
   /// arguments typed `RefTo<GoogleOracleDatabaseExascaleDbStorageVault>`.
   RefTo<GoogleOracleDatabaseExascaleDbStorageVault> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleOracleDatabaseExascaleDbStorageVault>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

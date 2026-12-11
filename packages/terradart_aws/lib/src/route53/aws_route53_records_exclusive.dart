@@ -458,8 +458,6 @@ final class Route53RecordsExclusiveResourceRecords {
 
 /// Factory wrapper for `aws_route53_records_exclusive`.
 final class AwsRoute53RecordsExclusive extends Resource {
-  static const String tfType = 'aws_route53_records_exclusive';
-
   AwsRoute53RecordsExclusive(
     super.localName, {
     required RefTo<AwsRoute53Zone> zoneId,
@@ -478,6 +476,8 @@ final class AwsRoute53RecordsExclusive extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_route53_records_exclusive';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53RecordsExclusiveSensitive;

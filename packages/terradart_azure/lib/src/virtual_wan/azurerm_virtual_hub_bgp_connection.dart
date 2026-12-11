@@ -9,8 +9,6 @@ const Set<String> _azurermVirtualHubBgpConnectionSensitive = <String>{};
 ///
 /// Manages a BGP Connection for a Virtual Hub.
 final class AzurermVirtualHubBgpConnection extends Resource {
-  static const String tfType = 'azurerm_virtual_hub_bgp_connection';
-
   AzurermVirtualHubBgpConnection(
     super.localName, {
     required TfArg<String> name,
@@ -32,6 +30,8 @@ final class AzurermVirtualHubBgpConnection extends Resource {
            'virtual_network_connection_id': ?virtualNetworkConnectionId,
          },
        );
+
+  static const String tfType = 'azurerm_virtual_hub_bgp_connection';
 
   @override
   Set<String> get sensitiveFields => _azurermVirtualHubBgpConnectionSensitive;

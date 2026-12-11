@@ -78,8 +78,6 @@ final class EmrSecurityConfigurationNamePrefix
 
 /// Factory wrapper for `aws_emr_security_configuration`.
 final class AwsEmrSecurityConfiguration extends Resource {
-  static const String tfType = 'aws_emr_security_configuration';
-
   AwsEmrSecurityConfiguration(
     super.localName, {
     required TfArg<String> configuration,
@@ -97,6 +95,8 @@ final class AwsEmrSecurityConfiguration extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_emr_security_configuration';
 
   @override
   Set<String> get sensitiveFields => _awsEmrSecurityConfigurationSensitive;

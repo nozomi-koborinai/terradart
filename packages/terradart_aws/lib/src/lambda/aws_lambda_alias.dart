@@ -24,8 +24,6 @@ final class LambdaAliasRoutingConfig {
 
 /// Factory wrapper for `aws_lambda_alias`.
 final class AwsLambdaAlias extends Resource {
-  static const String tfType = 'aws_lambda_alias';
-
   AwsLambdaAlias(
     super.localName, {
     TfArg<String>? description,
@@ -50,6 +48,8 @@ final class AwsLambdaAlias extends Resource {
              'routing_config': TfArg.literal(routingConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_lambda_alias';
 
   @override
   Set<String> get sensitiveFields => _awsLambdaAliasSensitive;

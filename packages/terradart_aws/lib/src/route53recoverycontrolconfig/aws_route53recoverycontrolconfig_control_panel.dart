@@ -8,8 +8,6 @@ const Set<String> _awsRoute53recoverycontrolconfigControlPanelSensitive =
 
 /// Factory wrapper for `aws_route53recoverycontrolconfig_control_panel`.
 final class AwsRoute53recoverycontrolconfigControlPanel extends Resource {
-  static const String tfType = 'aws_route53recoverycontrolconfig_control_panel';
-
   AwsRoute53recoverycontrolconfigControlPanel(
     super.localName, {
     required TfArg<String> clusterArn,
@@ -23,6 +21,8 @@ final class AwsRoute53recoverycontrolconfigControlPanel extends Resource {
          terraformType: tfType,
          argMap: {'cluster_arn': clusterArn, 'name': name, 'tags': ?tags},
        );
+
+  static const String tfType = 'aws_route53recoverycontrolconfig_control_panel';
 
   @override
   Set<String> get sensitiveFields =>

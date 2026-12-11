@@ -157,8 +157,6 @@ final class ShieldProtectionGroupScopeResourceType
 
 /// Factory wrapper for `aws_shield_protection_group`.
 final class AwsShieldProtectionGroup extends Resource {
-  static const String tfType = 'aws_shield_protection_group';
-
   AwsShieldProtectionGroup(
     super.localName, {
     required ShieldProtectionGroupAggregation aggregation,
@@ -180,6 +178,8 @@ final class AwsShieldProtectionGroup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_shield_protection_group';
 
   @override
   Set<String> get sensitiveFields => _awsShieldProtectionGroupSensitive;

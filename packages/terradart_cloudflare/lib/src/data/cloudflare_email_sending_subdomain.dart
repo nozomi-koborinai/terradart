@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../email/cloudflare_email_sending_subdomain.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -13,8 +14,6 @@ const Set<String> _cloudflareEmailSendingSubdomainSensitive = <String>{};
 ///
 /// - `Email Sending Read` - `Email Sending Write`
 final class DataCloudflareEmailSendingSubdomain extends Data {
-  static const String tfType = 'cloudflare_email_sending_subdomain';
-
   DataCloudflareEmailSendingSubdomain(
     super.localName, {
     required TfArg<String> subdomainId,
@@ -30,13 +29,15 @@ final class DataCloudflareEmailSendingSubdomain extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_email_sending_subdomain';
+
   @override
   Set<String> get sensitiveFields => _cloudflareEmailSendingSubdomainSensitive;
 
   /// A reference to the `cloudflare_email_sending_subdomain` this data source reads, for
   /// arguments typed `RefTo<CloudflareEmailSendingSubdomain>`.
   RefTo<CloudflareEmailSendingSubdomain> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareEmailSendingSubdomain>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

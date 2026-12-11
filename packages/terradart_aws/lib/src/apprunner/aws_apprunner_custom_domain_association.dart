@@ -7,8 +7,6 @@ const Set<String> _awsApprunnerCustomDomainAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_apprunner_custom_domain_association`.
 final class AwsApprunnerCustomDomainAssociation extends Resource {
-  static const String tfType = 'aws_apprunner_custom_domain_association';
-
   AwsApprunnerCustomDomainAssociation(
     super.localName, {
     required TfArg<String> domainName,
@@ -28,6 +26,8 @@ final class AwsApprunnerCustomDomainAssociation extends Resource {
            'service_arn': serviceArn,
          },
        );
+
+  static const String tfType = 'aws_apprunner_custom_domain_association';
 
   @override
   Set<String> get sensitiveFields =>

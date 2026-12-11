@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/google_compute_instance_group.dart';
 
 /// Sensitive field paths for `google_compute_instance_group`.
@@ -11,8 +12,6 @@ const Set<String> _googleComputeInstanceGroupSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeInstanceGroup extends Data {
-  static const String tfType = 'google_compute_instance_group';
-
   DataGoogleComputeInstanceGroup(
     super.localName, {
     TfArg<String>? name,
@@ -32,13 +31,15 @@ final class DataGoogleComputeInstanceGroup extends Data {
          },
        );
 
+  static const String tfType = 'google_compute_instance_group';
+
   @override
   Set<String> get sensitiveFields => _googleComputeInstanceGroupSensitive;
 
   /// A reference to the `google_compute_instance_group` this data source reads, for
   /// arguments typed `RefTo<GoogleComputeInstanceGroup>`.
   RefTo<GoogleComputeInstanceGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleComputeInstanceGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

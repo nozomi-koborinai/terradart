@@ -1320,8 +1320,6 @@ final class ArtifactRegistryRepositoryVulnerabilityScanningConfig {
 ///
 /// A repository for storing artifacts
 final class GoogleArtifactRegistryRepository extends Resource {
-  static const String tfType = 'google_artifact_registry_repository';
-
   GoogleArtifactRegistryRepository(
     super.localName, {
     required TfArg<String> repositoryId,
@@ -1373,6 +1371,8 @@ final class GoogleArtifactRegistryRepository extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_artifact_registry_repository';
 
   @override
   Set<String> get sensitiveFields => _googleArtifactRegistryRepositorySensitive;

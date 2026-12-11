@@ -11,8 +11,6 @@ const Set<String> _azurermApiManagementGroupUserSensitive = <String>{};
 ///
 /// Manages an API Management User Assignment to a Group.
 final class AzurermApiManagementGroupUser extends Resource {
-  static const String tfType = 'azurerm_api_management_group_user';
-
   AzurermApiManagementGroupUser(
     super.localName, {
     required TfArg<String> apiManagementName,
@@ -32,6 +30,8 @@ final class AzurermApiManagementGroupUser extends Resource {
            'user_id': userId,
          },
        );
+
+  static const String tfType = 'azurerm_api_management_group_user';
 
   @override
   Set<String> get sensitiveFields => _azurermApiManagementGroupUserSensitive;

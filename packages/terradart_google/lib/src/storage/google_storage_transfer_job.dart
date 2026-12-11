@@ -1140,8 +1140,6 @@ final class StorageTransferJobTransferManifest {
 /// );
 /// ```
 final class GoogleStorageTransferJob extends Resource {
-  static const String tfType = 'google_storage_transfer_job';
-
   GoogleStorageTransferJob(
     super.localName, {
     required TfArg<String> description,
@@ -1182,6 +1180,8 @@ final class GoogleStorageTransferJob extends Resource {
              'replication_spec': TfArg.literal(replicationSpec.encode()),
          },
        );
+
+  static const String tfType = 'google_storage_transfer_job';
 
   @override
   Set<String> get sensitiveFields => _googleStorageTransferJobSensitive;

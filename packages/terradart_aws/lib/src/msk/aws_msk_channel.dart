@@ -571,8 +571,6 @@ final class MskChannelRecordSchema {
 
 /// Factory wrapper for `aws_msk_channel`.
 final class AwsMskChannel extends Resource {
-  static const String tfType = 'aws_msk_channel';
-
   AwsMskChannel(
     super.localName, {
     required TfArg<String> channelName,
@@ -609,6 +607,8 @@ final class AwsMskChannel extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_msk_channel';
 
   @override
   Set<String> get sensitiveFields => _awsMskChannelSensitive;

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/azurerm_image.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -77,8 +78,6 @@ final class DataImageNameRegex extends DataImageName {
 ///
 /// Use this data source to access information about an existing Image.
 final class DataAzurermImage extends Data {
-  static const String tfType = 'azurerm_image';
-
   DataAzurermImage(
     super.localName, {
     required DataImageName name,
@@ -96,13 +95,14 @@ final class DataAzurermImage extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_image';
+
   @override
   Set<String> get sensitiveFields => _azurermImageSensitive;
 
   /// A reference to the `azurerm_image` this data source reads, for
   /// arguments typed `RefTo<AzurermImage>`.
-  RefTo<AzurermImage> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermImage> get ref => refAs<AzurermImage>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

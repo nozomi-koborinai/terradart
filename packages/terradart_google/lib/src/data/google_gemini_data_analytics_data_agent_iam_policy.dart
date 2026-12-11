@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../gemini/google_gemini_data_analytics_data_agent_iam_policy.dart';
 
 /// Sensitive field paths for `google_gemini_data_analytics_data_agent_iam_policy`.
@@ -12,9 +13,6 @@ const Set<String> _googleGeminiDataAnalyticsDataAgentIamPolicySensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleGeminiDataAnalyticsDataAgentIamPolicy extends Data {
-  static const String tfType =
-      'google_gemini_data_analytics_data_agent_iam_policy';
-
   DataGoogleGeminiDataAnalyticsDataAgentIamPolicy(
     super.localName, {
     required TfArg<String> dataAgentId,
@@ -32,6 +30,9 @@ final class DataGoogleGeminiDataAnalyticsDataAgentIamPolicy extends Data {
          },
        );
 
+  static const String tfType =
+      'google_gemini_data_analytics_data_agent_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleGeminiDataAnalyticsDataAgentIamPolicySensitive;
@@ -39,7 +40,7 @@ final class DataGoogleGeminiDataAnalyticsDataAgentIamPolicy extends Data {
   /// A reference to the `google_gemini_data_analytics_data_agent_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleGeminiDataAnalyticsDataAgentIamPolicy>`.
   RefTo<GoogleGeminiDataAnalyticsDataAgentIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleGeminiDataAnalyticsDataAgentIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

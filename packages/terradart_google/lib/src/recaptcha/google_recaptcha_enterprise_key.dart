@@ -356,8 +356,6 @@ final class RecaptchaEnterpriseKeyDefaultSettings {
 /// );
 /// ```
 final class GoogleRecaptchaEnterpriseKey extends Resource {
-  static const String tfType = 'google_recaptcha_enterprise_key';
-
   GoogleRecaptchaEnterpriseKey(
     super.localName, {
     required TfArg<String> displayName,
@@ -398,6 +396,8 @@ final class GoogleRecaptchaEnterpriseKey extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_recaptcha_enterprise_key';
 
   @override
   Set<String> get sensitiveFields => _googleRecaptchaEnterpriseKeySensitive;

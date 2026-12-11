@@ -14,8 +14,6 @@ const Set<String> _appwriteDocumentsdbIndexSensitive = <String>{};
 /// Creation is asynchronous; Terraform waits for the index to become available
 /// so a dependent resource is not handed one that is still building.
 final class AppwriteDocumentsdbIndex extends Resource {
-  static const String tfType = 'appwrite_documentsdb_index';
-
   AppwriteDocumentsdbIndex(
     super.localName, {
     required TfArg<List<String>> attributes,
@@ -43,6 +41,8 @@ final class AppwriteDocumentsdbIndex extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'appwrite_documentsdb_index';
 
   @override
   Set<String> get sensitiveFields => _appwriteDocumentsdbIndexSensitive;

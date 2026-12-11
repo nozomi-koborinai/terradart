@@ -54,8 +54,6 @@ extension type const FirebaseDatabaseInstanceType._(TfArg<String> _)
 ///
 /// A Firebase Realtime Database instance.
 final class GoogleFirebaseDatabaseInstance extends Resource {
-  static const String tfType = 'google_firebase_database_instance';
-
   GoogleFirebaseDatabaseInstance(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -79,6 +77,8 @@ final class GoogleFirebaseDatabaseInstance extends Resource {
            'type': ?type,
          },
        );
+
+  static const String tfType = 'google_firebase_database_instance';
 
   @override
   Set<String> get sensitiveFields => _googleFirebaseDatabaseInstanceSensitive;

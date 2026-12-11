@@ -10,8 +10,6 @@ const Set<String> _awsApigatewayv2VpcLinkSensitive = <String>{};
 
 /// Factory wrapper for `aws_apigatewayv2_vpc_link`.
 final class AwsApigatewayv2VpcLink extends Resource {
-  static const String tfType = 'aws_apigatewayv2_vpc_link';
-
   AwsApigatewayv2VpcLink(
     super.localName, {
     required TfArg<String> name,
@@ -33,6 +31,8 @@ final class AwsApigatewayv2VpcLink extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_apigatewayv2_vpc_link';
 
   @override
   Set<String> get sensitiveFields => _awsApigatewayv2VpcLinkSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ssmincidents/aws_ssmincidents_replication_set.dart';
 
 /// Sensitive field paths for `aws_ssmincidents_replication_set`.
@@ -8,8 +9,6 @@ const Set<String> _awsSsmincidentsReplicationSetSensitive = <String>{};
 
 /// Factory wrapper for `aws_ssmincidents_replication_set`.
 final class DataAwsSsmincidentsReplicationSet extends Data {
-  static const String tfType = 'aws_ssmincidents_replication_set';
-
   DataAwsSsmincidentsReplicationSet(
     super.localName, {
     TfArg<Map<String, String>>? tags,
@@ -18,13 +17,15 @@ final class DataAwsSsmincidentsReplicationSet extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'tags': ?tags});
 
+  static const String tfType = 'aws_ssmincidents_replication_set';
+
   @override
   Set<String> get sensitiveFields => _awsSsmincidentsReplicationSetSensitive;
 
   /// A reference to the `aws_ssmincidents_replication_set` this data source reads, for
   /// arguments typed `RefTo<AwsSsmincidentsReplicationSet>`.
   RefTo<AwsSsmincidentsReplicationSet> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsSsmincidentsReplicationSet>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

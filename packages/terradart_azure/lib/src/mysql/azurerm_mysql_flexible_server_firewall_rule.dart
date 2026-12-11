@@ -11,8 +11,6 @@ const Set<String> _azurermMysqlFlexibleServerFirewallRuleSensitive = <String>{};
 ///
 /// Manages a Firewall Rule for a MySQL Flexible Server.
 final class AzurermMysqlFlexibleServerFirewallRule extends Resource {
-  static const String tfType = 'azurerm_mysql_flexible_server_firewall_rule';
-
   AzurermMysqlFlexibleServerFirewallRule(
     super.localName, {
     required TfArg<String> endIpAddress,
@@ -34,6 +32,8 @@ final class AzurermMysqlFlexibleServerFirewallRule extends Resource {
            'start_ip_address': startIpAddress,
          },
        );
+
+  static const String tfType = 'azurerm_mysql_flexible_server_firewall_rule';
 
   @override
   Set<String> get sensitiveFields =>

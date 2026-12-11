@@ -7,8 +7,6 @@ const Set<String> _awsOrganizationsDelegatedServicesSensitive = <String>{};
 
 /// Factory wrapper for `aws_organizations_delegated_services`.
 final class DataAwsOrganizationsDelegatedServices extends Data {
-  static const String tfType = 'aws_organizations_delegated_services';
-
   DataAwsOrganizationsDelegatedServices(
     super.localName, {
     required TfArg<String> accountId,
@@ -16,6 +14,8 @@ final class DataAwsOrganizationsDelegatedServices extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'account_id': accountId});
+
+  static const String tfType = 'aws_organizations_delegated_services';
 
   @override
   Set<String> get sensitiveFields =>

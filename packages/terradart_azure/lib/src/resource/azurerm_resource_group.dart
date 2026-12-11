@@ -9,8 +9,6 @@ const Set<String> _azurermResourceGroupSensitive = <String>{};
 ///
 /// Manages a Resource Group.
 final class AzurermResourceGroup extends Resource {
-  static const String tfType = 'azurerm_resource_group';
-
   AzurermResourceGroup(
     super.localName, {
     required TfArg<String> location,
@@ -30,6 +28,8 @@ final class AzurermResourceGroup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_resource_group';
 
   @override
   Set<String> get sensitiveFields => _azurermResourceGroupSensitive;

@@ -25,8 +25,6 @@ final class DataEc2HostsFilter {
 
 /// Factory wrapper for `aws_ec2_hosts`.
 final class DataAwsEc2Hosts extends Data {
-  static const String tfType = 'aws_ec2_hosts';
-
   DataAwsEc2Hosts(
     super.localName, {
     TfArg<String>? outpostArn,
@@ -46,6 +44,8 @@ final class DataAwsEc2Hosts extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ec2_hosts';
 
   @override
   Set<String> get sensitiveFields => _awsEc2HostsSensitive;

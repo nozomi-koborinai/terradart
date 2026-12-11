@@ -43,8 +43,6 @@ final class UserGroupMembers {
 ///
 /// - `Account Settings Read` - `Account Settings Write` - `SCIM Provisioning`
 final class CloudflareUserGroupMembers extends Resource {
-  static const String tfType = 'cloudflare_user_group_members';
-
   CloudflareUserGroupMembers(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -70,6 +68,8 @@ final class CloudflareUserGroupMembers extends Resource {
            'members': TfArg.literal([for (final e in members) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_user_group_members';
 
   @override
   Set<String> get sensitiveFields => _cloudflareUserGroupMembersSensitive;

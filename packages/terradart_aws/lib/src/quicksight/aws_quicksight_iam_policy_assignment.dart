@@ -54,8 +54,6 @@ final class QuicksightIamPolicyAssignmentIdentities {
 
 /// Factory wrapper for `aws_quicksight_iam_policy_assignment`.
 final class AwsQuicksightIamPolicyAssignment extends Resource {
-  static const String tfType = 'aws_quicksight_iam_policy_assignment';
-
   AwsQuicksightIamPolicyAssignment(
     super.localName, {
     required TfArg<String> assignmentName,
@@ -84,6 +82,8 @@ final class AwsQuicksightIamPolicyAssignment extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_quicksight_iam_policy_assignment';
 
   @override
   Set<String> get sensitiveFields => _awsQuicksightIamPolicyAssignmentSensitive;

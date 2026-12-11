@@ -14,8 +14,6 @@ const Set<String> _azurermSiteRecoveryFabricSensitive = <String>{};
 /// serve as a container within an Azure region for other Site Recovery
 /// resources such as protection containers, protected items, network mappings.
 final class AzurermSiteRecoveryFabric extends Resource {
-  static const String tfType = 'azurerm_site_recovery_fabric';
-
   AzurermSiteRecoveryFabric(
     super.localName, {
     required TfArg<String> location,
@@ -35,6 +33,8 @@ final class AzurermSiteRecoveryFabric extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_site_recovery_fabric';
 
   @override
   Set<String> get sensitiveFields => _azurermSiteRecoveryFabricSensitive;

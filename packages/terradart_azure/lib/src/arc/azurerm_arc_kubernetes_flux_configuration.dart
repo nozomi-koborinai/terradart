@@ -610,8 +610,6 @@ final class ArcKubernetesFluxConfigurationKustomizations {
 
 /// Factory wrapper for `azurerm_arc_kubernetes_flux_configuration`.
 final class AzurermArcKubernetesFluxConfiguration extends Resource {
-  static const String tfType = 'azurerm_arc_kubernetes_flux_configuration';
-
   AzurermArcKubernetesFluxConfiguration(
     super.localName, {
     required TfArg<String> clusterId,
@@ -640,6 +638,8 @@ final class AzurermArcKubernetesFluxConfiguration extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'azurerm_arc_kubernetes_flux_configuration';
 
   @override
   Set<String> get sensitiveFields =>

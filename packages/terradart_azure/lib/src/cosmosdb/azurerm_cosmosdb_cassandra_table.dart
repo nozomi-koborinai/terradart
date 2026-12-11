@@ -113,8 +113,6 @@ final class CosmosdbCassandraTablePartitionKey {
 ///
 /// Manages a Cassandra Table within a Cosmos DB Cassandra Keyspace.
 final class AzurermCosmosdbCassandraTable extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_cassandra_table';
-
   AzurermCosmosdbCassandraTable(
     super.localName, {
     TfArg<num>? analyticalStorageTtl,
@@ -141,6 +139,8 @@ final class AzurermCosmosdbCassandraTable extends Resource {
            'schema': TfArg.literal(schema.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_cosmosdb_cassandra_table';
 
   @override
   Set<String> get sensitiveFields => _azurermCosmosdbCassandraTableSensitive;

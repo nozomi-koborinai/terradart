@@ -145,8 +145,6 @@ final class ZoneDnsSettingsSoa {
 /// - `DNS Read` - `DNS Write` - `Zone DNS Settings Read` - `Zone DNS Settings
 /// Write`
 final class CloudflareZoneDnsSettings extends Resource {
-  static const String tfType = 'cloudflare_zone_dns_settings';
-
   CloudflareZoneDnsSettings(
     super.localName, {
     TfArg<bool>? flattenAllCnames,
@@ -178,6 +176,8 @@ final class CloudflareZoneDnsSettings extends Resource {
            if (soa != null) 'soa': TfArg.literal(soa.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_zone_dns_settings';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZoneDnsSettingsSensitive;

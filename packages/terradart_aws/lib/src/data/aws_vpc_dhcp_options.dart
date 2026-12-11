@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_vpc_dhcp_options.dart';
 
 /// Sensitive field paths for `aws_vpc_dhcp_options`.
@@ -26,8 +27,6 @@ final class DataVpcDhcpOptionsFilter {
 
 /// Factory wrapper for `aws_vpc_dhcp_options`.
 final class DataAwsVpcDhcpOptions extends Data {
-  static const String tfType = 'aws_vpc_dhcp_options';
-
   DataAwsVpcDhcpOptions(
     super.localName, {
     TfArg<String>? dhcpOptionsId,
@@ -48,13 +47,14 @@ final class DataAwsVpcDhcpOptions extends Data {
          },
        );
 
+  static const String tfType = 'aws_vpc_dhcp_options';
+
   @override
   Set<String> get sensitiveFields => _awsVpcDhcpOptionsSensitive;
 
   /// A reference to the `aws_vpc_dhcp_options` this data source reads, for
   /// arguments typed `RefTo<AwsVpcDhcpOptions>`.
-  RefTo<AwsVpcDhcpOptions> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsVpcDhcpOptions> get ref => refAs<AwsVpcDhcpOptions>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

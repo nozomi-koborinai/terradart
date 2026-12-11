@@ -9,8 +9,6 @@ const Set<String> _azurermSynapseWorkspaceKeySensitive = <String>{};
 ///
 /// Manages Synapse Workspace keys.
 final class AzurermSynapseWorkspaceKey extends Resource {
-  static const String tfType = 'azurerm_synapse_workspace_key';
-
   AzurermSynapseWorkspaceKey(
     super.localName, {
     required TfArg<bool> active,
@@ -31,6 +29,8 @@ final class AzurermSynapseWorkspaceKey extends Resource {
            'synapse_workspace_id': synapseWorkspaceId,
          },
        );
+
+  static const String tfType = 'azurerm_synapse_workspace_key';
 
   @override
   Set<String> get sensitiveFields => _azurermSynapseWorkspaceKeySensitive;

@@ -173,8 +173,6 @@ extension type const GlueSecurityConfigurationS3EncryptionMode._(
 
 /// Factory wrapper for `aws_glue_security_configuration`.
 final class AwsGlueSecurityConfiguration extends Resource {
-  static const String tfType = 'aws_glue_security_configuration';
-
   AwsGlueSecurityConfiguration(
     super.localName, {
     required TfArg<String> name,
@@ -195,6 +193,8 @@ final class AwsGlueSecurityConfiguration extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'aws_glue_security_configuration';
 
   @override
   Set<String> get sensitiveFields => _awsGlueSecurityConfigurationSensitive;

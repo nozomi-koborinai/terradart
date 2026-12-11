@@ -7,8 +7,6 @@ const Set<String> _awsElasticBeanstalkSolutionStackSensitive = <String>{};
 
 /// Factory wrapper for `aws_elastic_beanstalk_solution_stack`.
 final class DataAwsElasticBeanstalkSolutionStack extends Data {
-  static const String tfType = 'aws_elastic_beanstalk_solution_stack';
-
   DataAwsElasticBeanstalkSolutionStack(
     super.localName, {
     TfArg<bool>? mostRecent,
@@ -25,6 +23,8 @@ final class DataAwsElasticBeanstalkSolutionStack extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_elastic_beanstalk_solution_stack';
 
   @override
   Set<String> get sensitiveFields => _awsElasticBeanstalkSolutionStackSensitive;

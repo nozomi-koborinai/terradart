@@ -157,8 +157,6 @@ final class MemcacheInstanceMemcacheParameters {
 /// );
 /// ```
 final class GoogleMemcacheInstance extends Resource {
-  static const String tfType = 'google_memcache_instance';
-
   GoogleMemcacheInstance(
     super.localName, {
     required TfArg<String> name,
@@ -196,6 +194,8 @@ final class GoogleMemcacheInstance extends Resource {
              'memcache_parameters': TfArg.literal(memcacheParameters.encode()),
          },
        );
+
+  static const String tfType = 'google_memcache_instance';
 
   @override
   Set<String> get sensitiveFields => _googleMemcacheInstanceSensitive;

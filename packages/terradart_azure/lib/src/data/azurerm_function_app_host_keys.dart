@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_function_app_host_keys`.
@@ -19,8 +20,6 @@ const Set<String> _azurermFunctionAppHostKeysSensitive = <String>{
 ///
 /// Use this data source to fetch the Host Keys of an existing Function App.
 final class DataAzurermFunctionAppHostKeys extends Data {
-  static const String tfType = 'azurerm_function_app_host_keys';
-
   DataAzurermFunctionAppHostKeys(
     super.localName, {
     required TfArg<String> name,
@@ -35,6 +34,8 @@ final class DataAzurermFunctionAppHostKeys extends Data {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_function_app_host_keys';
 
   @override
   Set<String> get sensitiveFields => _azurermFunctionAppHostKeysSensitive;

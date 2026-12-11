@@ -11,9 +11,6 @@ _azurermSystemCenterVirtualMachineManagerAvailabilitySetSensitive = <String>{};
 /// Factory wrapper for `azurerm_system_center_virtual_machine_manager_availability_set`.
 final class AzurermSystemCenterVirtualMachineManagerAvailabilitySet
     extends Resource {
-  static const String tfType =
-      'azurerm_system_center_virtual_machine_manager_availability_set';
-
   AzurermSystemCenterVirtualMachineManagerAvailabilitySet(
     super.localName, {
     required TfArg<String> customLocationId,
@@ -38,6 +35,9 @@ final class AzurermSystemCenterVirtualMachineManagerAvailabilitySet
            'tags': ?tags,
          },
        );
+
+  static const String tfType =
+      'azurerm_system_center_virtual_machine_manager_availability_set';
 
   @override
   Set<String> get sensitiveFields =>

@@ -279,9 +279,6 @@ final class NetworkfirewallTlsInspectionConfigurationServerCertificate {
 
 /// Factory wrapper for `aws_networkfirewall_tls_inspection_configuration`.
 final class AwsNetworkfirewallTlsInspectionConfiguration extends Resource {
-  static const String tfType =
-      'aws_networkfirewall_tls_inspection_configuration';
-
   AwsNetworkfirewallTlsInspectionConfiguration(
     super.localName, {
     TfArg<String>? description,
@@ -308,6 +305,9 @@ final class AwsNetworkfirewallTlsInspectionConfiguration extends Resource {
              ]),
          },
        );
+
+  static const String tfType =
+      'aws_networkfirewall_tls_inspection_configuration';
 
   @override
   Set<String> get sensitiveFields =>

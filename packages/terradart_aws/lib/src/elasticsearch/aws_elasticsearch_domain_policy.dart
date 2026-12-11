@@ -7,8 +7,6 @@ const Set<String> _awsElasticsearchDomainPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_elasticsearch_domain_policy`.
 final class AwsElasticsearchDomainPolicy extends Resource {
-  static const String tfType = 'aws_elasticsearch_domain_policy';
-
   AwsElasticsearchDomainPolicy(
     super.localName, {
     required TfArg<String> accessPolicies,
@@ -26,6 +24,8 @@ final class AwsElasticsearchDomainPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_elasticsearch_domain_policy';
 
   @override
   Set<String> get sensitiveFields => _awsElasticsearchDomainPolicySensitive;

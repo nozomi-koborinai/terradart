@@ -7,8 +7,6 @@ const Set<String> _awsRoute53ResolverDnssecConfigSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53_resolver_dnssec_config`.
 final class AwsRoute53ResolverDnssecConfig extends Resource {
-  static const String tfType = 'aws_route53_resolver_dnssec_config';
-
   AwsRoute53ResolverDnssecConfig(
     super.localName, {
     TfArg<String>? region,
@@ -21,6 +19,8 @@ final class AwsRoute53ResolverDnssecConfig extends Resource {
          terraformType: tfType,
          argMap: {'region': ?region, 'resource_id': resourceId},
        );
+
+  static const String tfType = 'aws_route53_resolver_dnssec_config';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53ResolverDnssecConfigSensitive;

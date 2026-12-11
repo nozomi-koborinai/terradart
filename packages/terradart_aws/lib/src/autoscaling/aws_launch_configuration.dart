@@ -327,8 +327,6 @@ final class LaunchConfigurationRootBlockDevice {
 
 /// Factory wrapper for `aws_launch_configuration`.
 final class AwsLaunchConfiguration extends Resource {
-  static const String tfType = 'aws_launch_configuration';
-
   AwsLaunchConfiguration(
     super.localName, {
     TfArg<bool>? associatePublicIpAddress,
@@ -382,6 +380,8 @@ final class AwsLaunchConfiguration extends Resource {
              'root_block_device': TfArg.literal(rootBlockDevice.encode()),
          },
        );
+
+  static const String tfType = 'aws_launch_configuration';
 
   @override
   Set<String> get sensitiveFields => _awsLaunchConfigurationSensitive;

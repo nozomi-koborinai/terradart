@@ -10,9 +10,6 @@ const Set<String> _azurermMssqlServerMicrosoftSupportAuditingPolicySensitive =
 ///
 /// Manages an MS SQL Server Microsoft Support Auditing Policy.
 final class AzurermMssqlServerMicrosoftSupportAuditingPolicy extends Resource {
-  static const String tfType =
-      'azurerm_mssql_server_microsoft_support_auditing_policy';
-
   AzurermMssqlServerMicrosoftSupportAuditingPolicy(
     super.localName, {
     TfArg<String>? blobStorageEndpoint,
@@ -36,6 +33,9 @@ final class AzurermMssqlServerMicrosoftSupportAuditingPolicy extends Resource {
            'storage_account_subscription_id': ?storageAccountSubscriptionId,
          },
        );
+
+  static const String tfType =
+      'azurerm_mssql_server_microsoft_support_auditing_policy';
 
   @override
   Set<String> get sensitiveFields =>

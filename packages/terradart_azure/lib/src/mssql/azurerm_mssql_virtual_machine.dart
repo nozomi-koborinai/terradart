@@ -611,8 +611,6 @@ final class MssqlVirtualMachineWsfcDomainCredential {
 ///
 /// Manages a Microsoft SQL Virtual Machine.
 final class AzurermMssqlVirtualMachine extends Resource {
-  static const String tfType = 'azurerm_mssql_virtual_machine';
-
   AzurermMssqlVirtualMachine(
     super.localName, {
     TfArg<bool>? rServicesEnabled,
@@ -667,6 +665,8 @@ final class AzurermMssqlVirtualMachine extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'azurerm_mssql_virtual_machine';
 
   @override
   Set<String> get sensitiveFields => _azurermMssqlVirtualMachineSensitive;

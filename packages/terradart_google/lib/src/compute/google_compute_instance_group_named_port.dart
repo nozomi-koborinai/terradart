@@ -18,8 +18,6 @@ const Set<String> _googleComputeInstanceGroupNamedPortSensitive = <String>{};
 /// pool's instance group URL) without rewriting the group's full
 /// `named_port` list. Useful when load balancers target a port by name.
 final class GoogleComputeInstanceGroupNamedPort extends Resource {
-  static const String tfType = 'google_compute_instance_group_named_port';
-
   GoogleComputeInstanceGroupNamedPort(
     super.localName, {
     required RefTo<GoogleComputeInstanceGroup> group,
@@ -43,6 +41,8 @@ final class GoogleComputeInstanceGroupNamedPort extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_instance_group_named_port';
 
   @override
   Set<String> get sensitiveFields =>

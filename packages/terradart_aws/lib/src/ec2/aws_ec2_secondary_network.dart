@@ -20,8 +20,6 @@ extension type const Ec2SecondaryNetworkType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ec2_secondary_network`.
 final class AwsEc2SecondaryNetwork extends Resource {
-  static const String tfType = 'aws_ec2_secondary_network';
-
   AwsEc2SecondaryNetwork(
     super.localName, {
     required TfArg<String> ipv4CidrBlock,
@@ -41,6 +39,8 @@ final class AwsEc2SecondaryNetwork extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_ec2_secondary_network';
 
   @override
   Set<String> get sensitiveFields => _awsEc2SecondaryNetworkSensitive;

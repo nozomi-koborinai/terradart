@@ -269,8 +269,6 @@ final class CloudwatchMetricStreamIncludeMetric {
 
 /// Factory wrapper for `aws_cloudwatch_metric_stream`.
 final class AwsCloudwatchMetricStream extends Resource {
-  static const String tfType = 'aws_cloudwatch_metric_stream';
-
   AwsCloudwatchMetricStream(
     super.localName, {
     required TfArg<String> firehoseArn,
@@ -304,6 +302,8 @@ final class AwsCloudwatchMetricStream extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_metric_stream';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchMetricStreamSensitive;

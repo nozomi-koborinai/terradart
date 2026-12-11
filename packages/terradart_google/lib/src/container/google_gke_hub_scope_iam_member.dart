@@ -35,8 +35,6 @@ final class GkeHubScopeIamMemberCondition {
 
 /// Factory wrapper for `google_gke_hub_scope_iam_member`.
 final class GoogleGkeHubScopeIamMember extends Resource {
-  static const String tfType = 'google_gke_hub_scope_iam_member';
-
   GoogleGkeHubScopeIamMember(
     super.localName, {
     required RefTo<GoogleGkeHubScope> scope,
@@ -59,6 +57,8 @@ final class GoogleGkeHubScopeIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_gke_hub_scope_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleGkeHubScopeIamMemberSensitive;

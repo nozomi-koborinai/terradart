@@ -10,8 +10,6 @@ const Set<String> _googleProjectAncestrySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleProjectAncestry extends Data {
-  static const String tfType = 'google_project_ancestry';
-
   DataGoogleProjectAncestry(
     super.localName, {
     TfArg<String>? project,
@@ -19,6 +17,8 @@ final class DataGoogleProjectAncestry extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'project': ?project});
+
+  static const String tfType = 'google_project_ancestry';
 
   @override
   Set<String> get sensitiveFields => _googleProjectAncestrySensitive;

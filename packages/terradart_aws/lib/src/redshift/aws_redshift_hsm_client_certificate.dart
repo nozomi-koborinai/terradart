@@ -7,8 +7,6 @@ const Set<String> _awsRedshiftHsmClientCertificateSensitive = <String>{};
 
 /// Factory wrapper for `aws_redshift_hsm_client_certificate`.
 final class AwsRedshiftHsmClientCertificate extends Resource {
-  static const String tfType = 'aws_redshift_hsm_client_certificate';
-
   AwsRedshiftHsmClientCertificate(
     super.localName, {
     required TfArg<String> hsmClientCertificateIdentifier,
@@ -26,6 +24,8 @@ final class AwsRedshiftHsmClientCertificate extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_redshift_hsm_client_certificate';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftHsmClientCertificateSensitive;

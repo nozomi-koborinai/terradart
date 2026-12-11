@@ -216,8 +216,6 @@ extension type const AutomationScheduleDay._(TfArg<String> _)
 ///
 /// Manages an Automation Schedule.
 final class AzurermAutomationSchedule extends Resource {
-  static const String tfType = 'azurerm_automation_schedule';
-
   AzurermAutomationSchedule(
     super.localName, {
     required TfArg<String> automationAccountName,
@@ -249,6 +247,8 @@ final class AzurermAutomationSchedule extends Resource {
            'timezone': ?timezone,
          },
        );
+
+  static const String tfType = 'azurerm_automation_schedule';
 
   @override
   Set<String> get sensitiveFields => _azurermAutomationScheduleSensitive;

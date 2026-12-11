@@ -313,8 +313,6 @@ final class ImagebuilderLifecyclePolicyRecipe {
 
 /// Factory wrapper for `aws_imagebuilder_lifecycle_policy`.
 final class AwsImagebuilderLifecyclePolicy extends Resource {
-  static const String tfType = 'aws_imagebuilder_lifecycle_policy';
-
   AwsImagebuilderLifecyclePolicy(
     super.localName, {
     TfArg<String>? description,
@@ -350,6 +348,8 @@ final class AwsImagebuilderLifecyclePolicy extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_imagebuilder_lifecycle_policy';
 
   @override
   Set<String> get sensitiveFields => _awsImagebuilderLifecyclePolicySensitive;

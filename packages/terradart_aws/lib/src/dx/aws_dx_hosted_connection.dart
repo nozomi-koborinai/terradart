@@ -7,8 +7,6 @@ const Set<String> _awsDxHostedConnectionSensitive = <String>{};
 
 /// Factory wrapper for `aws_dx_hosted_connection`.
 final class AwsDxHostedConnection extends Resource {
-  static const String tfType = 'aws_dx_hosted_connection';
-
   AwsDxHostedConnection(
     super.localName, {
     required TfArg<String> bandwidth,
@@ -30,6 +28,8 @@ final class AwsDxHostedConnection extends Resource {
            'vlan': vlan,
          },
        );
+
+  static const String tfType = 'aws_dx_hosted_connection';
 
   @override
   Set<String> get sensitiveFields => _awsDxHostedConnectionSensitive;

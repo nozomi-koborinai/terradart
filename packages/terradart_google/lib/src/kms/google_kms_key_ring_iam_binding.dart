@@ -40,8 +40,6 @@ final class KmsKeyRingIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleKmsKeyRingIamMember] for additive grants.
 final class GoogleKmsKeyRingIamBinding extends Resource {
-  static const String tfType = 'google_kms_key_ring_iam_binding';
-
   GoogleKmsKeyRingIamBinding(
     super.localName, {
     required RefTo<GoogleKmsKeyRing> keyRing,
@@ -62,6 +60,8 @@ final class GoogleKmsKeyRingIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_kms_key_ring_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleKmsKeyRingIamBindingSensitive;

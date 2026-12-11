@@ -83,8 +83,6 @@ extension type const RedshiftserverlessUsageLimitUsageType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_redshiftserverless_usage_limit`.
 final class AwsRedshiftserverlessUsageLimit extends Resource {
-  static const String tfType = 'aws_redshiftserverless_usage_limit';
-
   AwsRedshiftserverlessUsageLimit(
     super.localName, {
     required TfArg<num> amount,
@@ -108,6 +106,8 @@ final class AwsRedshiftserverlessUsageLimit extends Resource {
            'usage_type': usageType,
          },
        );
+
+  static const String tfType = 'aws_redshiftserverless_usage_limit';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftserverlessUsageLimitSensitive;

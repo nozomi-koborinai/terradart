@@ -656,8 +656,6 @@ extension type const ProjectAccessApprovalSettingsEnrollmentLevel._(
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleProjectAccessApprovalSettings extends Resource {
-  static const String tfType = 'google_project_access_approval_settings';
-
   GoogleProjectAccessApprovalSettings(
     super.localName, {
     TfArg<String>? activeKeyVersion,
@@ -684,6 +682,8 @@ final class GoogleProjectAccessApprovalSettings extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'google_project_access_approval_settings';
 
   @override
   Set<String> get sensitiveFields =>

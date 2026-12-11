@@ -79,8 +79,6 @@ extension type const SagemakerImageVersionVendorGuidance._(TfArg<String> _)
 
 /// Factory wrapper for `aws_sagemaker_image_version`.
 final class AwsSagemakerImageVersion extends Resource {
-  static const String tfType = 'aws_sagemaker_image_version';
-
   AwsSagemakerImageVersion(
     super.localName, {
     TfArg<List<String>>? aliases,
@@ -114,6 +112,8 @@ final class AwsSagemakerImageVersion extends Resource {
            'vendor_guidance': ?vendorGuidance,
          },
        );
+
+  static const String tfType = 'aws_sagemaker_image_version';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerImageVersionSensitive;

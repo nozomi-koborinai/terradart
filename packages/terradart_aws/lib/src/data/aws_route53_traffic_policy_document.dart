@@ -280,8 +280,6 @@ final class DataRoute53TrafficPolicyDocumentSecondary {
 
 /// Factory wrapper for `aws_route53_traffic_policy_document`.
 final class DataAwsRoute53TrafficPolicyDocument extends Data {
-  static const String tfType = 'aws_route53_traffic_policy_document';
-
   DataAwsRoute53TrafficPolicyDocument(
     super.localName, {
     TfArg<String>? recordType,
@@ -306,6 +304,8 @@ final class DataAwsRoute53TrafficPolicyDocument extends Data {
              'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_route53_traffic_policy_document';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53TrafficPolicyDocumentSensitive;

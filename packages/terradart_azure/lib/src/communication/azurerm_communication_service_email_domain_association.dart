@@ -8,9 +8,6 @@ const Set<String> _azurermCommunicationServiceEmailDomainAssociationSensitive =
 
 /// Factory wrapper for `azurerm_communication_service_email_domain_association`.
 final class AzurermCommunicationServiceEmailDomainAssociation extends Resource {
-  static const String tfType =
-      'azurerm_communication_service_email_domain_association';
-
   AzurermCommunicationServiceEmailDomainAssociation(
     super.localName, {
     required TfArg<String> communicationServiceId,
@@ -26,6 +23,9 @@ final class AzurermCommunicationServiceEmailDomainAssociation extends Resource {
            'email_service_domain_id': emailServiceDomainId,
          },
        );
+
+  static const String tfType =
+      'azurerm_communication_service_email_domain_association';
 
   @override
   Set<String> get sensitiveFields =>

@@ -13,8 +13,6 @@ const Set<String> _azurermIothubDpsCertificateSensitive = <String>{
 ///
 /// Manages an IotHub Device Provisioning Service Certificate.
 final class AzurermIothubDpsCertificate extends Resource {
-  static const String tfType = 'azurerm_iothub_dps_certificate';
-
   AzurermIothubDpsCertificate(
     super.localName, {
     required Sensitive<String> certificateContent,
@@ -36,6 +34,8 @@ final class AzurermIothubDpsCertificate extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_iothub_dps_certificate';
 
   @override
   Set<String> get sensitiveFields => _azurermIothubDpsCertificateSensitive;

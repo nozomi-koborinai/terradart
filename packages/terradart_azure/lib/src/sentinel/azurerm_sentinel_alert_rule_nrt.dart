@@ -572,8 +572,6 @@ final class SentinelAlertRuleNrtSentinelEntityMapping {
 ///
 /// Manages a Sentinel NRT Alert Rule.
 final class AzurermSentinelAlertRuleNrt extends Resource {
-  static const String tfType = 'azurerm_sentinel_alert_rule_nrt';
-
   AzurermSentinelAlertRuleNrt(
     super.localName, {
     TfArg<String>? alertRuleTemplateGuid,
@@ -632,6 +630,8 @@ final class AzurermSentinelAlertRuleNrt extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_sentinel_alert_rule_nrt';
 
   @override
   Set<String> get sensitiveFields => _azurermSentinelAlertRuleNrtSensitive;

@@ -15,8 +15,6 @@ const Set<String> _googleComputeMachineImageIamPolicySensitive = <String>{};
 /// Overwrites every role binding on the resource. Prefer
 /// [GoogleComputeMachineImageIamMember] for additive grants.
 final class GoogleComputeMachineImageIamPolicy extends Resource {
-  static const String tfType = 'google_compute_machine_image_iam_policy';
-
   GoogleComputeMachineImageIamPolicy(
     super.localName, {
     required RefTo<GoogleComputeMachineImage> machineImage,
@@ -34,6 +32,8 @@ final class GoogleComputeMachineImageIamPolicy extends Resource {
            'project': ?(project ?? machineImage.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_compute_machine_image_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

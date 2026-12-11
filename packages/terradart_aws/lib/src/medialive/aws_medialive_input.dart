@@ -140,8 +140,6 @@ final class MedialiveInputVpc {
 
 /// Factory wrapper for `aws_medialive_input`.
 final class AwsMedialiveInput extends Resource {
-  static const String tfType = 'aws_medialive_input';
-
   AwsMedialiveInput(
     super.localName, {
     TfArg<List<String>>? inputSecurityGroups,
@@ -185,6 +183,8 @@ final class AwsMedialiveInput extends Resource {
            if (vpc != null) 'vpc': TfArg.literal(vpc.encode()),
          },
        );
+
+  static const String tfType = 'aws_medialive_input';
 
   @override
   Set<String> get sensitiveFields => _awsMedialiveInputSensitive;

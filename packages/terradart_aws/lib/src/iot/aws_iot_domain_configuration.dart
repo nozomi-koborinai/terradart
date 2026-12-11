@@ -151,8 +151,6 @@ final class IotDomainConfigurationTlsConfig {
 
 /// Factory wrapper for `aws_iot_domain_configuration`.
 final class AwsIotDomainConfiguration extends Resource {
-  static const String tfType = 'aws_iot_domain_configuration';
-
   AwsIotDomainConfiguration(
     super.localName, {
     IotDomainConfigurationApplicationProtocol? applicationProtocol,
@@ -190,6 +188,8 @@ final class AwsIotDomainConfiguration extends Resource {
              'tls_config': TfArg.literal(tlsConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_iot_domain_configuration';
 
   @override
   Set<String> get sensitiveFields => _awsIotDomainConfigurationSensitive;

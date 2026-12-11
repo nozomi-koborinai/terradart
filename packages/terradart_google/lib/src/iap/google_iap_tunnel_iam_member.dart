@@ -34,8 +34,6 @@ final class IapTunnelIamMemberCondition {
 
 /// Factory wrapper for `google_iap_tunnel_iam_member`.
 final class GoogleIapTunnelIamMember extends Resource {
-  static const String tfType = 'google_iap_tunnel_iam_member';
-
   GoogleIapTunnelIamMember(
     super.localName, {
     required TfArg<String> role,
@@ -56,6 +54,8 @@ final class GoogleIapTunnelIamMember extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iap_tunnel_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleIapTunnelIamMemberSensitive;

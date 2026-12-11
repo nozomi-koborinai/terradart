@@ -703,8 +703,6 @@ extension type const AutoscalingplansScalingPlanPredefinedScalingMetricType._(
 
 /// Factory wrapper for `aws_autoscalingplans_scaling_plan`.
 final class AwsAutoscalingplansScalingPlan extends Resource {
-  static const String tfType = 'aws_autoscalingplans_scaling_plan';
-
   AwsAutoscalingplansScalingPlan(
     super.localName, {
     required TfArg<String> name,
@@ -727,6 +725,8 @@ final class AwsAutoscalingplansScalingPlan extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'aws_autoscalingplans_scaling_plan';
 
   @override
   Set<String> get sensitiveFields => _awsAutoscalingplansScalingPlanSensitive;

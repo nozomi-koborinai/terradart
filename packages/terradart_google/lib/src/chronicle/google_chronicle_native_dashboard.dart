@@ -352,8 +352,6 @@ final class ChronicleNativeDashboardChartLayout {
 ///
 /// Pair with [GoogleChronicleDashboardChart] — charts reference [name].
 final class GoogleChronicleNativeDashboard extends Resource {
-  static const String tfType = 'google_chronicle_native_dashboard';
-
   GoogleChronicleNativeDashboard(
     super.localName, {
     required TfArg<String> location,
@@ -391,6 +389,8 @@ final class GoogleChronicleNativeDashboard extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_native_dashboard';
 
   @override
   Set<String> get sensitiveFields => _googleChronicleNativeDashboardSensitive;

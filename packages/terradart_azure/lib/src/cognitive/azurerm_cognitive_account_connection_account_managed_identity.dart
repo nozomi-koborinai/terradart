@@ -44,9 +44,6 @@ extension type const CognitiveAccountConnectionAccountManagedIdentityCategory._(
 /// Factory wrapper for `azurerm_cognitive_account_connection_account_managed_identity`.
 final class AzurermCognitiveAccountConnectionAccountManagedIdentity
     extends Resource {
-  static const String tfType =
-      'azurerm_cognitive_account_connection_account_managed_identity';
-
   AzurermCognitiveAccountConnectionAccountManagedIdentity(
     super.localName, {
     required CognitiveAccountConnectionAccountManagedIdentityCategory category,
@@ -68,6 +65,9 @@ final class AzurermCognitiveAccountConnectionAccountManagedIdentity
            'target': target,
          },
        );
+
+  static const String tfType =
+      'azurerm_cognitive_account_connection_account_managed_identity';
 
   @override
   Set<String> get sensitiveFields =>

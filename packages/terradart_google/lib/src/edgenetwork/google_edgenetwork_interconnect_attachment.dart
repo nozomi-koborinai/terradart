@@ -26,8 +26,6 @@ const Set<String> _googleEdgenetworkInterconnectAttachmentSensitive =
 /// Enable `edgenetwork.googleapis.com` via [GoogleProjectService] before
 /// apply. [interconnect] and [network] are parent resource names.
 final class GoogleEdgenetworkInterconnectAttachment extends Resource {
-  static const String tfType = 'google_edgenetwork_interconnect_attachment';
-
   GoogleEdgenetworkInterconnectAttachment(
     super.localName, {
     required TfArg<String> interconnectAttachmentId,
@@ -61,6 +59,8 @@ final class GoogleEdgenetworkInterconnectAttachment extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_edgenetwork_interconnect_attachment';
 
   @override
   Set<String> get sensitiveFields =>

@@ -66,8 +66,6 @@ extension type const ServicecatalogConstraintType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_servicecatalog_constraint`.
 final class AwsServicecatalogConstraint extends Resource {
-  static const String tfType = 'aws_servicecatalog_constraint';
-
   AwsServicecatalogConstraint(
     super.localName, {
     ServicecatalogConstraintAcceptLanguage? acceptLanguage,
@@ -93,6 +91,8 @@ final class AwsServicecatalogConstraint extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'aws_servicecatalog_constraint';
 
   @override
   Set<String> get sensitiveFields => _awsServicecatalogConstraintSensitive;

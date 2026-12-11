@@ -289,8 +289,6 @@ final class AccessanalyzerAnalyzerExclusion {
 
 /// Factory wrapper for `aws_accessanalyzer_analyzer`.
 final class AwsAccessanalyzerAnalyzer extends Resource {
-  static const String tfType = 'aws_accessanalyzer_analyzer';
-
   AwsAccessanalyzerAnalyzer(
     super.localName, {
     required TfArg<String> analyzerName,
@@ -313,6 +311,8 @@ final class AwsAccessanalyzerAnalyzer extends Resource {
              'configuration': TfArg.literal(configuration.encode()),
          },
        );
+
+  static const String tfType = 'aws_accessanalyzer_analyzer';
 
   @override
   Set<String> get sensitiveFields => _awsAccessanalyzerAnalyzerSensitive;

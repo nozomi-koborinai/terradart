@@ -13,8 +13,6 @@ const Set<String> _azurermNetworkSecurityGroupSensitive = <String>{};
 /// Rules. Network Security Groups enable inbound or outbound traffic to be
 /// enabled or denied.
 final class AzurermNetworkSecurityGroup extends Resource {
-  static const String tfType = 'azurerm_network_security_group';
-
   AzurermNetworkSecurityGroup(
     super.localName, {
     required TfArg<String> location,
@@ -36,6 +34,8 @@ final class AzurermNetworkSecurityGroup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_network_security_group';
 
   @override
   Set<String> get sensitiveFields => _azurermNetworkSecurityGroupSensitive;

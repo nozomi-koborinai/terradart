@@ -330,8 +330,6 @@ final class ApihubPluginHostingService {
 /// not standalone-project applyable on `terradart-validate`. **Never**
 /// wire into apply-smoke.
 final class GoogleApihubPlugin extends Resource {
-  static const String tfType = 'google_apihub_plugin';
-
   GoogleApihubPlugin(
     super.localName, {
     required TfArg<String> location,
@@ -371,6 +369,8 @@ final class GoogleApihubPlugin extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_apihub_plugin';
 
   @override
   Set<String> get sensitiveFields => _googleApihubPluginSensitive;

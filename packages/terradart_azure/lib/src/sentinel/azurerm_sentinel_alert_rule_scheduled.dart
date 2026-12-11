@@ -644,8 +644,6 @@ final class SentinelAlertRuleScheduledSentinelEntityMapping {
 ///
 /// Manages a Sentinel Scheduled Alert Rule.
 final class AzurermSentinelAlertRuleScheduled extends Resource {
-  static const String tfType = 'azurerm_sentinel_alert_rule_scheduled';
-
   AzurermSentinelAlertRuleScheduled(
     super.localName, {
     TfArg<String>? alertRuleTemplateGuid,
@@ -714,6 +712,8 @@ final class AzurermSentinelAlertRuleScheduled extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_sentinel_alert_rule_scheduled';
 
   @override
   Set<String> get sensitiveFields =>

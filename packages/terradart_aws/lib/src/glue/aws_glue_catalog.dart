@@ -242,8 +242,6 @@ final class GlueCatalogTargetRedshiftCatalog {
 
 /// Factory wrapper for `aws_glue_catalog`.
 final class AwsGlueCatalog extends Resource {
-  static const String tfType = 'aws_glue_catalog';
-
   AwsGlueCatalog(
     super.localName, {
     GlueCatalogAllowFullTableExternalDataAccess?
@@ -300,6 +298,8 @@ final class AwsGlueCatalog extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_glue_catalog';
 
   @override
   Set<String> get sensitiveFields => _awsGlueCatalogSensitive;

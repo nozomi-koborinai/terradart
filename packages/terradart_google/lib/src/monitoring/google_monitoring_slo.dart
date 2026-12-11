@@ -866,8 +866,6 @@ final class MonitoringSloMetricSumInRange {
 /// );
 /// ```
 final class GoogleMonitoringSlo extends Resource {
-  static const String tfType = 'google_monitoring_slo';
-
   GoogleMonitoringSlo(
     super.localName, {
     required TfArg<String> service,
@@ -895,6 +893,8 @@ final class GoogleMonitoringSlo extends Resource {
            ...sli.argMap,
          },
        );
+
+  static const String tfType = 'google_monitoring_slo';
 
   @override
   Set<String> get sensitiveFields => _googleMonitoringSloSensitive;

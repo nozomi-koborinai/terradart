@@ -13,8 +13,6 @@ const Set<String> _cloudflarePagesDomainSensitive = <String>{};
 ///
 /// - `Pages Metadata Read` - `Pages Read` - `Pages Write`
 final class CloudflarePagesDomain extends Resource {
-  static const String tfType = 'cloudflare_pages_domain';
-
   CloudflarePagesDomain(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -32,6 +30,8 @@ final class CloudflarePagesDomain extends Resource {
            'project_name': projectName,
          },
        );
+
+  static const String tfType = 'cloudflare_pages_domain';
 
   @override
   Set<String> get sensitiveFields => _cloudflarePagesDomainSensitive;

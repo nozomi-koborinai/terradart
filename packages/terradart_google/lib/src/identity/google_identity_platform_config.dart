@@ -474,8 +474,6 @@ final class IdentityPlatformConfigAllowlistOnly {
 /// (`sign_in`, `mfa`, `sms_region_config`, …) are omitted from this thin
 /// surface; extend the override when a Wave needs typed Auth settings.
 final class GoogleIdentityPlatformConfig extends Resource {
-  static const String tfType = 'google_identity_platform_config';
-
   GoogleIdentityPlatformConfig(
     super.localName, {
     TfArg<List<String>>? authorizedDomains,
@@ -513,6 +511,8 @@ final class GoogleIdentityPlatformConfig extends Resource {
              'sms_region_config': TfArg.literal(smsRegionConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_identity_platform_config';
 
   @override
   Set<String> get sensitiveFields => _googleIdentityPlatformConfigSensitive;

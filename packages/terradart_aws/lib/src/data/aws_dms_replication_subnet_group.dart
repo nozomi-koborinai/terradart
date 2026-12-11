@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dms/aws_dms_replication_subnet_group.dart';
 
 /// Sensitive field paths for `aws_dms_replication_subnet_group`.
@@ -8,8 +9,6 @@ const Set<String> _awsDmsReplicationSubnetGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_dms_replication_subnet_group`.
 final class DataAwsDmsReplicationSubnetGroup extends Data {
-  static const String tfType = 'aws_dms_replication_subnet_group';
-
   DataAwsDmsReplicationSubnetGroup(
     super.localName, {
     TfArg<String>? region,
@@ -27,13 +26,15 @@ final class DataAwsDmsReplicationSubnetGroup extends Data {
          },
        );
 
+  static const String tfType = 'aws_dms_replication_subnet_group';
+
   @override
   Set<String> get sensitiveFields => _awsDmsReplicationSubnetGroupSensitive;
 
   /// A reference to the `aws_dms_replication_subnet_group` this data source reads, for
   /// arguments typed `RefTo<AwsDmsReplicationSubnetGroup>`.
   RefTo<AwsDmsReplicationSubnetGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsDmsReplicationSubnetGroup>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

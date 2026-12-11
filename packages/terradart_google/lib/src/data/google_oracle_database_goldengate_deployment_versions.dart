@@ -11,9 +11,6 @@ const Set<String> _googleOracleDatabaseGoldengateDeploymentVersionsSensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleOracleDatabaseGoldengateDeploymentVersions extends Data {
-  static const String tfType =
-      'google_oracle_database_goldengate_deployment_versions';
-
   DataGoogleOracleDatabaseGoldengateDeploymentVersions(
     super.localName, {
     required TfArg<String> location,
@@ -25,6 +22,9 @@ final class DataGoogleOracleDatabaseGoldengateDeploymentVersions extends Data {
          terraformType: tfType,
          argMap: {'location': location, 'project': ?project},
        );
+
+  static const String tfType =
+      'google_oracle_database_goldengate_deployment_versions';
 
   @override
   Set<String> get sensitiveFields =>

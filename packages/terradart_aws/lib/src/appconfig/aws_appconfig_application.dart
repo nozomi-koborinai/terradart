@@ -7,8 +7,6 @@ const Set<String> _awsAppconfigApplicationSensitive = <String>{};
 
 /// Factory wrapper for `aws_appconfig_application`.
 final class AwsAppconfigApplication extends Resource {
-  static const String tfType = 'aws_appconfig_application';
-
   AwsAppconfigApplication(
     super.localName, {
     TfArg<String>? description,
@@ -28,6 +26,8 @@ final class AwsAppconfigApplication extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_appconfig_application';
 
   @override
   Set<String> get sensitiveFields => _awsAppconfigApplicationSensitive;

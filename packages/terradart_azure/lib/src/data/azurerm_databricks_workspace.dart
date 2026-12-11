@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../databricks/azurerm_databricks_workspace.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermDatabricksWorkspaceSensitive = <String>{};
 /// Use this data source to access information about an existing Databricks
 /// Workspace.
 final class DataAzurermDatabricksWorkspace extends Data {
-  static const String tfType = 'azurerm_databricks_workspace';
-
   DataAzurermDatabricksWorkspace(
     super.localName, {
     required TfArg<String> name,
@@ -31,13 +30,15 @@ final class DataAzurermDatabricksWorkspace extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_databricks_workspace';
+
   @override
   Set<String> get sensitiveFields => _azurermDatabricksWorkspaceSensitive;
 
   /// A reference to the `azurerm_databricks_workspace` this data source reads, for
   /// arguments typed `RefTo<AzurermDatabricksWorkspace>`.
   RefTo<AzurermDatabricksWorkspace> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermDatabricksWorkspace>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

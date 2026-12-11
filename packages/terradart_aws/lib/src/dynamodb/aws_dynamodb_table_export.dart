@@ -111,8 +111,6 @@ extension type const DynamodbTableExportViewType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_dynamodb_table_export`.
 final class AwsDynamodbTableExport extends Resource {
-  static const String tfType = 'aws_dynamodb_table_export';
-
   AwsDynamodbTableExport(
     super.localName, {
     DynamodbTableExportFormat? exportFormat,
@@ -150,6 +148,8 @@ final class AwsDynamodbTableExport extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_dynamodb_table_export';
 
   @override
   Set<String> get sensitiveFields => _awsDynamodbTableExportSensitive;

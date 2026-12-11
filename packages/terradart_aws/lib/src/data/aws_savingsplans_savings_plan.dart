@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../savingsplans/aws_savingsplans_savings_plan.dart';
 
 /// Sensitive field paths for `aws_savingsplans_savings_plan`.
@@ -8,8 +9,6 @@ const Set<String> _awsSavingsplansSavingsPlanSensitive = <String>{};
 
 /// Factory wrapper for `aws_savingsplans_savings_plan`.
 final class DataAwsSavingsplansSavingsPlan extends Data {
-  static const String tfType = 'aws_savingsplans_savings_plan';
-
   DataAwsSavingsplansSavingsPlan(
     super.localName, {
     required TfArg<String> savingsPlanId,
@@ -18,13 +17,15 @@ final class DataAwsSavingsplansSavingsPlan extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'savings_plan_id': savingsPlanId});
 
+  static const String tfType = 'aws_savingsplans_savings_plan';
+
   @override
   Set<String> get sensitiveFields => _awsSavingsplansSavingsPlanSensitive;
 
   /// A reference to the `aws_savingsplans_savings_plan` this data source reads, for
   /// arguments typed `RefTo<AwsSavingsplansSavingsPlan>`.
   RefTo<AwsSavingsplansSavingsPlan> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsSavingsplansSavingsPlan>();
 
   /// Reference to `commitment` attribute.
   TfRef<String> get commitment => TfRef.attribute<String>(this, 'commitment');

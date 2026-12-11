@@ -40,8 +40,6 @@ final class IapAgentRegistryIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleIapAgentRegistryIamMember] for additive grants.
 final class GoogleIapAgentRegistryIamBinding extends Resource {
-  static const String tfType = 'google_iap_agent_registry_iam_binding';
-
   GoogleIapAgentRegistryIamBinding(
     super.localName, {
     required TfArg<String> location,
@@ -64,6 +62,8 @@ final class GoogleIapAgentRegistryIamBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iap_agent_registry_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleIapAgentRegistryIamBindingSensitive;

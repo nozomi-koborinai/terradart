@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_ami.dart';
 
 /// Sensitive field paths for `aws_ami`.
@@ -26,8 +27,6 @@ final class DataAmiFilter {
 
 /// Factory wrapper for `aws_ami`.
 final class DataAwsAmi extends Data {
-  static const String tfType = 'aws_ami';
-
   DataAwsAmi(
     super.localName, {
     TfArg<bool>? allowUnsafeFilter,
@@ -60,13 +59,14 @@ final class DataAwsAmi extends Data {
          },
        );
 
+  static const String tfType = 'aws_ami';
+
   @override
   Set<String> get sensitiveFields => _awsAmiSensitive;
 
   /// A reference to the `aws_ami` this data source reads, for
   /// arguments typed `RefTo<AwsAmi>`.
-  RefTo<AwsAmi> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsAmi> get ref => refAs<AwsAmi>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

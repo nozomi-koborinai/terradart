@@ -32,8 +32,6 @@ extension type const DxHostedTransitVirtualInterfaceAddressFamily._(
 
 /// Factory wrapper for `aws_dx_hosted_transit_virtual_interface`.
 final class AwsDxHostedTransitVirtualInterface extends Resource {
-  static const String tfType = 'aws_dx_hosted_transit_virtual_interface';
-
   AwsDxHostedTransitVirtualInterface(
     super.localName, {
     required DxHostedTransitVirtualInterfaceAddressFamily addressFamily,
@@ -71,6 +69,8 @@ final class AwsDxHostedTransitVirtualInterface extends Resource {
            'vlan': vlan,
          },
        );
+
+  static const String tfType = 'aws_dx_hosted_transit_virtual_interface';
 
   @override
   Set<String> get sensitiveFields =>

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../subscription/azurerm_subscription_template_deployment.dart';
 
 /// Sensitive field paths for `azurerm_subscription_template_deployment`.
@@ -11,8 +12,6 @@ const Set<String> _azurermSubscriptionTemplateDeploymentSensitive = <String>{};
 /// Use this data source to access information about an existing Subscription
 /// Template Deployment.
 final class DataAzurermSubscriptionTemplateDeployment extends Data {
-  static const String tfType = 'azurerm_subscription_template_deployment';
-
   DataAzurermSubscriptionTemplateDeployment(
     super.localName, {
     required TfArg<String> name,
@@ -21,6 +20,8 @@ final class DataAzurermSubscriptionTemplateDeployment extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name});
 
+  static const String tfType = 'azurerm_subscription_template_deployment';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermSubscriptionTemplateDeploymentSensitive;
@@ -28,7 +29,7 @@ final class DataAzurermSubscriptionTemplateDeployment extends Data {
   /// A reference to the `azurerm_subscription_template_deployment` this data source reads, for
   /// arguments typed `RefTo<AzurermSubscriptionTemplateDeployment>`.
   RefTo<AzurermSubscriptionTemplateDeployment> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermSubscriptionTemplateDeployment>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

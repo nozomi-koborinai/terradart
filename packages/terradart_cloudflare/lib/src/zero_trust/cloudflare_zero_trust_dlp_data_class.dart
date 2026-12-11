@@ -34,8 +34,6 @@ final class ZeroTrustDlpDataClassSensitivityLevels {
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustDlpDataClass extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_dlp_data_class';
-
   CloudflareZeroTrustDlpDataClass(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -61,6 +59,8 @@ final class CloudflareZeroTrustDlpDataClass extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_dlp_data_class';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustDlpDataClassSensitive;

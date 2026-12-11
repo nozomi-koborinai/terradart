@@ -7,8 +7,6 @@ const Set<String> _awsAppstreamFleetStackAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_appstream_fleet_stack_association`.
 final class AwsAppstreamFleetStackAssociation extends Resource {
-  static const String tfType = 'aws_appstream_fleet_stack_association';
-
   AwsAppstreamFleetStackAssociation(
     super.localName, {
     required TfArg<String> fleetName,
@@ -26,6 +24,8 @@ final class AwsAppstreamFleetStackAssociation extends Resource {
            'stack_name': stackName,
          },
        );
+
+  static const String tfType = 'aws_appstream_fleet_stack_association';
 
   @override
   Set<String> get sensitiveFields =>

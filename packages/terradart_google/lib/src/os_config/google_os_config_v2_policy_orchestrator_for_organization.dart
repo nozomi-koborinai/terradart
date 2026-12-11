@@ -1054,9 +1054,6 @@ final class OsConfigV2PolicyOrchestratorForOrganizationResourceHierarchySelector
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleOsConfigV2PolicyOrchestratorForOrganization extends Resource {
-  static const String tfType =
-      'google_os_config_v2_policy_orchestrator_for_organization';
-
   GoogleOsConfigV2PolicyOrchestratorForOrganization(
     super.localName, {
     required OsConfigV2PolicyOrchestratorForOrganizationAction action,
@@ -1091,6 +1088,9 @@ final class GoogleOsConfigV2PolicyOrchestratorForOrganization extends Resource {
              'orchestration_scope': TfArg.literal(orchestrationScope.encode()),
          },
        );
+
+  static const String tfType =
+      'google_os_config_v2_policy_orchestrator_for_organization';
 
   @override
   Set<String> get sensitiveFields =>

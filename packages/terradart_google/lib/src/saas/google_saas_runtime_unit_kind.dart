@@ -220,8 +220,6 @@ final class SaasRuntimeUnitKindOutputVariableMappings {
 /// Units that belong to the same UnitKind are managed together, follow the same
 /// release model, and are typically updated together through rollouts.
 final class GoogleSaasRuntimeUnitKind extends Resource {
-  static const String tfType = 'google_saas_runtime_unit_kind';
-
   GoogleSaasRuntimeUnitKind(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
@@ -273,6 +271,8 @@ final class GoogleSaasRuntimeUnitKind extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_saas_runtime_unit_kind';
 
   @override
   Set<String> get sensitiveFields => _googleSaasRuntimeUnitKindSensitive;

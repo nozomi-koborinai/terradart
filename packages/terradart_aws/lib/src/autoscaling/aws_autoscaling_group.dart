@@ -1576,8 +1576,6 @@ final class AutoscalingGroupInstanceReusePolicy {
 
 /// Factory wrapper for `aws_autoscaling_group`.
 final class AwsAutoscalingGroup extends Resource {
-  static const String tfType = 'aws_autoscaling_group';
-
   AwsAutoscalingGroup(
     super.localName, {
     AutoscalingGroupPlacement? placement,
@@ -1688,6 +1686,8 @@ final class AwsAutoscalingGroup extends Resource {
            if (warmPool != null) 'warm_pool': TfArg.literal(warmPool.encode()),
          },
        );
+
+  static const String tfType = 'aws_autoscaling_group';
 
   @override
   Set<String> get sensitiveFields => _awsAutoscalingGroupSensitive;

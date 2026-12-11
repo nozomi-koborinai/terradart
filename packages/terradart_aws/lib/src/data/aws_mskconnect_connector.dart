@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../mskconnect/aws_mskconnect_connector.dart';
 
 /// Sensitive field paths for `aws_mskconnect_connector`.
@@ -8,8 +9,6 @@ const Set<String> _awsMskconnectConnectorSensitive = <String>{};
 
 /// Factory wrapper for `aws_mskconnect_connector`.
 final class DataAwsMskconnectConnector extends Data {
-  static const String tfType = 'aws_mskconnect_connector';
-
   DataAwsMskconnectConnector(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsMskconnectConnector extends Data {
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_mskconnect_connector';
+
   @override
   Set<String> get sensitiveFields => _awsMskconnectConnectorSensitive;
 
   /// A reference to the `aws_mskconnect_connector` this data source reads, for
   /// arguments typed `RefTo<AwsMskconnectConnector>`.
-  RefTo<AwsMskconnectConnector> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsMskconnectConnector> get ref => refAs<AwsMskconnectConnector>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

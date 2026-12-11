@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../api_shield/cloudflare_schema_validation_operation_settings.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -15,9 +16,6 @@ const Set<String> _cloudflareSchemaValidationOperationSettingsSensitive =
 /// - `Account API Gateway` - `Account API Gateway Read` - `Domain API Gateway`
 /// - `Domain API Gateway Read`
 final class DataCloudflareSchemaValidationOperationSettings extends Data {
-  static const String tfType =
-      'cloudflare_schema_validation_operation_settings';
-
   DataCloudflareSchemaValidationOperationSettings(
     super.localName, {
     required TfArg<String> operationId,
@@ -33,6 +31,9 @@ final class DataCloudflareSchemaValidationOperationSettings extends Data {
          },
        );
 
+  static const String tfType =
+      'cloudflare_schema_validation_operation_settings';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareSchemaValidationOperationSettingsSensitive;
@@ -40,7 +41,7 @@ final class DataCloudflareSchemaValidationOperationSettings extends Data {
   /// A reference to the `cloudflare_schema_validation_operation_settings` this data source reads, for
   /// arguments typed `RefTo<CloudflareSchemaValidationOperationSettings>`.
   RefTo<CloudflareSchemaValidationOperationSettings> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareSchemaValidationOperationSettings>();
 
   /// Reference to `mitigation_action` attribute.
   TfRef<String> get mitigationAction =>

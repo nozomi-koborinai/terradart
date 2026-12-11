@@ -38,8 +38,6 @@ const Set<String> _googleWorkloadIdentityServiceAgentSensitive = <String>{};
 /// );
 /// ```
 final class GoogleWorkloadIdentityServiceAgent extends Resource {
-  static const String tfType = 'google_workload_identity_service_agent';
-
   GoogleWorkloadIdentityServiceAgent(
     super.localName, {
     required TfArg<String> parent,
@@ -48,6 +46,8 @@ final class GoogleWorkloadIdentityServiceAgent extends Resource {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'parent': parent});
+
+  static const String tfType = 'google_workload_identity_service_agent';
 
   @override
   Set<String> get sensitiveFields =>

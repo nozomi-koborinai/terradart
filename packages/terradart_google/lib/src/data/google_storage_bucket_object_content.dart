@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
 /// Sensitive field paths for `google_storage_bucket_object_content`.
@@ -11,8 +12,6 @@ const Set<String> _googleStorageBucketObjectContentSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleStorageBucketObjectContent extends Data {
-  static const String tfType = 'google_storage_bucket_object_content';
-
   DataGoogleStorageBucketObjectContent(
     super.localName, {
     required RefTo<GoogleStorageBucket> bucket,
@@ -29,6 +28,8 @@ final class DataGoogleStorageBucketObjectContent extends Data {
            'name': name,
          },
        );
+
+  static const String tfType = 'google_storage_bucket_object_content';
 
   @override
   Set<String> get sensitiveFields => _googleStorageBucketObjectContentSensitive;

@@ -59,8 +59,6 @@ extension type const MonitorPrivateLinkScopeQueryAccessMode._(TfArg<String> _)
 ///
 /// Manages an Azure Monitor Private Link Scope.
 final class AzurermMonitorPrivateLinkScope extends Resource {
-  static const String tfType = 'azurerm_monitor_private_link_scope';
-
   AzurermMonitorPrivateLinkScope(
     super.localName, {
     MonitorPrivateLinkScopeIngestionAccessMode? ingestionAccessMode,
@@ -82,6 +80,8 @@ final class AzurermMonitorPrivateLinkScope extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_monitor_private_link_scope';
 
   @override
   Set<String> get sensitiveFields => _azurermMonitorPrivateLinkScopeSensitive;

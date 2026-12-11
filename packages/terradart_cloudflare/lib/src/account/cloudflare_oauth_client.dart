@@ -88,8 +88,6 @@ extension type const OauthClientVisibility._(TfArg<String> _)
 ///
 /// - `OAuth Client Read` - `OAuth Client Write`
 final class CloudflareOauthClient extends Resource {
-  static const String tfType = 'cloudflare_oauth_client';
-
   CloudflareOauthClient(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -133,6 +131,8 @@ final class CloudflareOauthClient extends Resource {
            'visibility': ?visibility,
          },
        );
+
+  static const String tfType = 'cloudflare_oauth_client';
 
   @override
   Set<String> get sensitiveFields => _cloudflareOauthClientSensitive;

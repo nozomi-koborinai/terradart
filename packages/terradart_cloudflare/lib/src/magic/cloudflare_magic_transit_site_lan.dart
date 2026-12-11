@@ -204,8 +204,6 @@ extension type const MagicTransitSiteLanType._(TfArg<String> _)
 /// - `Magic Transit Read` - `Magic Transit Write` - `Magic WAN Read` - `Magic
 /// WAN Write`
 final class CloudflareMagicTransitSiteLan extends Resource {
-  static const String tfType = 'cloudflare_magic_transit_site_lan';
-
   CloudflareMagicTransitSiteLan(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -250,6 +248,8 @@ final class CloudflareMagicTransitSiteLan extends Resource {
              'static_addressing': TfArg.literal(staticAddressing.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_magic_transit_site_lan';
 
   @override
   Set<String> get sensitiveFields => _cloudflareMagicTransitSiteLanSensitive;

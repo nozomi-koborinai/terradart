@@ -7,8 +7,6 @@ const Set<String> _awsOutpostsAssetsSensitive = <String>{};
 
 /// Factory wrapper for `aws_outposts_assets`.
 final class DataAwsOutpostsAssets extends Data {
-  static const String tfType = 'aws_outposts_assets';
-
   DataAwsOutpostsAssets(
     super.localName, {
     required TfArg<String> arn,
@@ -27,6 +25,8 @@ final class DataAwsOutpostsAssets extends Data {
            'status_id_filter': ?statusIdFilter,
          },
        );
+
+  static const String tfType = 'aws_outposts_assets';
 
   @override
   Set<String> get sensitiveFields => _awsOutpostsAssetsSensitive;

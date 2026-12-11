@@ -21,8 +21,6 @@ const Set<String> _googlePubsubLiteReservationSensitive = <String>{};
 /// Enable `pubsublite.googleapis.com` via [GoogleProjectService] before
 /// apply. [throughputCapacity] is required (MiB/s units per product docs).
 final class GooglePubsubLiteReservation extends Resource {
-  static const String tfType = 'google_pubsub_lite_reservation';
-
   GooglePubsubLiteReservation(
     super.localName, {
     required TfArg<String> name,
@@ -44,6 +42,8 @@ final class GooglePubsubLiteReservation extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_pubsub_lite_reservation';
 
   @override
   Set<String> get sensitiveFields => _googlePubsubLiteReservationSensitive;

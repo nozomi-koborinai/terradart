@@ -7,8 +7,6 @@ const Set<String> _azurermWebPubsubCustomDomainSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_web_pubsub_custom_domain`.
 final class AzurermWebPubsubCustomDomain extends Resource {
-  static const String tfType = 'azurerm_web_pubsub_custom_domain';
-
   AzurermWebPubsubCustomDomain(
     super.localName, {
     required TfArg<String> domainName,
@@ -28,6 +26,8 @@ final class AzurermWebPubsubCustomDomain extends Resource {
            'web_pubsub_id': webPubsubId,
          },
        );
+
+  static const String tfType = 'azurerm_web_pubsub_custom_domain';
 
   @override
   Set<String> get sensitiveFields => _azurermWebPubsubCustomDomainSensitive;

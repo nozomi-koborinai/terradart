@@ -8,8 +8,6 @@ const Set<String> _awsDirectoryServiceConditionalForwarderSensitive =
 
 /// Factory wrapper for `aws_directory_service_conditional_forwarder`.
 final class AwsDirectoryServiceConditionalForwarder extends Resource {
-  static const String tfType = 'aws_directory_service_conditional_forwarder';
-
   AwsDirectoryServiceConditionalForwarder(
     super.localName, {
     required TfArg<String> directoryId,
@@ -29,6 +27,8 @@ final class AwsDirectoryServiceConditionalForwarder extends Resource {
            'remote_domain_name': remoteDomainName,
          },
        );
+
+  static const String tfType = 'aws_directory_service_conditional_forwarder';
 
   @override
   Set<String> get sensitiveFields =>

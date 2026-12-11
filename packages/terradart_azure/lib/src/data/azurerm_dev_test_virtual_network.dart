@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dev_test/azurerm_dev_test_virtual_network.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermDevTestVirtualNetworkSensitive = <String>{};
 /// Use this data source to access information about an existing Dev Test Lab
 /// Virtual Network.
 final class DataAzurermDevTestVirtualNetwork extends Data {
-  static const String tfType = 'azurerm_dev_test_virtual_network';
-
   DataAzurermDevTestVirtualNetwork(
     super.localName, {
     required TfArg<String> labName,
@@ -31,13 +30,15 @@ final class DataAzurermDevTestVirtualNetwork extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_dev_test_virtual_network';
+
   @override
   Set<String> get sensitiveFields => _azurermDevTestVirtualNetworkSensitive;
 
   /// A reference to the `azurerm_dev_test_virtual_network` this data source reads, for
   /// arguments typed `RefTo<AzurermDevTestVirtualNetwork>`.
   RefTo<AzurermDevTestVirtualNetwork> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermDevTestVirtualNetwork>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

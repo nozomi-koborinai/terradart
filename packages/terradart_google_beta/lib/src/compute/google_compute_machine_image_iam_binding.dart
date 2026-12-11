@@ -2,8 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart' show IamPrincipal;
+
 import '../compute/google_compute_machine_image.dart'
     show GoogleComputeMachineImage;
 
@@ -41,8 +41,6 @@ final class ComputeMachineImageIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleComputeMachineImageIamMember] for additive grants.
 final class GoogleComputeMachineImageIamBinding extends Resource {
-  static const String tfType = 'google_compute_machine_image_iam_binding';
-
   GoogleComputeMachineImageIamBinding(
     super.localName, {
     required RefTo<GoogleComputeMachineImage> machineImage,
@@ -65,6 +63,8 @@ final class GoogleComputeMachineImageIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_compute_machine_image_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

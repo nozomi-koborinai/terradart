@@ -94,8 +94,6 @@ final class ConfidentialLedgerCertificateBasedSecurityPrincipal {
 ///
 /// Manages a Confidential Ledger.
 final class AzurermConfidentialLedger extends Resource {
-  static const String tfType = 'azurerm_confidential_ledger';
-
   AzurermConfidentialLedger(
     super.localName, {
     required ConfidentialLedgerType ledgerType,
@@ -128,6 +126,8 @@ final class AzurermConfidentialLedger extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_confidential_ledger';
 
   @override
   Set<String> get sensitiveFields => _azurermConfidentialLedgerSensitive;

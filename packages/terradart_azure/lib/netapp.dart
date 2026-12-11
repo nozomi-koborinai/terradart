@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_netapp_account.dart'
     show DataAzurermNetappAccount, DataNetappAccountIdentity;
 export 'src/data/azurerm_netapp_account_encryption.dart'

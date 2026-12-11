@@ -19,9 +19,6 @@ const Set<String> _googleBigqueryDataTransferDataSourceEnrollmentSensitive =
 /// Enrollment is eventually consistent, so a newly created or recreated
 /// enrollment may briefly read as absent before it settles.
 final class GoogleBigqueryDataTransferDataSourceEnrollment extends Resource {
-  static const String tfType =
-      'google_bigquery_data_transfer_data_source_enrollment';
-
   GoogleBigqueryDataTransferDataSourceEnrollment(
     super.localName, {
     required TfArg<String> dataSourceId,
@@ -41,6 +38,9 @@ final class GoogleBigqueryDataTransferDataSourceEnrollment extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_bigquery_data_transfer_data_source_enrollment';
 
   @override
   Set<String> get sensitiveFields =>

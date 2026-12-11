@@ -177,9 +177,6 @@ extension type const StreamAnalyticsOutputServicebusQueueType._(TfArg<String> _)
 ///
 /// Manages a Stream Analytics Output to a ServiceBus Queue.
 final class AzurermStreamAnalyticsOutputServicebusQueue extends Resource {
-  static const String tfType =
-      'azurerm_stream_analytics_output_servicebus_queue';
-
   AzurermStreamAnalyticsOutputServicebusQueue(
     super.localName, {
     StreamAnalyticsOutputServicebusQueueAuthenticationMode? authenticationMode,
@@ -213,6 +210,9 @@ final class AzurermStreamAnalyticsOutputServicebusQueue extends Resource {
            'serialization': TfArg.literal(serialization.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_stream_analytics_output_servicebus_queue';
 
   @override
   Set<String> get sensitiveFields =>

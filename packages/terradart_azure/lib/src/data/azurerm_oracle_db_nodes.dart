@@ -7,8 +7,6 @@ const Set<String> _azurermOracleDbNodesSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_oracle_db_nodes`.
 final class DataAzurermOracleDbNodes extends Data {
-  static const String tfType = 'azurerm_oracle_db_nodes';
-
   DataAzurermOracleDbNodes(
     super.localName, {
     required TfArg<String> cloudVmClusterId,
@@ -19,6 +17,8 @@ final class DataAzurermOracleDbNodes extends Data {
          terraformType: tfType,
          argMap: {'cloud_vm_cluster_id': cloudVmClusterId},
        );
+
+  static const String tfType = 'azurerm_oracle_db_nodes';
 
   @override
   Set<String> get sensitiveFields => _azurermOracleDbNodesSensitive;

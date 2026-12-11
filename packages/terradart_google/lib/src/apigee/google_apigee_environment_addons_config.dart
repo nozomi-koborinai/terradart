@@ -16,8 +16,6 @@ const Set<String> _googleApigeeEnvironmentAddonsConfigSensitive = <String>{};
 /// billing-behavior: add-on toggles on a never_apply
 /// [GoogleApigeeEnvironment]. Deferred with the org Wave.
 final class GoogleApigeeEnvironmentAddonsConfig extends Resource {
-  static const String tfType = 'google_apigee_environment_addons_config';
-
   GoogleApigeeEnvironmentAddonsConfig(
     super.localName, {
     required TfArg<String> envId,
@@ -30,6 +28,8 @@ final class GoogleApigeeEnvironmentAddonsConfig extends Resource {
          terraformType: tfType,
          argMap: {'env_id': envId, 'analytics_enabled': ?analyticsEnabled},
        );
+
+  static const String tfType = 'google_apigee_environment_addons_config';
 
   @override
   Set<String> get sensitiveFields =>

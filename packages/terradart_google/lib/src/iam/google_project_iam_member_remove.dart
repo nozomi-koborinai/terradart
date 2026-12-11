@@ -16,8 +16,6 @@ const Set<String> _googleProjectIamMemberRemoveSensitive = <String>{};
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleProjectIamMemberRemove extends Resource {
-  static const String tfType = 'google_project_iam_member_remove';
-
   GoogleProjectIamMemberRemove(
     super.localName, {
     required IamPrincipal member,
@@ -31,6 +29,8 @@ final class GoogleProjectIamMemberRemove extends Resource {
          terraformType: tfType,
          argMap: {'member': member, 'project': project, 'role': role},
        );
+
+  static const String tfType = 'google_project_iam_member_remove';
 
   @override
   Set<String> get sensitiveFields => _googleProjectIamMemberRemoveSensitive;

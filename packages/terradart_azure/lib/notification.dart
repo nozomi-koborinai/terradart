@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_notification_hub.dart' show DataAzurermNotificationHub;
 export 'src/data/azurerm_notification_hub_namespace.dart'
     show DataAzurermNotificationHubNamespace;

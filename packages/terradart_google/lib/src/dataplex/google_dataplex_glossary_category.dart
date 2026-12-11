@@ -10,8 +10,6 @@ const Set<String> _googleDataplexGlossaryCategorySensitive = <String>{};
 /// Represents a collection of categories and terms within a Glossary that are
 /// related to each other.
 final class GoogleDataplexGlossaryCategory extends Resource {
-  static const String tfType = 'google_dataplex_glossary_category';
-
   GoogleDataplexGlossaryCategory(
     super.localName, {
     TfArg<String>? categoryId,
@@ -39,6 +37,8 @@ final class GoogleDataplexGlossaryCategory extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataplex_glossary_category';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexGlossaryCategorySensitive;

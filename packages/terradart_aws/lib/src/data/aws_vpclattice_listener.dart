@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../vpclattice/aws_vpclattice_listener.dart';
 
 /// Sensitive field paths for `aws_vpclattice_listener`.
@@ -8,8 +9,6 @@ const Set<String> _awsVpclatticeListenerSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpclattice_listener`.
 final class DataAwsVpclatticeListener extends Data {
-  static const String tfType = 'aws_vpclattice_listener';
-
   DataAwsVpclatticeListener(
     super.localName, {
     required TfArg<String> listenerIdentifier,
@@ -29,13 +28,14 @@ final class DataAwsVpclatticeListener extends Data {
          },
        );
 
+  static const String tfType = 'aws_vpclattice_listener';
+
   @override
   Set<String> get sensitiveFields => _awsVpclatticeListenerSensitive;
 
   /// A reference to the `aws_vpclattice_listener` this data source reads, for
   /// arguments typed `RefTo<AwsVpclatticeListener>`.
-  RefTo<AwsVpclatticeListener> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsVpclatticeListener> get ref => refAs<AwsVpclatticeListener>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

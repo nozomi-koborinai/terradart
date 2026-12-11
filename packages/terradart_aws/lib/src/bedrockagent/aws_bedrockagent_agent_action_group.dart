@@ -388,8 +388,6 @@ extension type const BedrockagentAgentActionGroupType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_bedrockagent_agent_action_group`.
 final class AwsBedrockagentAgentActionGroup extends Resource {
-  static const String tfType = 'aws_bedrockagent_agent_action_group';
-
   AwsBedrockagentAgentActionGroup(
     super.localName, {
     required TfArg<String> actionGroupName,
@@ -432,6 +430,8 @@ final class AwsBedrockagentAgentActionGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrockagent_agent_action_group';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockagentAgentActionGroupSensitive;

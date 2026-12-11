@@ -9,8 +9,6 @@ const Set<String> _awsIamUserPolicyAttachmentSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_user_policy_attachment`.
 final class AwsIamUserPolicyAttachment extends Resource {
-  static const String tfType = 'aws_iam_user_policy_attachment';
-
   AwsIamUserPolicyAttachment(
     super.localName, {
     required RefTo<AwsIamPolicy> policyArn,
@@ -23,6 +21,8 @@ final class AwsIamUserPolicyAttachment extends Resource {
          terraformType: tfType,
          argMap: {'policy_arn': policyArn.encodeAs('arn'), 'user': user},
        );
+
+  static const String tfType = 'aws_iam_user_policy_attachment';
 
   @override
   Set<String> get sensitiveFields => _awsIamUserPolicyAttachmentSensitive;

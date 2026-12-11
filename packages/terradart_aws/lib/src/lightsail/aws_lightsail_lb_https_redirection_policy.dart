@@ -7,8 +7,6 @@ const Set<String> _awsLightsailLbHttpsRedirectionPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_lightsail_lb_https_redirection_policy`.
 final class AwsLightsailLbHttpsRedirectionPolicy extends Resource {
-  static const String tfType = 'aws_lightsail_lb_https_redirection_policy';
-
   AwsLightsailLbHttpsRedirectionPolicy(
     super.localName, {
     required TfArg<bool> enabled,
@@ -22,6 +20,8 @@ final class AwsLightsailLbHttpsRedirectionPolicy extends Resource {
          terraformType: tfType,
          argMap: {'enabled': enabled, 'lb_name': lbName, 'region': ?region},
        );
+
+  static const String tfType = 'aws_lightsail_lb_https_redirection_policy';
 
   @override
   Set<String> get sensitiveFields =>

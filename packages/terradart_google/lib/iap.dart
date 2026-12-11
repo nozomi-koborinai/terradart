@@ -5,6 +5,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/google_iap_agent_registry_agent_iam_policy.dart'
     show DataGoogleIapAgentRegistryAgentIamPolicy;
 export 'src/data/google_iap_agent_registry_endpoint_iam_policy.dart'

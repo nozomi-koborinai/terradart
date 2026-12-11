@@ -7,8 +7,6 @@ const Set<String> _awsOpensearchPackageAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_opensearch_package_association`.
 final class AwsOpensearchPackageAssociation extends Resource {
-  static const String tfType = 'aws_opensearch_package_association';
-
   AwsOpensearchPackageAssociation(
     super.localName, {
     required TfArg<String> domainName,
@@ -26,6 +24,8 @@ final class AwsOpensearchPackageAssociation extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_opensearch_package_association';
 
   @override
   Set<String> get sensitiveFields => _awsOpensearchPackageAssociationSensitive;

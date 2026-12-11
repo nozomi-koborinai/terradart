@@ -7,8 +7,6 @@ const Set<String> _awsS3controlBucketPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_s3control_bucket_policy`.
 final class AwsS3controlBucketPolicy extends Resource {
-  static const String tfType = 'aws_s3control_bucket_policy';
-
   AwsS3controlBucketPolicy(
     super.localName, {
     required TfArg<String> bucket,
@@ -22,6 +20,8 @@ final class AwsS3controlBucketPolicy extends Resource {
          terraformType: tfType,
          argMap: {'bucket': bucket, 'policy': policy, 'region': ?region},
        );
+
+  static const String tfType = 'aws_s3control_bucket_policy';
 
   @override
   Set<String> get sensitiveFields => _awsS3controlBucketPolicySensitive;

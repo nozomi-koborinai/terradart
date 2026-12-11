@@ -32,8 +32,6 @@ final class Resourceexplorer2ViewIncludedProperty {
 
 /// Factory wrapper for `aws_resourceexplorer2_view`.
 final class AwsResourceexplorer2View extends Resource {
-  static const String tfType = 'aws_resourceexplorer2_view';
-
   AwsResourceexplorer2View(
     super.localName, {
     TfArg<bool>? defaultView,
@@ -63,6 +61,8 @@ final class AwsResourceexplorer2View extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_resourceexplorer2_view';
 
   @override
   Set<String> get sensitiveFields => _awsResourceexplorer2ViewSensitive;

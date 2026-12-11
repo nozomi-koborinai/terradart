@@ -7,8 +7,6 @@ const Set<String> _awsTransferTagSensitive = <String>{};
 
 /// Factory wrapper for `aws_transfer_tag`.
 final class AwsTransferTag extends Resource {
-  static const String tfType = 'aws_transfer_tag';
-
   AwsTransferTag(
     super.localName, {
     required TfArg<String> key,
@@ -28,6 +26,8 @@ final class AwsTransferTag extends Resource {
            'value': value,
          },
        );
+
+  static const String tfType = 'aws_transfer_tag';
 
   @override
   Set<String> get sensitiveFields => _awsTransferTagSensitive;

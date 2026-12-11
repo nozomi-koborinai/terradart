@@ -39,8 +39,6 @@ extension type const SecurityhubFindingAggregatorLinkingMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_securityhub_finding_aggregator`.
 final class AwsSecurityhubFindingAggregator extends Resource {
-  static const String tfType = 'aws_securityhub_finding_aggregator';
-
   AwsSecurityhubFindingAggregator(
     super.localName, {
     required SecurityhubFindingAggregatorLinkingMode linkingMode,
@@ -58,6 +56,8 @@ final class AwsSecurityhubFindingAggregator extends Resource {
            'specified_regions': ?specifiedRegions,
          },
        );
+
+  static const String tfType = 'aws_securityhub_finding_aggregator';
 
   @override
   Set<String> get sensitiveFields => _awsSecurityhubFindingAggregatorSensitive;

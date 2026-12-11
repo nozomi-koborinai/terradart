@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../api_shield/cloudflare_api_shield_schema.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -14,8 +15,6 @@ const Set<String> _cloudflareApiShieldSchemaSensitive = <String>{};
 /// - `Account API Gateway` - `Account API Gateway Read` - `Domain API Gateway`
 /// - `Domain API Gateway Read`
 final class DataCloudflareApiShieldSchema extends Data {
-  static const String tfType = 'cloudflare_api_shield_schema';
-
   DataCloudflareApiShieldSchema(
     super.localName, {
     TfArg<bool>? omitSource,
@@ -33,13 +32,15 @@ final class DataCloudflareApiShieldSchema extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_api_shield_schema';
+
   @override
   Set<String> get sensitiveFields => _cloudflareApiShieldSchemaSensitive;
 
   /// A reference to the `cloudflare_api_shield_schema` this data source reads, for
   /// arguments typed `RefTo<CloudflareApiShieldSchema>`.
   RefTo<CloudflareApiShieldSchema> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareApiShieldSchema>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

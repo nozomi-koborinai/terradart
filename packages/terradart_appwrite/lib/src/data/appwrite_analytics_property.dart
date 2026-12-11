@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../analytics/appwrite_analytics_property.dart';
 import '../project/appwrite_project.dart' show AppwriteProject;
 
@@ -12,8 +13,6 @@ const Set<String> _appwriteAnalyticsPropertySensitive = <String>{};
 /// Fetches an analytics property on an Appwrite Cloud project by ID: one
 /// website, app or agent whose events the project collects.
 final class DataAppwriteAnalyticsProperty extends Data {
-  static const String tfType = 'appwrite_analytics_property';
-
   DataAppwriteAnalyticsProperty(
     super.localName, {
     required TfArg<String> id,
@@ -26,13 +25,15 @@ final class DataAppwriteAnalyticsProperty extends Data {
          argMap: {'id': id, 'project_id': ?projectId?.encodeAs('id')},
        );
 
+  static const String tfType = 'appwrite_analytics_property';
+
   @override
   Set<String> get sensitiveFields => _appwriteAnalyticsPropertySensitive;
 
   /// A reference to the `appwrite_analytics_property` this data source reads, for
   /// arguments typed `RefTo<AppwriteAnalyticsProperty>`.
   RefTo<AppwriteAnalyticsProperty> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AppwriteAnalyticsProperty>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

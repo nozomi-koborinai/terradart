@@ -152,8 +152,6 @@ final class AppstreamImageBuilderVpcConfig {
 
 /// Factory wrapper for `aws_appstream_image_builder`.
 final class AwsAppstreamImageBuilder extends Resource {
-  static const String tfType = 'aws_appstream_image_builder';
-
   AwsAppstreamImageBuilder(
     super.localName, {
     TfArg<String>? appstreamAgentVersion,
@@ -196,6 +194,8 @@ final class AwsAppstreamImageBuilder extends Resource {
              'vpc_config': TfArg.literal(vpcConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_appstream_image_builder';
 
   @override
   Set<String> get sensitiveFields => _awsAppstreamImageBuilderSensitive;

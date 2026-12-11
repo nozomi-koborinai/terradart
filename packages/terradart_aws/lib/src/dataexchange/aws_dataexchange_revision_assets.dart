@@ -159,8 +159,6 @@ final class DataexchangeRevisionAssetsImportAssetsFromSignedUrl {
 
 /// Factory wrapper for `aws_dataexchange_revision_assets`.
 final class AwsDataexchangeRevisionAssets extends Resource {
-  static const String tfType = 'aws_dataexchange_revision_assets';
-
   AwsDataexchangeRevisionAssets(
     super.localName, {
     TfArg<String>? comment,
@@ -187,6 +185,8 @@ final class AwsDataexchangeRevisionAssets extends Resource {
              'asset': TfArg.literal([for (final e in asset) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_dataexchange_revision_assets';
 
   @override
   Set<String> get sensitiveFields => _awsDataexchangeRevisionAssetsSensitive;

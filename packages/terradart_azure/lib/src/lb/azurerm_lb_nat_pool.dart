@@ -26,8 +26,6 @@ extension type const LbNatPoolProtocol._(TfArg<String> _)
 ///
 /// Manages a Load Balancer NAT pool.
 final class AzurermLbNatPool extends Resource {
-  static const String tfType = 'azurerm_lb_nat_pool';
-
   AzurermLbNatPool(
     super.localName, {
     required TfArg<num> backendPort,
@@ -61,6 +59,8 @@ final class AzurermLbNatPool extends Resource {
            'tcp_reset_enabled': ?tcpResetEnabled,
          },
        );
+
+  static const String tfType = 'azurerm_lb_nat_pool';
 
   @override
   Set<String> get sensitiveFields => _azurermLbNatPoolSensitive;

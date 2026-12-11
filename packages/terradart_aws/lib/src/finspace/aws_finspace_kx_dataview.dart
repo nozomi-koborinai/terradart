@@ -46,8 +46,6 @@ final class FinspaceKxDataviewSegmentConfigurations {
 
 /// Factory wrapper for `aws_finspace_kx_dataview`.
 final class AwsFinspaceKxDataview extends Resource {
-  static const String tfType = 'aws_finspace_kx_dataview';
-
   AwsFinspaceKxDataview(
     super.localName, {
     required TfArg<bool> autoUpdate,
@@ -86,6 +84,8 @@ final class AwsFinspaceKxDataview extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_finspace_kx_dataview';
 
   @override
   Set<String> get sensitiveFields => _awsFinspaceKxDataviewSensitive;

@@ -52,8 +52,6 @@ extension type const NetworksecuritymanagerRuleType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_networksecuritymanager_rule`.
 final class AwsNetworksecuritymanagerRule extends Resource {
-  static const String tfType = 'aws_networksecuritymanager_rule';
-
   AwsNetworksecuritymanagerRule(
     super.localName, {
     required TfArg<String> configuration,
@@ -81,6 +79,8 @@ final class AwsNetworksecuritymanagerRule extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'aws_networksecuritymanager_rule';
 
   @override
   Set<String> get sensitiveFields => _awsNetworksecuritymanagerRuleSensitive;

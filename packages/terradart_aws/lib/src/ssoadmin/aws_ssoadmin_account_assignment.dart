@@ -47,8 +47,6 @@ extension type const SsoadminAccountAssignmentTargetType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ssoadmin_account_assignment`.
 final class AwsSsoadminAccountAssignment extends Resource {
-  static const String tfType = 'aws_ssoadmin_account_assignment';
-
   AwsSsoadminAccountAssignment(
     super.localName, {
     required TfArg<String> instanceArn,
@@ -74,6 +72,8 @@ final class AwsSsoadminAccountAssignment extends Resource {
            'target_type': targetType,
          },
        );
+
+  static const String tfType = 'aws_ssoadmin_account_assignment';
 
   @override
   Set<String> get sensitiveFields => _awsSsoadminAccountAssignmentSensitive;

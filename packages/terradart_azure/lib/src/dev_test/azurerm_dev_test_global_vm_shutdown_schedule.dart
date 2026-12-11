@@ -42,8 +42,6 @@ final class DevTestGlobalVmShutdownScheduleNotificationSettings {
 /// automated shutdown schedules for DevTest Lab VMs, reference the
 /// [`azurerm_dev_test_schedule` resource](dev_test_schedule.html).
 final class AzurermDevTestGlobalVmShutdownSchedule extends Resource {
-  static const String tfType = 'azurerm_dev_test_global_vm_shutdown_schedule';
-
   AzurermDevTestGlobalVmShutdownSchedule(
     super.localName, {
     required TfArg<String> dailyRecurrenceTime,
@@ -72,6 +70,8 @@ final class AzurermDevTestGlobalVmShutdownSchedule extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'azurerm_dev_test_global_vm_shutdown_schedule';
 
   @override
   Set<String> get sensitiveFields =>

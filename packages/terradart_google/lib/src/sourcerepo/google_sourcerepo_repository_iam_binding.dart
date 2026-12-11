@@ -42,8 +42,6 @@ final class SourcerepoRepositoryIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleSourcerepoRepositoryIamMember] for additive grants.
 final class GoogleSourcerepoRepositoryIamBinding extends Resource {
-  static const String tfType = 'google_sourcerepo_repository_iam_binding';
-
   GoogleSourcerepoRepositoryIamBinding(
     super.localName, {
     required RefTo<GoogleSourcerepoRepository> repository,
@@ -66,6 +64,8 @@ final class GoogleSourcerepoRepositoryIamBinding extends Resource {
            'project': ?(project ?? repository.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_sourcerepo_repository_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

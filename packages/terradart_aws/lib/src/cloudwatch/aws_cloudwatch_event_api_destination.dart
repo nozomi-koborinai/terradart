@@ -50,8 +50,6 @@ extension type const CloudwatchEventApiDestinationHttpMethod._(TfArg<String> _)
 
 /// Factory wrapper for `aws_cloudwatch_event_api_destination`.
 final class AwsCloudwatchEventApiDestination extends Resource {
-  static const String tfType = 'aws_cloudwatch_event_api_destination';
-
   AwsCloudwatchEventApiDestination(
     super.localName, {
     required TfArg<String> connectionArn,
@@ -77,6 +75,8 @@ final class AwsCloudwatchEventApiDestination extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_event_api_destination';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchEventApiDestinationSensitive;

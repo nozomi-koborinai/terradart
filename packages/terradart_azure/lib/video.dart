@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/video/azurerm_video_indexer_account.dart'
     show
         AzurermVideoIndexerAccount,

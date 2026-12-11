@@ -9,8 +9,6 @@ const Set<String> _awsEc2CarrierGatewaySensitive = <String>{};
 
 /// Factory wrapper for `aws_ec2_carrier_gateway`.
 final class AwsEc2CarrierGateway extends Resource {
-  static const String tfType = 'aws_ec2_carrier_gateway';
-
   AwsEc2CarrierGateway(
     super.localName, {
     TfArg<String>? region,
@@ -28,6 +26,8 @@ final class AwsEc2CarrierGateway extends Resource {
            'vpc_id': vpcId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_ec2_carrier_gateway';
 
   @override
   Set<String> get sensitiveFields => _awsEc2CarrierGatewaySensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsMacie2OrganizationAdminAccountSensitive = <String>{};
 
 /// Factory wrapper for `aws_macie2_organization_admin_account`.
 final class AwsMacie2OrganizationAdminAccount extends Resource {
-  static const String tfType = 'aws_macie2_organization_admin_account';
-
   AwsMacie2OrganizationAdminAccount(
     super.localName, {
     required TfArg<String> adminAccountId,
@@ -21,6 +19,8 @@ final class AwsMacie2OrganizationAdminAccount extends Resource {
          terraformType: tfType,
          argMap: {'admin_account_id': adminAccountId, 'region': ?region},
        );
+
+  static const String tfType = 'aws_macie2_organization_admin_account';
 
   @override
   Set<String> get sensitiveFields =>

@@ -7,8 +7,6 @@ const Set<String> _awsNotificationsEventRuleSensitive = <String>{};
 
 /// Factory wrapper for `aws_notifications_event_rule`.
 final class AwsNotificationsEventRule extends Resource {
-  static const String tfType = 'aws_notifications_event_rule';
-
   AwsNotificationsEventRule(
     super.localName, {
     TfArg<String>? eventPattern,
@@ -30,6 +28,8 @@ final class AwsNotificationsEventRule extends Resource {
            'source': source,
          },
        );
+
+  static const String tfType = 'aws_notifications_event_rule';
 
   @override
   Set<String> get sensitiveFields => _awsNotificationsEventRuleSensitive;

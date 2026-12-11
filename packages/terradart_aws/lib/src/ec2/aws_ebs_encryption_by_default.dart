@@ -7,8 +7,6 @@ const Set<String> _awsEbsEncryptionByDefaultSensitive = <String>{};
 
 /// Factory wrapper for `aws_ebs_encryption_by_default`.
 final class AwsEbsEncryptionByDefault extends Resource {
-  static const String tfType = 'aws_ebs_encryption_by_default';
-
   AwsEbsEncryptionByDefault(
     super.localName, {
     TfArg<bool>? enabled,
@@ -21,6 +19,8 @@ final class AwsEbsEncryptionByDefault extends Resource {
          terraformType: tfType,
          argMap: {'enabled': ?enabled, 'region': ?region},
        );
+
+  static const String tfType = 'aws_ebs_encryption_by_default';
 
   @override
   Set<String> get sensitiveFields => _awsEbsEncryptionByDefaultSensitive;

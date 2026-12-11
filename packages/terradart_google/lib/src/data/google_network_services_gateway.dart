@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../network/google_network_services_gateway.dart';
 
 /// Sensitive field paths for `google_network_services_gateway`.
@@ -11,8 +12,6 @@ const Set<String> _googleNetworkServicesGatewaySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleNetworkServicesGateway extends Data {
-  static const String tfType = 'google_network_services_gateway';
-
   DataGoogleNetworkServicesGateway(
     super.localName, {
     required TfArg<String> location,
@@ -26,13 +25,15 @@ final class DataGoogleNetworkServicesGateway extends Data {
          argMap: {'location': location, 'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_network_services_gateway';
+
   @override
   Set<String> get sensitiveFields => _googleNetworkServicesGatewaySensitive;
 
   /// A reference to the `google_network_services_gateway` this data source reads, for
   /// arguments typed `RefTo<GoogleNetworkServicesGateway>`.
   RefTo<GoogleNetworkServicesGateway> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleNetworkServicesGateway>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

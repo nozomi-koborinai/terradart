@@ -126,8 +126,6 @@ final class NetworkSecurityAuthorizationPolicySources {
 /// configuration unless it's attached to a target https proxy or endpoint
 /// config selector resource.
 final class GoogleNetworkSecurityAuthorizationPolicy extends Resource {
-  static const String tfType = 'google_network_security_authorization_policy';
-
   GoogleNetworkSecurityAuthorizationPolicy(
     super.localName, {
     required NetworkSecurityAuthorizationPolicyAction action,
@@ -156,6 +154,8 @@ final class GoogleNetworkSecurityAuthorizationPolicy extends Resource {
              'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },
        );
+
+  static const String tfType = 'google_network_security_authorization_policy';
 
   @override
   Set<String> get sensitiveFields =>

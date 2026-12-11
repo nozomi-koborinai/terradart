@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../autoscaling/aws_autoscaling_group.dart';
 
 /// Sensitive field paths for `aws_autoscaling_group`.
@@ -8,8 +9,6 @@ const Set<String> _awsAutoscalingGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_autoscaling_group`.
 final class DataAwsAutoscalingGroup extends Data {
-  static const String tfType = 'aws_autoscaling_group';
-
   DataAwsAutoscalingGroup(
     super.localName, {
     required TfArg<String> name,
@@ -19,13 +18,14 @@ final class DataAwsAutoscalingGroup extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name, 'region': ?region});
 
+  static const String tfType = 'aws_autoscaling_group';
+
   @override
   Set<String> get sensitiveFields => _awsAutoscalingGroupSensitive;
 
   /// A reference to the `aws_autoscaling_group` this data source reads, for
   /// arguments typed `RefTo<AwsAutoscalingGroup>`.
-  RefTo<AwsAutoscalingGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsAutoscalingGroup> get ref => refAs<AwsAutoscalingGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

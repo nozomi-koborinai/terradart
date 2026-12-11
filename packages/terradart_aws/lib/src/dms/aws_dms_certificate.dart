@@ -86,8 +86,6 @@ final class DmsCertificateContentCertificateWallet
 
 /// Factory wrapper for `aws_dms_certificate`.
 final class AwsDmsCertificate extends Resource {
-  static const String tfType = 'aws_dms_certificate';
-
   AwsDmsCertificate(
     super.localName, {
     required TfArg<String> certificateId,
@@ -107,6 +105,8 @@ final class AwsDmsCertificate extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_dms_certificate';
 
   @override
   Set<String> get sensitiveFields => _awsDmsCertificateSensitive;

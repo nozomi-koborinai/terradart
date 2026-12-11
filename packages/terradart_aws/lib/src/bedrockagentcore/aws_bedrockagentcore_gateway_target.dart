@@ -1500,8 +1500,6 @@ final class BedrockagentcoreGatewayTargetSmithyModel {
 
 /// Factory wrapper for `aws_bedrockagentcore_gateway_target`.
 final class AwsBedrockagentcoreGatewayTarget extends Resource {
-  static const String tfType = 'aws_bedrockagentcore_gateway_target';
-
   AwsBedrockagentcoreGatewayTarget(
     super.localName, {
     TfArg<String>? description,
@@ -1543,6 +1541,8 @@ final class AwsBedrockagentcoreGatewayTarget extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrockagentcore_gateway_target';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockagentcoreGatewayTargetSensitive;

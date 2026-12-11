@@ -9,8 +9,6 @@ const Set<String> _awsIamGroupPolicyAttachmentSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_group_policy_attachment`.
 final class AwsIamGroupPolicyAttachment extends Resource {
-  static const String tfType = 'aws_iam_group_policy_attachment';
-
   AwsIamGroupPolicyAttachment(
     super.localName, {
     required TfArg<String> group,
@@ -23,6 +21,8 @@ final class AwsIamGroupPolicyAttachment extends Resource {
          terraformType: tfType,
          argMap: {'group': group, 'policy_arn': policyArn.encodeAs('arn')},
        );
+
+  static const String tfType = 'aws_iam_group_policy_attachment';
 
   @override
   Set<String> get sensitiveFields => _awsIamGroupPolicyAttachmentSensitive;

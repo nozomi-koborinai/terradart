@@ -131,8 +131,6 @@ final class FirebaseAiLogicConfigTrafficFilter {
 ///
 /// Configuration for Firebase AI Logic.
 final class GoogleFirebaseAiLogicConfig extends Resource {
-  static const String tfType = 'google_firebase_ai_logic_config';
-
   GoogleFirebaseAiLogicConfig(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -161,6 +159,8 @@ final class GoogleFirebaseAiLogicConfig extends Resource {
              'traffic_filter': TfArg.literal(trafficFilter.encode()),
          },
        );
+
+  static const String tfType = 'google_firebase_ai_logic_config';
 
   @override
   Set<String> get sensitiveFields => _googleFirebaseAiLogicConfigSensitive;

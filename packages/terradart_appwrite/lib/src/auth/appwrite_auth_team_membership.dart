@@ -106,8 +106,6 @@ final class AuthTeamMembershipMemberPhone extends AuthTeamMembershipMember {
 /// user, Appwrite creates one; destroying the membership does not delete that
 /// user.
 final class AppwriteAuthTeamMembership extends Resource {
-  static const String tfType = 'appwrite_auth_team_membership';
-
   AppwriteAuthTeamMembership(
     super.localName, {
     required AuthTeamMembershipMember member,
@@ -129,6 +127,8 @@ final class AppwriteAuthTeamMembership extends Resource {
            'team_id': teamId,
          },
        );
+
+  static const String tfType = 'appwrite_auth_team_membership';
 
   @override
   Set<String> get sensitiveFields => _appwriteAuthTeamMembershipSensitive;

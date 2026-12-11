@@ -7,8 +7,6 @@ const Set<String> _awsAccountRegionsSensitive = <String>{};
 
 /// Factory wrapper for `aws_account_regions`.
 final class DataAwsAccountRegions extends Data {
-  static const String tfType = 'aws_account_regions';
-
   DataAwsAccountRegions(
     super.localName, {
     TfArg<String>? accountId,
@@ -23,6 +21,8 @@ final class DataAwsAccountRegions extends Data {
            'region_opt_status_contains': ?regionOptStatusContains,
          },
        );
+
+  static const String tfType = 'aws_account_regions';
 
   @override
   Set<String> get sensitiveFields => _awsAccountRegionsSensitive;

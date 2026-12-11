@@ -9,8 +9,6 @@ const Set<String> _azurermOracleResourceAnchorSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_oracle_resource_anchor`.
 final class AzurermOracleResourceAnchor extends Resource {
-  static const String tfType = 'azurerm_oracle_resource_anchor';
-
   AzurermOracleResourceAnchor(
     super.localName, {
     required TfArg<String> name,
@@ -28,6 +26,8 @@ final class AzurermOracleResourceAnchor extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_oracle_resource_anchor';
 
   @override
   Set<String> get sensitiveFields => _azurermOracleResourceAnchorSensitive;

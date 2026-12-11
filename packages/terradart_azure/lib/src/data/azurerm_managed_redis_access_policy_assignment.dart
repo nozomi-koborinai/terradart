@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../managed_redis/azurerm_managed_redis_access_policy_assignment.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -10,8 +11,6 @@ const Set<String> _azurermManagedRedisAccessPolicyAssignmentSensitive =
 
 /// Factory wrapper for `azurerm_managed_redis_access_policy_assignment`.
 final class DataAzurermManagedRedisAccessPolicyAssignment extends Data {
-  static const String tfType = 'azurerm_managed_redis_access_policy_assignment';
-
   DataAzurermManagedRedisAccessPolicyAssignment(
     super.localName, {
     required TfArg<String> managedRedisName,
@@ -29,6 +28,8 @@ final class DataAzurermManagedRedisAccessPolicyAssignment extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_managed_redis_access_policy_assignment';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermManagedRedisAccessPolicyAssignmentSensitive;
@@ -36,7 +37,7 @@ final class DataAzurermManagedRedisAccessPolicyAssignment extends Data {
   /// A reference to the `azurerm_managed_redis_access_policy_assignment` this data source reads, for
   /// arguments typed `RefTo<AzurermManagedRedisAccessPolicyAssignment>`.
   RefTo<AzurermManagedRedisAccessPolicyAssignment> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermManagedRedisAccessPolicyAssignment>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

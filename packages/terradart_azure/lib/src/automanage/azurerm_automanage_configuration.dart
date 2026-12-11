@@ -458,8 +458,6 @@ extension type const AutomanageConfigurationScheduleRunFrequency._(
 
 /// Factory wrapper for `azurerm_automanage_configuration`.
 final class AzurermAutomanageConfiguration extends Resource {
-  static const String tfType = 'azurerm_automanage_configuration';
-
   AzurermAutomanageConfiguration(
     super.localName, {
     TfArg<bool>? automationAccountEnabled,
@@ -501,6 +499,8 @@ final class AzurermAutomanageConfiguration extends Resource {
            if (backup != null) 'backup': TfArg.literal(backup.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_automanage_configuration';
 
   @override
   Set<String> get sensitiveFields => _azurermAutomanageConfigurationSensitive;

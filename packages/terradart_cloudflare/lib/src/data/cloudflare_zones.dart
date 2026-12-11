@@ -101,8 +101,6 @@ final class DataZonesAccount {
 ///
 /// - `Zone Zone Read`
 final class DataCloudflareZones extends Data {
-  static const String tfType = 'cloudflare_zones';
-
   DataCloudflareZones(
     super.localName, {
     DataZonesDirection? direction,
@@ -129,6 +127,8 @@ final class DataCloudflareZones extends Data {
            if (account != null) 'account': TfArg.literal(account.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_zones';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZonesSensitive;

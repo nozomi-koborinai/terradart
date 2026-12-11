@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_application_gateway.dart'
     show DataAzurermApplicationGateway;
 export 'src/data/azurerm_application_security_group.dart'

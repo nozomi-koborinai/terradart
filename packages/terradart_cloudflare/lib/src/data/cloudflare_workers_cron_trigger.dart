@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../workers/cloudflare_workers_cron_trigger.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../workers/cloudflare_workers_cron_trigger.dart';
 
 /// Sensitive field paths for `cloudflare_workers_cron_trigger`.
 const Set<String> _cloudflareWorkersCronTriggerSensitive = <String>{};
@@ -16,8 +17,6 @@ const Set<String> _cloudflareWorkersCronTriggerSensitive = <String>{};
 /// `Workers Admin` - `Workers Content Read-Only` - `Workers Editor` - `Workers
 /// Metadata Read-Only` - `Workers Scripts Read` - `Workers Scripts Write`
 final class DataCloudflareWorkersCronTrigger extends Data {
-  static const String tfType = 'cloudflare_workers_cron_trigger';
-
   DataCloudflareWorkersCronTrigger(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -33,13 +32,15 @@ final class DataCloudflareWorkersCronTrigger extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_workers_cron_trigger';
+
   @override
   Set<String> get sensitiveFields => _cloudflareWorkersCronTriggerSensitive;
 
   /// A reference to the `cloudflare_workers_cron_trigger` this data source reads, for
   /// arguments typed `RefTo<CloudflareWorkersCronTrigger>`.
   RefTo<CloudflareWorkersCronTrigger> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareWorkersCronTrigger>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

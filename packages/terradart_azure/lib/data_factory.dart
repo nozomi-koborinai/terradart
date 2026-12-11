@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_data_factory.dart' show DataAzurermDataFactory;
 export 'src/data/azurerm_data_factory_trigger_schedule.dart'
     show DataAzurermDataFactoryTriggerSchedule;

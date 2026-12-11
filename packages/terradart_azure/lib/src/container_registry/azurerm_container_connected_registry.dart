@@ -122,8 +122,6 @@ extension type const ContainerConnectedRegistryAction._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_container_connected_registry`.
 final class AzurermContainerConnectedRegistry extends Resource {
-  static const String tfType = 'azurerm_container_connected_registry';
-
   AzurermContainerConnectedRegistry(
     super.localName, {
     TfArg<bool>? auditLogEnabled,
@@ -162,6 +160,8 @@ final class AzurermContainerConnectedRegistry extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_container_connected_registry';
 
   @override
   Set<String> get sensitiveFields =>

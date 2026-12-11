@@ -96,8 +96,6 @@ final class ChronicleDataTableScopeInfo {
 /// Enable `chronicle.googleapis.com` before apply. Rows go in
 /// [GoogleChronicleDataTableRow].
 final class GoogleChronicleDataTable extends Resource {
-  static const String tfType = 'google_chronicle_data_table';
-
   GoogleChronicleDataTable(
     super.localName, {
     required TfArg<String> dataTableId,
@@ -131,6 +129,8 @@ final class GoogleChronicleDataTable extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_data_table';
 
   @override
   Set<String> get sensitiveFields => _googleChronicleDataTableSensitive;

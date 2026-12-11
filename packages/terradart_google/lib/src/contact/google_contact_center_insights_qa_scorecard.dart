@@ -47,8 +47,6 @@ extension type const ContactCenterInsightsQaScorecardSource._(TfArg<String> _)
 /// before apply. [qaScorecardId] becomes the final path segment of the
 /// resource name.
 final class GoogleContactCenterInsightsQaScorecard extends Resource {
-  static const String tfType = 'google_contact_center_insights_qa_scorecard';
-
   GoogleContactCenterInsightsQaScorecard(
     super.localName, {
     required TfArg<String> location,
@@ -74,6 +72,8 @@ final class GoogleContactCenterInsightsQaScorecard extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_contact_center_insights_qa_scorecard';
 
   @override
   Set<String> get sensitiveFields =>

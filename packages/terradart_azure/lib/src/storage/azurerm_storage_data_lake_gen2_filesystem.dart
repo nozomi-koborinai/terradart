@@ -88,8 +88,6 @@ extension type const StorageDataLakeGen2FilesystemType._(TfArg<String> _)
 ///
 /// Manages a Data Lake Gen2 File System within an Azure Storage Account.
 final class AzurermStorageDataLakeGen2Filesystem extends Resource {
-  static const String tfType = 'azurerm_storage_data_lake_gen2_filesystem';
-
   AzurermStorageDataLakeGen2Filesystem(
     super.localName, {
     TfArg<String>? defaultEncryptionScope,
@@ -116,6 +114,8 @@ final class AzurermStorageDataLakeGen2Filesystem extends Resource {
              'ace': TfArg.literal([for (final e in ace) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_storage_data_lake_gen2_filesystem';
 
   @override
   Set<String> get sensitiveFields =>

@@ -458,8 +458,6 @@ extension type const FsxOntapVolumeTieringPolicyName._(TfArg<String> _)
 
 /// Factory wrapper for `aws_fsx_ontap_volume`.
 final class AwsFsxOntapVolume extends Resource {
-  static const String tfType = 'aws_fsx_ontap_volume';
-
   AwsFsxOntapVolume(
     super.localName, {
     TfArg<bool>? bypassSnaplockEnterpriseRetention,
@@ -517,6 +515,8 @@ final class AwsFsxOntapVolume extends Resource {
              'tiering_policy': TfArg.literal(tieringPolicy.encode()),
          },
        );
+
+  static const String tfType = 'aws_fsx_ontap_volume';
 
   @override
   Set<String> get sensitiveFields => _awsFsxOntapVolumeSensitive;

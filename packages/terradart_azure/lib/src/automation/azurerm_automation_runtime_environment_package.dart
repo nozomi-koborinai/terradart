@@ -8,8 +8,6 @@ const Set<String> _azurermAutomationRuntimeEnvironmentPackageSensitive =
 
 /// Factory wrapper for `azurerm_automation_runtime_environment_package`.
 final class AzurermAutomationRuntimeEnvironmentPackage extends Resource {
-  static const String tfType = 'azurerm_automation_runtime_environment_package';
-
   AzurermAutomationRuntimeEnvironmentPackage(
     super.localName, {
     required TfArg<String> automationRuntimeEnvironmentId,
@@ -33,6 +31,8 @@ final class AzurermAutomationRuntimeEnvironmentPackage extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType = 'azurerm_automation_runtime_environment_package';
 
   @override
   Set<String> get sensitiveFields =>

@@ -7,8 +7,6 @@ const Set<String> _awsDynamodbTableItemSensitive = <String>{};
 
 /// Factory wrapper for `aws_dynamodb_table_item`.
 final class AwsDynamodbTableItem extends Resource {
-  static const String tfType = 'aws_dynamodb_table_item';
-
   AwsDynamodbTableItem(
     super.localName, {
     required TfArg<String> hashKey,
@@ -30,6 +28,8 @@ final class AwsDynamodbTableItem extends Resource {
            'table_name': tableName,
          },
        );
+
+  static const String tfType = 'aws_dynamodb_table_item';
 
   @override
   Set<String> get sensitiveFields => _awsDynamodbTableItemSensitive;

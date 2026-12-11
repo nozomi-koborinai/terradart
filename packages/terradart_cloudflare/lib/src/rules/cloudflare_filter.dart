@@ -37,8 +37,6 @@ final class FilterBody {
 ///
 /// - `Firewall Services Read` - `Firewall Services Write`
 final class CloudflareFilter extends Resource {
-  static const String tfType = 'cloudflare_filter';
-
   CloudflareFilter(
     super.localName, {
     TfArg<String>? description,
@@ -62,6 +60,8 @@ final class CloudflareFilter extends Resource {
            'body': TfArg.literal([for (final e in body) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_filter';
 
   @override
   Set<String> get sensitiveFields => _cloudflareFilterSensitive;

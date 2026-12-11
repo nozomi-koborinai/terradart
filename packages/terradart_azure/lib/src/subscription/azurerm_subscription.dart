@@ -100,8 +100,6 @@ final class SubscriptionSourceSubscriptionId extends SubscriptionSource {
 /// Subscription, allowing it to be managed in Terraform - or create a new
 /// Subscription with a new Alias.
 final class AzurermSubscription extends Resource {
-  static const String tfType = 'azurerm_subscription';
-
   AzurermSubscription(
     super.localName, {
     TfArg<String>? alias,
@@ -123,6 +121,8 @@ final class AzurermSubscription extends Resource {
            'workload': ?workload,
          },
        );
+
+  static const String tfType = 'azurerm_subscription';
 
   @override
   Set<String> get sensitiveFields => _azurermSubscriptionSensitive;

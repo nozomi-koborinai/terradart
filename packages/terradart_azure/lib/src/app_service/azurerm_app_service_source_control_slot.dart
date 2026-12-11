@@ -118,8 +118,6 @@ final class AppServiceSourceControlSlotContainerConfiguration {
 
 /// Factory wrapper for `azurerm_app_service_source_control_slot`.
 final class AzurermAppServiceSourceControlSlot extends Resource {
-  static const String tfType = 'azurerm_app_service_source_control_slot';
-
   AzurermAppServiceSourceControlSlot(
     super.localName, {
     TfArg<String>? branch,
@@ -151,6 +149,8 @@ final class AzurermAppServiceSourceControlSlot extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'azurerm_app_service_source_control_slot';
 
   @override
   Set<String> get sensitiveFields =>

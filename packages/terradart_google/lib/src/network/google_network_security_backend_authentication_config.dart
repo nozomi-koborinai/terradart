@@ -60,9 +60,6 @@ extension type const NetworkSecurityBackendAuthenticationConfigWellKnownRoots._(
 /// );
 /// ```
 final class GoogleNetworkSecurityBackendAuthenticationConfig extends Resource {
-  static const String tfType =
-      'google_network_security_backend_authentication_config';
-
   GoogleNetworkSecurityBackendAuthenticationConfig(
     super.localName, {
     required TfArg<String> name,
@@ -92,6 +89,9 @@ final class GoogleNetworkSecurityBackendAuthenticationConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_network_security_backend_authentication_config';
 
   @override
   Set<String> get sensitiveFields =>

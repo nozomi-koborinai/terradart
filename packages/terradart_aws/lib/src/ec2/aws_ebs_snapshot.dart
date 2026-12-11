@@ -7,8 +7,6 @@ const Set<String> _awsEbsSnapshotSensitive = <String>{};
 
 /// Factory wrapper for `aws_ebs_snapshot`.
 final class AwsEbsSnapshot extends Resource {
-  static const String tfType = 'aws_ebs_snapshot';
-
   AwsEbsSnapshot(
     super.localName, {
     TfArg<String>? description,
@@ -36,6 +34,8 @@ final class AwsEbsSnapshot extends Resource {
            'volume_id': volumeId,
          },
        );
+
+  static const String tfType = 'aws_ebs_snapshot';
 
   @override
   Set<String> get sensitiveFields => _awsEbsSnapshotSensitive;

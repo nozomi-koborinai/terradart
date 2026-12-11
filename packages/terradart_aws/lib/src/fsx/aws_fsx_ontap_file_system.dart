@@ -197,8 +197,6 @@ extension type const FsxOntapFileSystemMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_fsx_ontap_file_system`.
 final class AwsFsxOntapFileSystem extends Resource {
-  static const String tfType = 'aws_fsx_ontap_file_system';
-
   AwsFsxOntapFileSystem(
     super.localName, {
     TfArg<num>? automaticBackupRetentionDays,
@@ -251,6 +249,8 @@ final class AwsFsxOntapFileSystem extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_fsx_ontap_file_system';
 
   @override
   Set<String> get sensitiveFields => _awsFsxOntapFileSystemSensitive;

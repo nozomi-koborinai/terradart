@@ -8,8 +8,6 @@ const Set<String> _awsOpensearchAuthorizeVpcEndpointAccessSensitive =
 
 /// Factory wrapper for `aws_opensearch_authorize_vpc_endpoint_access`.
 final class AwsOpensearchAuthorizeVpcEndpointAccess extends Resource {
-  static const String tfType = 'aws_opensearch_authorize_vpc_endpoint_access';
-
   AwsOpensearchAuthorizeVpcEndpointAccess(
     super.localName, {
     required TfArg<String> account,
@@ -27,6 +25,8 @@ final class AwsOpensearchAuthorizeVpcEndpointAccess extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_opensearch_authorize_vpc_endpoint_access';
 
   @override
   Set<String> get sensitiveFields =>

@@ -111,8 +111,6 @@ final class VerifiedpermissionsPolicyResource {
 
 /// Factory wrapper for `aws_verifiedpermissions_policy`.
 final class AwsVerifiedpermissionsPolicy extends Resource {
-  static const String tfType = 'aws_verifiedpermissions_policy';
-
   AwsVerifiedpermissionsPolicy(
     super.localName, {
     required TfArg<String> policyStoreId,
@@ -133,6 +131,8 @@ final class AwsVerifiedpermissionsPolicy extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_verifiedpermissions_policy';
 
   @override
   Set<String> get sensitiveFields => _awsVerifiedpermissionsPolicySensitive;

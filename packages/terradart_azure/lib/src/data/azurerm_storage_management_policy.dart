@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../storage/azurerm_storage_management_policy.dart';
+
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_management_policy.dart';
 
 /// Sensitive field paths for `azurerm_storage_management_policy`.
 const Set<String> _azurermStorageManagementPolicySensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _azurermStorageManagementPolicySensitive = <String>{};
 /// Use this data source to access information about an existing Storage
 /// Management Policy.
 final class DataAzurermStorageManagementPolicy extends Data {
-  static const String tfType = 'azurerm_storage_management_policy';
-
   DataAzurermStorageManagementPolicy(
     super.localName, {
     required RefTo<AzurermStorageAccount> storageAccountId,
@@ -25,13 +24,15 @@ final class DataAzurermStorageManagementPolicy extends Data {
          argMap: {'storage_account_id': storageAccountId.encodeAs('id')},
        );
 
+  static const String tfType = 'azurerm_storage_management_policy';
+
   @override
   Set<String> get sensitiveFields => _azurermStorageManagementPolicySensitive;
 
   /// A reference to the `azurerm_storage_management_policy` this data source reads, for
   /// arguments typed `RefTo<AzurermStorageManagementPolicy>`.
   RefTo<AzurermStorageManagementPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermStorageManagementPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

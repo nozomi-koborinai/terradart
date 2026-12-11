@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../opensearch/aws_opensearch_domain.dart';
 
 /// Sensitive field paths for `aws_opensearch_domain`.
@@ -8,8 +9,6 @@ const Set<String> _awsOpensearchDomainSensitive = <String>{};
 
 /// Factory wrapper for `aws_opensearch_domain`.
 final class DataAwsOpensearchDomain extends Data {
-  static const String tfType = 'aws_opensearch_domain';
-
   DataAwsOpensearchDomain(
     super.localName, {
     required TfArg<String> domainName,
@@ -23,13 +22,14 @@ final class DataAwsOpensearchDomain extends Data {
          argMap: {'domain_name': domainName, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_opensearch_domain';
+
   @override
   Set<String> get sensitiveFields => _awsOpensearchDomainSensitive;
 
   /// A reference to the `aws_opensearch_domain` this data source reads, for
   /// arguments typed `RefTo<AwsOpensearchDomain>`.
-  RefTo<AwsOpensearchDomain> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsOpensearchDomain> get ref => refAs<AwsOpensearchDomain>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

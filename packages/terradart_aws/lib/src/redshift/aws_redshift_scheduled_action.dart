@@ -146,8 +146,6 @@ final class RedshiftScheduledActionResumeCluster {
 
 /// Factory wrapper for `aws_redshift_scheduled_action`.
 final class AwsRedshiftScheduledAction extends Resource {
-  static const String tfType = 'aws_redshift_scheduled_action';
-
   AwsRedshiftScheduledAction(
     super.localName, {
     TfArg<String>? description,
@@ -177,6 +175,8 @@ final class AwsRedshiftScheduledAction extends Resource {
            'target_action': TfArg.literal(targetAction.encode()),
          },
        );
+
+  static const String tfType = 'aws_redshift_scheduled_action';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftScheduledActionSensitive;

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../access/cloudflare_access_rule.dart';
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
@@ -167,8 +168,6 @@ extension type const DataAccessRuleTarget._(TfArg<String> _)
 /// - `Account Firewall Access Rules Read` - `Account Firewall Access Rules
 /// Write`
 final class DataCloudflareAccessRule extends Data {
-  static const String tfType = 'cloudflare_access_rule';
-
   DataCloudflareAccessRule(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -188,13 +187,14 @@ final class DataCloudflareAccessRule extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_access_rule';
+
   @override
   Set<String> get sensitiveFields => _cloudflareAccessRuleSensitive;
 
   /// A reference to the `cloudflare_access_rule` this data source reads, for
   /// arguments typed `RefTo<CloudflareAccessRule>`.
-  RefTo<CloudflareAccessRule> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareAccessRule> get ref => refAs<CloudflareAccessRule>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

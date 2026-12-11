@@ -103,8 +103,6 @@ final class VpnSiteTrafficCategory {
 ///
 /// Manages a VPN Site.
 final class AzurermVpnSite extends Resource {
-  static const String tfType = 'azurerm_vpn_site';
-
   AzurermVpnSite(
     super.localName, {
     TfArg<List<String>>? addressCidrs,
@@ -138,6 +136,8 @@ final class AzurermVpnSite extends Resource {
              'o365_policy': TfArg.literal(o365Policy.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_vpn_site';
 
   @override
   Set<String> get sensitiveFields => _azurermVpnSiteSensitive;

@@ -37,8 +37,6 @@ extension type const WafIpsetType._(TfArg<String> _) implements TfArg<String> {
 
 /// Factory wrapper for `aws_waf_ipset`.
 final class AwsWafIpset extends Resource {
-  static const String tfType = 'aws_waf_ipset';
-
   AwsWafIpset(
     super.localName, {
     required TfArg<String> name,
@@ -57,6 +55,8 @@ final class AwsWafIpset extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_waf_ipset';
 
   @override
   Set<String> get sensitiveFields => _awsWafIpsetSensitive;

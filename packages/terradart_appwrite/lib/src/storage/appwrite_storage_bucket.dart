@@ -34,8 +34,6 @@ extension type const StorageBucketCompression._(TfArg<String> _)
 /// Project-scoped: apply resolves the target project from the provider's
 /// `project_id` (or `APPWRITE_PROJECT_ID`).
 final class AppwriteStorageBucket extends Resource {
-  static const String tfType = 'appwrite_storage_bucket';
-
   AppwriteStorageBucket(
     super.localName, {
     required TfArg<String> name,
@@ -67,6 +65,8 @@ final class AppwriteStorageBucket extends Resource {
            'project_id': ?projectId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'appwrite_storage_bucket';
 
   @override
   Set<String> get sensitiveFields => _appwriteStorageBucketSensitive;

@@ -591,8 +591,6 @@ final class ComputeFutureReservationDuration {
 /// `g1-small` machine types, preemptible VMs, sole tenant nodes, or other
 /// services not listed above like Cloud SQL and Dataflow.
 final class GoogleComputeFutureReservation extends Resource {
-  static const String tfType = 'google_compute_future_reservation';
-
   GoogleComputeFutureReservation(
     super.localName, {
     TfArg<String>? autoCreatedReservationsDeleteTime,
@@ -660,6 +658,8 @@ final class GoogleComputeFutureReservation extends Resource {
            'time_window': TfArg.literal(timeWindow.encode()),
          },
        );
+
+  static const String tfType = 'google_compute_future_reservation';
 
   @override
   Set<String> get sensitiveFields => _googleComputeFutureReservationSensitive;

@@ -59,8 +59,6 @@ extension type const NetworkfirewallVpcEndpointAssociationIpAddressType._(
 
 /// Factory wrapper for `aws_networkfirewall_vpc_endpoint_association`.
 final class AwsNetworkfirewallVpcEndpointAssociation extends Resource {
-  static const String tfType = 'aws_networkfirewall_vpc_endpoint_association';
-
   AwsNetworkfirewallVpcEndpointAssociation(
     super.localName, {
     TfArg<String>? description,
@@ -87,6 +85,8 @@ final class AwsNetworkfirewallVpcEndpointAssociation extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_networkfirewall_vpc_endpoint_association';
 
   @override
   Set<String> get sensitiveFields =>

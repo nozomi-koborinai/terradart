@@ -62,8 +62,6 @@ extension type const MigrationCenterReportType._(TfArg<String> _)
 /// same path-ID pattern as [GoogleMigrationCenterImportDataFile.importJob].
 /// Always set [type] (API rejects `TYPE_UNSPECIFIED`).
 final class GoogleMigrationCenterReport extends Resource {
-  static const String tfType = 'google_migration_center_report';
-
   GoogleMigrationCenterReport(
     super.localName, {
     required TfArg<String> location,
@@ -91,6 +89,8 @@ final class GoogleMigrationCenterReport extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_migration_center_report';
 
   @override
   Set<String> get sensitiveFields => _googleMigrationCenterReportSensitive;

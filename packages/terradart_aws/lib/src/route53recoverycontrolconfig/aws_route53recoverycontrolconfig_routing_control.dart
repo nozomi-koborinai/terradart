@@ -8,9 +8,6 @@ const Set<String> _awsRoute53recoverycontrolconfigRoutingControlSensitive =
 
 /// Factory wrapper for `aws_route53recoverycontrolconfig_routing_control`.
 final class AwsRoute53recoverycontrolconfigRoutingControl extends Resource {
-  static const String tfType =
-      'aws_route53recoverycontrolconfig_routing_control';
-
   AwsRoute53recoverycontrolconfigRoutingControl(
     super.localName, {
     required TfArg<String> clusterArn,
@@ -28,6 +25,9 @@ final class AwsRoute53recoverycontrolconfigRoutingControl extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType =
+      'aws_route53recoverycontrolconfig_routing_control';
 
   @override
   Set<String> get sensitiveFields =>

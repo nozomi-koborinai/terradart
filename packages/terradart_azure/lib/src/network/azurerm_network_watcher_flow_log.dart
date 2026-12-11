@@ -65,8 +65,6 @@ final class NetworkWatcherFlowLogTrafficAnalytics {
 ///
 /// Manages a Network Watcher Flow Log.
 final class AzurermNetworkWatcherFlowLog extends Resource {
-  static const String tfType = 'azurerm_network_watcher_flow_log';
-
   AzurermNetworkWatcherFlowLog(
     super.localName, {
     required TfArg<bool> enabled,
@@ -101,6 +99,8 @@ final class AzurermNetworkWatcherFlowLog extends Resource {
              'traffic_analytics': TfArg.literal(trafficAnalytics.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_network_watcher_flow_log';
 
   @override
   Set<String> get sensitiveFields => _azurermNetworkWatcherFlowLogSensitive;

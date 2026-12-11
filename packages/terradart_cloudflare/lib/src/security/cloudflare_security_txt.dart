@@ -17,8 +17,6 @@ const Set<String> _cloudflareSecurityTxtSensitive = <String>{};
 /// contacts, disclosure policies, and other information published at
 /// `/.well-known/security.txt` when enabled.
 final class CloudflareSecurityTxt extends Resource {
-  static const String tfType = 'cloudflare_security_txt';
-
   CloudflareSecurityTxt(
     super.localName, {
     TfArg<List<String>>? acknowledgments,
@@ -50,6 +48,8 @@ final class CloudflareSecurityTxt extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_security_txt';
 
   @override
   Set<String> get sensitiveFields => _cloudflareSecurityTxtSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../kms/google_kms_autokey_config.dart';
 
 /// Sensitive field paths for `google_kms_autokey_config`.
@@ -11,8 +12,6 @@ const Set<String> _googleKmsAutokeyConfigSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleKmsAutokeyConfig extends Data {
-  static const String tfType = 'google_kms_autokey_config';
-
   DataGoogleKmsAutokeyConfig(
     super.localName, {
     required TfArg<String> folder,
@@ -21,13 +20,14 @@ final class DataGoogleKmsAutokeyConfig extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'folder': folder});
 
+  static const String tfType = 'google_kms_autokey_config';
+
   @override
   Set<String> get sensitiveFields => _googleKmsAutokeyConfigSensitive;
 
   /// A reference to the `google_kms_autokey_config` this data source reads, for
   /// arguments typed `RefTo<GoogleKmsAutokeyConfig>`.
-  RefTo<GoogleKmsAutokeyConfig> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleKmsAutokeyConfig> get ref => refAs<GoogleKmsAutokeyConfig>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

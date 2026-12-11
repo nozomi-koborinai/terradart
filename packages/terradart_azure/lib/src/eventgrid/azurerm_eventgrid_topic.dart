@@ -161,8 +161,6 @@ final class EventgridTopicInputMappingFields {
 ///
 /// Manages an EventGrid Topic.
 final class AzurermEventgridTopic extends Resource {
-  static const String tfType = 'azurerm_eventgrid_topic';
-
   AzurermEventgridTopic(
     super.localName, {
     EventgridTopicDataResidencyBoundary? dataResidencyBoundary,
@@ -204,6 +202,8 @@ final class AzurermEventgridTopic extends Resource {
              'input_mapping_fields': TfArg.literal(inputMappingFields.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_eventgrid_topic';
 
   @override
   Set<String> get sensitiveFields => _azurermEventgridTopicSensitive;

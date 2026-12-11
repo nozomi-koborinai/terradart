@@ -121,8 +121,6 @@ extension type const WebPubsubSocketioSkuName._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_web_pubsub_socketio`.
 final class AzurermWebPubsubSocketio extends Resource {
-  static const String tfType = 'azurerm_web_pubsub_socketio';
-
   AzurermWebPubsubSocketio(
     super.localName, {
     TfArg<bool>? aadAuthEnabled,
@@ -166,6 +164,8 @@ final class AzurermWebPubsubSocketio extends Resource {
            'sku': TfArg.literal(sku.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_web_pubsub_socketio';
 
   @override
   Set<String> get sensitiveFields => _azurermWebPubsubSocketioSensitive;

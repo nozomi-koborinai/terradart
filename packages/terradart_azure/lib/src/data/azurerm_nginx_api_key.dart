@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../nginx/azurerm_nginx_api_key.dart';
 
 /// Sensitive field paths for `azurerm_nginx_api_key`.
@@ -8,8 +9,6 @@ const Set<String> _azurermNginxApiKeySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_nginx_api_key`.
 final class DataAzurermNginxApiKey extends Data {
-  static const String tfType = 'azurerm_nginx_api_key';
-
   DataAzurermNginxApiKey(
     super.localName, {
     required TfArg<String> name,
@@ -22,13 +21,14 @@ final class DataAzurermNginxApiKey extends Data {
          argMap: {'name': name, 'nginx_deployment_id': nginxDeploymentId},
        );
 
+  static const String tfType = 'azurerm_nginx_api_key';
+
   @override
   Set<String> get sensitiveFields => _azurermNginxApiKeySensitive;
 
   /// A reference to the `azurerm_nginx_api_key` this data source reads, for
   /// arguments typed `RefTo<AzurermNginxApiKey>`.
-  RefTo<AzurermNginxApiKey> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermNginxApiKey> get ref => refAs<AzurermNginxApiKey>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

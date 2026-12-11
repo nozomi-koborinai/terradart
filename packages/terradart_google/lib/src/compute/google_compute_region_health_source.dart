@@ -35,8 +35,6 @@ extension type const ComputeRegionHealthSourceType._(TfArg<String> _)
 /// `BACKEND_SERVICE`; [sources] is a single INTERNAL / INTERNAL_MANAGED
 /// backend service URL.
 final class GoogleComputeRegionHealthSource extends Resource {
-  static const String tfType = 'google_compute_region_health_source';
-
   GoogleComputeRegionHealthSource(
     super.localName, {
     required TfArg<String> name,
@@ -64,6 +62,8 @@ final class GoogleComputeRegionHealthSource extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_region_health_source';
 
   @override
   Set<String> get sensitiveFields => _googleComputeRegionHealthSourceSensitive;

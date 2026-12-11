@@ -825,8 +825,6 @@ extension type const MssqlDatabaseState._(TfArg<String> _)
 ///
 /// Manages an MS SQL Database.
 final class AzurermMssqlDatabase extends Resource {
-  static const String tfType = 'azurerm_mssql_database';
-
   AzurermMssqlDatabase(
     super.localName, {
     TfArg<num>? autoPauseDelayInMinutes,
@@ -917,6 +915,8 @@ final class AzurermMssqlDatabase extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'azurerm_mssql_database';
 
   @override
   Set<String> get sensitiveFields => _azurermMssqlDatabaseSensitive;

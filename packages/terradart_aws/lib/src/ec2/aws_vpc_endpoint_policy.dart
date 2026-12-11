@@ -7,8 +7,6 @@ const Set<String> _awsVpcEndpointPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_vpc_endpoint_policy`.
 final class AwsVpcEndpointPolicy extends Resource {
-  static const String tfType = 'aws_vpc_endpoint_policy';
-
   AwsVpcEndpointPolicy(
     super.localName, {
     TfArg<String>? policy,
@@ -26,6 +24,8 @@ final class AwsVpcEndpointPolicy extends Resource {
            'vpc_endpoint_id': vpcEndpointId,
          },
        );
+
+  static const String tfType = 'aws_vpc_endpoint_policy';
 
   @override
   Set<String> get sensitiveFields => _awsVpcEndpointPolicySensitive;

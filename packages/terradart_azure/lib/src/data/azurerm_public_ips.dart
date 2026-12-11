@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_public_ips`.
@@ -48,8 +49,6 @@ extension type const DataPublicIpsAttachmentStatus._(TfArg<String> _)
 /// Use this data source to access information about a set of existing Public IP
 /// Addresses.
 final class DataAzurermPublicIps extends Data {
-  static const String tfType = 'azurerm_public_ips';
-
   DataAzurermPublicIps(
     super.localName, {
     DataPublicIpsAllocationType? allocationType,
@@ -68,6 +67,8 @@ final class DataAzurermPublicIps extends Data {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_public_ips';
 
   @override
   Set<String> get sensitiveFields => _azurermPublicIpsSensitive;

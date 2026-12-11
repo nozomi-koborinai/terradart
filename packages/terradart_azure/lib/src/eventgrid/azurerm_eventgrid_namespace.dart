@@ -225,8 +225,6 @@ final class EventgridNamespaceStaticRoutingEnrichment {
 
 /// Factory wrapper for `azurerm_eventgrid_namespace`.
 final class AzurermEventgridNamespace extends Resource {
-  static const String tfType = 'azurerm_eventgrid_namespace';
-
   AzurermEventgridNamespace(
     super.localName, {
     TfArg<num>? capacity,
@@ -264,6 +262,8 @@ final class AzurermEventgridNamespace extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_eventgrid_namespace';
 
   @override
   Set<String> get sensitiveFields => _azurermEventgridNamespaceSensitive;

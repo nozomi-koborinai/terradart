@@ -37,8 +37,6 @@ extension type const NetappVolumeQuotaRuleQuotaType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_netapp_volume_quota_rule`.
 final class AzurermNetappVolumeQuotaRule extends Resource {
-  static const String tfType = 'azurerm_netapp_volume_quota_rule';
-
   AzurermNetappVolumeQuotaRule(
     super.localName, {
     required TfArg<String> location,
@@ -62,6 +60,8 @@ final class AzurermNetappVolumeQuotaRule extends Resource {
            'volume_id': volumeId,
          },
        );
+
+  static const String tfType = 'azurerm_netapp_volume_quota_rule';
 
   @override
   Set<String> get sensitiveFields => _azurermNetappVolumeQuotaRuleSensitive;

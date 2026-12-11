@@ -10,9 +10,6 @@ const Set<String> _azurermApiManagementGatewayHostNameConfigurationSensitive =
 ///
 /// Manages an API Management Gateway Host Name Configuration.
 final class AzurermApiManagementGatewayHostNameConfiguration extends Resource {
-  static const String tfType =
-      'azurerm_api_management_gateway_host_name_configuration';
-
   AzurermApiManagementGatewayHostNameConfiguration(
     super.localName, {
     required TfArg<String> apiManagementId,
@@ -43,6 +40,9 @@ final class AzurermApiManagementGatewayHostNameConfiguration extends Resource {
            'tls11_enabled': ?tls11Enabled,
          },
        );
+
+  static const String tfType =
+      'azurerm_api_management_gateway_host_name_configuration';
 
   @override
   Set<String> get sensitiveFields =>

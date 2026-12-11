@@ -14,8 +14,6 @@ const Set<String> _googleDataplexLakeIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleDataplexLakeIamMember] for single-principal grants.
 final class GoogleDataplexLakeIamPolicy extends Resource {
-  static const String tfType = 'google_dataplex_lake_iam_policy';
-
   GoogleDataplexLakeIamPolicy(
     super.localName, {
     required RefTo<GoogleDataplexLake> lake,
@@ -35,6 +33,8 @@ final class GoogleDataplexLakeIamPolicy extends Resource {
            'project': ?(project ?? lake.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataplex_lake_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexLakeIamPolicySensitive;

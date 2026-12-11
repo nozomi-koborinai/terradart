@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../project/appwrite_project.dart' show AppwriteProject;
 
 /// Sensitive field paths for `appwrite_documentsdb_specifications`.
@@ -14,8 +15,6 @@ const Set<String> _appwriteDocumentsdbSpecificationsSensitive = <String>{};
 /// slug can be selected without hardcoding it. Availability depends on the
 /// organization's billing plan; check `enabled` before using a slug.
 final class DataAppwriteDocumentsdbSpecifications extends Data {
-  static const String tfType = 'appwrite_documentsdb_specifications';
-
   DataAppwriteDocumentsdbSpecifications(
     super.localName, {
     RefTo<AppwriteProject>? projectId,
@@ -26,6 +25,8 @@ final class DataAppwriteDocumentsdbSpecifications extends Data {
          terraformType: tfType,
          argMap: {'project_id': ?projectId?.encodeAs('id')},
        );
+
+  static const String tfType = 'appwrite_documentsdb_specifications';
 
   @override
   Set<String> get sensitiveFields =>

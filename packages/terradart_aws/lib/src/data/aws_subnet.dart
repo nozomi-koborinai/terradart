@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_subnet.dart';
 import '../ec2/aws_vpc.dart' show AwsVpc;
 
@@ -27,8 +28,6 @@ final class DataSubnetFilter {
 
 /// Factory wrapper for `aws_subnet`.
 final class DataAwsSubnet extends Data {
-  static const String tfType = 'aws_subnet';
-
   DataAwsSubnet(
     super.localName, {
     TfArg<String>? availabilityZone,
@@ -61,13 +60,14 @@ final class DataAwsSubnet extends Data {
          },
        );
 
+  static const String tfType = 'aws_subnet';
+
   @override
   Set<String> get sensitiveFields => _awsSubnetSensitive;
 
   /// A reference to the `aws_subnet` this data source reads, for
   /// arguments typed `RefTo<AwsSubnet>`.
-  RefTo<AwsSubnet> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsSubnet> get ref => refAs<AwsSubnet>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

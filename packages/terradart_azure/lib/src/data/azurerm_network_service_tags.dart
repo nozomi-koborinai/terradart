@@ -9,8 +9,6 @@ const Set<String> _azurermNetworkServiceTagsSensitive = <String>{};
 ///
 /// Use this data source to access information about Service Tags.
 final class DataAzurermNetworkServiceTags extends Data {
-  static const String tfType = 'azurerm_network_service_tags';
-
   DataAzurermNetworkServiceTags(
     super.localName, {
     required TfArg<String> location,
@@ -27,6 +25,8 @@ final class DataAzurermNetworkServiceTags extends Data {
            'service': service,
          },
        );
+
+  static const String tfType = 'azurerm_network_service_tags';
 
   @override
   Set<String> get sensitiveFields => _azurermNetworkServiceTagsSensitive;

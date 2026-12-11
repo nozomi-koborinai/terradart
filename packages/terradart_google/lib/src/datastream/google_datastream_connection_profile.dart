@@ -836,8 +836,6 @@ final class DatastreamConnectionProfileSqlServerProfile {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleDatastreamConnectionProfile extends Resource {
-  static const String tfType = 'google_datastream_connection_profile';
-
   GoogleDatastreamConnectionProfile(
     super.localName, {
     required TfArg<String> connectionProfileId,
@@ -867,6 +865,8 @@ final class GoogleDatastreamConnectionProfile extends Resource {
            ...endpoint.argMap,
          },
        );
+
+  static const String tfType = 'google_datastream_connection_profile';
 
   @override
   Set<String> get sensitiveFields =>

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../aadb2c/azurerm_aadb2c_directory.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermAadb2cDirectorySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_aadb2c_directory`.
 final class DataAzurermAadb2cDirectory extends Data {
-  static const String tfType = 'azurerm_aadb2c_directory';
-
   DataAzurermAadb2cDirectory(
     super.localName, {
     required TfArg<String> domainName,
@@ -26,13 +25,14 @@ final class DataAzurermAadb2cDirectory extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_aadb2c_directory';
+
   @override
   Set<String> get sensitiveFields => _azurermAadb2cDirectorySensitive;
 
   /// A reference to the `azurerm_aadb2c_directory` this data source reads, for
   /// arguments typed `RefTo<AzurermAadb2cDirectory>`.
-  RefTo<AzurermAadb2cDirectory> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermAadb2cDirectory> get ref => refAs<AzurermAadb2cDirectory>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

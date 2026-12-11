@@ -55,8 +55,6 @@ extension type const CertificateManagerDnsAuthorizationType._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleCertificateManagerDnsAuthorization extends Resource {
-  static const String tfType = 'google_certificate_manager_dns_authorization';
-
   GoogleCertificateManagerDnsAuthorization(
     super.localName, {
     required TfArg<String> name,
@@ -78,6 +76,8 @@ final class GoogleCertificateManagerDnsAuthorization extends Resource {
            'labels': ?labels,
          },
        );
+
+  static const String tfType = 'google_certificate_manager_dns_authorization';
 
   @override
   Set<String> get sensitiveFields =>

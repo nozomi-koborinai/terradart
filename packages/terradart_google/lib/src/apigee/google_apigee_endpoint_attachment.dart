@@ -23,8 +23,6 @@ const Set<String> _googleApigeeEndpointAttachmentSensitive = <String>{};
 /// service attachment. Debt-only on `terradart-validate`. **Never** wire
 /// into apply-smoke.
 final class GoogleApigeeEndpointAttachment extends Resource {
-  static const String tfType = 'google_apigee_endpoint_attachment';
-
   GoogleApigeeEndpointAttachment(
     super.localName, {
     required TfArg<String> endpointAttachmentId,
@@ -46,6 +44,8 @@ final class GoogleApigeeEndpointAttachment extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_apigee_endpoint_attachment';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeEndpointAttachmentSensitive;

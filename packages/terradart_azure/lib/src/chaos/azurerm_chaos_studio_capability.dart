@@ -7,8 +7,6 @@ const Set<String> _azurermChaosStudioCapabilitySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_chaos_studio_capability`.
 final class AzurermChaosStudioCapability extends Resource {
-  static const String tfType = 'azurerm_chaos_studio_capability';
-
   AzurermChaosStudioCapability(
     super.localName, {
     required TfArg<String> capabilityType,
@@ -24,6 +22,8 @@ final class AzurermChaosStudioCapability extends Resource {
            'chaos_studio_target_id': chaosStudioTargetId,
          },
        );
+
+  static const String tfType = 'azurerm_chaos_studio_capability';
 
   @override
   Set<String> get sensitiveFields => _azurermChaosStudioCapabilitySensitive;

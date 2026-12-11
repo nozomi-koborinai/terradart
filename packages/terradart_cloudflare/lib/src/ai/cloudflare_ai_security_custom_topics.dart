@@ -27,8 +27,6 @@ final class AiSecurityCustomTopics {
 
 /// Factory wrapper for `cloudflare_ai_security_custom_topics`.
 final class CloudflareAiSecurityCustomTopics extends Resource {
-  static const String tfType = 'cloudflare_ai_security_custom_topics';
-
   CloudflareAiSecurityCustomTopics(
     super.localName, {
     required RefTo<CloudflareZone> zoneId,
@@ -45,6 +43,8 @@ final class CloudflareAiSecurityCustomTopics extends Resource {
              'topics': TfArg.literal([for (final e in topics) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_ai_security_custom_topics';
 
   @override
   Set<String> get sensitiveFields => _cloudflareAiSecurityCustomTopicsSensitive;

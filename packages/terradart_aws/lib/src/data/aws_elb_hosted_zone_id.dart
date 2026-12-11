@@ -7,8 +7,6 @@ const Set<String> _awsElbHostedZoneIdSensitive = <String>{};
 
 /// Factory wrapper for `aws_elb_hosted_zone_id`.
 final class DataAwsElbHostedZoneId extends Data {
-  static const String tfType = 'aws_elb_hosted_zone_id';
-
   DataAwsElbHostedZoneId(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsElbHostedZoneId extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_elb_hosted_zone_id';
 
   @override
   Set<String> get sensitiveFields => _awsElbHostedZoneIdSensitive;

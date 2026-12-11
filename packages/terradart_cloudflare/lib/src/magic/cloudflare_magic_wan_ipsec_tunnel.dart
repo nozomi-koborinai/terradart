@@ -149,8 +149,6 @@ final class MagicWanIpsecTunnelTarget {
 
 /// Factory wrapper for `cloudflare_magic_wan_ipsec_tunnel`.
 final class CloudflareMagicWanIpsecTunnel extends Resource {
-  static const String tfType = 'cloudflare_magic_wan_ipsec_tunnel';
-
   CloudflareMagicWanIpsecTunnel(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -192,6 +190,8 @@ final class CloudflareMagicWanIpsecTunnel extends Resource {
              'health_check': TfArg.literal(healthCheck.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_magic_wan_ipsec_tunnel';
 
   @override
   Set<String> get sensitiveFields => _cloudflareMagicWanIpsecTunnelSensitive;

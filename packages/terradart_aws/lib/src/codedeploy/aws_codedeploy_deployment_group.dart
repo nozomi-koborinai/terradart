@@ -607,8 +607,6 @@ extension type const CodedeployDeploymentGroupTriggerEvents._(TfArg<String> _)
 
 /// Factory wrapper for `aws_codedeploy_deployment_group`.
 final class AwsCodedeployDeploymentGroup extends Resource {
-  static const String tfType = 'aws_codedeploy_deployment_group';
-
   AwsCodedeployDeploymentGroup(
     super.localName, {
     required TfArg<String> appName,
@@ -684,6 +682,8 @@ final class AwsCodedeployDeploymentGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_codedeploy_deployment_group';
 
   @override
   Set<String> get sensitiveFields => _awsCodedeployDeploymentGroupSensitive;

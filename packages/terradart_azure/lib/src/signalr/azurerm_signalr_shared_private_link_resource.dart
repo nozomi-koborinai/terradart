@@ -10,8 +10,6 @@ const Set<String> _azurermSignalrSharedPrivateLinkResourceSensitive =
 ///
 /// Manages the Shared Private Link Resource for a Signalr service.
 final class AzurermSignalrSharedPrivateLinkResource extends Resource {
-  static const String tfType = 'azurerm_signalr_shared_private_link_resource';
-
   AzurermSignalrSharedPrivateLinkResource(
     super.localName, {
     required TfArg<String> name,
@@ -33,6 +31,8 @@ final class AzurermSignalrSharedPrivateLinkResource extends Resource {
            'target_resource_id': targetResourceId,
          },
        );
+
+  static const String tfType = 'azurerm_signalr_shared_private_link_resource';
 
   @override
   Set<String> get sensitiveFields =>

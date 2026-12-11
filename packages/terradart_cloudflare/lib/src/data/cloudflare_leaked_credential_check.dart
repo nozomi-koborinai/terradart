@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../security/cloudflare_leaked_credential_check.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -14,8 +15,6 @@ const Set<String> _cloudflareLeakedCredentialCheckSensitive = <String>{};
 /// - `Account WAF Read` - `Account WAF Write` - `Zone WAF Read` - `Zone WAF
 /// Write`
 final class DataCloudflareLeakedCredentialCheck extends Data {
-  static const String tfType = 'cloudflare_leaked_credential_check';
-
   DataCloudflareLeakedCredentialCheck(
     super.localName, {
     RefTo<CloudflareZone>? zoneId,
@@ -27,13 +26,15 @@ final class DataCloudflareLeakedCredentialCheck extends Data {
          argMap: {'zone_id': ?zoneId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_leaked_credential_check';
+
   @override
   Set<String> get sensitiveFields => _cloudflareLeakedCredentialCheckSensitive;
 
   /// A reference to the `cloudflare_leaked_credential_check` this data source reads, for
   /// arguments typed `RefTo<CloudflareLeakedCredentialCheck>`.
   RefTo<CloudflareLeakedCredentialCheck> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareLeakedCredentialCheck>();
 
   /// Reference to `enabled` attribute.
   TfRef<bool> get enabled => TfRef.attribute<bool>(this, 'enabled');

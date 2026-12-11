@@ -149,8 +149,6 @@ final class CdnEndpointCustomDomainUserManagedHttps {
 ///
 /// Manages a Custom Domain for a CDN (classic) Endpoint.
 final class AzurermCdnEndpointCustomDomain extends Resource {
-  static const String tfType = 'azurerm_cdn_endpoint_custom_domain';
-
   AzurermCdnEndpointCustomDomain(
     super.localName, {
     required TfArg<String> cdnEndpointId,
@@ -170,6 +168,8 @@ final class AzurermCdnEndpointCustomDomain extends Resource {
            ...?managedHttps?.argMap,
          },
        );
+
+  static const String tfType = 'azurerm_cdn_endpoint_custom_domain';
 
   @override
   Set<String> get sensitiveFields => _azurermCdnEndpointCustomDomainSensitive;

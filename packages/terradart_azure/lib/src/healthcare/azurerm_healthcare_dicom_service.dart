@@ -79,8 +79,6 @@ final class HealthcareDicomServiceStorage {
 ///
 /// Manages a Healthcare DICOM Service.
 final class AzurermHealthcareDicomService extends Resource {
-  static const String tfType = 'azurerm_healthcare_dicom_service';
-
   AzurermHealthcareDicomService(
     super.localName, {
     TfArg<bool>? dataPartitionsEnabled,
@@ -112,6 +110,8 @@ final class AzurermHealthcareDicomService extends Resource {
            if (storage != null) 'storage': TfArg.literal(storage.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_healthcare_dicom_service';
 
   @override
   Set<String> get sensitiveFields => _azurermHealthcareDicomServiceSensitive;

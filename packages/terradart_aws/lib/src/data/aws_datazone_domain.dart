@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../datazone/aws_datazone_domain.dart';
 
 /// Sensitive field paths for `aws_datazone_domain`.
@@ -8,8 +9,6 @@ const Set<String> _awsDatazoneDomainSensitive = <String>{};
 
 /// Factory wrapper for `aws_datazone_domain`.
 final class DataAwsDatazoneDomain extends Data {
-  static const String tfType = 'aws_datazone_domain';
-
   DataAwsDatazoneDomain(
     super.localName, {
     TfArg<String>? name,
@@ -19,13 +18,14 @@ final class DataAwsDatazoneDomain extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': ?name, 'region': ?region});
 
+  static const String tfType = 'aws_datazone_domain';
+
   @override
   Set<String> get sensitiveFields => _awsDatazoneDomainSensitive;
 
   /// A reference to the `aws_datazone_domain` this data source reads, for
   /// arguments typed `RefTo<AwsDatazoneDomain>`.
-  RefTo<AwsDatazoneDomain> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsDatazoneDomain> get ref => refAs<AwsDatazoneDomain>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

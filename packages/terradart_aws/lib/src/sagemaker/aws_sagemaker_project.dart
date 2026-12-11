@@ -56,8 +56,6 @@ final class SagemakerProjectProvisioningParameter {
 
 /// Factory wrapper for `aws_sagemaker_project`.
 final class AwsSagemakerProject extends Resource {
-  static const String tfType = 'aws_sagemaker_project';
-
   AwsSagemakerProject(
     super.localName, {
     TfArg<String>? projectDescription,
@@ -82,6 +80,8 @@ final class AwsSagemakerProject extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_project';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerProjectSensitive;

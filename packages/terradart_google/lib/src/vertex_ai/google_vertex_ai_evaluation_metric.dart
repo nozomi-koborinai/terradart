@@ -29,8 +29,6 @@ final class VertexAiEvaluationMetricEncryptionSpec {
 /// LLM-based metrics, pointwise and pairwise comparisons, and custom code
 /// execution metrics.
 final class GoogleVertexAiEvaluationMetric extends Resource {
-  static const String tfType = 'google_vertex_ai_evaluation_metric';
-
   GoogleVertexAiEvaluationMetric(
     super.localName, {
     TfArg<String>? evaluationMetricId,
@@ -63,6 +61,8 @@ final class GoogleVertexAiEvaluationMetric extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_vertex_ai_evaluation_metric';
 
   @override
   Set<String> get sensitiveFields => _googleVertexAiEvaluationMetricSensitive;

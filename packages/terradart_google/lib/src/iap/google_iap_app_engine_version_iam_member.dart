@@ -59,8 +59,6 @@ final class IapAppEngineVersionIamMemberCondition {
 /// );
 /// ```
 final class GoogleIapAppEngineVersionIamMember extends Resource {
-  static const String tfType = 'google_iap_app_engine_version_iam_member';
-
   GoogleIapAppEngineVersionIamMember(
     super.localName, {
     required TfArg<String> appId,
@@ -87,6 +85,8 @@ final class GoogleIapAppEngineVersionIamMember extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iap_app_engine_version_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

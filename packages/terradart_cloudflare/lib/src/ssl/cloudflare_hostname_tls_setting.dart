@@ -34,8 +34,6 @@ extension type const HostnameTlsSettingName._(TfArg<String> _)
 ///
 /// - `SSL and Certificates Write`
 final class CloudflareHostnameTlsSetting extends Resource {
-  static const String tfType = 'cloudflare_hostname_tls_setting';
-
   CloudflareHostnameTlsSetting(
     super.localName, {
     required TfArg<String> hostname,
@@ -55,6 +53,8 @@ final class CloudflareHostnameTlsSetting extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_hostname_tls_setting';
 
   @override
   Set<String> get sensitiveFields => _cloudflareHostnameTlsSettingSensitive;

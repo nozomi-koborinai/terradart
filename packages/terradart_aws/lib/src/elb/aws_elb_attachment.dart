@@ -7,8 +7,6 @@ const Set<String> _awsElbAttachmentSensitive = <String>{};
 
 /// Factory wrapper for `aws_elb_attachment`.
 final class AwsElbAttachment extends Resource {
-  static const String tfType = 'aws_elb_attachment';
-
   AwsElbAttachment(
     super.localName, {
     required TfArg<String> elb,
@@ -22,6 +20,8 @@ final class AwsElbAttachment extends Resource {
          terraformType: tfType,
          argMap: {'elb': elb, 'instance': instance, 'region': ?region},
        );
+
+  static const String tfType = 'aws_elb_attachment';
 
   @override
   Set<String> get sensitiveFields => _awsElbAttachmentSensitive;

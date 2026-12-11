@@ -24,8 +24,6 @@ extension type const VpclatticeServiceNetworkAuthType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_vpclattice_service_network`.
 final class AwsVpclatticeServiceNetwork extends Resource {
-  static const String tfType = 'aws_vpclattice_service_network';
-
   AwsVpclatticeServiceNetwork(
     super.localName, {
     VpclatticeServiceNetworkAuthType? authType,
@@ -45,6 +43,8 @@ final class AwsVpclatticeServiceNetwork extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_vpclattice_service_network';
 
   @override
   Set<String> get sensitiveFields => _awsVpclatticeServiceNetworkSensitive;

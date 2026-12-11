@@ -255,9 +255,6 @@ extension type const LogicAppIntegrationAccountBatchConfigurationWeekday._(
 /// Manages a Logic App Integration Account Batch Configuration.
 final class AzurermLogicAppIntegrationAccountBatchConfiguration
     extends Resource {
-  static const String tfType =
-      'azurerm_logic_app_integration_account_batch_configuration';
-
   AzurermLogicAppIntegrationAccountBatchConfiguration(
     super.localName, {
     required TfArg<String> batchGroupName,
@@ -282,6 +279,9 @@ final class AzurermLogicAppIntegrationAccountBatchConfiguration
            'release_criteria': TfArg.literal(releaseCriteria.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_logic_app_integration_account_batch_configuration';
 
   @override
   Set<String> get sensitiveFields =>

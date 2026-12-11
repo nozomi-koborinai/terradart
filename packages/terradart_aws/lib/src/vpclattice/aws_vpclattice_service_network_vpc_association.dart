@@ -73,8 +73,6 @@ extension type const VpclatticeServiceNetworkVpcAssociationPrivateDnsPreference.
 
 /// Factory wrapper for `aws_vpclattice_service_network_vpc_association`.
 final class AwsVpclatticeServiceNetworkVpcAssociation extends Resource {
-  static const String tfType = 'aws_vpclattice_service_network_vpc_association';
-
   AwsVpclatticeServiceNetworkVpcAssociation(
     super.localName, {
     TfArg<bool>? privateDnsEnabled,
@@ -101,6 +99,8 @@ final class AwsVpclatticeServiceNetworkVpcAssociation extends Resource {
              'dns_options': TfArg.literal(dnsOptions.encode()),
          },
        );
+
+  static const String tfType = 'aws_vpclattice_service_network_vpc_association';
 
   @override
   Set<String> get sensitiveFields =>

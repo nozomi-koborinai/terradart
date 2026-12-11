@@ -58,8 +58,6 @@ final class CloudfrontTrustStoreCaCertificatesBundleS3Location {
 
 /// Factory wrapper for `aws_cloudfront_trust_store`.
 final class AwsCloudfrontTrustStore extends Resource {
-  static const String tfType = 'aws_cloudfront_trust_store';
-
   AwsCloudfrontTrustStore(
     super.localName, {
     required TfArg<String> name,
@@ -81,6 +79,8 @@ final class AwsCloudfrontTrustStore extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cloudfront_trust_store';
 
   @override
   Set<String> get sensitiveFields => _awsCloudfrontTrustStoreSensitive;

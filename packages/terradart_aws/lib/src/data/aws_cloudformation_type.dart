@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloudformation/aws_cloudformation_type.dart';
 
 /// Sensitive field paths for `aws_cloudformation_type`.
@@ -8,8 +9,6 @@ const Set<String> _awsCloudformationTypeSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudformation_type`.
 final class DataAwsCloudformationType extends Data {
-  static const String tfType = 'aws_cloudformation_type';
-
   DataAwsCloudformationType(
     super.localName, {
     TfArg<String>? arn,
@@ -31,13 +30,14 @@ final class DataAwsCloudformationType extends Data {
          },
        );
 
+  static const String tfType = 'aws_cloudformation_type';
+
   @override
   Set<String> get sensitiveFields => _awsCloudformationTypeSensitive;
 
   /// A reference to the `aws_cloudformation_type` this data source reads, for
   /// arguments typed `RefTo<AwsCloudformationType>`.
-  RefTo<AwsCloudformationType> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsCloudformationType> get ref => refAs<AwsCloudformationType>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

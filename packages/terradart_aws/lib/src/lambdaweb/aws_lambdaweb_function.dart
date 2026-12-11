@@ -9,8 +9,6 @@ const Set<String> _awsLambdawebFunctionSensitive = <String>{};
 
 /// Factory wrapper for `aws_lambdaweb_function`.
 final class AwsLambdawebFunction extends Resource {
-  static const String tfType = 'aws_lambdaweb_function';
-
   AwsLambdawebFunction(
     super.localName, {
     required RefTo<AwsLambdaFunction> functionName,
@@ -28,6 +26,8 @@ final class AwsLambdawebFunction extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_lambdaweb_function';
 
   @override
   Set<String> get sensitiveFields => _awsLambdawebFunctionSensitive;

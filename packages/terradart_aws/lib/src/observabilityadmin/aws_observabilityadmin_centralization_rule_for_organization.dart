@@ -487,9 +487,6 @@ final class ObservabilityadminCentralizationRuleForOrganizationSourceMetricsConf
 /// Factory wrapper for `aws_observabilityadmin_centralization_rule_for_organization`.
 final class AwsObservabilityadminCentralizationRuleForOrganization
     extends Resource {
-  static const String tfType =
-      'aws_observabilityadmin_centralization_rule_for_organization';
-
   AwsObservabilityadminCentralizationRuleForOrganization(
     super.localName, {
     TfArg<String>? region,
@@ -510,6 +507,9 @@ final class AwsObservabilityadminCentralizationRuleForOrganization
              'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType =
+      'aws_observabilityadmin_centralization_rule_for_organization';
 
   @override
   Set<String> get sensitiveFields =>

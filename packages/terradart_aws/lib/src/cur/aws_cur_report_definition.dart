@@ -149,8 +149,6 @@ extension type const CurReportDefinitionTimeUnit._(TfArg<String> _)
 
 /// Factory wrapper for `aws_cur_report_definition`.
 final class AwsCurReportDefinition extends Resource {
-  static const String tfType = 'aws_cur_report_definition';
-
   AwsCurReportDefinition(
     super.localName, {
     EnumList<CurReportDefinitionAdditionalArtifacts>? additionalArtifacts,
@@ -187,6 +185,8 @@ final class AwsCurReportDefinition extends Resource {
            'time_unit': timeUnit,
          },
        );
+
+  static const String tfType = 'aws_cur_report_definition';
 
   @override
   Set<String> get sensitiveFields => _awsCurReportDefinitionSensitive;

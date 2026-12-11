@@ -7,8 +7,6 @@ const Set<String> _awsBedrockFoundationModelSensitive = <String>{};
 
 /// Factory wrapper for `aws_bedrock_foundation_model`.
 final class DataAwsBedrockFoundationModel extends Data {
-  static const String tfType = 'aws_bedrock_foundation_model';
-
   DataAwsBedrockFoundationModel(
     super.localName, {
     required TfArg<String> modelId,
@@ -20,6 +18,8 @@ final class DataAwsBedrockFoundationModel extends Data {
          terraformType: tfType,
          argMap: {'model_id': modelId, 'region': ?region},
        );
+
+  static const String tfType = 'aws_bedrock_foundation_model';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockFoundationModelSensitive;

@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../stream/cloudflare_stream_watermark.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../stream/cloudflare_stream_watermark.dart';
 
 /// Sensitive field paths for `cloudflare_stream_watermark`.
 const Set<String> _cloudflareStreamWatermarkSensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _cloudflareStreamWatermarkSensitive = <String>{};
 ///
 /// - `Stream Metadata Read` - `Stream Read` - `Stream Write`
 final class DataCloudflareStreamWatermark extends Data {
-  static const String tfType = 'cloudflare_stream_watermark';
-
   DataCloudflareStreamWatermark(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -30,13 +29,15 @@ final class DataCloudflareStreamWatermark extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_stream_watermark';
+
   @override
   Set<String> get sensitiveFields => _cloudflareStreamWatermarkSensitive;
 
   /// A reference to the `cloudflare_stream_watermark` this data source reads, for
   /// arguments typed `RefTo<CloudflareStreamWatermark>`.
   RefTo<CloudflareStreamWatermark> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareStreamWatermark>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

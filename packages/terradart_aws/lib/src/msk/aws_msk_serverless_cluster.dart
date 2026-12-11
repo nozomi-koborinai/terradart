@@ -67,8 +67,6 @@ final class MskServerlessClusterVpcConfig {
 
 /// Factory wrapper for `aws_msk_serverless_cluster`.
 final class AwsMskServerlessCluster extends Resource {
-  static const String tfType = 'aws_msk_serverless_cluster';
-
   AwsMskServerlessCluster(
     super.localName, {
     required TfArg<String> clusterName,
@@ -92,6 +90,8 @@ final class AwsMskServerlessCluster extends Resource {
            'vpc_config': TfArg.literal([for (final e in vpcConfig) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_msk_serverless_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsMskServerlessClusterSensitive;

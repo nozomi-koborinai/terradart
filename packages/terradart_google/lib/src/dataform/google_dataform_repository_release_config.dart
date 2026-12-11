@@ -54,8 +54,6 @@ final class DataformRepositoryReleaseConfigCodeCompilationConfig {
 ///
 /// A resource represents a Dataform release configuration
 final class GoogleDataformRepositoryReleaseConfig extends Resource {
-  static const String tfType = 'google_dataform_repository_release_config';
-
   GoogleDataformRepositoryReleaseConfig(
     super.localName, {
     TfArg<String>? cronSchedule,
@@ -90,6 +88,8 @@ final class GoogleDataformRepositoryReleaseConfig extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_dataform_repository_release_config';
 
   @override
   Set<String> get sensitiveFields =>

@@ -8,9 +8,6 @@ const Set<String> _awsDirectoryServiceSharedDirectoryAccepterSensitive =
 
 /// Factory wrapper for `aws_directory_service_shared_directory_accepter`.
 final class AwsDirectoryServiceSharedDirectoryAccepter extends Resource {
-  static const String tfType =
-      'aws_directory_service_shared_directory_accepter';
-
   AwsDirectoryServiceSharedDirectoryAccepter(
     super.localName, {
     TfArg<String>? region,
@@ -23,6 +20,9 @@ final class AwsDirectoryServiceSharedDirectoryAccepter extends Resource {
          terraformType: tfType,
          argMap: {'region': ?region, 'shared_directory_id': sharedDirectoryId},
        );
+
+  static const String tfType =
+      'aws_directory_service_shared_directory_accepter';
 
   @override
   Set<String> get sensitiveFields =>

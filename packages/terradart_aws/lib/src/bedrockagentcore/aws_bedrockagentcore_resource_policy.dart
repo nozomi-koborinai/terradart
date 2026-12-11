@@ -7,8 +7,6 @@ const Set<String> _awsBedrockagentcoreResourcePolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_bedrockagentcore_resource_policy`.
 final class AwsBedrockagentcoreResourcePolicy extends Resource {
-  static const String tfType = 'aws_bedrockagentcore_resource_policy';
-
   AwsBedrockagentcoreResourcePolicy(
     super.localName, {
     required TfArg<String> policy,
@@ -26,6 +24,8 @@ final class AwsBedrockagentcoreResourcePolicy extends Resource {
            'resource_arn': resourceArn,
          },
        );
+
+  static const String tfType = 'aws_bedrockagentcore_resource_policy';
 
   @override
   Set<String> get sensitiveFields =>

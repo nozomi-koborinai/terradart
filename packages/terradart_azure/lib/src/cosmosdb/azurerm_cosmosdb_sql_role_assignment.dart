@@ -11,8 +11,6 @@ const Set<String> _azurermCosmosdbSqlRoleAssignmentSensitive = <String>{};
 ///
 /// Manages a Cosmos DB SQL Role Assignment.
 final class AzurermCosmosdbSqlRoleAssignment extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_sql_role_assignment';
-
   AzurermCosmosdbSqlRoleAssignment(
     super.localName, {
     required TfArg<String> accountName,
@@ -36,6 +34,8 @@ final class AzurermCosmosdbSqlRoleAssignment extends Resource {
            'scope': scope,
          },
        );
+
+  static const String tfType = 'azurerm_cosmosdb_sql_role_assignment';
 
   @override
   Set<String> get sensitiveFields => _azurermCosmosdbSqlRoleAssignmentSensitive;

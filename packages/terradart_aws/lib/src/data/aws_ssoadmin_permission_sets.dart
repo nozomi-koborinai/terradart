@@ -7,8 +7,6 @@ const Set<String> _awsSsoadminPermissionSetsSensitive = <String>{};
 
 /// Factory wrapper for `aws_ssoadmin_permission_sets`.
 final class DataAwsSsoadminPermissionSets extends Data {
-  static const String tfType = 'aws_ssoadmin_permission_sets';
-
   DataAwsSsoadminPermissionSets(
     super.localName, {
     required TfArg<String> instanceArn,
@@ -20,6 +18,8 @@ final class DataAwsSsoadminPermissionSets extends Data {
          terraformType: tfType,
          argMap: {'instance_arn': instanceArn, 'region': ?region},
        );
+
+  static const String tfType = 'aws_ssoadmin_permission_sets';
 
   @override
   Set<String> get sensitiveFields => _awsSsoadminPermissionSetsSensitive;

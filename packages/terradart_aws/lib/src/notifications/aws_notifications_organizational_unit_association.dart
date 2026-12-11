@@ -8,9 +8,6 @@ const Set<String> _awsNotificationsOrganizationalUnitAssociationSensitive =
 
 /// Factory wrapper for `aws_notifications_organizational_unit_association`.
 final class AwsNotificationsOrganizationalUnitAssociation extends Resource {
-  static const String tfType =
-      'aws_notifications_organizational_unit_association';
-
   AwsNotificationsOrganizationalUnitAssociation(
     super.localName, {
     required TfArg<String> notificationConfigurationArn,
@@ -26,6 +23,9 @@ final class AwsNotificationsOrganizationalUnitAssociation extends Resource {
            'organizational_unit_id': organizationalUnitId,
          },
        );
+
+  static const String tfType =
+      'aws_notifications_organizational_unit_association';
 
   @override
   Set<String> get sensitiveFields =>

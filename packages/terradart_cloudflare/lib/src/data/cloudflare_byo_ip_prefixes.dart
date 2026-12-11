@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_byo_ip_prefixes`.
@@ -14,8 +15,6 @@ const Set<String> _cloudflareByoIpPrefixesSensitive = <String>{};
 /// `IP Prefixes: Read` - `IP Prefixes: Write` - `Magic Transit Read` - `Magic
 /// Transit Write`
 final class DataCloudflareByoIpPrefixes extends Data {
-  static const String tfType = 'cloudflare_byo_ip_prefixes';
-
   DataCloudflareByoIpPrefixes(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -30,6 +29,8 @@ final class DataCloudflareByoIpPrefixes extends Data {
            'max_items': ?maxItems,
          },
        );
+
+  static const String tfType = 'cloudflare_byo_ip_prefixes';
 
   @override
   Set<String> get sensitiveFields => _cloudflareByoIpPrefixesSensitive;

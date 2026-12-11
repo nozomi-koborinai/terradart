@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zone/cloudflare_zone_subscription.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
+import '../zone/cloudflare_zone_subscription.dart';
 
 /// Sensitive field paths for `cloudflare_zone_subscription`.
 const Set<String> _cloudflareZoneSubscriptionSensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _cloudflareZoneSubscriptionSensitive = <String>{};
 ///
 /// - `Billing Read` - `Billing Write`
 final class DataCloudflareZoneSubscription extends Data {
-  static const String tfType = 'cloudflare_zone_subscription';
-
   DataCloudflareZoneSubscription(
     super.localName, {
     RefTo<CloudflareZone>? zoneId,
@@ -26,13 +25,15 @@ final class DataCloudflareZoneSubscription extends Data {
          argMap: {'zone_id': ?zoneId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_zone_subscription';
+
   @override
   Set<String> get sensitiveFields => _cloudflareZoneSubscriptionSensitive;
 
   /// A reference to the `cloudflare_zone_subscription` this data source reads, for
   /// arguments typed `RefTo<CloudflareZoneSubscription>`.
   RefTo<CloudflareZoneSubscription> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZoneSubscription>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -36,8 +36,6 @@ extension type const CloudwatchLogStorageTierPolicyStorageTier._(
 /// `INTELLIGENT_TIERING`, CloudWatch Logs automatically moves log data to the
 /// most cost-effective storage tier based on access frequency.
 final class AwsCloudwatchLogStorageTierPolicy extends Resource {
-  static const String tfType = 'aws_cloudwatch_log_storage_tier_policy';
-
   AwsCloudwatchLogStorageTierPolicy(
     super.localName, {
     TfArg<String>? region,
@@ -50,6 +48,8 @@ final class AwsCloudwatchLogStorageTierPolicy extends Resource {
          terraformType: tfType,
          argMap: {'region': ?region, 'storage_tier': storageTier},
        );
+
+  static const String tfType = 'aws_cloudwatch_log_storage_tier_policy';
 
   @override
   Set<String> get sensitiveFields =>

@@ -34,8 +34,6 @@ extension type const CosmosdbSqlDedicatedGatewayInstanceSize._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_cosmosdb_sql_dedicated_gateway`.
 final class AzurermCosmosdbSqlDedicatedGateway extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_sql_dedicated_gateway';
-
   AzurermCosmosdbSqlDedicatedGateway(
     super.localName, {
     required TfArg<String> cosmosdbAccountId,
@@ -53,6 +51,8 @@ final class AzurermCosmosdbSqlDedicatedGateway extends Resource {
            'instance_size': instanceSize,
          },
        );
+
+  static const String tfType = 'azurerm_cosmosdb_sql_dedicated_gateway';
 
   @override
   Set<String> get sensitiveFields =>

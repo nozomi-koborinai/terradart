@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../container/google_gke_hub_feature.dart';
 
 /// Sensitive field paths for `google_gke_hub_feature`.
@@ -11,8 +12,6 @@ const Set<String> _googleGkeHubFeatureSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleGkeHubFeature extends Data {
-  static const String tfType = 'google_gke_hub_feature';
-
   DataGoogleGkeHubFeature(
     super.localName, {
     required TfArg<String> location,
@@ -26,13 +25,14 @@ final class DataGoogleGkeHubFeature extends Data {
          argMap: {'location': location, 'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_gke_hub_feature';
+
   @override
   Set<String> get sensitiveFields => _googleGkeHubFeatureSensitive;
 
   /// A reference to the `google_gke_hub_feature` this data source reads, for
   /// arguments typed `RefTo<GoogleGkeHubFeature>`.
-  RefTo<GoogleGkeHubFeature> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleGkeHubFeature> get ref => refAs<GoogleGkeHubFeature>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

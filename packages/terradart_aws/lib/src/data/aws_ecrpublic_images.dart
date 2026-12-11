@@ -27,8 +27,6 @@ final class DataEcrpublicImagesImageIds {
 ///
 /// Provides details about AWS ECR Public Images in a public repository.
 final class DataAwsEcrpublicImages extends Data {
-  static const String tfType = 'aws_ecrpublic_images';
-
   DataAwsEcrpublicImages(
     super.localName, {
     TfArg<String>? region,
@@ -48,6 +46,8 @@ final class DataAwsEcrpublicImages extends Data {
              'image_ids': TfArg.literal([for (final e in imageIds) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ecrpublic_images';
 
   @override
   Set<String> get sensitiveFields => _awsEcrpublicImagesSensitive;

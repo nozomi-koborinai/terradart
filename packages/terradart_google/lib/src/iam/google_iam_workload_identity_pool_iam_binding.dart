@@ -42,8 +42,6 @@ final class IamWorkloadIdentityPoolIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleIamWorkloadIdentityPoolIamMember] for additive grants.
 final class GoogleIamWorkloadIdentityPoolIamBinding extends Resource {
-  static const String tfType = 'google_iam_workload_identity_pool_iam_binding';
-
   GoogleIamWorkloadIdentityPoolIamBinding(
     super.localName, {
     required RefTo<GoogleIamWorkloadIdentityPool> workloadIdentityPool,
@@ -68,6 +66,8 @@ final class GoogleIamWorkloadIdentityPoolIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_iam_workload_identity_pool_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

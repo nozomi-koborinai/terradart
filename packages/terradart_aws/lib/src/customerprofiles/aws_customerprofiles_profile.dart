@@ -216,8 +216,6 @@ final class CustomerprofilesProfileShippingAddress {
 
 /// Factory wrapper for `aws_customerprofiles_profile`.
 final class AwsCustomerprofilesProfile extends Resource {
-  static const String tfType = 'aws_customerprofiles_profile';
-
   AwsCustomerprofilesProfile(
     super.localName, {
     TfArg<String>? accountNumber,
@@ -278,6 +276,8 @@ final class AwsCustomerprofilesProfile extends Resource {
              'shipping_address': TfArg.literal(shippingAddress.encode()),
          },
        );
+
+  static const String tfType = 'aws_customerprofiles_profile';
 
   @override
   Set<String> get sensitiveFields => _awsCustomerprofilesProfileSensitive;

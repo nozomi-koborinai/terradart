@@ -11,8 +11,6 @@ const Set<String> _azurermExpressRouteCircuitConnectionSensitive = <String>{
 ///
 /// Manages an Express Route Circuit Connection.
 final class AzurermExpressRouteCircuitConnection extends Resource {
-  static const String tfType = 'azurerm_express_route_circuit_connection';
-
   AzurermExpressRouteCircuitConnection(
     super.localName, {
     required TfArg<String> addressPrefixIpv4,
@@ -36,6 +34,8 @@ final class AzurermExpressRouteCircuitConnection extends Resource {
            'peering_id': peeringId,
          },
        );
+
+  static const String tfType = 'azurerm_express_route_circuit_connection';
 
   @override
   Set<String> get sensitiveFields =>

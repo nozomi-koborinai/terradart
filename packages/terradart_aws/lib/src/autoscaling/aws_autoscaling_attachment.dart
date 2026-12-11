@@ -80,8 +80,6 @@ final class AutoscalingAttachmentTargetLbTargetGroupArn
 
 /// Factory wrapper for `aws_autoscaling_attachment`.
 final class AwsAutoscalingAttachment extends Resource {
-  static const String tfType = 'aws_autoscaling_attachment';
-
   AwsAutoscalingAttachment(
     super.localName, {
     required TfArg<String> autoscalingGroupName,
@@ -99,6 +97,8 @@ final class AwsAutoscalingAttachment extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_autoscaling_attachment';
 
   @override
   Set<String> get sensitiveFields => _awsAutoscalingAttachmentSensitive;

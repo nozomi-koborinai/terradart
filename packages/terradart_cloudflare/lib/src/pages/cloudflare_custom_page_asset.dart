@@ -16,8 +16,6 @@ const Set<String> _cloudflareCustomPageAssetSensitive = <String>{};
 /// Custom Error Rules Read` - `Account Custom Error Rules Write` - `Account
 /// Custom Pages Read` - `Account Custom Pages Write`
 final class CloudflareCustomPageAsset extends Resource {
-  static const String tfType = 'cloudflare_custom_page_asset';
-
   CloudflareCustomPageAsset(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -39,6 +37,8 @@ final class CloudflareCustomPageAsset extends Resource {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_custom_page_asset';
 
   @override
   Set<String> get sensitiveFields => _cloudflareCustomPageAssetSensitive;

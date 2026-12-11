@@ -874,8 +874,6 @@ extension type const ColabScheduleFailurePolicy._(TfArg<String> _)
 /// [createNotebookExecutionJobRequest] is a nested-block Map
 /// (`notebook_execution_job` → GCS notebook source + template + output).
 final class GoogleColabSchedule extends Resource {
-  static const String tfType = 'google_colab_schedule';
-
   GoogleColabSchedule(
     super.localName, {
     required TfArg<String> location,
@@ -913,6 +911,8 @@ final class GoogleColabSchedule extends Resource {
            'max_concurrent_active_run_count': ?maxConcurrentActiveRunCount,
          },
        );
+
+  static const String tfType = 'google_colab_schedule';
 
   @override
   Set<String> get sensitiveFields => _googleColabScheduleSensitive;

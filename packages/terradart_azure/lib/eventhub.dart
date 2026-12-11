@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_eventhub.dart' show DataAzurermEventhub;
 export 'src/data/azurerm_eventhub_authorization_rule.dart'
     show DataAzurermEventhubAuthorizationRule;

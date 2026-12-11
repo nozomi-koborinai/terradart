@@ -21,8 +21,6 @@ extension type const MssqlJobScheduleType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_mssql_job_schedule`.
 final class AzurermMssqlJobSchedule extends Resource {
-  static const String tfType = 'azurerm_mssql_job_schedule';
-
   AzurermMssqlJobSchedule(
     super.localName, {
     TfArg<bool>? enabled,
@@ -46,6 +44,8 @@ final class AzurermMssqlJobSchedule extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'azurerm_mssql_job_schedule';
 
   @override
   Set<String> get sensitiveFields => _azurermMssqlJobScheduleSensitive;

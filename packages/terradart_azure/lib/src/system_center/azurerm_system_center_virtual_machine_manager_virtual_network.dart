@@ -11,9 +11,6 @@ _azurermSystemCenterVirtualMachineManagerVirtualNetworkSensitive = <String>{};
 /// Factory wrapper for `azurerm_system_center_virtual_machine_manager_virtual_network`.
 final class AzurermSystemCenterVirtualMachineManagerVirtualNetwork
     extends Resource {
-  static const String tfType =
-      'azurerm_system_center_virtual_machine_manager_virtual_network';
-
   AzurermSystemCenterVirtualMachineManagerVirtualNetwork(
     super.localName, {
     required TfArg<String> customLocationId,
@@ -39,6 +36,9 @@ final class AzurermSystemCenterVirtualMachineManagerVirtualNetwork
            'tags': ?tags,
          },
        );
+
+  static const String tfType =
+      'azurerm_system_center_virtual_machine_manager_virtual_network';
 
   @override
   Set<String> get sensitiveFields =>

@@ -393,8 +393,6 @@ final class FmsPolicyThirdPartyFirewallPolicy {
 
 /// Factory wrapper for `aws_fms_policy`.
 final class AwsFmsPolicy extends Resource {
-  static const String tfType = 'aws_fms_policy';
-
   AwsFmsPolicy(
     super.localName, {
     TfArg<bool>? deleteAllPolicyResources,
@@ -441,6 +439,8 @@ final class AwsFmsPolicy extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'aws_fms_policy';
 
   @override
   Set<String> get sensitiveFields => _awsFmsPolicySensitive;

@@ -25,8 +25,6 @@ extension type const RedisLinkedServerRole._(TfArg<String> _)
 ///
 /// Manages a Redis Linked Server (i.e. Geo Location).
 final class AzurermRedisLinkedServer extends Resource {
-  static const String tfType = 'azurerm_redis_linked_server';
-
   AzurermRedisLinkedServer(
     super.localName, {
     required TfArg<String> linkedRedisCacheId,
@@ -48,6 +46,8 @@ final class AzurermRedisLinkedServer extends Resource {
            'target_redis_cache_name': targetRedisCacheName,
          },
        );
+
+  static const String tfType = 'azurerm_redis_linked_server';
 
   @override
   Set<String> get sensitiveFields => _azurermRedisLinkedServerSensitive;

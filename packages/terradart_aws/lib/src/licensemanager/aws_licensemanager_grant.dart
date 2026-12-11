@@ -51,8 +51,6 @@ extension type const LicensemanagerGrantAllowedOperations._(TfArg<String> _)
 
 /// Factory wrapper for `aws_licensemanager_grant`.
 final class AwsLicensemanagerGrant extends Resource {
-  static const String tfType = 'aws_licensemanager_grant';
-
   AwsLicensemanagerGrant(
     super.localName, {
     required EnumList<LicensemanagerGrantAllowedOperations> allowedOperations,
@@ -74,6 +72,8 @@ final class AwsLicensemanagerGrant extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_licensemanager_grant';
 
   @override
   Set<String> get sensitiveFields => _awsLicensemanagerGrantSensitive;

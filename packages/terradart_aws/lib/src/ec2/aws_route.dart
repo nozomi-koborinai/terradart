@@ -241,8 +241,6 @@ final class RoutePrefixListEndpointVpcEndpointId
 
 /// Factory wrapper for `aws_route`.
 final class AwsRoute extends Resource {
-  static const String tfType = 'aws_route';
-
   AwsRoute(
     super.localName, {
     RouteCarrierIpv6? carrierIpv6,
@@ -280,6 +278,8 @@ final class AwsRoute extends Resource {
            'vpc_peering_connection_id': ?vpcPeeringConnectionId,
          },
        );
+
+  static const String tfType = 'aws_route';
 
   @override
   Set<String> get sensitiveFields => _awsRouteSensitive;

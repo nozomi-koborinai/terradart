@@ -868,8 +868,6 @@ final class MonitoringUptimeCheckConfigTcpCheck {
 /// );
 /// ```
 final class GoogleMonitoringUptimeCheckConfig extends Resource {
-  static const String tfType = 'google_monitoring_uptime_check_config';
-
   GoogleMonitoringUptimeCheckConfig(
     super.localName, {
     required TfArg<String> displayName,
@@ -909,6 +907,8 @@ final class GoogleMonitoringUptimeCheckConfig extends Resource {
            ...target.argMap,
          },
        );
+
+  static const String tfType = 'google_monitoring_uptime_check_config';
 
   @override
   Set<String> get sensitiveFields =>

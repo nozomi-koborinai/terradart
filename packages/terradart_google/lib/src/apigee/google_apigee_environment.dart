@@ -178,8 +178,6 @@ final class ApigeeEnvironmentProperty {
 /// never_apply [GoogleApigeeOrganization]. Debt-only on `terradart-validate`.
 /// **Never** wire into apply-smoke.
 final class GoogleApigeeEnvironment extends Resource {
-  static const String tfType = 'google_apigee_environment';
-
   GoogleApigeeEnvironment(
     super.localName, {
     required TfArg<String> name,
@@ -214,6 +212,8 @@ final class GoogleApigeeEnvironment extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_apigee_environment';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeEnvironmentSensitive;

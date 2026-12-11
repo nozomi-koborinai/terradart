@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../qldb/aws_qldb_ledger.dart';
 
 /// Sensitive field paths for `aws_qldb_ledger`.
@@ -8,8 +9,6 @@ const Set<String> _awsQldbLedgerSensitive = <String>{};
 
 /// Factory wrapper for `aws_qldb_ledger`.
 final class DataAwsQldbLedger extends Data {
-  static const String tfType = 'aws_qldb_ledger';
-
   DataAwsQldbLedger(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsQldbLedger extends Data {
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_qldb_ledger';
+
   @override
   Set<String> get sensitiveFields => _awsQldbLedgerSensitive;
 
   /// A reference to the `aws_qldb_ledger` this data source reads, for
   /// arguments typed `RefTo<AwsQldbLedger>`.
-  RefTo<AwsQldbLedger> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsQldbLedger> get ref => refAs<AwsQldbLedger>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

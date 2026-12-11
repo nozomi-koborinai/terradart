@@ -9,9 +9,6 @@ _azurermRecoveryServicesVaultResourceGuardAssociationSensitive = <String>{};
 /// Factory wrapper for `azurerm_recovery_services_vault_resource_guard_association`.
 final class AzurermRecoveryServicesVaultResourceGuardAssociation
     extends Resource {
-  static const String tfType =
-      'azurerm_recovery_services_vault_resource_guard_association';
-
   AzurermRecoveryServicesVaultResourceGuardAssociation(
     super.localName, {
     required TfArg<String> resourceGuardId,
@@ -24,6 +21,9 @@ final class AzurermRecoveryServicesVaultResourceGuardAssociation
          terraformType: tfType,
          argMap: {'resource_guard_id': resourceGuardId, 'vault_id': vaultId},
        );
+
+  static const String tfType =
+      'azurerm_recovery_services_vault_resource_guard_association';
 
   @override
   Set<String> get sensitiveFields =>

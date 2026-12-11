@@ -57,8 +57,6 @@ final class ChimeVoiceConnectorStreamingMediaInsightsConfiguration {
 
 /// Factory wrapper for `aws_chime_voice_connector_streaming`.
 final class AwsChimeVoiceConnectorStreaming extends Resource {
-  static const String tfType = 'aws_chime_voice_connector_streaming';
-
   AwsChimeVoiceConnectorStreaming(
     super.localName, {
     required TfArg<num> dataRetention,
@@ -87,6 +85,8 @@ final class AwsChimeVoiceConnectorStreaming extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_chime_voice_connector_streaming';
 
   @override
   Set<String> get sensitiveFields => _awsChimeVoiceConnectorStreamingSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../vpclattice/aws_vpclattice_resource_policy.dart';
 
 /// Sensitive field paths for `aws_vpclattice_resource_policy`.
@@ -8,8 +9,6 @@ const Set<String> _awsVpclatticeResourcePolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_vpclattice_resource_policy`.
 final class DataAwsVpclatticeResourcePolicy extends Data {
-  static const String tfType = 'aws_vpclattice_resource_policy';
-
   DataAwsVpclatticeResourcePolicy(
     super.localName, {
     TfArg<String>? region,
@@ -22,13 +21,15 @@ final class DataAwsVpclatticeResourcePolicy extends Data {
          argMap: {'region': ?region, 'resource_arn': resourceArn},
        );
 
+  static const String tfType = 'aws_vpclattice_resource_policy';
+
   @override
   Set<String> get sensitiveFields => _awsVpclatticeResourcePolicySensitive;
 
   /// A reference to the `aws_vpclattice_resource_policy` this data source reads, for
   /// arguments typed `RefTo<AwsVpclatticeResourcePolicy>`.
   RefTo<AwsVpclatticeResourcePolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsVpclatticeResourcePolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

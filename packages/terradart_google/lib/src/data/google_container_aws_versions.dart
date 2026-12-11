@@ -10,8 +10,6 @@ const Set<String> _googleContainerAwsVersionsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleContainerAwsVersions extends Data {
-  static const String tfType = 'google_container_aws_versions';
-
   DataGoogleContainerAwsVersions(
     super.localName, {
     TfArg<String>? location,
@@ -23,6 +21,8 @@ final class DataGoogleContainerAwsVersions extends Data {
          terraformType: tfType,
          argMap: {'location': ?location, 'project': ?project},
        );
+
+  static const String tfType = 'google_container_aws_versions';
 
   @override
   Set<String> get sensitiveFields => _googleContainerAwsVersionsSensitive;

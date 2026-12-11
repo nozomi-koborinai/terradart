@@ -9,8 +9,6 @@ const Set<String> _awsLakeformationResourceSensitive = <String>{};
 
 /// Factory wrapper for `aws_lakeformation_resource`.
 final class AwsLakeformationResource extends Resource {
-  static const String tfType = 'aws_lakeformation_resource';
-
   AwsLakeformationResource(
     super.localName, {
     required TfArg<String> arn,
@@ -36,6 +34,8 @@ final class AwsLakeformationResource extends Resource {
            'with_privileged_access': ?withPrivilegedAccess,
          },
        );
+
+  static const String tfType = 'aws_lakeformation_resource';
 
   @override
   Set<String> get sensitiveFields => _awsLakeformationResourceSensitive;

@@ -696,8 +696,6 @@ final class TranscoderJobTemplatePubsubDestination {
 /// );
 /// ```
 final class GoogleTranscoderJobTemplate extends Resource {
-  static const String tfType = 'google_transcoder_job_template';
-
   GoogleTranscoderJobTemplate(
     super.localName, {
     required TfArg<String> jobTemplateId,
@@ -721,6 +719,8 @@ final class GoogleTranscoderJobTemplate extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_transcoder_job_template';
 
   @override
   Set<String> get sensitiveFields => _googleTranscoderJobTemplateSensitive;

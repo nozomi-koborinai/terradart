@@ -67,8 +67,6 @@ final class CloudwatchomniOrganizationDomainIdentityCenterConfiguration {
 
 /// Factory wrapper for `aws_cloudwatchomni_organization_domain`.
 final class AwsCloudwatchomniOrganizationDomain extends Resource {
-  static const String tfType = 'aws_cloudwatchomni_organization_domain';
-
   AwsCloudwatchomniOrganizationDomain(
     super.localName, {
     required TfArg<String> domainAccessRoleArn,
@@ -97,6 +95,8 @@ final class AwsCloudwatchomniOrganizationDomain extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cloudwatchomni_organization_domain';
 
   @override
   Set<String> get sensitiveFields =>

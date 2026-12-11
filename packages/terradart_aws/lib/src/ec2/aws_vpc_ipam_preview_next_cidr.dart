@@ -7,8 +7,6 @@ const Set<String> _awsVpcIpamPreviewNextCidrSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpc_ipam_preview_next_cidr`.
 final class AwsVpcIpamPreviewNextCidr extends Resource {
-  static const String tfType = 'aws_vpc_ipam_preview_next_cidr';
-
   AwsVpcIpamPreviewNextCidr(
     super.localName, {
     TfArg<List<String>>? disallowedCidrs,
@@ -28,6 +26,8 @@ final class AwsVpcIpamPreviewNextCidr extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_vpc_ipam_preview_next_cidr';
 
   @override
   Set<String> get sensitiveFields => _awsVpcIpamPreviewNextCidrSensitive;

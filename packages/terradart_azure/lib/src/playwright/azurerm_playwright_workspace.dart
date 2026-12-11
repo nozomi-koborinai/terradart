@@ -9,8 +9,6 @@ const Set<String> _azurermPlaywrightWorkspaceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_playwright_workspace`.
 final class AzurermPlaywrightWorkspace extends Resource {
-  static const String tfType = 'azurerm_playwright_workspace';
-
   AzurermPlaywrightWorkspace(
     super.localName, {
     required TfArg<String> location,
@@ -30,6 +28,8 @@ final class AzurermPlaywrightWorkspace extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_playwright_workspace';
 
   @override
   Set<String> get sensitiveFields => _azurermPlaywrightWorkspaceSensitive;

@@ -432,8 +432,6 @@ final class MskconnectConnectorWorkerConfiguration {
 
 /// Factory wrapper for `aws_mskconnect_connector`.
 final class AwsMskconnectConnector extends Resource {
-  static const String tfType = 'aws_mskconnect_connector';
-
   AwsMskconnectConnector(
     super.localName, {
     required TfArg<Map<String, String>> connectorConfiguration,
@@ -483,6 +481,8 @@ final class AwsMskconnectConnector extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_mskconnect_connector';
 
   @override
   Set<String> get sensitiveFields => _awsMskconnectConnectorSensitive;

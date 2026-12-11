@@ -24,8 +24,6 @@ extension type const TranscribeMedicalVocabularyLanguageCode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_transcribe_medical_vocabulary`.
 final class AwsTranscribeMedicalVocabulary extends Resource {
-  static const String tfType = 'aws_transcribe_medical_vocabulary';
-
   AwsTranscribeMedicalVocabulary(
     super.localName, {
     required TranscribeMedicalVocabularyLanguageCode languageCode,
@@ -47,6 +45,8 @@ final class AwsTranscribeMedicalVocabulary extends Resource {
            'vocabulary_name': vocabularyName,
          },
        );
+
+  static const String tfType = 'aws_transcribe_medical_vocabulary';
 
   @override
   Set<String> get sensitiveFields => _awsTranscribeMedicalVocabularySensitive;

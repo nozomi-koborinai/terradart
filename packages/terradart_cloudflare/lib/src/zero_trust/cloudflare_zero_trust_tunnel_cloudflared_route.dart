@@ -14,8 +14,6 @@ const Set<String> _cloudflareZeroTrustTunnelCloudflaredRouteSensitive =
 ///
 /// - `Cloudflare One Networks Write` - `Cloudflare Tunnel Write`
 final class CloudflareZeroTrustTunnelCloudflaredRoute extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_tunnel_cloudflared_route';
-
   CloudflareZeroTrustTunnelCloudflaredRoute(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -37,6 +35,8 @@ final class CloudflareZeroTrustTunnelCloudflaredRoute extends Resource {
            'virtual_network_id': ?virtualNetworkId,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_tunnel_cloudflared_route';
 
   @override
   Set<String> get sensitiveFields =>

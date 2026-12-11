@@ -25,9 +25,6 @@ const Set<String> _googleNetworkServicesMulticastConsumerAssociationSensitive =
 /// traffic). Allowlisted GA product. billing-behavior: existence / usage
 /// billed from activation. **Never** wire into apply-smoke.
 final class GoogleNetworkServicesMulticastConsumerAssociation extends Resource {
-  static const String tfType =
-      'google_network_services_multicast_consumer_association';
-
   GoogleNetworkServicesMulticastConsumerAssociation(
     super.localName, {
     required TfArg<String> location,
@@ -55,6 +52,9 @@ final class GoogleNetworkServicesMulticastConsumerAssociation extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType =
+      'google_network_services_multicast_consumer_association';
 
   @override
   Set<String> get sensitiveFields =>

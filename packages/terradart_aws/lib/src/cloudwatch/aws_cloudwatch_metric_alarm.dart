@@ -802,8 +802,6 @@ final class CloudwatchMetricAlarmWarmUpConfiguration {
 
 /// Factory wrapper for `aws_cloudwatch_metric_alarm`.
 final class AwsCloudwatchMetricAlarm extends Resource {
-  static const String tfType = 'aws_cloudwatch_metric_alarm';
-
   AwsCloudwatchMetricAlarm(
     super.localName, {
     TfArg<bool>? actionsEnabled,
@@ -867,6 +865,8 @@ final class AwsCloudwatchMetricAlarm extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_metric_alarm';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchMetricAlarmSensitive;

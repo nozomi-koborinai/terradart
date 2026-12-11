@@ -7,8 +7,6 @@ const Set<String> _awsServiceSensitive = <String>{};
 
 /// Factory wrapper for `aws_service`.
 final class DataAwsService extends Data {
-  static const String tfType = 'aws_service';
-
   DataAwsService(
     super.localName, {
     TfArg<String>? dnsName,
@@ -29,6 +27,8 @@ final class DataAwsService extends Data {
            'service_id': ?serviceId,
          },
        );
+
+  static const String tfType = 'aws_service';
 
   @override
   Set<String> get sensitiveFields => _awsServiceSensitive;

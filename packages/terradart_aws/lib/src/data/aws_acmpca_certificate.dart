@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../acmpca/aws_acmpca_certificate.dart';
 
 /// Sensitive field paths for `aws_acmpca_certificate`.
@@ -8,8 +9,6 @@ const Set<String> _awsAcmpcaCertificateSensitive = <String>{};
 
 /// Factory wrapper for `aws_acmpca_certificate`.
 final class DataAwsAcmpcaCertificate extends Data {
-  static const String tfType = 'aws_acmpca_certificate';
-
   DataAwsAcmpcaCertificate(
     super.localName, {
     required TfArg<String> arn,
@@ -27,13 +26,14 @@ final class DataAwsAcmpcaCertificate extends Data {
          },
        );
 
+  static const String tfType = 'aws_acmpca_certificate';
+
   @override
   Set<String> get sensitiveFields => _awsAcmpcaCertificateSensitive;
 
   /// A reference to the `aws_acmpca_certificate` this data source reads, for
   /// arguments typed `RefTo<AwsAcmpcaCertificate>`.
-  RefTo<AwsAcmpcaCertificate> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsAcmpcaCertificate> get ref => refAs<AwsAcmpcaCertificate>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

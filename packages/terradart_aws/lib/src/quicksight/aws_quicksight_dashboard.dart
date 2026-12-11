@@ -10980,8 +10980,6 @@ final class QuicksightDashboardDataSetReferences {
 
 /// Factory wrapper for `aws_quicksight_dashboard`.
 final class AwsQuicksightDashboard extends Resource {
-  static const String tfType = 'aws_quicksight_dashboard';
-
   AwsQuicksightDashboard(
     super.localName, {
     TfArg<String>? awsAccountId,
@@ -11026,6 +11024,8 @@ final class AwsQuicksightDashboard extends Resource {
              'source_entity': TfArg.literal(sourceEntity.encode()),
          },
        );
+
+  static const String tfType = 'aws_quicksight_dashboard';
 
   @override
   Set<String> get sensitiveFields => _awsQuicksightDashboardSensitive;

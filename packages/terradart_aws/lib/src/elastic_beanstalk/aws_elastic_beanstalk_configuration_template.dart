@@ -37,8 +37,6 @@ final class ElasticBeanstalkConfigurationTemplateSetting {
 
 /// Factory wrapper for `aws_elastic_beanstalk_configuration_template`.
 final class AwsElasticBeanstalkConfigurationTemplate extends Resource {
-  static const String tfType = 'aws_elastic_beanstalk_configuration_template';
-
   AwsElasticBeanstalkConfigurationTemplate(
     super.localName, {
     required TfArg<String> application,
@@ -65,6 +63,8 @@ final class AwsElasticBeanstalkConfigurationTemplate extends Resource {
              'setting': TfArg.literal([for (final e in setting) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_elastic_beanstalk_configuration_template';
 
   @override
   Set<String> get sensitiveFields =>

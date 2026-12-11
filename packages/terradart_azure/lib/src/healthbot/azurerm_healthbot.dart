@@ -28,8 +28,6 @@ extension type const HealthbotSkuName._(TfArg<String> _)
 ///
 /// Manages a Healthbot Service.
 final class AzurermHealthbot extends Resource {
-  static const String tfType = 'azurerm_healthbot';
-
   AzurermHealthbot(
     super.localName, {
     required TfArg<String> location,
@@ -51,6 +49,8 @@ final class AzurermHealthbot extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_healthbot';
 
   @override
   Set<String> get sensitiveFields => _azurermHealthbotSensitive;

@@ -9,8 +9,6 @@ const Set<String> _azurermPrivateDnsCnameRecordSensitive = <String>{};
 ///
 /// Enables you to manage DNS CNAME Records within Azure Private DNS.
 final class AzurermPrivateDnsCnameRecord extends Resource {
-  static const String tfType = 'azurerm_private_dns_cname_record';
-
   AzurermPrivateDnsCnameRecord(
     super.localName, {
     required TfArg<String> name,
@@ -32,6 +30,8 @@ final class AzurermPrivateDnsCnameRecord extends Resource {
            'ttl': ttl,
          },
        );
+
+  static const String tfType = 'azurerm_private_dns_cname_record';
 
   @override
   Set<String> get sensitiveFields => _azurermPrivateDnsCnameRecordSensitive;

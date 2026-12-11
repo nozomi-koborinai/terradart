@@ -1750,8 +1750,6 @@ final class OrchestratedVirtualMachineScaleSetTerminationNotification {
 /// Manages an Orchestrated Virtual Machine Scale Set in Flexible Orchestration
 /// Mode.
 final class AzurermOrchestratedVirtualMachineScaleSet extends Resource {
-  static const String tfType = 'azurerm_orchestrated_virtual_machine_scale_set';
-
   AzurermOrchestratedVirtualMachineScaleSet(
     super.localName, {
     TfArg<bool>? automaticZoneRebalancingEnabled,
@@ -1871,6 +1869,8 @@ final class AzurermOrchestratedVirtualMachineScaleSet extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'azurerm_orchestrated_virtual_machine_scale_set';
 
   @override
   Set<String> get sensitiveFields =>

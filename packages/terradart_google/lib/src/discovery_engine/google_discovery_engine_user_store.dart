@@ -39,8 +39,6 @@ extension type const DiscoveryEngineUserStoreLocation._(TfArg<String> _)
 ///
 /// [userStoreId] currently accepts only `default_user_store`.
 final class GoogleDiscoveryEngineUserStore extends Resource {
-  static const String tfType = 'google_discovery_engine_user_store';
-
   GoogleDiscoveryEngineUserStore(
     super.localName, {
     required DiscoveryEngineUserStoreLocation location,
@@ -65,6 +63,8 @@ final class GoogleDiscoveryEngineUserStore extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_discovery_engine_user_store';
 
   @override
   Set<String> get sensitiveFields => _googleDiscoveryEngineUserStoreSensitive;

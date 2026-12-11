@@ -7,8 +7,6 @@ const Set<String> _awsCloudtrailServiceAccountSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudtrail_service_account`.
 final class DataAwsCloudtrailServiceAccount extends Data {
-  static const String tfType = 'aws_cloudtrail_service_account';
-
   DataAwsCloudtrailServiceAccount(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsCloudtrailServiceAccount extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_cloudtrail_service_account';
 
   @override
   Set<String> get sensitiveFields => _awsCloudtrailServiceAccountSensitive;

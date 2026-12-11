@@ -1514,8 +1514,6 @@ extension type const CdnFrontdoorBatchRuleSetSslProtocolValues._(
 
 /// Factory wrapper for `azurerm_cdn_frontdoor_batch_rule_set`.
 final class AzurermCdnFrontdoorBatchRuleSet extends Resource {
-  static const String tfType = 'azurerm_cdn_frontdoor_batch_rule_set';
-
   AzurermCdnFrontdoorBatchRuleSet(
     super.localName, {
     required TfArg<String> cdnFrontdoorProfileId,
@@ -1533,6 +1531,8 @@ final class AzurermCdnFrontdoorBatchRuleSet extends Resource {
            'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_cdn_frontdoor_batch_rule_set';
 
   @override
   Set<String> get sensitiveFields => _azurermCdnFrontdoorBatchRuleSetSensitive;

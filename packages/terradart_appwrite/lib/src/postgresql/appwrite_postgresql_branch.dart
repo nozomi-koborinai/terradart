@@ -22,8 +22,6 @@ const Set<String> _appwritePostgresqlBranchSensitive = <String>{
 /// it expires; the next refresh then drops it from state and the following plan
 /// recreates it.
 final class AppwritePostgresqlBranch extends Resource {
-  static const String tfType = 'appwrite_postgresql_branch';
-
   AppwritePostgresqlBranch(
     super.localName, {
     TfArg<String>? branchId,
@@ -43,6 +41,8 @@ final class AppwritePostgresqlBranch extends Resource {
            'ttl': ?ttl,
          },
        );
+
+  static const String tfType = 'appwrite_postgresql_branch';
 
   @override
   Set<String> get sensitiveFields => _appwritePostgresqlBranchSensitive;

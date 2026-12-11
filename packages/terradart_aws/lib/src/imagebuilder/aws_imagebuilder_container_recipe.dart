@@ -345,8 +345,6 @@ extension type const ImagebuilderContainerRecipeService._(TfArg<String> _)
 
 /// Factory wrapper for `aws_imagebuilder_container_recipe`.
 final class AwsImagebuilderContainerRecipe extends Resource {
-  static const String tfType = 'aws_imagebuilder_container_recipe';
-
   AwsImagebuilderContainerRecipe(
     super.localName, {
     required ImagebuilderContainerRecipeContainerType containerType,
@@ -389,6 +387,8 @@ final class AwsImagebuilderContainerRecipe extends Resource {
            'target_repository': TfArg.literal(targetRepository.encode()),
          },
        );
+
+  static const String tfType = 'aws_imagebuilder_container_recipe';
 
   @override
   Set<String> get sensitiveFields => _awsImagebuilderContainerRecipeSensitive;

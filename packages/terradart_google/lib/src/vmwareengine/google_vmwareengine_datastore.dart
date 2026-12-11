@@ -99,8 +99,6 @@ final class VmwareengineDatastoreThirdPartyFileService {
 /// Enable `vmwareengine.googleapis.com` via [GoogleProjectService] before
 /// apply. [nfsDatastore] is required.
 final class GoogleVmwareengineDatastore extends Resource {
-  static const String tfType = 'google_vmwareengine_datastore';
-
   GoogleVmwareengineDatastore(
     super.localName, {
     required TfArg<String> name,
@@ -120,6 +118,8 @@ final class GoogleVmwareengineDatastore extends Resource {
            'description': ?description,
          },
        );
+
+  static const String tfType = 'google_vmwareengine_datastore';
 
   @override
   Set<String> get sensitiveFields => _googleVmwareengineDatastoreSensitive;

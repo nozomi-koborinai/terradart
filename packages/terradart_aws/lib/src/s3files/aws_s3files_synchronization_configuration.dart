@@ -74,8 +74,6 @@ extension type const S3filesSynchronizationConfigurationTrigger._(
 
 /// Factory wrapper for `aws_s3files_synchronization_configuration`.
 final class AwsS3filesSynchronizationConfiguration extends Resource {
-  static const String tfType = 'aws_s3files_synchronization_configuration';
-
   AwsS3filesSynchronizationConfiguration(
     super.localName, {
     required TfArg<String> fileSystemId,
@@ -104,6 +102,8 @@ final class AwsS3filesSynchronizationConfiguration extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_s3files_synchronization_configuration';
 
   @override
   Set<String> get sensitiveFields =>

@@ -208,8 +208,6 @@ final class S3BucketObjectLockConfigurationDefaultEventHoldYears
 
 /// Factory wrapper for `aws_s3_bucket_object_lock_configuration`.
 final class AwsS3BucketObjectLockConfiguration extends Resource {
-  static const String tfType = 'aws_s3_bucket_object_lock_configuration';
-
   AwsS3BucketObjectLockConfiguration(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -233,6 +231,8 @@ final class AwsS3BucketObjectLockConfiguration extends Resource {
            if (rule != null) 'rule': TfArg.literal(rule.encode()),
          },
        );
+
+  static const String tfType = 'aws_s3_bucket_object_lock_configuration';
 
   @override
   Set<String> get sensitiveFields =>

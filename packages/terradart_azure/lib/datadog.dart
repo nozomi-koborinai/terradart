@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/datadog/azurerm_datadog_monitor.dart'
     show
         AzurermDatadogMonitor,

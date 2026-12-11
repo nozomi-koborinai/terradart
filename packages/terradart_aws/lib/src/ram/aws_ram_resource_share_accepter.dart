@@ -7,8 +7,6 @@ const Set<String> _awsRamResourceShareAccepterSensitive = <String>{};
 
 /// Factory wrapper for `aws_ram_resource_share_accepter`.
 final class AwsRamResourceShareAccepter extends Resource {
-  static const String tfType = 'aws_ram_resource_share_accepter';
-
   AwsRamResourceShareAccepter(
     super.localName, {
     TfArg<String>? region,
@@ -21,6 +19,8 @@ final class AwsRamResourceShareAccepter extends Resource {
          terraformType: tfType,
          argMap: {'region': ?region, 'share_arn': shareArn},
        );
+
+  static const String tfType = 'aws_ram_resource_share_accepter';
 
   @override
   Set<String> get sensitiveFields => _awsRamResourceShareAccepterSensitive;

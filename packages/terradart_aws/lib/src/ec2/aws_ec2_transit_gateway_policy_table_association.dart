@@ -8,9 +8,6 @@ const Set<String> _awsEc2TransitGatewayPolicyTableAssociationSensitive =
 
 /// Factory wrapper for `aws_ec2_transit_gateway_policy_table_association`.
 final class AwsEc2TransitGatewayPolicyTableAssociation extends Resource {
-  static const String tfType =
-      'aws_ec2_transit_gateway_policy_table_association';
-
   AwsEc2TransitGatewayPolicyTableAssociation(
     super.localName, {
     TfArg<String>? region,
@@ -28,6 +25,9 @@ final class AwsEc2TransitGatewayPolicyTableAssociation extends Resource {
            'transit_gateway_policy_table_id': transitGatewayPolicyTableId,
          },
        );
+
+  static const String tfType =
+      'aws_ec2_transit_gateway_policy_table_association';
 
   @override
   Set<String> get sensitiveFields =>

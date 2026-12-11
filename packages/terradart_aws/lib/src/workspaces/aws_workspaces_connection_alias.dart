@@ -7,8 +7,6 @@ const Set<String> _awsWorkspacesConnectionAliasSensitive = <String>{};
 
 /// Factory wrapper for `aws_workspaces_connection_alias`.
 final class AwsWorkspacesConnectionAlias extends Resource {
-  static const String tfType = 'aws_workspaces_connection_alias';
-
   AwsWorkspacesConnectionAlias(
     super.localName, {
     required TfArg<String> connectionString,
@@ -26,6 +24,8 @@ final class AwsWorkspacesConnectionAlias extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_workspaces_connection_alias';
 
   @override
   Set<String> get sensitiveFields => _awsWorkspacesConnectionAliasSensitive;

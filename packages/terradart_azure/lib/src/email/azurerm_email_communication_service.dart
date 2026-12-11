@@ -90,8 +90,6 @@ extension type const EmailCommunicationServiceDataLocation._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_email_communication_service`.
 final class AzurermEmailCommunicationService extends Resource {
-  static const String tfType = 'azurerm_email_communication_service';
-
   AzurermEmailCommunicationService(
     super.localName, {
     required EmailCommunicationServiceDataLocation dataLocation,
@@ -111,6 +109,8 @@ final class AzurermEmailCommunicationService extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_email_communication_service';
 
   @override
   Set<String> get sensitiveFields => _azurermEmailCommunicationServiceSensitive;

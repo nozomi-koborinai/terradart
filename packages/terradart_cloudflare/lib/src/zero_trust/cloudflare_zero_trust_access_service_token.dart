@@ -18,8 +18,6 @@ const Set<String> _cloudflareZeroTrustAccessServiceTokenSensitive = <String>{
 /// `Individual Access Service Token Admin` - `Individual Access Service Token
 /// Read` - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustAccessServiceToken extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_access_service_token';
-
   CloudflareZeroTrustAccessServiceToken(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -47,6 +45,8 @@ final class CloudflareZeroTrustAccessServiceToken extends Resource {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_access_service_token';
 
   @override
   Set<String> get sensitiveFields =>

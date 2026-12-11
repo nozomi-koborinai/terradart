@@ -7,8 +7,6 @@ const Set<String> _googleVertexAiCacheConfigSensitive = <String>{};
 
 /// Factory wrapper for `google_vertex_ai_cache_config`.
 final class GoogleVertexAiCacheConfig extends Resource {
-  static const String tfType = 'google_vertex_ai_cache_config';
-
   GoogleVertexAiCacheConfig(
     super.localName, {
     required TfArg<bool> disableCache,
@@ -21,6 +19,8 @@ final class GoogleVertexAiCacheConfig extends Resource {
          terraformType: tfType,
          argMap: {'disable_cache': disableCache, 'project': ?project},
        );
+
+  static const String tfType = 'google_vertex_ai_cache_config';
 
   @override
   Set<String> get sensitiveFields => _googleVertexAiCacheConfigSensitive;

@@ -16,9 +16,6 @@ const Set<String> _googleClouddeployDeliveryPipelineIamPolicySensitive =
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleClouddeployDeliveryPipelineIamMember] for single-principal grants.
 final class GoogleClouddeployDeliveryPipelineIamPolicy extends Resource {
-  static const String tfType =
-      'google_clouddeploy_delivery_pipeline_iam_policy';
-
   GoogleClouddeployDeliveryPipelineIamPolicy(
     super.localName, {
     required RefTo<GoogleClouddeployDeliveryPipeline> deliveryPipeline,
@@ -38,6 +35,9 @@ final class GoogleClouddeployDeliveryPipelineIamPolicy extends Resource {
            'project': ?(project ?? deliveryPipeline.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_clouddeploy_delivery_pipeline_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

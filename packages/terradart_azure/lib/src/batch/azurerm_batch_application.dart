@@ -11,8 +11,6 @@ const Set<String> _azurermBatchApplicationSensitive = <String>{};
 ///
 /// Manages Azure Batch Application instance.
 final class AzurermBatchApplication extends Resource {
-  static const String tfType = 'azurerm_batch_application';
-
   AzurermBatchApplication(
     super.localName, {
     required TfArg<String> accountName,
@@ -36,6 +34,8 @@ final class AzurermBatchApplication extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_batch_application';
 
   @override
   Set<String> get sensitiveFields => _azurermBatchApplicationSensitive;

@@ -107,8 +107,6 @@ final class ComputeNetworkParams {
 /// );
 /// ```
 final class GoogleComputeNetwork extends Resource {
-  static const String tfType = 'google_compute_network';
-
   GoogleComputeNetwork(
     super.localName, {
     required TfArg<String> name,
@@ -154,6 +152,8 @@ final class GoogleComputeNetwork extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_network';
 
   @override
   Set<String> get sensitiveFields => _googleComputeNetworkSensitive;

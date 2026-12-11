@@ -7,8 +7,6 @@ const Set<String> _awsWafv2ManagedRuleGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_wafv2_managed_rule_group`.
 final class DataAwsWafv2ManagedRuleGroup extends Data {
-  static const String tfType = 'aws_wafv2_managed_rule_group';
-
   DataAwsWafv2ManagedRuleGroup(
     super.localName, {
     required TfArg<String> name,
@@ -29,6 +27,8 @@ final class DataAwsWafv2ManagedRuleGroup extends Data {
            'version_name': ?versionName,
          },
        );
+
+  static const String tfType = 'aws_wafv2_managed_rule_group';
 
   @override
   Set<String> get sensitiveFields => _awsWafv2ManagedRuleGroupSensitive;

@@ -25,8 +25,6 @@ final class PrometheusWorkspaceLoggingConfiguration {
 
 /// Factory wrapper for `aws_prometheus_workspace`.
 final class AwsPrometheusWorkspace extends Resource {
-  static const String tfType = 'aws_prometheus_workspace';
-
   AwsPrometheusWorkspace(
     super.localName, {
     TfArg<String>? alias,
@@ -51,6 +49,8 @@ final class AwsPrometheusWorkspace extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_prometheus_workspace';
 
   @override
   Set<String> get sensitiveFields => _awsPrometheusWorkspaceSensitive;

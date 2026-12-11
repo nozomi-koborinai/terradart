@@ -7,8 +7,6 @@ const Set<String> _awsElasticacheUserGroupAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_elasticache_user_group_association`.
 final class AwsElasticacheUserGroupAssociation extends Resource {
-  static const String tfType = 'aws_elasticache_user_group_association';
-
   AwsElasticacheUserGroupAssociation(
     super.localName, {
     TfArg<String>? region,
@@ -26,6 +24,8 @@ final class AwsElasticacheUserGroupAssociation extends Resource {
            'user_id': userId,
          },
        );
+
+  static const String tfType = 'aws_elasticache_user_group_association';
 
   @override
   Set<String> get sensitiveFields =>

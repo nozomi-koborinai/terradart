@@ -7,8 +7,6 @@ const Set<String> _awsNetworkmanagerDxGatewayAttachmentSensitive = <String>{};
 
 /// Factory wrapper for `aws_networkmanager_dx_gateway_attachment`.
 final class AwsNetworkmanagerDxGatewayAttachment extends Resource {
-  static const String tfType = 'aws_networkmanager_dx_gateway_attachment';
-
   AwsNetworkmanagerDxGatewayAttachment(
     super.localName, {
     required TfArg<String> coreNetworkId,
@@ -30,6 +28,8 @@ final class AwsNetworkmanagerDxGatewayAttachment extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_networkmanager_dx_gateway_attachment';
 
   @override
   Set<String> get sensitiveFields =>

@@ -28,8 +28,6 @@ const Set<String> _googleComputeInstanceGroupMembershipSensitive = <String>{};
 /// rewriting the group's full [instances] list. Prefer this for
 /// additive membership when other stacks also attach members.
 final class GoogleComputeInstanceGroupMembership extends Resource {
-  static const String tfType = 'google_compute_instance_group_membership';
-
   GoogleComputeInstanceGroupMembership(
     super.localName, {
     required RefTo<GoogleComputeInstance> instance,
@@ -51,6 +49,8 @@ final class GoogleComputeInstanceGroupMembership extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_instance_group_membership';
 
   @override
   Set<String> get sensitiveFields =>

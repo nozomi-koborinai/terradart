@@ -56,8 +56,6 @@ final class BatchJobQueueJobStateTimeLimitAction {
 
 /// Factory wrapper for `aws_batch_job_queue`.
 final class AwsBatchJobQueue extends Resource {
-  static const String tfType = 'aws_batch_job_queue';
-
   AwsBatchJobQueue(
     super.localName, {
     required TfArg<String> name,
@@ -91,6 +89,8 @@ final class AwsBatchJobQueue extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_batch_job_queue';
 
   @override
   Set<String> get sensitiveFields => _awsBatchJobQueueSensitive;

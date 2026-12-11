@@ -37,8 +37,6 @@ extension type const DynamodbKinesisStreamingDestinationApproximateCreationDateT
 
 /// Factory wrapper for `aws_dynamodb_kinesis_streaming_destination`.
 final class AwsDynamodbKinesisStreamingDestination extends Resource {
-  static const String tfType = 'aws_dynamodb_kinesis_streaming_destination';
-
   AwsDynamodbKinesisStreamingDestination(
     super.localName, {
     DynamodbKinesisStreamingDestinationApproximateCreationDateTimePrecision?
@@ -60,6 +58,8 @@ final class AwsDynamodbKinesisStreamingDestination extends Resource {
            'table_name': tableName,
          },
        );
+
+  static const String tfType = 'aws_dynamodb_kinesis_streaming_destination';
 
   @override
   Set<String> get sensitiveFields =>

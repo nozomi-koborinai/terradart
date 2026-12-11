@@ -35,8 +35,6 @@ final class BigtableInstanceIamMemberCondition {
 
 /// Factory wrapper for `google_bigtable_instance_iam_member`.
 final class GoogleBigtableInstanceIamMember extends Resource {
-  static const String tfType = 'google_bigtable_instance_iam_member';
-
   GoogleBigtableInstanceIamMember(
     super.localName, {
     required RefTo<GoogleBigtableInstance> instance,
@@ -59,6 +57,8 @@ final class GoogleBigtableInstanceIamMember extends Resource {
            'project': ?(project ?? instance.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_bigtable_instance_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleBigtableInstanceIamMemberSensitive;

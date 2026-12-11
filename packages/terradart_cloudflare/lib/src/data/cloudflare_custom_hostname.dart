@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../custom_hostname/cloudflare_custom_hostname.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -319,8 +320,6 @@ final class DataCustomHostnameFilterHostname {
 ///
 /// - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class DataCloudflareCustomHostname extends Data {
-  static const String tfType = 'cloudflare_custom_hostname';
-
   DataCloudflareCustomHostname(
     super.localName, {
     TfArg<String>? customHostnameId,
@@ -338,13 +337,14 @@ final class DataCloudflareCustomHostname extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_custom_hostname';
+
   @override
   Set<String> get sensitiveFields => _cloudflareCustomHostnameSensitive;
 
   /// A reference to the `cloudflare_custom_hostname` this data source reads, for
   /// arguments typed `RefTo<CloudflareCustomHostname>`.
-  RefTo<CloudflareCustomHostname> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareCustomHostname> get ref => refAs<CloudflareCustomHostname>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

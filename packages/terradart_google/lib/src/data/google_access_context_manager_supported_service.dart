@@ -11,9 +11,6 @@ const Set<String> _googleAccessContextManagerSupportedServiceSensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleAccessContextManagerSupportedService extends Data {
-  static const String tfType =
-      'google_access_context_manager_supported_service';
-
   DataGoogleAccessContextManagerSupportedService(
     super.localName, {
     required TfArg<String> serviceName,
@@ -21,6 +18,9 @@ final class DataGoogleAccessContextManagerSupportedService extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'service_name': serviceName});
+
+  static const String tfType =
+      'google_access_context_manager_supported_service';
 
   @override
   Set<String> get sensitiveFields =>

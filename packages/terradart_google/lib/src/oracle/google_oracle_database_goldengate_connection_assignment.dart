@@ -75,9 +75,6 @@ final class OracleDatabaseGoldengateConnectionAssignmentProperties {
 /// Enable `oracledatabase.googleapis.com` before apply.
 final class GoogleOracleDatabaseGoldengateConnectionAssignment
     extends Resource {
-  static const String tfType =
-      'google_oracle_database_goldengate_connection_assignment';
-
   GoogleOracleDatabaseGoldengateConnectionAssignment(
     super.localName, {
     required TfArg<String> location,
@@ -106,6 +103,9 @@ final class GoogleOracleDatabaseGoldengateConnectionAssignment
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_oracle_database_goldengate_connection_assignment';
 
   @override
   Set<String> get sensitiveFields =>

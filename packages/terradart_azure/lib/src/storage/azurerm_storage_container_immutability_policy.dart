@@ -8,8 +8,6 @@ const Set<String> _azurermStorageContainerImmutabilityPolicySensitive =
 
 /// Factory wrapper for `azurerm_storage_container_immutability_policy`.
 final class AzurermStorageContainerImmutabilityPolicy extends Resource {
-  static const String tfType = 'azurerm_storage_container_immutability_policy';
-
   AzurermStorageContainerImmutabilityPolicy(
     super.localName, {
     required TfArg<num> immutabilityPeriodInDays,
@@ -33,6 +31,8 @@ final class AzurermStorageContainerImmutabilityPolicy extends Resource {
                storageContainerResourceManagerId,
          },
        );
+
+  static const String tfType = 'azurerm_storage_container_immutability_policy';
 
   @override
   Set<String> get sensitiveFields =>

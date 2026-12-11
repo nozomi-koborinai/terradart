@@ -230,8 +230,6 @@ class MonitoringMetricDescriptorMetadata {
 /// );
 /// ```
 final class GoogleMonitoringMetricDescriptor extends Resource {
-  static const String tfType = 'google_monitoring_metric_descriptor';
-
   GoogleMonitoringMetricDescriptor(
     super.localName, {
     required TfArg<String> type,
@@ -265,6 +263,8 @@ final class GoogleMonitoringMetricDescriptor extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_monitoring_metric_descriptor';
 
   @override
   Set<String> get sensitiveFields => _googleMonitoringMetricDescriptorSensitive;

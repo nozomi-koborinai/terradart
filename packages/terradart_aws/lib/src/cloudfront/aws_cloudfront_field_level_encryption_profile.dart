@@ -59,8 +59,6 @@ final class CloudfrontFieldLevelEncryptionProfileFieldPatterns {
 
 /// Factory wrapper for `aws_cloudfront_field_level_encryption_profile`.
 final class AwsCloudfrontFieldLevelEncryptionProfile extends Resource {
-  static const String tfType = 'aws_cloudfront_field_level_encryption_profile';
-
   AwsCloudfrontFieldLevelEncryptionProfile(
     super.localName, {
     TfArg<String>? comment,
@@ -79,6 +77,8 @@ final class AwsCloudfrontFieldLevelEncryptionProfile extends Resource {
            'encryption_entities': TfArg.literal(encryptionEntities.encode()),
          },
        );
+
+  static const String tfType = 'aws_cloudfront_field_level_encryption_profile';
 
   @override
   Set<String> get sensitiveFields =>

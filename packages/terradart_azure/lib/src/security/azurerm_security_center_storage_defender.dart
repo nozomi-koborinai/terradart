@@ -9,8 +9,6 @@ const Set<String> _azurermSecurityCenterStorageDefenderSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_security_center_storage_defender`.
 final class AzurermSecurityCenterStorageDefender extends Resource {
-  static const String tfType = 'azurerm_security_center_storage_defender';
-
   AzurermSecurityCenterStorageDefender(
     super.localName, {
     TfArg<num>? malwareScanningOnUploadCapGbPerMonth,
@@ -37,6 +35,8 @@ final class AzurermSecurityCenterStorageDefender extends Resource {
            'storage_account_id': storageAccountId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'azurerm_security_center_storage_defender';
 
   @override
   Set<String> get sensitiveFields =>

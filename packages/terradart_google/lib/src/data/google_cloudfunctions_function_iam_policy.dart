@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloudfunctions/google_cloudfunctions_function_iam_policy.dart';
 
 /// Sensitive field paths for `google_cloudfunctions_function_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleCloudfunctionsFunctionIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleCloudfunctionsFunctionIamPolicy extends Data {
-  static const String tfType = 'google_cloudfunctions_function_iam_policy';
-
   DataGoogleCloudfunctionsFunctionIamPolicy(
     super.localName, {
     required TfArg<String> cloudFunction,
@@ -30,6 +29,8 @@ final class DataGoogleCloudfunctionsFunctionIamPolicy extends Data {
          },
        );
 
+  static const String tfType = 'google_cloudfunctions_function_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleCloudfunctionsFunctionIamPolicySensitive;
@@ -37,7 +38,7 @@ final class DataGoogleCloudfunctionsFunctionIamPolicy extends Data {
   /// A reference to the `google_cloudfunctions_function_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleCloudfunctionsFunctionIamPolicy>`.
   RefTo<GoogleCloudfunctionsFunctionIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleCloudfunctionsFunctionIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -32,8 +32,6 @@ extension type const ArtifactRegistryVpcscConfigVpcscPolicy._(TfArg<String> _)
 ///
 /// The Artifact Registry VPC SC config that applies to a Project.
 final class GoogleArtifactRegistryVpcscConfig extends Resource {
-  static const String tfType = 'google_artifact_registry_vpcsc_config';
-
   GoogleArtifactRegistryVpcscConfig(
     super.localName, {
     TfArg<String>? location,
@@ -51,6 +49,8 @@ final class GoogleArtifactRegistryVpcscConfig extends Resource {
            'vpcsc_policy': ?vpcscPolicy,
          },
        );
+
+  static const String tfType = 'google_artifact_registry_vpcsc_config';
 
   @override
   Set<String> get sensitiveFields =>

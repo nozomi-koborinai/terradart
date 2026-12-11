@@ -7,8 +7,6 @@ const Set<String> _awsShieldProtectionSensitive = <String>{};
 
 /// Factory wrapper for `aws_shield_protection`.
 final class AwsShieldProtection extends Resource {
-  static const String tfType = 'aws_shield_protection';
-
   AwsShieldProtection(
     super.localName, {
     required TfArg<String> name,
@@ -22,6 +20,8 @@ final class AwsShieldProtection extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'resource_arn': resourceArn, 'tags': ?tags},
        );
+
+  static const String tfType = 'aws_shield_protection';
 
   @override
   Set<String> get sensitiveFields => _awsShieldProtectionSensitive;

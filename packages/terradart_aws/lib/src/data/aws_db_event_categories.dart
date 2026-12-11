@@ -7,8 +7,6 @@ const Set<String> _awsDbEventCategoriesSensitive = <String>{};
 
 /// Factory wrapper for `aws_db_event_categories`.
 final class DataAwsDbEventCategories extends Data {
-  static const String tfType = 'aws_db_event_categories';
-
   DataAwsDbEventCategories(
     super.localName, {
     TfArg<String>? region,
@@ -20,6 +18,8 @@ final class DataAwsDbEventCategories extends Data {
          terraformType: tfType,
          argMap: {'region': ?region, 'source_type': ?sourceType},
        );
+
+  static const String tfType = 'aws_db_event_categories';
 
   @override
   Set<String> get sensitiveFields => _awsDbEventCategoriesSensitive;

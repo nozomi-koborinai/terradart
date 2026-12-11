@@ -14,8 +14,6 @@ const Set<String> _googleParameterManagerParameterVersionSensitive = <String>{
 ///
 /// A Parameter Version resource that stores the actual value of the parameter.
 final class GoogleParameterManagerParameterVersion extends Resource {
-  static const String tfType = 'google_parameter_manager_parameter_version';
-
   GoogleParameterManagerParameterVersion(
     super.localName, {
     required RefTo<GoogleParameterManagerParameter> parameter,
@@ -37,6 +35,8 @@ final class GoogleParameterManagerParameterVersion extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_parameter_manager_parameter_version';
 
   @override
   Set<String> get sensitiveFields =>

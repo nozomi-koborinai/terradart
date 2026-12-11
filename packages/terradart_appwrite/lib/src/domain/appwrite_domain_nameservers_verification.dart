@@ -12,8 +12,6 @@ const Set<String> _appwriteDomainNameserversVerificationSensitive = <String>{};
 /// passes or the create timeout expires. It changes nothing at the registrar:
 /// point the domain at appwrite_domain.appwrite_nameservers first.
 final class AppwriteDomainNameserversVerification extends Resource {
-  static const String tfType = 'appwrite_domain_nameservers_verification';
-
   AppwriteDomainNameserversVerification(
     super.localName, {
     required TfArg<String> domainId,
@@ -26,6 +24,8 @@ final class AppwriteDomainNameserversVerification extends Resource {
          terraformType: tfType,
          argMap: {'domain_id': domainId, 'organization_id': ?organizationId},
        );
+
+  static const String tfType = 'appwrite_domain_nameservers_verification';
 
   @override
   Set<String> get sensitiveFields =>

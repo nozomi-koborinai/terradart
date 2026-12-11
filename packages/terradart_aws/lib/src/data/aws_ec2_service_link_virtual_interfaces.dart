@@ -28,8 +28,6 @@ final class DataEc2ServiceLinkVirtualInterfacesFilter {
 
 /// Factory wrapper for `aws_ec2_service_link_virtual_interfaces`.
 final class DataAwsEc2ServiceLinkVirtualInterfaces extends Data {
-  static const String tfType = 'aws_ec2_service_link_virtual_interfaces';
-
   DataAwsEc2ServiceLinkVirtualInterfaces(
     super.localName, {
     TfArg<String>? region,
@@ -47,6 +45,8 @@ final class DataAwsEc2ServiceLinkVirtualInterfaces extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ec2_service_link_virtual_interfaces';
 
   @override
   Set<String> get sensitiveFields =>

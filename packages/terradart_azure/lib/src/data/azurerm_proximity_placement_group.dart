@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/azurerm_proximity_placement_group.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermProximityPlacementGroupSensitive = <String>{};
 /// Use this data source to access information about an existing Proximity
 /// Placement Group.
 final class DataAzurermProximityPlacementGroup extends Data {
-  static const String tfType = 'azurerm_proximity_placement_group';
-
   DataAzurermProximityPlacementGroup(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,15 @@ final class DataAzurermProximityPlacementGroup extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_proximity_placement_group';
+
   @override
   Set<String> get sensitiveFields => _azurermProximityPlacementGroupSensitive;
 
   /// A reference to the `azurerm_proximity_placement_group` this data source reads, for
   /// arguments typed `RefTo<AzurermProximityPlacementGroup>`.
   RefTo<AzurermProximityPlacementGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermProximityPlacementGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

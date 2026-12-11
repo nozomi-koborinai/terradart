@@ -7,8 +7,6 @@ const Set<String> _awsMskTopicSensitive = <String>{};
 
 /// Factory wrapper for `aws_msk_topic`.
 final class AwsMskTopic extends Resource {
-  static const String tfType = 'aws_msk_topic';
-
   AwsMskTopic(
     super.localName, {
     required TfArg<String> clusterArn,
@@ -32,6 +30,8 @@ final class AwsMskTopic extends Resource {
            'replication_factor': replicationFactor,
          },
        );
+
+  static const String tfType = 'aws_msk_topic';
 
   @override
   Set<String> get sensitiveFields => _awsMskTopicSensitive;

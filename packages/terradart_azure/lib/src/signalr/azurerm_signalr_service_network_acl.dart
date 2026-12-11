@@ -204,8 +204,6 @@ final class SignalrServiceNetworkAclPublicNetworkDeniedRequestTypes
 ///
 /// Manages the Network ACL for a SignalR service.
 final class AzurermSignalrServiceNetworkAcl extends Resource {
-  static const String tfType = 'azurerm_signalr_service_network_acl';
-
   AzurermSignalrServiceNetworkAcl(
     super.localName, {
     required SignalrServiceNetworkAclDefaultAction defaultAction,
@@ -228,6 +226,8 @@ final class AzurermSignalrServiceNetworkAcl extends Resource {
            'public_network': TfArg.literal(publicNetwork.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_signalr_service_network_acl';
 
   @override
   Set<String> get sensitiveFields => _azurermSignalrServiceNetworkAclSensitive;

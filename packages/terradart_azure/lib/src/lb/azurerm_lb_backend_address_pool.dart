@@ -102,8 +102,6 @@ extension type const LbBackendAddressPoolType._(TfArg<String> _)
 ///
 /// Manages a Load Balancer Backend Address Pool.
 final class AzurermLbBackendAddressPool extends Resource {
-  static const String tfType = 'azurerm_lb_backend_address_pool';
-
   AzurermLbBackendAddressPool(
     super.localName, {
     required TfArg<String> loadbalancerId,
@@ -128,6 +126,8 @@ final class AzurermLbBackendAddressPool extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_lb_backend_address_pool';
 
   @override
   Set<String> get sensitiveFields => _azurermLbBackendAddressPoolSensitive;

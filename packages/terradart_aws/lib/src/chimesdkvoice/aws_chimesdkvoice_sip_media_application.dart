@@ -24,8 +24,6 @@ final class ChimesdkvoiceSipMediaApplicationEndpoints {
 
 /// Factory wrapper for `aws_chimesdkvoice_sip_media_application`.
 final class AwsChimesdkvoiceSipMediaApplication extends Resource {
-  static const String tfType = 'aws_chimesdkvoice_sip_media_application';
-
   AwsChimesdkvoiceSipMediaApplication(
     super.localName, {
     required TfArg<String> awsRegion,
@@ -47,6 +45,8 @@ final class AwsChimesdkvoiceSipMediaApplication extends Resource {
            'endpoints': TfArg.literal(endpoints.encode()),
          },
        );
+
+  static const String tfType = 'aws_chimesdkvoice_sip_media_application';
 
   @override
   Set<String> get sensitiveFields =>

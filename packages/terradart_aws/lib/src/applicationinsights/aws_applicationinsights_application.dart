@@ -28,8 +28,6 @@ extension type const ApplicationinsightsApplicationGroupingType._(
 
 /// Factory wrapper for `aws_applicationinsights_application`.
 final class AwsApplicationinsightsApplication extends Resource {
-  static const String tfType = 'aws_applicationinsights_application';
-
   AwsApplicationinsightsApplication(
     super.localName, {
     TfArg<bool>? autoConfigEnabled,
@@ -59,6 +57,8 @@ final class AwsApplicationinsightsApplication extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_applicationinsights_application';
 
   @override
   Set<String> get sensitiveFields =>

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
 /// Sensitive field paths for `google_logging_project_cmek_settings`.
@@ -11,8 +12,6 @@ const Set<String> _googleLoggingProjectCmekSettingsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleLoggingProjectCmekSettings extends Data {
-  static const String tfType = 'google_logging_project_cmek_settings';
-
   DataGoogleLoggingProjectCmekSettings(
     super.localName, {
     RefTo<GoogleKmsCryptoKey>? kmsKeyName,
@@ -27,6 +26,8 @@ final class DataGoogleLoggingProjectCmekSettings extends Data {
            'project': project,
          },
        );
+
+  static const String tfType = 'google_logging_project_cmek_settings';
 
   @override
   Set<String> get sensitiveFields => _googleLoggingProjectCmekSettingsSensitive;

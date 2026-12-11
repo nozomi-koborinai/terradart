@@ -73,8 +73,6 @@ extension type const IamWorkforcePoolProviderKeySpec._(TfArg<String> _)
 /// Needs an organization / folder / external artifact that
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleIamWorkforcePoolProviderKey extends Resource {
-  static const String tfType = 'google_iam_workforce_pool_provider_key';
-
   GoogleIamWorkforcePoolProviderKey(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -100,6 +98,8 @@ final class GoogleIamWorkforcePoolProviderKey extends Resource {
            'key_data': TfArg.literal(keyData.encode()),
          },
        );
+
+  static const String tfType = 'google_iam_workforce_pool_provider_key';
 
   @override
   Set<String> get sensitiveFields =>

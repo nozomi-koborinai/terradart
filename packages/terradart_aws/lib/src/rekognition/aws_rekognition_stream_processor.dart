@@ -393,8 +393,6 @@ final class RekognitionStreamProcessorFaceSearch {
 
 /// Factory wrapper for `aws_rekognition_stream_processor`.
 final class AwsRekognitionStreamProcessor extends Resource {
-  static const String tfType = 'aws_rekognition_stream_processor';
-
   AwsRekognitionStreamProcessor(
     super.localName, {
     RefTo<AwsKmsKey>? kmsKeyId,
@@ -441,6 +439,8 @@ final class AwsRekognitionStreamProcessor extends Resource {
              'settings': TfArg.literal([for (final e in settings) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_rekognition_stream_processor';
 
   @override
   Set<String> get sensitiveFields => _awsRekognitionStreamProcessorSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsCodebuildResourcePolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_codebuild_resource_policy`.
 final class AwsCodebuildResourcePolicy extends Resource {
-  static const String tfType = 'aws_codebuild_resource_policy';
-
   AwsCodebuildResourcePolicy(
     super.localName, {
     required TfArg<String> policy,
@@ -26,6 +24,8 @@ final class AwsCodebuildResourcePolicy extends Resource {
            'resource_arn': resourceArn,
          },
        );
+
+  static const String tfType = 'aws_codebuild_resource_policy';
 
   @override
   Set<String> get sensitiveFields => _awsCodebuildResourcePolicySensitive;

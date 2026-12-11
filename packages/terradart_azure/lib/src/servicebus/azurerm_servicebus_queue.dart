@@ -42,8 +42,6 @@ extension type const ServicebusQueueStatus._(TfArg<String> _)
 ///
 /// Manages a ServiceBus Queue.
 final class AzurermServicebusQueue extends Resource {
-  static const String tfType = 'azurerm_servicebus_queue';
-
   AzurermServicebusQueue(
     super.localName, {
     TfArg<String>? autoDeleteOnIdle,
@@ -93,6 +91,8 @@ final class AzurermServicebusQueue extends Resource {
            'status': ?status,
          },
        );
+
+  static const String tfType = 'azurerm_servicebus_queue';
 
   @override
   Set<String> get sensitiveFields => _azurermServicebusQueueSensitive;

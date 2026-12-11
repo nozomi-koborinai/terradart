@@ -7,8 +7,6 @@ const Set<String> _awsRdsReservedInstanceSensitive = <String>{};
 
 /// Factory wrapper for `aws_rds_reserved_instance`.
 final class AwsRdsReservedInstance extends Resource {
-  static const String tfType = 'aws_rds_reserved_instance';
-
   AwsRdsReservedInstance(
     super.localName, {
     TfArg<num>? instanceCount,
@@ -30,6 +28,8 @@ final class AwsRdsReservedInstance extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_rds_reserved_instance';
 
   @override
   Set<String> get sensitiveFields => _awsRdsReservedInstanceSensitive;

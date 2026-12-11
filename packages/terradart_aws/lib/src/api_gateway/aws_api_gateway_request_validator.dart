@@ -7,8 +7,6 @@ const Set<String> _awsApiGatewayRequestValidatorSensitive = <String>{};
 
 /// Factory wrapper for `aws_api_gateway_request_validator`.
 final class AwsApiGatewayRequestValidator extends Resource {
-  static const String tfType = 'aws_api_gateway_request_validator';
-
   AwsApiGatewayRequestValidator(
     super.localName, {
     required TfArg<String> name,
@@ -30,6 +28,8 @@ final class AwsApiGatewayRequestValidator extends Resource {
            'validate_request_parameters': ?validateRequestParameters,
          },
        );
+
+  static const String tfType = 'aws_api_gateway_request_validator';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewayRequestValidatorSensitive;

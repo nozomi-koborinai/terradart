@@ -90,8 +90,6 @@ final class CloudConnectorRulesParameters {
 ///
 /// - `Cloud Connector Read` - `Cloud Connector Write`
 final class CloudflareCloudConnectorRules extends Resource {
-  static const String tfType = 'cloudflare_cloud_connector_rules';
-
   CloudflareCloudConnectorRules(
     super.localName, {
     required RefTo<CloudflareZone> zoneId,
@@ -107,6 +105,8 @@ final class CloudflareCloudConnectorRules extends Resource {
            'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_cloud_connector_rules';
 
   @override
   Set<String> get sensitiveFields => _cloudflareCloudConnectorRulesSensitive;

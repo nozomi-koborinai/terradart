@@ -58,8 +58,6 @@ final class BastionHostIpConfiguration {
 ///
 /// Manages a Bastion Host.
 final class AzurermBastionHost extends Resource {
-  static const String tfType = 'azurerm_bastion_host';
-
   AzurermBastionHost(
     super.localName, {
     TfArg<bool>? copyPasteEnabled,
@@ -104,6 +102,8 @@ final class AzurermBastionHost extends Resource {
              'ip_configuration': TfArg.literal(ipConfiguration.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_bastion_host';
 
   @override
   Set<String> get sensitiveFields => _azurermBastionHostSensitive;

@@ -74,8 +74,6 @@ final class BackupFrameworkScope {
 
 /// Factory wrapper for `aws_backup_framework`.
 final class AwsBackupFramework extends Resource {
-  static const String tfType = 'aws_backup_framework';
-
   AwsBackupFramework(
     super.localName, {
     TfArg<String>? description,
@@ -97,6 +95,8 @@ final class AwsBackupFramework extends Resource {
            'control': TfArg.literal([for (final e in control) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_backup_framework';
 
   @override
   Set<String> get sensitiveFields => _awsBackupFrameworkSensitive;

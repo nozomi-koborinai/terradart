@@ -8,9 +8,6 @@ const Set<String> _awsSsoadminApplicationAssignmentConfigurationSensitive =
 
 /// Factory wrapper for `aws_ssoadmin_application_assignment_configuration`.
 final class AwsSsoadminApplicationAssignmentConfiguration extends Resource {
-  static const String tfType =
-      'aws_ssoadmin_application_assignment_configuration';
-
   AwsSsoadminApplicationAssignmentConfiguration(
     super.localName, {
     required TfArg<String> applicationArn,
@@ -28,6 +25,9 @@ final class AwsSsoadminApplicationAssignmentConfiguration extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType =
+      'aws_ssoadmin_application_assignment_configuration';
 
   @override
   Set<String> get sensitiveFields =>

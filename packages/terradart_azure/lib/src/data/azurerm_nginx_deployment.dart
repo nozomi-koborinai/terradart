@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../nginx/azurerm_nginx_deployment.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermNginxDeploymentSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_nginx_deployment`.
 final class DataAzurermNginxDeployment extends Data {
-  static const String tfType = 'azurerm_nginx_deployment';
-
   DataAzurermNginxDeployment(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,14 @@ final class DataAzurermNginxDeployment extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_nginx_deployment';
+
   @override
   Set<String> get sensitiveFields => _azurermNginxDeploymentSensitive;
 
   /// A reference to the `azurerm_nginx_deployment` this data source reads, for
   /// arguments typed `RefTo<AzurermNginxDeployment>`.
-  RefTo<AzurermNginxDeployment> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermNginxDeployment> get ref => refAs<AzurermNginxDeployment>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

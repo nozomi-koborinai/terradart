@@ -7,8 +7,6 @@ const Set<String> _azurermCostAnomalyAlertSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_cost_anomaly_alert`.
 final class AzurermCostAnomalyAlert extends Resource {
-  static const String tfType = 'azurerm_cost_anomaly_alert';
-
   AzurermCostAnomalyAlert(
     super.localName, {
     required TfArg<String> displayName,
@@ -34,6 +32,8 @@ final class AzurermCostAnomalyAlert extends Resource {
            'subscription_id': ?subscriptionId,
          },
        );
+
+  static const String tfType = 'azurerm_cost_anomaly_alert';
 
   @override
   Set<String> get sensitiveFields => _azurermCostAnomalyAlertSensitive;

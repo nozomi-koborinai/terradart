@@ -173,8 +173,6 @@ extension type const RouteMapMatchCondition._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_route_map`.
 final class AzurermRouteMap extends Resource {
-  static const String tfType = 'azurerm_route_map';
-
   AzurermRouteMap(
     super.localName, {
     required TfArg<String> name,
@@ -193,6 +191,8 @@ final class AzurermRouteMap extends Resource {
              'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_route_map';
 
   @override
   Set<String> get sensitiveFields => _azurermRouteMapSensitive;

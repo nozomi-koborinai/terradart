@@ -7,8 +7,6 @@ const Set<String> _awsSqsQueueRedriveAllowPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_sqs_queue_redrive_allow_policy`.
 final class AwsSqsQueueRedriveAllowPolicy extends Resource {
-  static const String tfType = 'aws_sqs_queue_redrive_allow_policy';
-
   AwsSqsQueueRedriveAllowPolicy(
     super.localName, {
     required TfArg<String> queueUrl,
@@ -26,6 +24,8 @@ final class AwsSqsQueueRedriveAllowPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_sqs_queue_redrive_allow_policy';
 
   @override
   Set<String> get sensitiveFields => _awsSqsQueueRedriveAllowPolicySensitive;

@@ -352,8 +352,6 @@ final class DnsRecordSettings {
 /// helper; flattening / IPv4-only / IPv6-only flags live on
 /// [DnsRecordSettings].
 final class CloudflareDnsRecord extends Resource {
-  static const String tfType = 'cloudflare_dns_record';
-
   CloudflareDnsRecord(
     super.localName, {
     required RefTo<CloudflareZone> zoneId,
@@ -387,6 +385,8 @@ final class CloudflareDnsRecord extends Resource {
            'private_routing': ?privateRouting,
          },
        );
+
+  static const String tfType = 'cloudflare_dns_record';
 
   @override
   Set<String> get sensitiveFields => _cloudflareDnsRecordSensitive;

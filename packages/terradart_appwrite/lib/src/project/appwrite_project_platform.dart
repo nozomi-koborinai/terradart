@@ -12,8 +12,6 @@ const Set<String> _appwriteProjectPlatformSensitive = <String>{};
 /// Manages a platform of an Appwrite project: a web app, or an Android, Apple,
 /// Linux or Windows app, allowed to call the project's APIs from a client SDK.
 final class AppwriteProjectPlatform extends Resource {
-  static const String tfType = 'appwrite_project_platform';
-
   AppwriteProjectPlatform(
     super.localName, {
     TfArg<String>? applicationId,
@@ -41,6 +39,8 @@ final class AppwriteProjectPlatform extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'appwrite_project_platform';
 
   @override
   Set<String> get sensitiveFields => _appwriteProjectPlatformSensitive;

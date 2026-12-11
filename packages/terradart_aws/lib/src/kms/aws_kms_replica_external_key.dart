@@ -9,8 +9,6 @@ const Set<String> _awsKmsReplicaExternalKeySensitive = <String>{
 
 /// Factory wrapper for `aws_kms_replica_external_key`.
 final class AwsKmsReplicaExternalKey extends Resource {
-  static const String tfType = 'aws_kms_replica_external_key';
-
   AwsKmsReplicaExternalKey(
     super.localName, {
     TfArg<bool>? bypassPolicyLockoutSafetyCheck,
@@ -43,6 +41,8 @@ final class AwsKmsReplicaExternalKey extends Resource {
            'valid_to': ?validTo,
          },
        );
+
+  static const String tfType = 'aws_kms_replica_external_key';
 
   @override
   Set<String> get sensitiveFields => _awsKmsReplicaExternalKeySensitive;

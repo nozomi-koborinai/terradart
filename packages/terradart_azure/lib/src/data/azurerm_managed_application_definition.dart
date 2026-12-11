@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../managed_application/azurerm_managed_application_definition.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermManagedApplicationDefinitionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_managed_application_definition`.
 final class DataAzurermManagedApplicationDefinition extends Data {
-  static const String tfType = 'azurerm_managed_application_definition';
-
   DataAzurermManagedApplicationDefinition(
     super.localName, {
     required TfArg<String> name,
@@ -26,6 +25,8 @@ final class DataAzurermManagedApplicationDefinition extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_managed_application_definition';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermManagedApplicationDefinitionSensitive;
@@ -33,7 +34,7 @@ final class DataAzurermManagedApplicationDefinition extends Data {
   /// A reference to the `azurerm_managed_application_definition` this data source reads, for
   /// arguments typed `RefTo<AzurermManagedApplicationDefinition>`.
   RefTo<AzurermManagedApplicationDefinition> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermManagedApplicationDefinition>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

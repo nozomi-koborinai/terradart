@@ -85,8 +85,6 @@ extension type const AthenaDatabaseEncryptionOption._(TfArg<String> _)
 
 /// Factory wrapper for `aws_athena_database`.
 final class AwsAthenaDatabase extends Resource {
-  static const String tfType = 'aws_athena_database';
-
   AwsAthenaDatabase(
     super.localName, {
     RefTo<AwsS3Bucket>? bucket,
@@ -122,6 +120,8 @@ final class AwsAthenaDatabase extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_athena_database';
 
   @override
   Set<String> get sensitiveFields => _awsAthenaDatabaseSensitive;

@@ -247,8 +247,6 @@ final class MwaaEnvironmentNetworkConfiguration {
 
 /// Factory wrapper for `aws_mwaa_environment`.
 final class AwsMwaaEnvironment extends Resource {
-  static const String tfType = 'aws_mwaa_environment';
-
   AwsMwaaEnvironment(
     super.localName, {
     Sensitive<Map<String, String>>? airflowConfigurationOptions,
@@ -319,6 +317,8 @@ final class AwsMwaaEnvironment extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'aws_mwaa_environment';
 
   @override
   Set<String> get sensitiveFields => _awsMwaaEnvironmentSensitive;

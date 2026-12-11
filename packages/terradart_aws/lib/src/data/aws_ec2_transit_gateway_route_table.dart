@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_ec2_transit_gateway_route_table.dart';
 
 /// Sensitive field paths for `aws_ec2_transit_gateway_route_table`.
@@ -29,8 +30,6 @@ final class DataEc2TransitGatewayRouteTableFilter {
 
 /// Factory wrapper for `aws_ec2_transit_gateway_route_table`.
 final class DataAwsEc2TransitGatewayRouteTable extends Data {
-  static const String tfType = 'aws_ec2_transit_gateway_route_table';
-
   DataAwsEc2TransitGatewayRouteTable(
     super.localName, {
     TfArg<String>? region,
@@ -49,13 +48,15 @@ final class DataAwsEc2TransitGatewayRouteTable extends Data {
          },
        );
 
+  static const String tfType = 'aws_ec2_transit_gateway_route_table';
+
   @override
   Set<String> get sensitiveFields => _awsEc2TransitGatewayRouteTableSensitive;
 
   /// A reference to the `aws_ec2_transit_gateway_route_table` this data source reads, for
   /// arguments typed `RefTo<AwsEc2TransitGatewayRouteTable>`.
   RefTo<AwsEc2TransitGatewayRouteTable> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsEc2TransitGatewayRouteTable>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -54,8 +54,6 @@ extension type const PowerbiEmbeddedSkuName._(TfArg<String> _)
 ///
 /// Manages a PowerBI Embedded.
 final class AzurermPowerbiEmbedded extends Resource {
-  static const String tfType = 'azurerm_powerbi_embedded';
-
   AzurermPowerbiEmbedded(
     super.localName, {
     required TfArg<List<String>> administrators,
@@ -81,6 +79,8 @@ final class AzurermPowerbiEmbedded extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_powerbi_embedded';
 
   @override
   Set<String> get sensitiveFields => _azurermPowerbiEmbeddedSensitive;

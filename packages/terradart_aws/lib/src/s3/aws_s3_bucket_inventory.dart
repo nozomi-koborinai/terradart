@@ -301,8 +301,6 @@ extension type const S3BucketInventoryFrequency._(TfArg<String> _)
 
 /// Factory wrapper for `aws_s3_bucket_inventory`.
 final class AwsS3BucketInventory extends Resource {
-  static const String tfType = 'aws_s3_bucket_inventory';
-
   AwsS3BucketInventory(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -332,6 +330,8 @@ final class AwsS3BucketInventory extends Resource {
            'schedule': TfArg.literal(schedule.encode()),
          },
        );
+
+  static const String tfType = 'aws_s3_bucket_inventory';
 
   @override
   Set<String> get sensitiveFields => _awsS3BucketInventorySensitive;

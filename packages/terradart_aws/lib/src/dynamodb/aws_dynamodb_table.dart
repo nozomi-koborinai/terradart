@@ -666,8 +666,6 @@ final class DynamodbTableTtl {
 
 /// Factory wrapper for `aws_dynamodb_table`.
 final class AwsDynamodbTable extends Resource {
-  static const String tfType = 'aws_dynamodb_table';
-
   AwsDynamodbTable(
     super.localName, {
     DynamodbTableBillingMode? billingMode,
@@ -748,6 +746,8 @@ final class AwsDynamodbTable extends Resource {
              'warm_throughput': TfArg.literal(warmThroughput.encode()),
          },
        );
+
+  static const String tfType = 'aws_dynamodb_table';
 
   @override
   Set<String> get sensitiveFields => _awsDynamodbTableSensitive;

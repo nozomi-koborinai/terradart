@@ -7,8 +7,6 @@ const Set<String> _awsRdsCertificateSensitive = <String>{};
 
 /// Factory wrapper for `aws_rds_certificate`.
 final class AwsRdsCertificate extends Resource {
-  static const String tfType = 'aws_rds_certificate';
-
   AwsRdsCertificate(
     super.localName, {
     required TfArg<String> certificateIdentifier,
@@ -24,6 +22,8 @@ final class AwsRdsCertificate extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_rds_certificate';
 
   @override
   Set<String> get sensitiveFields => _awsRdsCertificateSensitive;

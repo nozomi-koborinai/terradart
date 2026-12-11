@@ -61,8 +61,6 @@ extension type const ChimeVoiceConnectorAwsRegion._(TfArg<String> _)
 
 /// Factory wrapper for `aws_chime_voice_connector`.
 final class AwsChimeVoiceConnector extends Resource {
-  static const String tfType = 'aws_chime_voice_connector';
-
   AwsChimeVoiceConnector(
     super.localName, {
     ChimeVoiceConnectorAwsRegion? awsRegion,
@@ -84,6 +82,8 @@ final class AwsChimeVoiceConnector extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_chime_voice_connector';
 
   @override
   Set<String> get sensitiveFields => _awsChimeVoiceConnectorSensitive;

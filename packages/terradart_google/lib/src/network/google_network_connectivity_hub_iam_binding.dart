@@ -42,8 +42,6 @@ final class NetworkConnectivityHubIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleNetworkConnectivityHubIamMember] for additive grants.
 final class GoogleNetworkConnectivityHubIamBinding extends Resource {
-  static const String tfType = 'google_network_connectivity_hub_iam_binding';
-
   GoogleNetworkConnectivityHubIamBinding(
     super.localName, {
     required RefTo<GoogleNetworkConnectivityHub> hub,
@@ -66,6 +64,8 @@ final class GoogleNetworkConnectivityHubIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_network_connectivity_hub_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

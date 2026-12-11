@@ -7,8 +7,6 @@ const Set<String> _awsSecretsmanagerSecretPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_secretsmanager_secret_policy`.
 final class AwsSecretsmanagerSecretPolicy extends Resource {
-  static const String tfType = 'aws_secretsmanager_secret_policy';
-
   AwsSecretsmanagerSecretPolicy(
     super.localName, {
     TfArg<bool>? blockPublicPolicy,
@@ -28,6 +26,8 @@ final class AwsSecretsmanagerSecretPolicy extends Resource {
            'secret_arn': secretArn,
          },
        );
+
+  static const String tfType = 'aws_secretsmanager_secret_policy';
 
   @override
   Set<String> get sensitiveFields => _awsSecretsmanagerSecretPolicySensitive;

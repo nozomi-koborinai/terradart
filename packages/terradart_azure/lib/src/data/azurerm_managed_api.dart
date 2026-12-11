@@ -9,8 +9,6 @@ const Set<String> _azurermManagedApiSensitive = <String>{};
 ///
 /// Uses this data source to access information about an existing Managed API.
 final class DataAzurermManagedApi extends Data {
-  static const String tfType = 'azurerm_managed_api';
-
   DataAzurermManagedApi(
     super.localName, {
     required TfArg<String> location,
@@ -22,6 +20,8 @@ final class DataAzurermManagedApi extends Data {
          terraformType: tfType,
          argMap: {'location': location, 'name': name},
        );
+
+  static const String tfType = 'azurerm_managed_api';
 
   @override
   Set<String> get sensitiveFields => _azurermManagedApiSensitive;

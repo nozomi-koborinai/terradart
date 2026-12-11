@@ -301,8 +301,6 @@ final class BeyondcorpSecurityGatewayApplicationUserInfo {
 /// never_apply. Debt-only on `terradart-validate`. **Never** wire into
 /// apply-smoke.
 final class GoogleBeyondcorpSecurityGatewayApplication extends Resource {
-  static const String tfType = 'google_beyondcorp_security_gateway_application';
-
   GoogleBeyondcorpSecurityGatewayApplication(
     super.localName, {
     required TfArg<String> applicationId,
@@ -337,6 +335,8 @@ final class GoogleBeyondcorpSecurityGatewayApplication extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_beyondcorp_security_gateway_application';
 
   @override
   Set<String> get sensitiveFields =>

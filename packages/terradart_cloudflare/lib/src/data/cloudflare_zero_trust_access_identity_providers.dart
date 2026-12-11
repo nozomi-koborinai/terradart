@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -18,9 +19,6 @@ const Set<String> _cloudflareZeroTrustAccessIdentityProvidersSensitive =
 /// Identity Provider Admin` - `Individual Access Identity Provider Read` -
 /// `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustAccessIdentityProviders extends Data {
-  static const String tfType =
-      'cloudflare_zero_trust_access_identity_providers';
-
   DataCloudflareZeroTrustAccessIdentityProviders(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -39,6 +37,9 @@ final class DataCloudflareZeroTrustAccessIdentityProviders extends Data {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType =
+      'cloudflare_zero_trust_access_identity_providers';
 
   @override
   Set<String> get sensitiveFields =>

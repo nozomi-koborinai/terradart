@@ -75,8 +75,6 @@ final class IamGroupPolicyNamePrefix extends IamGroupPolicyName {
 
 /// Factory wrapper for `aws_iam_group_policy`.
 final class AwsIamGroupPolicy extends Resource {
-  static const String tfType = 'aws_iam_group_policy';
-
   AwsIamGroupPolicy(
     super.localName, {
     required TfArg<String> group,
@@ -90,6 +88,8 @@ final class AwsIamGroupPolicy extends Resource {
          terraformType: tfType,
          argMap: {'group': group, ...?name?.argMap, 'policy': policy},
        );
+
+  static const String tfType = 'aws_iam_group_policy';
 
   @override
   Set<String> get sensitiveFields => _awsIamGroupPolicySensitive;

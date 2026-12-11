@@ -98,8 +98,6 @@ extension type const BigqueryAnalyticsHubQueryTemplateRoutineType._(
 /// `analyticshub.googleapis.com` via [GoogleProjectService] before
 /// apply.
 final class GoogleBigqueryAnalyticsHubQueryTemplate extends Resource {
-  static const String tfType = 'google_bigquery_analytics_hub_query_template';
-
   GoogleBigqueryAnalyticsHubQueryTemplate(
     super.localName, {
     required TfArg<String> dataExchangeId,
@@ -139,6 +137,8 @@ final class GoogleBigqueryAnalyticsHubQueryTemplate extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_bigquery_analytics_hub_query_template';
 
   @override
   Set<String> get sensitiveFields =>

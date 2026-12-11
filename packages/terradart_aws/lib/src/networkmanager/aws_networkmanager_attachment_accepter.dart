@@ -46,8 +46,6 @@ extension type const NetworkmanagerAttachmentAccepterAttachmentType._(
 
 /// Factory wrapper for `aws_networkmanager_attachment_accepter`.
 final class AwsNetworkmanagerAttachmentAccepter extends Resource {
-  static const String tfType = 'aws_networkmanager_attachment_accepter';
-
   AwsNetworkmanagerAttachmentAccepter(
     super.localName, {
     required TfArg<String> attachmentId,
@@ -63,6 +61,8 @@ final class AwsNetworkmanagerAttachmentAccepter extends Resource {
            'attachment_type': attachmentType,
          },
        );
+
+  static const String tfType = 'aws_networkmanager_attachment_accepter';
 
   @override
   Set<String> get sensitiveFields =>

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../db/aws_db_proxy.dart';
 
 /// Sensitive field paths for `aws_db_proxy`.
@@ -8,8 +9,6 @@ const Set<String> _awsDbProxySensitive = <String>{};
 
 /// Factory wrapper for `aws_db_proxy`.
 final class DataAwsDbProxy extends Data {
-  static const String tfType = 'aws_db_proxy';
-
   DataAwsDbProxy(
     super.localName, {
     required TfArg<String> name,
@@ -19,13 +18,14 @@ final class DataAwsDbProxy extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name, 'region': ?region});
 
+  static const String tfType = 'aws_db_proxy';
+
   @override
   Set<String> get sensitiveFields => _awsDbProxySensitive;
 
   /// A reference to the `aws_db_proxy` this data source reads, for
   /// arguments typed `RefTo<AwsDbProxy>`.
-  RefTo<AwsDbProxy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsDbProxy> get ref => refAs<AwsDbProxy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

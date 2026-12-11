@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../eventgrid/azurerm_eventgrid_domain.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -15,8 +16,6 @@ const Set<String> _azurermEventgridDomainSensitive = <String>{
 /// Use this data source to access information about an existing EventGrid
 /// Domain.
 final class DataAzurermEventgridDomain extends Data {
-  static const String tfType = 'azurerm_eventgrid_domain';
-
   DataAzurermEventgridDomain(
     super.localName, {
     required TfArg<String> name,
@@ -32,13 +31,14 @@ final class DataAzurermEventgridDomain extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_eventgrid_domain';
+
   @override
   Set<String> get sensitiveFields => _azurermEventgridDomainSensitive;
 
   /// A reference to the `azurerm_eventgrid_domain` this data source reads, for
   /// arguments typed `RefTo<AzurermEventgridDomain>`.
-  RefTo<AzurermEventgridDomain> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermEventgridDomain> get ref => refAs<AzurermEventgridDomain>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

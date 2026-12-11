@@ -135,8 +135,6 @@ final class AppConfigurationReplica {
 ///
 /// Manages an Azure App Configuration.
 final class AzurermAppConfiguration extends Resource {
-  static const String tfType = 'azurerm_app_configuration';
-
   AzurermAppConfiguration(
     super.localName, {
     AppConfigurationDataPlaneProxyAuthenticationMode?
@@ -181,6 +179,8 @@ final class AzurermAppConfiguration extends Resource {
              'replica': TfArg.literal([for (final e in replica) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_app_configuration';
 
   @override
   Set<String> get sensitiveFields => _azurermAppConfigurationSensitive;

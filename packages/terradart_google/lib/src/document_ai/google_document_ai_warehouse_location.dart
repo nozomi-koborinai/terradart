@@ -104,8 +104,6 @@ extension type const DocumentAiWarehouseLocationDocumentCreatorDefaultRole._(
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleDocumentAiWarehouseLocation extends Resource {
-  static const String tfType = 'google_document_ai_warehouse_location';
-
   GoogleDocumentAiWarehouseLocation(
     super.localName, {
     required DocumentAiWarehouseLocationAccessControlMode accessControlMode,
@@ -130,6 +128,8 @@ final class GoogleDocumentAiWarehouseLocation extends Resource {
            'project_number': projectNumber,
          },
        );
+
+  static const String tfType = 'google_document_ai_warehouse_location';
 
   @override
   Set<String> get sensitiveFields =>

@@ -8,9 +8,6 @@ const Set<String> _awsDxHostedTransitVirtualInterfaceAccepterSensitive =
 
 /// Factory wrapper for `aws_dx_hosted_transit_virtual_interface_accepter`.
 final class AwsDxHostedTransitVirtualInterfaceAccepter extends Resource {
-  static const String tfType =
-      'aws_dx_hosted_transit_virtual_interface_accepter';
-
   AwsDxHostedTransitVirtualInterfaceAccepter(
     super.localName, {
     required TfArg<String> dxGatewayId,
@@ -34,6 +31,9 @@ final class AwsDxHostedTransitVirtualInterfaceAccepter extends Resource {
            'virtual_interface_id': virtualInterfaceId,
          },
        );
+
+  static const String tfType =
+      'aws_dx_hosted_transit_virtual_interface_accepter';
 
   @override
   Set<String> get sensitiveFields =>

@@ -164,8 +164,6 @@ extension type const DataFactoryDatasetSnowflakeType._(TfArg<String> _)
 ///
 /// Manages a Snowflake Dataset inside an Azure Data Factory.
 final class AzurermDataFactoryDatasetSnowflake extends Resource {
-  static const String tfType = 'azurerm_data_factory_dataset_snowflake';
-
   AzurermDataFactoryDatasetSnowflake(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -202,6 +200,8 @@ final class AzurermDataFactoryDatasetSnowflake extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_dataset_snowflake';
 
   @override
   Set<String> get sensitiveFields =>

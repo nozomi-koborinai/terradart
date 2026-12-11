@@ -7,8 +7,6 @@ const Set<String> _awsAmplifyBackendEnvironmentSensitive = <String>{};
 
 /// Factory wrapper for `aws_amplify_backend_environment`.
 final class AwsAmplifyBackendEnvironment extends Resource {
-  static const String tfType = 'aws_amplify_backend_environment';
-
   AwsAmplifyBackendEnvironment(
     super.localName, {
     required TfArg<String> appId,
@@ -30,6 +28,8 @@ final class AwsAmplifyBackendEnvironment extends Resource {
            'stack_name': ?stackName,
          },
        );
+
+  static const String tfType = 'aws_amplify_backend_environment';
 
   @override
   Set<String> get sensitiveFields => _awsAmplifyBackendEnvironmentSensitive;

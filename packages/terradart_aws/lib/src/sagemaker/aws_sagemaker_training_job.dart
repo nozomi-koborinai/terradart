@@ -3177,8 +3177,6 @@ final class SagemakerTrainingJobVpcConfig {
 
 /// Factory wrapper for `aws_sagemaker_training_job`.
 final class AwsSagemakerTrainingJob extends Resource {
-  static const String tfType = 'aws_sagemaker_training_job';
-
   AwsSagemakerTrainingJob(
     super.localName, {
     TfArg<bool>? deleteModelPackagesOnDestroy,
@@ -3314,6 +3312,8 @@ final class AwsSagemakerTrainingJob extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_training_job';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerTrainingJobSensitive;

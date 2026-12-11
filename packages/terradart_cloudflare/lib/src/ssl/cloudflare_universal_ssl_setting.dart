@@ -13,8 +13,6 @@ const Set<String> _cloudflareUniversalSslSettingSensitive = <String>{};
 ///
 /// - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class CloudflareUniversalSslSetting extends Resource {
-  static const String tfType = 'cloudflare_universal_ssl_setting';
-
   CloudflareUniversalSslSetting(
     super.localName, {
     TfArg<bool>? enabled,
@@ -27,6 +25,8 @@ final class CloudflareUniversalSslSetting extends Resource {
          terraformType: tfType,
          argMap: {'enabled': ?enabled, 'zone_id': zoneId.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_universal_ssl_setting';
 
   @override
   Set<String> get sensitiveFields => _cloudflareUniversalSslSettingSensitive;

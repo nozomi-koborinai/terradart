@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../pubsub/google_pubsub_subscription.dart';
 
 /// Sensitive field paths for `google_pubsub_subscription`.
@@ -11,8 +12,6 @@ const Set<String> _googlePubsubSubscriptionSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGooglePubsubSubscription extends Data {
-  static const String tfType = 'google_pubsub_subscription';
-
   DataGooglePubsubSubscription(
     super.localName, {
     required TfArg<String> name,
@@ -25,13 +24,14 @@ final class DataGooglePubsubSubscription extends Data {
          argMap: {'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_pubsub_subscription';
+
   @override
   Set<String> get sensitiveFields => _googlePubsubSubscriptionSensitive;
 
   /// A reference to the `google_pubsub_subscription` this data source reads, for
   /// arguments typed `RefTo<GooglePubsubSubscription>`.
-  RefTo<GooglePubsubSubscription> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GooglePubsubSubscription> get ref => refAs<GooglePubsubSubscription>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

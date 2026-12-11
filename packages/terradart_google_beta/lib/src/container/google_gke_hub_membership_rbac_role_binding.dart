@@ -61,8 +61,6 @@ extension type const GkeHubMembershipRbacRoleBindingPredefinedRole._(
 ///
 /// RBACRoleBinding represents a rbacrolebinding across the Fleet.
 final class GoogleGkeHubMembershipRbacRoleBinding extends Resource {
-  static const String tfType = 'google_gke_hub_membership_rbac_role_binding';
-
   GoogleGkeHubMembershipRbacRoleBinding(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -88,6 +86,8 @@ final class GoogleGkeHubMembershipRbacRoleBinding extends Resource {
            'role': TfArg.literal(role.encode()),
          },
        );
+
+  static const String tfType = 'google_gke_hub_membership_rbac_role_binding';
 
   @override
   Set<String> get sensitiveFields =>

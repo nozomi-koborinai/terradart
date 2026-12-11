@@ -45,8 +45,6 @@ extension type const WorkersKvNamespaceMode._(TfArg<String> _)
 /// - `Workers KV Storage Metadata Read` - `Workers KV Storage Read` - `Workers
 /// KV Storage Write`
 final class CloudflareWorkersKvNamespace extends Resource {
-  static const String tfType = 'cloudflare_workers_kv_namespace';
-
   CloudflareWorkersKvNamespace(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -66,6 +64,8 @@ final class CloudflareWorkersKvNamespace extends Resource {
            'title': title,
          },
        );
+
+  static const String tfType = 'cloudflare_workers_kv_namespace';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWorkersKvNamespaceSensitive;

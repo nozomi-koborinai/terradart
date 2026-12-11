@@ -18,9 +18,6 @@ const Set<String> _googleComputeNetworkFirewallPolicyAssociationSensitive =
 /// network ([attachmentTarget] = network self-link). One association per
 /// network per policy.
 final class GoogleComputeNetworkFirewallPolicyAssociation extends Resource {
-  static const String tfType =
-      'google_compute_network_firewall_policy_association';
-
   GoogleComputeNetworkFirewallPolicyAssociation(
     super.localName, {
     required TfArg<String> name,
@@ -42,6 +39,9 @@ final class GoogleComputeNetworkFirewallPolicyAssociation extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_compute_network_firewall_policy_association';
 
   @override
   Set<String> get sensitiveFields =>

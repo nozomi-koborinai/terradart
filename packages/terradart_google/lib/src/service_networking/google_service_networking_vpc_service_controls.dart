@@ -38,8 +38,6 @@ const Set<String> _googleServiceNetworkingVpcServiceControlsSensitive =
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleServiceNetworkingVpcServiceControls extends Resource {
-  static const String tfType = 'google_service_networking_vpc_service_controls';
-
   GoogleServiceNetworkingVpcServiceControls(
     super.localName, {
     required TfArg<bool> enabled,
@@ -59,6 +57,8 @@ final class GoogleServiceNetworkingVpcServiceControls extends Resource {
            'service': service,
          },
        );
+
+  static const String tfType = 'google_service_networking_vpc_service_controls';
 
   @override
   Set<String> get sensitiveFields =>

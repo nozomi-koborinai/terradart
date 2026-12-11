@@ -7,8 +7,6 @@ const Set<String> _awsSecurityhubMemberSensitive = <String>{};
 
 /// Factory wrapper for `aws_securityhub_member`.
 final class AwsSecurityhubMember extends Resource {
-  static const String tfType = 'aws_securityhub_member';
-
   AwsSecurityhubMember(
     super.localName, {
     required TfArg<String> accountId,
@@ -28,6 +26,8 @@ final class AwsSecurityhubMember extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_securityhub_member';
 
   @override
   Set<String> get sensitiveFields => _awsSecurityhubMemberSensitive;

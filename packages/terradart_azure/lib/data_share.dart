@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_data_share.dart' show DataAzurermDataShare;
 export 'src/data/azurerm_data_share_account.dart'
     show DataAzurermDataShareAccount;

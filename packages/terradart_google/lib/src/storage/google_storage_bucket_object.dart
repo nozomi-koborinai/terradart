@@ -287,8 +287,6 @@ final class StorageBucketObjectCustom {
 /// );
 /// ```
 final class GoogleStorageBucketObject extends Resource {
-  static const String tfType = 'google_storage_bucket_object';
-
   GoogleStorageBucketObject(
     super.localName, {
     required RefTo<GoogleStorageBucket> bucket,
@@ -344,6 +342,8 @@ final class GoogleStorageBucketObject extends Resource {
            body.blockKey: body.value,
          },
        );
+
+  static const String tfType = 'google_storage_bucket_object';
 
   @override
   Set<String> get sensitiveFields => _googleStorageBucketObjectSensitive;

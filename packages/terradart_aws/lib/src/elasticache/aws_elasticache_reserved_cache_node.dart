@@ -7,8 +7,6 @@ const Set<String> _awsElasticacheReservedCacheNodeSensitive = <String>{};
 
 /// Factory wrapper for `aws_elasticache_reserved_cache_node`.
 final class AwsElasticacheReservedCacheNode extends Resource {
-  static const String tfType = 'aws_elasticache_reserved_cache_node';
-
   AwsElasticacheReservedCacheNode(
     super.localName, {
     TfArg<num>? cacheNodeCount,
@@ -28,6 +26,8 @@ final class AwsElasticacheReservedCacheNode extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_elasticache_reserved_cache_node';
 
   @override
   Set<String> get sensitiveFields => _awsElasticacheReservedCacheNodeSensitive;

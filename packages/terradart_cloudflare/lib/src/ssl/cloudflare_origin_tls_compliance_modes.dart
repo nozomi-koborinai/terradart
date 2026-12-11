@@ -9,8 +9,6 @@ const Set<String> _cloudflareOriginTlsComplianceModesSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_origin_tls_compliance_modes`.
 final class CloudflareOriginTlsComplianceModes extends Resource {
-  static const String tfType = 'cloudflare_origin_tls_compliance_modes';
-
   CloudflareOriginTlsComplianceModes(
     super.localName, {
     required TfArg<List<String>> value,
@@ -23,6 +21,8 @@ final class CloudflareOriginTlsComplianceModes extends Resource {
          terraformType: tfType,
          argMap: {'value': value, 'zone_id': zoneId.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_origin_tls_compliance_modes';
 
   @override
   Set<String> get sensitiveFields =>

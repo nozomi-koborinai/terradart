@@ -710,8 +710,6 @@ final class LbListenerRuleUrlRewriteConfig {
 
 /// Factory wrapper for `aws_lb_listener_rule`.
 final class AwsLbListenerRule extends Resource {
-  static const String tfType = 'aws_lb_listener_rule';
-
   AwsLbListenerRule(
     super.localName, {
     required TfArg<String> listenerArn,
@@ -740,6 +738,8 @@ final class AwsLbListenerRule extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_lb_listener_rule';
 
   @override
   Set<String> get sensitiveFields => _awsLbListenerRuleSensitive;

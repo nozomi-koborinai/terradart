@@ -231,9 +231,6 @@ final class PaloAltoNextGenerationFirewallVirtualNetworkLocalRulestackVnetConfig
 /// Factory wrapper for `azurerm_palo_alto_next_generation_firewall_virtual_network_local_rulestack`.
 final class AzurermPaloAltoNextGenerationFirewallVirtualNetworkLocalRulestack
     extends Resource {
-  static const String tfType =
-      'azurerm_palo_alto_next_generation_firewall_virtual_network_local_rulestack';
-
   AzurermPaloAltoNextGenerationFirewallVirtualNetworkLocalRulestack(
     super.localName, {
     TfArg<String>? marketplaceOfferId,
@@ -272,6 +269,9 @@ final class AzurermPaloAltoNextGenerationFirewallVirtualNetworkLocalRulestack
            'network_profile': TfArg.literal(networkProfile.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_palo_alto_next_generation_firewall_virtual_network_local_rulestack';
 
   @override
   Set<String> get sensitiveFields =>

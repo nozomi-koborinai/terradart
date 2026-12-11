@@ -235,8 +235,6 @@ extension type const AiGatewayDynamicRoutingLimitType._(TfArg<String> _)
 /// - `AI Gateway Metadata Read` - `AI Gateway Read` - `AI Gateway Write` - `AI
 /// Search Index Engine` - `Auto Rag Write Run Engine`
 final class CloudflareAiGatewayDynamicRouting extends Resource {
-  static const String tfType = 'cloudflare_ai_gateway_dynamic_routing';
-
   CloudflareAiGatewayDynamicRouting(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -256,6 +254,8 @@ final class CloudflareAiGatewayDynamicRouting extends Resource {
            'elements': TfArg.literal([for (final e in elements) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_ai_gateway_dynamic_routing';
 
   @override
   Set<String> get sensitiveFields =>

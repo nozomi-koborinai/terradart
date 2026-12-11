@@ -14,8 +14,6 @@ const Set<String> _googleKmsCryptoKeyIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleKmsCryptoKeyIamMember] for single-principal grants.
 final class GoogleKmsCryptoKeyIamPolicy extends Resource {
-  static const String tfType = 'google_kms_crypto_key_iam_policy';
-
   GoogleKmsCryptoKeyIamPolicy(
     super.localName, {
     required RefTo<GoogleKmsCryptoKey> cryptoKey,
@@ -31,6 +29,8 @@ final class GoogleKmsCryptoKeyIamPolicy extends Resource {
            'policy_data': policyData,
          },
        );
+
+  static const String tfType = 'google_kms_crypto_key_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleKmsCryptoKeyIamPolicySensitive;

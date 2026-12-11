@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../api_management/azurerm_api_management_api_version_set.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermApiManagementApiVersionSetSensitive = <String>{};
 /// Uses this data source to access information about an API Version Set within
 /// an API Management Service.
 final class DataAzurermApiManagementApiVersionSet extends Data {
-  static const String tfType = 'azurerm_api_management_api_version_set';
-
   DataAzurermApiManagementApiVersionSet(
     super.localName, {
     required TfArg<String> apiManagementName,
@@ -31,6 +30,8 @@ final class DataAzurermApiManagementApiVersionSet extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_api_management_api_version_set';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermApiManagementApiVersionSetSensitive;
@@ -38,7 +39,7 @@ final class DataAzurermApiManagementApiVersionSet extends Data {
   /// A reference to the `azurerm_api_management_api_version_set` this data source reads, for
   /// arguments typed `RefTo<AzurermApiManagementApiVersionSet>`.
   RefTo<AzurermApiManagementApiVersionSet> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermApiManagementApiVersionSet>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

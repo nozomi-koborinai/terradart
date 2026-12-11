@@ -7,8 +7,6 @@ const Set<String> _azurermVirtualMachineRestorePointSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_virtual_machine_restore_point`.
 final class AzurermVirtualMachineRestorePoint extends Resource {
-  static const String tfType = 'azurerm_virtual_machine_restore_point';
-
   AzurermVirtualMachineRestorePoint(
     super.localName, {
     TfArg<bool>? crashConsistencyModeEnabled,
@@ -29,6 +27,8 @@ final class AzurermVirtualMachineRestorePoint extends Resource {
                virtualMachineRestorePointCollectionId,
          },
        );
+
+  static const String tfType = 'azurerm_virtual_machine_restore_point';
 
   @override
   Set<String> get sensitiveFields =>

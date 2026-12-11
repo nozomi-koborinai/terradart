@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_mtls_certificate_associations`.
@@ -13,8 +14,6 @@ const Set<String> _cloudflareMtlsCertificateAssociationsSensitive = <String>{};
 /// - `Account: SSL and Certificates Read` - `Account: SSL and Certificates
 /// Write`
 final class DataCloudflareMtlsCertificateAssociations extends Data {
-  static const String tfType = 'cloudflare_mtls_certificate_associations';
-
   DataCloudflareMtlsCertificateAssociations(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -29,6 +28,8 @@ final class DataCloudflareMtlsCertificateAssociations extends Data {
            'mtls_certificate_id': mtlsCertificateId,
          },
        );
+
+  static const String tfType = 'cloudflare_mtls_certificate_associations';
 
   @override
   Set<String> get sensitiveFields =>

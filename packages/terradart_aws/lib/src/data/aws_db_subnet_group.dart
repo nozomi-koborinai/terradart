@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../db/aws_db_subnet_group.dart';
 
 /// Sensitive field paths for `aws_db_subnet_group`.
@@ -8,8 +9,6 @@ const Set<String> _awsDbSubnetGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_db_subnet_group`.
 final class DataAwsDbSubnetGroup extends Data {
-  static const String tfType = 'aws_db_subnet_group';
-
   DataAwsDbSubnetGroup(
     super.localName, {
     required TfArg<String> name,
@@ -19,13 +18,14 @@ final class DataAwsDbSubnetGroup extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name, 'region': ?region});
 
+  static const String tfType = 'aws_db_subnet_group';
+
   @override
   Set<String> get sensitiveFields => _awsDbSubnetGroupSensitive;
 
   /// A reference to the `aws_db_subnet_group` this data source reads, for
   /// arguments typed `RefTo<AwsDbSubnetGroup>`.
-  RefTo<AwsDbSubnetGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsDbSubnetGroup> get ref => refAs<AwsDbSubnetGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

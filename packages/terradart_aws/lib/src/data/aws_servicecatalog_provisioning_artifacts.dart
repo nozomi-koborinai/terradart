@@ -7,8 +7,6 @@ const Set<String> _awsServicecatalogProvisioningArtifactsSensitive = <String>{};
 
 /// Factory wrapper for `aws_servicecatalog_provisioning_artifacts`.
 final class DataAwsServicecatalogProvisioningArtifacts extends Data {
-  static const String tfType = 'aws_servicecatalog_provisioning_artifacts';
-
   DataAwsServicecatalogProvisioningArtifacts(
     super.localName, {
     TfArg<String>? acceptLanguage,
@@ -25,6 +23,8 @@ final class DataAwsServicecatalogProvisioningArtifacts extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_servicecatalog_provisioning_artifacts';
 
   @override
   Set<String> get sensitiveFields =>

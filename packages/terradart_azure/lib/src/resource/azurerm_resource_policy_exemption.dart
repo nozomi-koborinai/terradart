@@ -9,8 +9,6 @@ const Set<String> _azurermResourcePolicyExemptionSensitive = <String>{};
 ///
 /// Manages a Resource Policy Exemption.
 final class AzurermResourcePolicyExemption extends Resource {
-  static const String tfType = 'azurerm_resource_policy_exemption';
-
   AzurermResourcePolicyExemption(
     super.localName, {
     TfArg<String>? description,
@@ -40,6 +38,8 @@ final class AzurermResourcePolicyExemption extends Resource {
            'resource_id': resourceId,
          },
        );
+
+  static const String tfType = 'azurerm_resource_policy_exemption';
 
   @override
   Set<String> get sensitiveFields => _azurermResourcePolicyExemptionSensitive;

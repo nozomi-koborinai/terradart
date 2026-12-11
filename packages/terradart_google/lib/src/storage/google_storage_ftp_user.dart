@@ -98,8 +98,6 @@ extension type const StorageFtpUserCredentialType._(TfArg<String> _)
 /// A Storage FTP User resource supporting directory mappings and user
 /// credentials for an SFTP Server.
 final class GoogleStorageFtpUser extends Resource {
-  static const String tfType = 'google_storage_ftp_user';
-
   GoogleStorageFtpUser(
     super.localName, {
     required TfArg<String> serverId,
@@ -135,6 +133,8 @@ final class GoogleStorageFtpUser extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_storage_ftp_user';
 
   @override
   Set<String> get sensitiveFields => _googleStorageFtpUserSensitive;

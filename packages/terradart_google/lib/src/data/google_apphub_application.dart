@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../apphub/google_apphub_application.dart';
 
 /// Sensitive field paths for `google_apphub_application`.
@@ -11,8 +12,6 @@ const Set<String> _googleApphubApplicationSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleApphubApplication extends Data {
-  static const String tfType = 'google_apphub_application';
-
   DataGoogleApphubApplication(
     super.localName, {
     required TfArg<String> applicationId,
@@ -30,13 +29,14 @@ final class DataGoogleApphubApplication extends Data {
          },
        );
 
+  static const String tfType = 'google_apphub_application';
+
   @override
   Set<String> get sensitiveFields => _googleApphubApplicationSensitive;
 
   /// A reference to the `google_apphub_application` this data source reads, for
   /// arguments typed `RefTo<GoogleApphubApplication>`.
-  RefTo<GoogleApphubApplication> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleApphubApplication> get ref => refAs<GoogleApphubApplication>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -27,8 +27,6 @@ final class EksFargateProfileSelector {
 
 /// Factory wrapper for `aws_eks_fargate_profile`.
 final class AwsEksFargateProfile extends Resource {
-  static const String tfType = 'aws_eks_fargate_profile';
-
   AwsEksFargateProfile(
     super.localName, {
     required TfArg<String> clusterName,
@@ -54,6 +52,8 @@ final class AwsEksFargateProfile extends Resource {
            'selector': TfArg.literal([for (final e in selector) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_eks_fargate_profile';
 
   @override
   Set<String> get sensitiveFields => _awsEksFargateProfileSensitive;

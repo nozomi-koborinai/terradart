@@ -297,8 +297,6 @@ extension type const DataSqlDatabaseInstancesState._(TfArg<String> _)
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleSqlDatabaseInstances extends Data {
-  static const String tfType = 'google_sql_database_instances';
-
   DataGoogleSqlDatabaseInstances(
     super.localName, {
     DataSqlDatabaseInstancesDatabaseVersion? databaseVersion,
@@ -321,6 +319,8 @@ final class DataGoogleSqlDatabaseInstances extends Data {
            'zone': ?zone,
          },
        );
+
+  static const String tfType = 'google_sql_database_instances';
 
   @override
   Set<String> get sensitiveFields => _googleSqlDatabaseInstancesSensitive;

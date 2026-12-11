@@ -8,8 +8,6 @@ const Set<String> _awsElasticacheReservedCacheNodeOfferingSensitive =
 
 /// Factory wrapper for `aws_elasticache_reserved_cache_node_offering`.
 final class DataAwsElasticacheReservedCacheNodeOffering extends Data {
-  static const String tfType = 'aws_elasticache_reserved_cache_node_offering';
-
   DataAwsElasticacheReservedCacheNodeOffering(
     super.localName, {
     required TfArg<String> cacheNodeType,
@@ -30,6 +28,8 @@ final class DataAwsElasticacheReservedCacheNodeOffering extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_elasticache_reserved_cache_node_offering';
 
   @override
   Set<String> get sensitiveFields =>

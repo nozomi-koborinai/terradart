@@ -9,8 +9,6 @@ const Set<String> _googleGkeHubScopeSensitive = <String>{};
 ///
 /// Scope represents a Scope in a Fleet.
 final class GoogleGkeHubScope extends Resource {
-  static const String tfType = 'google_gke_hub_scope';
-
   GoogleGkeHubScope(
     super.localName, {
     required TfArg<String> scopeId,
@@ -30,6 +28,8 @@ final class GoogleGkeHubScope extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gke_hub_scope';
 
   @override
   Set<String> get sensitiveFields => _googleGkeHubScopeSensitive;

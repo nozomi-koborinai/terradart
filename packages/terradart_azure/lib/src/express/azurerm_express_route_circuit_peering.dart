@@ -128,8 +128,6 @@ final class ExpressRouteCircuitPeeringMicrosoftPeeringConfig {
 ///
 /// Manages an ExpressRoute Circuit Peering.
 final class AzurermExpressRouteCircuitPeering extends Resource {
-  static const String tfType = 'azurerm_express_route_circuit_peering';
-
   AzurermExpressRouteCircuitPeering(
     super.localName, {
     required TfArg<String> expressRouteCircuitName,
@@ -168,6 +166,8 @@ final class AzurermExpressRouteCircuitPeering extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'azurerm_express_route_circuit_peering';
 
   @override
   Set<String> get sensitiveFields =>

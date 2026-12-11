@@ -7,8 +7,6 @@ const Set<String> _awsDatasyncAgentSensitive = <String>{};
 
 /// Factory wrapper for `aws_datasync_agent`.
 final class AwsDatasyncAgent extends Resource {
-  static const String tfType = 'aws_datasync_agent';
-
   AwsDatasyncAgent(
     super.localName, {
     TfArg<String>? activationKey,
@@ -38,6 +36,8 @@ final class AwsDatasyncAgent extends Resource {
            'vpc_endpoint_id': ?vpcEndpointId,
          },
        );
+
+  static const String tfType = 'aws_datasync_agent';
 
   @override
   Set<String> get sensitiveFields => _awsDatasyncAgentSensitive;

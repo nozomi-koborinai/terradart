@@ -1,7 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show GoogleVertexAiFeaturestore;
 
@@ -15,8 +14,6 @@ const Set<String> _googleVertexAiFeaturestoreIamPolicySensitive = <String>{};
 /// Overwrites every role binding on the resource. Prefer
 /// [GoogleVertexAiFeaturestoreIamMember] for additive grants.
 final class GoogleVertexAiFeaturestoreIamPolicy extends Resource {
-  static const String tfType = 'google_vertex_ai_featurestore_iam_policy';
-
   GoogleVertexAiFeaturestoreIamPolicy(
     super.localName, {
     required RefTo<GoogleVertexAiFeaturestore> featurestore,
@@ -36,6 +33,8 @@ final class GoogleVertexAiFeaturestoreIamPolicy extends Resource {
            'region': ?(region ?? featurestore.alsoAs('region')),
          },
        );
+
+  static const String tfType = 'google_vertex_ai_featurestore_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

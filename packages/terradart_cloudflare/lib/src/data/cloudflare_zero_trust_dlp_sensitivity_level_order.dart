@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_dlp_sensitivity_level_order.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_dlp_sensitivity_level_order.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_dlp_sensitivity_level_order`.
 const Set<String> _cloudflareZeroTrustDlpSensitivityLevelOrderSensitive =
@@ -14,9 +15,6 @@ const Set<String> _cloudflareZeroTrustDlpSensitivityLevelOrderSensitive =
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustDlpSensitivityLevelOrder extends Data {
-  static const String tfType =
-      'cloudflare_zero_trust_dlp_sensitivity_level_order';
-
   DataCloudflareZeroTrustDlpSensitivityLevelOrder(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -32,6 +30,9 @@ final class DataCloudflareZeroTrustDlpSensitivityLevelOrder extends Data {
          },
        );
 
+  static const String tfType =
+      'cloudflare_zero_trust_dlp_sensitivity_level_order';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustDlpSensitivityLevelOrderSensitive;
@@ -39,7 +40,7 @@ final class DataCloudflareZeroTrustDlpSensitivityLevelOrder extends Data {
   /// A reference to the `cloudflare_zero_trust_dlp_sensitivity_level_order` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustDlpSensitivityLevelOrder>`.
   RefTo<CloudflareZeroTrustDlpSensitivityLevelOrder> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustDlpSensitivityLevelOrder>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

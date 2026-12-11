@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../wafregional/aws_wafregional_web_acl.dart';
 
 /// Sensitive field paths for `aws_wafregional_web_acl`.
@@ -8,8 +9,6 @@ const Set<String> _awsWafregionalWebAclSensitive = <String>{};
 
 /// Factory wrapper for `aws_wafregional_web_acl`.
 final class DataAwsWafregionalWebAcl extends Data {
-  static const String tfType = 'aws_wafregional_web_acl';
-
   DataAwsWafregionalWebAcl(
     super.localName, {
     required TfArg<String> name,
@@ -19,13 +18,14 @@ final class DataAwsWafregionalWebAcl extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name, 'region': ?region});
 
+  static const String tfType = 'aws_wafregional_web_acl';
+
   @override
   Set<String> get sensitiveFields => _awsWafregionalWebAclSensitive;
 
   /// A reference to the `aws_wafregional_web_acl` this data source reads, for
   /// arguments typed `RefTo<AwsWafregionalWebAcl>`.
-  RefTo<AwsWafregionalWebAcl> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsWafregionalWebAcl> get ref => refAs<AwsWafregionalWebAcl>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

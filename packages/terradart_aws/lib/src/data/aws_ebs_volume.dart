@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_ebs_volume.dart';
 
 /// Sensitive field paths for `aws_ebs_volume`.
@@ -26,8 +27,6 @@ final class DataEbsVolumeFilter {
 
 /// Factory wrapper for `aws_ebs_volume`.
 final class DataAwsEbsVolume extends Data {
-  static const String tfType = 'aws_ebs_volume';
-
   DataAwsEbsVolume(
     super.localName, {
     TfArg<bool>? mostRecent,
@@ -48,13 +47,14 @@ final class DataAwsEbsVolume extends Data {
          },
        );
 
+  static const String tfType = 'aws_ebs_volume';
+
   @override
   Set<String> get sensitiveFields => _awsEbsVolumeSensitive;
 
   /// A reference to the `aws_ebs_volume` this data source reads, for
   /// arguments typed `RefTo<AwsEbsVolume>`.
-  RefTo<AwsEbsVolume> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsEbsVolume> get ref => refAs<AwsEbsVolume>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

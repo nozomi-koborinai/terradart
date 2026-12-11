@@ -402,8 +402,6 @@ final class PostgresqlFlexibleServerMaintenanceWindow {
 ///
 /// Manages a PostgreSQL Flexible Server.
 final class AzurermPostgresqlFlexibleServer extends Resource {
-  static const String tfType = 'azurerm_postgresql_flexible_server';
-
   AzurermPostgresqlFlexibleServer(
     super.localName, {
     TfArg<String>? administratorLogin,
@@ -481,6 +479,8 @@ final class AzurermPostgresqlFlexibleServer extends Resource {
              'maintenance_window': TfArg.literal(maintenanceWindow.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_postgresql_flexible_server';
 
   @override
   Set<String> get sensitiveFields => _azurermPostgresqlFlexibleServerSensitive;

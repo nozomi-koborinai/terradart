@@ -9,8 +9,6 @@ const Set<String> _awsDatasyncLocationFsxWindowsFileSystemSensitive = <String>{
 
 /// Factory wrapper for `aws_datasync_location_fsx_windows_file_system`.
 final class AwsDatasyncLocationFsxWindowsFileSystem extends Resource {
-  static const String tfType = 'aws_datasync_location_fsx_windows_file_system';
-
   AwsDatasyncLocationFsxWindowsFileSystem(
     super.localName, {
     TfArg<String>? domain,
@@ -38,6 +36,8 @@ final class AwsDatasyncLocationFsxWindowsFileSystem extends Resource {
            'user': user,
          },
        );
+
+  static const String tfType = 'aws_datasync_location_fsx_windows_file_system';
 
   @override
   Set<String> get sensitiveFields =>

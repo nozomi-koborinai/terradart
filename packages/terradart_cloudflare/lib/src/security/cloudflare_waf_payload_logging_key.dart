@@ -10,8 +10,6 @@ const Set<String> _cloudflareWafPayloadLoggingKeySensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_waf_payload_logging_key`.
 final class CloudflareWafPayloadLoggingKey extends Resource {
-  static const String tfType = 'cloudflare_waf_payload_logging_key';
-
   CloudflareWafPayloadLoggingKey(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -29,6 +27,8 @@ final class CloudflareWafPayloadLoggingKey extends Resource {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_waf_payload_logging_key';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWafPayloadLoggingKeySensitive;

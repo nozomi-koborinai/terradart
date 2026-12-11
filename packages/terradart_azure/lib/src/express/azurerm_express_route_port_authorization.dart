@@ -13,8 +13,6 @@ const Set<String> _azurermExpressRoutePortAuthorizationSensitive = <String>{
 ///
 /// Manages an ExpressRoute Port Authorization.
 final class AzurermExpressRoutePortAuthorization extends Resource {
-  static const String tfType = 'azurerm_express_route_port_authorization';
-
   AzurermExpressRoutePortAuthorization(
     super.localName, {
     required TfArg<String> expressRoutePortName,
@@ -32,6 +30,8 @@ final class AzurermExpressRoutePortAuthorization extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_express_route_port_authorization';
 
   @override
   Set<String> get sensitiveFields =>

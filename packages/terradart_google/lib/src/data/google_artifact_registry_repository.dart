@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../artifact_registry/google_artifact_registry_repository.dart';
 
 /// Sensitive field paths for `google_artifact_registry_repository`.
@@ -11,8 +12,6 @@ const Set<String> _googleArtifactRegistryRepositorySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleArtifactRegistryRepository extends Data {
-  static const String tfType = 'google_artifact_registry_repository';
-
   DataGoogleArtifactRegistryRepository(
     super.localName, {
     required TfArg<String> location,
@@ -30,13 +29,15 @@ final class DataGoogleArtifactRegistryRepository extends Data {
          },
        );
 
+  static const String tfType = 'google_artifact_registry_repository';
+
   @override
   Set<String> get sensitiveFields => _googleArtifactRegistryRepositorySensitive;
 
   /// A reference to the `google_artifact_registry_repository` this data source reads, for
   /// arguments typed `RefTo<GoogleArtifactRegistryRepository>`.
   RefTo<GoogleArtifactRegistryRepository> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleArtifactRegistryRepository>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

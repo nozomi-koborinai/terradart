@@ -36,8 +36,6 @@ final class CloudTasksQueueIamMemberCondition {
 
 /// Factory wrapper for `google_cloud_tasks_queue_iam_member`.
 final class GoogleCloudTasksQueueIamMember extends Resource {
-  static const String tfType = 'google_cloud_tasks_queue_iam_member';
-
   GoogleCloudTasksQueueIamMember(
     super.localName, {
     required RefTo<GoogleCloudTasksQueue> queue,
@@ -62,6 +60,8 @@ final class GoogleCloudTasksQueueIamMember extends Resource {
            'project': ?(project ?? queue.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_cloud_tasks_queue_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleCloudTasksQueueIamMemberSensitive;

@@ -37,8 +37,6 @@ final class AuditmanagerFrameworkControls {
 
 /// Factory wrapper for `aws_auditmanager_framework`.
 final class AwsAuditmanagerFramework extends Resource {
-  static const String tfType = 'aws_auditmanager_framework';
-
   AwsAuditmanagerFramework(
     super.localName, {
     TfArg<String>? complianceType,
@@ -65,6 +63,8 @@ final class AwsAuditmanagerFramework extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_auditmanager_framework';
 
   @override
   Set<String> get sensitiveFields => _awsAuditmanagerFrameworkSensitive;

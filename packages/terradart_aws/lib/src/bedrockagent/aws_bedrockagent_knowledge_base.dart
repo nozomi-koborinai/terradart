@@ -1412,8 +1412,6 @@ final class BedrockagentKnowledgeBaseS3VectorsConfiguration {
 
 /// Factory wrapper for `aws_bedrockagent_knowledge_base`.
 final class AwsBedrockagentKnowledgeBase extends Resource {
-  static const String tfType = 'aws_bedrockagent_knowledge_base';
-
   AwsBedrockagentKnowledgeBase(
     super.localName, {
     TfArg<String>? description,
@@ -1445,6 +1443,8 @@ final class AwsBedrockagentKnowledgeBase extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrockagent_knowledge_base';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockagentKnowledgeBaseSensitive;

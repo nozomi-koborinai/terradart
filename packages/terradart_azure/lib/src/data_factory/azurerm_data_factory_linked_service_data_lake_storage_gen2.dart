@@ -12,9 +12,6 @@ const Set<String> _azurermDataFactoryLinkedServiceDataLakeStorageGen2Sensitive =
 /// Azure Data Factory.
 final class AzurermDataFactoryLinkedServiceDataLakeStorageGen2
     extends Resource {
-  static const String tfType =
-      'azurerm_data_factory_linked_service_data_lake_storage_gen2';
-
   AzurermDataFactoryLinkedServiceDataLakeStorageGen2(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -52,6 +49,9 @@ final class AzurermDataFactoryLinkedServiceDataLakeStorageGen2
            'use_managed_identity': ?useManagedIdentity,
          },
        );
+
+  static const String tfType =
+      'azurerm_data_factory_linked_service_data_lake_storage_gen2';
 
   @override
   Set<String> get sensitiveFields =>

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../glue/aws_glue_catalog_table.dart';
 
 /// Sensitive field paths for `aws_glue_catalog_table`.
@@ -8,8 +9,6 @@ const Set<String> _awsGlueCatalogTableSensitive = <String>{};
 
 /// Factory wrapper for `aws_glue_catalog_table`.
 final class DataAwsGlueCatalogTable extends Data {
-  static const String tfType = 'aws_glue_catalog_table';
-
   DataAwsGlueCatalogTable(
     super.localName, {
     TfArg<String>? catalogId,
@@ -33,13 +32,14 @@ final class DataAwsGlueCatalogTable extends Data {
          },
        );
 
+  static const String tfType = 'aws_glue_catalog_table';
+
   @override
   Set<String> get sensitiveFields => _awsGlueCatalogTableSensitive;
 
   /// A reference to the `aws_glue_catalog_table` this data source reads, for
   /// arguments typed `RefTo<AwsGlueCatalogTable>`.
-  RefTo<AwsGlueCatalogTable> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsGlueCatalogTable> get ref => refAs<AwsGlueCatalogTable>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

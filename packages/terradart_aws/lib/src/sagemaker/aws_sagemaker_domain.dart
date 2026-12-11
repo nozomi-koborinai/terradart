@@ -2807,8 +2807,6 @@ extension type const SagemakerDomainHomeEfsFileSystem._(TfArg<String> _)
 
 /// Factory wrapper for `aws_sagemaker_domain`.
 final class AwsSagemakerDomain extends Resource {
-  static const String tfType = 'aws_sagemaker_domain';
-
   AwsSagemakerDomain(
     super.localName, {
     SagemakerDomainAppNetworkAccessType? appNetworkAccessType,
@@ -2853,6 +2851,8 @@ final class AwsSagemakerDomain extends Resource {
              'retention_policy': TfArg.literal(retentionPolicy.encode()),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_domain';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerDomainSensitive;

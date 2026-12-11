@@ -32,8 +32,6 @@ final class PurviewAccountIdentity {
 ///
 /// Manages a Purview Account.
 final class AzurermPurviewAccount extends Resource {
-  static const String tfType = 'azurerm_purview_account';
-
   AzurermPurviewAccount(
     super.localName, {
     required TfArg<String> location,
@@ -61,6 +59,8 @@ final class AzurermPurviewAccount extends Resource {
            'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_purview_account';
 
   @override
   Set<String> get sensitiveFields => _azurermPurviewAccountSensitive;

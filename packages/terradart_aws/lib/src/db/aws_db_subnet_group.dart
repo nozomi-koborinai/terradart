@@ -77,8 +77,6 @@ final class DbSubnetGroupNamePrefix extends DbSubnetGroupName {
 
 /// Factory wrapper for `aws_db_subnet_group`.
 final class AwsDbSubnetGroup extends Resource {
-  static const String tfType = 'aws_db_subnet_group';
-
   AwsDbSubnetGroup(
     super.localName, {
     TfArg<String>? description,
@@ -100,6 +98,8 @@ final class AwsDbSubnetGroup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_db_subnet_group';
 
   @override
   Set<String> get sensitiveFields => _awsDbSubnetGroupSensitive;

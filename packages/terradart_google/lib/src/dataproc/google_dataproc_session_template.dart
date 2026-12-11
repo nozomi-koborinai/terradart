@@ -238,8 +238,6 @@ final class DataprocSessionTemplateSparkConnectSession {
 ///
 /// Enable `dataproc.googleapis.com` via [GoogleProjectService] before apply.
 final class GoogleDataprocSessionTemplate extends Resource {
-  static const String tfType = 'google_dataproc_session_template';
-
   GoogleDataprocSessionTemplate(
     super.localName, {
     required TfArg<String> name,
@@ -275,6 +273,8 @@ final class GoogleDataprocSessionTemplate extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataproc_session_template';
 
   @override
   Set<String> get sensitiveFields => _googleDataprocSessionTemplateSensitive;

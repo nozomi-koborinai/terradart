@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/google_design_center_space_iam_policy.dart'
     show DataGoogleDesignCenterSpaceIamPolicy;
 export 'src/design/google_design_center_application.dart'

@@ -17,8 +17,6 @@ const Set<String> _googleSqlProvisionScriptSensitive = <String>{};
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleSqlProvisionScript extends Resource {
-  static const String tfType = 'google_sql_provision_script';
-
   GoogleSqlProvisionScript(
     super.localName, {
     TfArg<String>? database,
@@ -42,6 +40,8 @@ final class GoogleSqlProvisionScript extends Resource {
            'script': script,
          },
        );
+
+  static const String tfType = 'google_sql_provision_script';
 
   @override
   Set<String> get sensitiveFields => _googleSqlProvisionScriptSensitive;

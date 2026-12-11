@@ -176,8 +176,6 @@ final class NeptuneClusterServerlessV2ScalingConfiguration {
 
 /// Factory wrapper for `aws_neptune_cluster`.
 final class AwsNeptuneCluster extends Resource {
-  static const String tfType = 'aws_neptune_cluster';
-
   AwsNeptuneCluster(
     super.localName, {
     TfArg<bool>? allowMajorVersionUpgrade,
@@ -259,6 +257,8 @@ final class AwsNeptuneCluster extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_neptune_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsNeptuneClusterSensitive;

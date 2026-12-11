@@ -31,8 +31,6 @@ final class KendraQuerySuggestionsBlockListSourceS3Path {
 
 /// Factory wrapper for `aws_kendra_query_suggestions_block_list`.
 final class AwsKendraQuerySuggestionsBlockList extends Resource {
-  static const String tfType = 'aws_kendra_query_suggestions_block_list';
-
   AwsKendraQuerySuggestionsBlockList(
     super.localName, {
     TfArg<String>? description,
@@ -58,6 +56,8 @@ final class AwsKendraQuerySuggestionsBlockList extends Resource {
            'source_s3_path': TfArg.literal(sourceS3Path.encode()),
          },
        );
+
+  static const String tfType = 'aws_kendra_query_suggestions_block_list';
 
   @override
   Set<String> get sensitiveFields =>

@@ -8,9 +8,6 @@ const Set<String> _awsCloudtrailOrganizationDelegatedAdminAccountSensitive =
 
 /// Factory wrapper for `aws_cloudtrail_organization_delegated_admin_account`.
 final class AwsCloudtrailOrganizationDelegatedAdminAccount extends Resource {
-  static const String tfType =
-      'aws_cloudtrail_organization_delegated_admin_account';
-
   AwsCloudtrailOrganizationDelegatedAdminAccount(
     super.localName, {
     required TfArg<String> accountId,
@@ -19,6 +16,9 @@ final class AwsCloudtrailOrganizationDelegatedAdminAccount extends Resource {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'account_id': accountId});
+
+  static const String tfType =
+      'aws_cloudtrail_organization_delegated_admin_account';
 
   @override
   Set<String> get sensitiveFields =>

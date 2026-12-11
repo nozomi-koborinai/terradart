@@ -9,8 +9,6 @@ const Set<String> _awsMainRouteTableAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_main_route_table_association`.
 final class AwsMainRouteTableAssociation extends Resource {
-  static const String tfType = 'aws_main_route_table_association';
-
   AwsMainRouteTableAssociation(
     super.localName, {
     TfArg<String>? region,
@@ -28,6 +26,8 @@ final class AwsMainRouteTableAssociation extends Resource {
            'vpc_id': vpcId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_main_route_table_association';
 
   @override
   Set<String> get sensitiveFields => _awsMainRouteTableAssociationSensitive;

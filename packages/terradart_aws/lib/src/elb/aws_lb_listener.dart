@@ -579,8 +579,6 @@ extension type const LbListenerMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_lb_listener`.
 final class AwsLbListener extends Resource {
-  static const String tfType = 'aws_lb_listener';
-
   AwsLbListener(
     super.localName, {
     LbListenerAlpnPolicy? alpnPolicy,
@@ -676,6 +674,8 @@ final class AwsLbListener extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_lb_listener';
 
   @override
   Set<String> get sensitiveFields => _awsLbListenerSensitive;

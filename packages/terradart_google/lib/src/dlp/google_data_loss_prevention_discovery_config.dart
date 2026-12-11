@@ -2099,8 +2099,6 @@ final class DataLossPreventionDiscoveryConfigSecretsTarget {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleDataLossPreventionDiscoveryConfig extends Resource {
-  static const String tfType = 'google_data_loss_prevention_discovery_config';
-
   GoogleDataLossPreventionDiscoveryConfig(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -2139,6 +2137,8 @@ final class GoogleDataLossPreventionDiscoveryConfig extends Resource {
              'targets': TfArg.literal([for (final e in targets) e.encode()]),
          },
        );
+
+  static const String tfType = 'google_data_loss_prevention_discovery_config';
 
   @override
   Set<String> get sensitiveFields =>

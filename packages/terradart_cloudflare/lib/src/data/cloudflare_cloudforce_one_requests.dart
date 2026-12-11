@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_cloudforce_one_requests`.
@@ -65,8 +66,6 @@ extension type const DataCloudforceOneRequestsStatus._(TfArg<String> _)
 ///
 /// - `Cloudforce One Write`
 final class DataCloudflareCloudforceOneRequests extends Data {
-  static const String tfType = 'cloudflare_cloudforce_one_requests';
-
   DataCloudflareCloudforceOneRequests(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -101,6 +100,8 @@ final class DataCloudflareCloudforceOneRequests extends Data {
            'status': ?status,
          },
        );
+
+  static const String tfType = 'cloudflare_cloudforce_one_requests';
 
   @override
   Set<String> get sensitiveFields => _cloudflareCloudforceOneRequestsSensitive;

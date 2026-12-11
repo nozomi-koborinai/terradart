@@ -290,8 +290,6 @@ extension type const DatasyncLocationHdfsRpcProtection._(TfArg<String> _)
 
 /// Factory wrapper for `aws_datasync_location_hdfs`.
 final class AwsDatasyncLocationHdfs extends Resource {
-  static const String tfType = 'aws_datasync_location_hdfs';
-
   AwsDatasyncLocationHdfs(
     super.localName, {
     required TfArg<List<String>> agentArns,
@@ -332,6 +330,8 @@ final class AwsDatasyncLocationHdfs extends Resource {
              'qop_configuration': TfArg.literal(qopConfiguration.encode()),
          },
        );
+
+  static const String tfType = 'aws_datasync_location_hdfs';
 
   @override
   Set<String> get sensitiveFields => _awsDatasyncLocationHdfsSensitive;

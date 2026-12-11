@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_tunnel_warp_connector_config.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_tunnel_warp_connector_config.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_tunnel_warp_connector_config`.
 const Set<String> _cloudflareZeroTrustTunnelWarpConnectorConfigSensitive =
@@ -16,9 +17,6 @@ const Set<String> _cloudflareZeroTrustTunnelWarpConnectorConfigSensitive =
 /// Write` - `Cloudflare One Connectors Read` - `Cloudflare One Connectors
 /// Write`
 final class DataCloudflareZeroTrustTunnelWarpConnectorConfig extends Data {
-  static const String tfType =
-      'cloudflare_zero_trust_tunnel_warp_connector_config';
-
   DataCloudflareZeroTrustTunnelWarpConnectorConfig(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -34,6 +32,9 @@ final class DataCloudflareZeroTrustTunnelWarpConnectorConfig extends Data {
          },
        );
 
+  static const String tfType =
+      'cloudflare_zero_trust_tunnel_warp_connector_config';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustTunnelWarpConnectorConfigSensitive;
@@ -41,7 +42,7 @@ final class DataCloudflareZeroTrustTunnelWarpConnectorConfig extends Data {
   /// A reference to the `cloudflare_zero_trust_tunnel_warp_connector_config` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustTunnelWarpConnectorConfig>`.
   RefTo<CloudflareZeroTrustTunnelWarpConnectorConfig> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustTunnelWarpConnectorConfig>();
 
   /// Reference to `configuration_version` attribute.
   TfRef<num> get configurationVersion =>

@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_resource_group.dart' show DataAzurermResourceGroup;
 export 'src/data/azurerm_resource_group_template_deployment.dart'
     show DataAzurermResourceGroupTemplateDeployment;

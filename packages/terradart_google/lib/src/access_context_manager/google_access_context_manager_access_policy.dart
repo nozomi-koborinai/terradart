@@ -13,8 +13,6 @@ const Set<String> _googleAccessContextManagerAccessPolicySensitive = <String>{};
 /// is globally visible within an organization, and the restrictions it
 /// specifies apply to all projects within an organization.
 final class GoogleAccessContextManagerAccessPolicy extends Resource {
-  static const String tfType = 'google_access_context_manager_access_policy';
-
   GoogleAccessContextManagerAccessPolicy(
     super.localName, {
     required TfArg<String> parent,
@@ -34,6 +32,8 @@ final class GoogleAccessContextManagerAccessPolicy extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_access_context_manager_access_policy';
 
   @override
   Set<String> get sensitiveFields =>

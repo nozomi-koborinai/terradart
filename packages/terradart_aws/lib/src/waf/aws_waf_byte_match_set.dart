@@ -86,8 +86,6 @@ extension type const WafByteMatchSetType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_waf_byte_match_set`.
 final class AwsWafByteMatchSet extends Resource {
-  static const String tfType = 'aws_waf_byte_match_set';
-
   AwsWafByteMatchSet(
     super.localName, {
     required TfArg<String> name,
@@ -106,6 +104,8 @@ final class AwsWafByteMatchSet extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_waf_byte_match_set';
 
   @override
   Set<String> get sensitiveFields => _awsWafByteMatchSetSensitive;

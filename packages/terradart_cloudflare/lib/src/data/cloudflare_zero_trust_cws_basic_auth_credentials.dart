@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_zero_trust_cws_basic_auth_credentials`.
@@ -63,9 +64,6 @@ extension type const DataZeroTrustCwsBasicAuthCredentialsOrder._(
 
 /// Factory wrapper for `cloudflare_zero_trust_cws_basic_auth_credentials`.
 final class DataCloudflareZeroTrustCwsBasicAuthCredentials extends Data {
-  static const String tfType =
-      'cloudflare_zero_trust_cws_basic_auth_credentials';
-
   DataCloudflareZeroTrustCwsBasicAuthCredentials(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -88,6 +86,9 @@ final class DataCloudflareZeroTrustCwsBasicAuthCredentials extends Data {
            'username': ?username,
          },
        );
+
+  static const String tfType =
+      'cloudflare_zero_trust_cws_basic_auth_credentials';
 
   @override
   Set<String> get sensitiveFields =>

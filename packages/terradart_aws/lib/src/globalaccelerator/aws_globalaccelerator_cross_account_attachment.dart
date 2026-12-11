@@ -33,8 +33,6 @@ final class GlobalacceleratorCrossAccountAttachmentResource {
 
 /// Factory wrapper for `aws_globalaccelerator_cross_account_attachment`.
 final class AwsGlobalacceleratorCrossAccountAttachment extends Resource {
-  static const String tfType = 'aws_globalaccelerator_cross_account_attachment';
-
   AwsGlobalacceleratorCrossAccountAttachment(
     super.localName, {
     required TfArg<String> name,
@@ -55,6 +53,8 @@ final class AwsGlobalacceleratorCrossAccountAttachment extends Resource {
              'resource': TfArg.literal([for (final e in resource) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_globalaccelerator_cross_account_attachment';
 
   @override
   Set<String> get sensitiveFields =>

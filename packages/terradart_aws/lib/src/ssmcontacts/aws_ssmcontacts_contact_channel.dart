@@ -20,8 +20,6 @@ final class SsmcontactsContactChannelDeliveryAddress {
 
 /// Factory wrapper for `aws_ssmcontacts_contact_channel`.
 final class AwsSsmcontactsContactChannel extends Resource {
-  static const String tfType = 'aws_ssmcontacts_contact_channel';
-
   AwsSsmcontactsContactChannel(
     super.localName, {
     required TfArg<String> contactId,
@@ -43,6 +41,8 @@ final class AwsSsmcontactsContactChannel extends Resource {
            'delivery_address': TfArg.literal(deliveryAddress.encode()),
          },
        );
+
+  static const String tfType = 'aws_ssmcontacts_contact_channel';
 
   @override
   Set<String> get sensitiveFields => _awsSsmcontactsContactChannelSensitive;

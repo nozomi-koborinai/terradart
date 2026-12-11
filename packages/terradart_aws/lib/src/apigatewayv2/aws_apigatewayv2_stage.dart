@@ -112,8 +112,6 @@ final class Apigatewayv2StageRouteSettings {
 
 /// Factory wrapper for `aws_apigatewayv2_stage`.
 final class AwsApigatewayv2Stage extends Resource {
-  static const String tfType = 'aws_apigatewayv2_stage';
-
   AwsApigatewayv2Stage(
     super.localName, {
     required TfArg<String> apiId,
@@ -156,6 +154,8 @@ final class AwsApigatewayv2Stage extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_apigatewayv2_stage';
 
   @override
   Set<String> get sensitiveFields => _awsApigatewayv2StageSensitive;

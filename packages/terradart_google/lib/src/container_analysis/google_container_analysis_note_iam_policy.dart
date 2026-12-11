@@ -15,8 +15,6 @@ const Set<String> _googleContainerAnalysisNoteIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleContainerAnalysisNoteIamMember] for single-principal grants.
 final class GoogleContainerAnalysisNoteIamPolicy extends Resource {
-  static const String tfType = 'google_container_analysis_note_iam_policy';
-
   GoogleContainerAnalysisNoteIamPolicy(
     super.localName, {
     required RefTo<GoogleContainerAnalysisNote> note,
@@ -34,6 +32,8 @@ final class GoogleContainerAnalysisNoteIamPolicy extends Resource {
            'project': ?(project ?? note.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_container_analysis_note_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

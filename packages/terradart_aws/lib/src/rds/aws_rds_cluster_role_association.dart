@@ -9,8 +9,6 @@ const Set<String> _awsRdsClusterRoleAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_rds_cluster_role_association`.
 final class AwsRdsClusterRoleAssociation extends Resource {
-  static const String tfType = 'aws_rds_cluster_role_association';
-
   AwsRdsClusterRoleAssociation(
     super.localName, {
     required TfArg<String> dbClusterIdentifier,
@@ -30,6 +28,8 @@ final class AwsRdsClusterRoleAssociation extends Resource {
            'role_arn': roleArn.encodeAs('arn'),
          },
        );
+
+  static const String tfType = 'aws_rds_cluster_role_association';
 
   @override
   Set<String> get sensitiveFields => _awsRdsClusterRoleAssociationSensitive;

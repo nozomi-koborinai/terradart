@@ -63,8 +63,6 @@ extension type const FolderIamAuditConfigLogType._(TfArg<String> _)
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleFolderIamAuditConfig extends Resource {
-  static const String tfType = 'google_folder_iam_audit_config';
-
   GoogleFolderIamAuditConfig(
     super.localName, {
     required TfArg<String> folder,
@@ -84,6 +82,8 @@ final class GoogleFolderIamAuditConfig extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'google_folder_iam_audit_config';
 
   @override
   Set<String> get sensitiveFields => _googleFolderIamAuditConfigSensitive;

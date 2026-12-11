@@ -34,8 +34,6 @@ extension type const Cloud9EnvironmentMembershipPermissions._(TfArg<String> _)
 
 /// Factory wrapper for `aws_cloud9_environment_membership`.
 final class AwsCloud9EnvironmentMembership extends Resource {
-  static const String tfType = 'aws_cloud9_environment_membership';
-
   AwsCloud9EnvironmentMembership(
     super.localName, {
     required TfArg<String> environmentId,
@@ -55,6 +53,8 @@ final class AwsCloud9EnvironmentMembership extends Resource {
            'user_arn': userArn,
          },
        );
+
+  static const String tfType = 'aws_cloud9_environment_membership';
 
   @override
   Set<String> get sensitiveFields => _awsCloud9EnvironmentMembershipSensitive;

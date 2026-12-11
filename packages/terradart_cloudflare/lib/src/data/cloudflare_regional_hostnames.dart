@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_regional_hostnames`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareRegionalHostnamesSensitive = <String>{};
 ///
 /// - `DLS: Read` - `DLS: Write` - `DNS Read` - `DNS Write`
 final class DataCloudflareRegionalHostnames extends Data {
-  static const String tfType = 'cloudflare_regional_hostnames';
-
   DataCloudflareRegionalHostnames(
     super.localName, {
     TfArg<num>? maxItems,
@@ -25,6 +24,8 @@ final class DataCloudflareRegionalHostnames extends Data {
          terraformType: tfType,
          argMap: {'max_items': ?maxItems, 'zone_id': ?zoneId?.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_regional_hostnames';
 
   @override
   Set<String> get sensitiveFields => _cloudflareRegionalHostnamesSensitive;

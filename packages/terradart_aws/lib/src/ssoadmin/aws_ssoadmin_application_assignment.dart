@@ -32,8 +32,6 @@ extension type const SsoadminApplicationAssignmentPrincipalType._(
 
 /// Factory wrapper for `aws_ssoadmin_application_assignment`.
 final class AwsSsoadminApplicationAssignment extends Resource {
-  static const String tfType = 'aws_ssoadmin_application_assignment';
-
   AwsSsoadminApplicationAssignment(
     super.localName, {
     required TfArg<String> applicationArn,
@@ -53,6 +51,8 @@ final class AwsSsoadminApplicationAssignment extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_ssoadmin_application_assignment';
 
   @override
   Set<String> get sensitiveFields => _awsSsoadminApplicationAssignmentSensitive;

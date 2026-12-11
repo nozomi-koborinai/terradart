@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../snippet/cloudflare_snippet.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -13,8 +14,6 @@ const Set<String> _cloudflareSnippetSensitive = <String>{};
 ///
 /// - `Snippets Read` - `Snippets Write`
 final class DataCloudflareSnippet extends Data {
-  static const String tfType = 'cloudflare_snippet';
-
   DataCloudflareSnippet(
     super.localName, {
     required TfArg<String> snippetName,
@@ -30,13 +29,14 @@ final class DataCloudflareSnippet extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_snippet';
+
   @override
   Set<String> get sensitiveFields => _cloudflareSnippetSensitive;
 
   /// A reference to the `cloudflare_snippet` this data source reads, for
   /// arguments typed `RefTo<CloudflareSnippet>`.
-  RefTo<CloudflareSnippet> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareSnippet> get ref => refAs<CloudflareSnippet>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -7,8 +7,6 @@ const Set<String> _awsApiGatewayBasePathMappingSensitive = <String>{};
 
 /// Factory wrapper for `aws_api_gateway_base_path_mapping`.
 final class AwsApiGatewayBasePathMapping extends Resource {
-  static const String tfType = 'aws_api_gateway_base_path_mapping';
-
   AwsApiGatewayBasePathMapping(
     super.localName, {
     required TfArg<String> apiId,
@@ -32,6 +30,8 @@ final class AwsApiGatewayBasePathMapping extends Resource {
            'stage_name': ?stageName,
          },
        );
+
+  static const String tfType = 'aws_api_gateway_base_path_mapping';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewayBasePathMappingSensitive;

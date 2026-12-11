@@ -7,8 +7,6 @@ const Set<String> _awsSsmParametersByPathSensitive = <String>{'values'};
 
 /// Factory wrapper for `aws_ssm_parameters_by_path`.
 final class DataAwsSsmParametersByPath extends Data {
-  static const String tfType = 'aws_ssm_parameters_by_path';
-
   DataAwsSsmParametersByPath(
     super.localName, {
     required TfArg<String> path,
@@ -27,6 +25,8 @@ final class DataAwsSsmParametersByPath extends Data {
            'with_decryption': ?withDecryption,
          },
        );
+
+  static const String tfType = 'aws_ssm_parameters_by_path';
 
   @override
   Set<String> get sensitiveFields => _awsSsmParametersByPathSensitive;

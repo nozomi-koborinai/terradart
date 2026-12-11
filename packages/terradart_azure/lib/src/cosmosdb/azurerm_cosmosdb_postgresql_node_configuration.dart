@@ -8,8 +8,6 @@ const Set<String> _azurermCosmosdbPostgresqlNodeConfigurationSensitive =
 
 /// Factory wrapper for `azurerm_cosmosdb_postgresql_node_configuration`.
 final class AzurermCosmosdbPostgresqlNodeConfiguration extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_postgresql_node_configuration';
-
   AzurermCosmosdbPostgresqlNodeConfiguration(
     super.localName, {
     required TfArg<String> clusterId,
@@ -23,6 +21,8 @@ final class AzurermCosmosdbPostgresqlNodeConfiguration extends Resource {
          terraformType: tfType,
          argMap: {'cluster_id': clusterId, 'name': name, 'value': value},
        );
+
+  static const String tfType = 'azurerm_cosmosdb_postgresql_node_configuration';
 
   @override
   Set<String> get sensitiveFields =>

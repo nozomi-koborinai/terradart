@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloudwatch/aws_cloudwatch_log_group.dart';
 
 /// Sensitive field paths for `aws_cloudwatch_log_group`.
@@ -8,8 +9,6 @@ const Set<String> _awsCloudwatchLogGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudwatch_log_group`.
 final class DataAwsCloudwatchLogGroup extends Data {
-  static const String tfType = 'aws_cloudwatch_log_group';
-
   DataAwsCloudwatchLogGroup(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsCloudwatchLogGroup extends Data {
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_cloudwatch_log_group';
+
   @override
   Set<String> get sensitiveFields => _awsCloudwatchLogGroupSensitive;
 
   /// A reference to the `aws_cloudwatch_log_group` this data source reads, for
   /// arguments typed `RefTo<AwsCloudwatchLogGroup>`.
-  RefTo<AwsCloudwatchLogGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsCloudwatchLogGroup> get ref => refAs<AwsCloudwatchLogGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

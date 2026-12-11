@@ -79,8 +79,6 @@ final class ApiManagementApiPolicyXmlLink extends ApiManagementApiPolicyXml {
 ///
 /// Manages an API Management API Policy.
 final class AzurermApiManagementApiPolicy extends Resource {
-  static const String tfType = 'azurerm_api_management_api_policy';
-
   AzurermApiManagementApiPolicy(
     super.localName, {
     required TfArg<String> apiManagementName,
@@ -100,6 +98,8 @@ final class AzurermApiManagementApiPolicy extends Resource {
            ...?xml?.argMap,
          },
        );
+
+  static const String tfType = 'azurerm_api_management_api_policy';
 
   @override
   Set<String> get sensitiveFields => _azurermApiManagementApiPolicySensitive;

@@ -14,8 +14,6 @@ const Set<String> _appwriteVectorsdbIndexSensitive = <String>{};
 /// is asynchronous; Terraform waits for the index to become available so a
 /// dependent resource is not handed one that is still building.
 final class AppwriteVectorsdbIndex extends Resource {
-  static const String tfType = 'appwrite_vectorsdb_index';
-
   AppwriteVectorsdbIndex(
     super.localName, {
     required TfArg<List<String>> attributes,
@@ -43,6 +41,8 @@ final class AppwriteVectorsdbIndex extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'appwrite_vectorsdb_index';
 
   @override
   Set<String> get sensitiveFields => _appwriteVectorsdbIndexSensitive;

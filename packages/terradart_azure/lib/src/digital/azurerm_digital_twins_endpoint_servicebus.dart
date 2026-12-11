@@ -13,8 +13,6 @@ const Set<String> _azurermDigitalTwinsEndpointServicebusSensitive = <String>{
 ///
 /// Manages a Digital Twins Service Bus Endpoint.
 final class AzurermDigitalTwinsEndpointServicebus extends Resource {
-  static const String tfType = 'azurerm_digital_twins_endpoint_servicebus';
-
   AzurermDigitalTwinsEndpointServicebus(
     super.localName, {
     Sensitive<String>? deadLetterStorageSecret,
@@ -38,6 +36,8 @@ final class AzurermDigitalTwinsEndpointServicebus extends Resource {
                servicebusSecondaryConnectionString,
          },
        );
+
+  static const String tfType = 'azurerm_digital_twins_endpoint_servicebus';
 
   @override
   Set<String> get sensitiveFields =>

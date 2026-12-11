@@ -18,9 +18,6 @@ const Set<String> _cloudflareZeroTrustOrganizationTrustSettingsSensitive =
 /// Revoke` - `Access: Organizations, Identity Providers, and Groups Write` -
 /// `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustOrganizationTrustSettings extends Resource {
-  static const String tfType =
-      'cloudflare_zero_trust_organization_trust_settings';
-
   CloudflareZeroTrustOrganizationTrustSettings(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -38,6 +35,9 @@ final class CloudflareZeroTrustOrganizationTrustSettings extends Resource {
            'trusting_accounts': ?trustingAccounts,
          },
        );
+
+  static const String tfType =
+      'cloudflare_zero_trust_organization_trust_settings';
 
   @override
   Set<String> get sensitiveFields =>

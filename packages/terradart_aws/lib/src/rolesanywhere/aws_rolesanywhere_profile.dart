@@ -9,8 +9,6 @@ const Set<String> _awsRolesanywhereProfileSensitive = <String>{};
 
 /// Factory wrapper for `aws_rolesanywhere_profile`.
 final class AwsRolesanywhereProfile extends Resource {
-  static const String tfType = 'aws_rolesanywhere_profile';
-
   AwsRolesanywhereProfile(
     super.localName, {
     TfArg<bool>? acceptRoleSessionName,
@@ -40,6 +38,8 @@ final class AwsRolesanywhereProfile extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_rolesanywhere_profile';
 
   @override
   Set<String> get sensitiveFields => _awsRolesanywhereProfileSensitive;

@@ -105,8 +105,6 @@ final class Route53ResolverEndpointIpAddress {
 
 /// Factory wrapper for `aws_route53_resolver_endpoint`.
 final class AwsRoute53ResolverEndpoint extends Resource {
-  static const String tfType = 'aws_route53_resolver_endpoint';
-
   AwsRoute53ResolverEndpoint(
     super.localName, {
     required Route53ResolverEndpointDirection direction,
@@ -139,6 +137,8 @@ final class AwsRoute53ResolverEndpoint extends Resource {
            'ip_address': TfArg.literal([for (final e in ipAddress) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_route53_resolver_endpoint';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53ResolverEndpointSensitive;

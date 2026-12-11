@@ -49,9 +49,6 @@ extension type const PostgresqlFlexibleServerActiveDirectoryAdministratorPrincip
 /// Flexible Server.
 final class AzurermPostgresqlFlexibleServerActiveDirectoryAdministrator
     extends Resource {
-  static const String tfType =
-      'azurerm_postgresql_flexible_server_active_directory_administrator';
-
   AzurermPostgresqlFlexibleServerActiveDirectoryAdministrator(
     super.localName, {
     required TfArg<String> objectId,
@@ -76,6 +73,9 @@ final class AzurermPostgresqlFlexibleServerActiveDirectoryAdministrator
            'tenant_id': tenantId,
          },
        );
+
+  static const String tfType =
+      'azurerm_postgresql_flexible_server_active_directory_administrator';
 
   @override
   Set<String> get sensitiveFields =>

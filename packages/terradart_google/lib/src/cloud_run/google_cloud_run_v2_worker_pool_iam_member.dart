@@ -36,8 +36,6 @@ final class CloudRunV2WorkerPoolIamMemberCondition {
 
 /// Factory wrapper for `google_cloud_run_v2_worker_pool_iam_member`.
 final class GoogleCloudRunV2WorkerPoolIamMember extends Resource {
-  static const String tfType = 'google_cloud_run_v2_worker_pool_iam_member';
-
   GoogleCloudRunV2WorkerPoolIamMember(
     super.localName, {
     required RefTo<GoogleCloudRunV2WorkerPool> workerPool,
@@ -62,6 +60,8 @@ final class GoogleCloudRunV2WorkerPoolIamMember extends Resource {
            'project': ?(project ?? workerPool.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_cloud_run_v2_worker_pool_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

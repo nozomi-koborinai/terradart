@@ -51,8 +51,6 @@ final class RedshiftserverlessWorkgroupPricePerformanceTarget {
 
 /// Factory wrapper for `aws_redshiftserverless_workgroup`.
 final class AwsRedshiftserverlessWorkgroup extends Resource {
-  static const String tfType = 'aws_redshiftserverless_workgroup';
-
   AwsRedshiftserverlessWorkgroup(
     super.localName, {
     TfArg<num>? baseCapacity,
@@ -98,6 +96,8 @@ final class AwsRedshiftserverlessWorkgroup extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_redshiftserverless_workgroup';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftserverlessWorkgroupSensitive;

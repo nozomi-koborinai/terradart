@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_system_center_virtual_machine_manager_inventory_items.dart'
     show
         DataAzurermSystemCenterVirtualMachineManagerInventoryItems,

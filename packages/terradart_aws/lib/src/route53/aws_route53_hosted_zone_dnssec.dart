@@ -30,8 +30,6 @@ extension type const Route53HostedZoneDnssecSigningStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_route53_hosted_zone_dnssec`.
 final class AwsRoute53HostedZoneDnssec extends Resource {
-  static const String tfType = 'aws_route53_hosted_zone_dnssec';
-
   AwsRoute53HostedZoneDnssec(
     super.localName, {
     required TfArg<String> hostedZoneId,
@@ -47,6 +45,8 @@ final class AwsRoute53HostedZoneDnssec extends Resource {
            'signing_status': ?signingStatus,
          },
        );
+
+  static const String tfType = 'aws_route53_hosted_zone_dnssec';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53HostedZoneDnssecSensitive;

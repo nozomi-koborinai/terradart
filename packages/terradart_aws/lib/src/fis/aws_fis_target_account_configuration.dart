@@ -9,8 +9,6 @@ const Set<String> _awsFisTargetAccountConfigurationSensitive = <String>{};
 
 /// Factory wrapper for `aws_fis_target_account_configuration`.
 final class AwsFisTargetAccountConfiguration extends Resource {
-  static const String tfType = 'aws_fis_target_account_configuration';
-
   AwsFisTargetAccountConfiguration(
     super.localName, {
     required TfArg<String> accountId,
@@ -32,6 +30,8 @@ final class AwsFisTargetAccountConfiguration extends Resource {
            'role_arn': ?roleArn?.encodeAs('arn'),
          },
        );
+
+  static const String tfType = 'aws_fis_target_account_configuration';
 
   @override
   Set<String> get sensitiveFields => _awsFisTargetAccountConfigurationSensitive;

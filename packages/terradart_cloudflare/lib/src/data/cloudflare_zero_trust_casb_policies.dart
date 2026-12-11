@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_zero_trust_casb_policies`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareZeroTrustCasbPoliciesSensitive = <String>{};
 ///
 /// - `CASB Read` - `CASB Write` - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustCasbPolicies extends Data {
-  static const String tfType = 'cloudflare_zero_trust_casb_policies';
-
   DataCloudflareZeroTrustCasbPolicies(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -28,6 +27,8 @@ final class DataCloudflareZeroTrustCasbPolicies extends Data {
            'max_items': ?maxItems,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_casb_policies';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustCasbPoliciesSensitive;

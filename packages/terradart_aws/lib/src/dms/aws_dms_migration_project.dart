@@ -76,8 +76,6 @@ final class DmsMigrationProjectTargetDataProviderDescriptor {
 
 /// Factory wrapper for `aws_dms_migration_project`.
 final class AwsDmsMigrationProject extends Resource {
-  static const String tfType = 'aws_dms_migration_project';
-
   AwsDmsMigrationProject(
     super.localName, {
     TfArg<String>? description,
@@ -120,6 +118,8 @@ final class AwsDmsMigrationProject extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_dms_migration_project';
 
   @override
   Set<String> get sensitiveFields => _awsDmsMigrationProjectSensitive;

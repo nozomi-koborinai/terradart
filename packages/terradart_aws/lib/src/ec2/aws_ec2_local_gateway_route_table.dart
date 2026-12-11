@@ -27,8 +27,6 @@ extension type const Ec2LocalGatewayRouteTableMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ec2_local_gateway_route_table`.
 final class AwsEc2LocalGatewayRouteTable extends Resource {
-  static const String tfType = 'aws_ec2_local_gateway_route_table';
-
   AwsEc2LocalGatewayRouteTable(
     super.localName, {
     required TfArg<String> localGatewayId,
@@ -48,6 +46,8 @@ final class AwsEc2LocalGatewayRouteTable extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_ec2_local_gateway_route_table';
 
   @override
   Set<String> get sensitiveFields => _awsEc2LocalGatewayRouteTableSensitive;

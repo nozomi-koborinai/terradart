@@ -9,8 +9,6 @@ const Set<String> _awsAppconfigHostedConfigurationVersionSensitive = <String>{
 
 /// Factory wrapper for `aws_appconfig_hosted_configuration_version`.
 final class AwsAppconfigHostedConfigurationVersion extends Resource {
-  static const String tfType = 'aws_appconfig_hosted_configuration_version';
-
   AwsAppconfigHostedConfigurationVersion(
     super.localName, {
     required TfArg<String> applicationId,
@@ -36,6 +34,8 @@ final class AwsAppconfigHostedConfigurationVersion extends Resource {
            'version_label': ?versionLabel,
          },
        );
+
+  static const String tfType = 'aws_appconfig_hosted_configuration_version';
 
   @override
   Set<String> get sensitiveFields =>

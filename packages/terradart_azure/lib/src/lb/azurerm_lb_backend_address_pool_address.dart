@@ -94,8 +94,6 @@ final class LbBackendAddressPoolAddressAttachmentVirtualNetworkId
 
 /// Factory wrapper for `azurerm_lb_backend_address_pool_address`.
 final class AzurermLbBackendAddressPoolAddress extends Resource {
-  static const String tfType = 'azurerm_lb_backend_address_pool_address';
-
   AzurermLbBackendAddressPoolAddress(
     super.localName, {
     LbBackendAddressPoolAddressAttachment? attachment,
@@ -115,6 +113,8 @@ final class AzurermLbBackendAddressPoolAddress extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType = 'azurerm_lb_backend_address_pool_address';
 
   @override
   Set<String> get sensitiveFields =>

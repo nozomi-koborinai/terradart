@@ -14,8 +14,6 @@ const Set<String> _googleFolderIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleFolderIamMember] for single-principal grants.
 final class GoogleFolderIamPolicy extends Resource {
-  static const String tfType = 'google_folder_iam_policy';
-
   GoogleFolderIamPolicy(
     super.localName, {
     required RefTo<GoogleFolder> folder,
@@ -28,6 +26,8 @@ final class GoogleFolderIamPolicy extends Resource {
          terraformType: tfType,
          argMap: {'folder': folder.encodeAs('name'), 'policy_data': policyData},
        );
+
+  static const String tfType = 'google_folder_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleFolderIamPolicySensitive;

@@ -41,8 +41,6 @@ final class KmsEkmConnectionIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleKmsEkmConnectionIamMember] for additive grants.
 final class GoogleKmsEkmConnectionIamBinding extends Resource {
-  static const String tfType = 'google_kms_ekm_connection_iam_binding';
-
   GoogleKmsEkmConnectionIamBinding(
     super.localName, {
     required RefTo<GoogleKmsEkmConnection> connection,
@@ -67,6 +65,8 @@ final class GoogleKmsEkmConnectionIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_kms_ekm_connection_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleKmsEkmConnectionIamBindingSensitive;

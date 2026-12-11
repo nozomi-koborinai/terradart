@@ -67,8 +67,6 @@ extension type const IotProvisioningTemplatePayloadVersion._(TfArg<String> _)
 
 /// Factory wrapper for `aws_iot_provisioning_template`.
 final class AwsIotProvisioningTemplate extends Resource {
-  static const String tfType = 'aws_iot_provisioning_template';
-
   AwsIotProvisioningTemplate(
     super.localName, {
     TfArg<String>? description,
@@ -101,6 +99,8 @@ final class AwsIotProvisioningTemplate extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_iot_provisioning_template';
 
   @override
   Set<String> get sensitiveFields => _awsIotProvisioningTemplateSensitive;

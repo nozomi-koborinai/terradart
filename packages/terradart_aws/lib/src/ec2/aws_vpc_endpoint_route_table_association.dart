@@ -7,8 +7,6 @@ const Set<String> _awsVpcEndpointRouteTableAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpc_endpoint_route_table_association`.
 final class AwsVpcEndpointRouteTableAssociation extends Resource {
-  static const String tfType = 'aws_vpc_endpoint_route_table_association';
-
   AwsVpcEndpointRouteTableAssociation(
     super.localName, {
     TfArg<String>? region,
@@ -26,6 +24,8 @@ final class AwsVpcEndpointRouteTableAssociation extends Resource {
            'vpc_endpoint_id': vpcEndpointId,
          },
        );
+
+  static const String tfType = 'aws_vpc_endpoint_route_table_association';
 
   @override
   Set<String> get sensitiveFields =>

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/azurerm_virtual_machine.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermVirtualMachineSensitive = <String>{};
 /// Use this data source to access information about an existing Virtual
 /// Machine.
 final class DataAzurermVirtualMachine extends Data {
-  static const String tfType = 'azurerm_virtual_machine';
-
   DataAzurermVirtualMachine(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,14 @@ final class DataAzurermVirtualMachine extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_virtual_machine';
+
   @override
   Set<String> get sensitiveFields => _azurermVirtualMachineSensitive;
 
   /// A reference to the `azurerm_virtual_machine` this data source reads, for
   /// arguments typed `RefTo<AzurermVirtualMachine>`.
-  RefTo<AzurermVirtualMachine> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermVirtualMachine> get ref => refAs<AzurermVirtualMachine>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

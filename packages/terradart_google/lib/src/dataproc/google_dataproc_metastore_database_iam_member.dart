@@ -35,8 +35,6 @@ final class DataprocMetastoreDatabaseIamMemberCondition {
 
 /// Factory wrapper for `google_dataproc_metastore_database_iam_member`.
 final class GoogleDataprocMetastoreDatabaseIamMember extends Resource {
-  static const String tfType = 'google_dataproc_metastore_database_iam_member';
-
   GoogleDataprocMetastoreDatabaseIamMember(
     super.localName, {
     required TfArg<String> serviceId,
@@ -63,6 +61,8 @@ final class GoogleDataprocMetastoreDatabaseIamMember extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataproc_metastore_database_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

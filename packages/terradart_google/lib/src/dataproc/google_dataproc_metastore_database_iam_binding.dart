@@ -40,8 +40,6 @@ final class DataprocMetastoreDatabaseIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleDataprocMetastoreDatabaseIamMember] for additive grants.
 final class GoogleDataprocMetastoreDatabaseIamBinding extends Resource {
-  static const String tfType = 'google_dataproc_metastore_database_iam_binding';
-
   GoogleDataprocMetastoreDatabaseIamBinding(
     super.localName, {
     required TfArg<String> serviceId,
@@ -68,6 +66,8 @@ final class GoogleDataprocMetastoreDatabaseIamBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataproc_metastore_database_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

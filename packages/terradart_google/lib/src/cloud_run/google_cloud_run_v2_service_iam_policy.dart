@@ -15,8 +15,6 @@ const Set<String> _googleCloudRunV2ServiceIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleCloudRunV2ServiceIamMember] for single-principal grants.
 final class GoogleCloudRunV2ServiceIamPolicy extends Resource {
-  static const String tfType = 'google_cloud_run_v2_service_iam_policy';
-
   GoogleCloudRunV2ServiceIamPolicy(
     super.localName, {
     required RefTo<GoogleCloudRunV2Service> service,
@@ -36,6 +34,8 @@ final class GoogleCloudRunV2ServiceIamPolicy extends Resource {
            'project': ?(project ?? service.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_cloud_run_v2_service_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleCloudRunV2ServiceIamPolicySensitive;

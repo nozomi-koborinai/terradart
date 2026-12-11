@@ -60,8 +60,6 @@ extension type const ApigeeSecurityProfileV2Weight._(TfArg<String> _)
 /// [GoogleApigeeOrganization] plus Advanced API Security entitlement.
 /// Debt-only on `terradart-validate`. **Never** wire into apply-smoke.
 final class GoogleApigeeSecurityProfileV2 extends Resource {
-  static const String tfType = 'google_apigee_security_profile_v2';
-
   GoogleApigeeSecurityProfileV2(
     super.localName, {
     required TfArg<String> profileId,
@@ -84,6 +82,8 @@ final class GoogleApigeeSecurityProfileV2 extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'google_apigee_security_profile_v2';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeSecurityProfileV2Sensitive;

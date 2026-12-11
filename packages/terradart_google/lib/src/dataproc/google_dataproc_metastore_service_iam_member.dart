@@ -42,8 +42,6 @@ final class DataprocMetastoreServiceIamMemberCondition {
 /// Set [serviceId] to the metastore service id (path segment), not the full
 /// resource name.
 final class GoogleDataprocMetastoreServiceIamMember extends Resource {
-  static const String tfType = 'google_dataproc_metastore_service_iam_member';
-
   GoogleDataprocMetastoreServiceIamMember(
     super.localName, {
     required RefTo<GoogleDataprocMetastoreService> service,
@@ -68,6 +66,8 @@ final class GoogleDataprocMetastoreServiceIamMember extends Resource {
            'project': ?(project ?? service.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataproc_metastore_service_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

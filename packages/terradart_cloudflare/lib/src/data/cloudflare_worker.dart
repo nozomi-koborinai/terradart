@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../workers/cloudflare_worker.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../workers/cloudflare_worker.dart';
 
 /// Sensitive field paths for `cloudflare_worker`.
 const Set<String> _cloudflareWorkerSensitive = <String>{};
@@ -70,8 +71,6 @@ extension type const DataWorkerOrderBy._(TfArg<String> _)
 /// Metadata Read-Only` - `Workers Scripts Read` - `Workers Scripts Write` -
 /// `Workers Tail Read`
 final class DataCloudflareWorker extends Data {
-  static const String tfType = 'cloudflare_worker';
-
   DataCloudflareWorker(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -89,13 +88,14 @@ final class DataCloudflareWorker extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_worker';
+
   @override
   Set<String> get sensitiveFields => _cloudflareWorkerSensitive;
 
   /// A reference to the `cloudflare_worker` this data source reads, for
   /// arguments typed `RefTo<CloudflareWorker>`.
-  RefTo<CloudflareWorker> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareWorker> get ref => refAs<CloudflareWorker>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

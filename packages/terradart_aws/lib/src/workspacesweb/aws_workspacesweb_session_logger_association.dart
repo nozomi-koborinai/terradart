@@ -8,8 +8,6 @@ const Set<String> _awsWorkspaceswebSessionLoggerAssociationSensitive =
 
 /// Factory wrapper for `aws_workspacesweb_session_logger_association`.
 final class AwsWorkspaceswebSessionLoggerAssociation extends Resource {
-  static const String tfType = 'aws_workspacesweb_session_logger_association';
-
   AwsWorkspaceswebSessionLoggerAssociation(
     super.localName, {
     required TfArg<String> portalArn,
@@ -27,6 +25,8 @@ final class AwsWorkspaceswebSessionLoggerAssociation extends Resource {
            'session_logger_arn': sessionLoggerArn,
          },
        );
+
+  static const String tfType = 'aws_workspacesweb_session_logger_association';
 
   @override
   Set<String> get sensitiveFields =>

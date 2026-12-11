@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/bedrock/aws_bedrock_custom_model.dart'
     show
         AwsBedrockCustomModel,

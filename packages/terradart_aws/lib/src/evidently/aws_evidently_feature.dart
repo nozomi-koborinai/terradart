@@ -75,8 +75,6 @@ final class EvidentlyFeatureValue {
 
 /// Factory wrapper for `aws_evidently_feature`.
 final class AwsEvidentlyFeature extends Resource {
-  static const String tfType = 'aws_evidently_feature';
-
   AwsEvidentlyFeature(
     super.localName, {
     TfArg<String>? defaultVariation,
@@ -108,6 +106,8 @@ final class AwsEvidentlyFeature extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'aws_evidently_feature';
 
   @override
   Set<String> get sensitiveFields => _awsEvidentlyFeatureSensitive;

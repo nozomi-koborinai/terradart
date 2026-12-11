@@ -7,8 +7,6 @@ const Set<String> _awsOpensearchInboundConnectionAccepterSensitive = <String>{};
 
 /// Factory wrapper for `aws_opensearch_inbound_connection_accepter`.
 final class AwsOpensearchInboundConnectionAccepter extends Resource {
-  static const String tfType = 'aws_opensearch_inbound_connection_accepter';
-
   AwsOpensearchInboundConnectionAccepter(
     super.localName, {
     required TfArg<String> connectionId,
@@ -21,6 +19,8 @@ final class AwsOpensearchInboundConnectionAccepter extends Resource {
          terraformType: tfType,
          argMap: {'connection_id': connectionId, 'region': ?region},
        );
+
+  static const String tfType = 'aws_opensearch_inbound_connection_accepter';
 
   @override
   Set<String> get sensitiveFields =>

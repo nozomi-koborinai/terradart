@@ -12,9 +12,6 @@ _azurermNetworkInterfaceBackendAddressPoolAssociationSensitive = <String>{};
 /// Backend Address Pool.
 final class AzurermNetworkInterfaceBackendAddressPoolAssociation
     extends Resource {
-  static const String tfType =
-      'azurerm_network_interface_backend_address_pool_association';
-
   AzurermNetworkInterfaceBackendAddressPoolAssociation(
     super.localName, {
     required TfArg<String> backendAddressPoolId,
@@ -32,6 +29,9 @@ final class AzurermNetworkInterfaceBackendAddressPoolAssociation
            'network_interface_id': networkInterfaceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_network_interface_backend_address_pool_association';
 
   @override
   Set<String> get sensitiveFields =>

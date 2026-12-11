@@ -13,8 +13,6 @@ const Set<String> _appwriteProjectEnvironmentSensitive = <String>{};
 /// the same organization and region, with its own resources and users, billed
 /// under the project it belongs to. Appwrite Cloud only.
 final class AppwriteProjectEnvironment extends Resource {
-  static const String tfType = 'appwrite_project_environment';
-
   AppwriteProjectEnvironment(
     super.localName, {
     required TfArg<String> name,
@@ -32,6 +30,8 @@ final class AppwriteProjectEnvironment extends Resource {
            'resources': ?resources,
          },
        );
+
+  static const String tfType = 'appwrite_project_environment';
 
   @override
   Set<String> get sensitiveFields => _appwriteProjectEnvironmentSensitive;

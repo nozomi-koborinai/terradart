@@ -7,8 +7,6 @@ const Set<String> _azurermNginxApiKeySensitive = <String>{'secret_text'};
 
 /// Factory wrapper for `azurerm_nginx_api_key`.
 final class AzurermNginxApiKey extends Resource {
-  static const String tfType = 'azurerm_nginx_api_key';
-
   AzurermNginxApiKey(
     super.localName, {
     required TfArg<String> endDateTime,
@@ -28,6 +26,8 @@ final class AzurermNginxApiKey extends Resource {
            'secret_text': secretText,
          },
        );
+
+  static const String tfType = 'azurerm_nginx_api_key';
 
   @override
   Set<String> get sensitiveFields => _azurermNginxApiKeySensitive;

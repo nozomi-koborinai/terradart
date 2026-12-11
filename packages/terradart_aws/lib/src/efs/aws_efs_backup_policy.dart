@@ -34,8 +34,6 @@ extension type const EfsBackupPolicyStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_efs_backup_policy`.
 final class AwsEfsBackupPolicy extends Resource {
-  static const String tfType = 'aws_efs_backup_policy';
-
   AwsEfsBackupPolicy(
     super.localName, {
     required TfArg<String> fileSystemId,
@@ -53,6 +51,8 @@ final class AwsEfsBackupPolicy extends Resource {
            'backup_policy': TfArg.literal(backupPolicy.encode()),
          },
        );
+
+  static const String tfType = 'aws_efs_backup_policy';
 
   @override
   Set<String> get sensitiveFields => _awsEfsBackupPolicySensitive;

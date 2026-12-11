@@ -17,9 +17,6 @@ const Set<String> _cloudflareZeroTrustAccessShortLivedCertificateSensitive =
 /// Read` - `Access: Apps and Policies Write` - `Individual Access App Admin` -
 /// `Individual Access App Read` - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustAccessShortLivedCertificate extends Resource {
-  static const String tfType =
-      'cloudflare_zero_trust_access_short_lived_certificate';
-
   CloudflareZeroTrustAccessShortLivedCertificate(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -37,6 +34,9 @@ final class CloudflareZeroTrustAccessShortLivedCertificate extends Resource {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType =
+      'cloudflare_zero_trust_access_short_lived_certificate';
 
   @override
   Set<String> get sensitiveFields =>

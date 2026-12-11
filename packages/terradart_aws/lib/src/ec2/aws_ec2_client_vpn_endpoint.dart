@@ -321,8 +321,6 @@ final class Ec2ClientVpnEndpointAvailabilityZoneAvailabilityZones
 
 /// Factory wrapper for `aws_ec2_client_vpn_endpoint`.
 final class AwsEc2ClientVpnEndpoint extends Resource {
-  static const String tfType = 'aws_ec2_client_vpn_endpoint';
-
   AwsEc2ClientVpnEndpoint(
     super.localName, {
     TfArg<String>? clientCidrBlock,
@@ -397,6 +395,8 @@ final class AwsEc2ClientVpnEndpoint extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_ec2_client_vpn_endpoint';
 
   @override
   Set<String> get sensitiveFields => _awsEc2ClientVpnEndpointSensitive;

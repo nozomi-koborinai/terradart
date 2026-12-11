@@ -8,9 +8,6 @@ const Set<String> _awsLakeformationIdentityCenterConfigurationSensitive =
 
 /// Factory wrapper for `aws_lakeformation_identity_center_configuration`.
 final class AwsLakeformationIdentityCenterConfiguration extends Resource {
-  static const String tfType =
-      'aws_lakeformation_identity_center_configuration';
-
   AwsLakeformationIdentityCenterConfiguration(
     super.localName, {
     TfArg<String>? catalogId,
@@ -28,6 +25,9 @@ final class AwsLakeformationIdentityCenterConfiguration extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType =
+      'aws_lakeformation_identity_center_configuration';
 
   @override
   Set<String> get sensitiveFields =>

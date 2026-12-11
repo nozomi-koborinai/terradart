@@ -125,8 +125,6 @@ final class ApiGatewayIntegrationTlsConfig {
 
 /// Factory wrapper for `aws_api_gateway_integration`.
 final class AwsApiGatewayIntegration extends Resource {
-  static const String tfType = 'aws_api_gateway_integration';
-
   AwsApiGatewayIntegration(
     super.localName, {
     TfArg<List<String>>? cacheKeyParameters,
@@ -179,6 +177,8 @@ final class AwsApiGatewayIntegration extends Resource {
              'tls_config': TfArg.literal(tlsConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_api_gateway_integration';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewayIntegrationSensitive;

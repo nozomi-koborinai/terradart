@@ -7,8 +7,6 @@ const Set<String> _awsNetworkmanagerLinkAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_networkmanager_link_association`.
 final class AwsNetworkmanagerLinkAssociation extends Resource {
-  static const String tfType = 'aws_networkmanager_link_association';
-
   AwsNetworkmanagerLinkAssociation(
     super.localName, {
     required TfArg<String> deviceId,
@@ -26,6 +24,8 @@ final class AwsNetworkmanagerLinkAssociation extends Resource {
            'link_id': linkId,
          },
        );
+
+  static const String tfType = 'aws_networkmanager_link_association';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkmanagerLinkAssociationSensitive;

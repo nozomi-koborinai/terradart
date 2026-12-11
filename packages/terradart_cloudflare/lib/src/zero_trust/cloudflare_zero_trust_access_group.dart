@@ -855,8 +855,6 @@ final class ZeroTrustAccessGroupRequire {
 /// Identity Providers, and Groups Read` - `Access: Organizations, Identity
 /// Providers, and Groups Write` - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustAccessGroup extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_access_group';
-
   CloudflareZeroTrustAccessGroup(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -884,6 +882,8 @@ final class CloudflareZeroTrustAccessGroup extends Resource {
              'require': TfArg.literal([for (final e in require) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_access_group';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustAccessGroupSensitive;

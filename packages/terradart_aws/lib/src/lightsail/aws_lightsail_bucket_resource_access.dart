@@ -7,8 +7,6 @@ const Set<String> _awsLightsailBucketResourceAccessSensitive = <String>{};
 
 /// Factory wrapper for `aws_lightsail_bucket_resource_access`.
 final class AwsLightsailBucketResourceAccess extends Resource {
-  static const String tfType = 'aws_lightsail_bucket_resource_access';
-
   AwsLightsailBucketResourceAccess(
     super.localName, {
     required TfArg<String> bucketName,
@@ -26,6 +24,8 @@ final class AwsLightsailBucketResourceAccess extends Resource {
            'resource_name': resourceName,
          },
        );
+
+  static const String tfType = 'aws_lightsail_bucket_resource_access';
 
   @override
   Set<String> get sensitiveFields => _awsLightsailBucketResourceAccessSensitive;

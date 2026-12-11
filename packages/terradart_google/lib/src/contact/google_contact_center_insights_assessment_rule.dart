@@ -77,8 +77,6 @@ final class ContactCenterInsightsAssessmentRuleScheduleInfo {
 /// before apply. Keep [active] false (or [samplePercentage] at 0) in
 /// examples so apply does not enroll conversations for assessment.
 final class GoogleContactCenterInsightsAssessmentRule extends Resource {
-  static const String tfType = 'google_contact_center_insights_assessment_rule';
-
   GoogleContactCenterInsightsAssessmentRule(
     super.localName, {
     required TfArg<String> location,
@@ -108,6 +106,8 @@ final class GoogleContactCenterInsightsAssessmentRule extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_contact_center_insights_assessment_rule';
 
   @override
   Set<String> get sensitiveFields =>

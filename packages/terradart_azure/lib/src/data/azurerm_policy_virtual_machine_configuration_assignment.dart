@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../policy/azurerm_policy_virtual_machine_configuration_assignment.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -14,9 +15,6 @@ const Set<String> _azurermPolicyVirtualMachineConfigurationAssignmentSensitive =
 /// Configuration Policy.
 final class DataAzurermPolicyVirtualMachineConfigurationAssignment
     extends Data {
-  static const String tfType =
-      'azurerm_policy_virtual_machine_configuration_assignment';
-
   DataAzurermPolicyVirtualMachineConfigurationAssignment(
     super.localName, {
     required TfArg<String> name,
@@ -34,6 +32,9 @@ final class DataAzurermPolicyVirtualMachineConfigurationAssignment
          },
        );
 
+  static const String tfType =
+      'azurerm_policy_virtual_machine_configuration_assignment';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermPolicyVirtualMachineConfigurationAssignmentSensitive;
@@ -41,7 +42,7 @@ final class DataAzurermPolicyVirtualMachineConfigurationAssignment
   /// A reference to the `azurerm_policy_virtual_machine_configuration_assignment` this data source reads, for
   /// arguments typed `RefTo<AzurermPolicyVirtualMachineConfigurationAssignment>`.
   RefTo<AzurermPolicyVirtualMachineConfigurationAssignment> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermPolicyVirtualMachineConfigurationAssignment>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

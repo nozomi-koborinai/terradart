@@ -35,8 +35,6 @@ extension type const Sesv2EmailIdentityMailFromAttributesBehaviorOnMxFailure._(
 
 /// Factory wrapper for `aws_sesv2_email_identity_mail_from_attributes`.
 final class AwsSesv2EmailIdentityMailFromAttributes extends Resource {
-  static const String tfType = 'aws_sesv2_email_identity_mail_from_attributes';
-
   AwsSesv2EmailIdentityMailFromAttributes(
     super.localName, {
     Sesv2EmailIdentityMailFromAttributesBehaviorOnMxFailure?
@@ -57,6 +55,8 @@ final class AwsSesv2EmailIdentityMailFromAttributes extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_sesv2_email_identity_mail_from_attributes';
 
   @override
   Set<String> get sensitiveFields =>

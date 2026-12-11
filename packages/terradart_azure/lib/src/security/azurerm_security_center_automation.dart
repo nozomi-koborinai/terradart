@@ -276,8 +276,6 @@ extension type const SecurityCenterAutomationPropertyType._(TfArg<String> _)
 /// supports three types of destination in the `action`, Logic Apps, Log
 /// Analytics and Event Hubs.
 final class AzurermSecurityCenterAutomation extends Resource {
-  static const String tfType = 'azurerm_security_center_automation';
-
   AzurermSecurityCenterAutomation(
     super.localName, {
     TfArg<String>? description,
@@ -307,6 +305,8 @@ final class AzurermSecurityCenterAutomation extends Resource {
            'source': TfArg.literal([for (final e in source) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_security_center_automation';
 
   @override
   Set<String> get sensitiveFields => _azurermSecurityCenterAutomationSensitive;

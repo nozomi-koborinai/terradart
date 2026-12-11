@@ -7,8 +7,6 @@ const Set<String> _azurermFederatedIdentityCredentialSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_federated_identity_credential`.
 final class AzurermFederatedIdentityCredential extends Resource {
-  static const String tfType = 'azurerm_federated_identity_credential';
-
   AzurermFederatedIdentityCredential(
     super.localName, {
     required TfArg<List<String>> audience,
@@ -30,6 +28,8 @@ final class AzurermFederatedIdentityCredential extends Resource {
            'user_assigned_identity_id': userAssignedIdentityId,
          },
        );
+
+  static const String tfType = 'azurerm_federated_identity_credential';
 
   @override
   Set<String> get sensitiveFields =>

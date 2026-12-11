@@ -8,8 +8,6 @@ const Set<String> _azurermSiteRecoveryHypervNetworkMappingSensitive =
 
 /// Factory wrapper for `azurerm_site_recovery_hyperv_network_mapping`.
 final class AzurermSiteRecoveryHypervNetworkMapping extends Resource {
-  static const String tfType = 'azurerm_site_recovery_hyperv_network_mapping';
-
   AzurermSiteRecoveryHypervNetworkMapping(
     super.localName, {
     required TfArg<String> name,
@@ -32,6 +30,8 @@ final class AzurermSiteRecoveryHypervNetworkMapping extends Resource {
            'target_network_id': targetNetworkId,
          },
        );
+
+  static const String tfType = 'azurerm_site_recovery_hyperv_network_mapping';
 
   @override
   Set<String> get sensitiveFields =>

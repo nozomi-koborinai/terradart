@@ -146,8 +146,6 @@ final class FinspaceKxEnvironmentPortRange {
 
 /// Factory wrapper for `aws_finspace_kx_environment`.
 final class AwsFinspaceKxEnvironment extends Resource {
-  static const String tfType = 'aws_finspace_kx_environment';
-
   AwsFinspaceKxEnvironment(
     super.localName, {
     TfArg<String>? description,
@@ -180,6 +178,8 @@ final class AwsFinspaceKxEnvironment extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_finspace_kx_environment';
 
   @override
   Set<String> get sensitiveFields => _awsFinspaceKxEnvironmentSensitive;

@@ -1244,8 +1244,6 @@ final class HdinsightSparkClusterStorageAccountGen2 {
 ///
 /// Manages an HDInsight Spark Cluster.
 final class AzurermHdinsightSparkCluster extends Resource {
-  static const String tfType = 'azurerm_hdinsight_spark_cluster';
-
   AzurermHdinsightSparkCluster(
     super.localName, {
     required TfArg<String> clusterVersion,
@@ -1315,6 +1313,8 @@ final class AzurermHdinsightSparkCluster extends Resource {
              'storage_account_gen2': TfArg.literal(storageAccountGen2.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_hdinsight_spark_cluster';
 
   @override
   Set<String> get sensitiveFields => _azurermHdinsightSparkClusterSensitive;

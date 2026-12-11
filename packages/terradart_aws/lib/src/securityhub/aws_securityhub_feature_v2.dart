@@ -45,8 +45,6 @@ extension type const SecurityhubFeatureV2FeatureStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_securityhub_feature_v2`.
 final class AwsSecurityhubFeatureV2 extends Resource {
-  static const String tfType = 'aws_securityhub_feature_v2';
-
   AwsSecurityhubFeatureV2(
     super.localName, {
     required SecurityhubFeatureV2FeatureName featureName,
@@ -64,6 +62,8 @@ final class AwsSecurityhubFeatureV2 extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_securityhub_feature_v2';
 
   @override
   Set<String> get sensitiveFields => _awsSecurityhubFeatureV2Sensitive;

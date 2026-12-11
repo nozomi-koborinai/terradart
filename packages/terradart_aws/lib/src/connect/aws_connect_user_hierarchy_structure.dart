@@ -100,8 +100,6 @@ final class ConnectUserHierarchyStructureLevelTwo {
 
 /// Factory wrapper for `aws_connect_user_hierarchy_structure`.
 final class AwsConnectUserHierarchyStructure extends Resource {
-  static const String tfType = 'aws_connect_user_hierarchy_structure';
-
   AwsConnectUserHierarchyStructure(
     super.localName, {
     required TfArg<String> instanceId,
@@ -119,6 +117,8 @@ final class AwsConnectUserHierarchyStructure extends Resource {
            'hierarchy_structure': TfArg.literal(hierarchyStructure.encode()),
          },
        );
+
+  static const String tfType = 'aws_connect_user_hierarchy_structure';
 
   @override
   Set<String> get sensitiveFields => _awsConnectUserHierarchyStructureSensitive;

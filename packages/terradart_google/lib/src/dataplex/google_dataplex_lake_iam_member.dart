@@ -35,8 +35,6 @@ final class DataplexLakeIamMemberCondition {
 
 /// Factory wrapper for `google_dataplex_lake_iam_member`.
 final class GoogleDataplexLakeIamMember extends Resource {
-  static const String tfType = 'google_dataplex_lake_iam_member';
-
   GoogleDataplexLakeIamMember(
     super.localName, {
     required RefTo<GoogleDataplexLake> lake,
@@ -61,6 +59,8 @@ final class GoogleDataplexLakeIamMember extends Resource {
            'project': ?(project ?? lake.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataplex_lake_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexLakeIamMemberSensitive;

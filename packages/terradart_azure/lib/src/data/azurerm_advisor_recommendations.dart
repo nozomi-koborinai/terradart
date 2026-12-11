@@ -48,8 +48,6 @@ extension type const DataAdvisorRecommendationsFilterByCategory._(
 /// Use this data source to access information about an existing Advisor
 /// Recommendations.
 final class DataAzurermAdvisorRecommendations extends Data {
-  static const String tfType = 'azurerm_advisor_recommendations';
-
   DataAzurermAdvisorRecommendations(
     super.localName, {
     EnumList<DataAdvisorRecommendationsFilterByCategory>? filterByCategory,
@@ -69,6 +67,8 @@ final class DataAzurermAdvisorRecommendations extends Data {
            'filter_by_resource_ids': ?filterByResourceIds,
          },
        );
+
+  static const String tfType = 'azurerm_advisor_recommendations';
 
   @override
   Set<String> get sensitiveFields => _azurermAdvisorRecommendationsSensitive;

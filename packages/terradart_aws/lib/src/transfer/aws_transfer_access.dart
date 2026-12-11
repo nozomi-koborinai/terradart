@@ -71,8 +71,6 @@ final class TransferAccessPosixProfile {
 
 /// Factory wrapper for `aws_transfer_access`.
 final class AwsTransferAccess extends Resource {
-  static const String tfType = 'aws_transfer_access';
-
   AwsTransferAccess(
     super.localName, {
     required TfArg<String> externalId,
@@ -106,6 +104,8 @@ final class AwsTransferAccess extends Resource {
              'posix_profile': TfArg.literal(posixProfile.encode()),
          },
        );
+
+  static const String tfType = 'aws_transfer_access';
 
   @override
   Set<String> get sensitiveFields => _awsTransferAccessSensitive;

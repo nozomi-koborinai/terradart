@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../netapp/azurerm_netapp_pool.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -11,8 +12,6 @@ const Set<String> _azurermNetappPoolSensitive = <String>{};
 ///
 /// Use this data source to access information about an existing NetApp Pool.
 final class DataAzurermNetappPool extends Data {
-  static const String tfType = 'azurerm_netapp_pool';
-
   DataAzurermNetappPool(
     super.localName, {
     required TfArg<String> accountName,
@@ -30,13 +29,14 @@ final class DataAzurermNetappPool extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_netapp_pool';
+
   @override
   Set<String> get sensitiveFields => _azurermNetappPoolSensitive;
 
   /// A reference to the `azurerm_netapp_pool` this data source reads, for
   /// arguments typed `RefTo<AzurermNetappPool>`.
-  RefTo<AzurermNetappPool> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermNetappPool> get ref => refAs<AzurermNetappPool>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

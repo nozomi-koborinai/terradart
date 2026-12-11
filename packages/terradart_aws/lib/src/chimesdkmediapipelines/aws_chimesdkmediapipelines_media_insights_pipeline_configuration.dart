@@ -850,9 +850,6 @@ extension type const ChimesdkmediapipelinesMediaInsightsPipelineConfigurationSen
 /// Factory wrapper for `aws_chimesdkmediapipelines_media_insights_pipeline_configuration`.
 final class AwsChimesdkmediapipelinesMediaInsightsPipelineConfiguration
     extends Resource {
-  static const String tfType =
-      'aws_chimesdkmediapipelines_media_insights_pipeline_configuration';
-
   AwsChimesdkmediapipelinesMediaInsightsPipelineConfiguration(
     super.localName, {
     required TfArg<String> name,
@@ -883,6 +880,9 @@ final class AwsChimesdkmediapipelinesMediaInsightsPipelineConfiguration
              ),
          },
        );
+
+  static const String tfType =
+      'aws_chimesdkmediapipelines_media_insights_pipeline_configuration';
 
   @override
   Set<String> get sensitiveFields =>

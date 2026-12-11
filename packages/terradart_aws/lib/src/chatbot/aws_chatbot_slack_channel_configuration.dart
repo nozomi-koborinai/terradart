@@ -39,8 +39,6 @@ extension type const ChatbotSlackChannelConfigurationLoggingLevel._(
 
 /// Factory wrapper for `aws_chatbot_slack_channel_configuration`.
 final class AwsChatbotSlackChannelConfiguration extends Resource {
-  static const String tfType = 'aws_chatbot_slack_channel_configuration';
-
   AwsChatbotSlackChannelConfiguration(
     super.localName, {
     required TfArg<String> configurationName,
@@ -72,6 +70,8 @@ final class AwsChatbotSlackChannelConfiguration extends Resource {
            'user_authorization_required': ?userAuthorizationRequired,
          },
        );
+
+  static const String tfType = 'aws_chatbot_slack_channel_configuration';
 
   @override
   Set<String> get sensitiveFields =>

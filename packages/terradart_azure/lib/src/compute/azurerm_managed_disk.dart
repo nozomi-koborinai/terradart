@@ -384,8 +384,6 @@ final class ManagedDiskKeyEncryptionKey {
 ///
 /// Manages a Managed Disk.
 final class AzurermManagedDisk extends Resource {
-  static const String tfType = 'azurerm_managed_disk';
-
   AzurermManagedDisk(
     super.localName, {
     required ManagedDiskCreateOption createOption,
@@ -464,6 +462,8 @@ final class AzurermManagedDisk extends Resource {
              'encryption_settings': TfArg.literal(encryptionSettings.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_managed_disk';
 
   @override
   Set<String> get sensitiveFields => _azurermManagedDiskSensitive;

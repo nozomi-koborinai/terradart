@@ -210,8 +210,6 @@ final class NetworksecuritymanagerAdminAccountIncludeOnly {
 
 /// Factory wrapper for `aws_networksecuritymanager_admin_account`.
 final class AwsNetworksecuritymanagerAdminAccount extends Resource {
-  static const String tfType = 'aws_networksecuritymanager_admin_account';
-
   AwsNetworksecuritymanagerAdminAccount(
     super.localName, {
     required TfArg<String> accountId,
@@ -234,6 +232,8 @@ final class AwsNetworksecuritymanagerAdminAccount extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_networksecuritymanager_admin_account';
 
   @override
   Set<String> get sensitiveFields =>

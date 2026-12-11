@@ -42,9 +42,6 @@ final class SecureSourceManagerRepositoryIamMemberCondition {
 /// [repositoryId] is the short repository id (path segment). Location and
 /// project identify the parent when not taken from the provider default.
 final class GoogleSecureSourceManagerRepositoryIamMember extends Resource {
-  static const String tfType =
-      'google_secure_source_manager_repository_iam_member';
-
   GoogleSecureSourceManagerRepositoryIamMember(
     super.localName, {
     required RefTo<GoogleSecureSourceManagerRepository> repository,
@@ -69,6 +66,9 @@ final class GoogleSecureSourceManagerRepositoryIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType =
+      'google_secure_source_manager_repository_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

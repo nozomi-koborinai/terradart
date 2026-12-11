@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_hyperdrive_configs`.
@@ -15,8 +16,6 @@ const Set<String> _cloudflareHyperdriveConfigsSensitive = <String>{
 ///
 /// - `Hyperdrive Read` - `Hyperdrive Write`
 final class DataCloudflareHyperdriveConfigs extends Data {
-  static const String tfType = 'cloudflare_hyperdrive_configs';
-
   DataCloudflareHyperdriveConfigs(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -31,6 +30,8 @@ final class DataCloudflareHyperdriveConfigs extends Data {
            'max_items': ?maxItems,
          },
        );
+
+  static const String tfType = 'cloudflare_hyperdrive_configs';
 
   @override
   Set<String> get sensitiveFields => _cloudflareHyperdriveConfigsSensitive;

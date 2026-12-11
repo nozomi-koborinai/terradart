@@ -10,8 +10,6 @@ const Set<String> _googleCertificateManagerCertificatesSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleCertificateManagerCertificates extends Data {
-  static const String tfType = 'google_certificate_manager_certificates';
-
   DataGoogleCertificateManagerCertificates(
     super.localName, {
     TfArg<String>? filter,
@@ -23,6 +21,8 @@ final class DataGoogleCertificateManagerCertificates extends Data {
          terraformType: tfType,
          argMap: {'filter': ?filter, 'region': ?region},
        );
+
+  static const String tfType = 'google_certificate_manager_certificates';
 
   @override
   Set<String> get sensitiveFields =>

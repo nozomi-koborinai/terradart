@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../storage/azurerm_storage_table_entity.dart';
 
 /// Sensitive field paths for `azurerm_storage_table_entity`.
@@ -11,8 +12,6 @@ const Set<String> _azurermStorageTableEntitySensitive = <String>{};
 /// Use this data source to access information about an existing Storage Table
 /// Entity.
 final class DataAzurermStorageTableEntity extends Data {
-  static const String tfType = 'azurerm_storage_table_entity';
-
   DataAzurermStorageTableEntity(
     super.localName, {
     required TfArg<String> partitionKey,
@@ -30,13 +29,15 @@ final class DataAzurermStorageTableEntity extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_storage_table_entity';
+
   @override
   Set<String> get sensitiveFields => _azurermStorageTableEntitySensitive;
 
   /// A reference to the `azurerm_storage_table_entity` this data source reads, for
   /// arguments typed `RefTo<AzurermStorageTableEntity>`.
   RefTo<AzurermStorageTableEntity> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermStorageTableEntity>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

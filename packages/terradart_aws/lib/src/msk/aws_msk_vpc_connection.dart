@@ -10,8 +10,6 @@ const Set<String> _awsMskVpcConnectionSensitive = <String>{};
 
 /// Factory wrapper for `aws_msk_vpc_connection`.
 final class AwsMskVpcConnection extends Resource {
-  static const String tfType = 'aws_msk_vpc_connection';
-
   AwsMskVpcConnection(
     super.localName, {
     required TfArg<String> authentication,
@@ -37,6 +35,8 @@ final class AwsMskVpcConnection extends Resource {
            'vpc_id': vpcId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_msk_vpc_connection';
 
   @override
   Set<String> get sensitiveFields => _awsMskVpcConnectionSensitive;

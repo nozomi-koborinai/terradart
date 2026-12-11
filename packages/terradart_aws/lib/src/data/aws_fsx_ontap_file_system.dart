@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../fsx/aws_fsx_ontap_file_system.dart';
 
 /// Sensitive field paths for `aws_fsx_ontap_file_system`.
@@ -8,8 +9,6 @@ const Set<String> _awsFsxOntapFileSystemSensitive = <String>{};
 
 /// Factory wrapper for `aws_fsx_ontap_file_system`.
 final class DataAwsFsxOntapFileSystem extends Data {
-  static const String tfType = 'aws_fsx_ontap_file_system';
-
   DataAwsFsxOntapFileSystem(
     super.localName, {
     required TfArg<String> id,
@@ -23,13 +22,14 @@ final class DataAwsFsxOntapFileSystem extends Data {
          argMap: {'id': id, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_fsx_ontap_file_system';
+
   @override
   Set<String> get sensitiveFields => _awsFsxOntapFileSystemSensitive;
 
   /// A reference to the `aws_fsx_ontap_file_system` this data source reads, for
   /// arguments typed `RefTo<AwsFsxOntapFileSystem>`.
-  RefTo<AwsFsxOntapFileSystem> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsFsxOntapFileSystem> get ref => refAs<AwsFsxOntapFileSystem>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

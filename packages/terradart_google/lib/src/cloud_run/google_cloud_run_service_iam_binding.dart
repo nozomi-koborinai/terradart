@@ -41,8 +41,6 @@ final class CloudRunServiceIamBindingCondition {
 /// outside Terraform. Prefer [GoogleCloudRunServiceIamMember] for additive grants.
 /// Prefer [GoogleCloudRunV2ServiceIamMember] for Cloud Run v2 services.
 final class GoogleCloudRunServiceIamBinding extends Resource {
-  static const String tfType = 'google_cloud_run_service_iam_binding';
-
   GoogleCloudRunServiceIamBinding(
     super.localName, {
     required RefTo<GoogleCloudRunService> service,
@@ -67,6 +65,8 @@ final class GoogleCloudRunServiceIamBinding extends Resource {
            'project': ?(project ?? service.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_cloud_run_service_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleCloudRunServiceIamBindingSensitive;

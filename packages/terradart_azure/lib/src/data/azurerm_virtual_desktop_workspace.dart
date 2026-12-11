@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../virtual_desktop/azurerm_virtual_desktop_workspace.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../virtual_desktop/azurerm_virtual_desktop_workspace.dart';
 
 /// Sensitive field paths for `azurerm_virtual_desktop_workspace`.
 const Set<String> _azurermVirtualDesktopWorkspaceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_virtual_desktop_workspace`.
 final class DataAzurermVirtualDesktopWorkspace extends Data {
-  static const String tfType = 'azurerm_virtual_desktop_workspace';
-
   DataAzurermVirtualDesktopWorkspace(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataAzurermVirtualDesktopWorkspace extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_virtual_desktop_workspace';
+
   @override
   Set<String> get sensitiveFields => _azurermVirtualDesktopWorkspaceSensitive;
 
   /// A reference to the `azurerm_virtual_desktop_workspace` this data source reads, for
   /// arguments typed `RefTo<AzurermVirtualDesktopWorkspace>`.
   RefTo<AzurermVirtualDesktopWorkspace> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermVirtualDesktopWorkspace>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

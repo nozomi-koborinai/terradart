@@ -7,8 +7,6 @@ const Set<String> _awsWorkspacesBundleSensitive = <String>{};
 
 /// Factory wrapper for `aws_workspaces_bundle`.
 final class DataAwsWorkspacesBundle extends Data {
-  static const String tfType = 'aws_workspaces_bundle';
-
   DataAwsWorkspacesBundle(
     super.localName, {
     TfArg<String>? bundleId,
@@ -27,6 +25,8 @@ final class DataAwsWorkspacesBundle extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_workspaces_bundle';
 
   @override
   Set<String> get sensitiveFields => _awsWorkspacesBundleSensitive;

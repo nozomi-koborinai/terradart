@@ -128,8 +128,6 @@ extension type const ApiGatewayMethodSettingsUnauthorizedCacheControlHeaderStrat
 
 /// Factory wrapper for `aws_api_gateway_method_settings`.
 final class AwsApiGatewayMethodSettings extends Resource {
-  static const String tfType = 'aws_api_gateway_method_settings';
-
   AwsApiGatewayMethodSettings(
     super.localName, {
     required TfArg<String> methodPath,
@@ -151,6 +149,8 @@ final class AwsApiGatewayMethodSettings extends Resource {
            'settings': TfArg.literal(settings.encode()),
          },
        );
+
+  static const String tfType = 'aws_api_gateway_method_settings';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewayMethodSettingsSensitive;

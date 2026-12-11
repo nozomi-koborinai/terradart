@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dashboard/azurerm_dashboard_grafana.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -30,8 +31,6 @@ final class DataDashboardGrafanaIdentity {
 /// Use this data source to access information about an existing Grafana
 /// Dashboard.
 final class DataAzurermDashboardGrafana extends Data {
-  static const String tfType = 'azurerm_dashboard_grafana';
-
   DataAzurermDashboardGrafana(
     super.localName, {
     required TfArg<String> name,
@@ -49,13 +48,14 @@ final class DataAzurermDashboardGrafana extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_dashboard_grafana';
+
   @override
   Set<String> get sensitiveFields => _azurermDashboardGrafanaSensitive;
 
   /// A reference to the `azurerm_dashboard_grafana` this data source reads, for
   /// arguments typed `RefTo<AzurermDashboardGrafana>`.
-  RefTo<AzurermDashboardGrafana> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermDashboardGrafana> get ref => refAs<AzurermDashboardGrafana>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

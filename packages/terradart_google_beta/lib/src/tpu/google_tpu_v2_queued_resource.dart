@@ -2,7 +2,6 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show GoogleComputeNetwork, GoogleComputeSubnetwork;
 
@@ -111,8 +110,6 @@ final class TpuV2QueuedResourceNetworkConfig {
 ///
 /// A Cloud TPU Queued Resource.
 final class GoogleTpuV2QueuedResource extends Resource {
-  static const String tfType = 'google_tpu_v2_queued_resource';
-
   GoogleTpuV2QueuedResource(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -134,6 +131,8 @@ final class GoogleTpuV2QueuedResource extends Resource {
            if (tpu != null) 'tpu': TfArg.literal(tpu.encode()),
          },
        );
+
+  static const String tfType = 'google_tpu_v2_queued_resource';
 
   @override
   Set<String> get sensitiveFields => _googleTpuV2QueuedResourceSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsApiGatewayGatewayResponseSensitive = <String>{};
 
 /// Factory wrapper for `aws_api_gateway_gateway_response`.
 final class AwsApiGatewayGatewayResponse extends Resource {
-  static const String tfType = 'aws_api_gateway_gateway_response';
-
   AwsApiGatewayGatewayResponse(
     super.localName, {
     TfArg<String>? region,
@@ -32,6 +30,8 @@ final class AwsApiGatewayGatewayResponse extends Resource {
            'status_code': ?statusCode,
          },
        );
+
+  static const String tfType = 'aws_api_gateway_gateway_response';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewayGatewayResponseSensitive;

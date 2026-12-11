@@ -1879,8 +1879,6 @@ final class SagemakerEndpointConfigurationShadowProductionVariantsCoreDumpConfig
 
 /// Factory wrapper for `aws_sagemaker_endpoint_configuration`.
 final class AwsSagemakerEndpointConfiguration extends Resource {
-  static const String tfType = 'aws_sagemaker_endpoint_configuration';
-
   AwsSagemakerEndpointConfiguration(
     super.localName, {
     RefTo<AwsIamRole>? executionRoleArn,
@@ -1921,6 +1919,8 @@ final class AwsSagemakerEndpointConfiguration extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_endpoint_configuration';
 
   @override
   Set<String> get sensitiveFields =>

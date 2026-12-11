@@ -12,8 +12,6 @@ const Set<String> _azurermApiManagementOpenidConnectProviderSensitive =
 ///
 /// Manages an OpenID Connect Provider within an API Management Service.
 final class AzurermApiManagementOpenidConnectProvider extends Resource {
-  static const String tfType = 'azurerm_api_management_openid_connect_provider';
-
   AzurermApiManagementOpenidConnectProvider(
     super.localName, {
     required TfArg<String> apiManagementName,
@@ -41,6 +39,8 @@ final class AzurermApiManagementOpenidConnectProvider extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_api_management_openid_connect_provider';
 
   @override
   Set<String> get sensitiveFields =>

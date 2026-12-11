@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../compute/google_compute_network_peering.dart';
+
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_network_peering.dart';
 
 /// Sensitive field paths for `google_compute_network_peering`.
 const Set<String> _googleComputeNetworkPeeringSensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _googleComputeNetworkPeeringSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeNetworkPeering extends Data {
-  static const String tfType = 'google_compute_network_peering';
-
   DataGoogleComputeNetworkPeering(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataGoogleComputeNetworkPeering extends Data {
          argMap: {'name': name, 'network': network.encodeAs('id')},
        );
 
+  static const String tfType = 'google_compute_network_peering';
+
   @override
   Set<String> get sensitiveFields => _googleComputeNetworkPeeringSensitive;
 
   /// A reference to the `google_compute_network_peering` this data source reads, for
   /// arguments typed `RefTo<GoogleComputeNetworkPeering>`.
   RefTo<GoogleComputeNetworkPeering> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleComputeNetworkPeering>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

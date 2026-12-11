@@ -10,8 +10,6 @@ const Set<String> _googleComputeInstanceGroupsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeInstanceGroups extends Data {
-  static const String tfType = 'google_compute_instance_groups';
-
   DataGoogleComputeInstanceGroups(
     super.localName, {
     TfArg<String>? filter,
@@ -24,6 +22,8 @@ final class DataGoogleComputeInstanceGroups extends Data {
          terraformType: tfType,
          argMap: {'filter': ?filter, 'project': ?project, 'zone': ?zone},
        );
+
+  static const String tfType = 'google_compute_instance_groups';
 
   @override
   Set<String> get sensitiveFields => _googleComputeInstanceGroupsSensitive;

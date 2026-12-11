@@ -25,8 +25,6 @@ final class DataNetworkInterfacesFilter {
 
 /// Factory wrapper for `aws_network_interfaces`.
 final class DataAwsNetworkInterfaces extends Data {
-  static const String tfType = 'aws_network_interfaces';
-
   DataAwsNetworkInterfaces(
     super.localName, {
     TfArg<String>? region,
@@ -44,6 +42,8 @@ final class DataAwsNetworkInterfaces extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_network_interfaces';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkInterfacesSensitive;

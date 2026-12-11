@@ -16,8 +16,6 @@ const Set<String> _googleCloudfunctionsFunctionIamPolicySensitive = <String>{};
 /// outside Terraform. Prefer [GoogleCloudfunctionsFunctionIamMember] for single-principal grants.
 /// Prefer [GoogleCloudfunctions2FunctionIamMember] for 2nd gen functions.
 final class GoogleCloudfunctionsFunctionIamPolicy extends Resource {
-  static const String tfType = 'google_cloudfunctions_function_iam_policy';
-
   GoogleCloudfunctionsFunctionIamPolicy(
     super.localName, {
     required RefTo<GoogleCloudfunctionsFunction> function,
@@ -37,6 +35,8 @@ final class GoogleCloudfunctionsFunctionIamPolicy extends Resource {
            'project': ?(project ?? function.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_cloudfunctions_function_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

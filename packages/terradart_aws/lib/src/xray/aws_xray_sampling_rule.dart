@@ -7,8 +7,6 @@ const Set<String> _awsXraySamplingRuleSensitive = <String>{};
 
 /// Factory wrapper for `aws_xray_sampling_rule`.
 final class AwsXraySamplingRule extends Resource {
-  static const String tfType = 'aws_xray_sampling_rule';
-
   AwsXraySamplingRule(
     super.localName, {
     TfArg<Map<String, String>>? attributes,
@@ -48,6 +46,8 @@ final class AwsXraySamplingRule extends Resource {
            'version': version,
          },
        );
+
+  static const String tfType = 'aws_xray_sampling_rule';
 
   @override
   Set<String> get sensitiveFields => _awsXraySamplingRuleSensitive;

@@ -149,8 +149,6 @@ final class AmiLaunchPermissionGranteeOrganizationalUnitArn
 
 /// Factory wrapper for `aws_ami_launch_permission`.
 final class AwsAmiLaunchPermission extends Resource {
-  static const String tfType = 'aws_ami_launch_permission';
-
   AwsAmiLaunchPermission(
     super.localName, {
     required AmiLaunchPermissionGrantee grantee,
@@ -164,6 +162,8 @@ final class AwsAmiLaunchPermission extends Resource {
          terraformType: tfType,
          argMap: {...grantee.argMap, 'image_id': imageId, 'region': ?region},
        );
+
+  static const String tfType = 'aws_ami_launch_permission';
 
   @override
   Set<String> get sensitiveFields => _awsAmiLaunchPermissionSensitive;

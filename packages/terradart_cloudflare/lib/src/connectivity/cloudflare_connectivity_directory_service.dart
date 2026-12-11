@@ -141,8 +141,6 @@ final class ConnectivityDirectoryServiceTlsSettings {
 /// - `Connectivity Directory Admin` - `Connectivity Directory Bind` -
 /// `Connectivity Directory Read`
 final class CloudflareConnectivityDirectoryService extends Resource {
-  static const String tfType = 'cloudflare_connectivity_directory_service';
-
   CloudflareConnectivityDirectoryService(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -173,6 +171,8 @@ final class CloudflareConnectivityDirectoryService extends Resource {
              'tls_settings': TfArg.literal(tlsSettings.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_connectivity_directory_service';
 
   @override
   Set<String> get sensitiveFields =>

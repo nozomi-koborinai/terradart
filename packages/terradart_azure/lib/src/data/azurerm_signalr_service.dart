@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../signalr/azurerm_signalr_service.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../signalr/azurerm_signalr_service.dart';
 
 /// Sensitive field paths for `azurerm_signalr_service`.
 const Set<String> _azurermSignalrServiceSensitive = <String>{
@@ -17,8 +18,6 @@ const Set<String> _azurermSignalrServiceSensitive = <String>{
 /// Use this data source to access information about an existing Azure SignalR
 /// service.
 final class DataAzurermSignalrService extends Data {
-  static const String tfType = 'azurerm_signalr_service';
-
   DataAzurermSignalrService(
     super.localName, {
     required TfArg<String> name,
@@ -34,13 +33,14 @@ final class DataAzurermSignalrService extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_signalr_service';
+
   @override
   Set<String> get sensitiveFields => _azurermSignalrServiceSensitive;
 
   /// A reference to the `azurerm_signalr_service` this data source reads, for
   /// arguments typed `RefTo<AzurermSignalrService>`.
-  RefTo<AzurermSignalrService> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermSignalrService> get ref => refAs<AzurermSignalrService>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

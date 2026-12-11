@@ -30,8 +30,6 @@ const Set<String> _googleDataformFolderSensitive = <String>{};
 /// );
 /// ```
 final class GoogleDataformFolder extends Resource {
-  static const String tfType = 'google_dataform_folder';
-
   GoogleDataformFolder(
     super.localName, {
     required TfArg<String> displayName,
@@ -53,6 +51,8 @@ final class GoogleDataformFolder extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataform_folder';
 
   @override
   Set<String> get sensitiveFields => _googleDataformFolderSensitive;

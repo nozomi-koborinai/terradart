@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../app_service/azurerm_app_service_certificate.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -11,8 +12,6 @@ const Set<String> _azurermAppServiceCertificateSensitive = <String>{};
 ///
 /// Use this data source to access information about an App Service Certificate.
 final class DataAzurermAppServiceCertificate extends Data {
-  static const String tfType = 'azurerm_app_service_certificate';
-
   DataAzurermAppServiceCertificate(
     super.localName, {
     required TfArg<String> name,
@@ -30,13 +29,15 @@ final class DataAzurermAppServiceCertificate extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_app_service_certificate';
+
   @override
   Set<String> get sensitiveFields => _azurermAppServiceCertificateSensitive;
 
   /// A reference to the `azurerm_app_service_certificate` this data source reads, for
   /// arguments typed `RefTo<AzurermAppServiceCertificate>`.
   RefTo<AzurermAppServiceCertificate> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermAppServiceCertificate>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

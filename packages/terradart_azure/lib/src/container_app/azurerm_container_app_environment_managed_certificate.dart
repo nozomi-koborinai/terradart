@@ -38,9 +38,6 @@ extension type const ContainerAppEnvironmentManagedCertificateDomainControlValid
 
 /// Factory wrapper for `azurerm_container_app_environment_managed_certificate`.
 final class AzurermContainerAppEnvironmentManagedCertificate extends Resource {
-  static const String tfType =
-      'azurerm_container_app_environment_managed_certificate';
-
   AzurermContainerAppEnvironmentManagedCertificate(
     super.localName, {
     required TfArg<String> containerAppEnvironmentId,
@@ -63,6 +60,9 @@ final class AzurermContainerAppEnvironmentManagedCertificate extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType =
+      'azurerm_container_app_environment_managed_certificate';
 
   @override
   Set<String> get sensitiveFields =>

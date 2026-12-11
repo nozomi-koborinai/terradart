@@ -1397,8 +1397,6 @@ final class LinuxVirtualMachineScaleSetTerminationNotification {
 ///
 /// Manages a Linux Virtual Machine Scale Set.
 final class AzurermLinuxVirtualMachineScaleSet extends Resource {
-  static const String tfType = 'azurerm_linux_virtual_machine_scale_set';
-
   AzurermLinuxVirtualMachineScaleSet(
     super.localName, {
     Sensitive<String>? adminPassword,
@@ -1549,6 +1547,8 @@ final class AzurermLinuxVirtualMachineScaleSet extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'azurerm_linux_virtual_machine_scale_set';
 
   @override
   Set<String> get sensitiveFields =>

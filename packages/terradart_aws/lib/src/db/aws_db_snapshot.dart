@@ -7,8 +7,6 @@ const Set<String> _awsDbSnapshotSensitive = <String>{};
 
 /// Factory wrapper for `aws_db_snapshot`.
 final class AwsDbSnapshot extends Resource {
-  static const String tfType = 'aws_db_snapshot';
-
   AwsDbSnapshot(
     super.localName, {
     required TfArg<String> dbInstanceIdentifier,
@@ -30,6 +28,8 @@ final class AwsDbSnapshot extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_db_snapshot';
 
   @override
   Set<String> get sensitiveFields => _awsDbSnapshotSensitive;

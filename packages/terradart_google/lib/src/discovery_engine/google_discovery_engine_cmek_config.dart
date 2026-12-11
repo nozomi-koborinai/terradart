@@ -48,8 +48,6 @@ final class DiscoveryEngineCmekConfigSingleRegionKeys {
 /// Needs an organization / folder / external artifact that
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleDiscoveryEngineCmekConfig extends Resource {
-  static const String tfType = 'google_discovery_engine_cmek_config';
-
   GoogleDiscoveryEngineCmekConfig(
     super.localName, {
     required TfArg<String> cmekConfigId,
@@ -78,6 +76,8 @@ final class GoogleDiscoveryEngineCmekConfig extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_discovery_engine_cmek_config';
 
   @override
   Set<String> get sensitiveFields => _googleDiscoveryEngineCmekConfigSensitive;

@@ -11,9 +11,6 @@ _azurermSpringCloudNewRelicApplicationPerformanceMonitoringSensitive = <String>{
 /// Factory wrapper for `azurerm_spring_cloud_new_relic_application_performance_monitoring`.
 final class AzurermSpringCloudNewRelicApplicationPerformanceMonitoring
     extends Resource {
-  static const String tfType =
-      'azurerm_spring_cloud_new_relic_application_performance_monitoring';
-
   AzurermSpringCloudNewRelicApplicationPerformanceMonitoring(
     super.localName, {
     TfArg<bool>? agentEnabled,
@@ -49,6 +46,9 @@ final class AzurermSpringCloudNewRelicApplicationPerformanceMonitoring
            'spring_cloud_service_id': springCloudServiceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_spring_cloud_new_relic_application_performance_monitoring';
 
   @override
   Set<String> get sensitiveFields =>

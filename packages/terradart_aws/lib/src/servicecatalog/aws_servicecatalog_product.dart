@@ -198,8 +198,6 @@ extension type const ServicecatalogProductProvisioningArtifactParametersType._(
 
 /// Factory wrapper for `aws_servicecatalog_product`.
 final class AwsServicecatalogProduct extends Resource {
-  static const String tfType = 'aws_servicecatalog_product';
-
   AwsServicecatalogProduct(
     super.localName, {
     ServicecatalogProductAcceptLanguage? acceptLanguage,
@@ -238,6 +236,8 @@ final class AwsServicecatalogProduct extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'aws_servicecatalog_product';
 
   @override
   Set<String> get sensitiveFields => _awsServicecatalogProductSensitive;

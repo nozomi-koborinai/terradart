@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dns/google_dns_managed_zone.dart';
 
 /// Sensitive field paths for `google_dns_managed_zone`.
@@ -11,8 +12,6 @@ const Set<String> _googleDnsManagedZoneSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleDnsManagedZone extends Data {
-  static const String tfType = 'google_dns_managed_zone';
-
   DataGoogleDnsManagedZone(
     super.localName, {
     required TfArg<String> name,
@@ -25,13 +24,14 @@ final class DataGoogleDnsManagedZone extends Data {
          argMap: {'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_dns_managed_zone';
+
   @override
   Set<String> get sensitiveFields => _googleDnsManagedZoneSensitive;
 
   /// A reference to the `google_dns_managed_zone` this data source reads, for
   /// arguments typed `RefTo<GoogleDnsManagedZone>`.
-  RefTo<GoogleDnsManagedZone> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleDnsManagedZone> get ref => refAs<GoogleDnsManagedZone>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

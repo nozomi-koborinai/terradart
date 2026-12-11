@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../monitor/azurerm_monitor_scheduled_query_rules_log.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermMonitorScheduledQueryRulesLogSensitive = <String>{};
 /// Use this data source to access the properties of a LogToMetricAction
 /// scheduled query rule.
 final class DataAzurermMonitorScheduledQueryRulesLog extends Data {
-  static const String tfType = 'azurerm_monitor_scheduled_query_rules_log';
-
   DataAzurermMonitorScheduledQueryRulesLog(
     super.localName, {
     required TfArg<String> name,
@@ -29,6 +28,8 @@ final class DataAzurermMonitorScheduledQueryRulesLog extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_monitor_scheduled_query_rules_log';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermMonitorScheduledQueryRulesLogSensitive;
@@ -36,7 +37,7 @@ final class DataAzurermMonitorScheduledQueryRulesLog extends Data {
   /// A reference to the `azurerm_monitor_scheduled_query_rules_log` this data source reads, for
   /// arguments typed `RefTo<AzurermMonitorScheduledQueryRulesLog>`.
   RefTo<AzurermMonitorScheduledQueryRulesLog> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermMonitorScheduledQueryRulesLog>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

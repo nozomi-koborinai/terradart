@@ -106,8 +106,6 @@ final class DefaultNetworkAclIngress {
 
 /// Factory wrapper for `aws_default_network_acl`.
 final class AwsDefaultNetworkAcl extends Resource {
-  static const String tfType = 'aws_default_network_acl';
-
   AwsDefaultNetworkAcl(
     super.localName, {
     required TfArg<String> defaultNetworkAclId,
@@ -133,6 +131,8 @@ final class AwsDefaultNetworkAcl extends Resource {
              'ingress': TfArg.literal([for (final e in ingress) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_default_network_acl';
 
   @override
   Set<String> get sensitiveFields => _awsDefaultNetworkAclSensitive;

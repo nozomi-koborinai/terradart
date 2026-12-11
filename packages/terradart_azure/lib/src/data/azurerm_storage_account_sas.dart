@@ -118,8 +118,6 @@ final class DataStorageAccountSasServices {
 /// Use this data source to obtain a Shared Access Signature (SAS Token) for an
 /// existing Storage Account.
 final class DataAzurermStorageAccountSas extends Data {
-  static const String tfType = 'azurerm_storage_account_sas';
-
   DataAzurermStorageAccountSas(
     super.localName, {
     required Sensitive<String> connectionString,
@@ -149,6 +147,8 @@ final class DataAzurermStorageAccountSas extends Data {
            'services': TfArg.literal(services.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_storage_account_sas';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageAccountSasSensitive;

@@ -126,8 +126,6 @@ final class BigqueryAnalyticsHubDataExchangeDefaultExchangeConfig {
 ///
 /// A Bigquery Analytics Hub data exchange
 final class GoogleBigqueryAnalyticsHubDataExchange extends Resource {
-  static const String tfType = 'google_bigquery_analytics_hub_data_exchange';
-
   GoogleBigqueryAnalyticsHubDataExchange(
     super.localName, {
     required TfArg<String> dataExchangeId,
@@ -166,6 +164,8 @@ final class GoogleBigqueryAnalyticsHubDataExchange extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_bigquery_analytics_hub_data_exchange';
 
   @override
   Set<String> get sensitiveFields =>

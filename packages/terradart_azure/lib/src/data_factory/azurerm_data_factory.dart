@@ -237,8 +237,6 @@ final class DataFactoryVstsConfiguration {
 ///
 /// Manages an Azure Data Factory (Version 2).
 final class AzurermDataFactory extends Resource {
-  static const String tfType = 'azurerm_data_factory';
-
   AzurermDataFactory(
     super.localName, {
     TfArg<String>? customerManagedKeyId,
@@ -277,6 +275,8 @@ final class AzurermDataFactory extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_data_factory';
 
   @override
   Set<String> get sensitiveFields => _azurermDataFactorySensitive;

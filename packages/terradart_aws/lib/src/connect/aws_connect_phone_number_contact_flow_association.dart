@@ -8,9 +8,6 @@ const Set<String> _awsConnectPhoneNumberContactFlowAssociationSensitive =
 
 /// Factory wrapper for `aws_connect_phone_number_contact_flow_association`.
 final class AwsConnectPhoneNumberContactFlowAssociation extends Resource {
-  static const String tfType =
-      'aws_connect_phone_number_contact_flow_association';
-
   AwsConnectPhoneNumberContactFlowAssociation(
     super.localName, {
     required TfArg<String> contactFlowId,
@@ -30,6 +27,9 @@ final class AwsConnectPhoneNumberContactFlowAssociation extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType =
+      'aws_connect_phone_number_contact_flow_association';
 
   @override
   Set<String> get sensitiveFields =>

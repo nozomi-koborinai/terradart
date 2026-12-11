@@ -19,8 +19,6 @@ const Set<String> _azurermEventhubNamespaceAuthorizationRuleSensitive =
 ///
 /// Manages an Authorization Rule for an Event Hub Namespace.
 final class AzurermEventhubNamespaceAuthorizationRule extends Resource {
-  static const String tfType = 'azurerm_eventhub_namespace_authorization_rule';
-
   AzurermEventhubNamespaceAuthorizationRule(
     super.localName, {
     TfArg<bool>? listen,
@@ -44,6 +42,8 @@ final class AzurermEventhubNamespaceAuthorizationRule extends Resource {
            'send': ?send,
          },
        );
+
+  static const String tfType = 'azurerm_eventhub_namespace_authorization_rule';
 
   @override
   Set<String> get sensitiveFields =>

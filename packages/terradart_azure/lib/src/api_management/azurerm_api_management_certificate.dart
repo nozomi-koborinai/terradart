@@ -88,8 +88,6 @@ final class ApiManagementCertificateSourceKeyVaultSecretId
 ///
 /// Manages a Certificate within an API Management Service.
 final class AzurermApiManagementCertificate extends Resource {
-  static const String tfType = 'azurerm_api_management_certificate';
-
   AzurermApiManagementCertificate(
     super.localName, {
     required TfArg<String> apiManagementName,
@@ -113,6 +111,8 @@ final class AzurermApiManagementCertificate extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_api_management_certificate';
 
   @override
   Set<String> get sensitiveFields => _azurermApiManagementCertificateSensitive;

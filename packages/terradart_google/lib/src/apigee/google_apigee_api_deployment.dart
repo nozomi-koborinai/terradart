@@ -22,8 +22,6 @@ const Set<String> _googleApigeeApiDeploymentSensitive = <String>{};
 /// usage hours **$0.50–$4.70/h**). Debt-only on `terradart-validate`.
 /// **Never** wire into apply-smoke.
 final class GoogleApigeeApiDeployment extends Resource {
-  static const String tfType = 'google_apigee_api_deployment';
-
   GoogleApigeeApiDeployment(
     super.localName, {
     required TfArg<String> orgId,
@@ -45,6 +43,8 @@ final class GoogleApigeeApiDeployment extends Resource {
            'service_account': ?serviceAccount?.encodeAs('email'),
          },
        );
+
+  static const String tfType = 'google_apigee_api_deployment';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeApiDeploymentSensitive;

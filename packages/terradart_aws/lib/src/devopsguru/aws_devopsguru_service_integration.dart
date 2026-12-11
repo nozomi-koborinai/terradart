@@ -103,8 +103,6 @@ final class DevopsguruServiceIntegrationOpsCenter {
 
 /// Factory wrapper for `aws_devopsguru_service_integration`.
 final class AwsDevopsguruServiceIntegration extends Resource {
-  static const String tfType = 'aws_devopsguru_service_integration';
-
   AwsDevopsguruServiceIntegration(
     super.localName, {
     TfArg<String>? region,
@@ -135,6 +133,8 @@ final class AwsDevopsguruServiceIntegration extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_devopsguru_service_integration';
 
   @override
   Set<String> get sensitiveFields => _awsDevopsguruServiceIntegrationSensitive;

@@ -8,9 +8,6 @@ const Set<String> _azurermNetworkManagerManagementGroupConnectionSensitive =
 
 /// Factory wrapper for `azurerm_network_manager_management_group_connection`.
 final class AzurermNetworkManagerManagementGroupConnection extends Resource {
-  static const String tfType =
-      'azurerm_network_manager_management_group_connection';
-
   AzurermNetworkManagerManagementGroupConnection(
     super.localName, {
     TfArg<String>? description,
@@ -30,6 +27,9 @@ final class AzurermNetworkManagerManagementGroupConnection extends Resource {
            'network_manager_id': networkManagerId,
          },
        );
+
+  static const String tfType =
+      'azurerm_network_manager_management_group_connection';
 
   @override
   Set<String> get sensitiveFields =>

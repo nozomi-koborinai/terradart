@@ -43,8 +43,6 @@ final class DataCatalogEntryGroupIamBindingCondition {
 /// [GoogleDataCatalogEntryGroupIamMember] when adding one principal without
 /// touching existing bindings.
 final class GoogleDataCatalogEntryGroupIamBinding extends Resource {
-  static const String tfType = 'google_data_catalog_entry_group_iam_binding';
-
   GoogleDataCatalogEntryGroupIamBinding(
     super.localName, {
     required RefTo<GoogleDataCatalogEntryGroup> entryGroup,
@@ -69,6 +67,8 @@ final class GoogleDataCatalogEntryGroupIamBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_data_catalog_entry_group_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

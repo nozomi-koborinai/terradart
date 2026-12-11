@@ -9,9 +9,6 @@ const Set<String> _azurermDataProtectionBackupInstanceCosmosdbAccountSensitive =
 /// Factory wrapper for `azurerm_data_protection_backup_instance_cosmosdb_account`.
 final class AzurermDataProtectionBackupInstanceCosmosdbAccount
     extends Resource {
-  static const String tfType =
-      'azurerm_data_protection_backup_instance_cosmosdb_account';
-
   AzurermDataProtectionBackupInstanceCosmosdbAccount(
     super.localName, {
     required TfArg<String> cosmosdbAccountId,
@@ -34,6 +31,9 @@ final class AzurermDataProtectionBackupInstanceCosmosdbAccount
            'name': name,
          },
        );
+
+  static const String tfType =
+      'azurerm_data_protection_backup_instance_cosmosdb_account';
 
   @override
   Set<String> get sensitiveFields =>

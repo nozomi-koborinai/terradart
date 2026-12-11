@@ -201,8 +201,6 @@ final class DataCeTagsTimePeriod {
 
 /// Factory wrapper for `aws_ce_tags`.
 final class DataAwsCeTags extends Data {
-  static const String tfType = 'aws_ce_tags';
-
   DataAwsCeTags(
     super.localName, {
     TfArg<String>? searchString,
@@ -224,6 +222,8 @@ final class DataAwsCeTags extends Data {
            'time_period': TfArg.literal(timePeriod.encode()),
          },
        );
+
+  static const String tfType = 'aws_ce_tags';
 
   @override
   Set<String> get sensitiveFields => _awsCeTagsSensitive;

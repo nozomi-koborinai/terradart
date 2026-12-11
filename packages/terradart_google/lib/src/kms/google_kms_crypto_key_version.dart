@@ -94,8 +94,6 @@ final class KmsCryptoKeyVersionExternalProtectionLevelOptions {
 /// );
 /// ```
 final class GoogleKmsCryptoKeyVersion extends Resource {
-  static const String tfType = 'google_kms_crypto_key_version';
-
   GoogleKmsCryptoKeyVersion(
     super.localName, {
     required RefTo<GoogleKmsCryptoKey> cryptoKey,
@@ -117,6 +115,8 @@ final class GoogleKmsCryptoKeyVersion extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_kms_crypto_key_version';
 
   @override
   Set<String> get sensitiveFields => _googleKmsCryptoKeyVersionSensitive;

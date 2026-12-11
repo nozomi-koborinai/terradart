@@ -7,8 +7,6 @@ const Set<String> _awsIpRangesSensitive = <String>{};
 
 /// Factory wrapper for `aws_ip_ranges`.
 final class DataAwsIpRanges extends Data {
-  static const String tfType = 'aws_ip_ranges';
-
   DataAwsIpRanges(
     super.localName, {
     TfArg<List<String>>? regions,
@@ -21,6 +19,8 @@ final class DataAwsIpRanges extends Data {
          terraformType: tfType,
          argMap: {'regions': ?regions, 'services': services, 'url': ?url},
        );
+
+  static const String tfType = 'aws_ip_ranges';
 
   @override
   Set<String> get sensitiveFields => _awsIpRangesSensitive;

@@ -10,8 +10,6 @@ const Set<String> _googleBiglakeHiveDatabaseSensitive = <String>{};
 /// Hive Databases in Biglake Metastore. Hive Databases exist within a Hive
 /// Catalog.
 final class GoogleBiglakeHiveDatabase extends Resource {
-  static const String tfType = 'google_biglake_hive_database';
-
   GoogleBiglakeHiveDatabase(
     super.localName, {
     required TfArg<String> catalog,
@@ -37,6 +35,8 @@ final class GoogleBiglakeHiveDatabase extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_biglake_hive_database';
 
   @override
   Set<String> get sensitiveFields => _googleBiglakeHiveDatabaseSensitive;

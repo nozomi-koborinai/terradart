@@ -261,8 +261,6 @@ extension type const Sesv2ConfigurationSetOptimizedSharedDelivery._(
 
 /// Factory wrapper for `aws_sesv2_configuration_set`.
 final class AwsSesv2ConfigurationSet extends Resource {
-  static const String tfType = 'aws_sesv2_configuration_set';
-
   AwsSesv2ConfigurationSet(
     super.localName, {
     required TfArg<String> configurationSetName,
@@ -298,6 +296,8 @@ final class AwsSesv2ConfigurationSet extends Resource {
              'vdm_options': TfArg.literal(vdmOptions.encode()),
          },
        );
+
+  static const String tfType = 'aws_sesv2_configuration_set';
 
   @override
   Set<String> get sensitiveFields => _awsSesv2ConfigurationSetSensitive;

@@ -10,8 +10,6 @@ const Set<String> _googleBackupDrBackupPlanAssociationsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleBackupDrBackupPlanAssociations extends Data {
-  static const String tfType = 'google_backup_dr_backup_plan_associations';
-
   DataGoogleBackupDrBackupPlanAssociations(
     super.localName, {
     required TfArg<String> location,
@@ -23,6 +21,8 @@ final class DataGoogleBackupDrBackupPlanAssociations extends Data {
          terraformType: tfType,
          argMap: {'location': location, 'project': ?project},
        );
+
+  static const String tfType = 'google_backup_dr_backup_plan_associations';
 
   @override
   Set<String> get sensitiveFields =>

@@ -135,8 +135,6 @@ final class DbEventSubscriptionNamePrefix extends DbEventSubscriptionName {
 
 /// Factory wrapper for `aws_db_event_subscription`.
 final class AwsDbEventSubscription extends Resource {
-  static const String tfType = 'aws_db_event_subscription';
-
   AwsDbEventSubscription(
     super.localName, {
     TfArg<bool>? enabled,
@@ -164,6 +162,8 @@ final class AwsDbEventSubscription extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_db_event_subscription';
 
   @override
   Set<String> get sensitiveFields => _awsDbEventSubscriptionSensitive;

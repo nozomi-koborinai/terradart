@@ -137,8 +137,6 @@ extension type const CognitiveAccountRaiPolicySource._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_cognitive_account_rai_policy`.
 final class AzurermCognitiveAccountRaiPolicy extends Resource {
-  static const String tfType = 'azurerm_cognitive_account_rai_policy';
-
   AzurermCognitiveAccountRaiPolicy(
     super.localName, {
     required TfArg<String> basePolicyName,
@@ -164,6 +162,8 @@ final class AzurermCognitiveAccountRaiPolicy extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'azurerm_cognitive_account_rai_policy';
 
   @override
   Set<String> get sensitiveFields => _azurermCognitiveAccountRaiPolicySensitive;

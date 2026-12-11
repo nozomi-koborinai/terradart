@@ -39,8 +39,6 @@ final class BillingAccountIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleBillingAccountIamMember] for additive grants.
 final class GoogleBillingAccountIamBinding extends Resource {
-  static const String tfType = 'google_billing_account_iam_binding';
-
   GoogleBillingAccountIamBinding(
     super.localName, {
     required TfArg<String> billingAccountId,
@@ -61,6 +59,8 @@ final class GoogleBillingAccountIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_billing_account_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleBillingAccountIamBindingSensitive;

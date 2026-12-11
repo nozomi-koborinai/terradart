@@ -608,9 +608,6 @@ final class AccessContextManagerServicePerimetersStatus {
 /// Needs an organization / folder / external artifact that
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleAccessContextManagerServicePerimeters extends Resource {
-  static const String tfType =
-      'google_access_context_manager_service_perimeters';
-
   GoogleAccessContextManagerServicePerimeters(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -631,6 +628,9 @@ final class GoogleAccessContextManagerServicePerimeters extends Resource {
              ]),
          },
        );
+
+  static const String tfType =
+      'google_access_context_manager_service_perimeters';
 
   @override
   Set<String> get sensitiveFields =>

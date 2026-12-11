@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../virtual_wan/azurerm_virtual_wan.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../virtual_wan/azurerm_virtual_wan.dart';
 
 /// Sensitive field paths for `azurerm_virtual_wan`.
 const Set<String> _azurermVirtualWanSensitive = <String>{};
@@ -11,8 +12,6 @@ const Set<String> _azurermVirtualWanSensitive = <String>{};
 ///
 /// Use this data source to access information about an existing Virtual Wan.
 final class DataAzurermVirtualWan extends Data {
-  static const String tfType = 'azurerm_virtual_wan';
-
   DataAzurermVirtualWan(
     super.localName, {
     required TfArg<String> name,
@@ -28,13 +27,14 @@ final class DataAzurermVirtualWan extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_virtual_wan';
+
   @override
   Set<String> get sensitiveFields => _azurermVirtualWanSensitive;
 
   /// A reference to the `azurerm_virtual_wan` this data source reads, for
   /// arguments typed `RefTo<AzurermVirtualWan>`.
-  RefTo<AzurermVirtualWan> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermVirtualWan> get ref => refAs<AzurermVirtualWan>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

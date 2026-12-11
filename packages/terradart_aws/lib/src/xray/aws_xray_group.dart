@@ -28,8 +28,6 @@ final class XrayGroupInsightsConfiguration {
 
 /// Factory wrapper for `aws_xray_group`.
 final class AwsXrayGroup extends Resource {
-  static const String tfType = 'aws_xray_group';
-
   AwsXrayGroup(
     super.localName, {
     required TfArg<String> filterExpression,
@@ -54,6 +52,8 @@ final class AwsXrayGroup extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_xray_group';
 
   @override
   Set<String> get sensitiveFields => _awsXrayGroupSensitive;

@@ -56,8 +56,6 @@ extension type const OpensearchserverlessCollectionGroupStandbyReplicas._(
 
 /// Factory wrapper for `aws_opensearchserverless_collection_group`.
 final class AwsOpensearchserverlessCollectionGroup extends Resource {
-  static const String tfType = 'aws_opensearchserverless_collection_group';
-
   AwsOpensearchserverlessCollectionGroup(
     super.localName, {
     TfArg<List<Map<String, Object?>>>? capacityLimits,
@@ -83,6 +81,8 @@ final class AwsOpensearchserverlessCollectionGroup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_opensearchserverless_collection_group';
 
   @override
   Set<String> get sensitiveFields =>

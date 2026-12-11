@@ -96,8 +96,6 @@ extension type const EventgridPartnerNamespaceAction._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_eventgrid_partner_namespace`.
 final class AzurermEventgridPartnerNamespace extends Resource {
-  static const String tfType = 'azurerm_eventgrid_partner_namespace';
-
   AzurermEventgridPartnerNamespace(
     super.localName, {
     TfArg<bool>? localAuthenticationEnabled,
@@ -130,6 +128,8 @@ final class AzurermEventgridPartnerNamespace extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_eventgrid_partner_namespace';
 
   @override
   Set<String> get sensitiveFields => _azurermEventgridPartnerNamespaceSensitive;

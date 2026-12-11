@@ -131,8 +131,6 @@ final class LogAnalyticsWorkspaceIdentity {
 ///
 /// Manages a Log Analytics (formally Operational Insights) Workspace.
 final class AzurermLogAnalyticsWorkspace extends Resource {
-  static const String tfType = 'azurerm_log_analytics_workspace';
-
   AzurermLogAnalyticsWorkspace(
     super.localName, {
     TfArg<bool>? allowResourceOnlyPermissions,
@@ -178,6 +176,8 @@ final class AzurermLogAnalyticsWorkspace extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_log_analytics_workspace';
 
   @override
   Set<String> get sensitiveFields => _azurermLogAnalyticsWorkspaceSensitive;

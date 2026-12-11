@@ -76,8 +76,6 @@ final class ApiManagementPolicyXmlLink extends ApiManagementPolicyXml {
 ///
 /// Manages an API Management service Policy.
 final class AzurermApiManagementPolicy extends Resource {
-  static const String tfType = 'azurerm_api_management_policy';
-
   AzurermApiManagementPolicy(
     super.localName, {
     required TfArg<String> apiManagementId,
@@ -90,6 +88,8 @@ final class AzurermApiManagementPolicy extends Resource {
          terraformType: tfType,
          argMap: {'api_management_id': apiManagementId, ...xml.argMap},
        );
+
+  static const String tfType = 'azurerm_api_management_policy';
 
   @override
   Set<String> get sensitiveFields => _azurermApiManagementPolicySensitive;

@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/chatbot/aws_chatbot_slack_channel_configuration.dart'
     show
         AwsChatbotSlackChannelConfiguration,

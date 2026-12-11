@@ -6,6 +6,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/beyondcorp/google_beyondcorp_security_gateway.dart'
     show
         BeyondcorpSecurityGatewayApiGateway,

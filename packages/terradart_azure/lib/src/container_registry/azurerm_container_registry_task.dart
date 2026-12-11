@@ -726,8 +726,6 @@ final class ContainerRegistryTaskTimerTrigger {
 
 /// Factory wrapper for `azurerm_container_registry_task`.
 final class AzurermContainerRegistryTask extends Resource {
-  static const String tfType = 'azurerm_container_registry_task';
-
   AzurermContainerRegistryTask(
     super.localName, {
     ContainerRegistryTaskAgent? agent,
@@ -777,6 +775,8 @@ final class AzurermContainerRegistryTask extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_container_registry_task';
 
   @override
   Set<String> get sensitiveFields => _azurermContainerRegistryTaskSensitive;

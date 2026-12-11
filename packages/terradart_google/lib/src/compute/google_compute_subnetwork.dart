@@ -378,8 +378,6 @@ final class ComputeSubnetworkParams {
 /// );
 /// ```
 final class GoogleComputeSubnetwork extends Resource {
-  static const String tfType = 'google_compute_subnetwork';
-
   GoogleComputeSubnetwork(
     super.localName, {
     required TfArg<String> name,
@@ -439,6 +437,8 @@ final class GoogleComputeSubnetwork extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_subnetwork';
 
   @override
   Set<String> get sensitiveFields => _googleComputeSubnetworkSensitive;

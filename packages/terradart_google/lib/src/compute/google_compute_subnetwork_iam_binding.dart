@@ -41,8 +41,6 @@ final class ComputeSubnetworkIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleComputeSubnetworkIamMember] for additive grants.
 final class GoogleComputeSubnetworkIamBinding extends Resource {
-  static const String tfType = 'google_compute_subnetwork_iam_binding';
-
   GoogleComputeSubnetworkIamBinding(
     super.localName, {
     required RefTo<GoogleComputeSubnetwork> subnetwork,
@@ -67,6 +65,8 @@ final class GoogleComputeSubnetworkIamBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_subnetwork_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

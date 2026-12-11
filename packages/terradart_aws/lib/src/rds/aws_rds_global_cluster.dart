@@ -55,8 +55,6 @@ extension type const RdsGlobalClusterEngineLifecycleSupport._(TfArg<String> _)
 
 /// Factory wrapper for `aws_rds_global_cluster`.
 final class AwsRdsGlobalCluster extends Resource {
-  static const String tfType = 'aws_rds_global_cluster';
-
   AwsRdsGlobalCluster(
     super.localName, {
     TfArg<String>? databaseName,
@@ -90,6 +88,8 @@ final class AwsRdsGlobalCluster extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_rds_global_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsRdsGlobalClusterSensitive;

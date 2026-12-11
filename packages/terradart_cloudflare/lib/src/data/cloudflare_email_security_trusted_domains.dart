@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../email/cloudflare_email_security_trusted_domains.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../email/cloudflare_email_security_trusted_domains.dart';
 
 /// Sensitive field paths for `cloudflare_email_security_trusted_domains`.
 const Set<String> _cloudflareEmailSecurityTrustedDomainsSensitive = <String>{};
@@ -96,8 +97,6 @@ extension type const DataEmailSecurityTrustedDomainsOrder._(TfArg<String> _)
 ///
 /// - `Cloud Email Security: Read` - `Cloud Email Security: Write`
 final class DataCloudflareEmailSecurityTrustedDomains extends Data {
-  static const String tfType = 'cloudflare_email_security_trusted_domains';
-
   DataCloudflareEmailSecurityTrustedDomains(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -115,6 +114,8 @@ final class DataCloudflareEmailSecurityTrustedDomains extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_email_security_trusted_domains';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareEmailSecurityTrustedDomainsSensitive;
@@ -122,7 +123,7 @@ final class DataCloudflareEmailSecurityTrustedDomains extends Data {
   /// A reference to the `cloudflare_email_security_trusted_domains` this data source reads, for
   /// arguments typed `RefTo<CloudflareEmailSecurityTrustedDomains>`.
   RefTo<CloudflareEmailSecurityTrustedDomains> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareEmailSecurityTrustedDomains>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

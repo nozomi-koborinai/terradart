@@ -35,8 +35,6 @@ final class GkeHubFeatureIamMemberCondition {
 
 /// Factory wrapper for `google_gke_hub_feature_iam_member`.
 final class GoogleGkeHubFeatureIamMember extends Resource {
-  static const String tfType = 'google_gke_hub_feature_iam_member';
-
   GoogleGkeHubFeatureIamMember(
     super.localName, {
     required RefTo<GoogleGkeHubFeature> feature,
@@ -61,6 +59,8 @@ final class GoogleGkeHubFeatureIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_gke_hub_feature_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleGkeHubFeatureIamMemberSensitive;

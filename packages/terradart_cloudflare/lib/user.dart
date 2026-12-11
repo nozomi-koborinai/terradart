@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/cloudflare_user.dart' show DataCloudflareUser;
 export 'src/data/cloudflare_user_agent_blocking_rules.dart'
     show DataCloudflareUserAgentBlockingRules;

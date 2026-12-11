@@ -107,8 +107,6 @@ final class RdsCustomDbEngineVersionManifestChoice
 
 /// Factory wrapper for `aws_rds_custom_db_engine_version`.
 final class AwsRdsCustomDbEngineVersion extends Resource {
-  static const String tfType = 'aws_rds_custom_db_engine_version';
-
   AwsRdsCustomDbEngineVersion(
     super.localName, {
     TfArg<String>? databaseInstallationFilesS3BucketName,
@@ -146,6 +144,8 @@ final class AwsRdsCustomDbEngineVersion extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_rds_custom_db_engine_version';
 
   @override
   Set<String> get sensitiveFields => _awsRdsCustomDbEngineVersionSensitive;

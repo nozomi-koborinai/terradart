@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../data_protection/azurerm_data_protection_backup_vault.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -11,8 +12,6 @@ const Set<String> _azurermDataProtectionBackupVaultSensitive = <String>{};
 ///
 /// Use this data source to access information about an existing Backup Vault.
 final class DataAzurermDataProtectionBackupVault extends Data {
-  static const String tfType = 'azurerm_data_protection_backup_vault';
-
   DataAzurermDataProtectionBackupVault(
     super.localName, {
     required TfArg<String> name,
@@ -28,13 +27,15 @@ final class DataAzurermDataProtectionBackupVault extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_data_protection_backup_vault';
+
   @override
   Set<String> get sensitiveFields => _azurermDataProtectionBackupVaultSensitive;
 
   /// A reference to the `azurerm_data_protection_backup_vault` this data source reads, for
   /// arguments typed `RefTo<AzurermDataProtectionBackupVault>`.
   RefTo<AzurermDataProtectionBackupVault> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermDataProtectionBackupVault>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -119,8 +119,6 @@ extension type const StreamAnalyticsStreamInputIothubType._(TfArg<String> _)
 ///
 /// Manages a Stream Analytics Stream Input IoTHub.
 final class AzurermStreamAnalyticsStreamInputIothub extends Resource {
-  static const String tfType = 'azurerm_stream_analytics_stream_input_iothub';
-
   AzurermStreamAnalyticsStreamInputIothub(
     super.localName, {
     required TfArg<String> endpoint,
@@ -150,6 +148,8 @@ final class AzurermStreamAnalyticsStreamInputIothub extends Resource {
            'serialization': TfArg.literal(serialization.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_stream_analytics_stream_input_iothub';
 
   @override
   Set<String> get sensitiveFields =>

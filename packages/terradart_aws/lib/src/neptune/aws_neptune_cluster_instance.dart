@@ -99,8 +99,6 @@ final class NeptuneClusterInstanceIdentifierPrefix
 
 /// Factory wrapper for `aws_neptune_cluster_instance`.
 final class AwsNeptuneClusterInstance extends Resource {
-  static const String tfType = 'aws_neptune_cluster_instance';
-
   AwsNeptuneClusterInstance(
     super.localName, {
     TfArg<bool>? applyImmediately,
@@ -148,6 +146,8 @@ final class AwsNeptuneClusterInstance extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_neptune_cluster_instance';
 
   @override
   Set<String> get sensitiveFields => _awsNeptuneClusterInstanceSensitive;

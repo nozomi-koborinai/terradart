@@ -28,8 +28,6 @@ final class DataVpcSecurityGroupRulesFilter {
 
 /// Factory wrapper for `aws_vpc_security_group_rules`.
 final class DataAwsVpcSecurityGroupRules extends Data {
-  static const String tfType = 'aws_vpc_security_group_rules';
-
   DataAwsVpcSecurityGroupRules(
     super.localName, {
     TfArg<String>? region,
@@ -47,6 +45,8 @@ final class DataAwsVpcSecurityGroupRules extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_vpc_security_group_rules';
 
   @override
   Set<String> get sensitiveFields => _awsVpcSecurityGroupRulesSensitive;

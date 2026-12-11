@@ -64,8 +64,6 @@ extension type const ElasticacheUserType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_elasticache_user`.
 final class AwsElasticacheUser extends Resource {
-  static const String tfType = 'aws_elasticache_user';
-
   AwsElasticacheUser(
     super.localName, {
     required TfArg<String> accessString,
@@ -100,6 +98,8 @@ final class AwsElasticacheUser extends Resource {
              'authentication_mode': TfArg.literal(authenticationMode.encode()),
          },
        );
+
+  static const String tfType = 'aws_elasticache_user';
 
   @override
   Set<String> get sensitiveFields => _awsElasticacheUserSensitive;

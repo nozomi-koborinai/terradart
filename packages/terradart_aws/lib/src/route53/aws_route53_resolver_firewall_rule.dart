@@ -167,8 +167,6 @@ extension type const Route53ResolverFirewallRuleFirewallDomainRedirectionAction.
 
 /// Factory wrapper for `aws_route53_resolver_firewall_rule`.
 final class AwsRoute53ResolverFirewallRule extends Resource {
-  static const String tfType = 'aws_route53_resolver_firewall_rule';
-
   AwsRoute53ResolverFirewallRule(
     super.localName, {
     required Route53ResolverFirewallRuleAction action,
@@ -210,6 +208,8 @@ final class AwsRoute53ResolverFirewallRule extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_route53_resolver_firewall_rule';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53ResolverFirewallRuleSensitive;

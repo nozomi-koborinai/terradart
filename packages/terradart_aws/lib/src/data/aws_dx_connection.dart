@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dx/aws_dx_connection.dart';
 
 /// Sensitive field paths for `aws_dx_connection`.
@@ -8,8 +9,6 @@ const Set<String> _awsDxConnectionSensitive = <String>{};
 
 /// Factory wrapper for `aws_dx_connection`.
 final class DataAwsDxConnection extends Data {
-  static const String tfType = 'aws_dx_connection';
-
   DataAwsDxConnection(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsDxConnection extends Data {
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_dx_connection';
+
   @override
   Set<String> get sensitiveFields => _awsDxConnectionSensitive;
 
   /// A reference to the `aws_dx_connection` this data source reads, for
   /// arguments typed `RefTo<AwsDxConnection>`.
-  RefTo<AwsDxConnection> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsDxConnection> get ref => refAs<AwsDxConnection>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

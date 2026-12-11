@@ -38,8 +38,6 @@ final class ElasticBeanstalkApplicationAppversionLifecycle {
 
 /// Factory wrapper for `aws_elastic_beanstalk_application`.
 final class AwsElasticBeanstalkApplication extends Resource {
-  static const String tfType = 'aws_elastic_beanstalk_application';
-
   AwsElasticBeanstalkApplication(
     super.localName, {
     TfArg<String>? description,
@@ -64,6 +62,8 @@ final class AwsElasticBeanstalkApplication extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_elastic_beanstalk_application';
 
   @override
   Set<String> get sensitiveFields => _awsElasticBeanstalkApplicationSensitive;

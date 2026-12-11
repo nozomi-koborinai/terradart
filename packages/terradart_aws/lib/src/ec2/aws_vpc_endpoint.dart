@@ -267,8 +267,6 @@ final class VpcEndpointSubnetConfiguration {
 
 /// Factory wrapper for `aws_vpc_endpoint`.
 final class AwsVpcEndpoint extends Resource {
-  static const String tfType = 'aws_vpc_endpoint';
-
   AwsVpcEndpoint(
     super.localName, {
     TfArg<bool>? autoAccept,
@@ -314,6 +312,8 @@ final class AwsVpcEndpoint extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_vpc_endpoint';
 
   @override
   Set<String> get sensitiveFields => _awsVpcEndpointSensitive;

@@ -7,8 +7,6 @@ const Set<String> _azurermSentinelDataConnectorAwsS3Sensitive = <String>{};
 
 /// Factory wrapper for `azurerm_sentinel_data_connector_aws_s3`.
 final class AzurermSentinelDataConnectorAwsS3 extends Resource {
-  static const String tfType = 'azurerm_sentinel_data_connector_aws_s3';
-
   AzurermSentinelDataConnectorAwsS3(
     super.localName, {
     required TfArg<String> awsRoleArn,
@@ -30,6 +28,8 @@ final class AzurermSentinelDataConnectorAwsS3 extends Resource {
            'sqs_urls': sqsUrls,
          },
        );
+
+  static const String tfType = 'azurerm_sentinel_data_connector_aws_s3';
 
   @override
   Set<String> get sensitiveFields =>

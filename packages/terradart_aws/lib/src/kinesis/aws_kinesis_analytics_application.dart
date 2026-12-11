@@ -489,8 +489,6 @@ final class KinesisAnalyticsApplicationS3 {
 
 /// Factory wrapper for `aws_kinesis_analytics_application`.
 final class AwsKinesisAnalyticsApplication extends Resource {
-  static const String tfType = 'aws_kinesis_analytics_application';
-
   AwsKinesisAnalyticsApplication(
     super.localName, {
     TfArg<String>? code,
@@ -530,6 +528,8 @@ final class AwsKinesisAnalyticsApplication extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_kinesis_analytics_application';
 
   @override
   Set<String> get sensitiveFields => _awsKinesisAnalyticsApplicationSensitive;

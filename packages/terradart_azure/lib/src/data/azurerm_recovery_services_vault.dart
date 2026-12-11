@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../recovery/azurerm_recovery_services_vault.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermRecoveryServicesVaultSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_recovery_services_vault`.
 final class DataAzurermRecoveryServicesVault extends Data {
-  static const String tfType = 'azurerm_recovery_services_vault';
-
   DataAzurermRecoveryServicesVault(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataAzurermRecoveryServicesVault extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_recovery_services_vault';
+
   @override
   Set<String> get sensitiveFields => _azurermRecoveryServicesVaultSensitive;
 
   /// A reference to the `azurerm_recovery_services_vault` this data source reads, for
   /// arguments typed `RefTo<AzurermRecoveryServicesVault>`.
   RefTo<AzurermRecoveryServicesVault> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermRecoveryServicesVault>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

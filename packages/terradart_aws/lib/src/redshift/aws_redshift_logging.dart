@@ -57,8 +57,6 @@ extension type const RedshiftLoggingLogExports._(TfArg<String> _)
 
 /// Factory wrapper for `aws_redshift_logging`.
 final class AwsRedshiftLogging extends Resource {
-  static const String tfType = 'aws_redshift_logging';
-
   AwsRedshiftLogging(
     super.localName, {
     RefTo<AwsS3Bucket>? bucketName,
@@ -82,6 +80,8 @@ final class AwsRedshiftLogging extends Resource {
            's3_key_prefix': ?s3KeyPrefix,
          },
        );
+
+  static const String tfType = 'aws_redshift_logging';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftLoggingSensitive;

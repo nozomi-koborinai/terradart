@@ -10,8 +10,6 @@ const Set<String> _googleDataformConfigSensitive = <String>{};
 /// Config is a singleton resource used to configure the default Dataform
 /// settings for a specified location.
 final class GoogleDataformConfig extends Resource {
-  static const String tfType = 'google_dataform_config';
-
   GoogleDataformConfig(
     super.localName, {
     TfArg<String>? defaultKmsKeyName,
@@ -29,6 +27,8 @@ final class GoogleDataformConfig extends Resource {
            'region': region,
          },
        );
+
+  static const String tfType = 'google_dataform_config';
 
   @override
   Set<String> get sensitiveFields => _googleDataformConfigSensitive;

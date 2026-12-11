@@ -7,8 +7,6 @@ const Set<String> _awsCloudfrontkeyvaluestoreKeySensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudfrontkeyvaluestore_key`.
 final class AwsCloudfrontkeyvaluestoreKey extends Resource {
-  static const String tfType = 'aws_cloudfrontkeyvaluestore_key';
-
   AwsCloudfrontkeyvaluestoreKey(
     super.localName, {
     required TfArg<String> key,
@@ -26,6 +24,8 @@ final class AwsCloudfrontkeyvaluestoreKey extends Resource {
            'value': value,
          },
        );
+
+  static const String tfType = 'aws_cloudfrontkeyvaluestore_key';
 
   @override
   Set<String> get sensitiveFields => _awsCloudfrontkeyvaluestoreKeySensitive;

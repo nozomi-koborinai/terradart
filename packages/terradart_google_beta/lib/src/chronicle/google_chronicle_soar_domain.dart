@@ -11,8 +11,6 @@ const Set<String> _googleChronicleSoarDomainSensitive = <String>{};
 /// associated with it are treated as organizational assets rather than external
 /// threats during ingestion.
 final class GoogleChronicleSoarDomain extends Resource {
-  static const String tfType = 'google_chronicle_soar_domain';
-
   GoogleChronicleSoarDomain(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -36,6 +34,8 @@ final class GoogleChronicleSoarDomain extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_soar_domain';
 
   @override
   Set<String> get sensitiveFields => _googleChronicleSoarDomainSensitive;

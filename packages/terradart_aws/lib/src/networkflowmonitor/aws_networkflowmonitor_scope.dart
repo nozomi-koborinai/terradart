@@ -77,8 +77,6 @@ final class NetworkflowmonitorScopeTargetId {
 
 /// Factory wrapper for `aws_networkflowmonitor_scope`.
 final class AwsNetworkflowmonitorScope extends Resource {
-  static const String tfType = 'aws_networkflowmonitor_scope';
-
   AwsNetworkflowmonitorScope(
     super.localName, {
     TfArg<String>? region,
@@ -97,6 +95,8 @@ final class AwsNetworkflowmonitorScope extends Resource {
              'target': TfArg.literal([for (final e in target) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_networkflowmonitor_scope';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkflowmonitorScopeSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../lex/aws_lex_bot_alias.dart';
 
 /// Sensitive field paths for `aws_lex_bot_alias`.
@@ -8,8 +9,6 @@ const Set<String> _awsLexBotAliasSensitive = <String>{};
 
 /// Factory wrapper for `aws_lex_bot_alias`.
 final class DataAwsLexBotAlias extends Data {
-  static const String tfType = 'aws_lex_bot_alias';
-
   DataAwsLexBotAlias(
     super.localName, {
     required TfArg<String> botName,
@@ -23,13 +22,14 @@ final class DataAwsLexBotAlias extends Data {
          argMap: {'bot_name': botName, 'name': name, 'region': ?region},
        );
 
+  static const String tfType = 'aws_lex_bot_alias';
+
   @override
   Set<String> get sensitiveFields => _awsLexBotAliasSensitive;
 
   /// A reference to the `aws_lex_bot_alias` this data source reads, for
   /// arguments typed `RefTo<AwsLexBotAlias>`.
-  RefTo<AwsLexBotAlias> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsLexBotAlias> get ref => refAs<AwsLexBotAlias>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

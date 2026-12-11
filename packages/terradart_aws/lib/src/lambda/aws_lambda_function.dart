@@ -662,8 +662,6 @@ final class LambdaFunctionVpcConfig {
 /// `s3Key`) or `.imageUri(...)`. Pair `sourceCodeHash` with a `.filename`
 /// zip so a rebuilt zip redeploys.
 final class AwsLambdaFunction extends Resource {
-  static const String tfType = 'aws_lambda_function';
-
   AwsLambdaFunction(
     super.localName, {
     EnumList<LambdaFunctionArchitectures>? architectures,
@@ -772,6 +770,8 @@ final class AwsLambdaFunction extends Resource {
              'vpc_config': TfArg.literal(vpcConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_lambda_function';
 
   @override
   Set<String> get sensitiveFields => _awsLambdaFunctionSensitive;

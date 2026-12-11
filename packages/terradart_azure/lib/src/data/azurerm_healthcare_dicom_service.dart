@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../healthcare/azurerm_healthcare_dicom_service.dart';
 
 /// Sensitive field paths for `azurerm_healthcare_dicom_service`.
@@ -11,8 +12,6 @@ const Set<String> _azurermHealthcareDicomServiceSensitive = <String>{};
 /// Use this data source to access information about an existing Healthcare
 /// DICOM Service.
 final class DataAzurermHealthcareDicomService extends Data {
-  static const String tfType = 'azurerm_healthcare_dicom_service';
-
   DataAzurermHealthcareDicomService(
     super.localName, {
     required TfArg<String> name,
@@ -25,13 +24,15 @@ final class DataAzurermHealthcareDicomService extends Data {
          argMap: {'name': name, 'workspace_id': workspaceId},
        );
 
+  static const String tfType = 'azurerm_healthcare_dicom_service';
+
   @override
   Set<String> get sensitiveFields => _azurermHealthcareDicomServiceSensitive;
 
   /// A reference to the `azurerm_healthcare_dicom_service` this data source reads, for
   /// arguments typed `RefTo<AzurermHealthcareDicomService>`.
   RefTo<AzurermHealthcareDicomService> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermHealthcareDicomService>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

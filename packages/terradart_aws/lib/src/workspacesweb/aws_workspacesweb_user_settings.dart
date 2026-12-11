@@ -374,8 +374,6 @@ extension type const WorkspaceswebUserSettingsVisualMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_workspacesweb_user_settings`.
 final class AwsWorkspaceswebUserSettings extends Resource {
-  static const String tfType = 'aws_workspacesweb_user_settings';
-
   AwsWorkspaceswebUserSettings(
     super.localName, {
     TfArg<Map<String, String>>? additionalEncryptionContext,
@@ -423,6 +421,8 @@ final class AwsWorkspaceswebUserSettings extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_workspacesweb_user_settings';
 
   @override
   Set<String> get sensitiveFields => _awsWorkspaceswebUserSettingsSensitive;

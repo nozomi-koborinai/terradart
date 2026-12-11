@@ -127,8 +127,6 @@ final class AppconfigExtensionParameter {
 
 /// Factory wrapper for `aws_appconfig_extension`.
 final class AwsAppconfigExtension extends Resource {
-  static const String tfType = 'aws_appconfig_extension';
-
   AwsAppconfigExtension(
     super.localName, {
     TfArg<String>? description,
@@ -157,6 +155,8 @@ final class AwsAppconfigExtension extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_appconfig_extension';
 
   @override
   Set<String> get sensitiveFields => _awsAppconfigExtensionSensitive;

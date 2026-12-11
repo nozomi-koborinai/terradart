@@ -7,8 +7,6 @@ const Set<String> _awsRdsReservedInstanceOfferingSensitive = <String>{};
 
 /// Factory wrapper for `aws_rds_reserved_instance_offering`.
 final class DataAwsRdsReservedInstanceOffering extends Data {
-  static const String tfType = 'aws_rds_reserved_instance_offering';
-
   DataAwsRdsReservedInstanceOffering(
     super.localName, {
     required TfArg<String> dbInstanceClass,
@@ -31,6 +29,8 @@ final class DataAwsRdsReservedInstanceOffering extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_rds_reserved_instance_offering';
 
   @override
   Set<String> get sensitiveFields => _awsRdsReservedInstanceOfferingSensitive;

@@ -25,8 +25,6 @@ final class WorkspacesIpGroupRules {
 
 /// Factory wrapper for `aws_workspaces_ip_group`.
 final class AwsWorkspacesIpGroup extends Resource {
-  static const String tfType = 'aws_workspaces_ip_group';
-
   AwsWorkspacesIpGroup(
     super.localName, {
     TfArg<String>? description,
@@ -49,6 +47,8 @@ final class AwsWorkspacesIpGroup extends Resource {
              'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_workspaces_ip_group';
 
   @override
   Set<String> get sensitiveFields => _awsWorkspacesIpGroupSensitive;

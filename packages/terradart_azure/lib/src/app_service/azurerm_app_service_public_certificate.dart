@@ -38,8 +38,6 @@ extension type const AppServicePublicCertificateLocation._(TfArg<String> _)
 ///
 /// Manages an App Service Public Certificate.
 final class AzurermAppServicePublicCertificate extends Resource {
-  static const String tfType = 'azurerm_app_service_public_certificate';
-
   AzurermAppServicePublicCertificate(
     super.localName, {
     required TfArg<String> appServiceName,
@@ -61,6 +59,8 @@ final class AzurermAppServicePublicCertificate extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_app_service_public_certificate';
 
   @override
   Set<String> get sensitiveFields =>

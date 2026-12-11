@@ -14,8 +14,6 @@ const Set<String> _googleBigqueryRoutineIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy on the routine. Prefer
 /// [GoogleBigqueryRoutineIamMember] for single-principal grants.
 final class GoogleBigqueryRoutineIamPolicy extends Resource {
-  static const String tfType = 'google_bigquery_routine_iam_policy';
-
   GoogleBigqueryRoutineIamPolicy(
     super.localName, {
     TfArg<String>? datasetId,
@@ -35,6 +33,8 @@ final class GoogleBigqueryRoutineIamPolicy extends Resource {
            'project': ?(project ?? routine.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_bigquery_routine_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleBigqueryRoutineIamPolicySensitive;

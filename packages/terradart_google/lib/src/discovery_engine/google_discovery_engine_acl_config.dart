@@ -95,8 +95,6 @@ final class DiscoveryEngineAclConfigExternalIdpConfig {
 /// other `exclude_delete` project singletons). **Never** wire into
 /// apply-smoke.
 final class GoogleDiscoveryEngineAclConfig extends Resource {
-  static const String tfType = 'google_discovery_engine_acl_config';
-
   GoogleDiscoveryEngineAclConfig(
     super.localName, {
     required DiscoveryEngineAclConfigLocation location,
@@ -115,6 +113,8 @@ final class GoogleDiscoveryEngineAclConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_discovery_engine_acl_config';
 
   @override
   Set<String> get sensitiveFields => _googleDiscoveryEngineAclConfigSensitive;

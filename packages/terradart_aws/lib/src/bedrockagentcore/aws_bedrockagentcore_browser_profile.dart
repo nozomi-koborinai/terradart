@@ -7,8 +7,6 @@ const Set<String> _awsBedrockagentcoreBrowserProfileSensitive = <String>{};
 
 /// Factory wrapper for `aws_bedrockagentcore_browser_profile`.
 final class AwsBedrockagentcoreBrowserProfile extends Resource {
-  static const String tfType = 'aws_bedrockagentcore_browser_profile';
-
   AwsBedrockagentcoreBrowserProfile(
     super.localName, {
     TfArg<String>? description,
@@ -28,6 +26,8 @@ final class AwsBedrockagentcoreBrowserProfile extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_bedrockagentcore_browser_profile';
 
   @override
   Set<String> get sensitiveFields =>

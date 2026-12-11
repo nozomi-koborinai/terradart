@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../storage/appwrite_storage_bucket.dart';
+
 import '../project/appwrite_project.dart' show AppwriteProject;
+import '../storage/appwrite_storage_bucket.dart';
 
 /// Sensitive field paths for `appwrite_storage_bucket`.
 const Set<String> _appwriteStorageBucketSensitive = <String>{};
@@ -11,8 +12,6 @@ const Set<String> _appwriteStorageBucketSensitive = <String>{};
 ///
 /// Fetches an Appwrite storage bucket by ID.
 final class DataAppwriteStorageBucket extends Data {
-  static const String tfType = 'appwrite_storage_bucket';
-
   DataAppwriteStorageBucket(
     super.localName, {
     required TfArg<String> id,
@@ -25,13 +24,14 @@ final class DataAppwriteStorageBucket extends Data {
          argMap: {'id': id, 'project_id': ?projectId?.encodeAs('id')},
        );
 
+  static const String tfType = 'appwrite_storage_bucket';
+
   @override
   Set<String> get sensitiveFields => _appwriteStorageBucketSensitive;
 
   /// A reference to the `appwrite_storage_bucket` this data source reads, for
   /// arguments typed `RefTo<AppwriteStorageBucket>`.
-  RefTo<AppwriteStorageBucket> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AppwriteStorageBucket> get ref => refAs<AppwriteStorageBucket>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

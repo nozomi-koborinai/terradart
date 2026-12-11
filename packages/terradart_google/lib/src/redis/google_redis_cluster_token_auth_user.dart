@@ -11,8 +11,6 @@ const Set<String> _googleRedisClusterTokenAuthUserSensitive = <String>{};
 ///
 /// Represents a Token Auth User for a Google Cloud Redis Cluster.
 final class GoogleRedisClusterTokenAuthUser extends Resource {
-  static const String tfType = 'google_redis_cluster_token_auth_user';
-
   GoogleRedisClusterTokenAuthUser(
     super.localName, {
     required RefTo<GoogleRedisCluster> cluster,
@@ -34,6 +32,8 @@ final class GoogleRedisClusterTokenAuthUser extends Resource {
            'user_id': userId,
          },
        );
+
+  static const String tfType = 'google_redis_cluster_token_auth_user';
 
   @override
   Set<String> get sensitiveFields => _googleRedisClusterTokenAuthUserSensitive;

@@ -158,9 +158,6 @@ extension type const NetworkManagementOrganizationVpcFlowLogsConfigState._(
 /// cannot supply. Do not apply.
 final class GoogleNetworkManagementOrganizationVpcFlowLogsConfig
     extends Resource {
-  static const String tfType =
-      'google_network_management_organization_vpc_flow_logs_config';
-
   GoogleNetworkManagementOrganizationVpcFlowLogsConfig(
     super.localName, {
     NetworkManagementOrganizationVpcFlowLogsConfigAggregationInterval?
@@ -200,6 +197,9 @@ final class GoogleNetworkManagementOrganizationVpcFlowLogsConfig
            'vpc_flow_logs_config_id': vpcFlowLogsConfigId,
          },
        );
+
+  static const String tfType =
+      'google_network_management_organization_vpc_flow_logs_config';
 
   @override
   Set<String> get sensitiveFields =>

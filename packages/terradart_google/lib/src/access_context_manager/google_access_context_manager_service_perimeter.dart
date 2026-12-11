@@ -567,9 +567,6 @@ final class AccessContextManagerServicePerimeterStatus {
 /// members, a single GCP project may belong to multiple Service Perimeter
 /// Bridges.
 final class GoogleAccessContextManagerServicePerimeter extends Resource {
-  static const String tfType =
-      'google_access_context_manager_service_perimeter';
-
   GoogleAccessContextManagerServicePerimeter(
     super.localName, {
     required TfArg<String> name,
@@ -599,6 +596,9 @@ final class GoogleAccessContextManagerServicePerimeter extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType =
+      'google_access_context_manager_service_perimeter';
 
   @override
   Set<String> get sensitiveFields =>

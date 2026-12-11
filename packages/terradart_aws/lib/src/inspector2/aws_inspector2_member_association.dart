@@ -7,8 +7,6 @@ const Set<String> _awsInspector2MemberAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_inspector2_member_association`.
 final class AwsInspector2MemberAssociation extends Resource {
-  static const String tfType = 'aws_inspector2_member_association';
-
   AwsInspector2MemberAssociation(
     super.localName, {
     required TfArg<String> accountId,
@@ -21,6 +19,8 @@ final class AwsInspector2MemberAssociation extends Resource {
          terraformType: tfType,
          argMap: {'account_id': accountId, 'region': ?region},
        );
+
+  static const String tfType = 'aws_inspector2_member_association';
 
   @override
   Set<String> get sensitiveFields => _awsInspector2MemberAssociationSensitive;

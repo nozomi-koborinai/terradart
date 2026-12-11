@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/service_fabric/azurerm_service_fabric_cluster.dart'
     show
         AzurermServiceFabricCluster,

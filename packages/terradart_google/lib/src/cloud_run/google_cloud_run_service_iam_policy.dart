@@ -15,8 +15,6 @@ const Set<String> _googleCloudRunServiceIamPolicySensitive = <String>{};
 /// outside Terraform. Prefer [GoogleCloudRunServiceIamMember] for single-principal grants.
 /// Prefer [GoogleCloudRunV2ServiceIamMember] for Cloud Run v2 services.
 final class GoogleCloudRunServiceIamPolicy extends Resource {
-  static const String tfType = 'google_cloud_run_service_iam_policy';
-
   GoogleCloudRunServiceIamPolicy(
     super.localName, {
     required RefTo<GoogleCloudRunService> service,
@@ -36,6 +34,8 @@ final class GoogleCloudRunServiceIamPolicy extends Resource {
            'project': ?(project ?? service.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_cloud_run_service_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleCloudRunServiceIamPolicySensitive;

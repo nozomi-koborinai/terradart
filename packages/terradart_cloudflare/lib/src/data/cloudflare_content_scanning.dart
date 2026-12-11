@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../security/cloudflare_content_scanning.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -14,8 +15,6 @@ const Set<String> _cloudflareContentScanningSensitive = <String>{};
 /// - `Account WAF Read` - `Account WAF Write` - `Zone WAF Read` - `Zone WAF
 /// Write`
 final class DataCloudflareContentScanning extends Data {
-  static const String tfType = 'cloudflare_content_scanning';
-
   DataCloudflareContentScanning(
     super.localName, {
     RefTo<CloudflareZone>? zoneId,
@@ -27,13 +26,15 @@ final class DataCloudflareContentScanning extends Data {
          argMap: {'zone_id': ?zoneId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_content_scanning';
+
   @override
   Set<String> get sensitiveFields => _cloudflareContentScanningSensitive;
 
   /// A reference to the `cloudflare_content_scanning` this data source reads, for
   /// arguments typed `RefTo<CloudflareContentScanning>`.
   RefTo<CloudflareContentScanning> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareContentScanning>();
 
   /// Reference to `modified` attribute.
   TfRef<String> get modified => TfRef.attribute<String>(this, 'modified');

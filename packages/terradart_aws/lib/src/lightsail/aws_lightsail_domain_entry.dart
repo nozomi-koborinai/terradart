@@ -36,8 +36,6 @@ extension type const LightsailDomainEntryType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_lightsail_domain_entry`.
 final class AwsLightsailDomainEntry extends Resource {
-  static const String tfType = 'aws_lightsail_domain_entry';
-
   AwsLightsailDomainEntry(
     super.localName, {
     required TfArg<String> domainName,
@@ -61,6 +59,8 @@ final class AwsLightsailDomainEntry extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'aws_lightsail_domain_entry';
 
   @override
   Set<String> get sensitiveFields => _awsLightsailDomainEntrySensitive;

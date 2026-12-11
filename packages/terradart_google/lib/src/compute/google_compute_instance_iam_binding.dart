@@ -41,8 +41,6 @@ final class ComputeInstanceIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleComputeInstanceIamMember] for additive grants.
 final class GoogleComputeInstanceIamBinding extends Resource {
-  static const String tfType = 'google_compute_instance_iam_binding';
-
   GoogleComputeInstanceIamBinding(
     super.localName, {
     required RefTo<GoogleComputeInstance> instance,
@@ -67,6 +65,8 @@ final class GoogleComputeInstanceIamBinding extends Resource {
            'project': ?(project ?? instance.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_compute_instance_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleComputeInstanceIamBindingSensitive;

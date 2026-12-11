@@ -7,8 +7,6 @@ const Set<String> _awsOdbDbNodesSensitive = <String>{};
 
 /// Factory wrapper for `aws_odb_db_nodes`.
 final class DataAwsOdbDbNodes extends Data {
-  static const String tfType = 'aws_odb_db_nodes';
-
   DataAwsOdbDbNodes(
     super.localName, {
     required TfArg<String> cloudVmClusterId,
@@ -20,6 +18,8 @@ final class DataAwsOdbDbNodes extends Data {
          terraformType: tfType,
          argMap: {'cloud_vm_cluster_id': cloudVmClusterId, 'region': ?region},
        );
+
+  static const String tfType = 'aws_odb_db_nodes';
 
   @override
   Set<String> get sensitiveFields => _awsOdbDbNodesSensitive;

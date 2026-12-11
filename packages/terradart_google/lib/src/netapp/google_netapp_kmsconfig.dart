@@ -21,8 +21,6 @@ const Set<String> _googleNetappKmsconfigSensitive = <String>{};
 /// live under Cloud KMS, not NetApp — deferred with the never_apply pool
 /// Wave (no apply-smoke quickstart).
 final class GoogleNetappKmsconfig extends Resource {
-  static const String tfType = 'google_netapp_kmsconfig';
-
   GoogleNetappKmsconfig(
     super.localName, {
     required TfArg<String> name,
@@ -48,6 +46,8 @@ final class GoogleNetappKmsconfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_netapp_kmsconfig';
 
   @override
   Set<String> get sensitiveFields => _googleNetappKmsconfigSensitive;

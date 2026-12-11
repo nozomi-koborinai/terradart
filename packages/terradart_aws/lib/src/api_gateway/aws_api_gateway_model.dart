@@ -7,8 +7,6 @@ const Set<String> _awsApiGatewayModelSensitive = <String>{};
 
 /// Factory wrapper for `aws_api_gateway_model`.
 final class AwsApiGatewayModel extends Resource {
-  static const String tfType = 'aws_api_gateway_model';
-
   AwsApiGatewayModel(
     super.localName, {
     required TfArg<String> contentType,
@@ -32,6 +30,8 @@ final class AwsApiGatewayModel extends Resource {
            'schema': ?schema,
          },
        );
+
+  static const String tfType = 'aws_api_gateway_model';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewayModelSensitive;

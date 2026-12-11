@@ -34,8 +34,6 @@ final class DatazoneFormTypeModel {
 
 /// Factory wrapper for `aws_datazone_form_type`.
 final class AwsDatazoneFormType extends Resource {
-  static const String tfType = 'aws_datazone_form_type';
-
   AwsDatazoneFormType(
     super.localName, {
     TfArg<String>? description,
@@ -62,6 +60,8 @@ final class AwsDatazoneFormType extends Resource {
              'model': TfArg.literal([for (final e in model) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_datazone_form_type';
 
   @override
   Set<String> get sensitiveFields => _awsDatazoneFormTypeSensitive;

@@ -9,8 +9,6 @@ const Set<String> _azurermFunctionAppHybridConnectionSensitive = <String>{
 
 /// Factory wrapper for `azurerm_function_app_hybrid_connection`.
 final class AzurermFunctionAppHybridConnection extends Resource {
-  static const String tfType = 'azurerm_function_app_hybrid_connection';
-
   AzurermFunctionAppHybridConnection(
     super.localName, {
     required TfArg<String> functionAppId,
@@ -32,6 +30,8 @@ final class AzurermFunctionAppHybridConnection extends Resource {
            'send_key_name': ?sendKeyName,
          },
        );
+
+  static const String tfType = 'azurerm_function_app_hybrid_connection';
 
   @override
   Set<String> get sensitiveFields =>

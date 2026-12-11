@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dev_center/azurerm_dev_center_dev_box_definition.dart';
 
 /// Sensitive field paths for `azurerm_dev_center_dev_box_definition`.
@@ -8,8 +9,6 @@ const Set<String> _azurermDevCenterDevBoxDefinitionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_dev_center_dev_box_definition`.
 final class DataAzurermDevCenterDevBoxDefinition extends Data {
-  static const String tfType = 'azurerm_dev_center_dev_box_definition';
-
   DataAzurermDevCenterDevBoxDefinition(
     super.localName, {
     required TfArg<String> devCenterId,
@@ -22,13 +21,15 @@ final class DataAzurermDevCenterDevBoxDefinition extends Data {
          argMap: {'dev_center_id': devCenterId, 'name': name},
        );
 
+  static const String tfType = 'azurerm_dev_center_dev_box_definition';
+
   @override
   Set<String> get sensitiveFields => _azurermDevCenterDevBoxDefinitionSensitive;
 
   /// A reference to the `azurerm_dev_center_dev_box_definition` this data source reads, for
   /// arguments typed `RefTo<AzurermDevCenterDevBoxDefinition>`.
   RefTo<AzurermDevCenterDevBoxDefinition> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermDevCenterDevBoxDefinition>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

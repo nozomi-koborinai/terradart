@@ -43,8 +43,6 @@ extension type const LogicAppIntegrationAccountMapType._(TfArg<String> _)
 ///
 /// Manages a Logic App Integration Account Map.
 final class AzurermLogicAppIntegrationAccountMap extends Resource {
-  static const String tfType = 'azurerm_logic_app_integration_account_map';
-
   AzurermLogicAppIntegrationAccountMap(
     super.localName, {
     required TfArg<String> content,
@@ -68,6 +66,8 @@ final class AzurermLogicAppIntegrationAccountMap extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_logic_app_integration_account_map';
 
   @override
   Set<String> get sensitiveFields =>

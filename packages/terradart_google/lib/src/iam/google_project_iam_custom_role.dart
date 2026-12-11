@@ -64,8 +64,6 @@ extension type const CustomRoleStage._(TfArg<String> _)
 /// requires destroying and recreating the role, which detaches every
 /// existing IAM binding that referenced it.
 final class GoogleProjectIamCustomRole extends Resource {
-  static const String tfType = 'google_project_iam_custom_role';
-
   GoogleProjectIamCustomRole(
     super.localName, {
     required TfArg<String> roleId,
@@ -91,6 +89,8 @@ final class GoogleProjectIamCustomRole extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_project_iam_custom_role';
 
   @override
   Set<String> get sensitiveFields => _googleProjectIamCustomRoleSensitive;

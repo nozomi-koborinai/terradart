@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../opensearchserverless/aws_opensearchserverless_security_config.dart';
 
 /// Sensitive field paths for `aws_opensearchserverless_security_config`.
@@ -39,8 +40,6 @@ final class DataOpensearchserverlessSecurityConfigSamlOptions {
 
 /// Factory wrapper for `aws_opensearchserverless_security_config`.
 final class DataAwsOpensearchserverlessSecurityConfig extends Data {
-  static const String tfType = 'aws_opensearchserverless_security_config';
-
   DataAwsOpensearchserverlessSecurityConfig(
     super.localName, {
     required TfArg<String> id,
@@ -73,6 +72,8 @@ final class DataAwsOpensearchserverlessSecurityConfig extends Data {
          },
        );
 
+  static const String tfType = 'aws_opensearchserverless_security_config';
+
   @override
   Set<String> get sensitiveFields =>
       _awsOpensearchserverlessSecurityConfigSensitive;
@@ -80,7 +81,7 @@ final class DataAwsOpensearchserverlessSecurityConfig extends Data {
   /// A reference to the `aws_opensearchserverless_security_config` this data source reads, for
   /// arguments typed `RefTo<AwsOpensearchserverlessSecurityConfig>`.
   RefTo<AwsOpensearchserverlessSecurityConfig> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsOpensearchserverlessSecurityConfig>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

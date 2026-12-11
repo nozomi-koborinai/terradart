@@ -9,9 +9,6 @@ const Set<String> _azurermArcMachineAutomanageConfigurationAssignmentSensitive =
 /// Factory wrapper for `azurerm_arc_machine_automanage_configuration_assignment`.
 final class AzurermArcMachineAutomanageConfigurationAssignment
     extends Resource {
-  static const String tfType =
-      'azurerm_arc_machine_automanage_configuration_assignment';
-
   AzurermArcMachineAutomanageConfigurationAssignment(
     super.localName, {
     required TfArg<String> arcMachineId,
@@ -27,6 +24,9 @@ final class AzurermArcMachineAutomanageConfigurationAssignment
            'configuration_id': configurationId,
          },
        );
+
+  static const String tfType =
+      'azurerm_arc_machine_automanage_configuration_assignment';
 
   @override
   Set<String> get sensitiveFields =>

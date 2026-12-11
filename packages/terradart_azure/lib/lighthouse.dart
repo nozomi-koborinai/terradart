@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/lighthouse/azurerm_lighthouse_assignment.dart'
     show AzurermLighthouseAssignment;
 export 'src/lighthouse/azurerm_lighthouse_definition.dart'

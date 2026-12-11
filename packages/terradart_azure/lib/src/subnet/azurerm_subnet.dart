@@ -579,8 +579,6 @@ final class SubnetServiceEndpoint {
 /// Manages a subnet. Subnets represent network segments within the IP space
 /// defined by the Virtual Network.
 final class AzurermSubnet extends Resource {
-  static const String tfType = 'azurerm_subnet';
-
   AzurermSubnet(
     super.localName, {
     required SubnetAddressing addressing,
@@ -630,6 +628,8 @@ final class AzurermSubnet extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_subnet';
 
   @override
   Set<String> get sensitiveFields => _azurermSubnetSensitive;

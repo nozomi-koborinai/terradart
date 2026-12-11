@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../sites/appwrite_site.dart';
+
 import '../project/appwrite_project.dart' show AppwriteProject;
+import '../sites/appwrite_site.dart';
 
 /// Sensitive field paths for `appwrite_site`.
 const Set<String> _appwriteSiteSensitive = <String>{};
@@ -11,8 +12,6 @@ const Set<String> _appwriteSiteSensitive = <String>{};
 ///
 /// Fetches an Appwrite site by ID.
 final class DataAppwriteSite extends Data {
-  static const String tfType = 'appwrite_site';
-
   DataAppwriteSite(
     super.localName, {
     required TfArg<String> id,
@@ -25,13 +24,14 @@ final class DataAppwriteSite extends Data {
          argMap: {'id': id, 'project_id': ?projectId?.encodeAs('id')},
        );
 
+  static const String tfType = 'appwrite_site';
+
   @override
   Set<String> get sensitiveFields => _appwriteSiteSensitive;
 
   /// A reference to the `appwrite_site` this data source reads, for
   /// arguments typed `RefTo<AppwriteSite>`.
-  RefTo<AppwriteSite> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AppwriteSite> get ref => refAs<AppwriteSite>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

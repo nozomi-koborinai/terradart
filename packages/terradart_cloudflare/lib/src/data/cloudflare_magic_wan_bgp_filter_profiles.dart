@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_magic_wan_bgp_filter_profiles`.
@@ -8,8 +9,6 @@ const Set<String> _cloudflareMagicWanBgpFilterProfilesSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_magic_wan_bgp_filter_profiles`.
 final class DataCloudflareMagicWanBgpFilterProfiles extends Data {
-  static const String tfType = 'cloudflare_magic_wan_bgp_filter_profiles';
-
   DataCloudflareMagicWanBgpFilterProfiles(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -24,6 +23,8 @@ final class DataCloudflareMagicWanBgpFilterProfiles extends Data {
            'max_items': ?maxItems,
          },
        );
+
+  static const String tfType = 'cloudflare_magic_wan_bgp_filter_profiles';
 
   @override
   Set<String> get sensitiveFields =>

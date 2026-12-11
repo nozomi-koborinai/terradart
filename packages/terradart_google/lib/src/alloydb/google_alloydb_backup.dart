@@ -73,8 +73,6 @@ final class AlloydbBackupEncryptionConfig {
 /// );
 /// ```
 final class GoogleAlloydbBackup extends Resource {
-  static const String tfType = 'google_alloydb_backup';
-
   GoogleAlloydbBackup(
     super.localName, {
     required TfArg<String> backupId,
@@ -107,6 +105,8 @@ final class GoogleAlloydbBackup extends Resource {
              'encryption_config': TfArg.literal(encryptionConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_alloydb_backup';
 
   @override
   Set<String> get sensitiveFields => _googleAlloydbBackupSensitive;

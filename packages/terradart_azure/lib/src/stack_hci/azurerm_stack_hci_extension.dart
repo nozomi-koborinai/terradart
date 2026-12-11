@@ -9,8 +9,6 @@ const Set<String> _azurermStackHciExtensionSensitive = <String>{
 
 /// Factory wrapper for `azurerm_stack_hci_extension`.
 final class AzurermStackHciExtension extends Resource {
-  static const String tfType = 'azurerm_stack_hci_extension';
-
   AzurermStackHciExtension(
     super.localName, {
     required TfArg<String> arcSettingId,
@@ -41,6 +39,8 @@ final class AzurermStackHciExtension extends Resource {
            'type_handler_version': ?typeHandlerVersion,
          },
        );
+
+  static const String tfType = 'azurerm_stack_hci_extension';
 
   @override
   Set<String> get sensitiveFields => _azurermStackHciExtensionSensitive;

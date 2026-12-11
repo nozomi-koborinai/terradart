@@ -17,9 +17,6 @@ const Set<String> _googleAccessContextManagerAccessPolicyIamPolicySensitive =
 /// [GoogleAccessContextManagerAccessPolicyIamMember] for single-principal
 /// grants.
 final class GoogleAccessContextManagerAccessPolicyIamPolicy extends Resource {
-  static const String tfType =
-      'google_access_context_manager_access_policy_iam_policy';
-
   GoogleAccessContextManagerAccessPolicyIamPolicy(
     super.localName, {
     required RefTo<GoogleAccessContextManagerAccessPolicy> accessPolicy,
@@ -35,6 +32,9 @@ final class GoogleAccessContextManagerAccessPolicyIamPolicy extends Resource {
            'policy_data': policyData,
          },
        );
+
+  static const String tfType =
+      'google_access_context_manager_access_policy_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

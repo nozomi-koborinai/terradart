@@ -178,8 +178,6 @@ final class BigtableInstanceAutoscalingConfig {
 /// );
 /// ```
 final class GoogleBigtableInstance extends Resource {
-  static const String tfType = 'google_bigtable_instance';
-
   GoogleBigtableInstance(
     super.localName, {
     required TfArg<String> name,
@@ -214,6 +212,8 @@ final class GoogleBigtableInstance extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'google_bigtable_instance';
 
   @override
   Set<String> get sensitiveFields => _googleBigtableInstanceSensitive;

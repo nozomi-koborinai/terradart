@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cdn/azurerm_cdn_frontdoor_origin_group.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermCdnFrontdoorOriginGroupSensitive = <String>{};
 /// Use this data source to access information about an existing Front Door
 /// (standard/premium) Origin Group.
 final class DataAzurermCdnFrontdoorOriginGroup extends Data {
-  static const String tfType = 'azurerm_cdn_frontdoor_origin_group';
-
   DataAzurermCdnFrontdoorOriginGroup(
     super.localName, {
     required TfArg<String> name,
@@ -31,13 +30,15 @@ final class DataAzurermCdnFrontdoorOriginGroup extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_cdn_frontdoor_origin_group';
+
   @override
   Set<String> get sensitiveFields => _azurermCdnFrontdoorOriginGroupSensitive;
 
   /// A reference to the `azurerm_cdn_frontdoor_origin_group` this data source reads, for
   /// arguments typed `RefTo<AzurermCdnFrontdoorOriginGroup>`.
   RefTo<AzurermCdnFrontdoorOriginGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermCdnFrontdoorOriginGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

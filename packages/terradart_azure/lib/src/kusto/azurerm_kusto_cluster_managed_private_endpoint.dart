@@ -12,8 +12,6 @@ const Set<String> _azurermKustoClusterManagedPrivateEndpointSensitive =
 ///
 /// Manages a Managed Private Endpoint for a Kusto Cluster.
 final class AzurermKustoClusterManagedPrivateEndpoint extends Resource {
-  static const String tfType = 'azurerm_kusto_cluster_managed_private_endpoint';
-
   AzurermKustoClusterManagedPrivateEndpoint(
     super.localName, {
     required TfArg<String> clusterName,
@@ -39,6 +37,8 @@ final class AzurermKustoClusterManagedPrivateEndpoint extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_kusto_cluster_managed_private_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

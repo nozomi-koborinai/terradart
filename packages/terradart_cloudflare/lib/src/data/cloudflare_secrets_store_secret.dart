@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../secrets/cloudflare_secrets_store_secret.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../secrets/cloudflare_secrets_store_secret.dart';
 
 /// Sensitive field paths for `cloudflare_secrets_store_secret`.
 const Set<String> _cloudflareSecretsStoreSecretSensitive = <String>{};
@@ -83,8 +84,6 @@ extension type const DataSecretsStoreSecretOrder._(TfArg<String> _)
 ///
 /// - `Secrets Store Read` - `Secrets Store Write`
 final class DataCloudflareSecretsStoreSecret extends Data {
-  static const String tfType = 'cloudflare_secrets_store_secret';
-
   DataCloudflareSecretsStoreSecret(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -104,13 +103,15 @@ final class DataCloudflareSecretsStoreSecret extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_secrets_store_secret';
+
   @override
   Set<String> get sensitiveFields => _cloudflareSecretsStoreSecretSensitive;
 
   /// A reference to the `cloudflare_secrets_store_secret` this data source reads, for
   /// arguments typed `RefTo<CloudflareSecretsStoreSecret>`.
   RefTo<CloudflareSecretsStoreSecret> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareSecretsStoreSecret>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

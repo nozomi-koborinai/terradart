@@ -45,8 +45,6 @@ final class DataprocGdcApplicationEnvironmentSparkApplicationEnvironmentConfig {
 ///
 /// Enable `dataprocgdc.googleapis.com` before apply.
 final class GoogleDataprocGdcApplicationEnvironment extends Resource {
-  static const String tfType = 'google_dataproc_gdc_application_environment';
-
   GoogleDataprocGdcApplicationEnvironment(
     super.localName, {
     required TfArg<String> location,
@@ -82,6 +80,8 @@ final class GoogleDataprocGdcApplicationEnvironment extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataproc_gdc_application_environment';
 
   @override
   Set<String> get sensitiveFields =>

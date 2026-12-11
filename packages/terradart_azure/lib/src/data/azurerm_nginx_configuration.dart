@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../nginx/azurerm_nginx_configuration.dart';
 
 /// Sensitive field paths for `azurerm_nginx_configuration`.
@@ -8,8 +9,6 @@ const Set<String> _azurermNginxConfigurationSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_nginx_configuration`.
 final class DataAzurermNginxConfiguration extends Data {
-  static const String tfType = 'azurerm_nginx_configuration';
-
   DataAzurermNginxConfiguration(
     super.localName, {
     required TfArg<String> nginxDeploymentId,
@@ -21,13 +20,15 @@ final class DataAzurermNginxConfiguration extends Data {
          argMap: {'nginx_deployment_id': nginxDeploymentId},
        );
 
+  static const String tfType = 'azurerm_nginx_configuration';
+
   @override
   Set<String> get sensitiveFields => _azurermNginxConfigurationSensitive;
 
   /// A reference to the `azurerm_nginx_configuration` this data source reads, for
   /// arguments typed `RefTo<AzurermNginxConfiguration>`.
   RefTo<AzurermNginxConfiguration> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermNginxConfiguration>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

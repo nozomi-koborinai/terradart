@@ -44,8 +44,6 @@ extension type const PostgresqlBackupStorageProvider._(TfArg<String> _)
 /// [accessKey] / [secretKey] take a [Sensitive] value (for example, a
 /// handle returned by [Stack.variable]).
 final class AppwritePostgresqlBackupStorage extends Resource {
-  static const String tfType = 'appwrite_postgresql_backup_storage';
-
   AppwritePostgresqlBackupStorage(
     super.localName, {
     required Sensitive<String> accessKey,
@@ -75,6 +73,8 @@ final class AppwritePostgresqlBackupStorage extends Resource {
            'storage_provider': storageProvider,
          },
        );
+
+  static const String tfType = 'appwrite_postgresql_backup_storage';
 
   @override
   Set<String> get sensitiveFields => _appwritePostgresqlBackupStorageSensitive;

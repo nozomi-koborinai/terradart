@@ -36,8 +36,6 @@ const Set<String> _googleContactCenterInsightsEncryptionSpecSensitive =
 /// );
 /// ```
 final class GoogleContactCenterInsightsEncryptionSpec extends Resource {
-  static const String tfType = 'google_contact_center_insights_encryption_spec';
-
   GoogleContactCenterInsightsEncryptionSpec(
     super.localName, {
     required TfArg<String> location,
@@ -55,6 +53,8 @@ final class GoogleContactCenterInsightsEncryptionSpec extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_contact_center_insights_encryption_spec';
 
   @override
   Set<String> get sensitiveFields =>

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../documentsdb/appwrite_documentsdb.dart';
 import '../project/appwrite_project.dart' show AppwriteProject;
 
@@ -11,8 +12,6 @@ const Set<String> _appwriteDocumentsdbSensitive = <String>{};
 ///
 /// Fetches an Appwrite DocumentsDB database by ID.
 final class DataAppwriteDocumentsdb extends Data {
-  static const String tfType = 'appwrite_documentsdb';
-
   DataAppwriteDocumentsdb(
     super.localName, {
     required TfArg<String> id,
@@ -25,13 +24,14 @@ final class DataAppwriteDocumentsdb extends Data {
          argMap: {'id': id, 'project_id': ?projectId?.encodeAs('id')},
        );
 
+  static const String tfType = 'appwrite_documentsdb';
+
   @override
   Set<String> get sensitiveFields => _appwriteDocumentsdbSensitive;
 
   /// A reference to the `appwrite_documentsdb` this data source reads, for
   /// arguments typed `RefTo<AppwriteDocumentsdb>`.
-  RefTo<AppwriteDocumentsdb> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AppwriteDocumentsdb> get ref => refAs<AppwriteDocumentsdb>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

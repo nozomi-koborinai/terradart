@@ -5,8 +5,11 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/google_firestore_document.dart'
     show DataGoogleFirestoreDocument;
+export 'src/firestore/firestore_fields.dart'
+    show FirestoreFields, FirestoreReference, FirestoreGeoPoint;
 export 'src/firestore/google_firestore_backup_schedule.dart'
     show
         BackupDayOfWeek,
@@ -67,5 +70,3 @@ export 'src/firestore/google_firestore_index.dart'
         GoogleFirestoreIndex;
 export 'src/firestore/google_firestore_user_creds.dart'
     show GoogleFirestoreUserCreds;
-export 'src/firestore/firestore_fields.dart'
-    show FirestoreFields, FirestoreReference, FirestoreGeoPoint;

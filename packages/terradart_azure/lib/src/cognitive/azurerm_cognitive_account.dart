@@ -379,8 +379,6 @@ final class CognitiveAccountStorage {
 ///
 /// Manages a Cognitive Services Account.
 final class AzurermCognitiveAccount extends Resource {
-  static const String tfType = 'azurerm_cognitive_account';
-
   AzurermCognitiveAccount(
     super.localName, {
     TfArg<String>? customQuestionAnsweringSearchServiceId,
@@ -449,6 +447,8 @@ final class AzurermCognitiveAccount extends Resource {
              'storage': TfArg.literal([for (final e in storage) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_cognitive_account';
 
   @override
   Set<String> get sensitiveFields => _azurermCognitiveAccountSensitive;

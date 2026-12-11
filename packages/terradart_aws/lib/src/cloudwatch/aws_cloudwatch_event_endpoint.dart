@@ -109,8 +109,6 @@ final class CloudwatchEventEndpointSecondary {
 
 /// Factory wrapper for `aws_cloudwatch_event_endpoint`.
 final class AwsCloudwatchEventEndpoint extends Resource {
-  static const String tfType = 'aws_cloudwatch_event_endpoint';
-
   AwsCloudwatchEventEndpoint(
     super.localName, {
     TfArg<String>? description,
@@ -137,6 +135,8 @@ final class AwsCloudwatchEventEndpoint extends Resource {
            'routing_config': TfArg.literal(routingConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_event_endpoint';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchEventEndpointSensitive;

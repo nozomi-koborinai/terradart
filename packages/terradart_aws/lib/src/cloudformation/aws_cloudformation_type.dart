@@ -46,8 +46,6 @@ final class CloudformationTypeLoggingConfig {
 
 /// Factory wrapper for `aws_cloudformation_type`.
 final class AwsCloudformationType extends Resource {
-  static const String tfType = 'aws_cloudformation_type';
-
   AwsCloudformationType(
     super.localName, {
     RefTo<AwsIamRole>? executionRoleArn,
@@ -72,6 +70,8 @@ final class AwsCloudformationType extends Resource {
              'logging_config': TfArg.literal(loggingConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_cloudformation_type';
 
   @override
   Set<String> get sensitiveFields => _awsCloudformationTypeSensitive;

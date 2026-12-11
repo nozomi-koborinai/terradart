@@ -7,8 +7,6 @@ const Set<String> _azurermAdvisorSuppressionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_advisor_suppression`.
 final class AzurermAdvisorSuppression extends Resource {
-  static const String tfType = 'azurerm_advisor_suppression';
-
   AzurermAdvisorSuppression(
     super.localName, {
     required TfArg<String> name,
@@ -28,6 +26,8 @@ final class AzurermAdvisorSuppression extends Resource {
            'ttl': ?ttl,
          },
        );
+
+  static const String tfType = 'azurerm_advisor_suppression';
 
   @override
   Set<String> get sensitiveFields => _azurermAdvisorSuppressionSensitive;

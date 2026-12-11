@@ -28,8 +28,6 @@ final class CognitoResourceServerScope {
 
 /// Factory wrapper for `aws_cognito_resource_server`.
 final class AwsCognitoResourceServer extends Resource {
-  static const String tfType = 'aws_cognito_resource_server';
-
   AwsCognitoResourceServer(
     super.localName, {
     required TfArg<String> identifier,
@@ -52,6 +50,8 @@ final class AwsCognitoResourceServer extends Resource {
              'scope': TfArg.literal([for (final e in scope) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_cognito_resource_server';
 
   @override
   Set<String> get sensitiveFields => _awsCognitoResourceServerSensitive;

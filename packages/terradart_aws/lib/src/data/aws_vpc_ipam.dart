@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_vpc_ipam.dart';
 
 /// Sensitive field paths for `aws_vpc_ipam`.
@@ -8,8 +9,6 @@ const Set<String> _awsVpcIpamSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpc_ipam`.
 final class DataAwsVpcIpam extends Data {
-  static const String tfType = 'aws_vpc_ipam';
-
   DataAwsVpcIpam(
     super.localName, {
     required TfArg<String> id,
@@ -19,13 +18,14 @@ final class DataAwsVpcIpam extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'id': id, 'region': ?region});
 
+  static const String tfType = 'aws_vpc_ipam';
+
   @override
   Set<String> get sensitiveFields => _awsVpcIpamSensitive;
 
   /// A reference to the `aws_vpc_ipam` this data source reads, for
   /// arguments typed `RefTo<AwsVpcIpam>`.
-  RefTo<AwsVpcIpam> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsVpcIpam> get ref => refAs<AwsVpcIpam>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../fsx/aws_fsx_ontap_storage_virtual_machine.dart';
 
 /// Sensitive field paths for `aws_fsx_ontap_storage_virtual_machine`.
@@ -29,8 +30,6 @@ final class DataFsxOntapStorageVirtualMachineFilter {
 
 /// Factory wrapper for `aws_fsx_ontap_storage_virtual_machine`.
 final class DataAwsFsxOntapStorageVirtualMachine extends Data {
-  static const String tfType = 'aws_fsx_ontap_storage_virtual_machine';
-
   DataAwsFsxOntapStorageVirtualMachine(
     super.localName, {
     TfArg<String>? region,
@@ -49,13 +48,15 @@ final class DataAwsFsxOntapStorageVirtualMachine extends Data {
          },
        );
 
+  static const String tfType = 'aws_fsx_ontap_storage_virtual_machine';
+
   @override
   Set<String> get sensitiveFields => _awsFsxOntapStorageVirtualMachineSensitive;
 
   /// A reference to the `aws_fsx_ontap_storage_virtual_machine` this data source reads, for
   /// arguments typed `RefTo<AwsFsxOntapStorageVirtualMachine>`.
   RefTo<AwsFsxOntapStorageVirtualMachine> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsFsxOntapStorageVirtualMachine>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

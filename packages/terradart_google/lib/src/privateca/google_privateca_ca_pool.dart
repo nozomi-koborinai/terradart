@@ -729,8 +729,6 @@ extension type const PrivatecaCaPoolEncodingFormat._(TfArg<String> _)
 /// );
 /// ```
 final class GooglePrivatecaCaPool extends Resource {
-  static const String tfType = 'google_privateca_ca_pool';
-
   GooglePrivatecaCaPool(
     super.localName, {
     required TfArg<String> name,
@@ -763,6 +761,8 @@ final class GooglePrivatecaCaPool extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_privateca_ca_pool';
 
   @override
   Set<String> get sensitiveFields => _googlePrivatecaCaPoolSensitive;

@@ -14,8 +14,6 @@ const Set<String> _azurermRelayNamespaceAuthorizationRuleSensitive = <String>{
 
 /// Factory wrapper for `azurerm_relay_namespace_authorization_rule`.
 final class AzurermRelayNamespaceAuthorizationRule extends Resource {
-  static const String tfType = 'azurerm_relay_namespace_authorization_rule';
-
   AzurermRelayNamespaceAuthorizationRule(
     super.localName, {
     TfArg<bool>? listen,
@@ -39,6 +37,8 @@ final class AzurermRelayNamespaceAuthorizationRule extends Resource {
            'send': ?send,
          },
        );
+
+  static const String tfType = 'azurerm_relay_namespace_authorization_rule';
 
   @override
   Set<String> get sensitiveFields =>

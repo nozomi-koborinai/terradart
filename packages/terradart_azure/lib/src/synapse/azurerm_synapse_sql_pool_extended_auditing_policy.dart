@@ -10,9 +10,6 @@ const Set<String> _azurermSynapseSqlPoolExtendedAuditingPolicySensitive =
 ///
 /// Manages a Synapse SQL Pool Extended Auditing Policy.
 final class AzurermSynapseSqlPoolExtendedAuditingPolicy extends Resource {
-  static const String tfType =
-      'azurerm_synapse_sql_pool_extended_auditing_policy';
-
   AzurermSynapseSqlPoolExtendedAuditingPolicy(
     super.localName, {
     TfArg<bool>? logMonitoringEnabled,
@@ -37,6 +34,9 @@ final class AzurermSynapseSqlPoolExtendedAuditingPolicy extends Resource {
            'storage_endpoint': ?storageEndpoint,
          },
        );
+
+  static const String tfType =
+      'azurerm_synapse_sql_pool_extended_auditing_policy';
 
   @override
   Set<String> get sensitiveFields =>

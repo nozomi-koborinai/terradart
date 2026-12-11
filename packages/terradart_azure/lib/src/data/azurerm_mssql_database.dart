@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../mssql/azurerm_mssql_database.dart';
 
 /// Sensitive field paths for `azurerm_mssql_database`.
@@ -10,8 +11,6 @@ const Set<String> _azurermMssqlDatabaseSensitive = <String>{};
 ///
 /// Use this data source to access information about an existing SQL database.
 final class DataAzurermMssqlDatabase extends Data {
-  static const String tfType = 'azurerm_mssql_database';
-
   DataAzurermMssqlDatabase(
     super.localName, {
     required TfArg<String> name,
@@ -24,13 +23,14 @@ final class DataAzurermMssqlDatabase extends Data {
          argMap: {'name': name, 'server_id': serverId},
        );
 
+  static const String tfType = 'azurerm_mssql_database';
+
   @override
   Set<String> get sensitiveFields => _azurermMssqlDatabaseSensitive;
 
   /// A reference to the `azurerm_mssql_database` this data source reads, for
   /// arguments typed `RefTo<AzurermMssqlDatabase>`.
-  RefTo<AzurermMssqlDatabase> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermMssqlDatabase> get ref => refAs<AzurermMssqlDatabase>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

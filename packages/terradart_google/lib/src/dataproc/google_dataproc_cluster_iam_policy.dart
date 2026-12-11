@@ -16,8 +16,6 @@ const Set<String> _googleDataprocClusterIamPolicySensitive = <String>{};
 /// Deferred with the never_apply Dataproc cluster (no apply-smoke
 /// quickstart).
 final class GoogleDataprocClusterIamPolicy extends Resource {
-  static const String tfType = 'google_dataproc_cluster_iam_policy';
-
   GoogleDataprocClusterIamPolicy(
     super.localName, {
     required RefTo<GoogleDataprocCluster> cluster,
@@ -37,6 +35,8 @@ final class GoogleDataprocClusterIamPolicy extends Resource {
            'project': ?(project ?? cluster.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataproc_cluster_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleDataprocClusterIamPolicySensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../logic/azurerm_api_connection.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermApiConnectionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_api_connection`.
 final class DataAzurermApiConnection extends Data {
-  static const String tfType = 'azurerm_api_connection';
-
   DataAzurermApiConnection(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,14 @@ final class DataAzurermApiConnection extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_api_connection';
+
   @override
   Set<String> get sensitiveFields => _azurermApiConnectionSensitive;
 
   /// A reference to the `azurerm_api_connection` this data source reads, for
   /// arguments typed `RefTo<AzurermApiConnection>`.
-  RefTo<AzurermApiConnection> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermApiConnection> get ref => refAs<AzurermApiConnection>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

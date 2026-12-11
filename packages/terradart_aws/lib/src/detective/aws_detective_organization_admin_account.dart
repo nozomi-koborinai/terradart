@@ -7,8 +7,6 @@ const Set<String> _awsDetectiveOrganizationAdminAccountSensitive = <String>{};
 
 /// Factory wrapper for `aws_detective_organization_admin_account`.
 final class AwsDetectiveOrganizationAdminAccount extends Resource {
-  static const String tfType = 'aws_detective_organization_admin_account';
-
   AwsDetectiveOrganizationAdminAccount(
     super.localName, {
     required TfArg<String> accountId,
@@ -21,6 +19,8 @@ final class AwsDetectiveOrganizationAdminAccount extends Resource {
          terraformType: tfType,
          argMap: {'account_id': accountId, 'region': ?region},
        );
+
+  static const String tfType = 'aws_detective_organization_admin_account';
 
   @override
   Set<String> get sensitiveFields =>

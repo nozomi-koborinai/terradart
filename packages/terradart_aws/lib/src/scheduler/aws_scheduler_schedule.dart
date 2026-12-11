@@ -568,8 +568,6 @@ final class SchedulerScheduleSqsParameters {
 
 /// Factory wrapper for `aws_scheduler_schedule`.
 final class AwsSchedulerSchedule extends Resource {
-  static const String tfType = 'aws_scheduler_schedule';
-
   AwsSchedulerSchedule(
     super.localName, {
     SchedulerScheduleActionAfterCompletion? actionAfterCompletion,
@@ -607,6 +605,8 @@ final class AwsSchedulerSchedule extends Resource {
            'target': TfArg.literal(target.encode()),
          },
        );
+
+  static const String tfType = 'aws_scheduler_schedule';
 
   @override
   Set<String> get sensitiveFields => _awsSchedulerScheduleSensitive;

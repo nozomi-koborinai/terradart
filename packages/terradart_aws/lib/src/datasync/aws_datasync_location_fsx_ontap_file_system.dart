@@ -185,8 +185,6 @@ extension type const DatasyncLocationFsxOntapFileSystemSmbVersion._(
 
 /// Factory wrapper for `aws_datasync_location_fsx_ontap_file_system`.
 final class AwsDatasyncLocationFsxOntapFileSystem extends Resource {
-  static const String tfType = 'aws_datasync_location_fsx_ontap_file_system';
-
   AwsDatasyncLocationFsxOntapFileSystem(
     super.localName, {
     TfArg<String>? region,
@@ -210,6 +208,8 @@ final class AwsDatasyncLocationFsxOntapFileSystem extends Resource {
            'protocol': TfArg.literal(protocol.encode()),
          },
        );
+
+  static const String tfType = 'aws_datasync_location_fsx_ontap_file_system';
 
   @override
   Set<String> get sensitiveFields =>

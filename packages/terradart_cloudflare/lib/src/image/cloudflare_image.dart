@@ -13,8 +13,6 @@ const Set<String> _cloudflareImageSensitive = <String>{};
 ///
 /// - `Images Read` - `Images Write`
 final class CloudflareImage extends Resource {
-  static const String tfType = 'cloudflare_image';
-
   CloudflareImage(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -40,6 +38,8 @@ final class CloudflareImage extends Resource {
            'url': ?url,
          },
        );
+
+  static const String tfType = 'cloudflare_image';
 
   @override
   Set<String> get sensitiveFields => _cloudflareImageSensitive;

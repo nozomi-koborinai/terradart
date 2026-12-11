@@ -108,8 +108,6 @@ extension type const KmsKeyUsage._(TfArg<String> _) implements TfArg<String> {
 
 /// Factory wrapper for `aws_kms_key`.
 final class AwsKmsKey extends Resource {
-  static const String tfType = 'aws_kms_key';
-
   AwsKmsKey(
     super.localName, {
     TfArg<bool>? bypassPolicyLockoutSafetyCheck,
@@ -150,6 +148,8 @@ final class AwsKmsKey extends Resource {
            'xks_key_id': ?xksKeyId,
          },
        );
+
+  static const String tfType = 'aws_kms_key';
 
   @override
   Set<String> get sensitiveFields => _awsKmsKeySensitive;

@@ -60,8 +60,6 @@ extension type const NetworkConnectivityRegionalEndpointAccessType._(
 /// );
 /// ```
 final class GoogleNetworkConnectivityRegionalEndpoint extends Resource {
-  static const String tfType = 'google_network_connectivity_regional_endpoint';
-
   GoogleNetworkConnectivityRegionalEndpoint(
     super.localName, {
     required TfArg<String> name,
@@ -93,6 +91,8 @@ final class GoogleNetworkConnectivityRegionalEndpoint extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_connectivity_regional_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

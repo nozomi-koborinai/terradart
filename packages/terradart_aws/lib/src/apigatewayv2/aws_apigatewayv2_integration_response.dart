@@ -34,8 +34,6 @@ extension type const Apigatewayv2IntegrationResponseContentHandlingStrategy._(
 
 /// Factory wrapper for `aws_apigatewayv2_integration_response`.
 final class AwsApigatewayv2IntegrationResponse extends Resource {
-  static const String tfType = 'aws_apigatewayv2_integration_response';
-
   AwsApigatewayv2IntegrationResponse(
     super.localName, {
     required TfArg<String> apiId,
@@ -62,6 +60,8 @@ final class AwsApigatewayv2IntegrationResponse extends Resource {
            'template_selection_expression': ?templateSelectionExpression,
          },
        );
+
+  static const String tfType = 'aws_apigatewayv2_integration_response';
 
   @override
   Set<String> get sensitiveFields =>

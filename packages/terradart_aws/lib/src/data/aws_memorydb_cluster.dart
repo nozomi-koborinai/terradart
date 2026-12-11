@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../memorydb/aws_memorydb_cluster.dart';
 
 /// Sensitive field paths for `aws_memorydb_cluster`.
@@ -8,8 +9,6 @@ const Set<String> _awsMemorydbClusterSensitive = <String>{};
 
 /// Factory wrapper for `aws_memorydb_cluster`.
 final class DataAwsMemorydbCluster extends Data {
-  static const String tfType = 'aws_memorydb_cluster';
-
   DataAwsMemorydbCluster(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsMemorydbCluster extends Data {
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_memorydb_cluster';
+
   @override
   Set<String> get sensitiveFields => _awsMemorydbClusterSensitive;
 
   /// A reference to the `aws_memorydb_cluster` this data source reads, for
   /// arguments typed `RefTo<AwsMemorydbCluster>`.
-  RefTo<AwsMemorydbCluster> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsMemorydbCluster> get ref => refAs<AwsMemorydbCluster>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

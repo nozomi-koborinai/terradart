@@ -7,8 +7,6 @@ const Set<String> _awsS3controlAccessGrantsInstanceSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3control_access_grants_instance`.
 final class AwsS3controlAccessGrantsInstance extends Resource {
-  static const String tfType = 'aws_s3control_access_grants_instance';
-
   AwsS3controlAccessGrantsInstance(
     super.localName, {
     TfArg<String>? accountId,
@@ -28,6 +26,8 @@ final class AwsS3controlAccessGrantsInstance extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_s3control_access_grants_instance';
 
   @override
   Set<String> get sensitiveFields => _awsS3controlAccessGrantsInstanceSensitive;

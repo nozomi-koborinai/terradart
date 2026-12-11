@@ -7,8 +7,6 @@ const Set<String> _awsSchemasDiscovererSensitive = <String>{};
 
 /// Factory wrapper for `aws_schemas_discoverer`.
 final class AwsSchemasDiscoverer extends Resource {
-  static const String tfType = 'aws_schemas_discoverer';
-
   AwsSchemasDiscoverer(
     super.localName, {
     TfArg<String>? description,
@@ -28,6 +26,8 @@ final class AwsSchemasDiscoverer extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_schemas_discoverer';
 
   @override
   Set<String> get sensitiveFields => _awsSchemasDiscovererSensitive;

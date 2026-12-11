@@ -20,8 +20,6 @@ const Set<String> _googleApigeeSharedflowDeploymentSensitive = <String>{};
 /// [GoogleApigeeSharedflow] (environment usage hours **$0.50–$4.70/h**).
 /// Debt-only on `terradart-validate`. **Never** wire into apply-smoke.
 final class GoogleApigeeSharedflowDeployment extends Resource {
-  static const String tfType = 'google_apigee_sharedflow_deployment';
-
   GoogleApigeeSharedflowDeployment(
     super.localName, {
     required TfArg<String> orgId,
@@ -45,6 +43,8 @@ final class GoogleApigeeSharedflowDeployment extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_apigee_sharedflow_deployment';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeSharedflowDeploymentSensitive;

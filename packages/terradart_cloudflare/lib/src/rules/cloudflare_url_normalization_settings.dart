@@ -73,8 +73,6 @@ extension type const UrlNormalizationSettingsType._(TfArg<String> _)
 /// `Zone Transform Rules Read` - `Zone Transform Rules Write` - `Zone WAF Read`
 /// - `Zone WAF Write`
 final class CloudflareUrlNormalizationSettings extends Resource {
-  static const String tfType = 'cloudflare_url_normalization_settings';
-
   CloudflareUrlNormalizationSettings(
     super.localName, {
     required UrlNormalizationSettingsScope scope,
@@ -92,6 +90,8 @@ final class CloudflareUrlNormalizationSettings extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_url_normalization_settings';
 
   @override
   Set<String> get sensitiveFields =>

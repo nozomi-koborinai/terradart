@@ -7,8 +7,6 @@ const Set<String> _awsCloudfrontAnycastIpListSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudfront_anycast_ip_list`.
 final class AwsCloudfrontAnycastIpList extends Resource {
-  static const String tfType = 'aws_cloudfront_anycast_ip_list';
-
   AwsCloudfrontAnycastIpList(
     super.localName, {
     required TfArg<num> ipCount,
@@ -22,6 +20,8 @@ final class AwsCloudfrontAnycastIpList extends Resource {
          terraformType: tfType,
          argMap: {'ip_count': ipCount, 'name': name, 'tags': ?tags},
        );
+
+  static const String tfType = 'aws_cloudfront_anycast_ip_list';
 
   @override
   Set<String> get sensitiveFields => _awsCloudfrontAnycastIpListSensitive;

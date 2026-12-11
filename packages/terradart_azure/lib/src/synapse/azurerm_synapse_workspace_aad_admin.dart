@@ -10,8 +10,6 @@ const Set<String> _azurermSynapseWorkspaceAadAdminSensitive = <String>{};
 /// Manages an Azure Active Directory Administrator setting for a Synapse
 /// Workspace.
 final class AzurermSynapseWorkspaceAadAdmin extends Resource {
-  static const String tfType = 'azurerm_synapse_workspace_aad_admin';
-
   AzurermSynapseWorkspaceAadAdmin(
     super.localName, {
     required TfArg<String> login,
@@ -31,6 +29,8 @@ final class AzurermSynapseWorkspaceAadAdmin extends Resource {
            'tenant_id': tenantId,
          },
        );
+
+  static const String tfType = 'azurerm_synapse_workspace_aad_admin';
 
   @override
   Set<String> get sensitiveFields => _azurermSynapseWorkspaceAadAdminSensitive;

@@ -5,6 +5,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/google_healthcare_consent_store_iam_policy.dart'
     show DataGoogleHealthcareConsentStoreIamPolicy;
 export 'src/data/google_healthcare_dataset_iam_policy.dart'

@@ -77,8 +77,6 @@ final class KeyVaultCertificateIssuerAdmin {
 ///
 /// Manages a Key Vault Certificate Issuer.
 final class AzurermKeyVaultCertificateIssuer extends Resource {
-  static const String tfType = 'azurerm_key_vault_certificate_issuer';
-
   AzurermKeyVaultCertificateIssuer(
     super.localName, {
     TfArg<String>? accountId,
@@ -105,6 +103,8 @@ final class AzurermKeyVaultCertificateIssuer extends Resource {
              'admin': TfArg.literal([for (final e in admin) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_key_vault_certificate_issuer';
 
   @override
   Set<String> get sensitiveFields => _azurermKeyVaultCertificateIssuerSensitive;

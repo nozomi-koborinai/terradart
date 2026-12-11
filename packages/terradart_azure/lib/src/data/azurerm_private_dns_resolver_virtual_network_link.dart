@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../private_dns/azurerm_private_dns_resolver_virtual_network_link.dart';
 
 /// Sensitive field paths for `azurerm_private_dns_resolver_virtual_network_link`.
@@ -9,9 +10,6 @@ const Set<String> _azurermPrivateDnsResolverVirtualNetworkLinkSensitive =
 
 /// Factory wrapper for `azurerm_private_dns_resolver_virtual_network_link`.
 final class DataAzurermPrivateDnsResolverVirtualNetworkLink extends Data {
-  static const String tfType =
-      'azurerm_private_dns_resolver_virtual_network_link';
-
   DataAzurermPrivateDnsResolverVirtualNetworkLink(
     super.localName, {
     required TfArg<String> dnsForwardingRulesetId,
@@ -27,6 +25,9 @@ final class DataAzurermPrivateDnsResolverVirtualNetworkLink extends Data {
          },
        );
 
+  static const String tfType =
+      'azurerm_private_dns_resolver_virtual_network_link';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermPrivateDnsResolverVirtualNetworkLinkSensitive;
@@ -34,7 +35,7 @@ final class DataAzurermPrivateDnsResolverVirtualNetworkLink extends Data {
   /// A reference to the `azurerm_private_dns_resolver_virtual_network_link` this data source reads, for
   /// arguments typed `RefTo<AzurermPrivateDnsResolverVirtualNetworkLink>`.
   RefTo<AzurermPrivateDnsResolverVirtualNetworkLink> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermPrivateDnsResolverVirtualNetworkLink>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

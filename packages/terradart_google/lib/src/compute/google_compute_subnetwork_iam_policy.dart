@@ -14,8 +14,6 @@ const Set<String> _googleComputeSubnetworkIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleComputeSubnetworkIamMember] for single-principal grants.
 final class GoogleComputeSubnetworkIamPolicy extends Resource {
-  static const String tfType = 'google_compute_subnetwork_iam_policy';
-
   GoogleComputeSubnetworkIamPolicy(
     super.localName, {
     required RefTo<GoogleComputeSubnetwork> subnetwork,
@@ -35,6 +33,8 @@ final class GoogleComputeSubnetworkIamPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_subnetwork_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleComputeSubnetworkIamPolicySensitive;

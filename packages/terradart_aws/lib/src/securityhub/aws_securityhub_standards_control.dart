@@ -29,8 +29,6 @@ extension type const SecurityhubStandardsControlStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_securityhub_standards_control`.
 final class AwsSecurityhubStandardsControl extends Resource {
-  static const String tfType = 'aws_securityhub_standards_control';
-
   AwsSecurityhubStandardsControl(
     super.localName, {
     required SecurityhubStandardsControlStatus controlStatus,
@@ -50,6 +48,8 @@ final class AwsSecurityhubStandardsControl extends Resource {
            'standards_control_arn': standardsControlArn,
          },
        );
+
+  static const String tfType = 'aws_securityhub_standards_control';
 
   @override
   Set<String> get sensitiveFields => _awsSecurityhubStandardsControlSensitive;

@@ -55,8 +55,6 @@ final class ComputeResizeRequestRequestedRunDuration {
 /// (`requested_run_duration`); not applicable on terradart-validate e2
 /// topology. Ships `never_apply` / `tool/example_debt.yaml`.
 final class GoogleComputeResizeRequest extends Resource {
-  static const String tfType = 'google_compute_resize_request';
-
   GoogleComputeResizeRequest(
     super.localName, {
     required TfArg<String> name,
@@ -87,6 +85,8 @@ final class GoogleComputeResizeRequest extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_resize_request';
 
   @override
   Set<String> get sensitiveFields => _googleComputeResizeRequestSensitive;

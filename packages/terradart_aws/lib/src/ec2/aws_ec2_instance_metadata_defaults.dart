@@ -7,8 +7,6 @@ const Set<String> _awsEc2InstanceMetadataDefaultsSensitive = <String>{};
 
 /// Factory wrapper for `aws_ec2_instance_metadata_defaults`.
 final class AwsEc2InstanceMetadataDefaults extends Resource {
-  static const String tfType = 'aws_ec2_instance_metadata_defaults';
-
   AwsEc2InstanceMetadataDefaults(
     super.localName, {
     TfArg<String>? httpEndpoint,
@@ -30,6 +28,8 @@ final class AwsEc2InstanceMetadataDefaults extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_ec2_instance_metadata_defaults';
 
   @override
   Set<String> get sensitiveFields => _awsEc2InstanceMetadataDefaultsSensitive;

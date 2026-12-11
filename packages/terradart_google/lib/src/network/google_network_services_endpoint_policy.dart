@@ -139,8 +139,6 @@ final class NetworkServicesEndpointPolicyTrafficPortSelector {
 /// (`7573-35C8-9ADC`) bill when endpoints join, not for this config
 /// object.
 final class GoogleNetworkServicesEndpointPolicy extends Resource {
-  static const String tfType = 'google_network_services_endpoint_policy';
-
   GoogleNetworkServicesEndpointPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -177,6 +175,8 @@ final class GoogleNetworkServicesEndpointPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_services_endpoint_policy';
 
   @override
   Set<String> get sensitiveFields =>

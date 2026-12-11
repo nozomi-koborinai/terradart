@@ -97,8 +97,6 @@ class ComputeManagedSslCertificateConfig {
 /// );
 /// ```
 final class GoogleComputeManagedSslCertificate extends Resource {
-  static const String tfType = 'google_compute_managed_ssl_certificate';
-
   GoogleComputeManagedSslCertificate(
     super.localName, {
     TfArg<String>? name,
@@ -120,6 +118,8 @@ final class GoogleComputeManagedSslCertificate extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_managed_ssl_certificate';
 
   @override
   Set<String> get sensitiveFields =>

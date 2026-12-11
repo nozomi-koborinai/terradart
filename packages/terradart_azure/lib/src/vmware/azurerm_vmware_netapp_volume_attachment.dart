@@ -7,8 +7,6 @@ const Set<String> _azurermVmwareNetappVolumeAttachmentSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_vmware_netapp_volume_attachment`.
 final class AzurermVmwareNetappVolumeAttachment extends Resource {
-  static const String tfType = 'azurerm_vmware_netapp_volume_attachment';
-
   AzurermVmwareNetappVolumeAttachment(
     super.localName, {
     required TfArg<String> name,
@@ -26,6 +24,8 @@ final class AzurermVmwareNetappVolumeAttachment extends Resource {
            'vmware_cluster_id': vmwareClusterId,
          },
        );
+
+  static const String tfType = 'azurerm_vmware_netapp_volume_attachment';
 
   @override
   Set<String> get sensitiveFields =>

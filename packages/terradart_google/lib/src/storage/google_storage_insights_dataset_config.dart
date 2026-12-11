@@ -429,8 +429,6 @@ final class StorageInsightsDatasetConfigIncludeCloudStorageLocations {
 /// );
 /// ```
 final class GoogleStorageInsightsDatasetConfig extends Resource {
-  static const String tfType = 'google_storage_insights_dataset_config';
-
   GoogleStorageInsightsDatasetConfig(
     super.localName, {
     required TfArg<String> location,
@@ -469,6 +467,8 @@ final class GoogleStorageInsightsDatasetConfig extends Resource {
            ...?cloudStorageLocations?.argMap,
          },
        );
+
+  static const String tfType = 'google_storage_insights_dataset_config';
 
   @override
   Set<String> get sensitiveFields =>

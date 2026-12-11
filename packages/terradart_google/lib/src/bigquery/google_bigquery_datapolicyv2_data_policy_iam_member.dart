@@ -52,9 +52,6 @@ final class BigqueryDatapolicyv2DataPolicyIamMemberCondition {
 /// );
 /// ```
 final class GoogleBigqueryDatapolicyv2DataPolicyIamMember extends Resource {
-  static const String tfType =
-      'google_bigquery_datapolicyv2_data_policy_iam_member';
-
   GoogleBigqueryDatapolicyv2DataPolicyIamMember(
     super.localName, {
     required RefTo<GoogleBigqueryDatapolicyv2DataPolicy> dataPolicy,
@@ -79,6 +76,9 @@ final class GoogleBigqueryDatapolicyv2DataPolicyIamMember extends Resource {
            'project': ?(project ?? dataPolicy.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_bigquery_datapolicyv2_data_policy_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

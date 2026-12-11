@@ -9,8 +9,6 @@ const Set<String> _azurermLogAnalyticsQueryPackSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_log_analytics_query_pack`.
 final class AzurermLogAnalyticsQueryPack extends Resource {
-  static const String tfType = 'azurerm_log_analytics_query_pack';
-
   AzurermLogAnalyticsQueryPack(
     super.localName, {
     required TfArg<String> location,
@@ -30,6 +28,8 @@ final class AzurermLogAnalyticsQueryPack extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_log_analytics_query_pack';
 
   @override
   Set<String> get sensitiveFields => _azurermLogAnalyticsQueryPackSensitive;

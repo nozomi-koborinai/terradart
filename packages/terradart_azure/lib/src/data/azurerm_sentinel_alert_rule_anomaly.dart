@@ -78,8 +78,6 @@ final class DataSentinelAlertRuleAnomalyIdentifierName
 
 /// Factory wrapper for `azurerm_sentinel_alert_rule_anomaly`.
 final class DataAzurermSentinelAlertRuleAnomaly extends Data {
-  static const String tfType = 'azurerm_sentinel_alert_rule_anomaly';
-
   DataAzurermSentinelAlertRuleAnomaly(
     super.localName, {
     required DataSentinelAlertRuleAnomalyIdentifier identifier,
@@ -94,6 +92,8 @@ final class DataAzurermSentinelAlertRuleAnomaly extends Data {
            'log_analytics_workspace_id': logAnalyticsWorkspaceId,
          },
        );
+
+  static const String tfType = 'azurerm_sentinel_alert_rule_anomaly';
 
   @override
   Set<String> get sensitiveFields => _azurermSentinelAlertRuleAnomalySensitive;

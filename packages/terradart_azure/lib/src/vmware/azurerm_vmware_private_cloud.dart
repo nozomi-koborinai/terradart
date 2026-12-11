@@ -61,8 +61,6 @@ final class VmwarePrivateCloudManagementCluster {
 ///
 /// Manages an Azure VMware Solution Private Cloud.
 final class AzurermVmwarePrivateCloud extends Resource {
-  static const String tfType = 'azurerm_vmware_private_cloud';
-
   AzurermVmwarePrivateCloud(
     super.localName, {
     TfArg<bool>? internetConnectionEnabled,
@@ -94,6 +92,8 @@ final class AzurermVmwarePrivateCloud extends Resource {
            'management_cluster': TfArg.literal(managementCluster.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_vmware_private_cloud';
 
   @override
   Set<String> get sensitiveFields => _azurermVmwarePrivateCloudSensitive;

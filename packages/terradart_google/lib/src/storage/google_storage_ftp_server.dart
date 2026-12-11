@@ -177,8 +177,6 @@ final class StorageFtpServerConsumerRejectList {
 /// `.externalConfig(...)` for allowed CIDR ranges (with
 /// the `.external` `accessType`).
 final class GoogleStorageFtpServer extends Resource {
-  static const String tfType = 'google_storage_ftp_server';
-
   GoogleStorageFtpServer(
     super.localName, {
     required TfArg<String> serverId,
@@ -206,6 +204,8 @@ final class GoogleStorageFtpServer extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_storage_ftp_server';
 
   @override
   Set<String> get sensitiveFields => _googleStorageFtpServerSensitive;

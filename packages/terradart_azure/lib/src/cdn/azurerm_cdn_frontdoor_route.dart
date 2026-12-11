@@ -307,8 +307,6 @@ extension type const CdnFrontdoorRouteQueryStringCachingBehavior._(
 ///
 /// Manages a Front Door (standard/premium) Route.
 final class AzurermCdnFrontdoorRoute extends Resource {
-  static const String tfType = 'azurerm_cdn_frontdoor_route';
-
   AzurermCdnFrontdoorRoute(
     super.localName, {
     TfArg<List<String>>? cdnFrontdoorCustomDomainIds,
@@ -348,6 +346,8 @@ final class AzurermCdnFrontdoorRoute extends Resource {
            if (cache != null) 'cache': TfArg.literal(cache.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_cdn_frontdoor_route';
 
   @override
   Set<String> get sensitiveFields => _azurermCdnFrontdoorRouteSensitive;

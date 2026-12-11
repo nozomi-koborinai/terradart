@@ -46,8 +46,6 @@ final class AutomationModuleHash {
 ///
 /// Manages an Automation Module.
 final class AzurermAutomationModule extends Resource {
-  static const String tfType = 'azurerm_automation_module';
-
   AzurermAutomationModule(
     super.localName, {
     required TfArg<String> automationAccountName,
@@ -67,6 +65,8 @@ final class AzurermAutomationModule extends Resource {
            'module_link': TfArg.literal(moduleLink.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_automation_module';
 
   @override
   Set<String> get sensitiveFields => _azurermAutomationModuleSensitive;

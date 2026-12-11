@@ -121,8 +121,6 @@ extension type const NeptuneParameterGroupApplyMethod._(TfArg<String> _)
 
 /// Factory wrapper for `aws_neptune_parameter_group`.
 final class AwsNeptuneParameterGroup extends Resource {
-  static const String tfType = 'aws_neptune_parameter_group';
-
   AwsNeptuneParameterGroup(
     super.localName, {
     TfArg<String>? description,
@@ -149,6 +147,8 @@ final class AwsNeptuneParameterGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_neptune_parameter_group';
 
   @override
   Set<String> get sensitiveFields => _awsNeptuneParameterGroupSensitive;

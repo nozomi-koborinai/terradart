@@ -253,8 +253,6 @@ final class KeyVaultCertificateSubjectAlternativeNames {
 ///
 /// Manages a Key Vault Certificate.
 final class AzurermKeyVaultCertificate extends Resource {
-  static const String tfType = 'azurerm_key_vault_certificate';
-
   AzurermKeyVaultCertificate(
     super.localName, {
     required RefTo<AzurermKeyVault> keyVaultId,
@@ -278,6 +276,8 @@ final class AzurermKeyVaultCertificate extends Resource {
              'certificate_policy': TfArg.literal(certificatePolicy.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_key_vault_certificate';
 
   @override
   Set<String> get sensitiveFields => _azurermKeyVaultCertificateSensitive;

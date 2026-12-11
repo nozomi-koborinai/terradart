@@ -107,8 +107,6 @@ extension type const SiteVerificationWebResourceType._(TfArg<String> _)
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleSiteVerificationWebResource extends Resource {
-  static const String tfType = 'google_site_verification_web_resource';
-
   GoogleSiteVerificationWebResource(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -126,6 +124,8 @@ final class GoogleSiteVerificationWebResource extends Resource {
            'site': TfArg.literal(site.encode()),
          },
        );
+
+  static const String tfType = 'google_site_verification_web_resource';
 
   @override
   Set<String> get sensitiveFields =>

@@ -980,8 +980,6 @@ final class InstanceSecondaryNetworkInterface {
 
 /// Factory wrapper for `aws_instance`.
 final class AwsInstance extends Resource {
-  static const String tfType = 'aws_instance';
-
   AwsInstance(
     super.localName, {
     TfArg<String>? ami,
@@ -1123,6 +1121,8 @@ final class AwsInstance extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_instance';
 
   @override
   Set<String> get sensitiveFields => _awsInstanceSensitive;

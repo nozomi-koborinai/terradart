@@ -60,8 +60,6 @@ final class PrecursorRules {
 /// (`off`, `monitor`, or `arm`), `showInterstitial` controls whether an
 /// interstitial is shown on action, and `rules` holds the ordered filter rules.
 final class CloudflarePrecursor extends Resource {
-  static const String tfType = 'cloudflare_precursor';
-
   CloudflarePrecursor(
     super.localName, {
     required RefTo<CloudflareZone> zoneId,
@@ -82,6 +80,8 @@ final class CloudflarePrecursor extends Resource {
              'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_precursor';
 
   @override
   Set<String> get sensitiveFields => _cloudflarePrecursorSensitive;

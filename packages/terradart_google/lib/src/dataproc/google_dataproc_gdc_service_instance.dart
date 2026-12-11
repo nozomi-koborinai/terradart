@@ -51,8 +51,6 @@ final class DataprocGdcServiceInstanceSparkServiceInstanceConfig {
 /// Enable `dataprocgdc.googleapis.com` (and the GDC cluster APIs) before
 /// apply.
 final class GoogleDataprocGdcServiceInstance extends Resource {
-  static const String tfType = 'google_dataproc_gdc_service_instance';
-
   GoogleDataprocGdcServiceInstance(
     super.localName, {
     required TfArg<String> location,
@@ -87,6 +85,8 @@ final class GoogleDataprocGdcServiceInstance extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataproc_gdc_service_instance';
 
   @override
   Set<String> get sensitiveFields => _googleDataprocGdcServiceInstanceSensitive;

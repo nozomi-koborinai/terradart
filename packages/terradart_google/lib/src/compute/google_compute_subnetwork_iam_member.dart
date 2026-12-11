@@ -35,8 +35,6 @@ final class ComputeSubnetworkIamMemberCondition {
 
 /// Factory wrapper for `google_compute_subnetwork_iam_member`.
 final class GoogleComputeSubnetworkIamMember extends Resource {
-  static const String tfType = 'google_compute_subnetwork_iam_member';
-
   GoogleComputeSubnetworkIamMember(
     super.localName, {
     required RefTo<GoogleComputeSubnetwork> subnetwork,
@@ -61,6 +59,8 @@ final class GoogleComputeSubnetworkIamMember extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_subnetwork_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleComputeSubnetworkIamMemberSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsLicensemanagerGrantAccepterSensitive = <String>{};
 
 /// Factory wrapper for `aws_licensemanager_grant_accepter`.
 final class AwsLicensemanagerGrantAccepter extends Resource {
-  static const String tfType = 'aws_licensemanager_grant_accepter';
-
   AwsLicensemanagerGrantAccepter(
     super.localName, {
     required TfArg<String> grantArn,
@@ -21,6 +19,8 @@ final class AwsLicensemanagerGrantAccepter extends Resource {
          terraformType: tfType,
          argMap: {'grant_arn': grantArn, 'region': ?region},
        );
+
+  static const String tfType = 'aws_licensemanager_grant_accepter';
 
   @override
   Set<String> get sensitiveFields => _awsLicensemanagerGrantAccepterSensitive;

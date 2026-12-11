@@ -27,8 +27,6 @@ const Set<String> _googleDocumentAiSchemaSensitive = <String>{};
 /// );
 /// ```
 final class GoogleDocumentAiSchema extends Resource {
-  static const String tfType = 'google_document_ai_schema';
-
   GoogleDocumentAiSchema(
     super.localName, {
     required TfArg<String> location,
@@ -50,6 +48,8 @@ final class GoogleDocumentAiSchema extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_document_ai_schema';
 
   @override
   Set<String> get sensitiveFields => _googleDocumentAiSchemaSensitive;

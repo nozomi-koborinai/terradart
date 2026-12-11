@@ -7,8 +7,6 @@ const Set<String> _awsVpcIpamScopeSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpc_ipam_scope`.
 final class AwsVpcIpamScope extends Resource {
-  static const String tfType = 'aws_vpc_ipam_scope';
-
   AwsVpcIpamScope(
     super.localName, {
     TfArg<String>? description,
@@ -28,6 +26,8 @@ final class AwsVpcIpamScope extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_vpc_ipam_scope';
 
   @override
   Set<String> get sensitiveFields => _awsVpcIpamScopeSensitive;

@@ -348,8 +348,6 @@ extension type const CloudformationStackInstancesRegionConcurrencyType._(
 
 /// Factory wrapper for `aws_cloudformation_stack_instances`.
 final class AwsCloudformationStackInstances extends Resource {
-  static const String tfType = 'aws_cloudformation_stack_instances';
-
   AwsCloudformationStackInstances(
     super.localName, {
     CloudformationStackInstancesTargets? targets,
@@ -380,6 +378,8 @@ final class AwsCloudformationStackInstances extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_cloudformation_stack_instances';
 
   @override
   Set<String> get sensitiveFields => _awsCloudformationStackInstancesSensitive;

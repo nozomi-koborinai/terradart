@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../resiliencehubv2/aws_resiliencehubv2_service.dart';
 
 /// Sensitive field paths for `aws_resiliencehubv2_service`.
@@ -8,8 +9,6 @@ const Set<String> _awsResiliencehubv2ServiceSensitive = <String>{};
 
 /// Factory wrapper for `aws_resiliencehubv2_service`.
 final class DataAwsResiliencehubv2Service extends Data {
-  static const String tfType = 'aws_resiliencehubv2_service';
-
   DataAwsResiliencehubv2Service(
     super.localName, {
     required TfArg<String> arn,
@@ -19,13 +18,15 @@ final class DataAwsResiliencehubv2Service extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'arn': arn, 'region': ?region});
 
+  static const String tfType = 'aws_resiliencehubv2_service';
+
   @override
   Set<String> get sensitiveFields => _awsResiliencehubv2ServiceSensitive;
 
   /// A reference to the `aws_resiliencehubv2_service` this data source reads, for
   /// arguments typed `RefTo<AwsResiliencehubv2Service>`.
   RefTo<AwsResiliencehubv2Service> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsResiliencehubv2Service>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

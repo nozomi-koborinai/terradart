@@ -28,8 +28,6 @@ final class WafGeoMatchSetGeoMatchConstraint {
 
 /// Factory wrapper for `aws_waf_geo_match_set`.
 final class AwsWafGeoMatchSet extends Resource {
-  static const String tfType = 'aws_waf_geo_match_set';
-
   AwsWafGeoMatchSet(
     super.localName, {
     required TfArg<String> name,
@@ -48,6 +46,8 @@ final class AwsWafGeoMatchSet extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_waf_geo_match_set';
 
   @override
   Set<String> get sensitiveFields => _awsWafGeoMatchSetSensitive;

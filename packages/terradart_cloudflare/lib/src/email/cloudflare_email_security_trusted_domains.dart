@@ -13,8 +13,6 @@ const Set<String> _cloudflareEmailSecurityTrustedDomainsSensitive = <String>{};
 ///
 /// - `Cloud Email Security: Read` - `Cloud Email Security: Write`
 final class CloudflareEmailSecurityTrustedDomains extends Resource {
-  static const String tfType = 'cloudflare_email_security_trusted_domains';
-
   CloudflareEmailSecurityTrustedDomains(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -38,6 +36,8 @@ final class CloudflareEmailSecurityTrustedDomains extends Resource {
            'pattern': pattern,
          },
        );
+
+  static const String tfType = 'cloudflare_email_security_trusted_domains';
 
   @override
   Set<String> get sensitiveFields =>

@@ -36,8 +36,6 @@ final class HealthcareHl7V2StoreIamMemberCondition {
 
 /// Factory wrapper for `google_healthcare_hl7_v2_store_iam_member`.
 final class GoogleHealthcareHl7V2StoreIamMember extends Resource {
-  static const String tfType = 'google_healthcare_hl7_v2_store_iam_member';
-
   GoogleHealthcareHl7V2StoreIamMember(
     super.localName, {
     required RefTo<GoogleHealthcareHl7V2Store> hl7V2Store,
@@ -58,6 +56,8 @@ final class GoogleHealthcareHl7V2StoreIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_healthcare_hl7_v2_store_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

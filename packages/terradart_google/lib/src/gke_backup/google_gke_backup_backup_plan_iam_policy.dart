@@ -15,8 +15,6 @@ const Set<String> _googleGkeBackupBackupPlanIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleGkeBackupBackupPlanIamMember] for single-principal grants.
 final class GoogleGkeBackupBackupPlanIamPolicy extends Resource {
-  static const String tfType = 'google_gke_backup_backup_plan_iam_policy';
-
   GoogleGkeBackupBackupPlanIamPolicy(
     super.localName, {
     required RefTo<GoogleGkeBackupBackupPlan> backupPlan,
@@ -36,6 +34,8 @@ final class GoogleGkeBackupBackupPlanIamPolicy extends Resource {
            'project': ?(project ?? backupPlan.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_gke_backup_backup_plan_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

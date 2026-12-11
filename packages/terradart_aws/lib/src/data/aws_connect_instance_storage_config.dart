@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../connect/aws_connect_instance_storage_config.dart';
 
 /// Sensitive field paths for `aws_connect_instance_storage_config`.
@@ -8,8 +9,6 @@ const Set<String> _awsConnectInstanceStorageConfigSensitive = <String>{};
 
 /// Factory wrapper for `aws_connect_instance_storage_config`.
 final class DataAwsConnectInstanceStorageConfig extends Data {
-  static const String tfType = 'aws_connect_instance_storage_config';
-
   DataAwsConnectInstanceStorageConfig(
     super.localName, {
     required TfArg<String> associationId,
@@ -29,13 +28,15 @@ final class DataAwsConnectInstanceStorageConfig extends Data {
          },
        );
 
+  static const String tfType = 'aws_connect_instance_storage_config';
+
   @override
   Set<String> get sensitiveFields => _awsConnectInstanceStorageConfigSensitive;
 
   /// A reference to the `aws_connect_instance_storage_config` this data source reads, for
   /// arguments typed `RefTo<AwsConnectInstanceStorageConfig>`.
   RefTo<AwsConnectInstanceStorageConfig> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsConnectInstanceStorageConfig>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -36,8 +36,6 @@ extension type const IamServiceSpecificCredentialStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_iam_service_specific_credential`.
 final class AwsIamServiceSpecificCredential extends Resource {
-  static const String tfType = 'aws_iam_service_specific_credential';
-
   AwsIamServiceSpecificCredential(
     super.localName, {
     TfArg<num>? credentialAgeDays,
@@ -57,6 +55,8 @@ final class AwsIamServiceSpecificCredential extends Resource {
            'user_name': userName,
          },
        );
+
+  static const String tfType = 'aws_iam_service_specific_credential';
 
   @override
   Set<String> get sensitiveFields => _awsIamServiceSpecificCredentialSensitive;

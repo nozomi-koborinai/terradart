@@ -223,8 +223,6 @@ final class SynapseSparkPoolSparkConfig {
 ///
 /// Manages a Synapse Spark Pool.
 final class AzurermSynapseSparkPool extends Resource {
-  static const String tfType = 'azurerm_synapse_spark_pool';
-
   AzurermSynapseSparkPool(
     super.localName, {
     TfArg<num>? cacheSize,
@@ -276,6 +274,8 @@ final class AzurermSynapseSparkPool extends Resource {
              'spark_config': TfArg.literal(sparkConfig.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_synapse_spark_pool';
 
   @override
   Set<String> get sensitiveFields => _azurermSynapseSparkPoolSensitive;

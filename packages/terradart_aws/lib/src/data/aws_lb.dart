@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../elb/aws_lb.dart';
 
 /// Sensitive field paths for `aws_lb`.
@@ -8,8 +9,6 @@ const Set<String> _awsLbSensitive = <String>{};
 
 /// Factory wrapper for `aws_lb`.
 final class DataAwsLb extends Data {
-  static const String tfType = 'aws_lb';
-
   DataAwsLb(
     super.localName, {
     TfArg<String>? arn,
@@ -24,13 +23,14 @@ final class DataAwsLb extends Data {
          argMap: {'arn': ?arn, 'name': ?name, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_lb';
+
   @override
   Set<String> get sensitiveFields => _awsLbSensitive;
 
   /// A reference to the `aws_lb` this data source reads, for
   /// arguments typed `RefTo<AwsLb>`.
-  RefTo<AwsLb> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsLb> get ref => refAs<AwsLb>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

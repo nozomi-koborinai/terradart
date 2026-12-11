@@ -36,8 +36,6 @@ final class MssqlJobStepOutputTarget {
 
 /// Factory wrapper for `azurerm_mssql_job_step`.
 final class AzurermMssqlJobStep extends Resource {
-  static const String tfType = 'azurerm_mssql_job_step';
-
   AzurermMssqlJobStep(
     super.localName, {
     TfArg<num>? initialRetryIntervalSeconds,
@@ -74,6 +72,8 @@ final class AzurermMssqlJobStep extends Resource {
              'output_target': TfArg.literal(outputTarget.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_mssql_job_step';
 
   @override
   Set<String> get sensitiveFields => _azurermMssqlJobStepSensitive;

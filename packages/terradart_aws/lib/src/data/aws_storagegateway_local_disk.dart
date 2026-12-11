@@ -7,8 +7,6 @@ const Set<String> _awsStoragegatewayLocalDiskSensitive = <String>{};
 
 /// Factory wrapper for `aws_storagegateway_local_disk`.
 final class DataAwsStoragegatewayLocalDisk extends Data {
-  static const String tfType = 'aws_storagegateway_local_disk';
-
   DataAwsStoragegatewayLocalDisk(
     super.localName, {
     TfArg<String>? diskNode,
@@ -27,6 +25,8 @@ final class DataAwsStoragegatewayLocalDisk extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_storagegateway_local_disk';
 
   @override
   Set<String> get sensitiveFields => _awsStoragegatewayLocalDiskSensitive;

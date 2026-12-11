@@ -7,8 +7,6 @@ const Set<String> _awsApiGatewayRestApiPutSensitive = <String>{};
 
 /// Factory wrapper for `aws_api_gateway_rest_api_put`.
 final class AwsApiGatewayRestApiPut extends Resource {
-  static const String tfType = 'aws_api_gateway_rest_api_put';
-
   AwsApiGatewayRestApiPut(
     super.localName, {
     required TfArg<String> body,
@@ -32,6 +30,8 @@ final class AwsApiGatewayRestApiPut extends Resource {
            'triggers': ?triggers,
          },
        );
+
+  static const String tfType = 'aws_api_gateway_rest_api_put';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewayRestApiPutSensitive;

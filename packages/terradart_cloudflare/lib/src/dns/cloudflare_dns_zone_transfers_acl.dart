@@ -13,8 +13,6 @@ const Set<String> _cloudflareDnsZoneTransfersAclSensitive = <String>{};
 ///
 /// - `Account Settings Read` - `Account Settings Write`
 final class CloudflareDnsZoneTransfersAcl extends Resource {
-  static const String tfType = 'cloudflare_dns_zone_transfers_acl';
-
   CloudflareDnsZoneTransfersAcl(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -32,6 +30,8 @@ final class CloudflareDnsZoneTransfersAcl extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType = 'cloudflare_dns_zone_transfers_acl';
 
   @override
   Set<String> get sensitiveFields => _cloudflareDnsZoneTransfersAclSensitive;

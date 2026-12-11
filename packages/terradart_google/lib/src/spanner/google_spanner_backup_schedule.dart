@@ -215,8 +215,6 @@ final class SpannerBackupScheduleCronSpec {
 ///
 /// Enable `spanner.googleapis.com` via [GoogleProjectService] before apply.
 final class GoogleSpannerBackupSchedule extends Resource {
-  static const String tfType = 'google_spanner_backup_schedule';
-
   GoogleSpannerBackupSchedule(
     super.localName, {
     required RefTo<GoogleSpannerInstance> instance,
@@ -247,6 +245,8 @@ final class GoogleSpannerBackupSchedule extends Resource {
            backupSpec.blockKey: TfArg.literal(backupSpec.encode()),
          },
        );
+
+  static const String tfType = 'google_spanner_backup_schedule';
 
   @override
   Set<String> get sensitiveFields => _googleSpannerBackupScheduleSensitive;

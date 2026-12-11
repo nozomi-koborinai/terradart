@@ -36,8 +36,6 @@ final class GkeBackupBackupPlanIamMemberCondition {
 
 /// Factory wrapper for `google_gke_backup_backup_plan_iam_member`.
 final class GoogleGkeBackupBackupPlanIamMember extends Resource {
-  static const String tfType = 'google_gke_backup_backup_plan_iam_member';
-
   GoogleGkeBackupBackupPlanIamMember(
     super.localName, {
     required RefTo<GoogleGkeBackupBackupPlan> backupPlan,
@@ -62,6 +60,8 @@ final class GoogleGkeBackupBackupPlanIamMember extends Resource {
            'project': ?(project ?? backupPlan.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_gke_backup_backup_plan_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../route53profiles/aws_route53profiles_profile.dart';
 
 /// Sensitive field paths for `aws_route53profiles_profile`.
@@ -8,8 +9,6 @@ const Set<String> _awsRoute53profilesProfileSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53profiles_profile`.
 final class DataAwsRoute53profilesProfile extends Data {
-  static const String tfType = 'aws_route53profiles_profile';
-
   DataAwsRoute53profilesProfile(
     super.localName, {
     TfArg<String>? name,
@@ -19,13 +18,15 @@ final class DataAwsRoute53profilesProfile extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': ?name, 'region': ?region});
 
+  static const String tfType = 'aws_route53profiles_profile';
+
   @override
   Set<String> get sensitiveFields => _awsRoute53profilesProfileSensitive;
 
   /// A reference to the `aws_route53profiles_profile` this data source reads, for
   /// arguments typed `RefTo<AwsRoute53profilesProfile>`.
   RefTo<AwsRoute53profilesProfile> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsRoute53profilesProfile>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

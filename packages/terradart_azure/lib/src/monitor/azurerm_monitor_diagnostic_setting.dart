@@ -68,8 +68,6 @@ final class MonitorDiagnosticSettingEnabledMetric {
 ///
 /// Manages a Diagnostic Setting for an existing Resource.
 final class AzurermMonitorDiagnosticSetting extends Resource {
-  static const String tfType = 'azurerm_monitor_diagnostic_setting';
-
   AzurermMonitorDiagnosticSetting(
     super.localName, {
     TfArg<String>? eventhubAuthorizationRuleId,
@@ -108,6 +106,8 @@ final class AzurermMonitorDiagnosticSetting extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_monitor_diagnostic_setting';
 
   @override
   Set<String> get sensitiveFields => _azurermMonitorDiagnosticSettingSensitive;

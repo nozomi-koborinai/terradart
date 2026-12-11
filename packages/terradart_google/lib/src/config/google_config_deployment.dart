@@ -163,8 +163,6 @@ final class ConfigDeploymentInputValues {
 /// );
 /// ```
 final class GoogleConfigDeployment extends Resource {
-  static const String tfType = 'google_config_deployment';
-
   GoogleConfigDeployment(
     super.localName, {
     required TfArg<String> location,
@@ -204,6 +202,8 @@ final class GoogleConfigDeployment extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_config_deployment';
 
   @override
   Set<String> get sensitiveFields => _googleConfigDeploymentSensitive;

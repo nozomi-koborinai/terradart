@@ -26,8 +26,6 @@ extension type const SiteDeploymentSourceType._(TfArg<String> _)
 ///
 /// Manages an Appwrite site deployment.
 final class AppwriteSiteDeployment extends Resource {
-  static const String tfType = 'appwrite_site_deployment';
-
   AppwriteSiteDeployment(
     super.localName, {
     TfArg<bool>? activate,
@@ -69,6 +67,8 @@ final class AppwriteSiteDeployment extends Resource {
            'wait_for_ready': ?waitForReady,
          },
        );
+
+  static const String tfType = 'appwrite_site_deployment';
 
   @override
   Set<String> get sensitiveFields => _appwriteSiteDeploymentSensitive;

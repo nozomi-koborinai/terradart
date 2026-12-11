@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../connect/aws_connect_vocabulary.dart';
 
 /// Sensitive field paths for `aws_connect_vocabulary`.
@@ -8,8 +9,6 @@ const Set<String> _awsConnectVocabularySensitive = <String>{};
 
 /// Factory wrapper for `aws_connect_vocabulary`.
 final class DataAwsConnectVocabulary extends Data {
-  static const String tfType = 'aws_connect_vocabulary';
-
   DataAwsConnectVocabulary(
     super.localName, {
     required TfArg<String> instanceId,
@@ -31,13 +30,14 @@ final class DataAwsConnectVocabulary extends Data {
          },
        );
 
+  static const String tfType = 'aws_connect_vocabulary';
+
   @override
   Set<String> get sensitiveFields => _awsConnectVocabularySensitive;
 
   /// A reference to the `aws_connect_vocabulary` this data source reads, for
   /// arguments typed `RefTo<AwsConnectVocabulary>`.
-  RefTo<AwsConnectVocabulary> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsConnectVocabulary> get ref => refAs<AwsConnectVocabulary>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

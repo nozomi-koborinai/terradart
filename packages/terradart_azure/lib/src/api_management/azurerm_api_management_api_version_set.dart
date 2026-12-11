@@ -120,8 +120,6 @@ final class ApiManagementApiVersionSetVersionQueryName
 ///
 /// Manages an API Version Set within an API Management Service.
 final class AzurermApiManagementApiVersionSet extends Resource {
-  static const String tfType = 'azurerm_api_management_api_version_set';
-
   AzurermApiManagementApiVersionSet(
     super.localName, {
     required TfArg<String> apiManagementName,
@@ -147,6 +145,8 @@ final class AzurermApiManagementApiVersionSet extends Resource {
            'versioning_scheme': versioningScheme,
          },
        );
+
+  static const String tfType = 'azurerm_api_management_api_version_set';
 
   @override
   Set<String> get sensitiveFields =>

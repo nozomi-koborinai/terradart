@@ -7,8 +7,6 @@ const Set<String> _awsVerifiedpermissionsPolicyTemplateSensitive = <String>{};
 
 /// Factory wrapper for `aws_verifiedpermissions_policy_template`.
 final class AwsVerifiedpermissionsPolicyTemplate extends Resource {
-  static const String tfType = 'aws_verifiedpermissions_policy_template';
-
   AwsVerifiedpermissionsPolicyTemplate(
     super.localName, {
     TfArg<String>? description,
@@ -28,6 +26,8 @@ final class AwsVerifiedpermissionsPolicyTemplate extends Resource {
            'statement': statement,
          },
        );
+
+  static const String tfType = 'aws_verifiedpermissions_policy_template';
 
   @override
   Set<String> get sensitiveFields =>

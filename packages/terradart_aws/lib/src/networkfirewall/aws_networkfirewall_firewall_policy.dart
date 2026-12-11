@@ -496,8 +496,6 @@ final class NetworkfirewallFirewallPolicyStatelessRuleGroupReference {
 
 /// Factory wrapper for `aws_networkfirewall_firewall_policy`.
 final class AwsNetworkfirewallFirewallPolicy extends Resource {
-  static const String tfType = 'aws_networkfirewall_firewall_policy';
-
   AwsNetworkfirewallFirewallPolicy(
     super.localName, {
     TfArg<String>? description,
@@ -525,6 +523,8 @@ final class AwsNetworkfirewallFirewallPolicy extends Resource {
            'firewall_policy': TfArg.literal(firewallPolicy.encode()),
          },
        );
+
+  static const String tfType = 'aws_networkfirewall_firewall_policy';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkfirewallFirewallPolicySensitive;

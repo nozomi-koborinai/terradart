@@ -7,8 +7,6 @@ const Set<String> _awsOutpostsOutpostSensitive = <String>{};
 
 /// Factory wrapper for `aws_outposts_outpost`.
 final class DataAwsOutpostsOutpost extends Data {
-  static const String tfType = 'aws_outposts_outpost';
-
   DataAwsOutpostsOutpost(
     super.localName, {
     TfArg<String>? arn,
@@ -29,6 +27,8 @@ final class DataAwsOutpostsOutpost extends Data {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_outposts_outpost';
 
   @override
   Set<String> get sensitiveFields => _awsOutpostsOutpostSensitive;

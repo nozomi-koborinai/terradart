@@ -308,8 +308,6 @@ extension type const NetworkServicesGrpcRouteMethodType._(TfArg<String> _)
 /// until workloads join the mesh; do not attach a
 /// [GoogleNetworkServicesGateway] in apply-smoke (SWG is $1.25/h).
 final class GoogleNetworkServicesGrpcRoute extends Resource {
-  static const String tfType = 'google_network_services_grpc_route';
-
   GoogleNetworkServicesGrpcRoute(
     super.localName, {
     required TfArg<String> name,
@@ -341,6 +339,8 @@ final class GoogleNetworkServicesGrpcRoute extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_services_grpc_route';
 
   @override
   Set<String> get sensitiveFields => _googleNetworkServicesGrpcRouteSensitive;

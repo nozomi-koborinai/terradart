@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../kms/google_kms_secret_ciphertext.dart';
+
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../kms/google_kms_secret_ciphertext.dart';
 
 /// Sensitive field paths for `google_kms_secret_ciphertext`.
 const Set<String> _googleKmsSecretCiphertextSensitive = <String>{'plaintext'};
@@ -12,8 +13,6 @@ const Set<String> _googleKmsSecretCiphertextSensitive = <String>{'plaintext'};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleKmsSecretCiphertext extends Data {
-  static const String tfType = 'google_kms_secret_ciphertext';
-
   DataGoogleKmsSecretCiphertext(
     super.localName, {
     required RefTo<GoogleKmsCryptoKey> cryptoKey,
@@ -29,13 +28,15 @@ final class DataGoogleKmsSecretCiphertext extends Data {
          },
        );
 
+  static const String tfType = 'google_kms_secret_ciphertext';
+
   @override
   Set<String> get sensitiveFields => _googleKmsSecretCiphertextSensitive;
 
   /// A reference to the `google_kms_secret_ciphertext` this data source reads, for
   /// arguments typed `RefTo<GoogleKmsSecretCiphertext>`.
   RefTo<GoogleKmsSecretCiphertext> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleKmsSecretCiphertext>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

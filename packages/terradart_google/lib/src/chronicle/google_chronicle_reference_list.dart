@@ -90,8 +90,6 @@ final class ChronicleReferenceListScope {
 /// Enable `chronicle.googleapis.com` before apply. [entries] is required
 /// (min 1). [syntaxType] selects the list syntax.
 final class GoogleChronicleReferenceList extends Resource {
-  static const String tfType = 'google_chronicle_reference_list';
-
   GoogleChronicleReferenceList(
     super.localName, {
     required TfArg<String> referenceListId,
@@ -120,6 +118,8 @@ final class GoogleChronicleReferenceList extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_reference_list';
 
   @override
   Set<String> get sensitiveFields => _googleChronicleReferenceListSensitive;

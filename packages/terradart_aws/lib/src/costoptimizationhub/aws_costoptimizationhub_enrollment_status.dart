@@ -7,8 +7,6 @@ const Set<String> _awsCostoptimizationhubEnrollmentStatusSensitive = <String>{};
 
 /// Factory wrapper for `aws_costoptimizationhub_enrollment_status`.
 final class AwsCostoptimizationhubEnrollmentStatus extends Resource {
-  static const String tfType = 'aws_costoptimizationhub_enrollment_status';
-
   AwsCostoptimizationhubEnrollmentStatus(
     super.localName, {
     TfArg<bool>? includeMemberAccounts,
@@ -20,6 +18,8 @@ final class AwsCostoptimizationhubEnrollmentStatus extends Resource {
          terraformType: tfType,
          argMap: {'include_member_accounts': ?includeMemberAccounts},
        );
+
+  static const String tfType = 'aws_costoptimizationhub_enrollment_status';
 
   @override
   Set<String> get sensitiveFields =>

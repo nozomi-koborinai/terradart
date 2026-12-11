@@ -291,8 +291,6 @@ final class DataFactoryDatasetBinarySftpServerLocation {
 ///
 /// Manages a Data Factory Binary Dataset inside an Azure Data Factory.
 final class AzurermDataFactoryDatasetBinary extends Resource {
-  static const String tfType = 'azurerm_data_factory_dataset_binary';
-
   AzurermDataFactoryDatasetBinary(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -325,6 +323,8 @@ final class AzurermDataFactoryDatasetBinary extends Resource {
              'compression': TfArg.literal(compression.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_dataset_binary';
 
   @override
   Set<String> get sensitiveFields => _azurermDataFactoryDatasetBinarySensitive;

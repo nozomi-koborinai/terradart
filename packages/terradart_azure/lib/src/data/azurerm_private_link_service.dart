@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../network/azurerm_private_link_service.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermPrivateLinkServiceSensitive = <String>{};
 /// Use this data source to access information about an existing Private Link
 /// Service.
 final class DataAzurermPrivateLinkService extends Data {
-  static const String tfType = 'azurerm_private_link_service';
-
   DataAzurermPrivateLinkService(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,15 @@ final class DataAzurermPrivateLinkService extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_private_link_service';
+
   @override
   Set<String> get sensitiveFields => _azurermPrivateLinkServiceSensitive;
 
   /// A reference to the `azurerm_private_link_service` this data source reads, for
   /// arguments typed `RefTo<AzurermPrivateLinkService>`.
   RefTo<AzurermPrivateLinkService> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermPrivateLinkService>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

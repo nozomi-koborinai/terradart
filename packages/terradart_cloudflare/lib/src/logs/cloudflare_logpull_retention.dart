@@ -13,8 +13,6 @@ const Set<String> _cloudflareLogpullRetentionSensitive = <String>{};
 ///
 /// - `Logs Read` - `Logs Write` - `Observability Read` - `Observability Write`
 final class CloudflareLogpullRetention extends Resource {
-  static const String tfType = 'cloudflare_logpull_retention';
-
   CloudflareLogpullRetention(
     super.localName, {
     TfArg<bool>? flag,
@@ -27,6 +25,8 @@ final class CloudflareLogpullRetention extends Resource {
          terraformType: tfType,
          argMap: {'flag': ?flag, 'zone_id': zoneId.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_logpull_retention';
 
   @override
   Set<String> get sensitiveFields => _cloudflareLogpullRetentionSensitive;

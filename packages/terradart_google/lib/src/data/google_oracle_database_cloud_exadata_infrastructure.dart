@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../oracle/google_oracle_database_cloud_exadata_infrastructure.dart';
 
 /// Sensitive field paths for `google_oracle_database_cloud_exadata_infrastructure`.
@@ -12,9 +13,6 @@ const Set<String> _googleOracleDatabaseCloudExadataInfrastructureSensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleOracleDatabaseCloudExadataInfrastructure extends Data {
-  static const String tfType =
-      'google_oracle_database_cloud_exadata_infrastructure';
-
   DataGoogleOracleDatabaseCloudExadataInfrastructure(
     super.localName, {
     required TfArg<String> cloudExadataInfrastructureId,
@@ -32,6 +30,9 @@ final class DataGoogleOracleDatabaseCloudExadataInfrastructure extends Data {
          },
        );
 
+  static const String tfType =
+      'google_oracle_database_cloud_exadata_infrastructure';
+
   @override
   Set<String> get sensitiveFields =>
       _googleOracleDatabaseCloudExadataInfrastructureSensitive;
@@ -39,7 +40,7 @@ final class DataGoogleOracleDatabaseCloudExadataInfrastructure extends Data {
   /// A reference to the `google_oracle_database_cloud_exadata_infrastructure` this data source reads, for
   /// arguments typed `RefTo<GoogleOracleDatabaseCloudExadataInfrastructure>`.
   RefTo<GoogleOracleDatabaseCloudExadataInfrastructure> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleOracleDatabaseCloudExadataInfrastructure>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

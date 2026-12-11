@@ -275,8 +275,6 @@ final class CodedeployDeploymentConfigMinimumHealthyHostsPerZone {
 
 /// Factory wrapper for `aws_codedeploy_deployment_config`.
 final class AwsCodedeployDeploymentConfig extends Resource {
-  static const String tfType = 'aws_codedeploy_deployment_config';
-
   AwsCodedeployDeploymentConfig(
     super.localName, {
     CodedeployDeploymentConfigComputePlatform? computePlatform,
@@ -307,6 +305,8 @@ final class AwsCodedeployDeploymentConfig extends Resource {
              'zonal_config': TfArg.literal(zonalConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_codedeploy_deployment_config';
 
   @override
   Set<String> get sensitiveFields => _awsCodedeployDeploymentConfigSensitive;

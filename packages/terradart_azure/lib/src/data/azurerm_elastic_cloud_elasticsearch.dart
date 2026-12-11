@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../elastic/azurerm_elastic_cloud_elasticsearch.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -23,8 +24,6 @@ final class DataElasticCloudElasticsearchLogs {
 /// Use this data source to access information about an existing Elasticsearch
 /// resource.
 final class DataAzurermElasticCloudElasticsearch extends Data {
-  static const String tfType = 'azurerm_elastic_cloud_elasticsearch';
-
   DataAzurermElasticCloudElasticsearch(
     super.localName, {
     required TfArg<String> name,
@@ -43,13 +42,15 @@ final class DataAzurermElasticCloudElasticsearch extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_elastic_cloud_elasticsearch';
+
   @override
   Set<String> get sensitiveFields => _azurermElasticCloudElasticsearchSensitive;
 
   /// A reference to the `azurerm_elastic_cloud_elasticsearch` this data source reads, for
   /// arguments typed `RefTo<AzurermElasticCloudElasticsearch>`.
   RefTo<AzurermElasticCloudElasticsearch> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermElasticCloudElasticsearch>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

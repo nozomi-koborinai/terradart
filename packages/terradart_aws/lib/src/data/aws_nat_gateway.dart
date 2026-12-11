@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_nat_gateway.dart';
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ec2/aws_vpc.dart' show AwsVpc;
@@ -28,8 +29,6 @@ final class DataNatGatewayFilter {
 
 /// Factory wrapper for `aws_nat_gateway`.
 final class DataAwsNatGateway extends Data {
-  static const String tfType = 'aws_nat_gateway';
-
   DataAwsNatGateway(
     super.localName, {
     TfArg<String>? region,
@@ -54,13 +53,14 @@ final class DataAwsNatGateway extends Data {
          },
        );
 
+  static const String tfType = 'aws_nat_gateway';
+
   @override
   Set<String> get sensitiveFields => _awsNatGatewaySensitive;
 
   /// A reference to the `aws_nat_gateway` this data source reads, for
   /// arguments typed `RefTo<AwsNatGateway>`.
-  RefTo<AwsNatGateway> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsNatGateway> get ref => refAs<AwsNatGateway>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

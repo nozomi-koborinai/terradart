@@ -47,8 +47,6 @@ extension type const SynapseSqlPoolWorkloadClassifierImportance._(
 ///
 /// Manages a Synapse SQL Pool Workload Classifier.
 final class AzurermSynapseSqlPoolWorkloadClassifier extends Resource {
-  static const String tfType = 'azurerm_synapse_sql_pool_workload_classifier';
-
   AzurermSynapseSqlPoolWorkloadClassifier(
     super.localName, {
     TfArg<String>? context,
@@ -76,6 +74,8 @@ final class AzurermSynapseSqlPoolWorkloadClassifier extends Resource {
            'workload_group_id': workloadGroupId,
          },
        );
+
+  static const String tfType = 'azurerm_synapse_sql_pool_workload_classifier';
 
   @override
   Set<String> get sensitiveFields =>

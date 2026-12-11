@@ -78,8 +78,6 @@ final class SchedulerScheduleGroupNamePrefix
 
 /// Factory wrapper for `aws_scheduler_schedule_group`.
 final class AwsSchedulerScheduleGroup extends Resource {
-  static const String tfType = 'aws_scheduler_schedule_group';
-
   AwsSchedulerScheduleGroup(
     super.localName, {
     SchedulerScheduleGroupName? name,
@@ -93,6 +91,8 @@ final class AwsSchedulerScheduleGroup extends Resource {
          terraformType: tfType,
          argMap: {...?name?.argMap, 'region': ?region, 'tags': ?tags},
        );
+
+  static const String tfType = 'aws_scheduler_schedule_group';
 
   @override
   Set<String> get sensitiveFields => _awsSchedulerScheduleGroupSensitive;

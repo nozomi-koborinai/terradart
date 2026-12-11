@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../agentregistry/aws_agentregistry_registry.dart';
 
 /// Sensitive field paths for `aws_agentregistry_registry`.
@@ -8,8 +9,6 @@ const Set<String> _awsAgentregistryRegistrySensitive = <String>{};
 
 /// Factory wrapper for `aws_agentregistry_registry`.
 final class DataAwsAgentregistryRegistry extends Data {
-  static const String tfType = 'aws_agentregistry_registry';
-
   DataAwsAgentregistryRegistry(
     super.localName, {
     TfArg<String>? region,
@@ -22,13 +21,14 @@ final class DataAwsAgentregistryRegistry extends Data {
          argMap: {'region': ?region, 'registry_id': registryId},
        );
 
+  static const String tfType = 'aws_agentregistry_registry';
+
   @override
   Set<String> get sensitiveFields => _awsAgentregistryRegistrySensitive;
 
   /// A reference to the `aws_agentregistry_registry` this data source reads, for
   /// arguments typed `RefTo<AwsAgentregistryRegistry>`.
-  RefTo<AwsAgentregistryRegistry> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsAgentregistryRegistry> get ref => refAs<AwsAgentregistryRegistry>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

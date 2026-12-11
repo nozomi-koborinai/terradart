@@ -47,8 +47,6 @@ final class ChronicleEnvironmentDynamicParameters {
 /// Enable `chronicle.googleapis.com` before apply. [instance] is the
 /// Chronicle instance ID in [location] (e.g. `us`).
 final class GoogleChronicleEnvironment extends Resource {
-  static const String tfType = 'google_chronicle_environment';
-
   GoogleChronicleEnvironment(
     super.localName, {
     required TfArg<String> displayName,
@@ -97,6 +95,8 @@ final class GoogleChronicleEnvironment extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_chronicle_environment';
 
   @override
   Set<String> get sensitiveFields => _googleChronicleEnvironmentSensitive;

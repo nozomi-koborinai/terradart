@@ -16,9 +16,6 @@ const Set<String> _googleComputeNetworkFirewallPolicyIamPolicySensitive =
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleComputeNetworkFirewallPolicyIamMember] for single-principal grants.
 final class GoogleComputeNetworkFirewallPolicyIamPolicy extends Resource {
-  static const String tfType =
-      'google_compute_network_firewall_policy_iam_policy';
-
   GoogleComputeNetworkFirewallPolicyIamPolicy(
     super.localName, {
     required RefTo<GoogleComputeNetworkFirewallPolicy> firewallPolicy,
@@ -36,6 +33,9 @@ final class GoogleComputeNetworkFirewallPolicyIamPolicy extends Resource {
            'project': ?(project ?? firewallPolicy.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_compute_network_firewall_policy_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

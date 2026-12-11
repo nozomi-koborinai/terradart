@@ -71,8 +71,6 @@ extension type const DataPublicMaintenanceConfigurationsScope._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_public_maintenance_configurations`.
 final class DataAzurermPublicMaintenanceConfigurations extends Data {
-  static const String tfType = 'azurerm_public_maintenance_configurations';
-
   DataAzurermPublicMaintenanceConfigurations(
     super.localName, {
     TfArg<String>? location,
@@ -89,6 +87,8 @@ final class DataAzurermPublicMaintenanceConfigurations extends Data {
            'scope': ?scope,
          },
        );
+
+  static const String tfType = 'azurerm_public_maintenance_configurations';
 
   @override
   Set<String> get sensitiveFields =>

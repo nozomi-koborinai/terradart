@@ -41,8 +41,6 @@ final class S3tablesTableBucketReplicationDestination {
 
 /// Factory wrapper for `aws_s3tables_table_bucket_replication`.
 final class AwsS3tablesTableBucketReplication extends Resource {
-  static const String tfType = 'aws_s3tables_table_bucket_replication';
-
   AwsS3tablesTableBucketReplication(
     super.localName, {
     TfArg<String>? region,
@@ -63,6 +61,8 @@ final class AwsS3tablesTableBucketReplication extends Resource {
              'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_s3tables_table_bucket_replication';
 
   @override
   Set<String> get sensitiveFields =>

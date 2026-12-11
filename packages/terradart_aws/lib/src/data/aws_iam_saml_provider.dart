@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../iam/aws_iam_saml_provider.dart';
 
 /// Sensitive field paths for `aws_iam_saml_provider`.
@@ -8,8 +9,6 @@ const Set<String> _awsIamSamlProviderSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_saml_provider`.
 final class DataAwsIamSamlProvider extends Data {
-  static const String tfType = 'aws_iam_saml_provider';
-
   DataAwsIamSamlProvider(
     super.localName, {
     required TfArg<String> arn,
@@ -19,13 +18,14 @@ final class DataAwsIamSamlProvider extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'arn': arn, 'tags': ?tags});
 
+  static const String tfType = 'aws_iam_saml_provider';
+
   @override
   Set<String> get sensitiveFields => _awsIamSamlProviderSensitive;
 
   /// A reference to the `aws_iam_saml_provider` this data source reads, for
   /// arguments typed `RefTo<AwsIamSamlProvider>`.
-  RefTo<AwsIamSamlProvider> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsIamSamlProvider> get ref => refAs<AwsIamSamlProvider>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

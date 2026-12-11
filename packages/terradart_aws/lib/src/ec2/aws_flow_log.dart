@@ -307,8 +307,6 @@ extension type const FlowLogResourceType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_flow_log`.
 final class AwsFlowLog extends Resource {
-  static const String tfType = 'aws_flow_log';
-
   AwsFlowLog(
     super.localName, {
     TfArg<String>? deliverCrossAccountRole,
@@ -348,6 +346,8 @@ final class AwsFlowLog extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_flow_log';
 
   @override
   Set<String> get sensitiveFields => _awsFlowLogSensitive;

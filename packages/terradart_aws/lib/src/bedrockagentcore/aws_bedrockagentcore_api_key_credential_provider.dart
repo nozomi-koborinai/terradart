@@ -162,9 +162,6 @@ final class BedrockagentcoreApiKeyCredentialProviderApiKeySecretConfig {
 
 /// Factory wrapper for `aws_bedrockagentcore_api_key_credential_provider`.
 final class AwsBedrockagentcoreApiKeyCredentialProvider extends Resource {
-  static const String tfType =
-      'aws_bedrockagentcore_api_key_credential_provider';
-
   AwsBedrockagentcoreApiKeyCredentialProvider(
     super.localName, {
     required BedrockagentcoreApiKeyCredentialProviderApiKey apiKey,
@@ -189,6 +186,9 @@ final class AwsBedrockagentcoreApiKeyCredentialProvider extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType =
+      'aws_bedrockagentcore_api_key_credential_provider';
 
   @override
   Set<String> get sensitiveFields =>

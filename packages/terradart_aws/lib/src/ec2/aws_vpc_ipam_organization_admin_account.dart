@@ -7,8 +7,6 @@ const Set<String> _awsVpcIpamOrganizationAdminAccountSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpc_ipam_organization_admin_account`.
 final class AwsVpcIpamOrganizationAdminAccount extends Resource {
-  static const String tfType = 'aws_vpc_ipam_organization_admin_account';
-
   AwsVpcIpamOrganizationAdminAccount(
     super.localName, {
     required TfArg<String> delegatedAdminAccountId,
@@ -20,6 +18,8 @@ final class AwsVpcIpamOrganizationAdminAccount extends Resource {
          terraformType: tfType,
          argMap: {'delegated_admin_account_id': delegatedAdminAccountId},
        );
+
+  static const String tfType = 'aws_vpc_ipam_organization_admin_account';
 
   @override
   Set<String> get sensitiveFields =>

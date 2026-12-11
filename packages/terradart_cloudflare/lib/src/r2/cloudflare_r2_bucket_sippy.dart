@@ -165,8 +165,6 @@ extension type const R2BucketSippySourceCloudProvider._(TfArg<String> _)
 ///
 /// - `Auto Rag Write Run Engine` - `Workers R2 Storage Write`
 final class CloudflareR2BucketSippy extends Resource {
-  static const String tfType = 'cloudflare_r2_bucket_sippy';
-
   CloudflareR2BucketSippy(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -189,6 +187,8 @@ final class CloudflareR2BucketSippy extends Resource {
            if (source != null) 'source': TfArg.literal(source.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_r2_bucket_sippy';
 
   @override
   Set<String> get sensitiveFields => _cloudflareR2BucketSippySensitive;

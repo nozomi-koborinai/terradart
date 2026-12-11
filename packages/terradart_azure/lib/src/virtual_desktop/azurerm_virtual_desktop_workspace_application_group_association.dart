@@ -12,9 +12,6 @@ _azurermVirtualDesktopWorkspaceApplicationGroupAssociationSensitive =
 /// Manages a Virtual Desktop Workspace Application Group Association.
 final class AzurermVirtualDesktopWorkspaceApplicationGroupAssociation
     extends Resource {
-  static const String tfType =
-      'azurerm_virtual_desktop_workspace_application_group_association';
-
   AzurermVirtualDesktopWorkspaceApplicationGroupAssociation(
     super.localName, {
     required TfArg<String> applicationGroupId,
@@ -30,6 +27,9 @@ final class AzurermVirtualDesktopWorkspaceApplicationGroupAssociation
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_virtual_desktop_workspace_application_group_association';
 
   @override
   Set<String> get sensitiveFields =>

@@ -35,8 +35,6 @@ final class DataplexTaskIamMemberCondition {
 
 /// Factory wrapper for `google_dataplex_task_iam_member`.
 final class GoogleDataplexTaskIamMember extends Resource {
-  static const String tfType = 'google_dataplex_task_iam_member';
-
   GoogleDataplexTaskIamMember(
     super.localName, {
     required RefTo<GoogleDataplexTask> task,
@@ -63,6 +61,8 @@ final class GoogleDataplexTaskIamMember extends Resource {
            'project': ?(project ?? task.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataplex_task_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexTaskIamMemberSensitive;

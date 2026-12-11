@@ -102,8 +102,6 @@ final class TransferWebAppIdentityCenterConfig {
 
 /// Factory wrapper for `aws_transfer_web_app`.
 final class AwsTransferWebApp extends Resource {
-  static const String tfType = 'aws_transfer_web_app';
-
   AwsTransferWebApp(
     super.localName, {
     TfArg<String>? accessEndpoint,
@@ -135,6 +133,8 @@ final class AwsTransferWebApp extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_transfer_web_app';
 
   @override
   Set<String> get sensitiveFields => _awsTransferWebAppSensitive;

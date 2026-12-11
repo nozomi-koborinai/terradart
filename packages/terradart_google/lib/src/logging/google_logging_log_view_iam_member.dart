@@ -35,8 +35,6 @@ final class LoggingLogViewIamMemberCondition {
 
 /// Factory wrapper for `google_logging_log_view_iam_member`.
 final class GoogleLoggingLogViewIamMember extends Resource {
-  static const String tfType = 'google_logging_log_view_iam_member';
-
   GoogleLoggingLogViewIamMember(
     super.localName, {
     TfArg<String>? bucket,
@@ -63,6 +61,8 @@ final class GoogleLoggingLogViewIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_logging_log_view_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleLoggingLogViewIamMemberSensitive;

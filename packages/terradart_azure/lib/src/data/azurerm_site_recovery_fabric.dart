@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../site_recovery/azurerm_site_recovery_fabric.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../site_recovery/azurerm_site_recovery_fabric.dart';
 
 /// Sensitive field paths for `azurerm_site_recovery_fabric`.
 const Set<String> _azurermSiteRecoveryFabricSensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _azurermSiteRecoveryFabricSensitive = <String>{};
 /// Use this data source to access information about an existing Site Recovery
 /// Replication Fabric.
 final class DataAzurermSiteRecoveryFabric extends Data {
-  static const String tfType = 'azurerm_site_recovery_fabric';
-
   DataAzurermSiteRecoveryFabric(
     super.localName, {
     required TfArg<String> name,
@@ -31,13 +30,15 @@ final class DataAzurermSiteRecoveryFabric extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_site_recovery_fabric';
+
   @override
   Set<String> get sensitiveFields => _azurermSiteRecoveryFabricSensitive;
 
   /// A reference to the `azurerm_site_recovery_fabric` this data source reads, for
   /// arguments typed `RefTo<AzurermSiteRecoveryFabric>`.
   RefTo<AzurermSiteRecoveryFabric> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermSiteRecoveryFabric>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

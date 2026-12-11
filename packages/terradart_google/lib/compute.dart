@@ -9,6 +9,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/compute/google_compute_address.dart'
     show
         AddressType,

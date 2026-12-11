@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_vpclattice_auth_policy.dart'
     show DataAwsVpclatticeAuthPolicy;
 export 'src/data/aws_vpclattice_listener.dart' show DataAwsVpclatticeListener;

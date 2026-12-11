@@ -35,9 +35,6 @@ final class IapWebRegionBackendServiceIamMemberCondition {
 
 /// Factory wrapper for `google_iap_web_region_backend_service_iam_member`.
 final class GoogleIapWebRegionBackendServiceIamMember extends Resource {
-  static const String tfType =
-      'google_iap_web_region_backend_service_iam_member';
-
   GoogleIapWebRegionBackendServiceIamMember(
     super.localName, {
     required TfArg<String> webRegionBackendService,
@@ -62,6 +59,9 @@ final class GoogleIapWebRegionBackendServiceIamMember extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_iap_web_region_backend_service_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

@@ -163,8 +163,6 @@ final class BigqueryReservationAssignmentSchedulingPolicy {
 ///
 /// The BigqueryReservation Assignment resource.
 final class GoogleBigqueryReservationAssignment extends Resource {
-  static const String tfType = 'google_bigquery_reservation_assignment';
-
   GoogleBigqueryReservationAssignment(
     super.localName, {
     required TfArg<String> assignee,
@@ -186,6 +184,8 @@ final class GoogleBigqueryReservationAssignment extends Resource {
            'reservation': reservation.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'google_bigquery_reservation_assignment';
 
   @override
   Set<String> get sensitiveFields =>

@@ -29,8 +29,6 @@ final class DataEc2TransitGatewayDxGatewayAttachmentFilter {
 
 /// Factory wrapper for `aws_ec2_transit_gateway_dx_gateway_attachment`.
 final class DataAwsEc2TransitGatewayDxGatewayAttachment extends Data {
-  static const String tfType = 'aws_ec2_transit_gateway_dx_gateway_attachment';
-
   DataAwsEc2TransitGatewayDxGatewayAttachment(
     super.localName, {
     TfArg<String>? dxGatewayId,
@@ -52,6 +50,8 @@ final class DataAwsEc2TransitGatewayDxGatewayAttachment extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ec2_transit_gateway_dx_gateway_attachment';
 
   @override
   Set<String> get sensitiveFields =>

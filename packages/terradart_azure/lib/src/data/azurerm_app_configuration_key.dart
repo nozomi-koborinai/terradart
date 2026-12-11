@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../app_configuration/azurerm_app_configuration_key.dart';
 
 /// Sensitive field paths for `azurerm_app_configuration_key`.
@@ -8,8 +9,6 @@ const Set<String> _azurermAppConfigurationKeySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_app_configuration_key`.
 final class DataAzurermAppConfigurationKey extends Data {
-  static const String tfType = 'azurerm_app_configuration_key';
-
   DataAzurermAppConfigurationKey(
     super.localName, {
     required TfArg<String> configurationStoreId,
@@ -27,13 +26,15 @@ final class DataAzurermAppConfigurationKey extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_app_configuration_key';
+
   @override
   Set<String> get sensitiveFields => _azurermAppConfigurationKeySensitive;
 
   /// A reference to the `azurerm_app_configuration_key` this data source reads, for
   /// arguments typed `RefTo<AzurermAppConfigurationKey>`.
   RefTo<AzurermAppConfigurationKey> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermAppConfigurationKey>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

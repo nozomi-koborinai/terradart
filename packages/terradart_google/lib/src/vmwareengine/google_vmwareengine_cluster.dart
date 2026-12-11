@@ -263,8 +263,6 @@ final class VmwareengineClusterNodeTypeConfigs {
 /// Enable `vmwareengine.googleapis.com` via [GoogleProjectService] before
 /// apply. [parent] is the private cloud resource name.
 final class GoogleVmwareengineCluster extends Resource {
-  static const String tfType = 'google_vmwareengine_cluster';
-
   GoogleVmwareengineCluster(
     super.localName, {
     required TfArg<String> name,
@@ -295,6 +293,8 @@ final class GoogleVmwareengineCluster extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_vmwareengine_cluster';
 
   @override
   Set<String> get sensitiveFields => _googleVmwareengineClusterSensitive;

@@ -25,8 +25,6 @@ extension type const DataApiTokensDirection._(TfArg<String> _)
 ///
 /// - `API Tokens Read` - `API Tokens Write`
 final class DataCloudflareApiTokens extends Data {
-  static const String tfType = 'cloudflare_api_tokens';
-
   DataCloudflareApiTokens(
     super.localName, {
     DataApiTokensDirection? direction,
@@ -43,6 +41,8 @@ final class DataCloudflareApiTokens extends Data {
            'max_items': ?maxItems,
          },
        );
+
+  static const String tfType = 'cloudflare_api_tokens';
 
   @override
   Set<String> get sensitiveFields => _cloudflareApiTokensSensitive;

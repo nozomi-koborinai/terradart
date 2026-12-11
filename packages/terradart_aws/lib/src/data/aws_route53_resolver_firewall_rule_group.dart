@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../route53/aws_route53_resolver_firewall_rule_group.dart';
 
 /// Sensitive field paths for `aws_route53_resolver_firewall_rule_group`.
@@ -8,8 +9,6 @@ const Set<String> _awsRoute53ResolverFirewallRuleGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53_resolver_firewall_rule_group`.
 final class DataAwsRoute53ResolverFirewallRuleGroup extends Data {
-  static const String tfType = 'aws_route53_resolver_firewall_rule_group';
-
   DataAwsRoute53ResolverFirewallRuleGroup(
     super.localName, {
     required TfArg<String> firewallRuleGroupId,
@@ -25,6 +24,8 @@ final class DataAwsRoute53ResolverFirewallRuleGroup extends Data {
          },
        );
 
+  static const String tfType = 'aws_route53_resolver_firewall_rule_group';
+
   @override
   Set<String> get sensitiveFields =>
       _awsRoute53ResolverFirewallRuleGroupSensitive;
@@ -32,7 +33,7 @@ final class DataAwsRoute53ResolverFirewallRuleGroup extends Data {
   /// A reference to the `aws_route53_resolver_firewall_rule_group` this data source reads, for
   /// arguments typed `RefTo<AwsRoute53ResolverFirewallRuleGroup>`.
   RefTo<AwsRoute53ResolverFirewallRuleGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsRoute53ResolverFirewallRuleGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

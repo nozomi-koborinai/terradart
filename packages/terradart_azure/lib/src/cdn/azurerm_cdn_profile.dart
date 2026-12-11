@@ -43,8 +43,6 @@ extension type const CdnProfileSku._(TfArg<String> _) implements TfArg<String> {
 ///
 /// Manages a CDN (classic) Profile to create a collection of CDN Endpoints.
 final class AzurermCdnProfile extends Resource {
-  static const String tfType = 'azurerm_cdn_profile';
-
   AzurermCdnProfile(
     super.localName, {
     required TfArg<String> location,
@@ -66,6 +64,8 @@ final class AzurermCdnProfile extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_cdn_profile';
 
   @override
   Set<String> get sensitiveFields => _azurermCdnProfileSensitive;

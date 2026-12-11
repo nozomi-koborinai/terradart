@@ -41,9 +41,6 @@ final class SsoadminInstanceAccessControlAttributesValue {
 
 /// Factory wrapper for `aws_ssoadmin_instance_access_control_attributes`.
 final class AwsSsoadminInstanceAccessControlAttributes extends Resource {
-  static const String tfType =
-      'aws_ssoadmin_instance_access_control_attributes';
-
   AwsSsoadminInstanceAccessControlAttributes(
     super.localName, {
     required TfArg<String> instanceArn,
@@ -61,6 +58,9 @@ final class AwsSsoadminInstanceAccessControlAttributes extends Resource {
            'attribute': TfArg.literal([for (final e in attribute) e.encode()]),
          },
        );
+
+  static const String tfType =
+      'aws_ssoadmin_instance_access_control_attributes';
 
   @override
   Set<String> get sensitiveFields =>

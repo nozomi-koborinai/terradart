@@ -24,8 +24,6 @@ extension type const Ec2TrafficMirrorFilterNetworkServices._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ec2_traffic_mirror_filter`.
 final class AwsEc2TrafficMirrorFilter extends Resource {
-  static const String tfType = 'aws_ec2_traffic_mirror_filter';
-
   AwsEc2TrafficMirrorFilter(
     super.localName, {
     TfArg<String>? description,
@@ -45,6 +43,8 @@ final class AwsEc2TrafficMirrorFilter extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_ec2_traffic_mirror_filter';
 
   @override
   Set<String> get sensitiveFields => _awsEc2TrafficMirrorFilterSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../parameter_manager/google_parameter_manager_regional_parameter_version.dart';
 
 /// Sensitive field paths for `google_parameter_manager_regional_parameter_version`.
@@ -12,9 +13,6 @@ const Set<String> _googleParameterManagerRegionalParameterVersionSensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleParameterManagerRegionalParameterVersion extends Data {
-  static const String tfType =
-      'google_parameter_manager_regional_parameter_version';
-
   DataGoogleParameterManagerRegionalParameterVersion(
     super.localName, {
     TfArg<String>? location,
@@ -34,6 +32,9 @@ final class DataGoogleParameterManagerRegionalParameterVersion extends Data {
          },
        );
 
+  static const String tfType =
+      'google_parameter_manager_regional_parameter_version';
+
   @override
   Set<String> get sensitiveFields =>
       _googleParameterManagerRegionalParameterVersionSensitive;
@@ -41,7 +42,7 @@ final class DataGoogleParameterManagerRegionalParameterVersion extends Data {
   /// A reference to the `google_parameter_manager_regional_parameter_version` this data source reads, for
   /// arguments typed `RefTo<GoogleParameterManagerRegionalParameterVersion>`.
   RefTo<GoogleParameterManagerRegionalParameterVersion> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleParameterManagerRegionalParameterVersion>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

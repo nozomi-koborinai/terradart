@@ -7,8 +7,6 @@ const Set<String> _awsAppsyncApiKeySensitive = <String>{'key'};
 
 /// Factory wrapper for `aws_appsync_api_key`.
 final class AwsAppsyncApiKey extends Resource {
-  static const String tfType = 'aws_appsync_api_key';
-
   AwsAppsyncApiKey(
     super.localName, {
     required TfArg<String> apiId,
@@ -28,6 +26,8 @@ final class AwsAppsyncApiKey extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_appsync_api_key';
 
   @override
   Set<String> get sensitiveFields => _awsAppsyncApiKeySensitive;

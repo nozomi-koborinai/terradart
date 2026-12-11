@@ -28,8 +28,6 @@ extension type const ApiGatewayAuthorizerType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_api_gateway_authorizer`.
 final class AwsApiGatewayAuthorizer extends Resource {
-  static const String tfType = 'aws_api_gateway_authorizer';
-
   AwsApiGatewayAuthorizer(
     super.localName, {
     TfArg<String>? authorizerCredentials,
@@ -61,6 +59,8 @@ final class AwsApiGatewayAuthorizer extends Resource {
            'type': ?type,
          },
        );
+
+  static const String tfType = 'aws_api_gateway_authorizer';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewayAuthorizerSensitive;

@@ -168,8 +168,6 @@ final class ApiManagementAuthorizationServerTokenBodyParameter {
 ///
 /// Manages an Authorization Server within an API Management Service.
 final class AzurermApiManagementAuthorizationServer extends Resource {
-  static const String tfType = 'azurerm_api_management_authorization_server';
-
   AzurermApiManagementAuthorizationServer(
     super.localName, {
     required TfArg<String> apiManagementName,
@@ -226,6 +224,8 @@ final class AzurermApiManagementAuthorizationServer extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_api_management_authorization_server';
 
   @override
   Set<String> get sensitiveFields =>

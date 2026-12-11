@@ -6,6 +6,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/biglake/google_biglake_catalog.dart' show GoogleBiglakeCatalog;
 export 'src/biglake/google_biglake_database.dart'
     show BiglakeDatabaseHiveOptions, BiglakeDatabaseType, GoogleBiglakeDatabase;

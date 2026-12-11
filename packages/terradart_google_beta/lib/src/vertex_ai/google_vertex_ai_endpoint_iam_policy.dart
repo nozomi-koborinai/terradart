@@ -1,7 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show GoogleVertexAiEndpoint;
 
@@ -15,8 +14,6 @@ const Set<String> _googleVertexAiEndpointIamPolicySensitive = <String>{};
 /// Overwrites every role binding on the resource. Prefer
 /// [GoogleVertexAiEndpointIamMember] for additive grants.
 final class GoogleVertexAiEndpointIamPolicy extends Resource {
-  static const String tfType = 'google_vertex_ai_endpoint_iam_policy';
-
   GoogleVertexAiEndpointIamPolicy(
     super.localName, {
     required RefTo<GoogleVertexAiEndpoint> endpoint,
@@ -36,6 +33,8 @@ final class GoogleVertexAiEndpointIamPolicy extends Resource {
            'project': ?(project ?? endpoint.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_vertex_ai_endpoint_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleVertexAiEndpointIamPolicySensitive;

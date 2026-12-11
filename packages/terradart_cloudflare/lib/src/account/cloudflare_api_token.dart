@@ -106,8 +106,6 @@ final class ApiTokenPermissionGroups {
 ///
 /// - `API Tokens Read` - `API Tokens Write`
 final class CloudflareApiToken extends Resource {
-  static const String tfType = 'cloudflare_api_token';
-
   CloudflareApiToken(
     super.localName, {
     TfArg<String>? expiresOn,
@@ -132,6 +130,8 @@ final class CloudflareApiToken extends Resource {
            'policies': TfArg.literal([for (final e in policies) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_api_token';
 
   @override
   Set<String> get sensitiveFields => _cloudflareApiTokenSensitive;

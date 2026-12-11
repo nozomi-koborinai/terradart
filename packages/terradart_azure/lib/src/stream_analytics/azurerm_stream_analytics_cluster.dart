@@ -9,8 +9,6 @@ const Set<String> _azurermStreamAnalyticsClusterSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_stream_analytics_cluster`.
 final class AzurermStreamAnalyticsCluster extends Resource {
-  static const String tfType = 'azurerm_stream_analytics_cluster';
-
   AzurermStreamAnalyticsCluster(
     super.localName, {
     required TfArg<String> location,
@@ -32,6 +30,8 @@ final class AzurermStreamAnalyticsCluster extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_stream_analytics_cluster';
 
   @override
   Set<String> get sensitiveFields => _azurermStreamAnalyticsClusterSensitive;

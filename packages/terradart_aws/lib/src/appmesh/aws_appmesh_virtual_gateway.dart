@@ -688,8 +688,6 @@ final class AppmeshVirtualGatewayJson {
 
 /// Factory wrapper for `aws_appmesh_virtual_gateway`.
 final class AwsAppmeshVirtualGateway extends Resource {
-  static const String tfType = 'aws_appmesh_virtual_gateway';
-
   AwsAppmeshVirtualGateway(
     super.localName, {
     required TfArg<String> meshName,
@@ -713,6 +711,8 @@ final class AwsAppmeshVirtualGateway extends Resource {
            'spec': TfArg.literal(spec.encode()),
          },
        );
+
+  static const String tfType = 'aws_appmesh_virtual_gateway';
 
   @override
   Set<String> get sensitiveFields => _awsAppmeshVirtualGatewaySensitive;

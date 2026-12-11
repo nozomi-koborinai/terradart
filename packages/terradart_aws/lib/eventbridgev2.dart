@@ -4,5 +4,6 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/eventbridgev2/aws_eventbridgev2_event_bus.dart'
     show AwsEventbridgev2EventBus;

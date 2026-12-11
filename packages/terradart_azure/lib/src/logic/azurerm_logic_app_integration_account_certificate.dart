@@ -37,9 +37,6 @@ final class LogicAppIntegrationAccountCertificateKeyVaultKey {
 ///
 /// Manages a Logic App Integration Account Certificate.
 final class AzurermLogicAppIntegrationAccountCertificate extends Resource {
-  static const String tfType =
-      'azurerm_logic_app_integration_account_certificate';
-
   AzurermLogicAppIntegrationAccountCertificate(
     super.localName, {
     required TfArg<String> integrationAccountName,
@@ -64,6 +61,9 @@ final class AzurermLogicAppIntegrationAccountCertificate extends Resource {
              'key_vault_key': TfArg.literal(keyVaultKey.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_logic_app_integration_account_certificate';
 
   @override
   Set<String> get sensitiveFields =>

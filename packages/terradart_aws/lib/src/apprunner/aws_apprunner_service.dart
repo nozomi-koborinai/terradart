@@ -571,8 +571,6 @@ final class ApprunnerServiceImageConfiguration {
 
 /// Factory wrapper for `aws_apprunner_service`.
 final class AwsApprunnerService extends Resource {
-  static const String tfType = 'aws_apprunner_service';
-
   AwsApprunnerService(
     super.localName, {
     TfArg<String>? autoScalingConfigurationArn,
@@ -619,6 +617,8 @@ final class AwsApprunnerService extends Resource {
            'source_configuration': TfArg.literal(sourceConfiguration.encode()),
          },
        );
+
+  static const String tfType = 'aws_apprunner_service';
 
   @override
   Set<String> get sensitiveFields => _awsApprunnerServiceSensitive;

@@ -21,8 +21,6 @@ extension type const DxBgpPeerAddressFamily._(TfArg<String> _)
 
 /// Factory wrapper for `aws_dx_bgp_peer`.
 final class AwsDxBgpPeer extends Resource {
-  static const String tfType = 'aws_dx_bgp_peer';
-
   AwsDxBgpPeer(
     super.localName, {
     required DxBgpPeerAddressFamily addressFamily,
@@ -50,6 +48,8 @@ final class AwsDxBgpPeer extends Resource {
            'virtual_interface_id': virtualInterfaceId,
          },
        );
+
+  static const String tfType = 'aws_dx_bgp_peer';
 
   @override
   Set<String> get sensitiveFields => _awsDxBgpPeerSensitive;

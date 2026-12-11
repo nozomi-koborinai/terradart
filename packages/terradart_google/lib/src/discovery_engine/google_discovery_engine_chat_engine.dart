@@ -199,8 +199,6 @@ final class DiscoveryEngineChatEngineCommonConfig {
 /// [chatEngineConfig] is required (nested `agent_creation_config` XOR
 /// `dialogflow_agent_to_link`).
 final class GoogleDiscoveryEngineChatEngine extends Resource {
-  static const String tfType = 'google_discovery_engine_chat_engine';
-
   GoogleDiscoveryEngineChatEngine(
     super.localName, {
     required TfArg<String> location,
@@ -233,6 +231,8 @@ final class GoogleDiscoveryEngineChatEngine extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_discovery_engine_chat_engine';
 
   @override
   Set<String> get sensitiveFields => _googleDiscoveryEngineChatEngineSensitive;

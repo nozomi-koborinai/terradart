@@ -31,8 +31,6 @@ final class DirectoryServiceRegionVpcSettings {
 
 /// Factory wrapper for `aws_directory_service_region`.
 final class AwsDirectoryServiceRegion extends Resource {
-  static const String tfType = 'aws_directory_service_region';
-
   AwsDirectoryServiceRegion(
     super.localName, {
     TfArg<num>? desiredNumberOfDomainControllers,
@@ -57,6 +55,8 @@ final class AwsDirectoryServiceRegion extends Resource {
            'vpc_settings': TfArg.literal(vpcSettings.encode()),
          },
        );
+
+  static const String tfType = 'aws_directory_service_region';
 
   @override
   Set<String> get sensitiveFields => _awsDirectoryServiceRegionSensitive;

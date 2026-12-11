@@ -113,8 +113,6 @@ final class SpringCloudConfigurationServiceRepository {
 
 /// Factory wrapper for `azurerm_spring_cloud_configuration_service`.
 final class AzurermSpringCloudConfigurationService extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_configuration_service';
-
   AzurermSpringCloudConfigurationService(
     super.localName, {
     SpringCloudConfigurationServiceGeneration? generation,
@@ -139,6 +137,8 @@ final class AzurermSpringCloudConfigurationService extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_configuration_service';
 
   @override
   Set<String> get sensitiveFields =>

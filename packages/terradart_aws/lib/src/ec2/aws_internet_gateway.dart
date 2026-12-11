@@ -9,8 +9,6 @@ const Set<String> _awsInternetGatewaySensitive = <String>{};
 
 /// Factory wrapper for `aws_internet_gateway`.
 final class AwsInternetGateway extends Resource {
-  static const String tfType = 'aws_internet_gateway';
-
   AwsInternetGateway(
     super.localName, {
     TfArg<String>? region,
@@ -28,6 +26,8 @@ final class AwsInternetGateway extends Resource {
            'vpc_id': ?vpcId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_internet_gateway';
 
   @override
   Set<String> get sensitiveFields => _awsInternetGatewaySensitive;

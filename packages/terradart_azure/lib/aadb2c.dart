@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/aadb2c/azurerm_aadb2c_directory.dart'
     show
         Aadb2cDirectoryDataResidencyLocation,

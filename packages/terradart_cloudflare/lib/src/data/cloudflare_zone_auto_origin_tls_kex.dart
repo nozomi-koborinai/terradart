@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zone/cloudflare_zone_auto_origin_tls_kex.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
+import '../zone/cloudflare_zone_auto_origin_tls_kex.dart';
 
 /// Sensitive field paths for `cloudflare_zone_auto_origin_tls_kex`.
 const Set<String> _cloudflareZoneAutoOriginTlsKexSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_zone_auto_origin_tls_kex`.
 final class DataCloudflareZoneAutoOriginTlsKex extends Data {
-  static const String tfType = 'cloudflare_zone_auto_origin_tls_kex';
-
   DataCloudflareZoneAutoOriginTlsKex(
     super.localName, {
     required RefTo<CloudflareZone> zoneId,
@@ -19,13 +18,15 @@ final class DataCloudflareZoneAutoOriginTlsKex extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'zone_id': zoneId.encodeAs('id')});
 
+  static const String tfType = 'cloudflare_zone_auto_origin_tls_kex';
+
   @override
   Set<String> get sensitiveFields => _cloudflareZoneAutoOriginTlsKexSensitive;
 
   /// A reference to the `cloudflare_zone_auto_origin_tls_kex` this data source reads, for
   /// arguments typed `RefTo<CloudflareZoneAutoOriginTlsKex>`.
   RefTo<CloudflareZoneAutoOriginTlsKex> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZoneAutoOriginTlsKex>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

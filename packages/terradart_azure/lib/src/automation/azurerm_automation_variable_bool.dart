@@ -11,8 +11,6 @@ const Set<String> _azurermAutomationVariableBoolSensitive = <String>{};
 ///
 /// Manages a boolean variable in Azure Automation.
 final class AzurermAutomationVariableBool extends Resource {
-  static const String tfType = 'azurerm_automation_variable_bool';
-
   AzurermAutomationVariableBool(
     super.localName, {
     required TfArg<String> automationAccountName,
@@ -36,6 +34,8 @@ final class AzurermAutomationVariableBool extends Resource {
            'value': ?value,
          },
        );
+
+  static const String tfType = 'azurerm_automation_variable_bool';
 
   @override
   Set<String> get sensitiveFields => _azurermAutomationVariableBoolSensitive;

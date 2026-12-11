@@ -27,8 +27,6 @@ final class ZeroTrustCwsPolicySetPolicies {
 
 /// Factory wrapper for `cloudflare_zero_trust_cws_policy_set`.
 final class CloudflareZeroTrustCwsPolicySet extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_cws_policy_set';
-
   CloudflareZeroTrustCwsPolicySet(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -54,6 +52,8 @@ final class CloudflareZeroTrustCwsPolicySet extends Resource {
            'policies': TfArg.literal([for (final e in policies) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_cws_policy_set';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustCwsPolicySetSensitive;

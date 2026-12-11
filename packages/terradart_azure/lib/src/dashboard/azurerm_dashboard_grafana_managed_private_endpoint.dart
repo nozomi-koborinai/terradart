@@ -8,9 +8,6 @@ const Set<String> _azurermDashboardGrafanaManagedPrivateEndpointSensitive =
 
 /// Factory wrapper for `azurerm_dashboard_grafana_managed_private_endpoint`.
 final class AzurermDashboardGrafanaManagedPrivateEndpoint extends Resource {
-  static const String tfType =
-      'azurerm_dashboard_grafana_managed_private_endpoint';
-
   AzurermDashboardGrafanaManagedPrivateEndpoint(
     super.localName, {
     required TfArg<String> grafanaId,
@@ -40,6 +37,9 @@ final class AzurermDashboardGrafanaManagedPrivateEndpoint extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType =
+      'azurerm_dashboard_grafana_managed_private_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

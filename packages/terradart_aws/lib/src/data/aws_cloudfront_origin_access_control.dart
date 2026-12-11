@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloudfront/aws_cloudfront_origin_access_control.dart';
 
 /// Sensitive field paths for `aws_cloudfront_origin_access_control`.
@@ -8,8 +9,6 @@ const Set<String> _awsCloudfrontOriginAccessControlSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudfront_origin_access_control`.
 final class DataAwsCloudfrontOriginAccessControl extends Data {
-  static const String tfType = 'aws_cloudfront_origin_access_control';
-
   DataAwsCloudfrontOriginAccessControl(
     super.localName, {
     required TfArg<String> id,
@@ -18,13 +17,15 @@ final class DataAwsCloudfrontOriginAccessControl extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'id': id});
 
+  static const String tfType = 'aws_cloudfront_origin_access_control';
+
   @override
   Set<String> get sensitiveFields => _awsCloudfrontOriginAccessControlSensitive;
 
   /// A reference to the `aws_cloudfront_origin_access_control` this data source reads, for
   /// arguments typed `RefTo<AwsCloudfrontOriginAccessControl>`.
   RefTo<AwsCloudfrontOriginAccessControl> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsCloudfrontOriginAccessControl>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -7,8 +7,6 @@ const Set<String> _azurermPostgresqlFlexibleServerBackupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_postgresql_flexible_server_backup`.
 final class AzurermPostgresqlFlexibleServerBackup extends Resource {
-  static const String tfType = 'azurerm_postgresql_flexible_server_backup';
-
   AzurermPostgresqlFlexibleServerBackup(
     super.localName, {
     required TfArg<String> name,
@@ -21,6 +19,8 @@ final class AzurermPostgresqlFlexibleServerBackup extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'server_id': serverId},
        );
+
+  static const String tfType = 'azurerm_postgresql_flexible_server_backup';
 
   @override
   Set<String> get sensitiveFields =>

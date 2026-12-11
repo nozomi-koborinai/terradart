@@ -265,8 +265,6 @@ final class IothubSku {
 ///
 /// Manages an IotHub.
 final class AzurermIothub extends Resource {
-  static const String tfType = 'azurerm_iothub';
-
   AzurermIothub(
     super.localName, {
     TfArg<List<Map<String, Object?>>>? endpoint,
@@ -320,6 +318,8 @@ final class AzurermIothub extends Resource {
            'sku': TfArg.literal(sku.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_iothub';
 
   @override
   Set<String> get sensitiveFields => _azurermIothubSensitive;

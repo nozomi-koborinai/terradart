@@ -663,8 +663,6 @@ final class OracleDatabaseDbSystemTimeZone {
 /// [odb_subnet] (and typically [GoogleOracleDatabaseOdbSubnet] refs) plus
 /// [properties] with shape, edition, license model, and SSH public keys.
 final class GoogleOracleDatabaseDbSystem extends Resource {
-  static const String tfType = 'google_oracle_database_db_system';
-
   GoogleOracleDatabaseDbSystem(
     super.localName, {
     required TfArg<String> location,
@@ -699,6 +697,8 @@ final class GoogleOracleDatabaseDbSystem extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_oracle_database_db_system';
 
   @override
   Set<String> get sensitiveFields => _googleOracleDatabaseDbSystemSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../appintegrations/aws_appintegrations_event_integration.dart';
 
 /// Sensitive field paths for `aws_appintegrations_event_integration`.
@@ -8,8 +9,6 @@ const Set<String> _awsAppintegrationsEventIntegrationSensitive = <String>{};
 
 /// Factory wrapper for `aws_appintegrations_event_integration`.
 final class DataAwsAppintegrationsEventIntegration extends Data {
-  static const String tfType = 'aws_appintegrations_event_integration';
-
   DataAwsAppintegrationsEventIntegration(
     super.localName, {
     required TfArg<String> name,
@@ -23,6 +22,8 @@ final class DataAwsAppintegrationsEventIntegration extends Data {
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_appintegrations_event_integration';
+
   @override
   Set<String> get sensitiveFields =>
       _awsAppintegrationsEventIntegrationSensitive;
@@ -30,7 +31,7 @@ final class DataAwsAppintegrationsEventIntegration extends Data {
   /// A reference to the `aws_appintegrations_event_integration` this data source reads, for
   /// arguments typed `RefTo<AwsAppintegrationsEventIntegration>`.
   RefTo<AwsAppintegrationsEventIntegration> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsAppintegrationsEventIntegration>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -76,8 +76,6 @@ extension type const CodebuildSourceCredentialServerType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_codebuild_source_credential`.
 final class AwsCodebuildSourceCredential extends Resource {
-  static const String tfType = 'aws_codebuild_source_credential';
-
   AwsCodebuildSourceCredential(
     super.localName, {
     required CodebuildSourceCredentialAuthType authType,
@@ -99,6 +97,8 @@ final class AwsCodebuildSourceCredential extends Resource {
            'user_name': ?userName,
          },
        );
+
+  static const String tfType = 'aws_codebuild_source_credential';
 
   @override
   Set<String> get sensitiveFields => _awsCodebuildSourceCredentialSensitive;

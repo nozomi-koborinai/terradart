@@ -42,9 +42,6 @@ final class IapAgentRegistryMcpServerIamBindingCondition {
 /// [GoogleIapAgentRegistryMcpServerIamMember] for additive grants. Deferred
 /// with the Agent Identity registry MCP server parent (skip-noted).
 final class GoogleIapAgentRegistryMcpServerIamBinding extends Resource {
-  static const String tfType =
-      'google_iap_agent_registry_mcp_server_iam_binding';
-
   GoogleIapAgentRegistryMcpServerIamBinding(
     super.localName, {
     required TfArg<String> mcpServerId,
@@ -69,6 +66,9 @@ final class GoogleIapAgentRegistryMcpServerIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType =
+      'google_iap_agent_registry_mcp_server_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

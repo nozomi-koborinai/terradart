@@ -82,8 +82,6 @@ final class FirebaseHostingChannelExpirationTtl
 /// default `live` channel that serves content to the Firebase-provided
 /// subdomains and any connected custom domains.
 final class GoogleFirebaseHostingChannel extends Resource {
-  static const String tfType = 'google_firebase_hosting_channel';
-
   GoogleFirebaseHostingChannel(
     super.localName, {
     required TfArg<String> channelId,
@@ -107,6 +105,8 @@ final class GoogleFirebaseHostingChannel extends Resource {
            'site_id': siteId,
          },
        );
+
+  static const String tfType = 'google_firebase_hosting_channel';
 
   @override
   Set<String> get sensitiveFields => _googleFirebaseHostingChannelSensitive;

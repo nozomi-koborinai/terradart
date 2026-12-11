@@ -321,8 +321,6 @@ final class SiteRecoveryVmwareReplicatedVmNetworkInterface {
 
 /// Factory wrapper for `azurerm_site_recovery_vmware_replicated_vm`.
 final class AzurermSiteRecoveryVmwareReplicatedVm extends Resource {
-  static const String tfType = 'azurerm_site_recovery_vmware_replicated_vm';
-
   AzurermSiteRecoveryVmwareReplicatedVm(
     super.localName, {
     required TfArg<String> applianceName,
@@ -378,6 +376,8 @@ final class AzurermSiteRecoveryVmwareReplicatedVm extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_site_recovery_vmware_replicated_vm';
 
   @override
   Set<String> get sensitiveFields =>

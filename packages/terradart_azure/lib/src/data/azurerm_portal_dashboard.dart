@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../portal/azurerm_portal_dashboard.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -82,8 +83,6 @@ final class DataPortalDashboardIdentifierName
 /// Use this data source to access information about an existing shared
 /// dashboard in the Azure Portal.
 final class DataAzurermPortalDashboard extends Data {
-  static const String tfType = 'azurerm_portal_dashboard';
-
   DataAzurermPortalDashboard(
     super.localName, {
     TfArg<String>? dashboardProperties,
@@ -101,13 +100,14 @@ final class DataAzurermPortalDashboard extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_portal_dashboard';
+
   @override
   Set<String> get sensitiveFields => _azurermPortalDashboardSensitive;
 
   /// A reference to the `azurerm_portal_dashboard` this data source reads, for
   /// arguments typed `RefTo<AzurermPortalDashboard>`.
-  RefTo<AzurermPortalDashboard> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermPortalDashboard> get ref => refAs<AzurermPortalDashboard>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

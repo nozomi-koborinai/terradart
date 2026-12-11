@@ -10,8 +10,6 @@ const Set<String> _googleCloudQuotasQuotaInfosSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleCloudQuotasQuotaInfos extends Data {
-  static const String tfType = 'google_cloud_quotas_quota_infos';
-
   DataGoogleCloudQuotasQuotaInfos(
     super.localName, {
     required TfArg<String> parent,
@@ -23,6 +21,8 @@ final class DataGoogleCloudQuotasQuotaInfos extends Data {
          terraformType: tfType,
          argMap: {'parent': parent, 'service': service},
        );
+
+  static const String tfType = 'google_cloud_quotas_quota_infos';
 
   @override
   Set<String> get sensitiveFields => _googleCloudQuotasQuotaInfosSensitive;

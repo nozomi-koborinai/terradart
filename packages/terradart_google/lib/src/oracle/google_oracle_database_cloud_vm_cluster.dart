@@ -298,8 +298,6 @@ final class OracleDatabaseCloudVmClusterTimeZone {
 /// For ODB networking, wire [odb_network], [odb_subnet], and
 /// [backup_odb_subnet] to [GoogleOracleDatabaseOdbNetwork] / subnet refs.
 final class GoogleOracleDatabaseCloudVmCluster extends Resource {
-  static const String tfType = 'google_oracle_database_cloud_vm_cluster';
-
   GoogleOracleDatabaseCloudVmCluster(
     super.localName, {
     required TfArg<String> location,
@@ -345,6 +343,8 @@ final class GoogleOracleDatabaseCloudVmCluster extends Resource {
            'network': ?network?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'google_oracle_database_cloud_vm_cluster';
 
   @override
   Set<String> get sensitiveFields =>

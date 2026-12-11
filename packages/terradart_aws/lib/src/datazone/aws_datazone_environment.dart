@@ -25,8 +25,6 @@ final class DatazoneEnvironmentUserParameters {
 
 /// Factory wrapper for `aws_datazone_environment`.
 final class AwsDatazoneEnvironment extends Resource {
-  static const String tfType = 'aws_datazone_environment';
-
   AwsDatazoneEnvironment(
     super.localName, {
     TfArg<String>? accountIdentifier,
@@ -63,6 +61,8 @@ final class AwsDatazoneEnvironment extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_datazone_environment';
 
   @override
   Set<String> get sensitiveFields => _awsDatazoneEnvironmentSensitive;

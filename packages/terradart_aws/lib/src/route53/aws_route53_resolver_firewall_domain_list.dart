@@ -7,8 +7,6 @@ const Set<String> _awsRoute53ResolverFirewallDomainListSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53_resolver_firewall_domain_list`.
 final class AwsRoute53ResolverFirewallDomainList extends Resource {
-  static const String tfType = 'aws_route53_resolver_firewall_domain_list';
-
   AwsRoute53ResolverFirewallDomainList(
     super.localName, {
     TfArg<List<String>>? domains,
@@ -28,6 +26,8 @@ final class AwsRoute53ResolverFirewallDomainList extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_route53_resolver_firewall_domain_list';
 
   @override
   Set<String> get sensitiveFields =>

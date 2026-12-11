@@ -82,8 +82,6 @@ final class CustomProviderValidation {
 ///
 /// Manages an Azure Custom Provider.
 final class AzurermCustomProvider extends Resource {
-  static const String tfType = 'azurerm_custom_provider';
-
   AzurermCustomProvider(
     super.localName, {
     required TfArg<String> location,
@@ -116,6 +114,8 @@ final class AzurermCustomProvider extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_custom_provider';
 
   @override
   Set<String> get sensitiveFields => _azurermCustomProviderSensitive;

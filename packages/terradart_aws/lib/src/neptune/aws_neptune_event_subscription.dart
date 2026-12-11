@@ -80,8 +80,6 @@ final class NeptuneEventSubscriptionNamePrefix
 
 /// Factory wrapper for `aws_neptune_event_subscription`.
 final class AwsNeptuneEventSubscription extends Resource {
-  static const String tfType = 'aws_neptune_event_subscription';
-
   AwsNeptuneEventSubscription(
     super.localName, {
     TfArg<bool>? enabled,
@@ -109,6 +107,8 @@ final class AwsNeptuneEventSubscription extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_neptune_event_subscription';
 
   @override
   Set<String> get sensitiveFields => _awsNeptuneEventSubscriptionSensitive;

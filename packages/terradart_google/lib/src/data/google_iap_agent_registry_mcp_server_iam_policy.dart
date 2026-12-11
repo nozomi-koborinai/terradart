@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../iap/google_iap_agent_registry_mcp_server_iam_policy.dart';
 
 /// Sensitive field paths for `google_iap_agent_registry_mcp_server_iam_policy`.
@@ -12,9 +13,6 @@ const Set<String> _googleIapAgentRegistryMcpServerIamPolicySensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleIapAgentRegistryMcpServerIamPolicy extends Data {
-  static const String tfType =
-      'google_iap_agent_registry_mcp_server_iam_policy';
-
   DataGoogleIapAgentRegistryMcpServerIamPolicy(
     super.localName, {
     TfArg<String>? location,
@@ -32,6 +30,9 @@ final class DataGoogleIapAgentRegistryMcpServerIamPolicy extends Data {
          },
        );
 
+  static const String tfType =
+      'google_iap_agent_registry_mcp_server_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleIapAgentRegistryMcpServerIamPolicySensitive;
@@ -39,7 +40,7 @@ final class DataGoogleIapAgentRegistryMcpServerIamPolicy extends Data {
   /// A reference to the `google_iap_agent_registry_mcp_server_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleIapAgentRegistryMcpServerIamPolicy>`.
   RefTo<GoogleIapAgentRegistryMcpServerIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleIapAgentRegistryMcpServerIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

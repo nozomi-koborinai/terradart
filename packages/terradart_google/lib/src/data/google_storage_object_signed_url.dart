@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
 /// Sensitive field paths for `google_storage_object_signed_url`.
@@ -13,8 +14,6 @@ const Set<String> _googleStorageObjectSignedUrlSensitive = <String>{
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleStorageObjectSignedUrl extends Data {
-  static const String tfType = 'google_storage_object_signed_url';
-
   DataGoogleStorageObjectSignedUrl(
     super.localName, {
     required RefTo<GoogleStorageBucket> bucket,
@@ -41,6 +40,8 @@ final class DataGoogleStorageObjectSignedUrl extends Data {
            'path': path,
          },
        );
+
+  static const String tfType = 'google_storage_object_signed_url';
 
   @override
   Set<String> get sensitiveFields => _googleStorageObjectSignedUrlSensitive;

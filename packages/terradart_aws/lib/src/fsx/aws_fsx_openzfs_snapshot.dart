@@ -7,8 +7,6 @@ const Set<String> _awsFsxOpenzfsSnapshotSensitive = <String>{};
 
 /// Factory wrapper for `aws_fsx_openzfs_snapshot`.
 final class AwsFsxOpenzfsSnapshot extends Resource {
-  static const String tfType = 'aws_fsx_openzfs_snapshot';
-
   AwsFsxOpenzfsSnapshot(
     super.localName, {
     required TfArg<String> name,
@@ -28,6 +26,8 @@ final class AwsFsxOpenzfsSnapshot extends Resource {
            'volume_id': volumeId,
          },
        );
+
+  static const String tfType = 'aws_fsx_openzfs_snapshot';
 
   @override
   Set<String> get sensitiveFields => _awsFsxOpenzfsSnapshotSensitive;

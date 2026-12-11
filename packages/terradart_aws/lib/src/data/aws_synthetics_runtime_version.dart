@@ -7,8 +7,6 @@ const Set<String> _awsSyntheticsRuntimeVersionSensitive = <String>{};
 
 /// Factory wrapper for `aws_synthetics_runtime_version`.
 final class DataAwsSyntheticsRuntimeVersion extends Data {
-  static const String tfType = 'aws_synthetics_runtime_version';
-
   DataAwsSyntheticsRuntimeVersion(
     super.localName, {
     TfArg<bool>? latest,
@@ -27,6 +25,8 @@ final class DataAwsSyntheticsRuntimeVersion extends Data {
            'version': ?version,
          },
        );
+
+  static const String tfType = 'aws_synthetics_runtime_version';
 
   @override
   Set<String> get sensitiveFields => _awsSyntheticsRuntimeVersionSensitive;

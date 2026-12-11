@@ -480,8 +480,6 @@ final class ComprehendEntityRecognizerVpcConfig {
 
 /// Factory wrapper for `aws_comprehend_entity_recognizer`.
 final class AwsComprehendEntityRecognizer extends Resource {
-  static const String tfType = 'aws_comprehend_entity_recognizer';
-
   AwsComprehendEntityRecognizer(
     super.localName, {
     required TfArg<String> dataAccessRoleArn,
@@ -514,6 +512,8 @@ final class AwsComprehendEntityRecognizer extends Resource {
              'vpc_config': TfArg.literal(vpcConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_comprehend_entity_recognizer';
 
   @override
   Set<String> get sensitiveFields => _awsComprehendEntityRecognizerSensitive;

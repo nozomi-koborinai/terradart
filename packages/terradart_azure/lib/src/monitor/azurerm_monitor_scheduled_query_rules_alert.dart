@@ -249,8 +249,6 @@ extension type const MonitorScheduledQueryRulesAlertMetricTriggerType._(
 /// Manages an AlertingAction Scheduled Query Rules resource within Azure
 /// Monitor.
 final class AzurermMonitorScheduledQueryRulesAlert extends Resource {
-  static const String tfType = 'azurerm_monitor_scheduled_query_rules_alert';
-
   AzurermMonitorScheduledQueryRulesAlert(
     super.localName, {
     TfArg<List<String>>? authorizedResourceIds,
@@ -294,6 +292,8 @@ final class AzurermMonitorScheduledQueryRulesAlert extends Resource {
            'trigger': TfArg.literal(trigger.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_monitor_scheduled_query_rules_alert';
 
   @override
   Set<String> get sensitiveFields =>

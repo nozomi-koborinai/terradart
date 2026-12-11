@@ -75,8 +75,6 @@ extension type const ExpressRouteCircuitTier._(TfArg<String> _)
 ///
 /// Manages an ExpressRoute circuit.
 final class AzurermExpressRouteCircuit extends Resource {
-  static const String tfType = 'azurerm_express_route_circuit';
-
   AzurermExpressRouteCircuit(
     super.localName, {
     TfArg<bool>? allowClassicOperations,
@@ -114,6 +112,8 @@ final class AzurermExpressRouteCircuit extends Resource {
            'sku': TfArg.literal(sku.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_express_route_circuit';
 
   @override
   Set<String> get sensitiveFields => _azurermExpressRouteCircuitSensitive;

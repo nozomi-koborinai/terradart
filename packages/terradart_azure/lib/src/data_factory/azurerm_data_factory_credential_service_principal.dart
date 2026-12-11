@@ -33,9 +33,6 @@ final class DataFactoryCredentialServicePrincipalKey {
 
 /// Factory wrapper for `azurerm_data_factory_credential_service_principal`.
 final class AzurermDataFactoryCredentialServicePrincipal extends Resource {
-  static const String tfType =
-      'azurerm_data_factory_credential_service_principal';
-
   AzurermDataFactoryCredentialServicePrincipal(
     super.localName, {
     TfArg<List<String>>? annotations,
@@ -64,6 +61,9 @@ final class AzurermDataFactoryCredentialServicePrincipal extends Resource {
              ),
          },
        );
+
+  static const String tfType =
+      'azurerm_data_factory_credential_service_principal';
 
   @override
   Set<String> get sensitiveFields =>

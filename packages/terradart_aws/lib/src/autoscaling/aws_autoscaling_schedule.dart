@@ -7,8 +7,6 @@ const Set<String> _awsAutoscalingScheduleSensitive = <String>{};
 
 /// Factory wrapper for `aws_autoscaling_schedule`.
 final class AwsAutoscalingSchedule extends Resource {
-  static const String tfType = 'aws_autoscaling_schedule';
-
   AwsAutoscalingSchedule(
     super.localName, {
     required TfArg<String> autoscalingGroupName,
@@ -40,6 +38,8 @@ final class AwsAutoscalingSchedule extends Resource {
            'time_zone': ?timeZone,
          },
        );
+
+  static const String tfType = 'aws_autoscaling_schedule';
 
   @override
   Set<String> get sensitiveFields => _awsAutoscalingScheduleSensitive;

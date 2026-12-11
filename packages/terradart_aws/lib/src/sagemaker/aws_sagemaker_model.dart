@@ -428,8 +428,6 @@ final class SagemakerModelVpcConfig {
 
 /// Factory wrapper for `aws_sagemaker_model`.
 final class AwsSagemakerModel extends Resource {
-  static const String tfType = 'aws_sagemaker_model';
-
   AwsSagemakerModel(
     super.localName, {
     TfArg<bool>? enableNetworkIsolation,
@@ -467,6 +465,8 @@ final class AwsSagemakerModel extends Resource {
              'vpc_config': TfArg.literal(vpcConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_model';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerModelSensitive;

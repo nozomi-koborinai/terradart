@@ -75,8 +75,6 @@ final class DirectoryServiceIpRouteCidrIpv6
 
 /// Factory wrapper for `aws_directory_service_ip_route`.
 final class AwsDirectoryServiceIpRoute extends Resource {
-  static const String tfType = 'aws_directory_service_ip_route';
-
   AwsDirectoryServiceIpRoute(
     super.localName, {
     required DirectoryServiceIpRouteCidr cidr,
@@ -99,6 +97,8 @@ final class AwsDirectoryServiceIpRoute extends Resource {
                ?updateSecurityGroupForDirectoryControllers,
          },
        );
+
+  static const String tfType = 'aws_directory_service_ip_route';
 
   @override
   Set<String> get sensitiveFields => _awsDirectoryServiceIpRouteSensitive;

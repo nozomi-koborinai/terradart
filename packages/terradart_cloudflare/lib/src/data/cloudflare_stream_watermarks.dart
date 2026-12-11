@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_stream_watermarks`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareStreamWatermarksSensitive = <String>{};
 ///
 /// - `Stream Metadata Read` - `Stream Read` - `Stream Write`
 final class DataCloudflareStreamWatermarks extends Data {
-  static const String tfType = 'cloudflare_stream_watermarks';
-
   DataCloudflareStreamWatermarks(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -28,6 +27,8 @@ final class DataCloudflareStreamWatermarks extends Data {
            'max_items': ?maxItems,
          },
        );
+
+  static const String tfType = 'cloudflare_stream_watermarks';
 
   @override
   Set<String> get sensitiveFields => _cloudflareStreamWatermarksSensitive;

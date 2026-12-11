@@ -335,8 +335,6 @@ final class PaymentcryptographyKeyModesOfUse {
 
 /// Factory wrapper for `aws_paymentcryptography_key`.
 final class AwsPaymentcryptographyKey extends Resource {
-  static const String tfType = 'aws_paymentcryptography_key';
-
   AwsPaymentcryptographyKey(
     super.localName, {
     TfArg<num>? deletionWindowInDays,
@@ -365,6 +363,8 @@ final class AwsPaymentcryptographyKey extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_paymentcryptography_key';
 
   @override
   Set<String> get sensitiveFields => _awsPaymentcryptographyKeySensitive;

@@ -42,8 +42,6 @@ extension type const MigrationCenterGroupDeletionPolicy._(TfArg<String> _)
 /// Pair with [GoogleMigrationCenterPreferenceSet] via
 /// [GoogleMigrationCenterReportConfig] `group_preferenceset_assignments`.
 final class GoogleMigrationCenterGroup extends Resource {
-  static const String tfType = 'google_migration_center_group';
-
   GoogleMigrationCenterGroup(
     super.localName, {
     required TfArg<String> location,
@@ -69,6 +67,8 @@ final class GoogleMigrationCenterGroup extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_migration_center_group';
 
   @override
   Set<String> get sensitiveFields => _googleMigrationCenterGroupSensitive;

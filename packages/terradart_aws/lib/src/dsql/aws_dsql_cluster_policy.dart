@@ -7,8 +7,6 @@ const Set<String> _awsDsqlClusterPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_dsql_cluster_policy`.
 final class AwsDsqlClusterPolicy extends Resource {
-  static const String tfType = 'aws_dsql_cluster_policy';
-
   AwsDsqlClusterPolicy(
     super.localName, {
     TfArg<bool>? bypassPolicyLockoutSafetyCheck,
@@ -29,6 +27,8 @@ final class AwsDsqlClusterPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_dsql_cluster_policy';
 
   @override
   Set<String> get sensitiveFields => _awsDsqlClusterPolicySensitive;

@@ -54,8 +54,6 @@ final class IapLocationWebIamMemberCondition {
 /// );
 /// ```
 final class GoogleIapLocationWebIamMember extends Resource {
-  static const String tfType = 'google_iap_location_web_iam_member';
-
   GoogleIapLocationWebIamMember(
     super.localName, {
     required TfArg<String> location,
@@ -78,6 +76,8 @@ final class GoogleIapLocationWebIamMember extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iap_location_web_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleIapLocationWebIamMemberSensitive;

@@ -8,9 +8,6 @@ const Set<String> _awsNetworkmanagerTransitGatewayRegistrationSensitive =
 
 /// Factory wrapper for `aws_networkmanager_transit_gateway_registration`.
 final class AwsNetworkmanagerTransitGatewayRegistration extends Resource {
-  static const String tfType =
-      'aws_networkmanager_transit_gateway_registration';
-
   AwsNetworkmanagerTransitGatewayRegistration(
     super.localName, {
     required TfArg<String> globalNetworkId,
@@ -26,6 +23,9 @@ final class AwsNetworkmanagerTransitGatewayRegistration extends Resource {
            'transit_gateway_arn': transitGatewayArn,
          },
        );
+
+  static const String tfType =
+      'aws_networkmanager_transit_gateway_registration';
 
   @override
   Set<String> get sensitiveFields =>

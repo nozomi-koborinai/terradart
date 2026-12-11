@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_virtual_hub.dart' show DataAzurermVirtualHub;
 export 'src/data/azurerm_virtual_hub_connection.dart'
     show DataAzurermVirtualHubConnection;

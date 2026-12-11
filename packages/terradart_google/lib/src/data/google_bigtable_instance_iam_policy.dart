@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../bigtable/google_bigtable_instance_iam_policy.dart';
 
 /// Sensitive field paths for `google_bigtable_instance_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleBigtableInstanceIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleBigtableInstanceIamPolicy extends Data {
-  static const String tfType = 'google_bigtable_instance_iam_policy';
-
   DataGoogleBigtableInstanceIamPolicy(
     super.localName, {
     required TfArg<String> instance,
@@ -25,13 +24,15 @@ final class DataGoogleBigtableInstanceIamPolicy extends Data {
          argMap: {'instance': instance, 'project': ?project},
        );
 
+  static const String tfType = 'google_bigtable_instance_iam_policy';
+
   @override
   Set<String> get sensitiveFields => _googleBigtableInstanceIamPolicySensitive;
 
   /// A reference to the `google_bigtable_instance_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleBigtableInstanceIamPolicy>`.
   RefTo<GoogleBigtableInstanceIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleBigtableInstanceIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -100,8 +100,6 @@ final class CloudIdentityGroupMembershipExpiryDetail {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleCloudIdentityGroupMembership extends Resource {
-  static const String tfType = 'google_cloud_identity_group_membership';
-
   GoogleCloudIdentityGroupMembership(
     super.localName, {
     TfArg<bool>? createIgnoreAlreadyExists,
@@ -124,6 +122,8 @@ final class GoogleCloudIdentityGroupMembership extends Resource {
            'roles': TfArg.literal([for (final e in roles) e.encode()]),
          },
        );
+
+  static const String tfType = 'google_cloud_identity_group_membership';
 
   @override
   Set<String> get sensitiveFields =>

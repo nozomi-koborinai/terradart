@@ -139,8 +139,6 @@ extension type const Ipv6EndpointType._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleComputeAddress extends Resource {
-  static const String tfType = 'google_compute_address';
-
   GoogleComputeAddress(
     super.localName, {
     required TfArg<String> name,
@@ -182,6 +180,8 @@ final class GoogleComputeAddress extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_address';
 
   @override
   Set<String> get sensitiveFields => _googleComputeAddressSensitive;

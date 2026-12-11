@@ -10,9 +10,6 @@ _awsNetworkfirewallFirewallTransitGatewayAttachmentAccepterSensitive =
 /// Factory wrapper for `aws_networkfirewall_firewall_transit_gateway_attachment_accepter`.
 final class AwsNetworkfirewallFirewallTransitGatewayAttachmentAccepter
     extends Resource {
-  static const String tfType =
-      'aws_networkfirewall_firewall_transit_gateway_attachment_accepter';
-
   AwsNetworkfirewallFirewallTransitGatewayAttachmentAccepter(
     super.localName, {
     TfArg<String>? region,
@@ -28,6 +25,9 @@ final class AwsNetworkfirewallFirewallTransitGatewayAttachmentAccepter
            'transit_gateway_attachment_id': transitGatewayAttachmentId,
          },
        );
+
+  static const String tfType =
+      'aws_networkfirewall_firewall_transit_gateway_attachment_accepter';
 
   @override
   Set<String> get sensitiveFields =>

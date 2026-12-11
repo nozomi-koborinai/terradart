@@ -59,8 +59,6 @@ extension type const AutoscalingLifecycleHookLifecycleTransition._(
 
 /// Factory wrapper for `aws_autoscaling_lifecycle_hook`.
 final class AwsAutoscalingLifecycleHook extends Resource {
-  static const String tfType = 'aws_autoscaling_lifecycle_hook';
-
   AwsAutoscalingLifecycleHook(
     super.localName, {
     required TfArg<String> autoscalingGroupName,
@@ -90,6 +88,8 @@ final class AwsAutoscalingLifecycleHook extends Resource {
            'role_arn': ?roleArn?.encodeAs('arn'),
          },
        );
+
+  static const String tfType = 'aws_autoscaling_lifecycle_hook';
 
   @override
   Set<String> get sensitiveFields => _awsAutoscalingLifecycleHookSensitive;

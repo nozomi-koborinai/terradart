@@ -70,8 +70,6 @@ final class LightsailContainerServiceCertificate {
 
 /// Factory wrapper for `aws_lightsail_container_service`.
 final class AwsLightsailContainerService extends Resource {
-  static const String tfType = 'aws_lightsail_container_service';
-
   AwsLightsailContainerService(
     super.localName, {
     TfArg<bool>? isDisabled,
@@ -103,6 +101,8 @@ final class AwsLightsailContainerService extends Resource {
              'public_domain_names': TfArg.literal(publicDomainNames.encode()),
          },
        );
+
+  static const String tfType = 'aws_lightsail_container_service';
 
   @override
   Set<String> get sensitiveFields => _awsLightsailContainerServiceSensitive;

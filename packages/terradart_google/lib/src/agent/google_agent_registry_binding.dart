@@ -68,8 +68,6 @@ final class AgentRegistryBindingTarget {
 /// [GoogleAgentIdentityAuthProvider]; not standalone-project applyable on
 /// `terradart-validate`. **Never** wire into apply-smoke.
 final class GoogleAgentRegistryBinding extends Resource {
-  static const String tfType = 'google_agent_registry_binding';
-
   GoogleAgentRegistryBinding(
     super.localName, {
     required TfArg<String> location,
@@ -99,6 +97,8 @@ final class GoogleAgentRegistryBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_agent_registry_binding';
 
   @override
   Set<String> get sensitiveFields => _googleAgentRegistryBindingSensitive;

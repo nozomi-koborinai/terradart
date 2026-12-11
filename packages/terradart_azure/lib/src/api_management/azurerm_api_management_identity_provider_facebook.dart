@@ -12,9 +12,6 @@ const Set<String> _azurermApiManagementIdentityProviderFacebookSensitive =
 ///
 /// Manages an API Management Facebook Identity Provider.
 final class AzurermApiManagementIdentityProviderFacebook extends Resource {
-  static const String tfType =
-      'azurerm_api_management_identity_provider_facebook';
-
   AzurermApiManagementIdentityProviderFacebook(
     super.localName, {
     required TfArg<String> apiManagementName,
@@ -34,6 +31,9 @@ final class AzurermApiManagementIdentityProviderFacebook extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType =
+      'azurerm_api_management_identity_provider_facebook';
 
   @override
   Set<String> get sensitiveFields =>

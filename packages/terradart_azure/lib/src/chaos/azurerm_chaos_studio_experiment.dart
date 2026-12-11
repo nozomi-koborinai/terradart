@@ -140,8 +140,6 @@ extension type const ChaosStudioExperimentActionType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_chaos_studio_experiment`.
 final class AzurermChaosStudioExperiment extends Resource {
-  static const String tfType = 'azurerm_chaos_studio_experiment';
-
   AzurermChaosStudioExperiment(
     super.localName, {
     required TfArg<String> location,
@@ -165,6 +163,8 @@ final class AzurermChaosStudioExperiment extends Resource {
            'steps': TfArg.literal([for (final e in steps) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_chaos_studio_experiment';
 
   @override
   Set<String> get sensitiveFields => _azurermChaosStudioExperimentSensitive;

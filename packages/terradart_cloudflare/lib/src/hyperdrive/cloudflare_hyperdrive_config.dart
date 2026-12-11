@@ -134,8 +134,6 @@ extension type const HyperdriveConfigScheme._(TfArg<String> _)
 ///
 /// - `Hyperdrive Read` - `Hyperdrive Write`
 final class CloudflareHyperdriveConfig extends Resource {
-  static const String tfType = 'cloudflare_hyperdrive_config';
-
   CloudflareHyperdriveConfig(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -161,6 +159,8 @@ final class CloudflareHyperdriveConfig extends Resource {
            if (origin != null) 'origin': TfArg.literal(origin.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_hyperdrive_config';
 
   @override
   Set<String> get sensitiveFields => _cloudflareHyperdriveConfigSensitive;

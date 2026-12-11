@@ -53,8 +53,6 @@ extension type const CloudwatchomniSpaceEncryptionStrategy._(TfArg<String> _)
 
 /// Factory wrapper for `aws_cloudwatchomni_space`.
 final class AwsCloudwatchomniSpace extends Resource {
-  static const String tfType = 'aws_cloudwatchomni_space';
-
   AwsCloudwatchomniSpace(
     super.localName, {
     TfArg<String>? agentCoreEvaluationRoleArn,
@@ -81,6 +79,8 @@ final class AwsCloudwatchomniSpace extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cloudwatchomni_space';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchomniSpaceSensitive;

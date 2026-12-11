@@ -288,8 +288,6 @@ extension type const ConfigConfigRuleMessageType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_config_config_rule`.
 final class AwsConfigConfigRule extends Resource {
-  static const String tfType = 'aws_config_config_rule';
-
   AwsConfigConfigRule(
     super.localName, {
     TfArg<String>? description,
@@ -322,6 +320,8 @@ final class AwsConfigConfigRule extends Resource {
            'source': TfArg.literal(source.encode()),
          },
        );
+
+  static const String tfType = 'aws_config_config_rule';
 
   @override
   Set<String> get sensitiveFields => _awsConfigConfigRuleSensitive;

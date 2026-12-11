@@ -150,8 +150,6 @@ final class ComputeSslCertificatePrivateKeyWo
 /// );
 /// ```
 final class GoogleComputeSslCertificate extends Resource {
-  static const String tfType = 'google_compute_ssl_certificate';
-
   GoogleComputeSslCertificate(
     super.localName, {
     TfArg<String>? name,
@@ -177,6 +175,8 @@ final class GoogleComputeSslCertificate extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_ssl_certificate';
 
   @override
   Set<String> get sensitiveFields => _googleComputeSslCertificateSensitive;

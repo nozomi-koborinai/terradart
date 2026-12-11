@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_device_deployment_groups.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_device_deployment_groups.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_device_deployment_groups`.
 const Set<String> _cloudflareZeroTrustDeviceDeploymentGroupsSensitive =
@@ -14,8 +15,6 @@ const Set<String> _cloudflareZeroTrustDeviceDeploymentGroupsSensitive =
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustDeviceDeploymentGroups extends Data {
-  static const String tfType = 'cloudflare_zero_trust_device_deployment_groups';
-
   DataCloudflareZeroTrustDeviceDeploymentGroups(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -28,6 +27,8 @@ final class DataCloudflareZeroTrustDeviceDeploymentGroups extends Data {
          argMap: {'account_id': accountId.encodeAs('id'), 'group_id': groupId},
        );
 
+  static const String tfType = 'cloudflare_zero_trust_device_deployment_groups';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustDeviceDeploymentGroupsSensitive;
@@ -35,7 +36,7 @@ final class DataCloudflareZeroTrustDeviceDeploymentGroups extends Data {
   /// A reference to the `cloudflare_zero_trust_device_deployment_groups` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustDeviceDeploymentGroups>`.
   RefTo<CloudflareZeroTrustDeviceDeploymentGroups> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustDeviceDeploymentGroups>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

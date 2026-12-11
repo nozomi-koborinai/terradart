@@ -61,8 +61,6 @@ final class VirtualMachineScaleSetStandbyPoolElasticityProfile {
 
 /// Factory wrapper for `azurerm_virtual_machine_scale_set_standby_pool`.
 final class AzurermVirtualMachineScaleSetStandbyPool extends Resource {
-  static const String tfType = 'azurerm_virtual_machine_scale_set_standby_pool';
-
   AzurermVirtualMachineScaleSetStandbyPool(
     super.localName, {
     required TfArg<String> attachedVirtualMachineScaleSetId,
@@ -91,6 +89,8 @@ final class AzurermVirtualMachineScaleSetStandbyPool extends Resource {
            'elasticity_profile': TfArg.literal(elasticityProfile.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_virtual_machine_scale_set_standby_pool';
 
   @override
   Set<String> get sensitiveFields =>

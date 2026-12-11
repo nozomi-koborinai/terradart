@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dev_center/azurerm_dev_center_project_environment_type.dart';
 
 /// Sensitive field paths for `azurerm_dev_center_project_environment_type`.
@@ -8,8 +9,6 @@ const Set<String> _azurermDevCenterProjectEnvironmentTypeSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_dev_center_project_environment_type`.
 final class DataAzurermDevCenterProjectEnvironmentType extends Data {
-  static const String tfType = 'azurerm_dev_center_project_environment_type';
-
   DataAzurermDevCenterProjectEnvironmentType(
     super.localName, {
     required TfArg<String> devCenterProjectId,
@@ -22,6 +21,8 @@ final class DataAzurermDevCenterProjectEnvironmentType extends Data {
          argMap: {'dev_center_project_id': devCenterProjectId, 'name': name},
        );
 
+  static const String tfType = 'azurerm_dev_center_project_environment_type';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermDevCenterProjectEnvironmentTypeSensitive;
@@ -29,7 +30,7 @@ final class DataAzurermDevCenterProjectEnvironmentType extends Data {
   /// A reference to the `azurerm_dev_center_project_environment_type` this data source reads, for
   /// arguments typed `RefTo<AzurermDevCenterProjectEnvironmentType>`.
   RefTo<AzurermDevCenterProjectEnvironmentType> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermDevCenterProjectEnvironmentType>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

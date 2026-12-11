@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_device_default_profile_local_domain_fallback.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_device_default_profile_local_domain_fallback.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_device_default_profile_local_domain_fallback`.
 const Set<String>
@@ -12,9 +13,6 @@ _cloudflareZeroTrustDeviceDefaultProfileLocalDomainFallbackSensitive =
 /// Factory wrapper for `cloudflare_zero_trust_device_default_profile_local_domain_fallback`.
 final class DataCloudflareZeroTrustDeviceDefaultProfileLocalDomainFallback
     extends Data {
-  static const String tfType =
-      'cloudflare_zero_trust_device_default_profile_local_domain_fallback';
-
   DataCloudflareZeroTrustDeviceDefaultProfileLocalDomainFallback(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -26,6 +24,9 @@ final class DataCloudflareZeroTrustDeviceDefaultProfileLocalDomainFallback
          argMap: {'account_id': ?accountId?.encodeAs('id')},
        );
 
+  static const String tfType =
+      'cloudflare_zero_trust_device_default_profile_local_domain_fallback';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustDeviceDefaultProfileLocalDomainFallbackSensitive;
@@ -33,7 +34,7 @@ final class DataCloudflareZeroTrustDeviceDefaultProfileLocalDomainFallback
   /// A reference to the `cloudflare_zero_trust_device_default_profile_local_domain_fallback` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustDeviceDefaultProfileLocalDomainFallback>`.
   RefTo<CloudflareZeroTrustDeviceDefaultProfileLocalDomainFallback> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustDeviceDefaultProfileLocalDomainFallback>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

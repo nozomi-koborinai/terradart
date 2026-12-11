@@ -38,8 +38,6 @@ final class DaxClusterServerSideEncryption {
 
 /// Factory wrapper for `aws_dax_cluster`.
 final class AwsDaxCluster extends Resource {
-  static const String tfType = 'aws_dax_cluster';
-
   AwsDaxCluster(
     super.localName, {
     TfArg<List<String>>? availabilityZones,
@@ -84,6 +82,8 @@ final class AwsDaxCluster extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_dax_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsDaxClusterSensitive;

@@ -40,8 +40,6 @@ final class DataplexZoneIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleDataplexZoneIamMember] for additive grants.
 final class GoogleDataplexZoneIamBinding extends Resource {
-  static const String tfType = 'google_dataplex_zone_iam_binding';
-
   GoogleDataplexZoneIamBinding(
     super.localName, {
     required RefTo<GoogleDataplexZone> zone,
@@ -68,6 +66,8 @@ final class GoogleDataplexZoneIamBinding extends Resource {
            'project': ?(project ?? zone.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataplex_zone_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexZoneIamBindingSensitive;

@@ -86,8 +86,6 @@ final class CloudhsmV2HsmPlacementSubnetId extends CloudhsmV2HsmPlacement {
 
 /// Factory wrapper for `aws_cloudhsm_v2_hsm`.
 final class AwsCloudhsmV2Hsm extends Resource {
-  static const String tfType = 'aws_cloudhsm_v2_hsm';
-
   AwsCloudhsmV2Hsm(
     super.localName, {
     required CloudhsmV2HsmPlacement placement,
@@ -107,6 +105,8 @@ final class AwsCloudhsmV2Hsm extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_cloudhsm_v2_hsm';
 
   @override
   Set<String> get sensitiveFields => _awsCloudhsmV2HsmSensitive;

@@ -23,8 +23,6 @@ extension type const ArgoTieredCachingValue._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_argo_tiered_caching`.
 final class CloudflareArgoTieredCaching extends Resource {
-  static const String tfType = 'cloudflare_argo_tiered_caching';
-
   CloudflareArgoTieredCaching(
     super.localName, {
     required ArgoTieredCachingValue value,
@@ -37,6 +35,8 @@ final class CloudflareArgoTieredCaching extends Resource {
          terraformType: tfType,
          argMap: {'value': value, 'zone_id': zoneId.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_argo_tiered_caching';
 
   @override
   Set<String> get sensitiveFields => _cloudflareArgoTieredCachingSensitive;

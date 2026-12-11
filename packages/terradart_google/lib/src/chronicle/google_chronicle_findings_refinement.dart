@@ -100,8 +100,6 @@ extension type const ChronicleFindingsRefinementOutcomeFilterOperator._(
 /// Enable `chronicle.googleapis.com` before apply. Pair with
 /// [GoogleChronicleFindingsRefinementDeployment] to enable.
 final class GoogleChronicleFindingsRefinement extends Resource {
-  static const String tfType = 'google_chronicle_findings_refinement';
-
   GoogleChronicleFindingsRefinement(
     super.localName, {
     required TfArg<String> location,
@@ -130,6 +128,8 @@ final class GoogleChronicleFindingsRefinement extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_findings_refinement';
 
   @override
   Set<String> get sensitiveFields =>

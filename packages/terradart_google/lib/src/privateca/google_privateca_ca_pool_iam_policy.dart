@@ -14,8 +14,6 @@ const Set<String> _googlePrivatecaCaPoolIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GooglePrivatecaCaPoolIamMember] for single-principal grants.
 final class GooglePrivatecaCaPoolIamPolicy extends Resource {
-  static const String tfType = 'google_privateca_ca_pool_iam_policy';
-
   GooglePrivatecaCaPoolIamPolicy(
     super.localName, {
     required RefTo<GooglePrivatecaCaPool> caPool,
@@ -28,6 +26,8 @@ final class GooglePrivatecaCaPoolIamPolicy extends Resource {
          terraformType: tfType,
          argMap: {'ca_pool': caPool.encodeAs('id'), 'policy_data': policyData},
        );
+
+  static const String tfType = 'google_privateca_ca_pool_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googlePrivatecaCaPoolIamPolicySensitive;

@@ -61,8 +61,6 @@ final class NetworkConnectivityGroupAutoAccept {
 /// );
 /// ```
 final class GoogleNetworkConnectivityGroup extends Resource {
-  static const String tfType = 'google_network_connectivity_group';
-
   GoogleNetworkConnectivityGroup(
     super.localName, {
     required RefTo<GoogleNetworkConnectivityHub> hub,
@@ -89,6 +87,8 @@ final class GoogleNetworkConnectivityGroup extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_connectivity_group';
 
   @override
   Set<String> get sensitiveFields => _googleNetworkConnectivityGroupSensitive;

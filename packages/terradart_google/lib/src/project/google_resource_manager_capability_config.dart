@@ -34,8 +34,6 @@ extension type const ResourceManagerCapabilityConfigTypes._(TfArg<String> _)
 /// enforcement for folders, organizations, or projects within the resource
 /// hierarchy.
 final class GoogleResourceManagerCapabilityConfig extends Resource {
-  static const String tfType = 'google_resource_manager_capability_config';
-
   GoogleResourceManagerCapabilityConfig(
     super.localName, {
     required TfArg<String> capabilityConfigId,
@@ -59,6 +57,8 @@ final class GoogleResourceManagerCapabilityConfig extends Resource {
            'types': types,
          },
        );
+
+  static const String tfType = 'google_resource_manager_capability_config';
 
   @override
   Set<String> get sensitiveFields =>

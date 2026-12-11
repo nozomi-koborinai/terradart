@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_ai_search_namespaces`.
@@ -13,8 +14,6 @@ const Set<String> _cloudflareAiSearchNamespacesSensitive = <String>{};
 /// - `AI Search Metadata Read` - `AI Search Read` - `AI Search Write` - `Auto
 /// Rag Read` - `Auto Rag Write`
 final class DataCloudflareAiSearchNamespaces extends Data {
-  static const String tfType = 'cloudflare_ai_search_namespaces';
-
   DataCloudflareAiSearchNamespaces(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -31,6 +30,8 @@ final class DataCloudflareAiSearchNamespaces extends Data {
            'search': ?search,
          },
        );
+
+  static const String tfType = 'cloudflare_ai_search_namespaces';
 
   @override
   Set<String> get sensitiveFields => _cloudflareAiSearchNamespacesSensitive;

@@ -227,8 +227,6 @@ extension type const RbinRuleRetentionPeriodUnit._(TfArg<String> _)
 
 /// Factory wrapper for `aws_rbin_rule`.
 final class AwsRbinRule extends Resource {
-  static const String tfType = 'aws_rbin_rule';
-
   AwsRbinRule(
     super.localName, {
     TfArg<String>? description,
@@ -255,6 +253,8 @@ final class AwsRbinRule extends Resource {
            'retention_period': TfArg.literal(retentionPeriod.encode()),
          },
        );
+
+  static const String tfType = 'aws_rbin_rule';
 
   @override
   Set<String> get sensitiveFields => _awsRbinRuleSensitive;

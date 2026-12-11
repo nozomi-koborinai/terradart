@@ -14,8 +14,6 @@ const Set<String> _azurermLogAnalyticsStorageInsightsSensitive = <String>{
 ///
 /// Manages a Log Analytics Storage Insights resource.
 final class AzurermLogAnalyticsStorageInsights extends Resource {
-  static const String tfType = 'azurerm_log_analytics_storage_insights';
-
   AzurermLogAnalyticsStorageInsights(
     super.localName, {
     TfArg<List<String>>? blobContainerNames,
@@ -41,6 +39,8 @@ final class AzurermLogAnalyticsStorageInsights extends Resource {
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType = 'azurerm_log_analytics_storage_insights';
 
   @override
   Set<String> get sensitiveFields =>

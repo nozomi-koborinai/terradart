@@ -78,8 +78,6 @@ final class AccountaccessEntitlementIdentityCenter {
 
 /// Factory wrapper for `aws_accountaccess_entitlement`.
 final class AwsAccountaccessEntitlement extends Resource {
-  static const String tfType = 'aws_accountaccess_entitlement';
-
   AwsAccountaccessEntitlement(
     super.localName, {
     required TfArg<String> applicationArn,
@@ -100,6 +98,8 @@ final class AwsAccountaccessEntitlement extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_accountaccess_entitlement';
 
   @override
   Set<String> get sensitiveFields => _awsAccountaccessEntitlementSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsDevicefarmInstanceProfileSensitive = <String>{};
 
 /// Factory wrapper for `aws_devicefarm_instance_profile`.
 final class AwsDevicefarmInstanceProfile extends Resource {
-  static const String tfType = 'aws_devicefarm_instance_profile';
-
   AwsDevicefarmInstanceProfile(
     super.localName, {
     TfArg<String>? description,
@@ -34,6 +32,8 @@ final class AwsDevicefarmInstanceProfile extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_devicefarm_instance_profile';
 
   @override
   Set<String> get sensitiveFields => _awsDevicefarmInstanceProfileSensitive;

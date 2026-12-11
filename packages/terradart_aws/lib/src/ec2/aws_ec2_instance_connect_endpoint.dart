@@ -37,8 +37,6 @@ extension type const Ec2InstanceConnectEndpointIpAddressType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ec2_instance_connect_endpoint`.
 final class AwsEc2InstanceConnectEndpoint extends Resource {
-  static const String tfType = 'aws_ec2_instance_connect_endpoint';
-
   AwsEc2InstanceConnectEndpoint(
     super.localName, {
     Ec2InstanceConnectEndpointIpAddressType? ipAddressType,
@@ -62,6 +60,8 @@ final class AwsEc2InstanceConnectEndpoint extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_ec2_instance_connect_endpoint';
 
   @override
   Set<String> get sensitiveFields => _awsEc2InstanceConnectEndpointSensitive;

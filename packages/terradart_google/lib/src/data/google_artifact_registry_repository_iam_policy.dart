@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../artifact_registry/google_artifact_registry_repository_iam_policy.dart';
 
 /// Sensitive field paths for `google_artifact_registry_repository_iam_policy`.
@@ -12,8 +13,6 @@ const Set<String> _googleArtifactRegistryRepositoryIamPolicySensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleArtifactRegistryRepositoryIamPolicy extends Data {
-  static const String tfType = 'google_artifact_registry_repository_iam_policy';
-
   DataGoogleArtifactRegistryRepositoryIamPolicy(
     super.localName, {
     TfArg<String>? location,
@@ -31,6 +30,8 @@ final class DataGoogleArtifactRegistryRepositoryIamPolicy extends Data {
          },
        );
 
+  static const String tfType = 'google_artifact_registry_repository_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleArtifactRegistryRepositoryIamPolicySensitive;
@@ -38,7 +39,7 @@ final class DataGoogleArtifactRegistryRepositoryIamPolicy extends Data {
   /// A reference to the `google_artifact_registry_repository_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleArtifactRegistryRepositoryIamPolicy>`.
   RefTo<GoogleArtifactRegistryRepositoryIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleArtifactRegistryRepositoryIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

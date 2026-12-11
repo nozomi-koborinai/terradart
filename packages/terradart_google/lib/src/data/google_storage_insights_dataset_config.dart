@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../storage/google_storage_insights_dataset_config.dart';
 
 /// Sensitive field paths for `google_storage_insights_dataset_config`.
@@ -11,8 +12,6 @@ const Set<String> _googleStorageInsightsDatasetConfigSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleStorageInsightsDatasetConfig extends Data {
-  static const String tfType = 'google_storage_insights_dataset_config';
-
   DataGoogleStorageInsightsDatasetConfig(
     super.localName, {
     required TfArg<String> datasetConfigId,
@@ -30,6 +29,8 @@ final class DataGoogleStorageInsightsDatasetConfig extends Data {
          },
        );
 
+  static const String tfType = 'google_storage_insights_dataset_config';
+
   @override
   Set<String> get sensitiveFields =>
       _googleStorageInsightsDatasetConfigSensitive;
@@ -37,7 +38,7 @@ final class DataGoogleStorageInsightsDatasetConfig extends Data {
   /// A reference to the `google_storage_insights_dataset_config` this data source reads, for
   /// arguments typed `RefTo<GoogleStorageInsightsDatasetConfig>`.
   RefTo<GoogleStorageInsightsDatasetConfig> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleStorageInsightsDatasetConfig>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

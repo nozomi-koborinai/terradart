@@ -54,8 +54,6 @@ final class TrafficManagerNestedEndpointSubnet {
 ///
 /// Manages a Nested Endpoint within a Traffic Manager Profile.
 final class AzurermTrafficManagerNestedEndpoint extends Resource {
-  static const String tfType = 'azurerm_traffic_manager_nested_endpoint';
-
   AzurermTrafficManagerNestedEndpoint(
     super.localName, {
     TfArg<bool>? enabled,
@@ -99,6 +97,8 @@ final class AzurermTrafficManagerNestedEndpoint extends Resource {
              'subnet': TfArg.literal([for (final e in subnet) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_traffic_manager_nested_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

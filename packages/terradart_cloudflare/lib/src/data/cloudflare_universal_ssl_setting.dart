@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ssl/cloudflare_universal_ssl_setting.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -13,8 +14,6 @@ const Set<String> _cloudflareUniversalSslSettingSensitive = <String>{};
 ///
 /// - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class DataCloudflareUniversalSslSetting extends Data {
-  static const String tfType = 'cloudflare_universal_ssl_setting';
-
   DataCloudflareUniversalSslSetting(
     super.localName, {
     RefTo<CloudflareZone>? zoneId,
@@ -26,13 +25,15 @@ final class DataCloudflareUniversalSslSetting extends Data {
          argMap: {'zone_id': ?zoneId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_universal_ssl_setting';
+
   @override
   Set<String> get sensitiveFields => _cloudflareUniversalSslSettingSensitive;
 
   /// A reference to the `cloudflare_universal_ssl_setting` this data source reads, for
   /// arguments typed `RefTo<CloudflareUniversalSslSetting>`.
   RefTo<CloudflareUniversalSslSetting> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareUniversalSslSetting>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

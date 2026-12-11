@@ -30,8 +30,6 @@ final class ApplicationInsightsWorkbookIdentity {
 
 /// Factory wrapper for `azurerm_application_insights_workbook`.
 final class AzurermApplicationInsightsWorkbook extends Resource {
-  static const String tfType = 'azurerm_application_insights_workbook';
-
   AzurermApplicationInsightsWorkbook(
     super.localName, {
     TfArg<String>? category,
@@ -65,6 +63,8 @@ final class AzurermApplicationInsightsWorkbook extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_application_insights_workbook';
 
   @override
   Set<String> get sensitiveFields =>

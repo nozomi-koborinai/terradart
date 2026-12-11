@@ -30,8 +30,6 @@ final class SccV2FolderNotificationConfigStreamingConfig {
 /// Needs an organization / folder / external artifact that
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleSccV2FolderNotificationConfig extends Resource {
-  static const String tfType = 'google_scc_v2_folder_notification_config';
-
   GoogleSccV2FolderNotificationConfig(
     super.localName, {
     required TfArg<String> configId,
@@ -57,6 +55,8 @@ final class GoogleSccV2FolderNotificationConfig extends Resource {
            'streaming_config': TfArg.literal(streamingConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_scc_v2_folder_notification_config';
 
   @override
   Set<String> get sensitiveFields =>

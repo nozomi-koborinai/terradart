@@ -40,8 +40,6 @@ final class Ec2ManagedPrefixListEntry {
 
 /// Factory wrapper for `aws_ec2_managed_prefix_list`.
 final class AwsEc2ManagedPrefixList extends Resource {
-  static const String tfType = 'aws_ec2_managed_prefix_list';
-
   AwsEc2ManagedPrefixList(
     super.localName, {
     required Ec2ManagedPrefixListAddressFamily addressFamily,
@@ -66,6 +64,8 @@ final class AwsEc2ManagedPrefixList extends Resource {
              'entry': TfArg.literal([for (final e in entry) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ec2_managed_prefix_list';
 
   @override
   Set<String> get sensitiveFields => _awsEc2ManagedPrefixListSensitive;

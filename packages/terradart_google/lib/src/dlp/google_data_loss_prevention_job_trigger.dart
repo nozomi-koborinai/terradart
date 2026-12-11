@@ -1614,8 +1614,6 @@ final class DataLossPreventionJobTriggerSchedule {
 /// [parent] is `projects/{project}` or
 /// `projects/{project}/locations/{location}`.
 final class GoogleDataLossPreventionJobTrigger extends Resource {
-  static const String tfType = 'google_data_loss_prevention_job_trigger';
-
   GoogleDataLossPreventionJobTrigger(
     super.localName, {
     required TfArg<String> parent,
@@ -1644,6 +1642,8 @@ final class GoogleDataLossPreventionJobTrigger extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_data_loss_prevention_job_trigger';
 
   @override
   Set<String> get sensitiveFields =>

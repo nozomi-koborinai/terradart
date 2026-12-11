@@ -197,9 +197,6 @@ final class SiteRecoveryReplicationRecoveryPlanShutdownRecoveryGroup {
 
 /// Factory wrapper for `azurerm_site_recovery_replication_recovery_plan`.
 final class AzurermSiteRecoveryReplicationRecoveryPlan extends Resource {
-  static const String tfType =
-      'azurerm_site_recovery_replication_recovery_plan';
-
   AzurermSiteRecoveryReplicationRecoveryPlan(
     super.localName, {
     required TfArg<String> name,
@@ -240,6 +237,9 @@ final class AzurermSiteRecoveryReplicationRecoveryPlan extends Resource {
            ),
          },
        );
+
+  static const String tfType =
+      'azurerm_site_recovery_replication_recovery_plan';
 
   @override
   Set<String> get sensitiveFields =>

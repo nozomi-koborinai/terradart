@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../mongo/appwrite_mongo_database.dart';
 import '../project/appwrite_project.dart' show AppwriteProject;
 
@@ -14,8 +15,6 @@ const Set<String> _appwriteMongoDatabaseSensitive = <String>{
 ///
 /// Fetches a dedicated Appwrite MongoDB database by ID.
 final class DataAppwriteMongoDatabase extends Data {
-  static const String tfType = 'appwrite_mongo_database';
-
   DataAppwriteMongoDatabase(
     super.localName, {
     required TfArg<String> id,
@@ -28,13 +27,14 @@ final class DataAppwriteMongoDatabase extends Data {
          argMap: {'id': id, 'project_id': ?projectId?.encodeAs('id')},
        );
 
+  static const String tfType = 'appwrite_mongo_database';
+
   @override
   Set<String> get sensitiveFields => _appwriteMongoDatabaseSensitive;
 
   /// A reference to the `appwrite_mongo_database` this data source reads, for
   /// arguments typed `RefTo<AppwriteMongoDatabase>`.
-  RefTo<AppwriteMongoDatabase> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AppwriteMongoDatabase> get ref => refAs<AppwriteMongoDatabase>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -510,8 +510,6 @@ final class DialogflowToolCaCerts {
 /// Provides a list of actions available to a Generator (e.g., OpenAPI call,
 /// Function call, Connector call).
 final class GoogleDialogflowTool extends Resource {
-  static const String tfType = 'google_dialogflow_tool';
-
   GoogleDialogflowTool(
     super.localName, {
     TfArg<Map<String, String>>? actionConfirmationRequirement,
@@ -541,6 +539,8 @@ final class GoogleDialogflowTool extends Resource {
            ...specification.argMap,
          },
        );
+
+  static const String tfType = 'google_dialogflow_tool';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowToolSensitive;

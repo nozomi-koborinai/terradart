@@ -63,8 +63,6 @@ extension type const DbProxyDefaultTargetGroupSessionPinningFilters._(
 
 /// Factory wrapper for `aws_db_proxy_default_target_group`.
 final class AwsDbProxyDefaultTargetGroup extends Resource {
-  static const String tfType = 'aws_db_proxy_default_target_group';
-
   AwsDbProxyDefaultTargetGroup(
     super.localName, {
     required TfArg<String> dbProxyName,
@@ -85,6 +83,8 @@ final class AwsDbProxyDefaultTargetGroup extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_db_proxy_default_target_group';
 
   @override
   Set<String> get sensitiveFields => _awsDbProxyDefaultTargetGroupSensitive;

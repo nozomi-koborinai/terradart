@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../workers/cloudflare_workers_kv_namespace.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../workers/cloudflare_workers_kv_namespace.dart';
 
 /// Sensitive field paths for `cloudflare_workers_kv_namespace`.
 const Set<String> _cloudflareWorkersKvNamespaceSensitive = <String>{};
@@ -62,8 +63,6 @@ extension type const DataWorkersKvNamespaceOrder._(TfArg<String> _)
 /// - `Workers KV Storage Metadata Read` - `Workers KV Storage Read` - `Workers
 /// KV Storage Write`
 final class DataCloudflareWorkersKvNamespace extends Data {
-  static const String tfType = 'cloudflare_workers_kv_namespace';
-
   DataCloudflareWorkersKvNamespace(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -81,13 +80,15 @@ final class DataCloudflareWorkersKvNamespace extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_workers_kv_namespace';
+
   @override
   Set<String> get sensitiveFields => _cloudflareWorkersKvNamespaceSensitive;
 
   /// A reference to the `cloudflare_workers_kv_namespace` this data source reads, for
   /// arguments typed `RefTo<CloudflareWorkersKvNamespace>`.
   RefTo<CloudflareWorkersKvNamespace> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareWorkersKvNamespace>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

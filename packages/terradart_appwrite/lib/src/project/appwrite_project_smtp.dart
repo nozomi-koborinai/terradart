@@ -83,8 +83,6 @@ final class ProjectSmtpPasswordWo extends ProjectSmtpPassword {
 /// Manages a project's custom SMTP server, which Appwrite sends the project's
 /// emails through instead of its own.
 final class AppwriteProjectSmtp extends Resource {
-  static const String tfType = 'appwrite_project_smtp';
-
   AppwriteProjectSmtp(
     super.localName, {
     TfArg<bool>? enabled,
@@ -120,6 +118,8 @@ final class AppwriteProjectSmtp extends Resource {
            'username': ?username,
          },
        );
+
+  static const String tfType = 'appwrite_project_smtp';
 
   @override
   Set<String> get sensitiveFields => _appwriteProjectSmtpSensitive;

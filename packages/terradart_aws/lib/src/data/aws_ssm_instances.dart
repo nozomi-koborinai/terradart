@@ -25,8 +25,6 @@ final class DataSsmInstancesFilter {
 
 /// Factory wrapper for `aws_ssm_instances`.
 final class DataAwsSsmInstances extends Data {
-  static const String tfType = 'aws_ssm_instances';
-
   DataAwsSsmInstances(
     super.localName, {
     TfArg<String>? region,
@@ -42,6 +40,8 @@ final class DataAwsSsmInstances extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ssm_instances';
 
   @override
   Set<String> get sensitiveFields => _awsSsmInstancesSensitive;

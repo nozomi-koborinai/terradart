@@ -7,8 +7,6 @@ const Set<String> _awsSqsQueuePolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_sqs_queue_policy`.
 final class AwsSqsQueuePolicy extends Resource {
-  static const String tfType = 'aws_sqs_queue_policy';
-
   AwsSqsQueuePolicy(
     super.localName, {
     required TfArg<String> policy,
@@ -22,6 +20,8 @@ final class AwsSqsQueuePolicy extends Resource {
          terraformType: tfType,
          argMap: {'policy': policy, 'queue_url': queueUrl, 'region': ?region},
        );
+
+  static const String tfType = 'aws_sqs_queue_policy';
 
   @override
   Set<String> get sensitiveFields => _awsSqsQueuePolicySensitive;

@@ -318,8 +318,6 @@ final class BackupPolicyVmWorkloadSettings {
 
 /// Factory wrapper for `azurerm_backup_policy_vm_workload`.
 final class AzurermBackupPolicyVmWorkload extends Resource {
-  static const String tfType = 'azurerm_backup_policy_vm_workload';
-
   AzurermBackupPolicyVmWorkload(
     super.localName, {
     required TfArg<String> name,
@@ -345,6 +343,8 @@ final class AzurermBackupPolicyVmWorkload extends Resource {
            'settings': TfArg.literal(settings.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_backup_policy_vm_workload';
 
   @override
   Set<String> get sensitiveFields => _azurermBackupPolicyVmWorkloadSensitive;

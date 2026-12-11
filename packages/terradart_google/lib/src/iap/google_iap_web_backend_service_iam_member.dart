@@ -34,8 +34,6 @@ final class IapWebBackendServiceIamMemberCondition {
 
 /// Factory wrapper for `google_iap_web_backend_service_iam_member`.
 final class GoogleIapWebBackendServiceIamMember extends Resource {
-  static const String tfType = 'google_iap_web_backend_service_iam_member';
-
   GoogleIapWebBackendServiceIamMember(
     super.localName, {
     required IamPrincipal member,
@@ -58,6 +56,8 @@ final class GoogleIapWebBackendServiceIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_iap_web_backend_service_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

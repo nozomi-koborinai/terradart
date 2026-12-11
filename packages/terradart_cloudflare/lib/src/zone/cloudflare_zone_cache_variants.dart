@@ -70,8 +70,6 @@ final class ZoneCacheVariantsValue {
 ///
 /// - `Zone Read` - `Zone Settings Read` - `Zone Settings Write` - `Zone Write`
 final class CloudflareZoneCacheVariants extends Resource {
-  static const String tfType = 'cloudflare_zone_cache_variants';
-
   CloudflareZoneCacheVariants(
     super.localName, {
     required RefTo<CloudflareZone> zoneId,
@@ -87,6 +85,8 @@ final class CloudflareZoneCacheVariants extends Resource {
            'value': TfArg.literal(value.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_zone_cache_variants';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZoneCacheVariantsSensitive;

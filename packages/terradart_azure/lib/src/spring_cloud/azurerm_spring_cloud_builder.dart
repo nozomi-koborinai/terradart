@@ -47,8 +47,6 @@ final class SpringCloudBuilderStack {
 ///
 /// Manages a Spring Cloud Builder.
 final class AzurermSpringCloudBuilder extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_builder';
-
   AzurermSpringCloudBuilder(
     super.localName, {
     required TfArg<String> name,
@@ -70,6 +68,8 @@ final class AzurermSpringCloudBuilder extends Resource {
            'stack': TfArg.literal(stack.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_builder';
 
   @override
   Set<String> get sensitiveFields => _azurermSpringCloudBuilderSensitive;

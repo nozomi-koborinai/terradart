@@ -9,8 +9,6 @@ const Set<String> _appwriteDomainSensitive = <String>{};
 ///
 /// Adds a domain to an Appwrite organization, so Appwrite hosts its DNS zone.
 final class AppwriteDomain extends Resource {
-  static const String tfType = 'appwrite_domain';
-
   AppwriteDomain(
     super.localName, {
     required TfArg<String> domain,
@@ -23,6 +21,8 @@ final class AppwriteDomain extends Resource {
          terraformType: tfType,
          argMap: {'domain': domain, 'organization_id': ?organizationId},
        );
+
+  static const String tfType = 'appwrite_domain';
 
   @override
   Set<String> get sensitiveFields => _appwriteDomainSensitive;

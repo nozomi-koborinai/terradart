@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../app_service/azurerm_linux_web_app.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermLinuxWebAppSensitive = <String>{
 
 /// Factory wrapper for `azurerm_linux_web_app`.
 final class DataAzurermLinuxWebApp extends Data {
-  static const String tfType = 'azurerm_linux_web_app';
-
   DataAzurermLinuxWebApp(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,14 @@ final class DataAzurermLinuxWebApp extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_linux_web_app';
+
   @override
   Set<String> get sensitiveFields => _azurermLinuxWebAppSensitive;
 
   /// A reference to the `azurerm_linux_web_app` this data source reads, for
   /// arguments typed `RefTo<AzurermLinuxWebApp>`.
-  RefTo<AzurermLinuxWebApp> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermLinuxWebApp> get ref => refAs<AzurermLinuxWebApp>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

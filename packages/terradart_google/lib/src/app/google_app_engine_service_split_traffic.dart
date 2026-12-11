@@ -60,8 +60,6 @@ extension type const AppEngineServiceSplitTrafficShardBy._(TfArg<String> _)
 /// Traffic routing configuration for versions within a single service. Traffic
 /// splits define how traffic directed to the service is assigned to versions.
 final class GoogleAppEngineServiceSplitTraffic extends Resource {
-  static const String tfType = 'google_app_engine_service_split_traffic';
-
   GoogleAppEngineServiceSplitTraffic(
     super.localName, {
     required TfArg<String> service,
@@ -81,6 +79,8 @@ final class GoogleAppEngineServiceSplitTraffic extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_app_engine_service_split_traffic';
 
   @override
   Set<String> get sensitiveFields =>

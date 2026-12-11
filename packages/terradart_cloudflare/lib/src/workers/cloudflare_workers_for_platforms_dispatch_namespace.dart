@@ -16,9 +16,6 @@ const Set<String> _cloudflareWorkersForPlatformsDispatchNamespaceSensitive =
 /// `Workers Metadata Read-Only` - `Workers Namespace Admin` - `Workers Scripts
 /// Read` - `Workers Scripts Write` - `Workers Tail Read`
 final class CloudflareWorkersForPlatformsDispatchNamespace extends Resource {
-  static const String tfType =
-      'cloudflare_workers_for_platforms_dispatch_namespace';
-
   CloudflareWorkersForPlatformsDispatchNamespace(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -36,6 +33,9 @@ final class CloudflareWorkersForPlatformsDispatchNamespace extends Resource {
            'trusted_workers': ?trustedWorkers,
          },
        );
+
+  static const String tfType =
+      'cloudflare_workers_for_platforms_dispatch_namespace';
 
   @override
   Set<String> get sensitiveFields =>

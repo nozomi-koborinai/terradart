@@ -77,8 +77,6 @@ extension type const StorageManagedFolderIngestOnWrite._(TfArg<String> _)
 /// Managed folders can only be created in buckets that have uniform
 /// bucket-level access enabled.
 final class GoogleStorageManagedFolder extends Resource {
-  static const String tfType = 'google_storage_managed_folder';
-
   GoogleStorageManagedFolder(
     super.localName, {
     required RefTo<GoogleStorageBucket> bucket,
@@ -99,6 +97,8 @@ final class GoogleStorageManagedFolder extends Resource {
              'rapid_cache_config': TfArg.literal(rapidCacheConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_storage_managed_folder';
 
   @override
   Set<String> get sensitiveFields => _googleStorageManagedFolderSensitive;

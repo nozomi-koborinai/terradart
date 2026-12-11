@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../subnet/azurerm_subnet.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart';
 
 /// Sensitive field paths for `azurerm_subnet`.
 const Set<String> _azurermSubnetSensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _azurermSubnetSensitive = <String>{};
 /// Use this data source to access information about an existing Subnet within a
 /// Virtual Network.
 final class DataAzurermSubnet extends Data {
-  static const String tfType = 'azurerm_subnet';
-
   DataAzurermSubnet(
     super.localName, {
     required TfArg<String> name,
@@ -31,13 +30,14 @@ final class DataAzurermSubnet extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_subnet';
+
   @override
   Set<String> get sensitiveFields => _azurermSubnetSensitive;
 
   /// A reference to the `azurerm_subnet` this data source reads, for
   /// arguments typed `RefTo<AzurermSubnet>`.
-  RefTo<AzurermSubnet> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermSubnet> get ref => refAs<AzurermSubnet>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

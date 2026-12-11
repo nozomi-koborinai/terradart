@@ -9,8 +9,6 @@ const Set<String> _awsStoragegatewayCachedIscsiVolumeSensitive = <String>{};
 
 /// Factory wrapper for `aws_storagegateway_cached_iscsi_volume`.
 final class AwsStoragegatewayCachedIscsiVolume extends Resource {
-  static const String tfType = 'aws_storagegateway_cached_iscsi_volume';
-
   AwsStoragegatewayCachedIscsiVolume(
     super.localName, {
     required TfArg<String> gatewayArn,
@@ -42,6 +40,8 @@ final class AwsStoragegatewayCachedIscsiVolume extends Resource {
            'volume_size_in_bytes': volumeSizeInBytes,
          },
        );
+
+  static const String tfType = 'aws_storagegateway_cached_iscsi_volume';
 
   @override
   Set<String> get sensitiveFields =>

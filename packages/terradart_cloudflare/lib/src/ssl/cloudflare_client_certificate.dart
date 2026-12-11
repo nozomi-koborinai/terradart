@@ -13,8 +13,6 @@ const Set<String> _cloudflareClientCertificateSensitive = <String>{};
 ///
 /// - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class CloudflareClientCertificate extends Resource {
-  static const String tfType = 'cloudflare_client_certificate';
-
   CloudflareClientCertificate(
     super.localName, {
     required TfArg<String> csr,
@@ -34,6 +32,8 @@ final class CloudflareClientCertificate extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_client_certificate';
 
   @override
   Set<String> get sensitiveFields => _cloudflareClientCertificateSensitive;

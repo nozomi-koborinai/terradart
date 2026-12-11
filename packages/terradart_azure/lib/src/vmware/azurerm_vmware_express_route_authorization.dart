@@ -11,8 +11,6 @@ const Set<String> _azurermVmwareExpressRouteAuthorizationSensitive = <String>{
 ///
 /// Manages an Azure VMware Solution ExpressRoute Circuit Authorization.
 final class AzurermVmwareExpressRouteAuthorization extends Resource {
-  static const String tfType = 'azurerm_vmware_express_route_authorization';
-
   AzurermVmwareExpressRouteAuthorization(
     super.localName, {
     required TfArg<String> name,
@@ -25,6 +23,8 @@ final class AzurermVmwareExpressRouteAuthorization extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'private_cloud_id': privateCloudId},
        );
+
+  static const String tfType = 'azurerm_vmware_express_route_authorization';
 
   @override
   Set<String> get sensitiveFields =>

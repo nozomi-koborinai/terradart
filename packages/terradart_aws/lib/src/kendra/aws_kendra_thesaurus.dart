@@ -28,8 +28,6 @@ final class KendraThesaurusSourceS3Path {
 
 /// Factory wrapper for `aws_kendra_thesaurus`.
 final class AwsKendraThesaurus extends Resource {
-  static const String tfType = 'aws_kendra_thesaurus';
-
   AwsKendraThesaurus(
     super.localName, {
     TfArg<String>? description,
@@ -55,6 +53,8 @@ final class AwsKendraThesaurus extends Resource {
            'source_s3_path': TfArg.literal(sourceS3Path.encode()),
          },
        );
+
+  static const String tfType = 'aws_kendra_thesaurus';
 
   @override
   Set<String> get sensitiveFields => _awsKendraThesaurusSensitive;

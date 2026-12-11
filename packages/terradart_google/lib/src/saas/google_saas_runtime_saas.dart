@@ -44,8 +44,6 @@ final class SaasRuntimeSaasLocations {
 /// a producer. It contains a list of locations where the service is available,
 /// which is used by the Rollout system to generate a rollout plan.
 final class GoogleSaasRuntimeSaas extends Resource {
-  static const String tfType = 'google_saas_runtime_saas';
-
   GoogleSaasRuntimeSaas(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
@@ -79,6 +77,8 @@ final class GoogleSaasRuntimeSaas extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_saas_runtime_saas';
 
   @override
   Set<String> get sensitiveFields => _googleSaasRuntimeSaasSensitive;

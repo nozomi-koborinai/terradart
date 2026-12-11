@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../api_management/azurerm_api_management_user.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermApiManagementUserSensitive = <String>{};
 /// Use this data source to access information about an existing API Management
 /// User.
 final class DataAzurermApiManagementUser extends Data {
-  static const String tfType = 'azurerm_api_management_user';
-
   DataAzurermApiManagementUser(
     super.localName, {
     required TfArg<String> apiManagementName,
@@ -31,13 +30,14 @@ final class DataAzurermApiManagementUser extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_api_management_user';
+
   @override
   Set<String> get sensitiveFields => _azurermApiManagementUserSensitive;
 
   /// A reference to the `azurerm_api_management_user` this data source reads, for
   /// arguments typed `RefTo<AzurermApiManagementUser>`.
-  RefTo<AzurermApiManagementUser> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermApiManagementUser> get ref => refAs<AzurermApiManagementUser>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

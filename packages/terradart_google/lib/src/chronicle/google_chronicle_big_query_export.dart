@@ -146,8 +146,6 @@ final class ChronicleBigQueryExportUdmEventsSettings {
 /// Enable `chronicle.googleapis.com` before apply. [instance] is the
 /// Chronicle instance ID in [location] (e.g. `us`).
 final class GoogleChronicleBigQueryExport extends Resource {
-  static const String tfType = 'google_chronicle_big_query_export';
-
   GoogleChronicleBigQueryExport(
     super.localName, {
     required TfArg<String> location,
@@ -189,6 +187,8 @@ final class GoogleChronicleBigQueryExport extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_big_query_export';
 
   @override
   Set<String> get sensitiveFields => _googleChronicleBigQueryExportSensitive;

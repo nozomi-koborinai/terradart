@@ -124,8 +124,6 @@ final class NginxConfigurationProtectedFile {
 
 /// Factory wrapper for `azurerm_nginx_configuration`.
 final class AzurermNginxConfiguration extends Resource {
-  static const String tfType = 'azurerm_nginx_configuration';
-
   AzurermNginxConfiguration(
     super.localName, {
     required TfArg<String> nginxDeploymentId,
@@ -148,6 +146,8 @@ final class AzurermNginxConfiguration extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_nginx_configuration';
 
   @override
   Set<String> get sensitiveFields => _azurermNginxConfigurationSensitive;

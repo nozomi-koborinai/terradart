@@ -725,8 +725,6 @@ extension type const PagesProjectPreviewDeploymentSetting._(TfArg<String> _)
 ///
 /// - `Pages Metadata Read` - `Pages Read` - `Pages Write`
 final class CloudflarePagesProject extends Resource {
-  static const String tfType = 'cloudflare_pages_project';
-
   CloudflarePagesProject(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -752,6 +750,8 @@ final class CloudflarePagesProject extends Resource {
            if (source != null) 'source': TfArg.literal(source.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_pages_project';
 
   @override
   Set<String> get sensitiveFields => _cloudflarePagesProjectSensitive;

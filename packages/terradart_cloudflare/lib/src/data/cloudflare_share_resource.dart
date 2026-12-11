@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../share/cloudflare_share_resource.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../share/cloudflare_share_resource.dart';
 
 /// Sensitive field paths for `cloudflare_share_resource`.
 const Set<String> _cloudflareShareResourceSensitive = <String>{};
@@ -95,8 +96,6 @@ extension type const DataShareResourceFilterStatus._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_share_resource`.
 final class DataCloudflareShareResource extends Data {
-  static const String tfType = 'cloudflare_share_resource';
-
   DataCloudflareShareResource(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -116,13 +115,14 @@ final class DataCloudflareShareResource extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_share_resource';
+
   @override
   Set<String> get sensitiveFields => _cloudflareShareResourceSensitive;
 
   /// A reference to the `cloudflare_share_resource` this data source reads, for
   /// arguments typed `RefTo<CloudflareShareResource>`.
-  RefTo<CloudflareShareResource> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareShareResource> get ref => refAs<CloudflareShareResource>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

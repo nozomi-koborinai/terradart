@@ -10,8 +10,6 @@ const Set<String> _googleKmsKeyRingsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleKmsKeyRings extends Data {
-  static const String tfType = 'google_kms_key_rings';
-
   DataGoogleKmsKeyRings(
     super.localName, {
     TfArg<String>? filter,
@@ -24,6 +22,8 @@ final class DataGoogleKmsKeyRings extends Data {
          terraformType: tfType,
          argMap: {'filter': ?filter, 'location': location, 'project': ?project},
        );
+
+  static const String tfType = 'google_kms_key_rings';
 
   @override
   Set<String> get sensitiveFields => _googleKmsKeyRingsSensitive;

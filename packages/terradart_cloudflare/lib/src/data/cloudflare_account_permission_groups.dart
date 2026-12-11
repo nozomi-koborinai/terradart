@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_account_permission_groups`.
@@ -29,8 +30,6 @@ const Set<String> _cloudflareAccountPermissionGroupsSensitive = <String>{};
 /// `Workers Scripts Read` - `Workers Scripts Write` - `Workers Tail Read` -
 /// `Zero Trust: PII Read`
 final class DataCloudflareAccountPermissionGroups extends Data {
-  static const String tfType = 'cloudflare_account_permission_groups';
-
   DataCloudflareAccountPermissionGroups(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -49,6 +48,8 @@ final class DataCloudflareAccountPermissionGroups extends Data {
            'name': ?name,
          },
        );
+
+  static const String tfType = 'cloudflare_account_permission_groups';
 
   @override
   Set<String> get sensitiveFields =>

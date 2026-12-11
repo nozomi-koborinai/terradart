@@ -324,8 +324,6 @@ final class MysqlFlexibleServerStorage {
 ///
 /// Manages a MySQL Flexible Server.
 final class AzurermMysqlFlexibleServer extends Resource {
-  static const String tfType = 'azurerm_mysql_flexible_server';
-
   AzurermMysqlFlexibleServer(
     super.localName, {
     TfArg<String>? administratorLogin,
@@ -388,6 +386,8 @@ final class AzurermMysqlFlexibleServer extends Resource {
            if (storage != null) 'storage': TfArg.literal(storage.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_mysql_flexible_server';
 
   @override
   Set<String> get sensitiveFields => _azurermMysqlFlexibleServerSensitive;

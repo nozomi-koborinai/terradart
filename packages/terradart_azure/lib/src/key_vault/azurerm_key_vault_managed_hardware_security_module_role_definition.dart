@@ -483,9 +483,6 @@ extension type const KeyVaultManagedHardwareSecurityModuleRoleDefinitionNotDataA
 /// Factory wrapper for `azurerm_key_vault_managed_hardware_security_module_role_definition`.
 final class AzurermKeyVaultManagedHardwareSecurityModuleRoleDefinition
     extends Resource {
-  static const String tfType =
-      'azurerm_key_vault_managed_hardware_security_module_role_definition';
-
   AzurermKeyVaultManagedHardwareSecurityModuleRoleDefinition(
     super.localName, {
     TfArg<String>? description,
@@ -511,6 +508,9 @@ final class AzurermKeyVaultManagedHardwareSecurityModuleRoleDefinition
              ]),
          },
        );
+
+  static const String tfType =
+      'azurerm_key_vault_managed_hardware_security_module_role_definition';
 
   @override
   Set<String> get sensitiveFields =>

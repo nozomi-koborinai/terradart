@@ -1,15 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
+import 'package:terradart_core/terradart_core.dart';
+
+import '../compute/google_compute_region_security_policy.dart'
+    show GoogleComputeRegionSecurityPolicy;
 import 'google_compute_security_policy.dart'
     show
         SecurityPolicyRuleMatchVersionedExpr,
         SecurityPolicyRuleRateLimitEnforceOnKey,
         SecurityPolicyWafExclusionOperator;
-import 'package:terradart_core/terradart_core.dart';
-
-import '../compute/google_compute_region_security_policy.dart'
-    show GoogleComputeRegionSecurityPolicy;
 
 /// Sensitive field paths for `google_compute_region_security_policy_rule`.
 const Set<String> _googleComputeRegionSecurityPolicyRuleSensitive = <String>{};
@@ -279,8 +279,6 @@ final class ComputeRegionSecurityPolicyRuleUserDefinedFields {
 ///
 /// A rule for the RegionSecurityPolicy.
 final class GoogleComputeRegionSecurityPolicyRule extends Resource {
-  static const String tfType = 'google_compute_region_security_policy_rule';
-
   GoogleComputeRegionSecurityPolicyRule(
     super.localName, {
     required ComputeRegionSecurityPolicyRuleAction action,
@@ -320,6 +318,8 @@ final class GoogleComputeRegionSecurityPolicyRule extends Resource {
              'rate_limit_options': TfArg.literal([rateLimitOptions.toArgMap()]),
          },
        );
+
+  static const String tfType = 'google_compute_region_security_policy_rule';
 
   @override
   Set<String> get sensitiveFields =>

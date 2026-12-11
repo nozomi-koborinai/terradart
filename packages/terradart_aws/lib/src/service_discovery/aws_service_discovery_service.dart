@@ -185,8 +185,6 @@ final class ServiceDiscoveryServiceHealthCheckCustomConfig {
 
 /// Factory wrapper for `aws_service_discovery_service`.
 final class AwsServiceDiscoveryService extends Resource {
-  static const String tfType = 'aws_service_discovery_service';
-
   AwsServiceDiscoveryService(
     super.localName, {
     TfArg<String>? description,
@@ -223,6 +221,8 @@ final class AwsServiceDiscoveryService extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_service_discovery_service';
 
   @override
   Set<String> get sensitiveFields => _awsServiceDiscoveryServiceSensitive;

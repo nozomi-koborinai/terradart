@@ -28,8 +28,6 @@ final class EksAccessPolicyAssociationAccessScope {
 
 /// Factory wrapper for `aws_eks_access_policy_association`.
 final class AwsEksAccessPolicyAssociation extends Resource {
-  static const String tfType = 'aws_eks_access_policy_association';
-
   AwsEksAccessPolicyAssociation(
     super.localName, {
     required TfArg<String> clusterName,
@@ -51,6 +49,8 @@ final class AwsEksAccessPolicyAssociation extends Resource {
            'access_scope': TfArg.literal(accessScope.encode()),
          },
        );
+
+  static const String tfType = 'aws_eks_access_policy_association';
 
   @override
   Set<String> get sensitiveFields => _awsEksAccessPolicyAssociationSensitive;

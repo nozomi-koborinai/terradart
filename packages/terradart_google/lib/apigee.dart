@@ -13,6 +13,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/apigee/google_apigee_addons_config.dart'
     show
         ApigeeAddonsConfig,

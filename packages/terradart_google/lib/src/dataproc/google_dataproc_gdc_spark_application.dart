@@ -312,8 +312,6 @@ final class DataprocGdcSparkApplicationQueryList {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleDataprocGdcSparkApplication extends Resource {
-  static const String tfType = 'google_dataproc_gdc_spark_application';
-
   GoogleDataprocGdcSparkApplication(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
@@ -353,6 +351,8 @@ final class GoogleDataprocGdcSparkApplication extends Resource {
            ...workload.argMap,
          },
        );
+
+  static const String tfType = 'google_dataproc_gdc_spark_application';
 
   @override
   Set<String> get sensitiveFields =>

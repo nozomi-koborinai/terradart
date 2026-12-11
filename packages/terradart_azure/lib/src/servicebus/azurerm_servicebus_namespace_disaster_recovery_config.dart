@@ -15,9 +15,6 @@ const Set<String> _azurermServicebusNamespaceDisasterRecoveryConfigSensitive =
 ///
 /// Manages a Disaster Recovery Config for a Service Bus Namespace.
 final class AzurermServicebusNamespaceDisasterRecoveryConfig extends Resource {
-  static const String tfType =
-      'azurerm_servicebus_namespace_disaster_recovery_config';
-
   AzurermServicebusNamespaceDisasterRecoveryConfig(
     super.localName, {
     TfArg<String>? aliasAuthorizationRuleId,
@@ -37,6 +34,9 @@ final class AzurermServicebusNamespaceDisasterRecoveryConfig extends Resource {
            'primary_namespace_id': primaryNamespaceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_servicebus_namespace_disaster_recovery_config';
 
   @override
   Set<String> get sensitiveFields =>

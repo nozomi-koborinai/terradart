@@ -8,9 +8,6 @@ const Set<String> _awsEc2TransitGatewayPeeringAttachmentAccepterSensitive =
 
 /// Factory wrapper for `aws_ec2_transit_gateway_peering_attachment_accepter`.
 final class AwsEc2TransitGatewayPeeringAttachmentAccepter extends Resource {
-  static const String tfType =
-      'aws_ec2_transit_gateway_peering_attachment_accepter';
-
   AwsEc2TransitGatewayPeeringAttachmentAccepter(
     super.localName, {
     TfArg<String>? region,
@@ -28,6 +25,9 @@ final class AwsEc2TransitGatewayPeeringAttachmentAccepter extends Resource {
            'transit_gateway_attachment_id': transitGatewayAttachmentId,
          },
        );
+
+  static const String tfType =
+      'aws_ec2_transit_gateway_peering_attachment_accepter';
 
   @override
   Set<String> get sensitiveFields =>

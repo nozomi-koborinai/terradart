@@ -64,8 +64,6 @@ extension type const OracleDatabaseOdbSubnetPurpose._(TfArg<String> _)
 /// Enable `oracledatabase.googleapis.com` before apply. Set [odbnetwork] to
 /// the parent network's `odb_network_id` segment in the same [location].
 final class GoogleOracleDatabaseOdbSubnet extends Resource {
-  static const String tfType = 'google_oracle_database_odb_subnet';
-
   GoogleOracleDatabaseOdbSubnet(
     super.localName, {
     required TfArg<String> location,
@@ -95,6 +93,8 @@ final class GoogleOracleDatabaseOdbSubnet extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_oracle_database_odb_subnet';
 
   @override
   Set<String> get sensitiveFields => _googleOracleDatabaseOdbSubnetSensitive;

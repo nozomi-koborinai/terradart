@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ssl/cloudflare_hostname_tls_setting.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -31,8 +32,6 @@ extension type const DataHostnameTlsSettingName._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_hostname_tls_setting`.
 final class DataCloudflareHostnameTlsSetting extends Data {
-  static const String tfType = 'cloudflare_hostname_tls_setting';
-
   DataCloudflareHostnameTlsSetting(
     super.localName, {
     required TfArg<String> hostname,
@@ -50,13 +49,15 @@ final class DataCloudflareHostnameTlsSetting extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_hostname_tls_setting';
+
   @override
   Set<String> get sensitiveFields => _cloudflareHostnameTlsSettingSensitive;
 
   /// A reference to the `cloudflare_hostname_tls_setting` this data source reads, for
   /// arguments typed `RefTo<CloudflareHostnameTlsSetting>`.
   RefTo<CloudflareHostnameTlsSetting> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareHostnameTlsSetting>();
 
   /// Reference to `created_at` attribute.
   TfRef<String> get createdAt => TfRef.attribute<String>(this, 'created_at');

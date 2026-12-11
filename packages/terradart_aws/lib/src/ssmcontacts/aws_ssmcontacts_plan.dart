@@ -82,8 +82,6 @@ final class SsmcontactsPlanContactTargetInfo {
 
 /// Factory wrapper for `aws_ssmcontacts_plan`.
 final class AwsSsmcontactsPlan extends Resource {
-  static const String tfType = 'aws_ssmcontacts_plan';
-
   AwsSsmcontactsPlan(
     super.localName, {
     required TfArg<String> contactId,
@@ -101,6 +99,8 @@ final class AwsSsmcontactsPlan extends Resource {
            'stage': TfArg.literal([for (final e in stage) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ssmcontacts_plan';
 
   @override
   Set<String> get sensitiveFields => _awsSsmcontactsPlanSensitive;

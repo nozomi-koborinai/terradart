@@ -13,8 +13,6 @@ const Set<String> _cloudflareStreamWebhookSensitive = <String>{'secret'};
 ///
 /// - `Stream Metadata Read` - `Stream Read` - `Stream Write`
 final class CloudflareStreamWebhook extends Resource {
-  static const String tfType = 'cloudflare_stream_webhook';
-
   CloudflareStreamWebhook(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -30,6 +28,8 @@ final class CloudflareStreamWebhook extends Resource {
            'notification_url': ?notificationUrl,
          },
        );
+
+  static const String tfType = 'cloudflare_stream_webhook';
 
   @override
   Set<String> get sensitiveFields => _cloudflareStreamWebhookSensitive;

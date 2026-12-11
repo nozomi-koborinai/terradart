@@ -14,8 +14,6 @@ const Set<String> _googleBillingSubaccountSensitive = <String>{};
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleBillingSubaccount extends Resource {
-  static const String tfType = 'google_billing_subaccount';
-
   GoogleBillingSubaccount(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -33,6 +31,8 @@ final class GoogleBillingSubaccount extends Resource {
            'master_billing_account': masterBillingAccount,
          },
        );
+
+  static const String tfType = 'google_billing_subaccount';
 
   @override
   Set<String> get sensitiveFields => _googleBillingSubaccountSensitive;

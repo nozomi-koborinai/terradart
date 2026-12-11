@@ -11,8 +11,6 @@ const Set<String> _azurermCosmosdbSqlStoredProcedureSensitive = <String>{};
 ///
 /// Manages a SQL Stored Procedure within a Cosmos DB Account SQL Database.
 final class AzurermCosmosdbSqlStoredProcedure extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_sql_stored_procedure';
-
   AzurermCosmosdbSqlStoredProcedure(
     super.localName, {
     required TfArg<String> accountName,
@@ -36,6 +34,8 @@ final class AzurermCosmosdbSqlStoredProcedure extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_cosmosdb_sql_stored_procedure';
 
   @override
   Set<String> get sensitiveFields =>

@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_gateway_certificate.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_gateway_certificate.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_gateway_certificate`.
 const Set<String> _cloudflareZeroTrustGatewayCertificateSensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _cloudflareZeroTrustGatewayCertificateSensitive = <String>{};
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustGatewayCertificate extends Data {
-  static const String tfType = 'cloudflare_zero_trust_gateway_certificate';
-
   DataCloudflareZeroTrustGatewayCertificate(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -30,6 +29,8 @@ final class DataCloudflareZeroTrustGatewayCertificate extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_zero_trust_gateway_certificate';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustGatewayCertificateSensitive;
@@ -37,7 +38,7 @@ final class DataCloudflareZeroTrustGatewayCertificate extends Data {
   /// A reference to the `cloudflare_zero_trust_gateway_certificate` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustGatewayCertificate>`.
   RefTo<CloudflareZeroTrustGatewayCertificate> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustGatewayCertificate>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

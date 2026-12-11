@@ -10,9 +10,6 @@ const Set<String> _azurermPostgresqlFlexibleServerFirewallRuleSensitive =
 ///
 /// Manages a PostgreSQL Flexible Server Firewall Rule.
 final class AzurermPostgresqlFlexibleServerFirewallRule extends Resource {
-  static const String tfType =
-      'azurerm_postgresql_flexible_server_firewall_rule';
-
   AzurermPostgresqlFlexibleServerFirewallRule(
     super.localName, {
     required TfArg<String> endIpAddress,
@@ -32,6 +29,9 @@ final class AzurermPostgresqlFlexibleServerFirewallRule extends Resource {
            'start_ip_address': startIpAddress,
          },
        );
+
+  static const String tfType =
+      'azurerm_postgresql_flexible_server_firewall_rule';
 
   @override
   Set<String> get sensitiveFields =>

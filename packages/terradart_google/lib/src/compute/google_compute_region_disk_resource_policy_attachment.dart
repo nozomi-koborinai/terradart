@@ -24,9 +24,6 @@ const Set<String> _googleComputeRegionDiskResourcePolicyAttachmentSensitive =
 /// regional persistent disk. Zonal disks use
 /// `google_compute_disk_resource_policy_attachment` instead.
 final class GoogleComputeRegionDiskResourcePolicyAttachment extends Resource {
-  static const String tfType =
-      'google_compute_region_disk_resource_policy_attachment';
-
   GoogleComputeRegionDiskResourcePolicyAttachment(
     super.localName, {
     required RefTo<GoogleComputeRegionDisk> disk,
@@ -48,6 +45,9 @@ final class GoogleComputeRegionDiskResourcePolicyAttachment extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_compute_region_disk_resource_policy_attachment';
 
   @override
   Set<String> get sensitiveFields =>

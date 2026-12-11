@@ -1313,8 +1313,6 @@ final class DataLossPreventionContentPolicyUnsupportedFileType {
 ///
 /// A policy to apply to content based on its inspection findings.
 final class GoogleDataLossPreventionContentPolicy extends Resource {
-  static const String tfType = 'google_data_loss_prevention_content_policy';
-
   GoogleDataLossPreventionContentPolicy(
     super.localName, {
     required TfArg<String> parent,
@@ -1359,6 +1357,8 @@ final class GoogleDataLossPreventionContentPolicy extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_data_loss_prevention_content_policy';
 
   @override
   Set<String> get sensitiveFields =>

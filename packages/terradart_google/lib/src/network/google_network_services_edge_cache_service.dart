@@ -866,8 +866,6 @@ extension type const NetworkServicesEdgeCacheServiceRedirectResponseCode._(
 /// Enable `networkservices.googleapis.com` before apply. [routing] is
 /// required.
 final class GoogleNetworkServicesEdgeCacheService extends Resource {
-  static const String tfType = 'google_network_services_edge_cache_service';
-
   GoogleNetworkServicesEdgeCacheService(
     super.localName, {
     required TfArg<String> name,
@@ -906,6 +904,8 @@ final class GoogleNetworkServicesEdgeCacheService extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_services_edge_cache_service';
 
   @override
   Set<String> get sensitiveFields =>

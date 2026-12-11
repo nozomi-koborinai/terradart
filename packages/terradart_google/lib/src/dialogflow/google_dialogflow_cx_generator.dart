@@ -96,8 +96,6 @@ final class DialogflowCxGeneratorPromptText {
 /// Dialogflow CX / Agentspace surface deferred with never_apply
 /// [GoogleDialogflowCxAgent]. **Never** wire into apply-smoke.
 final class GoogleDialogflowCxGenerator extends Resource {
-  static const String tfType = 'google_dialogflow_cx_generator';
-
   GoogleDialogflowCxGenerator(
     super.localName, {
     required TfArg<String> displayName,
@@ -130,6 +128,8 @@ final class GoogleDialogflowCxGenerator extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_dialogflow_cx_generator';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowCxGeneratorSensitive;

@@ -16,9 +16,6 @@ const Set<String> _googlePrivatecaCertificateTemplateIamPolicySensitive =
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GooglePrivatecaCertificateTemplateIamMember] for single-principal grants.
 final class GooglePrivatecaCertificateTemplateIamPolicy extends Resource {
-  static const String tfType =
-      'google_privateca_certificate_template_iam_policy';
-
   GooglePrivatecaCertificateTemplateIamPolicy(
     super.localName, {
     required RefTo<GooglePrivatecaCertificateTemplate> certificateTemplate,
@@ -38,6 +35,9 @@ final class GooglePrivatecaCertificateTemplateIamPolicy extends Resource {
            'project': ?(project ?? certificateTemplate.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_privateca_certificate_template_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

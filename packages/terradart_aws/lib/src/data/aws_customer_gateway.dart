@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_customer_gateway.dart';
 
 /// Sensitive field paths for `aws_customer_gateway`.
@@ -26,8 +27,6 @@ final class DataCustomerGatewayFilter {
 
 /// Factory wrapper for `aws_customer_gateway`.
 final class DataAwsCustomerGateway extends Data {
-  static const String tfType = 'aws_customer_gateway';
-
   DataAwsCustomerGateway(
     super.localName, {
     TfArg<String>? region,
@@ -46,13 +45,14 @@ final class DataAwsCustomerGateway extends Data {
          },
        );
 
+  static const String tfType = 'aws_customer_gateway';
+
   @override
   Set<String> get sensitiveFields => _awsCustomerGatewaySensitive;
 
   /// A reference to the `aws_customer_gateway` this data source reads, for
   /// arguments typed `RefTo<AwsCustomerGateway>`.
-  RefTo<AwsCustomerGateway> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsCustomerGateway> get ref => refAs<AwsCustomerGateway>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

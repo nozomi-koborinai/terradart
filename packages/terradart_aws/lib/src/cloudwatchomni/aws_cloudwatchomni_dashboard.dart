@@ -7,8 +7,6 @@ const Set<String> _awsCloudwatchomniDashboardSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudwatchomni_dashboard`.
 final class AwsCloudwatchomniDashboard extends Resource {
-  static const String tfType = 'aws_cloudwatchomni_dashboard';
-
   AwsCloudwatchomniDashboard(
     super.localName, {
     required TfArg<String> body,
@@ -32,6 +30,8 @@ final class AwsCloudwatchomniDashboard extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_cloudwatchomni_dashboard';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchomniDashboardSensitive;

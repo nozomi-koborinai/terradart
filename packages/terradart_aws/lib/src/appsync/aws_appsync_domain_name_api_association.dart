@@ -7,8 +7,6 @@ const Set<String> _awsAppsyncDomainNameApiAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_appsync_domain_name_api_association`.
 final class AwsAppsyncDomainNameApiAssociation extends Resource {
-  static const String tfType = 'aws_appsync_domain_name_api_association';
-
   AwsAppsyncDomainNameApiAssociation(
     super.localName, {
     required TfArg<String> apiId,
@@ -26,6 +24,8 @@ final class AwsAppsyncDomainNameApiAssociation extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_appsync_domain_name_api_association';
 
   @override
   Set<String> get sensitiveFields =>

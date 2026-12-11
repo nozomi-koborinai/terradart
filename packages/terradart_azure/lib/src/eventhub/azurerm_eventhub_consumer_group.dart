@@ -9,8 +9,6 @@ const Set<String> _azurermEventhubConsumerGroupSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_eventhub_consumer_group`.
 final class AzurermEventhubConsumerGroup extends Resource {
-  static const String tfType = 'azurerm_eventhub_consumer_group';
-
   AzurermEventhubConsumerGroup(
     super.localName, {
     required TfArg<String> eventhubName,
@@ -32,6 +30,8 @@ final class AzurermEventhubConsumerGroup extends Resource {
            'user_metadata': ?userMetadata,
          },
        );
+
+  static const String tfType = 'azurerm_eventhub_consumer_group';
 
   @override
   Set<String> get sensitiveFields => _azurermEventhubConsumerGroupSensitive;

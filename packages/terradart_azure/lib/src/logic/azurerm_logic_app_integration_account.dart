@@ -35,8 +35,6 @@ extension type const LogicAppIntegrationAccountSkuName._(TfArg<String> _)
 ///
 /// Manages a Logic App Integration Account.
 final class AzurermLogicAppIntegrationAccount extends Resource {
-  static const String tfType = 'azurerm_logic_app_integration_account';
-
   AzurermLogicAppIntegrationAccount(
     super.localName, {
     TfArg<String>? integrationServiceEnvironmentId,
@@ -61,6 +59,8 @@ final class AzurermLogicAppIntegrationAccount extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_logic_app_integration_account';
 
   @override
   Set<String> get sensitiveFields =>

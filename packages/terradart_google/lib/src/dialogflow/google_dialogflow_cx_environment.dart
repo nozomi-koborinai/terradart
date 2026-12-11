@@ -38,8 +38,6 @@ final class DialogflowCxEnvironmentVersionConfigs {
 /// never_apply [GoogleDialogflowCxAgent] session path. **Never** wire
 /// into apply-smoke.
 final class GoogleDialogflowCxEnvironment extends Resource {
-  static const String tfType = 'google_dialogflow_cx_environment';
-
   GoogleDialogflowCxEnvironment(
     super.localName, {
     required TfArg<String> displayName,
@@ -63,6 +61,8 @@ final class GoogleDialogflowCxEnvironment extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_dialogflow_cx_environment';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowCxEnvironmentSensitive;

@@ -444,8 +444,6 @@ final class CloudfrontResponseHeadersPolicyServerTimingHeadersConfig {
 
 /// Factory wrapper for `aws_cloudfront_response_headers_policy`.
 final class AwsCloudfrontResponseHeadersPolicy extends Resource {
-  static const String tfType = 'aws_cloudfront_response_headers_policy';
-
   AwsCloudfrontResponseHeadersPolicy(
     super.localName, {
     TfArg<String>? comment,
@@ -485,6 +483,8 @@ final class AwsCloudfrontResponseHeadersPolicy extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_cloudfront_response_headers_policy';
 
   @override
   Set<String> get sensitiveFields =>

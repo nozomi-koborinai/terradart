@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_list_items`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareListItemsSensitive = <String>{};
 ///
 /// - `Account Filter Lists Edit` - `Account Filter Lists Read`
 final class DataCloudflareListItems extends Data {
-  static const String tfType = 'cloudflare_list_items';
-
   DataCloudflareListItems(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -34,6 +33,8 @@ final class DataCloudflareListItems extends Data {
            'search': ?search,
          },
        );
+
+  static const String tfType = 'cloudflare_list_items';
 
   @override
   Set<String> get sensitiveFields => _cloudflareListItemsSensitive;

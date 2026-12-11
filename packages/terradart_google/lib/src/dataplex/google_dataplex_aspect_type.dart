@@ -36,8 +36,6 @@ extension type const DataplexAspectTypeDataClassification._(TfArg<String> _)
 ///
 /// An Aspect Type is a template for creating Aspects.
 final class GoogleDataplexAspectType extends Resource {
-  static const String tfType = 'google_dataplex_aspect_type';
-
   GoogleDataplexAspectType(
     super.localName, {
     TfArg<String>? aspectTypeId,
@@ -65,6 +63,8 @@ final class GoogleDataplexAspectType extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataplex_aspect_type';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexAspectTypeSensitive;

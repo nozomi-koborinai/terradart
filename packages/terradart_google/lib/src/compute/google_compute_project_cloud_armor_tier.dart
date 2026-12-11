@@ -57,8 +57,6 @@ extension type const ComputeProjectCloudArmorTier._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleComputeProjectCloudArmorTier extends Resource {
-  static const String tfType = 'google_compute_project_cloud_armor_tier';
-
   GoogleComputeProjectCloudArmorTier(
     super.localName, {
     required ComputeProjectCloudArmorTier cloudArmorTier,
@@ -76,6 +74,8 @@ final class GoogleComputeProjectCloudArmorTier extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_project_cloud_armor_tier';
 
   @override
   Set<String> get sensitiveFields =>

@@ -127,9 +127,6 @@ extension type const S3BucketServerSideEncryptionConfigurationSseAlgorithm._(
 
 /// Factory wrapper for `aws_s3_bucket_server_side_encryption_configuration`.
 final class AwsS3BucketServerSideEncryptionConfiguration extends Resource {
-  static const String tfType =
-      'aws_s3_bucket_server_side_encryption_configuration';
-
   AwsS3BucketServerSideEncryptionConfiguration(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -149,6 +146,9 @@ final class AwsS3BucketServerSideEncryptionConfiguration extends Resource {
            'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType =
+      'aws_s3_bucket_server_side_encryption_configuration';
 
   @override
   Set<String> get sensitiveFields =>

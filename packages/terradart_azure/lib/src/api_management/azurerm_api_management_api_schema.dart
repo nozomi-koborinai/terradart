@@ -106,8 +106,6 @@ final class ApiManagementApiSchemaDocumentValue
 ///
 /// Manages an API Schema within an API Management Service.
 final class AzurermApiManagementApiSchema extends Resource {
-  static const String tfType = 'azurerm_api_management_api_schema';
-
   AzurermApiManagementApiSchema(
     super.localName, {
     required TfArg<String> apiManagementName,
@@ -131,6 +129,8 @@ final class AzurermApiManagementApiSchema extends Resource {
            'schema_id': schemaId,
          },
        );
+
+  static const String tfType = 'azurerm_api_management_api_schema';
 
   @override
   Set<String> get sensitiveFields => _azurermApiManagementApiSchemaSensitive;

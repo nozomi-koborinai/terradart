@@ -111,8 +111,6 @@ final class CloudAssetFolderFeedPubsubDestination {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleCloudAssetFolderFeed extends Resource {
-  static const String tfType = 'google_cloud_asset_folder_feed';
-
   GoogleCloudAssetFolderFeed(
     super.localName, {
     TfArg<List<String>>? assetNames,
@@ -143,6 +141,8 @@ final class GoogleCloudAssetFolderFeed extends Resource {
            'feed_output_config': TfArg.literal(feedOutputConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_cloud_asset_folder_feed';
 
   @override
   Set<String> get sensitiveFields => _googleCloudAssetFolderFeedSensitive;

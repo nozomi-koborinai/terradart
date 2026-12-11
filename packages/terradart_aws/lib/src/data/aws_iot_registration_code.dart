@@ -7,8 +7,6 @@ const Set<String> _awsIotRegistrationCodeSensitive = <String>{};
 
 /// Factory wrapper for `aws_iot_registration_code`.
 final class DataAwsIotRegistrationCode extends Data {
-  static const String tfType = 'aws_iot_registration_code';
-
   DataAwsIotRegistrationCode(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsIotRegistrationCode extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_iot_registration_code';
 
   @override
   Set<String> get sensitiveFields => _awsIotRegistrationCodeSensitive;

@@ -38,8 +38,6 @@ final class VpcPeeringConnectionRequester {
 
 /// Factory wrapper for `aws_vpc_peering_connection`.
 final class AwsVpcPeeringConnection extends Resource {
-  static const String tfType = 'aws_vpc_peering_connection';
-
   AwsVpcPeeringConnection(
     super.localName, {
     TfArg<bool>? autoAccept,
@@ -70,6 +68,8 @@ final class AwsVpcPeeringConnection extends Resource {
              'requester': TfArg.literal(requester.encode()),
          },
        );
+
+  static const String tfType = 'aws_vpc_peering_connection';
 
   @override
   Set<String> get sensitiveFields => _awsVpcPeeringConnectionSensitive;

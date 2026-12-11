@@ -7,8 +7,6 @@ const Set<String> _awsRdsShardGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_rds_shard_group`.
 final class AwsRdsShardGroup extends Resource {
-  static const String tfType = 'aws_rds_shard_group';
-
   AwsRdsShardGroup(
     super.localName, {
     TfArg<num>? computeRedundancy,
@@ -36,6 +34,8 @@ final class AwsRdsShardGroup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_rds_shard_group';
 
   @override
   Set<String> get sensitiveFields => _awsRdsShardGroupSensitive;

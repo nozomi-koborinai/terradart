@@ -51,8 +51,6 @@ extension type const IothubFallbackRouteSource._(TfArg<String> _)
 ///
 /// Manages an IotHub Fallback Route.
 final class AzurermIothubFallbackRoute extends Resource {
-  static const String tfType = 'azurerm_iothub_fallback_route';
-
   AzurermIothubFallbackRoute(
     super.localName, {
     TfArg<String>? condition,
@@ -76,6 +74,8 @@ final class AzurermIothubFallbackRoute extends Resource {
            'source': ?source,
          },
        );
+
+  static const String tfType = 'azurerm_iothub_fallback_route';
 
   @override
   Set<String> get sensitiveFields => _azurermIothubFallbackRouteSensitive;

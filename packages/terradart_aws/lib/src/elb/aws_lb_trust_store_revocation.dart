@@ -7,8 +7,6 @@ const Set<String> _awsLbTrustStoreRevocationSensitive = <String>{};
 
 /// Factory wrapper for `aws_lb_trust_store_revocation`.
 final class AwsLbTrustStoreRevocation extends Resource {
-  static const String tfType = 'aws_lb_trust_store_revocation';
-
   AwsLbTrustStoreRevocation(
     super.localName, {
     TfArg<String>? region,
@@ -30,6 +28,8 @@ final class AwsLbTrustStoreRevocation extends Resource {
            'trust_store_arn': trustStoreArn,
          },
        );
+
+  static const String tfType = 'aws_lb_trust_store_revocation';
 
   @override
   Set<String> get sensitiveFields => _awsLbTrustStoreRevocationSensitive;

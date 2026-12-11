@@ -7,8 +7,6 @@ const Set<String> _awsOrganizationsDelegatedAdministratorSensitive = <String>{};
 
 /// Factory wrapper for `aws_organizations_delegated_administrator`.
 final class AwsOrganizationsDelegatedAdministrator extends Resource {
-  static const String tfType = 'aws_organizations_delegated_administrator';
-
   AwsOrganizationsDelegatedAdministrator(
     super.localName, {
     required TfArg<String> accountId,
@@ -24,6 +22,8 @@ final class AwsOrganizationsDelegatedAdministrator extends Resource {
            'service_principal': servicePrincipal,
          },
        );
+
+  static const String tfType = 'aws_organizations_delegated_administrator';
 
   @override
   Set<String> get sensitiveFields =>

@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_sentinel_alert_rule.dart'
     show DataAzurermSentinelAlertRule;
 export 'src/data/azurerm_sentinel_alert_rule_anomaly.dart'

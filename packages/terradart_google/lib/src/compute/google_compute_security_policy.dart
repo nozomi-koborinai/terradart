@@ -1085,8 +1085,6 @@ class ComputeSecurityPolicyRecaptchaOptionsConfig {
 /// reuse the same Terraform field names (`config`, `expr`, `match`,
 /// `header_action`, ...).
 final class GoogleComputeSecurityPolicy extends Resource {
-  static const String tfType = 'google_compute_security_policy';
-
   GoogleComputeSecurityPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -1125,6 +1123,8 @@ final class GoogleComputeSecurityPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_security_policy';
 
   @override
   Set<String> get sensitiveFields => _googleComputeSecurityPolicySensitive;

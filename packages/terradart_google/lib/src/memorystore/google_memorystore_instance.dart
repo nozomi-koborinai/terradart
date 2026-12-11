@@ -748,8 +748,6 @@ extension type const MemorystoreInstanceZoneDistributionConfigMode._(
 /// );
 /// ```
 final class GoogleMemorystoreInstance extends Resource {
-  static const String tfType = 'google_memorystore_instance';
-
   GoogleMemorystoreInstance(
     super.localName, {
     required TfArg<String> instanceId,
@@ -825,6 +823,8 @@ final class GoogleMemorystoreInstance extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_memorystore_instance';
 
   @override
   Set<String> get sensitiveFields => _googleMemorystoreInstanceSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cognito/aws_cognito_user_pool_client.dart';
 
 /// Sensitive field paths for `aws_cognito_user_pool_client`.
@@ -10,8 +11,6 @@ const Set<String> _awsCognitoUserPoolClientSensitive = <String>{
 
 /// Factory wrapper for `aws_cognito_user_pool_client`.
 final class DataAwsCognitoUserPoolClient extends Data {
-  static const String tfType = 'aws_cognito_user_pool_client';
-
   DataAwsCognitoUserPoolClient(
     super.localName, {
     required TfArg<String> clientId,
@@ -29,13 +28,14 @@ final class DataAwsCognitoUserPoolClient extends Data {
          },
        );
 
+  static const String tfType = 'aws_cognito_user_pool_client';
+
   @override
   Set<String> get sensitiveFields => _awsCognitoUserPoolClientSensitive;
 
   /// A reference to the `aws_cognito_user_pool_client` this data source reads, for
   /// arguments typed `RefTo<AwsCognitoUserPoolClient>`.
-  RefTo<AwsCognitoUserPoolClient> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsCognitoUserPoolClient> get ref => refAs<AwsCognitoUserPoolClient>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

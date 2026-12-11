@@ -7,8 +7,6 @@ const Set<String> _awsEcrRepositoriesSensitive = <String>{};
 
 /// Factory wrapper for `aws_ecr_repositories`.
 final class DataAwsEcrRepositories extends Data {
-  static const String tfType = 'aws_ecr_repositories';
-
   DataAwsEcrRepositories(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsEcrRepositories extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_ecr_repositories';
 
   @override
   Set<String> get sensitiveFields => _awsEcrRepositoriesSensitive;

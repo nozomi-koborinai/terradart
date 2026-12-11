@@ -10,8 +10,6 @@ const Set<String> _googleComputeRegionInstanceGroupSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeRegionInstanceGroup extends Data {
-  static const String tfType = 'google_compute_region_instance_group';
-
   DataGoogleComputeRegionInstanceGroup(
     super.localName, {
     TfArg<String>? name,
@@ -30,6 +28,8 @@ final class DataGoogleComputeRegionInstanceGroup extends Data {
            'self_link': ?selfLink,
          },
        );
+
+  static const String tfType = 'google_compute_region_instance_group';
 
   @override
   Set<String> get sensitiveFields => _googleComputeRegionInstanceGroupSensitive;

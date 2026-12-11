@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_dx_connection.dart' show DataAwsDxConnection;
 export 'src/data/aws_dx_gateway.dart' show DataAwsDxGateway;
 export 'src/data/aws_dx_location.dart' show DataAwsDxLocation;

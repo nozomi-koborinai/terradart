@@ -160,8 +160,6 @@ final class OrgPolicyPolicySpec {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleOrgPolicyPolicy extends Resource {
-  static const String tfType = 'google_org_policy_policy';
-
   GoogleOrgPolicyPolicy(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -184,6 +182,8 @@ final class GoogleOrgPolicyPolicy extends Resource {
            if (spec != null) 'spec': TfArg.literal(spec.encode()),
          },
        );
+
+  static const String tfType = 'google_org_policy_policy';
 
   @override
   Set<String> get sensitiveFields => _googleOrgPolicyPolicySensitive;

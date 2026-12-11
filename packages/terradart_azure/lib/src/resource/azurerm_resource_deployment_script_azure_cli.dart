@@ -91,8 +91,6 @@ final class ResourceDeploymentScriptAzureCliStorageAccount {
 
 /// Factory wrapper for `azurerm_resource_deployment_script_azure_cli`.
 final class AzurermResourceDeploymentScriptAzureCli extends Resource {
-  static const String tfType = 'azurerm_resource_deployment_script_azure_cli';
-
   AzurermResourceDeploymentScriptAzureCli(
     super.localName, {
     TfArg<String>? cleanupPreference,
@@ -144,6 +142,8 @@ final class AzurermResourceDeploymentScriptAzureCli extends Resource {
              'storage_account': TfArg.literal(storageAccount.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_resource_deployment_script_azure_cli';
 
   @override
   Set<String> get sensitiveFields =>

@@ -96,8 +96,6 @@ extension type const RedshiftEventSubscriptionSourceType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_redshift_event_subscription`.
 final class AwsRedshiftEventSubscription extends Resource {
-  static const String tfType = 'aws_redshift_event_subscription';
-
   AwsRedshiftEventSubscription(
     super.localName, {
     TfArg<bool>? enabled,
@@ -127,6 +125,8 @@ final class AwsRedshiftEventSubscription extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_redshift_event_subscription';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftEventSubscriptionSensitive;

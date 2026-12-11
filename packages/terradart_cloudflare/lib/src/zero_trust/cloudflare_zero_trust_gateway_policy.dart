@@ -892,8 +892,6 @@ final class ZeroTrustGatewayPolicySchedule {
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustGatewayPolicy extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_gateway_policy';
-
   CloudflareZeroTrustGatewayPolicy(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -933,6 +931,8 @@ final class CloudflareZeroTrustGatewayPolicy extends Resource {
            if (schedule != null) 'schedule': TfArg.literal(schedule.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_gateway_policy';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustGatewayPolicySensitive;

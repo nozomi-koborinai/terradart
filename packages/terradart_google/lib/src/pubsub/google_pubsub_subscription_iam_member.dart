@@ -40,8 +40,6 @@ final class PubsubSubscriptionIamMemberCondition {
 /// Scheduler IAM is not in the curated surface -- open an issue to request
 /// curation.)
 final class GooglePubsubSubscriptionIamMember extends Resource {
-  static const String tfType = 'google_pubsub_subscription_iam_member';
-
   GooglePubsubSubscriptionIamMember(
     super.localName, {
     required RefTo<GooglePubsubSubscription> subscription,
@@ -64,6 +62,8 @@ final class GooglePubsubSubscriptionIamMember extends Resource {
            'project': ?(project ?? subscription.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_pubsub_subscription_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

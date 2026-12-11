@@ -7,8 +7,6 @@ const Set<String> _awsCloudwatchEventBusesSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudwatch_event_buses`.
 final class DataAwsCloudwatchEventBuses extends Data {
-  static const String tfType = 'aws_cloudwatch_event_buses';
-
   DataAwsCloudwatchEventBuses(
     super.localName, {
     TfArg<String>? namePrefix,
@@ -20,6 +18,8 @@ final class DataAwsCloudwatchEventBuses extends Data {
          terraformType: tfType,
          argMap: {'name_prefix': ?namePrefix, 'region': ?region},
        );
+
+  static const String tfType = 'aws_cloudwatch_event_buses';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchEventBusesSensitive;

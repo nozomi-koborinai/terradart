@@ -1602,8 +1602,6 @@ final class CloudbuildTriggerWebhookConfig {
 /// - [repositoryEventConfig].`repository` accepts a
 ///   `google_cloudbuildv2_repository` id.
 final class GoogleCloudbuildTrigger extends Resource {
-  static const String tfType = 'google_cloudbuild_trigger';
-
   GoogleCloudbuildTrigger(
     super.localName, {
     TfArg<String>? name,
@@ -1673,6 +1671,8 @@ final class GoogleCloudbuildTrigger extends Resource {
            ...buildSpec.argMap,
          },
        );
+
+  static const String tfType = 'google_cloudbuild_trigger';
 
   @override
   Set<String> get sensitiveFields => _googleCloudbuildTriggerSensitive;

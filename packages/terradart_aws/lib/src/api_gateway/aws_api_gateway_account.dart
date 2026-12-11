@@ -7,8 +7,6 @@ const Set<String> _awsApiGatewayAccountSensitive = <String>{};
 
 /// Factory wrapper for `aws_api_gateway_account`.
 final class AwsApiGatewayAccount extends Resource {
-  static const String tfType = 'aws_api_gateway_account';
-
   AwsApiGatewayAccount(
     super.localName, {
     TfArg<String>? cloudwatchRoleArn,
@@ -21,6 +19,8 @@ final class AwsApiGatewayAccount extends Resource {
          terraformType: tfType,
          argMap: {'cloudwatch_role_arn': ?cloudwatchRoleArn, 'region': ?region},
        );
+
+  static const String tfType = 'aws_api_gateway_account';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewayAccountSensitive;

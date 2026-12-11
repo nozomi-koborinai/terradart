@@ -55,8 +55,6 @@ final class QueueSettings {
 /// - `Workers Content Read-Only` - `Workers Editor` - `Workers Metadata
 /// Read-Only` - `Workers Scripts Read` - `Workers Scripts Write`
 final class CloudflareQueue extends Resource {
-  static const String tfType = 'cloudflare_queue';
-
   CloudflareQueue(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -76,6 +74,8 @@ final class CloudflareQueue extends Resource {
            if (settings != null) 'settings': TfArg.literal(settings.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_queue';
 
   @override
   Set<String> get sensitiveFields => _cloudflareQueueSensitive;

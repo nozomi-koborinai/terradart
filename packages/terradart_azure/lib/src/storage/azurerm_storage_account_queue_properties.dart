@@ -167,8 +167,6 @@ final class StorageAccountQueuePropertiesMinuteMetrics {
 
 /// Factory wrapper for `azurerm_storage_account_queue_properties`.
 final class AzurermStorageAccountQueueProperties extends Resource {
-  static const String tfType = 'azurerm_storage_account_queue_properties';
-
   AzurermStorageAccountQueueProperties(
     super.localName, {
     required RefTo<AzurermStorageAccount> storageAccountId,
@@ -193,6 +191,8 @@ final class AzurermStorageAccountQueueProperties extends Resource {
              'minute_metrics': TfArg.literal(minuteMetrics.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_storage_account_queue_properties';
 
   @override
   Set<String> get sensitiveFields =>

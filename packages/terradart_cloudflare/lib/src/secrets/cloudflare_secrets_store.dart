@@ -13,8 +13,6 @@ const Set<String> _cloudflareSecretsStoreSensitive = <String>{};
 ///
 /// - `Secrets Store Read` - `Secrets Store Write`
 final class CloudflareSecretsStore extends Resource {
-  static const String tfType = 'cloudflare_secrets_store';
-
   CloudflareSecretsStore(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -32,6 +30,8 @@ final class CloudflareSecretsStore extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType = 'cloudflare_secrets_store';
 
   @override
   Set<String> get sensitiveFields => _cloudflareSecretsStoreSensitive;

@@ -12,8 +12,6 @@ const Set<String> _googleDocumentAiProcessorSensitive = <String>{};
 /// The first-class citizen for Document AI. Each processor defines how to
 /// extract structural information from a document.
 final class GoogleDocumentAiProcessor extends Resource {
-  static const String tfType = 'google_document_ai_processor';
-
   GoogleDocumentAiProcessor(
     super.localName, {
     required TfArg<String> type,
@@ -37,6 +35,8 @@ final class GoogleDocumentAiProcessor extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_document_ai_processor';
 
   @override
   Set<String> get sensitiveFields => _googleDocumentAiProcessorSensitive;

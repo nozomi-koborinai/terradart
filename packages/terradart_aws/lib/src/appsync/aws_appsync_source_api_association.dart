@@ -148,8 +148,6 @@ final class AppsyncSourceApiAssociationSourceApiId
 
 /// Factory wrapper for `aws_appsync_source_api_association`.
 final class AwsAppsyncSourceApiAssociation extends Resource {
-  static const String tfType = 'aws_appsync_source_api_association';
-
   AwsAppsyncSourceApiAssociation(
     super.localName, {
     TfArg<String>? description,
@@ -171,6 +169,8 @@ final class AwsAppsyncSourceApiAssociation extends Resource {
            'source_api_association_config': ?sourceApiAssociationConfig,
          },
        );
+
+  static const String tfType = 'aws_appsync_source_api_association';
 
   @override
   Set<String> get sensitiveFields => _awsAppsyncSourceApiAssociationSensitive;

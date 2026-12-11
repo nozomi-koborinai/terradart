@@ -325,8 +325,6 @@ final class NetworkConnectivityPolicyBasedRouteVirtualMachine {
 /// );
 /// ```
 final class GoogleNetworkConnectivityPolicyBasedRoute extends Resource {
-  static const String tfType = 'google_network_connectivity_policy_based_route';
-
   GoogleNetworkConnectivityPolicyBasedRoute(
     super.localName, {
     required TfArg<String> name,
@@ -358,6 +356,8 @@ final class GoogleNetworkConnectivityPolicyBasedRoute extends Resource {
            nextHop.blockKey: nextHop.value,
          },
        );
+
+  static const String tfType = 'google_network_connectivity_policy_based_route';
 
   @override
   Set<String> get sensitiveFields =>

@@ -560,8 +560,6 @@ extension type const LoadBalancerZeroDowntimeFailover._(TfArg<String> _)
 ///
 /// - `Load Balancers Read` - `Load Balancers Write`
 final class CloudflareLoadBalancer extends Resource {
-  static const String tfType = 'cloudflare_load_balancer';
-
   CloudflareLoadBalancer(
     super.localName, {
     TfArg<Map<String, List<String>>>? countryPools,
@@ -623,6 +621,8 @@ final class CloudflareLoadBalancer extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'cloudflare_load_balancer';
 
   @override
   Set<String> get sensitiveFields => _cloudflareLoadBalancerSensitive;

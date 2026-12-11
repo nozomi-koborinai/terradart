@@ -7,8 +7,6 @@ const Set<String> _awsQuicksightTemplateAliasSensitive = <String>{};
 
 /// Factory wrapper for `aws_quicksight_template_alias`.
 final class AwsQuicksightTemplateAlias extends Resource {
-  static const String tfType = 'aws_quicksight_template_alias';
-
   AwsQuicksightTemplateAlias(
     super.localName, {
     required TfArg<String> aliasName,
@@ -30,6 +28,8 @@ final class AwsQuicksightTemplateAlias extends Resource {
            'template_version_number': templateVersionNumber,
          },
        );
+
+  static const String tfType = 'aws_quicksight_template_alias';
 
   @override
   Set<String> get sensitiveFields => _awsQuicksightTemplateAliasSensitive;

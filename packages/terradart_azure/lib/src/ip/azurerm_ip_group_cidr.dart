@@ -9,8 +9,6 @@ const Set<String> _azurermIpGroupCidrSensitive = <String>{};
 ///
 /// Manages IP Group CIDR records.
 final class AzurermIpGroupCidr extends Resource {
-  static const String tfType = 'azurerm_ip_group_cidr';
-
   AzurermIpGroupCidr(
     super.localName, {
     required TfArg<String> cidr,
@@ -23,6 +21,8 @@ final class AzurermIpGroupCidr extends Resource {
          terraformType: tfType,
          argMap: {'cidr': cidr, 'ip_group_id': ipGroupId},
        );
+
+  static const String tfType = 'azurerm_ip_group_cidr';
 
   @override
   Set<String> get sensitiveFields => _azurermIpGroupCidrSensitive;

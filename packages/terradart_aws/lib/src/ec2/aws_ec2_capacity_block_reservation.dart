@@ -109,8 +109,6 @@ extension type const Ec2CapacityBlockReservationInstancePlatform._(
 
 /// Factory wrapper for `aws_ec2_capacity_block_reservation`.
 final class AwsEc2CapacityBlockReservation extends Resource {
-  static const String tfType = 'aws_ec2_capacity_block_reservation';
-
   AwsEc2CapacityBlockReservation(
     super.localName, {
     required TfArg<String> capacityBlockOfferingId,
@@ -130,6 +128,8 @@ final class AwsEc2CapacityBlockReservation extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_ec2_capacity_block_reservation';
 
   @override
   Set<String> get sensitiveFields => _awsEc2CapacityBlockReservationSensitive;

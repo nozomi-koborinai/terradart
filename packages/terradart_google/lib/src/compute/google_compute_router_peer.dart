@@ -160,8 +160,6 @@ final class ComputeRouterPeerMd5AuthenticationKey {
 
 /// Factory wrapper for `google_compute_router_peer`.
 final class GoogleComputeRouterPeer extends Resource {
-  static const String tfType = 'google_compute_router_peer';
-
   GoogleComputeRouterPeer(
     super.localName, {
     required TfArg<String> name,
@@ -234,6 +232,8 @@ final class GoogleComputeRouterPeer extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_compute_router_peer';
 
   @override
   Set<String> get sensitiveFields => _googleComputeRouterPeerSensitive;

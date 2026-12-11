@@ -1311,8 +1311,6 @@ final class Kinesisanalyticsv2ApplicationCloudwatchLoggingOptions {
 
 /// Factory wrapper for `aws_kinesisanalyticsv2_application`.
 final class AwsKinesisanalyticsv2Application extends Resource {
-  static const String tfType = 'aws_kinesisanalyticsv2_application';
-
   AwsKinesisanalyticsv2Application(
     super.localName, {
     Kinesisanalyticsv2ApplicationMode? applicationMode,
@@ -1353,6 +1351,8 @@ final class AwsKinesisanalyticsv2Application extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_kinesisanalyticsv2_application';
 
   @override
   Set<String> get sensitiveFields => _awsKinesisanalyticsv2ApplicationSensitive;

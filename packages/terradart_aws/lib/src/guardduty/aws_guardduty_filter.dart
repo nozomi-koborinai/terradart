@@ -84,8 +84,6 @@ final class GuarddutyFilterCriterion {
 
 /// Factory wrapper for `aws_guardduty_filter`.
 final class AwsGuarddutyFilter extends Resource {
-  static const String tfType = 'aws_guardduty_filter';
-
   AwsGuarddutyFilter(
     super.localName, {
     required GuarddutyFilterAction action,
@@ -113,6 +111,8 @@ final class AwsGuarddutyFilter extends Resource {
            'finding_criteria': TfArg.literal(findingCriteria.encode()),
          },
        );
+
+  static const String tfType = 'aws_guardduty_filter';
 
   @override
   Set<String> get sensitiveFields => _awsGuarddutyFilterSensitive;

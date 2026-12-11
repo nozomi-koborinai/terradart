@@ -41,8 +41,6 @@ final class DataplexEntryGroupIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleDataplexEntryGroupIamMember] for additive grants.
 final class GoogleDataplexEntryGroupIamBinding extends Resource {
-  static const String tfType = 'google_dataplex_entry_group_iam_binding';
-
   GoogleDataplexEntryGroupIamBinding(
     super.localName, {
     required RefTo<GoogleDataplexEntryGroup> entryGroup,
@@ -67,6 +65,8 @@ final class GoogleDataplexEntryGroupIamBinding extends Resource {
            'project': ?(project ?? entryGroup.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataplex_entry_group_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

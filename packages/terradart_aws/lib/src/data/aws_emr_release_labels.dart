@@ -25,8 +25,6 @@ final class DataEmrReleaseLabelsFilters {
 
 /// Factory wrapper for `aws_emr_release_labels`.
 final class DataAwsEmrReleaseLabels extends Data {
-  static const String tfType = 'aws_emr_release_labels';
-
   DataAwsEmrReleaseLabels(
     super.localName, {
     TfArg<String>? region,
@@ -41,6 +39,8 @@ final class DataAwsEmrReleaseLabels extends Data {
            if (filters != null) 'filters': TfArg.literal(filters.encode()),
          },
        );
+
+  static const String tfType = 'aws_emr_release_labels';
 
   @override
   Set<String> get sensitiveFields => _awsEmrReleaseLabelsSensitive;

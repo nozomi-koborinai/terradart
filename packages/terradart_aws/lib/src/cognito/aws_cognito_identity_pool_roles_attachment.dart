@@ -152,8 +152,6 @@ extension type const CognitoIdentityPoolRolesAttachmentMatchType._(
 
 /// Factory wrapper for `aws_cognito_identity_pool_roles_attachment`.
 final class AwsCognitoIdentityPoolRolesAttachment extends Resource {
-  static const String tfType = 'aws_cognito_identity_pool_roles_attachment';
-
   AwsCognitoIdentityPoolRolesAttachment(
     super.localName, {
     required TfArg<String> identityPoolId,
@@ -176,6 +174,8 @@ final class AwsCognitoIdentityPoolRolesAttachment extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cognito_identity_pool_roles_attachment';
 
   @override
   Set<String> get sensitiveFields =>

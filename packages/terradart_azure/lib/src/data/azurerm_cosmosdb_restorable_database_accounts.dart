@@ -11,8 +11,6 @@ const Set<String> _azurermCosmosdbRestorableDatabaseAccountsSensitive =
 /// Use this data source to access information about Cosmos DB Restorable
 /// Database Accounts.
 final class DataAzurermCosmosdbRestorableDatabaseAccounts extends Data {
-  static const String tfType = 'azurerm_cosmosdb_restorable_database_accounts';
-
   DataAzurermCosmosdbRestorableDatabaseAccounts(
     super.localName, {
     required TfArg<String> location,
@@ -24,6 +22,8 @@ final class DataAzurermCosmosdbRestorableDatabaseAccounts extends Data {
          terraformType: tfType,
          argMap: {'location': location, 'name': name},
        );
+
+  static const String tfType = 'azurerm_cosmosdb_restorable_database_accounts';
 
   @override
   Set<String> get sensitiveFields =>

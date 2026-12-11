@@ -1619,8 +1619,6 @@ final class Wafv2RuleGroupVisibilityConfig {
 
 /// Factory wrapper for `aws_wafv2_rule_group`.
 final class AwsWafv2RuleGroup extends Resource {
-  static const String tfType = 'aws_wafv2_rule_group';
-
   AwsWafv2RuleGroup(
     super.localName, {
     required TfArg<num> capacity,
@@ -1656,6 +1654,8 @@ final class AwsWafv2RuleGroup extends Resource {
            'visibility_config': TfArg.literal(visibilityConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_wafv2_rule_group';
 
   @override
   Set<String> get sensitiveFields => _awsWafv2RuleGroupSensitive;

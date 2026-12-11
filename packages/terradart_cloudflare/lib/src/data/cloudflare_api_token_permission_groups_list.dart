@@ -11,8 +11,6 @@ const Set<String> _cloudflareApiTokenPermissionGroupsListSensitive = <String>{};
 ///
 /// - `API Tokens Read` - `API Tokens Write`
 final class DataCloudflareApiTokenPermissionGroupsList extends Data {
-  static const String tfType = 'cloudflare_api_token_permission_groups_list';
-
   DataCloudflareApiTokenPermissionGroupsList(
     super.localName, {
     TfArg<num>? maxItems,
@@ -25,6 +23,8 @@ final class DataCloudflareApiTokenPermissionGroupsList extends Data {
          terraformType: tfType,
          argMap: {'max_items': ?maxItems, 'name': ?name, 'scope': ?scope},
        );
+
+  static const String tfType = 'cloudflare_api_token_permission_groups_list';
 
   @override
   Set<String> get sensitiveFields =>

@@ -7,8 +7,6 @@ const Set<String> _awsResiliencehubv2UserJourneySensitive = <String>{};
 
 /// Factory wrapper for `aws_resiliencehubv2_user_journey`.
 final class AwsResiliencehubv2UserJourney extends Resource {
-  static const String tfType = 'aws_resiliencehubv2_user_journey';
-
   AwsResiliencehubv2UserJourney(
     super.localName, {
     TfArg<String>? description,
@@ -30,6 +28,8 @@ final class AwsResiliencehubv2UserJourney extends Resource {
            'system_arn': systemArn,
          },
        );
+
+  static const String tfType = 'aws_resiliencehubv2_user_journey';
 
   @override
   Set<String> get sensitiveFields => _awsResiliencehubv2UserJourneySensitive;

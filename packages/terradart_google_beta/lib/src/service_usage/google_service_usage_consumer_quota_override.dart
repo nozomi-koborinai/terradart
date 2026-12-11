@@ -13,8 +13,6 @@ const Set<String> _googleServiceUsageConsumerQuotaOverrideSensitive =
 /// than would be allowed by admin overrides, producer overrides, or the default
 /// limit of the service.
 final class GoogleServiceUsageConsumerQuotaOverride extends Resource {
-  static const String tfType = 'google_service_usage_consumer_quota_override';
-
   GoogleServiceUsageConsumerQuotaOverride(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -42,6 +40,8 @@ final class GoogleServiceUsageConsumerQuotaOverride extends Resource {
            'service': service,
          },
        );
+
+  static const String tfType = 'google_service_usage_consumer_quota_override';
 
   @override
   Set<String> get sensitiveFields =>

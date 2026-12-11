@@ -15,9 +15,6 @@ _cloudflareZeroTrustDeviceDefaultProfileCertificatesSensitive = <String>{};
 /// - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class CloudflareZeroTrustDeviceDefaultProfileCertificates
     extends Resource {
-  static const String tfType =
-      'cloudflare_zero_trust_device_default_profile_certificates';
-
   CloudflareZeroTrustDeviceDefaultProfileCertificates(
     super.localName, {
     required TfArg<bool> enabled,
@@ -30,6 +27,9 @@ final class CloudflareZeroTrustDeviceDefaultProfileCertificates
          terraformType: tfType,
          argMap: {'enabled': enabled, 'zone_id': zoneId.encodeAs('id')},
        );
+
+  static const String tfType =
+      'cloudflare_zero_trust_device_default_profile_certificates';
 
   @override
   Set<String> get sensitiveFields =>

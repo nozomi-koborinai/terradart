@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../app_service/azurerm_windows_web_app.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermWindowsWebAppSensitive = <String>{
 
 /// Factory wrapper for `azurerm_windows_web_app`.
 final class DataAzurermWindowsWebApp extends Data {
-  static const String tfType = 'azurerm_windows_web_app';
-
   DataAzurermWindowsWebApp(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,14 @@ final class DataAzurermWindowsWebApp extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_windows_web_app';
+
   @override
   Set<String> get sensitiveFields => _azurermWindowsWebAppSensitive;
 
   /// A reference to the `azurerm_windows_web_app` this data source reads, for
   /// arguments typed `RefTo<AzurermWindowsWebApp>`.
-  RefTo<AzurermWindowsWebApp> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermWindowsWebApp> get ref => refAs<AzurermWindowsWebApp>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

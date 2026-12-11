@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../iam/google_service_account.dart';
 import '../iam/iam_principal.dart' show IamPrincipal;
 
@@ -12,8 +13,6 @@ const Set<String> _googleServiceAccountSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleServiceAccount extends Data {
-  static const String tfType = 'google_service_account';
-
   DataGoogleServiceAccount(
     super.localName, {
     required TfArg<String> accountId,
@@ -26,13 +25,14 @@ final class DataGoogleServiceAccount extends Data {
          argMap: {'account_id': accountId, 'project': ?project},
        );
 
+  static const String tfType = 'google_service_account';
+
   @override
   Set<String> get sensitiveFields => _googleServiceAccountSensitive;
 
   /// A reference to the `google_service_account` this data source reads, for
   /// arguments typed `RefTo<GoogleServiceAccount>`.
-  RefTo<GoogleServiceAccount> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleServiceAccount> get ref => refAs<GoogleServiceAccount>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

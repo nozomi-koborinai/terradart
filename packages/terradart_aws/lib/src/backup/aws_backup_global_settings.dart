@@ -7,8 +7,6 @@ const Set<String> _awsBackupGlobalSettingsSensitive = <String>{};
 
 /// Factory wrapper for `aws_backup_global_settings`.
 final class AwsBackupGlobalSettings extends Resource {
-  static const String tfType = 'aws_backup_global_settings';
-
   AwsBackupGlobalSettings(
     super.localName, {
     required TfArg<Map<String, String>> globalSettings,
@@ -20,6 +18,8 @@ final class AwsBackupGlobalSettings extends Resource {
          terraformType: tfType,
          argMap: {'global_settings': globalSettings},
        );
+
+  static const String tfType = 'aws_backup_global_settings';
 
   @override
   Set<String> get sensitiveFields => _awsBackupGlobalSettingsSensitive;

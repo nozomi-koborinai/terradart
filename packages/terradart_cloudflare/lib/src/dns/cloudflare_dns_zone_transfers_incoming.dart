@@ -14,8 +14,6 @@ const Set<String> _cloudflareDnsZoneTransfersIncomingSensitive = <String>{};
 /// - `DNS Read` - `DNS Write` - `Zone Settings Read` - `Zone Settings Write` -
 /// `Zone Write`
 final class CloudflareDnsZoneTransfersIncoming extends Resource {
-  static const String tfType = 'cloudflare_dns_zone_transfers_incoming';
-
   CloudflareDnsZoneTransfersIncoming(
     super.localName, {
     TfArg<num>? autoRefreshSeconds,
@@ -35,6 +33,8 @@ final class CloudflareDnsZoneTransfersIncoming extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_dns_zone_transfers_incoming';
 
   @override
   Set<String> get sensitiveFields =>

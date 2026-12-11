@@ -59,8 +59,6 @@ extension type const DatazoneDomainUserAssignment._(TfArg<String> _)
 
 /// Factory wrapper for `aws_datazone_domain`.
 final class AwsDatazoneDomain extends Resource {
-  static const String tfType = 'aws_datazone_domain';
-
   AwsDatazoneDomain(
     super.localName, {
     TfArg<String>? description,
@@ -95,6 +93,8 @@ final class AwsDatazoneDomain extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_datazone_domain';
 
   @override
   Set<String> get sensitiveFields => _awsDatazoneDomainSensitive;

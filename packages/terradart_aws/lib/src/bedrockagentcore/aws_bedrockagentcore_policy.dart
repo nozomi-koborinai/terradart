@@ -57,8 +57,6 @@ final class BedrockagentcorePolicyCedar {
 
 /// Factory wrapper for `aws_bedrockagentcore_policy`.
 final class AwsBedrockagentcorePolicy extends Resource {
-  static const String tfType = 'aws_bedrockagentcore_policy';
-
   AwsBedrockagentcorePolicy(
     super.localName, {
     TfArg<String>? description,
@@ -85,6 +83,8 @@ final class AwsBedrockagentcorePolicy extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrockagentcore_policy';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockagentcorePolicySensitive;

@@ -29,8 +29,6 @@ extension type const Pinpointsmsvoicev2PoolMessageType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_pinpointsmsvoicev2_pool`.
 final class AwsPinpointsmsvoicev2Pool extends Resource {
-  static const String tfType = 'aws_pinpointsmsvoicev2_pool';
-
   AwsPinpointsmsvoicev2Pool(
     super.localName, {
     TfArg<bool>? deletionProtectionEnabled,
@@ -66,6 +64,8 @@ final class AwsPinpointsmsvoicev2Pool extends Resource {
            'two_way_enabled': ?twoWayEnabled,
          },
        );
+
+  static const String tfType = 'aws_pinpointsmsvoicev2_pool';
 
   @override
   Set<String> get sensitiveFields => _awsPinpointsmsvoicev2PoolSensitive;

@@ -47,8 +47,6 @@ extension type const DiscoveryEngineServingConfigLocation._(TfArg<String> _)
 /// billing-behavior: serving config is design-time wiring of controls;
 /// query SKUs fire only on Search API requests. This factory never queries.
 final class GoogleDiscoveryEngineServingConfig extends Resource {
-  static const String tfType = 'google_discovery_engine_serving_config';
-
   GoogleDiscoveryEngineServingConfig(
     super.localName, {
     required DiscoveryEngineServingConfigLocation location,
@@ -80,6 +78,8 @@ final class GoogleDiscoveryEngineServingConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_discovery_engine_serving_config';
 
   @override
   Set<String> get sensitiveFields =>

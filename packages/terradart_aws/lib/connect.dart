@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/connect/aws_connect_bot_association.dart'
     show AwsConnectBotAssociation, ConnectBotAssociationLexBot;
 export 'src/connect/aws_connect_contact_flow.dart'

@@ -7,8 +7,6 @@ const Set<String> _awsDefaultVpcSensitive = <String>{};
 
 /// Factory wrapper for `aws_default_vpc`.
 final class AwsDefaultVpc extends Resource {
-  static const String tfType = 'aws_default_vpc';
-
   AwsDefaultVpc(
     super.localName, {
     TfArg<bool>? assignGeneratedIpv6CidrBlock,
@@ -44,6 +42,8 @@ final class AwsDefaultVpc extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_default_vpc';
 
   @override
   Set<String> get sensitiveFields => _awsDefaultVpcSensitive;

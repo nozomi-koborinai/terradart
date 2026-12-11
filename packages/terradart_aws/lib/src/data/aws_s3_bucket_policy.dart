@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../s3/aws_s3_bucket_policy.dart';
+
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
+import '../s3/aws_s3_bucket_policy.dart';
 
 /// Sensitive field paths for `aws_s3_bucket_policy`.
 const Set<String> _awsS3BucketPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_s3_bucket_policy`.
 final class DataAwsS3BucketPolicy extends Data {
-  static const String tfType = 'aws_s3_bucket_policy';
-
   DataAwsS3BucketPolicy(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -23,13 +22,14 @@ final class DataAwsS3BucketPolicy extends Data {
          argMap: {'bucket': bucket.encodeAs('id'), 'region': ?region},
        );
 
+  static const String tfType = 'aws_s3_bucket_policy';
+
   @override
   Set<String> get sensitiveFields => _awsS3BucketPolicySensitive;
 
   /// A reference to the `aws_s3_bucket_policy` this data source reads, for
   /// arguments typed `RefTo<AwsS3BucketPolicy>`.
-  RefTo<AwsS3BucketPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsS3BucketPolicy> get ref => refAs<AwsS3BucketPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

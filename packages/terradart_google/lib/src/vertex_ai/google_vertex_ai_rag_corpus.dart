@@ -444,8 +444,6 @@ final class VertexAiRagCorpusVertexAiSearchConfig {
 /// A RAG corpus is a container for user data uploaded to Vertex AI RAG Engine
 /// for chunking, embedding, and indexing.
 final class GoogleVertexAiRagCorpus extends Resource {
-  static const String tfType = 'google_vertex_ai_rag_corpus';
-
   GoogleVertexAiRagCorpus(
     super.localName, {
     required TfArg<String> displayName,
@@ -472,6 +470,8 @@ final class GoogleVertexAiRagCorpus extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_vertex_ai_rag_corpus';
 
   @override
   Set<String> get sensitiveFields => _googleVertexAiRagCorpusSensitive;

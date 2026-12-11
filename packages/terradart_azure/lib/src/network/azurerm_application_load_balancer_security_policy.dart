@@ -8,9 +8,6 @@ const Set<String> _azurermApplicationLoadBalancerSecurityPolicySensitive =
 
 /// Factory wrapper for `azurerm_application_load_balancer_security_policy`.
 final class AzurermApplicationLoadBalancerSecurityPolicy extends Resource {
-  static const String tfType =
-      'azurerm_application_load_balancer_security_policy';
-
   AzurermApplicationLoadBalancerSecurityPolicy(
     super.localName, {
     required TfArg<String> applicationLoadBalancerId,
@@ -32,6 +29,9 @@ final class AzurermApplicationLoadBalancerSecurityPolicy extends Resource {
            'web_application_firewall_policy_id': webApplicationFirewallPolicyId,
          },
        );
+
+  static const String tfType =
+      'azurerm_application_load_balancer_security_policy';
 
   @override
   Set<String> get sensitiveFields =>

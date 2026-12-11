@@ -118,8 +118,6 @@ final class Ec2NetworkInsightsPathFilterAtSource {
 
 /// Factory wrapper for `aws_ec2_network_insights_path`.
 final class AwsEc2NetworkInsightsPath extends Resource {
-  static const String tfType = 'aws_ec2_network_insights_path';
-
   AwsEc2NetworkInsightsPath(
     super.localName, {
     TfArg<String>? destination,
@@ -155,6 +153,8 @@ final class AwsEc2NetworkInsightsPath extends Resource {
              'filter_at_source': TfArg.literal(filterAtSource.encode()),
          },
        );
+
+  static const String tfType = 'aws_ec2_network_insights_path';
 
   @override
   Set<String> get sensitiveFields => _awsEc2NetworkInsightsPathSensitive;

@@ -56,8 +56,6 @@ extension type const StoragegatewayTapePoolStorageClass._(TfArg<String> _)
 
 /// Factory wrapper for `aws_storagegateway_tape_pool`.
 final class AwsStoragegatewayTapePool extends Resource {
-  static const String tfType = 'aws_storagegateway_tape_pool';
-
   AwsStoragegatewayTapePool(
     super.localName, {
     required TfArg<String> poolName,
@@ -81,6 +79,8 @@ final class AwsStoragegatewayTapePool extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_storagegateway_tape_pool';
 
   @override
   Set<String> get sensitiveFields => _awsStoragegatewayTapePoolSensitive;

@@ -81,8 +81,6 @@ const Set<String> _googleMonitoringDashboardSensitive = <String>{};
 /// );
 /// ```
 final class GoogleMonitoringDashboard extends Resource {
-  static const String tfType = 'google_monitoring_dashboard';
-
   GoogleMonitoringDashboard(
     super.localName, {
     required TfArg<String> dashboardJson,
@@ -95,6 +93,8 @@ final class GoogleMonitoringDashboard extends Resource {
          terraformType: tfType,
          argMap: {'dashboard_json': dashboardJson, 'project': ?project},
        );
+
+  static const String tfType = 'google_monitoring_dashboard';
 
   @override
   Set<String> get sensitiveFields => _googleMonitoringDashboardSensitive;

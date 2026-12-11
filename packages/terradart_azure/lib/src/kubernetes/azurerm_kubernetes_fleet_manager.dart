@@ -22,8 +22,6 @@ final class KubernetesFleetManagerHubProfile {
 
 /// Factory wrapper for `azurerm_kubernetes_fleet_manager`.
 final class AzurermKubernetesFleetManager extends Resource {
-  static const String tfType = 'azurerm_kubernetes_fleet_manager';
-
   AzurermKubernetesFleetManager(
     super.localName, {
     required TfArg<String> location,
@@ -46,6 +44,8 @@ final class AzurermKubernetesFleetManager extends Resource {
              'hub_profile': TfArg.literal(hubProfile.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_kubernetes_fleet_manager';
 
   @override
   Set<String> get sensitiveFields => _azurermKubernetesFleetManagerSensitive;

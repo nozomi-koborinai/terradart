@@ -8,9 +8,6 @@ const Set<String> _awsS3controlAccessGrantsInstanceResourcePolicySensitive =
 
 /// Factory wrapper for `aws_s3control_access_grants_instance_resource_policy`.
 final class AwsS3controlAccessGrantsInstanceResourcePolicy extends Resource {
-  static const String tfType =
-      'aws_s3control_access_grants_instance_resource_policy';
-
   AwsS3controlAccessGrantsInstanceResourcePolicy(
     super.localName, {
     TfArg<String>? accountId,
@@ -28,6 +25,9 @@ final class AwsS3controlAccessGrantsInstanceResourcePolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType =
+      'aws_s3control_access_grants_instance_resource_policy';
 
   @override
   Set<String> get sensitiveFields =>

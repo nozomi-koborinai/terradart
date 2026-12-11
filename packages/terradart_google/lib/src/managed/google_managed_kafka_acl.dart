@@ -144,8 +144,6 @@ extension type const ManagedKafkaAclPermissionType._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleManagedKafkaAcl extends Resource {
-  static const String tfType = 'google_managed_kafka_acl';
-
   GoogleManagedKafkaAcl(
     super.localName, {
     required TfArg<String> aclId,
@@ -171,6 +169,8 @@ final class GoogleManagedKafkaAcl extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_managed_kafka_acl';
 
   @override
   Set<String> get sensitiveFields => _googleManagedKafkaAclSensitive;

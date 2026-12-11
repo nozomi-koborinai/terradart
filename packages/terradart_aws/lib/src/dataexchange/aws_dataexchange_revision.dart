@@ -7,8 +7,6 @@ const Set<String> _awsDataexchangeRevisionSensitive = <String>{};
 
 /// Factory wrapper for `aws_dataexchange_revision`.
 final class AwsDataexchangeRevision extends Resource {
-  static const String tfType = 'aws_dataexchange_revision';
-
   AwsDataexchangeRevision(
     super.localName, {
     TfArg<String>? comment,
@@ -28,6 +26,8 @@ final class AwsDataexchangeRevision extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_dataexchange_revision';
 
   @override
   Set<String> get sensitiveFields => _awsDataexchangeRevisionSensitive;

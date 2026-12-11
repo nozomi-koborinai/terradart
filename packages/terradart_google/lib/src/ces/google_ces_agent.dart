@@ -730,8 +730,6 @@ final class CesAgentDisablePlannerTransfer {
 /// );
 /// ```
 final class GoogleCesAgent extends Resource {
-  static const String tfType = 'google_ces_agent';
-
   GoogleCesAgent(
     super.localName, {
     TfArg<String>? location,
@@ -816,6 +814,8 @@ final class GoogleCesAgent extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_ces_agent';
 
   @override
   Set<String> get sensitiveFields => _googleCesAgentSensitive;

@@ -137,8 +137,6 @@ final class SubscriptionPolicyAssignmentResourceSelectorsSelectors {
 
 /// Factory wrapper for `azurerm_subscription_policy_assignment`.
 final class AzurermSubscriptionPolicyAssignment extends Resource {
-  static const String tfType = 'azurerm_subscription_policy_assignment';
-
   AzurermSubscriptionPolicyAssignment(
     super.localName, {
     TfArg<String>? description,
@@ -188,6 +186,8 @@ final class AzurermSubscriptionPolicyAssignment extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_subscription_policy_assignment';
 
   @override
   Set<String> get sensitiveFields =>

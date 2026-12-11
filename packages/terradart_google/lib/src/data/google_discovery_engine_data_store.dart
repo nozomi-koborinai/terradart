@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../discovery_engine/google_discovery_engine_data_store.dart';
 
 /// Sensitive field paths for `google_discovery_engine_data_store`.
@@ -34,8 +35,6 @@ extension type const DataDiscoveryEngineDataStoreLocation._(TfArg<String> _)
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleDiscoveryEngineDataStore extends Data {
-  static const String tfType = 'google_discovery_engine_data_store';
-
   DataGoogleDiscoveryEngineDataStore(
     super.localName, {
     TfArg<String>? dataStoreId,
@@ -55,13 +54,15 @@ final class DataGoogleDiscoveryEngineDataStore extends Data {
          },
        );
 
+  static const String tfType = 'google_discovery_engine_data_store';
+
   @override
   Set<String> get sensitiveFields => _googleDiscoveryEngineDataStoreSensitive;
 
   /// A reference to the `google_discovery_engine_data_store` this data source reads, for
   /// arguments typed `RefTo<GoogleDiscoveryEngineDataStore>`.
   RefTo<GoogleDiscoveryEngineDataStore> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleDiscoveryEngineDataStore>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

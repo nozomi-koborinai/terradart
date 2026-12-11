@@ -2789,8 +2789,6 @@ final class SagemakerHyperParameterTuningJobParentHyperParameterTuningJobs {
 
 /// Factory wrapper for `aws_sagemaker_hyper_parameter_tuning_job`.
 final class AwsSagemakerHyperParameterTuningJob extends Resource {
-  static const String tfType = 'aws_sagemaker_hyper_parameter_tuning_job';
-
   AwsSagemakerHyperParameterTuningJob(
     super.localName, {
     required TfArg<String> name,
@@ -2831,6 +2829,8 @@ final class AwsSagemakerHyperParameterTuningJob extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_hyper_parameter_tuning_job';
 
   @override
   Set<String> get sensitiveFields =>

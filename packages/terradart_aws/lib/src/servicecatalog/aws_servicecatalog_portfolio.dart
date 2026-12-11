@@ -7,8 +7,6 @@ const Set<String> _awsServicecatalogPortfolioSensitive = <String>{};
 
 /// Factory wrapper for `aws_servicecatalog_portfolio`.
 final class AwsServicecatalogPortfolio extends Resource {
-  static const String tfType = 'aws_servicecatalog_portfolio';
-
   AwsServicecatalogPortfolio(
     super.localName, {
     TfArg<String>? description,
@@ -30,6 +28,8 @@ final class AwsServicecatalogPortfolio extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_servicecatalog_portfolio';
 
   @override
   Set<String> get sensitiveFields => _awsServicecatalogPortfolioSensitive;

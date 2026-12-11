@@ -153,8 +153,6 @@ extension type const CloudtrailEventDataStoreField._(TfArg<String> _)
 
 /// Factory wrapper for `aws_cloudtrail_event_data_store`.
 final class AwsCloudtrailEventDataStore extends Resource {
-  static const String tfType = 'aws_cloudtrail_event_data_store';
-
   AwsCloudtrailEventDataStore(
     super.localName, {
     CloudtrailEventDataStoreBillingMode? billingMode,
@@ -191,6 +189,8 @@ final class AwsCloudtrailEventDataStore extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cloudtrail_event_data_store';
 
   @override
   Set<String> get sensitiveFields => _awsCloudtrailEventDataStoreSensitive;

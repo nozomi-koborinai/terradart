@@ -9,8 +9,6 @@ const Set<String> _azurermRouteServerBgpConnectionSensitive = <String>{};
 ///
 /// Manages a BGP Connection for a Route Server.
 final class AzurermRouteServerBgpConnection extends Resource {
-  static const String tfType = 'azurerm_route_server_bgp_connection';
-
   AzurermRouteServerBgpConnection(
     super.localName, {
     required TfArg<String> name,
@@ -30,6 +28,8 @@ final class AzurermRouteServerBgpConnection extends Resource {
            'route_server_id': routeServerId,
          },
        );
+
+  static const String tfType = 'azurerm_route_server_bgp_connection';
 
   @override
   Set<String> get sensitiveFields => _azurermRouteServerBgpConnectionSensitive;

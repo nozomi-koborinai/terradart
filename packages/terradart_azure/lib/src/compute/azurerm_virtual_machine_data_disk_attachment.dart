@@ -62,8 +62,6 @@ extension type const VirtualMachineDataDiskAttachmentCreateOption._(
 ///
 /// Manages attaching a Disk to a Virtual Machine.
 final class AzurermVirtualMachineDataDiskAttachment extends Resource {
-  static const String tfType = 'azurerm_virtual_machine_data_disk_attachment';
-
   AzurermVirtualMachineDataDiskAttachment(
     super.localName, {
     required VirtualMachineDataDiskAttachmentCaching caching,
@@ -87,6 +85,8 @@ final class AzurermVirtualMachineDataDiskAttachment extends Resource {
            'write_accelerator_enabled': ?writeAcceleratorEnabled,
          },
        );
+
+  static const String tfType = 'azurerm_virtual_machine_data_disk_attachment';
 
   @override
   Set<String> get sensitiveFields =>

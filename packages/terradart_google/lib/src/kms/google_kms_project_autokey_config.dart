@@ -64,8 +64,6 @@ extension type const KmsProjectAutokeyConfigKeyProjectResolutionMode._(
 /// );
 /// ```
 final class GoogleKmsProjectAutokeyConfig extends Resource {
-  static const String tfType = 'google_kms_project_autokey_config';
-
   GoogleKmsProjectAutokeyConfig(
     super.localName, {
     KmsProjectAutokeyConfigKeyProjectResolutionMode? keyProjectResolutionMode,
@@ -83,6 +81,8 @@ final class GoogleKmsProjectAutokeyConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_kms_project_autokey_config';
 
   @override
   Set<String> get sensitiveFields => _googleKmsProjectAutokeyConfigSensitive;

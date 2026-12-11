@@ -8,9 +8,6 @@ const Set<String> _awsServerlessapplicationrepositoryApplicationSensitive =
 
 /// Factory wrapper for `aws_serverlessapplicationrepository_application`.
 final class DataAwsServerlessapplicationrepositoryApplication extends Data {
-  static const String tfType =
-      'aws_serverlessapplicationrepository_application';
-
   DataAwsServerlessapplicationrepositoryApplication(
     super.localName, {
     required TfArg<String> applicationId,
@@ -27,6 +24,9 @@ final class DataAwsServerlessapplicationrepositoryApplication extends Data {
            'semantic_version': ?semanticVersion,
          },
        );
+
+  static const String tfType =
+      'aws_serverlessapplicationrepository_application';
 
   @override
   Set<String> get sensitiveFields =>

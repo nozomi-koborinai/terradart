@@ -77,8 +77,6 @@ final class DocdbSubnetGroupNamePrefix extends DocdbSubnetGroupName {
 
 /// Factory wrapper for `aws_docdb_subnet_group`.
 final class AwsDocdbSubnetGroup extends Resource {
-  static const String tfType = 'aws_docdb_subnet_group';
-
   AwsDocdbSubnetGroup(
     super.localName, {
     TfArg<String>? description,
@@ -100,6 +98,8 @@ final class AwsDocdbSubnetGroup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_docdb_subnet_group';
 
   @override
   Set<String> get sensitiveFields => _awsDocdbSubnetGroupSensitive;

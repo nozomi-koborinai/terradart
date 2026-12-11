@@ -749,8 +749,6 @@ final class EcsDaemonTaskDefinitionHost {
 
 /// Factory wrapper for `aws_ecs_daemon_task_definition`.
 final class AwsEcsDaemonTaskDefinition extends Resource {
-  static const String tfType = 'aws_ecs_daemon_task_definition';
-
   AwsEcsDaemonTaskDefinition(
     super.localName, {
     TfArg<String>? cpu,
@@ -784,6 +782,8 @@ final class AwsEcsDaemonTaskDefinition extends Resource {
              'volume': TfArg.literal([for (final e in volume) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ecs_daemon_task_definition';
 
   @override
   Set<String> get sensitiveFields => _awsEcsDaemonTaskDefinitionSensitive;

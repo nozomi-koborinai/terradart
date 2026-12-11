@@ -14,8 +14,6 @@ const Set<String> _appwriteStorageFileTokenSensitive = <String>{'secret'};
 /// token's secret can view or download the file, whatever the bucket's and
 /// file's permissions say.
 final class AppwriteStorageFileToken extends Resource {
-  static const String tfType = 'appwrite_storage_file_token';
-
   AppwriteStorageFileToken(
     super.localName, {
     required RefTo<AppwriteStorageBucket> bucketId,
@@ -35,6 +33,8 @@ final class AppwriteStorageFileToken extends Resource {
            'project_id': ?projectId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'appwrite_storage_file_token';
 
   @override
   Set<String> get sensitiveFields => _appwriteStorageFileTokenSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../organizations/aws_organizations_account.dart';
 
 /// Sensitive field paths for `aws_organizations_account`.
@@ -8,8 +9,6 @@ const Set<String> _awsOrganizationsAccountSensitive = <String>{};
 
 /// Factory wrapper for `aws_organizations_account`.
 final class DataAwsOrganizationsAccount extends Data {
-  static const String tfType = 'aws_organizations_account';
-
   DataAwsOrganizationsAccount(
     super.localName, {
     required TfArg<String> accountId,
@@ -22,13 +21,14 @@ final class DataAwsOrganizationsAccount extends Data {
          argMap: {'account_id': accountId, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_organizations_account';
+
   @override
   Set<String> get sensitiveFields => _awsOrganizationsAccountSensitive;
 
   /// A reference to the `aws_organizations_account` this data source reads, for
   /// arguments typed `RefTo<AwsOrganizationsAccount>`.
-  RefTo<AwsOrganizationsAccount> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsOrganizationsAccount> get ref => refAs<AwsOrganizationsAccount>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

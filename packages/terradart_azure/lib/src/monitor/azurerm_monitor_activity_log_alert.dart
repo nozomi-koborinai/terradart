@@ -932,8 +932,6 @@ extension type const MonitorActivityLogAlertEvents._(TfArg<String> _)
 ///
 /// Manages an Activity Log Alert within Azure Monitor.
 final class AzurermMonitorActivityLogAlert extends Resource {
-  static const String tfType = 'azurerm_monitor_activity_log_alert';
-
   AzurermMonitorActivityLogAlert(
     super.localName, {
     TfArg<String>? description,
@@ -964,6 +962,8 @@ final class AzurermMonitorActivityLogAlert extends Resource {
            'criteria': TfArg.literal(criteria.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_monitor_activity_log_alert';
 
   @override
   Set<String> get sensitiveFields => _azurermMonitorActivityLogAlertSensitive;

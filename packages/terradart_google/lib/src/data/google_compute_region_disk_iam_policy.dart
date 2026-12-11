@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/google_compute_region_disk_iam_policy.dart';
 
 /// Sensitive field paths for `google_compute_region_disk_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleComputeRegionDiskIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeRegionDiskIamPolicy extends Data {
-  static const String tfType = 'google_compute_region_disk_iam_policy';
-
   DataGoogleComputeRegionDiskIamPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataGoogleComputeRegionDiskIamPolicy extends Data {
          argMap: {'name': name, 'project': ?project, 'region': ?region},
        );
 
+  static const String tfType = 'google_compute_region_disk_iam_policy';
+
   @override
   Set<String> get sensitiveFields => _googleComputeRegionDiskIamPolicySensitive;
 
   /// A reference to the `google_compute_region_disk_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleComputeRegionDiskIamPolicy>`.
   RefTo<GoogleComputeRegionDiskIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleComputeRegionDiskIamPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

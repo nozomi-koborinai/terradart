@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../s3/aws_s3_bucket.dart' show AwsS3Bucket;
 
 /// Sensitive field paths for `aws_s3control_access_points`.
@@ -8,8 +9,6 @@ const Set<String> _awsS3controlAccessPointsSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3control_access_points`.
 final class DataAwsS3controlAccessPoints extends Data {
-  static const String tfType = 'aws_s3control_access_points';
-
   DataAwsS3controlAccessPoints(
     super.localName, {
     TfArg<String>? accountId,
@@ -30,6 +29,8 @@ final class DataAwsS3controlAccessPoints extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_s3control_access_points';
 
   @override
   Set<String> get sensitiveFields => _awsS3controlAccessPointsSensitive;

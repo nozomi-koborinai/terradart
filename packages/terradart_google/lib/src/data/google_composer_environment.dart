@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../composer/google_composer_environment.dart';
 
 /// Sensitive field paths for `google_composer_environment`.
@@ -11,8 +12,6 @@ const Set<String> _googleComposerEnvironmentSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComposerEnvironment extends Data {
-  static const String tfType = 'google_composer_environment';
-
   DataGoogleComposerEnvironment(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataGoogleComposerEnvironment extends Data {
          argMap: {'name': name, 'project': ?project, 'region': ?region},
        );
 
+  static const String tfType = 'google_composer_environment';
+
   @override
   Set<String> get sensitiveFields => _googleComposerEnvironmentSensitive;
 
   /// A reference to the `google_composer_environment` this data source reads, for
   /// arguments typed `RefTo<GoogleComposerEnvironment>`.
   RefTo<GoogleComposerEnvironment> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleComposerEnvironment>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../r2/cloudflare_r2_bucket_sippy.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../r2/cloudflare_r2_bucket_sippy.dart';
 
 /// Sensitive field paths for `cloudflare_r2_bucket_sippy`.
 const Set<String> _cloudflareR2BucketSippySensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_r2_bucket_sippy`.
 final class DataCloudflareR2BucketSippy extends Data {
-  static const String tfType = 'cloudflare_r2_bucket_sippy';
-
   DataCloudflareR2BucketSippy(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -26,13 +25,14 @@ final class DataCloudflareR2BucketSippy extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_r2_bucket_sippy';
+
   @override
   Set<String> get sensitiveFields => _cloudflareR2BucketSippySensitive;
 
   /// A reference to the `cloudflare_r2_bucket_sippy` this data source reads, for
   /// arguments typed `RefTo<CloudflareR2BucketSippy>`.
-  RefTo<CloudflareR2BucketSippy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareR2BucketSippy> get ref => refAs<CloudflareR2BucketSippy>();
 
   /// Reference to `enabled` attribute.
   TfRef<bool> get enabled => TfRef.attribute<bool>(this, 'enabled');

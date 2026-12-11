@@ -108,8 +108,6 @@ final class DevopsguruNotificationChannelSns {
 
 /// Factory wrapper for `aws_devopsguru_notification_channel`.
 final class AwsDevopsguruNotificationChannel extends Resource {
-  static const String tfType = 'aws_devopsguru_notification_channel';
-
   AwsDevopsguruNotificationChannel(
     super.localName, {
     TfArg<String>? region,
@@ -129,6 +127,8 @@ final class AwsDevopsguruNotificationChannel extends Resource {
              'sns': TfArg.literal([for (final e in sns) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_devopsguru_notification_channel';
 
   @override
   Set<String> get sensitiveFields => _awsDevopsguruNotificationChannelSensitive;

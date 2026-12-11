@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dataproc/google_dataproc_metastore_federation_iam_policy.dart';
 
 /// Sensitive field paths for `google_dataproc_metastore_federation_iam_policy`.
@@ -12,9 +13,6 @@ const Set<String> _googleDataprocMetastoreFederationIamPolicySensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleDataprocMetastoreFederationIamPolicy extends Data {
-  static const String tfType =
-      'google_dataproc_metastore_federation_iam_policy';
-
   DataGoogleDataprocMetastoreFederationIamPolicy(
     super.localName, {
     required TfArg<String> federationId,
@@ -32,6 +30,9 @@ final class DataGoogleDataprocMetastoreFederationIamPolicy extends Data {
          },
        );
 
+  static const String tfType =
+      'google_dataproc_metastore_federation_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleDataprocMetastoreFederationIamPolicySensitive;
@@ -39,7 +40,7 @@ final class DataGoogleDataprocMetastoreFederationIamPolicy extends Data {
   /// A reference to the `google_dataproc_metastore_federation_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleDataprocMetastoreFederationIamPolicy>`.
   RefTo<GoogleDataprocMetastoreFederationIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleDataprocMetastoreFederationIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../user/cloudflare_user.dart';
 
 /// Sensitive field paths for `cloudflare_user`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareUserSensitive = <String>{};
 ///
 /// - `User Details Read` - `User Details Write`
 final class DataCloudflareUser extends Data {
-  static const String tfType = 'cloudflare_user';
-
   DataCloudflareUser(
     super.localName, {
     super.dependsOn,
@@ -21,13 +20,14 @@ final class DataCloudflareUser extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {});
 
+  static const String tfType = 'cloudflare_user';
+
   @override
   Set<String> get sensitiveFields => _cloudflareUserSensitive;
 
   /// A reference to the `cloudflare_user` this data source reads, for
   /// arguments typed `RefTo<CloudflareUser>`.
-  RefTo<CloudflareUser> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareUser> get ref => refAs<CloudflareUser>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

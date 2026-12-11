@@ -185,8 +185,6 @@ extension type const Ec2TransitGatewayVpnEcmpSupport._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ec2_transit_gateway`.
 final class AwsEc2TransitGateway extends Resource {
-  static const String tfType = 'aws_ec2_transit_gateway';
-
   AwsEc2TransitGateway(
     super.localName, {
     TfArg<num>? amazonSideAsn,
@@ -226,6 +224,8 @@ final class AwsEc2TransitGateway extends Resource {
            'vpn_ecmp_support': ?vpnEcmpSupport,
          },
        );
+
+  static const String tfType = 'aws_ec2_transit_gateway';
 
   @override
   Set<String> get sensitiveFields => _awsEc2TransitGatewaySensitive;

@@ -267,8 +267,6 @@ extension type const AppsyncApiLogLevel._(TfArg<String> _)
 
 /// Factory wrapper for `aws_appsync_api`.
 final class AwsAppsyncApi extends Resource {
-  static const String tfType = 'aws_appsync_api';
-
   AwsAppsyncApi(
     super.localName, {
     required TfArg<String> name,
@@ -293,6 +291,8 @@ final class AwsAppsyncApi extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_appsync_api';
 
   @override
   Set<String> get sensitiveFields => _awsAppsyncApiSensitive;

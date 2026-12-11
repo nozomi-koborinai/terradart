@@ -12,8 +12,6 @@ const Set<String> _googleServiceDirectoryServiceSensitive = <String>{};
 ///
 /// An individual service. A service contains a name and optional metadata.
 final class GoogleServiceDirectoryService extends Resource {
-  static const String tfType = 'google_service_directory_service';
-
   GoogleServiceDirectoryService(
     super.localName, {
     required TfArg<String> serviceId,
@@ -33,6 +31,8 @@ final class GoogleServiceDirectoryService extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_service_directory_service';
 
   @override
   Set<String> get sensitiveFields => _googleServiceDirectoryServiceSensitive;

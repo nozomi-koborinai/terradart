@@ -27,8 +27,6 @@ extension type const GrafanaWorkspaceApiKeyRole._(TfArg<String> _)
 
 /// Factory wrapper for `aws_grafana_workspace_api_key`.
 final class AwsGrafanaWorkspaceApiKey extends Resource {
-  static const String tfType = 'aws_grafana_workspace_api_key';
-
   AwsGrafanaWorkspaceApiKey(
     super.localName, {
     required TfArg<String> keyName,
@@ -50,6 +48,8 @@ final class AwsGrafanaWorkspaceApiKey extends Resource {
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType = 'aws_grafana_workspace_api_key';
 
   @override
   Set<String> get sensitiveFields => _awsGrafanaWorkspaceApiKeySensitive;

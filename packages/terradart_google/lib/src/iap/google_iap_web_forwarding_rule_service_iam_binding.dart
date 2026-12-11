@@ -41,9 +41,6 @@ final class IapWebForwardingRuleServiceIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleIapWebForwardingRuleServiceIamMember] for additive grants.
 final class GoogleIapWebForwardingRuleServiceIamBinding extends Resource {
-  static const String tfType =
-      'google_iap_web_forwarding_rule_service_iam_binding';
-
   GoogleIapWebForwardingRuleServiceIamBinding(
     super.localName, {
     required TfArg<String> forwardingRuleServiceName,
@@ -66,6 +63,9 @@ final class GoogleIapWebForwardingRuleServiceIamBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_iap_web_forwarding_rule_service_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

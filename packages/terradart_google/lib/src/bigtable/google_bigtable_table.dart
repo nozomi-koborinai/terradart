@@ -64,8 +64,6 @@ final class BigtableTableAutomatedBackupPolicy {
 /// );
 /// ```
 final class GoogleBigtableTable extends Resource {
-  static const String tfType = 'google_bigtable_table';
-
   GoogleBigtableTable(
     super.localName, {
     required RefTo<GoogleBigtableInstance> instanceName,
@@ -99,6 +97,8 @@ final class GoogleBigtableTable extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_bigtable_table';
 
   @override
   Set<String> get sensitiveFields => _googleBigtableTableSensitive;

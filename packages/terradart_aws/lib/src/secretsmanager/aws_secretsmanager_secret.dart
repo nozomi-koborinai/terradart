@@ -94,8 +94,6 @@ final class SecretsmanagerSecretReplica {
 
 /// Factory wrapper for `aws_secretsmanager_secret`.
 final class AwsSecretsmanagerSecret extends Resource {
-  static const String tfType = 'aws_secretsmanager_secret';
-
   AwsSecretsmanagerSecret(
     super.localName, {
     TfArg<String>? description,
@@ -128,6 +126,8 @@ final class AwsSecretsmanagerSecret extends Resource {
              'replica': TfArg.literal([for (final e in replica) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_secretsmanager_secret';
 
   @override
   Set<String> get sensitiveFields => _awsSecretsmanagerSecretSensitive;

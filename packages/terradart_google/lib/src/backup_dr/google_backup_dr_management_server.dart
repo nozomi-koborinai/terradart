@@ -96,8 +96,6 @@ extension type const BackupDrManagementServerPeeringMode._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleBackupDrManagementServer extends Resource {
-  static const String tfType = 'google_backup_dr_management_server';
-
   GoogleBackupDrManagementServer(
     super.localName, {
     required TfArg<String> name,
@@ -122,6 +120,8 @@ final class GoogleBackupDrManagementServer extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_backup_dr_management_server';
 
   @override
   Set<String> get sensitiveFields => _googleBackupDrManagementServerSensitive;

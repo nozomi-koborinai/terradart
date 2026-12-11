@@ -13,8 +13,6 @@ const Set<String> _googleIapLocationWebIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleIapLocationWebIamMember] for single-principal grants.
 final class GoogleIapLocationWebIamPolicy extends Resource {
-  static const String tfType = 'google_iap_location_web_iam_policy';
-
   GoogleIapLocationWebIamPolicy(
     super.localName, {
     required TfArg<String> location,
@@ -32,6 +30,8 @@ final class GoogleIapLocationWebIamPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iap_location_web_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleIapLocationWebIamPolicySensitive;

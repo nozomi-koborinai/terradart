@@ -224,8 +224,6 @@ final class ComputeFirewallParams {
 ///
 /// The single `log_config` block is [ComputeFirewallLogConfig].
 final class GoogleComputeFirewall extends Resource {
-  static const String tfType = 'google_compute_firewall';
-
   GoogleComputeFirewall(
     super.localName, {
     required TfArg<String> name,
@@ -272,6 +270,8 @@ final class GoogleComputeFirewall extends Resource {
            ...rulePolicy.argMap,
          },
        );
+
+  static const String tfType = 'google_compute_firewall';
 
   @override
   Set<String> get sensitiveFields => _googleComputeFirewallSensitive;

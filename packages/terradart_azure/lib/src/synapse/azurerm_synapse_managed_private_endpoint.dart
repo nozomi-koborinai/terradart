@@ -9,8 +9,6 @@ const Set<String> _azurermSynapseManagedPrivateEndpointSensitive = <String>{};
 ///
 /// Manages a Synapse Managed Private Endpoint.
 final class AzurermSynapseManagedPrivateEndpoint extends Resource {
-  static const String tfType = 'azurerm_synapse_managed_private_endpoint';
-
   AzurermSynapseManagedPrivateEndpoint(
     super.localName, {
     TfArg<List<String>>? fullyQualifiedDomainNames,
@@ -32,6 +30,8 @@ final class AzurermSynapseManagedPrivateEndpoint extends Resource {
            'target_resource_id': targetResourceId,
          },
        );
+
+  static const String tfType = 'azurerm_synapse_managed_private_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

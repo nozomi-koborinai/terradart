@@ -83,8 +83,6 @@ extension type const LogicAppActionHttpActionResult._(TfArg<String> _)
 ///
 /// Manages an HTTP Action within a Logic App Workflow.
 final class AzurermLogicAppActionHttp extends Resource {
-  static const String tfType = 'azurerm_logic_app_action_http';
-
   AzurermLogicAppActionHttp(
     super.localName, {
     TfArg<String>? body,
@@ -113,6 +111,8 @@ final class AzurermLogicAppActionHttp extends Resource {
              'run_after': TfArg.literal([for (final e in runAfter) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_logic_app_action_http';
 
   @override
   Set<String> get sensitiveFields => _azurermLogicAppActionHttpSensitive;

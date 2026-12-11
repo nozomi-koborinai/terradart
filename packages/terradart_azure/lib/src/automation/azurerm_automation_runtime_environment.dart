@@ -32,8 +32,6 @@ extension type const AutomationRuntimeEnvironmentRuntimeLanguage._(
 
 /// Factory wrapper for `azurerm_automation_runtime_environment`.
 final class AzurermAutomationRuntimeEnvironment extends Resource {
-  static const String tfType = 'azurerm_automation_runtime_environment';
-
   AzurermAutomationRuntimeEnvironment(
     super.localName, {
     required TfArg<String> automationAccountId,
@@ -61,6 +59,8 @@ final class AzurermAutomationRuntimeEnvironment extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_automation_runtime_environment';
 
   @override
   Set<String> get sensitiveFields =>

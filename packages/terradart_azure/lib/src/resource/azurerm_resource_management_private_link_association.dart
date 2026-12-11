@@ -8,9 +8,6 @@ const Set<String> _azurermResourceManagementPrivateLinkAssociationSensitive =
 
 /// Factory wrapper for `azurerm_resource_management_private_link_association`.
 final class AzurermResourceManagementPrivateLinkAssociation extends Resource {
-  static const String tfType =
-      'azurerm_resource_management_private_link_association';
-
   AzurermResourceManagementPrivateLinkAssociation(
     super.localName, {
     required TfArg<String> managementGroupId,
@@ -31,6 +28,9 @@ final class AzurermResourceManagementPrivateLinkAssociation extends Resource {
                resourceManagementPrivateLinkId,
          },
        );
+
+  static const String tfType =
+      'azurerm_resource_management_private_link_association';
 
   @override
   Set<String> get sensitiveFields =>

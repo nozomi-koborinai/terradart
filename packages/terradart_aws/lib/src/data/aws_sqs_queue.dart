@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../sqs/aws_sqs_queue.dart';
 
 /// Sensitive field paths for `aws_sqs_queue`.
@@ -8,8 +9,6 @@ const Set<String> _awsSqsQueueSensitive = <String>{};
 
 /// Factory wrapper for `aws_sqs_queue`.
 final class DataAwsSqsQueue extends Data {
-  static const String tfType = 'aws_sqs_queue';
-
   DataAwsSqsQueue(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsSqsQueue extends Data {
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_sqs_queue';
+
   @override
   Set<String> get sensitiveFields => _awsSqsQueueSensitive;
 
   /// A reference to the `aws_sqs_queue` this data source reads, for
   /// arguments typed `RefTo<AwsSqsQueue>`.
-  RefTo<AwsSqsQueue> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsSqsQueue> get ref => refAs<AwsSqsQueue>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

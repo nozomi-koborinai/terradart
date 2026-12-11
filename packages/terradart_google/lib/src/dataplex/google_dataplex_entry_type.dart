@@ -22,8 +22,6 @@ final class DataplexEntryTypeRequiredAspects {
 ///
 /// An Entry Type is a template for creating Entries.
 final class GoogleDataplexEntryType extends Resource {
-  static const String tfType = 'google_dataplex_entry_type';
-
   GoogleDataplexEntryType(
     super.localName, {
     TfArg<String>? entryTypeId,
@@ -58,6 +56,8 @@ final class GoogleDataplexEntryType extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataplex_entry_type';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexEntryTypeSensitive;

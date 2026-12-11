@@ -17,8 +17,6 @@ const Set<String> _cloudflareZeroTrustTunnelWarpConnectorSensitive = <String>{
 /// Write` - `Cloudflare One Connectors Read` - `Cloudflare One Connectors
 /// Write`
 final class CloudflareZeroTrustTunnelWarpConnector extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_tunnel_warp_connector';
-
   CloudflareZeroTrustTunnelWarpConnector(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -38,6 +36,8 @@ final class CloudflareZeroTrustTunnelWarpConnector extends Resource {
            'tunnel_secret': ?tunnelSecret,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_tunnel_warp_connector';
 
   @override
   Set<String> get sensitiveFields =>

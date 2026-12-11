@@ -109,8 +109,6 @@ extension type const GalleryApplicationVersionStorageAccountType._(
 
 /// Factory wrapper for `azurerm_gallery_application_version`.
 final class AzurermGalleryApplicationVersion extends Resource {
-  static const String tfType = 'azurerm_gallery_application_version';
-
   AzurermGalleryApplicationVersion(
     super.localName, {
     TfArg<String>? configFile,
@@ -148,6 +146,8 @@ final class AzurermGalleryApplicationVersion extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'azurerm_gallery_application_version';
 
   @override
   Set<String> get sensitiveFields => _azurermGalleryApplicationVersionSensitive;

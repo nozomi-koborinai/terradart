@@ -2694,8 +2694,6 @@ extension type const LinuxWebAppStorageAccountType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_linux_web_app`.
 final class AzurermLinuxWebApp extends Resource {
-  static const String tfType = 'azurerm_linux_web_app';
-
   AzurermLinuxWebApp(
     super.localName, {
     TfArg<Map<String, String>>? appSettings,
@@ -2780,6 +2778,8 @@ final class AzurermLinuxWebApp extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_linux_web_app';
 
   @override
   Set<String> get sensitiveFields => _azurermLinuxWebAppSensitive;

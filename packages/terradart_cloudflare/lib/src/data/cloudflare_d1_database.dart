@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../d1/cloudflare_d1_database.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../d1/cloudflare_d1_database.dart';
 
 /// Sensitive field paths for `cloudflare_d1_database`.
 const Set<String> _cloudflareD1DatabaseSensitive = <String>{};
@@ -31,8 +32,6 @@ final class DataD1DatabaseFilter {
 ///
 /// - `AI Search Index Engine` - `D1 Metadata Read` - `D1 Read` - `D1 Write`
 final class DataCloudflareD1Database extends Data {
-  static const String tfType = 'cloudflare_d1_database';
-
   DataCloudflareD1Database(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -52,13 +51,14 @@ final class DataCloudflareD1Database extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_d1_database';
+
   @override
   Set<String> get sensitiveFields => _cloudflareD1DatabaseSensitive;
 
   /// A reference to the `cloudflare_d1_database` this data source reads, for
   /// arguments typed `RefTo<CloudflareD1Database>`.
-  RefTo<CloudflareD1Database> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareD1Database> get ref => refAs<CloudflareD1Database>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -7,8 +7,6 @@ const Set<String> _awsSchemasRegistryPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_schemas_registry_policy`.
 final class AwsSchemasRegistryPolicy extends Resource {
-  static const String tfType = 'aws_schemas_registry_policy';
-
   AwsSchemasRegistryPolicy(
     super.localName, {
     required TfArg<String> policy,
@@ -26,6 +24,8 @@ final class AwsSchemasRegistryPolicy extends Resource {
            'registry_name': registryName,
          },
        );
+
+  static const String tfType = 'aws_schemas_registry_policy';
 
   @override
   Set<String> get sensitiveFields => _awsSchemasRegistryPolicySensitive;

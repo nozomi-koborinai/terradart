@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_ssmincidents_replication_set.dart'
     show DataAwsSsmincidentsReplicationSet;
 export 'src/data/aws_ssmincidents_response_plan.dart'

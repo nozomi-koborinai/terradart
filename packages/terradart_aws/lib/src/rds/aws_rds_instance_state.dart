@@ -21,8 +21,6 @@ extension type const RdsInstanceState._(TfArg<String> _)
 
 /// Factory wrapper for `aws_rds_instance_state`.
 final class AwsRdsInstanceState extends Resource {
-  static const String tfType = 'aws_rds_instance_state';
-
   AwsRdsInstanceState(
     super.localName, {
     required TfArg<String> identifier,
@@ -36,6 +34,8 @@ final class AwsRdsInstanceState extends Resource {
          terraformType: tfType,
          argMap: {'identifier': identifier, 'region': ?region, 'state': state},
        );
+
+  static const String tfType = 'aws_rds_instance_state';
 
   @override
   Set<String> get sensitiveFields => _awsRdsInstanceStateSensitive;

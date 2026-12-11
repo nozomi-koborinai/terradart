@@ -607,8 +607,6 @@ final class CloudwatchEventTargetSqsTarget {
 
 /// Factory wrapper for `aws_cloudwatch_event_target`.
 final class AwsCloudwatchEventTarget extends Resource {
-  static const String tfType = 'aws_cloudwatch_event_target';
-
   AwsCloudwatchEventTarget(
     super.localName, {
     required TfArg<String> arn,
@@ -673,6 +671,8 @@ final class AwsCloudwatchEventTarget extends Resource {
              'sqs_target': TfArg.literal(sqsTarget.encode()),
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_event_target';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchEventTargetSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsDbClusterSnapshotSensitive = <String>{};
 
 /// Factory wrapper for `aws_db_cluster_snapshot`.
 final class AwsDbClusterSnapshot extends Resource {
-  static const String tfType = 'aws_db_cluster_snapshot';
-
   AwsDbClusterSnapshot(
     super.localName, {
     required TfArg<String> dbClusterIdentifier,
@@ -30,6 +28,8 @@ final class AwsDbClusterSnapshot extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_db_cluster_snapshot';
 
   @override
   Set<String> get sensitiveFields => _awsDbClusterSnapshotSensitive;

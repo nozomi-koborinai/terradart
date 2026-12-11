@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../memorystore/google_memorystore_instance.dart';
 
 /// Sensitive field paths for `google_memorystore_instance`.
@@ -11,8 +12,6 @@ const Set<String> _googleMemorystoreInstanceSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleMemorystoreInstance extends Data {
-  static const String tfType = 'google_memorystore_instance';
-
   DataGoogleMemorystoreInstance(
     super.localName, {
     required TfArg<String> instanceId,
@@ -30,13 +29,15 @@ final class DataGoogleMemorystoreInstance extends Data {
          },
        );
 
+  static const String tfType = 'google_memorystore_instance';
+
   @override
   Set<String> get sensitiveFields => _googleMemorystoreInstanceSensitive;
 
   /// A reference to the `google_memorystore_instance` this data source reads, for
   /// arguments typed `RefTo<GoogleMemorystoreInstance>`.
   RefTo<GoogleMemorystoreInstance> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleMemorystoreInstance>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -1009,8 +1009,6 @@ extension type const LogAnalyticsQueryPackQuerySolutions._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_log_analytics_query_pack_query`.
 final class AzurermLogAnalyticsQueryPackQuery extends Resource {
-  static const String tfType = 'azurerm_log_analytics_query_pack_query';
-
   AzurermLogAnalyticsQueryPackQuery(
     super.localName, {
     TfArg<String>? additionalSettingsJson,
@@ -1042,6 +1040,8 @@ final class AzurermLogAnalyticsQueryPackQuery extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_log_analytics_query_pack_query';
 
   @override
   Set<String> get sensitiveFields =>

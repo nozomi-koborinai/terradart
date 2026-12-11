@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/azurerm_managed_disk.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -11,8 +12,6 @@ const Set<String> _azurermManagedDiskSensitive = <String>{};
 ///
 /// Use this data source to access information about an existing Managed Disk.
 final class DataAzurermManagedDisk extends Data {
-  static const String tfType = 'azurerm_managed_disk';
-
   DataAzurermManagedDisk(
     super.localName, {
     required TfArg<String> name,
@@ -28,13 +27,14 @@ final class DataAzurermManagedDisk extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_managed_disk';
+
   @override
   Set<String> get sensitiveFields => _azurermManagedDiskSensitive;
 
   /// A reference to the `azurerm_managed_disk` this data source reads, for
   /// arguments typed `RefTo<AzurermManagedDisk>`.
-  RefTo<AzurermManagedDisk> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermManagedDisk> get ref => refAs<AzurermManagedDisk>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

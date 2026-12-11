@@ -507,8 +507,6 @@ final class FrontdoorFirewallPolicyRule {
 /// Manages an Azure Front Door (classic) Web Application Firewall Policy
 /// instance.
 final class AzurermFrontdoorFirewallPolicy extends Resource {
-  static const String tfType = 'azurerm_frontdoor_firewall_policy';
-
   AzurermFrontdoorFirewallPolicy(
     super.localName, {
     TfArg<String>? customBlockResponseBody,
@@ -546,6 +544,8 @@ final class AzurermFrontdoorFirewallPolicy extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_frontdoor_firewall_policy';
 
   @override
   Set<String> get sensitiveFields => _azurermFrontdoorFirewallPolicySensitive;

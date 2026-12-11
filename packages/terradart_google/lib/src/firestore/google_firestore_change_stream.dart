@@ -121,8 +121,6 @@ final class FirestoreChangeStreamDatabaseScope {
 /// enable real-time tracking of document changes (creates, updates, deletes)
 /// across collections within a Cloud Firestore database.
 final class GoogleFirestoreChangeStream extends Resource {
-  static const String tfType = 'google_firestore_change_stream';
-
   GoogleFirestoreChangeStream(
     super.localName, {
     RefTo<GoogleFirestoreDatabase>? database,
@@ -146,6 +144,8 @@ final class GoogleFirestoreChangeStream extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_firestore_change_stream';
 
   @override
   Set<String> get sensitiveFields => _googleFirestoreChangeStreamSensitive;

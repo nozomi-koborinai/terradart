@@ -25,8 +25,6 @@ final class DataEc2SpotPriceFilter {
 
 /// Factory wrapper for `aws_ec2_spot_price`.
 final class DataAwsEc2SpotPrice extends Data {
-  static const String tfType = 'aws_ec2_spot_price';
-
   DataAwsEc2SpotPrice(
     super.localName, {
     TfArg<String>? availabilityZone,
@@ -46,6 +44,8 @@ final class DataAwsEc2SpotPrice extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ec2_spot_price';
 
   @override
   Set<String> get sensitiveFields => _awsEc2SpotPriceSensitive;

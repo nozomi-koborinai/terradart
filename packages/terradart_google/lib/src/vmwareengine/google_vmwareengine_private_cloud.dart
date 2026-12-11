@@ -267,8 +267,6 @@ final class VmwareenginePrivateCloudNetworkConfig {
 /// Enable `vmwareengine.googleapis.com` via [GoogleProjectService] before
 /// apply. [managementCluster] and [networkConfig] are required.
 final class GoogleVmwareenginePrivateCloud extends Resource {
-  static const String tfType = 'google_vmwareengine_private_cloud';
-
   GoogleVmwareenginePrivateCloud(
     super.localName, {
     required TfArg<String> name,
@@ -300,6 +298,8 @@ final class GoogleVmwareenginePrivateCloud extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_vmwareengine_private_cloud';
 
   @override
   Set<String> get sensitiveFields => _googleVmwareenginePrivateCloudSensitive;

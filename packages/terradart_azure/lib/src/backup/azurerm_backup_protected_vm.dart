@@ -115,8 +115,6 @@ final class BackupProtectedVmIncludeDiskLuns extends BackupProtectedVmDiskLuns {
 ///
 /// Manages an Azure Backup Protected Virtual Machine.
 final class AzurermBackupProtectedVm extends Resource {
-  static const String tfType = 'azurerm_backup_protected_vm';
-
   AzurermBackupProtectedVm(
     super.localName, {
     TfArg<String>? backupPolicyId,
@@ -140,6 +138,8 @@ final class AzurermBackupProtectedVm extends Resource {
            'source_vm_id': ?sourceVmId,
          },
        );
+
+  static const String tfType = 'azurerm_backup_protected_vm';
 
   @override
   Set<String> get sensitiveFields => _azurermBackupProtectedVmSensitive;

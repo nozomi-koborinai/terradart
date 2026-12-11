@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_pages_projects`.
@@ -20,8 +21,6 @@ const Set<String> _cloudflarePagesProjectsSensitive = <String>{
 ///
 /// - `Pages Metadata Read` - `Pages Read` - `Pages Write`
 final class DataCloudflarePagesProjects extends Data {
-  static const String tfType = 'cloudflare_pages_projects';
-
   DataCloudflarePagesProjects(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -36,6 +35,8 @@ final class DataCloudflarePagesProjects extends Data {
            'max_items': ?maxItems,
          },
        );
+
+  static const String tfType = 'cloudflare_pages_projects';
 
   @override
   Set<String> get sensitiveFields => _cloudflarePagesProjectsSensitive;

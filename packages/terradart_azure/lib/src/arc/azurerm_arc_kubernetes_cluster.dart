@@ -24,8 +24,6 @@ final class ArcKubernetesClusterIdentity {
 ///
 /// Manages an Arc Kubernetes Cluster.
 final class AzurermArcKubernetesCluster extends Resource {
-  static const String tfType = 'azurerm_arc_kubernetes_cluster';
-
   AzurermArcKubernetesCluster(
     super.localName, {
     required TfArg<String> agentPublicKeyCertificate,
@@ -49,6 +47,8 @@ final class AzurermArcKubernetesCluster extends Resource {
            'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_arc_kubernetes_cluster';
 
   @override
   Set<String> get sensitiveFields => _azurermArcKubernetesClusterSensitive;

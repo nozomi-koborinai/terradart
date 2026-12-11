@@ -11,9 +11,6 @@ const Set<String> _googleIamWorkloadIdentityPoolOpenidConfigSensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleIamWorkloadIdentityPoolOpenidConfig extends Data {
-  static const String tfType =
-      'google_iam_workload_identity_pool_openid_config';
-
   DataGoogleIamWorkloadIdentityPoolOpenidConfig(
     super.localName, {
     required TfArg<String> resourceName,
@@ -21,6 +18,9 @@ final class DataGoogleIamWorkloadIdentityPoolOpenidConfig extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'resource_name': resourceName});
+
+  static const String tfType =
+      'google_iam_workload_identity_pool_openid_config';
 
   @override
   Set<String> get sensitiveFields =>

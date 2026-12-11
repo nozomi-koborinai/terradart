@@ -13,9 +13,6 @@ const Set<String> _googleIapWebRegionBackendServiceIamPolicySensitive =
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleIapWebRegionBackendServiceIamMember] for single-principal grants.
 final class GoogleIapWebRegionBackendServiceIamPolicy extends Resource {
-  static const String tfType =
-      'google_iap_web_region_backend_service_iam_policy';
-
   GoogleIapWebRegionBackendServiceIamPolicy(
     super.localName, {
     required TfArg<String> webRegionBackendService,
@@ -35,6 +32,9 @@ final class GoogleIapWebRegionBackendServiceIamPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_iap_web_region_backend_service_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

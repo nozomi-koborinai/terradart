@@ -38,8 +38,6 @@ final class EfsReplicationConfigurationDestination {
 
 /// Factory wrapper for `aws_efs_replication_configuration`.
 final class AwsEfsReplicationConfiguration extends Resource {
-  static const String tfType = 'aws_efs_replication_configuration';
-
   AwsEfsReplicationConfiguration(
     super.localName, {
     TfArg<String>? region,
@@ -57,6 +55,8 @@ final class AwsEfsReplicationConfiguration extends Resource {
            'destination': TfArg.literal(destination.encode()),
          },
        );
+
+  static const String tfType = 'aws_efs_replication_configuration';
 
   @override
   Set<String> get sensitiveFields => _awsEfsReplicationConfigurationSensitive;

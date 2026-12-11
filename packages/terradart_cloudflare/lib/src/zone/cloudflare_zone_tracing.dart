@@ -40,8 +40,6 @@ extension type const ZoneTracingPropagationPolicy._(TfArg<String> _)
 /// `destinations`. Per-request overrides live on
 /// `CloudflareZoneTracingRules`.
 final class CloudflareZoneTracing extends Resource {
-  static const String tfType = 'cloudflare_zone_tracing';
-
   CloudflareZoneTracing(
     super.localName, {
     required RefTo<CloudflareZone> zoneId,
@@ -67,6 +65,8 @@ final class CloudflareZoneTracing extends Resource {
            'persist': ?persist,
          },
        );
+
+  static const String tfType = 'cloudflare_zone_tracing';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZoneTracingSensitive;

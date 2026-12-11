@@ -106,8 +106,6 @@ final class OpensearchOutboundConnectionRemoteDomainInfo {
 
 /// Factory wrapper for `aws_opensearch_outbound_connection`.
 final class AwsOpensearchOutboundConnection extends Resource {
-  static const String tfType = 'aws_opensearch_outbound_connection';
-
   AwsOpensearchOutboundConnection(
     super.localName, {
     TfArg<bool>? acceptConnection,
@@ -136,6 +134,8 @@ final class AwsOpensearchOutboundConnection extends Resource {
            'remote_domain_info': TfArg.literal(remoteDomainInfo.encode()),
          },
        );
+
+  static const String tfType = 'aws_opensearch_outbound_connection';
 
   @override
   Set<String> get sensitiveFields => _awsOpensearchOutboundConnectionSensitive;

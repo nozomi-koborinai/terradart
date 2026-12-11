@@ -162,8 +162,6 @@ extension type const ContactCenterInsightsAnalysisRuleSummarizationModel._(
 /// before apply. An empty [conversationFilter] means the rule applies to all
 /// conversations in [location].
 final class GoogleContactCenterInsightsAnalysisRule extends Resource {
-  static const String tfType = 'google_contact_center_insights_analysis_rule';
-
   GoogleContactCenterInsightsAnalysisRule(
     super.localName, {
     required TfArg<String> location,
@@ -192,6 +190,8 @@ final class GoogleContactCenterInsightsAnalysisRule extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_contact_center_insights_analysis_rule';
 
   @override
   Set<String> get sensitiveFields =>

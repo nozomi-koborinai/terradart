@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../container/google_container_cluster.dart';
 
 /// Sensitive field paths for `google_container_cluster`.
@@ -11,8 +12,6 @@ const Set<String> _googleContainerClusterSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleContainerCluster extends Data {
-  static const String tfType = 'google_container_cluster';
-
   DataGoogleContainerCluster(
     super.localName, {
     TfArg<String>? location,
@@ -26,13 +25,14 @@ final class DataGoogleContainerCluster extends Data {
          argMap: {'location': ?location, 'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_container_cluster';
+
   @override
   Set<String> get sensitiveFields => _googleContainerClusterSensitive;
 
   /// A reference to the `google_container_cluster` this data source reads, for
   /// arguments typed `RefTo<GoogleContainerCluster>`.
-  RefTo<GoogleContainerCluster> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleContainerCluster> get ref => refAs<GoogleContainerCluster>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

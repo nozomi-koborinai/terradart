@@ -12,9 +12,6 @@ _googleOracleDatabaseGoldengateDeploymentEnvironmentsSensitive = <String>{};
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleOracleDatabaseGoldengateDeploymentEnvironments
     extends Data {
-  static const String tfType =
-      'google_oracle_database_goldengate_deployment_environments';
-
   DataGoogleOracleDatabaseGoldengateDeploymentEnvironments(
     super.localName, {
     required TfArg<String> location,
@@ -26,6 +23,9 @@ final class DataGoogleOracleDatabaseGoldengateDeploymentEnvironments
          terraformType: tfType,
          argMap: {'location': location, 'project': ?project},
        );
+
+  static const String tfType =
+      'google_oracle_database_goldengate_deployment_environments';
 
   @override
   Set<String> get sensitiveFields =>

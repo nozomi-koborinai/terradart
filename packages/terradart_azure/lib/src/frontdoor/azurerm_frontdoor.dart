@@ -473,8 +473,6 @@ extension type const FrontdoorRedirectType._(TfArg<String> _)
 ///
 /// Manages an Azure Front Door (classic) instance.
 final class AzurermFrontdoor extends Resource {
-  static const String tfType = 'azurerm_frontdoor';
-
   AzurermFrontdoor(
     super.localName, {
     TfArg<String>? friendlyName,
@@ -521,6 +519,8 @@ final class AzurermFrontdoor extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'azurerm_frontdoor';
 
   @override
   Set<String> get sensitiveFields => _azurermFrontdoorSensitive;

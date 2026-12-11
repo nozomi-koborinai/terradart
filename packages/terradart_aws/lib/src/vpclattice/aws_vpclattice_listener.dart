@@ -94,8 +94,6 @@ final class VpclatticeListenerTargetGroups {
 
 /// Factory wrapper for `aws_vpclattice_listener`.
 final class AwsVpclatticeListener extends Resource {
-  static const String tfType = 'aws_vpclattice_listener';
-
   AwsVpclatticeListener(
     super.localName, {
     required TfArg<String> name,
@@ -123,6 +121,8 @@ final class AwsVpclatticeListener extends Resource {
            'default_action': TfArg.literal(defaultAction.encode()),
          },
        );
+
+  static const String tfType = 'aws_vpclattice_listener';
 
   @override
   Set<String> get sensitiveFields => _awsVpclatticeListenerSensitive;

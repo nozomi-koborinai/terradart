@@ -28,8 +28,6 @@ const Set<String> _googleNetworkServicesMeshSensitive = <String>{};
 /// );
 /// ```
 final class GoogleNetworkServicesMesh extends Resource {
-  static const String tfType = 'google_network_services_mesh';
-
   GoogleNetworkServicesMesh(
     super.localName, {
     required TfArg<String> name,
@@ -55,6 +53,8 @@ final class GoogleNetworkServicesMesh extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_services_mesh';
 
   @override
   Set<String> get sensitiveFields => _googleNetworkServicesMeshSensitive;

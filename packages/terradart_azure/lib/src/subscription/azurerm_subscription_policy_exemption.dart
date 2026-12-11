@@ -9,8 +9,6 @@ const Set<String> _azurermSubscriptionPolicyExemptionSensitive = <String>{};
 ///
 /// Manages a Subscription Policy Exemption.
 final class AzurermSubscriptionPolicyExemption extends Resource {
-  static const String tfType = 'azurerm_subscription_policy_exemption';
-
   AzurermSubscriptionPolicyExemption(
     super.localName, {
     TfArg<String>? description,
@@ -40,6 +38,8 @@ final class AzurermSubscriptionPolicyExemption extends Resource {
            'subscription_id': subscriptionId,
          },
        );
+
+  static const String tfType = 'azurerm_subscription_policy_exemption';
 
   @override
   Set<String> get sensitiveFields =>

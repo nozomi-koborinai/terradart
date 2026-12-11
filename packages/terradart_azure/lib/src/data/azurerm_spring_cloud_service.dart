@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../spring_cloud/azurerm_spring_cloud_service.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../spring_cloud/azurerm_spring_cloud_service.dart';
 
 /// Sensitive field paths for `azurerm_spring_cloud_service`.
 const Set<String> _azurermSpringCloudServiceSensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _azurermSpringCloudServiceSensitive = <String>{};
 /// Use this data source to access information about an existing Spring Cloud
 /// Service.
 final class DataAzurermSpringCloudService extends Data {
-  static const String tfType = 'azurerm_spring_cloud_service';
-
   DataAzurermSpringCloudService(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,15 @@ final class DataAzurermSpringCloudService extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_spring_cloud_service';
+
   @override
   Set<String> get sensitiveFields => _azurermSpringCloudServiceSensitive;
 
   /// A reference to the `azurerm_spring_cloud_service` this data source reads, for
   /// arguments typed `RefTo<AzurermSpringCloudService>`.
   RefTo<AzurermSpringCloudService> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermSpringCloudService>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

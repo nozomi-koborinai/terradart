@@ -311,8 +311,6 @@ final class BigtableAppProfileMemoryConfig {
 /// );
 /// ```
 final class GoogleBigtableAppProfile extends Resource {
-  static const String tfType = 'google_bigtable_app_profile';
-
   GoogleBigtableAppProfile(
     super.localName, {
     required TfArg<String> appProfileId,
@@ -344,6 +342,8 @@ final class GoogleBigtableAppProfile extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_bigtable_app_profile';
 
   @override
   Set<String> get sensitiveFields => _googleBigtableAppProfileSensitive;

@@ -11,8 +11,6 @@ const Set<String> _azurermDnsNsRecordSensitive = <String>{};
 ///
 /// Enables you to manage DNS NS Records within Azure DNS.
 final class AzurermDnsNsRecord extends Resource {
-  static const String tfType = 'azurerm_dns_ns_record';
-
   AzurermDnsNsRecord(
     super.localName, {
     required TfArg<String> name,
@@ -36,6 +34,8 @@ final class AzurermDnsNsRecord extends Resource {
            'zone_name': zoneName,
          },
        );
+
+  static const String tfType = 'azurerm_dns_ns_record';
 
   @override
   Set<String> get sensitiveFields => _azurermDnsNsRecordSensitive;

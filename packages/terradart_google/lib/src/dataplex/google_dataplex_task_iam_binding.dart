@@ -40,8 +40,6 @@ final class DataplexTaskIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleDataplexTaskIamMember] for additive grants.
 final class GoogleDataplexTaskIamBinding extends Resource {
-  static const String tfType = 'google_dataplex_task_iam_binding';
-
   GoogleDataplexTaskIamBinding(
     super.localName, {
     required RefTo<GoogleDataplexTask> task,
@@ -68,6 +66,8 @@ final class GoogleDataplexTaskIamBinding extends Resource {
            'project': ?(project ?? task.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataplex_task_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexTaskIamBindingSensitive;

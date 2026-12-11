@@ -35,8 +35,6 @@ final class Sesv2MultiRegionEndpointRoutesDetails {
 
 /// Factory wrapper for `aws_sesv2_multi_region_endpoint`.
 final class AwsSesv2MultiRegionEndpoint extends Resource {
-  static const String tfType = 'aws_sesv2_multi_region_endpoint';
-
   AwsSesv2MultiRegionEndpoint(
     super.localName, {
     required TfArg<String> endpointName,
@@ -57,6 +55,8 @@ final class AwsSesv2MultiRegionEndpoint extends Resource {
              'details': TfArg.literal([for (final e in details) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_sesv2_multi_region_endpoint';
 
   @override
   Set<String> get sensitiveFields => _awsSesv2MultiRegionEndpointSensitive;

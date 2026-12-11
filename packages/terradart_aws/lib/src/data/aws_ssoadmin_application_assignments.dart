@@ -7,8 +7,6 @@ const Set<String> _awsSsoadminApplicationAssignmentsSensitive = <String>{};
 
 /// Factory wrapper for `aws_ssoadmin_application_assignments`.
 final class DataAwsSsoadminApplicationAssignments extends Data {
-  static const String tfType = 'aws_ssoadmin_application_assignments';
-
   DataAwsSsoadminApplicationAssignments(
     super.localName, {
     required TfArg<String> applicationArn,
@@ -20,6 +18,8 @@ final class DataAwsSsoadminApplicationAssignments extends Data {
          terraformType: tfType,
          argMap: {'application_arn': applicationArn, 'region': ?region},
        );
+
+  static const String tfType = 'aws_ssoadmin_application_assignments';
 
   @override
   Set<String> get sensitiveFields =>

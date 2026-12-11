@@ -16,8 +16,6 @@ const Set<String> _azurermServicebusQueueAuthorizationRuleSensitive = <String>{
 ///
 /// Manages an Authorization Rule for a ServiceBus Queue.
 final class AzurermServicebusQueueAuthorizationRule extends Resource {
-  static const String tfType = 'azurerm_servicebus_queue_authorization_rule';
-
   AzurermServicebusQueueAuthorizationRule(
     super.localName, {
     TfArg<bool>? listen,
@@ -39,6 +37,8 @@ final class AzurermServicebusQueueAuthorizationRule extends Resource {
            'send': ?send,
          },
        );
+
+  static const String tfType = 'azurerm_servicebus_queue_authorization_rule';
 
   @override
   Set<String> get sensitiveFields =>

@@ -36,8 +36,6 @@ final class DevicefarmTestGridProjectVpcConfig {
 
 /// Factory wrapper for `aws_devicefarm_test_grid_project`.
 final class AwsDevicefarmTestGridProject extends Resource {
-  static const String tfType = 'aws_devicefarm_test_grid_project';
-
   AwsDevicefarmTestGridProject(
     super.localName, {
     TfArg<String>? description,
@@ -60,6 +58,8 @@ final class AwsDevicefarmTestGridProject extends Resource {
              'vpc_config': TfArg.literal(vpcConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_devicefarm_test_grid_project';
 
   @override
   Set<String> get sensitiveFields => _awsDevicefarmTestGridProjectSensitive;

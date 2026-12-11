@@ -56,8 +56,6 @@ extension type const ApplicationInsightsApplicationType._(TfArg<String> _)
 ///
 /// Manages an Application Insights component.
 final class AzurermApplicationInsights extends Resource {
-  static const String tfType = 'azurerm_application_insights';
-
   AzurermApplicationInsights(
     super.localName, {
     required ApplicationInsightsApplicationType applicationType,
@@ -101,6 +99,8 @@ final class AzurermApplicationInsights extends Resource {
            'workspace_id': ?workspaceId,
          },
        );
+
+  static const String tfType = 'azurerm_application_insights';
 
   @override
   Set<String> get sensitiveFields => _azurermApplicationInsightsSensitive;

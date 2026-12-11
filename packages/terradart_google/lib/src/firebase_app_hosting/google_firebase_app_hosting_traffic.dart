@@ -311,8 +311,6 @@ final class FirebaseAppHostingTrafficRoutingTarget
 /// the `rollout_policy` block hooks builds into a git branch so commits
 /// trigger automatic redeploys.
 final class GoogleFirebaseAppHostingTraffic extends Resource {
-  static const String tfType = 'google_firebase_app_hosting_traffic';
-
   GoogleFirebaseAppHostingTraffic(
     super.localName, {
     required RefTo<GoogleFirebaseAppHostingBackend> backend,
@@ -332,6 +330,8 @@ final class GoogleFirebaseAppHostingTraffic extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_firebase_app_hosting_traffic';
 
   @override
   Set<String> get sensitiveFields => _googleFirebaseAppHostingTrafficSensitive;

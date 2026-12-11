@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../oracle/azurerm_oracle_exascale_database_storage_vault.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -10,8 +11,6 @@ const Set<String> _azurermOracleExascaleDatabaseStorageVaultSensitive =
 
 /// Factory wrapper for `azurerm_oracle_exascale_database_storage_vault`.
 final class DataAzurermOracleExascaleDatabaseStorageVault extends Data {
-  static const String tfType = 'azurerm_oracle_exascale_database_storage_vault';
-
   DataAzurermOracleExascaleDatabaseStorageVault(
     super.localName, {
     required TfArg<String> name,
@@ -27,6 +26,8 @@ final class DataAzurermOracleExascaleDatabaseStorageVault extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_oracle_exascale_database_storage_vault';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermOracleExascaleDatabaseStorageVaultSensitive;
@@ -34,7 +35,7 @@ final class DataAzurermOracleExascaleDatabaseStorageVault extends Data {
   /// A reference to the `azurerm_oracle_exascale_database_storage_vault` this data source reads, for
   /// arguments typed `RefTo<AzurermOracleExascaleDatabaseStorageVault>`.
   RefTo<AzurermOracleExascaleDatabaseStorageVault> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermOracleExascaleDatabaseStorageVault>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

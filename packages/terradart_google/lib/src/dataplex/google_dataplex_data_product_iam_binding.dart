@@ -41,8 +41,6 @@ final class DataplexDataProductIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleDataplexDataProductIamMember] for additive grants.
 final class GoogleDataplexDataProductIamBinding extends Resource {
-  static const String tfType = 'google_dataplex_data_product_iam_binding';
-
   GoogleDataplexDataProductIamBinding(
     super.localName, {
     required RefTo<GoogleDataplexDataProduct> dataProduct,
@@ -67,6 +65,8 @@ final class GoogleDataplexDataProductIamBinding extends Resource {
            'project': ?(project ?? dataProduct.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataplex_data_product_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

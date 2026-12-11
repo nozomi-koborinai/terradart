@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../autoscaling/aws_launch_configuration.dart';
 
 /// Sensitive field paths for `aws_launch_configuration`.
@@ -8,8 +9,6 @@ const Set<String> _awsLaunchConfigurationSensitive = <String>{};
 
 /// Factory wrapper for `aws_launch_configuration`.
 final class DataAwsLaunchConfiguration extends Data {
-  static const String tfType = 'aws_launch_configuration';
-
   DataAwsLaunchConfiguration(
     super.localName, {
     required TfArg<String> name,
@@ -19,13 +18,14 @@ final class DataAwsLaunchConfiguration extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name, 'region': ?region});
 
+  static const String tfType = 'aws_launch_configuration';
+
   @override
   Set<String> get sensitiveFields => _awsLaunchConfigurationSensitive;
 
   /// A reference to the `aws_launch_configuration` this data source reads, for
   /// arguments typed `RefTo<AwsLaunchConfiguration>`.
-  RefTo<AwsLaunchConfiguration> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsLaunchConfiguration> get ref => refAs<AwsLaunchConfiguration>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

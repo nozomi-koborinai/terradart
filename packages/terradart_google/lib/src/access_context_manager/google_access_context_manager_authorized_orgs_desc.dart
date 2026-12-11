@@ -130,9 +130,6 @@ extension type const AccessContextManagerAuthorizedOrgsDescAuthorizationDirectio
 /// );
 /// ```
 final class GoogleAccessContextManagerAuthorizedOrgsDesc extends Resource {
-  static const String tfType =
-      'google_access_context_manager_authorized_orgs_desc';
-
   GoogleAccessContextManagerAuthorizedOrgsDesc(
     super.localName, {
     required TfArg<String> parent,
@@ -159,6 +156,9 @@ final class GoogleAccessContextManagerAuthorizedOrgsDesc extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType =
+      'google_access_context_manager_authorized_orgs_desc';
 
   @override
   Set<String> get sensitiveFields =>

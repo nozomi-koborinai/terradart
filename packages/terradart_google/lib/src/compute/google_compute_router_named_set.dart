@@ -89,8 +89,6 @@ final class ComputeRouterNamedSetElements {
 /// );
 /// ```
 final class GoogleComputeRouterNamedSet extends Resource {
-  static const String tfType = 'google_compute_router_named_set';
-
   GoogleComputeRouterNamedSet(
     super.localName, {
     required TfArg<String> name,
@@ -119,6 +117,8 @@ final class GoogleComputeRouterNamedSet extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_router_named_set';
 
   @override
   Set<String> get sensitiveFields => _googleComputeRouterNamedSetSensitive;

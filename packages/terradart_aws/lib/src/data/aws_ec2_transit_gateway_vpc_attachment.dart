@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_ec2_transit_gateway_vpc_attachment.dart';
 
 /// Sensitive field paths for `aws_ec2_transit_gateway_vpc_attachment`.
@@ -29,8 +30,6 @@ final class DataEc2TransitGatewayVpcAttachmentFilter {
 
 /// Factory wrapper for `aws_ec2_transit_gateway_vpc_attachment`.
 final class DataAwsEc2TransitGatewayVpcAttachment extends Data {
-  static const String tfType = 'aws_ec2_transit_gateway_vpc_attachment';
-
   DataAwsEc2TransitGatewayVpcAttachment(
     super.localName, {
     TfArg<String>? region,
@@ -49,6 +48,8 @@ final class DataAwsEc2TransitGatewayVpcAttachment extends Data {
          },
        );
 
+  static const String tfType = 'aws_ec2_transit_gateway_vpc_attachment';
+
   @override
   Set<String> get sensitiveFields =>
       _awsEc2TransitGatewayVpcAttachmentSensitive;
@@ -56,7 +57,7 @@ final class DataAwsEc2TransitGatewayVpcAttachment extends Data {
   /// A reference to the `aws_ec2_transit_gateway_vpc_attachment` this data source reads, for
   /// arguments typed `RefTo<AwsEc2TransitGatewayVpcAttachment>`.
   RefTo<AwsEc2TransitGatewayVpcAttachment> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsEc2TransitGatewayVpcAttachment>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

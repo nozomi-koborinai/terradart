@@ -7,8 +7,6 @@ const Set<String> _awsS3tablesTableBucketSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3tables_table_bucket`.
 final class AwsS3tablesTableBucket extends Resource {
-  static const String tfType = 'aws_s3tables_table_bucket';
-
   AwsS3tablesTableBucket(
     super.localName, {
     TfArg<Map<String, Object?>>? encryptionConfiguration,
@@ -32,6 +30,8 @@ final class AwsS3tablesTableBucket extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_s3tables_table_bucket';
 
   @override
   Set<String> get sensitiveFields => _awsS3tablesTableBucketSensitive;

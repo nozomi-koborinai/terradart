@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../kms/google_kms_ekm_connection_iam_policy.dart';
 
 /// Sensitive field paths for `google_kms_ekm_connection_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleKmsEkmConnectionIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleKmsEkmConnectionIamPolicy extends Data {
-  static const String tfType = 'google_kms_ekm_connection_iam_policy';
-
   DataGoogleKmsEkmConnectionIamPolicy(
     super.localName, {
     TfArg<String>? location,
@@ -26,13 +25,15 @@ final class DataGoogleKmsEkmConnectionIamPolicy extends Data {
          argMap: {'location': ?location, 'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_kms_ekm_connection_iam_policy';
+
   @override
   Set<String> get sensitiveFields => _googleKmsEkmConnectionIamPolicySensitive;
 
   /// A reference to the `google_kms_ekm_connection_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleKmsEkmConnectionIamPolicy>`.
   RefTo<GoogleKmsEkmConnectionIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleKmsEkmConnectionIamPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

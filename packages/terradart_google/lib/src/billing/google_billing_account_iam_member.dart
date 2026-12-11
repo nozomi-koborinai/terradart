@@ -34,8 +34,6 @@ final class BillingAccountIamMemberCondition {
 
 /// Factory wrapper for `google_billing_account_iam_member`.
 final class GoogleBillingAccountIamMember extends Resource {
-  static const String tfType = 'google_billing_account_iam_member';
-
   GoogleBillingAccountIamMember(
     super.localName, {
     required TfArg<String> billingAccountId,
@@ -56,6 +54,8 @@ final class GoogleBillingAccountIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_billing_account_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleBillingAccountIamMemberSensitive;

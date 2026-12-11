@@ -10,8 +10,6 @@ const Set<String> _googleMonitoringMeshIstioServiceSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleMonitoringMeshIstioService extends Data {
-  static const String tfType = 'google_monitoring_mesh_istio_service';
-
   DataGoogleMonitoringMeshIstioService(
     super.localName, {
     required TfArg<String> meshUid,
@@ -30,6 +28,8 @@ final class DataGoogleMonitoringMeshIstioService extends Data {
            'service_namespace': serviceNamespace,
          },
        );
+
+  static const String tfType = 'google_monitoring_mesh_istio_service';
 
   @override
   Set<String> get sensitiveFields => _googleMonitoringMeshIstioServiceSensitive;

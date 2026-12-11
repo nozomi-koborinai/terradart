@@ -31,8 +31,6 @@ final class ElasticsearchVpcEndpointVpcOptions {
 
 /// Factory wrapper for `aws_elasticsearch_vpc_endpoint`.
 final class AwsElasticsearchVpcEndpoint extends Resource {
-  static const String tfType = 'aws_elasticsearch_vpc_endpoint';
-
   AwsElasticsearchVpcEndpoint(
     super.localName, {
     required TfArg<String> domainArn,
@@ -50,6 +48,8 @@ final class AwsElasticsearchVpcEndpoint extends Resource {
            'vpc_options': TfArg.literal(vpcOptions.encode()),
          },
        );
+
+  static const String tfType = 'aws_elasticsearch_vpc_endpoint';
 
   @override
   Set<String> get sensitiveFields => _awsElasticsearchVpcEndpointSensitive;

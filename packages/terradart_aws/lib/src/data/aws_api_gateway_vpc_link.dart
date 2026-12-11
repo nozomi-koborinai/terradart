@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../api_gateway/aws_api_gateway_vpc_link.dart';
 
 /// Sensitive field paths for `aws_api_gateway_vpc_link`.
@@ -8,8 +9,6 @@ const Set<String> _awsApiGatewayVpcLinkSensitive = <String>{};
 
 /// Factory wrapper for `aws_api_gateway_vpc_link`.
 final class DataAwsApiGatewayVpcLink extends Data {
-  static const String tfType = 'aws_api_gateway_vpc_link';
-
   DataAwsApiGatewayVpcLink(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsApiGatewayVpcLink extends Data {
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_api_gateway_vpc_link';
+
   @override
   Set<String> get sensitiveFields => _awsApiGatewayVpcLinkSensitive;
 
   /// A reference to the `aws_api_gateway_vpc_link` this data source reads, for
   /// arguments typed `RefTo<AwsApiGatewayVpcLink>`.
-  RefTo<AwsApiGatewayVpcLink> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsApiGatewayVpcLink> get ref => refAs<AwsApiGatewayVpcLink>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

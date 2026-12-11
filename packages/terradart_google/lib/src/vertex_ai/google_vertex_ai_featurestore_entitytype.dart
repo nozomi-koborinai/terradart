@@ -196,8 +196,6 @@ final class VertexAiFeaturestoreEntitytypeSnapshotAnalysis {
 /// );
 /// ```
 final class GoogleVertexAiFeaturestoreEntitytype extends Resource {
-  static const String tfType = 'google_vertex_ai_featurestore_entitytype';
-
   GoogleVertexAiFeaturestoreEntitytype(
     super.localName, {
     required TfArg<String> featurestore,
@@ -220,6 +218,8 @@ final class GoogleVertexAiFeaturestoreEntitytype extends Resource {
            'labels': ?labels,
          },
        );
+
+  static const String tfType = 'google_vertex_ai_featurestore_entitytype';
 
   @override
   Set<String> get sensitiveFields =>

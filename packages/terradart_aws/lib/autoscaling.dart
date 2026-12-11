@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/autoscaling/aws_autoscaling_attachment.dart'
     show
         AutoscalingAttachmentTarget,

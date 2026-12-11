@@ -33,8 +33,6 @@ extension type const StorageContainerAccessType._(TfArg<String> _)
 ///
 /// Manages a Container within an Azure Storage Account.
 final class AzurermStorageContainer extends Resource {
-  static const String tfType = 'azurerm_storage_container';
-
   AzurermStorageContainer(
     super.localName, {
     StorageContainerAccessType? containerAccessType,
@@ -58,6 +56,8 @@ final class AzurermStorageContainer extends Resource {
            'storage_account_id': storageAccountId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'azurerm_storage_container';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageContainerSensitive;

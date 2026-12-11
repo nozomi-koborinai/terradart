@@ -110,8 +110,6 @@ final class GameliftScriptStorageLocation {
 
 /// Factory wrapper for `aws_gamelift_script`.
 final class AwsGameliftScript extends Resource {
-  static const String tfType = 'aws_gamelift_script';
-
   AwsGameliftScript(
     super.localName, {
     required TfArg<String> name,
@@ -133,6 +131,8 @@ final class AwsGameliftScript extends Resource {
            ...code.argMap,
          },
        );
+
+  static const String tfType = 'aws_gamelift_script';
 
   @override
   Set<String> get sensitiveFields => _awsGameliftScriptSensitive;

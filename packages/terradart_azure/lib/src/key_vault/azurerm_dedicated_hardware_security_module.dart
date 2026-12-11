@@ -125,8 +125,6 @@ final class DedicatedHardwareSecurityModuleNetworkProfile {
 ///
 /// Manages a Dedicated Hardware Security Module.
 final class AzurermDedicatedHardwareSecurityModule extends Resource {
-  static const String tfType = 'azurerm_dedicated_hardware_security_module';
-
   AzurermDedicatedHardwareSecurityModule(
     super.localName, {
     required TfArg<String> location,
@@ -160,6 +158,8 @@ final class AzurermDedicatedHardwareSecurityModule extends Resource {
            'network_profile': TfArg.literal(networkProfile.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_dedicated_hardware_security_module';
 
   @override
   Set<String> get sensitiveFields =>

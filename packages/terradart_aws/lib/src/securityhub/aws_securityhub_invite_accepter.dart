@@ -7,8 +7,6 @@ const Set<String> _awsSecurityhubInviteAccepterSensitive = <String>{};
 
 /// Factory wrapper for `aws_securityhub_invite_accepter`.
 final class AwsSecurityhubInviteAccepter extends Resource {
-  static const String tfType = 'aws_securityhub_invite_accepter';
-
   AwsSecurityhubInviteAccepter(
     super.localName, {
     required TfArg<String> masterId,
@@ -21,6 +19,8 @@ final class AwsSecurityhubInviteAccepter extends Resource {
          terraformType: tfType,
          argMap: {'master_id': masterId, 'region': ?region},
        );
+
+  static const String tfType = 'aws_securityhub_invite_accepter';
 
   @override
   Set<String> get sensitiveFields => _awsSecurityhubInviteAccepterSensitive;

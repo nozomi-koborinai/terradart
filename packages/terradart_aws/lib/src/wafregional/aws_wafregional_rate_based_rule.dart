@@ -74,8 +74,6 @@ extension type const WafregionalRateBasedRuleType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_wafregional_rate_based_rule`.
 final class AwsWafregionalRateBasedRule extends Resource {
-  static const String tfType = 'aws_wafregional_rate_based_rule';
-
   AwsWafregionalRateBasedRule(
     super.localName, {
     required TfArg<String> metricName,
@@ -104,6 +102,8 @@ final class AwsWafregionalRateBasedRule extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_wafregional_rate_based_rule';
 
   @override
   Set<String> get sensitiveFields => _awsWafregionalRateBasedRuleSensitive;

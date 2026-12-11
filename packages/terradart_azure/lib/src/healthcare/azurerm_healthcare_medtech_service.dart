@@ -30,8 +30,6 @@ final class HealthcareMedtechServiceIdentity {
 ///
 /// Manages a Healthcare Med Tech Service.
 final class AzurermHealthcareMedtechService extends Resource {
-  static const String tfType = 'azurerm_healthcare_medtech_service';
-
   AzurermHealthcareMedtechService(
     super.localName, {
     required TfArg<String> deviceMappingJson,
@@ -61,6 +59,8 @@ final class AzurermHealthcareMedtechService extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_healthcare_medtech_service';
 
   @override
   Set<String> get sensitiveFields => _azurermHealthcareMedtechServiceSensitive;

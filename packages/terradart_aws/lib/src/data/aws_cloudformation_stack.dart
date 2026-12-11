@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloudformation/aws_cloudformation_stack.dart';
 
 /// Sensitive field paths for `aws_cloudformation_stack`.
@@ -8,8 +9,6 @@ const Set<String> _awsCloudformationStackSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudformation_stack`.
 final class DataAwsCloudformationStack extends Data {
-  static const String tfType = 'aws_cloudformation_stack';
-
   DataAwsCloudformationStack(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsCloudformationStack extends Data {
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_cloudformation_stack';
+
   @override
   Set<String> get sensitiveFields => _awsCloudformationStackSensitive;
 
   /// A reference to the `aws_cloudformation_stack` this data source reads, for
   /// arguments typed `RefTo<AwsCloudformationStack>`.
-  RefTo<AwsCloudformationStack> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsCloudformationStack> get ref => refAs<AwsCloudformationStack>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

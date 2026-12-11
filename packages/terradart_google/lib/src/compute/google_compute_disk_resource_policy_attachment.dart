@@ -12,8 +12,6 @@ const Set<String> _googleComputeDiskResourcePolicyAttachmentSensitive =
 
 /// Factory wrapper for `google_compute_disk_resource_policy_attachment`.
 final class GoogleComputeDiskResourcePolicyAttachment extends Resource {
-  static const String tfType = 'google_compute_disk_resource_policy_attachment';
-
   GoogleComputeDiskResourcePolicyAttachment(
     super.localName, {
     required RefTo<GoogleComputeResourcePolicy> name,
@@ -35,6 +33,8 @@ final class GoogleComputeDiskResourcePolicyAttachment extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_disk_resource_policy_attachment';
 
   @override
   Set<String> get sensitiveFields =>

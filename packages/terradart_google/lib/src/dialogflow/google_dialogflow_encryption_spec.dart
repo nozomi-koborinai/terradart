@@ -32,8 +32,6 @@ final class DialogflowEncryptionSpec {
 /// Needs an organization / folder / external artifact that
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleDialogflowEncryptionSpec extends Resource {
-  static const String tfType = 'google_dialogflow_encryption_spec';
-
   GoogleDialogflowEncryptionSpec(
     super.localName, {
     required TfArg<String> location,
@@ -51,6 +49,8 @@ final class GoogleDialogflowEncryptionSpec extends Resource {
            'encryption_spec': TfArg.literal(encryptionSpec.encode()),
          },
        );
+
+  static const String tfType = 'google_dialogflow_encryption_spec';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowEncryptionSpecSensitive;

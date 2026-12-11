@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_private_dns_soa_record`.
@@ -11,8 +12,6 @@ const Set<String> _azurermPrivateDnsSoaRecordSensitive = <String>{};
 /// Use this data source to access information about an existing Private DNS SOA
 /// Record within Azure DNS.
 final class DataAzurermPrivateDnsSoaRecord extends Data {
-  static const String tfType = 'azurerm_private_dns_soa_record';
-
   DataAzurermPrivateDnsSoaRecord(
     super.localName, {
     TfArg<String>? name,
@@ -29,6 +28,8 @@ final class DataAzurermPrivateDnsSoaRecord extends Data {
            'zone_name': zoneName,
          },
        );
+
+  static const String tfType = 'azurerm_private_dns_soa_record';
 
   @override
   Set<String> get sensitiveFields => _azurermPrivateDnsSoaRecordSensitive;

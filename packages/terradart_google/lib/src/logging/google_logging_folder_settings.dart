@@ -21,8 +21,6 @@ const Set<String> _googleLoggingFolderSettingsSensitive = <String>{};
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleLoggingFolderSettings extends Resource {
-  static const String tfType = 'google_logging_folder_settings';
-
   GoogleLoggingFolderSettings(
     super.localName, {
     TfArg<bool>? disableDefaultSink,
@@ -42,6 +40,8 @@ final class GoogleLoggingFolderSettings extends Resource {
            'storage_location': ?storageLocation,
          },
        );
+
+  static const String tfType = 'google_logging_folder_settings';
 
   @override
   Set<String> get sensitiveFields => _googleLoggingFolderSettingsSensitive;

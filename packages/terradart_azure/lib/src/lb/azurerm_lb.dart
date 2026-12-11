@@ -118,8 +118,6 @@ extension type const LbPrivateIpAddressVersion._(TfArg<String> _)
 ///
 /// Manages a Load Balancer Resource.
 final class AzurermLb extends Resource {
-  static const String tfType = 'azurerm_lb';
-
   AzurermLb(
     super.localName, {
     TfArg<String>? edgeZone,
@@ -150,6 +148,8 @@ final class AzurermLb extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_lb';
 
   @override
   Set<String> get sensitiveFields => _azurermLbSensitive;

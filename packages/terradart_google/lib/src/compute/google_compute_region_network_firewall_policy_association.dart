@@ -19,9 +19,6 @@ _googleComputeRegionNetworkFirewallPolicyAssociationSensitive = <String>{};
 /// of [GoogleComputeNetworkFirewallPolicyAssociation].
 final class GoogleComputeRegionNetworkFirewallPolicyAssociation
     extends Resource {
-  static const String tfType =
-      'google_compute_region_network_firewall_policy_association';
-
   GoogleComputeRegionNetworkFirewallPolicyAssociation(
     super.localName, {
     required TfArg<String> name,
@@ -45,6 +42,9 @@ final class GoogleComputeRegionNetworkFirewallPolicyAssociation
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_compute_region_network_firewall_policy_association';
 
   @override
   Set<String> get sensitiveFields =>

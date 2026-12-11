@@ -114,8 +114,6 @@ extension type const ZeroTrustCasbFindingTypeSeverity._(TfArg<String> _)
 ///
 /// - `CASB Read` - `CASB Write` - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustCasbFindingType extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_casb_finding_type';
-
   CloudflareZeroTrustCasbFindingType(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -145,6 +143,8 @@ final class CloudflareZeroTrustCasbFindingType extends Resource {
            'severity': severity,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_casb_finding_type';
 
   @override
   Set<String> get sensitiveFields =>

@@ -79,8 +79,6 @@ extension type const AppconfigConfigurationProfileValidatorType._(
 
 /// Factory wrapper for `aws_appconfig_configuration_profile`.
 final class AwsAppconfigConfigurationProfile extends Resource {
-  static const String tfType = 'aws_appconfig_configuration_profile';
-
   AwsAppconfigConfigurationProfile(
     super.localName, {
     required TfArg<String> applicationId,
@@ -115,6 +113,8 @@ final class AwsAppconfigConfigurationProfile extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_appconfig_configuration_profile';
 
   @override
   Set<String> get sensitiveFields => _awsAppconfigConfigurationProfileSensitive;

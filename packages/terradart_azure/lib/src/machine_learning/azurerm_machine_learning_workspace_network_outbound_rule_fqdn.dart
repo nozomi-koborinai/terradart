@@ -9,9 +9,6 @@ _azurermMachineLearningWorkspaceNetworkOutboundRuleFqdnSensitive = <String>{};
 /// Factory wrapper for `azurerm_machine_learning_workspace_network_outbound_rule_fqdn`.
 final class AzurermMachineLearningWorkspaceNetworkOutboundRuleFqdn
     extends Resource {
-  static const String tfType =
-      'azurerm_machine_learning_workspace_network_outbound_rule_fqdn';
-
   AzurermMachineLearningWorkspaceNetworkOutboundRuleFqdn(
     super.localName, {
     required TfArg<String> destinationFqdn,
@@ -29,6 +26,9 @@ final class AzurermMachineLearningWorkspaceNetworkOutboundRuleFqdn
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_machine_learning_workspace_network_outbound_rule_fqdn';
 
   @override
   Set<String> get sensitiveFields =>

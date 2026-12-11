@@ -39,8 +39,6 @@ final class DataCatalogEntryGroupIamMemberCondition {
 /// Additive IAM grant on a [GoogleDataCatalogEntryGroup]. Prefer this over
 /// binding/policy when adding one (`role`, `member`) tuple.
 final class GoogleDataCatalogEntryGroupIamMember extends Resource {
-  static const String tfType = 'google_data_catalog_entry_group_iam_member';
-
   GoogleDataCatalogEntryGroupIamMember(
     super.localName, {
     required RefTo<GoogleDataCatalogEntryGroup> entryGroup,
@@ -65,6 +63,8 @@ final class GoogleDataCatalogEntryGroupIamMember extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_data_catalog_entry_group_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

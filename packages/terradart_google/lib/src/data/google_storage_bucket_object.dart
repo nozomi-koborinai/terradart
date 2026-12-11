@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../storage/google_storage_bucket_object.dart';
+
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
+import '../storage/google_storage_bucket_object.dart';
 
 /// Sensitive field paths for `google_storage_bucket_object`.
 const Set<String> _googleStorageBucketObjectSensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _googleStorageBucketObjectSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleStorageBucketObject extends Data {
-  static const String tfType = 'google_storage_bucket_object';
-
   DataGoogleStorageBucketObject(
     super.localName, {
     RefTo<GoogleStorageBucket>? bucket,
@@ -26,13 +25,15 @@ final class DataGoogleStorageBucketObject extends Data {
          argMap: {'bucket': ?bucket?.encodeAs('name'), 'name': ?name},
        );
 
+  static const String tfType = 'google_storage_bucket_object';
+
   @override
   Set<String> get sensitiveFields => _googleStorageBucketObjectSensitive;
 
   /// A reference to the `google_storage_bucket_object` this data source reads, for
   /// arguments typed `RefTo<GoogleStorageBucketObject>`.
   RefTo<GoogleStorageBucketObject> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleStorageBucketObject>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

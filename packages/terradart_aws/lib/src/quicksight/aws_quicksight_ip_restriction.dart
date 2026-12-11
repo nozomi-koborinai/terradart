@@ -7,8 +7,6 @@ const Set<String> _awsQuicksightIpRestrictionSensitive = <String>{};
 
 /// Factory wrapper for `aws_quicksight_ip_restriction`.
 final class AwsQuicksightIpRestriction extends Resource {
-  static const String tfType = 'aws_quicksight_ip_restriction';
-
   AwsQuicksightIpRestriction(
     super.localName, {
     TfArg<String>? awsAccountId,
@@ -33,6 +31,8 @@ final class AwsQuicksightIpRestriction extends Resource {
            'vpc_id_restriction_rule_map': ?vpcIdRestrictionRuleMap,
          },
        );
+
+  static const String tfType = 'aws_quicksight_ip_restriction';
 
   @override
   Set<String> get sensitiveFields => _awsQuicksightIpRestrictionSensitive;

@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../flagship/cloudflare_flagship_flag.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../flagship/cloudflare_flagship_flag.dart';
 
 /// Sensitive field paths for `cloudflare_flagship_flag`.
 const Set<String> _cloudflareFlagshipFlagSensitive = <String>{};
@@ -26,8 +27,6 @@ final class DataFlagshipFlagFilter {
 ///
 /// - `Flagship Read`
 final class DataCloudflareFlagshipFlag extends Data {
-  static const String tfType = 'cloudflare_flagship_flag';
-
   DataCloudflareFlagshipFlag(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -47,13 +46,14 @@ final class DataCloudflareFlagshipFlag extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_flagship_flag';
+
   @override
   Set<String> get sensitiveFields => _cloudflareFlagshipFlagSensitive;
 
   /// A reference to the `cloudflare_flagship_flag` this data source reads, for
   /// arguments typed `RefTo<CloudflareFlagshipFlag>`.
-  RefTo<CloudflareFlagshipFlag> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareFlagshipFlag> get ref => refAs<CloudflareFlagshipFlag>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

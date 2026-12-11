@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../observability/google_observability_folder_settings.dart';
 
 /// Sensitive field paths for `google_observability_folder_settings`.
@@ -11,8 +12,6 @@ const Set<String> _googleObservabilityFolderSettingsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleObservabilityFolderSettings extends Data {
-  static const String tfType = 'google_observability_folder_settings';
-
   DataGoogleObservabilityFolderSettings(
     super.localName, {
     required TfArg<String> folder,
@@ -25,6 +24,8 @@ final class DataGoogleObservabilityFolderSettings extends Data {
          argMap: {'folder': folder, 'location': location},
        );
 
+  static const String tfType = 'google_observability_folder_settings';
+
   @override
   Set<String> get sensitiveFields =>
       _googleObservabilityFolderSettingsSensitive;
@@ -32,7 +33,7 @@ final class DataGoogleObservabilityFolderSettings extends Data {
   /// A reference to the `google_observability_folder_settings` this data source reads, for
   /// arguments typed `RefTo<GoogleObservabilityFolderSettings>`.
   RefTo<GoogleObservabilityFolderSettings> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleObservabilityFolderSettings>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

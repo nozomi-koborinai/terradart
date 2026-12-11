@@ -5,6 +5,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/managed/google_managed_kafka_acl.dart'
     show
         GoogleManagedKafkaAcl,

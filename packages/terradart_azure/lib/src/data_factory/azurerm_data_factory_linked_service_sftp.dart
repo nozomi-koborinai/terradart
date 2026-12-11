@@ -387,8 +387,6 @@ final class DataFactoryLinkedServiceSftpKeyVaultPrivateKeyPassphrase {
 /// Manages a Linked Service (connection) between an SFTP Server and Azure Data
 /// Factory.
 final class AzurermDataFactoryLinkedServiceSftp extends Resource {
-  static const String tfType = 'azurerm_data_factory_linked_service_sftp';
-
   AzurermDataFactoryLinkedServiceSftp(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -432,6 +430,8 @@ final class AzurermDataFactoryLinkedServiceSftp extends Resource {
            'username': username,
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_linked_service_sftp';
 
   @override
   Set<String> get sensitiveFields =>

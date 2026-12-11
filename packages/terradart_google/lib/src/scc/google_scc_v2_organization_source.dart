@@ -18,8 +18,6 @@ const Set<String> _googleSccV2OrganizationSourceSensitive = <String>{};
 /// Needs an organization / folder / external artifact that
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleSccV2OrganizationSource extends Resource {
-  static const String tfType = 'google_scc_v2_organization_source';
-
   GoogleSccV2OrganizationSource(
     super.localName, {
     TfArg<String>? description,
@@ -37,6 +35,8 @@ final class GoogleSccV2OrganizationSource extends Resource {
            'organization': organization,
          },
        );
+
+  static const String tfType = 'google_scc_v2_organization_source';
 
   @override
   Set<String> get sensitiveFields => _googleSccV2OrganizationSourceSensitive;

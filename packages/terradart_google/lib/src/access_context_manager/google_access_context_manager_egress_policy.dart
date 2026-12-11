@@ -19,8 +19,6 @@ const Set<String> _googleAccessContextManagerEgressPolicySensitive = <String>{};
 /// Needs an organization / folder / external artifact that
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleAccessContextManagerEgressPolicy extends Resource {
-  static const String tfType = 'google_access_context_manager_egress_policy';
-
   GoogleAccessContextManagerEgressPolicy(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -38,6 +36,8 @@ final class GoogleAccessContextManagerEgressPolicy extends Resource {
            'resource': resource,
          },
        );
+
+  static const String tfType = 'google_access_context_manager_egress_policy';
 
   @override
   Set<String> get sensitiveFields =>

@@ -9,8 +9,6 @@ const Set<String> _awsPinpointEmailChannelSensitive = <String>{};
 
 /// Factory wrapper for `aws_pinpoint_email_channel`.
 final class AwsPinpointEmailChannel extends Resource {
-  static const String tfType = 'aws_pinpoint_email_channel';
-
   AwsPinpointEmailChannel(
     super.localName, {
     required TfArg<String> applicationId,
@@ -38,6 +36,8 @@ final class AwsPinpointEmailChannel extends Resource {
            'role_arn': ?roleArn?.encodeAs('arn'),
          },
        );
+
+  static const String tfType = 'aws_pinpoint_email_channel';
 
   @override
   Set<String> get sensitiveFields => _awsPinpointEmailChannelSensitive;

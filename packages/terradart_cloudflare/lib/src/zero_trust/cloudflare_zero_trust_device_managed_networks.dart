@@ -49,8 +49,6 @@ final class ZeroTrustDeviceManagedNetworksConfig {
 ///
 /// - `Zero Trust Write`
 final class CloudflareZeroTrustDeviceManagedNetworks extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_device_managed_networks';
-
   CloudflareZeroTrustDeviceManagedNetworks(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -70,6 +68,8 @@ final class CloudflareZeroTrustDeviceManagedNetworks extends Resource {
            'config': TfArg.literal(config.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_device_managed_networks';
 
   @override
   Set<String> get sensitiveFields =>

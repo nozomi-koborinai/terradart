@@ -25,8 +25,6 @@ final class IvschatRoomMessageReviewHandler {
 
 /// Factory wrapper for `aws_ivschat_room`.
 final class AwsIvschatRoom extends Resource {
-  static const String tfType = 'aws_ivschat_room';
-
   AwsIvschatRoom(
     super.localName, {
     TfArg<List<String>>? loggingConfigurationIdentifiers,
@@ -56,6 +54,8 @@ final class AwsIvschatRoom extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_ivschat_room';
 
   @override
   Set<String> get sensitiveFields => _awsIvschatRoomSensitive;

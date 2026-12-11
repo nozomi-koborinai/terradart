@@ -104,8 +104,6 @@ final class VectorSearchDataObjectSparse {
 /// ingest. Enable `vectorsearch.googleapis.com` via [GoogleProjectService]
 /// before apply.
 final class GoogleVectorSearchDataObject extends Resource {
-  static const String tfType = 'google_vector_search_data_object';
-
   GoogleVectorSearchDataObject(
     super.localName, {
     required TfArg<String> location,
@@ -134,6 +132,8 @@ final class GoogleVectorSearchDataObject extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_vector_search_data_object';
 
   @override
   Set<String> get sensitiveFields => _googleVectorSearchDataObjectSensitive;

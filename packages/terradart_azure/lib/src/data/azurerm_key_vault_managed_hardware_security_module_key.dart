@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../key_vault/azurerm_key_vault_managed_hardware_security_module_key.dart';
 
 /// Sensitive field paths for `azurerm_key_vault_managed_hardware_security_module_key`.
@@ -9,9 +10,6 @@ const Set<String> _azurermKeyVaultManagedHardwareSecurityModuleKeySensitive =
 
 /// Factory wrapper for `azurerm_key_vault_managed_hardware_security_module_key`.
 final class DataAzurermKeyVaultManagedHardwareSecurityModuleKey extends Data {
-  static const String tfType =
-      'azurerm_key_vault_managed_hardware_security_module_key';
-
   DataAzurermKeyVaultManagedHardwareSecurityModuleKey(
     super.localName, {
     required TfArg<String> managedHsmId,
@@ -24,6 +22,9 @@ final class DataAzurermKeyVaultManagedHardwareSecurityModuleKey extends Data {
          argMap: {'managed_hsm_id': managedHsmId, 'name': name},
        );
 
+  static const String tfType =
+      'azurerm_key_vault_managed_hardware_security_module_key';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermKeyVaultManagedHardwareSecurityModuleKeySensitive;
@@ -31,7 +32,7 @@ final class DataAzurermKeyVaultManagedHardwareSecurityModuleKey extends Data {
   /// A reference to the `azurerm_key_vault_managed_hardware_security_module_key` this data source reads, for
   /// arguments typed `RefTo<AzurermKeyVaultManagedHardwareSecurityModuleKey>`.
   RefTo<AzurermKeyVaultManagedHardwareSecurityModuleKey> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermKeyVaultManagedHardwareSecurityModuleKey>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

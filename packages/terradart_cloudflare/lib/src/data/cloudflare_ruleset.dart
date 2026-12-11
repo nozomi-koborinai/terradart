@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../rules/cloudflare_ruleset.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../rules/cloudflare_ruleset.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_ruleset`.
@@ -10,8 +11,6 @@ const Set<String> _cloudflareRulesetSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_ruleset`.
 final class DataCloudflareRuleset extends Data {
-  static const String tfType = 'cloudflare_ruleset';
-
   DataCloudflareRuleset(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -31,13 +30,14 @@ final class DataCloudflareRuleset extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_ruleset';
+
   @override
   Set<String> get sensitiveFields => _cloudflareRulesetSensitive;
 
   /// A reference to the `cloudflare_ruleset` this data source reads, for
   /// arguments typed `RefTo<CloudflareRuleset>`.
-  RefTo<CloudflareRuleset> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareRuleset> get ref => refAs<CloudflareRuleset>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

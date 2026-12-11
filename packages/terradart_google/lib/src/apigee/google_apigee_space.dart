@@ -17,8 +17,6 @@ const Set<String> _googleApigeeSpaceSensitive = <String>{};
 /// **$1.025/h**). Debt-only on `terradart-validate`. **Never** wire into
 /// apply-smoke.
 final class GoogleApigeeSpace extends Resource {
-  static const String tfType = 'google_apigee_space';
-
   GoogleApigeeSpace(
     super.localName, {
     required TfArg<String> spaceId,
@@ -38,6 +36,8 @@ final class GoogleApigeeSpace extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_apigee_space';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeSpaceSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsDxLagSensitive = <String>{};
 
 /// Factory wrapper for `aws_dx_lag`.
 final class AwsDxLag extends Resource {
-  static const String tfType = 'aws_dx_lag';
-
   AwsDxLag(
     super.localName, {
     TfArg<String>? connectionId,
@@ -36,6 +34,8 @@ final class AwsDxLag extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_dx_lag';
 
   @override
   Set<String> get sensitiveFields => _awsDxLagSensitive;

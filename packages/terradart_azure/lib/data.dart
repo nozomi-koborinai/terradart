@@ -7,6 +7,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_aadb2c_directory.dart' show DataAzurermAadb2cDirectory;
 export 'src/data/azurerm_active_directory_domain_service.dart'
     show DataAzurermActiveDirectoryDomainService;

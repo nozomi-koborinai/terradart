@@ -9,8 +9,6 @@ const Set<String> _azurermSecurityCenterContactSensitive = <String>{};
 ///
 /// Manages the subscription's Security Center Contact.
 final class AzurermSecurityCenterContact extends Resource {
-  static const String tfType = 'azurerm_security_center_contact';
-
   AzurermSecurityCenterContact(
     super.localName, {
     required TfArg<bool> alertNotifications,
@@ -32,6 +30,8 @@ final class AzurermSecurityCenterContact extends Resource {
            'phone': ?phone,
          },
        );
+
+  static const String tfType = 'azurerm_security_center_contact';
 
   @override
   Set<String> get sensitiveFields => _azurermSecurityCenterContactSensitive;

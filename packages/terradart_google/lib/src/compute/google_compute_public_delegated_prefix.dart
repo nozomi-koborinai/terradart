@@ -52,8 +52,6 @@ extension type const ComputePublicDelegatedPrefixMode._(TfArg<String> _)
 /// Needs an organization / folder / external artifact that
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleComputePublicDelegatedPrefix extends Resource {
-  static const String tfType = 'google_compute_public_delegated_prefix';
-
   GoogleComputePublicDelegatedPrefix(
     super.localName, {
     TfArg<num>? allocatablePrefixLength,
@@ -85,6 +83,8 @@ final class GoogleComputePublicDelegatedPrefix extends Resource {
            'region': region,
          },
        );
+
+  static const String tfType = 'google_compute_public_delegated_prefix';
 
   @override
   Set<String> get sensitiveFields =>

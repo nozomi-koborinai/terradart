@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_servicecatalogappregistry_application.dart'
     show DataAwsServicecatalogappregistryApplication;
 export 'src/data/aws_servicecatalogappregistry_attribute_group.dart'

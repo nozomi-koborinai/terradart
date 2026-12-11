@@ -10,8 +10,6 @@ const Set<String> _googleCloudIdentityGroupMembershipsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleCloudIdentityGroupMemberships extends Data {
-  static const String tfType = 'google_cloud_identity_group_memberships';
-
   DataGoogleCloudIdentityGroupMemberships(
     super.localName, {
     required TfArg<String> group,
@@ -19,6 +17,8 @@ final class DataGoogleCloudIdentityGroupMemberships extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'group': group});
+
+  static const String tfType = 'google_cloud_identity_group_memberships';
 
   @override
   Set<String> get sensitiveFields =>

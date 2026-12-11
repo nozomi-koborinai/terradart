@@ -7,8 +7,6 @@ const Set<String> _azurermOracleDbSystemShapesSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_oracle_db_system_shapes`.
 final class DataAzurermOracleDbSystemShapes extends Data {
-  static const String tfType = 'azurerm_oracle_db_system_shapes';
-
   DataAzurermOracleDbSystemShapes(
     super.localName, {
     required TfArg<String> location,
@@ -20,6 +18,8 @@ final class DataAzurermOracleDbSystemShapes extends Data {
          terraformType: tfType,
          argMap: {'location': location, 'zone': ?zone},
        );
+
+  static const String tfType = 'azurerm_oracle_db_system_shapes';
 
   @override
   Set<String> get sensitiveFields => _azurermOracleDbSystemShapesSensitive;

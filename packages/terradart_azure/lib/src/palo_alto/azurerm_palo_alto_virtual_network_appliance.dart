@@ -7,8 +7,6 @@ const Set<String> _azurermPaloAltoVirtualNetworkApplianceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_palo_alto_virtual_network_appliance`.
 final class AzurermPaloAltoVirtualNetworkAppliance extends Resource {
-  static const String tfType = 'azurerm_palo_alto_virtual_network_appliance';
-
   AzurermPaloAltoVirtualNetworkAppliance(
     super.localName, {
     required TfArg<String> name,
@@ -21,6 +19,8 @@ final class AzurermPaloAltoVirtualNetworkAppliance extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'virtual_hub_id': virtualHubId},
        );
+
+  static const String tfType = 'azurerm_palo_alto_virtual_network_appliance';
 
   @override
   Set<String> get sensitiveFields =>

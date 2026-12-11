@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../data_catalog/google_data_catalog_entry_group_iam_policy.dart';
 
 /// Sensitive field paths for `google_data_catalog_entry_group_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleDataCatalogEntryGroupIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleDataCatalogEntryGroupIamPolicy extends Data {
-  static const String tfType = 'google_data_catalog_entry_group_iam_policy';
-
   DataGoogleDataCatalogEntryGroupIamPolicy(
     super.localName, {
     required TfArg<String> entryGroup,
@@ -30,6 +29,8 @@ final class DataGoogleDataCatalogEntryGroupIamPolicy extends Data {
          },
        );
 
+  static const String tfType = 'google_data_catalog_entry_group_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleDataCatalogEntryGroupIamPolicySensitive;
@@ -37,7 +38,7 @@ final class DataGoogleDataCatalogEntryGroupIamPolicy extends Data {
   /// A reference to the `google_data_catalog_entry_group_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleDataCatalogEntryGroupIamPolicy>`.
   RefTo<GoogleDataCatalogEntryGroupIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleDataCatalogEntryGroupIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

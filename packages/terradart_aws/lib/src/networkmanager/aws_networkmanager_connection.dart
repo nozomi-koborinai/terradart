@@ -7,8 +7,6 @@ const Set<String> _awsNetworkmanagerConnectionSensitive = <String>{};
 
 /// Factory wrapper for `aws_networkmanager_connection`.
 final class AwsNetworkmanagerConnection extends Resource {
-  static const String tfType = 'aws_networkmanager_connection';
-
   AwsNetworkmanagerConnection(
     super.localName, {
     required TfArg<String> connectedDeviceId,
@@ -34,6 +32,8 @@ final class AwsNetworkmanagerConnection extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_networkmanager_connection';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkmanagerConnectionSensitive;

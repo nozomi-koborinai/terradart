@@ -23,8 +23,6 @@ const Set<String> _googleComputeHttpsHealthCheckSensitive = <String>{};
 /// `google_compute_https_health_check` surface still used by some target
 /// pools and older backends.
 final class GoogleComputeHttpsHealthCheck extends Resource {
-  static const String tfType = 'google_compute_https_health_check';
-
   GoogleComputeHttpsHealthCheck(
     super.localName, {
     required TfArg<String> name,
@@ -58,6 +56,8 @@ final class GoogleComputeHttpsHealthCheck extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_https_health_check';
 
   @override
   Set<String> get sensitiveFields => _googleComputeHttpsHealthCheckSensitive;

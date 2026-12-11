@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_zero_trust_resource_library_category`.
@@ -14,9 +15,6 @@ const Set<String> _cloudflareZeroTrustResourceLibraryCategorySensitive =
 /// - `Resource Library Read` - `Resource Library Write` - `Zero Trust Read` -
 /// `Zero Trust Write`
 final class DataCloudflareZeroTrustResourceLibraryCategory extends Data {
-  static const String tfType =
-      'cloudflare_zero_trust_resource_library_category';
-
   DataCloudflareZeroTrustResourceLibraryCategory(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -28,6 +26,9 @@ final class DataCloudflareZeroTrustResourceLibraryCategory extends Data {
          terraformType: tfType,
          argMap: {'account_id': accountId.encodeAs('id'), 'id': id},
        );
+
+  static const String tfType =
+      'cloudflare_zero_trust_resource_library_category';
 
   @override
   Set<String> get sensitiveFields =>

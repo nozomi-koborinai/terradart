@@ -9,8 +9,6 @@ const Set<String> _awsRdsIntegrationSensitive = <String>{};
 
 /// Factory wrapper for `aws_rds_integration`.
 final class AwsRdsIntegration extends Resource {
-  static const String tfType = 'aws_rds_integration';
-
   AwsRdsIntegration(
     super.localName, {
     TfArg<Map<String, String>>? additionalEncryptionContext,
@@ -38,6 +36,8 @@ final class AwsRdsIntegration extends Resource {
            'target_arn': targetArn,
          },
        );
+
+  static const String tfType = 'aws_rds_integration';
 
   @override
   Set<String> get sensitiveFields => _awsRdsIntegrationSensitive;

@@ -782,8 +782,6 @@ final class AiGatewayUsageEvents {
 /// - `AI Gateway Metadata Read` - `AI Gateway Read` - `AI Gateway Write` - `AI
 /// Search Index Engine` - `Auto Rag Write Run Engine`
 final class CloudflareAiGateway extends Resource {
-  static const String tfType = 'cloudflare_ai_gateway';
-
   CloudflareAiGateway(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -852,6 +850,8 @@ final class CloudflareAiGateway extends Resource {
            if (stripe != null) 'stripe': TfArg.literal(stripe.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_ai_gateway';
 
   @override
   Set<String> get sensitiveFields => _cloudflareAiGatewaySensitive;

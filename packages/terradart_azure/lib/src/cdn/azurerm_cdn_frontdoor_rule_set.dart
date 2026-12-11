@@ -9,8 +9,6 @@ const Set<String> _azurermCdnFrontdoorRuleSetSensitive = <String>{};
 ///
 /// Manages a Front Door (standard/premium) Rule Set.
 final class AzurermCdnFrontdoorRuleSet extends Resource {
-  static const String tfType = 'azurerm_cdn_frontdoor_rule_set';
-
   AzurermCdnFrontdoorRuleSet(
     super.localName, {
     required TfArg<String> cdnFrontdoorProfileId,
@@ -26,6 +24,8 @@ final class AzurermCdnFrontdoorRuleSet extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType = 'azurerm_cdn_frontdoor_rule_set';
 
   @override
   Set<String> get sensitiveFields => _azurermCdnFrontdoorRuleSetSensitive;

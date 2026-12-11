@@ -12,8 +12,6 @@ const Set<String> _azurermBotServiceAzureBotSensitive = <String>{
 
 /// Factory wrapper for `azurerm_bot_service_azure_bot`.
 final class AzurermBotServiceAzureBot extends Resource {
-  static const String tfType = 'azurerm_bot_service_azure_bot';
-
   AzurermBotServiceAzureBot(
     super.localName, {
     TfArg<String>? cmkKeyVaultKeyUrl,
@@ -68,6 +66,8 @@ final class AzurermBotServiceAzureBot extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_bot_service_azure_bot';
 
   @override
   Set<String> get sensitiveFields => _azurermBotServiceAzureBotSensitive;

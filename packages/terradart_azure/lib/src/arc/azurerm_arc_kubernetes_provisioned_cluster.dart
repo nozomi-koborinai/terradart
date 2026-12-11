@@ -46,8 +46,6 @@ final class ArcKubernetesProvisionedClusterIdentity {
 
 /// Factory wrapper for `azurerm_arc_kubernetes_provisioned_cluster`.
 final class AzurermArcKubernetesProvisionedCluster extends Resource {
-  static const String tfType = 'azurerm_arc_kubernetes_provisioned_cluster';
-
   AzurermArcKubernetesProvisionedCluster(
     super.localName, {
     TfArg<bool>? arcAgentAutoUpgradeEnabled,
@@ -78,6 +76,8 @@ final class AzurermArcKubernetesProvisionedCluster extends Resource {
            'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_arc_kubernetes_provisioned_cluster';
 
   @override
   Set<String> get sensitiveFields =>

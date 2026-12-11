@@ -91,8 +91,6 @@ extension type const DevTestVirtualNetworkTransportProtocol._(TfArg<String> _)
 ///
 /// Manages a Virtual Network within a DevTest Lab.
 final class AzurermDevTestVirtualNetwork extends Resource {
-  static const String tfType = 'azurerm_dev_test_virtual_network';
-
   AzurermDevTestVirtualNetwork(
     super.localName, {
     TfArg<String>? description,
@@ -116,6 +114,8 @@ final class AzurermDevTestVirtualNetwork extends Resource {
            if (subnet != null) 'subnet': TfArg.literal(subnet.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_dev_test_virtual_network';
 
   @override
   Set<String> get sensitiveFields => _azurermDevTestVirtualNetworkSensitive;

@@ -16,8 +16,6 @@ const Set<String> _googleArtifactRegistryRepositoryIamPolicySensitive =
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleArtifactRegistryRepositoryIamMember] for single-principal grants.
 final class GoogleArtifactRegistryRepositoryIamPolicy extends Resource {
-  static const String tfType = 'google_artifact_registry_repository_iam_policy';
-
   GoogleArtifactRegistryRepositoryIamPolicy(
     super.localName, {
     required RefTo<GoogleArtifactRegistryRepository> repository,
@@ -37,6 +35,8 @@ final class GoogleArtifactRegistryRepositoryIamPolicy extends Resource {
            'project': ?(project ?? repository.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_artifact_registry_repository_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

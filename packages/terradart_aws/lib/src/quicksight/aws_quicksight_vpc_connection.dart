@@ -11,8 +11,6 @@ const Set<String> _awsQuicksightVpcConnectionSensitive = <String>{};
 
 /// Factory wrapper for `aws_quicksight_vpc_connection`.
 final class AwsQuicksightVpcConnection extends Resource {
-  static const String tfType = 'aws_quicksight_vpc_connection';
-
   AwsQuicksightVpcConnection(
     super.localName, {
     TfArg<String>? awsAccountId,
@@ -42,6 +40,8 @@ final class AwsQuicksightVpcConnection extends Resource {
            'vpc_connection_id': vpcConnectionId,
          },
        );
+
+  static const String tfType = 'aws_quicksight_vpc_connection';
 
   @override
   Set<String> get sensitiveFields => _awsQuicksightVpcConnectionSensitive;

@@ -66,8 +66,6 @@ final class DevCenterCatalogGithub {
 
 /// Factory wrapper for `azurerm_dev_center_catalog`.
 final class AzurermDevCenterCatalog extends Resource {
-  static const String tfType = 'azurerm_dev_center_catalog';
-
   AzurermDevCenterCatalog(
     super.localName, {
     required TfArg<String> devCenterId,
@@ -91,6 +89,8 @@ final class AzurermDevCenterCatalog extends Resource {
              'catalog_github': TfArg.literal(catalogGithub.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_dev_center_catalog';
 
   @override
   Set<String> get sensitiveFields => _azurermDevCenterCatalogSensitive;

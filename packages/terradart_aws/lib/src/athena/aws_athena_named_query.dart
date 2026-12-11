@@ -7,8 +7,6 @@ const Set<String> _awsAthenaNamedQuerySensitive = <String>{};
 
 /// Factory wrapper for `aws_athena_named_query`.
 final class AwsAthenaNamedQuery extends Resource {
-  static const String tfType = 'aws_athena_named_query';
-
   AwsAthenaNamedQuery(
     super.localName, {
     required TfArg<String> database,
@@ -32,6 +30,8 @@ final class AwsAthenaNamedQuery extends Resource {
            'workgroup': ?workgroup,
          },
        );
+
+  static const String tfType = 'aws_athena_named_query';
 
   @override
   Set<String> get sensitiveFields => _awsAthenaNamedQuerySensitive;

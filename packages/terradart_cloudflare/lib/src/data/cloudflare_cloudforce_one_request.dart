@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../cloudforce_one/cloudflare_cloudforce_one_request.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../cloudforce_one/cloudflare_cloudforce_one_request.dart';
 
 /// Sensitive field paths for `cloudflare_cloudforce_one_request`.
 const Set<String> _cloudflareCloudforceOneRequestSensitive = <String>{};
@@ -120,8 +121,6 @@ extension type const DataCloudforceOneRequestFilterStatus._(TfArg<String> _)
 ///
 /// - `Cloudforce One Read` - `Cloudforce One Write`
 final class DataCloudflareCloudforceOneRequest extends Data {
-  static const String tfType = 'cloudflare_cloudforce_one_request';
-
   DataCloudflareCloudforceOneRequest(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -139,13 +138,15 @@ final class DataCloudflareCloudforceOneRequest extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_cloudforce_one_request';
+
   @override
   Set<String> get sensitiveFields => _cloudflareCloudforceOneRequestSensitive;
 
   /// A reference to the `cloudflare_cloudforce_one_request` this data source reads, for
   /// arguments typed `RefTo<CloudflareCloudforceOneRequest>`.
   RefTo<CloudflareCloudforceOneRequest> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareCloudforceOneRequest>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

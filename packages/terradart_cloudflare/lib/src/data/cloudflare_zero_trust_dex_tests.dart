@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_zero_trust_dex_tests`.
@@ -30,8 +31,6 @@ extension type const DataZeroTrustDexTestsKind._(TfArg<String> _)
 /// - `Cloudflare DEX Read` - `Cloudflare DEX Write` - `Zero Trust Read` - `Zero
 /// Trust Report`
 final class DataCloudflareZeroTrustDexTests extends Data {
-  static const String tfType = 'cloudflare_zero_trust_dex_tests';
-
   DataCloudflareZeroTrustDexTests(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -50,6 +49,8 @@ final class DataCloudflareZeroTrustDexTests extends Data {
            'test_name': ?testName,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_dex_tests';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustDexTestsSensitive;

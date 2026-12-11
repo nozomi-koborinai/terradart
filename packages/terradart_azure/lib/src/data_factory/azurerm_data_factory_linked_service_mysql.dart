@@ -34,8 +34,6 @@ extension type const DataFactoryLinkedServiceMysqlDriverVersion._(
 ///
 /// Manages a Linked Service (connection) between MySQL and Azure Data Factory.
 final class AzurermDataFactoryLinkedServiceMysql extends Resource {
-  static const String tfType = 'azurerm_data_factory_linked_service_mysql';
-
   AzurermDataFactoryLinkedServiceMysql(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -65,6 +63,8 @@ final class AzurermDataFactoryLinkedServiceMysql extends Resource {
            'parameters': ?parameters,
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_linked_service_mysql';
 
   @override
   Set<String> get sensitiveFields =>

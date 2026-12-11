@@ -7,8 +7,6 @@ const Set<String> _awsDynamodbTagSensitive = <String>{};
 
 /// Factory wrapper for `aws_dynamodb_tag`.
 final class AwsDynamodbTag extends Resource {
-  static const String tfType = 'aws_dynamodb_tag';
-
   AwsDynamodbTag(
     super.localName, {
     required TfArg<String> key,
@@ -28,6 +26,8 @@ final class AwsDynamodbTag extends Resource {
            'value': value,
          },
        );
+
+  static const String tfType = 'aws_dynamodb_tag';
 
   @override
   Set<String> get sensitiveFields => _awsDynamodbTagSensitive;

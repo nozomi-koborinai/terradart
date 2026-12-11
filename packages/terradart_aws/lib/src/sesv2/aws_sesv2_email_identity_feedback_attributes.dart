@@ -8,8 +8,6 @@ const Set<String> _awsSesv2EmailIdentityFeedbackAttributesSensitive =
 
 /// Factory wrapper for `aws_sesv2_email_identity_feedback_attributes`.
 final class AwsSesv2EmailIdentityFeedbackAttributes extends Resource {
-  static const String tfType = 'aws_sesv2_email_identity_feedback_attributes';
-
   AwsSesv2EmailIdentityFeedbackAttributes(
     super.localName, {
     TfArg<bool>? emailForwardingEnabled,
@@ -27,6 +25,8 @@ final class AwsSesv2EmailIdentityFeedbackAttributes extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_sesv2_email_identity_feedback_attributes';
 
   @override
   Set<String> get sensitiveFields =>

@@ -563,8 +563,6 @@ final class NetworkServicesHttpRouteQueryParameters {
 /// until workloads join the mesh; do not attach a
 /// [GoogleNetworkServicesGateway] in apply-smoke (SWG is $1.25/h).
 final class GoogleNetworkServicesHttpRoute extends Resource {
-  static const String tfType = 'google_network_services_http_route';
-
   GoogleNetworkServicesHttpRoute(
     super.localName, {
     required TfArg<String> name,
@@ -594,6 +592,8 @@ final class GoogleNetworkServicesHttpRoute extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_services_http_route';
 
   @override
   Set<String> get sensitiveFields => _googleNetworkServicesHttpRouteSensitive;

@@ -57,8 +57,6 @@ final class GlobalacceleratorAcceleratorAttributes {
 
 /// Factory wrapper for `aws_globalaccelerator_accelerator`.
 final class AwsGlobalacceleratorAccelerator extends Resource {
-  static const String tfType = 'aws_globalaccelerator_accelerator';
-
   AwsGlobalacceleratorAccelerator(
     super.localName, {
     TfArg<bool>? enabled,
@@ -83,6 +81,8 @@ final class AwsGlobalacceleratorAccelerator extends Resource {
              'attributes': TfArg.literal(attributes.encode()),
          },
        );
+
+  static const String tfType = 'aws_globalaccelerator_accelerator';
 
   @override
   Set<String> get sensitiveFields => _awsGlobalacceleratorAcceleratorSensitive;

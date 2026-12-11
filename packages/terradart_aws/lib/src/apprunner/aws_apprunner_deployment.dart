@@ -7,8 +7,6 @@ const Set<String> _awsApprunnerDeploymentSensitive = <String>{};
 
 /// Factory wrapper for `aws_apprunner_deployment`.
 final class AwsApprunnerDeployment extends Resource {
-  static const String tfType = 'aws_apprunner_deployment';
-
   AwsApprunnerDeployment(
     super.localName, {
     TfArg<String>? region,
@@ -21,6 +19,8 @@ final class AwsApprunnerDeployment extends Resource {
          terraformType: tfType,
          argMap: {'region': ?region, 'service_arn': serviceArn},
        );
+
+  static const String tfType = 'aws_apprunner_deployment';
 
   @override
   Set<String> get sensitiveFields => _awsApprunnerDeploymentSensitive;

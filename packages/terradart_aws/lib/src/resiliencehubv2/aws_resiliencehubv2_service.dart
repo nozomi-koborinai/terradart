@@ -96,8 +96,6 @@ final class Resiliencehubv2ServiceCrossAccountRole {
 
 /// Factory wrapper for `aws_resiliencehubv2_service`.
 final class AwsResiliencehubv2Service extends Resource {
-  static const String tfType = 'aws_resiliencehubv2_service';
-
   AwsResiliencehubv2Service(
     super.localName, {
     Resiliencehubv2ServiceDependencyDiscovery? dependencyDiscovery,
@@ -135,6 +133,8 @@ final class AwsResiliencehubv2Service extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_resiliencehubv2_service';
 
   @override
   Set<String> get sensitiveFields => _awsResiliencehubv2ServiceSensitive;

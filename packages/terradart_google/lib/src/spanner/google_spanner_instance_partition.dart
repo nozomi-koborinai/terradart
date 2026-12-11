@@ -208,8 +208,6 @@ final class SpannerInstancePartitionAutoscalingTargets {
 /// Provide exactly one of [nodeCount], [processingUnits], or
 /// [autoscalingConfig].
 final class GoogleSpannerInstancePartition extends Resource {
-  static const String tfType = 'google_spanner_instance_partition';
-
   GoogleSpannerInstancePartition(
     super.localName, {
     required TfArg<String> name,
@@ -235,6 +233,8 @@ final class GoogleSpannerInstancePartition extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_spanner_instance_partition';
 
   @override
   Set<String> get sensitiveFields => _googleSpannerInstancePartitionSensitive;

@@ -28,8 +28,6 @@ final class DataEc2LocalGatewayRouteTablesFilter {
 
 /// Factory wrapper for `aws_ec2_local_gateway_route_tables`.
 final class DataAwsEc2LocalGatewayRouteTables extends Data {
-  static const String tfType = 'aws_ec2_local_gateway_route_tables';
-
   DataAwsEc2LocalGatewayRouteTables(
     super.localName, {
     TfArg<String>? region,
@@ -47,6 +45,8 @@ final class DataAwsEc2LocalGatewayRouteTables extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ec2_local_gateway_route_tables';
 
   @override
   Set<String> get sensitiveFields => _awsEc2LocalGatewayRouteTablesSensitive;

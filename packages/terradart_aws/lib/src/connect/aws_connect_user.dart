@@ -78,8 +78,6 @@ extension type const ConnectUserPhoneType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_connect_user`.
 final class AwsConnectUser extends Resource {
-  static const String tfType = 'aws_connect_user';
-
   AwsConnectUser(
     super.localName, {
     TfArg<String>? directoryUserId,
@@ -114,6 +112,8 @@ final class AwsConnectUser extends Resource {
            'phone_config': TfArg.literal(phoneConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_connect_user';
 
   @override
   Set<String> get sensitiveFields => _awsConnectUserSensitive;

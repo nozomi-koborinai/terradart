@@ -2,7 +2,6 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show GoogleVertexAiFeatureOnlineStoreFeatureview, IamPrincipal;
 
@@ -37,9 +36,6 @@ final class VertexAiFeatureOnlineStoreFeatureviewIamMemberCondition {
 /// Factory wrapper for `google_vertex_ai_feature_online_store_featureview_iam_member`.
 final class GoogleVertexAiFeatureOnlineStoreFeatureviewIamMember
     extends Resource {
-  static const String tfType =
-      'google_vertex_ai_feature_online_store_featureview_iam_member';
-
   GoogleVertexAiFeatureOnlineStoreFeatureviewIamMember(
     super.localName, {
     TfArg<String>? featureOnlineStore,
@@ -68,6 +64,9 @@ final class GoogleVertexAiFeatureOnlineStoreFeatureviewIamMember
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType =
+      'google_vertex_ai_feature_online_store_featureview_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

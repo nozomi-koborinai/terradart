@@ -42,8 +42,6 @@ extension type const IvsChannelType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ivs_channel`.
 final class AwsIvsChannel extends Resource {
-  static const String tfType = 'aws_ivs_channel';
-
   AwsIvsChannel(
     super.localName, {
     TfArg<bool>? authorized,
@@ -69,6 +67,8 @@ final class AwsIvsChannel extends Resource {
            'type': ?type,
          },
        );
+
+  static const String tfType = 'aws_ivs_channel';
 
   @override
   Set<String> get sensitiveFields => _awsIvsChannelSensitive;

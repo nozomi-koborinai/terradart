@@ -22,8 +22,6 @@ const Set<String> _googleApigeeApiSensitive = <String>{};
 /// Enable `apigee.googleapis.com` before apply. [configBundle] is a local
 /// zip path Terraform uploads.
 final class GoogleApigeeApi extends Resource {
-  static const String tfType = 'google_apigee_api';
-
   GoogleApigeeApi(
     super.localName, {
     required TfArg<String> name,
@@ -45,6 +43,8 @@ final class GoogleApigeeApi extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_apigee_api';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeApiSensitive;

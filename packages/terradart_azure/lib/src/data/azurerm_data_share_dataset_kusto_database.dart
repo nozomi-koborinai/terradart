@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../data_share/azurerm_data_share_dataset_kusto_database.dart';
 
 /// Sensitive field paths for `azurerm_data_share_dataset_kusto_database`.
@@ -11,8 +12,6 @@ const Set<String> _azurermDataShareDatasetKustoDatabaseSensitive = <String>{};
 /// Use this data source to access information about an existing Data Share
 /// Kusto Database Dataset.
 final class DataAzurermDataShareDatasetKustoDatabase extends Data {
-  static const String tfType = 'azurerm_data_share_dataset_kusto_database';
-
   DataAzurermDataShareDatasetKustoDatabase(
     super.localName, {
     required TfArg<String> name,
@@ -25,6 +24,8 @@ final class DataAzurermDataShareDatasetKustoDatabase extends Data {
          argMap: {'name': name, 'share_id': shareId},
        );
 
+  static const String tfType = 'azurerm_data_share_dataset_kusto_database';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermDataShareDatasetKustoDatabaseSensitive;
@@ -32,7 +33,7 @@ final class DataAzurermDataShareDatasetKustoDatabase extends Data {
   /// A reference to the `azurerm_data_share_dataset_kusto_database` this data source reads, for
   /// arguments typed `RefTo<AzurermDataShareDatasetKustoDatabase>`.
   RefTo<AzurermDataShareDatasetKustoDatabase> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermDataShareDatasetKustoDatabase>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

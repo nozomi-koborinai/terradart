@@ -32,8 +32,6 @@ final class EcsClusterCapacityProvidersDefaultCapacityProviderStrategy {
 
 /// Factory wrapper for `aws_ecs_cluster_capacity_providers`.
 final class AwsEcsClusterCapacityProviders extends Resource {
-  static const String tfType = 'aws_ecs_cluster_capacity_providers';
-
   AwsEcsClusterCapacityProviders(
     super.localName, {
     TfArg<List<String>>? capacityProviders,
@@ -57,6 +55,8 @@ final class AwsEcsClusterCapacityProviders extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_ecs_cluster_capacity_providers';
 
   @override
   Set<String> get sensitiveFields => _awsEcsClusterCapacityProvidersSensitive;

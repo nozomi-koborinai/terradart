@@ -491,8 +491,6 @@ final class DiscoveryEngineWidgetConfigSearchAddonSpec {
 /// `exclude_delete: true` so Terraform cannot destroy them. **Never**
 /// wire into apply-smoke.
 final class GoogleDiscoveryEngineWidgetConfig extends Resource {
-  static const String tfType = 'google_discovery_engine_widget_config';
-
   GoogleDiscoveryEngineWidgetConfig(
     super.localName, {
     required DiscoveryEngineWidgetConfigLocation location,
@@ -526,6 +524,8 @@ final class GoogleDiscoveryEngineWidgetConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_discovery_engine_widget_config';
 
   @override
   Set<String> get sensitiveFields =>

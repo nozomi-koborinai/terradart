@@ -20,8 +20,6 @@ final class IotBillingGroupProperties {
 
 /// Factory wrapper for `aws_iot_billing_group`.
 final class AwsIotBillingGroup extends Resource {
-  static const String tfType = 'aws_iot_billing_group';
-
   AwsIotBillingGroup(
     super.localName, {
     required TfArg<String> name,
@@ -44,6 +42,8 @@ final class AwsIotBillingGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_iot_billing_group';
 
   @override
   Set<String> get sensitiveFields => _awsIotBillingGroupSensitive;

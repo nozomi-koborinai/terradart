@@ -28,8 +28,6 @@ final class AppautoscalingScheduledActionScalableTargetAction {
 
 /// Factory wrapper for `aws_appautoscaling_scheduled_action`.
 final class AwsAppautoscalingScheduledAction extends Resource {
-  static const String tfType = 'aws_appautoscaling_scheduled_action';
-
   AwsAppautoscalingScheduledAction(
     super.localName, {
     TfArg<String>? endTime,
@@ -64,6 +62,8 @@ final class AwsAppautoscalingScheduledAction extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'aws_appautoscaling_scheduled_action';
 
   @override
   Set<String> get sensitiveFields => _awsAppautoscalingScheduledActionSensitive;

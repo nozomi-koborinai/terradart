@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../bedrock/aws_bedrock_inference_profile.dart';
 
 /// Sensitive field paths for `aws_bedrock_inference_profile`.
@@ -8,8 +9,6 @@ const Set<String> _awsBedrockInferenceProfileSensitive = <String>{};
 
 /// Factory wrapper for `aws_bedrock_inference_profile`.
 final class DataAwsBedrockInferenceProfile extends Data {
-  static const String tfType = 'aws_bedrock_inference_profile';
-
   DataAwsBedrockInferenceProfile(
     super.localName, {
     required TfArg<String> inferenceProfileId,
@@ -25,13 +24,15 @@ final class DataAwsBedrockInferenceProfile extends Data {
          },
        );
 
+  static const String tfType = 'aws_bedrock_inference_profile';
+
   @override
   Set<String> get sensitiveFields => _awsBedrockInferenceProfileSensitive;
 
   /// A reference to the `aws_bedrock_inference_profile` this data source reads, for
   /// arguments typed `RefTo<AwsBedrockInferenceProfile>`.
   RefTo<AwsBedrockInferenceProfile> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsBedrockInferenceProfile>();
 
   /// Reference to `created_at` attribute.
   TfRef<String> get createdAt => TfRef.attribute<String>(this, 'created_at');

@@ -30,8 +30,6 @@ extension type const SesDomainMailFromBehaviorOnMxFailure._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ses_domain_mail_from`.
 final class AwsSesDomainMailFrom extends Resource {
-  static const String tfType = 'aws_ses_domain_mail_from';
-
   AwsSesDomainMailFrom(
     super.localName, {
     SesDomainMailFromBehaviorOnMxFailure? behaviorOnMxFailure,
@@ -51,6 +49,8 @@ final class AwsSesDomainMailFrom extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_ses_domain_mail_from';
 
   @override
   Set<String> get sensitiveFields => _awsSesDomainMailFromSensitive;

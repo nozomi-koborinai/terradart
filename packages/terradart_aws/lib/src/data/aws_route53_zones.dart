@@ -7,14 +7,14 @@ const Set<String> _awsRoute53ZonesSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53_zones`.
 final class DataAwsRoute53Zones extends Data {
-  static const String tfType = 'aws_route53_zones';
-
   DataAwsRoute53Zones(
     super.localName, {
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {});
+
+  static const String tfType = 'aws_route53_zones';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53ZonesSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dns/azurerm_dns_txt_record.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermDnsTxtRecordSensitive = <String>{};
 /// Use this data source to access information about an existing DNS TXT Record
 /// within Azure DNS.
 final class DataAzurermDnsTxtRecord extends Data {
-  static const String tfType = 'azurerm_dns_txt_record';
-
   DataAzurermDnsTxtRecord(
     super.localName, {
     required TfArg<String> name,
@@ -31,13 +30,14 @@ final class DataAzurermDnsTxtRecord extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_dns_txt_record';
+
   @override
   Set<String> get sensitiveFields => _azurermDnsTxtRecordSensitive;
 
   /// A reference to the `azurerm_dns_txt_record` this data source reads, for
   /// arguments typed `RefTo<AzurermDnsTxtRecord>`.
-  RefTo<AzurermDnsTxtRecord> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermDnsTxtRecord> get ref => refAs<AzurermDnsTxtRecord>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

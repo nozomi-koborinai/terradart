@@ -138,8 +138,6 @@ extension type const AuditmanagerControlSourceType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_auditmanager_control`.
 final class AwsAuditmanagerControl extends Resource {
-  static const String tfType = 'aws_auditmanager_control';
-
   AwsAuditmanagerControl(
     super.localName, {
     TfArg<String>? actionPlanInstructions,
@@ -170,6 +168,8 @@ final class AwsAuditmanagerControl extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_auditmanager_control';
 
   @override
   Set<String> get sensitiveFields => _awsAuditmanagerControlSensitive;

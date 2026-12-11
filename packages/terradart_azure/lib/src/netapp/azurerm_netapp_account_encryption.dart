@@ -92,8 +92,6 @@ final class NetappAccountEncryptionIdentityUserAssignedIdentityId
 
 /// Factory wrapper for `azurerm_netapp_account_encryption`.
 final class AzurermNetappAccountEncryption extends Resource {
-  static const String tfType = 'azurerm_netapp_account_encryption';
-
   AzurermNetappAccountEncryption(
     super.localName, {
     TfArg<String>? crossTenantKeyVaultResourceId,
@@ -115,6 +113,8 @@ final class AzurermNetappAccountEncryption extends Resource {
            ...?identity?.argMap,
          },
        );
+
+  static const String tfType = 'azurerm_netapp_account_encryption';
 
   @override
   Set<String> get sensitiveFields => _azurermNetappAccountEncryptionSensitive;

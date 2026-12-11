@@ -24,8 +24,6 @@ extension type const Resourceexplorer2IndexType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_resourceexplorer2_index`.
 final class AwsResourceexplorer2Index extends Resource {
-  static const String tfType = 'aws_resourceexplorer2_index';
-
   AwsResourceexplorer2Index(
     super.localName, {
     TfArg<String>? region,
@@ -39,6 +37,8 @@ final class AwsResourceexplorer2Index extends Resource {
          terraformType: tfType,
          argMap: {'region': ?region, 'tags': ?tags, 'type': type},
        );
+
+  static const String tfType = 'aws_resourceexplorer2_index';
 
   @override
   Set<String> get sensitiveFields => _awsResourceexplorer2IndexSensitive;

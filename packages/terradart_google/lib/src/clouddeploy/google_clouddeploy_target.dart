@@ -267,8 +267,6 @@ final class ClouddeployTargetRun {
 ///
 /// The Cloud Deploy `Target` resource.
 final class GoogleClouddeployTarget extends Resource {
-  static const String tfType = 'google_clouddeploy_target';
-
   GoogleClouddeployTarget(
     super.localName, {
     required TfArg<String> name,
@@ -321,6 +319,8 @@ final class GoogleClouddeployTarget extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_clouddeploy_target';
 
   @override
   Set<String> get sensitiveFields => _googleClouddeployTargetSensitive;

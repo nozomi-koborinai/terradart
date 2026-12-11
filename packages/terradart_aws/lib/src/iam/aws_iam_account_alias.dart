@@ -7,8 +7,6 @@ const Set<String> _awsIamAccountAliasSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_account_alias`.
 final class AwsIamAccountAlias extends Resource {
-  static const String tfType = 'aws_iam_account_alias';
-
   AwsIamAccountAlias(
     super.localName, {
     required TfArg<String> accountAlias,
@@ -17,6 +15,8 @@ final class AwsIamAccountAlias extends Resource {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'account_alias': accountAlias});
+
+  static const String tfType = 'aws_iam_account_alias';
 
   @override
   Set<String> get sensitiveFields => _awsIamAccountAliasSensitive;

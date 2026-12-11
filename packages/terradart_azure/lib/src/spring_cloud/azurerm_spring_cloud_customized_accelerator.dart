@@ -251,8 +251,6 @@ final class SpringCloudCustomizedAcceleratorSshAuth {
 
 /// Factory wrapper for `azurerm_spring_cloud_customized_accelerator`.
 final class AzurermSpringCloudCustomizedAccelerator extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_customized_accelerator';
-
   AzurermSpringCloudCustomizedAccelerator(
     super.localName, {
     TfArg<List<String>>? acceleratorTags,
@@ -280,6 +278,8 @@ final class AzurermSpringCloudCustomizedAccelerator extends Resource {
            'git_repository': TfArg.literal(gitRepository.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_customized_accelerator';
 
   @override
   Set<String> get sensitiveFields =>

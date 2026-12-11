@@ -11,9 +11,6 @@ const Set<String> _azurermCdnFrontdoorCustomDomainAssociationSensitive =
 /// Manages the association between a Front Door (standard/premium) Custom
 /// Domain and one or more Front Door (standard/premium) Routes.
 final class AzurermCdnFrontdoorCustomDomainAssociation extends Resource {
-  static const String tfType =
-      'azurerm_cdn_frontdoor_custom_domain_association';
-
   AzurermCdnFrontdoorCustomDomainAssociation(
     super.localName, {
     required TfArg<String> cdnFrontdoorCustomDomainId,
@@ -29,6 +26,9 @@ final class AzurermCdnFrontdoorCustomDomainAssociation extends Resource {
            'cdn_frontdoor_route_ids': cdnFrontdoorRouteIds,
          },
        );
+
+  static const String tfType =
+      'azurerm_cdn_frontdoor_custom_domain_association';
 
   @override
   Set<String> get sensitiveFields =>

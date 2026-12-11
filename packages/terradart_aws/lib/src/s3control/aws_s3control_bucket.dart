@@ -7,8 +7,6 @@ const Set<String> _awsS3controlBucketSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3control_bucket`.
 final class AwsS3controlBucket extends Resource {
-  static const String tfType = 'aws_s3control_bucket';
-
   AwsS3controlBucket(
     super.localName, {
     required TfArg<String> bucket,
@@ -28,6 +26,8 @@ final class AwsS3controlBucket extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_s3control_bucket';
 
   @override
   Set<String> get sensitiveFields => _awsS3controlBucketSensitive;

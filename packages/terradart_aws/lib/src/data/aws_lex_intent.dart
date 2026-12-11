@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../lex/aws_lex_intent.dart';
 
 /// Sensitive field paths for `aws_lex_intent`.
@@ -8,8 +9,6 @@ const Set<String> _awsLexIntentSensitive = <String>{};
 
 /// Factory wrapper for `aws_lex_intent`.
 final class DataAwsLexIntent extends Data {
-  static const String tfType = 'aws_lex_intent';
-
   DataAwsLexIntent(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsLexIntent extends Data {
          argMap: {'name': name, 'region': ?region, 'version': ?version},
        );
 
+  static const String tfType = 'aws_lex_intent';
+
   @override
   Set<String> get sensitiveFields => _awsLexIntentSensitive;
 
   /// A reference to the `aws_lex_intent` this data source reads, for
   /// arguments typed `RefTo<AwsLexIntent>`.
-  RefTo<AwsLexIntent> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsLexIntent> get ref => refAs<AwsLexIntent>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

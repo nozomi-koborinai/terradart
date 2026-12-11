@@ -319,8 +319,6 @@ final class FlagshipFlagRollout {
 ///
 /// - `Flagship Read` - `Flagship Write`
 final class CloudflareFlagshipFlag extends Resource {
-  static const String tfType = 'cloudflare_flagship_flag';
-
   CloudflareFlagshipFlag(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -352,6 +350,8 @@ final class CloudflareFlagshipFlag extends Resource {
            'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_flagship_flag';
 
   @override
   Set<String> get sensitiveFields => _cloudflareFlagshipFlagSensitive;

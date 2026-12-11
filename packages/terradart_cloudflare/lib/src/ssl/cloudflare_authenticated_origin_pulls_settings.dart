@@ -14,8 +14,6 @@ const Set<String> _cloudflareAuthenticatedOriginPullsSettingsSensitive =
 ///
 /// - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class CloudflareAuthenticatedOriginPullsSettings extends Resource {
-  static const String tfType = 'cloudflare_authenticated_origin_pulls_settings';
-
   CloudflareAuthenticatedOriginPullsSettings(
     super.localName, {
     required TfArg<bool> enabled,
@@ -28,6 +26,8 @@ final class CloudflareAuthenticatedOriginPullsSettings extends Resource {
          terraformType: tfType,
          argMap: {'enabled': enabled, 'zone_id': zoneId.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_authenticated_origin_pulls_settings';
 
   @override
   Set<String> get sensitiveFields =>

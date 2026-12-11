@@ -7,8 +7,6 @@ const Set<String> _azurermKubernetesFleetMemberSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_kubernetes_fleet_member`.
 final class AzurermKubernetesFleetMember extends Resource {
-  static const String tfType = 'azurerm_kubernetes_fleet_member';
-
   AzurermKubernetesFleetMember(
     super.localName, {
     TfArg<String>? group,
@@ -28,6 +26,8 @@ final class AzurermKubernetesFleetMember extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType = 'azurerm_kubernetes_fleet_member';
 
   @override
   Set<String> get sensitiveFields => _azurermKubernetesFleetMemberSensitive;

@@ -10,9 +10,6 @@ const Set<String> _azurermPrivateDnsResolverDnsForwardingRulesetSensitive =
 
 /// Factory wrapper for `azurerm_private_dns_resolver_dns_forwarding_ruleset`.
 final class AzurermPrivateDnsResolverDnsForwardingRuleset extends Resource {
-  static const String tfType =
-      'azurerm_private_dns_resolver_dns_forwarding_ruleset';
-
   AzurermPrivateDnsResolverDnsForwardingRuleset(
     super.localName, {
     required TfArg<String> location,
@@ -35,6 +32,9 @@ final class AzurermPrivateDnsResolverDnsForwardingRuleset extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType =
+      'azurerm_private_dns_resolver_dns_forwarding_ruleset';
 
   @override
   Set<String> get sensitiveFields =>

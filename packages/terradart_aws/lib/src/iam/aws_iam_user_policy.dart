@@ -75,8 +75,6 @@ final class IamUserPolicyNamePrefix extends IamUserPolicyName {
 
 /// Factory wrapper for `aws_iam_user_policy`.
 final class AwsIamUserPolicy extends Resource {
-  static const String tfType = 'aws_iam_user_policy';
-
   AwsIamUserPolicy(
     super.localName, {
     IamUserPolicyName? name,
@@ -90,6 +88,8 @@ final class AwsIamUserPolicy extends Resource {
          terraformType: tfType,
          argMap: {...?name?.argMap, 'policy': policy, 'user': user},
        );
+
+  static const String tfType = 'aws_iam_user_policy';
 
   @override
   Set<String> get sensitiveFields => _awsIamUserPolicySensitive;

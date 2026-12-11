@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../turnstile/cloudflare_turnstile_widget.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../turnstile/cloudflare_turnstile_widget.dart';
 
 /// Sensitive field paths for `cloudflare_turnstile_widget`.
 const Set<String> _cloudflareTurnstileWidgetSensitive = <String>{'secret'};
@@ -77,8 +78,6 @@ extension type const DataTurnstileWidgetOrder._(TfArg<String> _)
 /// - `Account Settings Read` - `Account Settings Write` - `Turnstile Sites
 /// Read` - `Turnstile Sites Write`
 final class DataCloudflareTurnstileWidget extends Data {
-  static const String tfType = 'cloudflare_turnstile_widget';
-
   DataCloudflareTurnstileWidget(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -96,13 +95,15 @@ final class DataCloudflareTurnstileWidget extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_turnstile_widget';
+
   @override
   Set<String> get sensitiveFields => _cloudflareTurnstileWidgetSensitive;
 
   /// A reference to the `cloudflare_turnstile_widget` this data source reads, for
   /// arguments typed `RefTo<CloudflareTurnstileWidget>`.
   RefTo<CloudflareTurnstileWidget> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareTurnstileWidget>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

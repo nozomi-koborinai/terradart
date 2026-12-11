@@ -369,8 +369,6 @@ final class LexIntentValueElicitationPrompt {
 
 /// Factory wrapper for `aws_lex_intent`.
 final class AwsLexIntent extends Resource {
-  static const String tfType = 'aws_lex_intent';
-
   AwsLexIntent(
     super.localName, {
     TfArg<bool>? createVersion,
@@ -410,6 +408,8 @@ final class AwsLexIntent extends Resource {
              'slot': TfArg.literal([for (final e in slot) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_lex_intent';
 
   @override
   Set<String> get sensitiveFields => _awsLexIntentSensitive;

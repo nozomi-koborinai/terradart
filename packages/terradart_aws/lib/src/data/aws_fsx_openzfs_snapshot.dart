@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../fsx/aws_fsx_openzfs_snapshot.dart';
 
 /// Sensitive field paths for `aws_fsx_openzfs_snapshot`.
@@ -29,8 +30,6 @@ final class DataFsxOpenzfsSnapshotFilter {
 
 /// Factory wrapper for `aws_fsx_openzfs_snapshot`.
 final class DataAwsFsxOpenzfsSnapshot extends Data {
-  static const String tfType = 'aws_fsx_openzfs_snapshot';
-
   DataAwsFsxOpenzfsSnapshot(
     super.localName, {
     TfArg<bool>? mostRecent,
@@ -55,13 +54,14 @@ final class DataAwsFsxOpenzfsSnapshot extends Data {
          },
        );
 
+  static const String tfType = 'aws_fsx_openzfs_snapshot';
+
   @override
   Set<String> get sensitiveFields => _awsFsxOpenzfsSnapshotSensitive;
 
   /// A reference to the `aws_fsx_openzfs_snapshot` this data source reads, for
   /// arguments typed `RefTo<AwsFsxOpenzfsSnapshot>`.
-  RefTo<AwsFsxOpenzfsSnapshot> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsFsxOpenzfsSnapshot> get ref => refAs<AwsFsxOpenzfsSnapshot>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

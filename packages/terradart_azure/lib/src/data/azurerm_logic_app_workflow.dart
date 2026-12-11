@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../logic/azurerm_logic_app_workflow.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermLogicAppWorkflowSensitive = <String>{};
 /// Use this data source to access information about an existing Logic App
 /// Workflow.
 final class DataAzurermLogicAppWorkflow extends Data {
-  static const String tfType = 'azurerm_logic_app_workflow';
-
   DataAzurermLogicAppWorkflow(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,14 @@ final class DataAzurermLogicAppWorkflow extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_logic_app_workflow';
+
   @override
   Set<String> get sensitiveFields => _azurermLogicAppWorkflowSensitive;
 
   /// A reference to the `azurerm_logic_app_workflow` this data source reads, for
   /// arguments typed `RefTo<AzurermLogicAppWorkflow>`.
-  RefTo<AzurermLogicAppWorkflow> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermLogicAppWorkflow> get ref => refAs<AzurermLogicAppWorkflow>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -310,8 +310,6 @@ extension type const BackupPolicyVmMode._(TfArg<String> _)
 ///
 /// Manages an Azure Backup VM Backup Policy.
 final class AzurermBackupPolicyVm extends Resource {
-  static const String tfType = 'azurerm_backup_policy_vm';
-
   AzurermBackupPolicyVm(
     super.localName, {
     BackupPolicyVmConsistencyType? consistencyType,
@@ -359,6 +357,8 @@ final class AzurermBackupPolicyVm extends Resource {
              'tiering_policy': TfArg.literal(tieringPolicy.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_backup_policy_vm';
 
   @override
   Set<String> get sensitiveFields => _azurermBackupPolicyVmSensitive;

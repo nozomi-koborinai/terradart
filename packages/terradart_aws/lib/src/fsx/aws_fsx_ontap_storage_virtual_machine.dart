@@ -99,8 +99,6 @@ final class FsxOntapStorageVirtualMachineSelfManagedActiveDirectoryConfiguration
 
 /// Factory wrapper for `aws_fsx_ontap_storage_virtual_machine`.
 final class AwsFsxOntapStorageVirtualMachine extends Resource {
-  static const String tfType = 'aws_fsx_ontap_storage_virtual_machine';
-
   AwsFsxOntapStorageVirtualMachine(
     super.localName, {
     required TfArg<String> fileSystemId,
@@ -131,6 +129,8 @@ final class AwsFsxOntapStorageVirtualMachine extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_fsx_ontap_storage_virtual_machine';
 
   @override
   Set<String> get sensitiveFields => _awsFsxOntapStorageVirtualMachineSensitive;

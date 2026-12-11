@@ -78,8 +78,6 @@ extension type const ResourcegroupsGroupType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_resourcegroups_group`.
 final class AwsResourcegroupsGroup extends Resource {
-  static const String tfType = 'aws_resourcegroups_group';
-
   AwsResourcegroupsGroup(
     super.localName, {
     TfArg<String>? description,
@@ -107,6 +105,8 @@ final class AwsResourcegroupsGroup extends Resource {
              'resource_query': TfArg.literal(resourceQuery.encode()),
          },
        );
+
+  static const String tfType = 'aws_resourcegroups_group';
 
   @override
   Set<String> get sensitiveFields => _awsResourcegroupsGroupSensitive;

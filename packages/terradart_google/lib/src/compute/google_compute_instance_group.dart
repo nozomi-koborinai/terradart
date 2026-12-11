@@ -42,8 +42,6 @@ final class ComputeInstanceGroupNamedPort {
 /// - Prefer setting [network] (or rely on the first instance's network)
 ///   and [zone] explicitly for cross-resource composition.
 final class GoogleComputeInstanceGroup extends Resource {
-  static const String tfType = 'google_compute_instance_group';
-
   GoogleComputeInstanceGroup(
     super.localName, {
     required TfArg<String> name,
@@ -74,6 +72,8 @@ final class GoogleComputeInstanceGroup extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_instance_group';
 
   @override
   Set<String> get sensitiveFields => _googleComputeInstanceGroupSensitive;

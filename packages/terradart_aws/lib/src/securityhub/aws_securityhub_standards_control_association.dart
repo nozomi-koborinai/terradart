@@ -33,8 +33,6 @@ extension type const SecurityhubStandardsControlAssociationStatus._(
 
 /// Factory wrapper for `aws_securityhub_standards_control_association`.
 final class AwsSecurityhubStandardsControlAssociation extends Resource {
-  static const String tfType = 'aws_securityhub_standards_control_association';
-
   AwsSecurityhubStandardsControlAssociation(
     super.localName, {
     required SecurityhubStandardsControlAssociationStatus associationStatus,
@@ -56,6 +54,8 @@ final class AwsSecurityhubStandardsControlAssociation extends Resource {
            'updated_reason': ?updatedReason,
          },
        );
+
+  static const String tfType = 'aws_securityhub_standards_control_association';
 
   @override
   Set<String> get sensitiveFields =>

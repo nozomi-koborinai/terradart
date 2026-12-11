@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../observatory/cloudflare_observatory_scheduled_test.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -111,8 +112,6 @@ extension type const DataObservatoryScheduledTestRegion._(TfArg<String> _)
 ///
 /// - `Zone Settings Read` - `Zone Settings Write`
 final class DataCloudflareObservatoryScheduledTest extends Data {
-  static const String tfType = 'cloudflare_observatory_scheduled_test';
-
   DataCloudflareObservatoryScheduledTest(
     super.localName, {
     DataObservatoryScheduledTestRegion? region,
@@ -130,6 +129,8 @@ final class DataCloudflareObservatoryScheduledTest extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_observatory_scheduled_test';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareObservatoryScheduledTestSensitive;
@@ -137,7 +138,7 @@ final class DataCloudflareObservatoryScheduledTest extends Data {
   /// A reference to the `cloudflare_observatory_scheduled_test` this data source reads, for
   /// arguments typed `RefTo<CloudflareObservatoryScheduledTest>`.
   RefTo<CloudflareObservatoryScheduledTest> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareObservatoryScheduledTest>();
 
   /// Reference to `frequency` attribute.
   TfRef<String> get frequency => TfRef.attribute<String>(this, 'frequency');

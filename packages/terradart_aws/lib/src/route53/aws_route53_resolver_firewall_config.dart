@@ -37,8 +37,6 @@ extension type const Route53ResolverFirewallConfigFirewallFailOpen._(
 
 /// Factory wrapper for `aws_route53_resolver_firewall_config`.
 final class AwsRoute53ResolverFirewallConfig extends Resource {
-  static const String tfType = 'aws_route53_resolver_firewall_config';
-
   AwsRoute53ResolverFirewallConfig(
     super.localName, {
     Route53ResolverFirewallConfigFirewallFailOpen? firewallFailOpen,
@@ -56,6 +54,8 @@ final class AwsRoute53ResolverFirewallConfig extends Resource {
            'resource_id': resourceId,
          },
        );
+
+  static const String tfType = 'aws_route53_resolver_firewall_config';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53ResolverFirewallConfigSensitive;

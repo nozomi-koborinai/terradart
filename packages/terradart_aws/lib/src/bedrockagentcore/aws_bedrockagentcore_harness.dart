@@ -1362,8 +1362,6 @@ final class BedrockagentcoreHarnessRemoteMcp {
 
 /// Factory wrapper for `aws_bedrockagentcore_harness`.
 final class AwsBedrockagentcoreHarness extends Resource {
-  static const String tfType = 'aws_bedrockagentcore_harness';
-
   AwsBedrockagentcoreHarness(
     super.localName, {
     TfArg<List<String>>? allowedTools,
@@ -1428,6 +1426,8 @@ final class AwsBedrockagentcoreHarness extends Resource {
              'tool': TfArg.literal([for (final e in tool) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_bedrockagentcore_harness';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockagentcoreHarnessSensitive;

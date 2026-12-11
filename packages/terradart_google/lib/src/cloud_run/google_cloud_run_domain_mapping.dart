@@ -88,8 +88,6 @@ extension type const CloudRunDomainMappingCertificateMode._(TfArg<String> _)
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleCloudRunDomainMapping extends Resource {
-  static const String tfType = 'google_cloud_run_domain_mapping';
-
   GoogleCloudRunDomainMapping(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -113,6 +111,8 @@ final class GoogleCloudRunDomainMapping extends Resource {
            'spec': TfArg.literal(spec.encode()),
          },
        );
+
+  static const String tfType = 'google_cloud_run_domain_mapping';
 
   @override
   Set<String> get sensitiveFields => _googleCloudRunDomainMappingSensitive;

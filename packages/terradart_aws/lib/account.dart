@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/account/aws_account_alternate_contact.dart'
     show AccountAlternateContactType, AwsAccountAlternateContact;
 export 'src/account/aws_account_primary_contact.dart'

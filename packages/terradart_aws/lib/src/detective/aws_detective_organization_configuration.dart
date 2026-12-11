@@ -7,8 +7,6 @@ const Set<String> _awsDetectiveOrganizationConfigurationSensitive = <String>{};
 
 /// Factory wrapper for `aws_detective_organization_configuration`.
 final class AwsDetectiveOrganizationConfiguration extends Resource {
-  static const String tfType = 'aws_detective_organization_configuration';
-
   AwsDetectiveOrganizationConfiguration(
     super.localName, {
     required TfArg<bool> autoEnable,
@@ -26,6 +24,8 @@ final class AwsDetectiveOrganizationConfiguration extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_detective_organization_configuration';
 
   @override
   Set<String> get sensitiveFields =>

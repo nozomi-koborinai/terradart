@@ -67,8 +67,6 @@ extension type const LambdamicrovmsImageArchitecture._(TfArg<String> _)
 
 /// Factory wrapper for `aws_lambdamicrovms_image`.
 final class AwsLambdamicrovmsImage extends Resource {
-  static const String tfType = 'aws_lambdamicrovms_image';
-
   AwsLambdamicrovmsImage(
     super.localName, {
     EnumList<LambdamicrovmsImageAdditionalOsCapabilities>?
@@ -111,6 +109,8 @@ final class AwsLambdamicrovmsImage extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_lambdamicrovms_image';
 
   @override
   Set<String> get sensitiveFields => _awsLambdamicrovmsImageSensitive;

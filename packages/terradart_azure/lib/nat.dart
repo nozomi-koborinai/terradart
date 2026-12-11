@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_nat_gateway.dart' show DataAzurermNatGateway;
 export 'src/nat/azurerm_nat_gateway.dart'
     show AzurermNatGateway, NatGatewaySkuName;

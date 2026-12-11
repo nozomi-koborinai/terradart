@@ -9,9 +9,6 @@ _awsNetworkmanagerTransitGatewayRouteTableAttachmentSensitive = <String>{};
 /// Factory wrapper for `aws_networkmanager_transit_gateway_route_table_attachment`.
 final class AwsNetworkmanagerTransitGatewayRouteTableAttachment
     extends Resource {
-  static const String tfType =
-      'aws_networkmanager_transit_gateway_route_table_attachment';
-
   AwsNetworkmanagerTransitGatewayRouteTableAttachment(
     super.localName, {
     required TfArg<String> peeringId,
@@ -31,6 +28,9 @@ final class AwsNetworkmanagerTransitGatewayRouteTableAttachment
            'transit_gateway_route_table_arn': transitGatewayRouteTableArn,
          },
        );
+
+  static const String tfType =
+      'aws_networkmanager_transit_gateway_route_table_attachment';
 
   @override
   Set<String> get sensitiveFields =>

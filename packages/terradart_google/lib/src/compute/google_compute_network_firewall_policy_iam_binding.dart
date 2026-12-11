@@ -43,9 +43,6 @@ final class ComputeNetworkFirewallPolicyIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleComputeNetworkFirewallPolicyIamMember] for additive grants.
 final class GoogleComputeNetworkFirewallPolicyIamBinding extends Resource {
-  static const String tfType =
-      'google_compute_network_firewall_policy_iam_binding';
-
   GoogleComputeNetworkFirewallPolicyIamBinding(
     super.localName, {
     required RefTo<GoogleComputeNetworkFirewallPolicy> firewallPolicy,
@@ -68,6 +65,9 @@ final class GoogleComputeNetworkFirewallPolicyIamBinding extends Resource {
            'project': ?(project ?? firewallPolicy.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_compute_network_firewall_policy_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

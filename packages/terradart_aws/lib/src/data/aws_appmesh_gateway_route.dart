@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../appmesh/aws_appmesh_gateway_route.dart';
 
 /// Sensitive field paths for `aws_appmesh_gateway_route`.
@@ -8,8 +9,6 @@ const Set<String> _awsAppmeshGatewayRouteSensitive = <String>{};
 
 /// Factory wrapper for `aws_appmesh_gateway_route`.
 final class DataAwsAppmeshGatewayRoute extends Data {
-  static const String tfType = 'aws_appmesh_gateway_route';
-
   DataAwsAppmeshGatewayRoute(
     super.localName, {
     required TfArg<String> meshName,
@@ -33,13 +32,14 @@ final class DataAwsAppmeshGatewayRoute extends Data {
          },
        );
 
+  static const String tfType = 'aws_appmesh_gateway_route';
+
   @override
   Set<String> get sensitiveFields => _awsAppmeshGatewayRouteSensitive;
 
   /// A reference to the `aws_appmesh_gateway_route` this data source reads, for
   /// arguments typed `RefTo<AwsAppmeshGatewayRoute>`.
-  RefTo<AwsAppmeshGatewayRoute> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsAppmeshGatewayRoute> get ref => refAs<AwsAppmeshGatewayRoute>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

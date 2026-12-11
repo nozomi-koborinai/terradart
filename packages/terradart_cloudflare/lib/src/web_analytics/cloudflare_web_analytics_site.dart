@@ -13,8 +13,6 @@ const Set<String> _cloudflareWebAnalyticsSiteSensitive = <String>{};
 ///
 /// - `Account Settings Read` - `Account Settings Write`
 final class CloudflareWebAnalyticsSite extends Resource {
-  static const String tfType = 'cloudflare_web_analytics_site';
-
   CloudflareWebAnalyticsSite(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -38,6 +36,8 @@ final class CloudflareWebAnalyticsSite extends Resource {
            'zone_tag': ?zoneTag,
          },
        );
+
+  static const String tfType = 'cloudflare_web_analytics_site';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWebAnalyticsSiteSensitive;

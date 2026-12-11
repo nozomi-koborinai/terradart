@@ -258,8 +258,6 @@ final class BiglakeHiveTableSortCols {
 /// Hive Tables in BigLake Metastore that exist within a Hive Catalog and
 /// Database.
 final class GoogleBiglakeHiveTable extends Resource {
-  static const String tfType = 'google_biglake_hive_table';
-
   GoogleBiglakeHiveTable(
     super.localName, {
     required TfArg<String> catalog,
@@ -296,6 +294,8 @@ final class GoogleBiglakeHiveTable extends Resource {
            'storage_descriptor': TfArg.literal(storageDescriptor.encode()),
          },
        );
+
+  static const String tfType = 'google_biglake_hive_table';
 
   @override
   Set<String> get sensitiveFields => _googleBiglakeHiveTableSensitive;

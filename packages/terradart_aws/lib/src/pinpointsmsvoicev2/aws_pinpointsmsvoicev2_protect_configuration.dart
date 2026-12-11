@@ -8,8 +8,6 @@ const Set<String> _awsPinpointsmsvoicev2ProtectConfigurationSensitive =
 
 /// Factory wrapper for `aws_pinpointsmsvoicev2_protect_configuration`.
 final class AwsPinpointsmsvoicev2ProtectConfiguration extends Resource {
-  static const String tfType = 'aws_pinpointsmsvoicev2_protect_configuration';
-
   AwsPinpointsmsvoicev2ProtectConfiguration(
     super.localName, {
     TfArg<bool>? deletionProtectionEnabled,
@@ -43,6 +41,8 @@ final class AwsPinpointsmsvoicev2ProtectConfiguration extends Resource {
            'voice_default_status': ?voiceDefaultStatus,
          },
        );
+
+  static const String tfType = 'aws_pinpointsmsvoicev2_protect_configuration';
 
   @override
   Set<String> get sensitiveFields =>

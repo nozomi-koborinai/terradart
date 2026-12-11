@@ -14,8 +14,6 @@ const Set<String> _appwriteProjectProtocolsSensitive = <String>{};
 /// block requests made with an API key, including the provider's own; disabling
 /// GraphQL does.
 final class AppwriteProjectProtocols extends Resource {
-  static const String tfType = 'appwrite_project_protocols';
-
   AppwriteProjectProtocols(
     super.localName, {
     TfArg<bool>? graphql,
@@ -35,6 +33,8 @@ final class AppwriteProjectProtocols extends Resource {
            'websocket': ?websocket,
          },
        );
+
+  static const String tfType = 'appwrite_project_protocols';
 
   @override
   Set<String> get sensitiveFields => _appwriteProjectProtocolsSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../memorystore/google_memorystore_acl_policy.dart';
 
 /// Sensitive field paths for `google_memorystore_acl_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleMemorystoreAclPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleMemorystoreAclPolicy extends Data {
-  static const String tfType = 'google_memorystore_acl_policy';
-
   DataGoogleMemorystoreAclPolicy(
     super.localName, {
     required TfArg<String> aclPolicyId,
@@ -30,13 +29,15 @@ final class DataGoogleMemorystoreAclPolicy extends Data {
          },
        );
 
+  static const String tfType = 'google_memorystore_acl_policy';
+
   @override
   Set<String> get sensitiveFields => _googleMemorystoreAclPolicySensitive;
 
   /// A reference to the `google_memorystore_acl_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleMemorystoreAclPolicy>`.
   RefTo<GoogleMemorystoreAclPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleMemorystoreAclPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../efs/aws_efs_access_point.dart';
 
 /// Sensitive field paths for `aws_efs_access_point`.
@@ -8,8 +9,6 @@ const Set<String> _awsEfsAccessPointSensitive = <String>{};
 
 /// Factory wrapper for `aws_efs_access_point`.
 final class DataAwsEfsAccessPoint extends Data {
-  static const String tfType = 'aws_efs_access_point';
-
   DataAwsEfsAccessPoint(
     super.localName, {
     required TfArg<String> accessPointId,
@@ -27,13 +26,14 @@ final class DataAwsEfsAccessPoint extends Data {
          },
        );
 
+  static const String tfType = 'aws_efs_access_point';
+
   @override
   Set<String> get sensitiveFields => _awsEfsAccessPointSensitive;
 
   /// A reference to the `aws_efs_access_point` this data source reads, for
   /// arguments typed `RefTo<AwsEfsAccessPoint>`.
-  RefTo<AwsEfsAccessPoint> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsEfsAccessPoint> get ref => refAs<AwsEfsAccessPoint>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

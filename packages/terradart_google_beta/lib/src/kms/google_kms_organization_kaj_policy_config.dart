@@ -107,8 +107,6 @@ extension type const KmsOrganizationKajPolicyConfigAllowedAccessReasons._(
 /// remove it from state but *will not delete the resource from Google Cloud
 /// Platform.*
 final class GoogleKmsOrganizationKajPolicyConfig extends Resource {
-  static const String tfType = 'google_kms_organization_kaj_policy_config';
-
   GoogleKmsOrganizationKajPolicyConfig(
     super.localName, {
     required TfArg<String> organization,
@@ -128,6 +126,8 @@ final class GoogleKmsOrganizationKajPolicyConfig extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_kms_organization_kaj_policy_config';
 
   @override
   Set<String> get sensitiveFields =>

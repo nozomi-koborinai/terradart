@@ -15,8 +15,6 @@ const Set<String> _googleIamWorkloadIdentityPoolIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleIamWorkloadIdentityPoolIamMember] for single-principal grants.
 final class GoogleIamWorkloadIdentityPoolIamPolicy extends Resource {
-  static const String tfType = 'google_iam_workload_identity_pool_iam_policy';
-
   GoogleIamWorkloadIdentityPoolIamPolicy(
     super.localName, {
     required RefTo<GoogleIamWorkloadIdentityPool> workloadIdentityPool,
@@ -36,6 +34,8 @@ final class GoogleIamWorkloadIdentityPoolIamPolicy extends Resource {
            'project': ?(project ?? workloadIdentityPool.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_iam_workload_identity_pool_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

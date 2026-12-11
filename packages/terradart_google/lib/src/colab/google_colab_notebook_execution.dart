@@ -716,8 +716,6 @@ final class ColabNotebookExecutionSelectorName
 ///
 /// Enable `aiplatform.googleapis.com` via [GoogleProjectService] before apply.
 final class GoogleColabNotebookExecution extends Resource {
-  static const String tfType = 'google_colab_notebook_execution';
-
   GoogleColabNotebookExecution(
     super.localName, {
     required TfArg<String> location,
@@ -752,6 +750,8 @@ final class GoogleColabNotebookExecution extends Resource {
              'workbench_runtime': TfArg.literal(workbenchRuntime.encode()),
          },
        );
+
+  static const String tfType = 'google_colab_notebook_execution';
 
   @override
   Set<String> get sensitiveFields => _googleColabNotebookExecutionSensitive;

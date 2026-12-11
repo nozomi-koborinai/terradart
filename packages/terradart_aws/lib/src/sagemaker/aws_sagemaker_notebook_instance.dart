@@ -879,8 +879,6 @@ extension type const SagemakerNotebookInstanceMinimumInstanceMetadataServiceVers
 
 /// Factory wrapper for `aws_sagemaker_notebook_instance`.
 final class AwsSagemakerNotebookInstance extends Resource {
-  static const String tfType = 'aws_sagemaker_notebook_instance';
-
   AwsSagemakerNotebookInstance(
     super.localName, {
     TfArg<List<String>>? additionalCodeRepositories,
@@ -928,6 +926,8 @@ final class AwsSagemakerNotebookInstance extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_notebook_instance';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerNotebookInstanceSensitive;

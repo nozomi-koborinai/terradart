@@ -4,5 +4,6 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/advanced/azurerm_advanced_threat_protection.dart'
     show AzurermAdvancedThreatProtection;

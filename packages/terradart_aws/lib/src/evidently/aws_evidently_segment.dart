@@ -7,8 +7,6 @@ const Set<String> _awsEvidentlySegmentSensitive = <String>{};
 
 /// Factory wrapper for `aws_evidently_segment`.
 final class AwsEvidentlySegment extends Resource {
-  static const String tfType = 'aws_evidently_segment';
-
   AwsEvidentlySegment(
     super.localName, {
     TfArg<String>? description,
@@ -30,6 +28,8 @@ final class AwsEvidentlySegment extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_evidently_segment';
 
   @override
   Set<String> get sensitiveFields => _awsEvidentlySegmentSensitive;

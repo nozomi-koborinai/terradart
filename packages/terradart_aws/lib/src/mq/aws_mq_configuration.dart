@@ -49,8 +49,6 @@ extension type const MqConfigurationEngineType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_mq_configuration`.
 final class AwsMqConfiguration extends Resource {
-  static const String tfType = 'aws_mq_configuration';
-
   AwsMqConfiguration(
     super.localName, {
     MqConfigurationAuthenticationStrategy? authenticationStrategy,
@@ -80,6 +78,8 @@ final class AwsMqConfiguration extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_mq_configuration';
 
   @override
   Set<String> get sensitiveFields => _awsMqConfigurationSensitive;

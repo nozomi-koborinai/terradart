@@ -25,8 +25,6 @@ final class ControltowerControlParameters {
 
 /// Factory wrapper for `aws_controltower_control`.
 final class AwsControltowerControl extends Resource {
-  static const String tfType = 'aws_controltower_control';
-
   AwsControltowerControl(
     super.localName, {
     required TfArg<String> controlIdentifier,
@@ -49,6 +47,8 @@ final class AwsControltowerControl extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_controltower_control';
 
   @override
   Set<String> get sensitiveFields => _awsControltowerControlSensitive;

@@ -36,8 +36,6 @@ final class BigqueryConnectionIamMemberCondition {
 
 /// Factory wrapper for `google_bigquery_connection_iam_member`.
 final class GoogleBigqueryConnectionIamMember extends Resource {
-  static const String tfType = 'google_bigquery_connection_iam_member';
-
   GoogleBigqueryConnectionIamMember(
     super.localName, {
     required RefTo<GoogleBigqueryConnection> connection,
@@ -62,6 +60,8 @@ final class GoogleBigqueryConnectionIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_bigquery_connection_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

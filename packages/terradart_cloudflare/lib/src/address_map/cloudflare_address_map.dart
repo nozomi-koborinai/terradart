@@ -45,8 +45,6 @@ extension type const AddressMapKind._(TfArg<String> _)
 ///
 /// - `Address Maps Read` - `Address Maps Write`
 final class CloudflareAddressMap extends Resource {
-  static const String tfType = 'cloudflare_address_map';
-
   CloudflareAddressMap(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -73,6 +71,8 @@ final class CloudflareAddressMap extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'cloudflare_address_map';
 
   @override
   Set<String> get sensitiveFields => _cloudflareAddressMapSensitive;

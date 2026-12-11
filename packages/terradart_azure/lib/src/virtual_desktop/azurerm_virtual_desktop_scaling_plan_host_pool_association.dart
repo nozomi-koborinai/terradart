@@ -11,9 +11,6 @@ _azurermVirtualDesktopScalingPlanHostPoolAssociationSensitive = <String>{};
 /// Manages a Virtual Desktop Scaling Plan Host Pool Association.
 final class AzurermVirtualDesktopScalingPlanHostPoolAssociation
     extends Resource {
-  static const String tfType =
-      'azurerm_virtual_desktop_scaling_plan_host_pool_association';
-
   AzurermVirtualDesktopScalingPlanHostPoolAssociation(
     super.localName, {
     required TfArg<bool> enabled,
@@ -31,6 +28,9 @@ final class AzurermVirtualDesktopScalingPlanHostPoolAssociation
            'scaling_plan_id': scalingPlanId,
          },
        );
+
+  static const String tfType =
+      'azurerm_virtual_desktop_scaling_plan_host_pool_association';
 
   @override
   Set<String> get sensitiveFields =>

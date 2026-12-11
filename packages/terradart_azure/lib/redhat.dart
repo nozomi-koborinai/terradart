@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/redhat/azurerm_redhat_openshift_cluster.dart'
     show
         AzurermRedhatOpenshiftCluster,

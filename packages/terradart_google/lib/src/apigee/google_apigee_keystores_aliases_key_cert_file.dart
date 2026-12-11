@@ -24,8 +24,6 @@ const Set<String> _googleApigeeKeystoresAliasesKeyCertFileSensitive = <String>{
 /// [cert] / [key] / [password] may contain PEM material — treat as
 /// sensitive.
 final class GoogleApigeeKeystoresAliasesKeyCertFile extends Resource {
-  static const String tfType = 'google_apigee_keystores_aliases_key_cert_file';
-
   GoogleApigeeKeystoresAliasesKeyCertFile(
     super.localName, {
     required TfArg<String> alias,
@@ -51,6 +49,8 @@ final class GoogleApigeeKeystoresAliasesKeyCertFile extends Resource {
            'password': ?password,
          },
        );
+
+  static const String tfType = 'google_apigee_keystores_aliases_key_cert_file';
 
   @override
   Set<String> get sensitiveFields =>

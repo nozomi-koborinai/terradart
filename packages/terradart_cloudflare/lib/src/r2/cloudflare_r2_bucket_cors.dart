@@ -106,8 +106,6 @@ extension type const R2BucketCorsMethods._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_r2_bucket_cors`.
 final class CloudflareR2BucketCors extends Resource {
-  static const String tfType = 'cloudflare_r2_bucket_cors';
-
   CloudflareR2BucketCors(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -128,6 +126,8 @@ final class CloudflareR2BucketCors extends Resource {
              'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_r2_bucket_cors';
 
   @override
   Set<String> get sensitiveFields => _cloudflareR2BucketCorsSensitive;

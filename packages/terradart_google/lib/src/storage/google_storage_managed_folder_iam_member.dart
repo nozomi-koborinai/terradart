@@ -63,8 +63,6 @@ final class StorageManagedFolderIamMemberCondition {
 /// );
 /// ```
 final class GoogleStorageManagedFolderIamMember extends Resource {
-  static const String tfType = 'google_storage_managed_folder_iam_member';
-
   GoogleStorageManagedFolderIamMember(
     super.localName, {
     TfArg<String>? bucket,
@@ -87,6 +85,8 @@ final class GoogleStorageManagedFolderIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_storage_managed_folder_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

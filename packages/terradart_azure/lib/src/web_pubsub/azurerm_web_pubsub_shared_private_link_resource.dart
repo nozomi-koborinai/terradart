@@ -10,9 +10,6 @@ const Set<String> _azurermWebPubsubSharedPrivateLinkResourceSensitive =
 ///
 /// Manages the Shared Private Link Resource for a Web Pubsub service.
 final class AzurermWebPubsubSharedPrivateLinkResource extends Resource {
-  static const String tfType =
-      'azurerm_web_pubsub_shared_private_link_resource';
-
   AzurermWebPubsubSharedPrivateLinkResource(
     super.localName, {
     required TfArg<String> name,
@@ -34,6 +31,9 @@ final class AzurermWebPubsubSharedPrivateLinkResource extends Resource {
            'web_pubsub_id': webPubsubId,
          },
        );
+
+  static const String tfType =
+      'azurerm_web_pubsub_shared_private_link_resource';
 
   @override
   Set<String> get sensitiveFields =>

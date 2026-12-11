@@ -149,8 +149,6 @@ final class ConfigConfigurationAggregatorOrganizationAggregationSource {
 
 /// Factory wrapper for `aws_config_configuration_aggregator`.
 final class AwsConfigConfigurationAggregator extends Resource {
-  static const String tfType = 'aws_config_configuration_aggregator';
-
   AwsConfigConfigurationAggregator(
     super.localName, {
     required TfArg<String> name,
@@ -170,6 +168,8 @@ final class AwsConfigConfigurationAggregator extends Resource {
            ...?aggregationSource?.argMap,
          },
        );
+
+  static const String tfType = 'aws_config_configuration_aggregator';
 
   @override
   Set<String> get sensitiveFields => _awsConfigConfigurationAggregatorSensitive;

@@ -86,8 +86,6 @@ final class FunctionVariableValueWo extends FunctionVariableValue {
 /// and `value_wo`; both take a [Sensitive] value (such as the handle
 /// returned by [Stack.variable]) so the secret never enters synth output.
 final class AppwriteFunctionVariable extends Resource {
-  static const String tfType = 'appwrite_function_variable';
-
   AppwriteFunctionVariable(
     super.localName, {
     required RefTo<AppwriteFunction> functionId,
@@ -111,6 +109,8 @@ final class AppwriteFunctionVariable extends Resource {
            'value_wo_version': ?valueWoVersion,
          },
        );
+
+  static const String tfType = 'appwrite_function_variable';
 
   @override
   Set<String> get sensitiveFields => _appwriteFunctionVariableSensitive;

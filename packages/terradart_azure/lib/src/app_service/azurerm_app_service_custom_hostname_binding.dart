@@ -34,8 +34,6 @@ extension type const AppServiceCustomHostnameBindingSslState._(TfArg<String> _)
 ///
 /// Manages a Hostname Binding within an App Service (or Function App).
 final class AzurermAppServiceCustomHostnameBinding extends Resource {
-  static const String tfType = 'azurerm_app_service_custom_hostname_binding';
-
   AzurermAppServiceCustomHostnameBinding(
     super.localName, {
     required TfArg<String> appServiceName,
@@ -57,6 +55,8 @@ final class AzurermAppServiceCustomHostnameBinding extends Resource {
            'thumbprint': ?thumbprint,
          },
        );
+
+  static const String tfType = 'azurerm_app_service_custom_hostname_binding';
 
   @override
   Set<String> get sensitiveFields =>

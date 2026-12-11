@@ -366,8 +366,6 @@ extension type const CloudformationStackSetRegionConcurrencyType._(
 
 /// Factory wrapper for `aws_cloudformation_stack_set`.
 final class AwsCloudformationStackSet extends Resource {
-  static const String tfType = 'aws_cloudformation_stack_set';
-
   AwsCloudformationStackSet(
     super.localName, {
     TfArg<String>? administrationRoleArn,
@@ -412,6 +410,8 @@ final class AwsCloudformationStackSet extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_cloudformation_stack_set';
 
   @override
   Set<String> get sensitiveFields => _awsCloudformationStackSetSensitive;

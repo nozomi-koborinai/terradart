@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../api_shield/cloudflare_token_validation_rules.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -71,8 +72,6 @@ extension type const DataTokenValidationRulesFilterAction._(TfArg<String> _)
 /// - `Account API Gateway` - `Account API Gateway Read` - `Domain API Gateway`
 /// - `Domain API Gateway Read`
 final class DataCloudflareTokenValidationRules extends Data {
-  static const String tfType = 'cloudflare_token_validation_rules';
-
   DataCloudflareTokenValidationRules(
     super.localName, {
     TfArg<String>? ruleId,
@@ -90,13 +89,15 @@ final class DataCloudflareTokenValidationRules extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_token_validation_rules';
+
   @override
   Set<String> get sensitiveFields => _cloudflareTokenValidationRulesSensitive;
 
   /// A reference to the `cloudflare_token_validation_rules` this data source reads, for
   /// arguments typed `RefTo<CloudflareTokenValidationRules>`.
   RefTo<CloudflareTokenValidationRules> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareTokenValidationRules>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

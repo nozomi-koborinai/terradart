@@ -79,8 +79,6 @@ final class CodestarnotificationsNotificationRuleTarget {
 
 /// Factory wrapper for `aws_codestarnotifications_notification_rule`.
 final class AwsCodestarnotificationsNotificationRule extends Resource {
-  static const String tfType = 'aws_codestarnotifications_notification_rule';
-
   AwsCodestarnotificationsNotificationRule(
     super.localName, {
     required CodestarnotificationsNotificationRuleDetailType detailType,
@@ -109,6 +107,8 @@ final class AwsCodestarnotificationsNotificationRule extends Resource {
              'target': TfArg.literal([for (final e in target) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_codestarnotifications_notification_rule';
 
   @override
   Set<String> get sensitiveFields =>

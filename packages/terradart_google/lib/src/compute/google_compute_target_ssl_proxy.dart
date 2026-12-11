@@ -28,8 +28,6 @@ extension type const TargetSslProxyProxyHeader._(TfArg<String> _)
 /// Represents a TargetSslProxy resource, which is used by one or more global
 /// forwarding rule to route incoming SSL requests to a backend service.
 final class GoogleComputeTargetSslProxy extends Resource {
-  static const String tfType = 'google_compute_target_ssl_proxy';
-
   GoogleComputeTargetSslProxy(
     super.localName, {
     required RefTo<GoogleComputeBackendService> backendService,
@@ -57,6 +55,8 @@ final class GoogleComputeTargetSslProxy extends Resource {
            'ssl_policy': ?sslPolicy?.encodeAs('self_link'),
          },
        );
+
+  static const String tfType = 'google_compute_target_ssl_proxy';
 
   @override
   Set<String> get sensitiveFields => _googleComputeTargetSslProxySensitive;

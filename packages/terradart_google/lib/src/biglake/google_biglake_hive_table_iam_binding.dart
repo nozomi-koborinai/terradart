@@ -40,8 +40,6 @@ final class BiglakeHiveTableIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleBiglakeHiveTableIamMember] for additive grants.
 final class GoogleBiglakeHiveTableIamBinding extends Resource {
-  static const String tfType = 'google_biglake_hive_table_iam_binding';
-
   GoogleBiglakeHiveTableIamBinding(
     super.localName, {
     TfArg<String>? catalog,
@@ -68,6 +66,8 @@ final class GoogleBiglakeHiveTableIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_biglake_hive_table_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleBiglakeHiveTableIamBindingSensitive;

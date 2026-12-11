@@ -64,8 +64,6 @@ extension type const ActiveDirectoryDomainTrustType._(TfArg<String> _)
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleActiveDirectoryDomainTrust extends Resource {
-  static const String tfType = 'google_active_directory_domain_trust';
-
   GoogleActiveDirectoryDomainTrust(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -95,6 +93,8 @@ final class GoogleActiveDirectoryDomainTrust extends Resource {
            'trust_type': trustType,
          },
        );
+
+  static const String tfType = 'google_active_directory_domain_trust';
 
   @override
   Set<String> get sensitiveFields => _googleActiveDirectoryDomainTrustSensitive;

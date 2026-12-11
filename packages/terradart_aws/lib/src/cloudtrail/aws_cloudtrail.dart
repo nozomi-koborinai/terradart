@@ -318,8 +318,6 @@ extension type const CloudtrailInsightType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_cloudtrail`.
 final class AwsCloudtrail extends Resource {
-  static const String tfType = 'aws_cloudtrail';
-
   AwsCloudtrail(
     super.localName, {
     TfArg<String>? cloudWatchLogsGroupArn,
@@ -368,6 +366,8 @@ final class AwsCloudtrail extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cloudtrail';
 
   @override
   Set<String> get sensitiveFields => _awsCloudtrailSensitive;

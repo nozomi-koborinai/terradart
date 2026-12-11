@@ -82,8 +82,6 @@ final class StackHciMarketplaceGalleryImageIdentifier {
 
 /// Factory wrapper for `azurerm_stack_hci_marketplace_gallery_image`.
 final class AzurermStackHciMarketplaceGalleryImage extends Resource {
-  static const String tfType = 'azurerm_stack_hci_marketplace_gallery_image';
-
   AzurermStackHciMarketplaceGalleryImage(
     super.localName, {
     required TfArg<String> customLocationId,
@@ -115,6 +113,8 @@ final class AzurermStackHciMarketplaceGalleryImage extends Resource {
            'identifier': TfArg.literal(identifier.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_stack_hci_marketplace_gallery_image';
 
   @override
   Set<String> get sensitiveFields =>

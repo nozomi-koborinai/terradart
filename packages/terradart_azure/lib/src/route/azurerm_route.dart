@@ -42,8 +42,6 @@ extension type const RouteNextHopType._(TfArg<String> _)
 ///
 /// Manages a Route within a Route Table.
 final class AzurermRoute extends Resource {
-  static const String tfType = 'azurerm_route';
-
   AzurermRoute(
     super.localName, {
     required TfArg<String> addressPrefix,
@@ -67,6 +65,8 @@ final class AzurermRoute extends Resource {
            'route_table_name': routeTableName,
          },
        );
+
+  static const String tfType = 'azurerm_route';
 
   @override
   Set<String> get sensitiveFields => _azurermRouteSensitive;

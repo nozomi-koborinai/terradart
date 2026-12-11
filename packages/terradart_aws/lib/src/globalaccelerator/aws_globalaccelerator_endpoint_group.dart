@@ -82,8 +82,6 @@ final class GlobalacceleratorEndpointGroupPortOverride {
 
 /// Factory wrapper for `aws_globalaccelerator_endpoint_group`.
 final class AwsGlobalacceleratorEndpointGroup extends Resource {
-  static const String tfType = 'aws_globalaccelerator_endpoint_group';
-
   AwsGlobalacceleratorEndpointGroup(
     super.localName, {
     TfArg<String>? endpointGroupRegion,
@@ -122,6 +120,8 @@ final class AwsGlobalacceleratorEndpointGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_globalaccelerator_endpoint_group';
 
   @override
   Set<String> get sensitiveFields =>

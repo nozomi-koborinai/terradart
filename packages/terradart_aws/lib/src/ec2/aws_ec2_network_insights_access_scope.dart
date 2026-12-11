@@ -184,8 +184,6 @@ final class Ec2NetworkInsightsAccessScopeMatchPaths {
 
 /// Factory wrapper for `aws_ec2_network_insights_access_scope`.
 final class AwsEc2NetworkInsightsAccessScope extends Resource {
-  static const String tfType = 'aws_ec2_network_insights_access_scope';
-
   AwsEc2NetworkInsightsAccessScope(
     super.localName, {
     TfArg<String>? region,
@@ -211,6 +209,8 @@ final class AwsEc2NetworkInsightsAccessScope extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_ec2_network_insights_access_scope';
 
   @override
   Set<String> get sensitiveFields => _awsEc2NetworkInsightsAccessScopeSensitive;

@@ -124,8 +124,6 @@ extension type const NetworkflowmonitorMonitorRemoteResourceType._(
 
 /// Factory wrapper for `aws_networkflowmonitor_monitor`.
 final class AwsNetworkflowmonitorMonitor extends Resource {
-  static const String tfType = 'aws_networkflowmonitor_monitor';
-
   AwsNetworkflowmonitorMonitor(
     super.localName, {
     required TfArg<String> monitorName,
@@ -155,6 +153,8 @@ final class AwsNetworkflowmonitorMonitor extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_networkflowmonitor_monitor';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkflowmonitorMonitorSensitive;

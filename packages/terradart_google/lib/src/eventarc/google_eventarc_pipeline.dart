@@ -334,8 +334,6 @@ final class EventarcPipelineRetryPolicy {
 ///
 /// The Eventarc Pipeline resource
 final class GoogleEventarcPipeline extends Resource {
-  static const String tfType = 'google_eventarc_pipeline';
-
   GoogleEventarcPipeline(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
@@ -379,6 +377,8 @@ final class GoogleEventarcPipeline extends Resource {
              'retry_policy': TfArg.literal(retryPolicy.encode()),
          },
        );
+
+  static const String tfType = 'google_eventarc_pipeline';
 
   @override
   Set<String> get sensitiveFields => _googleEventarcPipelineSensitive;

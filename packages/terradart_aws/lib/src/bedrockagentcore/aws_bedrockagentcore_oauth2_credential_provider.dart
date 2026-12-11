@@ -1235,9 +1235,6 @@ final class BedrockagentcoreOauth2CredentialProviderSlackOauth2ProviderConfig {
 
 /// Factory wrapper for `aws_bedrockagentcore_oauth2_credential_provider`.
 final class AwsBedrockagentcoreOauth2CredentialProvider extends Resource {
-  static const String tfType =
-      'aws_bedrockagentcore_oauth2_credential_provider';
-
   AwsBedrockagentcoreOauth2CredentialProvider(
     super.localName, {
     required BedrockagentcoreOauth2CredentialProviderVendor
@@ -1264,6 +1261,9 @@ final class AwsBedrockagentcoreOauth2CredentialProvider extends Resource {
              ]),
          },
        );
+
+  static const String tfType =
+      'aws_bedrockagentcore_oauth2_credential_provider';
 
   @override
   Set<String> get sensitiveFields =>

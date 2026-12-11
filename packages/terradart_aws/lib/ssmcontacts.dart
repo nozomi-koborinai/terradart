@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_ssmcontacts_contact.dart' show DataAwsSsmcontactsContact;
 export 'src/data/aws_ssmcontacts_contact_channel.dart'
     show DataAwsSsmcontactsContactChannel;

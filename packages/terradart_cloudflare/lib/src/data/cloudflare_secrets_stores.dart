@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_secrets_stores`.
@@ -42,8 +43,6 @@ extension type const DataSecretsStoresOrder._(TfArg<String> _)
 ///
 /// - `Secrets Store Read` - `Secrets Store Write`
 final class DataCloudflareSecretsStores extends Data {
-  static const String tfType = 'cloudflare_secrets_stores';
-
   DataCloudflareSecretsStores(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -62,6 +61,8 @@ final class DataCloudflareSecretsStores extends Data {
            'order': ?order,
          },
        );
+
+  static const String tfType = 'cloudflare_secrets_stores';
 
   @override
   Set<String> get sensitiveFields => _cloudflareSecretsStoresSensitive;

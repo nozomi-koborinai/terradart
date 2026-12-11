@@ -7,8 +7,6 @@ const Set<String> _awsSesTemplateSensitive = <String>{};
 
 /// Factory wrapper for `aws_ses_template`.
 final class AwsSesTemplate extends Resource {
-  static const String tfType = 'aws_ses_template';
-
   AwsSesTemplate(
     super.localName, {
     TfArg<String>? html,
@@ -30,6 +28,8 @@ final class AwsSesTemplate extends Resource {
            'text': ?text,
          },
        );
+
+  static const String tfType = 'aws_ses_template';
 
   @override
   Set<String> get sensitiveFields => _awsSesTemplateSensitive;

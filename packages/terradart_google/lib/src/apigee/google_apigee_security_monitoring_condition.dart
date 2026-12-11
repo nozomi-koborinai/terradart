@@ -51,8 +51,6 @@ final class ApigeeSecurityMonitoringConditionIncludeAllResources {
 /// );
 /// ```
 final class GoogleApigeeSecurityMonitoringCondition extends Resource {
-  static const String tfType = 'google_apigee_security_monitoring_condition';
-
   GoogleApigeeSecurityMonitoringCondition(
     super.localName, {
     required TfArg<String> conditionId,
@@ -77,6 +75,8 @@ final class GoogleApigeeSecurityMonitoringCondition extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_apigee_security_monitoring_condition';
 
   @override
   Set<String> get sensitiveFields =>

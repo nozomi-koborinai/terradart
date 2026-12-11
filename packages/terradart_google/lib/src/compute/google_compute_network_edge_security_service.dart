@@ -25,8 +25,6 @@ final class ComputeNetworkEdgeSecurityServiceParams {
 ///
 /// Google Cloud Armor network edge security service resource.
 final class GoogleComputeNetworkEdgeSecurityService extends Resource {
-  static const String tfType = 'google_compute_network_edge_security_service';
-
   GoogleComputeNetworkEdgeSecurityService(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -52,6 +50,8 @@ final class GoogleComputeNetworkEdgeSecurityService extends Resource {
            if (params != null) 'params': TfArg.literal(params.encode()),
          },
        );
+
+  static const String tfType = 'google_compute_network_edge_security_service';
 
   @override
   Set<String> get sensitiveFields =>

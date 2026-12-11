@@ -34,8 +34,6 @@ final class KeyVaultCertificateContactsContact {
 
 /// Factory wrapper for `azurerm_key_vault_certificate_contacts`.
 final class AzurermKeyVaultCertificateContacts extends Resource {
-  static const String tfType = 'azurerm_key_vault_certificate_contacts';
-
   AzurermKeyVaultCertificateContacts(
     super.localName, {
     required RefTo<AzurermKeyVault> keyVaultId,
@@ -51,6 +49,8 @@ final class AzurermKeyVaultCertificateContacts extends Resource {
            'contact': TfArg.literal([for (final e in contact) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_key_vault_certificate_contacts';
 
   @override
   Set<String> get sensitiveFields =>

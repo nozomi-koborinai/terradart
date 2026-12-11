@@ -7,8 +7,6 @@ const Set<String> _awsApiGatewayAuthorizersSensitive = <String>{};
 
 /// Factory wrapper for `aws_api_gateway_authorizers`.
 final class DataAwsApiGatewayAuthorizers extends Data {
-  static const String tfType = 'aws_api_gateway_authorizers';
-
   DataAwsApiGatewayAuthorizers(
     super.localName, {
     TfArg<String>? region,
@@ -20,6 +18,8 @@ final class DataAwsApiGatewayAuthorizers extends Data {
          terraformType: tfType,
          argMap: {'region': ?region, 'rest_api_id': restApiId},
        );
+
+  static const String tfType = 'aws_api_gateway_authorizers';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewayAuthorizersSensitive;

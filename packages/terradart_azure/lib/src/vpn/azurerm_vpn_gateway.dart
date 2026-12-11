@@ -87,8 +87,6 @@ final class VpnGatewayInstance1BgpPeeringAddress {
 /// Manages a VPN Gateway within a Virtual Hub, which enables Site-to-Site
 /// communication.
 final class AzurermVpnGateway extends Resource {
-  static const String tfType = 'azurerm_vpn_gateway';
-
   AzurermVpnGateway(
     super.localName, {
     TfArg<bool>? bgpRouteTranslationForNatEnabled,
@@ -120,6 +118,8 @@ final class AzurermVpnGateway extends Resource {
              'bgp_settings': TfArg.literal(bgpSettings.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_vpn_gateway';
 
   @override
   Set<String> get sensitiveFields => _azurermVpnGatewaySensitive;

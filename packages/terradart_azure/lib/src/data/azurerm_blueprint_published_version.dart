@@ -10,8 +10,6 @@ const Set<String> _azurermBlueprintPublishedVersionSensitive = <String>{};
 /// Use this data source to access information about an existing Blueprint
 /// Published Version.
 final class DataAzurermBlueprintPublishedVersion extends Data {
-  static const String tfType = 'azurerm_blueprint_published_version';
-
   DataAzurermBlueprintPublishedVersion(
     super.localName, {
     required TfArg<String> blueprintName,
@@ -28,6 +26,8 @@ final class DataAzurermBlueprintPublishedVersion extends Data {
            'version': version,
          },
        );
+
+  static const String tfType = 'azurerm_blueprint_published_version';
 
   @override
   Set<String> get sensitiveFields => _azurermBlueprintPublishedVersionSensitive;

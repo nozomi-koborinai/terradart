@@ -49,8 +49,6 @@ final class ApigeeAppGroupAttributes {
 /// **$1.025/h**). Debt-only on `terradart-validate`. **Never** wire into
 /// apply-smoke.
 final class GoogleApigeeAppGroup extends Resource {
-  static const String tfType = 'google_apigee_app_group';
-
   GoogleApigeeAppGroup(
     super.localName, {
     required TfArg<String> name,
@@ -79,6 +77,8 @@ final class GoogleApigeeAppGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_apigee_app_group';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeAppGroupSensitive;

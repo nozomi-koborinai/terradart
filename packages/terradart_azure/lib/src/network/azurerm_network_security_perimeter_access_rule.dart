@@ -166,8 +166,6 @@ final class NetworkSecurityPerimeterAccessRuleSourceSubscriptionIds
 
 /// Factory wrapper for `azurerm_network_security_perimeter_access_rule`.
 final class AzurermNetworkSecurityPerimeterAccessRule extends Resource {
-  static const String tfType = 'azurerm_network_security_perimeter_access_rule';
-
   AzurermNetworkSecurityPerimeterAccessRule(
     super.localName, {
     required NetworkSecurityPerimeterAccessRuleSource source,
@@ -188,6 +186,8 @@ final class AzurermNetworkSecurityPerimeterAccessRule extends Resource {
                networkSecurityPerimeterProfileId,
          },
        );
+
+  static const String tfType = 'azurerm_network_security_perimeter_access_rule';
 
   @override
   Set<String> get sensitiveFields =>

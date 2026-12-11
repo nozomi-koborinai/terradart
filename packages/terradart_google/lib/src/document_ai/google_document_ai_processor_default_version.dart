@@ -45,8 +45,6 @@ const Set<String> _googleDocumentAiProcessorDefaultVersionSensitive =
 /// );
 /// ```
 final class GoogleDocumentAiProcessorDefaultVersion extends Resource {
-  static const String tfType = 'google_document_ai_processor_default_version';
-
   GoogleDocumentAiProcessorDefaultVersion(
     super.localName, {
     required RefTo<GoogleDocumentAiProcessor> processor,
@@ -59,6 +57,8 @@ final class GoogleDocumentAiProcessorDefaultVersion extends Resource {
          terraformType: tfType,
          argMap: {'processor': processor.encodeAs('id'), 'version': version},
        );
+
+  static const String tfType = 'google_document_ai_processor_default_version';
 
   @override
   Set<String> get sensitiveFields =>

@@ -179,8 +179,6 @@ extension type const ImageOsType._(TfArg<String> _) implements TfArg<String> {
 /// Manages a custom Virtual Machine image that can be used to create Virtual
 /// Machines.
 final class AzurermImage extends Resource {
-  static const String tfType = 'azurerm_image';
-
   AzurermImage(
     super.localName, {
     ImageHyperVGeneration? hyperVGeneration,
@@ -211,6 +209,8 @@ final class AzurermImage extends Resource {
            if (osDisk != null) 'os_disk': TfArg.literal(osDisk.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_image';
 
   @override
   Set<String> get sensitiveFields => _azurermImageSensitive;

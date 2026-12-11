@@ -45,8 +45,6 @@ extension type const MigrationCenterSettingsDeletionPolicy._(TfArg<String> _)
 /// Enable `migrationcenter.googleapis.com` before apply. One settings resource
 /// exists per project location.
 final class GoogleMigrationCenterSettings extends Resource {
-  static const String tfType = 'google_migration_center_settings';
-
   GoogleMigrationCenterSettings(
     super.localName, {
     required TfArg<String> location,
@@ -68,6 +66,8 @@ final class GoogleMigrationCenterSettings extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_migration_center_settings';
 
   @override
   Set<String> get sensitiveFields => _googleMigrationCenterSettingsSensitive;

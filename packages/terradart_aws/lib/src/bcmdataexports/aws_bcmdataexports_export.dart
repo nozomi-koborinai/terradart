@@ -262,8 +262,6 @@ extension type const BcmdataexportsExportFrequency._(TfArg<String> _)
 
 /// Factory wrapper for `aws_bcmdataexports_export`.
 final class AwsBcmdataexportsExport extends Resource {
-  static const String tfType = 'aws_bcmdataexports_export';
-
   AwsBcmdataexportsExport(
     super.localName, {
     TfArg<Map<String, String>>? tags,
@@ -280,6 +278,8 @@ final class AwsBcmdataexportsExport extends Resource {
              'export': TfArg.literal([for (final e in export) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_bcmdataexports_export';
 
   @override
   Set<String> get sensitiveFields => _awsBcmdataexportsExportSensitive;

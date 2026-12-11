@@ -11,8 +11,6 @@ const Set<String> _azurermAutomationWebhookSensitive = <String>{'uri'};
 ///
 /// Manages an Automation Runbook's Webhook.
 final class AzurermAutomationWebhook extends Resource {
-  static const String tfType = 'azurerm_automation_webhook';
-
   AzurermAutomationWebhook(
     super.localName, {
     required TfArg<String> automationAccountName,
@@ -42,6 +40,8 @@ final class AzurermAutomationWebhook extends Resource {
            'uri': ?uri,
          },
        );
+
+  static const String tfType = 'azurerm_automation_webhook';
 
   @override
   Set<String> get sensitiveFields => _azurermAutomationWebhookSensitive;

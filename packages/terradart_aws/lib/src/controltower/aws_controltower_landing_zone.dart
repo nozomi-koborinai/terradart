@@ -26,8 +26,6 @@ extension type const ControltowerLandingZoneRemediationTypes._(TfArg<String> _)
 
 /// Factory wrapper for `aws_controltower_landing_zone`.
 final class AwsControltowerLandingZone extends Resource {
-  static const String tfType = 'aws_controltower_landing_zone';
-
   AwsControltowerLandingZone(
     super.localName, {
     required TfArg<String> manifestJson,
@@ -49,6 +47,8 @@ final class AwsControltowerLandingZone extends Resource {
            'version': version,
          },
        );
+
+  static const String tfType = 'aws_controltower_landing_zone';
 
   @override
   Set<String> get sensitiveFields => _awsControltowerLandingZoneSensitive;

@@ -141,8 +141,6 @@ final class GlueMlTransformFindMatchesParameters {
 
 /// Factory wrapper for `aws_glue_ml_transform`.
 final class AwsGlueMlTransform extends Resource {
-  static const String tfType = 'aws_glue_ml_transform';
-
   AwsGlueMlTransform(
     super.localName, {
     TfArg<String>? description,
@@ -182,6 +180,8 @@ final class AwsGlueMlTransform extends Resource {
            'parameters': TfArg.literal(parameters.encode()),
          },
        );
+
+  static const String tfType = 'aws_glue_ml_transform';
 
   @override
   Set<String> get sensitiveFields => _awsGlueMlTransformSensitive;

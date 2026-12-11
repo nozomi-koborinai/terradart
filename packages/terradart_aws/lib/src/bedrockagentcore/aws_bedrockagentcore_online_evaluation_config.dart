@@ -247,8 +247,6 @@ final class BedrockagentcoreOnlineEvaluationConfigSessionConfig {
 
 /// Factory wrapper for `aws_bedrockagentcore_online_evaluation_config`.
 final class AwsBedrockagentcoreOnlineEvaluationConfig extends Resource {
-  static const String tfType = 'aws_bedrockagentcore_online_evaluation_config';
-
   AwsBedrockagentcoreOnlineEvaluationConfig(
     super.localName, {
     TfArg<String>? description,
@@ -288,6 +286,8 @@ final class AwsBedrockagentcoreOnlineEvaluationConfig extends Resource {
              'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_bedrockagentcore_online_evaluation_config';
 
   @override
   Set<String> get sensitiveFields =>

@@ -7,8 +7,6 @@ const Set<String> _awsNotificationsChannelAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_notifications_channel_association`.
 final class AwsNotificationsChannelAssociation extends Resource {
-  static const String tfType = 'aws_notifications_channel_association';
-
   AwsNotificationsChannelAssociation(
     super.localName, {
     required TfArg<String> arn,
@@ -24,6 +22,8 @@ final class AwsNotificationsChannelAssociation extends Resource {
            'notification_configuration_arn': notificationConfigurationArn,
          },
        );
+
+  static const String tfType = 'aws_notifications_channel_association';
 
   @override
   Set<String> get sensitiveFields =>

@@ -9,9 +9,6 @@ _azurermMysqlFlexibleServerActiveDirectoryAdministratorSensitive = <String>{};
 /// Factory wrapper for `azurerm_mysql_flexible_server_active_directory_administrator`.
 final class AzurermMysqlFlexibleServerActiveDirectoryAdministrator
     extends Resource {
-  static const String tfType =
-      'azurerm_mysql_flexible_server_active_directory_administrator';
-
   AzurermMysqlFlexibleServerActiveDirectoryAdministrator(
     super.localName, {
     required TfArg<String> identityId,
@@ -33,6 +30,9 @@ final class AzurermMysqlFlexibleServerActiveDirectoryAdministrator
            'tenant_id': tenantId,
          },
        );
+
+  static const String tfType =
+      'azurerm_mysql_flexible_server_active_directory_administrator';
 
   @override
   Set<String> get sensitiveFields =>

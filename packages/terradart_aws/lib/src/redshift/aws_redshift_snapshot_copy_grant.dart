@@ -9,8 +9,6 @@ const Set<String> _awsRedshiftSnapshotCopyGrantSensitive = <String>{};
 
 /// Factory wrapper for `aws_redshift_snapshot_copy_grant`.
 final class AwsRedshiftSnapshotCopyGrant extends Resource {
-  static const String tfType = 'aws_redshift_snapshot_copy_grant';
-
   AwsRedshiftSnapshotCopyGrant(
     super.localName, {
     RefTo<AwsKmsKey>? kmsKeyId,
@@ -30,6 +28,8 @@ final class AwsRedshiftSnapshotCopyGrant extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_redshift_snapshot_copy_grant';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftSnapshotCopyGrantSensitive;

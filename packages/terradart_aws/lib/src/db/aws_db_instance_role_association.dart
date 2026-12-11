@@ -9,8 +9,6 @@ const Set<String> _awsDbInstanceRoleAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_db_instance_role_association`.
 final class AwsDbInstanceRoleAssociation extends Resource {
-  static const String tfType = 'aws_db_instance_role_association';
-
   AwsDbInstanceRoleAssociation(
     super.localName, {
     required TfArg<String> dbInstanceIdentifier,
@@ -30,6 +28,8 @@ final class AwsDbInstanceRoleAssociation extends Resource {
            'role_arn': roleArn.encodeAs('arn'),
          },
        );
+
+  static const String tfType = 'aws_db_instance_role_association';
 
   @override
   Set<String> get sensitiveFields => _awsDbInstanceRoleAssociationSensitive;

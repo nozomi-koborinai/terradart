@@ -720,8 +720,6 @@ extension type const EksNodeGroupPoolState._(TfArg<String> _)
 
 /// Factory wrapper for `aws_eks_node_group`.
 final class AwsEksNodeGroup extends Resource {
-  static const String tfType = 'aws_eks_node_group';
-
   AwsEksNodeGroup(
     super.localName, {
     EksNodeGroupAmiType? amiType,
@@ -781,6 +779,8 @@ final class AwsEksNodeGroup extends Resource {
              'warm_pool_config': TfArg.literal(warmPoolConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_eks_node_group';
 
   @override
   Set<String> get sensitiveFields => _awsEksNodeGroupSensitive;

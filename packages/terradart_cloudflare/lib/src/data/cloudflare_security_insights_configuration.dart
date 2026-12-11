@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../security/cloudflare_security_insights_configuration.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../security/cloudflare_security_insights_configuration.dart';
 
 /// Sensitive field paths for `cloudflare_security_insights_configuration`.
 const Set<String> _cloudflareSecurityInsightsConfigurationSensitive =
@@ -13,8 +14,6 @@ const Set<String> _cloudflareSecurityInsightsConfigurationSensitive =
 /// Account-level Security Insights configuration for enabling or disabling
 /// scheduled security scans.
 final class DataCloudflareSecurityInsightsConfiguration extends Data {
-  static const String tfType = 'cloudflare_security_insights_configuration';
-
   DataCloudflareSecurityInsightsConfiguration(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -26,6 +25,8 @@ final class DataCloudflareSecurityInsightsConfiguration extends Data {
          argMap: {'account_id': accountId.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_security_insights_configuration';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareSecurityInsightsConfigurationSensitive;
@@ -33,7 +34,7 @@ final class DataCloudflareSecurityInsightsConfiguration extends Data {
   /// A reference to the `cloudflare_security_insights_configuration` this data source reads, for
   /// arguments typed `RefTo<CloudflareSecurityInsightsConfiguration>`.
   RefTo<CloudflareSecurityInsightsConfiguration> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareSecurityInsightsConfiguration>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

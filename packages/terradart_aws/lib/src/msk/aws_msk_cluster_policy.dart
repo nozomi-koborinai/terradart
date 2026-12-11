@@ -7,8 +7,6 @@ const Set<String> _awsMskClusterPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_msk_cluster_policy`.
 final class AwsMskClusterPolicy extends Resource {
-  static const String tfType = 'aws_msk_cluster_policy';
-
   AwsMskClusterPolicy(
     super.localName, {
     required TfArg<String> clusterArn,
@@ -26,6 +24,8 @@ final class AwsMskClusterPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_msk_cluster_policy';
 
   @override
   Set<String> get sensitiveFields => _awsMskClusterPolicySensitive;

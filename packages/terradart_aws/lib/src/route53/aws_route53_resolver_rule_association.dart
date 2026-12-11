@@ -9,8 +9,6 @@ const Set<String> _awsRoute53ResolverRuleAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53_resolver_rule_association`.
 final class AwsRoute53ResolverRuleAssociation extends Resource {
-  static const String tfType = 'aws_route53_resolver_rule_association';
-
   AwsRoute53ResolverRuleAssociation(
     super.localName, {
     TfArg<String>? name,
@@ -30,6 +28,8 @@ final class AwsRoute53ResolverRuleAssociation extends Resource {
            'vpc_id': vpcId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_route53_resolver_rule_association';
 
   @override
   Set<String> get sensitiveFields =>

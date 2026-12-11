@@ -7,8 +7,6 @@ const Set<String> _awsRoute53profilesProfileSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53profiles_profile`.
 final class AwsRoute53profilesProfile extends Resource {
-  static const String tfType = 'aws_route53profiles_profile';
-
   AwsRoute53profilesProfile(
     super.localName, {
     required TfArg<String> name,
@@ -22,6 +20,8 @@ final class AwsRoute53profilesProfile extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
+
+  static const String tfType = 'aws_route53profiles_profile';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53profilesProfileSensitive;

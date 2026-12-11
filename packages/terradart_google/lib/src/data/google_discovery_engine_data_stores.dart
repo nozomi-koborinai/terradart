@@ -33,8 +33,6 @@ extension type const DataDiscoveryEngineDataStoresLocation._(TfArg<String> _)
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleDiscoveryEngineDataStores extends Data {
-  static const String tfType = 'google_discovery_engine_data_stores';
-
   DataGoogleDiscoveryEngineDataStores(
     super.localName, {
     DataDiscoveryEngineDataStoresLocation? location,
@@ -46,6 +44,8 @@ final class DataGoogleDiscoveryEngineDataStores extends Data {
          terraformType: tfType,
          argMap: {'location': ?location, 'project': ?project},
        );
+
+  static const String tfType = 'google_discovery_engine_data_stores';
 
   @override
   Set<String> get sensitiveFields => _googleDiscoveryEngineDataStoresSensitive;

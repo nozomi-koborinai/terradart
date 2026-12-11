@@ -357,8 +357,6 @@ final class WorkerSubdomain {
 /// Metadata Read-Only` - `Workers Scripts Read` - `Workers Scripts Write` -
 /// `Workers Tail Read`
 final class CloudflareWorker extends Resource {
-  static const String tfType = 'cloudflare_worker';
-
   CloudflareWorker(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -394,6 +392,8 @@ final class CloudflareWorker extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'cloudflare_worker';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWorkerSensitive;

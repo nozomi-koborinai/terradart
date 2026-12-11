@@ -42,8 +42,6 @@ extension type const FisSafetyLeverStateStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_fis_safety_lever_state`.
 final class AwsFisSafetyLeverState extends Resource {
-  static const String tfType = 'aws_fis_safety_lever_state';
-
   AwsFisSafetyLeverState(
     super.localName, {
     TfArg<String>? region,
@@ -60,6 +58,8 @@ final class AwsFisSafetyLeverState extends Resource {
              'state': TfArg.literal([for (final e in state) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_fis_safety_lever_state';
 
   @override
   Set<String> get sensitiveFields => _awsFisSafetyLeverStateSensitive;

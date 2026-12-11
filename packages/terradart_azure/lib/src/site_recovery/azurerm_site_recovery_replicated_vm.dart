@@ -91,8 +91,6 @@ final class SiteRecoveryReplicatedVmTargetZone
 /// replicated VM keeps a copiously updated image of the VM in another region to
 /// be able to start the VM in that region in case of a disaster.
 final class AzurermSiteRecoveryReplicatedVm extends Resource {
-  static const String tfType = 'azurerm_site_recovery_replicated_vm';
-
   AzurermSiteRecoveryReplicatedVm(
     super.localName, {
     TfArg<List<Map<String, Object?>>>? managedDisk,
@@ -156,6 +154,8 @@ final class AzurermSiteRecoveryReplicatedVm extends Resource {
            'unmanaged_disk': ?unmanagedDisk,
          },
        );
+
+  static const String tfType = 'azurerm_site_recovery_replicated_vm';
 
   @override
   Set<String> get sensitiveFields => _azurermSiteRecoveryReplicatedVmSensitive;

@@ -60,8 +60,6 @@ final class SaasRuntimeRolloutKindErrorBudget {
 /// template for repeatable Rollouts, providing guardrails and ensuring that
 /// updates are executed in a consistent manner across a fleet of Units.
 final class GoogleSaasRuntimeRolloutKind extends Resource {
-  static const String tfType = 'google_saas_runtime_rollout_kind';
-
   GoogleSaasRuntimeRolloutKind(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
@@ -96,6 +94,8 @@ final class GoogleSaasRuntimeRolloutKind extends Resource {
              'error_budget': TfArg.literal(errorBudget.encode()),
          },
        );
+
+  static const String tfType = 'google_saas_runtime_rollout_kind';
 
   @override
   Set<String> get sensitiveFields => _googleSaasRuntimeRolloutKindSensitive;

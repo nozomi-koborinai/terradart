@@ -7,6 +7,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/colab/google_colab_notebook_execution.dart'
     show
         ColabNotebookExecutionAcceleratorType,

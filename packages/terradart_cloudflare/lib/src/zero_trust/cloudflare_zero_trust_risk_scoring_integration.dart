@@ -31,8 +31,6 @@ extension type const ZeroTrustRiskScoringIntegrationType._(TfArg<String> _)
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustRiskScoringIntegration extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_risk_scoring_integration';
-
   CloudflareZeroTrustRiskScoringIntegration(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -54,6 +52,8 @@ final class CloudflareZeroTrustRiskScoringIntegration extends Resource {
            'tenant_url': tenantUrl,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_risk_scoring_integration';
 
   @override
   Set<String> get sensitiveFields =>

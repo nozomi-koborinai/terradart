@@ -7,8 +7,6 @@ const Set<String> _awsGuarddutyMemberSensitive = <String>{};
 
 /// Factory wrapper for `aws_guardduty_member`.
 final class AwsGuarddutyMember extends Resource {
-  static const String tfType = 'aws_guardduty_member';
-
   AwsGuarddutyMember(
     super.localName, {
     required TfArg<String> accountId,
@@ -34,6 +32,8 @@ final class AwsGuarddutyMember extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_guardduty_member';
 
   @override
   Set<String> get sensitiveFields => _awsGuarddutyMemberSensitive;

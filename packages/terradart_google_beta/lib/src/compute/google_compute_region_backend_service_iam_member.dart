@@ -2,7 +2,6 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show GoogleComputeRegionBackendService, IamPrincipal;
 
@@ -36,9 +35,6 @@ final class ComputeRegionBackendServiceIamMemberCondition {
 
 /// Factory wrapper for `google_compute_region_backend_service_iam_member`.
 final class GoogleComputeRegionBackendServiceIamMember extends Resource {
-  static const String tfType =
-      'google_compute_region_backend_service_iam_member';
-
   GoogleComputeRegionBackendServiceIamMember(
     super.localName, {
     required IamPrincipal member,
@@ -63,6 +59,9 @@ final class GoogleComputeRegionBackendServiceIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType =
+      'google_compute_region_backend_service_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

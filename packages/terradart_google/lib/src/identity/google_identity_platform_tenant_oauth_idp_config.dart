@@ -71,9 +71,6 @@ final class IdentityPlatformTenantOauthIdpConfigResponseType {
 /// );
 /// ```
 final class GoogleIdentityPlatformTenantOauthIdpConfig extends Resource {
-  static const String tfType =
-      'google_identity_platform_tenant_oauth_idp_config';
-
   GoogleIdentityPlatformTenantOauthIdpConfig(
     super.localName, {
     required TfArg<String> name,
@@ -106,6 +103,9 @@ final class GoogleIdentityPlatformTenantOauthIdpConfig extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType =
+      'google_identity_platform_tenant_oauth_idp_config';
 
   @override
   Set<String> get sensitiveFields =>

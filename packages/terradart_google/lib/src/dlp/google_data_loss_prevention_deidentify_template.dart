@@ -2397,9 +2397,6 @@ final class DataLossPreventionDeidentifyTemplateThrowError {
 /// [parent] is `projects/{project}` or
 /// `projects/{project}/locations/{location}`.
 final class GoogleDataLossPreventionDeidentifyTemplate extends Resource {
-  static const String tfType =
-      'google_data_loss_prevention_deidentify_template';
-
   GoogleDataLossPreventionDeidentifyTemplate(
     super.localName, {
     required TfArg<String> parent,
@@ -2424,6 +2421,9 @@ final class GoogleDataLossPreventionDeidentifyTemplate extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType =
+      'google_data_loss_prevention_deidentify_template';
 
   @override
   Set<String> get sensitiveFields =>

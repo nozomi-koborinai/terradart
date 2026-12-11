@@ -31,8 +31,6 @@ extension type const SourceControlTokenType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_source_control_token`.
 final class AzurermSourceControlToken extends Resource {
-  static const String tfType = 'azurerm_source_control_token';
-
   AzurermSourceControlToken(
     super.localName, {
     required Sensitive<String> token,
@@ -46,6 +44,8 @@ final class AzurermSourceControlToken extends Resource {
          terraformType: tfType,
          argMap: {'token': token, 'token_secret': ?tokenSecret, 'type': type},
        );
+
+  static const String tfType = 'azurerm_source_control_token';
 
   @override
   Set<String> get sensitiveFields => _azurermSourceControlTokenSensitive;

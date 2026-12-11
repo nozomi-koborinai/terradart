@@ -11,8 +11,6 @@ const Set<String> _azurermBotConnectionSensitive = <String>{'client_secret'};
 ///
 /// Manages a Bot Connection.
 final class AzurermBotConnection extends Resource {
-  static const String tfType = 'azurerm_bot_connection';
-
   AzurermBotConnection(
     super.localName, {
     required TfArg<String> botName,
@@ -42,6 +40,8 @@ final class AzurermBotConnection extends Resource {
            'service_provider_name': serviceProviderName,
          },
        );
+
+  static const String tfType = 'azurerm_bot_connection';
 
   @override
   Set<String> get sensitiveFields => _azurermBotConnectionSensitive;

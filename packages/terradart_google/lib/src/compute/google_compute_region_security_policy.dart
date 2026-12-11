@@ -1,13 +1,14 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
+import 'package:terradart_core/terradart_core.dart';
+
 import 'google_compute_security_policy.dart'
     show
         SecurityPolicyRuleMatchVersionedExpr,
         SecurityPolicyRuleRateLimitEnforceOnKey,
         SecurityPolicyWafExclusionOperator,
         SecurityPolicyLogLevel;
-import 'package:terradart_core/terradart_core.dart';
 
 /// Sensitive field paths for `google_compute_region_security_policy`.
 const Set<String> _googleComputeRegionSecurityPolicySensitive = <String>{};
@@ -552,8 +553,6 @@ class ComputeRegionSecurityPolicyUserDefinedField {
 ///
 /// Represents a Region Cloud Armor Security Policy resource.
 final class GoogleComputeRegionSecurityPolicy extends Resource {
-  static const String tfType = 'google_compute_region_security_policy';
-
   GoogleComputeRegionSecurityPolicy(
     super.localName, {
     TfArg<String>? description,
@@ -592,6 +591,8 @@ final class GoogleComputeRegionSecurityPolicy extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_compute_region_security_policy';
 
   @override
   Set<String> get sensitiveFields =>

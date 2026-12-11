@@ -1058,8 +1058,6 @@ final class BedrockEvaluationJobOutputDataConfig {
 
 /// Factory wrapper for `aws_bedrock_evaluation_job`.
 final class AwsBedrockEvaluationJob extends Resource {
-  static const String tfType = 'aws_bedrock_evaluation_job';
-
   AwsBedrockEvaluationJob(
     super.localName, {
     BedrockEvaluationJobApplicationType? applicationType,
@@ -1102,6 +1100,8 @@ final class AwsBedrockEvaluationJob extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrock_evaluation_job';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockEvaluationJobSensitive;

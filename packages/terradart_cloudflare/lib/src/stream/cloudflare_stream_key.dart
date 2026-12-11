@@ -13,8 +13,6 @@ const Set<String> _cloudflareStreamKeySensitive = <String>{'jwk', 'pem'};
 ///
 /// - `Stream Metadata Read` - `Stream Read` - `Stream Write`
 final class CloudflareStreamKey extends Resource {
-  static const String tfType = 'cloudflare_stream_key';
-
   CloudflareStreamKey(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -26,6 +24,8 @@ final class CloudflareStreamKey extends Resource {
          terraformType: tfType,
          argMap: {'account_id': accountId.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_stream_key';
 
   @override
   Set<String> get sensitiveFields => _cloudflareStreamKeySensitive;

@@ -37,8 +37,6 @@ extension type const IamSecurityTokenServicePreferencesGlobalEndpointTokenVersio
 
 /// Factory wrapper for `aws_iam_security_token_service_preferences`.
 final class AwsIamSecurityTokenServicePreferences extends Resource {
-  static const String tfType = 'aws_iam_security_token_service_preferences';
-
   AwsIamSecurityTokenServicePreferences(
     super.localName, {
     required IamSecurityTokenServicePreferencesGlobalEndpointTokenVersion
@@ -51,6 +49,8 @@ final class AwsIamSecurityTokenServicePreferences extends Resource {
          terraformType: tfType,
          argMap: {'global_endpoint_token_version': globalEndpointTokenVersion},
        );
+
+  static const String tfType = 'aws_iam_security_token_service_preferences';
 
   @override
   Set<String> get sensitiveFields =>

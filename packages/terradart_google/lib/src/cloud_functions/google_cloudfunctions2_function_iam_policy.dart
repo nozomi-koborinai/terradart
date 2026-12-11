@@ -15,8 +15,6 @@ const Set<String> _googleCloudfunctions2FunctionIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleCloudfunctions2FunctionIamMember] for single-principal grants.
 final class GoogleCloudfunctions2FunctionIamPolicy extends Resource {
-  static const String tfType = 'google_cloudfunctions2_function_iam_policy';
-
   GoogleCloudfunctions2FunctionIamPolicy(
     super.localName, {
     required RefTo<GoogleCloudfunctions2Function> function,
@@ -36,6 +34,8 @@ final class GoogleCloudfunctions2FunctionIamPolicy extends Resource {
            'project': ?(project ?? function.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_cloudfunctions2_function_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

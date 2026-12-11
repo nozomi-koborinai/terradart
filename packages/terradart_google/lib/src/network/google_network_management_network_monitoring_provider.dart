@@ -34,9 +34,6 @@ extension type const NetworkManagementNetworkMonitoringProviderType._(
 /// provider acts as the parent resource for MonitoringPoints, NetworkPaths, and
 /// WebPaths.
 final class GoogleNetworkManagementNetworkMonitoringProvider extends Resource {
-  static const String tfType =
-      'google_network_management_network_monitoring_provider';
-
   GoogleNetworkManagementNetworkMonitoringProvider(
     super.localName, {
     required TfArg<String> networkMonitoringProviderId,
@@ -58,6 +55,9 @@ final class GoogleNetworkManagementNetworkMonitoringProvider extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_network_management_network_monitoring_provider';
 
   @override
   Set<String> get sensitiveFields =>

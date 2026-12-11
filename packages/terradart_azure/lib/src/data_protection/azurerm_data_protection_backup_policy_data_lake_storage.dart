@@ -242,9 +242,6 @@ extension type const DataProtectionBackupPolicyDataLakeStorageWeeksOfMonth._(
 
 /// Factory wrapper for `azurerm_data_protection_backup_policy_data_lake_storage`.
 final class AzurermDataProtectionBackupPolicyDataLakeStorage extends Resource {
-  static const String tfType =
-      'azurerm_data_protection_backup_policy_data_lake_storage';
-
   AzurermDataProtectionBackupPolicyDataLakeStorage(
     super.localName, {
     required TfArg<List<String>> backupSchedule,
@@ -271,6 +268,9 @@ final class AzurermDataProtectionBackupPolicyDataLakeStorage extends Resource {
              ]),
          },
        );
+
+  static const String tfType =
+      'azurerm_data_protection_backup_policy_data_lake_storage';
 
   @override
   Set<String> get sensitiveFields =>

@@ -43,8 +43,6 @@ final class ApplicationInsightsWorkbookTemplateGalleries {
 
 /// Factory wrapper for `azurerm_application_insights_workbook_template`.
 final class AzurermApplicationInsightsWorkbookTemplate extends Resource {
-  static const String tfType = 'azurerm_application_insights_workbook_template';
-
   AzurermApplicationInsightsWorkbookTemplate(
     super.localName, {
     TfArg<String>? author,
@@ -74,6 +72,8 @@ final class AzurermApplicationInsightsWorkbookTemplate extends Resource {
            'galleries': TfArg.literal([for (final e in galleries) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_application_insights_workbook_template';
 
   @override
   Set<String> get sensitiveFields =>

@@ -461,8 +461,6 @@ final class S3BucketReplicationConfigurationSseKmsEncryptedObjects {
 
 /// Factory wrapper for `aws_s3_bucket_replication_configuration`.
 final class AwsS3BucketReplicationConfiguration extends Resource {
-  static const String tfType = 'aws_s3_bucket_replication_configuration';
-
   AwsS3BucketReplicationConfiguration(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -484,6 +482,8 @@ final class AwsS3BucketReplicationConfiguration extends Resource {
            'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_s3_bucket_replication_configuration';
 
   @override
   Set<String> get sensitiveFields =>

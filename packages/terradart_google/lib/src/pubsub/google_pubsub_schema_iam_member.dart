@@ -35,8 +35,6 @@ final class PubsubSchemaIamMemberCondition {
 
 /// Factory wrapper for `google_pubsub_schema_iam_member`.
 final class GooglePubsubSchemaIamMember extends Resource {
-  static const String tfType = 'google_pubsub_schema_iam_member';
-
   GooglePubsubSchemaIamMember(
     super.localName, {
     required RefTo<GooglePubsubSchema> schema,
@@ -59,6 +57,8 @@ final class GooglePubsubSchemaIamMember extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_pubsub_schema_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googlePubsubSchemaIamMemberSensitive;

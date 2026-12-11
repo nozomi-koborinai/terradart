@@ -199,8 +199,6 @@ final class MemorydbClusterSnapshotName extends MemorydbClusterSnapshot {
 
 /// Factory wrapper for `aws_memorydb_cluster`.
 final class AwsMemorydbCluster extends Resource {
-  static const String tfType = 'aws_memorydb_cluster';
-
   AwsMemorydbCluster(
     super.localName, {
     required TfArg<String> aclName,
@@ -266,6 +264,8 @@ final class AwsMemorydbCluster extends Resource {
            'tls_enabled': ?tlsEnabled,
          },
        );
+
+  static const String tfType = 'aws_memorydb_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsMemorydbClusterSensitive;

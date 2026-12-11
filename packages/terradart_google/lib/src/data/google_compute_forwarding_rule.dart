@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/google_compute_forwarding_rule.dart';
 
 /// Sensitive field paths for `google_compute_forwarding_rule`.
@@ -11,8 +12,6 @@ const Set<String> _googleComputeForwardingRuleSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeForwardingRule extends Data {
-  static const String tfType = 'google_compute_forwarding_rule';
-
   DataGoogleComputeForwardingRule(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataGoogleComputeForwardingRule extends Data {
          argMap: {'name': name, 'project': ?project, 'region': ?region},
        );
 
+  static const String tfType = 'google_compute_forwarding_rule';
+
   @override
   Set<String> get sensitiveFields => _googleComputeForwardingRuleSensitive;
 
   /// A reference to the `google_compute_forwarding_rule` this data source reads, for
   /// arguments typed `RefTo<GoogleComputeForwardingRule>`.
   RefTo<GoogleComputeForwardingRule> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleComputeForwardingRule>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

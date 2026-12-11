@@ -702,8 +702,6 @@ final class CloudRunV2InstanceItems {
 ///
 /// An Instance represents a single group of containers running in a region.
 final class GoogleCloudRunV2Instance extends Resource {
-  static const String tfType = 'google_cloud_run_v2_instance';
-
   GoogleCloudRunV2Instance(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
@@ -760,6 +758,8 @@ final class GoogleCloudRunV2Instance extends Resource {
              'volumes': TfArg.literal([for (final e in volumes) e.encode()]),
          },
        );
+
+  static const String tfType = 'google_cloud_run_v2_instance';
 
   @override
   Set<String> get sensitiveFields => _googleCloudRunV2InstanceSensitive;

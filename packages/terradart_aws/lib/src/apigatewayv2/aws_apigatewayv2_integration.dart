@@ -173,8 +173,6 @@ final class Apigatewayv2IntegrationTlsConfig {
 
 /// Factory wrapper for `aws_apigatewayv2_integration`.
 final class AwsApigatewayv2Integration extends Resource {
-  static const String tfType = 'aws_apigatewayv2_integration';
-
   AwsApigatewayv2Integration(
     super.localName, {
     required TfArg<String> apiId,
@@ -228,6 +226,8 @@ final class AwsApigatewayv2Integration extends Resource {
              'tls_config': TfArg.literal(tlsConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_apigatewayv2_integration';
 
   @override
   Set<String> get sensitiveFields => _awsApigatewayv2IntegrationSensitive;

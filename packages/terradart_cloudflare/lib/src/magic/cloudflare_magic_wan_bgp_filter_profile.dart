@@ -33,8 +33,6 @@ extension type const MagicWanBgpFilterProfileMatchAction._(TfArg<String> _)
 /// routes that match one of the CIDR prefixes in `targets`. A target may
 /// carry a `{X,Y}` suffix to match a range of prefix lengths.
 final class CloudflareMagicWanBgpFilterProfile extends Resource {
-  static const String tfType = 'cloudflare_magic_wan_bgp_filter_profile';
-
   CloudflareMagicWanBgpFilterProfile(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -56,6 +54,8 @@ final class CloudflareMagicWanBgpFilterProfile extends Resource {
            'description': ?description,
          },
        );
+
+  static const String tfType = 'cloudflare_magic_wan_bgp_filter_profile';
 
   @override
   Set<String> get sensitiveFields =>

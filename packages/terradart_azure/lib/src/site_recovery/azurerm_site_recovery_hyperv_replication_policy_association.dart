@@ -9,9 +9,6 @@ _azurermSiteRecoveryHypervReplicationPolicyAssociationSensitive = <String>{};
 /// Factory wrapper for `azurerm_site_recovery_hyperv_replication_policy_association`.
 final class AzurermSiteRecoveryHypervReplicationPolicyAssociation
     extends Resource {
-  static const String tfType =
-      'azurerm_site_recovery_hyperv_replication_policy_association';
-
   AzurermSiteRecoveryHypervReplicationPolicyAssociation(
     super.localName, {
     required TfArg<String> hypervSiteId,
@@ -29,6 +26,9 @@ final class AzurermSiteRecoveryHypervReplicationPolicyAssociation
            'policy_id': policyId,
          },
        );
+
+  static const String tfType =
+      'azurerm_site_recovery_hyperv_replication_policy_association';
 
   @override
   Set<String> get sensitiveFields =>

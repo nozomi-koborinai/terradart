@@ -11,8 +11,6 @@ const Set<String> _azurermIpGroupSensitive = <String>{};
 ///
 /// Manages an IP group that contains a list of CIDRs and/or IP addresses.
 final class AzurermIpGroup extends Resource {
-  static const String tfType = 'azurerm_ip_group';
-
   AzurermIpGroup(
     super.localName, {
     TfArg<List<String>>? cidrs,
@@ -34,6 +32,8 @@ final class AzurermIpGroup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_ip_group';
 
   @override
   Set<String> get sensitiveFields => _azurermIpGroupSensitive;

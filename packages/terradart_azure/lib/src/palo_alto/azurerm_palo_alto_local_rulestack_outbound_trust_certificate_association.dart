@@ -10,9 +10,6 @@ _azurermPaloAltoLocalRulestackOutboundTrustCertificateAssociationSensitive =
 /// Factory wrapper for `azurerm_palo_alto_local_rulestack_outbound_trust_certificate_association`.
 final class AzurermPaloAltoLocalRulestackOutboundTrustCertificateAssociation
     extends Resource {
-  static const String tfType =
-      'azurerm_palo_alto_local_rulestack_outbound_trust_certificate_association';
-
   AzurermPaloAltoLocalRulestackOutboundTrustCertificateAssociation(
     super.localName, {
     required TfArg<String> certificateId,
@@ -21,6 +18,9 @@ final class AzurermPaloAltoLocalRulestackOutboundTrustCertificateAssociation
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'certificate_id': certificateId});
+
+  static const String tfType =
+      'azurerm_palo_alto_local_rulestack_outbound_trust_certificate_association';
 
   @override
   Set<String> get sensitiveFields =>

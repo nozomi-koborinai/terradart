@@ -8,9 +8,6 @@ const Set<String> _azurermSiteRecoveryHypervReplicationPolicySensitive =
 
 /// Factory wrapper for `azurerm_site_recovery_hyperv_replication_policy`.
 final class AzurermSiteRecoveryHypervReplicationPolicy extends Resource {
-  static const String tfType =
-      'azurerm_site_recovery_hyperv_replication_policy';
-
   AzurermSiteRecoveryHypervReplicationPolicy(
     super.localName, {
     required TfArg<num> applicationConsistentSnapshotFrequencyInHours,
@@ -33,6 +30,9 @@ final class AzurermSiteRecoveryHypervReplicationPolicy extends Resource {
            'replication_interval_in_seconds': replicationIntervalInSeconds,
          },
        );
+
+  static const String tfType =
+      'azurerm_site_recovery_hyperv_replication_policy';
 
   @override
   Set<String> get sensitiveFields =>

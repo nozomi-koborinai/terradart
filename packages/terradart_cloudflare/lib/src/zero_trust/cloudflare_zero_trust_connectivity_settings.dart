@@ -14,8 +14,6 @@ const Set<String> _cloudflareZeroTrustConnectivitySettingsSensitive =
 ///
 /// - `Zero Trust Read` - `Zero Trust Report` - `Zero Trust Write`
 final class CloudflareZeroTrustConnectivitySettings extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_connectivity_settings';
-
   CloudflareZeroTrustConnectivitySettings(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -33,6 +31,8 @@ final class CloudflareZeroTrustConnectivitySettings extends Resource {
            'offramp_warp_enabled': ?offrampWarpEnabled,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_connectivity_settings';
 
   @override
   Set<String> get sensitiveFields =>

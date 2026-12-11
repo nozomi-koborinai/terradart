@@ -7,8 +7,6 @@ const Set<String> _azurermNetworkManagerIpamPoolSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_network_manager_ipam_pool`.
 final class AzurermNetworkManagerIpamPool extends Resource {
-  static const String tfType = 'azurerm_network_manager_ipam_pool';
-
   AzurermNetworkManagerIpamPool(
     super.localName, {
     required TfArg<List<String>> addressPrefixes,
@@ -36,6 +34,8 @@ final class AzurermNetworkManagerIpamPool extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_network_manager_ipam_pool';
 
   @override
   Set<String> get sensitiveFields => _azurermNetworkManagerIpamPoolSensitive;

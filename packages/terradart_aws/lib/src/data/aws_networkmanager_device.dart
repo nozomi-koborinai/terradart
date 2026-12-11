@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../networkmanager/aws_networkmanager_device.dart';
 
 /// Sensitive field paths for `aws_networkmanager_device`.
@@ -8,8 +9,6 @@ const Set<String> _awsNetworkmanagerDeviceSensitive = <String>{};
 
 /// Factory wrapper for `aws_networkmanager_device`.
 final class DataAwsNetworkmanagerDevice extends Data {
-  static const String tfType = 'aws_networkmanager_device';
-
   DataAwsNetworkmanagerDevice(
     super.localName, {
     required TfArg<String> deviceId,
@@ -27,13 +26,14 @@ final class DataAwsNetworkmanagerDevice extends Data {
          },
        );
 
+  static const String tfType = 'aws_networkmanager_device';
+
   @override
   Set<String> get sensitiveFields => _awsNetworkmanagerDeviceSensitive;
 
   /// A reference to the `aws_networkmanager_device` this data source reads, for
   /// arguments typed `RefTo<AwsNetworkmanagerDevice>`.
-  RefTo<AwsNetworkmanagerDevice> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsNetworkmanagerDevice> get ref => refAs<AwsNetworkmanagerDevice>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

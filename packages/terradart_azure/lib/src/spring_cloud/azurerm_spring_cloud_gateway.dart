@@ -362,8 +362,6 @@ final class SpringCloudGatewaySso {
 
 /// Factory wrapper for `azurerm_spring_cloud_gateway`.
 final class AzurermSpringCloudGateway extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_gateway';
-
   AzurermSpringCloudGateway(
     super.localName, {
     TfArg<List<String>>? applicationPerformanceMonitoringIds,
@@ -412,6 +410,8 @@ final class AzurermSpringCloudGateway extends Resource {
            if (sso != null) 'sso': TfArg.literal(sso.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_gateway';
 
   @override
   Set<String> get sensitiveFields => _azurermSpringCloudGatewaySensitive;

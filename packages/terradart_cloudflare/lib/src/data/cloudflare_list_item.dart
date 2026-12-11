@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../rules/cloudflare_list_item.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../rules/cloudflare_list_item.dart';
 
 /// Sensitive field paths for `cloudflare_list_item`.
 const Set<String> _cloudflareListItemSensitive = <String>{};
@@ -13,8 +14,6 @@ const Set<String> _cloudflareListItemSensitive = <String>{};
 ///
 /// - `Account Filter Lists Edit` - `Account Filter Lists Read`
 final class DataCloudflareListItem extends Data {
-  static const String tfType = 'cloudflare_list_item';
-
   DataCloudflareListItem(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -32,13 +31,14 @@ final class DataCloudflareListItem extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_list_item';
+
   @override
   Set<String> get sensitiveFields => _cloudflareListItemSensitive;
 
   /// A reference to the `cloudflare_list_item` this data source reads, for
   /// arguments typed `RefTo<CloudflareListItem>`.
-  RefTo<CloudflareListItem> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareListItem> get ref => refAs<CloudflareListItem>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

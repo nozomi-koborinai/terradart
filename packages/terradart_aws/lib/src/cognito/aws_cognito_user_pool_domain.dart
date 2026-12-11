@@ -7,8 +7,6 @@ const Set<String> _awsCognitoUserPoolDomainSensitive = <String>{};
 
 /// Factory wrapper for `aws_cognito_user_pool_domain`.
 final class AwsCognitoUserPoolDomain extends Resource {
-  static const String tfType = 'aws_cognito_user_pool_domain';
-
   AwsCognitoUserPoolDomain(
     super.localName, {
     TfArg<String>? certificateArn,
@@ -30,6 +28,8 @@ final class AwsCognitoUserPoolDomain extends Resource {
            'user_pool_id': userPoolId,
          },
        );
+
+  static const String tfType = 'aws_cognito_user_pool_domain';
 
   @override
   Set<String> get sensitiveFields => _awsCognitoUserPoolDomainSensitive;

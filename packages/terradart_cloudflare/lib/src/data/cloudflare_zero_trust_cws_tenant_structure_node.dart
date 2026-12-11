@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_cws_tenant_structure_node.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_cws_tenant_structure_node.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_cws_tenant_structure_node`.
 const Set<String> _cloudflareZeroTrustCwsTenantStructureNodeSensitive =
@@ -99,9 +100,6 @@ extension type const DataZeroTrustCwsTenantStructureNodeOrder._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_zero_trust_cws_tenant_structure_node`.
 final class DataCloudflareZeroTrustCwsTenantStructureNode extends Data {
-  static const String tfType =
-      'cloudflare_zero_trust_cws_tenant_structure_node';
-
   DataCloudflareZeroTrustCwsTenantStructureNode(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -121,6 +119,9 @@ final class DataCloudflareZeroTrustCwsTenantStructureNode extends Data {
          },
        );
 
+  static const String tfType =
+      'cloudflare_zero_trust_cws_tenant_structure_node';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustCwsTenantStructureNodeSensitive;
@@ -128,7 +129,7 @@ final class DataCloudflareZeroTrustCwsTenantStructureNode extends Data {
   /// A reference to the `cloudflare_zero_trust_cws_tenant_structure_node` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustCwsTenantStructureNode>`.
   RefTo<CloudflareZeroTrustCwsTenantStructureNode> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustCwsTenantStructureNode>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

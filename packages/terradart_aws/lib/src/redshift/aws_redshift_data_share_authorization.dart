@@ -7,8 +7,6 @@ const Set<String> _awsRedshiftDataShareAuthorizationSensitive = <String>{};
 
 /// Factory wrapper for `aws_redshift_data_share_authorization`.
 final class AwsRedshiftDataShareAuthorization extends Resource {
-  static const String tfType = 'aws_redshift_data_share_authorization';
-
   AwsRedshiftDataShareAuthorization(
     super.localName, {
     TfArg<bool>? allowWrites,
@@ -28,6 +26,8 @@ final class AwsRedshiftDataShareAuthorization extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_redshift_data_share_authorization';
 
   @override
   Set<String> get sensitiveFields =>

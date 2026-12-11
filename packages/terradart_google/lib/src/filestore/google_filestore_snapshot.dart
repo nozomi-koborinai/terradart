@@ -46,8 +46,6 @@ const Set<String> _googleFilestoreSnapshotSensitive = <String>{};
 /// );
 /// ```
 final class GoogleFilestoreSnapshot extends Resource {
-  static const String tfType = 'google_filestore_snapshot';
-
   GoogleFilestoreSnapshot(
     super.localName, {
     required TfArg<String> name,
@@ -69,6 +67,8 @@ final class GoogleFilestoreSnapshot extends Resource {
            'labels': ?labels,
          },
        );
+
+  static const String tfType = 'google_filestore_snapshot';
 
   @override
   Set<String> get sensitiveFields => _googleFilestoreSnapshotSensitive;

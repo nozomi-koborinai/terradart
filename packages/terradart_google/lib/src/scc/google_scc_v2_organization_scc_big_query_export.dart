@@ -21,9 +21,6 @@ const Set<String> _googleSccV2OrganizationSccBigQueryExportSensitive =
 /// Needs an organization / folder / external artifact that
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleSccV2OrganizationSccBigQueryExport extends Resource {
-  static const String tfType =
-      'google_scc_v2_organization_scc_big_query_export';
-
   GoogleSccV2OrganizationSccBigQueryExport(
     super.localName, {
     required TfArg<String> bigQueryExportId,
@@ -51,6 +48,9 @@ final class GoogleSccV2OrganizationSccBigQueryExport extends Resource {
            'organization': organization,
          },
        );
+
+  static const String tfType =
+      'google_scc_v2_organization_scc_big_query_export';
 
   @override
   Set<String> get sensitiveFields =>

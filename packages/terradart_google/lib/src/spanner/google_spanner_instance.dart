@@ -352,8 +352,6 @@ final class SpannerInstanceAutoscalingTargets {
 /// );
 /// ```
 final class GoogleSpannerInstance extends Resource {
-  static const String tfType = 'google_spanner_instance';
-
   GoogleSpannerInstance(
     super.localName, {
     required RefTo<GoogleSpannerInstanceConfig> config,
@@ -385,6 +383,8 @@ final class GoogleSpannerInstance extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_spanner_instance';
 
   @override
   Set<String> get sensitiveFields => _googleSpannerInstanceSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsSagemakerModelPackageGroupPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_sagemaker_model_package_group_policy`.
 final class AwsSagemakerModelPackageGroupPolicy extends Resource {
-  static const String tfType = 'aws_sagemaker_model_package_group_policy';
-
   AwsSagemakerModelPackageGroupPolicy(
     super.localName, {
     required TfArg<String> modelPackageGroupName,
@@ -26,6 +24,8 @@ final class AwsSagemakerModelPackageGroupPolicy extends Resource {
            'resource_policy': resourcePolicy,
          },
        );
+
+  static const String tfType = 'aws_sagemaker_model_package_group_policy';
 
   @override
   Set<String> get sensitiveFields =>

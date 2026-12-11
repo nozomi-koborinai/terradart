@@ -43,9 +43,6 @@ final class SecretManagerRegionalSecretIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleSecretManagerRegionalSecretIamMember] for additive grants.
 final class GoogleSecretManagerRegionalSecretIamBinding extends Resource {
-  static const String tfType =
-      'google_secret_manager_regional_secret_iam_binding';
-
   GoogleSecretManagerRegionalSecretIamBinding(
     super.localName, {
     required RefTo<GoogleSecretManagerRegionalSecret> secret,
@@ -70,6 +67,9 @@ final class GoogleSecretManagerRegionalSecretIamBinding extends Resource {
            'project': ?(project ?? secret.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_secret_manager_regional_secret_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

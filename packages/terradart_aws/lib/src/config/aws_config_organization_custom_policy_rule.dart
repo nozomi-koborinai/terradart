@@ -74,8 +74,6 @@ extension type const ConfigOrganizationCustomPolicyRuleTriggerTypes._(
 
 /// Factory wrapper for `aws_config_organization_custom_policy_rule`.
 final class AwsConfigOrganizationCustomPolicyRule extends Resource {
-  static const String tfType = 'aws_config_organization_custom_policy_rule';
-
   AwsConfigOrganizationCustomPolicyRule(
     super.localName, {
     TfArg<List<String>>? debugLogDeliveryAccounts,
@@ -117,6 +115,8 @@ final class AwsConfigOrganizationCustomPolicyRule extends Resource {
            'trigger_types': triggerTypes,
          },
        );
+
+  static const String tfType = 'aws_config_organization_custom_policy_rule';
 
   @override
   Set<String> get sensitiveFields =>

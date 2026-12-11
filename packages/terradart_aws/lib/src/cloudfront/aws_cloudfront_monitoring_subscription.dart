@@ -74,8 +74,6 @@ extension type const CloudfrontMonitoringSubscriptionRealtimeMetricsSubscription
 
 /// Factory wrapper for `aws_cloudfront_monitoring_subscription`.
 final class AwsCloudfrontMonitoringSubscription extends Resource {
-  static const String tfType = 'aws_cloudfront_monitoring_subscription';
-
   AwsCloudfrontMonitoringSubscription(
     super.localName, {
     required TfArg<String> distributionId,
@@ -93,6 +91,8 @@ final class AwsCloudfrontMonitoringSubscription extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'aws_cloudfront_monitoring_subscription';
 
   @override
   Set<String> get sensitiveFields =>

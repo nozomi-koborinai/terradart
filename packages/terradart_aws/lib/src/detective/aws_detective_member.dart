@@ -7,8 +7,6 @@ const Set<String> _awsDetectiveMemberSensitive = <String>{};
 
 /// Factory wrapper for `aws_detective_member`.
 final class AwsDetectiveMember extends Resource {
-  static const String tfType = 'aws_detective_member';
-
   AwsDetectiveMember(
     super.localName, {
     required TfArg<String> accountId,
@@ -32,6 +30,8 @@ final class AwsDetectiveMember extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_detective_member';
 
   @override
   Set<String> get sensitiveFields => _awsDetectiveMemberSensitive;

@@ -80,9 +80,6 @@ extension type const IdentityPlatformDefaultSupportedIdpConfigIdpId._(
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleIdentityPlatformDefaultSupportedIdpConfig extends Resource {
-  static const String tfType =
-      'google_identity_platform_default_supported_idp_config';
-
   GoogleIdentityPlatformDefaultSupportedIdpConfig(
     super.localName, {
     required TfArg<String> clientId,
@@ -106,6 +103,9 @@ final class GoogleIdentityPlatformDefaultSupportedIdpConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_identity_platform_default_supported_idp_config';
 
   @override
   Set<String> get sensitiveFields =>

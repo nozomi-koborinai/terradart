@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../backup/azurerm_backup_policy_file_share.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermBackupPolicyFileShareSensitive = <String>{};
 /// Use this data source to access information about an existing File Share
 /// Backup Policy.
 final class DataAzurermBackupPolicyFileShare extends Data {
-  static const String tfType = 'azurerm_backup_policy_file_share';
-
   DataAzurermBackupPolicyFileShare(
     super.localName, {
     required TfArg<String> name,
@@ -31,13 +30,15 @@ final class DataAzurermBackupPolicyFileShare extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_backup_policy_file_share';
+
   @override
   Set<String> get sensitiveFields => _azurermBackupPolicyFileShareSensitive;
 
   /// A reference to the `azurerm_backup_policy_file_share` this data source reads, for
   /// arguments typed `RefTo<AzurermBackupPolicyFileShare>`.
   RefTo<AzurermBackupPolicyFileShare> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermBackupPolicyFileShare>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

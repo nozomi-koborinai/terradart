@@ -36,8 +36,6 @@ final class HealthcareConsentStoreIamMemberCondition {
 
 /// Factory wrapper for `google_healthcare_consent_store_iam_member`.
 final class GoogleHealthcareConsentStoreIamMember extends Resource {
-  static const String tfType = 'google_healthcare_consent_store_iam_member';
-
   GoogleHealthcareConsentStoreIamMember(
     super.localName, {
     required RefTo<GoogleHealthcareConsentStore> consentStore,
@@ -60,6 +58,8 @@ final class GoogleHealthcareConsentStoreIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_healthcare_consent_store_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

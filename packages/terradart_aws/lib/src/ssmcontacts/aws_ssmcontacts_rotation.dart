@@ -265,8 +265,6 @@ extension type const SsmcontactsRotationDayOfWeek._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ssmcontacts_rotation`.
 final class AwsSsmcontactsRotation extends Resource {
-  static const String tfType = 'aws_ssmcontacts_rotation';
-
   AwsSsmcontactsRotation(
     super.localName, {
     required TfArg<List<String>> contactIds,
@@ -295,6 +293,8 @@ final class AwsSsmcontactsRotation extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_ssmcontacts_rotation';
 
   @override
   Set<String> get sensitiveFields => _awsSsmcontactsRotationSensitive;

@@ -8,9 +8,6 @@ const Set<String> _azurermContainerRegistryTaskScheduleRunNowSensitive =
 
 /// Factory wrapper for `azurerm_container_registry_task_schedule_run_now`.
 final class AzurermContainerRegistryTaskScheduleRunNow extends Resource {
-  static const String tfType =
-      'azurerm_container_registry_task_schedule_run_now';
-
   AzurermContainerRegistryTaskScheduleRunNow(
     super.localName, {
     required TfArg<String> containerRegistryTaskId,
@@ -22,6 +19,9 @@ final class AzurermContainerRegistryTaskScheduleRunNow extends Resource {
          terraformType: tfType,
          argMap: {'container_registry_task_id': containerRegistryTaskId},
        );
+
+  static const String tfType =
+      'azurerm_container_registry_task_schedule_run_now';
 
   @override
   Set<String> get sensitiveFields =>

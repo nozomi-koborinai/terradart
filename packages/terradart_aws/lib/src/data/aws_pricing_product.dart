@@ -25,8 +25,6 @@ final class DataPricingProductFilters {
 
 /// Factory wrapper for `aws_pricing_product`.
 final class DataAwsPricingProduct extends Data {
-  static const String tfType = 'aws_pricing_product';
-
   DataAwsPricingProduct(
     super.localName, {
     required TfArg<String> serviceCode,
@@ -41,6 +39,8 @@ final class DataAwsPricingProduct extends Data {
            'filters': TfArg.literal([for (final e in filters) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_pricing_product';
 
   @override
   Set<String> get sensitiveFields => _awsPricingProductSensitive;

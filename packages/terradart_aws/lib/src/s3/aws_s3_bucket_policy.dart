@@ -9,8 +9,6 @@ const Set<String> _awsS3BucketPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_s3_bucket_policy`.
 final class AwsS3BucketPolicy extends Resource {
-  static const String tfType = 'aws_s3_bucket_policy';
-
   AwsS3BucketPolicy(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -28,6 +26,8 @@ final class AwsS3BucketPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_s3_bucket_policy';
 
   @override
   Set<String> get sensitiveFields => _awsS3BucketPolicySensitive;

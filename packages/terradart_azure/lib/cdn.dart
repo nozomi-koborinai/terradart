@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/cdn/azurerm_cdn_endpoint.dart'
     show
         AzurermCdnEndpoint,

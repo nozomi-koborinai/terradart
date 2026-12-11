@@ -7,8 +7,6 @@ const Set<String> _awsDirectoryservicedataUserSensitive = <String>{};
 
 /// Factory wrapper for `aws_directoryservicedata_user`.
 final class AwsDirectoryservicedataUser extends Resource {
-  static const String tfType = 'aws_directoryservicedata_user';
-
   AwsDirectoryservicedataUser(
     super.localName, {
     required TfArg<String> directoryId,
@@ -32,6 +30,8 @@ final class AwsDirectoryservicedataUser extends Resource {
            'surname': ?surname,
          },
        );
+
+  static const String tfType = 'aws_directoryservicedata_user';
 
   @override
   Set<String> get sensitiveFields => _awsDirectoryservicedataUserSensitive;

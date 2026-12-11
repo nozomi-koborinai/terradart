@@ -254,8 +254,6 @@ extension type const ElasticacheClusterLogType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_elasticache_cluster`.
 final class AwsElasticacheCluster extends Resource {
-  static const String tfType = 'aws_elasticache_cluster';
-
   AwsElasticacheCluster(
     super.localName, {
     TfArg<bool>? applyImmediately,
@@ -328,6 +326,8 @@ final class AwsElasticacheCluster extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_elasticache_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsElasticacheClusterSensitive;

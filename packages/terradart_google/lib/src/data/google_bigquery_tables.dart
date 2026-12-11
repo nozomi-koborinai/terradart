@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
 
 /// Sensitive field paths for `google_bigquery_tables`.
@@ -11,8 +12,6 @@ const Set<String> _googleBigqueryTablesSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleBigqueryTables extends Data {
-  static const String tfType = 'google_bigquery_tables';
-
   DataGoogleBigqueryTables(
     super.localName, {
     required RefTo<GoogleBigqueryDataset> datasetId,
@@ -27,6 +26,8 @@ final class DataGoogleBigqueryTables extends Data {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_bigquery_tables';
 
   @override
   Set<String> get sensitiveFields => _googleBigqueryTablesSensitive;

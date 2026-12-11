@@ -11,8 +11,6 @@ const Set<String> _azurermApiManagementRedisCacheSensitive = <String>{
 ///
 /// Manages an API Management Redis Cache.
 final class AzurermApiManagementRedisCache extends Resource {
-  static const String tfType = 'azurerm_api_management_redis_cache';
-
   AzurermApiManagementRedisCache(
     super.localName, {
     required TfArg<String> apiManagementId,
@@ -36,6 +34,8 @@ final class AzurermApiManagementRedisCache extends Resource {
            'redis_cache_id': ?redisCacheId,
          },
        );
+
+  static const String tfType = 'azurerm_api_management_redis_cache';
 
   @override
   Set<String> get sensitiveFields => _azurermApiManagementRedisCacheSensitive;

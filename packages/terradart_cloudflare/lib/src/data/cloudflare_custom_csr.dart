@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../ssl/cloudflare_custom_csr.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../ssl/cloudflare_custom_csr.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_custom_csr`.
@@ -26,8 +27,6 @@ final class DataCustomCsrFilter {
 /// - `Account: SSL and Certificates Read` - `Account: SSL and Certificates
 /// Write`
 final class DataCloudflareCustomCsr extends Data {
-  static const String tfType = 'cloudflare_custom_csr';
-
   DataCloudflareCustomCsr(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -47,13 +46,14 @@ final class DataCloudflareCustomCsr extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_custom_csr';
+
   @override
   Set<String> get sensitiveFields => _cloudflareCustomCsrSensitive;
 
   /// A reference to the `cloudflare_custom_csr` this data source reads, for
   /// arguments typed `RefTo<CloudflareCustomCsr>`.
-  RefTo<CloudflareCustomCsr> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareCustomCsr> get ref => refAs<CloudflareCustomCsr>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -360,8 +360,6 @@ extension type const ZeroTrustAccessIdentityProviderIdentityUpdateBehavior._(
 /// Identity Provider Admin` - `Individual Access Identity Provider Read` -
 /// `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustAccessIdentityProvider extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_access_identity_provider';
-
   CloudflareZeroTrustAccessIdentityProvider(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -390,6 +388,8 @@ final class CloudflareZeroTrustAccessIdentityProvider extends Resource {
              'scim_config': TfArg.literal(scimConfig.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_access_identity_provider';
 
   @override
   Set<String> get sensitiveFields =>

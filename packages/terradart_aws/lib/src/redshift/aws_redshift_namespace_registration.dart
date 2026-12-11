@@ -7,8 +7,6 @@ const Set<String> _awsRedshiftNamespaceRegistrationSensitive = <String>{};
 
 /// Factory wrapper for `aws_redshift_namespace_registration`.
 final class AwsRedshiftNamespaceRegistration extends Resource {
-  static const String tfType = 'aws_redshift_namespace_registration';
-
   AwsRedshiftNamespaceRegistration(
     super.localName, {
     required TfArg<String> consumerIdentifier,
@@ -32,6 +30,8 @@ final class AwsRedshiftNamespaceRegistration extends Resource {
            'serverless_workgroup_identifier': ?serverlessWorkgroupIdentifier,
          },
        );
+
+  static const String tfType = 'aws_redshift_namespace_registration';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftNamespaceRegistrationSensitive;

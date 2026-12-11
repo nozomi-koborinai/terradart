@@ -178,8 +178,6 @@ final class ComputeSnapshotSourceDiskEncryptionKey {
 /// Prefer [ComputeSnapshotDiskSource] for a durable copy of a PD; use
 /// [ComputeSnapshotInstantSource] when promoting a zonal Instant Snapshot.
 final class GoogleComputeSnapshot extends Resource {
-  static const String tfType = 'google_compute_snapshot';
-
   GoogleComputeSnapshot(
     super.localName, {
     required TfArg<String> name,
@@ -223,6 +221,8 @@ final class GoogleComputeSnapshot extends Resource {
            if (params != null) 'params': TfArg.literal(params.encode()),
          },
        );
+
+  static const String tfType = 'google_compute_snapshot';
 
   @override
   Set<String> get sensitiveFields => _googleComputeSnapshotSensitive;

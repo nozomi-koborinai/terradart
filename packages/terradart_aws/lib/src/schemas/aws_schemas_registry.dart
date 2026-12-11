@@ -7,8 +7,6 @@ const Set<String> _awsSchemasRegistrySensitive = <String>{};
 
 /// Factory wrapper for `aws_schemas_registry`.
 final class AwsSchemasRegistry extends Resource {
-  static const String tfType = 'aws_schemas_registry';
-
   AwsSchemasRegistry(
     super.localName, {
     TfArg<String>? description,
@@ -28,6 +26,8 @@ final class AwsSchemasRegistry extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_schemas_registry';
 
   @override
   Set<String> get sensitiveFields => _awsSchemasRegistrySensitive;

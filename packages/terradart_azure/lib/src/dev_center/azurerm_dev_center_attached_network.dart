@@ -7,8 +7,6 @@ const Set<String> _azurermDevCenterAttachedNetworkSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_dev_center_attached_network`.
 final class AzurermDevCenterAttachedNetwork extends Resource {
-  static const String tfType = 'azurerm_dev_center_attached_network';
-
   AzurermDevCenterAttachedNetwork(
     super.localName, {
     required TfArg<String> devCenterId,
@@ -26,6 +24,8 @@ final class AzurermDevCenterAttachedNetwork extends Resource {
            'network_connection_id': networkConnectionId,
          },
        );
+
+  static const String tfType = 'azurerm_dev_center_attached_network';
 
   @override
   Set<String> get sensitiveFields => _azurermDevCenterAttachedNetworkSensitive;

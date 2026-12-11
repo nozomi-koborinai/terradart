@@ -7,8 +7,6 @@ const Set<String> _awsAcmpcaPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_acmpca_policy`.
 final class AwsAcmpcaPolicy extends Resource {
-  static const String tfType = 'aws_acmpca_policy';
-
   AwsAcmpcaPolicy(
     super.localName, {
     required TfArg<String> policy,
@@ -26,6 +24,8 @@ final class AwsAcmpcaPolicy extends Resource {
            'resource_arn': resourceArn,
          },
        );
+
+  static const String tfType = 'aws_acmpca_policy';
 
   @override
   Set<String> get sensitiveFields => _awsAcmpcaPolicySensitive;

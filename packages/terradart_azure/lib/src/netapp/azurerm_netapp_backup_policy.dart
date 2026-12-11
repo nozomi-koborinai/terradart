@@ -9,8 +9,6 @@ const Set<String> _azurermNetappBackupPolicySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_netapp_backup_policy`.
 final class AzurermNetappBackupPolicy extends Resource {
-  static const String tfType = 'azurerm_netapp_backup_policy';
-
   AzurermNetappBackupPolicy(
     super.localName, {
     required TfArg<String> accountName,
@@ -40,6 +38,8 @@ final class AzurermNetappBackupPolicy extends Resource {
            'weekly_backups_to_keep': ?weeklyBackupsToKeep,
          },
        );
+
+  static const String tfType = 'azurerm_netapp_backup_policy';
 
   @override
   Set<String> get sensitiveFields => _azurermNetappBackupPolicySensitive;

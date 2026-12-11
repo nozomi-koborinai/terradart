@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_vpc_ipam_pool.dart';
 
 /// Sensitive field paths for `aws_vpc_ipam_pool`.
@@ -26,8 +27,6 @@ final class DataVpcIpamPoolFilter {
 
 /// Factory wrapper for `aws_vpc_ipam_pool`.
 final class DataAwsVpcIpamPool extends Data {
-  static const String tfType = 'aws_vpc_ipam_pool';
-
   DataAwsVpcIpamPool(
     super.localName, {
     TfArg<Map<String, String>>? allocationResourceTags,
@@ -50,13 +49,14 @@ final class DataAwsVpcIpamPool extends Data {
          },
        );
 
+  static const String tfType = 'aws_vpc_ipam_pool';
+
   @override
   Set<String> get sensitiveFields => _awsVpcIpamPoolSensitive;
 
   /// A reference to the `aws_vpc_ipam_pool` this data source reads, for
   /// arguments typed `RefTo<AwsVpcIpamPool>`.
-  RefTo<AwsVpcIpamPool> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsVpcIpamPool> get ref => refAs<AwsVpcIpamPool>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

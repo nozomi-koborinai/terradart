@@ -1440,8 +1440,6 @@ final class SecurityhubAutomationRuleWorkflowStatus {
 
 /// Factory wrapper for `aws_securityhub_automation_rule`.
 final class AwsSecurityhubAutomationRule extends Resource {
-  static const String tfType = 'aws_securityhub_automation_rule';
-
   AwsSecurityhubAutomationRule(
     super.localName, {
     required TfArg<String> description,
@@ -1473,6 +1471,8 @@ final class AwsSecurityhubAutomationRule extends Resource {
              'criteria': TfArg.literal([for (final e in criteria) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_securityhub_automation_rule';
 
   @override
   Set<String> get sensitiveFields => _awsSecurityhubAutomationRuleSensitive;

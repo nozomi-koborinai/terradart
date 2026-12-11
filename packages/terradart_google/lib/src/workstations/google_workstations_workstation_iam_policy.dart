@@ -17,8 +17,6 @@ const Set<String> _googleWorkstationsWorkstationIamPolicySensitive = <String>{};
 /// Deferred with the never_apply workstation cluster (no apply-smoke
 /// quickstart).
 final class GoogleWorkstationsWorkstationIamPolicy extends Resource {
-  static const String tfType = 'google_workstations_workstation_iam_policy';
-
   GoogleWorkstationsWorkstationIamPolicy(
     super.localName, {
     TfArg<String>? workstationClusterId,
@@ -46,6 +44,8 @@ final class GoogleWorkstationsWorkstationIamPolicy extends Resource {
            'project': ?(project ?? workstation.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_workstations_workstation_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

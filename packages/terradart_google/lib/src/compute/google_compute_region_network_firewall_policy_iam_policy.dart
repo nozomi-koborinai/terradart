@@ -17,9 +17,6 @@ const Set<String> _googleComputeRegionNetworkFirewallPolicyIamPolicySensitive =
 /// [GoogleComputeRegionNetworkFirewallPolicyIamMember] for single-principal
 /// grants.
 final class GoogleComputeRegionNetworkFirewallPolicyIamPolicy extends Resource {
-  static const String tfType =
-      'google_compute_region_network_firewall_policy_iam_policy';
-
   GoogleComputeRegionNetworkFirewallPolicyIamPolicy(
     super.localName, {
     required RefTo<GoogleComputeRegionNetworkFirewallPolicy> firewallPolicy,
@@ -39,6 +36,9 @@ final class GoogleComputeRegionNetworkFirewallPolicyIamPolicy extends Resource {
            'project': ?(project ?? firewallPolicy.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_compute_region_network_firewall_policy_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

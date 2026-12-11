@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../signer/aws_signer_signing_profile.dart';
 
 /// Sensitive field paths for `aws_signer_signing_profile`.
@@ -8,8 +9,6 @@ const Set<String> _awsSignerSigningProfileSensitive = <String>{};
 
 /// Factory wrapper for `aws_signer_signing_profile`.
 final class DataAwsSignerSigningProfile extends Data {
-  static const String tfType = 'aws_signer_signing_profile';
-
   DataAwsSignerSigningProfile(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsSignerSigningProfile extends Data {
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_signer_signing_profile';
+
   @override
   Set<String> get sensitiveFields => _awsSignerSigningProfileSensitive;
 
   /// A reference to the `aws_signer_signing_profile` this data source reads, for
   /// arguments typed `RefTo<AwsSignerSigningProfile>`.
-  RefTo<AwsSignerSigningProfile> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsSignerSigningProfile> get ref => refAs<AwsSignerSigningProfile>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

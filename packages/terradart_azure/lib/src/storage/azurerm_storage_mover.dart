@@ -9,8 +9,6 @@ const Set<String> _azurermStorageMoverSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_storage_mover`.
 final class AzurermStorageMover extends Resource {
-  static const String tfType = 'azurerm_storage_mover';
-
   AzurermStorageMover(
     super.localName, {
     TfArg<String>? description,
@@ -32,6 +30,8 @@ final class AzurermStorageMover extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_storage_mover';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageMoverSensitive;

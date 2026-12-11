@@ -26,8 +26,6 @@ extension type const Ec2SubnetCidrReservationType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ec2_subnet_cidr_reservation`.
 final class AwsEc2SubnetCidrReservation extends Resource {
-  static const String tfType = 'aws_ec2_subnet_cidr_reservation';
-
   AwsEc2SubnetCidrReservation(
     super.localName, {
     required TfArg<String> cidrBlock,
@@ -49,6 +47,8 @@ final class AwsEc2SubnetCidrReservation extends Resource {
            'subnet_id': subnetId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_ec2_subnet_cidr_reservation';
 
   @override
   Set<String> get sensitiveFields => _awsEc2SubnetCidrReservationSensitive;

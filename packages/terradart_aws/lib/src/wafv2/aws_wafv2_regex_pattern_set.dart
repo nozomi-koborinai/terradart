@@ -104,8 +104,6 @@ final class Wafv2RegexPatternSetRegularExpression {
 
 /// Factory wrapper for `aws_wafv2_regex_pattern_set`.
 final class AwsWafv2RegexPatternSet extends Resource {
-  static const String tfType = 'aws_wafv2_regex_pattern_set';
-
   AwsWafv2RegexPatternSet(
     super.localName, {
     TfArg<String>? description,
@@ -132,6 +130,8 @@ final class AwsWafv2RegexPatternSet extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_wafv2_regex_pattern_set';
 
   @override
   Set<String> get sensitiveFields => _awsWafv2RegexPatternSetSensitive;

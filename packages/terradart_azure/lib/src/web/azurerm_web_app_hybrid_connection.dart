@@ -9,8 +9,6 @@ const Set<String> _azurermWebAppHybridConnectionSensitive = <String>{
 
 /// Factory wrapper for `azurerm_web_app_hybrid_connection`.
 final class AzurermWebAppHybridConnection extends Resource {
-  static const String tfType = 'azurerm_web_app_hybrid_connection';
-
   AzurermWebAppHybridConnection(
     super.localName, {
     required TfArg<String> hostname,
@@ -32,6 +30,8 @@ final class AzurermWebAppHybridConnection extends Resource {
            'web_app_id': webAppId,
          },
        );
+
+  static const String tfType = 'azurerm_web_app_hybrid_connection';
 
   @override
   Set<String> get sensitiveFields => _azurermWebAppHybridConnectionSensitive;

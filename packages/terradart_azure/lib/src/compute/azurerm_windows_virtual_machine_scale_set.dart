@@ -1512,8 +1512,6 @@ extension type const WindowsVirtualMachineScaleSetProtocol._(TfArg<String> _)
 ///
 /// Manages a Windows Virtual Machine Scale Set.
 final class AzurermWindowsVirtualMachineScaleSet extends Resource {
-  static const String tfType = 'azurerm_windows_virtual_machine_scale_set';
-
   AzurermWindowsVirtualMachineScaleSet(
     super.localName, {
     required Sensitive<String> adminPassword,
@@ -1677,6 +1675,8 @@ final class AzurermWindowsVirtualMachineScaleSet extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_windows_virtual_machine_scale_set';
 
   @override
   Set<String> get sensitiveFields =>

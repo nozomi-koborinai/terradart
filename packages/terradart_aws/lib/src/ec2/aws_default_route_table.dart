@@ -7,8 +7,6 @@ const Set<String> _awsDefaultRouteTableSensitive = <String>{};
 
 /// Factory wrapper for `aws_default_route_table`.
 final class AwsDefaultRouteTable extends Resource {
-  static const String tfType = 'aws_default_route_table';
-
   AwsDefaultRouteTable(
     super.localName, {
     required TfArg<String> defaultRouteTableId,
@@ -30,6 +28,8 @@ final class AwsDefaultRouteTable extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_default_route_table';
 
   @override
   Set<String> get sensitiveFields => _awsDefaultRouteTableSensitive;

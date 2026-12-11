@@ -16,8 +16,6 @@ const Set<String> _googleCloudRunV2InstanceIamPolicySensitive = <String>{};
 /// made outside this stack. Prefer the additive
 /// `google_cloud_run_v2_instance_iam_member` for single grants.
 final class GoogleCloudRunV2InstanceIamPolicy extends Resource {
-  static const String tfType = 'google_cloud_run_v2_instance_iam_policy';
-
   GoogleCloudRunV2InstanceIamPolicy(
     super.localName, {
     TfArg<String>? location,
@@ -37,6 +35,8 @@ final class GoogleCloudRunV2InstanceIamPolicy extends Resource {
            'project': ?(project ?? instance.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_cloud_run_v2_instance_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

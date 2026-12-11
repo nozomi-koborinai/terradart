@@ -27,8 +27,6 @@ final class QuicksightKeyRegistration {
 
 /// Factory wrapper for `aws_quicksight_key_registration`.
 final class AwsQuicksightKeyRegistration extends Resource {
-  static const String tfType = 'aws_quicksight_key_registration';
-
   AwsQuicksightKeyRegistration(
     super.localName, {
     TfArg<String>? awsAccountId,
@@ -49,6 +47,8 @@ final class AwsQuicksightKeyRegistration extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_quicksight_key_registration';
 
   @override
   Set<String> get sensitiveFields => _awsQuicksightKeyRegistrationSensitive;

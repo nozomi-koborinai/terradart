@@ -7,8 +7,6 @@ const Set<String> _azurermElasticSanVolumeSnapshotSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_elastic_san_volume_snapshot`.
 final class DataAzurermElasticSanVolumeSnapshot extends Data {
-  static const String tfType = 'azurerm_elastic_san_volume_snapshot';
-
   DataAzurermElasticSanVolumeSnapshot(
     super.localName, {
     required TfArg<String> name,
@@ -20,6 +18,8 @@ final class DataAzurermElasticSanVolumeSnapshot extends Data {
          terraformType: tfType,
          argMap: {'name': name, 'volume_group_id': volumeGroupId},
        );
+
+  static const String tfType = 'azurerm_elastic_san_volume_snapshot';
 
   @override
   Set<String> get sensitiveFields => _azurermElasticSanVolumeSnapshotSensitive;

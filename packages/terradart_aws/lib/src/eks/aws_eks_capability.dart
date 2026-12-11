@@ -181,8 +181,6 @@ extension type const EksCapabilityIdentityType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_eks_capability`.
 final class AwsEksCapability extends Resource {
-  static const String tfType = 'aws_eks_capability';
-
   AwsEksCapability(
     super.localName, {
     required TfArg<String> capabilityName,
@@ -213,6 +211,8 @@ final class AwsEksCapability extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_eks_capability';
 
   @override
   Set<String> get sensitiveFields => _awsEksCapabilitySensitive;

@@ -25,8 +25,6 @@ final class CognitiveAccountProjectIdentity {
 
 /// Factory wrapper for `azurerm_cognitive_account_project`.
 final class AzurermCognitiveAccountProject extends Resource {
-  static const String tfType = 'azurerm_cognitive_account_project';
-
   AzurermCognitiveAccountProject(
     super.localName, {
     required TfArg<String> cognitiveAccountId,
@@ -52,6 +50,8 @@ final class AzurermCognitiveAccountProject extends Resource {
            'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_cognitive_account_project';
 
   @override
   Set<String> get sensitiveFields => _azurermCognitiveAccountProjectSensitive;

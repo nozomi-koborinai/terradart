@@ -9,8 +9,6 @@ const Set<String> _awsCodecommitRepositorySensitive = <String>{};
 
 /// Factory wrapper for `aws_codecommit_repository`.
 final class AwsCodecommitRepository extends Resource {
-  static const String tfType = 'aws_codecommit_repository';
-
   AwsCodecommitRepository(
     super.localName, {
     TfArg<String>? defaultBranch,
@@ -34,6 +32,8 @@ final class AwsCodecommitRepository extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_codecommit_repository';
 
   @override
   Set<String> get sensitiveFields => _awsCodecommitRepositorySensitive;

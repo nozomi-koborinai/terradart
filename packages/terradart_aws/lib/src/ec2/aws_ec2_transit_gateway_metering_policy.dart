@@ -7,8 +7,6 @@ const Set<String> _awsEc2TransitGatewayMeteringPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_ec2_transit_gateway_metering_policy`.
 final class AwsEc2TransitGatewayMeteringPolicy extends Resource {
-  static const String tfType = 'aws_ec2_transit_gateway_metering_policy';
-
   AwsEc2TransitGatewayMeteringPolicy(
     super.localName, {
     TfArg<List<String>>? middleboxAttachmentIds,
@@ -28,6 +26,8 @@ final class AwsEc2TransitGatewayMeteringPolicy extends Resource {
            'transit_gateway_id': transitGatewayId,
          },
        );
+
+  static const String tfType = 'aws_ec2_transit_gateway_metering_policy';
 
   @override
   Set<String> get sensitiveFields =>

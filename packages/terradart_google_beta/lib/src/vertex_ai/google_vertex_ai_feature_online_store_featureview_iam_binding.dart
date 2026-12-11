@@ -2,7 +2,6 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show GoogleVertexAiFeatureOnlineStoreFeatureview, IamPrincipal;
 
@@ -42,9 +41,6 @@ final class VertexAiFeatureOnlineStoreFeatureviewIamBindingCondition {
 /// [GoogleVertexAiFeatureOnlineStoreFeatureviewIamMember] for additive grants.
 final class GoogleVertexAiFeatureOnlineStoreFeatureviewIamBinding
     extends Resource {
-  static const String tfType =
-      'google_vertex_ai_feature_online_store_featureview_iam_binding';
-
   GoogleVertexAiFeatureOnlineStoreFeatureviewIamBinding(
     super.localName, {
     TfArg<String>? featureOnlineStore,
@@ -73,6 +69,9 @@ final class GoogleVertexAiFeatureOnlineStoreFeatureviewIamBinding
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType =
+      'google_vertex_ai_feature_online_store_featureview_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

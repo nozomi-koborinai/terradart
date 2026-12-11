@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../key_vault/azurerm_key_vault_managed_hardware_security_module_role_definition.dart';
 
 /// Sensitive field paths for `azurerm_key_vault_managed_hardware_security_module_role_definition`.
@@ -11,9 +12,6 @@ _azurermKeyVaultManagedHardwareSecurityModuleRoleDefinitionSensitive =
 /// Factory wrapper for `azurerm_key_vault_managed_hardware_security_module_role_definition`.
 final class DataAzurermKeyVaultManagedHardwareSecurityModuleRoleDefinition
     extends Data {
-  static const String tfType =
-      'azurerm_key_vault_managed_hardware_security_module_role_definition';
-
   DataAzurermKeyVaultManagedHardwareSecurityModuleRoleDefinition(
     super.localName, {
     required TfArg<String> managedHsmId,
@@ -26,6 +24,9 @@ final class DataAzurermKeyVaultManagedHardwareSecurityModuleRoleDefinition
          argMap: {'managed_hsm_id': managedHsmId, 'name': name},
        );
 
+  static const String tfType =
+      'azurerm_key_vault_managed_hardware_security_module_role_definition';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermKeyVaultManagedHardwareSecurityModuleRoleDefinitionSensitive;
@@ -33,7 +34,7 @@ final class DataAzurermKeyVaultManagedHardwareSecurityModuleRoleDefinition
   /// A reference to the `azurerm_key_vault_managed_hardware_security_module_role_definition` this data source reads, for
   /// arguments typed `RefTo<AzurermKeyVaultManagedHardwareSecurityModuleRoleDefinition>`.
   RefTo<AzurermKeyVaultManagedHardwareSecurityModuleRoleDefinition> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermKeyVaultManagedHardwareSecurityModuleRoleDefinition>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

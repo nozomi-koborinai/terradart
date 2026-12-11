@@ -315,8 +315,6 @@ extension type const CloudwatchomniAlertLanguage._(TfArg<String> _)
 
 /// Factory wrapper for `aws_cloudwatchomni_alert`.
 final class AwsCloudwatchomniAlert extends Resource {
-  static const String tfType = 'aws_cloudwatchomni_alert';
-
   AwsCloudwatchomniAlert(
     super.localName, {
     TfArg<String>? description,
@@ -350,6 +348,8 @@ final class AwsCloudwatchomniAlert extends Resource {
              'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_cloudwatchomni_alert';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchomniAlertSensitive;

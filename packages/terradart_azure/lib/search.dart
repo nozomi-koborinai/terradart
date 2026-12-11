@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_search_service.dart' show DataAzurermSearchService;
 export 'src/search/azurerm_search_service.dart'
     show

@@ -120,8 +120,6 @@ final class SecurityCenterSubscriptionPricingExtension {
 /// Manages the Pricing Tier for Azure Security Center in the current
 /// subscription.
 final class AzurermSecurityCenterSubscriptionPricing extends Resource {
-  static const String tfType = 'azurerm_security_center_subscription_pricing';
-
   AzurermSecurityCenterSubscriptionPricing(
     super.localName, {
     SecurityCenterSubscriptionPricingResourceType? resourceType,
@@ -144,6 +142,8 @@ final class AzurermSecurityCenterSubscriptionPricing extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_security_center_subscription_pricing';
 
   @override
   Set<String> get sensitiveFields =>

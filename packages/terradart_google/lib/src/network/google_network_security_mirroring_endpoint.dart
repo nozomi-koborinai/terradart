@@ -21,8 +21,6 @@ const Set<String> _googleNetworkSecurityMirroringEndpointSensitive = <String>{};
 /// mirroring endpoints / associations sit on the never_apply OOB deployment
 /// path. **Never** wire into apply-smoke.
 final class GoogleNetworkSecurityMirroringEndpoint extends Resource {
-  static const String tfType = 'google_network_security_mirroring_endpoint';
-
   GoogleNetworkSecurityMirroringEndpoint(
     super.localName, {
     required TfArg<String> location,
@@ -48,6 +46,8 @@ final class GoogleNetworkSecurityMirroringEndpoint extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_network_security_mirroring_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

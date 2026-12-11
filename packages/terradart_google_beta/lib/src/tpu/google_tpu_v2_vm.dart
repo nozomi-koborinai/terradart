@@ -2,7 +2,6 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show GoogleComputeNetwork, GoogleComputeSubnetwork, GoogleServiceAccount;
 
@@ -344,8 +343,6 @@ final class TpuV2VmShieldedInstanceConfig {
 ///
 /// A Cloud TPU VM instance.
 final class GoogleTpuV2Vm extends Resource {
-  static const String tfType = 'google_tpu_v2_vm';
-
   GoogleTpuV2Vm(
     super.localName, {
     TpuV2VmAccelerator? accelerator,
@@ -397,6 +394,8 @@ final class GoogleTpuV2Vm extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_tpu_v2_vm';
 
   @override
   Set<String> get sensitiveFields => _googleTpuV2VmSensitive;

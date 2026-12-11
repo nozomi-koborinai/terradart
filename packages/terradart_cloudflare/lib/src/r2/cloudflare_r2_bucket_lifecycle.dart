@@ -239,8 +239,6 @@ extension type const R2BucketLifecycleStorageClass._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_r2_bucket_lifecycle`.
 final class CloudflareR2BucketLifecycle extends Resource {
-  static const String tfType = 'cloudflare_r2_bucket_lifecycle';
-
   CloudflareR2BucketLifecycle(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -261,6 +259,8 @@ final class CloudflareR2BucketLifecycle extends Resource {
              'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_r2_bucket_lifecycle';
 
   @override
   Set<String> get sensitiveFields => _cloudflareR2BucketLifecycleSensitive;

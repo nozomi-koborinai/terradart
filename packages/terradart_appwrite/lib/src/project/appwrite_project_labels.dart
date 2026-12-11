@@ -15,8 +15,6 @@ const Set<String> _appwriteProjectLabelsSensitive = <String>{};
 /// and destroying it empties it. Use one per project: two would overwrite each
 /// other.
 final class AppwriteProjectLabels extends Resource {
-  static const String tfType = 'appwrite_project_labels';
-
   AppwriteProjectLabels(
     super.localName, {
     required TfArg<List<String>> labels,
@@ -29,6 +27,8 @@ final class AppwriteProjectLabels extends Resource {
          terraformType: tfType,
          argMap: {'labels': labels, 'project_id': ?projectId?.encodeAs('id')},
        );
+
+  static const String tfType = 'appwrite_project_labels';
 
   @override
   Set<String> get sensitiveFields => _appwriteProjectLabelsSensitive;

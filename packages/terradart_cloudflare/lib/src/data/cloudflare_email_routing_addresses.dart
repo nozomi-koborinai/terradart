@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_email_routing_addresses`.
@@ -29,8 +30,6 @@ extension type const DataEmailRoutingAddressesDirection._(TfArg<String> _)
 ///
 /// - `Email Routing Addresses Read` - `Email Routing Addresses Write`
 final class DataCloudflareEmailRoutingAddresses extends Data {
-  static const String tfType = 'cloudflare_email_routing_addresses';
-
   DataCloudflareEmailRoutingAddresses(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -49,6 +48,8 @@ final class DataCloudflareEmailRoutingAddresses extends Data {
            'verified': ?verified,
          },
        );
+
+  static const String tfType = 'cloudflare_email_routing_addresses';
 
   @override
   Set<String> get sensitiveFields => _cloudflareEmailRoutingAddressesSensitive;

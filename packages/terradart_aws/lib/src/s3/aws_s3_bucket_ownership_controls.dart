@@ -52,8 +52,6 @@ extension type const S3BucketOwnershipControlsObjectOwnership._(TfArg<String> _)
 
 /// Factory wrapper for `aws_s3_bucket_ownership_controls`.
 final class AwsS3BucketOwnershipControls extends Resource {
-  static const String tfType = 'aws_s3_bucket_ownership_controls';
-
   AwsS3BucketOwnershipControls(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -71,6 +69,8 @@ final class AwsS3BucketOwnershipControls extends Resource {
            'rule': TfArg.literal(rule.encode()),
          },
        );
+
+  static const String tfType = 'aws_s3_bucket_ownership_controls';
 
   @override
   Set<String> get sensitiveFields => _awsS3BucketOwnershipControlsSensitive;

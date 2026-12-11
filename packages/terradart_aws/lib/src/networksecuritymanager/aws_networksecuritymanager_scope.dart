@@ -405,8 +405,6 @@ final class NetworksecuritymanagerScopeResourceScopeInclude {
 
 /// Factory wrapper for `aws_networksecuritymanager_scope`.
 final class AwsNetworksecuritymanagerScope extends Resource {
-  static const String tfType = 'aws_networksecuritymanager_scope';
-
   AwsNetworksecuritymanagerScope(
     super.localName, {
     TfArg<String>? description,
@@ -435,6 +433,8 @@ final class AwsNetworksecuritymanagerScope extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_networksecuritymanager_scope';
 
   @override
   Set<String> get sensitiveFields => _awsNetworksecuritymanagerScopeSensitive;

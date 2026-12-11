@@ -24,8 +24,6 @@ final class MonitorAadDiagnosticSettingEnabledLog {
 ///
 /// Manages an Azure Active Directory Diagnostic Setting for Azure Monitor.
 final class AzurermMonitorAadDiagnosticSetting extends Resource {
-  static const String tfType = 'azurerm_monitor_aad_diagnostic_setting';
-
   AzurermMonitorAadDiagnosticSetting(
     super.localName, {
     TfArg<String>? eventhubAuthorizationRuleId,
@@ -52,6 +50,8 @@ final class AzurermMonitorAadDiagnosticSetting extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_monitor_aad_diagnostic_setting';
 
   @override
   Set<String> get sensitiveFields =>

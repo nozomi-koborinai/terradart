@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../data_catalog/google_data_catalog_taxonomy.dart';
 
 /// Sensitive field paths for `google_data_catalog_taxonomy`.
@@ -11,8 +12,6 @@ const Set<String> _googleDataCatalogTaxonomySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleDataCatalogTaxonomy extends Data {
-  static const String tfType = 'google_data_catalog_taxonomy';
-
   DataGoogleDataCatalogTaxonomy(
     super.localName, {
     required TfArg<String> displayName,
@@ -30,13 +29,15 @@ final class DataGoogleDataCatalogTaxonomy extends Data {
          },
        );
 
+  static const String tfType = 'google_data_catalog_taxonomy';
+
   @override
   Set<String> get sensitiveFields => _googleDataCatalogTaxonomySensitive;
 
   /// A reference to the `google_data_catalog_taxonomy` this data source reads, for
   /// arguments typed `RefTo<GoogleDataCatalogTaxonomy>`.
   RefTo<GoogleDataCatalogTaxonomy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleDataCatalogTaxonomy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

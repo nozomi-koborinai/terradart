@@ -42,8 +42,6 @@ final class SnippetRules {
 ///
 /// - `Snippets Read` - `Snippets Write`
 final class CloudflareSnippetRules extends Resource {
-  static const String tfType = 'cloudflare_snippet_rules';
-
   CloudflareSnippetRules(
     super.localName, {
     required RefTo<CloudflareZone> zoneId,
@@ -59,6 +57,8 @@ final class CloudflareSnippetRules extends Resource {
            'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_snippet_rules';
 
   @override
   Set<String> get sensitiveFields => _cloudflareSnippetRulesSensitive;

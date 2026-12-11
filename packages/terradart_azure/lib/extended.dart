@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_extended_location_custom_location.dart'
     show DataAzurermExtendedLocationCustomLocation;
 export 'src/data/azurerm_extended_locations.dart'

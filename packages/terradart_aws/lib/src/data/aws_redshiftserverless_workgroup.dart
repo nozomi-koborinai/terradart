@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../redshiftserverless/aws_redshiftserverless_workgroup.dart';
 
 /// Sensitive field paths for `aws_redshiftserverless_workgroup`.
@@ -8,8 +9,6 @@ const Set<String> _awsRedshiftserverlessWorkgroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_redshiftserverless_workgroup`.
 final class DataAwsRedshiftserverlessWorkgroup extends Data {
-  static const String tfType = 'aws_redshiftserverless_workgroup';
-
   DataAwsRedshiftserverlessWorkgroup(
     super.localName, {
     TfArg<String>? region,
@@ -22,13 +21,15 @@ final class DataAwsRedshiftserverlessWorkgroup extends Data {
          argMap: {'region': ?region, 'workgroup_name': workgroupName},
        );
 
+  static const String tfType = 'aws_redshiftserverless_workgroup';
+
   @override
   Set<String> get sensitiveFields => _awsRedshiftserverlessWorkgroupSensitive;
 
   /// A reference to the `aws_redshiftserverless_workgroup` this data source reads, for
   /// arguments typed `RefTo<AwsRedshiftserverlessWorkgroup>`.
   RefTo<AwsRedshiftserverlessWorkgroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsRedshiftserverlessWorkgroup>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -92,8 +92,6 @@ class DataprocMetastoreFederationBackend {
 /// relative resource name of a [GoogleDataprocMetastoreService]
 /// (`projects/…/services/…`).
 final class GoogleDataprocMetastoreFederation extends Resource {
-  static const String tfType = 'google_dataproc_metastore_federation';
-
   GoogleDataprocMetastoreFederation(
     super.localName, {
     required TfArg<String> federationId,
@@ -123,6 +121,8 @@ final class GoogleDataprocMetastoreFederation extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataproc_metastore_federation';
 
   @override
   Set<String> get sensitiveFields =>

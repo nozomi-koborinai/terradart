@@ -18,8 +18,6 @@ const Set<String> _googleDialogflowVersionSensitive = <String>{};
 /// `dialogflow.googleapis.com` before apply. Create
 /// [GoogleDialogflowAgent] first.
 final class GoogleDialogflowVersion extends Resource {
-  static const String tfType = 'google_dialogflow_version';
-
   GoogleDialogflowVersion(
     super.localName, {
     TfArg<String>? parent,
@@ -37,6 +35,8 @@ final class GoogleDialogflowVersion extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_dialogflow_version';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowVersionSensitive;

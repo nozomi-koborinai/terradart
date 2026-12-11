@@ -9,8 +9,6 @@ const Set<String> _azurermSpringCloudGatewayCustomDomainSensitive = <String>{};
 ///
 /// Manages a Spring Cloud Gateway Custom Domain.
 final class AzurermSpringCloudGatewayCustomDomain extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_gateway_custom_domain';
-
   AzurermSpringCloudGatewayCustomDomain(
     super.localName, {
     required TfArg<String> name,
@@ -28,6 +26,8 @@ final class AzurermSpringCloudGatewayCustomDomain extends Resource {
            'thumbprint': ?thumbprint,
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_gateway_custom_domain';
 
   @override
   Set<String> get sensitiveFields =>

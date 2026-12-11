@@ -99,8 +99,6 @@ extension type const FirewallNatRuleCollectionProtocols._(TfArg<String> _)
 ///
 /// Manages a NAT Rule Collection within an Azure Firewall.
 final class AzurermFirewallNatRuleCollection extends Resource {
-  static const String tfType = 'azurerm_firewall_nat_rule_collection';
-
   AzurermFirewallNatRuleCollection(
     super.localName, {
     required FirewallNatRuleCollectionAction action,
@@ -124,6 +122,8 @@ final class AzurermFirewallNatRuleCollection extends Resource {
            'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_firewall_nat_rule_collection';
 
   @override
   Set<String> get sensitiveFields => _azurermFirewallNatRuleCollectionSensitive;

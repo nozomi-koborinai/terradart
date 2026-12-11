@@ -101,8 +101,6 @@ final class SentinelAlertRuleAnomalyBuiltInIdentifierName
 
 /// Factory wrapper for `azurerm_sentinel_alert_rule_anomaly_built_in`.
 final class AzurermSentinelAlertRuleAnomalyBuiltIn extends Resource {
-  static const String tfType = 'azurerm_sentinel_alert_rule_anomaly_built_in';
-
   AzurermSentinelAlertRuleAnomalyBuiltIn(
     super.localName, {
     required SentinelAlertRuleAnomalyBuiltInIdentifier identifier,
@@ -122,6 +120,8 @@ final class AzurermSentinelAlertRuleAnomalyBuiltIn extends Resource {
            'mode': mode,
          },
        );
+
+  static const String tfType = 'azurerm_sentinel_alert_rule_anomaly_built_in';
 
   @override
   Set<String> get sensitiveFields =>

@@ -35,8 +35,6 @@ final class BigqueryTableIamMemberCondition {
 
 /// Factory wrapper for `google_bigquery_table_iam_member`.
 final class GoogleBigqueryTableIamMember extends Resource {
-  static const String tfType = 'google_bigquery_table_iam_member';
-
   GoogleBigqueryTableIamMember(
     super.localName, {
     TfArg<String>? datasetId,
@@ -61,6 +59,8 @@ final class GoogleBigqueryTableIamMember extends Resource {
            'project': ?(project ?? table.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_bigquery_table_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleBigqueryTableIamMemberSensitive;

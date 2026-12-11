@@ -189,8 +189,6 @@ final class VirtualNetworkIpAddressPool {
 /// optionally be configured with a security group to be associated with the
 /// subnet.
 final class AzurermVirtualNetwork extends Resource {
-  static const String tfType = 'azurerm_virtual_network';
-
   AzurermVirtualNetwork(
     super.localName, {
     required VirtualNetworkAddressing addressing,
@@ -232,6 +230,8 @@ final class AzurermVirtualNetwork extends Resource {
              'encryption': TfArg.literal(encryption.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_virtual_network';
 
   @override
   Set<String> get sensitiveFields => _azurermVirtualNetworkSensitive;

@@ -233,8 +233,6 @@ extension type const WafregionalWebAclOverrideActionType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_wafregional_web_acl`.
 final class AwsWafregionalWebAcl extends Resource {
-  static const String tfType = 'aws_wafregional_web_acl';
-
   AwsWafregionalWebAcl(
     super.localName, {
     required TfArg<String> metricName,
@@ -264,6 +262,8 @@ final class AwsWafregionalWebAcl extends Resource {
              'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_wafregional_web_acl';
 
   @override
   Set<String> get sensitiveFields => _awsWafregionalWebAclSensitive;

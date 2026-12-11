@@ -17,9 +17,6 @@ const Set<String> _azurermRelayHybridConnectionAuthorizationRuleSensitive =
 ///
 /// Manages an Azure Relay Hybrid Connection Authorization Rule.
 final class AzurermRelayHybridConnectionAuthorizationRule extends Resource {
-  static const String tfType =
-      'azurerm_relay_hybrid_connection_authorization_rule';
-
   AzurermRelayHybridConnectionAuthorizationRule(
     super.localName, {
     required TfArg<String> hybridConnectionName,
@@ -45,6 +42,9 @@ final class AzurermRelayHybridConnectionAuthorizationRule extends Resource {
            'send': ?send,
          },
        );
+
+  static const String tfType =
+      'azurerm_relay_hybrid_connection_authorization_rule';
 
   @override
   Set<String> get sensitiveFields =>

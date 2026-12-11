@@ -696,8 +696,6 @@ extension type const LambdaEventSourceMappingType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_lambda_event_source_mapping`.
 final class AwsLambdaEventSourceMapping extends Resource {
-  static const String tfType = 'aws_lambda_event_source_mapping';
-
   AwsLambdaEventSourceMapping(
     super.localName, {
     TfArg<num>? batchSize,
@@ -782,6 +780,8 @@ final class AwsLambdaEventSourceMapping extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_lambda_event_source_mapping';
 
   @override
   Set<String> get sensitiveFields => _awsLambdaEventSourceMappingSensitive;

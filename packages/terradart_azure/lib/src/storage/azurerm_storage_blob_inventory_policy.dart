@@ -175,8 +175,6 @@ extension type const StorageBlobInventoryPolicyBlobTypes._(TfArg<String> _)
 ///
 /// Manages a Storage Blob Inventory Policy.
 final class AzurermStorageBlobInventoryPolicy extends Resource {
-  static const String tfType = 'azurerm_storage_blob_inventory_policy';
-
   AzurermStorageBlobInventoryPolicy(
     super.localName, {
     required RefTo<AzurermStorageAccount> storageAccountId,
@@ -192,6 +190,8 @@ final class AzurermStorageBlobInventoryPolicy extends Resource {
            'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_storage_blob_inventory_policy';
 
   @override
   Set<String> get sensitiveFields =>

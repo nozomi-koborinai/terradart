@@ -41,8 +41,6 @@ final class LoggingLogViewIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleLoggingLogViewIamMember] for additive grants.
 final class GoogleLoggingLogViewIamBinding extends Resource {
-  static const String tfType = 'google_logging_log_view_iam_binding';
-
   GoogleLoggingLogViewIamBinding(
     super.localName, {
     TfArg<String>? bucket,
@@ -69,6 +67,8 @@ final class GoogleLoggingLogViewIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_logging_log_view_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleLoggingLogViewIamBindingSensitive;

@@ -15,8 +15,6 @@ const Set<String> _googleCloudTasksQueueIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleCloudTasksQueueIamMember] for single-principal grants.
 final class GoogleCloudTasksQueueIamPolicy extends Resource {
-  static const String tfType = 'google_cloud_tasks_queue_iam_policy';
-
   GoogleCloudTasksQueueIamPolicy(
     super.localName, {
     required RefTo<GoogleCloudTasksQueue> queue,
@@ -36,6 +34,8 @@ final class GoogleCloudTasksQueueIamPolicy extends Resource {
            'project': ?(project ?? queue.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_cloud_tasks_queue_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleCloudTasksQueueIamPolicySensitive;

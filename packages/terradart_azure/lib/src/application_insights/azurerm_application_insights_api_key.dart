@@ -71,8 +71,6 @@ extension type const ApplicationInsightsApiKeyWritePermissions._(
 ///
 /// Manages an Application Insights API key.
 final class AzurermApplicationInsightsApiKey extends Resource {
-  static const String tfType = 'azurerm_application_insights_api_key';
-
   AzurermApplicationInsightsApiKey(
     super.localName, {
     required TfArg<String> applicationInsightsId,
@@ -92,6 +90,8 @@ final class AzurermApplicationInsightsApiKey extends Resource {
            'write_permissions': ?writePermissions,
          },
        );
+
+  static const String tfType = 'azurerm_application_insights_api_key';
 
   @override
   Set<String> get sensitiveFields => _azurermApplicationInsightsApiKeySensitive;

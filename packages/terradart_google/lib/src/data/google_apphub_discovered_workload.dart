@@ -10,8 +10,6 @@ const Set<String> _googleApphubDiscoveredWorkloadSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleApphubDiscoveredWorkload extends Data {
-  static const String tfType = 'google_apphub_discovered_workload';
-
   DataGoogleApphubDiscoveredWorkload(
     super.localName, {
     required TfArg<String> location,
@@ -28,6 +26,8 @@ final class DataGoogleApphubDiscoveredWorkload extends Data {
            'workload_uri': workloadUri,
          },
        );
+
+  static const String tfType = 'google_apphub_discovered_workload';
 
   @override
   Set<String> get sensitiveFields => _googleApphubDiscoveredWorkloadSensitive;

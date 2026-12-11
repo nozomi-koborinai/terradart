@@ -91,8 +91,6 @@ final class TokenValidationRulesInclude {
 /// - `Account API Gateway` - `Account API Gateway Read` - `Domain API Gateway`
 /// - `Domain API Gateway Read`
 final class CloudflareTokenValidationRules extends Resource {
-  static const String tfType = 'cloudflare_token_validation_rules';
-
   CloudflareTokenValidationRules(
     super.localName, {
     required TokenValidationRulesAction action,
@@ -120,6 +118,8 @@ final class CloudflareTokenValidationRules extends Resource {
            'selector': TfArg.literal(selector.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_token_validation_rules';
 
   @override
   Set<String> get sensitiveFields => _cloudflareTokenValidationRulesSensitive;

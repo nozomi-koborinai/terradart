@@ -7,8 +7,6 @@ const Set<String> _azurermWebAppActiveSlotSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_web_app_active_slot`.
 final class AzurermWebAppActiveSlot extends Resource {
-  static const String tfType = 'azurerm_web_app_active_slot';
-
   AzurermWebAppActiveSlot(
     super.localName, {
     TfArg<bool>? overwriteNetworkConfig,
@@ -24,6 +22,8 @@ final class AzurermWebAppActiveSlot extends Resource {
            'slot_id': slotId,
          },
        );
+
+  static const String tfType = 'azurerm_web_app_active_slot';
 
   @override
   Set<String> get sensitiveFields => _azurermWebAppActiveSlotSensitive;

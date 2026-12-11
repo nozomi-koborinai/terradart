@@ -2476,8 +2476,6 @@ final class ZeroTrustAccessApplicationTargetCriteriaRequire {
 
 /// Factory wrapper for `cloudflare_zero_trust_access_application`.
 final class CloudflareZeroTrustAccessApplication extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_access_application';
-
   CloudflareZeroTrustAccessApplication(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -2579,6 +2577,8 @@ final class CloudflareZeroTrustAccessApplication extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_access_application';
 
   @override
   Set<String> get sensitiveFields =>

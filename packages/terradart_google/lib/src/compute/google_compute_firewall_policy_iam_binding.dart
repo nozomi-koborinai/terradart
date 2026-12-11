@@ -43,8 +43,6 @@ final class ComputeFirewallPolicyIamBindingCondition {
 /// [GoogleComputeFirewallPolicyIamMember] for additive grants. Deferred
 /// with the org-scoped policy (no apply-smoke quickstart).
 final class GoogleComputeFirewallPolicyIamBinding extends Resource {
-  static const String tfType = 'google_compute_firewall_policy_iam_binding';
-
   GoogleComputeFirewallPolicyIamBinding(
     super.localName, {
     required RefTo<GoogleComputeFirewallPolicy> firewallPolicy,
@@ -65,6 +63,8 @@ final class GoogleComputeFirewallPolicyIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_compute_firewall_policy_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

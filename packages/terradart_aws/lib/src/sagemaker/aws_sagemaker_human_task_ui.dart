@@ -20,8 +20,6 @@ final class SagemakerHumanTaskUiTemplate {
 
 /// Factory wrapper for `aws_sagemaker_human_task_ui`.
 final class AwsSagemakerHumanTaskUi extends Resource {
-  static const String tfType = 'aws_sagemaker_human_task_ui';
-
   AwsSagemakerHumanTaskUi(
     super.localName, {
     required TfArg<String> humanTaskUiName,
@@ -41,6 +39,8 @@ final class AwsSagemakerHumanTaskUi extends Resource {
            'ui_template': TfArg.literal(uiTemplate.encode()),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_human_task_ui';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerHumanTaskUiSensitive;

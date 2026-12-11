@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../iam/aws_iam_instance_profile.dart';
 
 /// Sensitive field paths for `aws_iam_instance_profile`.
@@ -8,8 +9,6 @@ const Set<String> _awsIamInstanceProfileSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_instance_profile`.
 final class DataAwsIamInstanceProfile extends Data {
-  static const String tfType = 'aws_iam_instance_profile';
-
   DataAwsIamInstanceProfile(
     super.localName, {
     required TfArg<String> name,
@@ -18,13 +17,14 @@ final class DataAwsIamInstanceProfile extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name});
 
+  static const String tfType = 'aws_iam_instance_profile';
+
   @override
   Set<String> get sensitiveFields => _awsIamInstanceProfileSensitive;
 
   /// A reference to the `aws_iam_instance_profile` this data source reads, for
   /// arguments typed `RefTo<AwsIamInstanceProfile>`.
-  RefTo<AwsIamInstanceProfile> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsIamInstanceProfile> get ref => refAs<AwsIamInstanceProfile>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

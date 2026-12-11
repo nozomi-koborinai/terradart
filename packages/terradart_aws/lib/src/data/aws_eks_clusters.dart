@@ -7,8 +7,6 @@ const Set<String> _awsEksClustersSensitive = <String>{};
 
 /// Factory wrapper for `aws_eks_clusters`.
 final class DataAwsEksClusters extends Data {
-  static const String tfType = 'aws_eks_clusters';
-
   DataAwsEksClusters(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsEksClusters extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_eks_clusters';
 
   @override
   Set<String> get sensitiveFields => _awsEksClustersSensitive;

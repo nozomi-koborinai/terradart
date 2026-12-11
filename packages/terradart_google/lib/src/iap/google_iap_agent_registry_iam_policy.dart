@@ -13,8 +13,6 @@ const Set<String> _googleIapAgentRegistryIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleIapAgentRegistryIamMember] for single-principal grants.
 final class GoogleIapAgentRegistryIamPolicy extends Resource {
-  static const String tfType = 'google_iap_agent_registry_iam_policy';
-
   GoogleIapAgentRegistryIamPolicy(
     super.localName, {
     required TfArg<String> location,
@@ -32,6 +30,8 @@ final class GoogleIapAgentRegistryIamPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iap_agent_registry_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleIapAgentRegistryIamPolicySensitive;

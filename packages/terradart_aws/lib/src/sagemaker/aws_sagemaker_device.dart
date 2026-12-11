@@ -32,8 +32,6 @@ final class SagemakerDevice {
 
 /// Factory wrapper for `aws_sagemaker_device`.
 final class AwsSagemakerDevice extends Resource {
-  static const String tfType = 'aws_sagemaker_device';
-
   AwsSagemakerDevice(
     super.localName, {
     required TfArg<String> deviceFleetName,
@@ -51,6 +49,8 @@ final class AwsSagemakerDevice extends Resource {
            'device': TfArg.literal(device.encode()),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_device';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerDeviceSensitive;

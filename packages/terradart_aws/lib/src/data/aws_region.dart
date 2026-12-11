@@ -7,8 +7,6 @@ const Set<String> _awsRegionSensitive = <String>{};
 
 /// Factory wrapper for `aws_region`.
 final class DataAwsRegion extends Data {
-  static const String tfType = 'aws_region';
-
   DataAwsRegion(
     super.localName, {
     TfArg<String>? endpoint,
@@ -21,6 +19,8 @@ final class DataAwsRegion extends Data {
          terraformType: tfType,
          argMap: {'endpoint': ?endpoint, 'name': ?name, 'region': ?region},
        );
+
+  static const String tfType = 'aws_region';
 
   @override
   Set<String> get sensitiveFields => _awsRegionSensitive;

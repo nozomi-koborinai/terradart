@@ -505,8 +505,6 @@ extension type const StackHciDeploymentSettingConfigurationMode._(
 
 /// Factory wrapper for `azurerm_stack_hci_deployment_setting`.
 final class AzurermStackHciDeploymentSetting extends Resource {
-  static const String tfType = 'azurerm_stack_hci_deployment_setting';
-
   AzurermStackHciDeploymentSetting(
     super.localName, {
     required TfArg<List<String>> arcResourceIds,
@@ -526,6 +524,8 @@ final class AzurermStackHciDeploymentSetting extends Resource {
            'scale_unit': TfArg.literal([for (final e in scaleUnit) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_stack_hci_deployment_setting';
 
   @override
   Set<String> get sensitiveFields => _azurermStackHciDeploymentSettingSensitive;

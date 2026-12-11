@@ -13,8 +13,6 @@ const Set<String> _googleDnsOutboundEndpointSensitive = <String>{};
 /// An OutboundEndpoint is a regional resource to enable outbound forwarding
 /// from a private IP range in VPCs to on-premise or other networks.
 final class GoogleDnsOutboundEndpoint extends Resource {
-  static const String tfType = 'google_dns_outbound_endpoint';
-
   GoogleDnsOutboundEndpoint(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
@@ -46,6 +44,8 @@ final class GoogleDnsOutboundEndpoint extends Resource {
            'subnetwork': subnetwork.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'google_dns_outbound_endpoint';
 
   @override
   Set<String> get sensitiveFields => _googleDnsOutboundEndpointSensitive;

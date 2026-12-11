@@ -11,8 +11,6 @@ const Set<String> _azurermVirtualNetworkDnsServersSensitive = <String>{};
 ///
 /// Manages the DNS servers associated with a Virtual Network.
 final class AzurermVirtualNetworkDnsServers extends Resource {
-  static const String tfType = 'azurerm_virtual_network_dns_servers';
-
   AzurermVirtualNetworkDnsServers(
     super.localName, {
     TfArg<List<String>>? dnsServers,
@@ -28,6 +26,8 @@ final class AzurermVirtualNetworkDnsServers extends Resource {
            'virtual_network_id': virtualNetworkId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'azurerm_virtual_network_dns_servers';
 
   @override
   Set<String> get sensitiveFields => _azurermVirtualNetworkDnsServersSensitive;

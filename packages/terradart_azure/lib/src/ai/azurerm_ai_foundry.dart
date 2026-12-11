@@ -109,8 +109,6 @@ extension type const AiFoundryIsolationMode._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_ai_foundry`.
 final class AzurermAiFoundry extends Resource {
-  static const String tfType = 'azurerm_ai_foundry';
-
   AzurermAiFoundry(
     super.localName, {
     TfArg<String>? applicationInsightsId,
@@ -156,6 +154,8 @@ final class AzurermAiFoundry extends Resource {
              'managed_network': TfArg.literal(managedNetwork.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_ai_foundry';
 
   @override
   Set<String> get sensitiveFields => _azurermAiFoundrySensitive;

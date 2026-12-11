@@ -357,8 +357,6 @@ extension type const CodebuildWebhookScope._(TfArg<String> _)
 
 /// Factory wrapper for `aws_codebuild_webhook`.
 final class AwsCodebuildWebhook extends Resource {
-  static const String tfType = 'aws_codebuild_webhook';
-
   AwsCodebuildWebhook(
     super.localName, {
     CodebuildWebhookTrigger? trigger,
@@ -388,6 +386,8 @@ final class AwsCodebuildWebhook extends Resource {
              'scope_configuration': TfArg.literal(scopeConfiguration.encode()),
          },
        );
+
+  static const String tfType = 'aws_codebuild_webhook';
 
   @override
   Set<String> get sensitiveFields => _awsCodebuildWebhookSensitive;

@@ -257,8 +257,6 @@ extension type const LambdaLayerVersionCompatibleRuntimes._(TfArg<String> _)
 
 /// Factory wrapper for `aws_lambda_layer_version`.
 final class AwsLambdaLayerVersion extends Resource {
-  static const String tfType = 'aws_lambda_layer_version';
-
   AwsLambdaLayerVersion(
     super.localName, {
     EnumList<LambdaLayerVersionCompatibleArchitectures>?
@@ -295,6 +293,8 @@ final class AwsLambdaLayerVersion extends Resource {
            'source_code_hash': ?sourceCodeHash,
          },
        );
+
+  static const String tfType = 'aws_lambda_layer_version';
 
   @override
   Set<String> get sensitiveFields => _awsLambdaLayerVersionSensitive;

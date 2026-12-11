@@ -7,8 +7,6 @@ const Set<String> _awsKinesisStreamConsumerSensitive = <String>{};
 
 /// Factory wrapper for `aws_kinesis_stream_consumer`.
 final class AwsKinesisStreamConsumer extends Resource {
-  static const String tfType = 'aws_kinesis_stream_consumer';
-
   AwsKinesisStreamConsumer(
     super.localName, {
     required TfArg<String> name,
@@ -28,6 +26,8 @@ final class AwsKinesisStreamConsumer extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_kinesis_stream_consumer';
 
   @override
   Set<String> get sensitiveFields => _awsKinesisStreamConsumerSensitive;

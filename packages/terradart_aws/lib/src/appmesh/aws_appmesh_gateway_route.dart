@@ -499,8 +499,6 @@ final class AppmeshGatewayRouteHttpRoute {
 
 /// Factory wrapper for `aws_appmesh_gateway_route`.
 final class AwsAppmeshGatewayRoute extends Resource {
-  static const String tfType = 'aws_appmesh_gateway_route';
-
   AwsAppmeshGatewayRoute(
     super.localName, {
     required TfArg<String> meshName,
@@ -526,6 +524,8 @@ final class AwsAppmeshGatewayRoute extends Resource {
            'spec': TfArg.literal(spec.encode()),
          },
        );
+
+  static const String tfType = 'aws_appmesh_gateway_route';
 
   @override
   Set<String> get sensitiveFields => _awsAppmeshGatewayRouteSensitive;

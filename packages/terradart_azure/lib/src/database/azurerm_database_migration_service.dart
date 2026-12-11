@@ -42,8 +42,6 @@ extension type const DatabaseMigrationServiceSkuName._(TfArg<String> _)
 ///
 /// Manages an Azure Database Migration Service.
 final class AzurermDatabaseMigrationService extends Resource {
-  static const String tfType = 'azurerm_database_migration_service';
-
   AzurermDatabaseMigrationService(
     super.localName, {
     required TfArg<String> location,
@@ -67,6 +65,8 @@ final class AzurermDatabaseMigrationService extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_database_migration_service';
 
   @override
   Set<String> get sensitiveFields => _azurermDatabaseMigrationServiceSensitive;

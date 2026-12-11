@@ -86,9 +86,6 @@ final class StreamAnalyticsFunctionJavascriptUdaOutput {
 ///
 /// Manages a JavaScript UDA Function within a Stream Analytics Streaming Job.
 final class AzurermStreamAnalyticsFunctionJavascriptUda extends Resource {
-  static const String tfType =
-      'azurerm_stream_analytics_function_javascript_uda';
-
   AzurermStreamAnalyticsFunctionJavascriptUda(
     super.localName, {
     required TfArg<String> name,
@@ -110,6 +107,9 @@ final class AzurermStreamAnalyticsFunctionJavascriptUda extends Resource {
            'output': TfArg.literal(output.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_stream_analytics_function_javascript_uda';
 
   @override
   Set<String> get sensitiveFields =>

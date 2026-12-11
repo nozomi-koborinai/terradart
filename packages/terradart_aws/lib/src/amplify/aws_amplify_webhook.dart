@@ -7,8 +7,6 @@ const Set<String> _awsAmplifyWebhookSensitive = <String>{};
 
 /// Factory wrapper for `aws_amplify_webhook`.
 final class AwsAmplifyWebhook extends Resource {
-  static const String tfType = 'aws_amplify_webhook';
-
   AwsAmplifyWebhook(
     super.localName, {
     required TfArg<String> appId,
@@ -28,6 +26,8 @@ final class AwsAmplifyWebhook extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_amplify_webhook';
 
   @override
   Set<String> get sensitiveFields => _awsAmplifyWebhookSensitive;

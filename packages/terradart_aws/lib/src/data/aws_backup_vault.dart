@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../backup/aws_backup_vault.dart';
 
 /// Sensitive field paths for `aws_backup_vault`.
@@ -8,8 +9,6 @@ const Set<String> _awsBackupVaultSensitive = <String>{};
 
 /// Factory wrapper for `aws_backup_vault`.
 final class DataAwsBackupVault extends Data {
-  static const String tfType = 'aws_backup_vault';
-
   DataAwsBackupVault(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsBackupVault extends Data {
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_backup_vault';
+
   @override
   Set<String> get sensitiveFields => _awsBackupVaultSensitive;
 
   /// A reference to the `aws_backup_vault` this data source reads, for
   /// arguments typed `RefTo<AwsBackupVault>`.
-  RefTo<AwsBackupVault> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsBackupVault> get ref => refAs<AwsBackupVault>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/google_sourcerepo_repository.dart'
     show DataGoogleSourcerepoRepository;
 export 'src/data/google_sourcerepo_repository_iam_policy.dart'

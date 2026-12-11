@@ -349,8 +349,6 @@ class FirebaseRemoteConfigRemoteConfigParameterGroup {
 /// );
 /// ```
 final class GoogleFirebaseRemoteConfigRemoteConfig extends Resource {
-  static const String tfType = 'google_firebase_remote_config_remote_config';
-
   GoogleFirebaseRemoteConfigRemoteConfig(
     super.localName, {
     List<FirebaseRemoteConfigRemoteConfigParameter>? parameters,
@@ -379,6 +377,8 @@ final class GoogleFirebaseRemoteConfigRemoteConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_firebase_remote_config_remote_config';
 
   @override
   Set<String> get sensitiveFields =>

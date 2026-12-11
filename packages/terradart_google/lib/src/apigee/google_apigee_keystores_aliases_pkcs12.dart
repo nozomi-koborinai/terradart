@@ -18,8 +18,6 @@ const Set<String> _googleApigeeKeystoresAliasesPkcs12Sensitive = <String>{};
 ///
 /// [file] is a local PKCS12 path; [filehash] must match the file contents.
 final class GoogleApigeeKeystoresAliasesPkcs12 extends Resource {
-  static const String tfType = 'google_apigee_keystores_aliases_pkcs12';
-
   GoogleApigeeKeystoresAliasesPkcs12(
     super.localName, {
     required TfArg<String> alias,
@@ -47,6 +45,8 @@ final class GoogleApigeeKeystoresAliasesPkcs12 extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_apigee_keystores_aliases_pkcs12';
 
   @override
   Set<String> get sensitiveFields =>

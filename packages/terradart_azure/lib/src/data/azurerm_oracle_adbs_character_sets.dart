@@ -7,8 +7,6 @@ const Set<String> _azurermOracleAdbsCharacterSetsSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_oracle_adbs_character_sets`.
 final class DataAzurermOracleAdbsCharacterSets extends Data {
-  static const String tfType = 'azurerm_oracle_adbs_character_sets';
-
   DataAzurermOracleAdbsCharacterSets(
     super.localName, {
     required TfArg<String> location,
@@ -16,6 +14,8 @@ final class DataAzurermOracleAdbsCharacterSets extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'location': location});
+
+  static const String tfType = 'azurerm_oracle_adbs_character_sets';
 
   @override
   Set<String> get sensitiveFields => _azurermOracleAdbsCharacterSetsSensitive;

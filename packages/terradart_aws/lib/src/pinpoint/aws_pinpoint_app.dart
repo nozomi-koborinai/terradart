@@ -158,8 +158,6 @@ final class PinpointAppQuietTime {
 
 /// Factory wrapper for `aws_pinpoint_app`.
 final class AwsPinpointApp extends Resource {
-  static const String tfType = 'aws_pinpoint_app';
-
   AwsPinpointApp(
     super.localName, {
     PinpointAppName? name,
@@ -185,6 +183,8 @@ final class AwsPinpointApp extends Resource {
              'quiet_time': TfArg.literal(quietTime.encode()),
          },
        );
+
+  static const String tfType = 'aws_pinpoint_app';
 
   @override
   Set<String> get sensitiveFields => _awsPinpointAppSensitive;

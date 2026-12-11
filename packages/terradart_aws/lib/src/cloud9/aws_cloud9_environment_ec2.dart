@@ -100,8 +100,6 @@ extension type const Cloud9EnvironmentEc2ImageId._(TfArg<String> _)
 
 /// Factory wrapper for `aws_cloud9_environment_ec2`.
 final class AwsCloud9EnvironmentEc2 extends Resource {
-  static const String tfType = 'aws_cloud9_environment_ec2';
-
   AwsCloud9EnvironmentEc2(
     super.localName, {
     TfArg<num>? automaticStopTimeMinutes,
@@ -133,6 +131,8 @@ final class AwsCloud9EnvironmentEc2 extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_cloud9_environment_ec2';
 
   @override
   Set<String> get sensitiveFields => _awsCloud9EnvironmentEc2Sensitive;

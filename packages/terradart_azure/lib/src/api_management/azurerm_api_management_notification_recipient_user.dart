@@ -62,9 +62,6 @@ extension type const ApiManagementNotificationRecipientUserNotificationType._(
 
 /// Factory wrapper for `azurerm_api_management_notification_recipient_user`.
 final class AzurermApiManagementNotificationRecipientUser extends Resource {
-  static const String tfType =
-      'azurerm_api_management_notification_recipient_user';
-
   AzurermApiManagementNotificationRecipientUser(
     super.localName, {
     required TfArg<String> apiManagementId,
@@ -83,6 +80,9 @@ final class AzurermApiManagementNotificationRecipientUser extends Resource {
            'user_id': userId,
          },
        );
+
+  static const String tfType =
+      'azurerm_api_management_notification_recipient_user';
 
   @override
   Set<String> get sensitiveFields =>

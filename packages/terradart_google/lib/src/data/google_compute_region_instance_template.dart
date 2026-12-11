@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/google_compute_region_instance_template.dart';
 
 /// Sensitive field paths for `google_compute_region_instance_template`.
@@ -11,8 +12,6 @@ const Set<String> _googleComputeRegionInstanceTemplateSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeRegionInstanceTemplate extends Data {
-  static const String tfType = 'google_compute_region_instance_template';
-
   DataGoogleComputeRegionInstanceTemplate(
     super.localName, {
     TfArg<String>? filter,
@@ -34,6 +33,8 @@ final class DataGoogleComputeRegionInstanceTemplate extends Data {
          },
        );
 
+  static const String tfType = 'google_compute_region_instance_template';
+
   @override
   Set<String> get sensitiveFields =>
       _googleComputeRegionInstanceTemplateSensitive;
@@ -41,7 +42,7 @@ final class DataGoogleComputeRegionInstanceTemplate extends Data {
   /// A reference to the `google_compute_region_instance_template` this data source reads, for
   /// arguments typed `RefTo<GoogleComputeRegionInstanceTemplate>`.
   RefTo<GoogleComputeRegionInstanceTemplate> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleComputeRegionInstanceTemplate>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

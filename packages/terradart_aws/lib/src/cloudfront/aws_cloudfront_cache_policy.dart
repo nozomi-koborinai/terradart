@@ -216,8 +216,6 @@ final class CloudfrontCachePolicyQueryStrings {
 
 /// Factory wrapper for `aws_cloudfront_cache_policy`.
 final class AwsCloudfrontCachePolicy extends Resource {
-  static const String tfType = 'aws_cloudfront_cache_policy';
-
   AwsCloudfrontCachePolicy(
     super.localName, {
     TfArg<String>? comment,
@@ -244,6 +242,8 @@ final class AwsCloudfrontCachePolicy extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'aws_cloudfront_cache_policy';
 
   @override
   Set<String> get sensitiveFields => _awsCloudfrontCachePolicySensitive;

@@ -32,8 +32,6 @@ extension type const DefaultSubnetPrivateDnsHostnameTypeOnLaunch._(
 
 /// Factory wrapper for `aws_default_subnet`.
 final class AwsDefaultSubnet extends Resource {
-  static const String tfType = 'aws_default_subnet';
-
   AwsDefaultSubnet(
     super.localName, {
     TfArg<bool>? assignIpv6AddressOnCreation,
@@ -76,6 +74,8 @@ final class AwsDefaultSubnet extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_default_subnet';
 
   @override
   Set<String> get sensitiveFields => _awsDefaultSubnetSensitive;

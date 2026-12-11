@@ -9,8 +9,6 @@ const Set<String> _azurermApiManagementApiTagSensitive = <String>{};
 ///
 /// Manages the Assignment of an API Management API Tag to an API.
 final class AzurermApiManagementApiTag extends Resource {
-  static const String tfType = 'azurerm_api_management_api_tag';
-
   AzurermApiManagementApiTag(
     super.localName, {
     required TfArg<String> apiId,
@@ -20,6 +18,8 @@ final class AzurermApiManagementApiTag extends Resource {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'api_id': apiId, 'name': name});
+
+  static const String tfType = 'azurerm_api_management_api_tag';
 
   @override
   Set<String> get sensitiveFields => _azurermApiManagementApiTagSensitive;

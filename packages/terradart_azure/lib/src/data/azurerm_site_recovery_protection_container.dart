@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../site_recovery/azurerm_site_recovery_protection_container.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../site_recovery/azurerm_site_recovery_protection_container.dart';
 
 /// Sensitive field paths for `azurerm_site_recovery_protection_container`.
 const Set<String> _azurermSiteRecoveryProtectionContainerSensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _azurermSiteRecoveryProtectionContainerSensitive = <String>{};
 /// Use this data source to access information about an existing Site Recovery
 /// services protection container.
 final class DataAzurermSiteRecoveryProtectionContainer extends Data {
-  static const String tfType = 'azurerm_site_recovery_protection_container';
-
   DataAzurermSiteRecoveryProtectionContainer(
     super.localName, {
     required TfArg<String> name,
@@ -33,6 +32,8 @@ final class DataAzurermSiteRecoveryProtectionContainer extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_site_recovery_protection_container';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermSiteRecoveryProtectionContainerSensitive;
@@ -40,7 +41,7 @@ final class DataAzurermSiteRecoveryProtectionContainer extends Data {
   /// A reference to the `azurerm_site_recovery_protection_container` this data source reads, for
   /// arguments typed `RefTo<AzurermSiteRecoveryProtectionContainer>`.
   RefTo<AzurermSiteRecoveryProtectionContainer> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermSiteRecoveryProtectionContainer>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

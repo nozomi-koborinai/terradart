@@ -59,8 +59,6 @@ extension type const CloudformationStackOnFailure._(TfArg<String> _)
 
 /// Factory wrapper for `aws_cloudformation_stack`.
 final class AwsCloudformationStack extends Resource {
-  static const String tfType = 'aws_cloudformation_stack';
-
   AwsCloudformationStack(
     super.localName, {
     EnumList<CloudformationStackCapabilities>? capabilities,
@@ -100,6 +98,8 @@ final class AwsCloudformationStack extends Resource {
            'timeout_in_minutes': ?timeoutInMinutes,
          },
        );
+
+  static const String tfType = 'aws_cloudformation_stack';
 
   @override
   Set<String> get sensitiveFields => _awsCloudformationStackSensitive;

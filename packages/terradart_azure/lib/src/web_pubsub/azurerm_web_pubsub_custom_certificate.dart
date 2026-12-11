@@ -7,8 +7,6 @@ const Set<String> _azurermWebPubsubCustomCertificateSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_web_pubsub_custom_certificate`.
 final class AzurermWebPubsubCustomCertificate extends Resource {
-  static const String tfType = 'azurerm_web_pubsub_custom_certificate';
-
   AzurermWebPubsubCustomCertificate(
     super.localName, {
     required TfArg<String> customCertificateId,
@@ -26,6 +24,8 @@ final class AzurermWebPubsubCustomCertificate extends Resource {
            'web_pubsub_id': webPubsubId,
          },
        );
+
+  static const String tfType = 'azurerm_web_pubsub_custom_certificate';
 
   @override
   Set<String> get sensitiveFields =>

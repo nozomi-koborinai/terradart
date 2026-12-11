@@ -1122,9 +1122,6 @@ final class DatabaseMigrationServiceConnectionProfilePostgresql {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleDatabaseMigrationServiceConnectionProfile extends Resource {
-  static const String tfType =
-      'google_database_migration_service_connection_profile';
-
   GoogleDatabaseMigrationServiceConnectionProfile(
     super.localName, {
     required TfArg<String> connectionProfileId,
@@ -1152,6 +1149,9 @@ final class GoogleDatabaseMigrationServiceConnectionProfile extends Resource {
            ...engine.argMap,
          },
        );
+
+  static const String tfType =
+      'google_database_migration_service_connection_profile';
 
   @override
   Set<String> get sensitiveFields =>

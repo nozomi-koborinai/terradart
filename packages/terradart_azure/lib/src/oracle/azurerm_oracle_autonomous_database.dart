@@ -147,8 +147,6 @@ extension type const OracleAutonomousDatabaseRepeatCadence._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_oracle_autonomous_database`.
 final class AzurermOracleAutonomousDatabase extends Resource {
-  static const String tfType = 'azurerm_oracle_autonomous_database';
-
   AzurermOracleAutonomousDatabase(
     super.localName, {
     required Sensitive<String> adminPassword,
@@ -211,6 +209,8 @@ final class AzurermOracleAutonomousDatabase extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'azurerm_oracle_autonomous_database';
 
   @override
   Set<String> get sensitiveFields => _azurermOracleAutonomousDatabaseSensitive;

@@ -65,8 +65,6 @@ extension type const EventhubNamespaceSchemaGroupSchemaType._(TfArg<String> _)
 ///
 /// Manages a Schema Group for an EventHub Namespace.
 final class AzurermEventhubNamespaceSchemaGroup extends Resource {
-  static const String tfType = 'azurerm_eventhub_namespace_schema_group';
-
   AzurermEventhubNamespaceSchemaGroup(
     super.localName, {
     required TfArg<String> name,
@@ -87,6 +85,8 @@ final class AzurermEventhubNamespaceSchemaGroup extends Resource {
            'schema_type': schemaType,
          },
        );
+
+  static const String tfType = 'azurerm_eventhub_namespace_schema_group';
 
   @override
   Set<String> get sensitiveFields =>

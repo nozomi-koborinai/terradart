@@ -76,8 +76,6 @@ final class PrometheusScraperLoggingConfigurationCloudwatchLogs {
 
 /// Factory wrapper for `aws_prometheus_scraper_logging_configuration`.
 final class AwsPrometheusScraperLoggingConfiguration extends Resource {
-  static const String tfType = 'aws_prometheus_scraper_logging_configuration';
-
   AwsPrometheusScraperLoggingConfiguration(
     super.localName, {
     TfArg<String>? region,
@@ -102,6 +100,8 @@ final class AwsPrometheusScraperLoggingConfiguration extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_prometheus_scraper_logging_configuration';
 
   @override
   Set<String> get sensitiveFields =>

@@ -14,8 +14,6 @@ const Set<String> _googleResourceManagerCapabilitySensitive = <String>{};
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleResourceManagerCapability extends Resource {
-  static const String tfType = 'google_resource_manager_capability';
-
   GoogleResourceManagerCapability(
     super.localName, {
     required TfArg<String> capabilityName,
@@ -33,6 +31,8 @@ final class GoogleResourceManagerCapability extends Resource {
            'value': value,
          },
        );
+
+  static const String tfType = 'google_resource_manager_capability';
 
   @override
   Set<String> get sensitiveFields => _googleResourceManagerCapabilitySensitive;

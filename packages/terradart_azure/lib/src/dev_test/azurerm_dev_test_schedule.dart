@@ -143,8 +143,6 @@ extension type const DevTestScheduleWeekDays._(TfArg<String> _)
 ///
 /// Manages automated startup and shutdown schedules for Azure Dev Test Lab.
 final class AzurermDevTestSchedule extends Resource {
-  static const String tfType = 'azurerm_dev_test_schedule';
-
   AzurermDevTestSchedule(
     super.localName, {
     required TfArg<String> labName,
@@ -185,6 +183,8 @@ final class AzurermDevTestSchedule extends Resource {
              'weekly_recurrence': TfArg.literal(weeklyRecurrence.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_dev_test_schedule';
 
   @override
   Set<String> get sensitiveFields => _azurermDevTestScheduleSensitive;

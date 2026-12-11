@@ -32,8 +32,6 @@ final class OdbCloudVmClusterDataCollectionOptions {
 
 /// Factory wrapper for `aws_odb_cloud_vm_cluster`.
 final class AwsOdbCloudVmCluster extends Resource {
-  static const String tfType = 'aws_odb_cloud_vm_cluster';
-
   AwsOdbCloudVmCluster(
     super.localName, {
     TfArg<String>? cloudExadataInfrastructureArn,
@@ -92,6 +90,8 @@ final class AwsOdbCloudVmCluster extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_odb_cloud_vm_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsOdbCloudVmClusterSensitive;

@@ -15,8 +15,6 @@ const Set<String> _googleGkeHubMembershipIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleGkeHubMembershipIamMember] for single-principal grants.
 final class GoogleGkeHubMembershipIamPolicy extends Resource {
-  static const String tfType = 'google_gke_hub_membership_iam_policy';
-
   GoogleGkeHubMembershipIamPolicy(
     super.localName, {
     required RefTo<GoogleGkeHubMembership> membership,
@@ -36,6 +34,8 @@ final class GoogleGkeHubMembershipIamPolicy extends Resource {
            'project': ?(project ?? membership.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_gke_hub_membership_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleGkeHubMembershipIamPolicySensitive;

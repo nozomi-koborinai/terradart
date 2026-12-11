@@ -13,8 +13,6 @@ const Set<String> _azurermSiteRecoveryReplicationPolicySensitive = <String>{};
 /// Replication policies define the frequency at which recovery points are
 /// created and how long they are stored.
 final class AzurermSiteRecoveryReplicationPolicy extends Resource {
-  static const String tfType = 'azurerm_site_recovery_replication_policy';
-
   AzurermSiteRecoveryReplicationPolicy(
     super.localName, {
     required TfArg<num> applicationConsistentSnapshotFrequencyInMinutes,
@@ -38,6 +36,8 @@ final class AzurermSiteRecoveryReplicationPolicy extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_site_recovery_replication_policy';
 
   @override
   Set<String> get sensitiveFields =>

@@ -64,8 +64,6 @@ final class ComputeServiceAttachmentConsumerAcceptLists {
 ///
 /// Represents a ServiceAttachment resource.
 final class GoogleComputeServiceAttachment extends Resource {
-  static const String tfType = 'google_compute_service_attachment';
-
   GoogleComputeServiceAttachment(
     super.localName, {
     required ServiceAttachmentConnectionPreference connectionPreference,
@@ -111,6 +109,8 @@ final class GoogleComputeServiceAttachment extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_compute_service_attachment';
 
   @override
   Set<String> get sensitiveFields => _googleComputeServiceAttachmentSensitive;

@@ -28,8 +28,6 @@ final class SfnAliasRoutingConfiguration {
 
 /// Factory wrapper for `aws_sfn_alias`.
 final class AwsSfnAlias extends Resource {
-  static const String tfType = 'aws_sfn_alias';
-
   AwsSfnAlias(
     super.localName, {
     TfArg<String>? description,
@@ -51,6 +49,8 @@ final class AwsSfnAlias extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'aws_sfn_alias';
 
   @override
   Set<String> get sensitiveFields => _awsSfnAliasSensitive;

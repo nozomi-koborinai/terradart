@@ -42,8 +42,6 @@ extension type const DatadogMonitorSsoConfigurationSingleSignOn._(
 ///
 /// Manages SingleSignOn on the datadog Monitor.
 final class AzurermDatadogMonitorSsoConfiguration extends Resource {
-  static const String tfType = 'azurerm_datadog_monitor_sso_configuration';
-
   AzurermDatadogMonitorSsoConfiguration(
     super.localName, {
     required TfArg<String> datadogMonitorId,
@@ -63,6 +61,8 @@ final class AzurermDatadogMonitorSsoConfiguration extends Resource {
            'single_sign_on': singleSignOn,
          },
        );
+
+  static const String tfType = 'azurerm_datadog_monitor_sso_configuration';
 
   @override
   Set<String> get sensitiveFields =>

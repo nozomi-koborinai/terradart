@@ -1,7 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show GoogleComputeBackendService;
 
@@ -15,8 +14,6 @@ const Set<String> _googleComputeBackendServiceIamPolicySensitive = <String>{};
 /// Overwrites every role binding on the resource. Prefer
 /// [GoogleComputeBackendServiceIamMember] for additive grants.
 final class GoogleComputeBackendServiceIamPolicy extends Resource {
-  static const String tfType = 'google_compute_backend_service_iam_policy';
-
   GoogleComputeBackendServiceIamPolicy(
     super.localName, {
     required RefTo<GoogleComputeBackendService> backendService,
@@ -34,6 +31,8 @@ final class GoogleComputeBackendServiceIamPolicy extends Resource {
            'project': ?(project ?? backendService.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_compute_backend_service_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

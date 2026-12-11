@@ -7,8 +7,6 @@ const Set<String> _awsIdentitystoreGroupMembershipSensitive = <String>{};
 
 /// Factory wrapper for `aws_identitystore_group_membership`.
 final class AwsIdentitystoreGroupMembership extends Resource {
-  static const String tfType = 'aws_identitystore_group_membership';
-
   AwsIdentitystoreGroupMembership(
     super.localName, {
     required TfArg<String> groupId,
@@ -28,6 +26,8 @@ final class AwsIdentitystoreGroupMembership extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_identitystore_group_membership';
 
   @override
   Set<String> get sensitiveFields => _awsIdentitystoreGroupMembershipSensitive;

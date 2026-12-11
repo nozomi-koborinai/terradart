@@ -551,8 +551,6 @@ final class S3ObjectCopyDefaultTags {
 
 /// Factory wrapper for `aws_s3_object_copy`.
 final class AwsS3ObjectCopy extends Resource {
-  static const String tfType = 'aws_s3_object_copy';
-
   AwsS3ObjectCopy(
     super.localName, {
     S3ObjectCopyAccess? access,
@@ -649,6 +647,8 @@ final class AwsS3ObjectCopy extends Resource {
              'override_provider': TfArg.literal(overrideProvider.encode()),
          },
        );
+
+  static const String tfType = 'aws_s3_object_copy';
 
   @override
   Set<String> get sensitiveFields => _awsS3ObjectCopySensitive;

@@ -40,8 +40,6 @@ final class PubsubSchemaIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GooglePubsubSchemaIamMember] for additive grants.
 final class GooglePubsubSchemaIamBinding extends Resource {
-  static const String tfType = 'google_pubsub_schema_iam_binding';
-
   GooglePubsubSchemaIamBinding(
     super.localName, {
     required RefTo<GooglePubsubSchema> schema,
@@ -64,6 +62,8 @@ final class GooglePubsubSchemaIamBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_pubsub_schema_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googlePubsubSchemaIamBindingSensitive;

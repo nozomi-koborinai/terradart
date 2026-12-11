@@ -142,8 +142,6 @@ extension type const Route53recoverycontrolconfigSafetyRuleType._(
 
 /// Factory wrapper for `aws_route53recoverycontrolconfig_safety_rule`.
 final class AwsRoute53recoverycontrolconfigSafetyRule extends Resource {
-  static const String tfType = 'aws_route53recoverycontrolconfig_safety_rule';
-
   AwsRoute53recoverycontrolconfigSafetyRule(
     super.localName, {
     required Route53recoverycontrolconfigSafetyRuleControls controls,
@@ -169,6 +167,8 @@ final class AwsRoute53recoverycontrolconfigSafetyRule extends Resource {
            'rule_config': TfArg.literal(ruleConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_route53recoverycontrolconfig_safety_rule';
 
   @override
   Set<String> get sensitiveFields =>

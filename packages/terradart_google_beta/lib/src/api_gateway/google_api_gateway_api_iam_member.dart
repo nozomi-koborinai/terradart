@@ -2,8 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart' show IamPrincipal;
+
 import '../api_gateway/google_api_gateway_api.dart' show GoogleApiGatewayApi;
 
 /// Sensitive field paths for `google_api_gateway_api_iam_member`.
@@ -35,8 +35,6 @@ final class ApiGatewayApiIamMemberCondition {
 
 /// Factory wrapper for `google_api_gateway_api_iam_member`.
 final class GoogleApiGatewayApiIamMember extends Resource {
-  static const String tfType = 'google_api_gateway_api_iam_member';
-
   GoogleApiGatewayApiIamMember(
     super.localName, {
     required RefTo<GoogleApiGatewayApi> api,
@@ -59,6 +57,8 @@ final class GoogleApiGatewayApiIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_api_gateway_api_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleApiGatewayApiIamMemberSensitive;

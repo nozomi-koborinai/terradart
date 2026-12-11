@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_security_group.dart';
 import '../ec2/aws_vpc.dart' show AwsVpc;
 
@@ -27,8 +28,6 @@ final class DataSecurityGroupFilter {
 
 /// Factory wrapper for `aws_security_group`.
 final class DataAwsSecurityGroup extends Data {
-  static const String tfType = 'aws_security_group';
-
   DataAwsSecurityGroup(
     super.localName, {
     TfArg<String>? name,
@@ -51,13 +50,14 @@ final class DataAwsSecurityGroup extends Data {
          },
        );
 
+  static const String tfType = 'aws_security_group';
+
   @override
   Set<String> get sensitiveFields => _awsSecurityGroupSensitive;
 
   /// A reference to the `aws_security_group` this data source reads, for
   /// arguments typed `RefTo<AwsSecurityGroup>`.
-  RefTo<AwsSecurityGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsSecurityGroup> get ref => refAs<AwsSecurityGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

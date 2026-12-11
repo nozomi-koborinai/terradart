@@ -7,8 +7,6 @@ const Set<String> _awsSesDomainIdentityVerificationSensitive = <String>{};
 
 /// Factory wrapper for `aws_ses_domain_identity_verification`.
 final class AwsSesDomainIdentityVerification extends Resource {
-  static const String tfType = 'aws_ses_domain_identity_verification';
-
   AwsSesDomainIdentityVerification(
     super.localName, {
     required TfArg<String> domain,
@@ -21,6 +19,8 @@ final class AwsSesDomainIdentityVerification extends Resource {
          terraformType: tfType,
          argMap: {'domain': domain, 'region': ?region},
        );
+
+  static const String tfType = 'aws_ses_domain_identity_verification';
 
   @override
   Set<String> get sensitiveFields => _awsSesDomainIdentityVerificationSensitive;

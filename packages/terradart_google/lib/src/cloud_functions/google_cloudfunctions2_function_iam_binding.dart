@@ -43,8 +43,6 @@ final class Cloudfunctions2FunctionIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleCloudfunctions2FunctionIamMember] for additive grants.
 final class GoogleCloudfunctions2FunctionIamBinding extends Resource {
-  static const String tfType = 'google_cloudfunctions2_function_iam_binding';
-
   GoogleCloudfunctions2FunctionIamBinding(
     super.localName, {
     required RefTo<GoogleCloudfunctions2Function> function,
@@ -69,6 +67,8 @@ final class GoogleCloudfunctions2FunctionIamBinding extends Resource {
            'project': ?(project ?? function.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_cloudfunctions2_function_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

@@ -89,8 +89,6 @@ final class AppConfigurationFeatureTimewindowFilter {
 
 /// Factory wrapper for `azurerm_app_configuration_feature`.
 final class AzurermAppConfigurationFeature extends Resource {
-  static const String tfType = 'azurerm_app_configuration_feature';
-
   AzurermAppConfigurationFeature(
     super.localName, {
     required TfArg<String> configurationStoreId,
@@ -137,6 +135,8 @@ final class AzurermAppConfigurationFeature extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_app_configuration_feature';
 
   @override
   Set<String> get sensitiveFields => _azurermAppConfigurationFeatureSensitive;

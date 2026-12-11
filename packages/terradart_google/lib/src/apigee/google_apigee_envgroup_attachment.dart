@@ -15,8 +15,6 @@ const Set<String> _googleApigeeEnvgroupAttachmentSensitive = <String>{};
 /// billing-behavior: binding metadata — environment usage bills the
 /// never_apply [GoogleApigeeEnvironment]. Deferred with the org Wave.
 final class GoogleApigeeEnvgroupAttachment extends Resource {
-  static const String tfType = 'google_apigee_envgroup_attachment';
-
   GoogleApigeeEnvgroupAttachment(
     super.localName, {
     required TfArg<String> envgroupId,
@@ -34,6 +32,8 @@ final class GoogleApigeeEnvgroupAttachment extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_apigee_envgroup_attachment';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeEnvgroupAttachmentSensitive;

@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_dynamodb_backups.dart' show DataAwsDynamodbBackups;
 export 'src/data/aws_dynamodb_table.dart'
     show DataAwsDynamodbTable, DataDynamodbTableServerSideEncryption;

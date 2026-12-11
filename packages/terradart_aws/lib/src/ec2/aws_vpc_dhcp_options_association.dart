@@ -9,8 +9,6 @@ const Set<String> _awsVpcDhcpOptionsAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpc_dhcp_options_association`.
 final class AwsVpcDhcpOptionsAssociation extends Resource {
-  static const String tfType = 'aws_vpc_dhcp_options_association';
-
   AwsVpcDhcpOptionsAssociation(
     super.localName, {
     required TfArg<String> dhcpOptionsId,
@@ -28,6 +26,8 @@ final class AwsVpcDhcpOptionsAssociation extends Resource {
            'vpc_id': vpcId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_vpc_dhcp_options_association';
 
   @override
   Set<String> get sensitiveFields => _awsVpcDhcpOptionsAssociationSensitive;

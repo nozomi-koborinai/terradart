@@ -51,8 +51,6 @@ final class FieldExtractorFields {
 
 /// Factory wrapper for `cloudflare_field_extractor`.
 final class CloudflareFieldExtractor extends Resource {
-  static const String tfType = 'cloudflare_field_extractor';
-
   CloudflareFieldExtractor(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -70,6 +68,8 @@ final class CloudflareFieldExtractor extends Resource {
            'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_field_extractor';
 
   @override
   Set<String> get sensitiveFields => _cloudflareFieldExtractorSensitive;

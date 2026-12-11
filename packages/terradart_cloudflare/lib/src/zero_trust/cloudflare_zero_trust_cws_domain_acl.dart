@@ -64,8 +64,6 @@ extension type const ZeroTrustCwsDomainAclAction._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_zero_trust_cws_domain_acl`.
 final class CloudflareZeroTrustCwsDomainAcl extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_cws_domain_acl';
-
   CloudflareZeroTrustCwsDomainAcl(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -85,6 +83,8 @@ final class CloudflareZeroTrustCwsDomainAcl extends Resource {
            'entries': TfArg.literal([for (final e in entries) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_cws_domain_acl';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustCwsDomainAclSensitive;

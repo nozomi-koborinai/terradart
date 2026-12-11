@@ -25,8 +25,6 @@ final class DataEipsFilter {
 
 /// Factory wrapper for `aws_eips`.
 final class DataAwsEips extends Data {
-  static const String tfType = 'aws_eips';
-
   DataAwsEips(
     super.localName, {
     TfArg<String>? region,
@@ -44,6 +42,8 @@ final class DataAwsEips extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_eips';
 
   @override
   Set<String> get sensitiveFields => _awsEipsSensitive;

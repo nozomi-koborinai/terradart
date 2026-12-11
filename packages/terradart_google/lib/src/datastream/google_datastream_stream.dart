@@ -2441,8 +2441,6 @@ final class DatastreamStreamTransactionLogs {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleDatastreamStream extends Resource {
-  static const String tfType = 'google_datastream_stream';
-
   GoogleDatastreamStream(
     super.localName, {
     TfArg<bool>? createWithoutValidation,
@@ -2481,6 +2479,8 @@ final class GoogleDatastreamStream extends Resource {
            'source_config': TfArg.literal(sourceConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_datastream_stream';
 
   @override
   Set<String> get sensitiveFields => _googleDatastreamStreamSensitive;

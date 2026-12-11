@@ -45,8 +45,6 @@ final class AutomationPowershell72ModuleHash {
 
 /// Factory wrapper for `azurerm_automation_powershell72_module`.
 final class AzurermAutomationPowershell72Module extends Resource {
-  static const String tfType = 'azurerm_automation_powershell72_module';
-
   AzurermAutomationPowershell72Module(
     super.localName, {
     required TfArg<String> automationAccountId,
@@ -66,6 +64,8 @@ final class AzurermAutomationPowershell72Module extends Resource {
            'module_link': TfArg.literal(moduleLink.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_automation_powershell72_module';
 
   @override
   Set<String> get sensitiveFields =>

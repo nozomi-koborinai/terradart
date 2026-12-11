@@ -125,8 +125,6 @@ extension type const DocdbClusterParameterGroupApplyMethod._(TfArg<String> _)
 
 /// Factory wrapper for `aws_docdb_cluster_parameter_group`.
 final class AwsDocdbClusterParameterGroup extends Resource {
-  static const String tfType = 'aws_docdb_cluster_parameter_group';
-
   AwsDocdbClusterParameterGroup(
     super.localName, {
     TfArg<String>? description,
@@ -153,6 +151,8 @@ final class AwsDocdbClusterParameterGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_docdb_cluster_parameter_group';
 
   @override
   Set<String> get sensitiveFields => _awsDocdbClusterParameterGroupSensitive;

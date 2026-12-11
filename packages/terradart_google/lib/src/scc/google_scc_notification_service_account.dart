@@ -14,8 +14,6 @@ const Set<String> _googleSccNotificationServiceAccountSensitive = <String>{};
 /// `serviceAccount:<email>` form), e.g. publish rights on the Pub/Sub
 /// topic a notification config targets.
 final class GoogleSccNotificationServiceAccount extends Resource {
-  static const String tfType = 'google_scc_notification_service_account';
-
   GoogleSccNotificationServiceAccount(
     super.localName, {
     TfArg<String>? organization,
@@ -28,6 +26,8 @@ final class GoogleSccNotificationServiceAccount extends Resource {
          terraformType: tfType,
          argMap: {'organization': ?organization, 'project': ?project},
        );
+
+  static const String tfType = 'google_scc_notification_service_account';
 
   @override
   Set<String> get sensitiveFields =>

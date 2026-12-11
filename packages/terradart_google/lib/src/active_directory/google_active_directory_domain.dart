@@ -20,8 +20,6 @@ const Set<String> _googleActiveDirectoryDomainSensitive = <String>{};
 /// Enable `managedidentities.googleapis.com` via [GoogleProjectService]
 /// before apply. Set [deletionProtection] false when you intend to destroy.
 final class GoogleActiveDirectoryDomain extends Resource {
-  static const String tfType = 'google_active_directory_domain';
-
   GoogleActiveDirectoryDomain(
     super.localName, {
     required TfArg<String> domainName,
@@ -51,6 +49,8 @@ final class GoogleActiveDirectoryDomain extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_active_directory_domain';
 
   @override
   Set<String> get sensitiveFields => _googleActiveDirectoryDomainSensitive;

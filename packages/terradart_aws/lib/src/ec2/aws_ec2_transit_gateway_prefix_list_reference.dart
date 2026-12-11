@@ -8,8 +8,6 @@ const Set<String> _awsEc2TransitGatewayPrefixListReferenceSensitive =
 
 /// Factory wrapper for `aws_ec2_transit_gateway_prefix_list_reference`.
 final class AwsEc2TransitGatewayPrefixListReference extends Resource {
-  static const String tfType = 'aws_ec2_transit_gateway_prefix_list_reference';
-
   AwsEc2TransitGatewayPrefixListReference(
     super.localName, {
     TfArg<bool>? blackhole,
@@ -31,6 +29,8 @@ final class AwsEc2TransitGatewayPrefixListReference extends Resource {
            'transit_gateway_route_table_id': transitGatewayRouteTableId,
          },
        );
+
+  static const String tfType = 'aws_ec2_transit_gateway_prefix_list_reference';
 
   @override
   Set<String> get sensitiveFields =>

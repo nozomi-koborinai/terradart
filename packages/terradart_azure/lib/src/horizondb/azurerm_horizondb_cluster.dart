@@ -344,8 +344,6 @@ extension type const HorizondbClusterProcessor._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_horizondb_cluster`.
 final class AzurermHorizondbCluster extends Resource {
-  static const String tfType = 'azurerm_horizondb_cluster';
-
   AzurermHorizondbCluster(
     super.localName, {
     required TfArg<String> administratorLogin,
@@ -383,6 +381,8 @@ final class AzurermHorizondbCluster extends Resource {
            'read_write_pool': TfArg.literal(readWritePool.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_horizondb_cluster';
 
   @override
   Set<String> get sensitiveFields => _azurermHorizondbClusterSensitive;

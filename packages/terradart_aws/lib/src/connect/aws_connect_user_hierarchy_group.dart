@@ -7,8 +7,6 @@ const Set<String> _awsConnectUserHierarchyGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_connect_user_hierarchy_group`.
 final class AwsConnectUserHierarchyGroup extends Resource {
-  static const String tfType = 'aws_connect_user_hierarchy_group';
-
   AwsConnectUserHierarchyGroup(
     super.localName, {
     required TfArg<String> instanceId,
@@ -30,6 +28,8 @@ final class AwsConnectUserHierarchyGroup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_connect_user_hierarchy_group';
 
   @override
   Set<String> get sensitiveFields => _awsConnectUserHierarchyGroupSensitive;

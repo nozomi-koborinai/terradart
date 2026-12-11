@@ -25,8 +25,6 @@ extension type const UserAssignedIdentityIsolationScope._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_user_assigned_identity`.
 final class AzurermUserAssignedIdentity extends Resource {
-  static const String tfType = 'azurerm_user_assigned_identity';
-
   AzurermUserAssignedIdentity(
     super.localName, {
     UserAssignedIdentityIsolationScope? isolationScope,
@@ -48,6 +46,8 @@ final class AzurermUserAssignedIdentity extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_user_assigned_identity';
 
   @override
   Set<String> get sensitiveFields => _azurermUserAssignedIdentitySensitive;

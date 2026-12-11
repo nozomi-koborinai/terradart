@@ -7,8 +7,6 @@ const Set<String> _awsApigatewayv2ExportSensitive = <String>{};
 
 /// Factory wrapper for `aws_apigatewayv2_export`.
 final class DataAwsApigatewayv2Export extends Data {
-  static const String tfType = 'aws_apigatewayv2_export';
-
   DataAwsApigatewayv2Export(
     super.localName, {
     required TfArg<String> apiId,
@@ -33,6 +31,8 @@ final class DataAwsApigatewayv2Export extends Data {
            'stage_name': ?stageName,
          },
        );
+
+  static const String tfType = 'aws_apigatewayv2_export';
 
   @override
   Set<String> get sensitiveFields => _awsApigatewayv2ExportSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../graph/azurerm_graph_services_account.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermGraphServicesAccountSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_graph_services_account`.
 final class DataAzurermGraphServicesAccount extends Data {
-  static const String tfType = 'azurerm_graph_services_account';
-
   DataAzurermGraphServicesAccount(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataAzurermGraphServicesAccount extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_graph_services_account';
+
   @override
   Set<String> get sensitiveFields => _azurermGraphServicesAccountSensitive;
 
   /// A reference to the `azurerm_graph_services_account` this data source reads, for
   /// arguments typed `RefTo<AzurermGraphServicesAccount>`.
   RefTo<AzurermGraphServicesAccount> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermGraphServicesAccount>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -10,9 +10,6 @@ const Set<String> _cloudflareAuthenticatedOriginPullsCertificateSensitive =
 
 /// Factory wrapper for `cloudflare_authenticated_origin_pulls_certificate`.
 final class CloudflareAuthenticatedOriginPullsCertificate extends Resource {
-  static const String tfType =
-      'cloudflare_authenticated_origin_pulls_certificate';
-
   CloudflareAuthenticatedOriginPullsCertificate(
     super.localName, {
     required TfArg<String> certificate,
@@ -30,6 +27,9 @@ final class CloudflareAuthenticatedOriginPullsCertificate extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType =
+      'cloudflare_authenticated_origin_pulls_certificate';
 
   @override
   Set<String> get sensitiveFields =>

@@ -9,9 +9,6 @@ _azurermMssqlManagedInstanceActiveDirectoryAdministratorSensitive = <String>{};
 /// Factory wrapper for `azurerm_mssql_managed_instance_active_directory_administrator`.
 final class AzurermMssqlManagedInstanceActiveDirectoryAdministrator
     extends Resource {
-  static const String tfType =
-      'azurerm_mssql_managed_instance_active_directory_administrator';
-
   AzurermMssqlManagedInstanceActiveDirectoryAdministrator(
     super.localName, {
     TfArg<bool>? azureadAuthenticationOnly,
@@ -33,6 +30,9 @@ final class AzurermMssqlManagedInstanceActiveDirectoryAdministrator
            'tenant_id': tenantId,
          },
        );
+
+  static const String tfType =
+      'azurerm_mssql_managed_instance_active_directory_administrator';
 
   @override
   Set<String> get sensitiveFields =>

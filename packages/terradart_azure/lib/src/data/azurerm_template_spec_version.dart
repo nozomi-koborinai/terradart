@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_template_spec_version`.
@@ -11,8 +12,6 @@ const Set<String> _azurermTemplateSpecVersionSensitive = <String>{};
 /// Use this data source to access information about an existing Template Spec
 /// Version.
 final class DataAzurermTemplateSpecVersion extends Data {
-  static const String tfType = 'azurerm_template_spec_version';
-
   DataAzurermTemplateSpecVersion(
     super.localName, {
     required TfArg<String> name,
@@ -29,6 +28,8 @@ final class DataAzurermTemplateSpecVersion extends Data {
            'version': version,
          },
        );
+
+  static const String tfType = 'azurerm_template_spec_version';
 
   @override
   Set<String> get sensitiveFields => _azurermTemplateSpecVersionSensitive;

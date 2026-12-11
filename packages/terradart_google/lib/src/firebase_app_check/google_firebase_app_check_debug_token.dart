@@ -47,8 +47,6 @@ const Set<String> _googleFirebaseAppCheckDebugTokenSensitive = <String>{
 /// by destroying this resource. No nested blocks aside from the meta-arg
 /// `timeouts`.
 final class GoogleFirebaseAppCheckDebugToken extends Resource {
-  static const String tfType = 'google_firebase_app_check_debug_token';
-
   GoogleFirebaseAppCheckDebugToken(
     super.localName, {
     required TfArg<String> appId,
@@ -70,6 +68,8 @@ final class GoogleFirebaseAppCheckDebugToken extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_firebase_app_check_debug_token';
 
   @override
   Set<String> get sensitiveFields => _googleFirebaseAppCheckDebugTokenSensitive;

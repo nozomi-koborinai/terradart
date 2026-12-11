@@ -240,8 +240,6 @@ final class AppsyncResolverLambdaConflictHandlerConfig {
 
 /// Factory wrapper for `aws_appsync_resolver`.
 final class AwsAppsyncResolver extends Resource {
-  static const String tfType = 'aws_appsync_resolver';
-
   AwsAppsyncResolver(
     super.localName, {
     required TfArg<String> apiId,
@@ -281,6 +279,8 @@ final class AwsAppsyncResolver extends Resource {
              'sync_config': TfArg.literal(syncConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_appsync_resolver';
 
   @override
   Set<String> get sensitiveFields => _awsAppsyncResolverSensitive;

@@ -64,8 +64,6 @@ extension type const DiscoveryEngineTargetSiteType._(TfArg<String> _)
 /// further index growth. **Never** wire into apply-smoke (website crawl /
 /// Data Index).
 final class GoogleDiscoveryEngineTargetSite extends Resource {
-  static const String tfType = 'google_discovery_engine_target_site';
-
   GoogleDiscoveryEngineTargetSite(
     super.localName, {
     required DiscoveryEngineTargetSiteLocation location,
@@ -91,6 +89,8 @@ final class GoogleDiscoveryEngineTargetSite extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_discovery_engine_target_site';
 
   @override
   Set<String> get sensitiveFields => _googleDiscoveryEngineTargetSiteSensitive;

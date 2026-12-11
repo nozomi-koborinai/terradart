@@ -403,8 +403,6 @@ final class RedhatOpenshiftClusterWorkerProfile {
 
 /// Factory wrapper for `azurerm_redhat_openshift_cluster`.
 final class AzurermRedhatOpenshiftCluster extends Resource {
-  static const String tfType = 'azurerm_redhat_openshift_cluster';
-
   AzurermRedhatOpenshiftCluster(
     super.localName, {
     required TfArg<String> location,
@@ -444,6 +442,8 @@ final class AzurermRedhatOpenshiftCluster extends Resource {
            'worker_profile': TfArg.literal(workerProfile.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_redhat_openshift_cluster';
 
   @override
   Set<String> get sensitiveFields => _azurermRedhatOpenshiftClusterSensitive;

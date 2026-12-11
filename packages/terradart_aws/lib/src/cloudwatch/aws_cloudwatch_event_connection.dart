@@ -438,8 +438,6 @@ final class CloudwatchEventConnectionInvocationConnectivityParameters {
 
 /// Factory wrapper for `aws_cloudwatch_event_connection`.
 final class AwsCloudwatchEventConnection extends Resource {
-  static const String tfType = 'aws_cloudwatch_event_connection';
-
   AwsCloudwatchEventConnection(
     super.localName, {
     required CloudwatchEventConnectionAuthorizationType authorizationType,
@@ -469,6 +467,8 @@ final class AwsCloudwatchEventConnection extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_event_connection';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchEventConnectionSensitive;

@@ -37,8 +37,6 @@ extension type const Route53ResolverConfigAutodefinedReverseFlag._(
 
 /// Factory wrapper for `aws_route53_resolver_config`.
 final class AwsRoute53ResolverConfig extends Resource {
-  static const String tfType = 'aws_route53_resolver_config';
-
   AwsRoute53ResolverConfig(
     super.localName, {
     required Route53ResolverConfigAutodefinedReverseFlag autodefinedReverseFlag,
@@ -56,6 +54,8 @@ final class AwsRoute53ResolverConfig extends Resource {
            'resource_id': resourceId,
          },
        );
+
+  static const String tfType = 'aws_route53_resolver_config';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53ResolverConfigSensitive;

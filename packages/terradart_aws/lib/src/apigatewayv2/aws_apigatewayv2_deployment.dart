@@ -7,8 +7,6 @@ const Set<String> _awsApigatewayv2DeploymentSensitive = <String>{};
 
 /// Factory wrapper for `aws_apigatewayv2_deployment`.
 final class AwsApigatewayv2Deployment extends Resource {
-  static const String tfType = 'aws_apigatewayv2_deployment';
-
   AwsApigatewayv2Deployment(
     super.localName, {
     required TfArg<String> apiId,
@@ -28,6 +26,8 @@ final class AwsApigatewayv2Deployment extends Resource {
            'triggers': ?triggers,
          },
        );
+
+  static const String tfType = 'aws_apigatewayv2_deployment';
 
   @override
   Set<String> get sensitiveFields => _awsApigatewayv2DeploymentSensitive;

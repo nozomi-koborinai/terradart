@@ -68,8 +68,6 @@ final class Lexv2modelsBotMembers {
 
 /// Factory wrapper for `aws_lexv2models_bot`.
 final class AwsLexv2modelsBot extends Resource {
-  static const String tfType = 'aws_lexv2models_bot';
-
   AwsLexv2modelsBot(
     super.localName, {
     TfArg<String>? description,
@@ -105,6 +103,8 @@ final class AwsLexv2modelsBot extends Resource {
              'members': TfArg.literal([for (final e in members) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_lexv2models_bot';
 
   @override
   Set<String> get sensitiveFields => _awsLexv2modelsBotSensitive;

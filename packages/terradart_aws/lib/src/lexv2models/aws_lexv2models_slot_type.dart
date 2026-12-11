@@ -248,8 +248,6 @@ final class Lexv2modelsSlotTypeRegexFilter {
 
 /// Factory wrapper for `aws_lexv2models_slot_type`.
 final class AwsLexv2modelsSlotType extends Resource {
-  static const String tfType = 'aws_lexv2models_slot_type';
-
   AwsLexv2modelsSlotType(
     super.localName, {
     required TfArg<String> botId,
@@ -295,6 +293,8 @@ final class AwsLexv2modelsSlotType extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_lexv2models_slot_type';
 
   @override
   Set<String> get sensitiveFields => _awsLexv2modelsSlotTypeSensitive;

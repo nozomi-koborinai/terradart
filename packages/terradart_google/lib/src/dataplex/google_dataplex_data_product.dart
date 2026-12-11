@@ -92,8 +92,6 @@ final class DataplexDataProductPrincipal {
 /// A data product is a curated collection of data assets, packaged to address
 /// specific use cases.
 final class GoogleDataplexDataProduct extends Resource {
-  static const String tfType = 'google_dataplex_data_product';
-
   GoogleDataplexDataProduct(
     super.localName, {
     required TfArg<String> location,
@@ -131,6 +129,8 @@ final class GoogleDataplexDataProduct extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_dataplex_data_product';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexDataProductSensitive;

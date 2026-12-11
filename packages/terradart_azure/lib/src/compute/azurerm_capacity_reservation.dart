@@ -27,8 +27,6 @@ final class CapacityReservationSku {
 ///
 /// Manages a Capacity Reservation within a Capacity Reservation Group.
 final class AzurermCapacityReservation extends Resource {
-  static const String tfType = 'azurerm_capacity_reservation';
-
   AzurermCapacityReservation(
     super.localName, {
     required TfArg<String> capacityReservationGroupId,
@@ -50,6 +48,8 @@ final class AzurermCapacityReservation extends Resource {
            'sku': TfArg.literal(sku.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_capacity_reservation';
 
   @override
   Set<String> get sensitiveFields => _azurermCapacityReservationSensitive;

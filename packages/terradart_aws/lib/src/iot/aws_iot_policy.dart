@@ -7,8 +7,6 @@ const Set<String> _awsIotPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_iot_policy`.
 final class AwsIotPolicy extends Resource {
-  static const String tfType = 'aws_iot_policy';
-
   AwsIotPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -28,6 +26,8 @@ final class AwsIotPolicy extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_iot_policy';
 
   @override
   Set<String> get sensitiveFields => _awsIotPolicySensitive;

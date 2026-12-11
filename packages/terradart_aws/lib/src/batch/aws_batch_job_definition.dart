@@ -674,8 +674,6 @@ final class BatchJobDefinitionTimeout {
 
 /// Factory wrapper for `aws_batch_job_definition`.
 final class AwsBatchJobDefinition extends Resource {
-  static const String tfType = 'aws_batch_job_definition';
-
   AwsBatchJobDefinition(
     super.localName, {
     BatchJobDefinitionProperties? properties,
@@ -712,6 +710,8 @@ final class AwsBatchJobDefinition extends Resource {
            if (timeout != null) 'timeout': TfArg.literal(timeout.encode()),
          },
        );
+
+  static const String tfType = 'aws_batch_job_definition';
 
   @override
   Set<String> get sensitiveFields => _awsBatchJobDefinitionSensitive;

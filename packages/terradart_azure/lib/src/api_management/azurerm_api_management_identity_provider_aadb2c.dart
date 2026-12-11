@@ -12,9 +12,6 @@ const Set<String> _azurermApiManagementIdentityProviderAadb2cSensitive =
 ///
 /// Manages an API Management Azure AD B2C Identity Provider.
 final class AzurermApiManagementIdentityProviderAadb2c extends Resource {
-  static const String tfType =
-      'azurerm_api_management_identity_provider_aadb2c';
-
   AzurermApiManagementIdentityProviderAadb2c(
     super.localName, {
     required TfArg<String> allowedTenant,
@@ -50,6 +47,9 @@ final class AzurermApiManagementIdentityProviderAadb2c extends Resource {
            'signup_policy': signupPolicy,
          },
        );
+
+  static const String tfType =
+      'azurerm_api_management_identity_provider_aadb2c';
 
   @override
   Set<String> get sensitiveFields =>

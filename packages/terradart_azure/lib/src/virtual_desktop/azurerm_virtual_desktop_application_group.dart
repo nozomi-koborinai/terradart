@@ -33,8 +33,6 @@ extension type const VirtualDesktopApplicationGroupType._(TfArg<String> _)
 ///
 /// Manages a Virtual Desktop Application Group.
 final class AzurermVirtualDesktopApplicationGroup extends Resource {
-  static const String tfType = 'azurerm_virtual_desktop_application_group';
-
   AzurermVirtualDesktopApplicationGroup(
     super.localName, {
     TfArg<String>? defaultDesktopDisplayName,
@@ -64,6 +62,8 @@ final class AzurermVirtualDesktopApplicationGroup extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'azurerm_virtual_desktop_application_group';
 
   @override
   Set<String> get sensitiveFields =>

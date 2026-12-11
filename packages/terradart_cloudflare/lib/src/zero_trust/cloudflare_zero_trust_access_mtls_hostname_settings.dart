@@ -41,9 +41,6 @@ final class ZeroTrustAccessMtlsHostnameSettings {
 /// - `Access: Mutual TLS Certificates Read` - `Access: Mutual TLS Certificates
 /// Write` - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustAccessMtlsHostnameSettings extends Resource {
-  static const String tfType =
-      'cloudflare_zero_trust_access_mtls_hostname_settings';
-
   CloudflareZeroTrustAccessMtlsHostnameSettings(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -61,6 +58,9 @@ final class CloudflareZeroTrustAccessMtlsHostnameSettings extends Resource {
            'settings': TfArg.literal([for (final e in settings) e.encode()]),
          },
        );
+
+  static const String tfType =
+      'cloudflare_zero_trust_access_mtls_hostname_settings';
 
   @override
   Set<String> get sensitiveFields =>

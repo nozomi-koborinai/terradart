@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../network/azurerm_public_ip.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermPublicIpSensitive = <String>{};
 /// Use this data source to access information about an existing Public IP
 /// Address.
 final class DataAzurermPublicIp extends Data {
-  static const String tfType = 'azurerm_public_ip';
-
   DataAzurermPublicIp(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,14 @@ final class DataAzurermPublicIp extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_public_ip';
+
   @override
   Set<String> get sensitiveFields => _azurermPublicIpSensitive;
 
   /// A reference to the `azurerm_public_ip` this data source reads, for
   /// arguments typed `RefTo<AzurermPublicIp>`.
-  RefTo<AzurermPublicIp> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermPublicIp> get ref => refAs<AzurermPublicIp>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

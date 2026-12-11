@@ -70,8 +70,6 @@ final class WorkstationsWorkstationClusterPrivateClusterConfig {
 /// );
 /// ```
 final class GoogleWorkstationsWorkstationCluster extends Resource {
-  static const String tfType = 'google_workstations_workstation_cluster';
-
   GoogleWorkstationsWorkstationCluster(
     super.localName, {
     required TfArg<String> workstationClusterId,
@@ -111,6 +109,8 @@ final class GoogleWorkstationsWorkstationCluster extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_workstations_workstation_cluster';
 
   @override
   Set<String> get sensitiveFields =>

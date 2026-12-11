@@ -36,8 +36,6 @@ final class DatazoneAssetTypeFormsInput {
 
 /// Factory wrapper for `aws_datazone_asset_type`.
 final class AwsDatazoneAssetType extends Resource {
-  static const String tfType = 'aws_datazone_asset_type';
-
   AwsDatazoneAssetType(
     super.localName, {
     TfArg<String>? description,
@@ -64,6 +62,8 @@ final class AwsDatazoneAssetType extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_datazone_asset_type';
 
   @override
   Set<String> get sensitiveFields => _awsDatazoneAssetTypeSensitive;

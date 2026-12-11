@@ -13,8 +13,6 @@ const Set<String> _cloudflareZeroTrustDeviceSubnetSensitive = <String>{};
 ///
 /// - `Cloudflare One Networks Read` - `Cloudflare One Networks Write`
 final class CloudflareZeroTrustDeviceSubnet extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_device_subnet';
-
   CloudflareZeroTrustDeviceSubnet(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -36,6 +34,8 @@ final class CloudflareZeroTrustDeviceSubnet extends Resource {
            'network': network,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_device_subnet';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustDeviceSubnetSensitive;

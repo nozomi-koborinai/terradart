@@ -11,9 +11,6 @@ const Set<String> _googleNetworkManagementConnectivityTestRunSensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleNetworkManagementConnectivityTestRun extends Data {
-  static const String tfType =
-      'google_network_management_connectivity_test_run';
-
   DataGoogleNetworkManagementConnectivityTestRun(
     super.localName, {
     required TfArg<String> name,
@@ -25,6 +22,9 @@ final class DataGoogleNetworkManagementConnectivityTestRun extends Data {
          terraformType: tfType,
          argMap: {'name': name, 'project': ?project},
        );
+
+  static const String tfType =
+      'google_network_management_connectivity_test_run';
 
   @override
   Set<String> get sensitiveFields =>

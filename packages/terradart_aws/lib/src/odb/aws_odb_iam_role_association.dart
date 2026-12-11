@@ -9,8 +9,6 @@ const Set<String> _awsOdbIamRoleAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_odb_iam_role_association`.
 final class AwsOdbIamRoleAssociation extends Resource {
-  static const String tfType = 'aws_odb_iam_role_association';
-
   AwsOdbIamRoleAssociation(
     super.localName, {
     required TfArg<String> awsIntegration,
@@ -30,6 +28,8 @@ final class AwsOdbIamRoleAssociation extends Resource {
            'resource_arn': resourceArn,
          },
        );
+
+  static const String tfType = 'aws_odb_iam_role_association';
 
   @override
   Set<String> get sensitiveFields => _awsOdbIamRoleAssociationSensitive;

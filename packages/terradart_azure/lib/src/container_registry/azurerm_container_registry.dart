@@ -122,8 +122,6 @@ final class ContainerRegistryIdentity {
 ///
 /// Manages an Azure Container Registry.
 final class AzurermContainerRegistry extends Resource {
-  static const String tfType = 'azurerm_container_registry';
-
   AzurermContainerRegistry(
     super.localName, {
     TfArg<bool>? adminEnabled,
@@ -182,6 +180,8 @@ final class AzurermContainerRegistry extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_container_registry';
 
   @override
   Set<String> get sensitiveFields => _azurermContainerRegistrySensitive;

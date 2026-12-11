@@ -21,8 +21,6 @@ extension type const TransferProfileType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_transfer_profile`.
 final class AwsTransferProfile extends Resource {
-  static const String tfType = 'aws_transfer_profile';
-
   AwsTransferProfile(
     super.localName, {
     required TfArg<String> as2Id,
@@ -44,6 +42,8 @@ final class AwsTransferProfile extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_transfer_profile';
 
   @override
   Set<String> get sensitiveFields => _awsTransferProfileSensitive;

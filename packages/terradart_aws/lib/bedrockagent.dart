@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/bedrockagent/aws_bedrockagent_agent.dart'
     show AwsBedrockagentAgent, BedrockagentAgentCollaboration;
 export 'src/bedrockagent/aws_bedrockagent_agent_action_group.dart'

@@ -15,8 +15,6 @@ const Set<String> _googleHealthcareConsentStoreIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleHealthcareConsentStoreIamMember] for single-principal grants.
 final class GoogleHealthcareConsentStoreIamPolicy extends Resource {
-  static const String tfType = 'google_healthcare_consent_store_iam_policy';
-
   GoogleHealthcareConsentStoreIamPolicy(
     super.localName, {
     required RefTo<GoogleHealthcareConsentStore> consentStore,
@@ -34,6 +32,8 @@ final class GoogleHealthcareConsentStoreIamPolicy extends Resource {
            'policy_data': policyData,
          },
        );
+
+  static const String tfType = 'google_healthcare_consent_store_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

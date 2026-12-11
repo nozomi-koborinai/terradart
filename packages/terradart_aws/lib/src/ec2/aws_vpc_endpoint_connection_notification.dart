@@ -86,8 +86,6 @@ final class VpcEndpointConnectionNotificationVpcEndpointServiceId
 
 /// Factory wrapper for `aws_vpc_endpoint_connection_notification`.
 final class AwsVpcEndpointConnectionNotification extends Resource {
-  static const String tfType = 'aws_vpc_endpoint_connection_notification';
-
   AwsVpcEndpointConnectionNotification(
     super.localName, {
     required TfArg<List<String>> connectionEvents,
@@ -107,6 +105,8 @@ final class AwsVpcEndpointConnectionNotification extends Resource {
            ...vpcEndpoint.argMap,
          },
        );
+
+  static const String tfType = 'aws_vpc_endpoint_connection_notification';
 
   @override
   Set<String> get sensitiveFields =>

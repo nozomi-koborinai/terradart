@@ -46,8 +46,6 @@ final class ChronicleDataExportIngestionLabels {
 /// Enable `chronicle.googleapis.com` before apply. [gcsBucket] must exist
 /// and be writable by Chronicle.
 final class GoogleChronicleDataExport extends Resource {
-  static const String tfType = 'google_chronicle_data_export';
-
   GoogleChronicleDataExport(
     super.localName, {
     required RefTo<GoogleStorageBucket> gcsBucket,
@@ -80,6 +78,8 @@ final class GoogleChronicleDataExport extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_data_export';
 
   @override
   Set<String> get sensitiveFields => _googleChronicleDataExportSensitive;

@@ -39,8 +39,6 @@ final class PubsubTopicIamMemberCondition {
 /// [GooglePubsubTopicIamBinding] when replacing the full member list for
 /// a role, or [GooglePubsubTopicIamPolicy] for the entire policy.
 final class GooglePubsubTopicIamMember extends Resource {
-  static const String tfType = 'google_pubsub_topic_iam_member';
-
   GooglePubsubTopicIamMember(
     super.localName, {
     required RefTo<GooglePubsubTopic> topic,
@@ -63,6 +61,8 @@ final class GooglePubsubTopicIamMember extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_pubsub_topic_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googlePubsubTopicIamMemberSensitive;

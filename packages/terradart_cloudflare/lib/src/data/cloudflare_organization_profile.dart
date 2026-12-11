@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_organization_profile.dart';
 
 /// Sensitive field paths for `cloudflare_organization_profile`.
@@ -8,8 +9,6 @@ const Set<String> _cloudflareOrganizationProfileSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_organization_profile`.
 final class DataCloudflareOrganizationProfile extends Data {
-  static const String tfType = 'cloudflare_organization_profile';
-
   DataCloudflareOrganizationProfile(
     super.localName, {
     required TfArg<String> organizationId,
@@ -21,13 +20,15 @@ final class DataCloudflareOrganizationProfile extends Data {
          argMap: {'organization_id': organizationId},
        );
 
+  static const String tfType = 'cloudflare_organization_profile';
+
   @override
   Set<String> get sensitiveFields => _cloudflareOrganizationProfileSensitive;
 
   /// A reference to the `cloudflare_organization_profile` this data source reads, for
   /// arguments typed `RefTo<CloudflareOrganizationProfile>`.
   RefTo<CloudflareOrganizationProfile> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareOrganizationProfile>();
 
   /// Reference to `business_address` attribute.
   TfRef<String> get businessAddress =>

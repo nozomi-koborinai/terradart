@@ -53,9 +53,6 @@ extension type const SynapseWorkspaceSecurityAlertPolicyDisabledAlerts._(
 ///
 /// Manages a Security Alert Policy for a Synapse Workspace.
 final class AzurermSynapseWorkspaceSecurityAlertPolicy extends Resource {
-  static const String tfType =
-      'azurerm_synapse_workspace_security_alert_policy';
-
   AzurermSynapseWorkspaceSecurityAlertPolicy(
     super.localName, {
     EnumList<SynapseWorkspaceSecurityAlertPolicyDisabledAlerts>? disabledAlerts,
@@ -83,6 +80,9 @@ final class AzurermSynapseWorkspaceSecurityAlertPolicy extends Resource {
            'synapse_workspace_id': synapseWorkspaceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_synapse_workspace_security_alert_policy';
 
   @override
   Set<String> get sensitiveFields =>

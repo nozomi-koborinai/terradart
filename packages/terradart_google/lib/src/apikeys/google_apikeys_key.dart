@@ -163,8 +163,6 @@ final class ApikeysKeyServerKeyRestrictions {
 /// );
 /// ```
 final class GoogleApikeysKey extends Resource {
-  static const String tfType = 'google_apikeys_key';
-
   GoogleApikeysKey(
     super.localName, {
     required TfArg<String> name,
@@ -191,6 +189,8 @@ final class GoogleApikeysKey extends Resource {
            'check_existing_usage': ?checkExistingUsage,
          },
        );
+
+  static const String tfType = 'google_apikeys_key';
 
   @override
   Set<String> get sensitiveFields => _googleApikeysKeySensitive;

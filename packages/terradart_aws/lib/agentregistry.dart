@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/agentregistry/aws_agentregistry_registry.dart'
     show
         AgentregistryRegistryApprovalConfiguration,

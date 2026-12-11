@@ -18,8 +18,6 @@ const Set<String> _googleBiglakeIcebergNamespaceSensitive = <String>{};
 /// [catalog] is the catalog name (GCS bucket name for
 /// `CATALOG_TYPE_GCS_BUCKET`). Enable `biglake.googleapis.com` before apply.
 final class GoogleBiglakeIcebergNamespace extends Resource {
-  static const String tfType = 'google_biglake_iceberg_namespace';
-
   GoogleBiglakeIcebergNamespace(
     super.localName, {
     required RefTo<GoogleBiglakeIcebergCatalog> catalog,
@@ -41,6 +39,8 @@ final class GoogleBiglakeIcebergNamespace extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_biglake_iceberg_namespace';
 
   @override
   Set<String> get sensitiveFields => _googleBiglakeIcebergNamespaceSensitive;

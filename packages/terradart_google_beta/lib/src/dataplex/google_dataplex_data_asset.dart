@@ -2,7 +2,6 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show GoogleDataplexDataProduct;
 
@@ -33,8 +32,6 @@ final class DataplexDataAssetAccessGroupConfigs {
 ///
 /// A data asset resource that can be packaged and shared via a data product.
 final class GoogleDataplexDataAsset extends Resource {
-  static const String tfType = 'google_dataplex_data_asset';
-
   GoogleDataplexDataAsset(
     super.localName, {
     required TfArg<String> dataAssetId,
@@ -65,6 +62,8 @@ final class GoogleDataplexDataAsset extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_dataplex_data_asset';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexDataAssetSensitive;

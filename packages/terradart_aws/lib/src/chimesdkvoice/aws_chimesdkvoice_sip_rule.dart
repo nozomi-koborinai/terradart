@@ -54,8 +54,6 @@ final class ChimesdkvoiceSipRuleTargetApplications {
 
 /// Factory wrapper for `aws_chimesdkvoice_sip_rule`.
 final class AwsChimesdkvoiceSipRule extends Resource {
-  static const String tfType = 'aws_chimesdkvoice_sip_rule';
-
   AwsChimesdkvoiceSipRule(
     super.localName, {
     TfArg<bool>? disabled,
@@ -81,6 +79,8 @@ final class AwsChimesdkvoiceSipRule extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'aws_chimesdkvoice_sip_rule';
 
   @override
   Set<String> get sensitiveFields => _awsChimesdkvoiceSipRuleSensitive;

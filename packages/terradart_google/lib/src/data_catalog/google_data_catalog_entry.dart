@@ -114,8 +114,6 @@ final class DataCatalogEntryGcsFilesetSpec {
 /// );
 /// ```
 final class GoogleDataCatalogEntry extends Resource {
-  static const String tfType = 'google_data_catalog_entry';
-
   GoogleDataCatalogEntry(
     super.localName, {
     required RefTo<GoogleDataCatalogEntryGroup> entryGroup,
@@ -148,6 +146,8 @@ final class GoogleDataCatalogEntry extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_data_catalog_entry';
 
   @override
   Set<String> get sensitiveFields => _googleDataCatalogEntrySensitive;

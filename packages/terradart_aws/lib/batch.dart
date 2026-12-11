@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/batch/aws_batch_compute_environment.dart'
     show
         AwsBatchComputeEnvironment,

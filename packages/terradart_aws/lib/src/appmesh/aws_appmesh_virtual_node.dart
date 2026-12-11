@@ -1030,8 +1030,6 @@ extension type const AppmeshVirtualNodeResponseType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_appmesh_virtual_node`.
 final class AwsAppmeshVirtualNode extends Resource {
-  static const String tfType = 'aws_appmesh_virtual_node';
-
   AwsAppmeshVirtualNode(
     super.localName, {
     required TfArg<String> meshName,
@@ -1055,6 +1053,8 @@ final class AwsAppmeshVirtualNode extends Resource {
            'spec': TfArg.literal(spec.encode()),
          },
        );
+
+  static const String tfType = 'aws_appmesh_virtual_node';
 
   @override
   Set<String> get sensitiveFields => _awsAppmeshVirtualNodeSensitive;

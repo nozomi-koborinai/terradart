@@ -9,8 +9,6 @@ const Set<String> _cloudflareZeroTrustCwsWorkloadSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_zero_trust_cws_workload`.
 final class CloudflareZeroTrustCwsWorkload extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_cws_workload';
-
   CloudflareZeroTrustCwsWorkload(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -32,6 +30,8 @@ final class CloudflareZeroTrustCwsWorkload extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_cws_workload';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustCwsWorkloadSensitive;

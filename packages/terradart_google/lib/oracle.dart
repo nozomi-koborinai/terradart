@@ -5,6 +5,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/google_oracle_database_autonomous_database.dart'
     show DataGoogleOracleDatabaseAutonomousDatabase;
 export 'src/data/google_oracle_database_autonomous_databases.dart'

@@ -7,8 +7,6 @@ const Set<String> _awsEipDomainNameSensitive = <String>{};
 
 /// Factory wrapper for `aws_eip_domain_name`.
 final class AwsEipDomainName extends Resource {
-  static const String tfType = 'aws_eip_domain_name';
-
   AwsEipDomainName(
     super.localName, {
     required TfArg<String> allocationId,
@@ -26,6 +24,8 @@ final class AwsEipDomainName extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_eip_domain_name';
 
   @override
   Set<String> get sensitiveFields => _awsEipDomainNameSensitive;

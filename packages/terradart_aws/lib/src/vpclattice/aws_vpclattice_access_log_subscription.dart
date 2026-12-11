@@ -33,8 +33,6 @@ extension type const VpclatticeAccessLogSubscriptionServiceNetworkLogType._(
 
 /// Factory wrapper for `aws_vpclattice_access_log_subscription`.
 final class AwsVpclatticeAccessLogSubscription extends Resource {
-  static const String tfType = 'aws_vpclattice_access_log_subscription';
-
   AwsVpclatticeAccessLogSubscription(
     super.localName, {
     required TfArg<String> destinationArn,
@@ -56,6 +54,8 @@ final class AwsVpclatticeAccessLogSubscription extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_vpclattice_access_log_subscription';
 
   @override
   Set<String> get sensitiveFields =>

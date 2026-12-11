@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_firewall.dart' show DataAzurermFirewall;
 export 'src/data/azurerm_firewall_policy.dart' show DataAzurermFirewallPolicy;
 export 'src/firewall/azurerm_firewall.dart'

@@ -87,8 +87,6 @@ final class Ec2SecondarySubnetAvailabilityZoneId
 
 /// Factory wrapper for `aws_ec2_secondary_subnet`.
 final class AwsEc2SecondarySubnet extends Resource {
-  static const String tfType = 'aws_ec2_secondary_subnet';
-
   AwsEc2SecondarySubnet(
     super.localName, {
     Ec2SecondarySubnetAvailabilityZone? availabilityZone,
@@ -110,6 +108,8 @@ final class AwsEc2SecondarySubnet extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_ec2_secondary_subnet';
 
   @override
   Set<String> get sensitiveFields => _awsEc2SecondarySubnetSensitive;

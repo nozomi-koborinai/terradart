@@ -470,8 +470,6 @@ final class DbInstanceS3Import {
 
 /// Factory wrapper for `aws_db_instance`.
 final class AwsDbInstance extends Resource {
-  static const String tfType = 'aws_db_instance';
-
   AwsDbInstance(
     super.localName, {
     TfArg<num>? allocatedStorage,
@@ -635,6 +633,8 @@ final class AwsDbInstance extends Resource {
            if (s3Import != null) 's3_import': TfArg.literal(s3Import.encode()),
          },
        );
+
+  static const String tfType = 'aws_db_instance';
 
   @override
   Set<String> get sensitiveFields => _awsDbInstanceSensitive;

@@ -99,8 +99,6 @@ final class AnalysisServicesServerIpv4FirewallRule {
 ///
 /// Manages an Analysis Services Server.
 final class AzurermAnalysisServicesServer extends Resource {
-  static const String tfType = 'azurerm_analysis_services_server';
-
   AzurermAnalysisServicesServer(
     super.localName, {
     TfArg<List<String>>? adminUsers,
@@ -135,6 +133,8 @@ final class AzurermAnalysisServicesServer extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_analysis_services_server';
 
   @override
   Set<String> get sensitiveFields => _azurermAnalysisServicesServerSensitive;

@@ -655,8 +655,6 @@ final class Route53RecordWeightedRoutingPolicy {
 
 /// Factory wrapper for `aws_route53_record`.
 final class AwsRoute53Record extends Resource {
-  static const String tfType = 'aws_route53_record';
-
   AwsRoute53Record(
     super.localName, {
     TfArg<bool>? allowOverwrite,
@@ -686,6 +684,8 @@ final class AwsRoute53Record extends Resource {
            'zone_id': zoneId.encodeAs('zone_id'),
          },
        );
+
+  static const String tfType = 'aws_route53_record';
 
   @override
   Set<String> get sensitiveFields => _awsRoute53RecordSensitive;

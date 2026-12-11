@@ -96,8 +96,6 @@ final class OpensearchApplicationIamIdentityCenterOptions {
 
 /// Factory wrapper for `aws_opensearch_application`.
 final class AwsOpensearchApplication extends Resource {
-  static const String tfType = 'aws_opensearch_application';
-
   AwsOpensearchApplication(
     super.localName, {
     RefTo<AwsKmsKey>? kmsKeyArn,
@@ -133,6 +131,8 @@ final class AwsOpensearchApplication extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_opensearch_application';
 
   @override
   Set<String> get sensitiveFields => _awsOpensearchApplicationSensitive;

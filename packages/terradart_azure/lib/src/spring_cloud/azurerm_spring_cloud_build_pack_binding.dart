@@ -65,8 +65,6 @@ final class SpringCloudBuildPackBindingLaunch {
 ///
 /// Manages a Spring Cloud Build Pack Binding.
 final class AzurermSpringCloudBuildPackBinding extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_build_pack_binding';
-
   AzurermSpringCloudBuildPackBinding(
     super.localName, {
     SpringCloudBuildPackBindingType? bindingType,
@@ -86,6 +84,8 @@ final class AzurermSpringCloudBuildPackBinding extends Resource {
            if (launch != null) 'launch': TfArg.literal(launch.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_build_pack_binding';
 
   @override
   Set<String> get sensitiveFields =>

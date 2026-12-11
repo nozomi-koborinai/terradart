@@ -200,8 +200,6 @@ final class CosmosdbGremlinGraphUniqueKey {
 ///
 /// Manages a Gremlin Graph within a Cosmos DB Account.
 final class AzurermCosmosdbGremlinGraph extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_gremlin_graph';
-
   AzurermCosmosdbGremlinGraph(
     super.localName, {
     required TfArg<String> accountName,
@@ -247,6 +245,8 @@ final class AzurermCosmosdbGremlinGraph extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_cosmosdb_gremlin_graph';
 
   @override
   Set<String> get sensitiveFields => _azurermCosmosdbGremlinGraphSensitive;

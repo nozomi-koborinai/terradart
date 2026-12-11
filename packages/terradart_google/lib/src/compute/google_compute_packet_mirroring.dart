@@ -177,8 +177,6 @@ final class ComputePacketMirroringNetwork {
 /// traffic volume bills while packet mirroring is enabled; destroy stops
 /// new processing charges. **Never** wire into apply-smoke.
 final class GoogleComputePacketMirroring extends Resource {
-  static const String tfType = 'google_compute_packet_mirroring';
-
   GoogleComputePacketMirroring(
     super.localName, {
     required TfArg<String> name,
@@ -212,6 +210,8 @@ final class GoogleComputePacketMirroring extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_compute_packet_mirroring';
 
   @override
   Set<String> get sensitiveFields => _googleComputePacketMirroringSensitive;

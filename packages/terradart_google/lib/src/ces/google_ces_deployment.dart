@@ -602,8 +602,6 @@ final class CesDeploymentPinWo extends CesDeploymentPin {
 /// );
 /// ```
 final class GoogleCesDeployment extends Resource {
-  static const String tfType = 'google_ces_deployment';
-
   GoogleCesDeployment(
     super.localName, {
     TfArg<String>? location,
@@ -644,6 +642,8 @@ final class GoogleCesDeployment extends Resource {
              'model_settings': TfArg.literal(modelSettings.encode()),
          },
        );
+
+  static const String tfType = 'google_ces_deployment';
 
   @override
   Set<String> get sensitiveFields => _googleCesDeploymentSensitive;

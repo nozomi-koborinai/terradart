@@ -9,8 +9,6 @@ const Set<String> _awsRedshiftserverlessCredentialsSensitive = <String>{
 
 /// Factory wrapper for `aws_redshiftserverless_credentials`.
 final class DataAwsRedshiftserverlessCredentials extends Data {
-  static const String tfType = 'aws_redshiftserverless_credentials';
-
   DataAwsRedshiftserverlessCredentials(
     super.localName, {
     TfArg<String>? dbName,
@@ -29,6 +27,8 @@ final class DataAwsRedshiftserverlessCredentials extends Data {
            'workgroup_name': workgroupName,
          },
        );
+
+  static const String tfType = 'aws_redshiftserverless_credentials';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftserverlessCredentialsSensitive;

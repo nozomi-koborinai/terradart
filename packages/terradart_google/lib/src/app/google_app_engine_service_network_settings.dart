@@ -66,8 +66,6 @@ extension type const AppEngineServiceNetworkSettingsIngressTrafficAllowed._(
 /// A NetworkSettings resource is a container for ingress settings for a version
 /// or service.
 final class GoogleAppEngineServiceNetworkSettings extends Resource {
-  static const String tfType = 'google_app_engine_service_network_settings';
-
   GoogleAppEngineServiceNetworkSettings(
     super.localName, {
     required TfArg<String> service,
@@ -85,6 +83,8 @@ final class GoogleAppEngineServiceNetworkSettings extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_app_engine_service_network_settings';
 
   @override
   Set<String> get sensitiveFields =>

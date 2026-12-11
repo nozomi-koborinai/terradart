@@ -104,8 +104,6 @@ final class BillingViewTimeRange {
 
 /// Factory wrapper for `aws_billing_view`.
 final class AwsBillingView extends Resource {
-  static const String tfType = 'aws_billing_view';
-
   AwsBillingView(
     super.localName, {
     TfArg<String>? description,
@@ -130,6 +128,8 @@ final class AwsBillingView extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_billing_view';
 
   @override
   Set<String> get sensitiveFields => _awsBillingViewSensitive;

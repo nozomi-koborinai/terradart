@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../emrcontainers/aws_emrcontainers_virtual_cluster.dart';
 
 /// Sensitive field paths for `aws_emrcontainers_virtual_cluster`.
@@ -8,8 +9,6 @@ const Set<String> _awsEmrcontainersVirtualClusterSensitive = <String>{};
 
 /// Factory wrapper for `aws_emrcontainers_virtual_cluster`.
 final class DataAwsEmrcontainersVirtualCluster extends Data {
-  static const String tfType = 'aws_emrcontainers_virtual_cluster';
-
   DataAwsEmrcontainersVirtualCluster(
     super.localName, {
     TfArg<String>? region,
@@ -27,13 +26,15 @@ final class DataAwsEmrcontainersVirtualCluster extends Data {
          },
        );
 
+  static const String tfType = 'aws_emrcontainers_virtual_cluster';
+
   @override
   Set<String> get sensitiveFields => _awsEmrcontainersVirtualClusterSensitive;
 
   /// A reference to the `aws_emrcontainers_virtual_cluster` this data source reads, for
   /// arguments typed `RefTo<AwsEmrcontainersVirtualCluster>`.
   RefTo<AwsEmrcontainersVirtualCluster> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsEmrcontainersVirtualCluster>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

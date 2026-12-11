@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_sqs_queue.dart' show DataAwsSqsQueue;
 export 'src/data/aws_sqs_queues.dart' show DataAwsSqsQueues;
 export 'src/sqs/aws_sqs_queue.dart' show AwsSqsQueue;

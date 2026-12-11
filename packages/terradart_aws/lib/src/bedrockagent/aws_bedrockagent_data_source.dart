@@ -1709,8 +1709,6 @@ final class BedrockagentDataSourceParsingPrompt {
 
 /// Factory wrapper for `aws_bedrockagent_data_source`.
 final class AwsBedrockagentDataSource extends Resource {
-  static const String tfType = 'aws_bedrockagent_data_source';
-
   AwsBedrockagentDataSource(
     super.localName, {
     BedrockagentDataSourceDataDeletionPolicy? dataDeletionPolicy,
@@ -1749,6 +1747,8 @@ final class AwsBedrockagentDataSource extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrockagent_data_source';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockagentDataSourceSensitive;

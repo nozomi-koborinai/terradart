@@ -7,8 +7,6 @@ const Set<String> _awsIotThingSensitive = <String>{};
 
 /// Factory wrapper for `aws_iot_thing`.
 final class AwsIotThing extends Resource {
-  static const String tfType = 'aws_iot_thing';
-
   AwsIotThing(
     super.localName, {
     TfArg<Map<String, String>>? attributes,
@@ -28,6 +26,8 @@ final class AwsIotThing extends Resource {
            'thing_type_name': ?thingTypeName,
          },
        );
+
+  static const String tfType = 'aws_iot_thing';
 
   @override
   Set<String> get sensitiveFields => _awsIotThingSensitive;

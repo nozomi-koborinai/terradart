@@ -60,8 +60,6 @@ final class SccV2ProjectNotificationConfigStreamingConfig {
 /// );
 /// ```
 final class GoogleSccV2ProjectNotificationConfig extends Resource {
-  static const String tfType = 'google_scc_v2_project_notification_config';
-
   GoogleSccV2ProjectNotificationConfig(
     super.localName, {
     required TfArg<String> configId,
@@ -87,6 +85,8 @@ final class GoogleSccV2ProjectNotificationConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_scc_v2_project_notification_config';
 
   @override
   Set<String> get sensitiveFields =>

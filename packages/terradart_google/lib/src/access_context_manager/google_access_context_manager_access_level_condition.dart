@@ -297,9 +297,6 @@ final class AccessContextManagerAccessLevelConditionVpcSubnetwork {
 /// );
 /// ```
 final class GoogleAccessContextManagerAccessLevelCondition extends Resource {
-  static const String tfType =
-      'google_access_context_manager_access_level_condition';
-
   GoogleAccessContextManagerAccessLevelCondition(
     super.localName, {
     required RefTo<GoogleAccessContextManagerAccessLevel> accessLevel,
@@ -334,6 +331,9 @@ final class GoogleAccessContextManagerAccessLevelCondition extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType =
+      'google_access_context_manager_access_level_condition';
 
   @override
   Set<String> get sensitiveFields =>

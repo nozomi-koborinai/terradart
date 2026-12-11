@@ -54,8 +54,6 @@ final class NetappBackupOntapSource {
 /// source volume sits on a never_apply [GoogleNetappStoragePool]. Debt-only
 /// on `terradart-validate`. **Never** wire into apply-smoke.
 final class GoogleNetappBackup extends Resource {
-  static const String tfType = 'google_netapp_backup';
-
   GoogleNetappBackup(
     super.localName, {
     required TfArg<String> name,
@@ -88,6 +86,8 @@ final class GoogleNetappBackup extends Resource {
              'ontap_source': TfArg.literal(ontapSource.encode()),
          },
        );
+
+  static const String tfType = 'google_netapp_backup';
 
   @override
   Set<String> get sensitiveFields => _googleNetappBackupSensitive;

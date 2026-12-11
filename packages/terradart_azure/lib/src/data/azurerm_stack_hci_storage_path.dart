@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../stack_hci/azurerm_stack_hci_storage_path.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../stack_hci/azurerm_stack_hci_storage_path.dart';
 
 /// Sensitive field paths for `azurerm_stack_hci_storage_path`.
 const Set<String> _azurermStackHciStoragePathSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_stack_hci_storage_path`.
 final class DataAzurermStackHciStoragePath extends Data {
-  static const String tfType = 'azurerm_stack_hci_storage_path';
-
   DataAzurermStackHciStoragePath(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataAzurermStackHciStoragePath extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_stack_hci_storage_path';
+
   @override
   Set<String> get sensitiveFields => _azurermStackHciStoragePathSensitive;
 
   /// A reference to the `azurerm_stack_hci_storage_path` this data source reads, for
   /// arguments typed `RefTo<AzurermStackHciStoragePath>`.
   RefTo<AzurermStackHciStoragePath> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermStackHciStoragePath>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

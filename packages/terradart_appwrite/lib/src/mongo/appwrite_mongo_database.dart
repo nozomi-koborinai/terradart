@@ -78,8 +78,6 @@ extension type const MongoDatabaseSyncMode._(TfArg<String> _)
 /// Dedicated MongoDB database (reserved compute, billed while it exists).
 /// Provisioning takes several minutes; apply waits for settle.
 final class AppwriteMongoDatabase extends Resource {
-  static const String tfType = 'appwrite_mongo_database';
-
   AppwriteMongoDatabase(
     super.localName, {
     TfArg<num>? idleTimeoutMinutes,
@@ -136,6 +134,8 @@ final class AppwriteMongoDatabase extends Resource {
            'version': ?version,
          },
        );
+
+  static const String tfType = 'appwrite_mongo_database';
 
   @override
   Set<String> get sensitiveFields => _appwriteMongoDatabaseSensitive;

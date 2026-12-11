@@ -18,8 +18,6 @@ const Set<String> _googleComputeBackendServiceSignedUrlKeySensitive = <String>{
 /// [keyValue] is a 128-bit RFC 4648 §5 base64url secret — pass a
 /// [Sensitive] value such as a handle returned by [Stack.variable].
 final class GoogleComputeBackendServiceSignedUrlKey extends Resource {
-  static const String tfType = 'google_compute_backend_service_signed_url_key';
-
   GoogleComputeBackendServiceSignedUrlKey(
     super.localName, {
     required TfArg<String> name,
@@ -41,6 +39,8 @@ final class GoogleComputeBackendServiceSignedUrlKey extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_backend_service_signed_url_key';
 
   @override
   Set<String> get sensitiveFields =>

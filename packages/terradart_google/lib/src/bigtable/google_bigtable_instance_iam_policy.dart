@@ -14,8 +14,6 @@ const Set<String> _googleBigtableInstanceIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleBigtableInstanceIamMember] for single-principal grants.
 final class GoogleBigtableInstanceIamPolicy extends Resource {
-  static const String tfType = 'google_bigtable_instance_iam_policy';
-
   GoogleBigtableInstanceIamPolicy(
     super.localName, {
     required RefTo<GoogleBigtableInstance> instance,
@@ -33,6 +31,8 @@ final class GoogleBigtableInstanceIamPolicy extends Resource {
            'project': ?(project ?? instance.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_bigtable_instance_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleBigtableInstanceIamPolicySensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsIdentitystoreUsersSensitive = <String>{};
 
 /// Factory wrapper for `aws_identitystore_users`.
 final class DataAwsIdentitystoreUsers extends Data {
-  static const String tfType = 'aws_identitystore_users';
-
   DataAwsIdentitystoreUsers(
     super.localName, {
     required TfArg<String> identityStoreId,
@@ -20,6 +18,8 @@ final class DataAwsIdentitystoreUsers extends Data {
          terraformType: tfType,
          argMap: {'identity_store_id': identityStoreId, 'region': ?region},
        );
+
+  static const String tfType = 'aws_identitystore_users';
 
   @override
   Set<String> get sensitiveFields => _awsIdentitystoreUsersSensitive;

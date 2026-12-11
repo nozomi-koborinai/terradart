@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_ses_active_receipt_rule_set.dart'
     show DataAwsSesActiveReceiptRuleSet;
 export 'src/data/aws_ses_domain_identity.dart' show DataAwsSesDomainIdentity;

@@ -11,8 +11,6 @@ const Set<String> _googleAccessApprovalProjectServiceAccountSensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleAccessApprovalProjectServiceAccount extends Data {
-  static const String tfType = 'google_access_approval_project_service_account';
-
   DataGoogleAccessApprovalProjectServiceAccount(
     super.localName, {
     required TfArg<String> projectId,
@@ -20,6 +18,8 @@ final class DataGoogleAccessApprovalProjectServiceAccount extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'project_id': projectId});
+
+  static const String tfType = 'google_access_approval_project_service_account';
 
   @override
   Set<String> get sensitiveFields =>

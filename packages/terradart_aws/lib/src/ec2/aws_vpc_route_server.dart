@@ -27,8 +27,6 @@ extension type const VpcRouteServerPersistRoutes._(TfArg<String> _)
 
 /// Factory wrapper for `aws_vpc_route_server`.
 final class AwsVpcRouteServer extends Resource {
-  static const String tfType = 'aws_vpc_route_server';
-
   AwsVpcRouteServer(
     super.localName, {
     required TfArg<num> amazonSideAsn,
@@ -52,6 +50,8 @@ final class AwsVpcRouteServer extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_vpc_route_server';
 
   @override
   Set<String> get sensitiveFields => _awsVpcRouteServerSensitive;

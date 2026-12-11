@@ -30,8 +30,6 @@ const Set<String> _googleComposerUserWorkloadsConfigMapSensitive = <String>{};
 /// );
 /// ```
 final class GoogleComposerUserWorkloadsConfigMap extends Resource {
-  static const String tfType = 'google_composer_user_workloads_config_map';
-
   GoogleComposerUserWorkloadsConfigMap(
     super.localName, {
     required TfArg<String> name,
@@ -55,6 +53,8 @@ final class GoogleComposerUserWorkloadsConfigMap extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_composer_user_workloads_config_map';
 
   @override
   Set<String> get sensitiveFields =>

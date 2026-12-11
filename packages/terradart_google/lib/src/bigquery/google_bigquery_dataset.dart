@@ -531,8 +531,6 @@ final class BigqueryDatasetExternalDatasetReference {
 /// );
 /// ```
 final class GoogleBigqueryDataset extends Resource {
-  static const String tfType = 'google_bigquery_dataset';
-
   GoogleBigqueryDataset(
     super.localName, {
     required TfArg<String> datasetId,
@@ -591,6 +589,8 @@ final class GoogleBigqueryDataset extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_bigquery_dataset';
 
   @override
   Set<String> get sensitiveFields => _googleBigqueryDatasetSensitive;

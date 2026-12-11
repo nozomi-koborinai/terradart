@@ -8,9 +8,6 @@ const Set<String> _awsCloudwatchContributorManagedInsightRuleSensitive =
 
 /// Factory wrapper for `aws_cloudwatch_contributor_managed_insight_rule`.
 final class AwsCloudwatchContributorManagedInsightRule extends Resource {
-  static const String tfType =
-      'aws_cloudwatch_contributor_managed_insight_rule';
-
   AwsCloudwatchContributorManagedInsightRule(
     super.localName, {
     TfArg<String>? region,
@@ -32,6 +29,9 @@ final class AwsCloudwatchContributorManagedInsightRule extends Resource {
            'template_name': templateName,
          },
        );
+
+  static const String tfType =
+      'aws_cloudwatch_contributor_managed_insight_rule';
 
   @override
   Set<String> get sensitiveFields =>

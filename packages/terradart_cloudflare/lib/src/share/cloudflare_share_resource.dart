@@ -51,8 +51,6 @@ extension type const ShareResourceResourceType._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_share_resource`.
 final class CloudflareShareResource extends Resource {
-  static const String tfType = 'cloudflare_share_resource';
-
   CloudflareShareResource(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -76,6 +74,8 @@ final class CloudflareShareResource extends Resource {
            'share_id': shareId,
          },
        );
+
+  static const String tfType = 'cloudflare_share_resource';
 
   @override
   Set<String> get sensitiveFields => _cloudflareShareResourceSensitive;

@@ -10,9 +10,6 @@ const Set<String> _azurermStreamAnalyticsManagedPrivateEndpointSensitive =
 
 /// Factory wrapper for `azurerm_stream_analytics_managed_private_endpoint`.
 final class AzurermStreamAnalyticsManagedPrivateEndpoint extends Resource {
-  static const String tfType =
-      'azurerm_stream_analytics_managed_private_endpoint';
-
   AzurermStreamAnalyticsManagedPrivateEndpoint(
     super.localName, {
     required TfArg<String> name,
@@ -34,6 +31,9 @@ final class AzurermStreamAnalyticsManagedPrivateEndpoint extends Resource {
            'target_resource_id': targetResourceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_stream_analytics_managed_private_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

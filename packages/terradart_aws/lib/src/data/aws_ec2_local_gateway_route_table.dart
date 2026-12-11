@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_ec2_local_gateway_route_table.dart';
 
 /// Sensitive field paths for `aws_ec2_local_gateway_route_table`.
@@ -29,8 +30,6 @@ final class DataEc2LocalGatewayRouteTableFilter {
 
 /// Factory wrapper for `aws_ec2_local_gateway_route_table`.
 final class DataAwsEc2LocalGatewayRouteTable extends Data {
-  static const String tfType = 'aws_ec2_local_gateway_route_table';
-
   DataAwsEc2LocalGatewayRouteTable(
     super.localName, {
     TfArg<String>? localGatewayId,
@@ -57,13 +56,15 @@ final class DataAwsEc2LocalGatewayRouteTable extends Data {
          },
        );
 
+  static const String tfType = 'aws_ec2_local_gateway_route_table';
+
   @override
   Set<String> get sensitiveFields => _awsEc2LocalGatewayRouteTableSensitive;
 
   /// A reference to the `aws_ec2_local_gateway_route_table` this data source reads, for
   /// arguments typed `RefTo<AwsEc2LocalGatewayRouteTable>`.
   RefTo<AwsEc2LocalGatewayRouteTable> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsEc2LocalGatewayRouteTable>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

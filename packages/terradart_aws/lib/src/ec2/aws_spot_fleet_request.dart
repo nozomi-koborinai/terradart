@@ -1177,8 +1177,6 @@ extension type const SpotFleetRequestReplacementStrategy._(TfArg<String> _)
 
 /// Factory wrapper for `aws_spot_fleet_request`.
 final class AwsSpotFleetRequest extends Resource {
-  static const String tfType = 'aws_spot_fleet_request';
-
   AwsSpotFleetRequest(
     super.localName, {
     SpotFleetRequestAllocationStrategy? allocationStrategy,
@@ -1247,6 +1245,8 @@ final class AwsSpotFleetRequest extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_spot_fleet_request';
 
   @override
   Set<String> get sensitiveFields => _awsSpotFleetRequestSensitive;

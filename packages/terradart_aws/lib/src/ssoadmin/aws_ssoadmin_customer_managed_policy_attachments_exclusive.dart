@@ -30,9 +30,6 @@ final class SsoadminCustomerManagedPolicyAttachmentsExclusiveCustomerManagedPoli
 /// Factory wrapper for `aws_ssoadmin_customer_managed_policy_attachments_exclusive`.
 final class AwsSsoadminCustomerManagedPolicyAttachmentsExclusive
     extends Resource {
-  static const String tfType =
-      'aws_ssoadmin_customer_managed_policy_attachments_exclusive';
-
   AwsSsoadminCustomerManagedPolicyAttachmentsExclusive(
     super.localName, {
     required TfArg<String> instanceArn,
@@ -58,6 +55,9 @@ final class AwsSsoadminCustomerManagedPolicyAttachmentsExclusive
              ]),
          },
        );
+
+  static const String tfType =
+      'aws_ssoadmin_customer_managed_policy_attachments_exclusive';
 
   @override
   Set<String> get sensitiveFields =>

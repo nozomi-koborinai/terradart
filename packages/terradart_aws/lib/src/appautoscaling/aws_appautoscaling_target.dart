@@ -34,8 +34,6 @@ final class AppautoscalingTargetSuspendedState {
 
 /// Factory wrapper for `aws_appautoscaling_target`.
 final class AwsAppautoscalingTarget extends Resource {
-  static const String tfType = 'aws_appautoscaling_target';
-
   AwsAppautoscalingTarget(
     super.localName, {
     required TfArg<num> maxCapacity,
@@ -66,6 +64,8 @@ final class AwsAppautoscalingTarget extends Resource {
              'suspended_state': TfArg.literal(suspendedState.encode()),
          },
        );
+
+  static const String tfType = 'aws_appautoscaling_target';
 
   @override
   Set<String> get sensitiveFields => _awsAppautoscalingTargetSensitive;

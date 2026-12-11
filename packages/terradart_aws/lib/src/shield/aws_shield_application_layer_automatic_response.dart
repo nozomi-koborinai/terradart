@@ -33,9 +33,6 @@ extension type const ShieldApplicationLayerAutomaticResponseAction._(
 
 /// Factory wrapper for `aws_shield_application_layer_automatic_response`.
 final class AwsShieldApplicationLayerAutomaticResponse extends Resource {
-  static const String tfType =
-      'aws_shield_application_layer_automatic_response';
-
   AwsShieldApplicationLayerAutomaticResponse(
     super.localName, {
     required ShieldApplicationLayerAutomaticResponseAction action,
@@ -48,6 +45,9 @@ final class AwsShieldApplicationLayerAutomaticResponse extends Resource {
          terraformType: tfType,
          argMap: {'action': action, 'resource_arn': resourceArn},
        );
+
+  static const String tfType =
+      'aws_shield_application_layer_automatic_response';
 
   @override
   Set<String> get sensitiveFields =>

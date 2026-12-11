@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_keyless_certificates`.
@@ -12,8 +13,6 @@ const Set<String> _cloudflareKeylessCertificatesSensitive = <String>{};
 ///
 /// - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class DataCloudflareKeylessCertificates extends Data {
-  static const String tfType = 'cloudflare_keyless_certificates';
-
   DataCloudflareKeylessCertificates(
     super.localName, {
     TfArg<num>? maxItems,
@@ -25,6 +24,8 @@ final class DataCloudflareKeylessCertificates extends Data {
          terraformType: tfType,
          argMap: {'max_items': ?maxItems, 'zone_id': ?zoneId?.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_keyless_certificates';
 
   @override
   Set<String> get sensitiveFields => _cloudflareKeylessCertificatesSensitive;

@@ -50,9 +50,6 @@ extension type const NetworkConnectivityGatewayAdvertisedRouteRecipient._(
 /// is capacity-billed — same never_apply path as
 /// [NetworkConnectivitySpokeGateway]. Ships via `tool/example_debt.yaml`.
 final class GoogleNetworkConnectivityGatewayAdvertisedRoute extends Resource {
-  static const String tfType =
-      'google_network_connectivity_gateway_advertised_route';
-
   GoogleNetworkConnectivityGatewayAdvertisedRoute(
     super.localName, {
     required TfArg<String> name,
@@ -84,6 +81,9 @@ final class GoogleNetworkConnectivityGatewayAdvertisedRoute extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_network_connectivity_gateway_advertised_route';
 
   @override
   Set<String> get sensitiveFields =>

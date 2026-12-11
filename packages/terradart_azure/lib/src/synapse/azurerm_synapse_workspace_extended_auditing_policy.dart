@@ -10,9 +10,6 @@ const Set<String> _azurermSynapseWorkspaceExtendedAuditingPolicySensitive =
 ///
 /// Manages a Synapse Workspace Extended Auditing Policy.
 final class AzurermSynapseWorkspaceExtendedAuditingPolicy extends Resource {
-  static const String tfType =
-      'azurerm_synapse_workspace_extended_auditing_policy';
-
   AzurermSynapseWorkspaceExtendedAuditingPolicy(
     super.localName, {
     TfArg<bool>? logMonitoringEnabled,
@@ -37,6 +34,9 @@ final class AzurermSynapseWorkspaceExtendedAuditingPolicy extends Resource {
            'synapse_workspace_id': synapseWorkspaceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_synapse_workspace_extended_auditing_policy';
 
   @override
   Set<String> get sensitiveFields =>

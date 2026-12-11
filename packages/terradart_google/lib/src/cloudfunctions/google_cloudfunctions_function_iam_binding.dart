@@ -42,8 +42,6 @@ final class CloudfunctionsFunctionIamBindingCondition {
 /// outside Terraform. Prefer [GoogleCloudfunctionsFunctionIamMember] for additive grants.
 /// Prefer [GoogleCloudfunctions2FunctionIamMember] for 2nd gen functions.
 final class GoogleCloudfunctionsFunctionIamBinding extends Resource {
-  static const String tfType = 'google_cloudfunctions_function_iam_binding';
-
   GoogleCloudfunctionsFunctionIamBinding(
     super.localName, {
     required RefTo<GoogleCloudfunctionsFunction> function,
@@ -68,6 +66,8 @@ final class GoogleCloudfunctionsFunctionIamBinding extends Resource {
            'project': ?(project ?? function.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_cloudfunctions_function_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

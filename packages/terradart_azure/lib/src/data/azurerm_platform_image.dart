@@ -9,8 +9,6 @@ const Set<String> _azurermPlatformImageSensitive = <String>{};
 ///
 /// Use this data source to access information about a Platform Image.
 final class DataAzurermPlatformImage extends Data {
-  static const String tfType = 'azurerm_platform_image';
-
   DataAzurermPlatformImage(
     super.localName, {
     required TfArg<String> location,
@@ -31,6 +29,8 @@ final class DataAzurermPlatformImage extends Data {
            'version': ?version,
          },
        );
+
+  static const String tfType = 'azurerm_platform_image';
 
   @override
   Set<String> get sensitiveFields => _azurermPlatformImageSensitive;

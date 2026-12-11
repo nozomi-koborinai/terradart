@@ -8,9 +8,6 @@ const Set<String> _azurermSentinelLogAnalyticsWorkspaceOnboardingSensitive =
 
 /// Factory wrapper for `azurerm_sentinel_log_analytics_workspace_onboarding`.
 final class AzurermSentinelLogAnalyticsWorkspaceOnboarding extends Resource {
-  static const String tfType =
-      'azurerm_sentinel_log_analytics_workspace_onboarding';
-
   AzurermSentinelLogAnalyticsWorkspaceOnboarding(
     super.localName, {
     TfArg<bool>? customerManagedKeyEnabled,
@@ -26,6 +23,9 @@ final class AzurermSentinelLogAnalyticsWorkspaceOnboarding extends Resource {
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_sentinel_log_analytics_workspace_onboarding';
 
   @override
   Set<String> get sensitiveFields =>

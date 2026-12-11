@@ -14,8 +14,6 @@ const Set<String> _googleDataplexDatascanIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleDataplexDatascanIamMember] for single-principal grants.
 final class GoogleDataplexDatascanIamPolicy extends Resource {
-  static const String tfType = 'google_dataplex_datascan_iam_policy';
-
   GoogleDataplexDatascanIamPolicy(
     super.localName, {
     required RefTo<GoogleDataplexDatascan> dataScan,
@@ -35,6 +33,8 @@ final class GoogleDataplexDatascanIamPolicy extends Resource {
            'project': ?(project ?? dataScan.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataplex_datascan_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexDatascanIamPolicySensitive;

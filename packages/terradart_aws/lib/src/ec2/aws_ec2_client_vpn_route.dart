@@ -7,8 +7,6 @@ const Set<String> _awsEc2ClientVpnRouteSensitive = <String>{};
 
 /// Factory wrapper for `aws_ec2_client_vpn_route`.
 final class AwsEc2ClientVpnRoute extends Resource {
-  static const String tfType = 'aws_ec2_client_vpn_route';
-
   AwsEc2ClientVpnRoute(
     super.localName, {
     required TfArg<String> clientVpnEndpointId,
@@ -30,6 +28,8 @@ final class AwsEc2ClientVpnRoute extends Resource {
            'target_vpc_subnet_id': ?targetVpcSubnetId,
          },
        );
+
+  static const String tfType = 'aws_ec2_client_vpn_route';
 
   @override
   Set<String> get sensitiveFields => _awsEc2ClientVpnRouteSensitive;

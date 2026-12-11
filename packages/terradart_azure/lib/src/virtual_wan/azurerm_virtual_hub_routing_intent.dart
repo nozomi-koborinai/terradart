@@ -55,8 +55,6 @@ extension type const VirtualHubRoutingIntentDestinations._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_virtual_hub_routing_intent`.
 final class AzurermVirtualHubRoutingIntent extends Resource {
-  static const String tfType = 'azurerm_virtual_hub_routing_intent';
-
   AzurermVirtualHubRoutingIntent(
     super.localName, {
     required TfArg<String> name,
@@ -76,6 +74,8 @@ final class AzurermVirtualHubRoutingIntent extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'azurerm_virtual_hub_routing_intent';
 
   @override
   Set<String> get sensitiveFields => _azurermVirtualHubRoutingIntentSensitive;

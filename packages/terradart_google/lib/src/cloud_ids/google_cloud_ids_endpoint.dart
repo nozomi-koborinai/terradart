@@ -51,8 +51,6 @@ extension type const CloudIdsEndpointSeverity._(TfArg<String> _)
 /// Enable `ids.googleapis.com` before apply. [network] is a VPC network
 /// self-link / id; [severity] sets the minimum threat severity reported.
 final class GoogleCloudIdsEndpoint extends Resource {
-  static const String tfType = 'google_cloud_ids_endpoint';
-
   GoogleCloudIdsEndpoint(
     super.localName, {
     required TfArg<String> name,
@@ -80,6 +78,8 @@ final class GoogleCloudIdsEndpoint extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_cloud_ids_endpoint';
 
   @override
   Set<String> get sensitiveFields => _googleCloudIdsEndpointSensitive;

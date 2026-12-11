@@ -7,6 +7,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/google_discovery_engine_data_store.dart'
     show
         DataDiscoveryEngineDataStoreLocation,

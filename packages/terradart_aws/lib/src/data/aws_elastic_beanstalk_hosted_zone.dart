@@ -7,8 +7,6 @@ const Set<String> _awsElasticBeanstalkHostedZoneSensitive = <String>{};
 
 /// Factory wrapper for `aws_elastic_beanstalk_hosted_zone`.
 final class DataAwsElasticBeanstalkHostedZone extends Data {
-  static const String tfType = 'aws_elastic_beanstalk_hosted_zone';
-
   DataAwsElasticBeanstalkHostedZone(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsElasticBeanstalkHostedZone extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_elastic_beanstalk_hosted_zone';
 
   @override
   Set<String> get sensitiveFields => _awsElasticBeanstalkHostedZoneSensitive;

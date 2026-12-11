@@ -102,8 +102,6 @@ extension type const SsoadminApplicationOrigin._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ssoadmin_application`.
 final class AwsSsoadminApplication extends Resource {
-  static const String tfType = 'aws_ssoadmin_application';
-
   AwsSsoadminApplication(
     super.localName, {
     required TfArg<String> applicationProviderArn,
@@ -136,6 +134,8 @@ final class AwsSsoadminApplication extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_ssoadmin_application';
 
   @override
   Set<String> get sensitiveFields => _awsSsoadminApplicationSensitive;

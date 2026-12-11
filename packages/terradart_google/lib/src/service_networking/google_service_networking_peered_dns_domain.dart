@@ -16,8 +16,6 @@ const Set<String> _googleServiceNetworkingPeeredDnsDomainSensitive = <String>{};
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleServiceNetworkingPeeredDnsDomain extends Resource {
-  static const String tfType = 'google_service_networking_peered_dns_domain';
-
   GoogleServiceNetworkingPeeredDnsDomain(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -41,6 +39,8 @@ final class GoogleServiceNetworkingPeeredDnsDomain extends Resource {
            'service': ?service,
          },
        );
+
+  static const String tfType = 'google_service_networking_peered_dns_domain';
 
   @override
   Set<String> get sensitiveFields =>

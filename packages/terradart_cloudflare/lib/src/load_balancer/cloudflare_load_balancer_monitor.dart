@@ -39,8 +39,6 @@ extension type const LoadBalancerMonitorType._(TfArg<String> _)
 /// - `Load Balancing: Monitors and Pools Read` - `Load Balancing: Monitors and
 /// Pools Write`
 final class CloudflareLoadBalancerMonitor extends Resource {
-  static const String tfType = 'cloudflare_load_balancer_monitor';
-
   CloudflareLoadBalancerMonitor(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -86,6 +84,8 @@ final class CloudflareLoadBalancerMonitor extends Resource {
            'type': ?type,
          },
        );
+
+  static const String tfType = 'cloudflare_load_balancer_monitor';
 
   @override
   Set<String> get sensitiveFields => _cloudflareLoadBalancerMonitorSensitive;

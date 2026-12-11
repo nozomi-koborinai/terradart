@@ -7,8 +7,6 @@ const Set<String> _awsEcsContainerDefinitionSensitive = <String>{};
 
 /// Factory wrapper for `aws_ecs_container_definition`.
 final class DataAwsEcsContainerDefinition extends Data {
-  static const String tfType = 'aws_ecs_container_definition';
-
   DataAwsEcsContainerDefinition(
     super.localName, {
     required TfArg<String> containerName,
@@ -25,6 +23,8 @@ final class DataAwsEcsContainerDefinition extends Data {
            'task_definition': taskDefinition,
          },
        );
+
+  static const String tfType = 'aws_ecs_container_definition';
 
   @override
   Set<String> get sensitiveFields => _awsEcsContainerDefinitionSensitive;

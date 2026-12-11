@@ -177,8 +177,6 @@ final class SecurityScannerScanConfigSchedule {
 ///
 /// A ScanConfig resource contains the configurations to launch a scan.
 final class GoogleSecurityScannerScanConfig extends Resource {
-  static const String tfType = 'google_security_scanner_scan_config';
-
   GoogleSecurityScannerScanConfig(
     super.localName, {
     TfArg<List<String>>? blacklistPatterns,
@@ -218,6 +216,8 @@ final class GoogleSecurityScannerScanConfig extends Resource {
            if (schedule != null) 'schedule': TfArg.literal(schedule.encode()),
          },
        );
+
+  static const String tfType = 'google_security_scanner_scan_config';
 
   @override
   Set<String> get sensitiveFields => _googleSecurityScannerScanConfigSensitive;

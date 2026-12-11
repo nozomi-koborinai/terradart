@@ -229,8 +229,6 @@ final class OracleDatabaseExadbVmClusterVmFileSystemStorage {
 /// backup [odb_subnet] refs plus [properties] with Exascale vault wiring,
 /// `shape_attribute`, and SSH public keys.
 final class GoogleOracleDatabaseExadbVmCluster extends Resource {
-  static const String tfType = 'google_oracle_database_exadb_vm_cluster';
-
   GoogleOracleDatabaseExadbVmCluster(
     super.localName, {
     required TfArg<String> location,
@@ -264,6 +262,8 @@ final class GoogleOracleDatabaseExadbVmCluster extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_oracle_database_exadb_vm_cluster';
 
   @override
   Set<String> get sensitiveFields =>

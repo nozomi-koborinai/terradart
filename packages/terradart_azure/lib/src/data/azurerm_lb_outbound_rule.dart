@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../lb/azurerm_lb_outbound_rule.dart';
 
 /// Sensitive field paths for `azurerm_lb_outbound_rule`.
@@ -11,8 +12,6 @@ const Set<String> _azurermLbOutboundRuleSensitive = <String>{};
 /// Use this data source to access information about an existing Load Balancer
 /// Outbound Rule.
 final class DataAzurermLbOutboundRule extends Data {
-  static const String tfType = 'azurerm_lb_outbound_rule';
-
   DataAzurermLbOutboundRule(
     super.localName, {
     required TfArg<String> loadbalancerId,
@@ -25,13 +24,14 @@ final class DataAzurermLbOutboundRule extends Data {
          argMap: {'loadbalancer_id': loadbalancerId, 'name': name},
        );
 
+  static const String tfType = 'azurerm_lb_outbound_rule';
+
   @override
   Set<String> get sensitiveFields => _azurermLbOutboundRuleSensitive;
 
   /// A reference to the `azurerm_lb_outbound_rule` this data source reads, for
   /// arguments typed `RefTo<AzurermLbOutboundRule>`.
-  RefTo<AzurermLbOutboundRule> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermLbOutboundRule> get ref => refAs<AzurermLbOutboundRule>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

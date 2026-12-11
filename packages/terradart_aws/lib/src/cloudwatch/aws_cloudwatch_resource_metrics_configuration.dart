@@ -25,8 +25,6 @@ final class CloudwatchResourceMetricsConfigurationMetricSelection {
 
 /// Factory wrapper for `aws_cloudwatch_resource_metrics_configuration`.
 final class AwsCloudwatchResourceMetricsConfiguration extends Resource {
-  static const String tfType = 'aws_cloudwatch_resource_metrics_configuration';
-
   AwsCloudwatchResourceMetricsConfiguration(
     super.localName, {
     TfArg<String>? region,
@@ -48,6 +46,8 @@ final class AwsCloudwatchResourceMetricsConfiguration extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_resource_metrics_configuration';
 
   @override
   Set<String> get sensitiveFields =>

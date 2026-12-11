@@ -7,8 +7,6 @@ const Set<String> _awsOamSinksSensitive = <String>{};
 
 /// Factory wrapper for `aws_oam_sinks`.
 final class DataAwsOamSinks extends Data {
-  static const String tfType = 'aws_oam_sinks';
-
   DataAwsOamSinks(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsOamSinks extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_oam_sinks';
 
   @override
   Set<String> get sensitiveFields => _awsOamSinksSensitive;

@@ -225,8 +225,6 @@ final class BackupPlanScanSetting {
 
 /// Factory wrapper for `aws_backup_plan`.
 final class AwsBackupPlan extends Resource {
-  static const String tfType = 'aws_backup_plan';
-
   AwsBackupPlan(
     super.localName, {
     required TfArg<String> name,
@@ -256,6 +254,8 @@ final class AwsBackupPlan extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_backup_plan';
 
   @override
   Set<String> get sensitiveFields => _awsBackupPlanSensitive;

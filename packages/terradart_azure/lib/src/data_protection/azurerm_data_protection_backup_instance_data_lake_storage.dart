@@ -11,9 +11,6 @@ const Set<String> _azurermDataProtectionBackupInstanceDataLakeStorageSensitive =
 /// Factory wrapper for `azurerm_data_protection_backup_instance_data_lake_storage`.
 final class AzurermDataProtectionBackupInstanceDataLakeStorage
     extends Resource {
-  static const String tfType =
-      'azurerm_data_protection_backup_instance_data_lake_storage';
-
   AzurermDataProtectionBackupInstanceDataLakeStorage(
     super.localName, {
     required TfArg<String> backupPolicyDataLakeStorageId,
@@ -37,6 +34,9 @@ final class AzurermDataProtectionBackupInstanceDataLakeStorage
            'storage_container_names': storageContainerNames,
          },
        );
+
+  static const String tfType =
+      'azurerm_data_protection_backup_instance_data_lake_storage';
 
   @override
   Set<String> get sensitiveFields =>

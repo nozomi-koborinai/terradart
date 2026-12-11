@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ssl/cloudflare_custom_ssl.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -72,8 +73,6 @@ extension type const DataCustomSslFilterStatus._(TfArg<String> _)
 /// - `Access: Mutual TLS Certificates Read` - `Access: Mutual TLS Certificates
 /// Write` - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class DataCloudflareCustomSsl extends Data {
-  static const String tfType = 'cloudflare_custom_ssl';
-
   DataCloudflareCustomSsl(
     super.localName, {
     TfArg<String>? customCertificateId,
@@ -91,13 +90,14 @@ final class DataCloudflareCustomSsl extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_custom_ssl';
+
   @override
   Set<String> get sensitiveFields => _cloudflareCustomSslSensitive;
 
   /// A reference to the `cloudflare_custom_ssl` this data source reads, for
   /// arguments typed `RefTo<CloudflareCustomSsl>`.
-  RefTo<CloudflareCustomSsl> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareCustomSsl> get ref => refAs<CloudflareCustomSsl>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

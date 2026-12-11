@@ -172,8 +172,6 @@ final class SynapseSqlPoolRestore {
 ///
 /// Manages a Synapse SQL Pool.
 final class AzurermSynapseSqlPool extends Resource {
-  static const String tfType = 'azurerm_synapse_sql_pool';
-
   AzurermSynapseSqlPool(
     super.localName, {
     TfArg<String>? collation,
@@ -205,6 +203,8 @@ final class AzurermSynapseSqlPool extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_synapse_sql_pool';
 
   @override
   Set<String> get sensitiveFields => _azurermSynapseSqlPoolSensitive;

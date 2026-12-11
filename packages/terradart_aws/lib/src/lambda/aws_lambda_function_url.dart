@@ -95,8 +95,6 @@ final class LambdaFunctionUrlCors {
 /// callers. Read the endpoint through
 /// [functionUrl].
 final class AwsLambdaFunctionUrl extends Resource {
-  static const String tfType = 'aws_lambda_function_url';
-
   AwsLambdaFunctionUrl(
     super.localName, {
     required LambdaFunctionUrlAuthorizationType authorizationType,
@@ -120,6 +118,8 @@ final class AwsLambdaFunctionUrl extends Resource {
            if (cors != null) 'cors': TfArg.literal(cors.encode()),
          },
        );
+
+  static const String tfType = 'aws_lambda_function_url';
 
   @override
   Set<String> get sensitiveFields => _awsLambdaFunctionUrlSensitive;

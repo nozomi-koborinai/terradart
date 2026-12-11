@@ -731,8 +731,6 @@ final class GkeonpremBareMetalAdminClusterLvpConfig {
 ///
 /// Enable `gkeonprem.googleapis.com` before apply.
 final class GoogleGkeonpremBareMetalAdminCluster extends Resource {
-  static const String tfType = 'google_gkeonprem_bare_metal_admin_cluster';
-
   GoogleGkeonpremBareMetalAdminCluster(
     super.localName, {
     required TfArg<String> name,
@@ -784,6 +782,8 @@ final class GoogleGkeonpremBareMetalAdminCluster extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gkeonprem_bare_metal_admin_cluster';
 
   @override
   Set<String> get sensitiveFields =>

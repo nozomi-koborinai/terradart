@@ -170,8 +170,6 @@ extension type const KinesisStreamMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_kinesis_stream`.
 final class AwsKinesisStream extends Resource {
-  static const String tfType = 'aws_kinesis_stream';
-
   AwsKinesisStream(
     super.localName, {
     TfArg<String>? arn,
@@ -208,6 +206,8 @@ final class AwsKinesisStream extends Resource {
              'stream_mode_details': TfArg.literal(streamModeDetails.encode()),
          },
        );
+
+  static const String tfType = 'aws_kinesis_stream';
 
   @override
   Set<String> get sensitiveFields => _awsKinesisStreamSensitive;

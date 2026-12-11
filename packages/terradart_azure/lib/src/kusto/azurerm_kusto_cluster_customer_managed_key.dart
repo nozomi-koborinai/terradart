@@ -92,8 +92,6 @@ final class KustoClusterCustomerManagedKeyIdentifierManagedHsmKeyId
 ///
 /// Manages a Customer Managed Key for a Kusto Cluster.
 final class AzurermKustoClusterCustomerManagedKey extends Resource {
-  static const String tfType = 'azurerm_kusto_cluster_customer_managed_key';
-
   AzurermKustoClusterCustomerManagedKey(
     super.localName, {
     required TfArg<String> clusterId,
@@ -115,6 +113,8 @@ final class AzurermKustoClusterCustomerManagedKey extends Resource {
            'user_identity': ?userIdentity,
          },
        );
+
+  static const String tfType = 'azurerm_kusto_cluster_customer_managed_key';
 
   @override
   Set<String> get sensitiveFields =>

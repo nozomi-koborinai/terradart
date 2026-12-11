@@ -174,8 +174,6 @@ extension type const Ec2TransitGatewayMeteringPolicyEntrySourceTransitGatewayAtt
 
 /// Factory wrapper for `aws_ec2_transit_gateway_metering_policy_entry`.
 final class AwsEc2TransitGatewayMeteringPolicyEntry extends Resource {
-  static const String tfType = 'aws_ec2_transit_gateway_metering_policy_entry';
-
   AwsEc2TransitGatewayMeteringPolicyEntry(
     super.localName, {
     TfArg<String>? destinationCidrBlock,
@@ -219,6 +217,8 @@ final class AwsEc2TransitGatewayMeteringPolicyEntry extends Resource {
            'transit_gateway_metering_policy_id': transitGatewayMeteringPolicyId,
          },
        );
+
+  static const String tfType = 'aws_ec2_transit_gateway_metering_policy_entry';
 
   @override
   Set<String> get sensitiveFields =>

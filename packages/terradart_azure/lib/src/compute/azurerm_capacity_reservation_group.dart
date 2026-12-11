@@ -11,8 +11,6 @@ const Set<String> _azurermCapacityReservationGroupSensitive = <String>{};
 ///
 /// Manages a Capacity Reservation Group.
 final class AzurermCapacityReservationGroup extends Resource {
-  static const String tfType = 'azurerm_capacity_reservation_group';
-
   AzurermCapacityReservationGroup(
     super.localName, {
     required TfArg<String> location,
@@ -34,6 +32,8 @@ final class AzurermCapacityReservationGroup extends Resource {
            'zones': ?zones,
          },
        );
+
+  static const String tfType = 'azurerm_capacity_reservation_group';
 
   @override
   Set<String> get sensitiveFields => _azurermCapacityReservationGroupSensitive;

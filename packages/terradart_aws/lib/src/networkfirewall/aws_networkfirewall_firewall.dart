@@ -217,8 +217,6 @@ extension type const NetworkfirewallFirewallIpAddressType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_networkfirewall_firewall`.
 final class AwsNetworkfirewallFirewall extends Resource {
-  static const String tfType = 'aws_networkfirewall_firewall';
-
   AwsNetworkfirewallFirewall(
     super.localName, {
     TfArg<bool>? availabilityZoneChangeProtection,
@@ -269,6 +267,8 @@ final class AwsNetworkfirewallFirewall extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_networkfirewall_firewall';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkfirewallFirewallSensitive;

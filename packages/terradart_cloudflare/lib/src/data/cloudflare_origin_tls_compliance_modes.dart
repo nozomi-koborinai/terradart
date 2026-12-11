@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ssl/cloudflare_origin_tls_compliance_modes.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -9,8 +10,6 @@ const Set<String> _cloudflareOriginTlsComplianceModesSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_origin_tls_compliance_modes`.
 final class DataCloudflareOriginTlsComplianceModes extends Data {
-  static const String tfType = 'cloudflare_origin_tls_compliance_modes';
-
   DataCloudflareOriginTlsComplianceModes(
     super.localName, {
     required RefTo<CloudflareZone> zoneId,
@@ -19,6 +18,8 @@ final class DataCloudflareOriginTlsComplianceModes extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'zone_id': zoneId.encodeAs('id')});
 
+  static const String tfType = 'cloudflare_origin_tls_compliance_modes';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareOriginTlsComplianceModesSensitive;
@@ -26,7 +27,7 @@ final class DataCloudflareOriginTlsComplianceModes extends Data {
   /// A reference to the `cloudflare_origin_tls_compliance_modes` this data source reads, for
   /// arguments typed `RefTo<CloudflareOriginTlsComplianceModes>`.
   RefTo<CloudflareOriginTlsComplianceModes> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareOriginTlsComplianceModes>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

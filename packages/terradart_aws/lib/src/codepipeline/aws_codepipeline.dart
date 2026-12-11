@@ -640,8 +640,6 @@ final class CodepipelineVariable {
 
 /// Factory wrapper for `aws_codepipeline`.
 final class AwsCodepipeline extends Resource {
-  static const String tfType = 'aws_codepipeline';
-
   AwsCodepipeline(
     super.localName, {
     CodepipelineExecutionMode? executionMode,
@@ -677,6 +675,8 @@ final class AwsCodepipeline extends Resource {
              'variable': TfArg.literal([for (final e in variable) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_codepipeline';
 
   @override
   Set<String> get sensitiveFields => _awsCodepipelineSensitive;

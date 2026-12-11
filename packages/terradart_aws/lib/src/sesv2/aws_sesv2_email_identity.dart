@@ -57,8 +57,6 @@ extension type const Sesv2EmailIdentityNextSigningKeyLength._(TfArg<String> _)
 
 /// Factory wrapper for `aws_sesv2_email_identity`.
 final class AwsSesv2EmailIdentity extends Resource {
-  static const String tfType = 'aws_sesv2_email_identity';
-
   AwsSesv2EmailIdentity(
     super.localName, {
     TfArg<String>? configurationSetName,
@@ -83,6 +81,8 @@ final class AwsSesv2EmailIdentity extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_sesv2_email_identity';
 
   @override
   Set<String> get sensitiveFields => _awsSesv2EmailIdentitySensitive;

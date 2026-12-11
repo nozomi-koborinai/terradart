@@ -100,8 +100,6 @@ final class S3controlBucketLifecycleConfigurationFilter {
 
 /// Factory wrapper for `aws_s3control_bucket_lifecycle_configuration`.
 final class AwsS3controlBucketLifecycleConfiguration extends Resource {
-  static const String tfType = 'aws_s3control_bucket_lifecycle_configuration';
-
   AwsS3controlBucketLifecycleConfiguration(
     super.localName, {
     required TfArg<String> bucket,
@@ -119,6 +117,8 @@ final class AwsS3controlBucketLifecycleConfiguration extends Resource {
            'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_s3control_bucket_lifecycle_configuration';
 
   @override
   Set<String> get sensitiveFields =>

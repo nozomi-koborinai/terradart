@@ -150,8 +150,6 @@ final class NetappAccountIdentity {
 ///
 /// Manages a NetApp Account.
 final class AzurermNetappAccount extends Resource {
-  static const String tfType = 'azurerm_netapp_account';
-
   AzurermNetappAccount(
     super.localName, {
     required TfArg<String> location,
@@ -176,6 +174,8 @@ final class AzurermNetappAccount extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_netapp_account';
 
   @override
   Set<String> get sensitiveFields => _azurermNetappAccountSensitive;

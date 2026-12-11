@@ -404,8 +404,6 @@ extension type const ImagebuilderDistributionConfigurationDataType._(
 
 /// Factory wrapper for `aws_imagebuilder_distribution_configuration`.
 final class AwsImagebuilderDistributionConfiguration extends Resource {
-  static const String tfType = 'aws_imagebuilder_distribution_configuration';
-
   AwsImagebuilderDistributionConfiguration(
     super.localName, {
     TfArg<String>? description,
@@ -430,6 +428,8 @@ final class AwsImagebuilderDistributionConfiguration extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'aws_imagebuilder_distribution_configuration';
 
   @override
   Set<String> get sensitiveFields =>

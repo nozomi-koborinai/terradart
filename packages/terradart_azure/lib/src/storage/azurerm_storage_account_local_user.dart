@@ -104,8 +104,6 @@ final class StorageAccountLocalUserSshAuthorizedKey {
 
 /// Factory wrapper for `azurerm_storage_account_local_user`.
 final class AzurermStorageAccountLocalUser extends Resource {
-  static const String tfType = 'azurerm_storage_account_local_user';
-
   AzurermStorageAccountLocalUser(
     super.localName, {
     TfArg<String>? homeDirectory,
@@ -137,6 +135,8 @@ final class AzurermStorageAccountLocalUser extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_storage_account_local_user';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageAccountLocalUserSensitive;

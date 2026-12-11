@@ -56,8 +56,6 @@ extension type const ElasticSanVolumeSourceType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_elastic_san_volume`.
 final class AzurermElasticSanVolume extends Resource {
-  static const String tfType = 'azurerm_elastic_san_volume';
-
   AzurermElasticSanVolume(
     super.localName, {
     required TfArg<String> name,
@@ -78,6 +76,8 @@ final class AzurermElasticSanVolume extends Resource {
              'create_source': TfArg.literal(createSource.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_elastic_san_volume';
 
   @override
   Set<String> get sensitiveFields => _azurermElasticSanVolumeSensitive;

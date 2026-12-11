@@ -125,8 +125,6 @@ final class BedrockagentcoreCodeInterpreterVpcConfig {
 
 /// Factory wrapper for `aws_bedrockagentcore_code_interpreter`.
 final class AwsBedrockagentcoreCodeInterpreter extends Resource {
-  static const String tfType = 'aws_bedrockagentcore_code_interpreter';
-
   AwsBedrockagentcoreCodeInterpreter(
     super.localName, {
     TfArg<String>? description,
@@ -159,6 +157,8 @@ final class AwsBedrockagentcoreCodeInterpreter extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrockagentcore_code_interpreter';
 
   @override
   Set<String> get sensitiveFields =>

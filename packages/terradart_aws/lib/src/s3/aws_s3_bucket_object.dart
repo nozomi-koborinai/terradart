@@ -344,8 +344,6 @@ final class S3BucketObjectIntegrityKmsKeyId extends S3BucketObjectIntegrity {
 
 /// Factory wrapper for `aws_s3_bucket_object`.
 final class AwsS3BucketObject extends Resource {
-  static const String tfType = 'aws_s3_bucket_object';
-
   AwsS3BucketObject(
     super.localName, {
     S3BucketObjectAcl? acl,
@@ -401,6 +399,8 @@ final class AwsS3BucketObject extends Resource {
            'website_redirect': ?websiteRedirect,
          },
        );
+
+  static const String tfType = 'aws_s3_bucket_object';
 
   @override
   Set<String> get sensitiveFields => _awsS3BucketObjectSensitive;

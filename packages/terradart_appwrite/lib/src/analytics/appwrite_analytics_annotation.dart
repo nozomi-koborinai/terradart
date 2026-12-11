@@ -13,8 +13,6 @@ const Set<String> _appwriteAnalyticsAnnotationSensitive = <String>{};
 /// marks a point in time on the property's charts, such as a release or a
 /// campaign launch.
 final class AppwriteAnalyticsAnnotation extends Resource {
-  static const String tfType = 'appwrite_analytics_annotation';
-
   AppwriteAnalyticsAnnotation(
     super.localName, {
     required TfArg<String> content,
@@ -34,6 +32,8 @@ final class AppwriteAnalyticsAnnotation extends Resource {
            'property_id': propertyId,
          },
        );
+
+  static const String tfType = 'appwrite_analytics_annotation';
 
   @override
   Set<String> get sensitiveFields => _appwriteAnalyticsAnnotationSensitive;

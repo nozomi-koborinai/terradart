@@ -283,8 +283,6 @@ final class ComputeRolloutPlanTimeBasedValidationMetadata {
 /// Requires [name] and at least one [waves] entry. Enable
 /// `compute.googleapis.com` via [GoogleProjectService] before apply.
 final class GoogleComputeRolloutPlan extends Resource {
-  static const String tfType = 'google_compute_rollout_plan';
-
   GoogleComputeRolloutPlan(
     super.localName, {
     required TfArg<String> name,
@@ -308,6 +306,8 @@ final class GoogleComputeRolloutPlan extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_rollout_plan';
 
   @override
   Set<String> get sensitiveFields => _googleComputeRolloutPlanSensitive;

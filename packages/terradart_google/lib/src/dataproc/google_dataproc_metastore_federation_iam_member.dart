@@ -41,9 +41,6 @@ final class DataprocMetastoreFederationIamMemberCondition {
 ///
 /// Set [federationId] to the federation id (path segment).
 final class GoogleDataprocMetastoreFederationIamMember extends Resource {
-  static const String tfType =
-      'google_dataproc_metastore_federation_iam_member';
-
   GoogleDataprocMetastoreFederationIamMember(
     super.localName, {
     required RefTo<GoogleDataprocMetastoreFederation> federation,
@@ -68,6 +65,9 @@ final class GoogleDataprocMetastoreFederationIamMember extends Resource {
            'project': ?(project ?? federation.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_dataproc_metastore_federation_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

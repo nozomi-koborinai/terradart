@@ -1,16 +1,15 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../r2/cloudflare_r2_bucket.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../r2/cloudflare_r2_bucket.dart';
 
 /// Sensitive field paths for `cloudflare_r2_bucket`.
 const Set<String> _cloudflareR2BucketSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_r2_bucket`.
 final class DataCloudflareR2Bucket extends Data {
-  static const String tfType = 'cloudflare_r2_bucket';
-
   DataCloudflareR2Bucket(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -26,13 +25,14 @@ final class DataCloudflareR2Bucket extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_r2_bucket';
+
   @override
   Set<String> get sensitiveFields => _cloudflareR2BucketSensitive;
 
   /// A reference to the `cloudflare_r2_bucket` this data source reads, for
   /// arguments typed `RefTo<CloudflareR2Bucket>`.
-  RefTo<CloudflareR2Bucket> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareR2Bucket> get ref => refAs<CloudflareR2Bucket>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

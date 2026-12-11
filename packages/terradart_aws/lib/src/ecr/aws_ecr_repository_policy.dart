@@ -9,8 +9,6 @@ const Set<String> _awsEcrRepositoryPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_ecr_repository_policy`.
 final class AwsEcrRepositoryPolicy extends Resource {
-  static const String tfType = 'aws_ecr_repository_policy';
-
   AwsEcrRepositoryPolicy(
     super.localName, {
     required TfArg<String> policy,
@@ -28,6 +26,8 @@ final class AwsEcrRepositoryPolicy extends Resource {
            'repository': repository.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'aws_ecr_repository_policy';
 
   @override
   Set<String> get sensitiveFields => _awsEcrRepositoryPolicySensitive;

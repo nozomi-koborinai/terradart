@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../mskconnect/aws_mskconnect_worker_configuration.dart';
 
 /// Sensitive field paths for `aws_mskconnect_worker_configuration`.
@@ -8,8 +9,6 @@ const Set<String> _awsMskconnectWorkerConfigurationSensitive = <String>{};
 
 /// Factory wrapper for `aws_mskconnect_worker_configuration`.
 final class DataAwsMskconnectWorkerConfiguration extends Data {
-  static const String tfType = 'aws_mskconnect_worker_configuration';
-
   DataAwsMskconnectWorkerConfiguration(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,15 @@ final class DataAwsMskconnectWorkerConfiguration extends Data {
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_mskconnect_worker_configuration';
+
   @override
   Set<String> get sensitiveFields => _awsMskconnectWorkerConfigurationSensitive;
 
   /// A reference to the `aws_mskconnect_worker_configuration` this data source reads, for
   /// arguments typed `RefTo<AwsMskconnectWorkerConfiguration>`.
   RefTo<AwsMskconnectWorkerConfiguration> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsMskconnectWorkerConfiguration>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

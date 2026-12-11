@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../lambda/aws_lambda_function.dart';
 
 /// Sensitive field paths for `aws_lambda_function`.
@@ -8,8 +9,6 @@ const Set<String> _awsLambdaFunctionSensitive = <String>{};
 
 /// Factory wrapper for `aws_lambda_function`.
 final class DataAwsLambdaFunction extends Data {
-  static const String tfType = 'aws_lambda_function';
-
   DataAwsLambdaFunction(
     super.localName, {
     required TfArg<String> functionName,
@@ -29,13 +28,14 @@ final class DataAwsLambdaFunction extends Data {
          },
        );
 
+  static const String tfType = 'aws_lambda_function';
+
   @override
   Set<String> get sensitiveFields => _awsLambdaFunctionSensitive;
 
   /// A reference to the `aws_lambda_function` this data source reads, for
   /// arguments typed `RefTo<AwsLambdaFunction>`.
-  RefTo<AwsLambdaFunction> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsLambdaFunction> get ref => refAs<AwsLambdaFunction>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

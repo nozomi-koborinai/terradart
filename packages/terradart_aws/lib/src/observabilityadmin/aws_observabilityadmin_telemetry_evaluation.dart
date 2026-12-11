@@ -82,8 +82,6 @@ final class ObservabilityadminTelemetryEvaluationMultiRegionRegions
 
 /// Factory wrapper for `aws_observabilityadmin_telemetry_evaluation`.
 final class AwsObservabilityadminTelemetryEvaluation extends Resource {
-  static const String tfType = 'aws_observabilityadmin_telemetry_evaluation';
-
   AwsObservabilityadminTelemetryEvaluation(
     super.localName, {
     ObservabilityadminTelemetryEvaluationMultiRegion? multiRegion,
@@ -96,6 +94,8 @@ final class AwsObservabilityadminTelemetryEvaluation extends Resource {
          terraformType: tfType,
          argMap: {...?multiRegion?.argMap, 'region': ?region},
        );
+
+  static const String tfType = 'aws_observabilityadmin_telemetry_evaluation';
 
   @override
   Set<String> get sensitiveFields =>

@@ -29,8 +29,6 @@ extension type const NetworkInterfacePermission._(TfArg<String> _)
 
 /// Factory wrapper for `aws_network_interface_permission`.
 final class AwsNetworkInterfacePermission extends Resource {
-  static const String tfType = 'aws_network_interface_permission';
-
   AwsNetworkInterfacePermission(
     super.localName, {
     required TfArg<String> awsAccountId,
@@ -50,6 +48,8 @@ final class AwsNetworkInterfacePermission extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_network_interface_permission';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkInterfacePermissionSensitive;

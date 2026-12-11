@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../odb/aws_odb_autonomous_database.dart';
 
 /// Sensitive field paths for `aws_odb_autonomous_database`.
@@ -8,8 +9,6 @@ const Set<String> _awsOdbAutonomousDatabaseSensitive = <String>{};
 
 /// Factory wrapper for `aws_odb_autonomous_database`.
 final class DataAwsOdbAutonomousDatabase extends Data {
-  static const String tfType = 'aws_odb_autonomous_database';
-
   DataAwsOdbAutonomousDatabase(
     super.localName, {
     required TfArg<String> id,
@@ -19,13 +18,14 @@ final class DataAwsOdbAutonomousDatabase extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'id': id, 'region': ?region});
 
+  static const String tfType = 'aws_odb_autonomous_database';
+
   @override
   Set<String> get sensitiveFields => _awsOdbAutonomousDatabaseSensitive;
 
   /// A reference to the `aws_odb_autonomous_database` this data source reads, for
   /// arguments typed `RefTo<AwsOdbAutonomousDatabase>`.
-  RefTo<AwsOdbAutonomousDatabase> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsOdbAutonomousDatabase> get ref => refAs<AwsOdbAutonomousDatabase>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

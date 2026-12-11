@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ecr/aws_ecr_pull_through_cache_rule.dart';
 
 /// Sensitive field paths for `aws_ecr_pull_through_cache_rule`.
@@ -8,8 +9,6 @@ const Set<String> _awsEcrPullThroughCacheRuleSensitive = <String>{};
 
 /// Factory wrapper for `aws_ecr_pull_through_cache_rule`.
 final class DataAwsEcrPullThroughCacheRule extends Data {
-  static const String tfType = 'aws_ecr_pull_through_cache_rule';
-
   DataAwsEcrPullThroughCacheRule(
     super.localName, {
     required TfArg<String> ecrRepositoryPrefix,
@@ -25,13 +24,15 @@ final class DataAwsEcrPullThroughCacheRule extends Data {
          },
        );
 
+  static const String tfType = 'aws_ecr_pull_through_cache_rule';
+
   @override
   Set<String> get sensitiveFields => _awsEcrPullThroughCacheRuleSensitive;
 
   /// A reference to the `aws_ecr_pull_through_cache_rule` this data source reads, for
   /// arguments typed `RefTo<AwsEcrPullThroughCacheRule>`.
   RefTo<AwsEcrPullThroughCacheRule> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsEcrPullThroughCacheRule>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

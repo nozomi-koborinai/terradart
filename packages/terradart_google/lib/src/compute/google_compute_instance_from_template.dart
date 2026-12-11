@@ -1287,8 +1287,6 @@ final class ComputeInstanceFromTemplateWorkloadIdentityConfig {
 /// network interface, scheduling, …). Prefer the template for shared
 /// shape and override only instance-specific fields here.
 final class GoogleComputeInstanceFromTemplate extends Resource {
-  static const String tfType = 'google_compute_instance_from_template';
-
   GoogleComputeInstanceFromTemplate(
     super.localName, {
     required TfArg<String> name,
@@ -1407,6 +1405,8 @@ final class GoogleComputeInstanceFromTemplate extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_compute_instance_from_template';
 
   @override
   Set<String> get sensitiveFields =>

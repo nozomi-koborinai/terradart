@@ -164,8 +164,6 @@ extension type const CognitiveDeploymentTier._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_cognitive_deployment`.
 final class AzurermCognitiveDeployment extends Resource {
-  static const String tfType = 'azurerm_cognitive_deployment';
-
   AzurermCognitiveDeployment(
     super.localName, {
     required TfArg<String> cognitiveAccountId,
@@ -193,6 +191,8 @@ final class AzurermCognitiveDeployment extends Resource {
            'sku': TfArg.literal(sku.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_cognitive_deployment';
 
   @override
   Set<String> get sensitiveFields => _azurermCognitiveDeploymentSensitive;

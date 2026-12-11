@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../imagebuilder/aws_imagebuilder_image.dart';
 
 /// Sensitive field paths for `aws_imagebuilder_image`.
@@ -8,8 +9,6 @@ const Set<String> _awsImagebuilderImageSensitive = <String>{};
 
 /// Factory wrapper for `aws_imagebuilder_image`.
 final class DataAwsImagebuilderImage extends Data {
-  static const String tfType = 'aws_imagebuilder_image';
-
   DataAwsImagebuilderImage(
     super.localName, {
     required TfArg<String> arn,
@@ -23,13 +22,14 @@ final class DataAwsImagebuilderImage extends Data {
          argMap: {'arn': arn, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_imagebuilder_image';
+
   @override
   Set<String> get sensitiveFields => _awsImagebuilderImageSensitive;
 
   /// A reference to the `aws_imagebuilder_image` this data source reads, for
   /// arguments typed `RefTo<AwsImagebuilderImage>`.
-  RefTo<AwsImagebuilderImage> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsImagebuilderImage> get ref => refAs<AwsImagebuilderImage>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

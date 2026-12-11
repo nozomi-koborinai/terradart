@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_vpc.dart';
 
 /// Sensitive field paths for `aws_vpc`.
@@ -26,8 +27,6 @@ final class DataVpcFilter {
 
 /// Factory wrapper for `aws_vpc`.
 final class DataAwsVpc extends Data {
-  static const String tfType = 'aws_vpc';
-
   DataAwsVpc(
     super.localName, {
     TfArg<String>? cidrBlock,
@@ -54,13 +53,14 @@ final class DataAwsVpc extends Data {
          },
        );
 
+  static const String tfType = 'aws_vpc';
+
   @override
   Set<String> get sensitiveFields => _awsVpcSensitive;
 
   /// A reference to the `aws_vpc` this data source reads, for
   /// arguments typed `RefTo<AwsVpc>`.
-  RefTo<AwsVpc> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsVpc> get ref => refAs<AwsVpc>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

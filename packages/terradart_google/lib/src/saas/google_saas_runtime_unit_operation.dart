@@ -107,8 +107,6 @@ final class SaasRuntimeUnitOperationUpgrade {
 /// Operations such as provisioning, upgrading, or deprovisioning a Unit are
 /// triggered by creating a UnitOperation resource.
 final class GoogleSaasRuntimeUnitOperation extends Resource {
-  static const String tfType = 'google_saas_runtime_unit_operation';
-
   GoogleSaasRuntimeUnitOperation(
     super.localName, {
     TfArg<Map<String, String>>? annotations,
@@ -144,6 +142,8 @@ final class GoogleSaasRuntimeUnitOperation extends Resource {
            if (upgrade != null) 'upgrade': TfArg.literal(upgrade.encode()),
          },
        );
+
+  static const String tfType = 'google_saas_runtime_unit_operation';
 
   @override
   Set<String> get sensitiveFields => _googleSaasRuntimeUnitOperationSensitive;

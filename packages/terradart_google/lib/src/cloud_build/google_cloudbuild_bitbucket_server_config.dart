@@ -61,8 +61,6 @@ final class CloudbuildBitbucketServerConfigSecrets {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleCloudbuildBitbucketServerConfig extends Resource {
-  static const String tfType = 'google_cloudbuild_bitbucket_server_config';
-
   GoogleCloudbuildBitbucketServerConfig(
     super.localName, {
     required TfArg<String> apiKey,
@@ -100,6 +98,8 @@ final class GoogleCloudbuildBitbucketServerConfig extends Resource {
            'secrets': TfArg.literal(secrets.encode()),
          },
        );
+
+  static const String tfType = 'google_cloudbuild_bitbucket_server_config';
 
   @override
   Set<String> get sensitiveFields =>

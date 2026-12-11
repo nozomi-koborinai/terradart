@@ -7,14 +7,14 @@ const Set<String> _awsCanonicalUserIdSensitive = <String>{};
 
 /// Factory wrapper for `aws_canonical_user_id`.
 final class DataAwsCanonicalUserId extends Data {
-  static const String tfType = 'aws_canonical_user_id';
-
   DataAwsCanonicalUserId(
     super.localName, {
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {});
+
+  static const String tfType = 'aws_canonical_user_id';
 
   @override
   Set<String> get sensitiveFields => _awsCanonicalUserIdSensitive;

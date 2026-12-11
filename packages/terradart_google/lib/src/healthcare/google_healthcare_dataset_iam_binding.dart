@@ -42,8 +42,6 @@ final class HealthcareDatasetIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleHealthcareDatasetIamMember] for additive grants.
 final class GoogleHealthcareDatasetIamBinding extends Resource {
-  static const String tfType = 'google_healthcare_dataset_iam_binding';
-
   GoogleHealthcareDatasetIamBinding(
     super.localName, {
     required RefTo<GoogleHealthcareDataset> dataset,
@@ -64,6 +62,8 @@ final class GoogleHealthcareDatasetIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_healthcare_dataset_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

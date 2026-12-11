@@ -477,8 +477,6 @@ final class LakeformationOptInColumnWildcard {
 
 /// Factory wrapper for `aws_lakeformation_opt_in`.
 final class AwsLakeformationOptIn extends Resource {
-  static const String tfType = 'aws_lakeformation_opt_in';
-
   AwsLakeformationOptIn(
     super.localName, {
     TfArg<String>? region,
@@ -507,6 +505,8 @@ final class AwsLakeformationOptIn extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_lakeformation_opt_in';
 
   @override
   Set<String> get sensitiveFields => _awsLakeformationOptInSensitive;

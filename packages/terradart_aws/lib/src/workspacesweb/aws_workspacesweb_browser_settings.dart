@@ -7,8 +7,6 @@ const Set<String> _awsWorkspaceswebBrowserSettingsSensitive = <String>{};
 
 /// Factory wrapper for `aws_workspacesweb_browser_settings`.
 final class AwsWorkspaceswebBrowserSettings extends Resource {
-  static const String tfType = 'aws_workspacesweb_browser_settings';
-
   AwsWorkspaceswebBrowserSettings(
     super.localName, {
     TfArg<Map<String, String>>? additionalEncryptionContext,
@@ -30,6 +28,8 @@ final class AwsWorkspaceswebBrowserSettings extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_workspacesweb_browser_settings';
 
   @override
   Set<String> get sensitiveFields => _awsWorkspaceswebBrowserSettingsSensitive;

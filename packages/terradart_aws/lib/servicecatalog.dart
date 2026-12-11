@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_servicecatalog_constraint.dart'
     show DataAwsServicecatalogConstraint;
 export 'src/data/aws_servicecatalog_launch_paths.dart'

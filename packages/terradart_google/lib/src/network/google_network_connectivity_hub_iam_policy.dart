@@ -15,8 +15,6 @@ const Set<String> _googleNetworkConnectivityHubIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleNetworkConnectivityHubIamMember] for single-principal grants.
 final class GoogleNetworkConnectivityHubIamPolicy extends Resource {
-  static const String tfType = 'google_network_connectivity_hub_iam_policy';
-
   GoogleNetworkConnectivityHubIamPolicy(
     super.localName, {
     required RefTo<GoogleNetworkConnectivityHub> hub,
@@ -34,6 +32,8 @@ final class GoogleNetworkConnectivityHubIamPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_connectivity_hub_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

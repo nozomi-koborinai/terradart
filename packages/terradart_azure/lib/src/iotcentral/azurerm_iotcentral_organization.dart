@@ -7,8 +7,6 @@ const Set<String> _azurermIotcentralOrganizationSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_iotcentral_organization`.
 final class AzurermIotcentralOrganization extends Resource {
-  static const String tfType = 'azurerm_iotcentral_organization';
-
   AzurermIotcentralOrganization(
     super.localName, {
     required TfArg<String> displayName,
@@ -28,6 +26,8 @@ final class AzurermIotcentralOrganization extends Resource {
            'parent_organization_id': ?parentOrganizationId,
          },
        );
+
+  static const String tfType = 'azurerm_iotcentral_organization';
 
   @override
   Set<String> get sensitiveFields => _azurermIotcentralOrganizationSensitive;

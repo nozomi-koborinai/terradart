@@ -17,8 +17,6 @@ const Set<String> _awsIamRolePolicyAttachmentSensitive = <String>{};
 /// AWS-managed policies use ARNs such as
 /// `arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole`.
 final class AwsIamRolePolicyAttachment extends Resource {
-  static const String tfType = 'aws_iam_role_policy_attachment';
-
   AwsIamRolePolicyAttachment(
     super.localName, {
     required RefTo<AwsIamPolicy> policyArn,
@@ -34,6 +32,8 @@ final class AwsIamRolePolicyAttachment extends Resource {
            'role': role.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'aws_iam_role_policy_attachment';
 
   @override
   Set<String> get sensitiveFields => _awsIamRolePolicyAttachmentSensitive;

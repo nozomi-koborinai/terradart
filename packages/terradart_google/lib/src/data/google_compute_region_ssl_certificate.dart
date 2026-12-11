@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/google_compute_region_ssl_certificate.dart';
 
 /// Sensitive field paths for `google_compute_region_ssl_certificate`.
@@ -11,8 +12,6 @@ const Set<String> _googleComputeRegionSslCertificateSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeRegionSslCertificate extends Data {
-  static const String tfType = 'google_compute_region_ssl_certificate';
-
   DataGoogleComputeRegionSslCertificate(
     super.localName, {
     required TfArg<String> name,
@@ -26,6 +25,8 @@ final class DataGoogleComputeRegionSslCertificate extends Data {
          argMap: {'name': name, 'project': ?project, 'region': ?region},
        );
 
+  static const String tfType = 'google_compute_region_ssl_certificate';
+
   @override
   Set<String> get sensitiveFields =>
       _googleComputeRegionSslCertificateSensitive;
@@ -33,7 +34,7 @@ final class DataGoogleComputeRegionSslCertificate extends Data {
   /// A reference to the `google_compute_region_ssl_certificate` this data source reads, for
   /// arguments typed `RefTo<GoogleComputeRegionSslCertificate>`.
   RefTo<GoogleComputeRegionSslCertificate> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleComputeRegionSslCertificate>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

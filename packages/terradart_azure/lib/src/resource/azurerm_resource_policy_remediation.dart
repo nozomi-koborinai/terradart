@@ -36,8 +36,6 @@ extension type const ResourcePolicyRemediationResourceDiscoveryMode._(
 ///
 /// Manages an Azure Resource Policy Remediation.
 final class AzurermResourcePolicyRemediation extends Resource {
-  static const String tfType = 'azurerm_resource_policy_remediation';
-
   AzurermResourcePolicyRemediation(
     super.localName, {
     TfArg<num>? failurePercentage,
@@ -67,6 +65,8 @@ final class AzurermResourcePolicyRemediation extends Resource {
            'resource_id': resourceId,
          },
        );
+
+  static const String tfType = 'azurerm_resource_policy_remediation';
 
   @override
   Set<String> get sensitiveFields => _azurermResourcePolicyRemediationSensitive;

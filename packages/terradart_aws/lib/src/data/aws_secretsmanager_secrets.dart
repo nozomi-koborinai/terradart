@@ -28,8 +28,6 @@ final class DataSecretsmanagerSecretsFilter {
 
 /// Factory wrapper for `aws_secretsmanager_secrets`.
 final class DataAwsSecretsmanagerSecrets extends Data {
-  static const String tfType = 'aws_secretsmanager_secrets';
-
   DataAwsSecretsmanagerSecrets(
     super.localName, {
     TfArg<String>? region,
@@ -45,6 +43,8 @@ final class DataAwsSecretsmanagerSecrets extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_secretsmanager_secrets';
 
   @override
   Set<String> get sensitiveFields => _awsSecretsmanagerSecretsSensitive;

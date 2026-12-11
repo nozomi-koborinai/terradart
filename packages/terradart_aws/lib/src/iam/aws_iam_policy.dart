@@ -74,8 +74,6 @@ final class IamPolicyNamePrefix extends IamPolicyName {
 
 /// Factory wrapper for `aws_iam_policy`.
 final class AwsIamPolicy extends Resource {
-  static const String tfType = 'aws_iam_policy';
-
   AwsIamPolicy(
     super.localName, {
     TfArg<num>? delayAfterPolicyCreationInMs,
@@ -99,6 +97,8 @@ final class AwsIamPolicy extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _awsIamPolicySensitive;

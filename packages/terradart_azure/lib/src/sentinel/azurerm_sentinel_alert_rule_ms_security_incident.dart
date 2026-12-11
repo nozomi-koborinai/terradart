@@ -92,9 +92,6 @@ extension type const SentinelAlertRuleMsSecurityIncidentSeverityFilter._(
 ///
 /// Manages a Sentinel MS Security Incident Alert Rule.
 final class AzurermSentinelAlertRuleMsSecurityIncident extends Resource {
-  static const String tfType =
-      'azurerm_sentinel_alert_rule_ms_security_incident';
-
   AzurermSentinelAlertRuleMsSecurityIncident(
     super.localName, {
     TfArg<String>? alertRuleTemplateGuid,
@@ -127,6 +124,9 @@ final class AzurermSentinelAlertRuleMsSecurityIncident extends Resource {
            'severity_filter': severityFilter,
          },
        );
+
+  static const String tfType =
+      'azurerm_sentinel_alert_rule_ms_security_incident';
 
   @override
   Set<String> get sensitiveFields =>

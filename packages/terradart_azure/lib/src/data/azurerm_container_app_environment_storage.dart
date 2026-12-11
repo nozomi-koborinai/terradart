@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../container_app/azurerm_container_app_environment_storage.dart';
 
 /// Sensitive field paths for `azurerm_container_app_environment_storage`.
@@ -8,8 +9,6 @@ const Set<String> _azurermContainerAppEnvironmentStorageSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_container_app_environment_storage`.
 final class DataAzurermContainerAppEnvironmentStorage extends Data {
-  static const String tfType = 'azurerm_container_app_environment_storage';
-
   DataAzurermContainerAppEnvironmentStorage(
     super.localName, {
     required TfArg<String> containerAppEnvironmentId,
@@ -25,6 +24,8 @@ final class DataAzurermContainerAppEnvironmentStorage extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_container_app_environment_storage';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermContainerAppEnvironmentStorageSensitive;
@@ -32,7 +33,7 @@ final class DataAzurermContainerAppEnvironmentStorage extends Data {
   /// A reference to the `azurerm_container_app_environment_storage` this data source reads, for
   /// arguments typed `RefTo<AzurermContainerAppEnvironmentStorage>`.
   RefTo<AzurermContainerAppEnvironmentStorage> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermContainerAppEnvironmentStorage>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

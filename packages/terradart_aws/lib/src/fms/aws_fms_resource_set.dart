@@ -40,8 +40,6 @@ final class FmsResourceSet {
 
 /// Factory wrapper for `aws_fms_resource_set`.
 final class AwsFmsResourceSet extends Resource {
-  static const String tfType = 'aws_fms_resource_set';
-
   AwsFmsResourceSet(
     super.localName, {
     TfArg<String>? region,
@@ -62,6 +60,8 @@ final class AwsFmsResourceSet extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_fms_resource_set';
 
   @override
   Set<String> get sensitiveFields => _awsFmsResourceSetSensitive;

@@ -40,8 +40,6 @@ final class PrivatecaCaPoolIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GooglePrivatecaCaPoolIamMember] for additive grants.
 final class GooglePrivatecaCaPoolIamBinding extends Resource {
-  static const String tfType = 'google_privateca_ca_pool_iam_binding';
-
   GooglePrivatecaCaPoolIamBinding(
     super.localName, {
     required RefTo<GooglePrivatecaCaPool> caPool,
@@ -62,6 +60,8 @@ final class GooglePrivatecaCaPoolIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_privateca_ca_pool_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googlePrivatecaCaPoolIamBindingSensitive;

@@ -117,8 +117,6 @@ final class SecuritylakeDataLakeReplicationConfiguration {
 
 /// Factory wrapper for `aws_securitylake_data_lake`.
 final class AwsSecuritylakeDataLake extends Resource {
-  static const String tfType = 'aws_securitylake_data_lake';
-
   AwsSecuritylakeDataLake(
     super.localName, {
     required TfArg<String> metaStoreManagerRoleArn,
@@ -141,6 +139,8 @@ final class AwsSecuritylakeDataLake extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_securitylake_data_lake';
 
   @override
   Set<String> get sensitiveFields => _awsSecuritylakeDataLakeSensitive;

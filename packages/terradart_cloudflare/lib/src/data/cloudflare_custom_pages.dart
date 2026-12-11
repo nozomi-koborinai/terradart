@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../pages/cloudflare_custom_pages.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../pages/cloudflare_custom_pages.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_custom_pages`.
@@ -67,8 +68,6 @@ extension type const DataCustomPagesIdentifier._(TfArg<String> _)
 /// - `Account Custom Pages Read` - `Account Custom Pages Write` - `Account
 /// Settings Read` - `Account Settings Write` - `Zero Trust: PII Read`
 final class DataCloudflareCustomPages extends Data {
-  static const String tfType = 'cloudflare_custom_pages';
-
   DataCloudflareCustomPages(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -86,13 +85,14 @@ final class DataCloudflareCustomPages extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_custom_pages';
+
   @override
   Set<String> get sensitiveFields => _cloudflareCustomPagesSensitive;
 
   /// A reference to the `cloudflare_custom_pages` this data source reads, for
   /// arguments typed `RefTo<CloudflareCustomPages>`.
-  RefTo<CloudflareCustomPages> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareCustomPages> get ref => refAs<CloudflareCustomPages>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

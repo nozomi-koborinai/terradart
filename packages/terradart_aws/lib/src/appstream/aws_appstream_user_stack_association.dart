@@ -40,8 +40,6 @@ extension type const AppstreamUserStackAssociationAuthenticationType._(
 
 /// Factory wrapper for `aws_appstream_user_stack_association`.
 final class AwsAppstreamUserStackAssociation extends Resource {
-  static const String tfType = 'aws_appstream_user_stack_association';
-
   AwsAppstreamUserStackAssociation(
     super.localName, {
     required AppstreamUserStackAssociationAuthenticationType authenticationType,
@@ -63,6 +61,8 @@ final class AwsAppstreamUserStackAssociation extends Resource {
            'user_name': userName,
          },
        );
+
+  static const String tfType = 'aws_appstream_user_stack_association';
 
   @override
   Set<String> get sensitiveFields => _awsAppstreamUserStackAssociationSensitive;

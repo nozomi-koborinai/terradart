@@ -35,8 +35,6 @@ extension type const TotalTlsCertificateAuthority._(TfArg<String> _)
 ///
 /// - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class CloudflareTotalTls extends Resource {
-  static const String tfType = 'cloudflare_total_tls';
-
   CloudflareTotalTls(
     super.localName, {
     TotalTlsCertificateAuthority? certificateAuthority,
@@ -54,6 +52,8 @@ final class CloudflareTotalTls extends Resource {
            'zone_id': zoneId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_total_tls';
 
   @override
   Set<String> get sensitiveFields => _cloudflareTotalTlsSensitive;

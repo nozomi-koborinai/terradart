@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../route53/aws_route53_delegation_set.dart';
 
 /// Sensitive field paths for `aws_route53_delegation_set`.
@@ -8,8 +9,6 @@ const Set<String> _awsRoute53DelegationSetSensitive = <String>{};
 
 /// Factory wrapper for `aws_route53_delegation_set`.
 final class DataAwsRoute53DelegationSet extends Data {
-  static const String tfType = 'aws_route53_delegation_set';
-
   DataAwsRoute53DelegationSet(
     super.localName, {
     required TfArg<String> id,
@@ -18,13 +17,14 @@ final class DataAwsRoute53DelegationSet extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'id': id});
 
+  static const String tfType = 'aws_route53_delegation_set';
+
   @override
   Set<String> get sensitiveFields => _awsRoute53DelegationSetSensitive;
 
   /// A reference to the `aws_route53_delegation_set` this data source reads, for
   /// arguments typed `RefTo<AwsRoute53DelegationSet>`.
-  RefTo<AwsRoute53DelegationSet> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsRoute53DelegationSet> get ref => refAs<AwsRoute53DelegationSet>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

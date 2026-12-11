@@ -7,8 +7,6 @@ const Set<String> _azurermBatchJobSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_batch_job`.
 final class AzurermBatchJob extends Resource {
-  static const String tfType = 'azurerm_batch_job';
-
   AzurermBatchJob(
     super.localName, {
     required TfArg<String> batchPoolId,
@@ -32,6 +30,8 @@ final class AzurermBatchJob extends Resource {
            'task_retry_maximum': ?taskRetryMaximum,
          },
        );
+
+  static const String tfType = 'azurerm_batch_job';
 
   @override
   Set<String> get sensitiveFields => _azurermBatchJobSensitive;

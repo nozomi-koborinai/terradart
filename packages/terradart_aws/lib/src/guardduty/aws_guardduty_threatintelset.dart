@@ -41,8 +41,6 @@ extension type const GuarddutyThreatintelsetFormat._(TfArg<String> _)
 
 /// Factory wrapper for `aws_guardduty_threatintelset`.
 final class AwsGuarddutyThreatintelset extends Resource {
-  static const String tfType = 'aws_guardduty_threatintelset';
-
   AwsGuarddutyThreatintelset(
     super.localName, {
     required TfArg<bool> activate,
@@ -68,6 +66,8 @@ final class AwsGuarddutyThreatintelset extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_guardduty_threatintelset';
 
   @override
   Set<String> get sensitiveFields => _awsGuarddutyThreatintelsetSensitive;

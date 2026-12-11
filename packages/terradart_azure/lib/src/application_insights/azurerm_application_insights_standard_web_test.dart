@@ -169,8 +169,6 @@ final class ApplicationInsightsStandardWebTestContent {
 
 /// Factory wrapper for `azurerm_application_insights_standard_web_test`.
 final class AzurermApplicationInsightsStandardWebTest extends Resource {
-  static const String tfType = 'azurerm_application_insights_standard_web_test';
-
   AzurermApplicationInsightsStandardWebTest(
     super.localName, {
     required TfArg<String> applicationInsightsId,
@@ -209,6 +207,8 @@ final class AzurermApplicationInsightsStandardWebTest extends Resource {
              'validation_rules': TfArg.literal(validationRules.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_application_insights_standard_web_test';
 
   @override
   Set<String> get sensitiveFields =>

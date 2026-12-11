@@ -48,8 +48,6 @@ final class CloudwatchOtelEnrichmentIncludeFilter {
 
 /// Factory wrapper for `aws_cloudwatch_otel_enrichment`.
 final class AwsCloudwatchOtelEnrichment extends Resource {
-  static const String tfType = 'aws_cloudwatch_otel_enrichment';
-
   AwsCloudwatchOtelEnrichment(
     super.localName, {
     TfArg<String>? region,
@@ -73,6 +71,8 @@ final class AwsCloudwatchOtelEnrichment extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_otel_enrichment';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchOtelEnrichmentSensitive;

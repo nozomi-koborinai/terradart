@@ -134,8 +134,6 @@ final class AppServiceEnvironmentV3ClusterSetting {
 
 /// Factory wrapper for `azurerm_app_service_environment_v3`.
 final class AzurermAppServiceEnvironmentV3 extends Resource {
-  static const String tfType = 'azurerm_app_service_environment_v3';
-
   AzurermAppServiceEnvironmentV3(
     super.localName, {
     TfArg<bool>? allowNewPrivateEndpointConnections,
@@ -169,6 +167,8 @@ final class AzurermAppServiceEnvironmentV3 extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_app_service_environment_v3';
 
   @override
   Set<String> get sensitiveFields => _azurermAppServiceEnvironmentV3Sensitive;

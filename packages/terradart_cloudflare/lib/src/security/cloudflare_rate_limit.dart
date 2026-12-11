@@ -188,8 +188,6 @@ final class RateLimitMatchResponse {
 ///
 /// - `Firewall Services Read` - `Firewall Services Write`
 final class CloudflareRateLimit extends Resource {
-  static const String tfType = 'cloudflare_rate_limit';
-
   CloudflareRateLimit(
     super.localName, {
     required TfArg<num> period,
@@ -213,6 +211,8 @@ final class CloudflareRateLimit extends Resource {
            'match': TfArg.literal(match.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_rate_limit';
 
   @override
   Set<String> get sensitiveFields => _cloudflareRateLimitSensitive;

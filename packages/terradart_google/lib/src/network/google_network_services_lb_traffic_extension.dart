@@ -193,8 +193,6 @@ final class NetworkServicesLbTrafficExtensionMatchCondition {
 /// existence/hourly charge until attached LB traffic invokes it.
 /// Enable `networkservices.googleapis.com` before apply.
 final class GoogleNetworkServicesLbTrafficExtension extends Resource {
-  static const String tfType = 'google_network_services_lb_traffic_extension';
-
   GoogleNetworkServicesLbTrafficExtension(
     super.localName, {
     required TfArg<String> name,
@@ -227,6 +225,8 @@ final class GoogleNetworkServicesLbTrafficExtension extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_services_lb_traffic_extension';
 
   @override
   Set<String> get sensitiveFields =>

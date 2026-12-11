@@ -13,8 +13,6 @@ const Set<String> _appwriteTablesdbIndexSensitive = <String>{};
 ///
 /// Manages an index on an Appwrite table.
 final class AppwriteTablesdbIndex extends Resource {
-  static const String tfType = 'appwrite_tablesdb_index';
-
   AppwriteTablesdbIndex(
     super.localName, {
     required TfArg<List<String>> columns,
@@ -40,6 +38,8 @@ final class AppwriteTablesdbIndex extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'appwrite_tablesdb_index';
 
   @override
   Set<String> get sensitiveFields => _appwriteTablesdbIndexSensitive;

@@ -267,8 +267,6 @@ final class DialogflowCxSecuritySettingsInsightsExportSettings {
 /// never_apply [GoogleDialogflowCxAgent]. **Never** wire into
 /// apply-smoke.
 final class GoogleDialogflowCxSecuritySettings extends Resource {
-  static const String tfType = 'google_dialogflow_cx_security_settings';
-
   GoogleDialogflowCxSecuritySettings(
     super.localName, {
     required TfArg<String> displayName,
@@ -310,6 +308,8 @@ final class GoogleDialogflowCxSecuritySettings extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dialogflow_cx_security_settings';
 
   @override
   Set<String> get sensitiveFields =>

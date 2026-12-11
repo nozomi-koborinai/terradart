@@ -80,8 +80,6 @@ final class TransferHostKeyBodyWo extends TransferHostKeyBody {
 
 /// Factory wrapper for `aws_transfer_host_key`.
 final class AwsTransferHostKey extends Resource {
-  static const String tfType = 'aws_transfer_host_key';
-
   AwsTransferHostKey(
     super.localName, {
     TfArg<String>? description,
@@ -103,6 +101,8 @@ final class AwsTransferHostKey extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_transfer_host_key';
 
   @override
   Set<String> get sensitiveFields => _awsTransferHostKeySensitive;

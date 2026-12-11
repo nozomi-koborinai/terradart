@@ -35,8 +35,6 @@ final class FolderIamMemberCondition {
 
 /// Factory wrapper for `google_folder_iam_member`.
 final class GoogleFolderIamMember extends Resource {
-  static const String tfType = 'google_folder_iam_member';
-
   GoogleFolderIamMember(
     super.localName, {
     required RefTo<GoogleFolder> folder,
@@ -57,6 +55,8 @@ final class GoogleFolderIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_folder_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleFolderIamMemberSensitive;

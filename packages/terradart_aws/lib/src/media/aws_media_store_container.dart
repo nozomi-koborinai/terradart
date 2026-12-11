@@ -7,8 +7,6 @@ const Set<String> _awsMediaStoreContainerSensitive = <String>{};
 
 /// Factory wrapper for `aws_media_store_container`.
 final class AwsMediaStoreContainer extends Resource {
-  static const String tfType = 'aws_media_store_container';
-
   AwsMediaStoreContainer(
     super.localName, {
     required TfArg<String> name,
@@ -22,6 +20,8 @@ final class AwsMediaStoreContainer extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
+
+  static const String tfType = 'aws_media_store_container';
 
   @override
   Set<String> get sensitiveFields => _awsMediaStoreContainerSensitive;

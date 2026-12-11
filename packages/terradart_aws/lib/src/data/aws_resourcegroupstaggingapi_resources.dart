@@ -28,8 +28,6 @@ final class DataResourcegroupstaggingapiResourcesTagFilter {
 
 /// Factory wrapper for `aws_resourcegroupstaggingapi_resources`.
 final class DataAwsResourcegroupstaggingapiResources extends Data {
-  static const String tfType = 'aws_resourcegroupstaggingapi_resources';
-
   DataAwsResourcegroupstaggingapiResources(
     super.localName, {
     TfArg<bool>? excludeCompliantResources,
@@ -55,6 +53,8 @@ final class DataAwsResourcegroupstaggingapiResources extends Data {
              ]),
          },
        );
+
+  static const String tfType = 'aws_resourcegroupstaggingapi_resources';
 
   @override
   Set<String> get sensitiveFields =>

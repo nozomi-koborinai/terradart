@@ -36,8 +36,6 @@ final class Macie2ClassificationExportConfigurationS3Destination {
 
 /// Factory wrapper for `aws_macie2_classification_export_configuration`.
 final class AwsMacie2ClassificationExportConfiguration extends Resource {
-  static const String tfType = 'aws_macie2_classification_export_configuration';
-
   AwsMacie2ClassificationExportConfiguration(
     super.localName, {
     TfArg<String>? region,
@@ -53,6 +51,8 @@ final class AwsMacie2ClassificationExportConfiguration extends Resource {
            's3_destination': TfArg.literal(s3Destination.encode()),
          },
        );
+
+  static const String tfType = 'aws_macie2_classification_export_configuration';
 
   @override
   Set<String> get sensitiveFields =>

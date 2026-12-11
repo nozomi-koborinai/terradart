@@ -282,9 +282,6 @@ final class StorageControlOrganizationIntelligenceConfigIncludedCloudStorageLoca
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleStorageControlOrganizationIntelligenceConfig
     extends Resource {
-  static const String tfType =
-      'google_storage_control_organization_intelligence_config';
-
   GoogleStorageControlOrganizationIntelligenceConfig(
     super.localName, {
     StorageControlOrganizationIntelligenceConfigEditionConfig? editionConfig,
@@ -302,6 +299,9 @@ final class GoogleStorageControlOrganizationIntelligenceConfig
            if (filter != null) 'filter': TfArg.literal(filter.encode()),
          },
        );
+
+  static const String tfType =
+      'google_storage_control_organization_intelligence_config';
 
   @override
   Set<String> get sensitiveFields =>

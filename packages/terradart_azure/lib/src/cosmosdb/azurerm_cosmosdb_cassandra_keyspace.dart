@@ -26,8 +26,6 @@ final class CosmosdbCassandraKeyspaceAutoscaleSettings {
 ///
 /// Manages a Cassandra KeySpace within a Cosmos DB Account.
 final class AzurermCosmosdbCassandraKeyspace extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_cassandra_keyspace';
-
   AzurermCosmosdbCassandraKeyspace(
     super.localName, {
     required TfArg<String> accountName,
@@ -50,6 +48,8 @@ final class AzurermCosmosdbCassandraKeyspace extends Resource {
              'autoscale_settings': TfArg.literal(autoscaleSettings.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_cosmosdb_cassandra_keyspace';
 
   @override
   Set<String> get sensitiveFields => _azurermCosmosdbCassandraKeyspaceSensitive;

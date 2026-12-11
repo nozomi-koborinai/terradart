@@ -32,8 +32,6 @@ extension type const PricingplanmanagerSubscriptionApprovalMode._(
 
 /// Factory wrapper for `aws_pricingplanmanager_subscription`.
 final class AwsPricingplanmanagerSubscription extends Resource {
-  static const String tfType = 'aws_pricingplanmanager_subscription';
-
   AwsPricingplanmanagerSubscription(
     super.localName, {
     PricingplanmanagerSubscriptionApprovalMode? approvalMode,
@@ -55,6 +53,8 @@ final class AwsPricingplanmanagerSubscription extends Resource {
            'usage_level': ?usageLevel,
          },
        );
+
+  static const String tfType = 'aws_pricingplanmanager_subscription';
 
   @override
   Set<String> get sensitiveFields =>

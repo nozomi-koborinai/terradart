@@ -40,8 +40,6 @@ final class PrometheusWorkspaceConfigurationLimits {
 
 /// Factory wrapper for `aws_prometheus_workspace_configuration`.
 final class AwsPrometheusWorkspaceConfiguration extends Resource {
-  static const String tfType = 'aws_prometheus_workspace_configuration';
-
   AwsPrometheusWorkspaceConfiguration(
     super.localName, {
     TfArg<num>? outOfOrderTimeWindowInSeconds,
@@ -69,6 +67,8 @@ final class AwsPrometheusWorkspaceConfiguration extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_prometheus_workspace_configuration';
 
   @override
   Set<String> get sensitiveFields =>

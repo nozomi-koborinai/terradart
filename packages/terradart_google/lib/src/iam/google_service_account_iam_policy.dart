@@ -14,8 +14,6 @@ const Set<String> _googleServiceAccountIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire SA IAM policy. Prefer
 /// [GoogleServiceAccountIamMember] for single-principal grants.
 final class GoogleServiceAccountIamPolicy extends Resource {
-  static const String tfType = 'google_service_account_iam_policy';
-
   GoogleServiceAccountIamPolicy(
     super.localName, {
     required RefTo<GoogleServiceAccount> serviceAccount,
@@ -31,6 +29,8 @@ final class GoogleServiceAccountIamPolicy extends Resource {
            'policy_data': policyData,
          },
        );
+
+  static const String tfType = 'google_service_account_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleServiceAccountIamPolicySensitive;

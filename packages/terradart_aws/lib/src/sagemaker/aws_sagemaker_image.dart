@@ -9,8 +9,6 @@ const Set<String> _awsSagemakerImageSensitive = <String>{};
 
 /// Factory wrapper for `aws_sagemaker_image`.
 final class AwsSagemakerImage extends Resource {
-  static const String tfType = 'aws_sagemaker_image';
-
   AwsSagemakerImage(
     super.localName, {
     TfArg<String>? description,
@@ -34,6 +32,8 @@ final class AwsSagemakerImage extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_sagemaker_image';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerImageSensitive;

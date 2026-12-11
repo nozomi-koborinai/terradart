@@ -26,8 +26,6 @@ extension type const DmsInstanceProfileNetworkType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_dms_instance_profile`.
 final class AwsDmsInstanceProfile extends Resource {
-  static const String tfType = 'aws_dms_instance_profile';
-
   AwsDmsInstanceProfile(
     super.localName, {
     TfArg<String>? availabilityZone,
@@ -59,6 +57,8 @@ final class AwsDmsInstanceProfile extends Resource {
            'vpc_security_group_ids': ?vpcSecurityGroupIds?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_dms_instance_profile';
 
   @override
   Set<String> get sensitiveFields => _awsDmsInstanceProfileSensitive;

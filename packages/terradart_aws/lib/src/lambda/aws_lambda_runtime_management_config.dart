@@ -38,8 +38,6 @@ extension type const LambdaRuntimeManagementConfigUpdateRuntimeOn._(
 
 /// Factory wrapper for `aws_lambda_runtime_management_config`.
 final class AwsLambdaRuntimeManagementConfig extends Resource {
-  static const String tfType = 'aws_lambda_runtime_management_config';
-
   AwsLambdaRuntimeManagementConfig(
     super.localName, {
     required RefTo<AwsLambdaFunction> functionName,
@@ -61,6 +59,8 @@ final class AwsLambdaRuntimeManagementConfig extends Resource {
            'update_runtime_on': ?updateRuntimeOn,
          },
        );
+
+  static const String tfType = 'aws_lambda_runtime_management_config';
 
   @override
   Set<String> get sensitiveFields => _awsLambdaRuntimeManagementConfigSensitive;

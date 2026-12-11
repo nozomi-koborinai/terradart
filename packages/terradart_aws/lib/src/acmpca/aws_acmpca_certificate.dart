@@ -114,8 +114,6 @@ extension type const AcmpcaCertificateType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_acmpca_certificate`.
 final class AwsAcmpcaCertificate extends Resource {
-  static const String tfType = 'aws_acmpca_certificate';
-
   AwsAcmpcaCertificate(
     super.localName, {
     TfArg<String>? apiPassthrough,
@@ -141,6 +139,8 @@ final class AwsAcmpcaCertificate extends Resource {
            'validity': TfArg.literal(validity.encode()),
          },
        );
+
+  static const String tfType = 'aws_acmpca_certificate';
 
   @override
   Set<String> get sensitiveFields => _awsAcmpcaCertificateSensitive;

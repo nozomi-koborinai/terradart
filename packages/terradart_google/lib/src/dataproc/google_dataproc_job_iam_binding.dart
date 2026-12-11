@@ -39,8 +39,6 @@ final class DataprocJobIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleDataprocJobIamMember] for additive grants.
 final class GoogleDataprocJobIamBinding extends Resource {
-  static const String tfType = 'google_dataproc_job_iam_binding';
-
   GoogleDataprocJobIamBinding(
     super.localName, {
     required TfArg<String> jobId,
@@ -65,6 +63,8 @@ final class GoogleDataprocJobIamBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataproc_job_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleDataprocJobIamBindingSensitive;

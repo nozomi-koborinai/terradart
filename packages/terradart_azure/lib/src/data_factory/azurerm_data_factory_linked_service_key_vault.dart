@@ -13,8 +13,6 @@ const Set<String> _azurermDataFactoryLinkedServiceKeyVaultSensitive =
 /// Manages a Linked Service (connection) between Key Vault and Azure Data
 /// Factory.
 final class AzurermDataFactoryLinkedServiceKeyVault extends Resource {
-  static const String tfType = 'azurerm_data_factory_linked_service_key_vault';
-
   AzurermDataFactoryLinkedServiceKeyVault(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -42,6 +40,8 @@ final class AzurermDataFactoryLinkedServiceKeyVault extends Resource {
            'parameters': ?parameters,
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_linked_service_key_vault';
 
   @override
   Set<String> get sensitiveFields =>

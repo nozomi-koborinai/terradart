@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../folder/google_folder.dart';
 
 /// Sensitive field paths for `google_folder`.
@@ -11,8 +12,6 @@ const Set<String> _googleFolderSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleFolder extends Data {
-  static const String tfType = 'google_folder';
-
   DataGoogleFolder(
     super.localName, {
     required TfArg<String> folder,
@@ -25,13 +24,14 @@ final class DataGoogleFolder extends Data {
          argMap: {'folder': folder, 'lookup_organization': ?lookupOrganization},
        );
 
+  static const String tfType = 'google_folder';
+
   @override
   Set<String> get sensitiveFields => _googleFolderSensitive;
 
   /// A reference to the `google_folder` this data source reads, for
   /// arguments typed `RefTo<GoogleFolder>`.
-  RefTo<GoogleFolder> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleFolder> get ref => refAs<GoogleFolder>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

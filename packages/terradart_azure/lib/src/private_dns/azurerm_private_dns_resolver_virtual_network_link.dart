@@ -10,9 +10,6 @@ const Set<String> _azurermPrivateDnsResolverVirtualNetworkLinkSensitive =
 
 /// Factory wrapper for `azurerm_private_dns_resolver_virtual_network_link`.
 final class AzurermPrivateDnsResolverVirtualNetworkLink extends Resource {
-  static const String tfType =
-      'azurerm_private_dns_resolver_virtual_network_link';
-
   AzurermPrivateDnsResolverVirtualNetworkLink(
     super.localName, {
     required TfArg<String> dnsForwardingRulesetId,
@@ -32,6 +29,9 @@ final class AzurermPrivateDnsResolverVirtualNetworkLink extends Resource {
            'virtual_network_id': virtualNetworkId.encodeAs('id'),
          },
        );
+
+  static const String tfType =
+      'azurerm_private_dns_resolver_virtual_network_link';
 
   @override
   Set<String> get sensitiveFields =>

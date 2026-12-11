@@ -122,8 +122,6 @@ final class Ec2TrafficMirrorTargetDestinationNetworkLoadBalancerArn
 
 /// Factory wrapper for `aws_ec2_traffic_mirror_target`.
 final class AwsEc2TrafficMirrorTarget extends Resource {
-  static const String tfType = 'aws_ec2_traffic_mirror_target';
-
   AwsEc2TrafficMirrorTarget(
     super.localName, {
     TfArg<String>? description,
@@ -143,6 +141,8 @@ final class AwsEc2TrafficMirrorTarget extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_ec2_traffic_mirror_target';
 
   @override
   Set<String> get sensitiveFields => _awsEc2TrafficMirrorTargetSensitive;

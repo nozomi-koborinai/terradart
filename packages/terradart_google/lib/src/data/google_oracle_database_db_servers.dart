@@ -10,8 +10,6 @@ const Set<String> _googleOracleDatabaseDbServersSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleOracleDatabaseDbServers extends Data {
-  static const String tfType = 'google_oracle_database_db_servers';
-
   DataGoogleOracleDatabaseDbServers(
     super.localName, {
     required TfArg<String> cloudExadataInfrastructure,
@@ -28,6 +26,8 @@ final class DataGoogleOracleDatabaseDbServers extends Data {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_oracle_database_db_servers';
 
   @override
   Set<String> get sensitiveFields => _googleOracleDatabaseDbServersSensitive;

@@ -340,8 +340,6 @@ extension type const ColabRuntimeTemplatePostStartupScriptBehavior._(
 /// apply. Creating a template does not start a VM; pair with
 /// [GoogleColabSchedule] (paused) or a runtime when you need execution.
 final class GoogleColabRuntimeTemplate extends Resource {
-  static const String tfType = 'google_colab_runtime_template';
-
   GoogleColabRuntimeTemplate(
     super.localName, {
     required TfArg<String> location,
@@ -395,6 +393,8 @@ final class GoogleColabRuntimeTemplate extends Resource {
              'shielded_vm_config': TfArg.literal(shieldedVmConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_colab_runtime_template';
 
   @override
   Set<String> get sensitiveFields => _googleColabRuntimeTemplateSensitive;

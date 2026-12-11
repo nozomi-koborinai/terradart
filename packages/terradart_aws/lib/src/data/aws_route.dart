@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_route.dart';
 
 /// Sensitive field paths for `aws_route`.
@@ -8,8 +9,6 @@ const Set<String> _awsRouteSensitive = <String>{};
 
 /// Factory wrapper for `aws_route`.
 final class DataAwsRoute extends Data {
-  static const String tfType = 'aws_route';
-
   DataAwsRoute(
     super.localName, {
     TfArg<String>? carrierGatewayId,
@@ -53,13 +52,14 @@ final class DataAwsRoute extends Data {
          },
        );
 
+  static const String tfType = 'aws_route';
+
   @override
   Set<String> get sensitiveFields => _awsRouteSensitive;
 
   /// A reference to the `aws_route` this data source reads, for
   /// arguments typed `RefTo<AwsRoute>`.
-  RefTo<AwsRoute> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsRoute> get ref => refAs<AwsRoute>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

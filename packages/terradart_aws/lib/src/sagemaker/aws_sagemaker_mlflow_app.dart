@@ -57,8 +57,6 @@ extension type const SagemakerMlflowAppModelRegistrationMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_sagemaker_mlflow_app`.
 final class AwsSagemakerMlflowApp extends Resource {
-  static const String tfType = 'aws_sagemaker_mlflow_app';
-
   AwsSagemakerMlflowApp(
     super.localName, {
     SagemakerMlflowAppAccountDefaultStatus? accountDefaultStatus,
@@ -88,6 +86,8 @@ final class AwsSagemakerMlflowApp extends Resource {
            'weekly_maintenance_window_start': ?weeklyMaintenanceWindowStart,
          },
        );
+
+  static const String tfType = 'aws_sagemaker_mlflow_app';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerMlflowAppSensitive;

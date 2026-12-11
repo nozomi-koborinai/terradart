@@ -411,8 +411,6 @@ final class LbSubnetMapping {
 
 /// Factory wrapper for `aws_lb`.
 final class AwsLb extends Resource {
-  static const String tfType = 'aws_lb';
-
   AwsLb(
     super.localName, {
     TfArg<num>? clientKeepAlive,
@@ -497,6 +495,8 @@ final class AwsLb extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_lb';
 
   @override
   Set<String> get sensitiveFields => _awsLbSensitive;

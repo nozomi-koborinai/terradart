@@ -205,8 +205,6 @@ final class ElastictranscoderPipelineThumbnailConfigPermissions {
 
 /// Factory wrapper for `aws_elastictranscoder_pipeline`.
 final class AwsElastictranscoderPipeline extends Resource {
-  static const String tfType = 'aws_elastictranscoder_pipeline';
-
   AwsElastictranscoderPipeline(
     super.localName, {
     TfArg<String>? awsKmsKeyArn,
@@ -251,6 +249,8 @@ final class AwsElastictranscoderPipeline extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_elastictranscoder_pipeline';
 
   @override
   Set<String> get sensitiveFields => _awsElastictranscoderPipelineSensitive;

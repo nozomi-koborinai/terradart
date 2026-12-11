@@ -7,8 +7,6 @@ const Set<String> _awsDynamodbBackupsSensitive = <String>{};
 
 /// Factory wrapper for `aws_dynamodb_backups`.
 final class DataAwsDynamodbBackups extends Data {
-  static const String tfType = 'aws_dynamodb_backups';
-
   DataAwsDynamodbBackups(
     super.localName, {
     TfArg<String>? backupType,
@@ -29,6 +27,8 @@ final class DataAwsDynamodbBackups extends Data {
            'time_range_upper_bound': ?timeRangeUpperBound,
          },
        );
+
+  static const String tfType = 'aws_dynamodb_backups';
 
   @override
   Set<String> get sensitiveFields => _awsDynamodbBackupsSensitive;

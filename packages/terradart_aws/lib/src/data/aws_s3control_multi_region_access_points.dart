@@ -7,8 +7,6 @@ const Set<String> _awsS3controlMultiRegionAccessPointsSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3control_multi_region_access_points`.
 final class DataAwsS3controlMultiRegionAccessPoints extends Data {
-  static const String tfType = 'aws_s3control_multi_region_access_points';
-
   DataAwsS3controlMultiRegionAccessPoints(
     super.localName, {
     TfArg<String>? accountId,
@@ -20,6 +18,8 @@ final class DataAwsS3controlMultiRegionAccessPoints extends Data {
          terraformType: tfType,
          argMap: {'account_id': ?accountId, 'region': ?region},
        );
+
+  static const String tfType = 'aws_s3control_multi_region_access_points';
 
   @override
   Set<String> get sensitiveFields =>

@@ -7,8 +7,6 @@ const Set<String> _awsDirectoryServiceDirectorySettingSensitive = <String>{};
 
 /// Factory wrapper for `aws_directory_service_directory_setting`.
 final class AwsDirectoryServiceDirectorySetting extends Resource {
-  static const String tfType = 'aws_directory_service_directory_setting';
-
   AwsDirectoryServiceDirectorySetting(
     super.localName, {
     required TfArg<String> directoryId,
@@ -28,6 +26,8 @@ final class AwsDirectoryServiceDirectorySetting extends Resource {
            'value': value,
          },
        );
+
+  static const String tfType = 'aws_directory_service_directory_setting';
 
   @override
   Set<String> get sensitiveFields =>

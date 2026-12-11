@@ -49,8 +49,6 @@ extension type const VpcRouteServerPeerLivenessDetection._(TfArg<String> _)
 
 /// Factory wrapper for `aws_vpc_route_server_peer`.
 final class AwsVpcRouteServerPeer extends Resource {
-  static const String tfType = 'aws_vpc_route_server_peer';
-
   AwsVpcRouteServerPeer(
     super.localName, {
     required TfArg<String> peerAddress,
@@ -75,6 +73,8 @@ final class AwsVpcRouteServerPeer extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_vpc_route_server_peer';
 
   @override
   Set<String> get sensitiveFields => _awsVpcRouteServerPeerSensitive;

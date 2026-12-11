@@ -72,8 +72,6 @@ final class GeminiCodeToolsSettingConfig {
 /// Enable `cloudaicompanion.googleapis.com` before apply. [enabledTool] is
 /// required (min 1).
 final class GoogleGeminiCodeToolsSetting extends Resource {
-  static const String tfType = 'google_gemini_code_tools_setting';
-
   GoogleGeminiCodeToolsSetting(
     super.localName, {
     required TfArg<String> codeToolsSettingId,
@@ -99,6 +97,8 @@ final class GoogleGeminiCodeToolsSetting extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_gemini_code_tools_setting';
 
   @override
   Set<String> get sensitiveFields => _googleGeminiCodeToolsSettingSensitive;

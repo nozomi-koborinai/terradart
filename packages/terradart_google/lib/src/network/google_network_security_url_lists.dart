@@ -10,8 +10,6 @@ const Set<String> _googleNetworkSecurityUrlListsSensitive = <String>{};
 /// UrlList proto helps users to set reusable, independently manageable lists of
 /// hosts, host patterns, URLs, URL patterns.
 final class GoogleNetworkSecurityUrlLists extends Resource {
-  static const String tfType = 'google_network_security_url_lists';
-
   GoogleNetworkSecurityUrlLists(
     super.localName, {
     required TfArg<String> name,
@@ -33,6 +31,8 @@ final class GoogleNetworkSecurityUrlLists extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_security_url_lists';
 
   @override
   Set<String> get sensitiveFields => _googleNetworkSecurityUrlListsSensitive;

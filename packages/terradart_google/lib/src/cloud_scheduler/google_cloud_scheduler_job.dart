@@ -360,8 +360,6 @@ final class CloudSchedulerJobRetryConfig {
 /// );
 /// ```
 final class GoogleCloudSchedulerJob extends Resource {
-  static const String tfType = 'google_cloud_scheduler_job';
-
   GoogleCloudSchedulerJob(
     super.localName, {
     required TfArg<String> name,
@@ -394,6 +392,8 @@ final class GoogleCloudSchedulerJob extends Resource {
            ...target.argMap,
          },
        );
+
+  static const String tfType = 'google_cloud_scheduler_job';
 
   @override
   Set<String> get sensitiveFields => _googleCloudSchedulerJobSensitive;

@@ -33,8 +33,6 @@ const Set<String> _googleEndpointsServiceSensitive = <String>{};
 /// );
 /// ```
 final class GoogleEndpointsService extends Resource {
-  static const String tfType = 'google_endpoints_service';
-
   GoogleEndpointsService(
     super.localName, {
     required TfArg<String> serviceName,
@@ -58,6 +56,8 @@ final class GoogleEndpointsService extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_endpoints_service';
 
   @override
   Set<String> get sensitiveFields => _googleEndpointsServiceSensitive;

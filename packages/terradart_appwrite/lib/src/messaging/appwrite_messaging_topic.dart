@@ -11,8 +11,6 @@ const Set<String> _appwriteMessagingTopicSensitive = <String>{};
 ///
 /// Manages an Appwrite messaging topic.
 final class AppwriteMessagingTopic extends Resource {
-  static const String tfType = 'appwrite_messaging_topic';
-
   AppwriteMessagingTopic(
     super.localName, {
     required TfArg<String> name,
@@ -30,6 +28,8 @@ final class AppwriteMessagingTopic extends Resource {
            'subscribe': ?subscribe,
          },
        );
+
+  static const String tfType = 'appwrite_messaging_topic';
 
   @override
   Set<String> get sensitiveFields => _appwriteMessagingTopicSensitive;

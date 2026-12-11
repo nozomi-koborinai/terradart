@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dev_test/azurerm_dev_test_lab.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -11,8 +12,6 @@ const Set<String> _azurermDevTestLabSensitive = <String>{};
 ///
 /// Use this data source to access information about an existing Dev Test Lab.
 final class DataAzurermDevTestLab extends Data {
-  static const String tfType = 'azurerm_dev_test_lab';
-
   DataAzurermDevTestLab(
     super.localName, {
     required TfArg<String> name,
@@ -28,13 +27,14 @@ final class DataAzurermDevTestLab extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_dev_test_lab';
+
   @override
   Set<String> get sensitiveFields => _azurermDevTestLabSensitive;
 
   /// A reference to the `azurerm_dev_test_lab` this data source reads, for
   /// arguments typed `RefTo<AzurermDevTestLab>`.
-  RefTo<AzurermDevTestLab> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermDevTestLab> get ref => refAs<AzurermDevTestLab>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

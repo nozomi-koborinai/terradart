@@ -98,8 +98,6 @@ extension type const MediaConvertQueueRenewalType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_media_convert_queue`.
 final class AwsMediaConvertQueue extends Resource {
-  static const String tfType = 'aws_media_convert_queue';
-
   AwsMediaConvertQueue(
     super.localName, {
     TfArg<num>? concurrentJobs,
@@ -130,6 +128,8 @@ final class AwsMediaConvertQueue extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_media_convert_queue';
 
   @override
   Set<String> get sensitiveFields => _awsMediaConvertQueueSensitive;

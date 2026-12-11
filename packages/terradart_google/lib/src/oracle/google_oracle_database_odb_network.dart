@@ -44,8 +44,6 @@ extension type const OracleDatabaseOdbNetworkDeletionPolicy._(TfArg<String> _)
 /// Enable `oracledatabase.googleapis.com` before apply. Pair with
 /// [GoogleOracleDatabaseOdbSubnet] under the same [location].
 final class GoogleOracleDatabaseOdbNetwork extends Resource {
-  static const String tfType = 'google_oracle_database_odb_network';
-
   GoogleOracleDatabaseOdbNetwork(
     super.localName, {
     required TfArg<String> location,
@@ -73,6 +71,8 @@ final class GoogleOracleDatabaseOdbNetwork extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_oracle_database_odb_network';
 
   @override
   Set<String> get sensitiveFields => _googleOracleDatabaseOdbNetworkSensitive;

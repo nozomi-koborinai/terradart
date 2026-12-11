@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_account_members`.
@@ -73,8 +74,6 @@ extension type const DataAccountMembersStatus._(TfArg<String> _)
 ///
 /// - `Account Settings Read` - `Account Settings Write` - `SCIM Provisioning`
 final class DataCloudflareAccountMembers extends Data {
-  static const String tfType = 'cloudflare_account_members';
-
   DataCloudflareAccountMembers(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -95,6 +94,8 @@ final class DataCloudflareAccountMembers extends Data {
            'status': ?status,
          },
        );
+
+  static const String tfType = 'cloudflare_account_members';
 
   @override
   Set<String> get sensitiveFields => _cloudflareAccountMembersSensitive;

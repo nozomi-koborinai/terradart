@@ -7,8 +7,6 @@ const Set<String> _googleComputeProjectMetadataItemSensitive = <String>{};
 
 /// Factory wrapper for `google_compute_project_metadata_item`.
 final class GoogleComputeProjectMetadataItem extends Resource {
-  static const String tfType = 'google_compute_project_metadata_item';
-
   GoogleComputeProjectMetadataItem(
     super.localName, {
     required TfArg<String> key,
@@ -22,6 +20,8 @@ final class GoogleComputeProjectMetadataItem extends Resource {
          terraformType: tfType,
          argMap: {'key': key, 'value': value, 'project': ?project},
        );
+
+  static const String tfType = 'google_compute_project_metadata_item';
 
   @override
   Set<String> get sensitiveFields => _googleComputeProjectMetadataItemSensitive;

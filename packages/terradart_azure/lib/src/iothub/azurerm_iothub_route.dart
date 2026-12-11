@@ -50,8 +50,6 @@ extension type const IothubRouteSource._(TfArg<String> _)
 ///
 /// Manages an IotHub Route.
 final class AzurermIothubRoute extends Resource {
-  static const String tfType = 'azurerm_iothub_route';
-
   AzurermIothubRoute(
     super.localName, {
     TfArg<String>? condition,
@@ -77,6 +75,8 @@ final class AzurermIothubRoute extends Resource {
            'source': source,
          },
        );
+
+  static const String tfType = 'azurerm_iothub_route';
 
   @override
   Set<String> get sensitiveFields => _azurermIothubRouteSensitive;

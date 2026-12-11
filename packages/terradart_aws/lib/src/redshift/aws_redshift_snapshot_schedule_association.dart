@@ -7,8 +7,6 @@ const Set<String> _awsRedshiftSnapshotScheduleAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_redshift_snapshot_schedule_association`.
 final class AwsRedshiftSnapshotScheduleAssociation extends Resource {
-  static const String tfType = 'aws_redshift_snapshot_schedule_association';
-
   AwsRedshiftSnapshotScheduleAssociation(
     super.localName, {
     required TfArg<String> clusterIdentifier,
@@ -26,6 +24,8 @@ final class AwsRedshiftSnapshotScheduleAssociation extends Resource {
            'schedule_identifier': scheduleIdentifier,
          },
        );
+
+  static const String tfType = 'aws_redshift_snapshot_schedule_association';
 
   @override
   Set<String> get sensitiveFields =>

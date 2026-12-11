@@ -35,8 +35,6 @@ final class ApigeeEnvironmentIamMemberCondition {
 
 /// Factory wrapper for `google_apigee_environment_iam_member`.
 final class GoogleApigeeEnvironmentIamMember extends Resource {
-  static const String tfType = 'google_apigee_environment_iam_member';
-
   GoogleApigeeEnvironmentIamMember(
     super.localName, {
     TfArg<String>? orgId,
@@ -59,6 +57,8 @@ final class GoogleApigeeEnvironmentIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_apigee_environment_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeEnvironmentIamMemberSensitive;

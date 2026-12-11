@@ -14,8 +14,6 @@ const Set<String> _googleLoggingBillingAccountExclusionSensitive = <String>{};
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleLoggingBillingAccountExclusion extends Resource {
-  static const String tfType = 'google_logging_billing_account_exclusion';
-
   GoogleLoggingBillingAccountExclusion(
     super.localName, {
     required TfArg<String> billingAccount,
@@ -37,6 +35,8 @@ final class GoogleLoggingBillingAccountExclusion extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType = 'google_logging_billing_account_exclusion';
 
   @override
   Set<String> get sensitiveFields =>

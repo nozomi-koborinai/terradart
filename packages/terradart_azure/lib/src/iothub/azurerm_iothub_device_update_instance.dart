@@ -38,8 +38,6 @@ final class IothubDeviceUpdateInstanceDiagnosticStorageAccount {
 
 /// Factory wrapper for `azurerm_iothub_device_update_instance`.
 final class AzurermIothubDeviceUpdateInstance extends Resource {
-  static const String tfType = 'azurerm_iothub_device_update_instance';
-
   AzurermIothubDeviceUpdateInstance(
     super.localName, {
     required TfArg<String> deviceUpdateAccountId,
@@ -67,6 +65,8 @@ final class AzurermIothubDeviceUpdateInstance extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'azurerm_iothub_device_update_instance';
 
   @override
   Set<String> get sensitiveFields =>

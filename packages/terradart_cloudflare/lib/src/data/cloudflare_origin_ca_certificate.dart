@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ssl/cloudflare_origin_ca_certificate.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -24,8 +25,6 @@ final class DataOriginCaCertificateFilter {
 
 /// Factory wrapper for `cloudflare_origin_ca_certificate`.
 final class DataCloudflareOriginCaCertificate extends Data {
-  static const String tfType = 'cloudflare_origin_ca_certificate';
-
   DataCloudflareOriginCaCertificate(
     super.localName, {
     TfArg<String>? certificateId,
@@ -41,13 +40,15 @@ final class DataCloudflareOriginCaCertificate extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_origin_ca_certificate';
+
   @override
   Set<String> get sensitiveFields => _cloudflareOriginCaCertificateSensitive;
 
   /// A reference to the `cloudflare_origin_ca_certificate` this data source reads, for
   /// arguments typed `RefTo<CloudflareOriginCaCertificate>`.
   RefTo<CloudflareOriginCaCertificate> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareOriginCaCertificate>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

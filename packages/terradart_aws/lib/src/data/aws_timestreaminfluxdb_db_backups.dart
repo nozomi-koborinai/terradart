@@ -7,8 +7,6 @@ const Set<String> _awsTimestreaminfluxdbDbBackupsSensitive = <String>{};
 
 /// Factory wrapper for `aws_timestreaminfluxdb_db_backups`.
 final class DataAwsTimestreaminfluxdbDbBackups extends Data {
-  static const String tfType = 'aws_timestreaminfluxdb_db_backups';
-
   DataAwsTimestreaminfluxdbDbBackups(
     super.localName, {
     TfArg<String>? dbResourceId,
@@ -20,6 +18,8 @@ final class DataAwsTimestreaminfluxdbDbBackups extends Data {
          terraformType: tfType,
          argMap: {'db_resource_id': ?dbResourceId, 'region': ?region},
        );
+
+  static const String tfType = 'aws_timestreaminfluxdb_db_backups';
 
   @override
   Set<String> get sensitiveFields => _awsTimestreaminfluxdbDbBackupsSensitive;

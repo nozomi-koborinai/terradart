@@ -159,8 +159,6 @@ final class FunctionAppConnectionSecretStore {
 
 /// Factory wrapper for `azurerm_function_app_connection`.
 final class AzurermFunctionAppConnection extends Resource {
-  static const String tfType = 'azurerm_function_app_connection';
-
   AzurermFunctionAppConnection(
     super.localName, {
     FunctionAppConnectionClientType? clientType,
@@ -187,6 +185,8 @@ final class AzurermFunctionAppConnection extends Resource {
              'secret_store': TfArg.literal(secretStore.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_function_app_connection';
 
   @override
   Set<String> get sensitiveFields => _azurermFunctionAppConnectionSensitive;

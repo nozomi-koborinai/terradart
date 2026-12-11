@@ -169,8 +169,6 @@ final class ChronicleParserVersionInfo {
 ///
 /// Enable `chronicle.googleapis.com` before apply.
 final class GoogleChronicleParser extends Resource {
-  static const String tfType = 'google_chronicle_parser';
-
   GoogleChronicleParser(
     super.localName, {
     required TfArg<String> logtype,
@@ -203,6 +201,8 @@ final class GoogleChronicleParser extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_parser';
 
   @override
   Set<String> get sensitiveFields => _googleChronicleParserSensitive;

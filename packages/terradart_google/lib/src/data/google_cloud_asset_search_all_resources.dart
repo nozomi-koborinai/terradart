@@ -10,8 +10,6 @@ const Set<String> _googleCloudAssetSearchAllResourcesSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleCloudAssetSearchAllResources extends Data {
-  static const String tfType = 'google_cloud_asset_search_all_resources';
-
   DataGoogleCloudAssetSearchAllResources(
     super.localName, {
     TfArg<List<String>>? assetTypes,
@@ -24,6 +22,8 @@ final class DataGoogleCloudAssetSearchAllResources extends Data {
          terraformType: tfType,
          argMap: {'asset_types': ?assetTypes, 'query': ?query, 'scope': scope},
        );
+
+  static const String tfType = 'google_cloud_asset_search_all_resources';
 
   @override
   Set<String> get sensitiveFields =>

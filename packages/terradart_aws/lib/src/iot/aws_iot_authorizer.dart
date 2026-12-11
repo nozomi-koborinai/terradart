@@ -23,8 +23,6 @@ extension type const IotAuthorizerStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_iot_authorizer`.
 final class AwsIotAuthorizer extends Resource {
-  static const String tfType = 'aws_iot_authorizer';
-
   AwsIotAuthorizer(
     super.localName, {
     required TfArg<String> authorizerFunctionArn,
@@ -54,6 +52,8 @@ final class AwsIotAuthorizer extends Resource {
            'token_signing_public_keys': ?tokenSigningPublicKeys,
          },
        );
+
+  static const String tfType = 'aws_iot_authorizer';
 
   @override
   Set<String> get sensitiveFields => _awsIotAuthorizerSensitive;

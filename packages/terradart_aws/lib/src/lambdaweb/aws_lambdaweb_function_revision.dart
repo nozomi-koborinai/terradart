@@ -233,8 +233,6 @@ extension type const LambdawebFunctionRevisionSystemLogLevel._(TfArg<String> _)
 
 /// Factory wrapper for `aws_lambdaweb_function_revision`.
 final class AwsLambdawebFunctionRevision extends Resource {
-  static const String tfType = 'aws_lambdaweb_function_revision';
-
   AwsLambdawebFunctionRevision(
     super.localName, {
     TfArg<String>? description,
@@ -264,6 +262,8 @@ final class AwsLambdawebFunctionRevision extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_lambdaweb_function_revision';
 
   @override
   Set<String> get sensitiveFields => _awsLambdawebFunctionRevisionSensitive;

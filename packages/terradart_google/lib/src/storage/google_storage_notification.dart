@@ -133,8 +133,6 @@ extension type const StorageNotificationEventType._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleStorageNotification extends Resource {
-  static const String tfType = 'google_storage_notification';
-
   GoogleStorageNotification(
     super.localName, {
     required RefTo<GoogleStorageBucket> bucket,
@@ -158,6 +156,8 @@ final class GoogleStorageNotification extends Resource {
            'custom_attributes': ?customAttributes,
          },
        );
+
+  static const String tfType = 'google_storage_notification';
 
   @override
   Set<String> get sensitiveFields => _googleStorageNotificationSensitive;

@@ -16,8 +16,6 @@ const Set<String> _cloudflareLogpushOwnershipChallengeSensitive = <String>{
 ///
 /// - `Logs Write`
 final class CloudflareLogpushOwnershipChallenge extends Resource {
-  static const String tfType = 'cloudflare_logpush_ownership_challenge';
-
   CloudflareLogpushOwnershipChallenge(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -35,6 +33,8 @@ final class CloudflareLogpushOwnershipChallenge extends Resource {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_logpush_ownership_challenge';
 
   @override
   Set<String> get sensitiveFields =>

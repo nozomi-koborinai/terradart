@@ -25,8 +25,6 @@ final class VpclatticeTargetGroupAttachmentTarget {
 
 /// Factory wrapper for `aws_vpclattice_target_group_attachment`.
 final class AwsVpclatticeTargetGroupAttachment extends Resource {
-  static const String tfType = 'aws_vpclattice_target_group_attachment';
-
   AwsVpclatticeTargetGroupAttachment(
     super.localName, {
     TfArg<String>? region,
@@ -44,6 +42,8 @@ final class AwsVpclatticeTargetGroupAttachment extends Resource {
            'target': TfArg.literal(target.encode()),
          },
        );
+
+  static const String tfType = 'aws_vpclattice_target_group_attachment';
 
   @override
   Set<String> get sensitiveFields =>

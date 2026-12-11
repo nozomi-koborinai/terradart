@@ -77,8 +77,6 @@ final class IamRolePolicyNamePrefix extends IamRolePolicyName {
 
 /// Factory wrapper for `aws_iam_role_policy`.
 final class AwsIamRolePolicy extends Resource {
-  static const String tfType = 'aws_iam_role_policy';
-
   AwsIamRolePolicy(
     super.localName, {
     IamRolePolicyName? name,
@@ -96,6 +94,8 @@ final class AwsIamRolePolicy extends Resource {
            'role': role.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'aws_iam_role_policy';
 
   @override
   Set<String> get sensitiveFields => _awsIamRolePolicySensitive;

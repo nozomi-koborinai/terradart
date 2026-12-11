@@ -145,9 +145,6 @@ final class CertificateManagerCertificateMapEntryMatchMatcher
 /// );
 /// ```
 final class GoogleCertificateManagerCertificateMapEntry extends Resource {
-  static const String tfType =
-      'google_certificate_manager_certificate_map_entry';
-
   GoogleCertificateManagerCertificateMapEntry(
     super.localName, {
     required TfArg<String> name,
@@ -173,6 +170,9 @@ final class GoogleCertificateManagerCertificateMapEntry extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_certificate_manager_certificate_map_entry';
 
   @override
   Set<String> get sensitiveFields =>

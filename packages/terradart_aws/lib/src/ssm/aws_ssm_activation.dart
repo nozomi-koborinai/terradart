@@ -7,8 +7,6 @@ const Set<String> _awsSsmActivationSensitive = <String>{};
 
 /// Factory wrapper for `aws_ssm_activation`.
 final class AwsSsmActivation extends Resource {
-  static const String tfType = 'aws_ssm_activation';
-
   AwsSsmActivation(
     super.localName, {
     TfArg<String>? description,
@@ -34,6 +32,8 @@ final class AwsSsmActivation extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_ssm_activation';
 
   @override
   Set<String> get sensitiveFields => _awsSsmActivationSensitive;

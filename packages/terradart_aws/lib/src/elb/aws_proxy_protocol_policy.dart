@@ -7,8 +7,6 @@ const Set<String> _awsProxyProtocolPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_proxy_protocol_policy`.
 final class AwsProxyProtocolPolicy extends Resource {
-  static const String tfType = 'aws_proxy_protocol_policy';
-
   AwsProxyProtocolPolicy(
     super.localName, {
     required TfArg<List<String>> instancePorts,
@@ -26,6 +24,8 @@ final class AwsProxyProtocolPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_proxy_protocol_policy';
 
   @override
   Set<String> get sensitiveFields => _awsProxyProtocolPolicySensitive;

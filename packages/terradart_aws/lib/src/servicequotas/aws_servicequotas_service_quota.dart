@@ -7,8 +7,6 @@ const Set<String> _awsServicequotasServiceQuotaSensitive = <String>{};
 
 /// Factory wrapper for `aws_servicequotas_service_quota`.
 final class AwsServicequotasServiceQuota extends Resource {
-  static const String tfType = 'aws_servicequotas_service_quota';
-
   AwsServicequotasServiceQuota(
     super.localName, {
     required TfArg<String> quotaCode,
@@ -28,6 +26,8 @@ final class AwsServicequotasServiceQuota extends Resource {
            'value': value,
          },
        );
+
+  static const String tfType = 'aws_servicequotas_service_quota';
 
   @override
   Set<String> get sensitiveFields => _awsServicequotasServiceQuotaSensitive;

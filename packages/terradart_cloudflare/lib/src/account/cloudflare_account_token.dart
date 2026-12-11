@@ -108,8 +108,6 @@ final class AccountTokenPermissionGroups {
 ///
 /// - `Account API Tokens Read` - `Account API Tokens Write`
 final class CloudflareAccountToken extends Resource {
-  static const String tfType = 'cloudflare_account_token';
-
   CloudflareAccountToken(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -136,6 +134,8 @@ final class CloudflareAccountToken extends Resource {
            'policies': TfArg.literal([for (final e in policies) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_account_token';
 
   @override
   Set<String> get sensitiveFields => _cloudflareAccountTokenSensitive;

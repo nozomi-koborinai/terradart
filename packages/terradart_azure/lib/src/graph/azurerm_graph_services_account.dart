@@ -9,8 +9,6 @@ const Set<String> _azurermGraphServicesAccountSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_graph_services_account`.
 final class AzurermGraphServicesAccount extends Resource {
-  static const String tfType = 'azurerm_graph_services_account';
-
   AzurermGraphServicesAccount(
     super.localName, {
     required TfArg<String> applicationId,
@@ -30,6 +28,8 @@ final class AzurermGraphServicesAccount extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_graph_services_account';
 
   @override
   Set<String> get sensitiveFields => _azurermGraphServicesAccountSensitive;

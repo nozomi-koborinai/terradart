@@ -25,8 +25,6 @@ final class GluePartitionIndex {
 
 /// Factory wrapper for `aws_glue_partition_index`.
 final class AwsGluePartitionIndex extends Resource {
-  static const String tfType = 'aws_glue_partition_index';
-
   AwsGluePartitionIndex(
     super.localName, {
     TfArg<String>? catalogId,
@@ -48,6 +46,8 @@ final class AwsGluePartitionIndex extends Resource {
            'partition_index': TfArg.literal(partitionIndex.encode()),
          },
        );
+
+  static const String tfType = 'aws_glue_partition_index';
 
   @override
   Set<String> get sensitiveFields => _awsGluePartitionIndexSensitive;

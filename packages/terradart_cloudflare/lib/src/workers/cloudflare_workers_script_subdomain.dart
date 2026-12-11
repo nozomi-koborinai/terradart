@@ -17,8 +17,6 @@ const Set<String> _cloudflareWorkersScriptSubdomainSensitive = <String>{};
 /// Metadata Read-Only` - `Workers Scripts Read` - `Workers Scripts Write` -
 /// `Workers Tail Read`
 final class CloudflareWorkersScriptSubdomain extends Resource {
-  static const String tfType = 'cloudflare_workers_script_subdomain';
-
   CloudflareWorkersScriptSubdomain(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -38,6 +36,8 @@ final class CloudflareWorkersScriptSubdomain extends Resource {
            'script_name': scriptName,
          },
        );
+
+  static const String tfType = 'cloudflare_workers_script_subdomain';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWorkersScriptSubdomainSensitive;

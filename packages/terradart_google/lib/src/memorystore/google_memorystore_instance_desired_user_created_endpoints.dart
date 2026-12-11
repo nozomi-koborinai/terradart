@@ -92,9 +92,6 @@ final class MemorystoreInstanceDesiredUserCreatedEndpointsPscConnection {
 /// [GoogleProjectService] before apply.
 final class GoogleMemorystoreInstanceDesiredUserCreatedEndpoints
     extends Resource {
-  static const String tfType =
-      'google_memorystore_instance_desired_user_created_endpoints';
-
   GoogleMemorystoreInstanceDesiredUserCreatedEndpoints(
     super.localName, {
     required TfArg<String> name,
@@ -118,6 +115,9 @@ final class GoogleMemorystoreInstanceDesiredUserCreatedEndpoints
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_memorystore_instance_desired_user_created_endpoints';
 
   @override
   Set<String> get sensitiveFields =>

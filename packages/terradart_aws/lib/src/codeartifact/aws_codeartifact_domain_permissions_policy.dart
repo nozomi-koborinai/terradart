@@ -7,8 +7,6 @@ const Set<String> _awsCodeartifactDomainPermissionsPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_codeartifact_domain_permissions_policy`.
 final class AwsCodeartifactDomainPermissionsPolicy extends Resource {
-  static const String tfType = 'aws_codeartifact_domain_permissions_policy';
-
   AwsCodeartifactDomainPermissionsPolicy(
     super.localName, {
     required TfArg<String> domain,
@@ -30,6 +28,8 @@ final class AwsCodeartifactDomainPermissionsPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_codeartifact_domain_permissions_policy';
 
   @override
   Set<String> get sensitiveFields =>

@@ -194,8 +194,6 @@ final class DialogflowCxGenerativeSettingsLlmModelSettings {
 /// MM `exclude_delete: true` (Terraform cannot destroy). **Never** wire
 /// into apply-smoke.
 final class GoogleDialogflowCxGenerativeSettings extends Resource {
-  static const String tfType = 'google_dialogflow_cx_generative_settings';
-
   GoogleDialogflowCxGenerativeSettings(
     super.localName, {
     required TfArg<String> languageCode,
@@ -229,6 +227,8 @@ final class GoogleDialogflowCxGenerativeSettings extends Resource {
              'llm_model_settings': TfArg.literal(llmModelSettings.encode()),
          },
        );
+
+  static const String tfType = 'google_dialogflow_cx_generative_settings';
 
   @override
   Set<String> get sensitiveFields =>

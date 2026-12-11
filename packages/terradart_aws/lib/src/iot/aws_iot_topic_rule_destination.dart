@@ -41,8 +41,6 @@ final class IotTopicRuleDestinationVpcConfiguration {
 
 /// Factory wrapper for `aws_iot_topic_rule_destination`.
 final class AwsIotTopicRuleDestination extends Resource {
-  static const String tfType = 'aws_iot_topic_rule_destination';
-
   AwsIotTopicRuleDestination(
     super.localName, {
     TfArg<bool>? enabled,
@@ -60,6 +58,8 @@ final class AwsIotTopicRuleDestination extends Resource {
            'vpc_configuration': TfArg.literal(vpcConfiguration.encode()),
          },
        );
+
+  static const String tfType = 'aws_iot_topic_rule_destination';
 
   @override
   Set<String> get sensitiveFields => _awsIotTopicRuleDestinationSensitive;

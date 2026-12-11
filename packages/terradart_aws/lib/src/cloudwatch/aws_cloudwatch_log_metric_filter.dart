@@ -160,8 +160,6 @@ extension type const CloudwatchLogMetricFilterUnit._(TfArg<String> _)
 
 /// Factory wrapper for `aws_cloudwatch_log_metric_filter`.
 final class AwsCloudwatchLogMetricFilter extends Resource {
-  static const String tfType = 'aws_cloudwatch_log_metric_filter';
-
   AwsCloudwatchLogMetricFilter(
     super.localName, {
     TfArg<bool>? applyOnTransformedLogs,
@@ -187,6 +185,8 @@ final class AwsCloudwatchLogMetricFilter extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_log_metric_filter';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchLogMetricFilterSensitive;

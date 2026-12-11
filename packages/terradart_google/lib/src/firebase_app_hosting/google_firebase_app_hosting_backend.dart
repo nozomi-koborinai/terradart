@@ -114,8 +114,6 @@ class FirebaseAppHostingBackendCodebase {
 /// integration via [appId]. The single `codebase` block links the backend to
 /// a Developer Connect-managed git repository.
 final class GoogleFirebaseAppHostingBackend extends Resource {
-  static const String tfType = 'google_firebase_app_hosting_backend';
-
   GoogleFirebaseAppHostingBackend(
     super.localName, {
     required TfArg<String> backendId,
@@ -152,6 +150,8 @@ final class GoogleFirebaseAppHostingBackend extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_firebase_app_hosting_backend';
 
   @override
   Set<String> get sensitiveFields => _googleFirebaseAppHostingBackendSensitive;

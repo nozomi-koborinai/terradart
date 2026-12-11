@@ -28,8 +28,6 @@ final class AmiFromInstanceEphemeralBlockDevice {
 
 /// Factory wrapper for `aws_ami_from_instance`.
 final class AwsAmiFromInstance extends Resource {
-  static const String tfType = 'aws_ami_from_instance';
-
   AwsAmiFromInstance(
     super.localName, {
     TfArg<String>? deprecationTime,
@@ -65,6 +63,8 @@ final class AwsAmiFromInstance extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_ami_from_instance';
 
   @override
   Set<String> get sensitiveFields => _awsAmiFromInstanceSensitive;

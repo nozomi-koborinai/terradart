@@ -40,8 +40,6 @@ final class ContainerRegistryCredentialSetIdentity {
 
 /// Factory wrapper for `azurerm_container_registry_credential_set`.
 final class AzurermContainerRegistryCredentialSet extends Resource {
-  static const String tfType = 'azurerm_container_registry_credential_set';
-
   AzurermContainerRegistryCredentialSet(
     super.localName, {
     required TfArg<String> containerRegistryId,
@@ -66,6 +64,8 @@ final class AzurermContainerRegistryCredentialSet extends Resource {
            'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_container_registry_credential_set';
 
   @override
   Set<String> get sensitiveFields =>

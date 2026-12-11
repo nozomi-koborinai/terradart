@@ -34,8 +34,6 @@ final class IapWebCloudRunServiceIamMemberCondition {
 
 /// Factory wrapper for `google_iap_web_cloud_run_service_iam_member`.
 final class GoogleIapWebCloudRunServiceIamMember extends Resource {
-  static const String tfType = 'google_iap_web_cloud_run_service_iam_member';
-
   GoogleIapWebCloudRunServiceIamMember(
     super.localName, {
     required TfArg<String> cloudRunServiceName,
@@ -60,6 +58,8 @@ final class GoogleIapWebCloudRunServiceIamMember extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iap_web_cloud_run_service_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

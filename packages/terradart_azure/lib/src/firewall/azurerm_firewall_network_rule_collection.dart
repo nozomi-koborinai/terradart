@@ -111,8 +111,6 @@ extension type const FirewallNetworkRuleCollectionProtocols._(TfArg<String> _)
 ///
 /// Manages a Network Rule Collection within an Azure Firewall.
 final class AzurermFirewallNetworkRuleCollection extends Resource {
-  static const String tfType = 'azurerm_firewall_network_rule_collection';
-
   AzurermFirewallNetworkRuleCollection(
     super.localName, {
     required FirewallNetworkRuleCollectionAction action,
@@ -136,6 +134,8 @@ final class AzurermFirewallNetworkRuleCollection extends Resource {
            'rule': TfArg.literal([for (final e in rule) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_firewall_network_rule_collection';
 
   @override
   Set<String> get sensitiveFields =>

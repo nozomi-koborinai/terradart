@@ -20,8 +20,6 @@ final class SagemakerModelCardExportJobOutputConfig {
 
 /// Factory wrapper for `aws_sagemaker_model_card_export_job`.
 final class AwsSagemakerModelCardExportJob extends Resource {
-  static const String tfType = 'aws_sagemaker_model_card_export_job';
-
   AwsSagemakerModelCardExportJob(
     super.localName, {
     required TfArg<String> modelCardExportJobName,
@@ -46,6 +44,8 @@ final class AwsSagemakerModelCardExportJob extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_model_card_export_job';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerModelCardExportJobSensitive;

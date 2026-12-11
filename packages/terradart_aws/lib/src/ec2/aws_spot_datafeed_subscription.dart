@@ -9,8 +9,6 @@ const Set<String> _awsSpotDatafeedSubscriptionSensitive = <String>{};
 
 /// Factory wrapper for `aws_spot_datafeed_subscription`.
 final class AwsSpotDatafeedSubscription extends Resource {
-  static const String tfType = 'aws_spot_datafeed_subscription';
-
   AwsSpotDatafeedSubscription(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -28,6 +26,8 @@ final class AwsSpotDatafeedSubscription extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_spot_datafeed_subscription';
 
   @override
   Set<String> get sensitiveFields => _awsSpotDatafeedSubscriptionSensitive;

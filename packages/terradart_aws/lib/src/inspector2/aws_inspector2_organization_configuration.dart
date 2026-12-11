@@ -40,8 +40,6 @@ final class Inspector2OrganizationConfigurationAutoEnable {
 
 /// Factory wrapper for `aws_inspector2_organization_configuration`.
 final class AwsInspector2OrganizationConfiguration extends Resource {
-  static const String tfType = 'aws_inspector2_organization_configuration';
-
   AwsInspector2OrganizationConfiguration(
     super.localName, {
     TfArg<String>? region,
@@ -57,6 +55,8 @@ final class AwsInspector2OrganizationConfiguration extends Resource {
            'auto_enable': TfArg.literal(autoEnable.encode()),
          },
        );
+
+  static const String tfType = 'aws_inspector2_organization_configuration';
 
   @override
   Set<String> get sensitiveFields =>

@@ -28,8 +28,6 @@ final class DataEc2ManagedPrefixListsFilter {
 
 /// Factory wrapper for `aws_ec2_managed_prefix_lists`.
 final class DataAwsEc2ManagedPrefixLists extends Data {
-  static const String tfType = 'aws_ec2_managed_prefix_lists';
-
   DataAwsEc2ManagedPrefixLists(
     super.localName, {
     TfArg<String>? region,
@@ -47,6 +45,8 @@ final class DataAwsEc2ManagedPrefixLists extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ec2_managed_prefix_lists';
 
   @override
   Set<String> get sensitiveFields => _awsEc2ManagedPrefixListsSensitive;

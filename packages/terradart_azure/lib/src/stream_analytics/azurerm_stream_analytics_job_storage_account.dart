@@ -36,8 +36,6 @@ extension type const StreamAnalyticsJobStorageAccountAuthenticationMode._(
 
 /// Factory wrapper for `azurerm_stream_analytics_job_storage_account`.
 final class AzurermStreamAnalyticsJobStorageAccount extends Resource {
-  static const String tfType = 'azurerm_stream_analytics_job_storage_account';
-
   AzurermStreamAnalyticsJobStorageAccount(
     super.localName, {
     required StreamAnalyticsJobStorageAccountAuthenticationMode
@@ -58,6 +56,8 @@ final class AzurermStreamAnalyticsJobStorageAccount extends Resource {
            'stream_analytics_job_id': streamAnalyticsJobId,
          },
        );
+
+  static const String tfType = 'azurerm_stream_analytics_job_storage_account';
 
   @override
   Set<String> get sensitiveFields =>

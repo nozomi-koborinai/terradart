@@ -435,8 +435,6 @@ final class LookerInstanceUserMetadata {
 /// );
 /// ```
 final class GoogleLookerInstance extends Resource {
-  static const String tfType = 'google_looker_instance';
-
   GoogleLookerInstance(
     super.localName, {
     required TfArg<String> name,
@@ -509,6 +507,8 @@ final class GoogleLookerInstance extends Resource {
              'user_metadata': TfArg.literal(userMetadata.encode()),
          },
        );
+
+  static const String tfType = 'google_looker_instance';
 
   @override
   Set<String> get sensitiveFields => _googleLookerInstanceSensitive;

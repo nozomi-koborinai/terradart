@@ -11,8 +11,6 @@ const Set<String> _azurermKustoDatabaseSensitive = <String>{};
 ///
 /// Manages a Kusto (also known as Azure Data Explorer) Database.
 final class AzurermKustoDatabase extends Resource {
-  static const String tfType = 'azurerm_kusto_database';
-
   AzurermKustoDatabase(
     super.localName, {
     required TfArg<String> clusterName,
@@ -36,6 +34,8 @@ final class AzurermKustoDatabase extends Resource {
            'soft_delete_period': ?softDeletePeriod,
          },
        );
+
+  static const String tfType = 'azurerm_kusto_database';
 
   @override
   Set<String> get sensitiveFields => _azurermKustoDatabaseSensitive;

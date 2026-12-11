@@ -25,8 +25,6 @@ final class DataEc2LocalGatewaysFilter {
 
 /// Factory wrapper for `aws_ec2_local_gateways`.
 final class DataAwsEc2LocalGateways extends Data {
-  static const String tfType = 'aws_ec2_local_gateways';
-
   DataAwsEc2LocalGateways(
     super.localName, {
     TfArg<String>? region,
@@ -44,6 +42,8 @@ final class DataAwsEc2LocalGateways extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ec2_local_gateways';
 
   @override
   Set<String> get sensitiveFields => _awsEc2LocalGatewaysSensitive;

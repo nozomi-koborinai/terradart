@@ -29,8 +29,6 @@ final class CloudwatchLogS3TableIntegrationSourceDataSource {
 
 /// Factory wrapper for `aws_cloudwatch_log_s3_table_integration_source`.
 final class AwsCloudwatchLogS3TableIntegrationSource extends Resource {
-  static const String tfType = 'aws_cloudwatch_log_s3_table_integration_source';
-
   AwsCloudwatchLogS3TableIntegrationSource(
     super.localName, {
     required TfArg<String> integrationArn,
@@ -51,6 +49,8 @@ final class AwsCloudwatchLogS3TableIntegrationSource extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_log_s3_table_integration_source';
 
   @override
   Set<String> get sensitiveFields =>

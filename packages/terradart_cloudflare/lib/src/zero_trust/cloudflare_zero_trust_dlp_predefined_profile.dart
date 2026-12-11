@@ -35,8 +35,6 @@ final class ZeroTrustDlpPredefinedProfileEntries {
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustDlpPredefinedProfile extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_dlp_predefined_profile';
-
   CloudflareZeroTrustDlpPredefinedProfile(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -65,6 +63,8 @@ final class CloudflareZeroTrustDlpPredefinedProfile extends Resource {
              'entries': TfArg.literal([for (final e in entries) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_dlp_predefined_profile';
 
   @override
   Set<String> get sensitiveFields =>

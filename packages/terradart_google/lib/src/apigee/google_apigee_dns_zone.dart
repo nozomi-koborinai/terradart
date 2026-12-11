@@ -37,8 +37,6 @@ final class ApigeeDnsZonePeeringConfig {
 /// requires a never_apply [GoogleApigeeOrganization] and a peered VPC.
 /// Debt-only on `terradart-validate`. **Never** wire into apply-smoke.
 final class GoogleApigeeDnsZone extends Resource {
-  static const String tfType = 'google_apigee_dns_zone';
-
   GoogleApigeeDnsZone(
     super.localName, {
     required TfArg<String> dnsZoneId,
@@ -62,6 +60,8 @@ final class GoogleApigeeDnsZone extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_apigee_dns_zone';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeDnsZoneSensitive;

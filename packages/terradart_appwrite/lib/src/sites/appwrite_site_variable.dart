@@ -86,8 +86,6 @@ final class SiteVariableValueWo extends SiteVariableValue {
 /// `value_wo`; both take a [Sensitive] value (such as the handle returned
 /// by [Stack.variable]) so the secret never enters synth output.
 final class AppwriteSiteVariable extends Resource {
-  static const String tfType = 'appwrite_site_variable';
-
   AppwriteSiteVariable(
     super.localName, {
     required TfArg<String> key,
@@ -111,6 +109,8 @@ final class AppwriteSiteVariable extends Resource {
            'value_wo_version': ?valueWoVersion,
          },
        );
+
+  static const String tfType = 'appwrite_site_variable';
 
   @override
   Set<String> get sensitiveFields => _appwriteSiteVariableSensitive;

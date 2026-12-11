@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../healthcare/google_healthcare_dicom_store_iam_policy.dart';
 
 /// Sensitive field paths for `google_healthcare_dicom_store_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleHealthcareDicomStoreIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleHealthcareDicomStoreIamPolicy extends Data {
-  static const String tfType = 'google_healthcare_dicom_store_iam_policy';
-
   DataGoogleHealthcareDicomStoreIamPolicy(
     super.localName, {
     required TfArg<String> dicomStoreId,
@@ -21,6 +20,8 @@ final class DataGoogleHealthcareDicomStoreIamPolicy extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'dicom_store_id': dicomStoreId});
 
+  static const String tfType = 'google_healthcare_dicom_store_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleHealthcareDicomStoreIamPolicySensitive;
@@ -28,7 +29,7 @@ final class DataGoogleHealthcareDicomStoreIamPolicy extends Data {
   /// A reference to the `google_healthcare_dicom_store_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleHealthcareDicomStoreIamPolicy>`.
   RefTo<GoogleHealthcareDicomStoreIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleHealthcareDicomStoreIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

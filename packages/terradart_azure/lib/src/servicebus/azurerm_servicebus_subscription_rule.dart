@@ -158,8 +158,6 @@ final class ServicebusSubscriptionRuleCorrelationFilter {
 ///
 /// Manages a ServiceBus Subscription Rule.
 final class AzurermServicebusSubscriptionRule extends Resource {
-  static const String tfType = 'azurerm_servicebus_subscription_rule';
-
   AzurermServicebusSubscriptionRule(
     super.localName, {
     TfArg<String>? action,
@@ -181,6 +179,8 @@ final class AzurermServicebusSubscriptionRule extends Resource {
            'subscription_id': subscriptionId,
          },
        );
+
+  static const String tfType = 'azurerm_servicebus_subscription_rule';
 
   @override
   Set<String> get sensitiveFields =>

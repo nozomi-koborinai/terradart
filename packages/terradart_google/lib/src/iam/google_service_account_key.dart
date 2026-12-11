@@ -99,8 +99,6 @@ extension type const PublicKeyType._(TfArg<String> _) implements TfArg<String> {
 ///   Typical pattern: a literal `{'rotation': timestamp}` map
 ///   refreshed by an external scheduler.
 final class GoogleServiceAccountKey extends Resource {
-  static const String tfType = 'google_service_account_key';
-
   GoogleServiceAccountKey(
     super.localName, {
     required RefTo<GoogleServiceAccount> serviceAccountId,
@@ -126,6 +124,8 @@ final class GoogleServiceAccountKey extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_service_account_key';
 
   @override
   Set<String> get sensitiveFields => _googleServiceAccountKeySensitive;

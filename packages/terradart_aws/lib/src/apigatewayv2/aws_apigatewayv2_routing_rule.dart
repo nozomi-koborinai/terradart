@@ -115,8 +115,6 @@ final class Apigatewayv2RoutingRuleAnyOf {
 
 /// Factory wrapper for `aws_apigatewayv2_routing_rule`.
 final class AwsApigatewayv2RoutingRule extends Resource {
-  static const String tfType = 'aws_apigatewayv2_routing_rule';
-
   AwsApigatewayv2RoutingRule(
     super.localName, {
     required TfArg<String> domainName,
@@ -142,6 +140,8 @@ final class AwsApigatewayv2RoutingRule extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_apigatewayv2_routing_rule';
 
   @override
   Set<String> get sensitiveFields => _awsApigatewayv2RoutingRuleSensitive;

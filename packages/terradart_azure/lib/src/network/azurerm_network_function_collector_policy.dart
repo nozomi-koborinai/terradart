@@ -62,8 +62,6 @@ final class NetworkFunctionCollectorPolicyIpfxIngestion {
 
 /// Factory wrapper for `azurerm_network_function_collector_policy`.
 final class AzurermNetworkFunctionCollectorPolicy extends Resource {
-  static const String tfType = 'azurerm_network_function_collector_policy';
-
   AzurermNetworkFunctionCollectorPolicy(
     super.localName, {
     required TfArg<String> location,
@@ -87,6 +85,8 @@ final class AzurermNetworkFunctionCollectorPolicy extends Resource {
            'ipfx_ingestion': TfArg.literal(ipfxIngestion.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_network_function_collector_policy';
 
   @override
   Set<String> get sensitiveFields =>

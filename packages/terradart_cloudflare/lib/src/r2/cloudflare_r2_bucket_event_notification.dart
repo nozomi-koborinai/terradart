@@ -103,8 +103,6 @@ extension type const R2BucketEventNotificationActions._(TfArg<String> _)
 /// Storage Metadata Read` - `Workers R2 Storage Read` - `Workers R2 Storage
 /// Write`
 final class CloudflareR2BucketEventNotification extends Resource {
-  static const String tfType = 'cloudflare_r2_bucket_event_notification';
-
   CloudflareR2BucketEventNotification(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -126,6 +124,8 @@ final class CloudflareR2BucketEventNotification extends Resource {
            'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_r2_bucket_event_notification';
 
   @override
   Set<String> get sensitiveFields =>

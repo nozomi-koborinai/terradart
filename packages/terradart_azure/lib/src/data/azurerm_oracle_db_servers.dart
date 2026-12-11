@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_oracle_db_servers`.
@@ -8,8 +9,6 @@ const Set<String> _azurermOracleDbServersSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_oracle_db_servers`.
 final class DataAzurermOracleDbServers extends Data {
-  static const String tfType = 'azurerm_oracle_db_servers';
-
   DataAzurermOracleDbServers(
     super.localName, {
     required TfArg<String> cloudExadataInfrastructureName,
@@ -24,6 +23,8 @@ final class DataAzurermOracleDbServers extends Data {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_oracle_db_servers';
 
   @override
   Set<String> get sensitiveFields => _azurermOracleDbServersSensitive;

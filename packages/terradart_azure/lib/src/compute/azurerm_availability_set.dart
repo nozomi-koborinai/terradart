@@ -11,8 +11,6 @@ const Set<String> _azurermAvailabilitySetSensitive = <String>{};
 ///
 /// Manages an Availability Set for Virtual Machines.
 final class AzurermAvailabilitySet extends Resource {
-  static const String tfType = 'azurerm_availability_set';
-
   AzurermAvailabilitySet(
     super.localName, {
     required TfArg<String> location,
@@ -40,6 +38,8 @@ final class AzurermAvailabilitySet extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_availability_set';
 
   @override
   Set<String> get sensitiveFields => _azurermAvailabilitySetSensitive;

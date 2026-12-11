@@ -7,8 +7,6 @@ const Set<String> _awsIamGroupPoliciesExclusiveSensitive = <String>{};
 
 /// Factory wrapper for `aws_iam_group_policies_exclusive`.
 final class AwsIamGroupPoliciesExclusive extends Resource {
-  static const String tfType = 'aws_iam_group_policies_exclusive';
-
   AwsIamGroupPoliciesExclusive(
     super.localName, {
     required TfArg<String> groupName,
@@ -21,6 +19,8 @@ final class AwsIamGroupPoliciesExclusive extends Resource {
          terraformType: tfType,
          argMap: {'group_name': groupName, 'policy_names': policyNames},
        );
+
+  static const String tfType = 'aws_iam_group_policies_exclusive';
 
   @override
   Set<String> get sensitiveFields => _awsIamGroupPoliciesExclusiveSensitive;

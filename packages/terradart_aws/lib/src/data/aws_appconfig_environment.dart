@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../appconfig/aws_appconfig_environment.dart';
 
 /// Sensitive field paths for `aws_appconfig_environment`.
@@ -8,8 +9,6 @@ const Set<String> _awsAppconfigEnvironmentSensitive = <String>{};
 
 /// Factory wrapper for `aws_appconfig_environment`.
 final class DataAwsAppconfigEnvironment extends Data {
-  static const String tfType = 'aws_appconfig_environment';
-
   DataAwsAppconfigEnvironment(
     super.localName, {
     required TfArg<String> applicationId,
@@ -29,13 +28,14 @@ final class DataAwsAppconfigEnvironment extends Data {
          },
        );
 
+  static const String tfType = 'aws_appconfig_environment';
+
   @override
   Set<String> get sensitiveFields => _awsAppconfigEnvironmentSensitive;
 
   /// A reference to the `aws_appconfig_environment` this data source reads, for
   /// arguments typed `RefTo<AwsAppconfigEnvironment>`.
-  RefTo<AwsAppconfigEnvironment> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsAppconfigEnvironment> get ref => refAs<AwsAppconfigEnvironment>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

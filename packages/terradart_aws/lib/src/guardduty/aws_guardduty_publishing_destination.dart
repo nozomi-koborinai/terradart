@@ -23,8 +23,6 @@ extension type const GuarddutyPublishingDestinationType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_guardduty_publishing_destination`.
 final class AwsGuarddutyPublishingDestination extends Resource {
-  static const String tfType = 'aws_guardduty_publishing_destination';
-
   AwsGuarddutyPublishingDestination(
     super.localName, {
     required TfArg<String> destinationArn,
@@ -48,6 +46,8 @@ final class AwsGuarddutyPublishingDestination extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_guardduty_publishing_destination';
 
   @override
   Set<String> get sensitiveFields =>

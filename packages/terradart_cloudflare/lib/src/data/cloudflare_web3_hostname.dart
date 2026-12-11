@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../web3/cloudflare_web3_hostname.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -13,8 +14,6 @@ const Set<String> _cloudflareWeb3HostnameSensitive = <String>{};
 ///
 /// - `Web3 Hostnames Read` - `Web3 Hostnames Write`
 final class DataCloudflareWeb3Hostname extends Data {
-  static const String tfType = 'cloudflare_web3_hostname';
-
   DataCloudflareWeb3Hostname(
     super.localName, {
     required TfArg<String> identifier,
@@ -27,13 +26,14 @@ final class DataCloudflareWeb3Hostname extends Data {
          argMap: {'identifier': identifier, 'zone_id': ?zoneId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_web3_hostname';
+
   @override
   Set<String> get sensitiveFields => _cloudflareWeb3HostnameSensitive;
 
   /// A reference to the `cloudflare_web3_hostname` this data source reads, for
   /// arguments typed `RefTo<CloudflareWeb3Hostname>`.
-  RefTo<CloudflareWeb3Hostname> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareWeb3Hostname> get ref => refAs<CloudflareWeb3Hostname>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

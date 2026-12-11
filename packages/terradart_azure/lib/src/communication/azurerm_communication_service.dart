@@ -92,8 +92,6 @@ extension type const CommunicationServiceDataLocation._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_communication_service`.
 final class AzurermCommunicationService extends Resource {
-  static const String tfType = 'azurerm_communication_service';
-
   AzurermCommunicationService(
     super.localName, {
     required CommunicationServiceDataLocation dataLocation,
@@ -113,6 +111,8 @@ final class AzurermCommunicationService extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_communication_service';
 
   @override
   Set<String> get sensitiveFields => _azurermCommunicationServiceSensitive;

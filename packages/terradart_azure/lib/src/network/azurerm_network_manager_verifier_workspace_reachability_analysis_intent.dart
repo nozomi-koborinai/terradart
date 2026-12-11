@@ -84,9 +84,6 @@ extension type const NetworkManagerVerifierWorkspaceReachabilityAnalysisIntentPr
 /// Factory wrapper for `azurerm_network_manager_verifier_workspace_reachability_analysis_intent`.
 final class AzurermNetworkManagerVerifierWorkspaceReachabilityAnalysisIntent
     extends Resource {
-  static const String tfType =
-      'azurerm_network_manager_verifier_workspace_reachability_analysis_intent';
-
   AzurermNetworkManagerVerifierWorkspaceReachabilityAnalysisIntent(
     super.localName, {
     TfArg<String>? description,
@@ -111,6 +108,9 @@ final class AzurermNetworkManagerVerifierWorkspaceReachabilityAnalysisIntent
            'ip_traffic': TfArg.literal(ipTraffic.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_network_manager_verifier_workspace_reachability_analysis_intent';
 
   @override
   Set<String> get sensitiveFields =>

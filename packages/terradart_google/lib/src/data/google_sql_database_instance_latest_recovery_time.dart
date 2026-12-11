@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../sql/google_sql_database_instance.dart'
     show GoogleSqlDatabaseInstance;
 
@@ -13,9 +14,6 @@ const Set<String> _googleSqlDatabaseInstanceLatestRecoveryTimeSensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleSqlDatabaseInstanceLatestRecoveryTime extends Data {
-  static const String tfType =
-      'google_sql_database_instance_latest_recovery_time';
-
   DataGoogleSqlDatabaseInstanceLatestRecoveryTime(
     super.localName, {
     required RefTo<GoogleSqlDatabaseInstance> instance,
@@ -32,6 +30,9 @@ final class DataGoogleSqlDatabaseInstanceLatestRecoveryTime extends Data {
            'source_instance_deletion_time': ?sourceInstanceDeletionTime,
          },
        );
+
+  static const String tfType =
+      'google_sql_database_instance_latest_recovery_time';
 
   @override
   Set<String> get sensitiveFields =>

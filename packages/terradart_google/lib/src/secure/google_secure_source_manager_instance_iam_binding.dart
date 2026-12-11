@@ -44,9 +44,6 @@ final class SecureSourceManagerInstanceIamBindingCondition {
 /// [GoogleSecureSourceManagerInstanceIamMember] for additive grants.
 /// Deferred with the never_apply SSM instance (no apply-smoke quickstart).
 final class GoogleSecureSourceManagerInstanceIamBinding extends Resource {
-  static const String tfType =
-      'google_secure_source_manager_instance_iam_binding';
-
   GoogleSecureSourceManagerInstanceIamBinding(
     super.localName, {
     required RefTo<GoogleSecureSourceManagerInstance> instance,
@@ -71,6 +68,9 @@ final class GoogleSecureSourceManagerInstanceIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType =
+      'google_secure_source_manager_instance_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

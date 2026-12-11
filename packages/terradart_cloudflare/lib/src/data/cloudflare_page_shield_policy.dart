@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../security/cloudflare_page_shield_policy.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -14,8 +15,6 @@ const Set<String> _cloudflarePageShieldPolicySensitive = <String>{};
 /// - `Domain Page Shield` - `Domain Page Shield Read` - `Page Shield` - `Page
 /// Shield Read` - `Zone Settings Read` - `Zone Settings Write`
 final class DataCloudflarePageShieldPolicy extends Data {
-  static const String tfType = 'cloudflare_page_shield_policy';
-
   DataCloudflarePageShieldPolicy(
     super.localName, {
     required TfArg<String> policyId,
@@ -28,13 +27,15 @@ final class DataCloudflarePageShieldPolicy extends Data {
          argMap: {'policy_id': policyId, 'zone_id': ?zoneId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_page_shield_policy';
+
   @override
   Set<String> get sensitiveFields => _cloudflarePageShieldPolicySensitive;
 
   /// A reference to the `cloudflare_page_shield_policy` this data source reads, for
   /// arguments typed `RefTo<CloudflarePageShieldPolicy>`.
   RefTo<CloudflarePageShieldPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflarePageShieldPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

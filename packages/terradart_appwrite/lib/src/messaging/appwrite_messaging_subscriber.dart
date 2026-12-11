@@ -12,8 +12,6 @@ const Set<String> _appwriteMessagingSubscriberSensitive = <String>{};
 ///
 /// Manages a subscriber to an Appwrite messaging topic.
 final class AppwriteMessagingSubscriber extends Resource {
-  static const String tfType = 'appwrite_messaging_subscriber';
-
   AppwriteMessagingSubscriber(
     super.localName, {
     RefTo<AppwriteProject>? projectId,
@@ -31,6 +29,8 @@ final class AppwriteMessagingSubscriber extends Resource {
            'topic_id': topicId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'appwrite_messaging_subscriber';
 
   @override
   Set<String> get sensitiveFields => _appwriteMessagingSubscriberSensitive;

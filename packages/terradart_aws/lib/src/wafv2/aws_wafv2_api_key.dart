@@ -23,8 +23,6 @@ extension type const Wafv2ApiKeyScope._(TfArg<String> _)
 ///
 /// Provides a WAFv2 API Key resource.
 final class AwsWafv2ApiKey extends Resource {
-  static const String tfType = 'aws_wafv2_api_key';
-
   AwsWafv2ApiKey(
     super.localName, {
     TfArg<String>? region,
@@ -42,6 +40,8 @@ final class AwsWafv2ApiKey extends Resource {
            'token_domains': tokenDomains,
          },
        );
+
+  static const String tfType = 'aws_wafv2_api_key';
 
   @override
   Set<String> get sensitiveFields => _awsWafv2ApiKeySensitive;

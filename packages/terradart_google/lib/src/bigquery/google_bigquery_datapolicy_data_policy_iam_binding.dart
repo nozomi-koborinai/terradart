@@ -42,9 +42,6 @@ final class BigqueryDatapolicyDataPolicyIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleBigqueryDatapolicyDataPolicyIamMember] for additive grants.
 final class GoogleBigqueryDatapolicyDataPolicyIamBinding extends Resource {
-  static const String tfType =
-      'google_bigquery_datapolicy_data_policy_iam_binding';
-
   GoogleBigqueryDatapolicyDataPolicyIamBinding(
     super.localName, {
     required RefTo<GoogleBigqueryDatapolicyDataPolicy> dataPolicy,
@@ -69,6 +66,9 @@ final class GoogleBigqueryDatapolicyDataPolicyIamBinding extends Resource {
            'project': ?(project ?? dataPolicy.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_bigquery_datapolicy_data_policy_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

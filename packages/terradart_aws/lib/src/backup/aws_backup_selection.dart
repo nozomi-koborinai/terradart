@@ -152,8 +152,6 @@ extension type const BackupSelectionType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_backup_selection`.
 final class AwsBackupSelection extends Resource {
-  static const String tfType = 'aws_backup_selection';
-
   AwsBackupSelection(
     super.localName, {
     required RefTo<AwsIamRole> iamRoleArn,
@@ -187,6 +185,8 @@ final class AwsBackupSelection extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_backup_selection';
 
   @override
   Set<String> get sensitiveFields => _awsBackupSelectionSensitive;

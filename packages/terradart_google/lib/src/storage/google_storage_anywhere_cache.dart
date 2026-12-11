@@ -54,8 +54,6 @@ extension type const StorageAnywhereCacheAdmissionPolicy._(TfArg<String> _)
 /// deprecated; prefer [StorageAnywhereCacheAdmissionPolicy.admitOnFirstMiss]
 /// (or omit).
 final class GoogleStorageAnywhereCache extends Resource {
-  static const String tfType = 'google_storage_anywhere_cache';
-
   GoogleStorageAnywhereCache(
     super.localName, {
     required RefTo<GoogleStorageBucket> bucket,
@@ -82,6 +80,8 @@ final class GoogleStorageAnywhereCache extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_storage_anywhere_cache';
 
   @override
   Set<String> get sensitiveFields => _googleStorageAnywhereCacheSensitive;

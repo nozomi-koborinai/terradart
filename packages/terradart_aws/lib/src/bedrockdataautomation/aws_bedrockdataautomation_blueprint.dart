@@ -60,8 +60,6 @@ final class BedrockdataautomationBlueprintEncryptionConfiguration {
 
 /// Factory wrapper for `aws_bedrockdataautomation_blueprint`.
 final class AwsBedrockdataautomationBlueprint extends Resource {
-  static const String tfType = 'aws_bedrockdataautomation_blueprint';
-
   AwsBedrockdataautomationBlueprint(
     super.localName, {
     required TfArg<String> name,
@@ -89,6 +87,8 @@ final class AwsBedrockdataautomationBlueprint extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrockdataautomation_blueprint';
 
   @override
   Set<String> get sensitiveFields =>

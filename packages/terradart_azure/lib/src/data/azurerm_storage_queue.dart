@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../storage/azurerm_storage_queue.dart';
+
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_queue.dart';
 
 /// Sensitive field paths for `azurerm_storage_queue`.
 const Set<String> _azurermStorageQueueSensitive = <String>{};
@@ -11,8 +12,6 @@ const Set<String> _azurermStorageQueueSensitive = <String>{};
 ///
 /// Use this data source to access information about an existing Storage Queue.
 final class DataAzurermStorageQueue extends Data {
-  static const String tfType = 'azurerm_storage_queue';
-
   DataAzurermStorageQueue(
     super.localName, {
     TfArg<Map<String, String>>? metadata,
@@ -30,13 +29,14 @@ final class DataAzurermStorageQueue extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_storage_queue';
+
   @override
   Set<String> get sensitiveFields => _azurermStorageQueueSensitive;
 
   /// A reference to the `azurerm_storage_queue` this data source reads, for
   /// arguments typed `RefTo<AzurermStorageQueue>`.
-  RefTo<AzurermStorageQueue> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermStorageQueue> get ref => refAs<AzurermStorageQueue>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

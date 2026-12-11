@@ -44,8 +44,6 @@ extension type const StackHciVirtualHardDiskHypervGeneration._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_stack_hci_virtual_hard_disk`.
 final class AzurermStackHciVirtualHardDisk extends Resource {
-  static const String tfType = 'azurerm_stack_hci_virtual_hard_disk';
-
   AzurermStackHciVirtualHardDisk(
     super.localName, {
     TfArg<num>? blockSizeInBytes,
@@ -83,6 +81,8 @@ final class AzurermStackHciVirtualHardDisk extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_stack_hci_virtual_hard_disk';
 
   @override
   Set<String> get sensitiveFields => _azurermStackHciVirtualHardDiskSensitive;

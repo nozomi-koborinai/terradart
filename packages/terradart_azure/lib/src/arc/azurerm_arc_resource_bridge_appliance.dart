@@ -67,8 +67,6 @@ final class ArcResourceBridgeApplianceIdentity {
 
 /// Factory wrapper for `azurerm_arc_resource_bridge_appliance`.
 final class AzurermArcResourceBridgeAppliance extends Resource {
-  static const String tfType = 'azurerm_arc_resource_bridge_appliance';
-
   AzurermArcResourceBridgeAppliance(
     super.localName, {
     required ArcResourceBridgeApplianceDistro distro,
@@ -97,6 +95,8 @@ final class AzurermArcResourceBridgeAppliance extends Resource {
            'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_arc_resource_bridge_appliance';
 
   @override
   Set<String> get sensitiveFields =>

@@ -62,8 +62,6 @@ extension type const DevopsguruEventSourcesConfigStatus._(TfArg<String> _)
 
 /// Factory wrapper for `aws_devopsguru_event_sources_config`.
 final class AwsDevopsguruEventSourcesConfig extends Resource {
-  static const String tfType = 'aws_devopsguru_event_sources_config';
-
   AwsDevopsguruEventSourcesConfig(
     super.localName, {
     TfArg<String>? region,
@@ -82,6 +80,8 @@ final class AwsDevopsguruEventSourcesConfig extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_devopsguru_event_sources_config';
 
   @override
   Set<String> get sensitiveFields => _awsDevopsguruEventSourcesConfigSensitive;

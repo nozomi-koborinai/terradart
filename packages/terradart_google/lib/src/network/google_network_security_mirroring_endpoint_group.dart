@@ -121,9 +121,6 @@ final class NetworkSecurityMirroringEndpointGroupBrokerDeploymentLink
 /// mirroring endpoint groups sit on the never_apply OOB deployment path.
 /// **Never** wire into apply-smoke.
 final class GoogleNetworkSecurityMirroringEndpointGroup extends Resource {
-  static const String tfType =
-      'google_network_security_mirroring_endpoint_group';
-
   GoogleNetworkSecurityMirroringEndpointGroup(
     super.localName, {
     required TfArg<String> location,
@@ -153,6 +150,9 @@ final class GoogleNetworkSecurityMirroringEndpointGroup extends Resource {
            ),
          },
        );
+
+  static const String tfType =
+      'google_network_security_mirroring_endpoint_group';
 
   @override
   Set<String> get sensitiveFields =>

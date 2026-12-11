@@ -7,8 +7,6 @@ const Set<String> _awsRedshiftClusterSnapshotSensitive = <String>{};
 
 /// Factory wrapper for `aws_redshift_cluster_snapshot`.
 final class AwsRedshiftClusterSnapshot extends Resource {
-  static const String tfType = 'aws_redshift_cluster_snapshot';
-
   AwsRedshiftClusterSnapshot(
     super.localName, {
     required TfArg<String> clusterIdentifier,
@@ -30,6 +28,8 @@ final class AwsRedshiftClusterSnapshot extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_redshift_cluster_snapshot';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftClusterSnapshotSensitive;

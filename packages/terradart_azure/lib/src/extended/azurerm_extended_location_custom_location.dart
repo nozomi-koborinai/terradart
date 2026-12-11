@@ -49,8 +49,6 @@ final class ExtendedLocationCustomLocationAuthentication {
 
 /// Factory wrapper for `azurerm_extended_location_custom_location`.
 final class AzurermExtendedLocationCustomLocation extends Resource {
-  static const String tfType = 'azurerm_extended_location_custom_location';
-
   AzurermExtendedLocationCustomLocation(
     super.localName, {
     required TfArg<List<String>> clusterExtensionIds,
@@ -81,6 +79,8 @@ final class AzurermExtendedLocationCustomLocation extends Resource {
              'authentication': TfArg.literal(authentication.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_extended_location_custom_location';
 
   @override
   Set<String> get sensitiveFields =>

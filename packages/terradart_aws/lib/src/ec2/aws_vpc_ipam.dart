@@ -48,8 +48,6 @@ final class VpcIpamOperatingRegions {
 
 /// Factory wrapper for `aws_vpc_ipam`.
 final class AwsVpcIpam extends Resource {
-  static const String tfType = 'aws_vpc_ipam';
-
   AwsVpcIpam(
     super.localName, {
     TfArg<bool>? cascade,
@@ -79,6 +77,8 @@ final class AwsVpcIpam extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'aws_vpc_ipam';
 
   @override
   Set<String> get sensitiveFields => _awsVpcIpamSensitive;

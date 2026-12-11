@@ -164,8 +164,6 @@ extension type const ZeroTrustDnsLocationMode._(TfArg<String> _)
 /// - `Cloudflare Zero Trust Secure DNS Locations Write` - `Zero Trust Read` -
 /// `Zero Trust Write`
 final class CloudflareZeroTrustDnsLocation extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_dns_location';
-
   CloudflareZeroTrustDnsLocation(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -197,6 +195,8 @@ final class CloudflareZeroTrustDnsLocation extends Resource {
              'networks': TfArg.literal([for (final e in networks) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_dns_location';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustDnsLocationSensitive;

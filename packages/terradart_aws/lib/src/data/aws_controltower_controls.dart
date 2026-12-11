@@ -7,8 +7,6 @@ const Set<String> _awsControltowerControlsSensitive = <String>{};
 
 /// Factory wrapper for `aws_controltower_controls`.
 final class DataAwsControltowerControls extends Data {
-  static const String tfType = 'aws_controltower_controls';
-
   DataAwsControltowerControls(
     super.localName, {
     TfArg<String>? region,
@@ -20,6 +18,8 @@ final class DataAwsControltowerControls extends Data {
          terraformType: tfType,
          argMap: {'region': ?region, 'target_identifier': targetIdentifier},
        );
+
+  static const String tfType = 'aws_controltower_controls';
 
   @override
   Set<String> get sensitiveFields => _awsControltowerControlsSensitive;

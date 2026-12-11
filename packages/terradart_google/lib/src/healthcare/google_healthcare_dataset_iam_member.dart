@@ -36,8 +36,6 @@ final class HealthcareDatasetIamMemberCondition {
 
 /// Factory wrapper for `google_healthcare_dataset_iam_member`.
 final class GoogleHealthcareDatasetIamMember extends Resource {
-  static const String tfType = 'google_healthcare_dataset_iam_member';
-
   GoogleHealthcareDatasetIamMember(
     super.localName, {
     required RefTo<GoogleHealthcareDataset> dataset,
@@ -58,6 +56,8 @@ final class GoogleHealthcareDatasetIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_healthcare_dataset_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleHealthcareDatasetIamMemberSensitive;

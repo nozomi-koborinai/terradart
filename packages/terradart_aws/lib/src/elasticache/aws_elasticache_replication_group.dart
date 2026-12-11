@@ -513,8 +513,6 @@ final class ElasticacheReplicationGroupNodeGroupConfiguration {
 
 /// Factory wrapper for `aws_elasticache_replication_group`.
 final class AwsElasticacheReplicationGroup extends Resource {
-  static const String tfType = 'aws_elasticache_replication_group';
-
   AwsElasticacheReplicationGroup(
     super.localName, {
     TfArg<bool>? applyImmediately,
@@ -612,6 +610,8 @@ final class AwsElasticacheReplicationGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_elasticache_replication_group';
 
   @override
   Set<String> get sensitiveFields => _awsElasticacheReplicationGroupSensitive;

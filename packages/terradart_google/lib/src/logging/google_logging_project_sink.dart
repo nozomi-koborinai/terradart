@@ -57,8 +57,6 @@ class LoggingProjectSinkLogSinkExclusion {
 /// );
 /// ```
 final class GoogleLoggingProjectSink extends Resource {
-  static const String tfType = 'google_logging_project_sink';
-
   GoogleLoggingProjectSink(
     super.localName, {
     required TfArg<String> name,
@@ -94,6 +92,8 @@ final class GoogleLoggingProjectSink extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_logging_project_sink';
 
   @override
   Set<String> get sensitiveFields => _googleLoggingProjectSinkSensitive;

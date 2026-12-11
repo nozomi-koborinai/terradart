@@ -82,8 +82,6 @@ final class IdentityPlatformTenantPermissions {
 /// Pair with [GoogleIdentityPlatformConfig] (enable multi-tenancy in the
 /// console / config as needed). Set [displayName] at minimum.
 final class GoogleIdentityPlatformTenant extends Resource {
-  static const String tfType = 'google_identity_platform_tenant';
-
   GoogleIdentityPlatformTenant(
     super.localName, {
     required TfArg<String> displayName,
@@ -109,6 +107,8 @@ final class GoogleIdentityPlatformTenant extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_identity_platform_tenant';
 
   @override
   Set<String> get sensitiveFields => _googleIdentityPlatformTenantSensitive;

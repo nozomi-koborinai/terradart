@@ -15,8 +15,6 @@ const Set<String> _googleComputeInstanceTemplateIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleComputeInstanceTemplateIamMember] for single-principal grants.
 final class GoogleComputeInstanceTemplateIamPolicy extends Resource {
-  static const String tfType = 'google_compute_instance_template_iam_policy';
-
   GoogleComputeInstanceTemplateIamPolicy(
     super.localName, {
     required RefTo<GoogleComputeInstanceTemplate> instanceTemplate,
@@ -34,6 +32,8 @@ final class GoogleComputeInstanceTemplateIamPolicy extends Resource {
            'project': ?(project ?? instanceTemplate.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_compute_instance_template_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

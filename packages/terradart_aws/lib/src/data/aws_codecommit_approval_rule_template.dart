@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../codecommit/aws_codecommit_approval_rule_template.dart';
 
 /// Sensitive field paths for `aws_codecommit_approval_rule_template`.
@@ -8,8 +9,6 @@ const Set<String> _awsCodecommitApprovalRuleTemplateSensitive = <String>{};
 
 /// Factory wrapper for `aws_codecommit_approval_rule_template`.
 final class DataAwsCodecommitApprovalRuleTemplate extends Data {
-  static const String tfType = 'aws_codecommit_approval_rule_template';
-
   DataAwsCodecommitApprovalRuleTemplate(
     super.localName, {
     required TfArg<String> name,
@@ -19,6 +18,8 @@ final class DataAwsCodecommitApprovalRuleTemplate extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name, 'region': ?region});
 
+  static const String tfType = 'aws_codecommit_approval_rule_template';
+
   @override
   Set<String> get sensitiveFields =>
       _awsCodecommitApprovalRuleTemplateSensitive;
@@ -26,7 +27,7 @@ final class DataAwsCodecommitApprovalRuleTemplate extends Data {
   /// A reference to the `aws_codecommit_approval_rule_template` this data source reads, for
   /// arguments typed `RefTo<AwsCodecommitApprovalRuleTemplate>`.
   RefTo<AwsCodecommitApprovalRuleTemplate> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsCodecommitApprovalRuleTemplate>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

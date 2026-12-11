@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../service_directory/google_service_directory_service_iam_policy.dart';
 
 /// Sensitive field paths for `google_service_directory_service_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleServiceDirectoryServiceIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleServiceDirectoryServiceIamPolicy extends Data {
-  static const String tfType = 'google_service_directory_service_iam_policy';
-
   DataGoogleServiceDirectoryServiceIamPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -21,6 +20,8 @@ final class DataGoogleServiceDirectoryServiceIamPolicy extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name});
 
+  static const String tfType = 'google_service_directory_service_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleServiceDirectoryServiceIamPolicySensitive;
@@ -28,7 +29,7 @@ final class DataGoogleServiceDirectoryServiceIamPolicy extends Data {
   /// A reference to the `google_service_directory_service_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleServiceDirectoryServiceIamPolicy>`.
   RefTo<GoogleServiceDirectoryServiceIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleServiceDirectoryServiceIamPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -1141,8 +1141,6 @@ final class BatchPoolWindows {
 ///
 /// Manages an Azure Batch pool.
 final class AzurermBatchPool extends Resource {
-  static const String tfType = 'azurerm_batch_pool';
-
   AzurermBatchPool(
     super.localName, {
     required TfArg<String> accountName,
@@ -1244,6 +1242,8 @@ final class AzurermBatchPool extends Resource {
              'windows': TfArg.literal([for (final e in windows) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_batch_pool';
 
   @override
   Set<String> get sensitiveFields => _azurermBatchPoolSensitive;

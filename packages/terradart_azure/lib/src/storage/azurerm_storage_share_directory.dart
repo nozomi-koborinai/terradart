@@ -9,8 +9,6 @@ const Set<String> _azurermStorageShareDirectorySensitive = <String>{};
 ///
 /// Manages a Directory within an Azure Storage File Share.
 final class AzurermStorageShareDirectory extends Resource {
-  static const String tfType = 'azurerm_storage_share_directory';
-
   AzurermStorageShareDirectory(
     super.localName, {
     TfArg<Map<String, String>>? metadata,
@@ -28,6 +26,8 @@ final class AzurermStorageShareDirectory extends Resource {
            'storage_share_url': storageShareUrl,
          },
        );
+
+  static const String tfType = 'azurerm_storage_share_directory';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageShareDirectorySensitive;

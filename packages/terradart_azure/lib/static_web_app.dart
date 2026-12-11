@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_static_web_app.dart' show DataAzurermStaticWebApp;
 export 'src/static_web_app/azurerm_static_web_app.dart'
     show

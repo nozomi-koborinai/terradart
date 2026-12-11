@@ -79,8 +79,6 @@ extension type const IvsRecordingConfigurationRecordingMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ivs_recording_configuration`.
 final class AwsIvsRecordingConfiguration extends Resource {
-  static const String tfType = 'aws_ivs_recording_configuration';
-
   AwsIvsRecordingConfiguration(
     super.localName, {
     TfArg<String>? name,
@@ -111,6 +109,8 @@ final class AwsIvsRecordingConfiguration extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_ivs_recording_configuration';
 
   @override
   Set<String> get sensitiveFields => _awsIvsRecordingConfigurationSensitive;

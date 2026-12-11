@@ -7,8 +7,6 @@ const Set<String> _azurermDevCenterProjectPoolSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_dev_center_project_pool`.
 final class AzurermDevCenterProjectPool extends Resource {
-  static const String tfType = 'azurerm_dev_center_project_pool';
-
   AzurermDevCenterProjectPool(
     super.localName, {
     required TfArg<String> devBoxDefinitionName,
@@ -41,6 +39,8 @@ final class AzurermDevCenterProjectPool extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_dev_center_project_pool';
 
   @override
   Set<String> get sensitiveFields => _azurermDevCenterProjectPoolSensitive;

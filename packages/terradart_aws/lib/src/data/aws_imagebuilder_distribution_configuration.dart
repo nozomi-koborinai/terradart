@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../imagebuilder/aws_imagebuilder_distribution_configuration.dart';
 
 /// Sensitive field paths for `aws_imagebuilder_distribution_configuration`.
@@ -9,8 +10,6 @@ const Set<String> _awsImagebuilderDistributionConfigurationSensitive =
 
 /// Factory wrapper for `aws_imagebuilder_distribution_configuration`.
 final class DataAwsImagebuilderDistributionConfiguration extends Data {
-  static const String tfType = 'aws_imagebuilder_distribution_configuration';
-
   DataAwsImagebuilderDistributionConfiguration(
     super.localName, {
     required TfArg<String> arn,
@@ -24,6 +23,8 @@ final class DataAwsImagebuilderDistributionConfiguration extends Data {
          argMap: {'arn': arn, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_imagebuilder_distribution_configuration';
+
   @override
   Set<String> get sensitiveFields =>
       _awsImagebuilderDistributionConfigurationSensitive;
@@ -31,7 +32,7 @@ final class DataAwsImagebuilderDistributionConfiguration extends Data {
   /// A reference to the `aws_imagebuilder_distribution_configuration` this data source reads, for
   /// arguments typed `RefTo<AwsImagebuilderDistributionConfiguration>`.
   RefTo<AwsImagebuilderDistributionConfiguration> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsImagebuilderDistributionConfiguration>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

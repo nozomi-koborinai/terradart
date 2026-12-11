@@ -8,9 +8,6 @@ const Set<String> _azurermContainerAppEnvironmentCustomDomainSensitive =
 
 /// Factory wrapper for `azurerm_container_app_environment_custom_domain`.
 final class AzurermContainerAppEnvironmentCustomDomain extends Resource {
-  static const String tfType =
-      'azurerm_container_app_environment_custom_domain';
-
   AzurermContainerAppEnvironmentCustomDomain(
     super.localName, {
     required TfArg<String> certificateBlobBase64,
@@ -30,6 +27,9 @@ final class AzurermContainerAppEnvironmentCustomDomain extends Resource {
            'dns_suffix': dnsSuffix,
          },
        );
+
+  static const String tfType =
+      'azurerm_container_app_environment_custom_domain';
 
   @override
   Set<String> get sensitiveFields =>

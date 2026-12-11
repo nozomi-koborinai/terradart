@@ -19,8 +19,6 @@ extension type const EipDomain._(TfArg<String> _) implements TfArg<String> {
 
 /// Factory wrapper for `aws_eip`.
 final class AwsEip extends Resource {
-  static const String tfType = 'aws_eip';
-
   AwsEip(
     super.localName, {
     TfArg<String>? address,
@@ -54,6 +52,8 @@ final class AwsEip extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_eip';
 
   @override
   Set<String> get sensitiveFields => _awsEipSensitive;

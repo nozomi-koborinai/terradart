@@ -305,8 +305,6 @@ class ComputeForwardingRuleServiceDirectoryRegistration {
 /// Composition pattern: extends `Resource`
 /// for runtime behavior.
 final class GoogleComputeForwardingRule extends Resource {
-  static const String tfType = 'google_compute_forwarding_rule';
-
   GoogleComputeForwardingRule(
     super.localName, {
     required TfArg<String> name,
@@ -374,6 +372,8 @@ final class GoogleComputeForwardingRule extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_forwarding_rule';
 
   @override
   Set<String> get sensitiveFields => _googleComputeForwardingRuleSensitive;

@@ -110,9 +110,6 @@ final class ZeroTrustDevicePostureIntegrationConfig {
 ///
 /// - `Zero Trust Write`
 final class CloudflareZeroTrustDevicePostureIntegration extends Resource {
-  static const String tfType =
-      'cloudflare_zero_trust_device_posture_integration';
-
   CloudflareZeroTrustDevicePostureIntegration(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -134,6 +131,9 @@ final class CloudflareZeroTrustDevicePostureIntegration extends Resource {
            'config': TfArg.literal(config.encode()),
          },
        );
+
+  static const String tfType =
+      'cloudflare_zero_trust_device_posture_integration';
 
   @override
   Set<String> get sensitiveFields =>

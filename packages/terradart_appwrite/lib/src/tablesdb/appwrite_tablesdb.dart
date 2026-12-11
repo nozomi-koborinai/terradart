@@ -11,8 +11,6 @@ const Set<String> _appwriteTablesdbSensitive = <String>{};
 ///
 /// Manages an Appwrite database.
 final class AppwriteTablesdb extends Resource {
-  static const String tfType = 'appwrite_tablesdb';
-
   AppwriteTablesdb(
     super.localName, {
     TfArg<bool>? enabled,
@@ -30,6 +28,8 @@ final class AppwriteTablesdb extends Resource {
            'project_id': ?projectId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'appwrite_tablesdb';
 
   @override
   Set<String> get sensitiveFields => _appwriteTablesdbSensitive;

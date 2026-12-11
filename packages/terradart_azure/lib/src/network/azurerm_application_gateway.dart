@@ -1862,8 +1862,6 @@ extension type const ApplicationGatewaySelectorMatchOperator._(TfArg<String> _)
 ///
 /// Manages an Application Gateway.
 final class AzurermApplicationGateway extends Resource {
-  static const String tfType = 'azurerm_application_gateway';
-
   AzurermApplicationGateway(
     super.localName, {
     TfArg<bool>? fipsEnabled,
@@ -2001,6 +1999,8 @@ final class AzurermApplicationGateway extends Resource {
              'waf_configuration': TfArg.literal(wafConfiguration.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_application_gateway';
 
   @override
   Set<String> get sensitiveFields => _azurermApplicationGatewaySensitive;

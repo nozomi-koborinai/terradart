@@ -67,8 +67,6 @@ final class ZoneAccount {
 /// environment variables — see [CloudflareProvider]; synth output
 /// never contains credentials.
 final class CloudflareZone extends Resource {
-  static const String tfType = 'cloudflare_zone';
-
   CloudflareZone(
     super.localName, {
     required TfArg<String> name,
@@ -90,6 +88,8 @@ final class CloudflareZone extends Resource {
            'vanity_name_servers': ?vanityNameServers,
          },
        );
+
+  static const String tfType = 'cloudflare_zone';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZoneSensitive;

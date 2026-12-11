@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ssl/cloudflare_keyless_certificate.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -32,8 +33,6 @@ const Set<String> _cloudflareKeylessCertificateSensitive = <String>{};
 /// Security Center Insights Write` - `Zone Security Insights Partner Assets
 /// Read` - `Zone Settings Read` - `Zone Settings Write` - `Zone Write`
 final class DataCloudflareKeylessCertificate extends Data {
-  static const String tfType = 'cloudflare_keyless_certificate';
-
   DataCloudflareKeylessCertificate(
     super.localName, {
     required TfArg<String> keylessCertificateId,
@@ -49,13 +48,15 @@ final class DataCloudflareKeylessCertificate extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_keyless_certificate';
+
   @override
   Set<String> get sensitiveFields => _cloudflareKeylessCertificateSensitive;
 
   /// A reference to the `cloudflare_keyless_certificate` this data source reads, for
   /// arguments typed `RefTo<CloudflareKeylessCertificate>`.
   RefTo<CloudflareKeylessCertificate> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareKeylessCertificate>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -795,8 +795,6 @@ extension type const ZeroTrustDevicePostureRulePlatform._(TfArg<String> _)
 ///
 /// - `Zero Trust Write`
 final class CloudflareZeroTrustDevicePostureRule extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_device_posture_rule';
-
   CloudflareZeroTrustDevicePostureRule(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -825,6 +823,8 @@ final class CloudflareZeroTrustDevicePostureRule extends Resource {
              'match': TfArg.literal([for (final e in match) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_device_posture_rule';
 
   @override
   Set<String> get sensitiveFields =>

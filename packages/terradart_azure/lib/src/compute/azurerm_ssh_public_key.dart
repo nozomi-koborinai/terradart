@@ -11,8 +11,6 @@ const Set<String> _azurermSshPublicKeySensitive = <String>{};
 ///
 /// Manages an SSH Public Key.
 final class AzurermSshPublicKey extends Resource {
-  static const String tfType = 'azurerm_ssh_public_key';
-
   AzurermSshPublicKey(
     super.localName, {
     required TfArg<String> location,
@@ -34,6 +32,8 @@ final class AzurermSshPublicKey extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_ssh_public_key';
 
   @override
   Set<String> get sensitiveFields => _azurermSshPublicKeySensitive;

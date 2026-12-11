@@ -30,8 +30,6 @@ extension type const MysqlBackupPolicyType._(TfArg<String> _)
 /// Use `appwrite_backup_policy` instead for databases running on Appwrite's
 /// shared infrastructure.
 final class AppwriteMysqlBackupPolicy extends Resource {
-  static const String tfType = 'appwrite_mysql_backup_policy';
-
   AppwriteMysqlBackupPolicy(
     super.localName, {
     required RefTo<AppwriteMysqlDatabase> databaseId,
@@ -57,6 +55,8 @@ final class AppwriteMysqlBackupPolicy extends Resource {
            'type': ?type,
          },
        );
+
+  static const String tfType = 'appwrite_mysql_backup_policy';
 
   @override
   Set<String> get sensitiveFields => _appwriteMysqlBackupPolicySensitive;

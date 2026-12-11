@@ -618,8 +618,6 @@ final class StorageBucketWebsite {
 /// );
 /// ```
 final class GoogleStorageBucket extends Resource {
-  static const String tfType = 'google_storage_bucket';
-
   GoogleStorageBucket(
     super.localName, {
     required TfArg<String> name,
@@ -694,6 +692,8 @@ final class GoogleStorageBucket extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_storage_bucket';
 
   @override
   Set<String> get sensitiveFields => _googleStorageBucketSensitive;

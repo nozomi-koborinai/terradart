@@ -62,8 +62,6 @@ extension type const VpnServerConfigurationPolicyGroupType._(TfArg<String> _)
 ///
 /// Manages a VPN Server Configuration Policy Group.
 final class AzurermVpnServerConfigurationPolicyGroup extends Resource {
-  static const String tfType = 'azurerm_vpn_server_configuration_policy_group';
-
   AzurermVpnServerConfigurationPolicyGroup(
     super.localName, {
     TfArg<bool>? isDefault,
@@ -85,6 +83,8 @@ final class AzurermVpnServerConfigurationPolicyGroup extends Resource {
            'policy': TfArg.literal([for (final e in policy) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_vpn_server_configuration_policy_group';
 
   @override
   Set<String> get sensitiveFields =>

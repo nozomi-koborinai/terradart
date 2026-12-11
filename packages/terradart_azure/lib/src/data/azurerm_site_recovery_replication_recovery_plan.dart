@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../site_recovery/azurerm_site_recovery_replication_recovery_plan.dart';
 
 /// Sensitive field paths for `azurerm_site_recovery_replication_recovery_plan`.
@@ -9,9 +10,6 @@ const Set<String> _azurermSiteRecoveryReplicationRecoveryPlanSensitive =
 
 /// Factory wrapper for `azurerm_site_recovery_replication_recovery_plan`.
 final class DataAzurermSiteRecoveryReplicationRecoveryPlan extends Data {
-  static const String tfType =
-      'azurerm_site_recovery_replication_recovery_plan';
-
   DataAzurermSiteRecoveryReplicationRecoveryPlan(
     super.localName, {
     required TfArg<String> name,
@@ -24,6 +22,9 @@ final class DataAzurermSiteRecoveryReplicationRecoveryPlan extends Data {
          argMap: {'name': name, 'recovery_vault_id': recoveryVaultId},
        );
 
+  static const String tfType =
+      'azurerm_site_recovery_replication_recovery_plan';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermSiteRecoveryReplicationRecoveryPlanSensitive;
@@ -31,7 +32,7 @@ final class DataAzurermSiteRecoveryReplicationRecoveryPlan extends Data {
   /// A reference to the `azurerm_site_recovery_replication_recovery_plan` this data source reads, for
   /// arguments typed `RefTo<AzurermSiteRecoveryReplicationRecoveryPlan>`.
   RefTo<AzurermSiteRecoveryReplicationRecoveryPlan> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermSiteRecoveryReplicationRecoveryPlan>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

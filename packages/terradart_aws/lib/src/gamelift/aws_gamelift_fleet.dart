@@ -2432,8 +2432,6 @@ final class GameliftFleetServerProcess {
 
 /// Factory wrapper for `aws_gamelift_fleet`.
 final class AwsGameliftFleet extends Resource {
-  static const String tfType = 'aws_gamelift_fleet';
-
   AwsGameliftFleet(
     super.localName, {
     required GameliftFleetArtifact artifact,
@@ -2486,6 +2484,8 @@ final class AwsGameliftFleet extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_gamelift_fleet';
 
   @override
   Set<String> get sensitiveFields => _awsGameliftFleetSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsDxLocationSensitive = <String>{};
 
 /// Factory wrapper for `aws_dx_location`.
 final class DataAwsDxLocation extends Data {
-  static const String tfType = 'aws_dx_location';
-
   DataAwsDxLocation(
     super.localName, {
     required TfArg<String> locationCode,
@@ -20,6 +18,8 @@ final class DataAwsDxLocation extends Data {
          terraformType: tfType,
          argMap: {'location_code': locationCode, 'region': ?region},
        );
+
+  static const String tfType = 'aws_dx_location';
 
   @override
   Set<String> get sensitiveFields => _awsDxLocationSensitive;

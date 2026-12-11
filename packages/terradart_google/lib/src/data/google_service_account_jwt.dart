@@ -10,8 +10,6 @@ const Set<String> _googleServiceAccountJwtSensitive = <String>{'jwt'};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleServiceAccountJwt extends Data {
-  static const String tfType = 'google_service_account_jwt';
-
   DataGoogleServiceAccountJwt(
     super.localName, {
     TfArg<List<String>>? delegates,
@@ -30,6 +28,8 @@ final class DataGoogleServiceAccountJwt extends Data {
            'target_service_account': targetServiceAccount,
          },
        );
+
+  static const String tfType = 'google_service_account_jwt';
 
   @override
   Set<String> get sensitiveFields => _googleServiceAccountJwtSensitive;

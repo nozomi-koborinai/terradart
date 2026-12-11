@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../compute/google_compute_subnetwork_iam_policy.dart';
+
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
+import '../compute/google_compute_subnetwork_iam_policy.dart';
 
 /// Sensitive field paths for `google_compute_subnetwork_iam_policy`.
 const Set<String> _googleComputeSubnetworkIamPolicySensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _googleComputeSubnetworkIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeSubnetworkIamPolicy extends Data {
-  static const String tfType = 'google_compute_subnetwork_iam_policy';
-
   DataGoogleComputeSubnetworkIamPolicy(
     super.localName, {
     TfArg<String>? project,
@@ -31,13 +30,15 @@ final class DataGoogleComputeSubnetworkIamPolicy extends Data {
          },
        );
 
+  static const String tfType = 'google_compute_subnetwork_iam_policy';
+
   @override
   Set<String> get sensitiveFields => _googleComputeSubnetworkIamPolicySensitive;
 
   /// A reference to the `google_compute_subnetwork_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleComputeSubnetworkIamPolicy>`.
   RefTo<GoogleComputeSubnetworkIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleComputeSubnetworkIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

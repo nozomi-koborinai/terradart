@@ -95,8 +95,6 @@ final class NetworkServicesTcpRouteMatches {
 /// [originalDestination] in smoke stacks so no BackendService is
 /// required. Config only until workloads join the mesh.
 final class GoogleNetworkServicesTcpRoute extends Resource {
-  static const String tfType = 'google_network_services_tcp_route';
-
   GoogleNetworkServicesTcpRoute(
     super.localName, {
     required TfArg<String> name,
@@ -124,6 +122,8 @@ final class GoogleNetworkServicesTcpRoute extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_network_services_tcp_route';
 
   @override
   Set<String> get sensitiveFields => _googleNetworkServicesTcpRouteSensitive;

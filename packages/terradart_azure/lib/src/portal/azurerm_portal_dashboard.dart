@@ -11,8 +11,6 @@ const Set<String> _azurermPortalDashboardSensitive = <String>{};
 ///
 /// Manages a shared dashboard in the Azure Portal.
 final class AzurermPortalDashboard extends Resource {
-  static const String tfType = 'azurerm_portal_dashboard';
-
   AzurermPortalDashboard(
     super.localName, {
     required TfArg<String> dashboardProperties,
@@ -34,6 +32,8 @@ final class AzurermPortalDashboard extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_portal_dashboard';
 
   @override
   Set<String> get sensitiveFields => _azurermPortalDashboardSensitive;

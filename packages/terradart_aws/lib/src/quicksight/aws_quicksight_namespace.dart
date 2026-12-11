@@ -7,8 +7,6 @@ const Set<String> _awsQuicksightNamespaceSensitive = <String>{};
 
 /// Factory wrapper for `aws_quicksight_namespace`.
 final class AwsQuicksightNamespace extends Resource {
-  static const String tfType = 'aws_quicksight_namespace';
-
   AwsQuicksightNamespace(
     super.localName, {
     TfArg<String>? awsAccountId,
@@ -30,6 +28,8 @@ final class AwsQuicksightNamespace extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_quicksight_namespace';
 
   @override
   Set<String> get sensitiveFields => _awsQuicksightNamespaceSensitive;

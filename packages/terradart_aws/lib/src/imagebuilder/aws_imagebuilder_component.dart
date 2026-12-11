@@ -100,8 +100,6 @@ final class ImagebuilderComponentDocumentUri
 
 /// Factory wrapper for `aws_imagebuilder_component`.
 final class AwsImagebuilderComponent extends Resource {
-  static const String tfType = 'aws_imagebuilder_component';
-
   AwsImagebuilderComponent(
     super.localName, {
     TfArg<String>? changeDescription,
@@ -135,6 +133,8 @@ final class AwsImagebuilderComponent extends Resource {
            'version': version,
          },
        );
+
+  static const String tfType = 'aws_imagebuilder_component';
 
   @override
   Set<String> get sensitiveFields => _awsImagebuilderComponentSensitive;

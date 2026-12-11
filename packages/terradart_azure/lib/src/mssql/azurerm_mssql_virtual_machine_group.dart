@@ -104,8 +104,6 @@ extension type const MssqlVirtualMachineGroupClusterSubnetType._(
 
 /// Factory wrapper for `azurerm_mssql_virtual_machine_group`.
 final class AzurermMssqlVirtualMachineGroup extends Resource {
-  static const String tfType = 'azurerm_mssql_virtual_machine_group';
-
   AzurermMssqlVirtualMachineGroup(
     super.localName, {
     required TfArg<String> location,
@@ -131,6 +129,8 @@ final class AzurermMssqlVirtualMachineGroup extends Resource {
            'wsfc_domain_profile': TfArg.literal(wsfcDomainProfile.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_mssql_virtual_machine_group';
 
   @override
   Set<String> get sensitiveFields => _azurermMssqlVirtualMachineGroupSensitive;

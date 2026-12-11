@@ -494,8 +494,6 @@ final class AlbTargetGroupTargetHealthState {
 
 /// Factory wrapper for `aws_alb_target_group`.
 final class AwsAlbTargetGroup extends Resource {
-  static const String tfType = 'aws_alb_target_group';
-
   AwsAlbTargetGroup(
     super.localName, {
     TfArg<bool>? connectionTermination,
@@ -566,6 +564,8 @@ final class AwsAlbTargetGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_alb_target_group';
 
   @override
   Set<String> get sensitiveFields => _awsAlbTargetGroupSensitive;

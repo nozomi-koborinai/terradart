@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../api_shield/cloudflare_api_shield_schema_validation_settings.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -15,9 +16,6 @@ const Set<String> _cloudflareApiShieldSchemaValidationSettingsSensitive =
 /// - `Account API Gateway` - `Account API Gateway Read` - `Domain API Gateway`
 /// - `Domain API Gateway Read`
 final class DataCloudflareApiShieldSchemaValidationSettings extends Data {
-  static const String tfType =
-      'cloudflare_api_shield_schema_validation_settings';
-
   DataCloudflareApiShieldSchemaValidationSettings(
     super.localName, {
     RefTo<CloudflareZone>? zoneId,
@@ -29,6 +27,9 @@ final class DataCloudflareApiShieldSchemaValidationSettings extends Data {
          argMap: {'zone_id': ?zoneId?.encodeAs('id')},
        );
 
+  static const String tfType =
+      'cloudflare_api_shield_schema_validation_settings';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareApiShieldSchemaValidationSettingsSensitive;
@@ -36,7 +37,7 @@ final class DataCloudflareApiShieldSchemaValidationSettings extends Data {
   /// A reference to the `cloudflare_api_shield_schema_validation_settings` this data source reads, for
   /// arguments typed `RefTo<CloudflareApiShieldSchemaValidationSettings>`.
   RefTo<CloudflareApiShieldSchemaValidationSettings> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareApiShieldSchemaValidationSettings>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

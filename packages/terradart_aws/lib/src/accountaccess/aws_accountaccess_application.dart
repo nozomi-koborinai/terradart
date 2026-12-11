@@ -35,8 +35,6 @@ final class AccountaccessApplicationIdentityCenter {
 
 /// Factory wrapper for `aws_accountaccess_application`.
 final class AwsAccountaccessApplication extends Resource {
-  static const String tfType = 'aws_accountaccess_application';
-
   AwsAccountaccessApplication(
     super.localName, {
     TfArg<String>? region,
@@ -57,6 +55,8 @@ final class AwsAccountaccessApplication extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_accountaccess_application';
 
   @override
   Set<String> get sensitiveFields => _awsAccountaccessApplicationSensitive;

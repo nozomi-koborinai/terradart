@@ -7,8 +7,6 @@ const Set<String> _awsVpcEndpointServiceAllowedPrincipalSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpc_endpoint_service_allowed_principal`.
 final class AwsVpcEndpointServiceAllowedPrincipal extends Resource {
-  static const String tfType = 'aws_vpc_endpoint_service_allowed_principal';
-
   AwsVpcEndpointServiceAllowedPrincipal(
     super.localName, {
     required TfArg<String> principalArn,
@@ -26,6 +24,8 @@ final class AwsVpcEndpointServiceAllowedPrincipal extends Resource {
            'vpc_endpoint_service_id': vpcEndpointServiceId,
          },
        );
+
+  static const String tfType = 'aws_vpc_endpoint_service_allowed_principal';
 
   @override
   Set<String> get sensitiveFields =>

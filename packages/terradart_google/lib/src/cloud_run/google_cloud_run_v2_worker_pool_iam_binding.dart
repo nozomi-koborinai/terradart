@@ -42,8 +42,6 @@ final class CloudRunV2WorkerPoolIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleCloudRunV2WorkerPoolIamMember] for additive grants.
 final class GoogleCloudRunV2WorkerPoolIamBinding extends Resource {
-  static const String tfType = 'google_cloud_run_v2_worker_pool_iam_binding';
-
   GoogleCloudRunV2WorkerPoolIamBinding(
     super.localName, {
     required RefTo<GoogleCloudRunV2WorkerPool> workerPool,
@@ -68,6 +66,8 @@ final class GoogleCloudRunV2WorkerPoolIamBinding extends Resource {
            'project': ?(project ?? workerPool.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_cloud_run_v2_worker_pool_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

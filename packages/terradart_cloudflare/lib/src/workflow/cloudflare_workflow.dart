@@ -86,8 +86,6 @@ final class WorkflowSchedules {
 /// - `Workers Editor` - `Workers Metadata Read-Only` - `Workers Scripts Read` -
 /// `Workers Scripts Write` - `Workers Tail Read`
 final class CloudflareWorkflow extends Resource {
-  static const String tfType = 'cloudflare_workflow';
-
   CloudflareWorkflow(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -122,6 +120,8 @@ final class CloudflareWorkflow extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'cloudflare_workflow';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWorkflowSensitive;

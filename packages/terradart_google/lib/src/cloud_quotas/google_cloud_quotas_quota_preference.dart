@@ -73,8 +73,6 @@ final class CloudQuotasQuotaPreferenceQuotaConfig {
 /// so apply-smoke would strand it forever (`never_apply`). Ships without
 /// a quickstart (`tool/example_debt.yaml`).
 final class GoogleCloudQuotasQuotaPreference extends Resource {
-  static const String tfType = 'google_cloud_quotas_quota_preference';
-
   GoogleCloudQuotasQuotaPreference(
     super.localName, {
     TfArg<String>? parent,
@@ -104,6 +102,8 @@ final class GoogleCloudQuotasQuotaPreference extends Resource {
            'ignore_safety_checks': ?ignoreSafetyChecks,
          },
        );
+
+  static const String tfType = 'google_cloud_quotas_quota_preference';
 
   @override
   Set<String> get sensitiveFields => _googleCloudQuotasQuotaPreferenceSensitive;

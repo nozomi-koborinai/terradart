@@ -11,8 +11,6 @@ const Set<String> _googleFirebaseAppCheckRecaptchaV3ConfigSensitive = <String>{
 ///
 /// An app's reCAPTCHA V3 configuration object.
 final class GoogleFirebaseAppCheckRecaptchaV3Config extends Resource {
-  static const String tfType = 'google_firebase_app_check_recaptcha_v3_config';
-
   GoogleFirebaseAppCheckRecaptchaV3Config(
     super.localName, {
     required TfArg<String> appId,
@@ -32,6 +30,8 @@ final class GoogleFirebaseAppCheckRecaptchaV3Config extends Resource {
            'token_ttl': ?tokenTtl,
          },
        );
+
+  static const String tfType = 'google_firebase_app_check_recaptcha_v3_config';
 
   @override
   Set<String> get sensitiveFields =>

@@ -29,8 +29,6 @@ final class DnsMxRecord {
 ///
 /// Enables you to manage DNS MX Records within Azure DNS.
 final class AzurermDnsMxRecord extends Resource {
-  static const String tfType = 'azurerm_dns_mx_record';
-
   AzurermDnsMxRecord(
     super.localName, {
     TfArg<String>? name,
@@ -54,6 +52,8 @@ final class AzurermDnsMxRecord extends Resource {
            'record': TfArg.literal([for (final e in record) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_dns_mx_record';
 
   @override
   Set<String> get sensitiveFields => _azurermDnsMxRecordSensitive;

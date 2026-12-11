@@ -52,8 +52,6 @@ final class EdgecontainerNodePoolNodeConfig {
 /// apply. [cluster] is the parent cluster name; [nodeLocation] is a GDCE
 /// zone (e.g. `us-central1-edge-customer-a`).
 final class GoogleEdgecontainerNodePool extends Resource {
-  static const String tfType = 'google_edgecontainer_node_pool';
-
   GoogleEdgecontainerNodePool(
     super.localName, {
     required TfArg<String> name,
@@ -91,6 +89,8 @@ final class GoogleEdgecontainerNodePool extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_edgecontainer_node_pool';
 
   @override
   Set<String> get sensitiveFields => _googleEdgecontainerNodePoolSensitive;

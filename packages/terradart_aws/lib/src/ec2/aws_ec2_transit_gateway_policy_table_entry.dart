@@ -61,8 +61,6 @@ final class Ec2TransitGatewayPolicyTableEntryMetadata {
 
 /// Factory wrapper for `aws_ec2_transit_gateway_policy_table_entry`.
 final class AwsEc2TransitGatewayPolicyTableEntry extends Resource {
-  static const String tfType = 'aws_ec2_transit_gateway_policy_table_entry';
-
   AwsEc2TransitGatewayPolicyTableEntry(
     super.localName, {
     required TfArg<String> policyRuleNumber,
@@ -87,6 +85,8 @@ final class AwsEc2TransitGatewayPolicyTableEntry extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_ec2_transit_gateway_policy_table_entry';
 
   @override
   Set<String> get sensitiveFields =>

@@ -29,8 +29,6 @@ extension type const Ec2ImageBlockPublicAccessState._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ec2_image_block_public_access`.
 final class AwsEc2ImageBlockPublicAccess extends Resource {
-  static const String tfType = 'aws_ec2_image_block_public_access';
-
   AwsEc2ImageBlockPublicAccess(
     super.localName, {
     TfArg<String>? region,
@@ -43,6 +41,8 @@ final class AwsEc2ImageBlockPublicAccess extends Resource {
          terraformType: tfType,
          argMap: {'region': ?region, 'state': state},
        );
+
+  static const String tfType = 'aws_ec2_image_block_public_access';
 
   @override
   Set<String> get sensitiveFields => _awsEc2ImageBlockPublicAccessSensitive;

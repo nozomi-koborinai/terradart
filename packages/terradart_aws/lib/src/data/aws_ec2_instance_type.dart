@@ -7,8 +7,6 @@ const Set<String> _awsEc2InstanceTypeSensitive = <String>{};
 
 /// Factory wrapper for `aws_ec2_instance_type`.
 final class DataAwsEc2InstanceType extends Data {
-  static const String tfType = 'aws_ec2_instance_type';
-
   DataAwsEc2InstanceType(
     super.localName, {
     required TfArg<String> instanceType,
@@ -20,6 +18,8 @@ final class DataAwsEc2InstanceType extends Data {
          terraformType: tfType,
          argMap: {'instance_type': instanceType, 'region': ?region},
        );
+
+  static const String tfType = 'aws_ec2_instance_type';
 
   @override
   Set<String> get sensitiveFields => _awsEc2InstanceTypeSensitive;

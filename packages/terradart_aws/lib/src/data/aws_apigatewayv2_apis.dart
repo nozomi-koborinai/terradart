@@ -7,8 +7,6 @@ const Set<String> _awsApigatewayv2ApisSensitive = <String>{};
 
 /// Factory wrapper for `aws_apigatewayv2_apis`.
 final class DataAwsApigatewayv2Apis extends Data {
-  static const String tfType = 'aws_apigatewayv2_apis';
-
   DataAwsApigatewayv2Apis(
     super.localName, {
     TfArg<String>? name,
@@ -27,6 +25,8 @@ final class DataAwsApigatewayv2Apis extends Data {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_apigatewayv2_apis';
 
   @override
   Set<String> get sensitiveFields => _awsApigatewayv2ApisSensitive;

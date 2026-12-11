@@ -12,8 +12,6 @@ const Set<String> _googleDataprocJobIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleDataprocJobIamMember] for single-principal grants.
 final class GoogleDataprocJobIamPolicy extends Resource {
-  static const String tfType = 'google_dataproc_job_iam_policy';
-
   GoogleDataprocJobIamPolicy(
     super.localName, {
     required TfArg<String> jobId,
@@ -33,6 +31,8 @@ final class GoogleDataprocJobIamPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataproc_job_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleDataprocJobIamPolicySensitive;

@@ -1049,8 +1049,6 @@ extension type const DmsEndpointEncryptionMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_dms_endpoint`.
 final class AwsDmsEndpoint extends Resource {
-  static const String tfType = 'aws_dms_endpoint';
-
   AwsDmsEndpoint(
     super.localName, {
     TfArg<String>? certificateArn,
@@ -1127,6 +1125,8 @@ final class AwsDmsEndpoint extends Resource {
              'redshift_settings': TfArg.literal(redshiftSettings.encode()),
          },
        );
+
+  static const String tfType = 'aws_dms_endpoint';
 
   @override
   Set<String> get sensitiveFields => _awsDmsEndpointSensitive;

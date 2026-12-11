@@ -179,8 +179,6 @@ final class ResiliencehubResiliencyPolicySoftware {
 
 /// Factory wrapper for `aws_resiliencehub_resiliency_policy`.
 final class AwsResiliencehubResiliencyPolicy extends Resource {
-  static const String tfType = 'aws_resiliencehub_resiliency_policy';
-
   AwsResiliencehubResiliencyPolicy(
     super.localName, {
     ResiliencehubResiliencyPolicyDataLocationConstraint? dataLocationConstraint,
@@ -207,6 +205,8 @@ final class AwsResiliencehubResiliencyPolicy extends Resource {
              'policy': TfArg.literal([for (final e in policy) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_resiliencehub_resiliency_policy';
 
   @override
   Set<String> get sensitiveFields => _awsResiliencehubResiliencyPolicySensitive;

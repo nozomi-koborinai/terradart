@@ -7,8 +7,6 @@ const Set<String> _awsServiceDiscoveryDnsNamespaceSensitive = <String>{};
 
 /// Factory wrapper for `aws_service_discovery_dns_namespace`.
 final class DataAwsServiceDiscoveryDnsNamespace extends Data {
-  static const String tfType = 'aws_service_discovery_dns_namespace';
-
   DataAwsServiceDiscoveryDnsNamespace(
     super.localName, {
     required TfArg<String> name,
@@ -22,6 +20,8 @@ final class DataAwsServiceDiscoveryDnsNamespace extends Data {
          terraformType: tfType,
          argMap: {'name': name, 'region': ?region, 'tags': ?tags, 'type': type},
        );
+
+  static const String tfType = 'aws_service_discovery_dns_namespace';
 
   @override
   Set<String> get sensitiveFields => _awsServiceDiscoveryDnsNamespaceSensitive;

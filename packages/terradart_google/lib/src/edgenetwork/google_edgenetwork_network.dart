@@ -20,8 +20,6 @@ const Set<String> _googleEdgenetworkNetworkSensitive = <String>{};
 /// Enable `edgenetwork.googleapis.com` via [GoogleProjectService] before
 /// apply. [zone] is a GDCE zone (e.g. `us-central1-edge-customer-a`).
 final class GoogleEdgenetworkNetwork extends Resource {
-  static const String tfType = 'google_edgenetwork_network';
-
   GoogleEdgenetworkNetwork(
     super.localName, {
     required TfArg<String> networkId,
@@ -49,6 +47,8 @@ final class GoogleEdgenetworkNetwork extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_edgenetwork_network';
 
   @override
   Set<String> get sensitiveFields => _googleEdgenetworkNetworkSensitive;

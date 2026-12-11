@@ -7,8 +7,6 @@ const Set<String> _awsDxConnectionConfirmationSensitive = <String>{};
 
 /// Factory wrapper for `aws_dx_connection_confirmation`.
 final class AwsDxConnectionConfirmation extends Resource {
-  static const String tfType = 'aws_dx_connection_confirmation';
-
   AwsDxConnectionConfirmation(
     super.localName, {
     required TfArg<String> connectionId,
@@ -21,6 +19,8 @@ final class AwsDxConnectionConfirmation extends Resource {
          terraformType: tfType,
          argMap: {'connection_id': connectionId, 'region': ?region},
        );
+
+  static const String tfType = 'aws_dx_connection_confirmation';
 
   @override
   Set<String> get sensitiveFields => _awsDxConnectionConfirmationSensitive;

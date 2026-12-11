@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../connect/aws_connect_lambda_function_association.dart';
 import '../lambda/aws_lambda_function.dart' show AwsLambdaFunction;
 
@@ -9,8 +10,6 @@ const Set<String> _awsConnectLambdaFunctionAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_connect_lambda_function_association`.
 final class DataAwsConnectLambdaFunctionAssociation extends Data {
-  static const String tfType = 'aws_connect_lambda_function_association';
-
   DataAwsConnectLambdaFunctionAssociation(
     super.localName, {
     required RefTo<AwsLambdaFunction> functionArn,
@@ -28,6 +27,8 @@ final class DataAwsConnectLambdaFunctionAssociation extends Data {
          },
        );
 
+  static const String tfType = 'aws_connect_lambda_function_association';
+
   @override
   Set<String> get sensitiveFields =>
       _awsConnectLambdaFunctionAssociationSensitive;
@@ -35,7 +36,7 @@ final class DataAwsConnectLambdaFunctionAssociation extends Data {
   /// A reference to the `aws_connect_lambda_function_association` this data source reads, for
   /// arguments typed `RefTo<AwsConnectLambdaFunctionAssociation>`.
   RefTo<AwsConnectLambdaFunctionAssociation> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsConnectLambdaFunctionAssociation>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

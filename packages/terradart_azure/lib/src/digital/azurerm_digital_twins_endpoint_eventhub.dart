@@ -13,8 +13,6 @@ const Set<String> _azurermDigitalTwinsEndpointEventhubSensitive = <String>{
 ///
 /// Manages a Digital Twins Event Hub Endpoint.
 final class AzurermDigitalTwinsEndpointEventhub extends Resource {
-  static const String tfType = 'azurerm_digital_twins_endpoint_eventhub';
-
   AzurermDigitalTwinsEndpointEventhub(
     super.localName, {
     Sensitive<String>? deadLetterStorageSecret,
@@ -38,6 +36,8 @@ final class AzurermDigitalTwinsEndpointEventhub extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType = 'azurerm_digital_twins_endpoint_eventhub';
 
   @override
   Set<String> get sensitiveFields =>

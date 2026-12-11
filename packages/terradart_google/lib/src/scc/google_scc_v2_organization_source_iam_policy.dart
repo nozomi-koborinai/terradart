@@ -15,8 +15,6 @@ const Set<String> _googleSccV2OrganizationSourceIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleSccV2OrganizationSourceIamMember] for single-principal grants.
 final class GoogleSccV2OrganizationSourceIamPolicy extends Resource {
-  static const String tfType = 'google_scc_v2_organization_source_iam_policy';
-
   GoogleSccV2OrganizationSourceIamPolicy(
     super.localName, {
     required RefTo<GoogleSccV2OrganizationSource> source,
@@ -34,6 +32,8 @@ final class GoogleSccV2OrganizationSourceIamPolicy extends Resource {
            'policy_data': policyData,
          },
        );
+
+  static const String tfType = 'google_scc_v2_organization_source_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

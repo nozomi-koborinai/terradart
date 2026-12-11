@@ -73,9 +73,6 @@ final class GlobalacceleratorCustomRoutingEndpointGroupEndpointConfiguration {
 
 /// Factory wrapper for `aws_globalaccelerator_custom_routing_endpoint_group`.
 final class AwsGlobalacceleratorCustomRoutingEndpointGroup extends Resource {
-  static const String tfType =
-      'aws_globalaccelerator_custom_routing_endpoint_group';
-
   AwsGlobalacceleratorCustomRoutingEndpointGroup(
     super.localName, {
     TfArg<String>? endpointGroupRegion,
@@ -104,6 +101,9 @@ final class AwsGlobalacceleratorCustomRoutingEndpointGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType =
+      'aws_globalaccelerator_custom_routing_endpoint_group';
 
   @override
   Set<String> get sensitiveFields =>

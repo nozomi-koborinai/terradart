@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloudwatch/aws_cloudwatch_event_connection.dart';
 
 /// Sensitive field paths for `aws_cloudwatch_event_connection`.
@@ -8,8 +9,6 @@ const Set<String> _awsCloudwatchEventConnectionSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudwatch_event_connection`.
 final class DataAwsCloudwatchEventConnection extends Data {
-  static const String tfType = 'aws_cloudwatch_event_connection';
-
   DataAwsCloudwatchEventConnection(
     super.localName, {
     required TfArg<String> name,
@@ -19,13 +18,15 @@ final class DataAwsCloudwatchEventConnection extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name, 'region': ?region});
 
+  static const String tfType = 'aws_cloudwatch_event_connection';
+
   @override
   Set<String> get sensitiveFields => _awsCloudwatchEventConnectionSensitive;
 
   /// A reference to the `aws_cloudwatch_event_connection` this data source reads, for
   /// arguments typed `RefTo<AwsCloudwatchEventConnection>`.
   RefTo<AwsCloudwatchEventConnection> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsCloudwatchEventConnection>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

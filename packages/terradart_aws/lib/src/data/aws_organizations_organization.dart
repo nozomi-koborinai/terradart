@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../organizations/aws_organizations_organization.dart';
 
 /// Sensitive field paths for `aws_organizations_organization`.
@@ -8,8 +9,6 @@ const Set<String> _awsOrganizationsOrganizationSensitive = <String>{};
 
 /// Factory wrapper for `aws_organizations_organization`.
 final class DataAwsOrganizationsOrganization extends Data {
-  static const String tfType = 'aws_organizations_organization';
-
   DataAwsOrganizationsOrganization(
     super.localName, {
     TfArg<bool>? returnOrganizationOnly,
@@ -21,13 +20,15 @@ final class DataAwsOrganizationsOrganization extends Data {
          argMap: {'return_organization_only': ?returnOrganizationOnly},
        );
 
+  static const String tfType = 'aws_organizations_organization';
+
   @override
   Set<String> get sensitiveFields => _awsOrganizationsOrganizationSensitive;
 
   /// A reference to the `aws_organizations_organization` this data source reads, for
   /// arguments typed `RefTo<AwsOrganizationsOrganization>`.
   RefTo<AwsOrganizationsOrganization> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsOrganizationsOrganization>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

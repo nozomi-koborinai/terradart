@@ -89,8 +89,6 @@ extension type const SentinelAlertRuleFusionSeveritiesAllowed._(TfArg<String> _)
 ///
 /// Manages a Sentinel Fusion Alert Rule.
 final class AzurermSentinelAlertRuleFusion extends Resource {
-  static const String tfType = 'azurerm_sentinel_alert_rule_fusion';
-
   AzurermSentinelAlertRuleFusion(
     super.localName, {
     required TfArg<String> alertRuleTemplateGuid,
@@ -111,6 +109,8 @@ final class AzurermSentinelAlertRuleFusion extends Resource {
              'source': TfArg.literal([for (final e in source) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_sentinel_alert_rule_fusion';
 
   @override
   Set<String> get sensitiveFields => _azurermSentinelAlertRuleFusionSensitive;

@@ -15,8 +15,6 @@ const Set<String> _azurermSiteRecoveryProtectionContainerSensitive = <String>{};
 /// VM. To replicate a VM, a container must exist in both the source and target
 /// Azure regions.
 final class AzurermSiteRecoveryProtectionContainer extends Resource {
-  static const String tfType = 'azurerm_site_recovery_protection_container';
-
   AzurermSiteRecoveryProtectionContainer(
     super.localName, {
     required TfArg<String> name,
@@ -36,6 +34,8 @@ final class AzurermSiteRecoveryProtectionContainer extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_site_recovery_protection_container';
 
   @override
   Set<String> get sensitiveFields =>

@@ -7,8 +7,6 @@ const Set<String> _awsPaymentcryptographyKeyAliasSensitive = <String>{};
 
 /// Factory wrapper for `aws_paymentcryptography_key_alias`.
 final class AwsPaymentcryptographyKeyAlias extends Resource {
-  static const String tfType = 'aws_paymentcryptography_key_alias';
-
   AwsPaymentcryptographyKeyAlias(
     super.localName, {
     required TfArg<String> aliasName,
@@ -26,6 +24,8 @@ final class AwsPaymentcryptographyKeyAlias extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_paymentcryptography_key_alias';
 
   @override
   Set<String> get sensitiveFields => _awsPaymentcryptographyKeyAliasSensitive;

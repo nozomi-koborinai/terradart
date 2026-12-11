@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../waf/appwrite_waf_rule.dart';
+
 import '../project/appwrite_project.dart' show AppwriteProject;
+import '../waf/appwrite_waf_rule.dart';
 
 /// Sensitive field paths for `appwrite_waf_rule`.
 const Set<String> _appwriteWafRuleSensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _appwriteWafRuleSensitive = <String>{};
 /// Fetches a web application firewall (WAF) rule on an Appwrite Cloud project
 /// by ID.
 final class DataAppwriteWafRule extends Data {
-  static const String tfType = 'appwrite_waf_rule';
-
   DataAppwriteWafRule(
     super.localName, {
     required TfArg<String> id,
@@ -26,13 +25,14 @@ final class DataAppwriteWafRule extends Data {
          argMap: {'id': id, 'project_id': ?projectId?.encodeAs('id')},
        );
 
+  static const String tfType = 'appwrite_waf_rule';
+
   @override
   Set<String> get sensitiveFields => _appwriteWafRuleSensitive;
 
   /// A reference to the `appwrite_waf_rule` this data source reads, for
   /// arguments typed `RefTo<AppwriteWafRule>`.
-  RefTo<AppwriteWafRule> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AppwriteWafRule> get ref => refAs<AppwriteWafRule>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

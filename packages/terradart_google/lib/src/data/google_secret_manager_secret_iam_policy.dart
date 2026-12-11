@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../secret_manager/google_secret_manager_secret_iam_policy.dart';
 
 /// Sensitive field paths for `google_secret_manager_secret_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleSecretManagerSecretIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleSecretManagerSecretIamPolicy extends Data {
-  static const String tfType = 'google_secret_manager_secret_iam_policy';
-
   DataGoogleSecretManagerSecretIamPolicy(
     super.localName, {
     TfArg<String>? project,
@@ -25,6 +24,8 @@ final class DataGoogleSecretManagerSecretIamPolicy extends Data {
          argMap: {'project': ?project, 'secret_id': secretId},
        );
 
+  static const String tfType = 'google_secret_manager_secret_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleSecretManagerSecretIamPolicySensitive;
@@ -32,7 +33,7 @@ final class DataGoogleSecretManagerSecretIamPolicy extends Data {
   /// A reference to the `google_secret_manager_secret_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleSecretManagerSecretIamPolicy>`.
   RefTo<GoogleSecretManagerSecretIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleSecretManagerSecretIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

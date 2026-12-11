@@ -900,9 +900,6 @@ final class DataFactoryIntegrationRuntimeAzureSsisNetworkVnetId
 ///
 /// Manages a Data Factory Azure-SSIS Integration Runtime.
 final class AzurermDataFactoryIntegrationRuntimeAzureSsis extends Resource {
-  static const String tfType =
-      'azurerm_data_factory_integration_runtime_azure_ssis';
-
   AzurermDataFactoryIntegrationRuntimeAzureSsis(
     super.localName, {
     TfArg<String>? credentialName,
@@ -969,6 +966,9 @@ final class AzurermDataFactoryIntegrationRuntimeAzureSsis extends Resource {
              'vnet_integration': TfArg.literal(vnetIntegration.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_data_factory_integration_runtime_azure_ssis';
 
   @override
   Set<String> get sensitiveFields =>

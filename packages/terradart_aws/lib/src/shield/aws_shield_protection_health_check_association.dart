@@ -8,8 +8,6 @@ const Set<String> _awsShieldProtectionHealthCheckAssociationSensitive =
 
 /// Factory wrapper for `aws_shield_protection_health_check_association`.
 final class AwsShieldProtectionHealthCheckAssociation extends Resource {
-  static const String tfType = 'aws_shield_protection_health_check_association';
-
   AwsShieldProtectionHealthCheckAssociation(
     super.localName, {
     required TfArg<String> healthCheckArn,
@@ -25,6 +23,8 @@ final class AwsShieldProtectionHealthCheckAssociation extends Resource {
            'shield_protection_id': shieldProtectionId,
          },
        );
+
+  static const String tfType = 'aws_shield_protection_health_check_association';
 
   @override
   Set<String> get sensitiveFields =>

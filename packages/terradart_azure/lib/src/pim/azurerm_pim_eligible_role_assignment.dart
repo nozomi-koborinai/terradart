@@ -143,8 +143,6 @@ final class PimEligibleRoleAssignmentTicket {
 
 /// Factory wrapper for `azurerm_pim_eligible_role_assignment`.
 final class AzurermPimEligibleRoleAssignment extends Resource {
-  static const String tfType = 'azurerm_pim_eligible_role_assignment';
-
   AzurermPimEligibleRoleAssignment(
     super.localName, {
     TfArg<String>? condition,
@@ -172,6 +170,8 @@ final class AzurermPimEligibleRoleAssignment extends Resource {
            if (ticket != null) 'ticket': TfArg.literal(ticket.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_pim_eligible_role_assignment';
 
   @override
   Set<String> get sensitiveFields => _azurermPimEligibleRoleAssignmentSensitive;

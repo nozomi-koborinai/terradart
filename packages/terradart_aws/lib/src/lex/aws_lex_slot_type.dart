@@ -47,8 +47,6 @@ final class LexSlotTypeEnumerationValue {
 
 /// Factory wrapper for `aws_lex_slot_type`.
 final class AwsLexSlotType extends Resource {
-  static const String tfType = 'aws_lex_slot_type';
-
   AwsLexSlotType(
     super.localName, {
     TfArg<bool>? createVersion,
@@ -74,6 +72,8 @@ final class AwsLexSlotType extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'aws_lex_slot_type';
 
   @override
   Set<String> get sensitiveFields => _awsLexSlotTypeSensitive;

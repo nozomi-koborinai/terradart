@@ -10,8 +10,6 @@ const Set<String> _awsApprunnerVpcConnectorSensitive = <String>{};
 
 /// Factory wrapper for `aws_apprunner_vpc_connector`.
 final class AwsApprunnerVpcConnector extends Resource {
-  static const String tfType = 'aws_apprunner_vpc_connector';
-
   AwsApprunnerVpcConnector(
     super.localName, {
     TfArg<String>? region,
@@ -33,6 +31,8 @@ final class AwsApprunnerVpcConnector extends Resource {
            'vpc_connector_name': vpcConnectorName,
          },
        );
+
+  static const String tfType = 'aws_apprunner_vpc_connector';
 
   @override
   Set<String> get sensitiveFields => _awsApprunnerVpcConnectorSensitive;

@@ -83,8 +83,6 @@ final class DnsCnameRecordTargetResourceId extends DnsCnameRecordTarget {
 ///
 /// Enables you to manage DNS CNAME Records within Azure DNS.
 final class AzurermDnsCnameRecord extends Resource {
-  static const String tfType = 'azurerm_dns_cname_record';
-
   AzurermDnsCnameRecord(
     super.localName, {
     required TfArg<String> name,
@@ -108,6 +106,8 @@ final class AzurermDnsCnameRecord extends Resource {
            'zone_name': zoneName,
          },
        );
+
+  static const String tfType = 'azurerm_dns_cname_record';
 
   @override
   Set<String> get sensitiveFields => _azurermDnsCnameRecordSensitive;

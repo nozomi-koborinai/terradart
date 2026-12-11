@@ -110,8 +110,6 @@ final class NetappSnapshotPolicyWeeklySchedule {
 
 /// Factory wrapper for `azurerm_netapp_snapshot_policy`.
 final class AzurermNetappSnapshotPolicy extends Resource {
-  static const String tfType = 'azurerm_netapp_snapshot_policy';
-
   AzurermNetappSnapshotPolicy(
     super.localName, {
     required TfArg<String> accountName,
@@ -147,6 +145,8 @@ final class AzurermNetappSnapshotPolicy extends Resource {
              'weekly_schedule': TfArg.literal(weeklySchedule.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_netapp_snapshot_policy';
 
   @override
   Set<String> get sensitiveFields => _azurermNetappSnapshotPolicySensitive;

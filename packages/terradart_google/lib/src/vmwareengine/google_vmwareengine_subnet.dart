@@ -25,8 +25,6 @@ const Set<String> _googleVmwareengineSubnetSensitive = <String>{};
 /// Enable `vmwareengine.googleapis.com` via [GoogleProjectService] before
 /// apply.
 final class GoogleVmwareengineSubnet extends Resource {
-  static const String tfType = 'google_vmwareengine_subnet';
-
   GoogleVmwareengineSubnet(
     super.localName, {
     required TfArg<String> name,
@@ -40,6 +38,8 @@ final class GoogleVmwareengineSubnet extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'parent': parent, 'ip_cidr_range': ipCidrRange},
        );
+
+  static const String tfType = 'google_vmwareengine_subnet';
 
   @override
   Set<String> get sensitiveFields => _googleVmwareengineSubnetSensitive;

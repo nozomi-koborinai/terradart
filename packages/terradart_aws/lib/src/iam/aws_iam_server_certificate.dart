@@ -75,8 +75,6 @@ final class IamServerCertificateNamePrefix extends IamServerCertificateName {
 
 /// Factory wrapper for `aws_iam_server_certificate`.
 final class AwsIamServerCertificate extends Resource {
-  static const String tfType = 'aws_iam_server_certificate';
-
   AwsIamServerCertificate(
     super.localName, {
     required TfArg<String> certificateBody,
@@ -100,6 +98,8 @@ final class AwsIamServerCertificate extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_iam_server_certificate';
 
   @override
   Set<String> get sensitiveFields => _awsIamServerCertificateSensitive;

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_route_table.dart';
 import '../ec2/aws_subnet.dart' show AwsSubnet;
 import '../ec2/aws_vpc.dart' show AwsVpc;
@@ -28,8 +29,6 @@ final class DataRouteTableFilter {
 
 /// Factory wrapper for `aws_route_table`.
 final class DataAwsRouteTable extends Data {
-  static const String tfType = 'aws_route_table';
-
   DataAwsRouteTable(
     super.localName, {
     TfArg<String>? gatewayId,
@@ -56,13 +55,14 @@ final class DataAwsRouteTable extends Data {
          },
        );
 
+  static const String tfType = 'aws_route_table';
+
   @override
   Set<String> get sensitiveFields => _awsRouteTableSensitive;
 
   /// A reference to the `aws_route_table` this data source reads, for
   /// arguments typed `RefTo<AwsRouteTable>`.
-  RefTo<AwsRouteTable> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsRouteTable> get ref => refAs<AwsRouteTable>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -2073,8 +2073,6 @@ final class FunctionAppFlexConsumptionStickySettings {
 
 /// Factory wrapper for `azurerm_function_app_flex_consumption`.
 final class AzurermFunctionAppFlexConsumption extends Resource {
-  static const String tfType = 'azurerm_function_app_flex_consumption';
-
   AzurermFunctionAppFlexConsumption(
     super.localName, {
     TfArg<Map<String, String>>? appSettings,
@@ -2163,6 +2161,8 @@ final class AzurermFunctionAppFlexConsumption extends Resource {
              'sticky_settings': TfArg.literal(stickySettings.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_function_app_flex_consumption';
 
   @override
   Set<String> get sensitiveFields =>

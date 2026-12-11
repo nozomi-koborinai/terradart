@@ -34,8 +34,6 @@ final class AppintegrationsDataIntegrationScheduleConfig {
 
 /// Factory wrapper for `aws_appintegrations_data_integration`.
 final class AwsAppintegrationsDataIntegration extends Resource {
-  static const String tfType = 'aws_appintegrations_data_integration';
-
   AwsAppintegrationsDataIntegration(
     super.localName, {
     TfArg<String>? description,
@@ -61,6 +59,8 @@ final class AwsAppintegrationsDataIntegration extends Resource {
            'schedule_config': TfArg.literal(scheduleConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_appintegrations_data_integration';
 
   @override
   Set<String> get sensitiveFields =>

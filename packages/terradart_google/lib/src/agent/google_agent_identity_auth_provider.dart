@@ -559,8 +559,6 @@ final class AgentIdentityAuthProviderIdTokenInput {
 /// `terradart-validate` (Agent Identity scaffolding). **Never** wire into
 /// apply-smoke.
 final class GoogleAgentIdentityAuthProvider extends Resource {
-  static const String tfType = 'google_agent_identity_auth_provider';
-
   GoogleAgentIdentityAuthProvider(
     super.localName, {
     required TfArg<String> location,
@@ -594,6 +592,8 @@ final class GoogleAgentIdentityAuthProvider extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_agent_identity_auth_provider';
 
   @override
   Set<String> get sensitiveFields => _googleAgentIdentityAuthProviderSensitive;

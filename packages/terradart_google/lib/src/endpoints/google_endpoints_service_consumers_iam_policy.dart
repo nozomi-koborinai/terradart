@@ -13,8 +13,6 @@ const Set<String> _googleEndpointsServiceConsumersIamPolicySensitive =
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleEndpointsServiceConsumersIamMember] for single-principal grants.
 final class GoogleEndpointsServiceConsumersIamPolicy extends Resource {
-  static const String tfType = 'google_endpoints_service_consumers_iam_policy';
-
   GoogleEndpointsServiceConsumersIamPolicy(
     super.localName, {
     required TfArg<String> serviceName,
@@ -32,6 +30,8 @@ final class GoogleEndpointsServiceConsumersIamPolicy extends Resource {
            'policy_data': policyData,
          },
        );
+
+  static const String tfType = 'google_endpoints_service_consumers_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

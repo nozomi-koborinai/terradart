@@ -7,8 +7,6 @@ const Set<String> _awsCloudfrontKeyGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudfront_key_group`.
 final class AwsCloudfrontKeyGroup extends Resource {
-  static const String tfType = 'aws_cloudfront_key_group';
-
   AwsCloudfrontKeyGroup(
     super.localName, {
     TfArg<String>? comment,
@@ -22,6 +20,8 @@ final class AwsCloudfrontKeyGroup extends Resource {
          terraformType: tfType,
          argMap: {'comment': ?comment, 'items': items, 'name': name},
        );
+
+  static const String tfType = 'aws_cloudfront_key_group';
 
   @override
   Set<String> get sensitiveFields => _awsCloudfrontKeyGroupSensitive;

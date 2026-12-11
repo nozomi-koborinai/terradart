@@ -16,8 +16,6 @@ const Set<String> _googleServiceDirectoryNamespaceIamPolicySensitive =
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleServiceDirectoryNamespaceIamMember] for single-principal grants.
 final class GoogleServiceDirectoryNamespaceIamPolicy extends Resource {
-  static const String tfType = 'google_service_directory_namespace_iam_policy';
-
   GoogleServiceDirectoryNamespaceIamPolicy(
     super.localName, {
     required RefTo<GoogleServiceDirectoryNamespace> namespace,
@@ -30,6 +28,8 @@ final class GoogleServiceDirectoryNamespaceIamPolicy extends Resource {
          terraformType: tfType,
          argMap: {'name': namespace.encodeAs('id'), 'policy_data': policyData},
        );
+
+  static const String tfType = 'google_service_directory_namespace_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

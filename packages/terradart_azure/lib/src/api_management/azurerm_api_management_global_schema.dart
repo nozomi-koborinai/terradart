@@ -26,8 +26,6 @@ extension type const ApiManagementGlobalSchemaType._(TfArg<String> _)
 ///
 /// Manages a Global Schema within an API Management Service.
 final class AzurermApiManagementGlobalSchema extends Resource {
-  static const String tfType = 'azurerm_api_management_global_schema';
-
   AzurermApiManagementGlobalSchema(
     super.localName, {
     required TfArg<String> apiManagementName,
@@ -51,6 +49,8 @@ final class AzurermApiManagementGlobalSchema extends Resource {
            'value': value,
          },
        );
+
+  static const String tfType = 'azurerm_api_management_global_schema';
 
   @override
   Set<String> get sensitiveFields => _azurermApiManagementGlobalSchemaSensitive;

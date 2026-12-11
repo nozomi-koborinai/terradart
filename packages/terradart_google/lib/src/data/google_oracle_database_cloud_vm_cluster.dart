@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../oracle/google_oracle_database_cloud_vm_cluster.dart';
 
 /// Sensitive field paths for `google_oracle_database_cloud_vm_cluster`.
@@ -11,8 +12,6 @@ const Set<String> _googleOracleDatabaseCloudVmClusterSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleOracleDatabaseCloudVmCluster extends Data {
-  static const String tfType = 'google_oracle_database_cloud_vm_cluster';
-
   DataGoogleOracleDatabaseCloudVmCluster(
     super.localName, {
     required TfArg<String> cloudVmClusterId,
@@ -30,6 +29,8 @@ final class DataGoogleOracleDatabaseCloudVmCluster extends Data {
          },
        );
 
+  static const String tfType = 'google_oracle_database_cloud_vm_cluster';
+
   @override
   Set<String> get sensitiveFields =>
       _googleOracleDatabaseCloudVmClusterSensitive;
@@ -37,7 +38,7 @@ final class DataGoogleOracleDatabaseCloudVmCluster extends Data {
   /// A reference to the `google_oracle_database_cloud_vm_cluster` this data source reads, for
   /// arguments typed `RefTo<GoogleOracleDatabaseCloudVmCluster>`.
   RefTo<GoogleOracleDatabaseCloudVmCluster> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleOracleDatabaseCloudVmCluster>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

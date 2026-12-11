@@ -7,8 +7,6 @@ const Set<String> _awsOamSinkPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_oam_sink_policy`.
 final class AwsOamSinkPolicy extends Resource {
-  static const String tfType = 'aws_oam_sink_policy';
-
   AwsOamSinkPolicy(
     super.localName, {
     required TfArg<String> policy,
@@ -26,6 +24,8 @@ final class AwsOamSinkPolicy extends Resource {
            'sink_identifier': sinkIdentifier,
          },
        );
+
+  static const String tfType = 'aws_oam_sink_policy';
 
   @override
   Set<String> get sensitiveFields => _awsOamSinkPolicySensitive;

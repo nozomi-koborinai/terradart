@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/pinpointsmsvoicev2/aws_pinpointsmsvoicev2_account_default_protect_configuration.dart'
     show AwsPinpointsmsvoicev2AccountDefaultProtectConfiguration;
 export 'src/pinpointsmsvoicev2/aws_pinpointsmsvoicev2_configuration_set.dart'

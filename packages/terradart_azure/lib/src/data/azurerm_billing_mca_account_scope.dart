@@ -9,8 +9,6 @@ const Set<String> _azurermBillingMcaAccountScopeSensitive = <String>{};
 ///
 /// Use this data source to access an ID for your MCA Account billing scope.
 final class DataAzurermBillingMcaAccountScope extends Data {
-  static const String tfType = 'azurerm_billing_mca_account_scope';
-
   DataAzurermBillingMcaAccountScope(
     super.localName, {
     required TfArg<String> billingAccountName,
@@ -27,6 +25,8 @@ final class DataAzurermBillingMcaAccountScope extends Data {
            'invoice_section_name': invoiceSectionName,
          },
        );
+
+  static const String tfType = 'azurerm_billing_mca_account_scope';
 
   @override
   Set<String> get sensitiveFields => _azurermBillingMcaAccountScopeSensitive;

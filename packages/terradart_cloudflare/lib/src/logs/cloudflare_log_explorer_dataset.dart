@@ -105,8 +105,6 @@ final class LogExplorerDatasetFields {
 ///
 /// - `Logs Read` - `Logs Write`
 final class CloudflareLogExplorerDataset extends Resource {
-  static const String tfType = 'cloudflare_log_explorer_dataset';
-
   CloudflareLogExplorerDataset(
     super.localName, {
     required LogExplorerDatasetScope scope,
@@ -133,6 +131,8 @@ final class CloudflareLogExplorerDataset extends Resource {
              'fields': TfArg.literal([for (final e in fields) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_log_explorer_dataset';
 
   @override
   Set<String> get sensitiveFields => _cloudflareLogExplorerDatasetSensitive;

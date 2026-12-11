@@ -7,8 +7,6 @@ const Set<String> _awsSecurityhubAggregatorV2Sensitive = <String>{};
 
 /// Factory wrapper for `aws_securityhub_aggregator_v2`.
 final class AwsSecurityhubAggregatorV2 extends Resource {
-  static const String tfType = 'aws_securityhub_aggregator_v2';
-
   AwsSecurityhubAggregatorV2(
     super.localName, {
     TfArg<List<String>>? linkedRegions,
@@ -28,6 +26,8 @@ final class AwsSecurityhubAggregatorV2 extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_securityhub_aggregator_v2';
 
   @override
   Set<String> get sensitiveFields => _awsSecurityhubAggregatorV2Sensitive;

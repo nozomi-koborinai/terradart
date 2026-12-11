@@ -10,8 +10,6 @@ const Set<String> _azurermDataFactoryManagedPrivateEndpointSensitive =
 ///
 /// Manages a Data Factory Managed Private Endpoint.
 final class AzurermDataFactoryManagedPrivateEndpoint extends Resource {
-  static const String tfType = 'azurerm_data_factory_managed_private_endpoint';
-
   AzurermDataFactoryManagedPrivateEndpoint(
     super.localName, {
     required TfArg<String> dataFactoryId,
@@ -33,6 +31,8 @@ final class AzurermDataFactoryManagedPrivateEndpoint extends Resource {
            'target_resource_id': targetResourceId,
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_managed_private_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

@@ -91,9 +91,6 @@ final class MonitorDataCollectionRuleAssociationDataCollectionRuleId
 
 /// Factory wrapper for `azurerm_monitor_data_collection_rule_association`.
 final class AzurermMonitorDataCollectionRuleAssociation extends Resource {
-  static const String tfType =
-      'azurerm_monitor_data_collection_rule_association';
-
   AzurermMonitorDataCollectionRuleAssociation(
     super.localName, {
     required MonitorDataCollectionRuleAssociationDataCollection dataCollection,
@@ -113,6 +110,9 @@ final class AzurermMonitorDataCollectionRuleAssociation extends Resource {
            'target_resource_id': targetResourceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_monitor_data_collection_rule_association';
 
   @override
   Set<String> get sensitiveFields =>

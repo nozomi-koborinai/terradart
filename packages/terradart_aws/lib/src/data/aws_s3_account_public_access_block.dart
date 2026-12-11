@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../s3/aws_s3_account_public_access_block.dart';
 
 /// Sensitive field paths for `aws_s3_account_public_access_block`.
@@ -8,8 +9,6 @@ const Set<String> _awsS3AccountPublicAccessBlockSensitive = <String>{};
 
 /// Factory wrapper for `aws_s3_account_public_access_block`.
 final class DataAwsS3AccountPublicAccessBlock extends Data {
-  static const String tfType = 'aws_s3_account_public_access_block';
-
   DataAwsS3AccountPublicAccessBlock(
     super.localName, {
     TfArg<String>? accountId,
@@ -18,13 +17,15 @@ final class DataAwsS3AccountPublicAccessBlock extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'account_id': ?accountId});
 
+  static const String tfType = 'aws_s3_account_public_access_block';
+
   @override
   Set<String> get sensitiveFields => _awsS3AccountPublicAccessBlockSensitive;
 
   /// A reference to the `aws_s3_account_public_access_block` this data source reads, for
   /// arguments typed `RefTo<AwsS3AccountPublicAccessBlock>`.
   RefTo<AwsS3AccountPublicAccessBlock> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsS3AccountPublicAccessBlock>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

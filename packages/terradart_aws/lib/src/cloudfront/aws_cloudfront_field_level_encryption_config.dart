@@ -127,8 +127,6 @@ final class CloudfrontFieldLevelEncryptionConfigQueryArgProfilesItems {
 
 /// Factory wrapper for `aws_cloudfront_field_level_encryption_config`.
 final class AwsCloudfrontFieldLevelEncryptionConfig extends Resource {
-  static const String tfType = 'aws_cloudfront_field_level_encryption_config';
-
   AwsCloudfrontFieldLevelEncryptionConfig(
     super.localName, {
     TfArg<String>? comment,
@@ -152,6 +150,8 @@ final class AwsCloudfrontFieldLevelEncryptionConfig extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'aws_cloudfront_field_level_encryption_config';
 
   @override
   Set<String> get sensitiveFields =>

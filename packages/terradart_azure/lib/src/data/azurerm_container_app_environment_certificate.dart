@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../container_app/azurerm_container_app_environment_certificate.dart';
 
 /// Sensitive field paths for `azurerm_container_app_environment_certificate`.
@@ -9,8 +10,6 @@ const Set<String> _azurermContainerAppEnvironmentCertificateSensitive =
 
 /// Factory wrapper for `azurerm_container_app_environment_certificate`.
 final class DataAzurermContainerAppEnvironmentCertificate extends Data {
-  static const String tfType = 'azurerm_container_app_environment_certificate';
-
   DataAzurermContainerAppEnvironmentCertificate(
     super.localName, {
     required TfArg<String> containerAppEnvironmentId,
@@ -26,6 +25,8 @@ final class DataAzurermContainerAppEnvironmentCertificate extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_container_app_environment_certificate';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermContainerAppEnvironmentCertificateSensitive;
@@ -33,7 +34,7 @@ final class DataAzurermContainerAppEnvironmentCertificate extends Data {
   /// A reference to the `azurerm_container_app_environment_certificate` this data source reads, for
   /// arguments typed `RefTo<AzurermContainerAppEnvironmentCertificate>`.
   RefTo<AzurermContainerAppEnvironmentCertificate> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermContainerAppEnvironmentCertificate>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

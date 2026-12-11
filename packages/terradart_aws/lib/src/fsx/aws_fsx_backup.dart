@@ -7,8 +7,6 @@ const Set<String> _awsFsxBackupSensitive = <String>{};
 
 /// Factory wrapper for `aws_fsx_backup`.
 final class AwsFsxBackup extends Resource {
-  static const String tfType = 'aws_fsx_backup';
-
   AwsFsxBackup(
     super.localName, {
     TfArg<String>? fileSystemId,
@@ -28,6 +26,8 @@ final class AwsFsxBackup extends Resource {
            'volume_id': ?volumeId,
          },
        );
+
+  static const String tfType = 'aws_fsx_backup';
 
   @override
   Set<String> get sensitiveFields => _awsFsxBackupSensitive;

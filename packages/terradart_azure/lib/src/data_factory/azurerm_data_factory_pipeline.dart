@@ -9,8 +9,6 @@ const Set<String> _azurermDataFactoryPipelineSensitive = <String>{};
 ///
 /// Manages a Pipeline inside an Azure Data Factory.
 final class AzurermDataFactoryPipeline extends Resource {
-  static const String tfType = 'azurerm_data_factory_pipeline';
-
   AzurermDataFactoryPipeline(
     super.localName, {
     TfArg<String>? activitiesJson,
@@ -42,6 +40,8 @@ final class AzurermDataFactoryPipeline extends Resource {
            'variables': ?variables,
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_pipeline';
 
   @override
   Set<String> get sensitiveFields => _azurermDataFactoryPipelineSensitive;

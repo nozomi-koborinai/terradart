@@ -80,8 +80,6 @@ final class TranscribeVocabularyTermsVocabularyFileUri
 
 /// Factory wrapper for `aws_transcribe_vocabulary`.
 final class AwsTranscribeVocabulary extends Resource {
-  static const String tfType = 'aws_transcribe_vocabulary';
-
   AwsTranscribeVocabulary(
     super.localName, {
     required TfArg<String> languageCode,
@@ -103,6 +101,8 @@ final class AwsTranscribeVocabulary extends Resource {
            'vocabulary_name': vocabularyName,
          },
        );
+
+  static const String tfType = 'aws_transcribe_vocabulary';
 
   @override
   Set<String> get sensitiveFields => _awsTranscribeVocabularySensitive;

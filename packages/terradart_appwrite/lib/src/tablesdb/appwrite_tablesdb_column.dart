@@ -64,8 +64,6 @@ extension type const TablesdbColumnType._(TfArg<String> _)
 ///
 /// Manages a column in an Appwrite table.
 final class AppwriteTablesdbColumn extends Resource {
-  static const String tfType = 'appwrite_tablesdb_column';
-
   AppwriteTablesdbColumn(
     super.localName, {
     required RefTo<AppwriteTablesdb> databaseId,
@@ -117,6 +115,8 @@ final class AppwriteTablesdbColumn extends Resource {
            'project_id': ?projectId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'appwrite_tablesdb_column';
 
   @override
   Set<String> get sensitiveFields => _appwriteTablesdbColumnSensitive;

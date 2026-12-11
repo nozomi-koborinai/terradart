@@ -40,8 +40,6 @@ final class CdnFrontdoorSecretCustomerCertificate {
 ///
 /// Manages a Front Door (standard/premium) Secret.
 final class AzurermCdnFrontdoorSecret extends Resource {
-  static const String tfType = 'azurerm_cdn_frontdoor_secret';
-
   AzurermCdnFrontdoorSecret(
     super.localName, {
     required TfArg<String> cdnFrontdoorProfileId,
@@ -59,6 +57,8 @@ final class AzurermCdnFrontdoorSecret extends Resource {
            'secret': TfArg.literal(secret.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_cdn_frontdoor_secret';
 
   @override
   Set<String> get sensitiveFields => _azurermCdnFrontdoorSecretSensitive;

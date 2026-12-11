@@ -67,8 +67,6 @@ extension type const DirectoryServiceSharedDirectoryType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_directory_service_shared_directory`.
 final class AwsDirectoryServiceSharedDirectory extends Resource {
-  static const String tfType = 'aws_directory_service_shared_directory';
-
   AwsDirectoryServiceSharedDirectory(
     super.localName, {
     required TfArg<String> directoryId,
@@ -90,6 +88,8 @@ final class AwsDirectoryServiceSharedDirectory extends Resource {
            'target': TfArg.literal(target.encode()),
          },
        );
+
+  static const String tfType = 'aws_directory_service_shared_directory';
 
   @override
   Set<String> get sensitiveFields =>

@@ -58,9 +58,6 @@ _googleAccessContextManagerServicePerimeterDryRunResourceSensitive = <String>{};
 /// ```
 final class GoogleAccessContextManagerServicePerimeterDryRunResource
     extends Resource {
-  static const String tfType =
-      'google_access_context_manager_service_perimeter_dry_run_resource';
-
   GoogleAccessContextManagerServicePerimeterDryRunResource(
     super.localName, {
     required RefTo<GoogleAccessContextManagerServicePerimeter> perimeterName,
@@ -78,6 +75,9 @@ final class GoogleAccessContextManagerServicePerimeterDryRunResource
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType =
+      'google_access_context_manager_service_perimeter_dry_run_resource';
 
   @override
   Set<String> get sensitiveFields =>

@@ -9,8 +9,6 @@ const Set<String> _awsNetworkInterfaceSgAttachmentSensitive = <String>{};
 
 /// Factory wrapper for `aws_network_interface_sg_attachment`.
 final class AwsNetworkInterfaceSgAttachment extends Resource {
-  static const String tfType = 'aws_network_interface_sg_attachment';
-
   AwsNetworkInterfaceSgAttachment(
     super.localName, {
     required TfArg<String> networkInterfaceId,
@@ -28,6 +26,8 @@ final class AwsNetworkInterfaceSgAttachment extends Resource {
            'security_group_id': securityGroupId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_network_interface_sg_attachment';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkInterfaceSgAttachmentSensitive;

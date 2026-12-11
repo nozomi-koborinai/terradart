@@ -7,8 +7,6 @@ const Set<String> _awsResourceexplorer2SearchSensitive = <String>{};
 
 /// Factory wrapper for `aws_resourceexplorer2_search`.
 final class DataAwsResourceexplorer2Search extends Data {
-  static const String tfType = 'aws_resourceexplorer2_search';
-
   DataAwsResourceexplorer2Search(
     super.localName, {
     required TfArg<String> queryString,
@@ -25,6 +23,8 @@ final class DataAwsResourceexplorer2Search extends Data {
            'view_arn': ?viewArn,
          },
        );
+
+  static const String tfType = 'aws_resourceexplorer2_search';
 
   @override
   Set<String> get sensitiveFields => _awsResourceexplorer2SearchSensitive;

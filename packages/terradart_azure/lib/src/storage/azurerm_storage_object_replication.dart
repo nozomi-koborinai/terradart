@@ -38,8 +38,6 @@ final class StorageObjectReplicationRules {
 ///
 /// Manages a Storage Object Replication.
 final class AzurermStorageObjectReplication extends Resource {
-  static const String tfType = 'azurerm_storage_object_replication';
-
   AzurermStorageObjectReplication(
     super.localName, {
     required TfArg<String> destinationStorageAccountId,
@@ -59,6 +57,8 @@ final class AzurermStorageObjectReplication extends Resource {
            'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_storage_object_replication';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageObjectReplicationSensitive;

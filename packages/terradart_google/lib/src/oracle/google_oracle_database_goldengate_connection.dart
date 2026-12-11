@@ -2542,8 +2542,6 @@ extension type const OracleDatabaseGoldengateConnectionSnowflakeAuthenticationTy
 /// with `connection_type`, `display_name`, and the type-specific connection
 /// block (for example `generic_connection_properties`).
 final class GoogleOracleDatabaseGoldengateConnection extends Resource {
-  static const String tfType = 'google_oracle_database_goldengate_connection';
-
   GoogleOracleDatabaseGoldengateConnection(
     super.localName, {
     required TfArg<String> location,
@@ -2575,6 +2573,8 @@ final class GoogleOracleDatabaseGoldengateConnection extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_oracle_database_goldengate_connection';
 
   @override
   Set<String> get sensitiveFields =>

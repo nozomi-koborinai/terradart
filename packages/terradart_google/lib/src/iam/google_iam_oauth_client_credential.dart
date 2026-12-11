@@ -20,8 +20,6 @@ const Set<String> _googleIamOauthClientCredentialSensitive = <String>{
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleIamOauthClientCredential extends Resource {
-  static const String tfType = 'google_iam_oauth_client_credential';
-
   GoogleIamOauthClientCredential(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -47,6 +45,8 @@ final class GoogleIamOauthClientCredential extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iam_oauth_client_credential';
 
   @override
   Set<String> get sensitiveFields => _googleIamOauthClientCredentialSensitive;

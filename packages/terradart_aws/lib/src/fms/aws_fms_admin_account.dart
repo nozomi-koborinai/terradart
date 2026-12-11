@@ -7,8 +7,6 @@ const Set<String> _awsFmsAdminAccountSensitive = <String>{};
 
 /// Factory wrapper for `aws_fms_admin_account`.
 final class AwsFmsAdminAccount extends Resource {
-  static const String tfType = 'aws_fms_admin_account';
-
   AwsFmsAdminAccount(
     super.localName, {
     TfArg<String>? accountId,
@@ -17,6 +15,8 @@ final class AwsFmsAdminAccount extends Resource {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'account_id': ?accountId});
+
+  static const String tfType = 'aws_fms_admin_account';
 
   @override
   Set<String> get sensitiveFields => _awsFmsAdminAccountSensitive;

@@ -1,7 +1,8 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
-import 'google_api.dart' show GoogleApi;
 import 'package:terradart_core/terradart_core.dart';
+
+import 'google_api.dart' show GoogleApi;
 
 /// Sensitive field paths for `google_project_service`.
 const Set<String> _googleProjectServiceSensitive = <String>{};
@@ -48,8 +49,6 @@ const Set<String> _googleProjectServiceSensitive = <String>{};
 /// );
 /// ```
 final class GoogleProjectService extends Resource {
-  static const String tfType = 'google_project_service';
-
   GoogleProjectService(
     super.localName, {
     required GoogleApi service,
@@ -69,6 +68,8 @@ final class GoogleProjectService extends Resource {
            'disable_dependent_services': ?disableDependentServices,
          },
        );
+
+  static const String tfType = 'google_project_service';
 
   @override
   Set<String> get sensitiveFields => _googleProjectServiceSensitive;

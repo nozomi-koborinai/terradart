@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_web_analytics_sites`.
@@ -29,8 +30,6 @@ extension type const DataWebAnalyticsSitesOrderBy._(TfArg<String> _)
 ///
 /// - `Account Settings Read`
 final class DataCloudflareWebAnalyticsSites extends Data {
-  static const String tfType = 'cloudflare_web_analytics_sites';
-
   DataCloudflareWebAnalyticsSites(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -47,6 +46,8 @@ final class DataCloudflareWebAnalyticsSites extends Data {
            'order_by': ?orderBy,
          },
        );
+
+  static const String tfType = 'cloudflare_web_analytics_sites';
 
   @override
   Set<String> get sensitiveFields => _cloudflareWebAnalyticsSitesSensitive;

@@ -55,8 +55,6 @@ final class CloudIdentityPolicySetting {
 /// A Cloud Identity Policy binds a Setting to a PolicyQuery for a Google
 /// Workspace / Cloud Identity customer.
 final class GoogleCloudIdentityPolicy extends Resource {
-  static const String tfType = 'google_cloud_identity_policy';
-
   GoogleCloudIdentityPolicy(
     super.localName, {
     required TfArg<String> customer,
@@ -76,6 +74,8 @@ final class GoogleCloudIdentityPolicy extends Resource {
            'setting': TfArg.literal(setting.encode()),
          },
        );
+
+  static const String tfType = 'google_cloud_identity_policy';
 
   @override
   Set<String> get sensitiveFields => _googleCloudIdentityPolicySensitive;

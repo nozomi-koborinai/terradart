@@ -9,8 +9,6 @@ const Set<String> _cloudflareAiSecuritySensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_ai_security`.
 final class CloudflareAiSecurity extends Resource {
-  static const String tfType = 'cloudflare_ai_security';
-
   CloudflareAiSecurity(
     super.localName, {
     TfArg<bool>? enabled,
@@ -23,6 +21,8 @@ final class CloudflareAiSecurity extends Resource {
          terraformType: tfType,
          argMap: {'enabled': ?enabled, 'zone_id': zoneId.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_ai_security';
 
   @override
   Set<String> get sensitiveFields => _cloudflareAiSecuritySensitive;

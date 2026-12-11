@@ -1152,8 +1152,6 @@ final class CodebuildProjectVpcConfig {
 
 /// Factory wrapper for `aws_codebuild_project`.
 final class AwsCodebuildProject extends Resource {
-  static const String tfType = 'aws_codebuild_project';
-
   AwsCodebuildProject(
     super.localName, {
     TfArg<num>? autoRetryLimit,
@@ -1230,6 +1228,8 @@ final class AwsCodebuildProject extends Resource {
              'vpc_config': TfArg.literal(vpcConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_codebuild_project';
 
   @override
   Set<String> get sensitiveFields => _awsCodebuildProjectSensitive;

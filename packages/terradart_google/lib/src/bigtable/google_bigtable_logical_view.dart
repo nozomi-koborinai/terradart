@@ -33,8 +33,6 @@ const Set<String> _googleBigtableLogicalViewSensitive = <String>{};
 /// );
 /// ```
 final class GoogleBigtableLogicalView extends Resource {
-  static const String tfType = 'google_bigtable_logical_view';
-
   GoogleBigtableLogicalView(
     super.localName, {
     required TfArg<String> logicalViewId,
@@ -58,6 +56,8 @@ final class GoogleBigtableLogicalView extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_bigtable_logical_view';
 
   @override
   Set<String> get sensitiveFields => _googleBigtableLogicalViewSensitive;

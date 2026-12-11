@@ -29,8 +29,6 @@ extension type const ArgoSmartRoutingValue._(TfArg<String> _)
 /// `Workers Metadata Read-Only` - `Workers Routes Read` - `Workers Routes
 /// Write` - `Zone Settings Read` - `Zone Settings Write`
 final class CloudflareArgoSmartRouting extends Resource {
-  static const String tfType = 'cloudflare_argo_smart_routing';
-
   CloudflareArgoSmartRouting(
     super.localName, {
     required ArgoSmartRoutingValue value,
@@ -43,6 +41,8 @@ final class CloudflareArgoSmartRouting extends Resource {
          terraformType: tfType,
          argMap: {'value': value, 'zone_id': zoneId.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_argo_smart_routing';
 
   @override
   Set<String> get sensitiveFields => _cloudflareArgoSmartRoutingSensitive;

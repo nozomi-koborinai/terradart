@@ -7,8 +7,6 @@ const Set<String> _awsLbHostedZoneIdSensitive = <String>{};
 
 /// Factory wrapper for `aws_lb_hosted_zone_id`.
 final class DataAwsLbHostedZoneId extends Data {
-  static const String tfType = 'aws_lb_hosted_zone_id';
-
   DataAwsLbHostedZoneId(
     super.localName, {
     TfArg<String>? loadBalancerType,
@@ -20,6 +18,8 @@ final class DataAwsLbHostedZoneId extends Data {
          terraformType: tfType,
          argMap: {'load_balancer_type': ?loadBalancerType, 'region': ?region},
        );
+
+  static const String tfType = 'aws_lb_hosted_zone_id';
 
   @override
   Set<String> get sensitiveFields => _awsLbHostedZoneIdSensitive;

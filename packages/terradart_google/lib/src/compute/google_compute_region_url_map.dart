@@ -1838,8 +1838,6 @@ final class ComputeRegionUrlMapTest {
 /// Composition pattern: extends `Resource` for
 /// runtime behavior.
 final class GoogleComputeRegionUrlMap extends Resource {
-  static const String tfType = 'google_compute_region_url_map';
-
   GoogleComputeRegionUrlMap(
     super.localName, {
     required TfArg<String> name,
@@ -1877,6 +1875,8 @@ final class GoogleComputeRegionUrlMap extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_region_url_map';
 
   @override
   Set<String> get sensitiveFields => _googleComputeRegionUrlMapSensitive;

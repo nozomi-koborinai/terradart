@@ -44,8 +44,6 @@ extension type const S3BucketVersioningMfaDelete._(TfArg<String> _)
 
 /// Factory wrapper for `aws_s3_bucket_versioning`.
 final class AwsS3BucketVersioning extends Resource {
-  static const String tfType = 'aws_s3_bucket_versioning';
-
   AwsS3BucketVersioning(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -69,6 +67,8 @@ final class AwsS3BucketVersioning extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'aws_s3_bucket_versioning';
 
   @override
   Set<String> get sensitiveFields => _awsS3BucketVersioningSensitive;

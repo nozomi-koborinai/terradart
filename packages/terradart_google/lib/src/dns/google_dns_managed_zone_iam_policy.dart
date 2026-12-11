@@ -14,8 +14,6 @@ const Set<String> _googleDnsManagedZoneIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleDnsManagedZoneIamMember] for single-principal grants.
 final class GoogleDnsManagedZoneIamPolicy extends Resource {
-  static const String tfType = 'google_dns_managed_zone_iam_policy';
-
   GoogleDnsManagedZoneIamPolicy(
     super.localName, {
     required RefTo<GoogleDnsManagedZone> managedZone,
@@ -33,6 +31,8 @@ final class GoogleDnsManagedZoneIamPolicy extends Resource {
            'project': ?(project ?? managedZone.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dns_managed_zone_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleDnsManagedZoneIamPolicySensitive;

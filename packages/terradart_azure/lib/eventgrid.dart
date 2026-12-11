@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_eventgrid_domain.dart' show DataAzurermEventgridDomain;
 export 'src/data/azurerm_eventgrid_domain_topic.dart'
     show DataAzurermEventgridDomainTopic;

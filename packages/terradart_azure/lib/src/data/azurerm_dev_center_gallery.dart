@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dev_center/azurerm_dev_center_gallery.dart';
 
 /// Sensitive field paths for `azurerm_dev_center_gallery`.
@@ -8,8 +9,6 @@ const Set<String> _azurermDevCenterGallerySensitive = <String>{};
 
 /// Factory wrapper for `azurerm_dev_center_gallery`.
 final class DataAzurermDevCenterGallery extends Data {
-  static const String tfType = 'azurerm_dev_center_gallery';
-
   DataAzurermDevCenterGallery(
     super.localName, {
     required TfArg<String> devCenterId,
@@ -22,13 +21,14 @@ final class DataAzurermDevCenterGallery extends Data {
          argMap: {'dev_center_id': devCenterId, 'name': name},
        );
 
+  static const String tfType = 'azurerm_dev_center_gallery';
+
   @override
   Set<String> get sensitiveFields => _azurermDevCenterGallerySensitive;
 
   /// A reference to the `azurerm_dev_center_gallery` this data source reads, for
   /// arguments typed `RefTo<AzurermDevCenterGallery>`.
-  RefTo<AzurermDevCenterGallery> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermDevCenterGallery> get ref => refAs<AzurermDevCenterGallery>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

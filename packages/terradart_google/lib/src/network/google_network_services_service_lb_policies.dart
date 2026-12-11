@@ -74,8 +74,6 @@ final class NetworkServicesServiceLbPoliciesFailoverConfig {
 /// ServiceLbPolicy holds global load balancing and traffic distribution
 /// configuration that can be applied to a BackendService.
 final class GoogleNetworkServicesServiceLbPolicies extends Resource {
-  static const String tfType = 'google_network_services_service_lb_policies';
-
   GoogleNetworkServicesServiceLbPolicies(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -108,6 +106,8 @@ final class GoogleNetworkServicesServiceLbPolicies extends Resource {
              'failover_config': TfArg.literal(failoverConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_network_services_service_lb_policies';
 
   @override
   Set<String> get sensitiveFields =>

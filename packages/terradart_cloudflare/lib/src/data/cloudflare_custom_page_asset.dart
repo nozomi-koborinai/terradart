@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../pages/cloudflare_custom_page_asset.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../pages/cloudflare_custom_page_asset.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_custom_page_asset`.
@@ -16,8 +17,6 @@ const Set<String> _cloudflareCustomPageAssetSensitive = <String>{};
 /// Custom Error Rules Read` - `Account Custom Error Rules Write` - `Account
 /// Custom Pages Read` - `Account Custom Pages Write`
 final class DataCloudflareCustomPageAsset extends Data {
-  static const String tfType = 'cloudflare_custom_page_asset';
-
   DataCloudflareCustomPageAsset(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -35,13 +34,15 @@ final class DataCloudflareCustomPageAsset extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_custom_page_asset';
+
   @override
   Set<String> get sensitiveFields => _cloudflareCustomPageAssetSensitive;
 
   /// A reference to the `cloudflare_custom_page_asset` this data source reads, for
   /// arguments typed `RefTo<CloudflareCustomPageAsset>`.
   RefTo<CloudflareCustomPageAsset> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareCustomPageAsset>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

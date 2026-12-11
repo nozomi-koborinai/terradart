@@ -8,8 +8,6 @@ const Set<String> _awsWorkspaceswebUserAccessLoggingSettingsSensitive =
 
 /// Factory wrapper for `aws_workspacesweb_user_access_logging_settings`.
 final class AwsWorkspaceswebUserAccessLoggingSettings extends Resource {
-  static const String tfType = 'aws_workspacesweb_user_access_logging_settings';
-
   AwsWorkspaceswebUserAccessLoggingSettings(
     super.localName, {
     required TfArg<String> kinesisStreamArn,
@@ -27,6 +25,8 @@ final class AwsWorkspaceswebUserAccessLoggingSettings extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_workspacesweb_user_access_logging_settings';
 
   @override
   Set<String> get sensitiveFields =>

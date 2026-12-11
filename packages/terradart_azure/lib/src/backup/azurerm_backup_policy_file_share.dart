@@ -275,8 +275,6 @@ final class BackupPolicyFileShareRetentionYearly {
 ///
 /// Manages an Azure File Share Backup Policy within a Recovery Services Vault.
 final class AzurermBackupPolicyFileShare extends Resource {
-  static const String tfType = 'azurerm_backup_policy_file_share';
-
   AzurermBackupPolicyFileShare(
     super.localName, {
     BackupPolicyFileShareBackupTier? backupTier,
@@ -313,6 +311,8 @@ final class AzurermBackupPolicyFileShare extends Resource {
              'retention_yearly': TfArg.literal(retentionYearly.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_backup_policy_file_share';
 
   @override
   Set<String> get sensitiveFields => _azurermBackupPolicyFileShareSensitive;

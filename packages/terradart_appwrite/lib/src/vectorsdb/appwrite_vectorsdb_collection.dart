@@ -14,8 +14,6 @@ const Set<String> _appwriteVectorsdbCollectionSensitive = <String>{};
 /// collection stores embeddings of a fixed `dimension` and is searched by
 /// vector similarity.
 final class AppwriteVectorsdbCollection extends Resource {
-  static const String tfType = 'appwrite_vectorsdb_collection';
-
   AppwriteVectorsdbCollection(
     super.localName, {
     required TfArg<String> databaseId,
@@ -41,6 +39,8 @@ final class AppwriteVectorsdbCollection extends Resource {
            'project_id': ?projectId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'appwrite_vectorsdb_collection';
 
   @override
   Set<String> get sensitiveFields => _appwriteVectorsdbCollectionSensitive;

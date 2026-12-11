@@ -1186,8 +1186,6 @@ final class ComputeInstanceTemplateWorkloadIdentityConfig {
 /// prefer it over `selfLink` when referencing from a MIG that recreates
 /// templates frequently.
 final class GoogleComputeInstanceTemplate extends Resource {
-  static const String tfType = 'google_compute_instance_template';
-
   GoogleComputeInstanceTemplate(
     super.localName, {
     TfArg<String>? name,
@@ -1280,6 +1278,8 @@ final class GoogleComputeInstanceTemplate extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_compute_instance_template';
 
   @override
   Set<String> get sensitiveFields => _googleComputeInstanceTemplateSensitive;

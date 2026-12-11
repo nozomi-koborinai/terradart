@@ -152,8 +152,6 @@ final class StoragegatewaySmbFileShareCacheAttributes {
 
 /// Factory wrapper for `aws_storagegateway_smb_file_share`.
 final class AwsStoragegatewaySmbFileShare extends Resource {
-  static const String tfType = 'aws_storagegateway_smb_file_share';
-
   AwsStoragegatewaySmbFileShare(
     super.localName, {
     TfArg<bool>? accessBasedEnumeration,
@@ -218,6 +216,8 @@ final class AwsStoragegatewaySmbFileShare extends Resource {
              'cache_attributes': TfArg.literal(cacheAttributes.encode()),
          },
        );
+
+  static const String tfType = 'aws_storagegateway_smb_file_share';
 
   @override
   Set<String> get sensitiveFields => _awsStoragegatewaySmbFileShareSensitive;

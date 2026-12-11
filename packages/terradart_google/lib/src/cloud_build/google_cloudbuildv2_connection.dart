@@ -534,8 +534,6 @@ final class Cloudbuildv2ConnectionHostBitbucketDataCenterConfig
 /// - [reconciling]: server-side reconciliation flag.
 /// - [etag]: optimistic-concurrency token.
 final class GoogleCloudbuildv2Connection extends Resource {
-  static const String tfType = 'google_cloudbuildv2_connection';
-
   GoogleCloudbuildv2Connection(
     super.localName, {
     required TfArg<String> name,
@@ -559,6 +557,8 @@ final class GoogleCloudbuildv2Connection extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_cloudbuildv2_connection';
 
   @override
   Set<String> get sensitiveFields => _googleCloudbuildv2ConnectionSensitive;

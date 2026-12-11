@@ -944,8 +944,6 @@ extension type const StorageAccountVersions._(TfArg<String> _)
 ///
 /// Manages an Azure Storage Account.
 final class AzurermStorageAccount extends Resource {
-  static const String tfType = 'azurerm_storage_account';
-
   AzurermStorageAccount(
     super.localName, {
     StorageAccountAccessTier? accessTier,
@@ -1047,6 +1045,8 @@ final class AzurermStorageAccount extends Resource {
              'share_properties': TfArg.literal(shareProperties.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_storage_account';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageAccountSensitive;

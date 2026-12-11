@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../secretsmanager/aws_secretsmanager_secret_version.dart';
 
 /// Sensitive field paths for `aws_secretsmanager_secret_version`.
@@ -11,8 +12,6 @@ const Set<String> _awsSecretsmanagerSecretVersionSensitive = <String>{
 
 /// Factory wrapper for `aws_secretsmanager_secret_version`.
 final class DataAwsSecretsmanagerSecretVersion extends Data {
-  static const String tfType = 'aws_secretsmanager_secret_version';
-
   DataAwsSecretsmanagerSecretVersion(
     super.localName, {
     TfArg<String>? region,
@@ -32,13 +31,15 @@ final class DataAwsSecretsmanagerSecretVersion extends Data {
          },
        );
 
+  static const String tfType = 'aws_secretsmanager_secret_version';
+
   @override
   Set<String> get sensitiveFields => _awsSecretsmanagerSecretVersionSensitive;
 
   /// A reference to the `aws_secretsmanager_secret_version` this data source reads, for
   /// arguments typed `RefTo<AwsSecretsmanagerSecretVersion>`.
   RefTo<AwsSecretsmanagerSecretVersion> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsSecretsmanagerSecretVersion>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

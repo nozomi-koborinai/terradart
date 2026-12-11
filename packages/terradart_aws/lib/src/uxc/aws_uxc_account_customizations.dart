@@ -7,8 +7,6 @@ const Set<String> _awsUxcAccountCustomizationsSensitive = <String>{};
 
 /// Factory wrapper for `aws_uxc_account_customizations`.
 final class AwsUxcAccountCustomizations extends Resource {
-  static const String tfType = 'aws_uxc_account_customizations';
-
   AwsUxcAccountCustomizations(
     super.localName, {
     TfArg<String>? accountColor,
@@ -26,6 +24,8 @@ final class AwsUxcAccountCustomizations extends Resource {
            'visible_services': ?visibleServices,
          },
        );
+
+  static const String tfType = 'aws_uxc_account_customizations';
 
   @override
   Set<String> get sensitiveFields => _awsUxcAccountCustomizationsSensitive;

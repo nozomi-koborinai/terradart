@@ -59,8 +59,6 @@ const Set<String> _googleServiceAccountSensitive = <String>{};
 /// synth's JSON-encoding pass walks them and calls `arg.toTfJson()` to
 /// encode at write time.
 final class GoogleServiceAccount extends Resource {
-  static const String tfType = 'google_service_account';
-
   GoogleServiceAccount(
     super.localName, {
     required TfArg<String> accountId,
@@ -86,6 +84,8 @@ final class GoogleServiceAccount extends Resource {
            'disabled': ?disabled,
          },
        );
+
+  static const String tfType = 'google_service_account';
 
   @override
   Set<String> get sensitiveFields => _googleServiceAccountSensitive;

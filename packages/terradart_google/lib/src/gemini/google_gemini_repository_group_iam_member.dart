@@ -36,8 +36,6 @@ final class GeminiRepositoryGroupIamMemberCondition {
 
 /// Factory wrapper for `google_gemini_repository_group_iam_member`.
 final class GoogleGeminiRepositoryGroupIamMember extends Resource {
-  static const String tfType = 'google_gemini_repository_group_iam_member';
-
   GoogleGeminiRepositoryGroupIamMember(
     super.localName, {
     required RefTo<GoogleGeminiRepositoryGroup> repositoryGroup,
@@ -68,6 +66,8 @@ final class GoogleGeminiRepositoryGroupIamMember extends Resource {
            'project': ?(project ?? repositoryGroup.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_gemini_repository_group_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

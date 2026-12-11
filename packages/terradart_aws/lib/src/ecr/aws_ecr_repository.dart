@@ -127,8 +127,6 @@ extension type const EcrRepositoryFilterType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ecr_repository`.
 final class AwsEcrRepository extends Resource {
-  static const String tfType = 'aws_ecr_repository';
-
   AwsEcrRepository(
     super.localName, {
     TfArg<bool>? forceDelete,
@@ -166,6 +164,8 @@ final class AwsEcrRepository extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_ecr_repository';
 
   @override
   Set<String> get sensitiveFields => _awsEcrRepositorySensitive;

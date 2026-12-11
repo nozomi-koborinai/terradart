@@ -81,8 +81,6 @@ extension type const KustoDatabasePrincipalAssignmentRole._(TfArg<String> _)
 /// Manages a Kusto (also known as Azure Data Explorer) Database Principal
 /// Assignment.
 final class AzurermKustoDatabasePrincipalAssignment extends Resource {
-  static const String tfType = 'azurerm_kusto_database_principal_assignment';
-
   AzurermKustoDatabasePrincipalAssignment(
     super.localName, {
     required TfArg<String> clusterName,
@@ -110,6 +108,8 @@ final class AzurermKustoDatabasePrincipalAssignment extends Resource {
            'tenant_id': tenantId,
          },
        );
+
+  static const String tfType = 'azurerm_kusto_database_principal_assignment';
 
   @override
   Set<String> get sensitiveFields =>

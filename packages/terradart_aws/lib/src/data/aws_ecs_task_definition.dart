@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ecs/aws_ecs_task_definition.dart';
 
 /// Sensitive field paths for `aws_ecs_task_definition`.
@@ -8,8 +9,6 @@ const Set<String> _awsEcsTaskDefinitionSensitive = <String>{};
 
 /// Factory wrapper for `aws_ecs_task_definition`.
 final class DataAwsEcsTaskDefinition extends Data {
-  static const String tfType = 'aws_ecs_task_definition';
-
   DataAwsEcsTaskDefinition(
     super.localName, {
     TfArg<String>? region,
@@ -22,13 +21,14 @@ final class DataAwsEcsTaskDefinition extends Data {
          argMap: {'region': ?region, 'task_definition': taskDefinition},
        );
 
+  static const String tfType = 'aws_ecs_task_definition';
+
   @override
   Set<String> get sensitiveFields => _awsEcsTaskDefinitionSensitive;
 
   /// A reference to the `aws_ecs_task_definition` this data source reads, for
   /// arguments typed `RefTo<AwsEcsTaskDefinition>`.
-  RefTo<AwsEcsTaskDefinition> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsEcsTaskDefinition> get ref => refAs<AwsEcsTaskDefinition>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

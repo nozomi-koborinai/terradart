@@ -7,8 +7,6 @@ const Set<String> _awsLambdaLayerVersionPermissionSensitive = <String>{};
 
 /// Factory wrapper for `aws_lambda_layer_version_permission`.
 final class AwsLambdaLayerVersionPermission extends Resource {
-  static const String tfType = 'aws_lambda_layer_version_permission';
-
   AwsLambdaLayerVersionPermission(
     super.localName, {
     required TfArg<String> action,
@@ -36,6 +34,8 @@ final class AwsLambdaLayerVersionPermission extends Resource {
            'version_number': versionNumber,
          },
        );
+
+  static const String tfType = 'aws_lambda_layer_version_permission';
 
   @override
   Set<String> get sensitiveFields => _awsLambdaLayerVersionPermissionSensitive;

@@ -31,8 +31,6 @@ extension type const AccountAlternateContactType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_account_alternate_contact`.
 final class AwsAccountAlternateContact extends Resource {
-  static const String tfType = 'aws_account_alternate_contact';
-
   AwsAccountAlternateContact(
     super.localName, {
     TfArg<String>? accountId,
@@ -56,6 +54,8 @@ final class AwsAccountAlternateContact extends Resource {
            'title': title,
          },
        );
+
+  static const String tfType = 'aws_account_alternate_contact';
 
   @override
   Set<String> get sensitiveFields => _awsAccountAlternateContactSensitive;

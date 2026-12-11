@@ -7,8 +7,6 @@ const Set<String> _awsBedrockagentAgentAliasSensitive = <String>{};
 
 /// Factory wrapper for `aws_bedrockagent_agent_alias`.
 final class AwsBedrockagentAgentAlias extends Resource {
-  static const String tfType = 'aws_bedrockagent_agent_alias';
-
   AwsBedrockagentAgentAlias(
     super.localName, {
     required TfArg<String> agentAliasName,
@@ -32,6 +30,8 @@ final class AwsBedrockagentAgentAlias extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_bedrockagent_agent_alias';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockagentAgentAliasSensitive;

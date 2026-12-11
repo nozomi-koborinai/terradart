@@ -41,8 +41,6 @@ final class CloudTasksQueueIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleCloudTasksQueueIamMember] for additive grants.
 final class GoogleCloudTasksQueueIamBinding extends Resource {
-  static const String tfType = 'google_cloud_tasks_queue_iam_binding';
-
   GoogleCloudTasksQueueIamBinding(
     super.localName, {
     required RefTo<GoogleCloudTasksQueue> queue,
@@ -67,6 +65,8 @@ final class GoogleCloudTasksQueueIamBinding extends Resource {
            'project': ?(project ?? queue.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_cloud_tasks_queue_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleCloudTasksQueueIamBindingSensitive;

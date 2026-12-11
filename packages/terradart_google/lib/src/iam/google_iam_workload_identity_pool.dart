@@ -273,8 +273,6 @@ final class IamWorkloadIdentityPoolTrustAnchors {
 /// Composition pattern: extends `Resource`
 /// for runtime behavior.
 final class GoogleIamWorkloadIdentityPool extends Resource {
-  static const String tfType = 'google_iam_workload_identity_pool';
-
   GoogleIamWorkloadIdentityPool(
     super.localName, {
     required TfArg<String> workloadIdentityPoolId,
@@ -314,6 +312,8 @@ final class GoogleIamWorkloadIdentityPool extends Resource {
              'inline_trust_config': TfArg.literal(inlineTrustConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_iam_workload_identity_pool';
 
   @override
   Set<String> get sensitiveFields => _googleIamWorkloadIdentityPoolSensitive;

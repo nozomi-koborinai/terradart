@@ -9,8 +9,6 @@ const Set<String> _awsVpcRouteServerVpcAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpc_route_server_vpc_association`.
 final class AwsVpcRouteServerVpcAssociation extends Resource {
-  static const String tfType = 'aws_vpc_route_server_vpc_association';
-
   AwsVpcRouteServerVpcAssociation(
     super.localName, {
     TfArg<String>? region,
@@ -28,6 +26,8 @@ final class AwsVpcRouteServerVpcAssociation extends Resource {
            'vpc_id': vpcId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_vpc_route_server_vpc_association';
 
   @override
   Set<String> get sensitiveFields => _awsVpcRouteServerVpcAssociationSensitive;

@@ -79,8 +79,6 @@ final class FunctionScheduleChoice extends FunctionSchedule {
 ///
 /// Manages an Appwrite function.
 final class AppwriteFunction extends Resource {
-  static const String tfType = 'appwrite_function';
-
   AppwriteFunction(
     super.localName, {
     TfArg<String>? buildSpecification,
@@ -132,6 +130,8 @@ final class AppwriteFunction extends Resource {
            'timeout': ?timeout,
          },
        );
+
+  static const String tfType = 'appwrite_function';
 
   @override
   Set<String> get sensitiveFields => _appwriteFunctionSensitive;

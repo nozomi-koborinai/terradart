@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../storage/google_storage_managed_folder_iam_policy.dart';
+
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
+import '../storage/google_storage_managed_folder_iam_policy.dart';
 
 /// Sensitive field paths for `google_storage_managed_folder_iam_policy`.
 const Set<String> _googleStorageManagedFolderIamPolicySensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _googleStorageManagedFolderIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleStorageManagedFolderIamPolicy extends Data {
-  static const String tfType = 'google_storage_managed_folder_iam_policy';
-
   DataGoogleStorageManagedFolderIamPolicy(
     super.localName, {
     required RefTo<GoogleStorageBucket> bucket,
@@ -29,6 +28,8 @@ final class DataGoogleStorageManagedFolderIamPolicy extends Data {
          },
        );
 
+  static const String tfType = 'google_storage_managed_folder_iam_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _googleStorageManagedFolderIamPolicySensitive;
@@ -36,7 +37,7 @@ final class DataGoogleStorageManagedFolderIamPolicy extends Data {
   /// A reference to the `google_storage_managed_folder_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleStorageManagedFolderIamPolicy>`.
   RefTo<GoogleStorageManagedFolderIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleStorageManagedFolderIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

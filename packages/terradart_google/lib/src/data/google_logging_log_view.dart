@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../logging/google_logging_log_view.dart';
 import '../logging/google_logging_project_bucket_config.dart'
     show GoogleLoggingProjectBucketConfig;
@@ -13,8 +14,6 @@ const Set<String> _googleLoggingLogViewSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleLoggingLogView extends Data {
-  static const String tfType = 'google_logging_log_view';
-
   DataGoogleLoggingLogView(
     super.localName, {
     required RefTo<GoogleLoggingProjectBucketConfig> bucket,
@@ -34,13 +33,14 @@ final class DataGoogleLoggingLogView extends Data {
          },
        );
 
+  static const String tfType = 'google_logging_log_view';
+
   @override
   Set<String> get sensitiveFields => _googleLoggingLogViewSensitive;
 
   /// A reference to the `google_logging_log_view` this data source reads, for
   /// arguments typed `RefTo<GoogleLoggingLogView>`.
-  RefTo<GoogleLoggingLogView> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleLoggingLogView> get ref => refAs<GoogleLoggingLogView>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

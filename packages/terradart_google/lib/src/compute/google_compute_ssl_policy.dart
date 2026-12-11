@@ -128,8 +128,6 @@ extension type const SslPolicyMinTlsVersion._(TfArg<String> _)
 /// take effect after the next handshake; long-lived sessions are not torn
 /// down.
 final class GoogleComputeSslPolicy extends Resource {
-  static const String tfType = 'google_compute_ssl_policy';
-
   GoogleComputeSslPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -153,6 +151,8 @@ final class GoogleComputeSslPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_ssl_policy';
 
   @override
   Set<String> get sensitiveFields => _googleComputeSslPolicySensitive;

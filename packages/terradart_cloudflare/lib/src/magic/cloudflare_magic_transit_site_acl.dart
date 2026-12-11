@@ -95,8 +95,6 @@ final class MagicTransitSiteAclLan2 {
 /// - `Magic Transit Read` - `Magic Transit Write` - `Magic WAN Read` - `Magic
 /// WAN Write`
 final class CloudflareMagicTransitSiteAcl extends Resource {
-  static const String tfType = 'cloudflare_magic_transit_site_acl';
-
   CloudflareMagicTransitSiteAcl(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -126,6 +124,8 @@ final class CloudflareMagicTransitSiteAcl extends Resource {
            'lan_2': TfArg.literal(lan2.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_magic_transit_site_acl';
 
   @override
   Set<String> get sensitiveFields => _cloudflareMagicTransitSiteAclSensitive;

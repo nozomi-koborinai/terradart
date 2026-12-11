@@ -366,8 +366,6 @@ extension type const BillingBudgetSpendBasis._(TfArg<String> _)
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleBillingBudget extends Resource {
-  static const String tfType = 'google_billing_budget';
-
   GoogleBillingBudget(
     super.localName, {
     required TfArg<String> billingAccount,
@@ -400,6 +398,8 @@ final class GoogleBillingBudget extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_billing_budget';
 
   @override
   Set<String> get sensitiveFields => _googleBillingBudgetSensitive;

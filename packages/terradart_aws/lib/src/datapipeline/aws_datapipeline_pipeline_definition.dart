@@ -117,8 +117,6 @@ final class DatapipelinePipelineDefinitionField {
 
 /// Factory wrapper for `aws_datapipeline_pipeline_definition`.
 final class AwsDatapipelinePipelineDefinition extends Resource {
-  static const String tfType = 'aws_datapipeline_pipeline_definition';
-
   AwsDatapipelinePipelineDefinition(
     super.localName, {
     required TfArg<String> pipelineId,
@@ -148,6 +146,8 @@ final class AwsDatapipelinePipelineDefinition extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'aws_datapipeline_pipeline_definition';
 
   @override
   Set<String> get sensitiveFields =>

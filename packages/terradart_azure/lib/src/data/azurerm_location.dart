@@ -7,8 +7,6 @@ const Set<String> _azurermLocationSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_location`.
 final class DataAzurermLocation extends Data {
-  static const String tfType = 'azurerm_location';
-
   DataAzurermLocation(
     super.localName, {
     required TfArg<String> location,
@@ -16,6 +14,8 @@ final class DataAzurermLocation extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'location': location});
+
+  static const String tfType = 'azurerm_location';
 
   @override
   Set<String> get sensitiveFields => _azurermLocationSensitive;

@@ -11,8 +11,6 @@ const Set<String> _appwriteSiteSensitive = <String>{};
 ///
 /// Manages an Appwrite site.
 final class AppwriteSite extends Resource {
-  static const String tfType = 'appwrite_site';
-
   AppwriteSite(
     super.localName, {
     TfArg<String>? adapter,
@@ -68,6 +66,8 @@ final class AppwriteSite extends Resource {
            'timeout': ?timeout,
          },
        );
+
+  static const String tfType = 'appwrite_site';
 
   @override
   Set<String> get sensitiveFields => _appwriteSiteSensitive;

@@ -87,8 +87,6 @@ final class DialogflowFulfillmentGenericWebService {
 /// apply. The ES agent is a per-project singleton — create
 /// [GoogleDialogflowAgent] first.
 final class GoogleDialogflowFulfillment extends Resource {
-  static const String tfType = 'google_dialogflow_fulfillment';
-
   GoogleDialogflowFulfillment(
     super.localName, {
     required TfArg<String> displayName,
@@ -114,6 +112,8 @@ final class GoogleDialogflowFulfillment extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dialogflow_fulfillment';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowFulfillmentSensitive;

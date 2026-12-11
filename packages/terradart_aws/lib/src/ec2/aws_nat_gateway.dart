@@ -151,8 +151,6 @@ final class NatGatewayAvailabilityZoneAddress {
 
 /// Factory wrapper for `aws_nat_gateway`.
 final class AwsNatGateway extends Resource {
-  static const String tfType = 'aws_nat_gateway';
-
   AwsNatGateway(
     super.localName, {
     TfArg<String>? allocationId,
@@ -189,6 +187,8 @@ final class AwsNatGateway extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_nat_gateway';
 
   @override
   Set<String> get sensitiveFields => _awsNatGatewaySensitive;

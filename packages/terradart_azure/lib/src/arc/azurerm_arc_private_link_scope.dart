@@ -9,8 +9,6 @@ const Set<String> _azurermArcPrivateLinkScopeSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_arc_private_link_scope`.
 final class AzurermArcPrivateLinkScope extends Resource {
-  static const String tfType = 'azurerm_arc_private_link_scope';
-
   AzurermArcPrivateLinkScope(
     super.localName, {
     required TfArg<String> location,
@@ -32,6 +30,8 @@ final class AzurermArcPrivateLinkScope extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_arc_private_link_scope';
 
   @override
   Set<String> get sensitiveFields => _azurermArcPrivateLinkScopeSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsAuditmanagerFrameworkShareSensitive = <String>{};
 
 /// Factory wrapper for `aws_auditmanager_framework_share`.
 final class AwsAuditmanagerFrameworkShare extends Resource {
-  static const String tfType = 'aws_auditmanager_framework_share';
-
   AwsAuditmanagerFrameworkShare(
     super.localName, {
     TfArg<String>? comment,
@@ -30,6 +28,8 @@ final class AwsAuditmanagerFrameworkShare extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_auditmanager_framework_share';
 
   @override
   Set<String> get sensitiveFields => _awsAuditmanagerFrameworkShareSensitive;

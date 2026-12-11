@@ -30,8 +30,6 @@ extension type const NetworkManagerNetworkGroupMemberType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_network_manager_network_group`.
 final class AzurermNetworkManagerNetworkGroup extends Resource {
-  static const String tfType = 'azurerm_network_manager_network_group';
-
   AzurermNetworkManagerNetworkGroup(
     super.localName, {
     TfArg<String>? description,
@@ -51,6 +49,8 @@ final class AzurermNetworkManagerNetworkGroup extends Resource {
            'network_manager_id': networkManagerId,
          },
        );
+
+  static const String tfType = 'azurerm_network_manager_network_group';
 
   @override
   Set<String> get sensitiveFields =>

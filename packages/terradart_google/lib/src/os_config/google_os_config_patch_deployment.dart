@@ -1021,8 +1021,6 @@ final class OsConfigPatchDeploymentDisruptionBudgetPercentage
 /// );
 /// ```
 final class GoogleOsConfigPatchDeployment extends Resource {
-  static const String tfType = 'google_os_config_patch_deployment';
-
   GoogleOsConfigPatchDeployment(
     super.localName, {
     required TfArg<String> patchDeploymentId,
@@ -1053,6 +1051,8 @@ final class GoogleOsConfigPatchDeployment extends Resource {
            ...schedule.argMap,
          },
        );
+
+  static const String tfType = 'google_os_config_patch_deployment';
 
   @override
   Set<String> get sensitiveFields => _googleOsConfigPatchDeploymentSensitive;

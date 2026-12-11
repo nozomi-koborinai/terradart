@@ -36,8 +36,6 @@ final class DataplexAspectTypeIamMemberCondition {
 
 /// Factory wrapper for `google_dataplex_aspect_type_iam_member`.
 final class GoogleDataplexAspectTypeIamMember extends Resource {
-  static const String tfType = 'google_dataplex_aspect_type_iam_member';
-
   GoogleDataplexAspectTypeIamMember(
     super.localName, {
     required RefTo<GoogleDataplexAspectType> aspectType,
@@ -62,6 +60,8 @@ final class GoogleDataplexAspectTypeIamMember extends Resource {
            'project': ?(project ?? aspectType.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataplex_aspect_type_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

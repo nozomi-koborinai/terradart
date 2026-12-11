@@ -66,8 +66,6 @@ final class QbusinessApplicationEncryptionConfiguration {
 
 /// Factory wrapper for `aws_qbusiness_application`.
 final class AwsQbusinessApplication extends Resource {
-  static const String tfType = 'aws_qbusiness_application';
-
   AwsQbusinessApplication(
     super.localName, {
     TfArg<String>? description,
@@ -102,6 +100,8 @@ final class AwsQbusinessApplication extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_qbusiness_application';
 
   @override
   Set<String> get sensitiveFields => _awsQbusinessApplicationSensitive;

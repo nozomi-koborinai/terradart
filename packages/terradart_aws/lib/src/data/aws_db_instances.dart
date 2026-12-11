@@ -25,8 +25,6 @@ final class DataDbInstancesFilter {
 
 /// Factory wrapper for `aws_db_instances`.
 final class DataAwsDbInstances extends Data {
-  static const String tfType = 'aws_db_instances';
-
   DataAwsDbInstances(
     super.localName, {
     TfArg<String>? region,
@@ -44,6 +42,8 @@ final class DataAwsDbInstances extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_db_instances';
 
   @override
   Set<String> get sensitiveFields => _awsDbInstancesSensitive;

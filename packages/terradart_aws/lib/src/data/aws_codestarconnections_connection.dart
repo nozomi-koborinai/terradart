@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../codestarconnections/aws_codestarconnections_connection.dart';
 
 /// Sensitive field paths for `aws_codestarconnections_connection`.
@@ -8,8 +9,6 @@ const Set<String> _awsCodestarconnectionsConnectionSensitive = <String>{};
 
 /// Factory wrapper for `aws_codestarconnections_connection`.
 final class DataAwsCodestarconnectionsConnection extends Data {
-  static const String tfType = 'aws_codestarconnections_connection';
-
   DataAwsCodestarconnectionsConnection(
     super.localName, {
     TfArg<String>? arn,
@@ -24,13 +23,15 @@ final class DataAwsCodestarconnectionsConnection extends Data {
          argMap: {'arn': ?arn, 'name': ?name, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_codestarconnections_connection';
+
   @override
   Set<String> get sensitiveFields => _awsCodestarconnectionsConnectionSensitive;
 
   /// A reference to the `aws_codestarconnections_connection` this data source reads, for
   /// arguments typed `RefTo<AwsCodestarconnectionsConnection>`.
   RefTo<AwsCodestarconnectionsConnection> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsCodestarconnectionsConnection>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

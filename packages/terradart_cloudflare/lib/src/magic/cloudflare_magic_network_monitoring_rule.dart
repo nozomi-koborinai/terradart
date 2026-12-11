@@ -149,8 +149,6 @@ extension type const MagicNetworkMonitoringRuleZscoreTarget._(TfArg<String> _)
 /// - `Magic Network Monitoring Admin` - `Magic Network Monitoring Config Read`
 /// - `Magic Network Monitoring Config Write`
 final class CloudflareMagicNetworkMonitoringRule extends Resource {
-  static const String tfType = 'cloudflare_magic_network_monitoring_rule';
-
   CloudflareMagicNetworkMonitoringRule(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -184,6 +182,8 @@ final class CloudflareMagicNetworkMonitoringRule extends Resource {
            'zscore_target': ?zscoreTarget,
          },
        );
+
+  static const String tfType = 'cloudflare_magic_network_monitoring_rule';
 
   @override
   Set<String> get sensitiveFields =>

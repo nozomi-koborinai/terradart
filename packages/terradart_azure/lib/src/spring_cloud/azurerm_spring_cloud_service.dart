@@ -395,8 +395,6 @@ final class SpringCloudServiceTrace {
 ///
 /// Manages an Azure Spring Cloud Service.
 final class AzurermSpringCloudService extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_service';
-
   AzurermSpringCloudService(
     super.localName, {
     SpringCloudServiceBuildAgentPoolSize? buildAgentPoolSize,
@@ -453,6 +451,8 @@ final class AzurermSpringCloudService extends Resource {
            if (trace != null) 'trace': TfArg.literal(trace.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_service';
 
   @override
   Set<String> get sensitiveFields => _azurermSpringCloudServiceSensitive;

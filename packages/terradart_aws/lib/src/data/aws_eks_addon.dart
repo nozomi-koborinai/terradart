@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../eks/aws_eks_addon.dart';
 
 /// Sensitive field paths for `aws_eks_addon`.
@@ -8,8 +9,6 @@ const Set<String> _awsEksAddonSensitive = <String>{};
 
 /// Factory wrapper for `aws_eks_addon`.
 final class DataAwsEksAddon extends Data {
-  static const String tfType = 'aws_eks_addon';
-
   DataAwsEksAddon(
     super.localName, {
     required TfArg<String> addonName,
@@ -29,13 +28,14 @@ final class DataAwsEksAddon extends Data {
          },
        );
 
+  static const String tfType = 'aws_eks_addon';
+
   @override
   Set<String> get sensitiveFields => _awsEksAddonSensitive;
 
   /// A reference to the `aws_eks_addon` this data source reads, for
   /// arguments typed `RefTo<AwsEksAddon>`.
-  RefTo<AwsEksAddon> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsEksAddon> get ref => refAs<AwsEksAddon>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -327,8 +327,6 @@ extension type const DiscoveryEngineRecommendationEngineTargetField._(
 /// serving accrue product fees while provisioned. **Never** wire into
 /// apply-smoke.
 final class GoogleDiscoveryEngineRecommendationEngine extends Resource {
-  static const String tfType = 'google_discovery_engine_recommendation_engine';
-
   GoogleDiscoveryEngineRecommendationEngine(
     super.localName, {
     required DiscoveryEngineRecommendationEngineLocation location,
@@ -363,6 +361,8 @@ final class GoogleDiscoveryEngineRecommendationEngine extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_discovery_engine_recommendation_engine';
 
   @override
   Set<String> get sensitiveFields =>

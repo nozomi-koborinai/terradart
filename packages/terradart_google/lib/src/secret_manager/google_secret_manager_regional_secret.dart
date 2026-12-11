@@ -93,8 +93,6 @@ final class SecretManagerRegionalSecretTopics {
 /// A Regional Secret is a logical secret whose value and versions can be
 /// created and accessed within a region only.
 final class GoogleSecretManagerRegionalSecret extends Resource {
-  static const String tfType = 'google_secret_manager_regional_secret';
-
   GoogleSecretManagerRegionalSecret(
     super.localName, {
     required TfArg<String> secretId,
@@ -143,6 +141,8 @@ final class GoogleSecretManagerRegionalSecret extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_secret_manager_regional_secret';
 
   @override
   Set<String> get sensitiveFields =>

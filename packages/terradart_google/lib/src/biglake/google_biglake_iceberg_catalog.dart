@@ -214,8 +214,6 @@ final class BiglakeIcebergCatalogRestrictedLocationsConfig {
 /// Pair with [GoogleStorageBucket] + [GoogleBiglakeIcebergNamespace] /
 /// [GoogleBiglakeIcebergTable].
 final class GoogleBiglakeIcebergCatalog extends Resource {
-  static const String tfType = 'google_biglake_iceberg_catalog';
-
   GoogleBiglakeIcebergCatalog(
     super.localName, {
     required TfArg<String> name,
@@ -251,6 +249,8 @@ final class GoogleBiglakeIcebergCatalog extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_biglake_iceberg_catalog';
 
   @override
   Set<String> get sensitiveFields => _googleBiglakeIcebergCatalogSensitive;

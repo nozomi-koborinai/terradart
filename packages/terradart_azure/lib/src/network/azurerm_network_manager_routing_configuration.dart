@@ -35,8 +35,6 @@ extension type const NetworkManagerRoutingConfigurationRouteTableUsageMode._(
 
 /// Factory wrapper for `azurerm_network_manager_routing_configuration`.
 final class AzurermNetworkManagerRoutingConfiguration extends Resource {
-  static const String tfType = 'azurerm_network_manager_routing_configuration';
-
   AzurermNetworkManagerRoutingConfiguration(
     super.localName, {
     TfArg<String>? description,
@@ -56,6 +54,8 @@ final class AzurermNetworkManagerRoutingConfiguration extends Resource {
            'route_table_usage_mode': ?routeTableUsageMode,
          },
        );
+
+  static const String tfType = 'azurerm_network_manager_routing_configuration';
 
   @override
   Set<String> get sensitiveFields =>

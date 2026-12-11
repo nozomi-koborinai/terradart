@@ -32,8 +32,6 @@ extension type const StaticWebAppCustomDomainValidationType._(TfArg<String> _)
 
 /// Factory wrapper for `azurerm_static_web_app_custom_domain`.
 final class AzurermStaticWebAppCustomDomain extends Resource {
-  static const String tfType = 'azurerm_static_web_app_custom_domain';
-
   AzurermStaticWebAppCustomDomain(
     super.localName, {
     required TfArg<String> domainName,
@@ -51,6 +49,8 @@ final class AzurermStaticWebAppCustomDomain extends Resource {
            'validation_type': validationType,
          },
        );
+
+  static const String tfType = 'azurerm_static_web_app_custom_domain';
 
   @override
   Set<String> get sensitiveFields => _azurermStaticWebAppCustomDomainSensitive;

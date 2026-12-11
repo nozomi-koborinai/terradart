@@ -211,8 +211,6 @@ final class CosmosdbPostgresqlClusterMaintenanceWindow {
 
 /// Factory wrapper for `azurerm_cosmosdb_postgresql_cluster`.
 final class AzurermCosmosdbPostgresqlCluster extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_postgresql_cluster';
-
   AzurermCosmosdbPostgresqlCluster(
     super.localName, {
     Sensitive<String>? administratorLoginPassword,
@@ -272,6 +270,8 @@ final class AzurermCosmosdbPostgresqlCluster extends Resource {
              'maintenance_window': TfArg.literal(maintenanceWindow.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_cosmosdb_postgresql_cluster';
 
   @override
   Set<String> get sensitiveFields => _azurermCosmosdbPostgresqlClusterSensitive;

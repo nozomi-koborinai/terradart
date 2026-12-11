@@ -9,8 +9,6 @@ const Set<String> _azurermMssqlFirewallRuleSensitive = <String>{};
 ///
 /// Allows you to manage an Azure SQL Firewall Rule.
 final class AzurermMssqlFirewallRule extends Resource {
-  static const String tfType = 'azurerm_mssql_firewall_rule';
-
   AzurermMssqlFirewallRule(
     super.localName, {
     required TfArg<String> endIpAddress,
@@ -30,6 +28,8 @@ final class AzurermMssqlFirewallRule extends Resource {
            'start_ip_address': startIpAddress,
          },
        );
+
+  static const String tfType = 'azurerm_mssql_firewall_rule';
 
   @override
   Set<String> get sensitiveFields => _azurermMssqlFirewallRuleSensitive;

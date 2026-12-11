@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../mssql/azurerm_mssql_managed_instance.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermMssqlManagedInstanceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_mssql_managed_instance`.
 final class DataAzurermMssqlManagedInstance extends Data {
-  static const String tfType = 'azurerm_mssql_managed_instance';
-
   DataAzurermMssqlManagedInstance(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataAzurermMssqlManagedInstance extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_mssql_managed_instance';
+
   @override
   Set<String> get sensitiveFields => _azurermMssqlManagedInstanceSensitive;
 
   /// A reference to the `azurerm_mssql_managed_instance` this data source reads, for
   /// arguments typed `RefTo<AzurermMssqlManagedInstance>`.
   RefTo<AzurermMssqlManagedInstance> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermMssqlManagedInstance>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

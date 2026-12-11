@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ssl/cloudflare_certificate_pack.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -62,8 +63,6 @@ extension type const DataCertificatePackFilterStatus._(TfArg<String> _)
 ///
 /// - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class DataCloudflareCertificatePack extends Data {
-  static const String tfType = 'cloudflare_certificate_pack';
-
   DataCloudflareCertificatePack(
     super.localName, {
     TfArg<String>? certificatePackId,
@@ -81,13 +80,15 @@ final class DataCloudflareCertificatePack extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_certificate_pack';
+
   @override
   Set<String> get sensitiveFields => _cloudflareCertificatePackSensitive;
 
   /// A reference to the `cloudflare_certificate_pack` this data source reads, for
   /// arguments typed `RefTo<CloudflareCertificatePack>`.
   RefTo<CloudflareCertificatePack> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareCertificatePack>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

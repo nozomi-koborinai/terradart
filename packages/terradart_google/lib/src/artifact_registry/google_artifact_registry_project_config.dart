@@ -106,8 +106,6 @@ class ArtifactRegistryProjectConfigPlatformLogsConfig {
 /// existing resource. Destroy removes it from state only — the live config
 /// remains in GCP.
 final class GoogleArtifactRegistryProjectConfig extends Resource {
-  static const String tfType = 'google_artifact_registry_project_config';
-
   GoogleArtifactRegistryProjectConfig(
     super.localName, {
     TfArg<String>? location,
@@ -128,6 +126,8 @@ final class GoogleArtifactRegistryProjectConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_artifact_registry_project_config';
 
   @override
   Set<String> get sensitiveFields =>

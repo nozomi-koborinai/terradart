@@ -41,8 +41,6 @@ final class WorkspacesPoolCapacity {
 
 /// Factory wrapper for `aws_workspaces_pool`.
 final class AwsWorkspacesPool extends Resource {
-  static const String tfType = 'aws_workspaces_pool';
-
   AwsWorkspacesPool(
     super.localName, {
     TfArg<List<Map<String, Object?>>>? applicationSettings,
@@ -75,6 +73,8 @@ final class AwsWorkspacesPool extends Resource {
              'capacity': TfArg.literal([for (final e in capacity) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_workspaces_pool';
 
   @override
   Set<String> get sensitiveFields => _awsWorkspacesPoolSensitive;

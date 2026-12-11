@@ -10,9 +10,6 @@ _azurermPrivateEndpointApplicationSecurityGroupAssociationSensitive =
 /// Factory wrapper for `azurerm_private_endpoint_application_security_group_association`.
 final class AzurermPrivateEndpointApplicationSecurityGroupAssociation
     extends Resource {
-  static const String tfType =
-      'azurerm_private_endpoint_application_security_group_association';
-
   AzurermPrivateEndpointApplicationSecurityGroupAssociation(
     super.localName, {
     required TfArg<String> applicationSecurityGroupId,
@@ -28,6 +25,9 @@ final class AzurermPrivateEndpointApplicationSecurityGroupAssociation
            'private_endpoint_id': privateEndpointId,
          },
        );
+
+  static const String tfType =
+      'azurerm_private_endpoint_application_security_group_association';
 
   @override
   Set<String> get sensitiveFields =>

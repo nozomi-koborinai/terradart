@@ -7,8 +7,6 @@ const Set<String> _awsAccountPrimaryContactSensitive = <String>{};
 
 /// Factory wrapper for `aws_account_primary_contact`.
 final class AwsAccountPrimaryContact extends Resource {
-  static const String tfType = 'aws_account_primary_contact';
-
   AwsAccountPrimaryContact(
     super.localName, {
     TfArg<String>? accountId,
@@ -46,6 +44,8 @@ final class AwsAccountPrimaryContact extends Resource {
            'website_url': ?websiteUrl,
          },
        );
+
+  static const String tfType = 'aws_account_primary_contact';
 
   @override
   Set<String> get sensitiveFields => _awsAccountPrimaryContactSensitive;

@@ -138,8 +138,6 @@ final class DataprocAutoscalingPolicyWorkerConfig {
 /// );
 /// ```
 final class GoogleDataprocAutoscalingPolicy extends Resource {
-  static const String tfType = 'google_dataproc_autoscaling_policy';
-
   GoogleDataprocAutoscalingPolicy(
     super.localName, {
     required TfArg<String> policyId,
@@ -170,6 +168,8 @@ final class GoogleDataprocAutoscalingPolicy extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_dataproc_autoscaling_policy';
 
   @override
   Set<String> get sensitiveFields => _googleDataprocAutoscalingPolicySensitive;

@@ -29,8 +29,6 @@ extension type const FunctionDeploymentSourceType._(TfArg<String> _)
 ///
 /// Manages an Appwrite function deployment.
 final class AppwriteFunctionDeployment extends Resource {
-  static const String tfType = 'appwrite_function_deployment';
-
   AppwriteFunctionDeployment(
     super.localName, {
     TfArg<bool>? activate,
@@ -70,6 +68,8 @@ final class AppwriteFunctionDeployment extends Resource {
            'wait_for_ready': ?waitForReady,
          },
        );
+
+  static const String tfType = 'appwrite_function_deployment';
 
   @override
   Set<String> get sensitiveFields => _appwriteFunctionDeploymentSensitive;

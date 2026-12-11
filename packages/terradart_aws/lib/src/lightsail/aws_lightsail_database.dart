@@ -7,8 +7,6 @@ const Set<String> _awsLightsailDatabaseSensitive = <String>{'master_password'};
 
 /// Factory wrapper for `aws_lightsail_database`.
 final class AwsLightsailDatabase extends Resource {
-  static const String tfType = 'aws_lightsail_database';
-
   AwsLightsailDatabase(
     super.localName, {
     TfArg<bool>? applyImmediately,
@@ -52,6 +50,8 @@ final class AwsLightsailDatabase extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_lightsail_database';
 
   @override
   Set<String> get sensitiveFields => _awsLightsailDatabaseSensitive;

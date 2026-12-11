@@ -7,8 +7,6 @@ const Set<String> _awsMskScramSecretAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_msk_scram_secret_association`.
 final class AwsMskScramSecretAssociation extends Resource {
-  static const String tfType = 'aws_msk_scram_secret_association';
-
   AwsMskScramSecretAssociation(
     super.localName, {
     required TfArg<String> clusterArn,
@@ -26,6 +24,8 @@ final class AwsMskScramSecretAssociation extends Resource {
            'secret_arn_list': secretArnList,
          },
        );
+
+  static const String tfType = 'aws_msk_scram_secret_association';
 
   @override
   Set<String> get sensitiveFields => _awsMskScramSecretAssociationSensitive;

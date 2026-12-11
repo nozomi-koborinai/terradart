@@ -8,9 +8,6 @@ const Set<String> _awsVpclatticeServiceNetworkResourceAssociationSensitive =
 
 /// Factory wrapper for `aws_vpclattice_service_network_resource_association`.
 final class AwsVpclatticeServiceNetworkResourceAssociation extends Resource {
-  static const String tfType =
-      'aws_vpclattice_service_network_resource_association';
-
   AwsVpclatticeServiceNetworkResourceAssociation(
     super.localName, {
     TfArg<bool>? privateDnsEnabled,
@@ -32,6 +29,9 @@ final class AwsVpclatticeServiceNetworkResourceAssociation extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType =
+      'aws_vpclattice_service_network_resource_association';
 
   @override
   Set<String> get sensitiveFields =>

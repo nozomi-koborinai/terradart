@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../elasticache/aws_elasticache_replication_group.dart';
 
 /// Sensitive field paths for `aws_elasticache_replication_group`.
@@ -8,8 +9,6 @@ const Set<String> _awsElasticacheReplicationGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_elasticache_replication_group`.
 final class DataAwsElasticacheReplicationGroup extends Data {
-  static const String tfType = 'aws_elasticache_replication_group';
-
   DataAwsElasticacheReplicationGroup(
     super.localName, {
     TfArg<String>? region,
@@ -25,13 +24,15 @@ final class DataAwsElasticacheReplicationGroup extends Data {
          },
        );
 
+  static const String tfType = 'aws_elasticache_replication_group';
+
   @override
   Set<String> get sensitiveFields => _awsElasticacheReplicationGroupSensitive;
 
   /// A reference to the `aws_elasticache_replication_group` this data source reads, for
   /// arguments typed `RefTo<AwsElasticacheReplicationGroup>`.
   RefTo<AwsElasticacheReplicationGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsElasticacheReplicationGroup>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

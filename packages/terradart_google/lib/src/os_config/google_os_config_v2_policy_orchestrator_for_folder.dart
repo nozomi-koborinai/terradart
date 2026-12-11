@@ -1037,9 +1037,6 @@ final class OsConfigV2PolicyOrchestratorForFolderResourceHierarchySelector {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleOsConfigV2PolicyOrchestratorForFolder extends Resource {
-  static const String tfType =
-      'google_os_config_v2_policy_orchestrator_for_folder';
-
   GoogleOsConfigV2PolicyOrchestratorForFolder(
     super.localName, {
     required OsConfigV2PolicyOrchestratorForFolderAction action,
@@ -1073,6 +1070,9 @@ final class GoogleOsConfigV2PolicyOrchestratorForFolder extends Resource {
              'orchestration_scope': TfArg.literal(orchestrationScope.encode()),
          },
        );
+
+  static const String tfType =
+      'google_os_config_v2_policy_orchestrator_for_folder';
 
   @override
   Set<String> get sensitiveFields =>

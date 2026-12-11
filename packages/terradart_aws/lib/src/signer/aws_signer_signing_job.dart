@@ -75,8 +75,6 @@ final class SignerSigningJobSourceS3 {
 
 /// Factory wrapper for `aws_signer_signing_job`.
 final class AwsSignerSigningJob extends Resource {
-  static const String tfType = 'aws_signer_signing_job';
-
   AwsSignerSigningJob(
     super.localName, {
     TfArg<bool>? ignoreSigningJobFailure,
@@ -98,6 +96,8 @@ final class AwsSignerSigningJob extends Resource {
            'source': TfArg.literal(source.encode()),
          },
        );
+
+  static const String tfType = 'aws_signer_signing_job';
 
   @override
   Set<String> get sensitiveFields => _awsSignerSigningJobSensitive;

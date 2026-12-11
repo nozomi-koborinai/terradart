@@ -16,8 +16,6 @@ const Set<String> _azurermServicebusTopicAuthorizationRuleSensitive = <String>{
 ///
 /// Manages a ServiceBus Topic authorization Rule within a ServiceBus Topic.
 final class AzurermServicebusTopicAuthorizationRule extends Resource {
-  static const String tfType = 'azurerm_servicebus_topic_authorization_rule';
-
   AzurermServicebusTopicAuthorizationRule(
     super.localName, {
     TfArg<bool>? listen,
@@ -39,6 +37,8 @@ final class AzurermServicebusTopicAuthorizationRule extends Resource {
            'topic_id': topicId,
          },
        );
+
+  static const String tfType = 'azurerm_servicebus_topic_authorization_rule';
 
   @override
   Set<String> get sensitiveFields =>

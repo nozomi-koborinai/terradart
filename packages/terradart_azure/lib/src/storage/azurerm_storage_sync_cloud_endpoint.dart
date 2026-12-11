@@ -11,8 +11,6 @@ const Set<String> _azurermStorageSyncCloudEndpointSensitive = <String>{};
 ///
 /// Manages a Storage Sync Cloud Endpoint.
 final class AzurermStorageSyncCloudEndpoint extends Resource {
-  static const String tfType = 'azurerm_storage_sync_cloud_endpoint';
-
   AzurermStorageSyncCloudEndpoint(
     super.localName, {
     required TfArg<String> fileShareName,
@@ -34,6 +32,8 @@ final class AzurermStorageSyncCloudEndpoint extends Resource {
            'storage_sync_group_id': storageSyncGroupId,
          },
        );
+
+  static const String tfType = 'azurerm_storage_sync_cloud_endpoint';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageSyncCloudEndpointSensitive;

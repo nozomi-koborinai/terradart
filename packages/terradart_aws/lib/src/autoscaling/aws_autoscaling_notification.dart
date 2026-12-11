@@ -9,8 +9,6 @@ const Set<String> _awsAutoscalingNotificationSensitive = <String>{};
 
 /// Factory wrapper for `aws_autoscaling_notification`.
 final class AwsAutoscalingNotification extends Resource {
-  static const String tfType = 'aws_autoscaling_notification';
-
   AwsAutoscalingNotification(
     super.localName, {
     required TfArg<List<String>> groupNames,
@@ -30,6 +28,8 @@ final class AwsAutoscalingNotification extends Resource {
            'topic_arn': topicArn.encodeAs('arn'),
          },
        );
+
+  static const String tfType = 'aws_autoscaling_notification';
 
   @override
   Set<String> get sensitiveFields => _awsAutoscalingNotificationSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloudfront/aws_cloudfront_connection_group.dart';
 
 /// Sensitive field paths for `aws_cloudfront_connection_group`.
@@ -8,8 +9,6 @@ const Set<String> _awsCloudfrontConnectionGroupSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudfront_connection_group`.
 final class DataAwsCloudfrontConnectionGroup extends Data {
-  static const String tfType = 'aws_cloudfront_connection_group';
-
   DataAwsCloudfrontConnectionGroup(
     super.localName, {
     TfArg<String>? routingEndpoint,
@@ -21,13 +20,15 @@ final class DataAwsCloudfrontConnectionGroup extends Data {
          argMap: {'routing_endpoint': ?routingEndpoint},
        );
 
+  static const String tfType = 'aws_cloudfront_connection_group';
+
   @override
   Set<String> get sensitiveFields => _awsCloudfrontConnectionGroupSensitive;
 
   /// A reference to the `aws_cloudfront_connection_group` this data source reads, for
   /// arguments typed `RefTo<AwsCloudfrontConnectionGroup>`.
   RefTo<AwsCloudfrontConnectionGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsCloudfrontConnectionGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -7,8 +7,6 @@ const Set<String> _awsVpcIpamResourceDiscoveryAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_vpc_ipam_resource_discovery_association`.
 final class AwsVpcIpamResourceDiscoveryAssociation extends Resource {
-  static const String tfType = 'aws_vpc_ipam_resource_discovery_association';
-
   AwsVpcIpamResourceDiscoveryAssociation(
     super.localName, {
     required TfArg<String> ipamId,
@@ -28,6 +26,8 @@ final class AwsVpcIpamResourceDiscoveryAssociation extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_vpc_ipam_resource_discovery_association';
 
   @override
   Set<String> get sensitiveFields =>

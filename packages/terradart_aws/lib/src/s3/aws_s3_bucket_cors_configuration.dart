@@ -46,8 +46,6 @@ final class S3BucketCorsConfigurationCorsRule {
 
 /// Factory wrapper for `aws_s3_bucket_cors_configuration`.
 final class AwsS3BucketCorsConfiguration extends Resource {
-  static const String tfType = 'aws_s3_bucket_cors_configuration';
-
   AwsS3BucketCorsConfiguration(
     super.localName, {
     required RefTo<AwsS3Bucket> bucket,
@@ -67,6 +65,8 @@ final class AwsS3BucketCorsConfiguration extends Resource {
            'cors_rule': TfArg.literal([for (final e in corsRule) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_s3_bucket_cors_configuration';
 
   @override
   Set<String> get sensitiveFields => _awsS3BucketCorsConfigurationSensitive;

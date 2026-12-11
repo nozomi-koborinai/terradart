@@ -13,8 +13,6 @@ const Set<String> _googleIapTunnelIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleIapTunnelIamMember] for single-principal grants.
 final class GoogleIapTunnelIamPolicy extends Resource {
-  static const String tfType = 'google_iap_tunnel_iam_policy';
-
   GoogleIapTunnelIamPolicy(
     super.localName, {
     required TfArg<String> policyData,
@@ -27,6 +25,8 @@ final class GoogleIapTunnelIamPolicy extends Resource {
          terraformType: tfType,
          argMap: {'policy_data': policyData, 'project': ?project},
        );
+
+  static const String tfType = 'google_iap_tunnel_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleIapTunnelIamPolicySensitive;

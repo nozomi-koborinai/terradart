@@ -114,8 +114,6 @@ final class CloudAssetOrganizationFeedPubsubDestination {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleCloudAssetOrganizationFeed extends Resource {
-  static const String tfType = 'google_cloud_asset_organization_feed';
-
   GoogleCloudAssetOrganizationFeed(
     super.localName, {
     TfArg<List<String>>? assetNames,
@@ -146,6 +144,8 @@ final class GoogleCloudAssetOrganizationFeed extends Resource {
            'feed_output_config': TfArg.literal(feedOutputConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_cloud_asset_organization_feed';
 
   @override
   Set<String> get sensitiveFields => _googleCloudAssetOrganizationFeedSensitive;

@@ -117,8 +117,6 @@ final class AppServiceSourceControlContainerConfiguration {
 
 /// Factory wrapper for `azurerm_app_service_source_control`.
 final class AzurermAppServiceSourceControl extends Resource {
-  static const String tfType = 'azurerm_app_service_source_control';
-
   AzurermAppServiceSourceControl(
     super.localName, {
     required TfArg<String> appId,
@@ -149,6 +147,8 @@ final class AzurermAppServiceSourceControl extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'azurerm_app_service_source_control';
 
   @override
   Set<String> get sensitiveFields => _azurermAppServiceSourceControlSensitive;

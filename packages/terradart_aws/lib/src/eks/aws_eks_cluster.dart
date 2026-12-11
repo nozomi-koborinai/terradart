@@ -673,8 +673,6 @@ final class EksClusterZonalShiftConfig {
 
 /// Factory wrapper for `aws_eks_cluster`.
 final class AwsEksCluster extends Resource {
-  static const String tfType = 'aws_eks_cluster';
-
   AwsEksCluster(
     super.localName, {
     TfArg<bool>? bootstrapSelfManagedAddons,
@@ -757,6 +755,8 @@ final class AwsEksCluster extends Resource {
              'zonal_shift_config': TfArg.literal(zonalShiftConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_eks_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsEksClusterSensitive;

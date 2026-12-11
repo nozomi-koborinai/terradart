@@ -391,8 +391,6 @@ final class BedrockagentcoreRegistryPrivateEndpointOverrides {
 
 /// Factory wrapper for `aws_bedrockagentcore_registry`.
 final class AwsBedrockagentcoreRegistry extends Resource {
-  static const String tfType = 'aws_bedrockagentcore_registry';
-
   AwsBedrockagentcoreRegistry(
     super.localName, {
     TfArg<List<Map<String, Object?>>>? approvalConfiguration,
@@ -420,6 +418,8 @@ final class AwsBedrockagentcoreRegistry extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrockagentcore_registry';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockagentcoreRegistrySensitive;

@@ -1070,8 +1070,6 @@ extension type const CognitoUserPoolUserVerification._(TfArg<String> _)
 
 /// Factory wrapper for `aws_cognito_user_pool`.
 final class AwsCognitoUserPool extends Resource {
-  static const String tfType = 'aws_cognito_user_pool';
-
   AwsCognitoUserPool(
     super.localName, {
     CognitoUserPoolSignInAttributes? signInAttributes,
@@ -1173,6 +1171,8 @@ final class AwsCognitoUserPool extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_cognito_user_pool';
 
   @override
   Set<String> get sensitiveFields => _awsCognitoUserPoolSensitive;

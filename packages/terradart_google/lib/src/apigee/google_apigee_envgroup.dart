@@ -17,8 +17,6 @@ const Set<String> _googleApigeeEnvgroupSensitive = <String>{};
 /// [GoogleApigeeOrganization]. Deferred with the org Wave (no apply-smoke
 /// quickstart).
 final class GoogleApigeeEnvgroup extends Resource {
-  static const String tfType = 'google_apigee_envgroup';
-
   GoogleApigeeEnvgroup(
     super.localName, {
     required TfArg<String> name,
@@ -38,6 +36,8 @@ final class GoogleApigeeEnvgroup extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_apigee_envgroup';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeEnvgroupSensitive;

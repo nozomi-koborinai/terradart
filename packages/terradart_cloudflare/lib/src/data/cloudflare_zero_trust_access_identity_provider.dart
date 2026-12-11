@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_access_identity_provider.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_access_identity_provider.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_zero_trust_access_identity_provider`.
@@ -32,8 +33,6 @@ final class DataZeroTrustAccessIdentityProviderFilter {
 /// Identity Provider Admin` - `Individual Access Identity Provider Read` -
 /// `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustAccessIdentityProvider extends Data {
-  static const String tfType = 'cloudflare_zero_trust_access_identity_provider';
-
   DataCloudflareZeroTrustAccessIdentityProvider(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -53,6 +52,8 @@ final class DataCloudflareZeroTrustAccessIdentityProvider extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_zero_trust_access_identity_provider';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustAccessIdentityProviderSensitive;
@@ -60,7 +61,7 @@ final class DataCloudflareZeroTrustAccessIdentityProvider extends Data {
   /// A reference to the `cloudflare_zero_trust_access_identity_provider` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustAccessIdentityProvider>`.
   RefTo<CloudflareZeroTrustAccessIdentityProvider> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustAccessIdentityProvider>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

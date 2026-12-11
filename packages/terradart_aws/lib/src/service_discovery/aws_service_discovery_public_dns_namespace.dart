@@ -7,8 +7,6 @@ const Set<String> _awsServiceDiscoveryPublicDnsNamespaceSensitive = <String>{};
 
 /// Factory wrapper for `aws_service_discovery_public_dns_namespace`.
 final class AwsServiceDiscoveryPublicDnsNamespace extends Resource {
-  static const String tfType = 'aws_service_discovery_public_dns_namespace';
-
   AwsServiceDiscoveryPublicDnsNamespace(
     super.localName, {
     TfArg<String>? description,
@@ -28,6 +26,8 @@ final class AwsServiceDiscoveryPublicDnsNamespace extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_service_discovery_public_dns_namespace';
 
   @override
   Set<String> get sensitiveFields =>

@@ -166,8 +166,6 @@ final class DynatraceMonitorUser {
 
 /// Factory wrapper for `azurerm_dynatrace_monitor`.
 final class AzurermDynatraceMonitor extends Resource {
-  static const String tfType = 'azurerm_dynatrace_monitor';
-
   AzurermDynatraceMonitor(
     super.localName, {
     required TfArg<String> location,
@@ -202,6 +200,8 @@ final class AzurermDynatraceMonitor extends Resource {
            'user': TfArg.literal(user.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_dynatrace_monitor';
 
   @override
   Set<String> get sensitiveFields => _azurermDynatraceMonitorSensitive;

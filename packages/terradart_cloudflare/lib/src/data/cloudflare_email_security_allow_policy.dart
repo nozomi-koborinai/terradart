@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../email/cloudflare_email_security_allow_policy.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../email/cloudflare_email_security_allow_policy.dart';
 
 /// Sensitive field paths for `cloudflare_email_security_allow_policy`.
 const Set<String> _cloudflareEmailSecurityAllowPolicySensitive = <String>{};
@@ -141,8 +142,6 @@ extension type const DataEmailSecurityAllowPolicyFilterPatternType._(
 ///
 /// - `Cloud Email Security: Read` - `Cloud Email Security: Write`
 final class DataCloudflareEmailSecurityAllowPolicy extends Data {
-  static const String tfType = 'cloudflare_email_security_allow_policy';
-
   DataCloudflareEmailSecurityAllowPolicy(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -160,6 +159,8 @@ final class DataCloudflareEmailSecurityAllowPolicy extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_email_security_allow_policy';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareEmailSecurityAllowPolicySensitive;
@@ -167,7 +168,7 @@ final class DataCloudflareEmailSecurityAllowPolicy extends Data {
   /// A reference to the `cloudflare_email_security_allow_policy` this data source reads, for
   /// arguments typed `RefTo<CloudflareEmailSecurityAllowPolicy>`.
   RefTo<CloudflareEmailSecurityAllowPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareEmailSecurityAllowPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

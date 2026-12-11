@@ -494,8 +494,6 @@ final class StorageBatchOperationsJobRewriteObject {
 /// );
 /// ```
 final class GoogleStorageBatchOperationsJob extends Resource {
-  static const String tfType = 'google_storage_batch_operations_job';
-
   GoogleStorageBatchOperationsJob(
     super.localName, {
     TfArg<String>? jobId,
@@ -524,6 +522,8 @@ final class GoogleStorageBatchOperationsJob extends Resource {
            ...operation.argMap,
          },
        );
+
+  static const String tfType = 'google_storage_batch_operations_job';
 
   @override
   Set<String> get sensitiveFields => _googleStorageBatchOperationsJobSensitive;

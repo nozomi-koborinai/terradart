@@ -21,8 +21,6 @@ const Set<String> _googleLoggingOrganizationSettingsSensitive = <String>{};
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleLoggingOrganizationSettings extends Resource {
-  static const String tfType = 'google_logging_organization_settings';
-
   GoogleLoggingOrganizationSettings(
     super.localName, {
     TfArg<bool>? disableDefaultSink,
@@ -42,6 +40,8 @@ final class GoogleLoggingOrganizationSettings extends Resource {
            'storage_location': ?storageLocation,
          },
        );
+
+  static const String tfType = 'google_logging_organization_settings';
 
   @override
   Set<String> get sensitiveFields =>

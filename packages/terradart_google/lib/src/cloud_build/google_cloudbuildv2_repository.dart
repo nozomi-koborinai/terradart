@@ -42,8 +42,6 @@ const Set<String> _googleCloudbuildv2RepositorySensitive = <String>{};
 /// changing `name`, `parentConnection`, `remoteUri`, or `annotations`
 /// (the only writable field besides identity) forces replacement.
 final class GoogleCloudbuildv2Repository extends Resource {
-  static const String tfType = 'google_cloudbuildv2_repository';
-
   GoogleCloudbuildv2Repository(
     super.localName, {
     required TfArg<String> name,
@@ -67,6 +65,8 @@ final class GoogleCloudbuildv2Repository extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_cloudbuildv2_repository';
 
   @override
   Set<String> get sensitiveFields => _googleCloudbuildv2RepositorySensitive;

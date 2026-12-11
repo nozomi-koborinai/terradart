@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../monitor/azurerm_monitor_workspace.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermMonitorWorkspaceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_monitor_workspace`.
 final class DataAzurermMonitorWorkspace extends Data {
-  static const String tfType = 'azurerm_monitor_workspace';
-
   DataAzurermMonitorWorkspace(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,14 @@ final class DataAzurermMonitorWorkspace extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_monitor_workspace';
+
   @override
   Set<String> get sensitiveFields => _azurermMonitorWorkspaceSensitive;
 
   /// A reference to the `azurerm_monitor_workspace` this data source reads, for
   /// arguments typed `RefTo<AzurermMonitorWorkspace>`.
-  RefTo<AzurermMonitorWorkspace> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermMonitorWorkspace> get ref => refAs<AzurermMonitorWorkspace>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

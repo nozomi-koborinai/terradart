@@ -53,8 +53,6 @@ final class WafregionalByteMatchSetFieldToMatch {
 
 /// Factory wrapper for `aws_wafregional_byte_match_set`.
 final class AwsWafregionalByteMatchSet extends Resource {
-  static const String tfType = 'aws_wafregional_byte_match_set';
-
   AwsWafregionalByteMatchSet(
     super.localName, {
     required TfArg<String> name,
@@ -75,6 +73,8 @@ final class AwsWafregionalByteMatchSet extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_wafregional_byte_match_set';
 
   @override
   Set<String> get sensitiveFields => _awsWafregionalByteMatchSetSensitive;

@@ -32,8 +32,6 @@ const Set<String> _googleNetappBackupPolicySensitive = <String>{};
 /// );
 /// ```
 final class GoogleNetappBackupPolicy extends Resource {
-  static const String tfType = 'google_netapp_backup_policy';
-
   GoogleNetappBackupPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -65,6 +63,8 @@ final class GoogleNetappBackupPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_netapp_backup_policy';
 
   @override
   Set<String> get sensitiveFields => _googleNetappBackupPolicySensitive;

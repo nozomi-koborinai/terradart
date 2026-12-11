@@ -36,8 +36,6 @@ final class SecuritylakeAwsLogSource {
 
 /// Factory wrapper for `aws_securitylake_aws_log_source`.
 final class AwsSecuritylakeAwsLogSource extends Resource {
-  static const String tfType = 'aws_securitylake_aws_log_source';
-
   AwsSecuritylakeAwsLogSource(
     super.localName, {
     TfArg<String>? region,
@@ -54,6 +52,8 @@ final class AwsSecuritylakeAwsLogSource extends Resource {
              'source': TfArg.literal([for (final e in source) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_securitylake_aws_log_source';
 
   @override
   Set<String> get sensitiveFields => _awsSecuritylakeAwsLogSourceSensitive;

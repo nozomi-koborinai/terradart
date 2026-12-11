@@ -36,8 +36,6 @@ final class DataKmsSecret {
 
 /// Factory wrapper for `aws_kms_secret`.
 final class DataAwsKmsSecret extends Data {
-  static const String tfType = 'aws_kms_secret';
-
   DataAwsKmsSecret(
     super.localName, {
     TfArg<String>? region,
@@ -52,6 +50,8 @@ final class DataAwsKmsSecret extends Data {
            'secret': TfArg.literal([for (final e in secret) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_kms_secret';
 
   @override
   Set<String> get sensitiveFields => _awsKmsSecretSensitive;

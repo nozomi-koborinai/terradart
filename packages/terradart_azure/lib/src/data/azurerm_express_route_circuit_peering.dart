@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../express/azurerm_express_route_circuit_peering.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -38,8 +39,6 @@ extension type const DataExpressRouteCircuitPeeringType._(TfArg<String> _)
 /// Use this data source to access information about an existing ExpressRoute
 /// Circuit Peering.
 final class DataAzurermExpressRouteCircuitPeering extends Data {
-  static const String tfType = 'azurerm_express_route_circuit_peering';
-
   DataAzurermExpressRouteCircuitPeering(
     super.localName, {
     required TfArg<String> expressRouteCircuitName,
@@ -57,6 +56,8 @@ final class DataAzurermExpressRouteCircuitPeering extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_express_route_circuit_peering';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermExpressRouteCircuitPeeringSensitive;
@@ -64,7 +65,7 @@ final class DataAzurermExpressRouteCircuitPeering extends Data {
   /// A reference to the `azurerm_express_route_circuit_peering` this data source reads, for
   /// arguments typed `RefTo<AzurermExpressRouteCircuitPeering>`.
   RefTo<AzurermExpressRouteCircuitPeering> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermExpressRouteCircuitPeering>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

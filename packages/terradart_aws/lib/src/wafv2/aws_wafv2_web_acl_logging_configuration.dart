@@ -284,8 +284,6 @@ final class Wafv2WebAclLoggingConfigurationUriPath {
 
 /// Factory wrapper for `aws_wafv2_web_acl_logging_configuration`.
 final class AwsWafv2WebAclLoggingConfiguration extends Resource {
-  static const String tfType = 'aws_wafv2_web_acl_logging_configuration';
-
   AwsWafv2WebAclLoggingConfiguration(
     super.localName, {
     required TfArg<List<String>> logDestinationConfigs,
@@ -311,6 +309,8 @@ final class AwsWafv2WebAclLoggingConfiguration extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_wafv2_web_acl_logging_configuration';
 
   @override
   Set<String> get sensitiveFields =>

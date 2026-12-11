@@ -7,8 +7,6 @@ const Set<String> _awsLambdaFunctionsSensitive = <String>{};
 
 /// Factory wrapper for `aws_lambda_functions`.
 final class DataAwsLambdaFunctions extends Data {
-  static const String tfType = 'aws_lambda_functions';
-
   DataAwsLambdaFunctions(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsLambdaFunctions extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_lambda_functions';
 
   @override
   Set<String> get sensitiveFields => _awsLambdaFunctionsSensitive;

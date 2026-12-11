@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../api_management/azurerm_api_management_gateway_host_name_configuration.dart';
 
 /// Sensitive field paths for `azurerm_api_management_gateway_host_name_configuration`.
@@ -12,9 +13,6 @@ const Set<String> _azurermApiManagementGatewayHostNameConfigurationSensitive =
 /// Use this data source to access information about an existing API Management
 /// Gateway Host Configuration.
 final class DataAzurermApiManagementGatewayHostNameConfiguration extends Data {
-  static const String tfType =
-      'azurerm_api_management_gateway_host_name_configuration';
-
   DataAzurermApiManagementGatewayHostNameConfiguration(
     super.localName, {
     required TfArg<String> apiManagementId,
@@ -32,6 +30,9 @@ final class DataAzurermApiManagementGatewayHostNameConfiguration extends Data {
          },
        );
 
+  static const String tfType =
+      'azurerm_api_management_gateway_host_name_configuration';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermApiManagementGatewayHostNameConfigurationSensitive;
@@ -39,7 +40,7 @@ final class DataAzurermApiManagementGatewayHostNameConfiguration extends Data {
   /// A reference to the `azurerm_api_management_gateway_host_name_configuration` this data source reads, for
   /// arguments typed `RefTo<AzurermApiManagementGatewayHostNameConfiguration>`.
   RefTo<AzurermApiManagementGatewayHostNameConfiguration> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermApiManagementGatewayHostNameConfiguration>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

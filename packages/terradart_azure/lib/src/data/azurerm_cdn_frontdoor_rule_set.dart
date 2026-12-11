@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cdn/azurerm_cdn_frontdoor_rule_set.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermCdnFrontdoorRuleSetSensitive = <String>{};
 /// Use this data source to access information about an existing Front Door
 /// (standard/premium) Rule Set.
 final class DataAzurermCdnFrontdoorRuleSet extends Data {
-  static const String tfType = 'azurerm_cdn_frontdoor_rule_set';
-
   DataAzurermCdnFrontdoorRuleSet(
     super.localName, {
     required TfArg<String> name,
@@ -31,13 +30,15 @@ final class DataAzurermCdnFrontdoorRuleSet extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_cdn_frontdoor_rule_set';
+
   @override
   Set<String> get sensitiveFields => _azurermCdnFrontdoorRuleSetSensitive;
 
   /// A reference to the `azurerm_cdn_frontdoor_rule_set` this data source reads, for
   /// arguments typed `RefTo<AzurermCdnFrontdoorRuleSet>`.
   RefTo<AzurermCdnFrontdoorRuleSet> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermCdnFrontdoorRuleSet>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

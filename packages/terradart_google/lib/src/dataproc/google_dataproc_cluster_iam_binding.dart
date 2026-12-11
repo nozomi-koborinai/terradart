@@ -41,8 +41,6 @@ final class DataprocClusterIamBindingCondition {
 /// [GoogleDataprocClusterIamMember] for additive grants. Deferred with
 /// the never_apply Dataproc cluster (no apply-smoke quickstart).
 final class GoogleDataprocClusterIamBinding extends Resource {
-  static const String tfType = 'google_dataproc_cluster_iam_binding';
-
   GoogleDataprocClusterIamBinding(
     super.localName, {
     required RefTo<GoogleDataprocCluster> cluster,
@@ -67,6 +65,8 @@ final class GoogleDataprocClusterIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_dataproc_cluster_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleDataprocClusterIamBindingSensitive;

@@ -23,8 +23,6 @@ extension type const RumMetricsDestination._(TfArg<String> _)
 
 /// Factory wrapper for `aws_rum_metrics_destination`.
 final class AwsRumMetricsDestination extends Resource {
-  static const String tfType = 'aws_rum_metrics_destination';
-
   AwsRumMetricsDestination(
     super.localName, {
     required TfArg<String> appMonitorName,
@@ -46,6 +44,8 @@ final class AwsRumMetricsDestination extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_rum_metrics_destination';
 
   @override
   Set<String> get sensitiveFields => _awsRumMetricsDestinationSensitive;

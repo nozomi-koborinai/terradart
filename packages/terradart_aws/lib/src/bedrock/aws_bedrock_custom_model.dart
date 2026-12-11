@@ -118,8 +118,6 @@ final class BedrockCustomModelVpcConfig {
 
 /// Factory wrapper for `aws_bedrock_custom_model`.
 final class AwsBedrockCustomModel extends Resource {
-  static const String tfType = 'aws_bedrock_custom_model';
-
   AwsBedrockCustomModel(
     super.localName, {
     required TfArg<String> baseModelIdentifier,
@@ -169,6 +167,8 @@ final class AwsBedrockCustomModel extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrock_custom_model';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockCustomModelSensitive;

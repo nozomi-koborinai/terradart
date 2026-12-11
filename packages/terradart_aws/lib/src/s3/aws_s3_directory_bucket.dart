@@ -25,8 +25,6 @@ final class S3DirectoryBucketLocation {
 
 /// Factory wrapper for `aws_s3_directory_bucket`.
 final class AwsS3DirectoryBucket extends Resource {
-  static const String tfType = 'aws_s3_directory_bucket';
-
   AwsS3DirectoryBucket(
     super.localName, {
     required TfArg<String> bucket,
@@ -53,6 +51,8 @@ final class AwsS3DirectoryBucket extends Resource {
              'location': TfArg.literal([for (final e in location) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_s3_directory_bucket';
 
   @override
   Set<String> get sensitiveFields => _awsS3DirectoryBucketSensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_storage_containers`.
@@ -8,8 +9,6 @@ const Set<String> _azurermStorageContainersSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_storage_containers`.
 final class DataAzurermStorageContainers extends Data {
-  static const String tfType = 'azurerm_storage_containers';
-
   DataAzurermStorageContainers(
     super.localName, {
     TfArg<String>? namePrefix,
@@ -24,6 +23,8 @@ final class DataAzurermStorageContainers extends Data {
            'storage_account_id': storageAccountId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'azurerm_storage_containers';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageContainersSensitive;

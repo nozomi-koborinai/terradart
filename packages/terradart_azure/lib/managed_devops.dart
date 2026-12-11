@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_managed_devops_pool.dart'
     show DataAzurermManagedDevopsPool;
 export 'src/managed_devops/azurerm_managed_devops_pool.dart'

@@ -108,8 +108,6 @@ final class LambdaPermissionStatementIdPrefix
 
 /// Factory wrapper for `aws_lambda_permission`.
 final class AwsLambdaPermission extends Resource {
-  static const String tfType = 'aws_lambda_permission';
-
   AwsLambdaPermission(
     super.localName, {
     required TfArg<String> action,
@@ -145,6 +143,8 @@ final class AwsLambdaPermission extends Resource {
            ...?statementId?.argMap,
          },
        );
+
+  static const String tfType = 'aws_lambda_permission';
 
   @override
   Set<String> get sensitiveFields => _awsLambdaPermissionSensitive;

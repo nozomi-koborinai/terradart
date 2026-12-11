@@ -172,8 +172,6 @@ final class FirebaseAppHostingBuildContainer {
 /// `TfRef<String>` getters rather than typed enums because they are read-
 /// only and the wire values are best consumed as-is.
 final class GoogleFirebaseAppHostingBuild extends Resource {
-  static const String tfType = 'google_firebase_app_hosting_build';
-
   GoogleFirebaseAppHostingBuild(
     super.localName, {
     required RefTo<GoogleFirebaseAppHostingBackend> backend,
@@ -201,6 +199,8 @@ final class GoogleFirebaseAppHostingBuild extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_firebase_app_hosting_build';
 
   @override
   Set<String> get sensitiveFields => _googleFirebaseAppHostingBuildSensitive;

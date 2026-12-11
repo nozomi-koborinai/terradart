@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../storage/azurerm_storage_share.dart';
+
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../storage/azurerm_storage_share.dart';
 
 /// Sensitive field paths for `azurerm_storage_share`.
 const Set<String> _azurermStorageShareSensitive = <String>{};
@@ -22,8 +23,6 @@ final class DataStorageShareAcl {
 ///
 /// Use this data source to access information about an existing File Share.
 final class DataAzurermStorageShare extends Data {
-  static const String tfType = 'azurerm_storage_share';
-
   DataAzurermStorageShare(
     super.localName, {
     TfArg<Map<String, String>>? metadata,
@@ -44,13 +43,14 @@ final class DataAzurermStorageShare extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_storage_share';
+
   @override
   Set<String> get sensitiveFields => _azurermStorageShareSensitive;
 
   /// A reference to the `azurerm_storage_share` this data source reads, for
   /// arguments typed `RefTo<AzurermStorageShare>`.
-  RefTo<AzurermStorageShare> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermStorageShare> get ref => refAs<AzurermStorageShare>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

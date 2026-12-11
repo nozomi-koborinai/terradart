@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../key_vault/azurerm_key_vault_access_policy.dart';
 
 /// Sensitive field paths for `azurerm_key_vault_access_policy`.
@@ -53,8 +54,6 @@ extension type const DataKeyVaultAccessPolicyName._(TfArg<String> _)
 /// Use this data source to access information about the permissions from the
 /// Management Key Vault Templates.
 final class DataAzurermKeyVaultAccessPolicy extends Data {
-  static const String tfType = 'azurerm_key_vault_access_policy';
-
   DataAzurermKeyVaultAccessPolicy(
     super.localName, {
     required DataKeyVaultAccessPolicyName name,
@@ -63,13 +62,15 @@ final class DataAzurermKeyVaultAccessPolicy extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name});
 
+  static const String tfType = 'azurerm_key_vault_access_policy';
+
   @override
   Set<String> get sensitiveFields => _azurermKeyVaultAccessPolicySensitive;
 
   /// A reference to the `azurerm_key_vault_access_policy` this data source reads, for
   /// arguments typed `RefTo<AzurermKeyVaultAccessPolicy>`.
   RefTo<AzurermKeyVaultAccessPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermKeyVaultAccessPolicy>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

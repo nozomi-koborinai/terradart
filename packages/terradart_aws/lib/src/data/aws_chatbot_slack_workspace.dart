@@ -7,8 +7,6 @@ const Set<String> _awsChatbotSlackWorkspaceSensitive = <String>{};
 
 /// Factory wrapper for `aws_chatbot_slack_workspace`.
 final class DataAwsChatbotSlackWorkspace extends Data {
-  static const String tfType = 'aws_chatbot_slack_workspace';
-
   DataAwsChatbotSlackWorkspace(
     super.localName, {
     TfArg<String>? region,
@@ -20,6 +18,8 @@ final class DataAwsChatbotSlackWorkspace extends Data {
          terraformType: tfType,
          argMap: {'region': ?region, 'slack_team_name': slackTeamName},
        );
+
+  static const String tfType = 'aws_chatbot_slack_workspace';
 
   @override
   Set<String> get sensitiveFields => _awsChatbotSlackWorkspaceSensitive;

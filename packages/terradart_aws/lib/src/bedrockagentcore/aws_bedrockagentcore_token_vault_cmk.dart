@@ -53,8 +53,6 @@ extension type const BedrockagentcoreTokenVaultCmkKeyType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_bedrockagentcore_token_vault_cmk`.
 final class AwsBedrockagentcoreTokenVaultCmk extends Resource {
-  static const String tfType = 'aws_bedrockagentcore_token_vault_cmk';
-
   AwsBedrockagentcoreTokenVaultCmk(
     super.localName, {
     TfArg<String>? region,
@@ -75,6 +73,8 @@ final class AwsBedrockagentcoreTokenVaultCmk extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrockagentcore_token_vault_cmk';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockagentcoreTokenVaultCmkSensitive;

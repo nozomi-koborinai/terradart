@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../identitystore/aws_identitystore_user.dart';
 
 /// Sensitive field paths for `aws_identitystore_user`.
@@ -69,8 +70,6 @@ final class DataIdentitystoreUserUniqueAttribute {
 
 /// Factory wrapper for `aws_identitystore_user`.
 final class DataAwsIdentitystoreUser extends Data {
-  static const String tfType = 'aws_identitystore_user';
-
   DataAwsIdentitystoreUser(
     super.localName, {
     required TfArg<String> identityStoreId,
@@ -93,13 +92,14 @@ final class DataAwsIdentitystoreUser extends Data {
          },
        );
 
+  static const String tfType = 'aws_identitystore_user';
+
   @override
   Set<String> get sensitiveFields => _awsIdentitystoreUserSensitive;
 
   /// A reference to the `aws_identitystore_user` this data source reads, for
   /// arguments typed `RefTo<AwsIdentitystoreUser>`.
-  RefTo<AwsIdentitystoreUser> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsIdentitystoreUser> get ref => refAs<AwsIdentitystoreUser>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

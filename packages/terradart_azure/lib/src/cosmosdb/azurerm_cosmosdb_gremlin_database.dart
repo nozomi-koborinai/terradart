@@ -26,8 +26,6 @@ final class CosmosdbGremlinDatabaseAutoscaleSettings {
 ///
 /// Manages a Gremlin Database within a Cosmos DB Account.
 final class AzurermCosmosdbGremlinDatabase extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_gremlin_database';
-
   AzurermCosmosdbGremlinDatabase(
     super.localName, {
     required TfArg<String> accountName,
@@ -50,6 +48,8 @@ final class AzurermCosmosdbGremlinDatabase extends Resource {
              'autoscale_settings': TfArg.literal(autoscaleSettings.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_cosmosdb_gremlin_database';
 
   @override
   Set<String> get sensitiveFields => _azurermCosmosdbGremlinDatabaseSensitive;

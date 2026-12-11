@@ -12,8 +12,6 @@ const Set<String> _azurermIothubEndpointCosmosdbAccountSensitive = <String>{
 
 /// Factory wrapper for `azurerm_iothub_endpoint_cosmosdb_account`.
 final class AzurermIothubEndpointCosmosdbAccount extends Resource {
-  static const String tfType = 'azurerm_iothub_endpoint_cosmosdb_account';
-
   AzurermIothubEndpointCosmosdbAccount(
     super.localName, {
     TfArg<String>? authenticationType,
@@ -51,6 +49,8 @@ final class AzurermIothubEndpointCosmosdbAccount extends Resource {
            'subscription_id': ?subscriptionId,
          },
        );
+
+  static const String tfType = 'azurerm_iothub_endpoint_cosmosdb_account';
 
   @override
   Set<String> get sensitiveFields =>

@@ -30,8 +30,6 @@ const Set<String> _googleDataCatalogPolicyTagSensitive = <String>{};
 /// );
 /// ```
 final class GoogleDataCatalogPolicyTag extends Resource {
-  static const String tfType = 'google_data_catalog_policy_tag';
-
   GoogleDataCatalogPolicyTag(
     super.localName, {
     required TfArg<String> displayName,
@@ -53,6 +51,8 @@ final class GoogleDataCatalogPolicyTag extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_data_catalog_policy_tag';
 
   @override
   Set<String> get sensitiveFields => _googleDataCatalogPolicyTagSensitive;

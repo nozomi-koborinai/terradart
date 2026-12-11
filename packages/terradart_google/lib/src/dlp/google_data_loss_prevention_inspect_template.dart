@@ -884,8 +884,6 @@ extension type const DataLossPreventionInspectTemplateFixedLikelihood._(
 /// [parent] is `projects/{project}` or
 /// `projects/{project}/locations/{location}`.
 final class GoogleDataLossPreventionInspectTemplate extends Resource {
-  static const String tfType = 'google_data_loss_prevention_inspect_template';
-
   GoogleDataLossPreventionInspectTemplate(
     super.localName, {
     required TfArg<String> parent,
@@ -913,6 +911,8 @@ final class GoogleDataLossPreventionInspectTemplate extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_data_loss_prevention_inspect_template';
 
   @override
   Set<String> get sensitiveFields =>

@@ -8,8 +8,6 @@ const Set<String> _azurermPaloAltoLocalRulestackPrefixListSensitive =
 
 /// Factory wrapper for `azurerm_palo_alto_local_rulestack_prefix_list`.
 final class AzurermPaloAltoLocalRulestackPrefixList extends Resource {
-  static const String tfType = 'azurerm_palo_alto_local_rulestack_prefix_list';
-
   AzurermPaloAltoLocalRulestackPrefixList(
     super.localName, {
     TfArg<String>? auditComment,
@@ -31,6 +29,8 @@ final class AzurermPaloAltoLocalRulestackPrefixList extends Resource {
            'rulestack_id': rulestackId,
          },
        );
+
+  static const String tfType = 'azurerm_palo_alto_local_rulestack_prefix_list';
 
   @override
   Set<String> get sensitiveFields =>

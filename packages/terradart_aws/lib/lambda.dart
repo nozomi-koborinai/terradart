@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_lambda_alias.dart' show DataAwsLambdaAlias;
 export 'src/data/aws_lambda_code_signing_config.dart'
     show DataAwsLambdaCodeSigningConfig;

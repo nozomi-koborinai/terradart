@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../servicecatalog/aws_servicecatalog_product.dart';
 
 /// Sensitive field paths for `aws_servicecatalog_product`.
@@ -8,8 +9,6 @@ const Set<String> _awsServicecatalogProductSensitive = <String>{};
 
 /// Factory wrapper for `aws_servicecatalog_product`.
 final class DataAwsServicecatalogProduct extends Data {
-  static const String tfType = 'aws_servicecatalog_product';
-
   DataAwsServicecatalogProduct(
     super.localName, {
     TfArg<String>? acceptLanguage,
@@ -29,13 +28,14 @@ final class DataAwsServicecatalogProduct extends Data {
          },
        );
 
+  static const String tfType = 'aws_servicecatalog_product';
+
   @override
   Set<String> get sensitiveFields => _awsServicecatalogProductSensitive;
 
   /// A reference to the `aws_servicecatalog_product` this data source reads, for
   /// arguments typed `RefTo<AwsServicecatalogProduct>`.
-  RefTo<AwsServicecatalogProduct> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsServicecatalogProduct> get ref => refAs<AwsServicecatalogProduct>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

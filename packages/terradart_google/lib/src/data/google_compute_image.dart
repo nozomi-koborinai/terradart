@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/google_compute_image.dart';
 
 /// Sensitive field paths for `google_compute_image`.
@@ -11,8 +12,6 @@ const Set<String> _googleComputeImageSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeImage extends Data {
-  static const String tfType = 'google_compute_image';
-
   DataGoogleComputeImage(
     super.localName, {
     TfArg<String>? family,
@@ -34,13 +33,14 @@ final class DataGoogleComputeImage extends Data {
          },
        );
 
+  static const String tfType = 'google_compute_image';
+
   @override
   Set<String> get sensitiveFields => _googleComputeImageSensitive;
 
   /// A reference to the `google_compute_image` this data source reads, for
   /// arguments typed `RefTo<GoogleComputeImage>`.
-  RefTo<GoogleComputeImage> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleComputeImage> get ref => refAs<GoogleComputeImage>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

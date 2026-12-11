@@ -172,8 +172,6 @@ extension type const Ec2CapacityReservationTenancy._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ec2_capacity_reservation`.
 final class AwsEc2CapacityReservation extends Resource {
-  static const String tfType = 'aws_ec2_capacity_reservation';
-
   AwsEc2CapacityReservation(
     super.localName, {
     required TfArg<String> availabilityZone,
@@ -213,6 +211,8 @@ final class AwsEc2CapacityReservation extends Resource {
            'tenancy': ?tenancy,
          },
        );
+
+  static const String tfType = 'aws_ec2_capacity_reservation';
 
   @override
   Set<String> get sensitiveFields => _awsEc2CapacityReservationSensitive;

@@ -41,8 +41,6 @@ extension type const WorkspaceswebIdentityProviderType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_workspacesweb_identity_provider`.
 final class AwsWorkspaceswebIdentityProvider extends Resource {
-  static const String tfType = 'aws_workspacesweb_identity_provider';
-
   AwsWorkspaceswebIdentityProvider(
     super.localName, {
     required TfArg<Map<String, String>> identityProviderDetails,
@@ -66,6 +64,8 @@ final class AwsWorkspaceswebIdentityProvider extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_workspacesweb_identity_provider';
 
   @override
   Set<String> get sensitiveFields => _awsWorkspaceswebIdentityProviderSensitive;

@@ -24,8 +24,6 @@ final class DataShareAccountIdentity {
 ///
 /// Manages a Data Share Account.
 final class AzurermDataShareAccount extends Resource {
-  static const String tfType = 'azurerm_data_share_account';
-
   AzurermDataShareAccount(
     super.localName, {
     required TfArg<String> location,
@@ -47,6 +45,8 @@ final class AzurermDataShareAccount extends Resource {
            'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_data_share_account';
 
   @override
   Set<String> get sensitiveFields => _azurermDataShareAccountSensitive;

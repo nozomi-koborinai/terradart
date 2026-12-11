@@ -73,8 +73,6 @@ extension type const OrgPolicyCustomConstraintMethodTypes._(TfArg<String> _)
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleOrgPolicyCustomConstraint extends Resource {
-  static const String tfType = 'google_org_policy_custom_constraint';
-
   GoogleOrgPolicyCustomConstraint(
     super.localName, {
     required OrgPolicyCustomConstraintActionType actionType,
@@ -104,6 +102,8 @@ final class GoogleOrgPolicyCustomConstraint extends Resource {
            'resource_types': resourceTypes,
          },
        );
+
+  static const String tfType = 'google_org_policy_custom_constraint';
 
   @override
   Set<String> get sensitiveFields => _googleOrgPolicyCustomConstraintSensitive;

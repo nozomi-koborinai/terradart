@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../compute/google_compute_region_network_endpoint_group.dart';
 
 /// Sensitive field paths for `google_compute_region_network_endpoint_group`.
@@ -12,8 +13,6 @@ const Set<String> _googleComputeRegionNetworkEndpointGroupSensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeRegionNetworkEndpointGroup extends Data {
-  static const String tfType = 'google_compute_region_network_endpoint_group';
-
   DataGoogleComputeRegionNetworkEndpointGroup(
     super.localName, {
     TfArg<String>? name,
@@ -33,6 +32,8 @@ final class DataGoogleComputeRegionNetworkEndpointGroup extends Data {
          },
        );
 
+  static const String tfType = 'google_compute_region_network_endpoint_group';
+
   @override
   Set<String> get sensitiveFields =>
       _googleComputeRegionNetworkEndpointGroupSensitive;
@@ -40,7 +41,7 @@ final class DataGoogleComputeRegionNetworkEndpointGroup extends Data {
   /// A reference to the `google_compute_region_network_endpoint_group` this data source reads, for
   /// arguments typed `RefTo<GoogleComputeRegionNetworkEndpointGroup>`.
   RefTo<GoogleComputeRegionNetworkEndpointGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleComputeRegionNetworkEndpointGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

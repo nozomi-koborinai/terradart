@@ -761,8 +761,6 @@ final class VirtualNetworkGatewayClientConnection {
 /// Manages a Virtual Network Gateway to establish secure, cross-premises
 /// connectivity.
 final class AzurermVirtualNetworkGateway extends Resource {
-  static const String tfType = 'azurerm_virtual_network_gateway';
-
   AzurermVirtualNetworkGateway(
     super.localName, {
     TfArg<bool>? activeActive,
@@ -835,6 +833,8 @@ final class AzurermVirtualNetworkGateway extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'azurerm_virtual_network_gateway';
 
   @override
   Set<String> get sensitiveFields => _azurermVirtualNetworkGatewaySensitive;

@@ -40,9 +40,6 @@ extension type const Route53ResolverFirewallRuleGroupAssociationMutationProtecti
 
 /// Factory wrapper for `aws_route53_resolver_firewall_rule_group_association`.
 final class AwsRoute53ResolverFirewallRuleGroupAssociation extends Resource {
-  static const String tfType =
-      'aws_route53_resolver_firewall_rule_group_association';
-
   AwsRoute53ResolverFirewallRuleGroupAssociation(
     super.localName, {
     required TfArg<String> firewallRuleGroupId,
@@ -69,6 +66,9 @@ final class AwsRoute53ResolverFirewallRuleGroupAssociation extends Resource {
            'vpc_id': vpcId.encodeAs('id'),
          },
        );
+
+  static const String tfType =
+      'aws_route53_resolver_firewall_rule_group_association';
 
   @override
   Set<String> get sensitiveFields =>

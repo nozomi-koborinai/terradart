@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../shield/aws_shield_protection.dart';
 
 /// Sensitive field paths for `aws_shield_protection`.
@@ -8,8 +9,6 @@ const Set<String> _awsShieldProtectionSensitive = <String>{};
 
 /// Factory wrapper for `aws_shield_protection`.
 final class DataAwsShieldProtection extends Data {
-  static const String tfType = 'aws_shield_protection';
-
   DataAwsShieldProtection(
     super.localName, {
     TfArg<String>? protectionId,
@@ -22,13 +21,14 @@ final class DataAwsShieldProtection extends Data {
          argMap: {'protection_id': ?protectionId, 'resource_arn': ?resourceArn},
        );
 
+  static const String tfType = 'aws_shield_protection';
+
   @override
   Set<String> get sensitiveFields => _awsShieldProtectionSensitive;
 
   /// A reference to the `aws_shield_protection` this data source reads, for
   /// arguments typed `RefTo<AwsShieldProtection>`.
-  RefTo<AwsShieldProtection> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsShieldProtection> get ref => refAs<AwsShieldProtection>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

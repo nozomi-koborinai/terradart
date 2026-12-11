@@ -102,8 +102,6 @@ extension type const EcrReplicationConfigurationFilterType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ecr_replication_configuration`.
 final class AwsEcrReplicationConfiguration extends Resource {
-  static const String tfType = 'aws_ecr_replication_configuration';
-
   AwsEcrReplicationConfiguration(
     super.localName, {
     TfArg<String>? region,
@@ -122,6 +120,8 @@ final class AwsEcrReplicationConfiguration extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_ecr_replication_configuration';
 
   @override
   Set<String> get sensitiveFields => _awsEcrReplicationConfigurationSensitive;

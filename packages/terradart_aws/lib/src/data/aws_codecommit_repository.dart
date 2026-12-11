@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../codecommit/aws_codecommit_repository.dart';
 
 /// Sensitive field paths for `aws_codecommit_repository`.
@@ -8,8 +9,6 @@ const Set<String> _awsCodecommitRepositorySensitive = <String>{};
 
 /// Factory wrapper for `aws_codecommit_repository`.
 final class DataAwsCodecommitRepository extends Data {
-  static const String tfType = 'aws_codecommit_repository';
-
   DataAwsCodecommitRepository(
     super.localName, {
     TfArg<String>? region,
@@ -22,13 +21,14 @@ final class DataAwsCodecommitRepository extends Data {
          argMap: {'region': ?region, 'repository_name': repositoryName},
        );
 
+  static const String tfType = 'aws_codecommit_repository';
+
   @override
   Set<String> get sensitiveFields => _awsCodecommitRepositorySensitive;
 
   /// A reference to the `aws_codecommit_repository` this data source reads, for
   /// arguments typed `RefTo<AwsCodecommitRepository>`.
-  RefTo<AwsCodecommitRepository> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsCodecommitRepository> get ref => refAs<AwsCodecommitRepository>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

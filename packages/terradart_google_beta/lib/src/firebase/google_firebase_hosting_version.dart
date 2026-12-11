@@ -137,8 +137,6 @@ final class FirebaseHostingVersionRun {
 /// A `Version` is a configuration which determine how a site is displayed.
 /// Static files are not supported at the moment.
 final class GoogleFirebaseHostingVersion extends Resource {
-  static const String tfType = 'google_firebase_hosting_version';
-
   GoogleFirebaseHostingVersion(
     super.localName, {
     required TfArg<String> siteId,
@@ -154,6 +152,8 @@ final class GoogleFirebaseHostingVersion extends Resource {
            if (config != null) 'config': TfArg.literal(config.encode()),
          },
        );
+
+  static const String tfType = 'google_firebase_hosting_version';
 
   @override
   Set<String> get sensitiveFields => _googleFirebaseHostingVersionSensitive;

@@ -9,9 +9,6 @@ _azurermEmailCommunicationServiceDomainSenderUsernameSensitive = <String>{};
 /// Factory wrapper for `azurerm_email_communication_service_domain_sender_username`.
 final class AzurermEmailCommunicationServiceDomainSenderUsername
     extends Resource {
-  static const String tfType =
-      'azurerm_email_communication_service_domain_sender_username';
-
   AzurermEmailCommunicationServiceDomainSenderUsername(
     super.localName, {
     TfArg<String>? displayName,
@@ -29,6 +26,9 @@ final class AzurermEmailCommunicationServiceDomainSenderUsername
            'name': name,
          },
        );
+
+  static const String tfType =
+      'azurerm_email_communication_service_domain_sender_username';
 
   @override
   Set<String> get sensitiveFields =>

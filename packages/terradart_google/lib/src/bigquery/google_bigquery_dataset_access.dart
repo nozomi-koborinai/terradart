@@ -1,10 +1,10 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
-import '../bigquery/google_bigquery_dataset.dart'
-    show BigqueryDatasetAccessCondition;
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bigquery/google_bigquery_dataset.dart'
+    show BigqueryDatasetAccessCondition;
 import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
 
 /// Sensitive field paths for `google_bigquery_dataset_access`.
@@ -420,8 +420,6 @@ final class BigqueryDatasetAccessGranteeRoutine
 /// );
 /// ```
 final class GoogleBigqueryDatasetAccess extends Resource {
-  static const String tfType = 'google_bigquery_dataset_access';
-
   GoogleBigqueryDatasetAccess(
     super.localName, {
     required RefTo<GoogleBigqueryDataset> datasetId,
@@ -446,6 +444,8 @@ final class GoogleBigqueryDatasetAccess extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_bigquery_dataset_access';
 
   @override
   Set<String> get sensitiveFields => _googleBigqueryDatasetAccessSensitive;

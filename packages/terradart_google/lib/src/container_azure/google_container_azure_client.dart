@@ -15,8 +15,6 @@ const Set<String> _googleContainerAzureClientSensitive = <String>{};
 /// (Azure) SKU `688E-3D16-399E` **$0.00822/h** plus Azure VMs. Needs a real
 /// Azure tenant — debt-only. **Never** wire into apply-smoke.
 final class GoogleContainerAzureClient extends Resource {
-  static const String tfType = 'google_container_azure_client';
-
   GoogleContainerAzureClient(
     super.localName, {
     required TfArg<String> name,
@@ -38,6 +36,8 @@ final class GoogleContainerAzureClient extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_container_azure_client';
 
   @override
   Set<String> get sensitiveFields => _googleContainerAzureClientSensitive;

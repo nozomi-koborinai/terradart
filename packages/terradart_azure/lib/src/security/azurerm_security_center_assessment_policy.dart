@@ -95,8 +95,6 @@ extension type const SecurityCenterAssessmentPolicyThreats._(TfArg<String> _)
 ///
 /// Manages the Security Center Assessment Metadata for Azure Security Center.
 final class AzurermSecurityCenterAssessmentPolicy extends Resource {
-  static const String tfType = 'azurerm_security_center_assessment_policy';
-
   AzurermSecurityCenterAssessmentPolicy(
     super.localName, {
     EnumList<SecurityCenterAssessmentPolicyCategories>? categories,
@@ -124,6 +122,8 @@ final class AzurermSecurityCenterAssessmentPolicy extends Resource {
            'user_impact': ?userImpact,
          },
        );
+
+  static const String tfType = 'azurerm_security_center_assessment_policy';
 
   @override
   Set<String> get sensitiveFields =>

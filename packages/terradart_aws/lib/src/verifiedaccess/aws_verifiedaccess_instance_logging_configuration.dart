@@ -114,9 +114,6 @@ final class VerifiedaccessInstanceLoggingConfigurationS3 {
 
 /// Factory wrapper for `aws_verifiedaccess_instance_logging_configuration`.
 final class AwsVerifiedaccessInstanceLoggingConfiguration extends Resource {
-  static const String tfType =
-      'aws_verifiedaccess_instance_logging_configuration';
-
   AwsVerifiedaccessInstanceLoggingConfiguration(
     super.localName, {
     TfArg<String>? region,
@@ -134,6 +131,9 @@ final class AwsVerifiedaccessInstanceLoggingConfiguration extends Resource {
            'access_logs': TfArg.literal(accessLogs.encode()),
          },
        );
+
+  static const String tfType =
+      'aws_verifiedaccess_instance_logging_configuration';
 
   @override
   Set<String> get sensitiveFields =>

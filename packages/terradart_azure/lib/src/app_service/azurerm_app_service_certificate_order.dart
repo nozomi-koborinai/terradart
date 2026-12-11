@@ -111,8 +111,6 @@ final class AppServiceCertificateOrderRequestDistinguishedName
 ///
 /// Manages an App Service Certificate Order.
 final class AzurermAppServiceCertificateOrder extends Resource {
-  static const String tfType = 'azurerm_app_service_certificate_order';
-
   AzurermAppServiceCertificateOrder(
     super.localName, {
     TfArg<bool>? autoRenew,
@@ -142,6 +140,8 @@ final class AzurermAppServiceCertificateOrder extends Resource {
            'validity_in_years': ?validityInYears,
          },
        );
+
+  static const String tfType = 'azurerm_app_service_certificate_order';
 
   @override
   Set<String> get sensitiveFields =>

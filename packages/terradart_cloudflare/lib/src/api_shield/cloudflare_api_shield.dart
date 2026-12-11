@@ -49,8 +49,6 @@ extension type const ApiShieldType._(TfArg<String> _) implements TfArg<String> {
 /// - `Account API Gateway` - `Account API Gateway Read` - `Domain API Gateway`
 /// - `Domain API Gateway Read`
 final class CloudflareApiShield extends Resource {
-  static const String tfType = 'cloudflare_api_shield';
-
   CloudflareApiShield(
     super.localName, {
     TfArg<bool>? normalize,
@@ -70,6 +68,8 @@ final class CloudflareApiShield extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'cloudflare_api_shield';
 
   @override
   Set<String> get sensitiveFields => _cloudflareApiShieldSensitive;

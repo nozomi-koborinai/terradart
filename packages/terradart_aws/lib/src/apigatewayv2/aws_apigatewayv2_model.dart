@@ -7,8 +7,6 @@ const Set<String> _awsApigatewayv2ModelSensitive = <String>{};
 
 /// Factory wrapper for `aws_apigatewayv2_model`.
 final class AwsApigatewayv2Model extends Resource {
-  static const String tfType = 'aws_apigatewayv2_model';
-
   AwsApigatewayv2Model(
     super.localName, {
     required TfArg<String> apiId,
@@ -32,6 +30,8 @@ final class AwsApigatewayv2Model extends Resource {
            'schema': schema,
          },
        );
+
+  static const String tfType = 'aws_apigatewayv2_model';
 
   @override
   Set<String> get sensitiveFields => _awsApigatewayv2ModelSensitive;

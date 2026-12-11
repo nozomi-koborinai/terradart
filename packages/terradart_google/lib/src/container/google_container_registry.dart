@@ -30,8 +30,6 @@ extension type const ContainerRegistryLocation._(TfArg<String> _)
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleContainerRegistry extends Resource {
-  static const String tfType = 'google_container_registry';
-
   GoogleContainerRegistry(
     super.localName, {
     ContainerRegistryLocation? location,
@@ -44,6 +42,8 @@ final class GoogleContainerRegistry extends Resource {
          terraformType: tfType,
          argMap: {'location': ?location, 'project': ?project},
        );
+
+  static const String tfType = 'google_container_registry';
 
   @override
   Set<String> get sensitiveFields => _googleContainerRegistrySensitive;

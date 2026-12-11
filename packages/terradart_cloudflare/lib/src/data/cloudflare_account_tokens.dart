@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_account_tokens`.
@@ -27,8 +28,6 @@ extension type const DataAccountTokensDirection._(TfArg<String> _)
 ///
 /// - `Account API Tokens Read` - `Account API Tokens Write`
 final class DataCloudflareAccountTokens extends Data {
-  static const String tfType = 'cloudflare_account_tokens';
-
   DataCloudflareAccountTokens(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -47,6 +46,8 @@ final class DataCloudflareAccountTokens extends Data {
            'max_items': ?maxItems,
          },
        );
+
+  static const String tfType = 'cloudflare_account_tokens';
 
   @override
   Set<String> get sensitiveFields => _cloudflareAccountTokensSensitive;

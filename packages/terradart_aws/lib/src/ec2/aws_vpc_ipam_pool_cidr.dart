@@ -92,8 +92,6 @@ final class VpcIpamPoolCidrAuthorizationContext {
 
 /// Factory wrapper for `aws_vpc_ipam_pool_cidr`.
 final class AwsVpcIpamPoolCidr extends Resource {
-  static const String tfType = 'aws_vpc_ipam_pool_cidr';
-
   AwsVpcIpamPoolCidr(
     super.localName, {
     VpcIpamPoolCidrRange? range,
@@ -116,6 +114,8 @@ final class AwsVpcIpamPoolCidr extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_vpc_ipam_pool_cidr';
 
   @override
   Set<String> get sensitiveFields => _awsVpcIpamPoolCidrSensitive;

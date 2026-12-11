@@ -13,8 +13,6 @@ const Set<String> _azurermContainerRegistryScopeMapSensitive = <String>{};
 /// maps see the [product
 /// documentation](https://learn.microsoft.com/azure/container-registry/container-registry-repository-scoped-permissions).
 final class AzurermContainerRegistryScopeMap extends Resource {
-  static const String tfType = 'azurerm_container_registry_scope_map';
-
   AzurermContainerRegistryScopeMap(
     super.localName, {
     required TfArg<List<String>> actions,
@@ -36,6 +34,8 @@ final class AzurermContainerRegistryScopeMap extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_container_registry_scope_map';
 
   @override
   Set<String> get sensitiveFields => _azurermContainerRegistryScopeMapSensitive;

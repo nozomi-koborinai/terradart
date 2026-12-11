@@ -88,9 +88,6 @@ final class StreamAnalyticsFunctionJavascriptUdfOutput {
 ///
 /// Manages a JavaScript UDF Function within a Stream Analytics Streaming Job.
 final class AzurermStreamAnalyticsFunctionJavascriptUdf extends Resource {
-  static const String tfType =
-      'azurerm_stream_analytics_function_javascript_udf';
-
   AzurermStreamAnalyticsFunctionJavascriptUdf(
     super.localName, {
     required TfArg<String> name,
@@ -114,6 +111,9 @@ final class AzurermStreamAnalyticsFunctionJavascriptUdf extends Resource {
            'output': TfArg.literal(output.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_stream_analytics_function_javascript_udf';
 
   @override
   Set<String> get sensitiveFields =>

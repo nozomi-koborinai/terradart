@@ -216,8 +216,6 @@ extension type const ComputeNodeTemplateType._(TfArg<String> _)
 ///
 /// Specify either [nodeType] or [nodeTypeFlexibility] (not both).
 final class GoogleComputeNodeTemplate extends Resource {
-  static const String tfType = 'google_compute_node_template';
-
   GoogleComputeNodeTemplate(
     super.localName, {
     required TfArg<String> name,
@@ -254,6 +252,8 @@ final class GoogleComputeNodeTemplate extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_node_template';
 
   @override
   Set<String> get sensitiveFields => _googleComputeNodeTemplateSensitive;

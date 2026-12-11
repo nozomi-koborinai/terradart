@@ -7,8 +7,6 @@ const Set<String> _awsS3tablesTableBucketPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_s3tables_table_bucket_policy`.
 final class AwsS3tablesTableBucketPolicy extends Resource {
-  static const String tfType = 'aws_s3tables_table_bucket_policy';
-
   AwsS3tablesTableBucketPolicy(
     super.localName, {
     TfArg<String>? region,
@@ -26,6 +24,8 @@ final class AwsS3tablesTableBucketPolicy extends Resource {
            'table_bucket_arn': tableBucketArn,
          },
        );
+
+  static const String tfType = 'aws_s3tables_table_bucket_policy';
 
   @override
   Set<String> get sensitiveFields => _awsS3tablesTableBucketPolicySensitive;

@@ -165,8 +165,6 @@ extension type const AppfabricIngestionDestinationSchema._(TfArg<String> _)
 
 /// Factory wrapper for `aws_appfabric_ingestion_destination`.
 final class AwsAppfabricIngestionDestination extends Resource {
-  static const String tfType = 'aws_appfabric_ingestion_destination';
-
   AwsAppfabricIngestionDestination(
     super.localName, {
     required TfArg<String> appBundleArn,
@@ -197,6 +195,8 @@ final class AwsAppfabricIngestionDestination extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_appfabric_ingestion_destination';
 
   @override
   Set<String> get sensitiveFields => _awsAppfabricIngestionDestinationSensitive;

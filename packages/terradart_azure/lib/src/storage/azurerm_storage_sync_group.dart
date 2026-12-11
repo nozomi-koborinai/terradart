@@ -9,8 +9,6 @@ const Set<String> _azurermStorageSyncGroupSensitive = <String>{};
 ///
 /// Manages a Storage Sync Group.
 final class AzurermStorageSyncGroup extends Resource {
-  static const String tfType = 'azurerm_storage_sync_group';
-
   AzurermStorageSyncGroup(
     super.localName, {
     required TfArg<String> name,
@@ -23,6 +21,8 @@ final class AzurermStorageSyncGroup extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'storage_sync_id': storageSyncId},
        );
+
+  static const String tfType = 'azurerm_storage_sync_group';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageSyncGroupSensitive;

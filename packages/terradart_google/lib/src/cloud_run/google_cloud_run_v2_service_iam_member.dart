@@ -36,8 +36,6 @@ final class CloudRunV2ServiceIamMemberCondition {
 
 /// Factory wrapper for `google_cloud_run_v2_service_iam_member`.
 final class GoogleCloudRunV2ServiceIamMember extends Resource {
-  static const String tfType = 'google_cloud_run_v2_service_iam_member';
-
   GoogleCloudRunV2ServiceIamMember(
     super.localName, {
     required RefTo<GoogleCloudRunV2Service> service,
@@ -62,6 +60,8 @@ final class GoogleCloudRunV2ServiceIamMember extends Resource {
            'project': ?(project ?? service.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_cloud_run_v2_service_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleCloudRunV2ServiceIamMemberSensitive;

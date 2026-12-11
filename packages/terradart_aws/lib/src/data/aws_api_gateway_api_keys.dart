@@ -7,8 +7,6 @@ const Set<String> _awsApiGatewayApiKeysSensitive = <String>{};
 
 /// Factory wrapper for `aws_api_gateway_api_keys`.
 final class DataAwsApiGatewayApiKeys extends Data {
-  static const String tfType = 'aws_api_gateway_api_keys';
-
   DataAwsApiGatewayApiKeys(
     super.localName, {
     TfArg<String>? customerId,
@@ -25,6 +23,8 @@ final class DataAwsApiGatewayApiKeys extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_api_gateway_api_keys';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewayApiKeysSensitive;

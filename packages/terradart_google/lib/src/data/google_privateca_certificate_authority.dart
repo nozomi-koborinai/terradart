@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../privateca/google_privateca_certificate_authority.dart';
+
 import '../privateca/google_privateca_ca_pool.dart' show GooglePrivatecaCaPool;
+import '../privateca/google_privateca_certificate_authority.dart';
 
 /// Sensitive field paths for `google_privateca_certificate_authority`.
 const Set<String> _googlePrivatecaCertificateAuthoritySensitive = <String>{};
@@ -12,8 +13,6 @@ const Set<String> _googlePrivatecaCertificateAuthoritySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGooglePrivatecaCertificateAuthority extends Data {
-  static const String tfType = 'google_privateca_certificate_authority';
-
   DataGooglePrivatecaCertificateAuthority(
     super.localName, {
     TfArg<String>? certificateAuthorityId,
@@ -33,6 +32,8 @@ final class DataGooglePrivatecaCertificateAuthority extends Data {
          },
        );
 
+  static const String tfType = 'google_privateca_certificate_authority';
+
   @override
   Set<String> get sensitiveFields =>
       _googlePrivatecaCertificateAuthoritySensitive;
@@ -40,7 +41,7 @@ final class DataGooglePrivatecaCertificateAuthority extends Data {
   /// A reference to the `google_privateca_certificate_authority` this data source reads, for
   /// arguments typed `RefTo<GooglePrivatecaCertificateAuthority>`.
   RefTo<GooglePrivatecaCertificateAuthority> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GooglePrivatecaCertificateAuthority>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

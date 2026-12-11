@@ -53,8 +53,6 @@ extension type const PublicIpPrefixSkuTier._(TfArg<String> _)
 ///
 /// Manages a Public IP Prefix.
 final class AzurermPublicIpPrefix extends Resource {
-  static const String tfType = 'azurerm_public_ip_prefix';
-
   AzurermPublicIpPrefix(
     super.localName, {
     TfArg<String>? customIpPrefixId,
@@ -88,6 +86,8 @@ final class AzurermPublicIpPrefix extends Resource {
            'zones': ?zones,
          },
        );
+
+  static const String tfType = 'azurerm_public_ip_prefix';
 
   @override
   Set<String> get sensitiveFields => _azurermPublicIpPrefixSensitive;

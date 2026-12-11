@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../data_share/azurerm_data_share.dart';
 
 /// Sensitive field paths for `azurerm_data_share`.
@@ -10,8 +11,6 @@ const Set<String> _azurermDataShareSensitive = <String>{};
 ///
 /// Use this data source to access information about an existing Data Share.
 final class DataAzurermDataShare extends Data {
-  static const String tfType = 'azurerm_data_share';
-
   DataAzurermDataShare(
     super.localName, {
     required TfArg<String> accountId,
@@ -24,13 +23,14 @@ final class DataAzurermDataShare extends Data {
          argMap: {'account_id': accountId, 'name': name},
        );
 
+  static const String tfType = 'azurerm_data_share';
+
   @override
   Set<String> get sensitiveFields => _azurermDataShareSensitive;
 
   /// A reference to the `azurerm_data_share` this data source reads, for
   /// arguments typed `RefTo<AzurermDataShare>`.
-  RefTo<AzurermDataShare> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermDataShare> get ref => refAs<AzurermDataShare>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -12,8 +12,6 @@ const Set<String> _azurermProximityPlacementGroupSensitive = <String>{};
 /// Manages a Proximity Placement Group for Virtual Machines, Virtual Machine
 /// Scale Sets and Availability Sets.
 final class AzurermProximityPlacementGroup extends Resource {
-  static const String tfType = 'azurerm_proximity_placement_group';
-
   AzurermProximityPlacementGroup(
     super.localName, {
     TfArg<List<String>>? allowedVmSizes,
@@ -37,6 +35,8 @@ final class AzurermProximityPlacementGroup extends Resource {
            'zone': ?zone,
          },
        );
+
+  static const String tfType = 'azurerm_proximity_placement_group';
 
   @override
   Set<String> get sensitiveFields => _azurermProximityPlacementGroupSensitive;

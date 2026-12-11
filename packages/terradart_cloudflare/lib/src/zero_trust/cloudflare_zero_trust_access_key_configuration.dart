@@ -16,8 +16,6 @@ const Set<String> _cloudflareZeroTrustAccessKeyConfigurationSensitive =
 /// Identity Providers, and Groups Read` - `Access: Organizations, Identity
 /// Providers, and Groups Write` - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustAccessKeyConfiguration extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_access_key_configuration';
-
   CloudflareZeroTrustAccessKeyConfiguration(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -33,6 +31,8 @@ final class CloudflareZeroTrustAccessKeyConfiguration extends Resource {
            'key_rotation_interval_days': keyRotationIntervalDays,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_access_key_configuration';
 
   @override
   Set<String> get sensitiveFields =>

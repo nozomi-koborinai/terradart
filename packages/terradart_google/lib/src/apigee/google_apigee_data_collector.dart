@@ -56,8 +56,6 @@ extension type const ApigeeDataCollectorDeletionPolicy._(TfArg<String> _)
 /// Analytics custom reports or API monetization. Data collectors are scoped to
 /// an Apigee organization.
 final class GoogleApigeeDataCollector extends Resource {
-  static const String tfType = 'google_apigee_data_collector';
-
   GoogleApigeeDataCollector(
     super.localName, {
     required TfArg<String> orgId,
@@ -79,6 +77,8 @@ final class GoogleApigeeDataCollector extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_apigee_data_collector';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeDataCollectorSensitive;

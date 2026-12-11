@@ -7,8 +7,6 @@ const Set<String> _awsGuarddutyInviteAccepterSensitive = <String>{};
 
 /// Factory wrapper for `aws_guardduty_invite_accepter`.
 final class AwsGuarddutyInviteAccepter extends Resource {
-  static const String tfType = 'aws_guardduty_invite_accepter';
-
   AwsGuarddutyInviteAccepter(
     super.localName, {
     required TfArg<String> detectorId,
@@ -26,6 +24,8 @@ final class AwsGuarddutyInviteAccepter extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_guardduty_invite_accepter';
 
   @override
   Set<String> get sensitiveFields => _awsGuarddutyInviteAccepterSensitive;

@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/auditmanager/aws_auditmanager_account_registration.dart'
     show AwsAuditmanagerAccountRegistration;
 export 'src/auditmanager/aws_auditmanager_assessment.dart'

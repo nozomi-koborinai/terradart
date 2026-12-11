@@ -100,8 +100,6 @@ final class StaticWebAppIdentity {
 
 /// Factory wrapper for `azurerm_static_web_app`.
 final class AzurermStaticWebApp extends Resource {
-  static const String tfType = 'azurerm_static_web_app';
-
   AzurermStaticWebApp(
     super.localName, {
     TfArg<Map<String, String>>? appSettings,
@@ -145,6 +143,8 @@ final class AzurermStaticWebApp extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_static_web_app';
 
   @override
   Set<String> get sensitiveFields => _azurermStaticWebAppSensitive;

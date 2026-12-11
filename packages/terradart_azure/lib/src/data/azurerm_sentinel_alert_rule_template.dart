@@ -81,8 +81,6 @@ final class DataSentinelAlertRuleTemplateIdentifierName
 /// Use this data source to access information about an existing Sentinel Alert
 /// Rule Template.
 final class DataAzurermSentinelAlertRuleTemplate extends Data {
-  static const String tfType = 'azurerm_sentinel_alert_rule_template';
-
   DataAzurermSentinelAlertRuleTemplate(
     super.localName, {
     required DataSentinelAlertRuleTemplateIdentifier identifier,
@@ -97,6 +95,8 @@ final class DataAzurermSentinelAlertRuleTemplate extends Data {
            'log_analytics_workspace_id': logAnalyticsWorkspaceId,
          },
        );
+
+  static const String tfType = 'azurerm_sentinel_alert_rule_template';
 
   @override
   Set<String> get sensitiveFields => _azurermSentinelAlertRuleTemplateSensitive;

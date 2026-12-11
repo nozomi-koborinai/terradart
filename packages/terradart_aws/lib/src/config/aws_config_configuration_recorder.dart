@@ -170,8 +170,6 @@ final class ConfigConfigurationRecorderRecordingModeOverride {
 
 /// Factory wrapper for `aws_config_configuration_recorder`.
 final class AwsConfigConfigurationRecorder extends Resource {
-  static const String tfType = 'aws_config_configuration_recorder';
-
   AwsConfigConfigurationRecorder(
     super.localName, {
     TfArg<String>? name,
@@ -195,6 +193,8 @@ final class AwsConfigConfigurationRecorder extends Resource {
              'recording_mode': TfArg.literal(recordingMode.encode()),
          },
        );
+
+  static const String tfType = 'aws_config_configuration_recorder';
 
   @override
   Set<String> get sensitiveFields => _awsConfigConfigurationRecorderSensitive;

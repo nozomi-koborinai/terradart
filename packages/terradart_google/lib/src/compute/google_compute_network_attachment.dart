@@ -47,8 +47,6 @@ extension type const ComputeNetworkAttachmentConnectionPreference._(
 /// [connectionPreference] (`ACCEPT_AUTOMATIC` / `ACCEPT_MANUAL`) plus
 /// optional producer accept/reject project lists.
 final class GoogleComputeNetworkAttachment extends Resource {
-  static const String tfType = 'google_compute_network_attachment';
-
   GoogleComputeNetworkAttachment(
     super.localName, {
     required TfArg<String> name,
@@ -78,6 +76,8 @@ final class GoogleComputeNetworkAttachment extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_network_attachment';
 
   @override
   Set<String> get sensitiveFields => _googleComputeNetworkAttachmentSensitive;

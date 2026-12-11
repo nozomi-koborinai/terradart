@@ -65,8 +65,6 @@ final class EventhubNamespaceIdentity {
 ///
 /// Manages an EventHub Namespace.
 final class AzurermEventhubNamespace extends Resource {
-  static const String tfType = 'azurerm_eventhub_namespace';
-
   AzurermEventhubNamespace(
     super.localName, {
     TfArg<bool>? autoInflateEnabled,
@@ -106,6 +104,8 @@ final class AzurermEventhubNamespace extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_eventhub_namespace';
 
   @override
   Set<String> get sensitiveFields => _azurermEventhubNamespaceSensitive;

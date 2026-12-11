@@ -9,8 +9,6 @@ const Set<String> _awsCloudcontrolapiResourceSensitive = <String>{'schema'};
 
 /// Factory wrapper for `aws_cloudcontrolapi_resource`.
 final class AwsCloudcontrolapiResource extends Resource {
-  static const String tfType = 'aws_cloudcontrolapi_resource';
-
   AwsCloudcontrolapiResource(
     super.localName, {
     required TfArg<String> desiredState,
@@ -34,6 +32,8 @@ final class AwsCloudcontrolapiResource extends Resource {
            'type_version_id': ?typeVersionId,
          },
        );
+
+  static const String tfType = 'aws_cloudcontrolapi_resource';
 
   @override
   Set<String> get sensitiveFields => _awsCloudcontrolapiResourceSensitive;

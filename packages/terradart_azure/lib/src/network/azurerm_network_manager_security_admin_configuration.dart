@@ -42,9 +42,6 @@ extension type const NetworkManagerSecurityAdminConfigurationApplyOnNetworkInten
 
 /// Factory wrapper for `azurerm_network_manager_security_admin_configuration`.
 final class AzurermNetworkManagerSecurityAdminConfiguration extends Resource {
-  static const String tfType =
-      'azurerm_network_manager_security_admin_configuration';
-
   AzurermNetworkManagerSecurityAdminConfiguration(
     super.localName, {
     EnumList<
@@ -68,6 +65,9 @@ final class AzurermNetworkManagerSecurityAdminConfiguration extends Resource {
            'network_manager_id': networkManagerId,
          },
        );
+
+  static const String tfType =
+      'azurerm_network_manager_security_admin_configuration';
 
   @override
   Set<String> get sensitiveFields =>

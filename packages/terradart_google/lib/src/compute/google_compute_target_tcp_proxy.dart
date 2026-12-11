@@ -27,8 +27,6 @@ extension type const TargetTcpProxyProxyHeader._(TfArg<String> _)
 /// Represents a TargetTcpProxy resource, which is used by one or more global
 /// forwarding rule to route incoming TCP requests to a Backend service.
 final class GoogleComputeTargetTcpProxy extends Resource {
-  static const String tfType = 'google_compute_target_tcp_proxy';
-
   GoogleComputeTargetTcpProxy(
     super.localName, {
     RefTo<GoogleComputeBackendService>? backendService,
@@ -52,6 +50,8 @@ final class GoogleComputeTargetTcpProxy extends Resource {
            'proxy_header': ?proxyHeader,
          },
        );
+
+  static const String tfType = 'google_compute_target_tcp_proxy';
 
   @override
   Set<String> get sensitiveFields => _googleComputeTargetTcpProxySensitive;

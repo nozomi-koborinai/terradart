@@ -2,7 +2,6 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-
 import 'package:terradart_google/terradart_google.dart'
     show GoogleVertexAiFeaturestore, IamPrincipal;
 
@@ -40,8 +39,6 @@ final class VertexAiFeaturestoreIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleVertexAiFeaturestoreIamMember] for additive grants.
 final class GoogleVertexAiFeaturestoreIamBinding extends Resource {
-  static const String tfType = 'google_vertex_ai_featurestore_iam_binding';
-
   GoogleVertexAiFeaturestoreIamBinding(
     super.localName, {
     required RefTo<GoogleVertexAiFeaturestore> featurestore,
@@ -66,6 +63,8 @@ final class GoogleVertexAiFeaturestoreIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_vertex_ai_featurestore_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

@@ -11,8 +11,6 @@ const Set<String> _azurermVirtualDesktopWorkspaceSensitive = <String>{};
 ///
 /// Manages a Virtual Desktop Workspace.
 final class AzurermVirtualDesktopWorkspace extends Resource {
-  static const String tfType = 'azurerm_virtual_desktop_workspace';
-
   AzurermVirtualDesktopWorkspace(
     super.localName, {
     TfArg<String>? description,
@@ -38,6 +36,8 @@ final class AzurermVirtualDesktopWorkspace extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_virtual_desktop_workspace';
 
   @override
   Set<String> get sensitiveFields => _azurermVirtualDesktopWorkspaceSensitive;

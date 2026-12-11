@@ -24,9 +24,6 @@ const Set<String> _googleCloudSupportSupportEventSubscriptionSensitive =
 /// fees are separate org entitlements. Org-only; ships via
 /// `tool/example_debt.yaml`.
 final class GoogleCloudSupportSupportEventSubscription extends Resource {
-  static const String tfType =
-      'google_cloud_support_support_event_subscription';
-
   GoogleCloudSupportSupportEventSubscription(
     super.localName, {
     required TfArg<String> organization,
@@ -44,6 +41,9 @@ final class GoogleCloudSupportSupportEventSubscription extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType =
+      'google_cloud_support_support_event_subscription';
 
   @override
   Set<String> get sensitiveFields =>

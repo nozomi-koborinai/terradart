@@ -10,8 +10,6 @@ const Set<String> _googleApphubDiscoveredServiceSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleApphubDiscoveredService extends Data {
-  static const String tfType = 'google_apphub_discovered_service';
-
   DataGoogleApphubDiscoveredService(
     super.localName, {
     required TfArg<String> location,
@@ -28,6 +26,8 @@ final class DataGoogleApphubDiscoveredService extends Data {
            'service_uri': serviceUri,
          },
        );
+
+  static const String tfType = 'google_apphub_discovered_service';
 
   @override
   Set<String> get sensitiveFields => _googleApphubDiscoveredServiceSensitive;

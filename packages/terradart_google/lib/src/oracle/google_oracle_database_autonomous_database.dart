@@ -349,8 +349,6 @@ final class OracleDatabaseAutonomousDatabaseSourceConfig {
 /// with `db_workload` and `license_type`. For private networking, wire
 /// [odb_subnet] / [odb_network] to [GoogleOracleDatabaseOdbSubnet] refs.
 final class GoogleOracleDatabaseAutonomousDatabase extends Resource {
-  static const String tfType = 'google_oracle_database_autonomous_database';
-
   GoogleOracleDatabaseAutonomousDatabase(
     super.localName, {
     required TfArg<String> location,
@@ -394,6 +392,8 @@ final class GoogleOracleDatabaseAutonomousDatabase extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_oracle_database_autonomous_database';
 
   @override
   Set<String> get sensitiveFields =>

@@ -89,8 +89,6 @@ final class ZeroTrustGatewayLoggingL4 {
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustGatewayLogging extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_gateway_logging';
-
   CloudflareZeroTrustGatewayLogging(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -111,6 +109,8 @@ final class CloudflareZeroTrustGatewayLogging extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_gateway_logging';
 
   @override
   Set<String> get sensitiveFields =>

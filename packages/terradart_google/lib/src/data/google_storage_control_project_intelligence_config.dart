@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../storage_control/google_storage_control_project_intelligence_config.dart';
 
 /// Sensitive field paths for `google_storage_control_project_intelligence_config`.
@@ -12,9 +13,6 @@ const Set<String> _googleStorageControlProjectIntelligenceConfigSensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleStorageControlProjectIntelligenceConfig extends Data {
-  static const String tfType =
-      'google_storage_control_project_intelligence_config';
-
   DataGoogleStorageControlProjectIntelligenceConfig(
     super.localName, {
     required TfArg<String> name,
@@ -23,6 +21,9 @@ final class DataGoogleStorageControlProjectIntelligenceConfig extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name});
 
+  static const String tfType =
+      'google_storage_control_project_intelligence_config';
+
   @override
   Set<String> get sensitiveFields =>
       _googleStorageControlProjectIntelligenceConfigSensitive;
@@ -30,7 +31,7 @@ final class DataGoogleStorageControlProjectIntelligenceConfig extends Data {
   /// A reference to the `google_storage_control_project_intelligence_config` this data source reads, for
   /// arguments typed `RefTo<GoogleStorageControlProjectIntelligenceConfig>`.
   RefTo<GoogleStorageControlProjectIntelligenceConfig> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleStorageControlProjectIntelligenceConfig>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

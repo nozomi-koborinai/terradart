@@ -41,8 +41,6 @@ extension type const ApiManagementUserState._(TfArg<String> _)
 ///
 /// Manages an API Management User.
 final class AzurermApiManagementUser extends Resource {
-  static const String tfType = 'azurerm_api_management_user';
-
   AzurermApiManagementUser(
     super.localName, {
     required TfArg<String> apiManagementName,
@@ -74,6 +72,8 @@ final class AzurermApiManagementUser extends Resource {
            'user_id': userId,
          },
        );
+
+  static const String tfType = 'azurerm_api_management_user';
 
   @override
   Set<String> get sensitiveFields => _azurermApiManagementUserSensitive;

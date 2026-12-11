@@ -10,8 +10,6 @@ const Set<String> _azurermPrivateDnsResolverOutboundEndpointSensitive =
 
 /// Factory wrapper for `azurerm_private_dns_resolver_outbound_endpoint`.
 final class AzurermPrivateDnsResolverOutboundEndpoint extends Resource {
-  static const String tfType = 'azurerm_private_dns_resolver_outbound_endpoint';
-
   AzurermPrivateDnsResolverOutboundEndpoint(
     super.localName, {
     required TfArg<String> location,
@@ -33,6 +31,8 @@ final class AzurermPrivateDnsResolverOutboundEndpoint extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_private_dns_resolver_outbound_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

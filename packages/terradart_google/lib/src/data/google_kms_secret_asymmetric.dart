@@ -10,8 +10,6 @@ const Set<String> _googleKmsSecretAsymmetricSensitive = <String>{'plaintext'};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleKmsSecretAsymmetric extends Data {
-  static const String tfType = 'google_kms_secret_asymmetric';
-
   DataGoogleKmsSecretAsymmetric(
     super.localName, {
     required TfArg<String> ciphertext,
@@ -28,6 +26,8 @@ final class DataGoogleKmsSecretAsymmetric extends Data {
            'crypto_key_version': cryptoKeyVersion,
          },
        );
+
+  static const String tfType = 'google_kms_secret_asymmetric';
 
   @override
   Set<String> get sensitiveFields => _googleKmsSecretAsymmetricSensitive;

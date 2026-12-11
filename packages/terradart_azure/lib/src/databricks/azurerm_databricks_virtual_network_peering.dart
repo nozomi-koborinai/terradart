@@ -11,8 +11,6 @@ const Set<String> _azurermDatabricksVirtualNetworkPeeringSensitive = <String>{};
 ///
 /// Manages a Databricks Virtual Network Peering.
 final class AzurermDatabricksVirtualNetworkPeering extends Resource {
-  static const String tfType = 'azurerm_databricks_virtual_network_peering';
-
   AzurermDatabricksVirtualNetworkPeering(
     super.localName, {
     TfArg<bool>? allowForwardedTraffic,
@@ -42,6 +40,8 @@ final class AzurermDatabricksVirtualNetworkPeering extends Resource {
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType = 'azurerm_databricks_virtual_network_peering';
 
   @override
   Set<String> get sensitiveFields =>

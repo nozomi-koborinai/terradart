@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/google_memcache_instance.dart' show DataGoogleMemcacheInstance;
 export 'src/memcache/google_memcache_instance.dart'
     show

@@ -5,6 +5,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/cloudfunctions/google_cloudfunctions_function.dart'
     show
         CloudfunctionsFunctionAutomaticUpdatePolicy,

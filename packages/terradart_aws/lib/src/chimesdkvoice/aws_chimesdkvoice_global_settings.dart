@@ -20,8 +20,6 @@ final class ChimesdkvoiceGlobalSettingsVoiceConnector {
 
 /// Factory wrapper for `aws_chimesdkvoice_global_settings`.
 final class AwsChimesdkvoiceGlobalSettings extends Resource {
-  static const String tfType = 'aws_chimesdkvoice_global_settings';
-
   AwsChimesdkvoiceGlobalSettings(
     super.localName, {
     required ChimesdkvoiceGlobalSettingsVoiceConnector voiceConnector,
@@ -33,6 +31,8 @@ final class AwsChimesdkvoiceGlobalSettings extends Resource {
          terraformType: tfType,
          argMap: {'voice_connector': TfArg.literal(voiceConnector.encode())},
        );
+
+  static const String tfType = 'aws_chimesdkvoice_global_settings';
 
   @override
   Set<String> get sensitiveFields => _awsChimesdkvoiceGlobalSettingsSensitive;

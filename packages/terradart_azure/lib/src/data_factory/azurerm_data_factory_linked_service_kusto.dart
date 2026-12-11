@@ -95,8 +95,6 @@ final class DataFactoryLinkedServiceKustoAuthenticationUseManagedIdentity
 /// Manages a Linked Service (connection) between a Kusto Cluster and Azure Data
 /// Factory.
 final class AzurermDataFactoryLinkedServiceKusto extends Resource {
-  static const String tfType = 'azurerm_data_factory_linked_service_kusto';
-
   AzurermDataFactoryLinkedServiceKusto(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -132,6 +130,8 @@ final class AzurermDataFactoryLinkedServiceKusto extends Resource {
            'tenant': ?tenant,
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_linked_service_kusto';
 
   @override
   Set<String> get sensitiveFields =>

@@ -101,8 +101,6 @@ final class ChronicleDataAccessScopeDeniedDataAccessLabels {
 /// Enable `chronicle.googleapis.com` before apply. Pair with
 /// [GoogleChronicleDataAccessLabel] entries in allow/deny lists.
 final class GoogleChronicleDataAccessScope extends Resource {
-  static const String tfType = 'google_chronicle_data_access_scope';
-
   GoogleChronicleDataAccessScope(
     super.localName, {
     required TfArg<String> dataAccessScopeId,
@@ -140,6 +138,8 @@ final class GoogleChronicleDataAccessScope extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_chronicle_data_access_scope';
 
   @override
   Set<String> get sensitiveFields => _googleChronicleDataAccessScopeSensitive;

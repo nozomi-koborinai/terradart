@@ -364,8 +364,6 @@ final class LustreInstanceStartTime {
 /// [network] is a VPC network self-link / id; [capacityGib] is provisioned
 /// size.
 final class GoogleLustreInstance extends Resource {
-  static const String tfType = 'google_lustre_instance';
-
   GoogleLustreInstance(
     super.localName, {
     required TfArg<String> instanceId,
@@ -412,6 +410,8 @@ final class GoogleLustreInstance extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_lustre_instance';
 
   @override
   Set<String> get sensitiveFields => _googleLustreInstanceSensitive;

@@ -7,8 +7,6 @@ const Set<String> _azurermSignalrServiceCustomDomainSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_signalr_service_custom_domain`.
 final class AzurermSignalrServiceCustomDomain extends Resource {
-  static const String tfType = 'azurerm_signalr_service_custom_domain';
-
   AzurermSignalrServiceCustomDomain(
     super.localName, {
     required TfArg<String> domainName,
@@ -28,6 +26,8 @@ final class AzurermSignalrServiceCustomDomain extends Resource {
            'signalr_service_id': signalrServiceId,
          },
        );
+
+  static const String tfType = 'azurerm_signalr_service_custom_domain';
 
   @override
   Set<String> get sensitiveFields =>

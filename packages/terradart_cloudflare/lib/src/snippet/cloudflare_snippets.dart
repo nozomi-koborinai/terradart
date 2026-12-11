@@ -22,8 +22,6 @@ final class SnippetsMetadata {
 
 /// Factory wrapper for `cloudflare_snippets`.
 final class CloudflareSnippets extends Resource {
-  static const String tfType = 'cloudflare_snippets';
-
   CloudflareSnippets(
     super.localName, {
     required TfArg<List<String>> files,
@@ -43,6 +41,8 @@ final class CloudflareSnippets extends Resource {
            'metadata': TfArg.literal(metadata.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_snippets';
 
   @override
   Set<String> get sensitiveFields => _cloudflareSnippetsSensitive;

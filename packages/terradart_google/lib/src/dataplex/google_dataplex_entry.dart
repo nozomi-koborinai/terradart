@@ -116,8 +116,6 @@ final class DataplexEntryAncestors {
 /// provisioned using project ID, it needs to be referenced explicitly as a
 /// resource name containing the project number.
 final class GoogleDataplexEntry extends Resource {
-  static const String tfType = 'google_dataplex_entry';
-
   GoogleDataplexEntry(
     super.localName, {
     TfArg<String>? entryGroupId,
@@ -151,6 +149,8 @@ final class GoogleDataplexEntry extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataplex_entry';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexEntrySensitive;

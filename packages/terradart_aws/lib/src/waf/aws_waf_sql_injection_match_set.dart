@@ -45,8 +45,6 @@ final class WafSqlInjectionMatchSetFieldToMatch {
 
 /// Factory wrapper for `aws_waf_sql_injection_match_set`.
 final class AwsWafSqlInjectionMatchSet extends Resource {
-  static const String tfType = 'aws_waf_sql_injection_match_set';
-
   AwsWafSqlInjectionMatchSet(
     super.localName, {
     required TfArg<String> name,
@@ -66,6 +64,8 @@ final class AwsWafSqlInjectionMatchSet extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_waf_sql_injection_match_set';
 
   @override
   Set<String> get sensitiveFields => _awsWafSqlInjectionMatchSetSensitive;

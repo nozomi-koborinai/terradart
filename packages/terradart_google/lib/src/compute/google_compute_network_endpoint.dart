@@ -41,8 +41,6 @@ const Set<String> _googleComputeNetworkEndpointSensitive = <String>{};
 /// );
 /// ```
 final class GoogleComputeNetworkEndpoint extends Resource {
-  static const String tfType = 'google_compute_network_endpoint';
-
   GoogleComputeNetworkEndpoint(
     super.localName, {
     required RefTo<GoogleComputeNetworkEndpointGroup> networkEndpointGroup,
@@ -66,6 +64,8 @@ final class GoogleComputeNetworkEndpoint extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_network_endpoint';
 
   @override
   Set<String> get sensitiveFields => _googleComputeNetworkEndpointSensitive;

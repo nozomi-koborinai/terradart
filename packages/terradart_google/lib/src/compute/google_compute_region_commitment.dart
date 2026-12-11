@@ -366,8 +366,6 @@ extension type const ComputeRegionCommitmentResourcesType._(TfArg<String> _)
 ///
 /// Debt-only factory — CI retrigger marker.
 final class GoogleComputeRegionCommitment extends Resource {
-  static const String tfType = 'google_compute_region_commitment';
-
   GoogleComputeRegionCommitment(
     super.localName, {
     required TfArg<String> name,
@@ -407,6 +405,8 @@ final class GoogleComputeRegionCommitment extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_region_commitment';
 
   @override
   Set<String> get sensitiveFields => _googleComputeRegionCommitmentSensitive;

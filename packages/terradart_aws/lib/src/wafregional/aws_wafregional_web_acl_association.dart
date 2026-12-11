@@ -7,8 +7,6 @@ const Set<String> _awsWafregionalWebAclAssociationSensitive = <String>{};
 
 /// Factory wrapper for `aws_wafregional_web_acl_association`.
 final class AwsWafregionalWebAclAssociation extends Resource {
-  static const String tfType = 'aws_wafregional_web_acl_association';
-
   AwsWafregionalWebAclAssociation(
     super.localName, {
     TfArg<String>? region,
@@ -26,6 +24,8 @@ final class AwsWafregionalWebAclAssociation extends Resource {
            'web_acl_id': webAclId,
          },
        );
+
+  static const String tfType = 'aws_wafregional_web_acl_association';
 
   @override
   Set<String> get sensitiveFields => _awsWafregionalWebAclAssociationSensitive;

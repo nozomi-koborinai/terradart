@@ -7,8 +7,6 @@ const Set<String> _awsDatazoneProjectSensitive = <String>{};
 
 /// Factory wrapper for `aws_datazone_project`.
 final class AwsDatazoneProject extends Resource {
-  static const String tfType = 'aws_datazone_project';
-
   AwsDatazoneProject(
     super.localName, {
     TfArg<String>? description,
@@ -32,6 +30,8 @@ final class AwsDatazoneProject extends Resource {
            'skip_deletion_check': ?skipDeletionCheck,
          },
        );
+
+  static const String tfType = 'aws_datazone_project';
 
   @override
   Set<String> get sensitiveFields => _awsDatazoneProjectSensitive;

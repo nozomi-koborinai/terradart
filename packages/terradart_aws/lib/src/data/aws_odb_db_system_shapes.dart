@@ -7,8 +7,6 @@ const Set<String> _awsOdbDbSystemShapesSensitive = <String>{};
 
 /// Factory wrapper for `aws_odb_db_system_shapes`.
 final class DataAwsOdbDbSystemShapes extends Data {
-  static const String tfType = 'aws_odb_db_system_shapes';
-
   DataAwsOdbDbSystemShapes(
     super.localName, {
     TfArg<String>? availabilityZoneId,
@@ -23,6 +21,8 @@ final class DataAwsOdbDbSystemShapes extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_odb_db_system_shapes';
 
   @override
   Set<String> get sensitiveFields => _awsOdbDbSystemShapesSensitive;

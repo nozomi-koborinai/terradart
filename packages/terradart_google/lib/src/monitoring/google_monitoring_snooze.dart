@@ -51,8 +51,6 @@ final class MonitoringSnoozeInterval {
 /// Platform. Destroying a Terraform-managed Snooze will cancel the snooze and
 /// remove it from state but *will not delete the resource from the project.*
 final class GoogleMonitoringSnooze extends Resource {
-  static const String tfType = 'google_monitoring_snooze';
-
   GoogleMonitoringSnooze(
     super.localName, {
     required TfArg<String> displayName,
@@ -72,6 +70,8 @@ final class GoogleMonitoringSnooze extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_monitoring_snooze';
 
   @override
   Set<String> get sensitiveFields => _googleMonitoringSnoozeSensitive;

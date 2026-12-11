@@ -37,8 +37,6 @@ extension type const VmwareengineNetworkType._(TfArg<String> _)
 /// Enable `vmwareengine.googleapis.com` via [GoogleProjectService] before
 /// apply. [type] is required (`LEGACY` or `STANDARD`).
 final class GoogleVmwareengineNetwork extends Resource {
-  static const String tfType = 'google_vmwareengine_network';
-
   GoogleVmwareengineNetwork(
     super.localName, {
     required TfArg<String> name,
@@ -62,6 +60,8 @@ final class GoogleVmwareengineNetwork extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_vmwareengine_network';
 
   @override
   Set<String> get sensitiveFields => _googleVmwareengineNetworkSensitive;

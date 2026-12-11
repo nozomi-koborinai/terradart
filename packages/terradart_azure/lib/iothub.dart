@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_iothub.dart' show DataAzurermIothub;
 export 'src/data/azurerm_iothub_dps.dart' show DataAzurermIothubDps;
 export 'src/data/azurerm_iothub_dps_shared_access_policy.dart'

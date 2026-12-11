@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_spectrum_applications`.
@@ -57,8 +58,6 @@ extension type const DataSpectrumApplicationsOrder._(TfArg<String> _)
 ///
 /// - `Zone Settings Read` - `Zone Settings Write`
 final class DataCloudflareSpectrumApplications extends Data {
-  static const String tfType = 'cloudflare_spectrum_applications';
-
   DataCloudflareSpectrumApplications(
     super.localName, {
     DataSpectrumApplicationsDirection? direction,
@@ -77,6 +76,8 @@ final class DataCloudflareSpectrumApplications extends Data {
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'cloudflare_spectrum_applications';
 
   @override
   Set<String> get sensitiveFields => _cloudflareSpectrumApplicationsSensitive;

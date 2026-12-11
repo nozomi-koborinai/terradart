@@ -115,9 +115,6 @@ final class WorkloadsSapDiscoveryVirtualInstanceIdentity {
 
 /// Factory wrapper for `azurerm_workloads_sap_discovery_virtual_instance`.
 final class AzurermWorkloadsSapDiscoveryVirtualInstance extends Resource {
-  static const String tfType =
-      'azurerm_workloads_sap_discovery_virtual_instance';
-
   AzurermWorkloadsSapDiscoveryVirtualInstance(
     super.localName, {
     required TfArg<String> centralServerVirtualMachineId,
@@ -153,6 +150,9 @@ final class AzurermWorkloadsSapDiscoveryVirtualInstance extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType =
+      'azurerm_workloads_sap_discovery_virtual_instance';
 
   @override
   Set<String> get sensitiveFields =>

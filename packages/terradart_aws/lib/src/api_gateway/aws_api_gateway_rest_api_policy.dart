@@ -7,8 +7,6 @@ const Set<String> _awsApiGatewayRestApiPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_api_gateway_rest_api_policy`.
 final class AwsApiGatewayRestApiPolicy extends Resource {
-  static const String tfType = 'aws_api_gateway_rest_api_policy';
-
   AwsApiGatewayRestApiPolicy(
     super.localName, {
     required TfArg<String> policy,
@@ -26,6 +24,8 @@ final class AwsApiGatewayRestApiPolicy extends Resource {
            'rest_api_id': restApiId,
          },
        );
+
+  static const String tfType = 'aws_api_gateway_rest_api_policy';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewayRestApiPolicySensitive;

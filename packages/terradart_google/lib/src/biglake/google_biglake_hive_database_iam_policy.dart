@@ -15,8 +15,6 @@ const Set<String> _googleBiglakeHiveDatabaseIamPolicySensitive = <String>{};
 /// Overwrites every role binding on the resource. Prefer
 /// [GoogleBiglakeHiveDatabaseIamMember] for additive grants.
 final class GoogleBiglakeHiveDatabaseIamPolicy extends Resource {
-  static const String tfType = 'google_biglake_hive_database_iam_policy';
-
   GoogleBiglakeHiveDatabaseIamPolicy(
     super.localName, {
     TfArg<String>? catalog,
@@ -36,6 +34,8 @@ final class GoogleBiglakeHiveDatabaseIamPolicy extends Resource {
            'project': ?(project ?? database.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_biglake_hive_database_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

@@ -34,8 +34,6 @@ final class HealthcareWorkspaceSettings {
 /// Enable `healthcare.googleapis.com` via [GoogleProjectService] before
 /// apply.
 final class GoogleHealthcareWorkspace extends Resource {
-  static const String tfType = 'google_healthcare_workspace';
-
   GoogleHealthcareWorkspace(
     super.localName, {
     required RefTo<GoogleHealthcareDataset> dataset,
@@ -57,6 +55,8 @@ final class GoogleHealthcareWorkspace extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_healthcare_workspace';
 
   @override
   Set<String> get sensitiveFields => _googleHealthcareWorkspaceSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsPrometheusResourcePolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_prometheus_resource_policy`.
 final class AwsPrometheusResourcePolicy extends Resource {
-  static const String tfType = 'aws_prometheus_resource_policy';
-
   AwsPrometheusResourcePolicy(
     super.localName, {
     required TfArg<String> policyDocument,
@@ -28,6 +26,8 @@ final class AwsPrometheusResourcePolicy extends Resource {
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType = 'aws_prometheus_resource_policy';
 
   @override
   Set<String> get sensitiveFields => _awsPrometheusResourcePolicySensitive;

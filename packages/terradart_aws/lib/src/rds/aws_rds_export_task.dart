@@ -11,8 +11,6 @@ const Set<String> _awsRdsExportTaskSensitive = <String>{};
 
 /// Factory wrapper for `aws_rds_export_task`.
 final class AwsRdsExportTask extends Resource {
-  static const String tfType = 'aws_rds_export_task';
-
   AwsRdsExportTask(
     super.localName, {
     TfArg<List<String>>? exportOnly,
@@ -40,6 +38,8 @@ final class AwsRdsExportTask extends Resource {
            'source_arn': sourceArn,
          },
        );
+
+  static const String tfType = 'aws_rds_export_task';
 
   @override
   Set<String> get sensitiveFields => _awsRdsExportTaskSensitive;

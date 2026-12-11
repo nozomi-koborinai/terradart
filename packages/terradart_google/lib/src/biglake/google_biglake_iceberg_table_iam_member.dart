@@ -36,8 +36,6 @@ final class BiglakeIcebergTableIamMemberCondition {
 
 /// Factory wrapper for `google_biglake_iceberg_table_iam_member`.
 final class GoogleBiglakeIcebergTableIamMember extends Resource {
-  static const String tfType = 'google_biglake_iceberg_table_iam_member';
-
   GoogleBiglakeIcebergTableIamMember(
     super.localName, {
     TfArg<String>? catalog,
@@ -64,6 +62,8 @@ final class GoogleBiglakeIcebergTableIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_biglake_iceberg_table_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

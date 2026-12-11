@@ -119,8 +119,6 @@ final class VirtualMachineScaleSetExtensionProtectedSettingsFromKeyVault {
 ///
 /// Manages an Extension for a Virtual Machine Scale Set.
 final class AzurermVirtualMachineScaleSetExtension extends Resource {
-  static const String tfType = 'azurerm_virtual_machine_scale_set_extension';
-
   AzurermVirtualMachineScaleSetExtension(
     super.localName, {
     TfArg<bool>? autoUpgradeMinorVersion,
@@ -156,6 +154,8 @@ final class AzurermVirtualMachineScaleSetExtension extends Resource {
            'virtual_machine_scale_set_id': virtualMachineScaleSetId,
          },
        );
+
+  static const String tfType = 'azurerm_virtual_machine_scale_set_extension';
 
   @override
   Set<String> get sensitiveFields =>

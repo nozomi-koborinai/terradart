@@ -21,8 +21,6 @@ const Set<String> _googleComputeCrossSiteNetworkSensitive = <String>{};
 /// Interconnect managed transport; working stacks imply those circuit-hour
 /// charges. **Never** wire into apply-smoke.
 final class GoogleComputeCrossSiteNetwork extends Resource {
-  static const String tfType = 'google_compute_cross_site_network';
-
   GoogleComputeCrossSiteNetwork(
     super.localName, {
     required TfArg<String> name,
@@ -42,6 +40,8 @@ final class GoogleComputeCrossSiteNetwork extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_compute_cross_site_network';
 
   @override
   Set<String> get sensitiveFields => _googleComputeCrossSiteNetworkSensitive;

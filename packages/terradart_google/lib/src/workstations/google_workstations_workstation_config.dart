@@ -486,8 +486,6 @@ final class WorkstationsWorkstationConfigReadinessChecks {
 /// );
 /// ```
 final class GoogleWorkstationsWorkstationConfig extends Resource {
-  static const String tfType = 'google_workstations_workstation_config';
-
   GoogleWorkstationsWorkstationConfig(
     super.localName, {
     required TfArg<String> workstationConfigId,
@@ -557,6 +555,8 @@ final class GoogleWorkstationsWorkstationConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_workstations_workstation_config';
 
   @override
   Set<String> get sensitiveFields =>

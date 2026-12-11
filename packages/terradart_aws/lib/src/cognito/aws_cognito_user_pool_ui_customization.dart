@@ -7,8 +7,6 @@ const Set<String> _awsCognitoUserPoolUiCustomizationSensitive = <String>{};
 
 /// Factory wrapper for `aws_cognito_user_pool_ui_customization`.
 final class AwsCognitoUserPoolUiCustomization extends Resource {
-  static const String tfType = 'aws_cognito_user_pool_ui_customization';
-
   AwsCognitoUserPoolUiCustomization(
     super.localName, {
     TfArg<String>? clientId,
@@ -30,6 +28,8 @@ final class AwsCognitoUserPoolUiCustomization extends Resource {
            'user_pool_id': userPoolId,
          },
        );
+
+  static const String tfType = 'aws_cognito_user_pool_ui_customization';
 
   @override
   Set<String> get sensitiveFields =>

@@ -26,8 +26,6 @@ extension type const EmrStudioAuthMode._(TfArg<String> _)
 
 /// Factory wrapper for `aws_emr_studio`.
 final class AwsEmrStudio extends Resource {
-  static const String tfType = 'aws_emr_studio';
-
   AwsEmrStudio(
     super.localName, {
     required EmrStudioAuthMode authMode,
@@ -69,6 +67,8 @@ final class AwsEmrStudio extends Resource {
            'workspace_security_group_id': workspaceSecurityGroupId,
          },
        );
+
+  static const String tfType = 'aws_emr_studio';
 
   @override
   Set<String> get sensitiveFields => _awsEmrStudioSensitive;

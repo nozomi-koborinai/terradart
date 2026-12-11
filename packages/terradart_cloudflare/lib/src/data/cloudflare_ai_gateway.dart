@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../ai/cloudflare_ai_gateway.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../ai/cloudflare_ai_gateway.dart';
 
 /// Sensitive field paths for `cloudflare_ai_gateway`.
 const Set<String> _cloudflareAiGatewaySensitive = <String>{};
@@ -27,8 +28,6 @@ final class DataAiGatewayFilter {
 /// - `AI Gateway Metadata Read` - `AI Gateway Read` - `AI Gateway Write` - `AI
 /// Search Index Engine` - `Auto Rag Write Run Engine`
 final class DataCloudflareAiGateway extends Data {
-  static const String tfType = 'cloudflare_ai_gateway';
-
   DataCloudflareAiGateway(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -44,13 +43,14 @@ final class DataCloudflareAiGateway extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_ai_gateway';
+
   @override
   Set<String> get sensitiveFields => _cloudflareAiGatewaySensitive;
 
   /// A reference to the `cloudflare_ai_gateway` this data source reads, for
   /// arguments typed `RefTo<CloudflareAiGateway>`.
-  RefTo<CloudflareAiGateway> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<CloudflareAiGateway> get ref => refAs<CloudflareAiGateway>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -7,8 +7,6 @@ const Set<String> _awsLightsailLbStickinessPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_lightsail_lb_stickiness_policy`.
 final class AwsLightsailLbStickinessPolicy extends Resource {
-  static const String tfType = 'aws_lightsail_lb_stickiness_policy';
-
   AwsLightsailLbStickinessPolicy(
     super.localName, {
     required TfArg<num> cookieDuration,
@@ -28,6 +26,8 @@ final class AwsLightsailLbStickinessPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_lightsail_lb_stickiness_policy';
 
   @override
   Set<String> get sensitiveFields => _awsLightsailLbStickinessPolicySensitive;

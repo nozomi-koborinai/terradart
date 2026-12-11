@@ -9,9 +9,6 @@ _awsServicecatalogappregistryAttributeGroupAssociationSensitive = <String>{};
 /// Factory wrapper for `aws_servicecatalogappregistry_attribute_group_association`.
 final class AwsServicecatalogappregistryAttributeGroupAssociation
     extends Resource {
-  static const String tfType =
-      'aws_servicecatalogappregistry_attribute_group_association';
-
   AwsServicecatalogappregistryAttributeGroupAssociation(
     super.localName, {
     required TfArg<String> applicationId,
@@ -29,6 +26,9 @@ final class AwsServicecatalogappregistryAttributeGroupAssociation
            'region': ?region,
          },
        );
+
+  static const String tfType =
+      'aws_servicecatalogappregistry_attribute_group_association';
 
   @override
   Set<String> get sensitiveFields =>

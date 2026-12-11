@@ -7,8 +7,6 @@ const Set<String> _awsArnSensitive = <String>{};
 
 /// Factory wrapper for `aws_arn`.
 final class DataAwsArn extends Data {
-  static const String tfType = 'aws_arn';
-
   DataAwsArn(
     super.localName, {
     required TfArg<String> arn,
@@ -16,6 +14,8 @@ final class DataAwsArn extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'arn': arn});
+
+  static const String tfType = 'aws_arn';
 
   @override
   Set<String> get sensitiveFields => _awsArnSensitive;

@@ -9,8 +9,6 @@ const Set<String> _azurermMssqlOutboundFirewallRuleSensitive = <String>{};
 ///
 /// Allows you to manage an Azure SQL Outbound Firewall Rule.
 final class AzurermMssqlOutboundFirewallRule extends Resource {
-  static const String tfType = 'azurerm_mssql_outbound_firewall_rule';
-
   AzurermMssqlOutboundFirewallRule(
     super.localName, {
     required TfArg<String> name,
@@ -23,6 +21,8 @@ final class AzurermMssqlOutboundFirewallRule extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'server_id': serverId},
        );
+
+  static const String tfType = 'azurerm_mssql_outbound_firewall_rule';
 
   @override
   Set<String> get sensitiveFields => _azurermMssqlOutboundFirewallRuleSensitive;

@@ -42,8 +42,6 @@ extension type const DirectoryServiceRadiusSettingsAuthenticationProtocol._(
 
 /// Factory wrapper for `aws_directory_service_radius_settings`.
 final class AwsDirectoryServiceRadiusSettings extends Resource {
-  static const String tfType = 'aws_directory_service_radius_settings';
-
   AwsDirectoryServiceRadiusSettings(
     super.localName, {
     required DirectoryServiceRadiusSettingsAuthenticationProtocol
@@ -76,6 +74,8 @@ final class AwsDirectoryServiceRadiusSettings extends Resource {
            'use_same_username': ?useSameUsername,
          },
        );
+
+  static const String tfType = 'aws_directory_service_radius_settings';
 
   @override
   Set<String> get sensitiveFields =>

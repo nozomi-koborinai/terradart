@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../stream/cloudflare_stream_live_input.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../stream/cloudflare_stream_live_input.dart';
 
 /// Sensitive field paths for `cloudflare_stream_live_input`.
 const Set<String> _cloudflareStreamLiveInputSensitive = <String>{
@@ -24,8 +25,6 @@ const Set<String> _cloudflareStreamLiveInputSensitive = <String>{
 ///
 /// - `Stream Metadata Read` - `Stream Read` - `Stream Write`
 final class DataCloudflareStreamLiveInput extends Data {
-  static const String tfType = 'cloudflare_stream_live_input';
-
   DataCloudflareStreamLiveInput(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -41,13 +40,15 @@ final class DataCloudflareStreamLiveInput extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_stream_live_input';
+
   @override
   Set<String> get sensitiveFields => _cloudflareStreamLiveInputSensitive;
 
   /// A reference to the `cloudflare_stream_live_input` this data source reads, for
   /// arguments typed `RefTo<CloudflareStreamLiveInput>`.
   RefTo<CloudflareStreamLiveInput> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareStreamLiveInput>();
 
   /// Reference to `created` attribute.
   TfRef<String> get created => TfRef.attribute<String>(this, 'created');

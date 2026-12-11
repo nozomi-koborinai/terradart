@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_page_shield_cookies`.
@@ -13,8 +14,6 @@ const Set<String> _cloudflarePageShieldCookiesSensitive = <String>{};
 /// - `Domain Page Shield` - `Domain Page Shield Read` - `Page Shield` - `Page
 /// Shield Read` - `Zone Settings Read` - `Zone Settings Write`
 final class DataCloudflarePageShieldCookies extends Data {
-  static const String tfType = 'cloudflare_page_shield_cookies';
-
   DataCloudflarePageShieldCookies(
     super.localName, {
     required TfArg<String> cookieId,
@@ -26,6 +25,8 @@ final class DataCloudflarePageShieldCookies extends Data {
          terraformType: tfType,
          argMap: {'cookie_id': cookieId, 'zone_id': ?zoneId?.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_page_shield_cookies';
 
   @override
   Set<String> get sensitiveFields => _cloudflarePageShieldCookiesSensitive;

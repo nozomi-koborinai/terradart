@@ -7,8 +7,6 @@ const Set<String> _awsMediaStoreContainerPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_media_store_container_policy`.
 final class AwsMediaStoreContainerPolicy extends Resource {
-  static const String tfType = 'aws_media_store_container_policy';
-
   AwsMediaStoreContainerPolicy(
     super.localName, {
     required TfArg<String> containerName,
@@ -26,6 +24,8 @@ final class AwsMediaStoreContainerPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_media_store_container_policy';
 
   @override
   Set<String> get sensitiveFields => _awsMediaStoreContainerPolicySensitive;

@@ -96,8 +96,6 @@ final class KmsEkmConnectionServerCertificates {
 /// reachable external EKM absent on `terradart-validate`. **Never**
 /// wire into apply-smoke.
 final class GoogleKmsEkmConnection extends Resource {
-  static const String tfType = 'google_kms_ekm_connection';
-
   GoogleKmsEkmConnection(
     super.localName, {
     required TfArg<String> name,
@@ -125,6 +123,8 @@ final class GoogleKmsEkmConnection extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_kms_ekm_connection';
 
   @override
   Set<String> get sensitiveFields => _googleKmsEkmConnectionSensitive;

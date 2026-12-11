@@ -55,8 +55,6 @@ final class ServicebusSubscriptionClientScopedSubscription {
 ///
 /// Manages a ServiceBus Subscription.
 final class AzurermServicebusSubscription extends Resource {
-  static const String tfType = 'azurerm_servicebus_subscription';
-
   AzurermServicebusSubscription(
     super.localName, {
     TfArg<String>? autoDeleteOnIdle,
@@ -104,6 +102,8 @@ final class AzurermServicebusSubscription extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'azurerm_servicebus_subscription';
 
   @override
   Set<String> get sensitiveFields => _azurermServicebusSubscriptionSensitive;

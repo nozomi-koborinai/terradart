@@ -15,9 +15,6 @@ const Set<String> _azurermSubnetNetworkSecurityGroupAssociationSensitive =
 /// Associates a [Network Security Group](network_security_group.html) with a
 /// [Subnet](subnet.html) within a [Virtual Network](virtual_network.html).
 final class AzurermSubnetNetworkSecurityGroupAssociation extends Resource {
-  static const String tfType =
-      'azurerm_subnet_network_security_group_association';
-
   AzurermSubnetNetworkSecurityGroupAssociation(
     super.localName, {
     required RefTo<AzurermNetworkSecurityGroup> networkSecurityGroupId,
@@ -33,6 +30,9 @@ final class AzurermSubnetNetworkSecurityGroupAssociation extends Resource {
            'subnet_id': subnetId.encodeAs('id'),
          },
        );
+
+  static const String tfType =
+      'azurerm_subnet_network_security_group_association';
 
   @override
   Set<String> get sensitiveFields =>

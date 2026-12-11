@@ -15,9 +15,6 @@ const Set<String> _cloudflareZeroTrustResourceLibraryApplicationSensitive =
 /// - `Resource Library Read` - `Resource Library Write` - `Zero Trust Read` -
 /// `Zero Trust Write`
 final class CloudflareZeroTrustResourceLibraryApplication extends Resource {
-  static const String tfType =
-      'cloudflare_zero_trust_resource_library_application';
-
   CloudflareZeroTrustResourceLibraryApplication(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -45,6 +42,9 @@ final class CloudflareZeroTrustResourceLibraryApplication extends Resource {
            'human_id': ?humanId,
          },
        );
+
+  static const String tfType =
+      'cloudflare_zero_trust_resource_library_application';
 
   @override
   Set<String> get sensitiveFields =>

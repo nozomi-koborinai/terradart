@@ -8,8 +8,6 @@ const Set<String> _awsEc2TransitGatewayMulticastGroupSourceSensitive =
 
 /// Factory wrapper for `aws_ec2_transit_gateway_multicast_group_source`.
 final class AwsEc2TransitGatewayMulticastGroupSource extends Resource {
-  static const String tfType = 'aws_ec2_transit_gateway_multicast_group_source';
-
   AwsEc2TransitGatewayMulticastGroupSource(
     super.localName, {
     required TfArg<String> groupIpAddress,
@@ -30,6 +28,8 @@ final class AwsEc2TransitGatewayMulticastGroupSource extends Resource {
                transitGatewayMulticastDomainId,
          },
        );
+
+  static const String tfType = 'aws_ec2_transit_gateway_multicast_group_source';
 
   @override
   Set<String> get sensitiveFields =>

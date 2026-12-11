@@ -23,8 +23,6 @@ extension type const SchemasSchemaType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_schemas_schema`.
 final class AwsSchemasSchema extends Resource {
-  static const String tfType = 'aws_schemas_schema';
-
   AwsSchemasSchema(
     super.localName, {
     required TfArg<String> content,
@@ -50,6 +48,8 @@ final class AwsSchemasSchema extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'aws_schemas_schema';
 
   @override
   Set<String> get sensitiveFields => _awsSchemasSchemaSensitive;

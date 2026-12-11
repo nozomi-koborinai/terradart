@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../athena/aws_athena_named_query.dart';
 
 /// Sensitive field paths for `aws_athena_named_query`.
@@ -8,8 +9,6 @@ const Set<String> _awsAthenaNamedQuerySensitive = <String>{};
 
 /// Factory wrapper for `aws_athena_named_query`.
 final class DataAwsAthenaNamedQuery extends Data {
-  static const String tfType = 'aws_athena_named_query';
-
   DataAwsAthenaNamedQuery(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsAthenaNamedQuery extends Data {
          argMap: {'name': name, 'region': ?region, 'workgroup': ?workgroup},
        );
 
+  static const String tfType = 'aws_athena_named_query';
+
   @override
   Set<String> get sensitiveFields => _awsAthenaNamedQuerySensitive;
 
   /// A reference to the `aws_athena_named_query` this data source reads, for
   /// arguments typed `RefTo<AwsAthenaNamedQuery>`.
-  RefTo<AwsAthenaNamedQuery> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsAthenaNamedQuery> get ref => refAs<AwsAthenaNamedQuery>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

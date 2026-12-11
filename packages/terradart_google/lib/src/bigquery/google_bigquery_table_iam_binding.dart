@@ -41,8 +41,6 @@ final class BigqueryTableIamBindingCondition {
 /// [GoogleBigqueryTableIamMember] when adding one principal without
 /// touching existing bindings.
 final class GoogleBigqueryTableIamBinding extends Resource {
-  static const String tfType = 'google_bigquery_table_iam_binding';
-
   GoogleBigqueryTableIamBinding(
     super.localName, {
     TfArg<String>? datasetId,
@@ -67,6 +65,8 @@ final class GoogleBigqueryTableIamBinding extends Resource {
            'project': ?(project ?? table.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_bigquery_table_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleBigqueryTableIamBindingSensitive;

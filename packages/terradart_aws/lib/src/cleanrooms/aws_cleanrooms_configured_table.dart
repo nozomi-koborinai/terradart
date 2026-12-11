@@ -28,8 +28,6 @@ final class CleanroomsConfiguredTableReference {
 
 /// Factory wrapper for `aws_cleanrooms_configured_table`.
 final class AwsCleanroomsConfiguredTable extends Resource {
-  static const String tfType = 'aws_cleanrooms_configured_table';
-
   AwsCleanroomsConfiguredTable(
     super.localName, {
     required TfArg<List<String>> allowedColumns,
@@ -55,6 +53,8 @@ final class AwsCleanroomsConfiguredTable extends Resource {
            'table_reference': TfArg.literal(tableReference.encode()),
          },
        );
+
+  static const String tfType = 'aws_cleanrooms_configured_table';
 
   @override
   Set<String> get sensitiveFields => _awsCleanroomsConfiguredTableSensitive;

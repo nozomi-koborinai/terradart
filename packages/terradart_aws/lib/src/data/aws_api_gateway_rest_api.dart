@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../api_gateway/aws_api_gateway_rest_api.dart';
 
 /// Sensitive field paths for `aws_api_gateway_rest_api`.
@@ -8,8 +9,6 @@ const Set<String> _awsApiGatewayRestApiSensitive = <String>{};
 
 /// Factory wrapper for `aws_api_gateway_rest_api`.
 final class DataAwsApiGatewayRestApi extends Data {
-  static const String tfType = 'aws_api_gateway_rest_api';
-
   DataAwsApiGatewayRestApi(
     super.localName, {
     required TfArg<String> name,
@@ -23,13 +22,14 @@ final class DataAwsApiGatewayRestApi extends Data {
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
 
+  static const String tfType = 'aws_api_gateway_rest_api';
+
   @override
   Set<String> get sensitiveFields => _awsApiGatewayRestApiSensitive;
 
   /// A reference to the `aws_api_gateway_rest_api` this data source reads, for
   /// arguments typed `RefTo<AwsApiGatewayRestApi>`.
-  RefTo<AwsApiGatewayRestApi> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsApiGatewayRestApi> get ref => refAs<AwsApiGatewayRestApi>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

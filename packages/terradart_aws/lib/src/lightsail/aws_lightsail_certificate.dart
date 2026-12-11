@@ -7,8 +7,6 @@ const Set<String> _awsLightsailCertificateSensitive = <String>{};
 
 /// Factory wrapper for `aws_lightsail_certificate`.
 final class AwsLightsailCertificate extends Resource {
-  static const String tfType = 'aws_lightsail_certificate';
-
   AwsLightsailCertificate(
     super.localName, {
     TfArg<String>? domainName,
@@ -30,6 +28,8 @@ final class AwsLightsailCertificate extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_lightsail_certificate';
 
   @override
   Set<String> get sensitiveFields => _awsLightsailCertificateSensitive;

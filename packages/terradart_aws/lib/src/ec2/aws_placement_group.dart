@@ -45,8 +45,6 @@ extension type const PlacementGroupStrategy._(TfArg<String> _)
 
 /// Factory wrapper for `aws_placement_group`.
 final class AwsPlacementGroup extends Resource {
-  static const String tfType = 'aws_placement_group';
-
   AwsPlacementGroup(
     super.localName, {
     required TfArg<String> name,
@@ -70,6 +68,8 @@ final class AwsPlacementGroup extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_placement_group';
 
   @override
   Set<String> get sensitiveFields => _awsPlacementGroupSensitive;

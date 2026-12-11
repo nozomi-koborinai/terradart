@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../ec2/aws_vpc_peering_connection.dart';
+
 import '../ec2/aws_vpc.dart' show AwsVpc;
+import '../ec2/aws_vpc_peering_connection.dart';
 
 /// Sensitive field paths for `aws_vpc_peering_connection`.
 const Set<String> _awsVpcPeeringConnectionSensitive = <String>{};
@@ -30,8 +31,6 @@ final class DataVpcPeeringConnectionFilter {
 
 /// Factory wrapper for `aws_vpc_peering_connection`.
 final class DataAwsVpcPeeringConnection extends Data {
-  static const String tfType = 'aws_vpc_peering_connection';
-
   DataAwsVpcPeeringConnection(
     super.localName, {
     TfArg<String>? cidrBlock,
@@ -62,13 +61,14 @@ final class DataAwsVpcPeeringConnection extends Data {
          },
        );
 
+  static const String tfType = 'aws_vpc_peering_connection';
+
   @override
   Set<String> get sensitiveFields => _awsVpcPeeringConnectionSensitive;
 
   /// A reference to the `aws_vpc_peering_connection` this data source reads, for
   /// arguments typed `RefTo<AwsVpcPeeringConnection>`.
-  RefTo<AwsVpcPeeringConnection> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsVpcPeeringConnection> get ref => refAs<AwsVpcPeeringConnection>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

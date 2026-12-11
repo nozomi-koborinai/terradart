@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../oracle/google_oracle_database_odb_dns_zone.dart';
 
 /// Sensitive field paths for `google_oracle_database_odb_dns_zone`.
@@ -11,8 +12,6 @@ const Set<String> _googleOracleDatabaseOdbDnsZoneSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleOracleDatabaseOdbDnsZone extends Data {
-  static const String tfType = 'google_oracle_database_odb_dns_zone';
-
   DataGoogleOracleDatabaseOdbDnsZone(
     super.localName, {
     TfArg<String>? location,
@@ -32,13 +31,15 @@ final class DataGoogleOracleDatabaseOdbDnsZone extends Data {
          },
        );
 
+  static const String tfType = 'google_oracle_database_odb_dns_zone';
+
   @override
   Set<String> get sensitiveFields => _googleOracleDatabaseOdbDnsZoneSensitive;
 
   /// A reference to the `google_oracle_database_odb_dns_zone` this data source reads, for
   /// arguments typed `RefTo<GoogleOracleDatabaseOdbDnsZone>`.
   RefTo<GoogleOracleDatabaseOdbDnsZone> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleOracleDatabaseOdbDnsZone>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

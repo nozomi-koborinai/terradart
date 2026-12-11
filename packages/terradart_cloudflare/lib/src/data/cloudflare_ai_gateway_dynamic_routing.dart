@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../ai/cloudflare_ai_gateway_dynamic_routing.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../ai/cloudflare_ai_gateway_dynamic_routing.dart';
 
 /// Sensitive field paths for `cloudflare_ai_gateway_dynamic_routing`.
 const Set<String> _cloudflareAiGatewayDynamicRoutingSensitive = <String>{};
@@ -14,8 +15,6 @@ const Set<String> _cloudflareAiGatewayDynamicRoutingSensitive = <String>{};
 /// - `AI Gateway Metadata Read` - `AI Gateway Read` - `AI Gateway Write` - `AI
 /// Search Index Engine` - `Auto Rag Write Run Engine`
 final class DataCloudflareAiGatewayDynamicRouting extends Data {
-  static const String tfType = 'cloudflare_ai_gateway_dynamic_routing';
-
   DataCloudflareAiGatewayDynamicRouting(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -33,6 +32,8 @@ final class DataCloudflareAiGatewayDynamicRouting extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_ai_gateway_dynamic_routing';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareAiGatewayDynamicRoutingSensitive;
@@ -40,7 +41,7 @@ final class DataCloudflareAiGatewayDynamicRouting extends Data {
   /// A reference to the `cloudflare_ai_gateway_dynamic_routing` this data source reads, for
   /// arguments typed `RefTo<CloudflareAiGatewayDynamicRouting>`.
   RefTo<CloudflareAiGatewayDynamicRouting> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareAiGatewayDynamicRouting>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

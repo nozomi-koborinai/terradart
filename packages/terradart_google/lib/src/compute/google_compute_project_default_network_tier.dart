@@ -49,8 +49,6 @@ extension type const ComputeProjectDefaultNetworkTier._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleComputeProjectDefaultNetworkTier extends Resource {
-  static const String tfType = 'google_compute_project_default_network_tier';
-
   GoogleComputeProjectDefaultNetworkTier(
     super.localName, {
     required ComputeProjectDefaultNetworkTier networkTier,
@@ -63,6 +61,8 @@ final class GoogleComputeProjectDefaultNetworkTier extends Resource {
          terraformType: tfType,
          argMap: {'network_tier': networkTier, 'project': ?project},
        );
+
+  static const String tfType = 'google_compute_project_default_network_tier';
 
   @override
   Set<String> get sensitiveFields =>

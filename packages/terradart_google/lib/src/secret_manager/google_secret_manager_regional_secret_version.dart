@@ -87,8 +87,6 @@ final class SecretManagerRegionalSecretVersionPayloadSecretDataWo
 ///
 /// A regional secret version resource.
 final class GoogleSecretManagerRegionalSecretVersion extends Resource {
-  static const String tfType = 'google_secret_manager_regional_secret_version';
-
   GoogleSecretManagerRegionalSecretVersion(
     super.localName, {
     required RefTo<GoogleSecretManagerRegionalSecret> secret,
@@ -112,6 +110,8 @@ final class GoogleSecretManagerRegionalSecretVersion extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_secret_manager_regional_secret_version';
 
   @override
   Set<String> get sensitiveFields =>

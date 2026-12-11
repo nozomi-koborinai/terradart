@@ -14,8 +14,6 @@ const Set<String> _googlePubsubSchemaIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GooglePubsubSchemaIamMember] for single-principal grants.
 final class GooglePubsubSchemaIamPolicy extends Resource {
-  static const String tfType = 'google_pubsub_schema_iam_policy';
-
   GooglePubsubSchemaIamPolicy(
     super.localName, {
     required RefTo<GooglePubsubSchema> schema,
@@ -33,6 +31,8 @@ final class GooglePubsubSchemaIamPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_pubsub_schema_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googlePubsubSchemaIamPolicySensitive;

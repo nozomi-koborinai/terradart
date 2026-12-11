@@ -10,9 +10,6 @@ const Set<String> _azurermMssqlDatabaseExtendedAuditingPolicySensitive =
 ///
 /// Manages an MS SQL Database Extended Auditing Policy.
 final class AzurermMssqlDatabaseExtendedAuditingPolicy extends Resource {
-  static const String tfType =
-      'azurerm_mssql_database_extended_auditing_policy';
-
   AzurermMssqlDatabaseExtendedAuditingPolicy(
     super.localName, {
     TfArg<String>? blobStorageEndpoint,
@@ -39,6 +36,9 @@ final class AzurermMssqlDatabaseExtendedAuditingPolicy extends Resource {
                ?storageAccountAccessKeyIsSecondary,
          },
        );
+
+  static const String tfType =
+      'azurerm_mssql_database_extended_auditing_policy';
 
   @override
   Set<String> get sensitiveFields =>

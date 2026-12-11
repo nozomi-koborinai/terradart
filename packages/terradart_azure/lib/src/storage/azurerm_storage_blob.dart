@@ -39,8 +39,6 @@ extension type const StorageBlobType._(TfArg<String> _)
 ///
 /// Manages a Blob within a Storage Container.
 final class AzurermStorageBlob extends Resource {
-  static const String tfType = 'azurerm_storage_blob';
-
   AzurermStorageBlob(
     super.localName, {
     StorageBlobAccessTier? accessTier,
@@ -80,6 +78,8 @@ final class AzurermStorageBlob extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'azurerm_storage_blob';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageBlobSensitive;

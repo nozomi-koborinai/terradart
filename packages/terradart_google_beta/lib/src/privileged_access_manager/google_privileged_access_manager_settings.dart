@@ -494,8 +494,6 @@ final class PrivilegedAccessManagerSettingsServiceAccountApproverSettings {
 /// or inherited through the hierarchy, to enable consistent, federated use of
 /// PAM.
 final class GooglePrivilegedAccessManagerSettings extends Resource {
-  static const String tfType = 'google_privileged_access_manager_settings';
-
   GooglePrivilegedAccessManagerSettings(
     super.localName, {
     required TfArg<String> location,
@@ -523,6 +521,8 @@ final class GooglePrivilegedAccessManagerSettings extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_privileged_access_manager_settings';
 
   @override
   Set<String> get sensitiveFields =>

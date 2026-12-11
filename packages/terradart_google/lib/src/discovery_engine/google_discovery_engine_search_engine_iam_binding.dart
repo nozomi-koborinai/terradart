@@ -43,9 +43,6 @@ final class DiscoveryEngineSearchEngineIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleDiscoveryEngineSearchEngineIamMember] for additive grants.
 final class GoogleDiscoveryEngineSearchEngineIamBinding extends Resource {
-  static const String tfType =
-      'google_discovery_engine_search_engine_iam_binding';
-
   GoogleDiscoveryEngineSearchEngineIamBinding(
     super.localName, {
     TfArg<String>? location,
@@ -72,6 +69,9 @@ final class GoogleDiscoveryEngineSearchEngineIamBinding extends Resource {
            'project': ?(project ?? engine.alsoAs('project')),
          },
        );
+
+  static const String tfType =
+      'google_discovery_engine_search_engine_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

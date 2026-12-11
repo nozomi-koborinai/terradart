@@ -203,8 +203,6 @@ final class SccFolderCustomModuleResourceSelector {
 /// Needs an organization / folder / external artifact that
 /// standalone terradart-validate cannot supply. Do not apply.
 final class GoogleSccFolderCustomModule extends Resource {
-  static const String tfType = 'google_scc_folder_custom_module';
-
   GoogleSccFolderCustomModule(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -226,6 +224,8 @@ final class GoogleSccFolderCustomModule extends Resource {
            'custom_config': TfArg.literal(customConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_scc_folder_custom_module';
 
   @override
   Set<String> get sensitiveFields => _googleSccFolderCustomModuleSensitive;

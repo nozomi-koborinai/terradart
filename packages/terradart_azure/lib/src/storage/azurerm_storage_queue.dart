@@ -11,8 +11,6 @@ const Set<String> _azurermStorageQueueSensitive = <String>{};
 ///
 /// Manages a Queue within an Azure Storage Account.
 final class AzurermStorageQueue extends Resource {
-  static const String tfType = 'azurerm_storage_queue';
-
   AzurermStorageQueue(
     super.localName, {
     TfArg<Map<String, String>>? metadata,
@@ -30,6 +28,8 @@ final class AzurermStorageQueue extends Resource {
            'storage_account_id': storageAccountId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'azurerm_storage_queue';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageQueueSensitive;

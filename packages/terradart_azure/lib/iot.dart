@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/iot/azurerm_iot_security_device_group.dart'
     show
         AzurermIotSecurityDeviceGroup,

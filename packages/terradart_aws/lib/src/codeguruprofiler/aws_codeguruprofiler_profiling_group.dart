@@ -24,8 +24,6 @@ final class CodeguruprofilerProfilingGroupAgentOrchestrationConfig {
 
 /// Factory wrapper for `aws_codeguruprofiler_profiling_group`.
 final class AwsCodeguruprofilerProfilingGroup extends Resource {
-  static const String tfType = 'aws_codeguruprofiler_profiling_group';
-
   AwsCodeguruprofilerProfilingGroup(
     super.localName, {
     TfArg<String>? computePlatform,
@@ -51,6 +49,8 @@ final class AwsCodeguruprofilerProfilingGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_codeguruprofiler_profiling_group';
 
   @override
   Set<String> get sensitiveFields =>

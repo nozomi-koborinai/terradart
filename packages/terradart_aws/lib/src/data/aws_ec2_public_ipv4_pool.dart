@@ -7,8 +7,6 @@ const Set<String> _awsEc2PublicIpv4PoolSensitive = <String>{};
 
 /// Factory wrapper for `aws_ec2_public_ipv4_pool`.
 final class DataAwsEc2PublicIpv4Pool extends Data {
-  static const String tfType = 'aws_ec2_public_ipv4_pool';
-
   DataAwsEc2PublicIpv4Pool(
     super.localName, {
     required TfArg<String> poolId,
@@ -21,6 +19,8 @@ final class DataAwsEc2PublicIpv4Pool extends Data {
          terraformType: tfType,
          argMap: {'pool_id': poolId, 'region': ?region, 'tags': ?tags},
        );
+
+  static const String tfType = 'aws_ec2_public_ipv4_pool';
 
   @override
   Set<String> get sensitiveFields => _awsEc2PublicIpv4PoolSensitive;

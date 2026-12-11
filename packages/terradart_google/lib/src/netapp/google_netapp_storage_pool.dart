@@ -175,8 +175,6 @@ extension type const NetappStoragePoolType._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleNetappStoragePool extends Resource {
-  static const String tfType = 'google_netapp_storage_pool';
-
   GoogleNetappStoragePool(
     super.localName, {
     required TfArg<String> name,
@@ -224,6 +222,8 @@ final class GoogleNetappStoragePool extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_netapp_storage_pool';
 
   @override
   Set<String> get sensitiveFields => _googleNetappStoragePoolSensitive;

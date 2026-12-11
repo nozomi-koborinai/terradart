@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloudfront/aws_cloudfront_realtime_log_config.dart';
 
 /// Sensitive field paths for `aws_cloudfront_realtime_log_config`.
@@ -8,8 +9,6 @@ const Set<String> _awsCloudfrontRealtimeLogConfigSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudfront_realtime_log_config`.
 final class DataAwsCloudfrontRealtimeLogConfig extends Data {
-  static const String tfType = 'aws_cloudfront_realtime_log_config';
-
   DataAwsCloudfrontRealtimeLogConfig(
     super.localName, {
     required TfArg<String> name,
@@ -18,13 +17,15 @@ final class DataAwsCloudfrontRealtimeLogConfig extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name});
 
+  static const String tfType = 'aws_cloudfront_realtime_log_config';
+
   @override
   Set<String> get sensitiveFields => _awsCloudfrontRealtimeLogConfigSensitive;
 
   /// A reference to the `aws_cloudfront_realtime_log_config` this data source reads, for
   /// arguments typed `RefTo<AwsCloudfrontRealtimeLogConfig>`.
   RefTo<AwsCloudfrontRealtimeLogConfig> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsCloudfrontRealtimeLogConfig>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

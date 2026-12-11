@@ -11,9 +11,6 @@ const Set<String> _googleParameterManagerParameterVersionRenderSensitive =
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleParameterManagerParameterVersionRender extends Data {
-  static const String tfType =
-      'google_parameter_manager_parameter_version_render';
-
   DataGoogleParameterManagerParameterVersionRender(
     super.localName, {
     required TfArg<String> parameter,
@@ -30,6 +27,9 @@ final class DataGoogleParameterManagerParameterVersionRender extends Data {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_parameter_manager_parameter_version_render';
 
   @override
   Set<String> get sensitiveFields =>

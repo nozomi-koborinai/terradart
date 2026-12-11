@@ -28,8 +28,6 @@ final class ResourceProviderRegistrationFeature {
 
 /// Factory wrapper for `azurerm_resource_provider_registration`.
 final class AzurermResourceProviderRegistration extends Resource {
-  static const String tfType = 'azurerm_resource_provider_registration';
-
   AzurermResourceProviderRegistration(
     super.localName, {
     required TfArg<String> name,
@@ -46,6 +44,8 @@ final class AzurermResourceProviderRegistration extends Resource {
              'feature': TfArg.literal([for (final e in feature) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_resource_provider_registration';
 
   @override
   Set<String> get sensitiveFields =>

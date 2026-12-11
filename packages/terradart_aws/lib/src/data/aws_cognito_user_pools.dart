@@ -7,8 +7,6 @@ const Set<String> _awsCognitoUserPoolsSensitive = <String>{};
 
 /// Factory wrapper for `aws_cognito_user_pools`.
 final class DataAwsCognitoUserPools extends Data {
-  static const String tfType = 'aws_cognito_user_pools';
-
   DataAwsCognitoUserPools(
     super.localName, {
     required TfArg<String> name,
@@ -17,6 +15,8 @@ final class DataAwsCognitoUserPools extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name, 'region': ?region});
+
+  static const String tfType = 'aws_cognito_user_pools';
 
   @override
   Set<String> get sensitiveFields => _awsCognitoUserPoolsSensitive;

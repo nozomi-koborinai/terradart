@@ -160,8 +160,6 @@ extension type const EcrRepositoryCreationTemplateFilterType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ecr_repository_creation_template`.
 final class AwsEcrRepositoryCreationTemplate extends Resource {
-  static const String tfType = 'aws_ecr_repository_creation_template';
-
   AwsEcrRepositoryCreationTemplate(
     super.localName, {
     required EnumList<EcrRepositoryCreationTemplateAppliedFor> appliedFor,
@@ -203,6 +201,8 @@ final class AwsEcrRepositoryCreationTemplate extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_ecr_repository_creation_template';
 
   @override
   Set<String> get sensitiveFields => _awsEcrRepositoryCreationTemplateSensitive;

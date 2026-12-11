@@ -329,8 +329,6 @@ final class SagemakerEndpointRollbackMaximumBatchSize {
 
 /// Factory wrapper for `aws_sagemaker_endpoint`.
 final class AwsSagemakerEndpoint extends Resource {
-  static const String tfType = 'aws_sagemaker_endpoint';
-
   AwsSagemakerEndpoint(
     super.localName, {
     required TfArg<String> endpointConfigName,
@@ -353,6 +351,8 @@ final class AwsSagemakerEndpoint extends Resource {
              'deployment_config': TfArg.literal(deploymentConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_endpoint';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerEndpointSensitive;

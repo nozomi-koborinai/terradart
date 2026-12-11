@@ -5138,8 +5138,6 @@ final class ContainerClusterWorkloadIdentityConfig {
 /// Pair with [GoogleContainerNodePool] when `removeDefaultNodePool` is
 /// true — the default pool is deleted after cluster creation.
 final class GoogleContainerCluster extends Resource {
-  static const String tfType = 'google_container_cluster';
-
   GoogleContainerCluster(
     super.localName, {
     TfArg<bool>? allowNetAdmin,
@@ -5420,6 +5418,8 @@ final class GoogleContainerCluster extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'google_container_cluster';
 
   @override
   Set<String> get sensitiveFields => _googleContainerClusterSensitive;

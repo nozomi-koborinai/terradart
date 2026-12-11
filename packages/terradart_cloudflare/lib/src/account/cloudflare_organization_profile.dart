@@ -7,8 +7,6 @@ const Set<String> _cloudflareOrganizationProfileSensitive = <String>{};
 
 /// Factory wrapper for `cloudflare_organization_profile`.
 final class CloudflareOrganizationProfile extends Resource {
-  static const String tfType = 'cloudflare_organization_profile';
-
   CloudflareOrganizationProfile(
     super.localName, {
     TfArg<String>? businessAddress,
@@ -32,6 +30,8 @@ final class CloudflareOrganizationProfile extends Resource {
            'organization_id': organizationId,
          },
        );
+
+  static const String tfType = 'cloudflare_organization_profile';
 
   @override
   Set<String> get sensitiveFields => _cloudflareOrganizationProfileSensitive;

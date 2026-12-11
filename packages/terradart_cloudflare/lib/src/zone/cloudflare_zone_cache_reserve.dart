@@ -27,8 +27,6 @@ extension type const ZoneCacheReserveValue._(TfArg<String> _)
 ///
 /// - `Zone Read` - `Zone Settings Read` - `Zone Settings Write` - `Zone Write`
 final class CloudflareZoneCacheReserve extends Resource {
-  static const String tfType = 'cloudflare_zone_cache_reserve';
-
   CloudflareZoneCacheReserve(
     super.localName, {
     ZoneCacheReserveValue? value,
@@ -41,6 +39,8 @@ final class CloudflareZoneCacheReserve extends Resource {
          terraformType: tfType,
          argMap: {'value': ?value, 'zone_id': zoneId.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_zone_cache_reserve';
 
   @override
   Set<String> get sensitiveFields => _cloudflareZoneCacheReserveSensitive;

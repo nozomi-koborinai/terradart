@@ -166,8 +166,6 @@ final class ComputeNodeGroupProjectMap {
 /// Provide [initialSize] or [autoscalingPolicy]. [zone] should match the
 /// template region.
 final class GoogleComputeNodeGroup extends Resource {
-  static const String tfType = 'google_compute_node_group';
-
   GoogleComputeNodeGroup(
     super.localName, {
     required TfArg<String> name,
@@ -202,6 +200,8 @@ final class GoogleComputeNodeGroup extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_node_group';
 
   @override
   Set<String> get sensitiveFields => _googleComputeNodeGroupSensitive;

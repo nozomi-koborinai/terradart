@@ -11,8 +11,6 @@ const Set<String> _azurermEventgridDomainTopicSensitive = <String>{};
 ///
 /// Manages an EventGrid Domain Topic.
 final class AzurermEventgridDomainTopic extends Resource {
-  static const String tfType = 'azurerm_eventgrid_domain_topic';
-
   AzurermEventgridDomainTopic(
     super.localName, {
     required TfArg<String> domainName,
@@ -30,6 +28,8 @@ final class AzurermEventgridDomainTopic extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_eventgrid_domain_topic';
 
   @override
   Set<String> get sensitiveFields => _azurermEventgridDomainTopicSensitive;

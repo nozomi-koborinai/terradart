@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
 
 /// Sensitive field paths for `azurerm_key_vault_certificates`.
@@ -11,8 +12,6 @@ const Set<String> _azurermKeyVaultCertificatesSensitive = <String>{};
 /// Use this data source to retrieve a list of certificate names from an
 /// existing Key Vault.
 final class DataAzurermKeyVaultCertificates extends Data {
-  static const String tfType = 'azurerm_key_vault_certificates';
-
   DataAzurermKeyVaultCertificates(
     super.localName, {
     TfArg<bool>? includePending,
@@ -27,6 +26,8 @@ final class DataAzurermKeyVaultCertificates extends Data {
            'key_vault_id': keyVaultId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'azurerm_key_vault_certificates';
 
   @override
   Set<String> get sensitiveFields => _azurermKeyVaultCertificatesSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsApigatewayv2ApiMappingSensitive = <String>{};
 
 /// Factory wrapper for `aws_apigatewayv2_api_mapping`.
 final class AwsApigatewayv2ApiMapping extends Resource {
-  static const String tfType = 'aws_apigatewayv2_api_mapping';
-
   AwsApigatewayv2ApiMapping(
     super.localName, {
     required TfArg<String> apiId,
@@ -30,6 +28,8 @@ final class AwsApigatewayv2ApiMapping extends Resource {
            'stage': stage,
          },
        );
+
+  static const String tfType = 'aws_apigatewayv2_api_mapping';
 
   @override
   Set<String> get sensitiveFields => _awsApigatewayv2ApiMappingSensitive;

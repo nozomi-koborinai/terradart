@@ -14,8 +14,6 @@ const Set<String> _cloudflareCallsTurnAppSensitive = <String>{'key'};
 /// - `Calls Read` - `Calls Write` - `Realtime` - `Realtime Admin` - `Realtime
 /// Read`
 final class CloudflareCallsTurnApp extends Resource {
-  static const String tfType = 'cloudflare_calls_turn_app';
-
   CloudflareCallsTurnApp(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -33,6 +31,8 @@ final class CloudflareCallsTurnApp extends Resource {
            'name': ?name,
          },
        );
+
+  static const String tfType = 'cloudflare_calls_turn_app';
 
   @override
   Set<String> get sensitiveFields => _cloudflareCallsTurnAppSensitive;

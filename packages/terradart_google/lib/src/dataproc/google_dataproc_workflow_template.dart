@@ -1758,8 +1758,6 @@ final class DataprocWorkflowTemplateWorkerFlexibleConfig {
 /// );
 /// ```
 final class GoogleDataprocWorkflowTemplate extends Resource {
-  static const String tfType = 'google_dataproc_workflow_template';
-
   GoogleDataprocWorkflowTemplate(
     super.localName, {
     required TfArg<String> name,
@@ -1797,6 +1795,8 @@ final class GoogleDataprocWorkflowTemplate extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataproc_workflow_template';
 
   @override
   Set<String> get sensitiveFields => _googleDataprocWorkflowTemplateSensitive;

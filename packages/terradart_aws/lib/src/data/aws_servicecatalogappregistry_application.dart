@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../servicecatalogappregistry/aws_servicecatalogappregistry_application.dart';
 
 /// Sensitive field paths for `aws_servicecatalogappregistry_application`.
@@ -9,8 +10,6 @@ const Set<String> _awsServicecatalogappregistryApplicationSensitive =
 
 /// Factory wrapper for `aws_servicecatalogappregistry_application`.
 final class DataAwsServicecatalogappregistryApplication extends Data {
-  static const String tfType = 'aws_servicecatalogappregistry_application';
-
   DataAwsServicecatalogappregistryApplication(
     super.localName, {
     required TfArg<String> id,
@@ -20,6 +19,8 @@ final class DataAwsServicecatalogappregistryApplication extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'id': id, 'region': ?region});
 
+  static const String tfType = 'aws_servicecatalogappregistry_application';
+
   @override
   Set<String> get sensitiveFields =>
       _awsServicecatalogappregistryApplicationSensitive;
@@ -27,7 +28,7 @@ final class DataAwsServicecatalogappregistryApplication extends Data {
   /// A reference to the `aws_servicecatalogappregistry_application` this data source reads, for
   /// arguments typed `RefTo<AwsServicecatalogappregistryApplication>`.
   RefTo<AwsServicecatalogappregistryApplication> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsServicecatalogappregistryApplication>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

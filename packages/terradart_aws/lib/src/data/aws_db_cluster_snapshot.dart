@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../db/aws_db_cluster_snapshot.dart';
 
 /// Sensitive field paths for `aws_db_cluster_snapshot`.
@@ -8,8 +9,6 @@ const Set<String> _awsDbClusterSnapshotSensitive = <String>{};
 
 /// Factory wrapper for `aws_db_cluster_snapshot`.
 final class DataAwsDbClusterSnapshot extends Data {
-  static const String tfType = 'aws_db_cluster_snapshot';
-
   DataAwsDbClusterSnapshot(
     super.localName, {
     TfArg<String>? dbClusterIdentifier,
@@ -37,13 +36,14 @@ final class DataAwsDbClusterSnapshot extends Data {
          },
        );
 
+  static const String tfType = 'aws_db_cluster_snapshot';
+
   @override
   Set<String> get sensitiveFields => _awsDbClusterSnapshotSensitive;
 
   /// A reference to the `aws_db_cluster_snapshot` this data source reads, for
   /// arguments typed `RefTo<AwsDbClusterSnapshot>`.
-  RefTo<AwsDbClusterSnapshot> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsDbClusterSnapshot> get ref => refAs<AwsDbClusterSnapshot>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -31,8 +31,6 @@ final class DataFactoryLinkedServiceSynapseKeyVaultPassword {
 /// Manages a Linked Service (connection) between Synapse and Azure Data
 /// Factory.
 final class AzurermDataFactoryLinkedServiceSynapse extends Resource {
-  static const String tfType = 'azurerm_data_factory_linked_service_synapse';
-
   AzurermDataFactoryLinkedServiceSynapse(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -63,6 +61,8 @@ final class AzurermDataFactoryLinkedServiceSynapse extends Resource {
              'key_vault_password': TfArg.literal(keyVaultPassword.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_linked_service_synapse';
 
   @override
   Set<String> get sensitiveFields =>

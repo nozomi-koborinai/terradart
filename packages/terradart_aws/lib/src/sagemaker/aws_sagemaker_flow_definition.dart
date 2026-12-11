@@ -200,8 +200,6 @@ final class SagemakerFlowDefinitionOutputConfig {
 
 /// Factory wrapper for `aws_sagemaker_flow_definition`.
 final class AwsSagemakerFlowDefinition extends Resource {
-  static const String tfType = 'aws_sagemaker_flow_definition';
-
   AwsSagemakerFlowDefinition(
     super.localName, {
     required TfArg<String> flowDefinitionName,
@@ -235,6 +233,8 @@ final class AwsSagemakerFlowDefinition extends Resource {
            'output_config': TfArg.literal(outputConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_flow_definition';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerFlowDefinitionSensitive;

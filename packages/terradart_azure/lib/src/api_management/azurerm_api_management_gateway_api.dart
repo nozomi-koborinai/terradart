@@ -9,8 +9,6 @@ const Set<String> _azurermApiManagementGatewayApiSensitive = <String>{};
 ///
 /// Manages an API Management Gateway API.
 final class AzurermApiManagementGatewayApi extends Resource {
-  static const String tfType = 'azurerm_api_management_gateway_api';
-
   AzurermApiManagementGatewayApi(
     super.localName, {
     required TfArg<String> apiId,
@@ -23,6 +21,8 @@ final class AzurermApiManagementGatewayApi extends Resource {
          terraformType: tfType,
          argMap: {'api_id': apiId, 'gateway_id': gatewayId},
        );
+
+  static const String tfType = 'azurerm_api_management_gateway_api';
 
   @override
   Set<String> get sensitiveFields => _azurermApiManagementGatewayApiSensitive;

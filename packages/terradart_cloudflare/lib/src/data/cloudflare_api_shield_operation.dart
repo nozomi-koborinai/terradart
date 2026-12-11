@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../api_shield/cloudflare_api_shield_operation.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -92,8 +93,6 @@ extension type const DataApiShieldOperationOrder._(TfArg<String> _)
 /// - `Account API Gateway` - `Account API Gateway Read` - `Domain API Gateway`
 /// - `Domain API Gateway Read`
 final class DataCloudflareApiShieldOperation extends Data {
-  static const String tfType = 'cloudflare_api_shield_operation';
-
   DataCloudflareApiShieldOperation(
     super.localName, {
     TfArg<List<String>>? feature,
@@ -115,13 +114,15 @@ final class DataCloudflareApiShieldOperation extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_api_shield_operation';
+
   @override
   Set<String> get sensitiveFields => _cloudflareApiShieldOperationSensitive;
 
   /// A reference to the `cloudflare_api_shield_operation` this data source reads, for
   /// arguments typed `RefTo<CloudflareApiShieldOperation>`.
   RefTo<CloudflareApiShieldOperation> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareApiShieldOperation>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

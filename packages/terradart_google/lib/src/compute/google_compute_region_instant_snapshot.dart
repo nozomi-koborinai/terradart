@@ -64,8 +64,6 @@ class ComputeRegionInstantSnapshotParams {
 /// snapshots to quickly recover data in cases where the zone and disk are still
 /// intact but the data on the disk has been lost or corrupted
 final class GoogleComputeRegionInstantSnapshot extends Resource {
-  static const String tfType = 'google_compute_region_instant_snapshot';
-
   GoogleComputeRegionInstantSnapshot(
     super.localName, {
     required TfArg<String> name,
@@ -93,6 +91,8 @@ final class GoogleComputeRegionInstantSnapshot extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_region_instant_snapshot';
 
   @override
   Set<String> get sensitiveFields =>

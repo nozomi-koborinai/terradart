@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../email/cloudflare_email_routing_address.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../email/cloudflare_email_routing_address.dart';
 
 /// Sensitive field paths for `cloudflare_email_routing_address`.
 const Set<String> _cloudflareEmailRoutingAddressSensitive = <String>{};
@@ -46,8 +47,6 @@ extension type const DataEmailRoutingAddressDirection._(TfArg<String> _)
 ///
 /// - `Email Routing Addresses Read` - `Email Routing Addresses Write`
 final class DataCloudflareEmailRoutingAddress extends Data {
-  static const String tfType = 'cloudflare_email_routing_address';
-
   DataCloudflareEmailRoutingAddress(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -65,13 +64,15 @@ final class DataCloudflareEmailRoutingAddress extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_email_routing_address';
+
   @override
   Set<String> get sensitiveFields => _cloudflareEmailRoutingAddressSensitive;
 
   /// A reference to the `cloudflare_email_routing_address` this data source reads, for
   /// arguments typed `RefTo<CloudflareEmailRoutingAddress>`.
   RefTo<CloudflareEmailRoutingAddress> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareEmailRoutingAddress>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -28,8 +28,6 @@ final class DataImagebuilderImagePipelinesFilter {
 
 /// Factory wrapper for `aws_imagebuilder_image_pipelines`.
 final class DataAwsImagebuilderImagePipelines extends Data {
-  static const String tfType = 'aws_imagebuilder_image_pipelines';
-
   DataAwsImagebuilderImagePipelines(
     super.localName, {
     TfArg<String>? region,
@@ -45,6 +43,8 @@ final class DataAwsImagebuilderImagePipelines extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_imagebuilder_image_pipelines';
 
   @override
   Set<String> get sensitiveFields => _awsImagebuilderImagePipelinesSensitive;

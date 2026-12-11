@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../vmwareengine/google_vmwareengine_private_cloud.dart';
 
 /// Sensitive field paths for `google_vmwareengine_private_cloud`.
@@ -11,8 +12,6 @@ const Set<String> _googleVmwareenginePrivateCloudSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleVmwareenginePrivateCloud extends Data {
-  static const String tfType = 'google_vmwareengine_private_cloud';
-
   DataGoogleVmwareenginePrivateCloud(
     super.localName, {
     required TfArg<String> location,
@@ -26,13 +25,15 @@ final class DataGoogleVmwareenginePrivateCloud extends Data {
          argMap: {'location': location, 'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_vmwareengine_private_cloud';
+
   @override
   Set<String> get sensitiveFields => _googleVmwareenginePrivateCloudSensitive;
 
   /// A reference to the `google_vmwareengine_private_cloud` this data source reads, for
   /// arguments typed `RefTo<GoogleVmwareenginePrivateCloud>`.
   RefTo<GoogleVmwareenginePrivateCloud> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleVmwareenginePrivateCloud>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

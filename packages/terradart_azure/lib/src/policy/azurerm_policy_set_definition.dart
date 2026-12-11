@@ -99,8 +99,6 @@ final class PolicySetDefinitionPolicyDefinitionReference {
 
 /// Factory wrapper for `azurerm_policy_set_definition`.
 final class AzurermPolicySetDefinition extends Resource {
-  static const String tfType = 'azurerm_policy_set_definition';
-
   AzurermPolicySetDefinition(
     super.localName, {
     TfArg<String>? description,
@@ -134,6 +132,8 @@ final class AzurermPolicySetDefinition extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'azurerm_policy_set_definition';
 
   @override
   Set<String> get sensitiveFields => _azurermPolicySetDefinitionSensitive;

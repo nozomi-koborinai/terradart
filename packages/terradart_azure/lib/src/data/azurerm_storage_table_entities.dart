@@ -7,8 +7,6 @@ const Set<String> _azurermStorageTableEntitiesSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_storage_table_entities`.
 final class DataAzurermStorageTableEntities extends Data {
-  static const String tfType = 'azurerm_storage_table_entities';
-
   DataAzurermStorageTableEntities(
     super.localName, {
     required TfArg<String> filter,
@@ -25,6 +23,8 @@ final class DataAzurermStorageTableEntities extends Data {
            'storage_table_id': storageTableId,
          },
        );
+
+  static const String tfType = 'azurerm_storage_table_entities';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageTableEntitiesSensitive;

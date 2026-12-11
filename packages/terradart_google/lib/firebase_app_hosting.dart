@@ -5,6 +5,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/firebase_app_hosting/google_firebase_app_hosting_backend.dart'
     show
         AppHostingServingLocality,

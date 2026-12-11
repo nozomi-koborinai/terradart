@@ -82,8 +82,6 @@ extension type const FinspaceKxVolumeNas1ConfigurationType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_finspace_kx_volume`.
 final class AwsFinspaceKxVolume extends Resource {
-  static const String tfType = 'aws_finspace_kx_volume';
-
   AwsFinspaceKxVolume(
     super.localName, {
     required TfArg<List<String>> availabilityZones,
@@ -116,6 +114,8 @@ final class AwsFinspaceKxVolume extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_finspace_kx_volume';
 
   @override
   Set<String> get sensitiveFields => _awsFinspaceKxVolumeSensitive;

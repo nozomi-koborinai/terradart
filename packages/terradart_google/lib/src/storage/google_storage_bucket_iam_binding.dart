@@ -41,8 +41,6 @@ final class StorageBucketIamBindingCondition {
 /// [GoogleStorageBucketIamMember] when adding one principal without
 /// touching existing bindings.
 final class GoogleStorageBucketIamBinding extends Resource {
-  static const String tfType = 'google_storage_bucket_iam_binding';
-
   GoogleStorageBucketIamBinding(
     super.localName, {
     required RefTo<GoogleStorageBucket> bucket,
@@ -63,6 +61,8 @@ final class GoogleStorageBucketIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_storage_bucket_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleStorageBucketIamBindingSensitive;

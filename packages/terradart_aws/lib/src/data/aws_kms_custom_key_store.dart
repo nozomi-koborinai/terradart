@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../kms/aws_kms_custom_key_store.dart';
 
 /// Sensitive field paths for `aws_kms_custom_key_store`.
@@ -8,8 +9,6 @@ const Set<String> _awsKmsCustomKeyStoreSensitive = <String>{};
 
 /// Factory wrapper for `aws_kms_custom_key_store`.
 final class DataAwsKmsCustomKeyStore extends Data {
-  static const String tfType = 'aws_kms_custom_key_store';
-
   DataAwsKmsCustomKeyStore(
     super.localName, {
     TfArg<String>? customKeyStoreId,
@@ -27,13 +26,14 @@ final class DataAwsKmsCustomKeyStore extends Data {
          },
        );
 
+  static const String tfType = 'aws_kms_custom_key_store';
+
   @override
   Set<String> get sensitiveFields => _awsKmsCustomKeyStoreSensitive;
 
   /// A reference to the `aws_kms_custom_key_store` this data source reads, for
   /// arguments typed `RefTo<AwsKmsCustomKeyStore>`.
-  RefTo<AwsKmsCustomKeyStore> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsKmsCustomKeyStore> get ref => refAs<AwsKmsCustomKeyStore>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

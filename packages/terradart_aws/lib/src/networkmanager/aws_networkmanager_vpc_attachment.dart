@@ -37,8 +37,6 @@ final class NetworkmanagerVpcAttachmentOptions {
 
 /// Factory wrapper for `aws_networkmanager_vpc_attachment`.
 final class AwsNetworkmanagerVpcAttachment extends Resource {
-  static const String tfType = 'aws_networkmanager_vpc_attachment';
-
   AwsNetworkmanagerVpcAttachment(
     super.localName, {
     required TfArg<String> coreNetworkId,
@@ -62,6 +60,8 @@ final class AwsNetworkmanagerVpcAttachment extends Resource {
            if (options != null) 'options': TfArg.literal(options.encode()),
          },
        );
+
+  static const String tfType = 'aws_networkmanager_vpc_attachment';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkmanagerVpcAttachmentSensitive;

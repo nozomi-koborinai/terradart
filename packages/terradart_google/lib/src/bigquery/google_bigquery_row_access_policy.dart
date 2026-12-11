@@ -14,8 +14,6 @@ const Set<String> _googleBigqueryRowAccessPolicySensitive = <String>{};
 /// filter predicate. Access to the subset of rows is controlled by its IAM
 /// policy.
 final class GoogleBigqueryRowAccessPolicy extends Resource {
-  static const String tfType = 'google_bigquery_row_access_policy';
-
   GoogleBigqueryRowAccessPolicy(
     super.localName, {
     required RefTo<GoogleBigqueryDataset> datasetId,
@@ -39,6 +37,8 @@ final class GoogleBigqueryRowAccessPolicy extends Resource {
            'table_id': tableId.encodeAs('table_id'),
          },
        );
+
+  static const String tfType = 'google_bigquery_row_access_policy';
 
   @override
   Set<String> get sensitiveFields => _googleBigqueryRowAccessPolicySensitive;

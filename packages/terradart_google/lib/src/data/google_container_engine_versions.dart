@@ -10,8 +10,6 @@ const Set<String> _googleContainerEngineVersionsSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleContainerEngineVersions extends Data {
-  static const String tfType = 'google_container_engine_versions';
-
   DataGoogleContainerEngineVersions(
     super.localName, {
     TfArg<String>? location,
@@ -28,6 +26,8 @@ final class DataGoogleContainerEngineVersions extends Data {
            'version_prefix': ?versionPrefix,
          },
        );
+
+  static const String tfType = 'google_container_engine_versions';
 
   @override
   Set<String> get sensitiveFields => _googleContainerEngineVersionsSensitive;

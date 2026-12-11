@@ -7,8 +7,6 @@ const Set<String> _azurermNetworkManagerScopeConnectionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_network_manager_scope_connection`.
 final class AzurermNetworkManagerScopeConnection extends Resource {
-  static const String tfType = 'azurerm_network_manager_scope_connection';
-
   AzurermNetworkManagerScopeConnection(
     super.localName, {
     TfArg<String>? description,
@@ -30,6 +28,8 @@ final class AzurermNetworkManagerScopeConnection extends Resource {
            'tenant_id': tenantId,
          },
        );
+
+  static const String tfType = 'azurerm_network_manager_scope_connection';
 
   @override
   Set<String> get sensitiveFields =>

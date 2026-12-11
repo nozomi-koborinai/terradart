@@ -118,8 +118,6 @@ extension type const BackupReportPlanReportTemplate._(TfArg<String> _)
 
 /// Factory wrapper for `aws_backup_report_plan`.
 final class AwsBackupReportPlan extends Resource {
-  static const String tfType = 'aws_backup_report_plan';
-
   AwsBackupReportPlan(
     super.localName, {
     TfArg<String>? description,
@@ -145,6 +143,8 @@ final class AwsBackupReportPlan extends Resource {
            'report_setting': TfArg.literal(reportSetting.encode()),
          },
        );
+
+  static const String tfType = 'aws_backup_report_plan';
 
   @override
   Set<String> get sensitiveFields => _awsBackupReportPlanSensitive;

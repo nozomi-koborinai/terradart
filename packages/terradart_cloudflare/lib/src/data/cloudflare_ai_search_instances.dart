@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
 
 /// Sensitive field paths for `cloudflare_ai_search_instances`.
@@ -49,8 +50,6 @@ extension type const DataAiSearchInstancesOrderByDirection._(TfArg<String> _)
 /// - `AI Search Metadata Read` - `AI Search Read` - `AI Search Write` - `Auto
 /// Rag Read` - `Auto Rag Write`
 final class DataCloudflareAiSearchInstances extends Data {
-  static const String tfType = 'cloudflare_ai_search_instances';
-
   DataCloudflareAiSearchInstances(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -75,6 +74,8 @@ final class DataCloudflareAiSearchInstances extends Data {
            'search': ?search,
          },
        );
+
+  static const String tfType = 'cloudflare_ai_search_instances';
 
   @override
   Set<String> get sensitiveFields => _cloudflareAiSearchInstancesSensitive;

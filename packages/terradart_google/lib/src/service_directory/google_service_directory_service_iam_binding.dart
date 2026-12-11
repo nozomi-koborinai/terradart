@@ -43,8 +43,6 @@ final class ServiceDirectoryServiceIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleServiceDirectoryServiceIamMember] for additive grants.
 final class GoogleServiceDirectoryServiceIamBinding extends Resource {
-  static const String tfType = 'google_service_directory_service_iam_binding';
-
   GoogleServiceDirectoryServiceIamBinding(
     super.localName, {
     required RefTo<GoogleServiceDirectoryService> service,
@@ -65,6 +63,8 @@ final class GoogleServiceDirectoryServiceIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_service_directory_service_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

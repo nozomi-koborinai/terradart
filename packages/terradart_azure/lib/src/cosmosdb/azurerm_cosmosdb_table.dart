@@ -26,8 +26,6 @@ final class CosmosdbTableAutoscaleSettings {
 ///
 /// Manages a Table within a Cosmos DB Account.
 final class AzurermCosmosdbTable extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_table';
-
   AzurermCosmosdbTable(
     super.localName, {
     required TfArg<String> accountName,
@@ -50,6 +48,8 @@ final class AzurermCosmosdbTable extends Resource {
              'autoscale_settings': TfArg.literal(autoscaleSettings.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_cosmosdb_table';
 
   @override
   Set<String> get sensitiveFields => _azurermCosmosdbTableSensitive;

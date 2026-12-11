@@ -292,8 +292,6 @@ final class KeyspacesTableTtl {
 
 /// Factory wrapper for `aws_keyspaces_table`.
 final class AwsKeyspacesTable extends Resource {
-  static const String tfType = 'aws_keyspaces_table';
-
   AwsKeyspacesTable(
     super.localName, {
     TfArg<num>? defaultTimeToLive,
@@ -341,6 +339,8 @@ final class AwsKeyspacesTable extends Resource {
            if (ttl != null) 'ttl': TfArg.literal(ttl.encode()),
          },
        );
+
+  static const String tfType = 'aws_keyspaces_table';
 
   @override
   Set<String> get sensitiveFields => _awsKeyspacesTableSensitive;

@@ -19,8 +19,6 @@ const Set<String> _googleNetappActiveDirectorySensitive = <String>{'password'};
 ///
 /// [password] is sensitive.
 final class GoogleNetappActiveDirectory extends Resource {
-  static const String tfType = 'google_netapp_active_directory';
-
   GoogleNetappActiveDirectory(
     super.localName, {
     required TfArg<String> name,
@@ -76,6 +74,8 @@ final class GoogleNetappActiveDirectory extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_netapp_active_directory';
 
   @override
   Set<String> get sensitiveFields => _googleNetappActiveDirectorySensitive;

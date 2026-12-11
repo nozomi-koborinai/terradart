@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../lakeformation/aws_lakeformation_permissions.dart';
 
 /// Sensitive field paths for `aws_lakeformation_permissions`.
@@ -209,8 +210,6 @@ final class DataLakeformationPermissionsTableWithColumns {
 
 /// Factory wrapper for `aws_lakeformation_permissions`.
 final class DataAwsLakeformationPermissions extends Data {
-  static const String tfType = 'aws_lakeformation_permissions';
-
   DataAwsLakeformationPermissions(
     super.localName, {
     TfArg<String>? catalogId,
@@ -248,13 +247,15 @@ final class DataAwsLakeformationPermissions extends Data {
          },
        );
 
+  static const String tfType = 'aws_lakeformation_permissions';
+
   @override
   Set<String> get sensitiveFields => _awsLakeformationPermissionsSensitive;
 
   /// A reference to the `aws_lakeformation_permissions` this data source reads, for
   /// arguments typed `RefTo<AwsLakeformationPermissions>`.
   RefTo<AwsLakeformationPermissions> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsLakeformationPermissions>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

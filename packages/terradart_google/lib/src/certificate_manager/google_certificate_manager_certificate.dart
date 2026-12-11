@@ -353,8 +353,6 @@ final class CertificateManagerCertificatePrivateKeyPemPrivateKeyWo
 /// );
 /// ```
 final class GoogleCertificateManagerCertificate extends Resource {
-  static const String tfType = 'google_certificate_manager_certificate';
-
   GoogleCertificateManagerCertificate(
     super.localName, {
     required TfArg<String> name,
@@ -380,6 +378,8 @@ final class GoogleCertificateManagerCertificate extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_certificate_manager_certificate';
 
   @override
   Set<String> get sensitiveFields =>

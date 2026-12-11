@@ -7,8 +7,6 @@ const Set<String> _awsNetworkmanagerGlobalNetworkSensitive = <String>{};
 
 /// Factory wrapper for `aws_networkmanager_global_network`.
 final class AwsNetworkmanagerGlobalNetwork extends Resource {
-  static const String tfType = 'aws_networkmanager_global_network';
-
   AwsNetworkmanagerGlobalNetwork(
     super.localName, {
     TfArg<String>? description,
@@ -21,6 +19,8 @@ final class AwsNetworkmanagerGlobalNetwork extends Resource {
          terraformType: tfType,
          argMap: {'description': ?description, 'tags': ?tags},
        );
+
+  static const String tfType = 'aws_networkmanager_global_network';
 
   @override
   Set<String> get sensitiveFields => _awsNetworkmanagerGlobalNetworkSensitive;

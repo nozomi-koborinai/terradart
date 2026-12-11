@@ -7,8 +7,6 @@ const Set<String> _awsDocdbEngineVersionSensitive = <String>{};
 
 /// Factory wrapper for `aws_docdb_engine_version`.
 final class DataAwsDocdbEngineVersion extends Data {
-  static const String tfType = 'aws_docdb_engine_version';
-
   DataAwsDocdbEngineVersion(
     super.localName, {
     TfArg<String>? engine,
@@ -29,6 +27,8 @@ final class DataAwsDocdbEngineVersion extends Data {
            'version': ?version,
          },
        );
+
+  static const String tfType = 'aws_docdb_engine_version';
 
   @override
   Set<String> get sensitiveFields => _awsDocdbEngineVersionSensitive;

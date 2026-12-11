@@ -12,8 +12,6 @@ const Set<String> _azurermMssqlVirtualNetworkRuleSensitive = <String>{};
 /// Allows you to manage rules for allowing traffic between an Azure SQL server
 /// and a subnet of a Virtual Network.
 final class AzurermMssqlVirtualNetworkRule extends Resource {
-  static const String tfType = 'azurerm_mssql_virtual_network_rule';
-
   AzurermMssqlVirtualNetworkRule(
     super.localName, {
     TfArg<bool>? ignoreMissingVnetServiceEndpoint,
@@ -34,6 +32,8 @@ final class AzurermMssqlVirtualNetworkRule extends Resource {
            'subnet_id': subnetId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'azurerm_mssql_virtual_network_rule';
 
   @override
   Set<String> get sensitiveFields => _azurermMssqlVirtualNetworkRuleSensitive;

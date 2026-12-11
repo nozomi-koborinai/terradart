@@ -7,8 +7,6 @@ const Set<String> _awsXrayResourcePolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_xray_resource_policy`.
 final class AwsXrayResourcePolicy extends Resource {
-  static const String tfType = 'aws_xray_resource_policy';
-
   AwsXrayResourcePolicy(
     super.localName, {
     TfArg<bool>? bypassPolicyLockoutCheck,
@@ -30,6 +28,8 @@ final class AwsXrayResourcePolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_xray_resource_policy';
 
   @override
   Set<String> get sensitiveFields => _awsXrayResourcePolicySensitive;

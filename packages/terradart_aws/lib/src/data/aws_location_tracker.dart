@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../location/aws_location_tracker.dart';
 
 /// Sensitive field paths for `aws_location_tracker`.
@@ -8,8 +9,6 @@ const Set<String> _awsLocationTrackerSensitive = <String>{};
 
 /// Factory wrapper for `aws_location_tracker`.
 final class DataAwsLocationTracker extends Data {
-  static const String tfType = 'aws_location_tracker';
-
   DataAwsLocationTracker(
     super.localName, {
     TfArg<String>? region,
@@ -27,13 +26,14 @@ final class DataAwsLocationTracker extends Data {
          },
        );
 
+  static const String tfType = 'aws_location_tracker';
+
   @override
   Set<String> get sensitiveFields => _awsLocationTrackerSensitive;
 
   /// A reference to the `aws_location_tracker` this data source reads, for
   /// arguments typed `RefTo<AwsLocationTracker>`.
-  RefTo<AwsLocationTracker> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsLocationTracker> get ref => refAs<AwsLocationTracker>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

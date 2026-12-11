@@ -13,8 +13,6 @@ const Set<String> _appwriteAuthTeamInstallationSensitive = <String>{};
 /// project's teams, which lets the app act for the team with the scopes it asks
 /// for.
 final class AppwriteAuthTeamInstallation extends Resource {
-  static const String tfType = 'appwrite_auth_team_installation';
-
   AppwriteAuthTeamInstallation(
     super.localName, {
     required TfArg<String> appId,
@@ -34,6 +32,8 @@ final class AppwriteAuthTeamInstallation extends Resource {
            'team_id': teamId,
          },
        );
+
+  static const String tfType = 'appwrite_auth_team_installation';
 
   @override
   Set<String> get sensitiveFields => _appwriteAuthTeamInstallationSensitive;

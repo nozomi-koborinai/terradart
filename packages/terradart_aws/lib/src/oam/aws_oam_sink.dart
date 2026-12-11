@@ -7,8 +7,6 @@ const Set<String> _awsOamSinkSensitive = <String>{};
 
 /// Factory wrapper for `aws_oam_sink`.
 final class AwsOamSink extends Resource {
-  static const String tfType = 'aws_oam_sink';
-
   AwsOamSink(
     super.localName, {
     required TfArg<String> name,
@@ -22,6 +20,8 @@ final class AwsOamSink extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'region': ?region, 'tags': ?tags},
        );
+
+  static const String tfType = 'aws_oam_sink';
 
   @override
   Set<String> get sensitiveFields => _awsOamSinkSensitive;

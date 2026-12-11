@@ -57,8 +57,6 @@ final class OpensearchPackageSource {
 
 /// Factory wrapper for `aws_opensearch_package`.
 final class AwsOpensearchPackage extends Resource {
-  static const String tfType = 'aws_opensearch_package';
-
   AwsOpensearchPackage(
     super.localName, {
     TfArg<String>? engineVersion,
@@ -82,6 +80,8 @@ final class AwsOpensearchPackage extends Resource {
            'package_source': TfArg.literal(packageSource.encode()),
          },
        );
+
+  static const String tfType = 'aws_opensearch_package';
 
   @override
   Set<String> get sensitiveFields => _awsOpensearchPackageSensitive;

@@ -13,8 +13,6 @@ const Set<String> _cloudflareCustomOriginTrustStoreSensitive = <String>{};
 ///
 /// - `SSL and Certificates Read` - `SSL and Certificates Write`
 final class CloudflareCustomOriginTrustStore extends Resource {
-  static const String tfType = 'cloudflare_custom_origin_trust_store';
-
   CloudflareCustomOriginTrustStore(
     super.localName, {
     required TfArg<String> certificate,
@@ -27,6 +25,8 @@ final class CloudflareCustomOriginTrustStore extends Resource {
          terraformType: tfType,
          argMap: {'certificate': certificate, 'zone_id': zoneId.encodeAs('id')},
        );
+
+  static const String tfType = 'cloudflare_custom_origin_trust_store';
 
   @override
   Set<String> get sensitiveFields => _cloudflareCustomOriginTrustStoreSensitive;

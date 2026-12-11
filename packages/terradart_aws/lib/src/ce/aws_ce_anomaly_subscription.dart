@@ -509,8 +509,6 @@ final class CeAnomalySubscriptionThresholdExpressionTags {
 
 /// Factory wrapper for `aws_ce_anomaly_subscription`.
 final class AwsCeAnomalySubscription extends Resource {
-  static const String tfType = 'aws_ce_anomaly_subscription';
-
   AwsCeAnomalySubscription(
     super.localName, {
     TfArg<String>? accountId,
@@ -541,6 +539,8 @@ final class AwsCeAnomalySubscription extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_ce_anomaly_subscription';
 
   @override
   Set<String> get sensitiveFields => _awsCeAnomalySubscriptionSensitive;

@@ -15,8 +15,6 @@ const Set<String> _googleSourcerepoRepositoryIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleSourcerepoRepositoryIamMember] for single-principal grants.
 final class GoogleSourcerepoRepositoryIamPolicy extends Resource {
-  static const String tfType = 'google_sourcerepo_repository_iam_policy';
-
   GoogleSourcerepoRepositoryIamPolicy(
     super.localName, {
     required RefTo<GoogleSourcerepoRepository> repository,
@@ -34,6 +32,8 @@ final class GoogleSourcerepoRepositoryIamPolicy extends Resource {
            'project': ?(project ?? repository.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_sourcerepo_repository_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

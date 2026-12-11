@@ -11,8 +11,6 @@ const Set<String> _azurermRouteFilterSensitive = <String>{};
 ///
 /// Manages a Route Filter.
 final class AzurermRouteFilter extends Resource {
-  static const String tfType = 'azurerm_route_filter';
-
   AzurermRouteFilter(
     super.localName, {
     required TfArg<String> location,
@@ -34,6 +32,8 @@ final class AzurermRouteFilter extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_route_filter';
 
   @override
   Set<String> get sensitiveFields => _azurermRouteFilterSensitive;

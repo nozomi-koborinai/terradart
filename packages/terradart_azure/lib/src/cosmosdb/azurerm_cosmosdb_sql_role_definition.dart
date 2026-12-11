@@ -46,8 +46,6 @@ final class CosmosdbSqlRoleDefinitionPermissions {
 ///
 /// Manages a Cosmos DB SQL Role Definition.
 final class AzurermCosmosdbSqlRoleDefinition extends Resource {
-  static const String tfType = 'azurerm_cosmosdb_sql_role_definition';
-
   AzurermCosmosdbSqlRoleDefinition(
     super.localName, {
     required TfArg<String> accountName,
@@ -75,6 +73,8 @@ final class AzurermCosmosdbSqlRoleDefinition extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'azurerm_cosmosdb_sql_role_definition';
 
   @override
   Set<String> get sensitiveFields => _azurermCosmosdbSqlRoleDefinitionSensitive;

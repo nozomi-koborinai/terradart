@@ -9,8 +9,6 @@ const Set<String> _azurermStorageTableEntitySensitive = <String>{};
 ///
 /// Manages an Entity within a Table in an Azure Storage Account.
 final class AzurermStorageTableEntity extends Resource {
-  static const String tfType = 'azurerm_storage_table_entity';
-
   AzurermStorageTableEntity(
     super.localName, {
     required TfArg<Map<String, String>> entity,
@@ -30,6 +28,8 @@ final class AzurermStorageTableEntity extends Resource {
            'storage_table_id': storageTableId,
          },
        );
+
+  static const String tfType = 'azurerm_storage_table_entity';
 
   @override
   Set<String> get sensitiveFields => _azurermStorageTableEntitySensitive;

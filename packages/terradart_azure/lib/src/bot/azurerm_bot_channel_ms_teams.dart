@@ -34,8 +34,6 @@ extension type const BotChannelMsTeamsDeploymentEnvironment._(TfArg<String> _)
 ///
 /// Manages an MS Teams integration for a Bot Channel.
 final class AzurermBotChannelMsTeams extends Resource {
-  static const String tfType = 'azurerm_bot_channel_ms_teams';
-
   AzurermBotChannelMsTeams(
     super.localName, {
     required TfArg<String> botName,
@@ -59,6 +57,8 @@ final class AzurermBotChannelMsTeams extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType = 'azurerm_bot_channel_ms_teams';
 
   @override
   Set<String> get sensitiveFields => _azurermBotChannelMsTeamsSensitive;

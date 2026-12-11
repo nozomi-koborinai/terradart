@@ -63,8 +63,6 @@ extension type const OrganizationIamAuditConfigLogType._(TfArg<String> _)
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleOrganizationIamAuditConfig extends Resource {
-  static const String tfType = 'google_organization_iam_audit_config';
-
   GoogleOrganizationIamAuditConfig(
     super.localName, {
     required TfArg<String> orgId,
@@ -84,6 +82,8 @@ final class GoogleOrganizationIamAuditConfig extends Resource {
            ]),
          },
        );
+
+  static const String tfType = 'google_organization_iam_audit_config';
 
   @override
   Set<String> get sensitiveFields => _googleOrganizationIamAuditConfigSensitive;

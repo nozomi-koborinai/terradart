@@ -7,8 +7,6 @@ const Set<String> _awsDxGatewaySensitive = <String>{};
 
 /// Factory wrapper for `aws_dx_gateway`.
 final class AwsDxGateway extends Resource {
-  static const String tfType = 'aws_dx_gateway';
-
   AwsDxGateway(
     super.localName, {
     required TfArg<String> amazonSideAsn,
@@ -26,6 +24,8 @@ final class AwsDxGateway extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_dx_gateway';
 
   @override
   Set<String> get sensitiveFields => _awsDxGatewaySensitive;

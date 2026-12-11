@@ -111,8 +111,6 @@ final class ContainerAppEnvironmentCertificateKeyVault {
 
 /// Factory wrapper for `azurerm_container_app_environment_certificate`.
 final class AzurermContainerAppEnvironmentCertificate extends Resource {
-  static const String tfType = 'azurerm_container_app_environment_certificate';
-
   AzurermContainerAppEnvironmentCertificate(
     super.localName, {
     required ContainerAppEnvironmentCertificateSource source,
@@ -134,6 +132,8 @@ final class AzurermContainerAppEnvironmentCertificate extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_container_app_environment_certificate';
 
   @override
   Set<String> get sensitiveFields =>

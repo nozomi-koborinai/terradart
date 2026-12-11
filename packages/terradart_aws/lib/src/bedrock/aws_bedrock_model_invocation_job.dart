@@ -129,8 +129,6 @@ final class BedrockModelInvocationJobVpcConfig {
 
 /// Factory wrapper for `aws_bedrock_model_invocation_job`.
 final class AwsBedrockModelInvocationJob extends Resource {
-  static const String tfType = 'aws_bedrock_model_invocation_job';
-
   AwsBedrockModelInvocationJob(
     super.localName, {
     required TfArg<String> jobName,
@@ -169,6 +167,8 @@ final class AwsBedrockModelInvocationJob extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrock_model_invocation_job';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockModelInvocationJobSensitive;

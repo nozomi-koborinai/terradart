@@ -10891,8 +10891,6 @@ final class QuicksightTemplateSourceTemplate {
 
 /// Factory wrapper for `aws_quicksight_template`.
 final class AwsQuicksightTemplate extends Resource {
-  static const String tfType = 'aws_quicksight_template';
-
   AwsQuicksightTemplate(
     super.localName, {
     TfArg<String>? awsAccountId,
@@ -10927,6 +10925,8 @@ final class AwsQuicksightTemplate extends Resource {
              'source_entity': TfArg.literal(sourceEntity.encode()),
          },
        );
+
+  static const String tfType = 'aws_quicksight_template';
 
   @override
   Set<String> get sensitiveFields => _awsQuicksightTemplateSensitive;

@@ -40,8 +40,6 @@ final class NetworkConnectivityDestinationEndpoints {
 /// **$17.30/h**. billing-behavior: destinations configure the never_apply
 /// CCI / multicloud data-transfer path. **Never** wire into apply-smoke.
 final class GoogleNetworkConnectivityDestination extends Resource {
-  static const String tfType = 'google_network_connectivity_destination';
-
   GoogleNetworkConnectivityDestination(
     super.localName, {
     required TfArg<String> location,
@@ -71,6 +69,8 @@ final class GoogleNetworkConnectivityDestination extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_network_connectivity_destination';
 
   @override
   Set<String> get sensitiveFields =>

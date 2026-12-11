@@ -93,8 +93,6 @@ final class CustomerGatewayBgpAsnExtended extends CustomerGatewayBgpAsn {
 
 /// Factory wrapper for `aws_customer_gateway`.
 final class AwsCustomerGateway extends Resource {
-  static const String tfType = 'aws_customer_gateway';
-
   AwsCustomerGateway(
     super.localName, {
     CustomerGatewayBgpAsn? bgpAsn,
@@ -120,6 +118,8 @@ final class AwsCustomerGateway extends Resource {
            'type': type,
          },
        );
+
+  static const String tfType = 'aws_customer_gateway';
 
   @override
   Set<String> get sensitiveFields => _awsCustomerGatewaySensitive;

@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../resource/azurerm_resource_group.dart';
 
 /// Sensitive field paths for `azurerm_resource_group`.
@@ -10,8 +11,6 @@ const Set<String> _azurermResourceGroupSensitive = <String>{};
 ///
 /// Use this data source to access information about an existing Resource Group.
 final class DataAzurermResourceGroup extends Data {
-  static const String tfType = 'azurerm_resource_group';
-
   DataAzurermResourceGroup(
     super.localName, {
     required TfArg<String> name,
@@ -20,13 +19,14 @@ final class DataAzurermResourceGroup extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name});
 
+  static const String tfType = 'azurerm_resource_group';
+
   @override
   Set<String> get sensitiveFields => _azurermResourceGroupSensitive;
 
   /// A reference to the `azurerm_resource_group` this data source reads, for
   /// arguments typed `RefTo<AzurermResourceGroup>`.
-  RefTo<AzurermResourceGroup> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AzurermResourceGroup> get ref => refAs<AzurermResourceGroup>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

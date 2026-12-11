@@ -219,8 +219,6 @@ final class RedshiftClusterSnapshotIdentifier extends RedshiftClusterSnapshot {
 
 /// Factory wrapper for `aws_redshift_cluster`.
 final class AwsRedshiftCluster extends Resource {
-  static const String tfType = 'aws_redshift_cluster';
-
   AwsRedshiftCluster(
     super.localName, {
     TfArg<bool>? allowVersionUpgrade,
@@ -310,6 +308,8 @@ final class AwsRedshiftCluster extends Resource {
            'vpc_security_group_ids': ?vpcSecurityGroupIds?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_redshift_cluster';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftClusterSensitive;

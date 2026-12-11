@@ -31,8 +31,6 @@ final class DiscoveryEngineProjectProvisionSaasParams {
 /// Provisions a Google Cloud project for Discovery Engine and prepares and
 /// initializes related systems.
 final class GoogleDiscoveryEngineProjectProvision extends Resource {
-  static const String tfType = 'google_discovery_engine_project_provision';
-
   GoogleDiscoveryEngineProjectProvision(
     super.localName, {
     TfArg<bool>? acceptDataUseTerms,
@@ -55,6 +53,8 @@ final class GoogleDiscoveryEngineProjectProvision extends Resource {
              'saas_params': TfArg.literal(saasParams.encode()),
          },
        );
+
+  static const String tfType = 'google_discovery_engine_project_provision';
 
   @override
   Set<String> get sensitiveFields =>

@@ -167,8 +167,6 @@ extension type const GuarddutyDetectorFeatureAdditionalConfigurationStatus._(
 
 /// Factory wrapper for `aws_guardduty_detector_feature`.
 final class AwsGuarddutyDetectorFeature extends Resource {
-  static const String tfType = 'aws_guardduty_detector_feature';
-
   AwsGuarddutyDetectorFeature(
     super.localName, {
     required TfArg<String> detectorId,
@@ -194,6 +192,8 @@ final class AwsGuarddutyDetectorFeature extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_guardduty_detector_feature';
 
   @override
   Set<String> get sensitiveFields => _awsGuarddutyDetectorFeatureSensitive;

@@ -30,8 +30,6 @@ extension type const EmailRoutingAddressStatus._(TfArg<String> _)
 ///
 /// - `Email Routing Addresses Read` - `Email Routing Addresses Write`
 final class CloudflareEmailRoutingAddress extends Resource {
-  static const String tfType = 'cloudflare_email_routing_address';
-
   CloudflareEmailRoutingAddress(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -49,6 +47,8 @@ final class CloudflareEmailRoutingAddress extends Resource {
            'status': ?status,
          },
        );
+
+  static const String tfType = 'cloudflare_email_routing_address';
 
   @override
   Set<String> get sensitiveFields => _cloudflareEmailRoutingAddressSensitive;

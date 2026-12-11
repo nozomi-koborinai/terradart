@@ -705,8 +705,6 @@ final class VirtualMachineScaleSetStorageProfileOsDisk {
 ///
 /// Manages a Virtual Machine Scale Set.
 final class AzurermVirtualMachineScaleSet extends Resource {
-  static const String tfType = 'azurerm_virtual_machine_scale_set';
-
   AzurermVirtualMachineScaleSet(
     super.localName, {
     TfArg<bool>? automaticOsUpgrade,
@@ -801,6 +799,8 @@ final class AzurermVirtualMachineScaleSet extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'azurerm_virtual_machine_scale_set';
 
   @override
   Set<String> get sensitiveFields => _azurermVirtualMachineScaleSetSensitive;

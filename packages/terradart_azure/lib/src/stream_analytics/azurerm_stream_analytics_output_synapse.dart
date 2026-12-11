@@ -13,8 +13,6 @@ const Set<String> _azurermStreamAnalyticsOutputSynapseSensitive = <String>{
 ///
 /// Manages a Stream Analytics Output to an Azure Synapse Analytics Workspace.
 final class AzurermStreamAnalyticsOutputSynapse extends Resource {
-  static const String tfType = 'azurerm_stream_analytics_output_synapse';
-
   AzurermStreamAnalyticsOutputSynapse(
     super.localName, {
     required TfArg<String> database,
@@ -42,6 +40,8 @@ final class AzurermStreamAnalyticsOutputSynapse extends Resource {
            'user': user,
          },
        );
+
+  static const String tfType = 'azurerm_stream_analytics_output_synapse';
 
   @override
   Set<String> get sensitiveFields =>

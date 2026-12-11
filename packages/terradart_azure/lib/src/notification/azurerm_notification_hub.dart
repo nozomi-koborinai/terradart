@@ -106,8 +106,6 @@ final class NotificationHubGcmCredential {
 ///
 /// Manages a Notification Hub within a Notification Hub Namespace.
 final class AzurermNotificationHub extends Resource {
-  static const String tfType = 'azurerm_notification_hub';
-
   AzurermNotificationHub(
     super.localName, {
     required TfArg<String> location,
@@ -138,6 +136,8 @@ final class AzurermNotificationHub extends Resource {
              'gcm_credential': TfArg.literal(gcmCredential.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_notification_hub';
 
   @override
   Set<String> get sensitiveFields => _azurermNotificationHubSensitive;

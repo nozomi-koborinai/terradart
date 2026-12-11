@@ -7,8 +7,6 @@ const Set<String> _awsPinpointSmsChannelSensitive = <String>{};
 
 /// Factory wrapper for `aws_pinpoint_sms_channel`.
 final class AwsPinpointSmsChannel extends Resource {
-  static const String tfType = 'aws_pinpoint_sms_channel';
-
   AwsPinpointSmsChannel(
     super.localName, {
     required TfArg<String> applicationId,
@@ -30,6 +28,8 @@ final class AwsPinpointSmsChannel extends Resource {
            'short_code': ?shortCode,
          },
        );
+
+  static const String tfType = 'aws_pinpoint_sms_channel';
 
   @override
   Set<String> get sensitiveFields => _awsPinpointSmsChannelSensitive;

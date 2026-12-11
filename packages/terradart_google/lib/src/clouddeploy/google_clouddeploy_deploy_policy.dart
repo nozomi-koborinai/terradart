@@ -422,8 +422,6 @@ final class ClouddeployDeployPolicyTarget {
 /// );
 /// ```
 final class GoogleClouddeployDeployPolicy extends Resource {
-  static const String tfType = 'google_clouddeploy_deploy_policy';
-
   GoogleClouddeployDeployPolicy(
     super.localName, {
     required TfArg<String> name,
@@ -455,6 +453,8 @@ final class GoogleClouddeployDeployPolicy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_clouddeploy_deploy_policy';
 
   @override
   Set<String> get sensitiveFields => _googleClouddeployDeployPolicySensitive;

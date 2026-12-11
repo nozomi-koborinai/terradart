@@ -17,8 +17,6 @@ const Set<String> _googleComputeRegionNetworkEndpointSensitive = <String>{};
 /// ~> **NOTE**: Network endpoints cannot be created outside of a network
 /// endpoint group.
 final class GoogleComputeRegionNetworkEndpoint extends Resource {
-  static const String tfType = 'google_compute_region_network_endpoint';
-
   GoogleComputeRegionNetworkEndpoint(
     super.localName, {
     TfArg<num>? clientDestinationPort,
@@ -49,6 +47,8 @@ final class GoogleComputeRegionNetworkEndpoint extends Resource {
            ),
          },
        );
+
+  static const String tfType = 'google_compute_region_network_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

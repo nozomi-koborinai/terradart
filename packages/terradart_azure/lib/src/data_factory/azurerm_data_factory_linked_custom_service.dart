@@ -32,8 +32,6 @@ final class DataFactoryLinkedCustomServiceIntegrationRuntime {
 /// Factory. This is a generic resource that supports all different Linked
 /// Service Types.
 final class AzurermDataFactoryLinkedCustomService extends Resource {
-  static const String tfType = 'azurerm_data_factory_linked_custom_service';
-
   AzurermDataFactoryLinkedCustomService(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -64,6 +62,8 @@ final class AzurermDataFactoryLinkedCustomService extends Resource {
              'integration_runtime': TfArg.literal(integrationRuntime.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_data_factory_linked_custom_service';
 
   @override
   Set<String> get sensitiveFields =>

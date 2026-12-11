@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dataplex/google_dataplex_datascan_iam_policy.dart';
 
 /// Sensitive field paths for `google_dataplex_datascan_iam_policy`.
@@ -11,8 +12,6 @@ const Set<String> _googleDataplexDatascanIamPolicySensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleDataplexDatascanIamPolicy extends Data {
-  static const String tfType = 'google_dataplex_datascan_iam_policy';
-
   DataGoogleDataplexDatascanIamPolicy(
     super.localName, {
     required TfArg<String> dataScanId,
@@ -30,13 +29,15 @@ final class DataGoogleDataplexDatascanIamPolicy extends Data {
          },
        );
 
+  static const String tfType = 'google_dataplex_datascan_iam_policy';
+
   @override
   Set<String> get sensitiveFields => _googleDataplexDatascanIamPolicySensitive;
 
   /// A reference to the `google_dataplex_datascan_iam_policy` this data source reads, for
   /// arguments typed `RefTo<GoogleDataplexDatascanIamPolicy>`.
   RefTo<GoogleDataplexDatascanIamPolicy> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleDataplexDatascanIamPolicy>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

@@ -11,8 +11,6 @@ const Set<String> _googleFirebaseStorageBucketSensitive = <String>{};
 /// This association enables integration of Cloud Storage buckets with Firebase
 /// such as Firebase SDKS, Authentication, and Security Rules.
 final class GoogleFirebaseStorageBucket extends Resource {
-  static const String tfType = 'google_firebase_storage_bucket';
-
   GoogleFirebaseStorageBucket(
     super.localName, {
     TfArg<String>? bucketId,
@@ -30,6 +28,8 @@ final class GoogleFirebaseStorageBucket extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_firebase_storage_bucket';
 
   @override
   Set<String> get sensitiveFields => _googleFirebaseStorageBucketSensitive;

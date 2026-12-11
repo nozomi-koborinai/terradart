@@ -47,8 +47,6 @@ final class IothubDeviceUpdateAccountIdentity {
 
 /// Factory wrapper for `azurerm_iothub_device_update_account`.
 final class AzurermIothubDeviceUpdateAccount extends Resource {
-  static const String tfType = 'azurerm_iothub_device_update_account';
-
   AzurermIothubDeviceUpdateAccount(
     super.localName, {
     required TfArg<String> location,
@@ -74,6 +72,8 @@ final class AzurermIothubDeviceUpdateAccount extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_iothub_device_update_account';
 
   @override
   Set<String> get sensitiveFields => _azurermIothubDeviceUpdateAccountSensitive;

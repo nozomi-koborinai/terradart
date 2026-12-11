@@ -746,8 +746,6 @@ final class BedrockagentcoreAgentRuntimeRequestHeaderConfiguration {
 
 /// Factory wrapper for `aws_bedrockagentcore_agent_runtime`.
 final class AwsBedrockagentcoreAgentRuntime extends Resource {
-  static const String tfType = 'aws_bedrockagentcore_agent_runtime';
-
   AwsBedrockagentcoreAgentRuntime(
     super.localName, {
     required TfArg<String> agentRuntimeName,
@@ -810,6 +808,8 @@ final class AwsBedrockagentcoreAgentRuntime extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrockagentcore_agent_runtime';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockagentcoreAgentRuntimeSensitive;

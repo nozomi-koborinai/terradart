@@ -9,8 +9,6 @@ const Set<String> _awsCodeartifactAuthorizationTokenSensitive = <String>{
 
 /// Factory wrapper for `aws_codeartifact_authorization_token`.
 final class DataAwsCodeartifactAuthorizationToken extends Data {
-  static const String tfType = 'aws_codeartifact_authorization_token';
-
   DataAwsCodeartifactAuthorizationToken(
     super.localName, {
     required TfArg<String> domain,
@@ -29,6 +27,8 @@ final class DataAwsCodeartifactAuthorizationToken extends Data {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_codeartifact_authorization_token';
 
   @override
   Set<String> get sensitiveFields =>

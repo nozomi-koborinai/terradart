@@ -7,8 +7,6 @@ const Set<String> _awsLakeformationLfTagSensitive = <String>{};
 
 /// Factory wrapper for `aws_lakeformation_lf_tag`.
 final class AwsLakeformationLfTag extends Resource {
-  static const String tfType = 'aws_lakeformation_lf_tag';
-
   AwsLakeformationLfTag(
     super.localName, {
     TfArg<String>? catalogId,
@@ -28,6 +26,8 @@ final class AwsLakeformationLfTag extends Resource {
            'values': values,
          },
        );
+
+  static const String tfType = 'aws_lakeformation_lf_tag';
 
   @override
   Set<String> get sensitiveFields => _awsLakeformationLfTagSensitive;

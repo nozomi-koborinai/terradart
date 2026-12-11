@@ -13,8 +13,6 @@ const Set<String> _cloudflareZeroTrustDlpPredefinedEntrySensitive = <String>{};
 ///
 /// - `Zero Trust Read` - `Zero Trust Write`
 final class CloudflareZeroTrustDlpPredefinedEntry extends Resource {
-  static const String tfType = 'cloudflare_zero_trust_dlp_predefined_entry';
-
   CloudflareZeroTrustDlpPredefinedEntry(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -34,6 +32,8 @@ final class CloudflareZeroTrustDlpPredefinedEntry extends Resource {
            'profile_id': ?profileId,
          },
        );
+
+  static const String tfType = 'cloudflare_zero_trust_dlp_predefined_entry';
 
   @override
   Set<String> get sensitiveFields =>

@@ -89,8 +89,6 @@ extension type const DataplexEntryLinkEntryReferencesType._(TfArg<String> _)
 ///
 /// EntryLink represents a link between two Entries.
 final class GoogleDataplexEntryLink extends Resource {
-  static const String tfType = 'google_dataplex_entry_link';
-
   GoogleDataplexEntryLink(
     super.localName, {
     required TfArg<String> entryGroupId,
@@ -121,6 +119,8 @@ final class GoogleDataplexEntryLink extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataplex_entry_link';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexEntryLinkSensitive;

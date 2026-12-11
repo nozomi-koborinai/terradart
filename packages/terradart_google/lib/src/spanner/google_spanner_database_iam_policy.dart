@@ -14,8 +14,6 @@ const Set<String> _googleSpannerDatabaseIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleSpannerDatabaseIamMember] for single-principal grants.
 final class GoogleSpannerDatabaseIamPolicy extends Resource {
-  static const String tfType = 'google_spanner_database_iam_policy';
-
   GoogleSpannerDatabaseIamPolicy(
     super.localName, {
     TfArg<String>? instance,
@@ -35,6 +33,8 @@ final class GoogleSpannerDatabaseIamPolicy extends Resource {
            'project': ?(project ?? database.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_spanner_database_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleSpannerDatabaseIamPolicySensitive;

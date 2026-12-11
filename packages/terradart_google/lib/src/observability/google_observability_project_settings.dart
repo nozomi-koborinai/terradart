@@ -11,8 +11,6 @@ const Set<String> _googleObservabilityProjectSettingsSensitive = <String>{};
 ///
 /// Manages Cloud Observability settings for a project.
 final class GoogleObservabilityProjectSettings extends Resource {
-  static const String tfType = 'google_observability_project_settings';
-
   GoogleObservabilityProjectSettings(
     super.localName, {
     TfArg<String>? defaultStorageLocation,
@@ -32,6 +30,8 @@ final class GoogleObservabilityProjectSettings extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_observability_project_settings';
 
   @override
   Set<String> get sensitiveFields =>

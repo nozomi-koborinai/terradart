@@ -745,8 +745,6 @@ final class BedrockagentPromptTemplateConfigurationText {
 
 /// Factory wrapper for `aws_bedrockagent_prompt`.
 final class AwsBedrockagentPrompt extends Resource {
-  static const String tfType = 'aws_bedrockagent_prompt';
-
   AwsBedrockagentPrompt(
     super.localName, {
     TfArg<String>? customerEncryptionKeyArn,
@@ -773,6 +771,8 @@ final class AwsBedrockagentPrompt extends Resource {
              'variant': TfArg.literal([for (final e in variant) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_bedrockagent_prompt';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockagentPromptSensitive;

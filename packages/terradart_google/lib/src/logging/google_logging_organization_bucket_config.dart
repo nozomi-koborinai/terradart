@@ -51,8 +51,6 @@ final class LoggingOrganizationBucketConfigIndexConfigs {
 /// external artifact that standalone terradart-validate
 /// cannot supply. Do not apply.
 final class GoogleLoggingOrganizationBucketConfig extends Resource {
-  static const String tfType = 'google_logging_organization_bucket_config';
-
   GoogleLoggingOrganizationBucketConfig(
     super.localName, {
     required TfArg<String> bucketId,
@@ -84,6 +82,8 @@ final class GoogleLoggingOrganizationBucketConfig extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_logging_organization_bucket_config';
 
   @override
   Set<String> get sensitiveFields =>

@@ -50,8 +50,6 @@ final class CloudIdentityInboundSamlSsoProfileIdpConfig {
 /// Cloud Identity API will return a 403 error. Your account must have the
 /// `serviceusage.services.use` permission on the `billing_project` you defined.
 final class GoogleCloudIdentityInboundSamlSsoProfile extends Resource {
-  static const String tfType = 'google_cloud_identity_inbound_saml_sso_profile';
-
   GoogleCloudIdentityInboundSamlSsoProfile(
     super.localName, {
     TfArg<String>? customer,
@@ -71,6 +69,8 @@ final class GoogleCloudIdentityInboundSamlSsoProfile extends Resource {
            'idp_config': TfArg.literal(idpConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_cloud_identity_inbound_saml_sso_profile';
 
   @override
   Set<String> get sensitiveFields =>

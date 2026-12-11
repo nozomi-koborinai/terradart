@@ -22,8 +22,6 @@ final class SagemakerHubS3StorageConfig {
 
 /// Factory wrapper for `aws_sagemaker_hub`.
 final class AwsSagemakerHub extends Resource {
-  static const String tfType = 'aws_sagemaker_hub';
-
   AwsSagemakerHub(
     super.localName, {
     required TfArg<String> hubDescription,
@@ -50,6 +48,8 @@ final class AwsSagemakerHub extends Resource {
              's3_storage_config': TfArg.literal(s3StorageConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_sagemaker_hub';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerHubSensitive;

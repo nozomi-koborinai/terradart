@@ -30,8 +30,6 @@ final class DatabricksAccessConnectorIdentity {
 
 /// Factory wrapper for `azurerm_databricks_access_connector`.
 final class AzurermDatabricksAccessConnector extends Resource {
-  static const String tfType = 'azurerm_databricks_access_connector';
-
   AzurermDatabricksAccessConnector(
     super.localName, {
     required TfArg<String> location,
@@ -53,6 +51,8 @@ final class AzurermDatabricksAccessConnector extends Resource {
            if (identity != null) 'identity': TfArg.literal(identity.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_databricks_access_connector';
 
   @override
   Set<String> get sensitiveFields => _azurermDatabricksAccessConnectorSensitive;

@@ -28,8 +28,6 @@ final class RedshiftParameterGroupParameter {
 
 /// Factory wrapper for `aws_redshift_parameter_group`.
 final class AwsRedshiftParameterGroup extends Resource {
-  static const String tfType = 'aws_redshift_parameter_group';
-
   AwsRedshiftParameterGroup(
     super.localName, {
     TfArg<String>? description,
@@ -56,6 +54,8 @@ final class AwsRedshiftParameterGroup extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_redshift_parameter_group';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftParameterGroupSensitive;

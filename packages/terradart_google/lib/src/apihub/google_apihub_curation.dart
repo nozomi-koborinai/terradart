@@ -59,8 +59,6 @@ final class ApihubCurationApplicationIntegrationEndpointDetails {
 /// not standalone-project applyable on `terradart-validate`. **Never**
 /// wire into apply-smoke.
 final class GoogleApihubCuration extends Resource {
-  static const String tfType = 'google_apihub_curation';
-
   GoogleApihubCuration(
     super.localName, {
     required TfArg<String> location,
@@ -86,6 +84,8 @@ final class GoogleApihubCuration extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_apihub_curation';
 
   @override
   Set<String> get sensitiveFields => _googleApihubCurationSensitive;

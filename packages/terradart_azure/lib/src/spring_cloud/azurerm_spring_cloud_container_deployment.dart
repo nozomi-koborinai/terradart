@@ -48,8 +48,6 @@ final class SpringCloudContainerDeploymentQuota {
 ///
 /// Manages a Spring Cloud Container Deployment.
 final class AzurermSpringCloudContainerDeployment extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_container_deployment';
-
   AzurermSpringCloudContainerDeployment(
     super.localName, {
     TfArg<String>? addonJson,
@@ -86,6 +84,8 @@ final class AzurermSpringCloudContainerDeployment extends Resource {
            if (quota != null) 'quota': TfArg.literal(quota.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_container_deployment';
 
   @override
   Set<String> get sensitiveFields =>

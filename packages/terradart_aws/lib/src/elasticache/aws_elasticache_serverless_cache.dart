@@ -139,8 +139,6 @@ final class ElasticacheServerlessCacheEcpuPerSecond {
 
 /// Factory wrapper for `aws_elasticache_serverless_cache`.
 final class AwsElasticacheServerlessCache extends Resource {
-  static const String tfType = 'aws_elasticache_serverless_cache';
-
   AwsElasticacheServerlessCache(
     super.localName, {
     ElasticacheServerlessCacheConnectionType? connectionType,
@@ -187,6 +185,8 @@ final class AwsElasticacheServerlessCache extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_elasticache_serverless_cache';
 
   @override
   Set<String> get sensitiveFields => _awsElasticacheServerlessCacheSensitive;

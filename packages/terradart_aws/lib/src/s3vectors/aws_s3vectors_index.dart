@@ -54,8 +54,6 @@ final class S3vectorsIndexMetadataConfiguration {
 
 /// Factory wrapper for `aws_s3vectors_index`.
 final class AwsS3vectorsIndex extends Resource {
-  static const String tfType = 'aws_s3vectors_index';
-
   AwsS3vectorsIndex(
     super.localName, {
     required S3vectorsIndexDataType dataType,
@@ -88,6 +86,8 @@ final class AwsS3vectorsIndex extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_s3vectors_index';
 
   @override
   Set<String> get sensitiveFields => _awsS3vectorsIndexSensitive;

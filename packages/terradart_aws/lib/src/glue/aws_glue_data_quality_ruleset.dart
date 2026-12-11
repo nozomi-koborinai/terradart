@@ -32,8 +32,6 @@ final class GlueDataQualityRulesetTargetTable {
 
 /// Factory wrapper for `aws_glue_data_quality_ruleset`.
 final class AwsGlueDataQualityRuleset extends Resource {
-  static const String tfType = 'aws_glue_data_quality_ruleset';
-
   AwsGlueDataQualityRuleset(
     super.localName, {
     TfArg<String>? description,
@@ -58,6 +56,8 @@ final class AwsGlueDataQualityRuleset extends Resource {
              'target_table': TfArg.literal(targetTable.encode()),
          },
        );
+
+  static const String tfType = 'aws_glue_data_quality_ruleset';
 
   @override
   Set<String> get sensitiveFields => _awsGlueDataQualityRulesetSensitive;

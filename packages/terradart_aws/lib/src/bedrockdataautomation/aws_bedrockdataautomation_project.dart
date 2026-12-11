@@ -1354,8 +1354,6 @@ extension type const BedrockdataautomationProjectVideoTypes._(TfArg<String> _)
 
 /// Factory wrapper for `aws_bedrockdataautomation_project`.
 final class AwsBedrockdataautomationProject extends Resource {
-  static const String tfType = 'aws_bedrockdataautomation_project';
-
   AwsBedrockdataautomationProject(
     super.localName, {
     TfArg<String>? description,
@@ -1407,6 +1405,8 @@ final class AwsBedrockdataautomationProject extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_bedrockdataautomation_project';
 
   @override
   Set<String> get sensitiveFields => _awsBedrockdataautomationProjectSensitive;

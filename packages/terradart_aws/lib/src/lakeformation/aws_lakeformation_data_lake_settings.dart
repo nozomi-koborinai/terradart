@@ -129,8 +129,6 @@ final class LakeformationDataLakeSettingsCreateTableDefaultPermissions {
 
 /// Factory wrapper for `aws_lakeformation_data_lake_settings`.
 final class AwsLakeformationDataLakeSettings extends Resource {
-  static const String tfType = 'aws_lakeformation_data_lake_settings';
-
   AwsLakeformationDataLakeSettings(
     super.localName, {
     TfArg<List<String>>? admins,
@@ -176,6 +174,8 @@ final class AwsLakeformationDataLakeSettings extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_lakeformation_data_lake_settings';
 
   @override
   Set<String> get sensitiveFields => _awsLakeformationDataLakeSettingsSensitive;

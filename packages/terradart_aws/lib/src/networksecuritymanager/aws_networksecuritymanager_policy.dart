@@ -317,8 +317,6 @@ final class NetworksecuritymanagerPolicyTemplateOrRuleTemplateIdentifier
 
 /// Factory wrapper for `aws_networksecuritymanager_policy`.
 final class AwsNetworksecuritymanagerPolicy extends Resource {
-  static const String tfType = 'aws_networksecuritymanager_policy';
-
   AwsNetworksecuritymanagerPolicy(
     super.localName, {
     TfArg<String>? description,
@@ -354,6 +352,8 @@ final class AwsNetworksecuritymanagerPolicy extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_networksecuritymanager_policy';
 
   @override
   Set<String> get sensitiveFields => _awsNetworksecuritymanagerPolicySensitive;

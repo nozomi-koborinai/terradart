@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dev_center/azurerm_dev_center_network_connection.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -9,8 +10,6 @@ const Set<String> _azurermDevCenterNetworkConnectionSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_dev_center_network_connection`.
 final class DataAzurermDevCenterNetworkConnection extends Data {
-  static const String tfType = 'azurerm_dev_center_network_connection';
-
   DataAzurermDevCenterNetworkConnection(
     super.localName, {
     required TfArg<String> name,
@@ -26,6 +25,8 @@ final class DataAzurermDevCenterNetworkConnection extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_dev_center_network_connection';
+
   @override
   Set<String> get sensitiveFields =>
       _azurermDevCenterNetworkConnectionSensitive;
@@ -33,7 +34,7 @@ final class DataAzurermDevCenterNetworkConnection extends Data {
   /// A reference to the `azurerm_dev_center_network_connection` this data source reads, for
   /// arguments typed `RefTo<AzurermDevCenterNetworkConnection>`.
   RefTo<AzurermDevCenterNetworkConnection> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermDevCenterNetworkConnection>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -96,8 +96,6 @@ extension type const DialogflowIntentWebhookState._(TfArg<String> _)
 /// `dialogflow.googleapis.com` before apply. The ES agent is a
 /// per-project singleton — create [GoogleDialogflowAgent] first.
 final class GoogleDialogflowIntent extends Resource {
-  static const String tfType = 'google_dialogflow_intent';
-
   GoogleDialogflowIntent(
     super.localName, {
     required TfArg<String> displayName,
@@ -136,6 +134,8 @@ final class GoogleDialogflowIntent extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dialogflow_intent';
 
   @override
   Set<String> get sensitiveFields => _googleDialogflowIntentSensitive;

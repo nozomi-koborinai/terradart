@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../network/azurerm_network_ddos_protection_plan.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermNetworkDdosProtectionPlanSensitive = <String>{};
 /// Use this data source to access information about an existing Azure Network
 /// DDoS Protection Plan.
 final class DataAzurermNetworkDdosProtectionPlan extends Data {
-  static const String tfType = 'azurerm_network_ddos_protection_plan';
-
   DataAzurermNetworkDdosProtectionPlan(
     super.localName, {
     required TfArg<String> name,
@@ -29,13 +28,15 @@ final class DataAzurermNetworkDdosProtectionPlan extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_network_ddos_protection_plan';
+
   @override
   Set<String> get sensitiveFields => _azurermNetworkDdosProtectionPlanSensitive;
 
   /// A reference to the `azurerm_network_ddos_protection_plan` this data source reads, for
   /// arguments typed `RefTo<AzurermNetworkDdosProtectionPlan>`.
   RefTo<AzurermNetworkDdosProtectionPlan> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermNetworkDdosProtectionPlan>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

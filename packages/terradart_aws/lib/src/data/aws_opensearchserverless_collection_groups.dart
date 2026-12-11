@@ -8,8 +8,6 @@ const Set<String> _awsOpensearchserverlessCollectionGroupsSensitive =
 
 /// Factory wrapper for `aws_opensearchserverless_collection_groups`.
 final class DataAwsOpensearchserverlessCollectionGroups extends Data {
-  static const String tfType = 'aws_opensearchserverless_collection_groups';
-
   DataAwsOpensearchserverlessCollectionGroups(
     super.localName, {
     TfArg<String>? region,
@@ -17,6 +15,8 @@ final class DataAwsOpensearchserverlessCollectionGroups extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_opensearchserverless_collection_groups';
 
   @override
   Set<String> get sensitiveFields =>

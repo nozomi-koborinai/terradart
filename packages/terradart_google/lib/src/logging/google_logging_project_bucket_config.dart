@@ -59,8 +59,6 @@ final class LoggingProjectBucketConfigIndexConfigs {
 /// );
 /// ```
 final class GoogleLoggingProjectBucketConfig extends Resource {
-  static const String tfType = 'google_logging_project_bucket_config';
-
   GoogleLoggingProjectBucketConfig(
     super.localName, {
     required TfArg<String> bucketId,
@@ -94,6 +92,8 @@ final class GoogleLoggingProjectBucketConfig extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'google_logging_project_bucket_config';
 
   @override
   Set<String> get sensitiveFields => _googleLoggingProjectBucketConfigSensitive;

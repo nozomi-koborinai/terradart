@@ -17,8 +17,6 @@ const Set<String> _googleVertexAiTensorboardExperimentSensitive = <String>{};
 /// resource name (a full path doubles the URL and the API returns 404).
 /// From a managed instance: `element(split("/", <tensorboard>.name), 5)`.
 final class GoogleVertexAiTensorboardExperiment extends Resource {
-  static const String tfType = 'google_vertex_ai_tensorboard_experiment';
-
   GoogleVertexAiTensorboardExperiment(
     super.localName, {
     required TfArg<String> tensorboardExperimentId,
@@ -48,6 +46,8 @@ final class GoogleVertexAiTensorboardExperiment extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_vertex_ai_tensorboard_experiment';
 
   @override
   Set<String> get sensitiveFields =>

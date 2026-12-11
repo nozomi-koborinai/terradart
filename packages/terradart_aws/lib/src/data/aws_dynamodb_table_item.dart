@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../dynamodb/aws_dynamodb_table_item.dart';
 
 /// Sensitive field paths for `aws_dynamodb_table_item`.
@@ -8,8 +9,6 @@ const Set<String> _awsDynamodbTableItemSensitive = <String>{};
 
 /// Factory wrapper for `aws_dynamodb_table_item`.
 final class DataAwsDynamodbTableItem extends Data {
-  static const String tfType = 'aws_dynamodb_table_item';
-
   DataAwsDynamodbTableItem(
     super.localName, {
     TfArg<Map<String, String>>? expressionAttributeNames,
@@ -31,13 +30,14 @@ final class DataAwsDynamodbTableItem extends Data {
          },
        );
 
+  static const String tfType = 'aws_dynamodb_table_item';
+
   @override
   Set<String> get sensitiveFields => _awsDynamodbTableItemSensitive;
 
   /// A reference to the `aws_dynamodb_table_item` this data source reads, for
   /// arguments typed `RefTo<AwsDynamodbTableItem>`.
-  RefTo<AwsDynamodbTableItem> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsDynamodbTableItem> get ref => refAs<AwsDynamodbTableItem>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

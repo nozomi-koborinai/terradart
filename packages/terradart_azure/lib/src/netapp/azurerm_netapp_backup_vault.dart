@@ -9,8 +9,6 @@ const Set<String> _azurermNetappBackupVaultSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_netapp_backup_vault`.
 final class AzurermNetappBackupVault extends Resource {
-  static const String tfType = 'azurerm_netapp_backup_vault';
-
   AzurermNetappBackupVault(
     super.localName, {
     required TfArg<String> accountName,
@@ -32,6 +30,8 @@ final class AzurermNetappBackupVault extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_netapp_backup_vault';
 
   @override
   Set<String> get sensitiveFields => _azurermNetappBackupVaultSensitive;

@@ -17,8 +17,6 @@ const Set<String> _googleApigeeEnvKeystoreSensitive = <String>{};
 /// Environment Usage Hours `C112-9373-5FC4` **$0.50/h**+). Debt-only on
 /// `terradart-validate`. **Never** wire into apply-smoke.
 final class GoogleApigeeEnvKeystore extends Resource {
-  static const String tfType = 'google_apigee_env_keystore';
-
   GoogleApigeeEnvKeystore(
     super.localName, {
     required TfArg<String> name,
@@ -28,6 +26,8 @@ final class GoogleApigeeEnvKeystore extends Resource {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'name': name, 'env_id': envId});
+
+  static const String tfType = 'google_apigee_env_keystore';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeEnvKeystoreSensitive;

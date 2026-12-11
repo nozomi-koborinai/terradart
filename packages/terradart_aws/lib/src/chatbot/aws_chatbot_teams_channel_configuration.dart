@@ -39,8 +39,6 @@ extension type const ChatbotTeamsChannelConfigurationLoggingLevel._(
 
 /// Factory wrapper for `aws_chatbot_teams_channel_configuration`.
 final class AwsChatbotTeamsChannelConfiguration extends Resource {
-  static const String tfType = 'aws_chatbot_teams_channel_configuration';
-
   AwsChatbotTeamsChannelConfiguration(
     super.localName, {
     required TfArg<String> channelId,
@@ -78,6 +76,8 @@ final class AwsChatbotTeamsChannelConfiguration extends Resource {
            'user_authorization_required': ?userAuthorizationRequired,
          },
        );
+
+  static const String tfType = 'aws_chatbot_teams_channel_configuration';
 
   @override
   Set<String> get sensitiveFields =>

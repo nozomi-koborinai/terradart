@@ -728,8 +728,6 @@ final class OdbAutonomousDatabaseTransportableTablespace {
 
 /// Factory wrapper for `aws_odb_autonomous_database`.
 final class AwsOdbAutonomousDatabase extends Resource {
-  static const String tfType = 'aws_odb_autonomous_database';
-
   AwsOdbAutonomousDatabase(
     super.localName, {
     OdbAutonomousDatabaseAdminPassword? adminPassword,
@@ -864,6 +862,8 @@ final class AwsOdbAutonomousDatabase extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_odb_autonomous_database';
 
   @override
   Set<String> get sensitiveFields => _awsOdbAutonomousDatabaseSensitive;

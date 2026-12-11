@@ -7,8 +7,6 @@ const Set<String> _awsCloudwatchLogDestinationPolicySensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudwatch_log_destination_policy`.
 final class AwsCloudwatchLogDestinationPolicy extends Resource {
-  static const String tfType = 'aws_cloudwatch_log_destination_policy';
-
   AwsCloudwatchLogDestinationPolicy(
     super.localName, {
     required TfArg<String> accessPolicy,
@@ -28,6 +26,8 @@ final class AwsCloudwatchLogDestinationPolicy extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_log_destination_policy';
 
   @override
   Set<String> get sensitiveFields =>

@@ -60,8 +60,6 @@ extension type const ChimeVoiceConnectorOriginationProtocol._(TfArg<String> _)
 
 /// Factory wrapper for `aws_chime_voice_connector_origination`.
 final class AwsChimeVoiceConnectorOrigination extends Resource {
-  static const String tfType = 'aws_chime_voice_connector_origination';
-
   AwsChimeVoiceConnectorOrigination(
     super.localName, {
     TfArg<bool>? disabled,
@@ -81,6 +79,8 @@ final class AwsChimeVoiceConnectorOrigination extends Resource {
            'route': TfArg.literal([for (final e in route) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_chime_voice_connector_origination';
 
   @override
   Set<String> get sensitiveFields =>

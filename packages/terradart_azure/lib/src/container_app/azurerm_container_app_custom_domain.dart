@@ -36,8 +36,6 @@ extension type const ContainerAppCustomDomainCertificateBindingType._(
 
 /// Factory wrapper for `azurerm_container_app_custom_domain`.
 final class AzurermContainerAppCustomDomain extends Resource {
-  static const String tfType = 'azurerm_container_app_custom_domain';
-
   AzurermContainerAppCustomDomain(
     super.localName, {
     ContainerAppCustomDomainCertificateBindingType? certificateBindingType,
@@ -58,6 +56,8 @@ final class AzurermContainerAppCustomDomain extends Resource {
            'name': name,
          },
        );
+
+  static const String tfType = 'azurerm_container_app_custom_domain';
 
   @override
   Set<String> get sensitiveFields => _azurermContainerAppCustomDomainSensitive;

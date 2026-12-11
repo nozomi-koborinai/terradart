@@ -36,8 +36,6 @@ final class ServiceDirectoryServiceIamMemberCondition {
 
 /// Factory wrapper for `google_service_directory_service_iam_member`.
 final class GoogleServiceDirectoryServiceIamMember extends Resource {
-  static const String tfType = 'google_service_directory_service_iam_member';
-
   GoogleServiceDirectoryServiceIamMember(
     super.localName, {
     required RefTo<GoogleServiceDirectoryService> service,
@@ -58,6 +56,8 @@ final class GoogleServiceDirectoryServiceIamMember extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_service_directory_service_iam_member';
 
   @override
   Set<String> get sensitiveFields =>

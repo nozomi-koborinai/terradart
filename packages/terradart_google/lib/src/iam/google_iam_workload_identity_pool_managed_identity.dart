@@ -51,9 +51,6 @@ final class IamWorkloadIdentityPoolManagedIdentityAttestationRules {
 /// );
 /// ```
 final class GoogleIamWorkloadIdentityPoolManagedIdentity extends Resource {
-  static const String tfType =
-      'google_iam_workload_identity_pool_managed_identity';
-
   GoogleIamWorkloadIdentityPoolManagedIdentity(
     super.localName, {
     required RefTo<GoogleIamWorkloadIdentityPool> workloadIdentityPoolId,
@@ -89,6 +86,9 @@ final class GoogleIamWorkloadIdentityPoolManagedIdentity extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_iam_workload_identity_pool_managed_identity';
 
   @override
   Set<String> get sensitiveFields =>

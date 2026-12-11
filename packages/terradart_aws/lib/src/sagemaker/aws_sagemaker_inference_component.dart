@@ -1710,8 +1710,6 @@ final class SagemakerInferenceComponentSpecifications {
 
 /// Factory wrapper for `aws_sagemaker_inference_component`.
 final class AwsSagemakerInferenceComponent extends Resource {
-  static const String tfType = 'aws_sagemaker_inference_component';
-
   AwsSagemakerInferenceComponent(
     super.localName, {
     required TfArg<String> endpointName,
@@ -1745,6 +1743,8 @@ final class AwsSagemakerInferenceComponent extends Resource {
            ...spec.argMap,
          },
        );
+
+  static const String tfType = 'aws_sagemaker_inference_component';
 
   @override
   Set<String> get sensitiveFields => _awsSagemakerInferenceComponentSensitive;

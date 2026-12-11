@@ -50,8 +50,6 @@ extension type const CloudwatchLogAnomalyDetectorEvaluationFrequency._(
 
 /// Factory wrapper for `aws_cloudwatch_log_anomaly_detector`.
 final class AwsCloudwatchLogAnomalyDetector extends Resource {
-  static const String tfType = 'aws_cloudwatch_log_anomaly_detector';
-
   AwsCloudwatchLogAnomalyDetector(
     super.localName, {
     TfArg<num>? anomalyVisibilityTime,
@@ -81,6 +79,8 @@ final class AwsCloudwatchLogAnomalyDetector extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_log_anomaly_detector';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchLogAnomalyDetectorSensitive;

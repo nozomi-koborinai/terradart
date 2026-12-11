@@ -98,8 +98,6 @@ extension type const R2BucketLockType._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_r2_bucket_lock`.
 final class CloudflareR2BucketLock extends Resource {
-  static const String tfType = 'cloudflare_r2_bucket_lock';
-
   CloudflareR2BucketLock(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -120,6 +118,8 @@ final class CloudflareR2BucketLock extends Resource {
              'rules': TfArg.literal([for (final e in rules) e.encode()]),
          },
        );
+
+  static const String tfType = 'cloudflare_r2_bucket_lock';
 
   @override
   Set<String> get sensitiveFields => _cloudflareR2BucketLockSensitive;

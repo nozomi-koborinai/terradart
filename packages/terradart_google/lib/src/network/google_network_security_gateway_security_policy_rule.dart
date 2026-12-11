@@ -72,9 +72,6 @@ extension type const NetworkSecurityGatewaySecurityPolicyRuleBasicProfile._(
 /// );
 /// ```
 final class GoogleNetworkSecurityGatewaySecurityPolicyRule extends Resource {
-  static const String tfType =
-      'google_network_security_gateway_security_policy_rule';
-
   GoogleNetworkSecurityGatewaySecurityPolicyRule(
     super.localName, {
     required TfArg<String> name,
@@ -111,6 +108,9 @@ final class GoogleNetworkSecurityGatewaySecurityPolicyRule extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType =
+      'google_network_security_gateway_security_policy_rule';
 
   @override
   Set<String> get sensitiveFields =>

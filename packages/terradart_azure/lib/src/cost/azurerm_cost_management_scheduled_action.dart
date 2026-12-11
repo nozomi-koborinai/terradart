@@ -114,8 +114,6 @@ extension type const CostManagementScheduledActionWeeksOfMonth._(
 
 /// Factory wrapper for `azurerm_cost_management_scheduled_action`.
 final class AzurermCostManagementScheduledAction extends Resource {
-  static const String tfType = 'azurerm_cost_management_scheduled_action';
-
   AzurermCostManagementScheduledAction(
     super.localName, {
     TfArg<num>? dayOfMonth,
@@ -155,6 +153,8 @@ final class AzurermCostManagementScheduledAction extends Resource {
            'weeks_of_month': ?weeksOfMonth,
          },
        );
+
+  static const String tfType = 'azurerm_cost_management_scheduled_action';
 
   @override
   Set<String> get sensitiveFields =>

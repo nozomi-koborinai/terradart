@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ses/aws_ses_active_receipt_rule_set.dart';
 
 /// Sensitive field paths for `aws_ses_active_receipt_rule_set`.
@@ -8,8 +9,6 @@ const Set<String> _awsSesActiveReceiptRuleSetSensitive = <String>{};
 
 /// Factory wrapper for `aws_ses_active_receipt_rule_set`.
 final class DataAwsSesActiveReceiptRuleSet extends Data {
-  static const String tfType = 'aws_ses_active_receipt_rule_set';
-
   DataAwsSesActiveReceiptRuleSet(
     super.localName, {
     TfArg<String>? region,
@@ -18,13 +17,15 @@ final class DataAwsSesActiveReceiptRuleSet extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
 
+  static const String tfType = 'aws_ses_active_receipt_rule_set';
+
   @override
   Set<String> get sensitiveFields => _awsSesActiveReceiptRuleSetSensitive;
 
   /// A reference to the `aws_ses_active_receipt_rule_set` this data source reads, for
   /// arguments typed `RefTo<AwsSesActiveReceiptRuleSet>`.
   RefTo<AwsSesActiveReceiptRuleSet> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AwsSesActiveReceiptRuleSet>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

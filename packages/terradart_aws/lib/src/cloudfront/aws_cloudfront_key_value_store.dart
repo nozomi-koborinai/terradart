@@ -7,8 +7,6 @@ const Set<String> _awsCloudfrontKeyValueStoreSensitive = <String>{};
 
 /// Factory wrapper for `aws_cloudfront_key_value_store`.
 final class AwsCloudfrontKeyValueStore extends Resource {
-  static const String tfType = 'aws_cloudfront_key_value_store';
-
   AwsCloudfrontKeyValueStore(
     super.localName, {
     TfArg<String>? comment,
@@ -22,6 +20,8 @@ final class AwsCloudfrontKeyValueStore extends Resource {
          terraformType: tfType,
          argMap: {'comment': ?comment, 'name': name, 'tags': ?tags},
        );
+
+  static const String tfType = 'aws_cloudfront_key_value_store';
 
   @override
   Set<String> get sensitiveFields => _awsCloudfrontKeyValueStoreSensitive;

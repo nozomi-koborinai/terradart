@@ -80,8 +80,6 @@ extension type const MigrationCenterSourceType._(TfArg<String> _)
 /// Enable `migrationcenter.googleapis.com` before apply. Pair with
 /// [GoogleMigrationCenterDiscoveryClient] or [GoogleMigrationCenterImportJob].
 final class GoogleMigrationCenterSource extends Resource {
-  static const String tfType = 'google_migration_center_source';
-
   GoogleMigrationCenterSource(
     super.localName, {
     required TfArg<String> location,
@@ -111,6 +109,8 @@ final class GoogleMigrationCenterSource extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_migration_center_source';
 
   @override
   Set<String> get sensitiveFields => _googleMigrationCenterSourceSensitive;

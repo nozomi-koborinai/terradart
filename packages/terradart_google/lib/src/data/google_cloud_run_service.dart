@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloud_run/google_cloud_run_service.dart';
 
 /// Sensitive field paths for `google_cloud_run_service`.
@@ -11,8 +12,6 @@ const Set<String> _googleCloudRunServiceSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleCloudRunService extends Data {
-  static const String tfType = 'google_cloud_run_service';
-
   DataGoogleCloudRunService(
     super.localName, {
     required TfArg<String> location,
@@ -26,13 +25,14 @@ final class DataGoogleCloudRunService extends Data {
          argMap: {'location': location, 'name': name, 'project': ?project},
        );
 
+  static const String tfType = 'google_cloud_run_service';
+
   @override
   Set<String> get sensitiveFields => _googleCloudRunServiceSensitive;
 
   /// A reference to the `google_cloud_run_service` this data source reads, for
   /// arguments typed `RefTo<GoogleCloudRunService>`.
-  RefTo<GoogleCloudRunService> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleCloudRunService> get ref => refAs<GoogleCloudRunService>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

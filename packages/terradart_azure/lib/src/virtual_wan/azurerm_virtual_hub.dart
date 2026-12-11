@@ -69,8 +69,6 @@ final class VirtualHubRoute {
 ///
 /// Manages a Virtual Hub within a Virtual WAN.
 final class AzurermVirtualHub extends Resource {
-  static const String tfType = 'azurerm_virtual_hub';
-
   AzurermVirtualHub(
     super.localName, {
     TfArg<String>? addressPrefix,
@@ -106,6 +104,8 @@ final class AzurermVirtualHub extends Resource {
              'route': TfArg.literal([for (final e in route) e.encode()]),
          },
        );
+
+  static const String tfType = 'azurerm_virtual_hub';
 
   @override
   Set<String> get sensitiveFields => _azurermVirtualHubSensitive;

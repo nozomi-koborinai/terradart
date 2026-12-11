@@ -11,8 +11,6 @@ const Set<String> _awsNeptunegraphPrivateGraphEndpointSensitive = <String>{};
 
 /// Factory wrapper for `aws_neptunegraph_private_graph_endpoint`.
 final class AwsNeptunegraphPrivateGraphEndpoint extends Resource {
-  static const String tfType = 'aws_neptunegraph_private_graph_endpoint';
-
   AwsNeptunegraphPrivateGraphEndpoint(
     super.localName, {
     required TfArg<String> graphIdentifier,
@@ -34,6 +32,8 @@ final class AwsNeptunegraphPrivateGraphEndpoint extends Resource {
            'vpc_security_group_ids': ?vpcSecurityGroupIds?.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_neptunegraph_private_graph_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

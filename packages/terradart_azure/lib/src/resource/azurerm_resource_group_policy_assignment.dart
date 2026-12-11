@@ -137,8 +137,6 @@ final class ResourceGroupPolicyAssignmentResourceSelectorsSelectors {
 
 /// Factory wrapper for `azurerm_resource_group_policy_assignment`.
 final class AzurermResourceGroupPolicyAssignment extends Resource {
-  static const String tfType = 'azurerm_resource_group_policy_assignment';
-
   AzurermResourceGroupPolicyAssignment(
     super.localName, {
     TfArg<String>? description,
@@ -188,6 +186,8 @@ final class AzurermResourceGroupPolicyAssignment extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'azurerm_resource_group_policy_assignment';
 
   @override
   Set<String> get sensitiveFields =>

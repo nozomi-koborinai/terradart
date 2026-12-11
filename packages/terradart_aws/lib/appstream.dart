@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/appstream/aws_appstream_directory_config.dart'
     show
         AppstreamDirectoryConfigCertificateBasedAuthProperties,

@@ -118,8 +118,6 @@ extension type const WafregionalXssMatchSetType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_wafregional_xss_match_set`.
 final class AwsWafregionalXssMatchSet extends Resource {
-  static const String tfType = 'aws_wafregional_xss_match_set';
-
   AwsWafregionalXssMatchSet(
     super.localName, {
     required TfArg<String> name,
@@ -140,6 +138,8 @@ final class AwsWafregionalXssMatchSet extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_wafregional_xss_match_set';
 
   @override
   Set<String> get sensitiveFields => _awsWafregionalXssMatchSetSensitive;

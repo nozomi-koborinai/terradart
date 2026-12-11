@@ -8,8 +8,6 @@ const Set<String> _awsWorkspaceswebBrowserSettingsAssociationSensitive =
 
 /// Factory wrapper for `aws_workspacesweb_browser_settings_association`.
 final class AwsWorkspaceswebBrowserSettingsAssociation extends Resource {
-  static const String tfType = 'aws_workspacesweb_browser_settings_association';
-
   AwsWorkspaceswebBrowserSettingsAssociation(
     super.localName, {
     required TfArg<String> browserSettingsArn,
@@ -27,6 +25,8 @@ final class AwsWorkspaceswebBrowserSettingsAssociation extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_workspacesweb_browser_settings_association';
 
   @override
   Set<String> get sensitiveFields =>

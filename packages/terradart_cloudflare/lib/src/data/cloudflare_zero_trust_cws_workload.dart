@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_cws_workload.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_cws_workload.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_cws_workload`.
 const Set<String> _cloudflareZeroTrustCwsWorkloadSensitive = <String>{};
@@ -77,8 +78,6 @@ extension type const DataZeroTrustCwsWorkloadOrder._(TfArg<String> _)
 
 /// Factory wrapper for `cloudflare_zero_trust_cws_workload`.
 final class DataCloudflareZeroTrustCwsWorkload extends Data {
-  static const String tfType = 'cloudflare_zero_trust_cws_workload';
-
   DataCloudflareZeroTrustCwsWorkload(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -97,13 +96,15 @@ final class DataCloudflareZeroTrustCwsWorkload extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_zero_trust_cws_workload';
+
   @override
   Set<String> get sensitiveFields => _cloudflareZeroTrustCwsWorkloadSensitive;
 
   /// A reference to the `cloudflare_zero_trust_cws_workload` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustCwsWorkload>`.
   RefTo<CloudflareZeroTrustCwsWorkload> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustCwsWorkload>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

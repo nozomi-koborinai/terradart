@@ -145,8 +145,6 @@ final class EvidentlyLaunchSegmentOverrides {
 
 /// Factory wrapper for `aws_evidently_launch`.
 final class AwsEvidentlyLaunch extends Resource {
-  static const String tfType = 'aws_evidently_launch';
-
   AwsEvidentlyLaunch(
     super.localName, {
     TfArg<String>? description,
@@ -182,6 +180,8 @@ final class AwsEvidentlyLaunch extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_evidently_launch';
 
   @override
   Set<String> get sensitiveFields => _awsEvidentlyLaunchSensitive;

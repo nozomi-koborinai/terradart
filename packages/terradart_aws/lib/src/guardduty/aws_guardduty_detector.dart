@@ -140,8 +140,6 @@ final class GuarddutyDetectorS3Logs {
 
 /// Factory wrapper for `aws_guardduty_detector`.
 final class AwsGuarddutyDetector extends Resource {
-  static const String tfType = 'aws_guardduty_detector';
-
   AwsGuarddutyDetector(
     super.localName, {
     TfArg<bool>? enable,
@@ -164,6 +162,8 @@ final class AwsGuarddutyDetector extends Resource {
              'datasources': TfArg.literal(datasources.encode()),
          },
        );
+
+  static const String tfType = 'aws_guardduty_detector';
 
   @override
   Set<String> get sensitiveFields => _awsGuarddutyDetectorSensitive;

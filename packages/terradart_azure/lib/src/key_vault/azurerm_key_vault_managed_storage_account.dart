@@ -27,8 +27,6 @@ extension type const KeyVaultManagedStorageAccountKey._(TfArg<String> _)
 ///
 /// Manages a Key Vault Managed Storage Account.
 final class AzurermKeyVaultManagedStorageAccount extends Resource {
-  static const String tfType = 'azurerm_key_vault_managed_storage_account';
-
   AzurermKeyVaultManagedStorageAccount(
     super.localName, {
     required RefTo<AzurermKeyVault> keyVaultId,
@@ -54,6 +52,8 @@ final class AzurermKeyVaultManagedStorageAccount extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_key_vault_managed_storage_account';
 
   @override
   Set<String> get sensitiveFields =>

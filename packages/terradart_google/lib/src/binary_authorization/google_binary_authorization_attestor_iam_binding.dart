@@ -43,9 +43,6 @@ final class BinaryAuthorizationAttestorIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleBinaryAuthorizationAttestorIamMember] for additive grants.
 final class GoogleBinaryAuthorizationAttestorIamBinding extends Resource {
-  static const String tfType =
-      'google_binary_authorization_attestor_iam_binding';
-
   GoogleBinaryAuthorizationAttestorIamBinding(
     super.localName, {
     required RefTo<GoogleBinaryAuthorizationAttestor> attestor,
@@ -68,6 +65,9 @@ final class GoogleBinaryAuthorizationAttestorIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType =
+      'google_binary_authorization_attestor_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

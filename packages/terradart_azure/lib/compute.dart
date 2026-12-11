@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/compute/azurerm_availability_set.dart' show AzurermAvailabilitySet;
 export 'src/compute/azurerm_capacity_reservation.dart'
     show AzurermCapacityReservation, CapacityReservationSku;

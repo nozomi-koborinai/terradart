@@ -12,9 +12,6 @@ const Set<String> _azurermApiManagementIdentityProviderMicrosoftSensitive =
 ///
 /// Manages an API Management Microsoft Identity Provider.
 final class AzurermApiManagementIdentityProviderMicrosoft extends Resource {
-  static const String tfType =
-      'azurerm_api_management_identity_provider_microsoft';
-
   AzurermApiManagementIdentityProviderMicrosoft(
     super.localName, {
     required TfArg<String> apiManagementName,
@@ -34,6 +31,9 @@ final class AzurermApiManagementIdentityProviderMicrosoft extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
          },
        );
+
+  static const String tfType =
+      'azurerm_api_management_identity_provider_microsoft';
 
   @override
   Set<String> get sensitiveFields =>

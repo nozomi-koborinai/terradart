@@ -42,8 +42,6 @@ final class CloudRunV2InstanceIamBindingCondition {
 /// made outside this stack. Prefer the additive
 /// `google_cloud_run_v2_instance_iam_member` for single grants.
 final class GoogleCloudRunV2InstanceIamBinding extends Resource {
-  static const String tfType = 'google_cloud_run_v2_instance_iam_binding';
-
   GoogleCloudRunV2InstanceIamBinding(
     super.localName, {
     TfArg<String>? location,
@@ -68,6 +66,8 @@ final class GoogleCloudRunV2InstanceIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_cloud_run_v2_instance_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

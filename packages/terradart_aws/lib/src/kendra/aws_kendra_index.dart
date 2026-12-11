@@ -348,8 +348,6 @@ extension type const KendraIndexKeyLocation._(TfArg<String> _)
 
 /// Factory wrapper for `aws_kendra_index`.
 final class AwsKendraIndex extends Resource {
-  static const String tfType = 'aws_kendra_index';
-
   AwsKendraIndex(
     super.localName, {
     TfArg<String>? description,
@@ -401,6 +399,8 @@ final class AwsKendraIndex extends Resource {
              ),
          },
        );
+
+  static const String tfType = 'aws_kendra_index';
 
   @override
   Set<String> get sensitiveFields => _awsKendraIndexSensitive;

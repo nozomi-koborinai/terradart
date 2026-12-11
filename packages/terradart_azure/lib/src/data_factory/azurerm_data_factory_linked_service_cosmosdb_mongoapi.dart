@@ -11,9 +11,6 @@ const Set<String> _azurermDataFactoryLinkedServiceCosmosdbMongoapiSensitive =
 /// Manages a Linked Service (connection) between a CosmosDB and Azure Data
 /// Factory using Mongo API.
 final class AzurermDataFactoryLinkedServiceCosmosdbMongoapi extends Resource {
-  static const String tfType =
-      'azurerm_data_factory_linked_service_cosmosdb_mongoapi';
-
   AzurermDataFactoryLinkedServiceCosmosdbMongoapi(
     super.localName, {
     TfArg<Map<String, String>>? additionalProperties,
@@ -45,6 +42,9 @@ final class AzurermDataFactoryLinkedServiceCosmosdbMongoapi extends Resource {
            'server_version_is_32_or_higher': ?serverVersionIs32OrHigher,
          },
        );
+
+  static const String tfType =
+      'azurerm_data_factory_linked_service_cosmosdb_mongoapi';
 
   @override
   Set<String> get sensitiveFields =>

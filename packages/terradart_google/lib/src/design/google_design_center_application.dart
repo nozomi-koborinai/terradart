@@ -477,8 +477,6 @@ final class DesignCenterApplicationSource {
 ///
 /// Application Design Center Application.
 final class GoogleDesignCenterApplication extends Resource {
-  static const String tfType = 'google_design_center_application';
-
   GoogleDesignCenterApplication(
     super.localName, {
     required TfArg<String> applicationId,
@@ -546,6 +544,8 @@ final class GoogleDesignCenterApplication extends Resource {
            'source': TfArg.literal(source.encode()),
          },
        );
+
+  static const String tfType = 'google_design_center_application';
 
   @override
   Set<String> get sensitiveFields => _googleDesignCenterApplicationSensitive;

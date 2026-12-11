@@ -301,8 +301,6 @@ final class BigqueryDataTransferConfigSecretAccessKeyWo
 /// );
 /// ```
 final class GoogleBigqueryDataTransferConfig extends Resource {
-  static const String tfType = 'google_bigquery_data_transfer_config';
-
   GoogleBigqueryDataTransferConfig(
     super.localName, {
     required TfArg<String> displayName,
@@ -355,6 +353,8 @@ final class GoogleBigqueryDataTransferConfig extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_bigquery_data_transfer_config';
 
   @override
   Set<String> get sensitiveFields => _googleBigqueryDataTransferConfigSensitive;

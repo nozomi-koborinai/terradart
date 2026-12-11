@@ -113,8 +113,6 @@ final class ApiGatewayUsagePlanThrottleSettings {
 
 /// Factory wrapper for `aws_api_gateway_usage_plan`.
 final class AwsApiGatewayUsagePlan extends Resource {
-  static const String tfType = 'aws_api_gateway_usage_plan';
-
   AwsApiGatewayUsagePlan(
     super.localName, {
     TfArg<String>? description,
@@ -147,6 +145,8 @@ final class AwsApiGatewayUsagePlan extends Resource {
              'throttle_settings': TfArg.literal(throttleSettings.encode()),
          },
        );
+
+  static const String tfType = 'aws_api_gateway_usage_plan';
 
   @override
   Set<String> get sensitiveFields => _awsApiGatewayUsagePlanSensitive;

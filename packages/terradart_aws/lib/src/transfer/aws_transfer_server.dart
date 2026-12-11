@@ -470,8 +470,6 @@ final class TransferServerOnUpload {
 
 /// Factory wrapper for `aws_transfer_server`.
 final class AwsTransferServer extends Resource {
-  static const String tfType = 'aws_transfer_server';
-
   AwsTransferServer(
     super.localName, {
     TfArg<String>? certificate,
@@ -535,6 +533,8 @@ final class AwsTransferServer extends Resource {
              'workflow_details': TfArg.literal(workflowDetails.encode()),
          },
        );
+
+  static const String tfType = 'aws_transfer_server';
 
   @override
   Set<String> get sensitiveFields => _awsTransferServerSensitive;

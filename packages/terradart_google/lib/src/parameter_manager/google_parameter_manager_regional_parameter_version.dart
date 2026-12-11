@@ -14,9 +14,6 @@ const Set<String> _googleParameterManagerRegionalParameterVersionSensitive =
 /// A Regional Parameter Version resource that stores the actual value of the
 /// regional parameter.
 final class GoogleParameterManagerRegionalParameterVersion extends Resource {
-  static const String tfType =
-      'google_parameter_manager_regional_parameter_version';
-
   GoogleParameterManagerRegionalParameterVersion(
     super.localName, {
     required RefTo<GoogleParameterManagerRegionalParameter> parameter,
@@ -38,6 +35,9 @@ final class GoogleParameterManagerRegionalParameterVersion extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType =
+      'google_parameter_manager_regional_parameter_version';
 
   @override
   Set<String> get sensitiveFields =>

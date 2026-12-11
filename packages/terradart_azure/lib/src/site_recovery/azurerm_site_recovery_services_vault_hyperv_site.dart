@@ -8,9 +8,6 @@ const Set<String> _azurermSiteRecoveryServicesVaultHypervSiteSensitive =
 
 /// Factory wrapper for `azurerm_site_recovery_services_vault_hyperv_site`.
 final class AzurermSiteRecoveryServicesVaultHypervSite extends Resource {
-  static const String tfType =
-      'azurerm_site_recovery_services_vault_hyperv_site';
-
   AzurermSiteRecoveryServicesVaultHypervSite(
     super.localName, {
     required TfArg<String> name,
@@ -23,6 +20,9 @@ final class AzurermSiteRecoveryServicesVaultHypervSite extends Resource {
          terraformType: tfType,
          argMap: {'name': name, 'recovery_vault_id': recoveryVaultId},
        );
+
+  static const String tfType =
+      'azurerm_site_recovery_services_vault_hyperv_site';
 
   @override
   Set<String> get sensitiveFields =>

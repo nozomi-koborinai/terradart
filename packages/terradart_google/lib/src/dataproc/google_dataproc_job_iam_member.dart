@@ -34,8 +34,6 @@ final class DataprocJobIamMemberCondition {
 
 /// Factory wrapper for `google_dataproc_job_iam_member`.
 final class GoogleDataprocJobIamMember extends Resource {
-  static const String tfType = 'google_dataproc_job_iam_member';
-
   GoogleDataprocJobIamMember(
     super.localName, {
     required TfArg<String> jobId,
@@ -60,6 +58,8 @@ final class GoogleDataprocJobIamMember extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_dataproc_job_iam_member';
 
   @override
   Set<String> get sensitiveFields => _googleDataprocJobIamMemberSensitive;

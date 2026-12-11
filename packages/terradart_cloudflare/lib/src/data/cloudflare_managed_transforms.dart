@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../transforms/cloudflare_managed_transforms.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -29,8 +30,6 @@ const Set<String> _cloudflareManagedTransformsSensitive = <String>{};
 /// `Zone Transform Rules Read` - `Zone Transform Rules Write` - `Zone WAF Read`
 /// - `Zone WAF Write`
 final class DataCloudflareManagedTransforms extends Data {
-  static const String tfType = 'cloudflare_managed_transforms';
-
   DataCloudflareManagedTransforms(
     super.localName, {
     RefTo<CloudflareZone>? zoneId,
@@ -42,13 +41,15 @@ final class DataCloudflareManagedTransforms extends Data {
          argMap: {'zone_id': ?zoneId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_managed_transforms';
+
   @override
   Set<String> get sensitiveFields => _cloudflareManagedTransformsSensitive;
 
   /// A reference to the `cloudflare_managed_transforms` this data source reads, for
   /// arguments typed `RefTo<CloudflareManagedTransforms>`.
   RefTo<CloudflareManagedTransforms> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareManagedTransforms>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

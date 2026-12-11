@@ -9,8 +9,6 @@ const Set<String> _azurermDataShareDatasetKustoClusterSensitive = <String>{};
 ///
 /// Manages a Data Share Kusto Cluster Dataset.
 final class AzurermDataShareDatasetKustoCluster extends Resource {
-  static const String tfType = 'azurerm_data_share_dataset_kusto_cluster';
-
   AzurermDataShareDatasetKustoCluster(
     super.localName, {
     required TfArg<String> kustoClusterId,
@@ -28,6 +26,8 @@ final class AzurermDataShareDatasetKustoCluster extends Resource {
            'share_id': shareId,
          },
        );
+
+  static const String tfType = 'azurerm_data_share_dataset_kusto_cluster';
 
   @override
   Set<String> get sensitiveFields =>

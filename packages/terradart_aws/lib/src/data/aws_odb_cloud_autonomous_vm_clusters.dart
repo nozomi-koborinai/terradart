@@ -7,8 +7,6 @@ const Set<String> _awsOdbCloudAutonomousVmClustersSensitive = <String>{};
 
 /// Factory wrapper for `aws_odb_cloud_autonomous_vm_clusters`.
 final class DataAwsOdbCloudAutonomousVmClusters extends Data {
-  static const String tfType = 'aws_odb_cloud_autonomous_vm_clusters';
-
   DataAwsOdbCloudAutonomousVmClusters(
     super.localName, {
     TfArg<String>? region,
@@ -16,6 +14,8 @@ final class DataAwsOdbCloudAutonomousVmClusters extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'region': ?region});
+
+  static const String tfType = 'aws_odb_cloud_autonomous_vm_clusters';
 
   @override
   Set<String> get sensitiveFields => _awsOdbCloudAutonomousVmClustersSensitive;

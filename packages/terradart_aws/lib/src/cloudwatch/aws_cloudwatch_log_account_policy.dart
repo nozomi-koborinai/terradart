@@ -55,8 +55,6 @@ extension type const CloudwatchLogAccountPolicyScope._(TfArg<String> _)
 
 /// Factory wrapper for `aws_cloudwatch_log_account_policy`.
 final class AwsCloudwatchLogAccountPolicy extends Resource {
-  static const String tfType = 'aws_cloudwatch_log_account_policy';
-
   AwsCloudwatchLogAccountPolicy(
     super.localName, {
     required TfArg<String> policyDocument,
@@ -80,6 +78,8 @@ final class AwsCloudwatchLogAccountPolicy extends Resource {
            'selection_criteria': ?selectionCriteria,
          },
        );
+
+  static const String tfType = 'aws_cloudwatch_log_account_policy';
 
   @override
   Set<String> get sensitiveFields => _awsCloudwatchLogAccountPolicySensitive;

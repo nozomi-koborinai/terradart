@@ -87,8 +87,6 @@ final class MachineLearningInferenceClusterSsl {
 
 /// Factory wrapper for `azurerm_machine_learning_inference_cluster`.
 final class AzurermMachineLearningInferenceCluster extends Resource {
-  static const String tfType = 'azurerm_machine_learning_inference_cluster';
-
   AzurermMachineLearningInferenceCluster(
     super.localName, {
     MachineLearningInferenceClusterPurpose? clusterPurpose,
@@ -118,6 +116,8 @@ final class AzurermMachineLearningInferenceCluster extends Resource {
            if (ssl != null) 'ssl': TfArg.literal(ssl.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_machine_learning_inference_cluster';
 
   @override
   Set<String> get sensitiveFields =>

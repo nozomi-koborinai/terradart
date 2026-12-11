@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_role_assignments.dart' show DataAzurermRoleAssignments;
 export 'src/data/azurerm_role_definition.dart'
     show

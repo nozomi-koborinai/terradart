@@ -33,8 +33,6 @@ extension type const AppstreamUserAuthenticationType._(TfArg<String> _)
 
 /// Factory wrapper for `aws_appstream_user`.
 final class AwsAppstreamUser extends Resource {
-  static const String tfType = 'aws_appstream_user';
-
   AwsAppstreamUser(
     super.localName, {
     required AppstreamUserAuthenticationType authenticationType,
@@ -60,6 +58,8 @@ final class AwsAppstreamUser extends Resource {
            'user_name': userName,
          },
        );
+
+  static const String tfType = 'aws_appstream_user';
 
   @override
   Set<String> get sensitiveFields => _awsAppstreamUserSensitive;

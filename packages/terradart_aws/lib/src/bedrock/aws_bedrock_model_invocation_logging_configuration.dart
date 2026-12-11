@@ -122,9 +122,6 @@ final class BedrockModelInvocationLoggingConfigurationS3Config {
 
 /// Factory wrapper for `aws_bedrock_model_invocation_logging_configuration`.
 final class AwsBedrockModelInvocationLoggingConfiguration extends Resource {
-  static const String tfType =
-      'aws_bedrock_model_invocation_logging_configuration';
-
   AwsBedrockModelInvocationLoggingConfiguration(
     super.localName, {
     TfArg<String>? region,
@@ -144,6 +141,9 @@ final class AwsBedrockModelInvocationLoggingConfiguration extends Resource {
              ]),
          },
        );
+
+  static const String tfType =
+      'aws_bedrock_model_invocation_logging_configuration';
 
   @override
   Set<String> get sensitiveFields =>

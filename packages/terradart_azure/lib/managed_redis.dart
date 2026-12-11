@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_managed_redis.dart' show DataAzurermManagedRedis;
 export 'src/data/azurerm_managed_redis_access_policy_assignment.dart'
     show DataAzurermManagedRedisAccessPolicyAssignment;

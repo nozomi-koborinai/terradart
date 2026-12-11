@@ -41,8 +41,6 @@ final class ComputeRegionDiskIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleComputeRegionDiskIamMember] for additive grants.
 final class GoogleComputeRegionDiskIamBinding extends Resource {
-  static const String tfType = 'google_compute_region_disk_iam_binding';
-
   GoogleComputeRegionDiskIamBinding(
     super.localName, {
     required RefTo<GoogleComputeRegionDisk> disk,
@@ -67,6 +65,8 @@ final class GoogleComputeRegionDiskIamBinding extends Resource {
            'project': ?(project ?? disk.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_compute_region_disk_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

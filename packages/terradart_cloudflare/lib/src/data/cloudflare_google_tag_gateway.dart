@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../google_tag/cloudflare_google_tag_gateway.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -13,8 +14,6 @@ const Set<String> _cloudflareGoogleTagGatewaySensitive = <String>{};
 ///
 /// - `Zaraz Admin` - `Zaraz Edit` - `Zaraz Read`
 final class DataCloudflareGoogleTagGateway extends Data {
-  static const String tfType = 'cloudflare_google_tag_gateway';
-
   DataCloudflareGoogleTagGateway(
     super.localName, {
     required RefTo<CloudflareZone> zoneId,
@@ -23,13 +22,15 @@ final class DataCloudflareGoogleTagGateway extends Data {
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'zone_id': zoneId.encodeAs('id')});
 
+  static const String tfType = 'cloudflare_google_tag_gateway';
+
   @override
   Set<String> get sensitiveFields => _cloudflareGoogleTagGatewaySensitive;
 
   /// A reference to the `cloudflare_google_tag_gateway` this data source reads, for
   /// arguments typed `RefTo<CloudflareGoogleTagGateway>`.
   RefTo<CloudflareGoogleTagGateway> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareGoogleTagGateway>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

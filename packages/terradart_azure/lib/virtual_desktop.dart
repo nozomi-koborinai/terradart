@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/azurerm_virtual_desktop_application_group.dart'
     show DataAzurermVirtualDesktopApplicationGroup;
 export 'src/data/azurerm_virtual_desktop_host_pool.dart'

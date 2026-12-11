@@ -99,8 +99,6 @@ final class CertificateManagerTrustConfigAllowlistedCertificate {
 /// );
 /// ```
 final class GoogleCertificateManagerTrustConfig extends Resource {
-  static const String tfType = 'google_certificate_manager_trust_config';
-
   GoogleCertificateManagerTrustConfig(
     super.localName, {
     required TfArg<String> name,
@@ -131,6 +129,8 @@ final class GoogleCertificateManagerTrustConfig extends Resource {
            'labels': ?labels,
          },
        );
+
+  static const String tfType = 'google_certificate_manager_trust_config';
 
   @override
   Set<String> get sensitiveFields =>

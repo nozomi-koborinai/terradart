@@ -10,8 +10,6 @@ const Set<String> _azurermSpringCloudAppRedisAssociationSensitive = <String>{};
 /// Associates a [Spring Cloud Application](spring_cloud_app.html) with a [Redis
 /// Cache](redis_cache.html).
 final class AzurermSpringCloudAppRedisAssociation extends Resource {
-  static const String tfType = 'azurerm_spring_cloud_app_redis_association';
-
   AzurermSpringCloudAppRedisAssociation(
     super.localName, {
     required TfArg<String> name,
@@ -33,6 +31,8 @@ final class AzurermSpringCloudAppRedisAssociation extends Resource {
            'ssl_enabled': ?sslEnabled,
          },
        );
+
+  static const String tfType = 'azurerm_spring_cloud_app_redis_association';
 
   @override
   Set<String> get sensitiveFields =>

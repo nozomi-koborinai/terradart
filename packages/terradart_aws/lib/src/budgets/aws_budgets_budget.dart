@@ -1078,8 +1078,6 @@ final class BudgetsBudgetPlannedLimit {
 
 /// Factory wrapper for `aws_budgets_budget`.
 final class AwsBudgetsBudget extends Resource {
-  static const String tfType = 'aws_budgets_budget';
-
   AwsBudgetsBudget(
     super.localName, {
     TfArg<String>? accountId,
@@ -1128,6 +1126,8 @@ final class AwsBudgetsBudget extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_budgets_budget';
 
   @override
   Set<String> get sensitiveFields => _awsBudgetsBudgetSensitive;

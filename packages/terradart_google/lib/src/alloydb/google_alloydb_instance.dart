@@ -344,8 +344,6 @@ final class AlloydbInstanceReadPoolConfig {
 /// );
 /// ```
 final class GoogleAlloydbInstance extends Resource {
-  static const String tfType = 'google_alloydb_instance';
-
   GoogleAlloydbInstance(
     super.localName, {
     required RefTo<GoogleAlloydbCluster> cluster,
@@ -404,6 +402,8 @@ final class GoogleAlloydbInstance extends Resource {
              'read_pool_config': TfArg.literal(readPoolConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_alloydb_instance';
 
   @override
   Set<String> get sensitiveFields => _googleAlloydbInstanceSensitive;

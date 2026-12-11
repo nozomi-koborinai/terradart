@@ -80,8 +80,6 @@ extension type const ImageVariantMetadata._(TfArg<String> _)
 ///
 /// - `Images Metadata Read` - `Images Read` - `Images Write`
 final class CloudflareImageVariant extends Resource {
-  static const String tfType = 'cloudflare_image_variant';
-
   CloudflareImageVariant(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -101,6 +99,8 @@ final class CloudflareImageVariant extends Resource {
            'options': TfArg.literal(options.encode()),
          },
        );
+
+  static const String tfType = 'cloudflare_image_variant';
 
   @override
   Set<String> get sensitiveFields => _cloudflareImageVariantSensitive;

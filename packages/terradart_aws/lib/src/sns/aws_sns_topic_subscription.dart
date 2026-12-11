@@ -9,8 +9,6 @@ const Set<String> _awsSnsTopicSubscriptionSensitive = <String>{};
 
 /// Factory wrapper for `aws_sns_topic_subscription`.
 final class AwsSnsTopicSubscription extends Resource {
-  static const String tfType = 'aws_sns_topic_subscription';
-
   AwsSnsTopicSubscription(
     super.localName, {
     TfArg<num>? confirmationTimeoutInMinutes,
@@ -48,6 +46,8 @@ final class AwsSnsTopicSubscription extends Resource {
            'topic_arn': topicArn.encodeAs('arn'),
          },
        );
+
+  static const String tfType = 'aws_sns_topic_subscription';
 
   @override
   Set<String> get sensitiveFields => _awsSnsTopicSubscriptionSensitive;

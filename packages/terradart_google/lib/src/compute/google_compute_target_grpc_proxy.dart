@@ -17,8 +17,6 @@ const Set<String> _googleComputeTargetGrpcProxySensitive = <String>{};
 /// [GoogleComputeUrlMap] whose default backend uses protocol `GRPC`.
 /// Set [validateForProxyless] when gRPC clients skip the sidecar proxy.
 final class GoogleComputeTargetGrpcProxy extends Resource {
-  static const String tfType = 'google_compute_target_grpc_proxy';
-
   GoogleComputeTargetGrpcProxy(
     super.localName, {
     required TfArg<String> name,
@@ -42,6 +40,8 @@ final class GoogleComputeTargetGrpcProxy extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_compute_target_grpc_proxy';
 
   @override
   Set<String> get sensitiveFields => _googleComputeTargetGrpcProxySensitive;

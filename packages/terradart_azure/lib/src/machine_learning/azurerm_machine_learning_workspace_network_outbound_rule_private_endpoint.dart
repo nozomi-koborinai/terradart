@@ -83,9 +83,6 @@ extension type const MachineLearningWorkspaceNetworkOutboundRulePrivateEndpointS
 /// Factory wrapper for `azurerm_machine_learning_workspace_network_outbound_rule_private_endpoint`.
 final class AzurermMachineLearningWorkspaceNetworkOutboundRulePrivateEndpoint
     extends Resource {
-  static const String tfType =
-      'azurerm_machine_learning_workspace_network_outbound_rule_private_endpoint';
-
   AzurermMachineLearningWorkspaceNetworkOutboundRulePrivateEndpoint(
     super.localName, {
     required TfArg<String> name,
@@ -108,6 +105,9 @@ final class AzurermMachineLearningWorkspaceNetworkOutboundRulePrivateEndpoint
            'workspace_id': workspaceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_machine_learning_workspace_network_outbound_rule_private_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

@@ -41,8 +41,6 @@ extension type const ApprunnerObservabilityConfigurationVendor._(
 
 /// Factory wrapper for `aws_apprunner_observability_configuration`.
 final class AwsApprunnerObservabilityConfiguration extends Resource {
-  static const String tfType = 'aws_apprunner_observability_configuration';
-
   AwsApprunnerObservabilityConfiguration(
     super.localName, {
     required TfArg<String> observabilityConfigurationName,
@@ -63,6 +61,8 @@ final class AwsApprunnerObservabilityConfiguration extends Resource {
              'trace_configuration': TfArg.literal(traceConfiguration.encode()),
          },
        );
+
+  static const String tfType = 'aws_apprunner_observability_configuration';
 
   @override
   Set<String> get sensitiveFields =>

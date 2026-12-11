@@ -10,9 +10,6 @@ const Set<String> _azurermVirtualDesktopHostPoolRegistrationInfoSensitive =
 ///
 /// Manages the Registration Info for a Virtual Desktop Host Pool.
 final class AzurermVirtualDesktopHostPoolRegistrationInfo extends Resource {
-  static const String tfType =
-      'azurerm_virtual_desktop_host_pool_registration_info';
-
   AzurermVirtualDesktopHostPoolRegistrationInfo(
     super.localName, {
     required TfArg<String> expirationDate,
@@ -25,6 +22,9 @@ final class AzurermVirtualDesktopHostPoolRegistrationInfo extends Resource {
          terraformType: tfType,
          argMap: {'expiration_date': expirationDate, 'hostpool_id': hostpoolId},
        );
+
+  static const String tfType =
+      'azurerm_virtual_desktop_host_pool_registration_info';
 
   @override
   Set<String> get sensitiveFields =>

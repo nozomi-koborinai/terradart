@@ -7,8 +7,6 @@ const Set<String> _awsRedshiftClusterIamRolesSensitive = <String>{};
 
 /// Factory wrapper for `aws_redshift_cluster_iam_roles`.
 final class AwsRedshiftClusterIamRoles extends Resource {
-  static const String tfType = 'aws_redshift_cluster_iam_roles';
-
   AwsRedshiftClusterIamRoles(
     super.localName, {
     required TfArg<String> clusterIdentifier,
@@ -28,6 +26,8 @@ final class AwsRedshiftClusterIamRoles extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_redshift_cluster_iam_roles';
 
   @override
   Set<String> get sensitiveFields => _awsRedshiftClusterIamRolesSensitive;

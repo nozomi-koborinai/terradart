@@ -60,8 +60,6 @@ extension type const KmsAutokeyConfigKeyProjectResolutionMode._(TfArg<String> _)
 /// );
 /// ```
 final class GoogleKmsAutokeyConfig extends Resource {
-  static const String tfType = 'google_kms_autokey_config';
-
   GoogleKmsAutokeyConfig(
     super.localName, {
     required TfArg<String> folder,
@@ -81,6 +79,8 @@ final class GoogleKmsAutokeyConfig extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_kms_autokey_config';
 
   @override
   Set<String> get sensitiveFields => _googleKmsAutokeyConfigSensitive;

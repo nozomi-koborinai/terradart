@@ -49,9 +49,6 @@ extension type const EmailSecurityImpersonationRegistryProvenance._(
 ///
 /// - `Cloud Email Security: Read` - `Cloud Email Security: Write`
 final class CloudflareEmailSecurityImpersonationRegistry extends Resource {
-  static const String tfType =
-      'cloudflare_email_security_impersonation_registry';
-
   CloudflareEmailSecurityImpersonationRegistry(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
@@ -81,6 +78,9 @@ final class CloudflareEmailSecurityImpersonationRegistry extends Resource {
            'provenance': ?provenance,
          },
        );
+
+  static const String tfType =
+      'cloudflare_email_security_impersonation_registry';
 
   @override
   Set<String> get sensitiveFields =>

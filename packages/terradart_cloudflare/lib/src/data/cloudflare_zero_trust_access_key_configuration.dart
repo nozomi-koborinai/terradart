@@ -1,8 +1,9 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
-import '../zero_trust/cloudflare_zero_trust_access_key_configuration.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_access_key_configuration.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_access_key_configuration`.
 const Set<String> _cloudflareZeroTrustAccessKeyConfigurationSensitive =
@@ -16,8 +17,6 @@ const Set<String> _cloudflareZeroTrustAccessKeyConfigurationSensitive =
 /// Identity Providers, and Groups Read` - `Access: Organizations, Identity
 /// Providers, and Groups Write` - `Zero Trust Read` - `Zero Trust Write`
 final class DataCloudflareZeroTrustAccessKeyConfiguration extends Data {
-  static const String tfType = 'cloudflare_zero_trust_access_key_configuration';
-
   DataCloudflareZeroTrustAccessKeyConfiguration(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -29,6 +28,8 @@ final class DataCloudflareZeroTrustAccessKeyConfiguration extends Data {
          argMap: {'account_id': ?accountId?.encodeAs('id')},
        );
 
+  static const String tfType = 'cloudflare_zero_trust_access_key_configuration';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareZeroTrustAccessKeyConfigurationSensitive;
@@ -36,7 +37,7 @@ final class DataCloudflareZeroTrustAccessKeyConfiguration extends Data {
   /// A reference to the `cloudflare_zero_trust_access_key_configuration` this data source reads, for
   /// arguments typed `RefTo<CloudflareZeroTrustAccessKeyConfiguration>`.
   RefTo<CloudflareZeroTrustAccessKeyConfiguration> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareZeroTrustAccessKeyConfiguration>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

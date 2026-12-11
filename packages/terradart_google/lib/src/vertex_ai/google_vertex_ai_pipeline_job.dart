@@ -147,8 +147,6 @@ final class VertexAiPipelineJobInputArtifacts {
 /// An instance of a machine learning PipelineJob. A PipelineJob runs a pipeline
 /// created using Kubeflow Pipelines or Vertex AI Pipelines.
 final class GoogleVertexAiPipelineJob extends Resource {
-  static const String tfType = 'google_vertex_ai_pipeline_job';
-
   GoogleVertexAiPipelineJob(
     super.localName, {
     TfArg<String>? deletionPolicy,
@@ -193,6 +191,8 @@ final class GoogleVertexAiPipelineJob extends Resource {
              'runtime_config': TfArg.literal(runtimeConfig.encode()),
          },
        );
+
+  static const String tfType = 'google_vertex_ai_pipeline_job';
 
   @override
   Set<String> get sensitiveFields => _googleVertexAiPipelineJobSensitive;

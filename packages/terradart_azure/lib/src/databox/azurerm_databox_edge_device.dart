@@ -9,8 +9,6 @@ const Set<String> _azurermDataboxEdgeDeviceSensitive = <String>{};
 
 /// Factory wrapper for `azurerm_databox_edge_device`.
 final class AzurermDataboxEdgeDevice extends Resource {
-  static const String tfType = 'azurerm_databox_edge_device';
-
   AzurermDataboxEdgeDevice(
     super.localName, {
     required TfArg<String> location,
@@ -32,6 +30,8 @@ final class AzurermDataboxEdgeDevice extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType = 'azurerm_databox_edge_device';
 
   @override
   Set<String> get sensitiveFields => _azurermDataboxEdgeDeviceSensitive;

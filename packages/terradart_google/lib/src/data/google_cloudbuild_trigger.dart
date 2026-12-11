@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloud_build/google_cloudbuild_trigger.dart';
 
 /// Sensitive field paths for `google_cloudbuild_trigger`.
@@ -11,8 +12,6 @@ const Set<String> _googleCloudbuildTriggerSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleCloudbuildTrigger extends Data {
-  static const String tfType = 'google_cloudbuild_trigger';
-
   DataGoogleCloudbuildTrigger(
     super.localName, {
     required TfArg<String> location,
@@ -30,13 +29,14 @@ final class DataGoogleCloudbuildTrigger extends Data {
          },
        );
 
+  static const String tfType = 'google_cloudbuild_trigger';
+
   @override
   Set<String> get sensitiveFields => _googleCloudbuildTriggerSensitive;
 
   /// A reference to the `google_cloudbuild_trigger` this data source reads, for
   /// arguments typed `RefTo<GoogleCloudbuildTrigger>`.
-  RefTo<GoogleCloudbuildTrigger> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<GoogleCloudbuildTrigger> get ref => refAs<GoogleCloudbuildTrigger>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

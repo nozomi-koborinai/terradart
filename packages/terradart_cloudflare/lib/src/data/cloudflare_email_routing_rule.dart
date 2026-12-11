@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../email/cloudflare_email_routing_rule.dart';
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
@@ -26,8 +27,6 @@ final class DataEmailRoutingRuleFilter {
 ///
 /// - `Email Routing Rules Read` - `Email Routing Rules Write`
 final class DataCloudflareEmailRoutingRule extends Data {
-  static const String tfType = 'cloudflare_email_routing_rule';
-
   DataCloudflareEmailRoutingRule(
     super.localName, {
     TfArg<String>? ruleIdentifier,
@@ -45,13 +44,15 @@ final class DataCloudflareEmailRoutingRule extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_email_routing_rule';
+
   @override
   Set<String> get sensitiveFields => _cloudflareEmailRoutingRuleSensitive;
 
   /// A reference to the `cloudflare_email_routing_rule` this data source reads, for
   /// arguments typed `RefTo<CloudflareEmailRoutingRule>`.
   RefTo<CloudflareEmailRoutingRule> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareEmailRoutingRule>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

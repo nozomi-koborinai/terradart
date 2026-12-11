@@ -11,8 +11,6 @@ const Set<String> _azurermIothubEnrichmentSensitive = <String>{};
 ///
 /// Manages an IotHub Enrichment.
 final class AzurermIothubEnrichment extends Resource {
-  static const String tfType = 'azurerm_iothub_enrichment';
-
   AzurermIothubEnrichment(
     super.localName, {
     required TfArg<List<String>> endpointNames,
@@ -34,6 +32,8 @@ final class AzurermIothubEnrichment extends Resource {
            'value': value,
          },
        );
+
+  static const String tfType = 'azurerm_iothub_enrichment';
 
   @override
   Set<String> get sensitiveFields => _azurermIothubEnrichmentSensitive;

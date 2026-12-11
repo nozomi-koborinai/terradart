@@ -11,8 +11,6 @@ const Set<String> _awsOpensearchserverlessVpcEndpointSensitive = <String>{};
 
 /// Factory wrapper for `aws_opensearchserverless_vpc_endpoint`.
 final class AwsOpensearchserverlessVpcEndpoint extends Resource {
-  static const String tfType = 'aws_opensearchserverless_vpc_endpoint';
-
   AwsOpensearchserverlessVpcEndpoint(
     super.localName, {
     required TfArg<String> name,
@@ -34,6 +32,8 @@ final class AwsOpensearchserverlessVpcEndpoint extends Resource {
            'vpc_id': vpcId.encodeAs('id'),
          },
        );
+
+  static const String tfType = 'aws_opensearchserverless_vpc_endpoint';
 
   @override
   Set<String> get sensitiveFields =>

@@ -641,8 +641,6 @@ final class DatasyncTaskS3Destination {
 
 /// Factory wrapper for `aws_datasync_task`.
 final class AwsDatasyncTask extends Resource {
-  static const String tfType = 'aws_datasync_task';
-
   AwsDatasyncTask(
     super.localName, {
     RefTo<AwsCloudwatchLogGroup>? cloudwatchLogGroupArn,
@@ -679,6 +677,8 @@ final class AwsDatasyncTask extends Resource {
              'task_report_config': TfArg.literal(taskReportConfig.encode()),
          },
        );
+
+  static const String tfType = 'aws_datasync_task';
 
   @override
   Set<String> get sensitiveFields => _awsDatasyncTaskSensitive;

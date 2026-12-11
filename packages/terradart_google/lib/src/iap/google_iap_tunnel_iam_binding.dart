@@ -40,8 +40,6 @@ final class IapTunnelIamBindingCondition {
 /// Replaces the entire member list for that role, overwriting grants made
 /// outside Terraform. Prefer [GoogleIapTunnelIamMember] for additive grants.
 final class GoogleIapTunnelIamBinding extends Resource {
-  static const String tfType = 'google_iap_tunnel_iam_binding';
-
   GoogleIapTunnelIamBinding(
     super.localName, {
     required TfArg<String> role,
@@ -62,6 +60,8 @@ final class GoogleIapTunnelIamBinding extends Resource {
            'project': ?project,
          },
        );
+
+  static const String tfType = 'google_iap_tunnel_iam_binding';
 
   @override
   Set<String> get sensitiveFields => _googleIapTunnelIamBindingSensitive;

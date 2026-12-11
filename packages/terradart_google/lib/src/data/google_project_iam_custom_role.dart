@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../iam/google_project_iam_custom_role.dart';
 
 /// Sensitive field paths for `google_project_iam_custom_role`.
@@ -11,8 +12,6 @@ const Set<String> _googleProjectIamCustomRoleSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleProjectIamCustomRole extends Data {
-  static const String tfType = 'google_project_iam_custom_role';
-
   DataGoogleProjectIamCustomRole(
     super.localName, {
     TfArg<String>? project,
@@ -25,13 +24,15 @@ final class DataGoogleProjectIamCustomRole extends Data {
          argMap: {'project': ?project, 'role_id': roleId},
        );
 
+  static const String tfType = 'google_project_iam_custom_role';
+
   @override
   Set<String> get sensitiveFields => _googleProjectIamCustomRoleSensitive;
 
   /// A reference to the `google_project_iam_custom_role` this data source reads, for
   /// arguments typed `RefTo<GoogleProjectIamCustomRole>`.
   RefTo<GoogleProjectIamCustomRole> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleProjectIamCustomRole>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

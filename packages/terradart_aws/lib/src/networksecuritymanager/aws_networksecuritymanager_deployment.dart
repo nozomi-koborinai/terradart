@@ -24,8 +24,6 @@ final class NetworksecuritymanagerDeploymentConfiguration {
 
 /// Factory wrapper for `aws_networksecuritymanager_deployment`.
 final class AwsNetworksecuritymanagerDeployment extends Resource {
-  static const String tfType = 'aws_networksecuritymanager_deployment';
-
   AwsNetworksecuritymanagerDeployment(
     super.localName, {
     TfArg<String>? description,
@@ -56,6 +54,8 @@ final class AwsNetworksecuritymanagerDeployment extends Resource {
              ]),
          },
        );
+
+  static const String tfType = 'aws_networksecuritymanager_deployment';
 
   @override
   Set<String> get sensitiveFields =>

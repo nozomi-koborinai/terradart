@@ -42,8 +42,6 @@ final class HealthcareConsentStoreIamBindingCondition {
 /// Replaces the entire member list for that role. Prefer
 /// [GoogleHealthcareConsentStoreIamMember] for additive grants.
 final class GoogleHealthcareConsentStoreIamBinding extends Resource {
-  static const String tfType = 'google_healthcare_consent_store_iam_binding';
-
   GoogleHealthcareConsentStoreIamBinding(
     super.localName, {
     required RefTo<GoogleHealthcareConsentStore> consentStore,
@@ -66,6 +64,8 @@ final class GoogleHealthcareConsentStoreIamBinding extends Resource {
              'condition': TfArg.literal(condition.encode()),
          },
        );
+
+  static const String tfType = 'google_healthcare_consent_store_iam_binding';
 
   @override
   Set<String> get sensitiveFields =>

@@ -8,9 +8,6 @@ const Set<String> _azurermServicebusNamespaceCustomerManagedKeySensitive =
 
 /// Factory wrapper for `azurerm_servicebus_namespace_customer_managed_key`.
 final class AzurermServicebusNamespaceCustomerManagedKey extends Resource {
-  static const String tfType =
-      'azurerm_servicebus_namespace_customer_managed_key';
-
   AzurermServicebusNamespaceCustomerManagedKey(
     super.localName, {
     TfArg<bool>? infrastructureEncryptionEnabled,
@@ -29,6 +26,9 @@ final class AzurermServicebusNamespaceCustomerManagedKey extends Resource {
            'namespace_id': namespaceId,
          },
        );
+
+  static const String tfType =
+      'azurerm_servicebus_namespace_customer_managed_key';
 
   @override
   Set<String> get sensitiveFields =>

@@ -21,8 +21,6 @@ extension type const Ec2InstanceState._(TfArg<String> _)
 
 /// Factory wrapper for `aws_ec2_instance_state`.
 final class AwsEc2InstanceState extends Resource {
-  static const String tfType = 'aws_ec2_instance_state';
-
   AwsEc2InstanceState(
     super.localName, {
     TfArg<bool>? force,
@@ -42,6 +40,8 @@ final class AwsEc2InstanceState extends Resource {
            'state': state,
          },
        );
+
+  static const String tfType = 'aws_ec2_instance_state';
 
   @override
   Set<String> get sensitiveFields => _awsEc2InstanceStateSensitive;

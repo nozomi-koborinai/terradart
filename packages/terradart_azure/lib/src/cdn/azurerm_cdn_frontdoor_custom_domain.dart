@@ -193,8 +193,6 @@ extension type const CdnFrontdoorCustomDomainTls13._(TfArg<String> _)
 ///
 /// Manages a Front Door (standard/premium) Custom Domain.
 final class AzurermCdnFrontdoorCustomDomain extends Resource {
-  static const String tfType = 'azurerm_cdn_frontdoor_custom_domain';
-
   AzurermCdnFrontdoorCustomDomain(
     super.localName, {
     required TfArg<String> cdnFrontdoorProfileId,
@@ -216,6 +214,8 @@ final class AzurermCdnFrontdoorCustomDomain extends Resource {
            'tls': TfArg.literal(tls.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_cdn_frontdoor_custom_domain';
 
   @override
   Set<String> get sensitiveFields => _azurermCdnFrontdoorCustomDomainSensitive;

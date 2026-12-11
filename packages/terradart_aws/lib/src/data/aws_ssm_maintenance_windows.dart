@@ -28,8 +28,6 @@ final class DataSsmMaintenanceWindowsFilter {
 
 /// Factory wrapper for `aws_ssm_maintenance_windows`.
 final class DataAwsSsmMaintenanceWindows extends Data {
-  static const String tfType = 'aws_ssm_maintenance_windows';
-
   DataAwsSsmMaintenanceWindows(
     super.localName, {
     TfArg<String>? region,
@@ -45,6 +43,8 @@ final class DataAwsSsmMaintenanceWindows extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_ssm_maintenance_windows';
 
   @override
   Set<String> get sensitiveFields => _awsSsmMaintenanceWindowsSensitive;

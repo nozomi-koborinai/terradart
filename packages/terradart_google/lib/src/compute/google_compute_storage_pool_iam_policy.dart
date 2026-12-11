@@ -15,8 +15,6 @@ const Set<String> _googleComputeStoragePoolIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy, overwriting grants made
 /// outside Terraform. Prefer [GoogleComputeStoragePoolIamMember] for single-principal grants.
 final class GoogleComputeStoragePoolIamPolicy extends Resource {
-  static const String tfType = 'google_compute_storage_pool_iam_policy';
-
   GoogleComputeStoragePoolIamPolicy(
     super.localName, {
     required RefTo<GoogleComputeStoragePool> storagePool,
@@ -36,6 +34,8 @@ final class GoogleComputeStoragePoolIamPolicy extends Resource {
            'project': ?(project ?? storagePool.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_compute_storage_pool_iam_policy';
 
   @override
   Set<String> get sensitiveFields =>

@@ -335,8 +335,6 @@ final class VirtualMachineRunCommandScriptUriManagedIdentityObjectId
 
 /// Factory wrapper for `azurerm_virtual_machine_run_command`.
 final class AzurermVirtualMachineRunCommand extends Resource {
-  static const String tfType = 'azurerm_virtual_machine_run_command';
-
   AzurermVirtualMachineRunCommand(
     super.localName, {
     TfArg<String>? errorBlobUri,
@@ -387,6 +385,8 @@ final class AzurermVirtualMachineRunCommand extends Resource {
            'source': TfArg.literal(source.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_virtual_machine_run_command';
 
   @override
   Set<String> get sensitiveFields => _azurermVirtualMachineRunCommandSensitive;

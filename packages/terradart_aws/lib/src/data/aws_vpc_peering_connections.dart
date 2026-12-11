@@ -28,8 +28,6 @@ final class DataVpcPeeringConnectionsFilter {
 
 /// Factory wrapper for `aws_vpc_peering_connections`.
 final class DataAwsVpcPeeringConnections extends Data {
-  static const String tfType = 'aws_vpc_peering_connections';
-
   DataAwsVpcPeeringConnections(
     super.localName, {
     TfArg<String>? region,
@@ -47,6 +45,8 @@ final class DataAwsVpcPeeringConnections extends Data {
              'filter': TfArg.literal([for (final e in filter) e.encode()]),
          },
        );
+
+  static const String tfType = 'aws_vpc_peering_connections';
 
   @override
   Set<String> get sensitiveFields => _awsVpcPeeringConnectionsSensitive;

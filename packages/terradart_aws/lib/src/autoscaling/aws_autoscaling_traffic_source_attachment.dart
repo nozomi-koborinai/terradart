@@ -28,8 +28,6 @@ final class AutoscalingTrafficSourceAttachmentTrafficSource {
 
 /// Factory wrapper for `aws_autoscaling_traffic_source_attachment`.
 final class AwsAutoscalingTrafficSourceAttachment extends Resource {
-  static const String tfType = 'aws_autoscaling_traffic_source_attachment';
-
   AwsAutoscalingTrafficSourceAttachment(
     super.localName, {
     required TfArg<String> autoscalingGroupName,
@@ -48,6 +46,8 @@ final class AwsAutoscalingTrafficSourceAttachment extends Resource {
              'traffic_source': TfArg.literal(trafficSource.encode()),
          },
        );
+
+  static const String tfType = 'aws_autoscaling_traffic_source_attachment';
 
   @override
   Set<String> get sensitiveFields =>

@@ -27,8 +27,6 @@ final class HealthcareDatasetEncryptionSpec {
 /// A Healthcare `Dataset` is a toplevel logical grouping of `dicomStores`,
 /// `fhirStores` and `hl7V2Stores`.
 final class GoogleHealthcareDataset extends Resource {
-  static const String tfType = 'google_healthcare_dataset';
-
   GoogleHealthcareDataset(
     super.localName, {
     required TfArg<String> name,
@@ -51,6 +49,8 @@ final class GoogleHealthcareDataset extends Resource {
              'encryption_spec': TfArg.literal(encryptionSpec.encode()),
          },
        );
+
+  static const String tfType = 'google_healthcare_dataset';
 
   @override
   Set<String> get sensitiveFields => _googleHealthcareDatasetSensitive;

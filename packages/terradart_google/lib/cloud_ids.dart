@@ -5,5 +5,6 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/cloud_ids/google_cloud_ids_endpoint.dart'
     show CloudIdsEndpointSeverity, GoogleCloudIdsEndpoint;

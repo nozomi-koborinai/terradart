@@ -136,8 +136,6 @@ final class ApigeeOrganizationProperty {
 /// );
 /// ```
 final class GoogleApigeeOrganization extends Resource {
-  static const String tfType = 'google_apigee_organization';
-
   GoogleApigeeOrganization(
     super.localName, {
     required TfArg<String> projectId,
@@ -182,6 +180,8 @@ final class GoogleApigeeOrganization extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType = 'google_apigee_organization';
 
   @override
   Set<String> get sensitiveFields => _googleApigeeOrganizationSensitive;

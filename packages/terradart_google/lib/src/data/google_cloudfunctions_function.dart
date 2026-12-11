@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../cloudfunctions/google_cloudfunctions_function.dart';
 
 /// Sensitive field paths for `google_cloudfunctions_function`.
@@ -11,8 +12,6 @@ const Set<String> _googleCloudfunctionsFunctionSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleCloudfunctionsFunction extends Data {
-  static const String tfType = 'google_cloudfunctions_function';
-
   DataGoogleCloudfunctionsFunction(
     super.localName, {
     required TfArg<String> name,
@@ -26,13 +25,15 @@ final class DataGoogleCloudfunctionsFunction extends Data {
          argMap: {'name': name, 'project': ?project, 'region': ?region},
        );
 
+  static const String tfType = 'google_cloudfunctions_function';
+
   @override
   Set<String> get sensitiveFields => _googleCloudfunctionsFunctionSensitive;
 
   /// A reference to the `google_cloudfunctions_function` this data source reads, for
   /// arguments typed `RefTo<GoogleCloudfunctionsFunction>`.
   RefTo<GoogleCloudfunctionsFunction> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<GoogleCloudfunctionsFunction>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

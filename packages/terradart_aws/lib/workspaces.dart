@@ -4,6 +4,7 @@
 library;
 
 export 'package:terradart_core/terradart_core.dart';
+
 export 'src/data/aws_workspaces_bundle.dart' show DataAwsWorkspacesBundle;
 export 'src/data/aws_workspaces_directory.dart' show DataAwsWorkspacesDirectory;
 export 'src/data/aws_workspaces_image.dart' show DataAwsWorkspacesImage;

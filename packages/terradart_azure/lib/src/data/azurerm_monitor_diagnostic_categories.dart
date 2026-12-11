@@ -10,8 +10,6 @@ const Set<String> _azurermMonitorDiagnosticCategoriesSensitive = <String>{};
 /// Use this data source to access information about the Monitor Diagnostics
 /// Categories supported by an existing Resource.
 final class DataAzurermMonitorDiagnosticCategories extends Data {
-  static const String tfType = 'azurerm_monitor_diagnostic_categories';
-
   DataAzurermMonitorDiagnosticCategories(
     super.localName, {
     required TfArg<String> resourceId,
@@ -19,6 +17,8 @@ final class DataAzurermMonitorDiagnosticCategories extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'resource_id': resourceId});
+
+  static const String tfType = 'azurerm_monitor_diagnostic_categories';
 
   @override
   Set<String> get sensitiveFields =>

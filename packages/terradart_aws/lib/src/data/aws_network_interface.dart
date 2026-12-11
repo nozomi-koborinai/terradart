@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+
 import '../ec2/aws_network_interface.dart';
 
 /// Sensitive field paths for `aws_network_interface`.
@@ -26,8 +27,6 @@ final class DataNetworkInterfaceFilter {
 
 /// Factory wrapper for `aws_network_interface`.
 final class DataAwsNetworkInterface extends Data {
-  static const String tfType = 'aws_network_interface';
-
   DataAwsNetworkInterface(
     super.localName, {
     TfArg<String>? region,
@@ -46,13 +45,14 @@ final class DataAwsNetworkInterface extends Data {
          },
        );
 
+  static const String tfType = 'aws_network_interface';
+
   @override
   Set<String> get sensitiveFields => _awsNetworkInterfaceSensitive;
 
   /// A reference to the `aws_network_interface` this data source reads, for
   /// arguments typed `RefTo<AwsNetworkInterface>`.
-  RefTo<AwsNetworkInterface> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+  RefTo<AwsNetworkInterface> get ref => refAs<AwsNetworkInterface>();
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');

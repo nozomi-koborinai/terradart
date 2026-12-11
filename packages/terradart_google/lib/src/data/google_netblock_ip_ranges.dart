@@ -10,8 +10,6 @@ const Set<String> _googleNetblockIpRangesSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleNetblockIpRanges extends Data {
-  static const String tfType = 'google_netblock_ip_ranges';
-
   DataGoogleNetblockIpRanges(
     super.localName, {
     TfArg<String>? rangeType,
@@ -19,6 +17,8 @@ final class DataGoogleNetblockIpRanges extends Data {
     super.provider,
     super.timeouts,
   }) : super(terraformType: tfType, argMap: {'range_type': ?rangeType});
+
+  static const String tfType = 'google_netblock_ip_ranges';
 
   @override
   Set<String> get sensitiveFields => _googleNetblockIpRangesSensitive;

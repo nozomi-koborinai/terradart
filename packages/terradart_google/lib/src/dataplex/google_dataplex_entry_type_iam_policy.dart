@@ -15,8 +15,6 @@ const Set<String> _googleDataplexEntryTypeIamPolicySensitive = <String>{};
 /// `policy_data` replaces the entire IAM policy. Prefer
 /// [GoogleDataplexEntryTypeIamMember] for single-principal grants.
 final class GoogleDataplexEntryTypeIamPolicy extends Resource {
-  static const String tfType = 'google_dataplex_entry_type_iam_policy';
-
   GoogleDataplexEntryTypeIamPolicy(
     super.localName, {
     required RefTo<GoogleDataplexEntryType> entryType,
@@ -36,6 +34,8 @@ final class GoogleDataplexEntryTypeIamPolicy extends Resource {
            'project': ?(project ?? entryType.alsoAs('project')),
          },
        );
+
+  static const String tfType = 'google_dataplex_entry_type_iam_policy';
 
   @override
   Set<String> get sensitiveFields => _googleDataplexEntryTypeIamPolicySensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsSsoadminRegionSensitive = <String>{};
 
 /// Factory wrapper for `aws_ssoadmin_region`.
 final class AwsSsoadminRegion extends Resource {
-  static const String tfType = 'aws_ssoadmin_region';
-
   AwsSsoadminRegion(
     super.localName, {
     required TfArg<String> instanceArn,
@@ -26,6 +24,8 @@ final class AwsSsoadminRegion extends Resource {
            'region_name': regionName,
          },
        );
+
+  static const String tfType = 'aws_ssoadmin_region';
 
   @override
   Set<String> get sensitiveFields => _awsSsoadminRegionSensitive;

@@ -10,8 +10,6 @@ const Set<String> _googleComputeInterconnectLocationSensitive = <String>{};
 /// Read-only data source on the apply-excluded leftover path
 /// (synth + `terraform validate` only). Do not apply.
 final class DataGoogleComputeInterconnectLocation extends Data {
-  static const String tfType = 'google_compute_interconnect_location';
-
   DataGoogleComputeInterconnectLocation(
     super.localName, {
     required TfArg<String> name,
@@ -23,6 +21,8 @@ final class DataGoogleComputeInterconnectLocation extends Data {
          terraformType: tfType,
          argMap: {'name': name, 'project': ?project},
        );
+
+  static const String tfType = 'google_compute_interconnect_location';
 
   @override
   Set<String> get sensitiveFields =>

@@ -115,9 +115,6 @@ extension type const KeyVaultManagedHardwareSecurityModuleKeyType._(
 
 /// Factory wrapper for `azurerm_key_vault_managed_hardware_security_module_key`.
 final class AzurermKeyVaultManagedHardwareSecurityModuleKey extends Resource {
-  static const String tfType =
-      'azurerm_key_vault_managed_hardware_security_module_key';
-
   AzurermKeyVaultManagedHardwareSecurityModuleKey(
     super.localName, {
     KeyVaultManagedHardwareSecurityModuleKeyCurve? curve,
@@ -147,6 +144,9 @@ final class AzurermKeyVaultManagedHardwareSecurityModuleKey extends Resource {
            'tags': ?tags,
          },
        );
+
+  static const String tfType =
+      'azurerm_key_vault_managed_hardware_security_module_key';
 
   @override
   Set<String> get sensitiveFields =>

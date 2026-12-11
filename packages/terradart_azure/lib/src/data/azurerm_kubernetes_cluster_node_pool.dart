@@ -1,6 +1,7 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
+
 import '../kubernetes/azurerm_kubernetes_cluster_node_pool.dart';
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
@@ -12,8 +13,6 @@ const Set<String> _azurermKubernetesClusterNodePoolSensitive = <String>{};
 /// Use this data source to access information about an existing Kubernetes
 /// Cluster Node Pool.
 final class DataAzurermKubernetesClusterNodePool extends Data {
-  static const String tfType = 'azurerm_kubernetes_cluster_node_pool';
-
   DataAzurermKubernetesClusterNodePool(
     super.localName, {
     required TfArg<String> kubernetesClusterName,
@@ -31,13 +30,15 @@ final class DataAzurermKubernetesClusterNodePool extends Data {
          },
        );
 
+  static const String tfType = 'azurerm_kubernetes_cluster_node_pool';
+
   @override
   Set<String> get sensitiveFields => _azurermKubernetesClusterNodePoolSensitive;
 
   /// A reference to the `azurerm_kubernetes_cluster_node_pool` this data source reads, for
   /// arguments typed `RefTo<AzurermKubernetesClusterNodePool>`.
   RefTo<AzurermKubernetesClusterNodePool> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<AzurermKubernetesClusterNodePool>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

@@ -2,8 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
-import '../connectivity/cloudflare_connectivity_directory_service.dart';
+
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../connectivity/cloudflare_connectivity_directory_service.dart';
 
 /// Sensitive field paths for `cloudflare_connectivity_directory_service`.
 const Set<String> _cloudflareConnectivityDirectoryServiceSensitive = <String>{};
@@ -52,8 +53,6 @@ extension type const DataConnectivityDirectoryServiceFilterType._(
 /// - `Connectivity Directory Admin` - `Connectivity Directory Bind` -
 /// `Connectivity Directory Read`
 final class DataCloudflareConnectivityDirectoryService extends Data {
-  static const String tfType = 'cloudflare_connectivity_directory_service';
-
   DataCloudflareConnectivityDirectoryService(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
@@ -71,6 +70,8 @@ final class DataCloudflareConnectivityDirectoryService extends Data {
          },
        );
 
+  static const String tfType = 'cloudflare_connectivity_directory_service';
+
   @override
   Set<String> get sensitiveFields =>
       _cloudflareConnectivityDirectoryServiceSensitive;
@@ -78,7 +79,7 @@ final class DataCloudflareConnectivityDirectoryService extends Data {
   /// A reference to the `cloudflare_connectivity_directory_service` this data source reads, for
   /// arguments typed `RefTo<CloudflareConnectivityDirectoryService>`.
   RefTo<CloudflareConnectivityDirectoryService> get ref =>
-      RefTo.read(this); // ignore: invalid_use_of_internal_member
+      refAs<CloudflareConnectivityDirectoryService>();
 
   /// Reference to `name` attribute.
   TfRef<String> get name => TfRef.attribute<String>(this, 'name');

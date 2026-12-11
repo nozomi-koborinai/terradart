@@ -7,8 +7,6 @@ const Set<String> _awsEcrPullTimeUpdateExclusionSensitive = <String>{};
 
 /// Factory wrapper for `aws_ecr_pull_time_update_exclusion`.
 final class AwsEcrPullTimeUpdateExclusion extends Resource {
-  static const String tfType = 'aws_ecr_pull_time_update_exclusion';
-
   AwsEcrPullTimeUpdateExclusion(
     super.localName, {
     required TfArg<String> principalArn,
@@ -21,6 +19,8 @@ final class AwsEcrPullTimeUpdateExclusion extends Resource {
          terraformType: tfType,
          argMap: {'principal_arn': principalArn, 'region': ?region},
        );
+
+  static const String tfType = 'aws_ecr_pull_time_update_exclusion';
 
   @override
   Set<String> get sensitiveFields => _awsEcrPullTimeUpdateExclusionSensitive;

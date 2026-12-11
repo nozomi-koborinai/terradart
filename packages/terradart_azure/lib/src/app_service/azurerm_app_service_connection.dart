@@ -160,8 +160,6 @@ final class AppServiceConnectionSecretStore {
 
 /// Factory wrapper for `azurerm_app_service_connection`.
 final class AzurermAppServiceConnection extends Resource {
-  static const String tfType = 'azurerm_app_service_connection';
-
   AzurermAppServiceConnection(
     super.localName, {
     required TfArg<String> appServiceId,
@@ -188,6 +186,8 @@ final class AzurermAppServiceConnection extends Resource {
              'secret_store': TfArg.literal(secretStore.encode()),
          },
        );
+
+  static const String tfType = 'azurerm_app_service_connection';
 
   @override
   Set<String> get sensitiveFields => _azurermAppServiceConnectionSensitive;

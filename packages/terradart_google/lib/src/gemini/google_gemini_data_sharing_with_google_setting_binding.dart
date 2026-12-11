@@ -39,9 +39,6 @@ const Set<String> _googleGeminiDataSharingWithGoogleSettingBindingSensitive =
 /// );
 /// ```
 final class GoogleGeminiDataSharingWithGoogleSettingBinding extends Resource {
-  static const String tfType =
-      'google_gemini_data_sharing_with_google_setting_binding';
-
   GoogleGeminiDataSharingWithGoogleSettingBinding(
     super.localName, {
     required RefTo<GoogleGeminiDataSharingWithGoogleSetting>
@@ -71,6 +68,9 @@ final class GoogleGeminiDataSharingWithGoogleSettingBinding extends Resource {
            'deletion_policy': ?deletionPolicy,
          },
        );
+
+  static const String tfType =
+      'google_gemini_data_sharing_with_google_setting_binding';
 
   @override
   Set<String> get sensitiveFields =>

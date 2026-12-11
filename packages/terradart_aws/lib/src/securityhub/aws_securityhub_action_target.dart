@@ -7,8 +7,6 @@ const Set<String> _awsSecurityhubActionTargetSensitive = <String>{};
 
 /// Factory wrapper for `aws_securityhub_action_target`.
 final class AwsSecurityhubActionTarget extends Resource {
-  static const String tfType = 'aws_securityhub_action_target';
-
   AwsSecurityhubActionTarget(
     super.localName, {
     required TfArg<String> description,
@@ -28,6 +26,8 @@ final class AwsSecurityhubActionTarget extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_securityhub_action_target';
 
   @override
   Set<String> get sensitiveFields => _awsSecurityhubActionTargetSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsIotEventConfigurationsSensitive = <String>{};
 
 /// Factory wrapper for `aws_iot_event_configurations`.
 final class AwsIotEventConfigurations extends Resource {
-  static const String tfType = 'aws_iot_event_configurations';
-
   AwsIotEventConfigurations(
     super.localName, {
     required TfArg<Map<String, bool>> eventConfigurations,
@@ -24,6 +22,8 @@ final class AwsIotEventConfigurations extends Resource {
            'region': ?region,
          },
        );
+
+  static const String tfType = 'aws_iot_event_configurations';
 
   @override
   Set<String> get sensitiveFields => _awsIotEventConfigurationsSensitive;

@@ -7,8 +7,6 @@ const Set<String> _awsSesActiveReceiptRuleSetSensitive = <String>{};
 
 /// Factory wrapper for `aws_ses_active_receipt_rule_set`.
 final class AwsSesActiveReceiptRuleSet extends Resource {
-  static const String tfType = 'aws_ses_active_receipt_rule_set';
-
   AwsSesActiveReceiptRuleSet(
     super.localName, {
     TfArg<String>? region,
@@ -21,6 +19,8 @@ final class AwsSesActiveReceiptRuleSet extends Resource {
          terraformType: tfType,
          argMap: {'region': ?region, 'rule_set_name': ruleSetName},
        );
+
+  static const String tfType = 'aws_ses_active_receipt_rule_set';
 
   @override
   Set<String> get sensitiveFields => _awsSesActiveReceiptRuleSetSensitive;
