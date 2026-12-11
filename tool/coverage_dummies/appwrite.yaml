@@ -29,6 +29,9 @@ runtime: 'node-22'
 schedule: '0 3 * * *'
 services: ['databases']
 
+AppwriteAnalyticsAnnotation.date:
+  value: '2024-01-01T00:00:00Z'
+  why: 'appwrite_analytics_annotation.analytics_annotation.date rejected leftover: Expected an RFC 3339 timestamp, such as 2030-01-01T00:00:00Z, got "leftover". (family rfc3339)'
 AppwriteAuthUserTarget.identifier:
   value: 'leftover@example.com'
   why: 'appwrite_auth_user_target.auth_user_target.identifier rejected leftover: email targets take an email address, got "leftover".'
@@ -62,9 +65,15 @@ AppwriteProjectPlatform.hostname:
 AppwriteProjectPlatform.type:
   value: 'web'
   why: 'appwrite_project_platform.project_platform.type rejected leftover: Attribute type value must be one of: ["web" "android" "apple" "linux" "windows"], got: "leftover" (family one-of)'
+AppwriteProjectPrefs.prefs:
+  value: '{}'
+  why: 'appwrite_project_prefs.project_prefs.prefs rejected leftover: prefs must be a JSON object, such as the output of jsonencode({...}), but invalid character ''l'' looking for beginning of value. (family json-object)'
 AppwriteWafRule.type:
   value: 'bypass'
   why: 'appwrite_waf_rule.waf_rule.type rejected leftover: Attribute type value must be one of: ["bypass" "challenge" "deny" "rateLimit" "redirect"], got: "leftover" (family one-of)'
 DataAppwriteDomain.domain:
   value: 'leftover.example.com'
   why: 'data.appwrite_domain.domain: Exactly one of these attributes must be configured: [id,domain]'
+DataAppwriteProxyRule.domain:
+  value: 'leftover.example.com'
+  why: 'data.appwrite_proxy_rule.proxy_rule: Exactly one of these attributes must be configured: [id,domain]'
