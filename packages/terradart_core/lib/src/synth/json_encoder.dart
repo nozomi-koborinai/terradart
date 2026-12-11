@@ -1,10 +1,10 @@
-import 'package:terradart_core/src/backends.dart';
-import 'package:terradart_core/src/lifecycle.dart';
-import 'package:terradart_core/src/module_call.dart';
-import 'package:terradart_core/src/resource.dart';
-import 'package:terradart_core/src/stack.dart';
-import 'package:terradart_core/src/synth/synth_issue.dart';
-import 'package:terradart_core/src/tf_arg.dart';
+import '../backends.dart';
+import '../lifecycle.dart';
+import '../module_call.dart';
+import '../resource.dart';
+import '../stack.dart';
+import 'synth_issue.dart';
+import '../tf_arg.dart';
 
 /// Synth-time JSON encoder: builds the JSON structure for `main.tf.json`.
 ///

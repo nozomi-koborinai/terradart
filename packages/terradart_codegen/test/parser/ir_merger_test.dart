@@ -110,7 +110,7 @@ void main() {
   }}}
 }}}
 ''');
-        final empty = const MmResourceOverrides(fieldOverrides: {});
+        const empty = MmResourceOverrides(fieldOverrides: {});
         final merged = const IrMerger().merge(
           base: base,
           overrides: {'google_secret_manager_secret_version': empty},

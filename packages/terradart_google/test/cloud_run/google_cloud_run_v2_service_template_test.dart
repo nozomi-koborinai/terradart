@@ -3,12 +3,12 @@ import 'package:test/test.dart';
 
 void main() {
   group('CloudRunV2ServiceTemplate.workloadIdentityConfig', () {
-    final container = const CloudRunV2ServiceContainers(image: .literal('img'));
+    const container = CloudRunV2ServiceContainers(image: .literal('img'));
 
     test('encodes a single workload_identity_config block', () {
-      final template = CloudRunV2ServiceTemplate(
+      const template = CloudRunV2ServiceTemplate(
         containers: [container],
-        workloadIdentityConfig: const CloudRunV2ServiceWorkloadIdentityConfig(
+        workloadIdentityConfig: CloudRunV2ServiceWorkloadIdentityConfig(
           identity: .literal('spiffe://example'),
           identityCertificateEnabled: .literal(true),
           identityType: .workloadIdentity,
@@ -22,7 +22,7 @@ void main() {
     });
 
     test('is omitted when unset', () {
-      final template = CloudRunV2ServiceTemplate(containers: [container]);
+      const template = CloudRunV2ServiceTemplate(containers: [container]);
       expect(template.encode(), isNot(contains('workload_identity_config')));
     });
   });

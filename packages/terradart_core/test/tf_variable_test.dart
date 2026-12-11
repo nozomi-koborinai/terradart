@@ -197,10 +197,10 @@ void main() {
     });
 
     test('an optional object attribute writes a default only when given', () {
-      final omitted = TfType.optional(TfType.string) as TfOptionalType;
-      final explicitNull =
+      const omitted = TfType.optional(TfType.string) as TfOptionalType;
+      const explicitNull =
           TfType.optional(TfType.string, null) as TfOptionalType;
-      final value = TfType.optional(TfType.string, 'x') as TfOptionalType;
+      const value = TfType.optional(TfType.string, 'x') as TfOptionalType;
       expect(
         [omitted, explicitNull, value].map((t) => (t.hasDefault, t.expression)),
         [
@@ -225,19 +225,22 @@ void main() {
         String optional(TfType type, Object? value) =>
             TfType.optional(type, value).expression;
         expect(
-          optional(.map(.string), {'env': 'prod', 'team': 'core'}),
+          optional(const .map(.string), {'env': 'prod', 'team': 'core'}),
           'optional(map(string), { "env" = "prod", "team" = "core" })',
         );
         expect(
-          optional(.map(.string), <String, String>{}),
+          optional(const .map(.string), <String, String>{}),
           'optional(map(string), {})',
         );
         expect(
-          optional(.object({'a': .string, 'b': .number}), {'a': 'x', 'b': 1}),
+          optional(const .object({'a': .string, 'b': .number}), {
+            'a': 'x',
+            'b': 1,
+          }),
           'optional(object({ a = string, b = number }), { "a" = "x", "b" = 1 })',
         );
         expect(
-          optional(.map(.list(.map(.bool))), {
+          optional(const .map(.list(.map(.bool))), {
             'k': [
               {'on': true},
             ],
@@ -245,20 +248,23 @@ void main() {
           'optional(map(list(map(bool))), { "k" = [{ "on" = true }] })',
         );
         expect(
-          optional(.map(.string), {'my-key': 'v'}),
+          optional(const .map(.string), {'my-key': 'v'}),
           'optional(map(string), { "my-key" = "v" })',
         );
         expect(
-          optional(.list(.string), ['a']),
+          optional(const .list(.string), ['a']),
           'optional(list(string), ["a"])',
         );
-        expect(optional(.set(.string), {'x'}), 'optional(set(string), ["x"])');
+        expect(
+          optional(const .set(.string), {'x'}),
+          'optional(set(string), ["x"])',
+        );
       },
     );
 
     test('an optional default string is text, never a template', () {
       String optional(Object? value) =>
-          TfType.optional(TfType.map(TfType.string), value).expression;
+          TfType.optional(const TfType.map(TfType.string), value).expression;
       expect(
         optional({r'${k}': r'${v} %{x} $${y}'}),
         r'optional(map(string), { "$${k}" = "$${v} %%{x} $$${y}" })',
@@ -393,7 +399,7 @@ void main() {
       stack.add(
         FakePubsubTopic(
           'orders',
-          argMap: {'name': TfArg.literal('orders'), ...topicArgs},
+          argMap: {'name': const TfArg.literal('orders'), ...topicArgs},
         ),
       );
       return stack;
@@ -469,7 +475,7 @@ void main() {
         () => stackWith(
           topicArgs: {
             'labels': TfArg.literal({
-              'env': TfArg.literal('prod'),
+              'env': const TfArg.literal('prod'),
               'token': TfArg.variable<String>('api_token'),
             }),
           },
@@ -538,8 +544,11 @@ void main() {
         },
       )..externalVariable<String>('b');
       final json = stack.synth().tfJson;
+      final topics =
+          (json['resource'] as Map<String, dynamic>)['google_pubsub_topic']
+              as Map<String, dynamic>;
       expect(
-        (json['resource'] as Map)['google_pubsub_topic']['orders']['labels'],
+        (topics['orders'] as Map<String, dynamic>)['labels'],
         equals(r'${var.a}-${lower(var.b)}'),
       );
     });

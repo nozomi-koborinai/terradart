@@ -90,10 +90,11 @@ void main() {
 
       final result = StackSynth.synth(stack);
 
-      final auditBlock =
+      final topics =
           (result.tfJson['resource']
-                  as Map<String, dynamic>)['google_pubsub_topic']['audit']
+                  as Map<String, dynamic>)['google_pubsub_topic']
               as Map<String, dynamic>;
+      final auditBlock = topics['audit'] as Map<String, dynamic>;
       final lifecycle = auditBlock['lifecycle'] as Map<String, dynamic>;
       expect(
         lifecycle['replace_triggered_by'],

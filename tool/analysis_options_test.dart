@@ -14,6 +14,28 @@ const _requiredStrictModes = [
   'strict-raw-types',
 ];
 
+const _packageRequiredErrors = [
+  'dead_code',
+  'invalid_use_of_internal_member',
+  'unused_import',
+  'unused_local_variable',
+];
+
+const _packageRequiredLints = [
+  'always_declare_return_types',
+  'avoid_dynamic_calls',
+  'avoid_print',
+  'prefer_const_constructors',
+  'prefer_const_constructors_in_immutables',
+  'prefer_const_declarations',
+  'prefer_final_locals',
+  'prefer_relative_imports',
+  'require_trailing_commas',
+  'unawaited_futures',
+  'unnecessary_ignore',
+  'use_super_parameters',
+];
+
 const _exampleRequiredErrors = [
   'unused_import',
   'unused_local_variable',
@@ -136,6 +158,63 @@ List<String> _childAnalysisOptionsViolations(
           }
         }
       }
+    }
+  }
+  return violations;
+}
+
+/// Violations in `packages/*/analysis_options.yaml`.
+///
+/// Every workspace package under `packages/` must include the shared
+/// `packages/analysis_options.yaml` rather than copying settings or falling
+/// back to a bare `package:lints/recommended.yaml`, and must not weaken its
+/// strict modes, error promotions, or required lint rules.
+List<String> workspacePackageAnalysisOptionsViolations(
+  Map<String, String> optionsByPackage,
+) => _childAnalysisOptionsViolations(
+  {
+    for (final MapEntry(:key, :value) in optionsByPackage.entries)
+      key: (content: value, expectedInclude: '../analysis_options.yaml'),
+  },
+  requiredErrors: _packageRequiredErrors,
+  requiredLints: _packageRequiredLints,
+);
+
+/// Violations in `packages/*/.pubignore` for packages whose
+/// `analysis_options.yaml` includes `../analysis_options.yaml`.
+///
+/// Published pub.dev tarballs cannot resolve a relative include outside the
+/// package root, so each package must exclude `/analysis_options.yaml` via
+/// `.pubignore` to keep standalone `dart analyze` / `pana` clean.
+List<String> packagePubignoreViolations(
+  Map<String, String?> pubignoreByPackage,
+) {
+  final violations = <String>[];
+  for (final MapEntry(key: pkg, value: content) in pubignoreByPackage.entries) {
+    if (content == null) {
+      violations.add(
+        '$pkg: missing .pubignore excluding `/analysis_options.yaml` '
+        '(required because analysis_options.yaml includes '
+        '../analysis_options.yaml)',
+      );
+      continue;
+    }
+    var ignored = false;
+    for (final rawLine in content.split('\n')) {
+      final line = rawLine.trim();
+      if (line.isEmpty || line.startsWith('#')) continue;
+      if (line == '/analysis_options.yaml' || line == 'analysis_options.yaml') {
+        ignored = true;
+      } else if (line == '!/analysis_options.yaml' ||
+          line == '!analysis_options.yaml') {
+        ignored = false;
+      }
+    }
+    if (!ignored) {
+      violations.add(
+        '$pkg: .pubignore must exclude `/analysis_options.yaml` so published '
+        'tarballs do not ship a relative include outside the package root',
+      );
     }
   }
   return violations;
@@ -264,26 +343,121 @@ analyzer:
     },
   );
 
-  test(
-    'every workspace package enables strict modes with no error ignores',
-    () {
-      final packageDirs =
-          Directory('packages')
-              .listSync()
-              .whereType<Directory>()
-              .where((d) => File('${d.path}/pubspec.yaml').existsSync())
-              .toList()
-            ..sort((a, b) => a.path.compareTo(b.path));
-      final optionsByPackage = <String, String>{};
-      for (final dir in packageDirs) {
-        final name = dir.uri.pathSegments.where((s) => s.isNotEmpty).last;
-        final file = File('${dir.path}/analysis_options.yaml');
-        expect(file.existsSync(), isTrue, reason: '${file.path} missing');
-        optionsByPackage[name] = file.readAsStringSync();
-      }
-      expect(packageAnalysisOptionsViolations(optionsByPackage), isEmpty);
-    },
-  );
+  test('workspacePackageAnalysisOptionsViolations catches missing include and '
+      'weakened settings', () {
+    final violations = workspacePackageAnalysisOptionsViolations({
+      'bare_pkg': 'include: package:lints/recommended.yaml\n',
+      'weakened_pkg': '''
+include: ../analysis_options.yaml
+analyzer:
+  language:
+    strict-casts: false
+  errors:
+    dead_code: ignore
+    invalid_use_of_internal_member: warning
+linter:
+  rules:
+    unawaited_futures: false
+''',
+      'good_minimal': 'include: ../analysis_options.yaml\n',
+      'good_with_delta': '''
+include: ../analysis_options.yaml
+analyzer:
+  exclude:
+    - 'test/golden/**'
+linter:
+  rules:
+    - sort_constructors_first
+''',
+    });
+    expect(violations, hasLength(5));
+    expect(violations[0], contains('bare_pkg'));
+    expect(violations[0], contains('../analysis_options.yaml'));
+    expect(violations[1], contains('strict-casts'));
+    expect(violations[2], contains('dead_code: ignore'));
+    expect(
+      violations[3],
+      contains('invalid_use_of_internal_member must remain error'),
+    );
+    expect(violations[4], contains('unawaited_futures'));
+  });
+
+  test('packagePubignoreViolations catches missing, incomplete, and negated '
+      'entries', () {
+    final violations = packagePubignoreViolations({
+      'missing_pkg': null,
+      'comment_only_pkg': '# /analysis_options.yaml\n.dart_tool/\n',
+      'negated_pkg': '/analysis_options.yaml\n!/analysis_options.yaml\n',
+      'good_pkg': '/analysis_options.yaml\n',
+    });
+    expect(violations, hasLength(3));
+    expect(violations[0], contains('missing_pkg'));
+    expect(violations[1], contains('comment_only_pkg'));
+    expect(violations[2], contains('negated_pkg'));
+  });
+
+  test('packages/analysis_options.yaml defines shared strict config and every '
+      'workspace package includes it and excludes it from .pubignore', () {
+    final sharedFile = File('packages/analysis_options.yaml');
+    expect(
+      sharedFile.existsSync(),
+      isTrue,
+      reason: 'packages/analysis_options.yaml missing',
+    );
+    final sharedContent = sharedFile.readAsStringSync();
+    expect(
+      packageAnalysisOptionsViolations({
+        'packages/analysis_options.yaml': sharedContent,
+      }),
+      isEmpty,
+    );
+    final sharedDoc = loadYaml(sharedContent) as YamlMap;
+    expect(sharedDoc['include'], 'package:lints/recommended.yaml');
+    final errors = (sharedDoc['analyzer'] as YamlMap)['errors'] as YamlMap?;
+    for (final code in _packageRequiredErrors) {
+      expect(
+        errors?[code],
+        'error',
+        reason:
+            'packages/analysis_options.yaml: analyzer.errors.$code must be error',
+      );
+    }
+    for (final rule in _packageRequiredLints) {
+      expect(
+        hasLinterRule(sharedContent, rule),
+        isTrue,
+        reason:
+            'packages/analysis_options.yaml: linter.rules must enable $rule',
+      );
+    }
+
+    final packageDirs =
+        Directory('packages')
+            .listSync()
+            .whereType<Directory>()
+            .where((d) => File('${d.path}/pubspec.yaml').existsSync())
+            .toList()
+          ..sort((a, b) => a.path.compareTo(b.path));
+    expect(packageDirs, isNotEmpty);
+
+    final optionsByPackage = <String, String>{};
+    final pubignoreByPackage = <String, String?>{};
+    for (final dir in packageDirs) {
+      final name = dir.uri.pathSegments.where((s) => s.isNotEmpty).last;
+      final file = File('${dir.path}/analysis_options.yaml');
+      expect(file.existsSync(), isTrue, reason: '${file.path} missing');
+      optionsByPackage[name] = file.readAsStringSync();
+      final pubignore = File('${dir.path}/.pubignore');
+      pubignoreByPackage[name] = pubignore.existsSync()
+          ? pubignore.readAsStringSync()
+          : null;
+    }
+    expect(
+      workspacePackageAnalysisOptionsViolations(optionsByPackage),
+      isEmpty,
+    );
+    expect(packagePubignoreViolations(pubignoreByPackage), isEmpty);
+  });
 
   test('tool/analysis_options.yaml includes root and disables avoid_print', () {
     final file = File('tool/analysis_options.yaml');
@@ -381,8 +555,8 @@ linter:
     expect(violations[1], contains('b/analysis_options.yaml'));
   });
 
-  test('root, every workspace package, and provider package examples enable '
-      'unnecessary_ignore, and provider packages enable '
+  test('root, shared packages config, and provider package examples enable '
+      'unnecessary_ignore, and provider packages inherit '
       'prefer_relative_imports', () {
     final laneOutputDirs = {
       for (final lane in parseWrapLanes(File(providersPath).readAsStringSync()))
@@ -396,23 +570,25 @@ linter:
             .toList()
           ..sort((a, b) => a.path.compareTo(b.path));
 
+    final sharedPkgOpts = File('packages/analysis_options.yaml');
+    expect(sharedPkgOpts.existsSync(), isTrue);
+    final sharedPkgContent = sharedPkgOpts.readAsStringSync();
+    expect(
+      hasLinterRule(sharedPkgContent, 'prefer_relative_imports'),
+      isTrue,
+      reason:
+          'packages/analysis_options.yaml must enable `prefer_relative_imports` '
+          'so generated wrappers are checked by the lint.',
+    );
+
     final optionsByPath = <String, String>{
       'analysis_options.yaml': File('analysis_options.yaml').readAsStringSync(),
+      sharedPkgOpts.path: sharedPkgContent,
     };
     final exampleOptionsByPackage = <String, String>{};
-    final missingPreferRelative = <String>[];
     for (final dir in packageDirs) {
       final normalized = dir.path.replaceAll(r'\', '/');
-      final pkgOpts = File('$normalized/analysis_options.yaml');
-      final pkgContent = pkgOpts.readAsStringSync();
-      optionsByPath[pkgOpts.path] = pkgContent;
       if (laneOutputDirs.contains(normalized)) {
-        if (!hasLinterRule(pkgContent, 'prefer_relative_imports')) {
-          missingPreferRelative.add(
-            '${pkgOpts.path}: enable `prefer_relative_imports` under '
-            '`linter.rules` so generated wrappers are checked by the lint.',
-          );
-        }
         final exampleOpts = File('$normalized/example/analysis_options.yaml');
         expect(
           exampleOpts.existsSync(),
@@ -426,7 +602,6 @@ linter:
     }
 
     expect(unnecessaryIgnoreViolations(optionsByPath), isEmpty);
-    expect(missingPreferRelative, isEmpty);
     expect(packageAnalysisOptionsViolations(exampleOptionsByPackage), isEmpty);
   });
 

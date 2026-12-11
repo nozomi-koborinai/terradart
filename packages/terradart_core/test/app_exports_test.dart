@@ -85,8 +85,8 @@ void main() {
       );
       final allSensitive = _source(
         _stack()
-          ..addOutput('pw', .literal('secret'), sensitive: true)
-          ..addOutput('token', .literal('t'), sensitive: true),
+          ..addOutput('pw', const .literal('secret'), sensitive: true)
+          ..addOutput('token', const .literal('t'), sensitive: true),
       );
       for (final source in [constantsOnly, allSensitive]) {
         for (final unused in [
@@ -100,7 +100,7 @@ void main() {
         expect(source, contains('const TestStackOutputs.fromDartDefine();'));
       }
       expect(allSensitive, isNot(contains(' get pw')));
-      final stringOnly = _source(_stack()..addOutput('x', .literal('v')));
+      final stringOnly = _source(_stack()..addOutput('x', const .literal('v')));
       expect(stringOnly, contains("import 'dart:convert'"));
       expect(stringOnly, contains('Object? _read('));
       expect(stringOnly, contains('_as<String>('));
@@ -110,8 +110,8 @@ void main() {
       final stack = _stack();
       final topic = _topic(stack, {
         'name': const TfArgLiteral<String>('orders-prod'),
-        'labels': TfArg<Map<String, TfArg<String>>>.literal({
-          'env': const TfArgLiteral('prod'),
+        'labels': const TfArg<Map<String, TfArg<String>>>.literal({
+          'env': TfArgLiteral('prod'),
         }),
         'tier': _Tier.standard,
       });
@@ -308,7 +308,7 @@ void main() {
       });
 
       test('a reference', () {
-        final other = AddressStub('google_pubsub_topic.other');
+        const other = AddressStub('google_pubsub_topic.other');
         expectFailure(
           TfRef.attribute<String>(other, 'name'),
           'a reference to google_pubsub_topic.other.name',
@@ -329,7 +329,9 @@ void main() {
       test('a map key Terraform would interpolate', () {
         final stack = _stack();
         final topic = _topic(stack, {
-          'labels': TfArg<Map<String, String>>.literal({r'${var.k}': 'v'}),
+          'labels': const TfArg<Map<String, String>>.literal({
+            r'${var.k}': 'v',
+          }),
         });
         stack.addConstant(
           'x',
@@ -392,7 +394,7 @@ void main() {
         ..addOutput('topic_id', TfRef.attribute<String>(topic, 'id'))
         ..addOutput(
           'region',
-          .literal('us-central1'),
+          const .literal('us-central1'),
           description: 'Region.',
           sensitive: true,
         );
@@ -415,15 +417,15 @@ void main() {
 
     test('rejects a name that is not a Terraform identifier', () {
       expect(
-        () => _plainStack().addOutput('1x', .literal('v')),
+        () => _plainStack().addOutput('1x', const .literal('v')),
         throwsArgumentError,
       );
     });
 
     test('rejects a duplicate name', () {
-      final stack = _plainStack()..addOutput('x', .literal('v'));
+      final stack = _plainStack()..addOutput('x', const .literal('v'));
       expect(
-        () => stack.addOutput('x', .literal('w')),
+        () => stack.addOutput('x', const .literal('w')),
         _argumentError('already registered'),
       );
     });

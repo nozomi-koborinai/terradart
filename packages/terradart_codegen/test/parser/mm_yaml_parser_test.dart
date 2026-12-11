@@ -105,7 +105,7 @@ properties:
   });
 
   test('parses top-level `product:` field when present', () {
-    final yaml = '''
+    const yaml = '''
 description: Test resource.
 product: pubsub
 properties: []
@@ -115,7 +115,7 @@ properties: []
   });
 
   test('product is null when absent', () {
-    final yaml = '''
+    const yaml = '''
 description: Test resource.
 properties: []
 ''';
@@ -124,7 +124,7 @@ properties: []
   });
 
   test('parses top-level `exactly_one_of` into a single group', () {
-    final yaml = '''
+    const yaml = '''
 description: Test.
 exactly_one_of:
   - pubsub_target
@@ -142,7 +142,7 @@ properties: []
   });
 
   test('parses per-property `exactly_one_of` with prefix-scoped paths', () {
-    final yaml = '''
+    const yaml = '''
 properties:
   - name: foo
     exactly_one_of:
@@ -155,7 +155,7 @@ properties:
   });
 
   test('exactlyOneOfGroups is empty when absent', () {
-    final yaml = '''
+    const yaml = '''
 description: Test.
 properties:
   - name: name

@@ -39,7 +39,7 @@ void main() {
 
   group('factory delegation', () {
     test('TfArg.literal returns TfArgLiteral', () {
-      final arg = TfArg<String>.literal('hello');
+      const arg = TfArg<String>.literal('hello');
       expect(arg, isA<TfArgLiteral<String>>());
     });
 
@@ -65,20 +65,20 @@ void main() {
     });
 
     test('a Dart enum → toTfJson throws ArgumentError', () {
-      final arg = TfArg.literal(_BareEnum.first);
+      const arg = TfArg.literal(_BareEnum.first);
       expect(arg.toTfJson, throwsA(isA<ArgumentError>()));
     });
 
     test('String literal: toTfJson unchanged', () {
-      expect(TfArg.literal('hello').toTfJson(), 'hello');
+      expect(const TfArg.literal('hello').toTfJson(), 'hello');
     });
 
     test('int literal: toTfJson unchanged', () {
-      expect(TfArg.literal(42).toTfJson(), 42);
+      expect(const TfArg.literal(42).toTfJson(), 42);
     });
 
     test('bool literal: toTfJson unchanged', () {
-      expect(TfArg.literal(true).toTfJson(), true);
+      expect(const TfArg.literal(true).toTfJson(), true);
     });
   });
 
@@ -236,7 +236,7 @@ void main() {
     });
 
     test('a literal is not Sensitive', () {
-      expect(TfArg.literal('pw'), isNot(isA<Sensitive<String>>()));
+      expect(const TfArg.literal('pw'), isNot(isA<Sensitive<String>>()));
     });
   });
 }

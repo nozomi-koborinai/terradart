@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:terradart_core/terradart_core.dart';
 
@@ -9,5 +10,5 @@ final class EmptyStack extends Stack {
 
 void main() {
   final result = EmptyStack().synth();
-  print(const JsonEncoder.withIndent('  ').convert(result.tfJson));
+  stdout.writeln(const JsonEncoder.withIndent('  ').convert(result.tfJson));
 }

@@ -17,51 +17,54 @@ import 'package:terradart_google/storage.dart';
 import 'package:terradart_google/vertex_ai.dart';
 import 'package:test/test.dart';
 
-final Map<String, Object Function()> _syntheticInstances = {
+final Map<String, Object? Function()> _syntheticInstances = {
   'AgentRegistryServiceAgentSpec': () => const AgentRegistryServiceAgentSpec(
     type: AgentRegistryServiceAgentSpecType.noSpec,
-  ),
+  ).encode(),
   'AgentRegistryServiceMcpServerSpec': () =>
       const AgentRegistryServiceMcpServerSpec(
         type: AgentRegistryServiceMcpServerSpecType.noSpec,
-      ),
+      ).encode(),
   'AgentRegistryServiceEndpointSpec': () =>
       const AgentRegistryServiceEndpointSpec(
         AgentRegistryServiceEndpointSpecType.noSpec,
-      ),
+      ).encode(),
   'NetworkServicesAgentGatewayGoogleManaged': () =>
       const NetworkServicesAgentGatewayGoogleManaged(
         NetworkServicesAgentGatewayGoogleManagedGovernedAccessPath
             .agentToAnywhere,
-      ),
+      ).encode(),
   'NetworkServicesAgentGatewaySelfManaged': () =>
       const NetworkServicesAgentGatewaySelfManaged(
         TfArg.literal(
           '//networkservices.googleapis.com/projects/p/locations/global/gateways/g',
         ),
-      ),
+      ).encode(),
   'BigqueryDatasetAccessUserByEmail': () =>
       const BigqueryDatasetAccessUserByEmail(
         userByEmail: TfArg.literal('user@example.com'),
-      ),
+      ).encode(),
   'BigqueryDatasetAccessGroupByEmail': () =>
       const BigqueryDatasetAccessGroupByEmail(
         groupByEmail: TfArg.literal('group@example.com'),
-      ),
+      ).encode(),
   'BigqueryDatasetAccessSpecialGroup': () =>
-      const BigqueryDatasetAccessSpecialGroup(specialGroup: .projectReaders),
-  'BigqueryDatasetAccessDomain': () =>
-      const BigqueryDatasetAccessDomain(domain: TfArg.literal('example.com')),
+      const BigqueryDatasetAccessSpecialGroup(
+        specialGroup: .projectReaders,
+      ).encode(),
+  'BigqueryDatasetAccessDomain': () => const BigqueryDatasetAccessDomain(
+    domain: TfArg.literal('example.com'),
+  ).encode(),
   'BigqueryDatasetAccessIamMember': () => const BigqueryDatasetAccessIamMember(
     iamMember: TfArg.literal('allUsers'),
-  ),
+  ).encode(),
   'BigqueryDatasetAccessView': () => BigqueryDatasetAccessView(
     view: BigqueryDatasetView(
       projectId: const TfArg.literal('p'),
       datasetId: RefTo.literal('d'),
       tableId: const TfArg.literal('t'),
     ),
-  ),
+  ).encode(),
   'BigqueryDatasetAccessDataset': () => BigqueryDatasetAccessDataset(
     dataset: BigqueryDatasetAccessChild(
       dataset: BigqueryDatasetReference(
@@ -70,132 +73,150 @@ final Map<String, Object Function()> _syntheticInstances = {
       ),
       targetTypes: const .literal([.views]),
     ),
-  ),
+  ).encode(),
   'BigqueryDatasetAccessRoutine': () => BigqueryDatasetAccessRoutine(
     routine: BigqueryDatasetRoutineRef(
       projectId: const TfArg.literal('p'),
       datasetId: RefTo.literal('d'),
       routineId: const TfArg.literal('r'),
     ),
-  ),
+  ).encode(),
   'BigtableGcPolicyMaxAge': () =>
-      const BigtableGcPolicyMaxAge(days: TfArg.literal(7)),
+      const BigtableGcPolicyMaxAge(days: TfArg.literal(7)).encode(),
   'BigtableGcPolicyMaxVersion': () =>
-      const BigtableGcPolicyMaxVersion(TfArg.literal(1)),
+      const BigtableGcPolicyMaxVersion(TfArg.literal(1)).encode(),
   'ComputeSecurityPolicyRulesMatchConfigChoice': () =>
       const ComputeSecurityPolicyRulesMatchConfigChoice(
         versionedExpr: .srcIpsV1,
         config: ComputeSecurityPolicyRulesMatchConfig(
           srcIpRanges: .literal(['*']),
         ),
-      ),
+      ).toArgMap(),
   'ComputeSecurityPolicyRulesMatchExprChoice': () =>
       const ComputeSecurityPolicyRulesMatchExprChoice(
         ComputeSecurityPolicyRulesMatchExpr(expression: TfArg.literal('true')),
-      ),
+      ).toArgMap(),
   'ComputeRegionSecurityPolicyRulesMatchConfigChoice': () =>
       const ComputeRegionSecurityPolicyRulesMatchConfigChoice(
         versionedExpr: .srcIpsV1,
         config: ComputeRegionSecurityPolicyRulesMatchConfig(
           srcIpRanges: .literal(['*']),
         ),
-      ),
+      ).toArgMap(),
   'ComputeRegionSecurityPolicyRulesMatchExprChoice': () =>
       const ComputeRegionSecurityPolicyRulesMatchExprChoice(
         ComputeRegionSecurityPolicyRulesMatchExpr(
           expression: TfArg.literal('true'),
         ),
-      ),
+      ).toArgMap(),
   'AppEngineFlexibleAppVersionAutomaticScalingMode': () =>
-      const AppEngineFlexibleAppVersionAutomaticScalingMode(TfArg.literal(1)),
+      const AppEngineFlexibleAppVersionAutomaticScalingMode(
+        TfArg.literal(1),
+      ).encode(),
   'AppEngineFlexibleAppVersionManualScalingMode': () =>
-      const AppEngineFlexibleAppVersionManualScalingMode(TfArg.literal(1)),
+      const AppEngineFlexibleAppVersionManualScalingMode(
+        TfArg.literal(1),
+      ).encode(),
   'StorageInsightsDatasetConfigSourceProjects': () =>
       const StorageInsightsDatasetConfigSourceProjects(
         TfArg.literal(['123456789012']),
-      ),
+      ).encode(),
   'StorageInsightsDatasetConfigSourceFolders': () =>
       const StorageInsightsDatasetConfigSourceFolders(
         TfArg.literal(['987654321']),
-      ),
+      ).encode(),
   'StorageInsightsDatasetConfigOrganizationScope': () =>
-      const StorageInsightsDatasetConfigOrganizationScope(),
+      const StorageInsightsDatasetConfigOrganizationScope().encode(),
   'StorageInsightsReportConfigCsvFormat': () =>
-      const StorageInsightsReportConfigCsvFormat(),
+      const StorageInsightsReportConfigCsvFormat().encode(),
   'StorageInsightsReportConfigParquetFormat': () =>
-      const StorageInsightsReportConfigParquetFormat(),
+      const StorageInsightsReportConfigParquetFormat().encode(),
   'ComputeHealthCheckHttpHealthCheckConfig': () =>
-      const ComputeHealthCheckHttpHealthCheckConfig(port: TfArg.literal(80)),
+      const ComputeHealthCheckHttpHealthCheckConfig(
+        port: TfArg.literal(80),
+      ).encode(),
   'ComputeHealthCheckHttpsHealthCheckConfig': () =>
-      const ComputeHealthCheckHttpsHealthCheckConfig(port: TfArg.literal(443)),
+      const ComputeHealthCheckHttpsHealthCheckConfig(
+        port: TfArg.literal(443),
+      ).encode(),
   'ComputeHealthCheckHttp2HealthCheckConfig': () =>
-      const ComputeHealthCheckHttp2HealthCheckConfig(port: TfArg.literal(443)),
+      const ComputeHealthCheckHttp2HealthCheckConfig(
+        port: TfArg.literal(443),
+      ).encode(),
   'ComputeHealthCheckTcpHealthCheckConfig': () =>
-      const ComputeHealthCheckTcpHealthCheckConfig(port: TfArg.literal(443)),
+      const ComputeHealthCheckTcpHealthCheckConfig(
+        port: TfArg.literal(443),
+      ).encode(),
   'ComputeHealthCheckSslHealthCheckConfig': () =>
-      const ComputeHealthCheckSslHealthCheckConfig(port: TfArg.literal(443)),
+      const ComputeHealthCheckSslHealthCheckConfig(
+        port: TfArg.literal(443),
+      ).encode(),
   'ComputeHealthCheckGrpcHealthCheckConfig': () =>
-      const ComputeHealthCheckGrpcHealthCheckConfig(port: TfArg.literal(50051)),
+      const ComputeHealthCheckGrpcHealthCheckConfig(
+        port: TfArg.literal(50051),
+      ).encode(),
   'ComputeHealthCheckGrpcTlsHealthCheckConfig': () =>
       const ComputeHealthCheckGrpcTlsHealthCheckConfig(
         port: TfArg.literal(50052),
-      ),
+      ).encode(),
   'ComputeRegionHealthCheckHttpHealthCheckConfig': () =>
       const ComputeRegionHealthCheckHttpHealthCheckConfig(
         port: TfArg.literal(80),
-      ),
+      ).encode(),
   'ComputeRegionHealthCheckHttpsHealthCheckConfig': () =>
       const ComputeRegionHealthCheckHttpsHealthCheckConfig(
         port: TfArg.literal(443),
-      ),
+      ).encode(),
   'ComputeRegionHealthCheckHttp2HealthCheckConfig': () =>
       const ComputeRegionHealthCheckHttp2HealthCheckConfig(
         port: TfArg.literal(443),
-      ),
+      ).encode(),
   'ComputeRegionHealthCheckTcpHealthCheckConfig': () =>
       const ComputeRegionHealthCheckTcpHealthCheckConfig(
         port: TfArg.literal(443),
-      ),
+      ).encode(),
   'ComputeRegionHealthCheckSslHealthCheckConfig': () =>
       const ComputeRegionHealthCheckSslHealthCheckConfig(
         port: TfArg.literal(443),
-      ),
+      ).encode(),
   'ComputeRegionHealthCheckGrpcHealthCheckConfig': () =>
       const ComputeRegionHealthCheckGrpcHealthCheckConfig(
         port: TfArg.literal(50051),
-      ),
+      ).encode(),
   'ComputeRegionHealthCheckGrpcTlsHealthCheckConfig': () =>
       const ComputeRegionHealthCheckGrpcTlsHealthCheckConfig(
         port: TfArg.literal(50052),
-      ),
+      ).encode(),
   'ComputeRouteGatewayNextHop': () => const ComputeRouteGatewayNextHop(
     TfArg.literal('default-internet-gateway'),
-  ),
+  ).encode(),
   'ComputeRouteIpNextHop': () =>
-      const ComputeRouteIpNextHop(TfArg.literal('10.0.0.1')),
+      const ComputeRouteIpNextHop(TfArg.literal('10.0.0.1')).encode(),
   'ComputeRouteInstanceNextHop': () =>
-      ComputeRouteInstanceNextHop(.literal('mock-instance')),
+      ComputeRouteInstanceNextHop(.literal('mock-instance')).encode(),
   'ComputeRouteIlbNextHop': () => const ComputeRouteIlbNextHop(
     TfArg.literal('projects/p/regions/r/forwardingRules/fr'),
-  ),
+  ).encode(),
   'ComputeRouteVpnTunnelNextHop': () => ComputeRouteVpnTunnelNextHop(
     .literal('projects/p/regions/r/vpnTunnels/t'),
-  ),
-  'ComputeSnapshotDiskSource': () =>
-      ComputeSnapshotDiskSource(.literal('projects/p/zones/z/disks/d')),
+  ).encode(),
+  'ComputeSnapshotDiskSource': () => ComputeSnapshotDiskSource(
+    .literal('projects/p/zones/z/disks/d'),
+  ).encode(),
   'ComputeSnapshotInstantSource': () => ComputeSnapshotInstantSource(
     .literal('projects/p/zones/z/instantSnapshots/s'),
-  ),
+  ).encode(),
   'ComputeImageSourceDisk': () =>
-      ComputeImageSourceDisk(.literal('projects/p/zones/z/disks/d')),
+      ComputeImageSourceDisk(.literal('projects/p/zones/z/disks/d')).encode(),
   'ComputeImageSourceImage': () => const ComputeImageSourceImage(
     TfArg.literal('projects/p/global/images/i'),
-  ),
-  'ComputeImageSourceSnapshot': () =>
-      ComputeImageSourceSnapshot(.literal('projects/p/global/snapshots/s')),
+  ).encode(),
+  'ComputeImageSourceSnapshot': () => ComputeImageSourceSnapshot(
+    .literal('projects/p/global/snapshots/s'),
+  ).encode(),
   'ComputeImageSourceRawDisk': () => const ComputeImageSourceRawDisk(
     ComputeImageRawDisk(source: TfArg.literal('gs://b/disk.tar.gz')),
-  ),
+  ).encode(),
   'BigqueryConnectionCloudSql': () => BigqueryConnectionCloudSql(
     instanceId: const TfArg.literal('p:us:inst'),
     database: const TfArg.literal('db'),
@@ -204,137 +225,147 @@ final Map<String, Object Function()> _syntheticInstances = {
       username: const TfArg.literal('user'),
       password: .password(.variable('secret')),
     ),
-  ),
-  'BigqueryConnectionCloudSpanner': () =>
-      const BigqueryConnectionCloudSpanner(database: TfArg.literal('db')),
+  ).encode(),
+  'BigqueryConnectionCloudSpanner': () => const BigqueryConnectionCloudSpanner(
+    database: TfArg.literal('db'),
+  ).encode(),
   'BigqueryConnectionAws': () => const BigqueryConnectionAws(
     BigqueryConnectionAwsAccessRole(
       iamRoleId: TfArg.literal('arn:aws:iam::123:role/bq'),
     ),
-  ),
-  'BigqueryConnectionAzure': () =>
-      const BigqueryConnectionAzure(customerTenantId: TfArg.literal('tenant')),
+  ).encode(),
+  'BigqueryConnectionAzure': () => const BigqueryConnectionAzure(
+    customerTenantId: TfArg.literal('tenant'),
+  ).encode(),
   'BigqueryConnectionCloudResource': () =>
-      const BigqueryConnectionCloudResource(),
-  'BigqueryConnectionSpark': () => const BigqueryConnectionSpark(),
+      const BigqueryConnectionCloudResource().encode(),
+  'BigqueryConnectionSpark': () => const BigqueryConnectionSpark().encode(),
   'BigqueryConnectionCloudSqlPasswordChoice': () =>
-      BigqueryConnectionCloudSqlPasswordChoice(.variable('secret')),
+      BigqueryConnectionCloudSqlPasswordChoice(.variable('secret')).encode(),
   'BigqueryConnectionCloudSqlPasswordWo': () =>
-      const BigqueryConnectionCloudSqlPasswordWo(TfArg.literal('secret')),
+      const BigqueryConnectionCloudSqlPasswordWo(
+        TfArg.literal('secret'),
+      ).encode(),
   'BigqueryConnectionConfiguration': () =>
       const BigqueryConnectionConfiguration(
         connectorId: TfArg.literal('google-cloudsql-postgres'),
         asset: BigqueryConnectionConfigurationAsset(
           database: TfArg.literal('db'),
         ),
-      ),
+      ).encode(),
   'BigqueryConnectionSalesforceDataCloud': () =>
       const BigqueryConnectionSalesforceDataCloud(
         instanceUri: TfArg.literal('https://example.my.salesforce.com'),
         tenantId: TfArg.literal('tenant'),
         crossCloudCacheOptions:
             BigqueryConnectionSalesforceDataCloudCrossCloudCacheOptions(),
-      ),
+      ).encode(),
   'DataprocBatchPysparkWorkload': () => const DataprocBatchPysparkWorkload(
     mainPythonFileUri: TfArg.literal('gs://mock-bucket/main.py'),
-  ),
+  ).encode(),
   'DataprocBatchSparkWorkload': () => const DataprocBatchSparkWorkload(
     mainClass: TfArg.literal('com.example.Main'),
-  ),
+  ).encode(),
   'DataprocBatchSparkSqlWorkload': () => const DataprocBatchSparkSqlWorkload(
     queryFileUri: TfArg.literal('gs://mock-bucket/query.sql'),
-  ),
+  ).encode(),
   'DataprocBatchSparkRWorkload': () => const DataprocBatchSparkRWorkload(
     mainRFileUri: TfArg.literal('gs://mock-bucket/main.R'),
-  ),
+  ).encode(),
   'SpannerBackupScheduleFullBackupSpec': () =>
-      const SpannerBackupScheduleFullBackupSpec(),
+      const SpannerBackupScheduleFullBackupSpec().encode(),
   'SpannerBackupScheduleIncrementalBackupSpec': () =>
-      const SpannerBackupScheduleIncrementalBackupSpec(),
+      const SpannerBackupScheduleIncrementalBackupSpec().encode(),
   'SecretManagerSecretVersionWriteOnlyPayload': () =>
       const SecretManagerSecretVersionWriteOnlyPayload(
         secretDataWo: TfArg.literal('mock-secret'),
         secretDataWoVersion: TfArg.literal('1'),
-      ),
+      ).encode(),
   'SecretManagerSecretVersionPlaintextPayload': () =>
-      SecretManagerSecretVersionPlaintextPayload(.variable('mock_secret')),
+      SecretManagerSecretVersionPlaintextPayload(
+        .variable('mock_secret'),
+      ).encode(),
   'FirestoreBackupScheduleDailyRecurrence': () =>
-      const FirestoreBackupScheduleDailyRecurrence(),
+      const FirestoreBackupScheduleDailyRecurrence().encode(),
   'FirestoreBackupScheduleWeeklyRecurrence': () =>
-      const FirestoreBackupScheduleWeeklyRecurrence(),
+      const FirestoreBackupScheduleWeeklyRecurrence().encode(),
   'FirestoreIndexFieldOrder': () =>
-      const FirestoreIndexFieldOrder(FirestoreIndexOrder.ascending),
+      const FirestoreIndexFieldOrder(FirestoreIndexOrder.ascending).encode(),
   'FirestoreIndexFieldArrayConfig': () =>
-      const FirestoreIndexFieldArrayConfig(),
+      const FirestoreIndexFieldArrayConfig().encode(),
   'FirestoreIndexFieldSearchConfig': () =>
-      const FirestoreIndexFieldSearchConfig(),
+      const FirestoreIndexFieldSearchConfig().encode(),
   'FirestoreIndexFieldVectorConfig': () =>
-      const FirestoreIndexFieldVectorConfig(TfArgLiteral<int>(768)),
-  'StorageBucketObjectBodySource': () =>
-      const StorageBucketObjectBodySource(TfArg.literal('./mock/path.bin')),
+      const FirestoreIndexFieldVectorConfig(TfArgLiteral<int>(768)).encode(),
+  'StorageBucketObjectBodySource': () => const StorageBucketObjectBodySource(
+    TfArg.literal('./mock/path.bin'),
+  ).encode(),
   'StorageBucketObjectBodyContent': () =>
-      StorageBucketObjectBodyContent(.variable('mock_inline_payload')),
-  'DataCatalogEntryFileset': () => const DataCatalogEntryFileset(),
-  'DataCatalogEntryCustomType': () =>
-      const DataCatalogEntryCustomType(TfArg.literal('my_custom_type')),
+      StorageBucketObjectBodyContent(.variable('mock_inline_payload')).encode(),
+  'DataCatalogEntryFileset': () => const DataCatalogEntryFileset().encode(),
+  'DataCatalogEntryCustomType': () => const DataCatalogEntryCustomType(
+    TfArg.literal('my_custom_type'),
+  ).encode(),
   'DataCatalogTagTemplatePrimitiveFieldType': () =>
       const DataCatalogTagTemplatePrimitiveFieldType(
         DataCatalogTagTemplatePrimitiveType.string,
-      ),
+      ).encode(),
   'DataCatalogTagTemplateEnumFieldType': () =>
       const DataCatalogTagTemplateEnumFieldType([
         DataCatalogTagTemplateEnumAllowedValue(
           displayName: TfArg.literal('EMAIL'),
         ),
-      ]),
-  'DataCatalogTagStringValue': () =>
-      const DataCatalogTagStringValue(TfArg.literal('terradart-smoke')),
+      ]).encode(),
+  'DataCatalogTagStringValue': () => const DataCatalogTagStringValue(
+    TfArg.literal('terradart-smoke'),
+  ).encode(),
   'DataCatalogTagBoolValue': () =>
-      const DataCatalogTagBoolValue(TfArg.literal(true)),
+      const DataCatalogTagBoolValue(TfArg.literal(true)).encode(),
   'DataCatalogTagDoubleValue': () =>
-      const DataCatalogTagDoubleValue(TfArg.literal(1.0)),
-  'DataCatalogTagTimestampValue': () =>
-      const DataCatalogTagTimestampValue(TfArg.literal('2026-01-01T00:00:00Z')),
+      const DataCatalogTagDoubleValue(TfArg.literal(1.0)).encode(),
+  'DataCatalogTagTimestampValue': () => const DataCatalogTagTimestampValue(
+    TfArg.literal('2026-01-01T00:00:00Z'),
+  ).encode(),
   'DataCatalogTagEnumValue': () =>
-      const DataCatalogTagEnumValue(TfArg.literal('EMAIL')),
+      const DataCatalogTagEnumValue(TfArg.literal('EMAIL')).encode(),
   'NetworkConnectivityPolicyBasedRouteNextHopIlbIp': () =>
       const NetworkConnectivityPolicyBasedRouteNextHopIlbIp(
         TfArg.literal('10.0.0.10'),
-      ),
+      ).encode(),
   'NetworkConnectivityPolicyBasedRouteNextHopOtherRoutesChoice': () =>
       const NetworkConnectivityPolicyBasedRouteNextHopOtherRoutesChoice(
         NetworkConnectivityPolicyBasedRouteNextHopOtherRoutes.defaultRouting,
-      ),
+      ).encode(),
   'NetworkSecurityMirroringEndpointGroupDirectDeploymentLink': () =>
       const NetworkSecurityMirroringEndpointGroupDirectDeploymentLink(
         TfArg.literal(
           'projects/p/locations/global/mirroringDeploymentGroups/dg',
         ),
-      ),
+      ).encode(),
   'NetworkSecurityMirroringEndpointGroupBrokerDeploymentLink': () =>
       const NetworkSecurityMirroringEndpointGroupBrokerDeploymentLink(
         TfArg.literal([
           'projects/p/locations/global/mirroringDeploymentGroups/dg1',
           'projects/p/locations/global/mirroringDeploymentGroups/dg2',
         ]),
-      ),
+      ).encode(),
   'VertexAiFeatureOnlineStoreBigtable': () =>
       const VertexAiFeatureOnlineStoreBigtable(
         autoScaling: VertexAiFeatureOnlineStoreBigtableAutoScaling(
           minNodeCount: TfArg.literal(1),
           maxNodeCount: TfArg.literal(3),
         ),
-      ),
+      ).encode(),
   'VertexAiFeatureOnlineStoreOptimized': () =>
-      const VertexAiFeatureOnlineStoreOptimized(),
+      const VertexAiFeatureOnlineStoreOptimized().encode(),
   'VertexAiEndpointWithModelGardenDeploymentPublisherModel': () =>
       const VertexAiEndpointWithModelGardenDeploymentPublisherModel(
         TfArg.literal('publishers/google/models/gemma-2-2b-it@001'),
-      ),
+      ).encode(),
   'VertexAiEndpointWithModelGardenDeploymentHuggingFaceModel': () =>
       const VertexAiEndpointWithModelGardenDeploymentHuggingFaceModel(
         TfArg.literal('google/gemma-2-2b-it'),
-      ),
+      ).encode(),
 };
 
 void main() {
@@ -381,15 +412,7 @@ void main() {
                   'encode_round_trip_test.dart. See Plan 5.D PR 2 Task 10.',
             );
 
-            final instance = thunk!();
-
-            final dyn = instance as dynamic;
-            Object? raw;
-            try {
-              raw = dyn.encode();
-            } on NoSuchMethodError {
-              raw = dyn.toArgMap();
-            }
+            final raw = thunk!();
 
             if (raw is Map) {
               final hasRequired = member.params.any((p) => p.required);

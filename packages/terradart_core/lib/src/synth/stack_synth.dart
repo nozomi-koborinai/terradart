@@ -1,9 +1,9 @@
 import 'package:meta/meta.dart';
-import 'package:terradart_core/src/stack.dart';
-import 'package:terradart_core/src/synth/app_exports_emitter.dart';
-import 'package:terradart_core/src/synth/json_encoder.dart';
-import 'package:terradart_core/src/synth/stack_validator.dart';
-import 'package:terradart_core/src/synth/synth_issue.dart';
+import '../stack.dart';
+import 'app_exports_emitter.dart';
+import 'json_encoder.dart';
+import 'stack_validator.dart';
+import 'synth_issue.dart';
 
 /// Bundle returned by [Stack.synth].
 class SynthResult {

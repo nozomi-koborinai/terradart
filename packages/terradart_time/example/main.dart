@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:terradart_time/terradart_time.dart';
 
@@ -19,5 +20,5 @@ final class WaitStack extends Stack {
 
 void main() {
   final result = WaitStack().synth();
-  print(const JsonEncoder.withIndent('  ').convert(result.tfJson));
+  stdout.writeln(const JsonEncoder.withIndent('  ').convert(result.tfJson));
 }

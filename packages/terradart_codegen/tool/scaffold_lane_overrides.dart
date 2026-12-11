@@ -45,11 +45,12 @@ void main(List<String> args) {
   final repoRoot = p.normalize(
     p.join(p.dirname(Platform.script.toFilePath()), '..', '..', '..'),
   );
-  final providers =
+  final providersDoc =
       loadYaml(
             File(p.join(repoRoot, 'tool', 'providers.yaml')).readAsStringSync(),
-          )['providers']
+          )
           as YamlMap;
+  final providers = providersDoc['providers'] as YamlMap;
   final lane =
       providers.values.cast<YamlMap?>().firstWhere(
         (entry) => entry?['source'] == providerId,

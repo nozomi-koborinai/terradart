@@ -45,7 +45,7 @@ void main() {
     });
 
     test('.appEngineHttpTarget routing block', () {
-      final CloudSchedulerJobTarget t = const .appEngineHttpTarget(
+      const CloudSchedulerJobTarget t = .appEngineHttpTarget(
         CloudSchedulerJobAppEngineHttpTarget(
           relativeUri: .literal('/cron'),
           httpMethod: .post,

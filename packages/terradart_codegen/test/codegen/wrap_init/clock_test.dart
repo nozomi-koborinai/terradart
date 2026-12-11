@@ -4,7 +4,7 @@ import 'package:test/test.dart';
 void main() {
   group('Clock', () {
     test('SystemClock returns close-to-now DateTime', () {
-      final clock = const SystemClock();
+      const clock = SystemClock();
       final before = DateTime.now();
       final t = clock.now();
       final after = DateTime.now();

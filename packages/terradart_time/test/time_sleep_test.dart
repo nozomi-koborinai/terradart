@@ -15,7 +15,10 @@ Map<String, dynamic> _synthedSleep(TimeSleep sleep) {
 void main() {
   group('TimeSleep', () {
     test('emits create_duration in argMap', () {
-      final sleep = TimeSleep('wait', createDuration: TfArg.literal('60s'));
+      final sleep = TimeSleep(
+        'wait',
+        createDuration: const TfArg.literal('60s'),
+      );
       expect(sleep.terraformType, 'time_sleep');
       expect(sleep.argMap['create_duration']!.toTfJson(), '60s');
     });
@@ -25,7 +28,9 @@ void main() {
         'wait',
         createDuration: TfArg.duration(const Duration(seconds: 30)),
         destroyDuration: TfArg.duration(const Duration(seconds: 10)),
-        triggers: TfArg.literal({'svc': r'${google_project_service.api.id}'}),
+        triggers: const TfArg.literal({
+          'svc': r'${google_project_service.api.id}',
+        }),
       );
       expect(sleep.argMap['create_duration']!.toTfJson(), '30s');
       expect(sleep.argMap['destroy_duration']!.toTfJson(), '10s');
@@ -65,7 +70,10 @@ void main() {
     });
 
     test('ref and the getters target the time_sleep address', () {
-      final sleep = TimeSleep('wait', createDuration: TfArg.literal('60s'));
+      final sleep = TimeSleep(
+        'wait',
+        createDuration: const TfArg.literal('60s'),
+      );
       expect(sleep.ref.encodeAs('id').toTfJson(), r'${time_sleep.wait.id}');
       expect(sleep.id.interpolation, r'${time_sleep.wait.id}');
       expect(
@@ -85,13 +93,17 @@ void main() {
       const slow = TimeProvider(alias: 'slow');
       final stack = TestStack()..addProvider(slow);
       stack.add(
-        TimeSleep('wait', createDuration: TfArg.literal('60s'), provider: slow),
+        TimeSleep(
+          'wait',
+          createDuration: const TfArg.literal('60s'),
+          provider: slow,
+        ),
       );
       final json = stack.synth().tfJson;
-      expect(
-        (json['resource'] as Map)['time_sleep']['wait']['provider'],
-        'time.slow',
-      );
+      final sleeps =
+          (json['resource'] as Map<String, dynamic>)['time_sleep']
+              as Map<String, dynamic>;
+      expect((sleeps['wait'] as Map<String, dynamic>)['provider'], 'time.slow');
       expect(json['provider'], {
         'time': [
           {'alias': 'slow'},
