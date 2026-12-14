@@ -402,7 +402,7 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
     barrel: 'data',
     kind: CatalogKind.dataSource,
     summary: 'Factory wrapper for `appwrite_domain`.',
-    constructorParams: <String>['localName', 'domain', 'organizationId'],
+    constructorParams: <String>['localName', 'domain', 'id', 'organizationId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
@@ -1757,7 +1757,7 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
     barrel: 'data',
     kind: CatalogKind.dataSource,
     summary: 'Factory wrapper for `appwrite_proxy_rule`.',
-    constructorParams: <String>['localName', 'domain', 'projectId'],
+    constructorParams: <String>['localName', 'domain', 'id', 'projectId'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:

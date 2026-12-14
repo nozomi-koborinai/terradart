@@ -31,6 +31,7 @@ final class DataCloudflareAiGateway extends Data {
   DataCloudflareAiGateway(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
+    TfArg<String>? id,
     DataAiGatewayFilter? filter,
     super.dependsOn,
     super.provider,
@@ -39,6 +40,7 @@ final class DataCloudflareAiGateway extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': ?accountId?.encodeAs('id'),
+           'id': ?id,
            if (filter != null) 'filter': TfArg.literal(filter.encode()),
          },
        );

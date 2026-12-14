@@ -213,10 +213,14 @@ class DataSourceWrapperEmitter {
     buf.writeln('final class $pascal extends Data {');
 
     final argMapOrder = override.argMapOrder ?? paramOrder;
+    final hasNestedAttributes = def.root.hasNestedAttributes;
     final slots = ConstructorSlots.wrapper(
       def: def,
       kind: WrapperOverrideKind.dataSource,
-      skipAttribute: skipDataSourceAttribute,
+      skipAttribute: (attr) => skipDataSourceAttribute(
+        attr,
+        hasNestedAttributes: hasNestedAttributes,
+      ),
       requiredOverrides: requiredOverrides,
       typeOverrides: dartTypeOverrides,
       references: topLevelRefs,

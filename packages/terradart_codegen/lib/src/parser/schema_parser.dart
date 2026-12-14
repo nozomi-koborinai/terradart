@@ -156,6 +156,7 @@ class SchemaJsonParser {
         deprecationMessage: _deprecationMessage(body),
       ),
       description: _sanitizeDescription(body['description'] as String?),
+      isNestedAttribute: true,
     );
   }
 

@@ -33,6 +33,7 @@ final class DataCloudflareAccountPermissionGroups extends Data {
   DataCloudflareAccountPermissionGroups(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
+    TfArg<String>? id,
     TfArg<String>? label,
     TfArg<num>? maxItems,
     TfArg<String>? name,
@@ -43,6 +44,7 @@ final class DataCloudflareAccountPermissionGroups extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': ?accountId?.encodeAs('id'),
+           'id': ?id,
            'label': ?label,
            'max_items': ?maxItems,
            'name': ?name,

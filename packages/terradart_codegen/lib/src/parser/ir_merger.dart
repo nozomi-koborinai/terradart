@@ -104,6 +104,7 @@ class IrMerger {
       block: _mergeBlock(n.block, overrides, myKey),
       constraints: mergedConstraints,
       description: n.description,
+      isNestedAttribute: n.isNestedAttribute,
     );
   }
 

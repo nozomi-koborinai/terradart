@@ -17,6 +17,7 @@ final class DataCloudflareFirewallRules extends Data {
     super.localName, {
     TfArg<String>? action,
     TfArg<String>? description,
+    TfArg<String>? id,
     TfArg<num>? maxItems,
     TfArg<bool>? paused,
     RefTo<CloudflareZone>? zoneId,
@@ -28,6 +29,7 @@ final class DataCloudflareFirewallRules extends Data {
          argMap: {
            'action': ?action,
            'description': ?description,
+           'id': ?id,
            'max_items': ?maxItems,
            'paused': ?paused,
            'zone_id': ?zoneId?.encodeAs('id'),

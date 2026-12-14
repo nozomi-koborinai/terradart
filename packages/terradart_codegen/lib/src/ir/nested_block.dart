@@ -15,6 +15,7 @@ final class NestedBlockDef {
     this.minItems,
     this.maxItems,
     this.description,
+    this.isNestedAttribute = false,
   });
 
   final String name;
@@ -24,6 +25,10 @@ final class NestedBlockDef {
   final BlockDef block;
   final Constraints constraints;
   final String? description;
+
+  /// True when normalized from a Plugin Framework `nested_type` attribute
+  /// rather than an SDKv2 `block_types` block.
+  final bool isNestedAttribute;
 }
 
 /// A block (root of a resource, or contents of a nested block).
@@ -37,4 +42,10 @@ final class BlockDef {
   final List<Attribute> attributes;
   final List<NestedBlockDef> nestedBlocks;
   final String? description;
+
+  /// True when this block (or any nested block inside it) declares a Plugin
+  /// Framework `nested_type` attribute.
+  bool get hasNestedAttributes => nestedBlocks.any(
+    (b) => b.isNestedAttribute || b.block.hasNestedAttributes,
+  );
 }

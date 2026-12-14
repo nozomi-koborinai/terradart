@@ -30,6 +30,7 @@ final class DataAwsVpcIpamPool extends Data {
   DataAwsVpcIpamPool(
     super.localName, {
     TfArg<Map<String, String>>? allocationResourceTags,
+    TfArg<String>? id,
     TfArg<String>? ipamPoolId,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
@@ -41,6 +42,7 @@ final class DataAwsVpcIpamPool extends Data {
          terraformType: tfType,
          argMap: {
            'allocation_resource_tags': ?allocationResourceTags,
+           'id': ?id,
            'ipam_pool_id': ?ipamPoolId,
            'region': ?region,
            'tags': ?tags,

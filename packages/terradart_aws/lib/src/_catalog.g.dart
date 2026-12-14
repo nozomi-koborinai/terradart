@@ -8424,7 +8424,7 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
     barrel: 'data',
     kind: CatalogKind.dataSource,
     summary: 'Factory wrapper for `aws_cloudfront_cache_policy`.',
-    constructorParams: <String>['localName', 'name'],
+    constructorParams: <String>['localName', 'id', 'name'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment: 'Factory wrapper for `aws_cloudfront_cache_policy`.',
@@ -8938,7 +8938,7 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
     barrel: 'data',
     kind: CatalogKind.dataSource,
     summary: 'Factory wrapper for `aws_cloudfront_origin_request_policy`.',
-    constructorParams: <String>['localName', 'name'],
+    constructorParams: <String>['localName', 'id', 'name'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment: 'Factory wrapper for `aws_cloudfront_origin_request_policy`.',
@@ -36082,7 +36082,7 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
     barrel: 'data',
     kind: CatalogKind.dataSource,
     summary: 'Factory wrapper for `aws_opensearchserverless_collection`.',
-    constructorParams: <String>['localName', 'name', 'region'],
+    constructorParams: <String>['localName', 'id', 'name', 'region'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment: 'Factory wrapper for `aws_opensearchserverless_collection`.',
@@ -36117,7 +36117,7 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
     barrel: 'data',
     kind: CatalogKind.dataSource,
     summary: 'Factory wrapper for `aws_opensearchserverless_collection_group`.',
-    constructorParams: <String>['localName', 'name', 'region'],
+    constructorParams: <String>['localName', 'id', 'name', 'region'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
@@ -48105,7 +48105,7 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
     kind: CatalogKind.dataSource,
     summary:
         'Factory wrapper for `aws_servicecatalogappregistry_attribute_group_associations`.',
-    constructorParams: <String>['localName', 'name', 'region'],
+    constructorParams: <String>['localName', 'id', 'name', 'region'],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
@@ -52683,6 +52683,7 @@ const List<CatalogEntry> terradartAwsCatalog = <CatalogEntry>[
     constructorParams: <String>[
       'localName',
       'allocationResourceTags',
+      'id',
       'ipamPoolId',
       'region',
       'tags',

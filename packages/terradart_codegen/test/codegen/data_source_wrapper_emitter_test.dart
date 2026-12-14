@@ -243,5 +243,89 @@ void main() {
       expect(out, contains('...name.argMap,'));
       expect(out, isNot(contains('TfArg<String>? name,')));
     });
+
+    test(
+      'exposes optional settable id in constructor while keeping id getter',
+      () {
+        const def = ResourceDef(
+          terraformType: 'appwrite_proxy_rule',
+          root: BlockDef(
+            attributes: [
+              Attribute(
+                name: 'domain',
+                type: StringType(),
+                constraints: Constraints(optional: true, computed: true),
+              ),
+              Attribute(
+                name: 'id',
+                type: StringType(),
+                description: 'The proxy rule ID.',
+                constraints: Constraints(optional: true, computed: true),
+              ),
+            ],
+          ),
+        );
+        const override = WrapperOverride(
+          kind: WrapperOverrideKind.dataSource,
+          outputDir: 'data',
+          schemaStubBodyMode: SchemaStubBodyMode.bare,
+          deriveOutputGetters: true,
+        );
+        final out = DataSourceWrapperEmitter(
+          overrides: {'appwrite_proxy_rule': override},
+        ).emit(def, providerSource: 'appwrite/appwrite');
+
+        expect(out, contains('TfArg<String>? id,'));
+        expect(out, contains("'id': ?id,"));
+        expect(
+          out,
+          contains(
+            "TfRef<String> get id => TfRef.attribute<String>(this, 'id');",
+          ),
+        );
+      },
+    );
+
+    test(
+      'keeps computed-only id out of constructor while keeping id getter',
+      () {
+        const def = ResourceDef(
+          terraformType: 'example_lookup',
+          root: BlockDef(
+            attributes: [
+              Attribute(
+                name: 'id',
+                type: StringType(),
+                description: 'Computed state ID.',
+                constraints: Constraints(computed: true),
+              ),
+              Attribute(
+                name: 'name',
+                type: StringType(),
+                constraints: Constraints(required: true),
+              ),
+            ],
+          ),
+        );
+        const override = WrapperOverride(
+          kind: WrapperOverrideKind.dataSource,
+          outputDir: 'data',
+          schemaStubBodyMode: SchemaStubBodyMode.bare,
+          deriveOutputGetters: true,
+        );
+        final out = DataSourceWrapperEmitter(
+          overrides: {'example_lookup': override},
+        ).emit(def, providerSource: 'example/example');
+
+        expect(out, isNot(contains('TfArg<String>? id')));
+        expect(out, isNot(contains("'id':")));
+        expect(
+          out,
+          contains(
+            "TfRef<String> get id => TfRef.attribute<String>(this, 'id');",
+          ),
+        );
+      },
+    );
   });
 }

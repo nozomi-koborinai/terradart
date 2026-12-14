@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:terradart_codegen/src/ir/attribute.dart';
+import 'package:terradart_codegen/src/codegen/constructor_params.dart';
 import 'package:terradart_codegen/src/ir/resource_def.dart';
 import 'package:terradart_codegen/src/parser/schema_parser.dart';
 import 'package:yaml/yaml.dart';
@@ -35,25 +35,8 @@ String dataSourceOverrideYaml(List<String> paramOrder) {
   return buf.toString();
 }
 
-List<String> dataSourceParamOrder(ResourceDef def) {
-  final out = <String>[];
-  for (final attr in def.root.attributes) {
-    if (_skipAttribute(attr)) continue;
-    out.add(attr.name);
-  }
-  for (final nested in def.root.nestedBlocks) {
-    if (nested.name == 'timeouts') continue;
-    out.add(nested.name);
-  }
-  return out;
-}
-
-bool _skipAttribute(Attribute attr) {
-  final c = attr.constraints;
-  final isComputedOnly = c.computed && !c.optional && !c.required;
-  final isSyntheticId = attr.name == 'id' && !c.required;
-  return isComputedOnly || isSyntheticId;
-}
+List<String> dataSourceParamOrder(ResourceDef def) =>
+    orderedDataSourceConstructorParams(def, null);
 
 bool _isLeftoverThin(String text) =>
     text.contains('Read-only data source on the apply-excluded leftover path');

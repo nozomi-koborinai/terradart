@@ -16,13 +16,18 @@ final class DataAppwriteProxyRule extends Data {
   DataAppwriteProxyRule(
     super.localName, {
     TfArg<String>? domain,
+    TfArg<String>? id,
     RefTo<AppwriteProject>? projectId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'domain': ?domain, 'project_id': ?projectId?.encodeAs('id')},
+         argMap: {
+           'domain': ?domain,
+           'id': ?id,
+           'project_id': ?projectId?.encodeAs('id'),
+         },
        );
 
   static const String tfType = 'appwrite_proxy_rule';
