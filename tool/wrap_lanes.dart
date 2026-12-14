@@ -330,6 +330,15 @@ List<String> dataSourceDerivationGaps(
   ]..sort();
 }
 
+List<String> nestedTypeDerivationGaps(LoadedOverrides loaded) => [
+  for (final MapEntry(key: type, value: o) in loaded.resources.entries)
+    if (!o.deriveNestedTypes)
+      '${overrideFileStem(terraformType: type, kind: .resource)}.yaml',
+  for (final MapEntry(key: type, value: o) in loaded.dataSources.entries)
+    if (!o.deriveNestedTypes)
+      '${overrideFileStem(terraformType: type, kind: .dataSource)}.yaml',
+]..sort();
+
 List<String> staleMmSync(String schemaDir) {
   final record = File(p.join(schemaDir, mmSourcesFile));
   if (!record.existsSync()) return ['$mmSourcesFile is missing'];
