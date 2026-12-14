@@ -67,27 +67,36 @@ bool isComputedOnlyDataSourceId(Map<String, dynamic> block) {
       id['required'] != true;
 }
 
-/// Inspects the unnamed generative constructor of [className] in [source] and
-/// returns its named `id` parameter state, or `null` if no `id` parameter is
-/// declared.
-({bool isRequired})? dataSourceConstructorIdParam(
+/// Inspects [className] in [source] and returns its unnamed generative
+/// constructor's named `id` parameter state plus whether it declares a `get id`
+/// output getter.
+({({bool isRequired})? idParam, bool hasIdGetter}) dataSourceIdMembers(
   String source,
   String className,
 ) {
   final unit = parseString(content: source).unit;
   for (final cls in unit.declarations.whereType<ClassDeclaration>()) {
     if (cls.namePart.typeName.lexeme != className) continue;
-    for (final ctor in cls.body.members.whereType<ConstructorDeclaration>()) {
-      if (ctor.factoryKeyword != null || ctor.name != null) continue;
-      for (final param in ctor.parameters.parameters) {
-        if (param.name?.lexeme == 'id') {
-          return (isRequired: param.isRequired);
+    ({bool isRequired})? idParam;
+    var hasIdGetter = false;
+    for (final member in cls.body.members) {
+      if (member is ConstructorDeclaration &&
+          member.factoryKeyword == null &&
+          member.name == null) {
+        for (final param in member.parameters.parameters) {
+          if (param.name?.lexeme == 'id') {
+            idParam = (isRequired: param.isRequired);
+          }
         }
+      } else if (member is MethodDeclaration &&
+          member.isGetter &&
+          member.name.lexeme == 'id') {
+        hasIdGetter = true;
       }
-      return null;
     }
+    return (idParam: idParam, hasIdGetter: hasIdGetter);
   }
-  return null;
+  return (idParam: null, hasIdGetter: false);
 }
 
 final _catalogsByPackage = <String, List<google.CatalogEntry>>{
@@ -193,16 +202,18 @@ void main() {
     });
   });
 
-  group('dataSourceConstructorIdParam', () {
-    test('detects optional, required, and absent id parameters', () {
+  group('dataSourceIdMembers', () {
+    test('detects optional, required, absent id params and id getter', () {
       const optionalSrc = '''
 final class DataExample {
   DataExample(super.localName, {TfArg<String>? id});
+  TfRef<String> get id => TfRef.attribute<String>(this, 'id');
 }
 ''';
       const requiredSrc = '''
 final class DataExample {
   DataExample(super.localName, {required TfArg<String> id});
+  TfRef<String> get id => TfRef.attribute<String>(this, 'id');
 }
 ''';
       const absentSrc = '''
@@ -210,13 +221,18 @@ final class DataExample {
   DataExample(super.localName, {TfArg<String>? domain});
 }
 ''';
-      expect(dataSourceConstructorIdParam(optionalSrc, 'DataExample'), (
-        isRequired: false,
+      expect(dataSourceIdMembers(optionalSrc, 'DataExample'), (
+        idParam: (isRequired: false),
+        hasIdGetter: true,
       ));
-      expect(dataSourceConstructorIdParam(requiredSrc, 'DataExample'), (
-        isRequired: true,
+      expect(dataSourceIdMembers(requiredSrc, 'DataExample'), (
+        idParam: (isRequired: true),
+        hasIdGetter: true,
       ));
-      expect(dataSourceConstructorIdParam(absentSrc, 'DataExample'), isNull);
+      expect(dataSourceIdMembers(absentSrc, 'DataExample'), (
+        idParam: null,
+        hasIdGetter: false,
+      ));
     });
   });
 
@@ -256,8 +272,9 @@ final class DataExample {
 
         final block =
             (value as Map<String, dynamic>)['block'] as Map<String, dynamic>;
-        final className = dataSourceClassName(type);
-        final ctorId = dataSourceConstructorIdParam(
+        final catalogEntry = catalogByType[type];
+        final className = catalogEntry?.className ?? dataSourceClassName(type);
+        final (:idParam, :hasIdGetter) = dataSourceIdMembers(
           file.readAsStringSync(),
           className,
         );
@@ -265,15 +282,20 @@ final class DataExample {
         final manifestIdSlot = entry?.slots
             .where((s) => s.tfName == 'id')
             .firstOrNull;
-        final catalogEntry = catalogByType[type];
         final catalogHasId =
             catalogEntry?.constructorParams.contains('id') ?? false;
 
         if (expectsOptionalDataSourceId(block)) {
-          if (ctorId == null || ctorId.isRequired) {
+          if (idParam == null || idParam.isRequired) {
             violations.add(
               '${lane.name}: data.$type ($className) missing optional `id` '
               'constructor parameter',
+            );
+          }
+          if (!hasIdGetter) {
+            violations.add(
+              '${lane.name}: data.$type ($className) missing `get id` output '
+              'getter',
             );
           }
           if (manifestIdSlot == null || manifestIdSlot.required) {
@@ -289,7 +311,7 @@ final class DataExample {
             );
           }
         } else if (isComputedOnlyDataSourceId(block)) {
-          if (ctorId != null) {
+          if (idParam != null) {
             violations.add(
               '${lane.name}: data.$type ($className) exposes computed-only '
               '`id` in constructor',
