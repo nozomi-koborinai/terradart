@@ -14,8 +14,6 @@
 *.cfg text eol=lf
 
 # Mark generated golden output as binary-stable (no diff smudge / no merge).
-test/golden/** -text -merge=ours
-test/synth/**/golden/** -text -merge=ours
 
 # Mark wrap-generated provider wrappers, barrels, manifests, and goldens so
 # GitHub and review tools collapse generated output while keeping hand-written
