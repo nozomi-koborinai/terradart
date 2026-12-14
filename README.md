@@ -1,17 +1,8 @@
-<p align="center">
+<div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="branding/png/logo-horizontal-dark-1024.png">
-    <img src="branding/png/logo-horizontal-1024.png" alt="TerraDart — Type-safe IaC for Dart" width="520">
+    <img src="branding/png/logo-horizontal-1024.png" alt="TerraDart — Type-safe IaC for full-stack Dart" width="480">
   </picture>
-</p>
-
-# TerraDart
-
-> **Type-safe IaC for Dart.**
->
-> Write your infrastructure and your app in one typed Dart codebase. TerraDart synthesizes Terraform JSON for Google Cloud, AWS, Azure, Cloudflare and Appwrite, and hands the values your app needs — topic names, IDs, URLs — to it as typed Dart instead of copied strings. The `terradart` command plans and applies it with OpenTofu, and you never install Terraform.
-
-**Alpha** is where TerraDart gets into people's hands and their feedback shapes the API. There is no SemVer until v1.0.0. Breaking changes land only on **minor** bumps. Pin `^0.38.0`, read [`MIGRATING.md`](MIGRATING.md) before a minor bump, and see [status on terradart.dev](https://terradart.dev/docs/status/).
 
 [![CI](https://github.com/nozomi-koborinai/terradart/actions/workflows/ci.yml/badge.svg)](https://github.com/nozomi-koborinai/terradart/actions/workflows/ci.yml)
 [![pub version](https://img.shields.io/pub/v/terradart_core.svg)](https://pub.dev/packages/terradart_core)
@@ -21,9 +12,76 @@
 [![Docs](https://img.shields.io/badge/docs-terradart.dev-blue.svg)](https://terradart.dev)
 [![OpenTofu compatibility](https://img.shields.io/badge/OpenTofu-Compatible-FFDA18?logo=opentofu&logoColor=white)](https://awesome-opentofu.com/)
 
+</div>
+
+**Type-safe IaC for full-stack Dart.** Define your cloud infrastructure in Dart and use its outputs in your Flutter app as typed code.
+
+Write stacks for Google Cloud, AWS, Azure, Cloudflare, and Appwrite in one Dart codebase with compiler-checked resource references, enums, and sealed choices. TerraDart synthesizes standard Terraform JSON and runs `plan` and `apply` with the `tofu` or `terraform` on your `PATH`, or downloads a pinned OpenTofu automatically.
+
+```dart
+// lib/app_stack.dart
+import 'package:terradart_google/cloud_run.dart';
+import 'package:terradart_google/provider.dart';
+
+final class AppStack extends Stack {
+  AppStack({required String projectId})
+    : super(
+        providers: [GoogleProvider(project: projectId)],
+        appExports: AppExports('lib/generated/app_stack.app.dart'),
+      ) {
+    final api = add(GoogleCloudRunV2Service(
+      'api',
+      name: .literal('app-api'),
+      location: .literal('asia-northeast1'),
+      ingress: .all, // typed enum
+      template: CloudRunV2ServiceTemplate(
+        containers: [.new(image: .literal('us-docker.pkg.dev/my-app/web/api'))],
+      ),
+    ));
+    addOutput('api_url', api.uri);
+    addDartDefineOutput();
+  }
+}
+```
+
+Run `terradart apply`, build Flutter with `--dart-define-from-file=.terradart/dart_defines.json`, and read the output as typed Dart:
+
+```dart
+// lib/api_client.dart
+import 'generated/app_stack.app.dart';
+
+const outputs = AppStackOutputs.fromDartDefine();
+Uri endpoint(String path) => Uri.parse(outputs.apiUrl).resolve(path);
+```
+
+```mermaid
+flowchart LR
+  S["Dart Stack"] -->|synth| J["Terraform JSON"]
+  J -->|terradart apply| E["OpenTofu / Terraform"]
+  E --> C["Cloud"]
+  C -->|outputs| A["Flutter app<br/>(typed outputs)"]
+  S -.->|generated reader| A
+```
+
+**Get started:** `dart install terradart_cli && terradart init` — jump to [Quickstart](#quickstart), [Start from a Flutter app](https://terradart.dev/docs/start/flutter-app/), or [terradart.dev/docs](https://terradart.dev/docs/).
+
+> **Alpha (0.38.x):** Pre-1.0 — breaking changes land only on minor bumps; pin `^0.38.0` and check [`MIGRATING.md`](MIGRATING.md) ([status](https://terradart.dev/docs/status/)).
+
 ---
 
 ## Quickstart
+
+Install the CLI and scaffold a project (inside a Flutter app, `terradart init` wires `infra/` to the app automatically):
+
+```bash
+dart install terradart_cli
+terradart init
+cd infra && terradart apply --env dev
+```
+
+`dart install` puts `terradart` in `$DART_DATA_HOME/install/bin`, which must be on your `PATH` ([Install](https://terradart.dev/docs/cli/#install) covers macOS, Linux, Windows, and `dart uninstall terradart_cli`).
+
+Or add `AppStack` above to a Dart package by hand:
 
 ```yaml
 # pubspec.yaml
@@ -35,10 +93,73 @@ dependencies:
   terradart_google: ^0.38.0  # or terradart_aws / terradart_azure / terradart_cloudflare / terradart_appwrite
 ```
 
-A `Stack` is one Terraform root module, written as a Dart class. This one runs an API on Cloud Run that publishes to a Pub/Sub topic, and tells the app which topic that is:
+```dart
+// bin/infra.dart
+import 'package:my_app/app_stack.dart';
+import 'package:terradart_core/terradart_core.dart';
+
+Future<void> main(List<String> args) =>
+    runStack(args, () => AppStack(projectId: 'my-project'));
+```
+
+```bash
+dart pub get
+terradart apply
+flutter run --dart-define-from-file=.terradart/dart_defines.json
+```
+
+`terradart apply` runs `bin/infra.dart` (writing `tf-out/main.tf.json` and `lib/generated/app_stack.app.dart`), runs `init` and `apply` in `tf-out/` with the `tofu` or `terraform` on your `PATH` (or a checksum-verified OpenTofu it downloads automatically), and writes `.terradart/dart_defines.json`. `terradart plan`, `destroy`, and `outputs` work the same way; for multiple environments, pass a Dart enum to `runEnvironments` (`terradart apply --env prod`). See [The terradart command](https://terradart.dev/docs/cli/), [Environments](https://terradart.dev/docs/environments/), and [Outputs in client apps](https://terradart.dev/docs/client-outputs/).
+
+What the compiler checks for you:
+
+- **Typed references.** Inputs that name another resource take its `ref` and emit the right attribute; passing the wrong resource type does not compile. Every attribute also has a getter (`api.uri`) that is itself a `TfArg`.
+- **Enums and sealed choices.** Fixed value sets are enums (`.all`) and mutually exclusive blocks are sealed types (`.pushConfig(...)`, see [Full example](#full-example)), using Dart 3.10 dot shorthands so typos and conflicting options fail at compile time.
+- **One source of truth.** Rename an output or constant in the Stack and the generated reader updates on the next synth, so missing fields fail `dart analyze`. Clients read `const AppStackOutputs.fromDartDefine()` via `--dart-define-from-file`, and servers receive the same variables via `outputEnvironment()`.
+- **Plain Dart, standard Terraform JSON.** Loops, conditionals, enums, and classes work as usual, and `tf-out/` runs in any OpenTofu or Terraform pipeline.
+
+Runnable examples: [`examples/flutter_client_quickstart`](examples/flutter_client_quickstart/), [`examples/pubsub_quickstart`](examples/pubsub_quickstart/), and the [`single-project-app` cookbook recipe](cookbook/single-project-app/). Full walkthrough: [Getting started](https://terradart.dev/docs/getting-started/).
+
+---
+
+## Providers
+
+Each package wraps an official Terraform provider: one generated factory per resource and data source, with the provider's own docs, enums and exclusive groups.
+
+| Package | Terraform provider | Catalog | Pub |
+| :--- | :--- | :--- | :--- |
+| [`terradart_google`](packages/terradart_google) | `hashicorp/google` | **1422 curated resource factories + 476 data sources** (1898 catalog entries) | [![pub](https://img.shields.io/pub/v/terradart_google.svg)](https://pub.dev/packages/terradart_google) |
+| [`terradart_google_beta`](packages/terradart_google_beta) | `hashicorp/google-beta` | the beta-only types (**99 resource factories**); everything also in GA stays in `terradart_google` | [![pub](https://img.shields.io/pub/v/terradart_google_beta.svg)](https://pub.dev/packages/terradart_google_beta) |
+| [`terradart_aws`](packages/terradart_aws) | `hashicorp/aws` | every resource and data source at the pinned provider version | [![pub](https://img.shields.io/pub/v/terradart_aws.svg)](https://pub.dev/packages/terradart_aws) |
+| [`terradart_azure`](packages/terradart_azure) | `hashicorp/azurerm` | every resource and data source at the pinned provider version | [![pub](https://img.shields.io/pub/v/terradart_azure.svg)](https://pub.dev/packages/terradart_azure) |
+| [`terradart_cloudflare`](packages/terradart_cloudflare) | `cloudflare/cloudflare` | every resource and data source at the pinned provider version | [![pub](https://img.shields.io/pub/v/terradart_cloudflare.svg)](https://pub.dev/packages/terradart_cloudflare) |
+| [`terradart_appwrite`](packages/terradart_appwrite) | `appwrite/appwrite` | every resource and data source at the pinned provider version | [![pub](https://img.shields.io/pub/v/terradart_appwrite.svg)](https://pub.dev/packages/terradart_appwrite) |
+| [`terradart_time`](packages/terradart_time) | `hashicorp/time` | `TimeSleep`, the propagation wait for a stack on any provider | [![pub](https://img.shields.io/pub/v/terradart_time.svg)](https://pub.dev/packages/terradart_time) |
+
+All of them build on [`terradart_core`](packages/terradart_core) ([![pub](https://img.shields.io/pub/v/terradart_core.svg)](https://pub.dev/packages/terradart_core)): `Stack`, `Resource`, `Data`, `TfArg`, `RefTo`, and synth. One Stack can mix providers (for example, a Cloudflare zone in front of a Cloud Run service), and credentials never enter the synthesized JSON — each provider authenticates at apply time through its usual environment variables or credential chain.
+
+Per-provider guides: [Google Cloud](https://terradart.dev/docs/providers/google/), [AWS](https://terradart.dev/docs/providers/aws/) (Lambda, HTTP API + DynamoDB, ECS Express Mode, S3 + CloudFront), [Azure](https://terradart.dev/docs/providers/azure/), [Cloudflare](https://terradart.dev/docs/providers/cloudflare/), and [Appwrite](https://terradart.dev/docs/providers/appwrite/).
+
+---
+
+## Already on Terraform?
+
+[`terradart migrate`](packages/terradart_cli/) turns an existing Terraform source tree into a TerraDart package: one `Stack` per module directory, a `tf-out/` tree mirroring the source, and a **leftover sidecar** beside each `main.tf.json` holding, verbatim and with a reason, every block it cannot translate yet. Resource addresses are preserved, so `terradart plan` against your existing state reports *No changes* — move one resource at a time, no big-bang rewrite. It reads `.tf` / `.tf.json` only: no Terraform run, no state access.
+
+```sh
+dart install terradart_cli
+terradart migrate --dir infra --out infra_dart
+cd infra_dart && dart pub get && terradart plan
+```
+
+Make sure `$DART_DATA_HOME/install/bin` is on your `PATH` ([Install](https://terradart.dev/docs/cli/#install)). `terradart migrate --report` sizes a tree without writing anything. `--merge-envs` folds sibling environments into one Stack, and `terradart plan --env <name>` runs one of them. Guide: [Migrating from HCL](https://terradart.dev/docs/migrate-from-hcl/).
+
+---
+
+## Full example
+
+A fuller stack running a Cloud Run API that publishes to a Pub/Sub topic, wires IAM with typed principals and `RefTo` references, passes outputs to the container via `outputEnvironment()`, and configures a push subscription with a sealed `delivery` choice:
 
 ```dart
-// docs:pitch:start
 // lib/orders_stack.dart
 import 'package:terradart_google/cloud_run.dart';
 import 'package:terradart_google/iam.dart';
@@ -103,10 +224,9 @@ final class OrdersStack extends Stack {
     ));
   }
 }
-// docs:pitch:end
 ```
 
-The app imports the file synth generates. Constants are plain Dart; outputs are read from the environment the Stack gave the service:
+The server imports the generated file; constants are plain Dart and outputs are read from the environment the Stack passed to the container:
 
 ```dart
 // lib/orders_api.dart
@@ -123,34 +243,13 @@ bool fromOrders(String topicName) => topicName == OrdersStackConstants.ordersTop
 ```
 
 ```dart
-// bin/infra.dart
+// bin/orders_infra.dart
 import 'package:my_app/orders_stack.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 Future<void> main(List<String> args) =>
     runStack(args, () => OrdersStack(projectId: 'my-project'));
 ```
-
-```bash
-dart pub get
-dart install terradart_cli
-terradart apply
-```
-
-`dart install` puts `terradart` in `$DART_DATA_HOME/install/bin`, which must be on your `PATH` (see [Install](https://terradart.dev/docs/cli/#install) for macOS, Linux, and Windows defaults, the macOS zsh snippet, and `dart uninstall terradart_cli`).
-
-`terradart apply` runs `bin/infra.dart`, which writes `tf-out/main.tf.json` and `lib/generated/orders_stack.app.dart`, then `init` and `apply` in `tf-out/` with the `tofu` or `terraform` on your `PATH` — or a checksum-verified OpenTofu it downloads when there is neither. `terradart plan`, `destroy` and `outputs` work the same way; environments are a Dart enum `bin/infra.dart` hands to `runEnvironments` (`terradart apply --env prod`), and a Stack with `addDartDefineOutput()` gets the define file a Flutter client builds with. See [The terradart command](https://terradart.dev/docs/cli/), [Environments](https://terradart.dev/docs/environments/) and [Outputs in client apps](https://terradart.dev/docs/client-outputs/).
-
-Already have `tofu` or `terraform` installed, or a pipeline that runs one? `terradart` uses the engine on your `PATH` (`--engine` picks one), and `tf-out/` is standard Terraform JSON any of them can apply. The default path is still the `terradart` command, which needs neither.
-
-What the compiler now checks for you:
-
-- **References are typed.** An argument that names another resource takes that resource's `ref`, as the subscription's `topic` and the service's `serviceAccount` do above, and picks the attribute it emits; passing a bucket where a topic belongs does not compile. Every attribute also has a plain getter (`orders.name`, `apiSa.email`) that is itself a `TfArg`, so it passes straight into any argument of its type.
-- **Fixed value sets are enums and exclusive blocks are sealed types**, written as Dart 3.10 dot shorthands: `.all`, `.pushConfig(...)`, `.value(...)`. A typo or a second delivery mode is a compile error, not a failed plan.
-- **The app and the infra share one source of truth.** Rename the topic in the Stack and `OrdersStackConstants.ordersTopic` follows on the next synth; remove the output and `ordersTopicId` stops compiling. `outputEnvironment()` passes every output to the service, so no variable name is written twice. A Flutter or web client gets the same variables at build time: `addDartDefineOutput()` declares the file `--dart-define-from-file` reads (`terradart apply` and `terradart outputs` write it to `.terradart/dart_defines.json`), and `const OrdersStackOutputs.fromDartDefine()` reads it — see [Outputs in client apps](https://terradart.dev/docs/client-outputs/).
-- **It is plain Dart.** Loops, conditionals and your own classes work as they always do. Synth is your own `bin/infra.dart` running; `terradart` only runs it and then the engine.
-
-Runnable versions: [`examples/pubsub_quickstart`](examples/pubsub_quickstart/), [`examples/flutter_client_quickstart`](examples/flutter_client_quickstart/) (a Flutter app reading typed outputs after `terradart apply --env dev`), and the [`single-project-app` cookbook recipe](cookbook/single-project-app/) (Cloud Run + Cloud SQL + the app). Full walkthrough: [Getting started](https://terradart.dev/docs/getting-started/).
 
 ### Writing arguments
 
@@ -233,66 +332,6 @@ add(
 <!-- argument-rules:end -->
 
 More on each row: [Writing arguments](https://terradart.dev/docs/arguments/).
-
----
-
-## Providers
-
-Each package wraps an official Terraform provider: one generated factory per resource and data source, with the provider's own docs, enums and exclusive groups.
-
-| Package | Terraform provider | Catalog | Pub |
-| :--- | :--- | :--- | :--- |
-| [`terradart_google`](packages/terradart_google) | `hashicorp/google` | **1422 curated resource factories + 476 data sources** (1898 catalog entries) | [![pub](https://img.shields.io/pub/v/terradart_google.svg)](https://pub.dev/packages/terradart_google) |
-| [`terradart_google_beta`](packages/terradart_google_beta) | `hashicorp/google-beta` | the beta-only types (**99 resource factories**); everything also in GA stays in `terradart_google` | [![pub](https://img.shields.io/pub/v/terradart_google_beta.svg)](https://pub.dev/packages/terradart_google_beta) |
-| [`terradart_aws`](packages/terradart_aws) | `hashicorp/aws` | every resource and data source at the pinned provider version | [![pub](https://img.shields.io/pub/v/terradart_aws.svg)](https://pub.dev/packages/terradart_aws) |
-| [`terradart_azure`](packages/terradart_azure) | `hashicorp/azurerm` | every resource and data source at the pinned provider version | [![pub](https://img.shields.io/pub/v/terradart_azure.svg)](https://pub.dev/packages/terradart_azure) |
-| [`terradart_cloudflare`](packages/terradart_cloudflare) | `cloudflare/cloudflare` | every resource and data source at the pinned provider version | [![pub](https://img.shields.io/pub/v/terradart_cloudflare.svg)](https://pub.dev/packages/terradart_cloudflare) |
-| [`terradart_appwrite`](packages/terradart_appwrite) | `appwrite/appwrite` | every resource and data source at the pinned provider version | [![pub](https://img.shields.io/pub/v/terradart_appwrite.svg)](https://pub.dev/packages/terradart_appwrite) |
-| [`terradart_time`](packages/terradart_time) | `hashicorp/time` | `TimeSleep`, the propagation wait for a stack on any provider | [![pub](https://img.shields.io/pub/v/terradart_time.svg)](https://pub.dev/packages/terradart_time) |
-
-All of them build on [`terradart_core`](packages/terradart_core) ([![pub](https://img.shields.io/pub/v/terradart_core.svg)](https://pub.dev/packages/terradart_core)): `Stack`, `Resource`, `Data`, `TfArg`, `RefTo` and synth. One Stack can mix providers — this one puts a Cloudflare zone in front of the Cloud Run service:
-
-```dart
-// lib/edge_stack.dart
-import 'package:terradart_cloudflare/dns.dart';
-import 'package:terradart_cloudflare/provider.dart';
-import 'package:terradart_cloudflare/zone.dart';
-
-final class EdgeStack extends Stack {
-  EdgeStack({required String accountId}) : super(providers: [const CloudflareProvider()]) {
-    final zone = add(CloudflareZone(
-      'main',
-      name: .literal('example.com'),
-      account: ZoneAccount(id: .literal(accountId)),
-    ));
-    add(CloudflareDnsRecord(
-      'api',
-      zoneId: zone.ref,
-      name: .literal('api.example.com'),
-      type: .cname,
-      ttl: .literal(1),
-      content: .content(.literal('ghs.googlehosted.com')),
-      proxied: .literal(true),
-    ));
-  }
-}
-```
-
-Credentials never enter the synthesized JSON: each provider authenticates at apply time through its usual environment variables or credential chain. Per-provider guides: [Google Cloud](https://terradart.dev/docs/providers/google/), [AWS](https://terradart.dev/docs/providers/aws/) (Lambda, HTTP API + DynamoDB, ECS Express Mode, S3 + CloudFront), [Azure](https://terradart.dev/docs/providers/azure/), [Cloudflare](https://terradart.dev/docs/providers/cloudflare/) and [Appwrite](https://terradart.dev/docs/providers/appwrite/).
-
----
-
-## Already on Terraform?
-
-[`terradart migrate`](packages/terradart_cli/) turns an existing Terraform source tree into a TerraDart package: one `Stack` per module directory, a `tf-out/` tree mirroring the source, and a **leftover sidecar** beside each `main.tf.json` holding, verbatim and with a reason, every block it cannot translate yet. Resource addresses are preserved, so `terradart plan` against your existing state reports *No changes* — move one resource at a time, no big-bang rewrite. It reads `.tf` / `.tf.json` only: no Terraform run, no state access.
-
-```sh
-dart install terradart_cli
-terradart migrate --dir infra --out infra_dart
-cd infra_dart && dart pub get && terradart plan
-```
-
-Make sure `$DART_DATA_HOME/install/bin` is on your `PATH` ([Install](https://terradart.dev/docs/cli/#install)). `terradart migrate --report` sizes a tree without writing anything. `--merge-envs` folds sibling environments into one Stack, and `terradart plan --env <name>` runs one of them. Guide: [Migrating from HCL](https://terradart.dev/docs/migrate-from-hcl/).
 
 ---
 
