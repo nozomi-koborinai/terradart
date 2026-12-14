@@ -14,6 +14,8 @@
 **Alpha** is where TerraDart gets into people's hands and their feedback shapes the API. There is no SemVer until v1.0.0. Breaking changes land only on **minor** bumps. Pin `^0.38.0`, read [`MIGRATING.md`](MIGRATING.md) before a minor bump, and see [status on terradart.dev](https://terradart.dev/docs/status/).
 
 [![CI](https://github.com/nozomi-koborinai/terradart/actions/workflows/ci.yml/badge.svg)](https://github.com/nozomi-koborinai/terradart/actions/workflows/ci.yml)
+[![pub version](https://img.shields.io/pub/v/terradart_core.svg)](https://pub.dev/packages/terradart_core)
+[![pub likes](https://img.shields.io/pub/likes/terradart_core.svg)](https://pub.dev/packages/terradart_core/score)
 [![Dart SDK](https://img.shields.io/badge/Dart-%E2%89%A53.12-blue.svg)](https://dart.dev)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Docs](https://img.shields.io/badge/docs-terradart.dev-blue.svg)](https://terradart.dev)
