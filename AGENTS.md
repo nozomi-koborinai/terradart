@@ -156,7 +156,6 @@ Committed maintainer skills live under [`.agents/skills/`](.agents/skills/) (Age
 | [`terradart-ship-wave`](.agents/skills/terradart-ship-wave/SKILL.md) | Landing a Wave release (curated + example/docs + counts + CHANGELOG + GitHub release notes) |
 | [`terradart-backfill-examples`](.agents/skills/terradart-backfill-examples/SKILL.md) | Shrinking `tool/example_debt.yaml` (the maintenance-phase work queue) in existing quickstarts |
 | [`terradart-tighten-example-topology`](.agents/skills/terradart-tighten-example-topology/SKILL.md) | Wiring backfilled factories into sibling refs; `tool/check_example_topology.dart` |
-| [`terradart-promo-video`](.agents/skills/terradart-promo-video/SKILL.md) | Recording a release demo clip and drafting its X / LinkedIn copy; `tool/promo_video.sh` |
 
 Optional generic Dart skills from [dart-lang/skills](https://github.com/dart-lang/skills) (`npx skills add dart-lang/skills --skill '*' --agent universal --yes`) are not committed here. [flutter/skills](https://github.com/flutter/skills) targets Flutter apps and is not applicable to TerraDart.
 
@@ -283,7 +282,6 @@ There is no long-running dev server for core work. Primary flows:
 | Publish readiness (per package) | `cd packages/<pkg> && dart pub publish --dry-run` |
 | Synth example stack | `cd examples/pubsub_quickstart && GCP_PROJECT_ID=ci-test-project-id dart run bin/infra.dart` |
 | Validate synth output (managed OpenTofu) | `tofu="$(dart run terradart_cli:terradart engine --engine tofu)" && cd examples/pubsub_quickstart/tf-out && "$tofu" init -backend=false && "$tofu" validate` |
-| Release demo clip (cut a `RecordScreen` take) | `tool/promo_video.sh --in RAW.mp4 --out EDIT.mp4 --deliver DELIVERY.mp4` |
 | Docs site (optional) | `cd website && bun install && bun run dev` (needs Bun + Node ≥ 22) |
 
 `dart tool/example_synth_gates.dart` (inside `tool/agent_verify.sh`) synths every quickstart and runs `init -backend=false` + `validate` on each `tf-out/` with OpenTofu — the engine `terradart` gives users: `tofu` on `PATH`, else the release `terradart_cli` pins, resolved by `terradart engine --engine tofu`, picked by `tool/validate_engine.dart`. A Stack that needs a provider the OpenTofu registry lacks (`kNotOnOpenTofuRegistry`: `appwrite/appwrite`) validates with `terraform` instead, as does everything when OpenTofu cannot be resolved (offline); `dart tool/check_docs_consistency.dart` is the text-only docs check. Neither replaces the parallel sharded `terraform_validate` CI matrix on merge (~10 examples per shard via `tool/validate_example_shard.dart`, running in parallel with `test` alongside `migrate_*`; `ci gate` still requires `test` and `terraform validate gate`), which validates with the same managed OpenTofu. Examples use `GCP_PROJECT_ID` (`tool/example_synth_env.dart` sets the placeholder `ci-test-project-id`) — no live GCP credentials are required for synth or `terraform validate`.
