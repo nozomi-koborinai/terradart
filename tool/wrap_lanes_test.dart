@@ -601,6 +601,62 @@ providers:
     );
   });
 
+  group('nestedTypeDerivationGaps', () {
+    late Directory dir;
+    setUp(() {
+      dir = Directory.systemTemp.createTempSync('nested_derivation_');
+      for (final (name, body) in [
+        ('x_typed.yaml', 'outputDir: thing\nderiveNestedTypes: true\n'),
+        ('x_untyped.yaml', 'outputDir: thing\n'),
+        (
+          'data_x_typed.yaml',
+          'kind: data_source\noutputDir: data\nderiveNestedTypes: true\n',
+        ),
+        ('data_x_untyped.yaml', 'kind: data_source\noutputDir: data\n'),
+      ]) {
+        File(p.join(dir.path, name)).writeAsStringSync(body);
+      }
+    });
+    tearDown(() => dir.deleteSync(recursive: true));
+
+    test('names each resource and data override without deriveNestedTypes', () {
+      expect(
+        nestedTypeDerivationGaps(loadWrapperOverrides(rootDir: dir.path)),
+        ['data_x_untyped.yaml', 'x_untyped.yaml'],
+      );
+    });
+  });
+
+  test(
+    'every override of every lane except google GA derives nested types',
+    () {
+      final missing = <String>[];
+      var checked = 0;
+      for (final lane in parseWrapLanes(
+        File(providersPath).readAsStringSync(),
+      )) {
+        // The GA google lane (mmGroups: true) still carries legacy prelude
+        // virtual-slot overrides and leftover data sources without
+        // deriveNestedTypes; every other lane must set it on all overrides.
+        if (lane.mmGroups) continue;
+        checked++;
+        final loaded = loadWrapperOverrides(rootDir: lane.overridesRoot);
+        expect(loaded.length, greaterThan(0), reason: 'lane ${lane.name}');
+        for (final gap in nestedTypeDerivationGaps(loaded)) {
+          missing.add('${lane.name}: $gap');
+        }
+      }
+      expect(checked, greaterThan(0));
+      expect(
+        missing,
+        isEmpty,
+        reason:
+            '${missing.length} overrides lack deriveNestedTypes: true '
+            '(nested blocks fall back to untyped TfArg<Map<String, dynamic>>).',
+      );
+    },
+  );
+
   test('every data override of a lane with value sets derives them', () {
     for (final lane in parseWrapLanes(File(providersPath).readAsStringSync())) {
       expect(
