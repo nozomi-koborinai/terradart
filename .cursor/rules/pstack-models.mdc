@@ -11,11 +11,8 @@ bug-fix: claude-opus-5-5-xhigh
 perf-issue: claude-opus-5-5-xhigh
 hillclimb: claude-opus-5-5-xhigh
 judgment and prose: claude-opus-5-5-xhigh
-hardest tasks: claude-fable-5-2-max
-reflect tooling: claude-opus-5-5-high-fast
 reflect judgment, divergent, synthesizer: claude-opus-5-5-xhigh
-arena runners: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-carbon-high
-arena cross-judge pool: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-carbon-high
-swarm workers: claude-opus-5-5-high-fast
-architect runners: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-carbon-high
-interrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high-fast, gemini-4-carbon-high
+arena runners: claude-fable-5-2-high, claude-opus-5-5-high, gemini-4-neon-xhigh
+arena cross-judge pool: claude-fable-5-2-high, claude-opus-5-5-high, gemini-4-neon-xhigh
+swarm workers: claude-opus-5-5-high
+interrogate reviewers: claude-fable-5-2-high, claude-opus-5-5-high, gemini-4-neon-xhigh
