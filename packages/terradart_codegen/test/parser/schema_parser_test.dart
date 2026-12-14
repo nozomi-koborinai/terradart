@@ -210,10 +210,14 @@ void main() {
     test(
       'nested_type single and block_types single yield equivalent blocks',
       () {
-        final blocks = widget().root.nestedBlocks;
+        final r = widget();
+        final blocks = r.root.nestedBlocks;
         final viaAttr = blocks.singleWhere((n) => n.name == 'settings');
         final viaBlock = blocks.singleWhere((n) => n.name == 'legacy_settings');
         expect(viaAttr.nesting, viaBlock.nesting);
+        expect(viaAttr.isNestedAttribute, isTrue);
+        expect(viaBlock.isNestedAttribute, isFalse);
+        expect(r.root.hasNestedAttributes, isTrue);
         expect(
           viaAttr.block.attributes.map((a) => a.name),
           contains('flatten'),

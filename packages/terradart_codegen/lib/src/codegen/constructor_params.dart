@@ -1,6 +1,7 @@
 import '../ir/attribute.dart';
 import '../ir/nested_block.dart';
 import '../ir/resource_def.dart';
+import '../ir/type_def.dart';
 
 List<String> orderedConstructorParams(
   ResourceDef def,
@@ -32,16 +33,40 @@ bool skipAttribute(Attribute attr) {
       attr.name == 'tags_all';
 }
 
-bool skipDataSourceAttribute(Attribute attr) => skipAttribute(attr);
+// Terraform SDKv2 injects an undescribed optional+computed string `id` into
+// every data source schema, whereas Plugin Framework data sources (which use
+// `nested_type` attributes) and explicit optional, described, or non-string
+// `id` attributes are real lookup keys.
+bool skipDataSourceAttribute(
+  Attribute attr, {
+  bool hasNestedAttributes = false,
+}) {
+  if (attr.constraints.computedOnly || attr.name == 'tags_all') return true;
+  if (attr.name == 'id' && !attr.constraints.required) {
+    if (!attr.constraints.optional) return true;
+    final hasDescription = attr.description?.trim().isNotEmpty ?? false;
+    return attr.constraints.computed &&
+        attr.type is StringType &&
+        !hasDescription &&
+        !hasNestedAttributes;
+  }
+  return false;
+}
 
 List<String> orderedDataSourceConstructorParams(
   ResourceDef def,
   List<String>? paramOrder,
 ) {
   if (paramOrder != null) return List<String>.of(paramOrder);
+  final hasNestedAttributes = def.root.hasNestedAttributes;
   final out = <String>[];
   for (final attr in def.root.attributes) {
-    if (skipDataSourceAttribute(attr)) continue;
+    if (skipDataSourceAttribute(
+      attr,
+      hasNestedAttributes: hasNestedAttributes,
+    )) {
+      continue;
+    }
     out.add(attr.name);
   }
   for (final nested in def.root.nestedBlocks) {

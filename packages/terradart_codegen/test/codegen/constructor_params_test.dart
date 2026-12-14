@@ -310,5 +310,138 @@ void main() {
       );
       expect(orderedDataSourceConstructorParams(def, null), ['project_id']);
     });
+
+    test('keeps an optional non-computed lookup id', () {
+      final def = makeResource(
+        attrs: [
+          const Attribute(
+            name: 'id',
+            type: StringType(),
+            constraints: Constraints(optional: true),
+          ),
+          const Attribute(
+            name: 'name',
+            type: StringType(),
+            constraints: Constraints(optional: true),
+          ),
+        ],
+      );
+      expect(orderedDataSourceConstructorParams(def, null), ['id', 'name']);
+      expect(orderedConstructorParams(def, null), ['name']);
+    });
+
+    test('keeps a described optional+computed lookup id', () {
+      final def = makeResource(
+        attrs: [
+          const Attribute(
+            name: 'domain',
+            type: StringType(),
+            constraints: Constraints(optional: true, computed: true),
+          ),
+          const Attribute(
+            name: 'id',
+            type: StringType(),
+            description: 'The proxy rule ID. Exactly one of id or domain.',
+            constraints: Constraints(optional: true, computed: true),
+          ),
+        ],
+      );
+      expect(orderedDataSourceConstructorParams(def, null), ['domain', 'id']);
+      expect(orderedConstructorParams(def, null), ['domain']);
+    });
+
+    test('keeps an optional+computed non-string lookup id', () {
+      final def = makeResource(
+        attrs: [
+          const Attribute(
+            name: 'id',
+            type: NumberType(),
+            constraints: Constraints(optional: true, computed: true),
+          ),
+          const Attribute(
+            name: 'account_id',
+            type: StringType(),
+            constraints: Constraints(required: true),
+          ),
+        ],
+      );
+      expect(orderedDataSourceConstructorParams(def, null), [
+        'id',
+        'account_id',
+      ]);
+    });
+
+    test(
+      'keeps an undescribed optional+computed string id on a Plugin Framework '
+      'data source with nested_type attributes',
+      () {
+        final def = makeResource(
+          attrs: [
+            const Attribute(
+              name: 'account_id',
+              type: StringType(),
+              constraints: Constraints(optional: true),
+            ),
+            const Attribute(
+              name: 'id',
+              type: StringType(),
+              constraints: Constraints(optional: true, computed: true),
+            ),
+          ],
+          blocks: [
+            const NestedBlockDef(
+              name: 'filter',
+              nesting: NestingMode.single,
+              block: BlockDef(),
+              constraints: Constraints(optional: true),
+              isNestedAttribute: true,
+            ),
+          ],
+        );
+        expect(orderedDataSourceConstructorParams(def, null), [
+          'account_id',
+          'id',
+          'filter',
+        ]);
+      },
+    );
+
+    test('drops a computed-only id on a data source', () {
+      final def = makeResource(
+        attrs: [
+          const Attribute(
+            name: 'id',
+            type: StringType(),
+            description: 'Computed resource ID.',
+            constraints: Constraints(computed: true),
+          ),
+          const Attribute(
+            name: 'name',
+            type: StringType(),
+            constraints: Constraints(required: true),
+          ),
+        ],
+      );
+      expect(orderedDataSourceConstructorParams(def, null), ['name']);
+    });
+
+    test('drops an id with neither optional nor required constraint', () {
+      final def = makeResource(
+        attrs: [
+          const Attribute(
+            name: 'id',
+            type: StringType(),
+            description: 'Unsettable ID.',
+            constraints: Constraints(),
+          ),
+          const Attribute(
+            name: 'name',
+            type: StringType(),
+            constraints: Constraints(required: true),
+          ),
+        ],
+      );
+      expect(orderedDataSourceConstructorParams(def, null), ['name']);
+    });
   });
 }
