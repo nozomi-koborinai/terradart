@@ -16,6 +16,7 @@ final class DataCloudflareResourceGroups extends Data {
   DataCloudflareResourceGroups(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
+    TfArg<String>? id,
     TfArg<num>? maxItems,
     TfArg<String>? name,
     super.dependsOn,
@@ -25,6 +26,7 @@ final class DataCloudflareResourceGroups extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': ?accountId?.encodeAs('id'),
+           'id': ?id,
            'max_items': ?maxItems,
            'name': ?name,
          },

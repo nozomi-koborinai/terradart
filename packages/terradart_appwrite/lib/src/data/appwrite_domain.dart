@@ -16,13 +16,18 @@ final class DataAppwriteDomain extends Data {
   DataAppwriteDomain(
     super.localName, {
     TfArg<String>? domain,
+    TfArg<String>? id,
     TfArg<String>? organizationId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'domain': ?domain, 'organization_id': ?organizationId},
+         argMap: {
+           'domain': ?domain,
+           'id': ?id,
+           'organization_id': ?organizationId,
+         },
        );
 
   static const String tfType = 'appwrite_domain';

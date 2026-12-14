@@ -11,11 +11,12 @@ const Set<String> _awsCloudfrontCachePolicySensitive = <String>{};
 final class DataAwsCloudfrontCachePolicy extends Data {
   DataAwsCloudfrontCachePolicy(
     super.localName, {
+    TfArg<String>? id,
     TfArg<String>? name,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'name': ?name});
+  }) : super(terraformType: tfType, argMap: {'id': ?id, 'name': ?name});
 
   static const String tfType = 'aws_cloudfront_cache_policy';
 

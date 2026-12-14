@@ -1804,6 +1804,13 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'id',
+          dartName: 'id',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'organization_id',
           dartName: 'organizationId',
           kind: MigrateSlotKind.scalar,
@@ -9424,6 +9431,13 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'domain',
           dartName: 'domain',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'id',
+          dartName: 'id',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',

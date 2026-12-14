@@ -60,6 +60,7 @@ final class DataCloudflareZeroTrustResourceLibraryApplication extends Data {
   DataCloudflareZeroTrustResourceLibraryApplication(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
+    TfArg<num>? id,
     DataZeroTrustResourceLibraryApplicationFilter? filter,
     super.dependsOn,
     super.provider,
@@ -68,6 +69,7 @@ final class DataCloudflareZeroTrustResourceLibraryApplication extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
+           'id': ?id,
            if (filter != null) 'filter': TfArg.literal(filter.encode()),
          },
        );

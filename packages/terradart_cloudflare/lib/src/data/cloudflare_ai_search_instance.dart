@@ -83,6 +83,7 @@ final class DataCloudflareAiSearchInstance extends Data {
   DataCloudflareAiSearchInstance(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
+    TfArg<String>? id,
     TfArg<String>? namespace,
     DataAiSearchInstanceFilter? filter,
     super.dependsOn,
@@ -92,6 +93,7 @@ final class DataCloudflareAiSearchInstance extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': ?accountId?.encodeAs('id'),
+           'id': ?id,
            'namespace': ?namespace,
            if (filter != null) 'filter': TfArg.literal(filter.encode()),
          },

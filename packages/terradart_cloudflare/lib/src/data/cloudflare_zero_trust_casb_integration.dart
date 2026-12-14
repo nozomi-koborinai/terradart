@@ -141,6 +141,7 @@ final class DataCloudflareZeroTrustCasbIntegration extends Data {
   DataCloudflareZeroTrustCasbIntegration(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
+    TfArg<String>? id,
     DataZeroTrustCasbIntegrationFilter? filter,
     super.dependsOn,
     super.provider,
@@ -149,6 +150,7 @@ final class DataCloudflareZeroTrustCasbIntegration extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
+           'id': ?id,
            if (filter != null) 'filter': TfArg.literal(filter.encode()),
          },
        );

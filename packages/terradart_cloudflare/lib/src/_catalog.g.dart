@@ -335,6 +335,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     constructorParams: <String>[
       'localName',
       'accountId',
+      'id',
       'label',
       'maxItems',
       'name',
@@ -604,7 +605,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     barrel: 'data',
     kind: CatalogKind.dataSource,
     summary: 'Factory wrapper for `cloudflare_ai_gateway`.',
-    constructorParams: <String>['localName', 'accountId', 'filter'],
+    constructorParams: <String>['localName', 'accountId', 'id', 'filter'],
     nestedTypes: <String>['DataAiGatewayFilter'],
     sensitiveFields: <String>[],
     docComment:
@@ -755,6 +756,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     constructorParams: <String>[
       'localName',
       'accountId',
+      'id',
       'namespace',
       'filter',
     ],
@@ -865,7 +867,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     barrel: 'data',
     kind: CatalogKind.dataSource,
     summary: 'Factory wrapper for `cloudflare_ai_search_token`.',
-    constructorParams: <String>['localName', 'accountId', 'filter'],
+    constructorParams: <String>['localName', 'accountId', 'id', 'filter'],
     nestedTypes: <String>['DataAiSearchTokenFilter'],
     sensitiveFields: <String>[],
     docComment:
@@ -2285,6 +2287,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'customOriginServer',
       'direction',
       'hostnameStatus',
+      'id',
       'maxItems',
       'order',
       'ssl',
@@ -3616,6 +3619,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'localName',
       'description',
       'expression',
+      'id',
       'maxItems',
       'paused',
       'ref',
@@ -3665,6 +3669,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'localName',
       'action',
       'description',
+      'id',
       'maxItems',
       'paused',
       'zoneId',
@@ -5736,6 +5741,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     constructorParams: <String>[
       'localName',
       'direction',
+      'id',
       'maxItems',
       'orderBy',
       'pageSize',
@@ -6988,7 +6994,13 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     barrel: 'data',
     kind: CatalogKind.dataSource,
     summary: 'Factory wrapper for `cloudflare_resource_groups`.',
-    constructorParams: <String>['localName', 'accountId', 'maxItems', 'name'],
+    constructorParams: <String>[
+      'localName',
+      'accountId',
+      'id',
+      'maxItems',
+      'name',
+    ],
     nestedTypes: <String>[],
     sensitiveFields: <String>[],
     docComment:
@@ -7132,6 +7144,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     constructorParams: <String>[
       'localName',
       'accountId',
+      'id',
       'includeRules',
       'rulesetId',
       'zoneId',
@@ -8209,6 +8222,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'before',
       'creator',
       'end',
+      'id',
       'includeCounts',
       'limit',
       'liveInputId',
@@ -8355,6 +8369,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'enabled',
       'host',
       'hostname',
+      'id',
       'maxItems',
       'ruleId',
       'tokenConfiguration',
@@ -8679,6 +8694,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'accountId',
       'direction',
       'fuzzyName',
+      'id',
       'maxItems',
       'name',
     ],
@@ -9947,7 +9963,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     kind: CatalogKind.dataSource,
     summary:
         'Factory wrapper for `cloudflare_zero_trust_access_ai_controls_mcp_portal`.',
-    constructorParams: <String>['localName', 'accountId', 'filter'],
+    constructorParams: <String>['localName', 'accountId', 'id', 'filter'],
     nestedTypes: <String>['DataZeroTrustAccessAiControlsMcpPortalFilter'],
     sensitiveFields: <String>[],
     docComment:
@@ -10004,7 +10020,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     kind: CatalogKind.dataSource,
     summary:
         'Factory wrapper for `cloudflare_zero_trust_access_ai_controls_mcp_server`.',
-    constructorParams: <String>['localName', 'accountId', 'filter'],
+    constructorParams: <String>['localName', 'accountId', 'id', 'filter'],
     nestedTypes: <String>['DataZeroTrustAccessAiControlsMcpServerFilter'],
     sensitiveFields: <String>[],
     docComment:
@@ -10976,7 +10992,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     barrel: 'data',
     kind: CatalogKind.dataSource,
     summary: 'Factory wrapper for `cloudflare_zero_trust_casb_integration`.',
-    constructorParams: <String>['localName', 'accountId', 'filter'],
+    constructorParams: <String>['localName', 'accountId', 'id', 'filter'],
     nestedTypes: <String>[
       'DataZeroTrustCasbIntegrationFilter',
       'DataZeroTrustCasbIntegrationDirection',
@@ -13777,6 +13793,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
       'comment',
       'existedAt',
       'hostname',
+      'id',
       'isDeleted',
       'maxItems',
       'tunnelId',
@@ -13907,7 +13924,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     kind: CatalogKind.dataSource,
     summary:
         'Factory wrapper for `cloudflare_zero_trust_resource_library_application`.',
-    constructorParams: <String>['localName', 'accountId', 'filter'],
+    constructorParams: <String>['localName', 'accountId', 'id', 'filter'],
     nestedTypes: <String>['DataZeroTrustResourceLibraryApplicationFilter'],
     sensitiveFields: <String>[],
     docComment:
@@ -14233,6 +14250,7 @@ const List<CatalogEntry> terradartCloudflareCatalog = <CatalogEntry>[
     constructorParams: <String>[
       'localName',
       'accountId',
+      'id',
       'isDefault',
       'isDefaultNetwork',
       'isDeleted',

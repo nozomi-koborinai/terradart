@@ -11,12 +11,16 @@ const Set<String> _awsOpensearchserverlessCollectionSensitive = <String>{};
 final class DataAwsOpensearchserverlessCollection extends Data {
   DataAwsOpensearchserverlessCollection(
     super.localName, {
+    TfArg<String>? id,
     TfArg<String>? name,
     TfArg<String>? region,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'name': ?name, 'region': ?region});
+  }) : super(
+         terraformType: tfType,
+         argMap: {'id': ?id, 'name': ?name, 'region': ?region},
+       );
 
   static const String tfType = 'aws_opensearchserverless_collection';
 

@@ -17,6 +17,7 @@ final class DataCloudflareFilters extends Data {
     super.localName, {
     TfArg<String>? description,
     TfArg<String>? expression,
+    TfArg<String>? id,
     TfArg<num>? maxItems,
     TfArg<bool>? paused,
     TfArg<String>? ref,
@@ -29,6 +30,7 @@ final class DataCloudflareFilters extends Data {
          argMap: {
            'description': ?description,
            'expression': ?expression,
+           'id': ?id,
            'max_items': ?maxItems,
            'paused': ?paused,
            'ref': ?ref,

@@ -122,6 +122,7 @@ final class DataCloudflareOrganizations extends Data {
   DataCloudflareOrganizations(
     super.localName, {
     DataOrganizationsDirection? direction,
+    TfArg<List<String>>? id,
     TfArg<num>? maxItems,
     DataOrganizationsOrderBy? orderBy,
     TfArg<num>? pageSize,
@@ -137,6 +138,7 @@ final class DataCloudflareOrganizations extends Data {
          terraformType: tfType,
          argMap: {
            'direction': ?direction,
+           'id': ?id,
            'max_items': ?maxItems,
            'order_by': ?orderBy,
            'page_size': ?pageSize,

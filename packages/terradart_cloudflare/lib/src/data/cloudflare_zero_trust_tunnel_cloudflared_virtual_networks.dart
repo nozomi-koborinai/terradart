@@ -19,6 +19,7 @@ final class DataCloudflareZeroTrustTunnelCloudflaredVirtualNetworks
   DataCloudflareZeroTrustTunnelCloudflaredVirtualNetworks(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
+    TfArg<String>? id,
     TfArg<bool>? isDefault,
     TfArg<bool>? isDefaultNetwork,
     TfArg<bool>? isDeleted,
@@ -31,6 +32,7 @@ final class DataCloudflareZeroTrustTunnelCloudflaredVirtualNetworks
          terraformType: tfType,
          argMap: {
            'account_id': ?accountId?.encodeAs('id'),
+           'id': ?id,
            'is_default': ?isDefault,
            'is_default_network': ?isDefaultNetwork,
            'is_deleted': ?isDeleted,

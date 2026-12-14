@@ -31,6 +31,7 @@ final class DataCloudflareZeroTrustAccessAiControlsMcpPortal extends Data {
   DataCloudflareZeroTrustAccessAiControlsMcpPortal(
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
+    TfArg<String>? id,
     DataZeroTrustAccessAiControlsMcpPortalFilter? filter,
     super.dependsOn,
     super.provider,
@@ -39,6 +40,7 @@ final class DataCloudflareZeroTrustAccessAiControlsMcpPortal extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': ?accountId?.encodeAs('id'),
+           'id': ?id,
            if (filter != null) 'filter': TfArg.literal(filter.encode()),
          },
        );
