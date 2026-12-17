@@ -9,6 +9,7 @@ import 'coverage_dummies.dart';
 import 'coverage_stack.dart';
 import 'coverage_verdict.dart';
 import 'generate_aws_leftover_example.dart';
+import 'generate_cloudflare_leftover_example.dart';
 import 'provider_diagnostics.dart';
 import 'wrap_lanes.dart' show providersPath;
 
@@ -1181,6 +1182,42 @@ AwsVpclatticeListenerRule.action:
             "ExampleRule.action:\n  include: true\n  variant: 'forward'",
           ),
         );
+      },
+    );
+  });
+
+  group('cloudflare leftover lookup-id selection', () {
+    test(
+      'data source with optional id omits secondary *Id lookup parameters',
+      () {
+        final keep = {'DataCloudflareRuleset', 'DataCloudflareAccessRule'};
+        final allOtherCloudflare = {
+          for (final e in cloudflareMigrateManifest.entries)
+            if (!keep.contains(e.className)) e.className,
+        };
+        final dummies = CoverageDummies.load(
+          'cloudflare',
+          manifest: cloudflareMigrateManifest,
+          bindings: cloudflareLeftoverStack.bindings,
+        );
+        final rendered = cloudflareLeftoverStack.render(
+          dummies,
+          exclude: allOtherCloudflare,
+        );
+        expect(rendered.source, contains('DataCloudflareRuleset('));
+        expect(
+          rendered.source,
+          contains(
+            'DataCloudflareRuleset(\n'
+            "        'd_ruleset',\n"
+            '        zoneId: .literal(zoneId),\n'
+            "        id: .literal('00000000000000000000000000000001'),\n"
+            '      )',
+          ),
+        );
+        expect(rendered.source, isNot(contains('rulesetId:')));
+        expect(rendered.source, contains('DataCloudflareAccessRule('));
+        expect(rendered.source, contains('ruleId:'));
       },
     );
   });

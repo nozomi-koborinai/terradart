@@ -2724,6 +2724,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareAccountPermissionGroups(
         'd_account_permission_groups',
         accountId: .literal(accountId),
+        id: .literal('00000000000000000000000000000001'),
       ),
     );
 
@@ -2785,7 +2786,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareAiGateway(
         'd_ai_gateway',
         accountId: .literal(accountId),
-        filter: DataAiGatewayFilter(search: .literal(leftover)),
+        id: .literal('00000000000000000000000000000001'),
       ),
     );
 
@@ -2806,7 +2807,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareAiSearchInstance(
         'd_ai_search_instance',
         accountId: .literal(accountId),
-        filter: DataAiSearchInstanceFilter(hostname: .literal(leftover)),
+        id: .literal('00000000000000000000000000000001'),
       ),
     );
 
@@ -2836,7 +2837,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareAiSearchToken(
         'd_ai_search_token',
         accountId: .literal(accountId),
-        filter: DataAiSearchTokenFilter(search: .literal(leftover)),
+        id: .literal('00000000000000000000000000000001'),
       ),
     );
 
@@ -3191,6 +3192,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareCustomHostnames(
         'd_custom_hostnames',
         zoneId: .literal(zoneId),
+        id: .literal('00000000000000000000000000000001'),
       ),
     );
 
@@ -3525,10 +3527,20 @@ final class CloudflareLeftoverStack extends Stack {
       ),
     );
 
-    add(DataCloudflareFilters('d_filters', zoneId: .literal(zoneId)));
+    add(
+      DataCloudflareFilters(
+        'd_filters',
+        zoneId: .literal(zoneId),
+        id: .literal('00000000000000000000000000000001'),
+      ),
+    );
 
     add(
-      DataCloudflareFirewallRules('d_firewall_rules', zoneId: .literal(zoneId)),
+      DataCloudflareFirewallRules(
+        'd_firewall_rules',
+        zoneId: .literal(zoneId),
+        id: .literal('00000000000000000000000000000001'),
+      ),
     );
 
     add(
@@ -4075,7 +4087,9 @@ final class CloudflareLeftoverStack extends Stack {
       ),
     );
 
-    add(DataCloudflareOrganizations('d_organizations'));
+    add(
+      DataCloudflareOrganizations('d_organizations', id: .literal([leftover])),
+    );
 
     add(
       DataCloudflareOriginCaCertificate(
@@ -4390,6 +4404,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareResourceGroups(
         'd_resource_groups',
         accountId: .literal(accountId),
+        id: .literal('00000000000000000000000000000001'),
       ),
     );
 
@@ -4397,7 +4412,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareRuleset(
         'd_ruleset',
         zoneId: .literal(zoneId),
-        rulesetId: .literal('00000000000000000000000000000001'),
+        id: .literal('00000000000000000000000000000001'),
       ),
     );
 
@@ -4670,7 +4685,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareStreams(
         'd_streams',
         accountId: .literal(accountId),
-        liveInputId: .literal('00000000000000000000000000000001'),
+        id: .literal('00000000000000000000000000000001'),
       ),
     );
 
@@ -4703,7 +4718,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareTokenValidationRulesList(
         'd_token_validation_rules_list',
         zoneId: .literal(zoneId),
-        ruleId: .literal('00000000000000000000000000000001'),
+        id: .literal('00000000000000000000000000000001'),
       ),
     );
 
@@ -4773,7 +4788,11 @@ final class CloudflareLeftoverStack extends Stack {
     );
 
     add(
-      DataCloudflareUserGroups('d_user_groups', accountId: .literal(accountId)),
+      DataCloudflareUserGroups(
+        'd_user_groups',
+        accountId: .literal(accountId),
+        id: .literal('00000000000000000000000000000001'),
+      ),
     );
 
     add(
@@ -5060,9 +5079,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareZeroTrustAccessAiControlsMcpPortal(
         'd_zero_trust_access_ai_controls_mcp_portal',
         accountId: .literal(accountId),
-        filter: DataZeroTrustAccessAiControlsMcpPortalFilter(
-          search: .literal(leftover),
-        ),
+        id: .literal('00000000000000000000000000000001'),
       ),
     );
 
@@ -5077,9 +5094,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareZeroTrustAccessAiControlsMcpServer(
         'd_zero_trust_access_ai_controls_mcp_server',
         accountId: .literal(accountId),
-        filter: DataZeroTrustAccessAiControlsMcpServerFilter(
-          search: .literal(leftover),
-        ),
+        id: .literal('00000000000000000000000000000001'),
       ),
     );
 
@@ -5274,9 +5289,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareZeroTrustCasbIntegration(
         'd_zero_trust_casb_integration',
         accountId: .literal(accountId),
-        filter: DataZeroTrustCasbIntegrationFilter(
-          application: .literal(leftover),
-        ),
+        id: .literal('00000000000000000000000000000001'),
       ),
     );
 
@@ -6019,7 +6032,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareZeroTrustNetworkHostnameRoutes(
         'd_zero_trust_network_hostname_routes',
         accountId: .literal(accountId),
-        tunnelId: .literal('00000000000000000000000000000001'),
+        id: .literal('00000000000000000000000000000001'),
       ),
     );
 
@@ -6041,9 +6054,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareZeroTrustResourceLibraryApplication(
         'd_zero_trust_resource_library_application',
         accountId: .literal(accountId),
-        filter: DataZeroTrustResourceLibraryApplicationFilter(
-          fields: .literal(leftover),
-        ),
+        id: .literal(200),
       ),
     );
 
@@ -6144,6 +6155,7 @@ final class CloudflareLeftoverStack extends Stack {
       DataCloudflareZeroTrustTunnelCloudflaredVirtualNetworks(
         'd_zero_trust_tunnel_cloudflared_virtual_networks',
         accountId: .literal(accountId),
+        id: .literal('00000000000000000000000000000001'),
       ),
     );
 

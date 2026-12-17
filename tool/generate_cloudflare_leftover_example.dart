@@ -53,8 +53,8 @@ List<String> _cloudflareExtraParams(LeftoverFactory f) {
   if (optional.contains('file') && optional.contains('url')) {
     add('url');
   }
-  var addedLookupId = out.contains('id');
-  if (f.kind == LeftoverKind.data) {
+  var addedLookupId = out.contains('id') || requiredNames.contains('id');
+  if (f.kind == LeftoverKind.data && !addedLookupId) {
     for (final p in f.optionalParams) {
       final name = p.name;
       if (name == 'accountId' || name == 'zoneId' || name == 'id') continue;
