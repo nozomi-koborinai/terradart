@@ -4408,6 +4408,14 @@ final class CloudflareLeftoverStack extends Stack {
       ),
     );
 
+    add(
+      DataCloudflareRuleset(
+        'd_ruleset',
+        zoneId: .literal(zoneId),
+        id: .literal('00000000000000000000000000000001'),
+      ),
+    );
+
     add(DataCloudflareRulesets('d_rulesets', zoneId: .literal(zoneId)));
 
     add(
@@ -4678,7 +4686,6 @@ final class CloudflareLeftoverStack extends Stack {
         'd_streams',
         accountId: .literal(accountId),
         id: .literal('00000000000000000000000000000001'),
-        liveInputId: .literal('00000000000000000000000000000001'),
       ),
     );
 
@@ -4712,7 +4719,6 @@ final class CloudflareLeftoverStack extends Stack {
         'd_token_validation_rules_list',
         zoneId: .literal(zoneId),
         id: .literal('00000000000000000000000000000001'),
-        ruleId: .literal('00000000000000000000000000000001'),
       ),
     );
 
@@ -6027,7 +6033,6 @@ final class CloudflareLeftoverStack extends Stack {
         'd_zero_trust_network_hostname_routes',
         accountId: .literal(accountId),
         id: .literal('00000000000000000000000000000001'),
-        tunnelId: .literal('00000000000000000000000000000001'),
       ),
     );
 
