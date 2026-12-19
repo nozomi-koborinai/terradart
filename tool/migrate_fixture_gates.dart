@@ -6,6 +6,7 @@ import 'package:path/path.dart' as p;
 import 'package:terradart_hcl/terradart_hcl.dart';
 import 'package:terradart_migrate/terradart_migrate.dart';
 
+import 'gate_command.dart' show runGateCommand;
 import 'json_diff.dart';
 import 'lane_surface.dart';
 import 'migrate_fixture_pins.dart';
@@ -226,8 +227,12 @@ final _terraformCacheSerializer = _TerraformCacheSerializer();
 
 Future<bool> _initAndValidateTerraform(Directory dir, List<String> errors) =>
     _terraformCacheSerializer.run(() async {
-      if (!await _run(_terraformInit, dir, errors)) return false;
-      return _run(['terraform', 'validate', '-no-color'], dir, errors);
+      if (!await runGateCommand(_terraformInit, dir, errors)) return false;
+      return runGateCommand(
+        ['terraform', 'validate', '-no-color'],
+        dir,
+        errors,
+      );
     });
 
 Future<void> main(List<String> args) async {
@@ -422,7 +427,7 @@ Future<bool> _build(
     ['dart', 'analyze', '--fatal-infos', '--fatal-warnings', 'lib', 'bin'],
     ['dart', 'run', 'bin/infra.dart'],
   ]) {
-    if (!await _run(step, temp, errors)) return false;
+    if (!await runGateCommand(step, temp, errors)) return false;
   }
   return true;
 }
@@ -550,24 +555,5 @@ bool _treeContains(Directory dir, String needle) {
       return true;
     }
   }
-  return false;
-}
-
-Future<bool> _run(
-  List<String> command,
-  Directory cwd,
-  List<String> errors,
-) async {
-  final r = await Process.run(
-    command.first,
-    command.sublist(1),
-    workingDirectory: cwd.path,
-    environment: kPluginCacheEnv,
-  );
-  if (r.exitCode == 0) return true;
-  errors.add(
-    '${p.basename(cwd.path)}: ${command.join(' ')} exited ${r.exitCode}:\n'
-    '${r.stdout}${r.stderr}',
-  );
   return false;
 }

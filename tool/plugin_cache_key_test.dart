@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:analyzer/dart/analysis/utilities.dart';
 import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
+import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 import 'package:yaml/yaml.dart';
 
@@ -14,15 +15,28 @@ const _lockFileOptInKey = 'TF_PLUGIN_CACHE_MAY_BREAK_DEPENDENCY_LOCK_FILE';
 /// passing `kPluginCacheEnv` (or setting [_lockFileOptInKey]).
 ({List<String> offenders, Set<String> cacheSafeScripts})
 auditToolInitPluginCacheOptIn(Map<String, String> toolSources) {
-  final offenders = <String>[];
-  final cacheSafeScripts = <String>{};
+  final parsedUnits = <String, CompilationUnit>{};
   for (final MapEntry(key: rawPath, value: source) in toolSources.entries) {
     final path = rawPath.replaceAll(r'\', '/');
-    if (path.endsWith('_test.dart') || path == 'tool/validate_engine.dart') {
-      continue;
-    }
-    final unit = parseString(content: source).unit;
-    final visitor = _InitCallVisitor();
+    if (path.endsWith('_test.dart')) continue;
+    parsedUnits[path] = parseString(content: source).unit;
+  }
+
+  final cacheSafeHelpers = <String, Set<String>>{
+    for (final MapEntry(key: path, value: unit) in parsedUnits.entries)
+      path: _cacheSafeHelpersIn(unit),
+  };
+
+  final offenders = <String>[];
+  final cacheSafeScripts = <String>{};
+  for (final MapEntry(key: path, value: unit) in parsedUnits.entries) {
+    if (path == 'tool/validate_engine.dart') continue;
+    final importedHelpers = _importedCacheSafeHelpers(
+      path,
+      unit,
+      cacheSafeHelpers,
+    );
+    final visitor = _InitCallVisitor(importedHelpers: importedHelpers);
     unit.accept(visitor);
     if (!visitor.runsInit) continue;
     if (visitor.initCallsMissingEnv.isNotEmpty) {
@@ -44,7 +58,101 @@ auditToolInitPluginCacheOptIn(Map<String, String> toolSources) {
   return (offenders: offenders, cacheSafeScripts: cacheSafeScripts);
 }
 
+Set<String> _cacheSafeHelpersIn(CompilationUnit unit) {
+  final helpers = <String>{};
+  for (final decl in unit.declarations.whereType<FunctionDeclaration>()) {
+    final name = decl.name.lexeme;
+    if (name.startsWith('_') || decl.isGetter || decl.isSetter) continue;
+    var defaultsToOptIn = false;
+    final params =
+        decl.functionExpression.parameters?.parameters ??
+        const <FormalParameter>[];
+    for (final param in params) {
+      if (param.isNamed && param.name?.lexeme == 'environment') {
+        final src = param.defaultClause?.value.toSource() ?? '';
+        defaultsToOptIn =
+            src.contains('kPluginCacheEnv') || src.contains(_lockFileOptInKey);
+      }
+    }
+    final collector = _HelperProcessCallVisitor();
+    decl.functionExpression.body.accept(collector);
+    if (collector.engineCalls.isEmpty) continue;
+    final allOptedIn = collector.engineCalls.every(
+      (call) =>
+          _InitCallVisitor._passesPluginCacheOptIn(call) ||
+          (defaultsToOptIn && _InitCallVisitor._forwardsEnvironment(call)),
+    );
+    if (allOptedIn) helpers.add(name);
+  }
+  return helpers;
+}
+
+final class _HelperProcessCallVisitor extends RecursiveAstVisitor<void> {
+  final List<MethodInvocation> engineCalls = [];
+
+  @override
+  void visitMethodInvocation(MethodInvocation node) {
+    if (_InitCallVisitor._isProcessRun(node)) {
+      final positional = node.argumentList.arguments
+          .whereType<Expression>()
+          .toList();
+      final executable = positional.isNotEmpty ? positional[0] : null;
+      if (!_InitCallVisitor._isNonEngineExecutable(executable)) {
+        engineCalls.add(node);
+      }
+    }
+    super.visitMethodInvocation(node);
+  }
+}
+
+Set<({String? prefix, String name})> _importedCacheSafeHelpers(
+  String path,
+  CompilationUnit unit,
+  Map<String, Set<String>> cacheSafeHelpers,
+) {
+  final localFunctions = <String>{
+    for (final decl in unit.declarations.whereType<FunctionDeclaration>())
+      decl.name.lexeme,
+  };
+  final imported = <({String? prefix, String name})>{};
+  for (final directive in unit.directives.whereType<ImportDirective>()) {
+    final uri = directive.uri.stringValue;
+    if (uri == null || uri.contains(':')) continue;
+    final resolved = p.posix.normalize(
+      p.posix.join(p.posix.dirname(path), uri),
+    );
+    final helpers = cacheSafeHelpers[resolved];
+    if (helpers == null || helpers.isEmpty) continue;
+    final prefix = directive.prefix?.name;
+    for (final name in helpers) {
+      if (prefix == null && localFunctions.contains(name)) continue;
+      if (_importAllows(directive, name)) {
+        imported.add((prefix: prefix, name: name));
+      }
+    }
+  }
+  return imported;
+}
+
+bool _importAllows(ImportDirective directive, String name) {
+  for (final combinator in directive.combinators) {
+    final ids = {
+      for (final id in combinator.childEntities.whereType<SimpleIdentifier>())
+        id.name,
+    };
+    if (combinator.keyword.lexeme == 'show' && !ids.contains(name)) {
+      return false;
+    }
+    if (combinator.keyword.lexeme == 'hide' && ids.contains(name)) {
+      return false;
+    }
+  }
+  return true;
+}
+
 final class _InitCallVisitor extends RecursiveAstVisitor<void> {
+  _InitCallVisitor({this.importedHelpers = const {}});
+
   static const _nonEngineExecutables = {
     'dart',
     'git',
@@ -55,6 +163,7 @@ final class _InitCallVisitor extends RecursiveAstVisitor<void> {
     'chmod',
   };
 
+  final Set<({String? prefix, String name})> importedHelpers;
   bool runsInit = false;
   bool hasOptedInInitCall = false;
   final List<MethodInvocation> initCallsMissingEnv = [];
@@ -95,9 +204,46 @@ final class _InitCallVisitor extends RecursiveAstVisitor<void> {
           }
         }
       }
+    } else if (_isImportedCacheSafeHelper(node)) {
+      final positional = node.argumentList.arguments
+          .whereType<Expression>()
+          .toList();
+      final cmdExpr = positional.isNotEmpty ? positional[0] : null;
+      final isDirectInit = cmdExpr is ListLiteral && _isInitArgList(cmdExpr);
+      final isKnownNonInit = cmdExpr is ListLiteral && !_isInitArgList(cmdExpr);
+      if (isDirectInit) runsInit = true;
+      if (isDirectInit || !isKnownNonInit) {
+        final overridesEnv = _hasNamedArgument(node, 'environment');
+        final hasOptIn = !overridesEnv || _passesPluginCacheOptIn(node);
+        if (hasOptIn) {
+          hasOptedInInitCall = true;
+        } else {
+          initCallsMissingEnv.add(node);
+        }
+      }
     }
     super.visitMethodInvocation(node);
   }
+
+  bool _isImportedCacheSafeHelper(MethodInvocation node) {
+    final target = node.realTarget;
+    final prefix = switch (target) {
+      null => null,
+      SimpleIdentifier() => target.name,
+      _ => '',
+    };
+    if (prefix == '') return false;
+    return importedHelpers.contains((
+      prefix: prefix,
+      name: node.methodName.name,
+    ));
+  }
+
+  static bool _hasNamedArgument(MethodInvocation node, String name) => node
+      .argumentList
+      .arguments
+      .whereType<NamedArgument>()
+      .any((arg) => arg.name.lexeme == name);
 
   static bool _isNonEngineExecutable(Expression? expr) {
     if (expr == null) return false;
@@ -381,6 +527,94 @@ Future<void> f() => Process.run('tofu', ['init', '-backend=false'], environment:
     expect(result.offenders[1], contains('tool/helper_bad.dart'));
     expect(result.offenders[2], contains('tool/unrelated_optin_bad.dart'));
     expect(result.cacheSafeScripts, {'tool/good.dart'});
+  });
+
+  test('auditToolInitPluginCacheOptIn validates imported command helpers and '
+      'rejects missing or overridden opt-in', () {
+    final result = auditToolInitPluginCacheOptIn({
+      'tool/safe_helper.dart': '''
+import 'dart:io';
+import 'validate_engine.dart' show kPluginCacheEnv;
+Future<bool> runGateCommand(
+  List<String> command,
+  Directory cwd,
+  List<String> errors, {
+  Map<String, String>? environment = kPluginCacheEnv,
+}) async {
+  final r = await Process.run(
+    command.first,
+    command.sublist(1),
+    workingDirectory: cwd.path,
+    environment: environment,
+  );
+  return r.exitCode == 0;
+}
+''',
+      'tool/unsafe_helper.dart': '''
+import 'dart:io';
+Future<bool> runUnchecked(
+  List<String> command,
+  Directory cwd,
+  List<String> errors, {
+  Map<String, String>? environment,
+}) async {
+  final r = await Process.run(
+    command.first,
+    command.sublist(1),
+    workingDirectory: cwd.path,
+    environment: environment,
+  );
+  return r.exitCode == 0;
+}
+''',
+      'tool/good_via_helper.dart': '''
+import 'dart:io';
+import 'safe_helper.dart' show runGateCommand;
+Future<bool> f(Directory d, List<String> e) =>
+    runGateCommand(['terraform', 'init', '-input=false'], d, e);
+''',
+      'tool/good_via_prefix.dart': '''
+import 'dart:io';
+import 'safe_helper.dart' as gc;
+const _init = ['terraform', 'init', '-backend=false'];
+Future<bool> f(Directory d, List<String> e) => gc.runGateCommand(_init, d, e);
+''',
+      'tool/bad_unsafe_helper.dart': '''
+import 'dart:io';
+import 'unsafe_helper.dart' show runUnchecked;
+Future<bool> f(Directory d, List<String> e) =>
+    runUnchecked(['terraform', 'init', '-input=false'], d, e);
+''',
+      'tool/bad_env_override.dart': '''
+import 'dart:io';
+import 'safe_helper.dart' show runGateCommand;
+Future<bool> f(Directory d, List<String> e) => runGateCommand(
+  ['terraform', 'init', '-input=false'],
+  d,
+  e,
+  environment: const {'OTHER': '1'},
+);
+''',
+      'tool/bad_hidden_helper.dart': '''
+import 'dart:io';
+import 'safe_helper.dart' hide runGateCommand;
+Future<bool> runGateCommand(List<String> c, Directory d, List<String> e) async =>
+    (await Process.run(c.first, c.sublist(1))).exitCode == 0;
+Future<bool> f(Directory d, List<String> e) =>
+    runGateCommand(['terraform', 'init'], d, e);
+''',
+    });
+
+    expect(result.cacheSafeScripts, {
+      'tool/good_via_helper.dart',
+      'tool/good_via_prefix.dart',
+    });
+    expect(result.offenders, hasLength(3));
+    expect(result.offenders, [
+      contains('tool/bad_unsafe_helper.dart'),
+      contains('tool/bad_env_override.dart'),
+      contains('tool/bad_hidden_helper.dart'),
+    ]);
   });
 
   test('ciJobsMissingPluginCacheOptIn catches cache job without opt-in', () {
