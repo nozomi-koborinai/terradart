@@ -14,7 +14,8 @@ import 'check_docs_consistency.dart'
         parseGitBranchRefs,
         placeholderDocFiles,
         pubspecTerradartCaretViolations,
-        stalePlaceholderViolations;
+        stalePlaceholderViolations,
+        websiteReadmeStackViolations;
 import 'wrap_lanes.dart' show WrapLane, parseWrapLanes, providersPath;
 
 Set<String> _shellPathTokens(String raw) {
@@ -628,4 +629,92 @@ final note = 'on branch `not-a-branch`';
     ];
     expect(violations, isEmpty, reason: violations.join('\n'));
   });
+
+  test(
+    'websiteReadmeStackViolations catches stale Astro 6 and Tailwind CSS v4',
+    () {
+      const staleReadme = '''
+# TerraDart site (`terradart.dev`)
+
+- [Astro](https://astro.build/) 6 + [Starlight](https://starlight.astro.build/) (minimal docs)
+- [Tailwind CSS](https://tailwindcss.com/) v4
+- [starlight-llms-txt](https://github.com/adrian-ub/starlight-llms-txt) → `/llms.txt`
+''';
+      final packageJson = File('website/package.json').readAsStringSync();
+      final violations = websiteReadmeStackViolations(staleReadme, packageJson);
+      expect(
+        violations,
+        containsAll([
+          contains(
+            'stale Astro major version "[Astro](https://astro.build/) 6"',
+          ),
+          contains(
+            'mentions Tailwind CSS, which is not in website/package.json',
+          ),
+        ]),
+      );
+      expect(violations, hasLength(2));
+    },
+  );
+
+  test(
+    'websiteReadmeStackViolations passes on checked-in website/README.md',
+    () {
+      final readme = File('website/README.md').readAsStringSync();
+      final packageJson = File('website/package.json').readAsStringSync();
+      expect(websiteReadmeStackViolations(readme, packageJson), isEmpty);
+    },
+  );
+
+  test(
+    'websiteReadmeStackViolations validates Astro major versions and frameworks',
+    () {
+      const pkg = '''
+{
+  "dependencies": {
+    "astro": "^7.4.7",
+    "@astrojs/starlight": "^0.42.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0"
+  }
+}
+''';
+      expect(
+        websiteReadmeStackViolations(
+          '- Astro v7 + Starlight\n- Tailwind CSS v4\n',
+          pkg,
+        ),
+        isEmpty,
+      );
+      expect(
+        websiteReadmeStackViolations(
+          '- Astro + Starlight (no major version stated)\n',
+          pkg,
+        ),
+        isEmpty,
+      );
+      expect(
+        websiteReadmeStackViolations(
+          '- Astro 6.x + Starlight\n- Built with React and UnoCSS\n',
+          pkg,
+        ),
+        containsAll([
+          contains('stale Astro major version "Astro 6.x"'),
+          contains('mentions React, which is not in website/package.json'),
+          contains('mentions UnoCSS, which is not in website/package.json'),
+        ]),
+      );
+      expect(websiteReadmeStackViolations('- Astro 7', 'not-json'), [
+        contains('invalid JSON'),
+      ]);
+      expect(
+        websiteReadmeStackViolations(
+          '- Astro 7',
+          '{"dependencies": {"astro": "latest"}}',
+        ),
+        [contains('could not parse astro major version')],
+      );
+    },
+  );
 }

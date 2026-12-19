@@ -2,8 +2,7 @@
 
 Landing page and docs for [TerraDart](https://terradart.dev).
 
-- [Astro](https://astro.build/) 6 + [Starlight](https://starlight.astro.build/) (minimal docs)
-- [Tailwind CSS](https://tailwindcss.com/) v4
+- [Astro](https://astro.build/) 7 + [Starlight](https://starlight.astro.build/) (minimal docs)
 - [starlight-llms-txt](https://github.com/adrian-ub/starlight-llms-txt) → `/llms.txt`
 - Hosted on **Cloudflare Pages** (deploy is not driven by GitHub Actions)
 
