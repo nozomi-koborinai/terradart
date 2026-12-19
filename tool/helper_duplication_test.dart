@@ -21,6 +21,10 @@ const _canonicalFunctions = <String, ({String owner, Set<String> aliases})>{
     owner: 'tool/sandbox_pub.dart',
     aliases: {'pubGetOfflineFirst', '_pubGetOfflineFirst'},
   ),
+  'runGateCommand': (
+    owner: 'tool/gate_command.dart',
+    aliases: {'runGateCommand', '_runGateCommand'},
+  ),
   'markdownTableCells': (
     owner: 'tool/code_spans.dart',
     aliases: {'markdownTableCells', '_cells'},
@@ -249,8 +253,17 @@ const _exportWalkExemptPaths = {
   'tool/helper_duplication_test.dart',
 };
 
-/// Catches copy-pasted inline `dart pub get --offline` loops, AST export-walk
-/// directives, and duplicated `migrating_cells` analysis runners in `tool/`.
+const _gateCommandExemptPaths = {
+  'tool/gate_command.dart',
+  'tool/gate_command_test.dart',
+  'tool/helper_duplication_test.dart',
+};
+
+const _processRunnerHelperNames = {'_run', '_runCommand', '_runCmd'};
+
+/// Catches copy-pasted inline `dart pub get --offline` loops, duplicated
+/// `_run` / command-list process-runner helpers, AST export-walk directives,
+/// and duplicated `migrating_cells` analysis runners in `tool/`.
 List<String> toolBoilerplateViolations(Map<String, String> toolSources) {
   final violations = <String>[];
   for (final MapEntry(key: rawPath, value: source) in toolSources.entries) {
@@ -297,7 +310,23 @@ final class _ToolBoilerplateVisitor extends RecursiveAstVisitor<void> {
   void visitFunctionDeclaration(FunctionDeclaration node) {
     final isTopLevel = node.parent is CompilationUnit;
     final previous = _topLevelFunction;
-    if (isTopLevel) _topLevelFunction = node.name.lexeme;
+    if (isTopLevel) {
+      final name = node.name.lexeme;
+      _topLevelFunction = name;
+      if (!_gateCommandExemptPaths.contains(path)) {
+        final bodyVisitor = _ProcessRunnerBodyVisitor();
+        node.functionExpression.body.accept(bodyVisitor);
+        if (bodyVisitor.hasCommandListProcessRun ||
+            (_processRunnerHelperNames.contains(name) &&
+                bodyVisitor.hasProcessRun)) {
+          violations.add(
+            '$path:${_lineOf(node)}: top-level process runner `$name` must '
+            'not be duplicated outside `tool/gate_command.dart` — reuse '
+            '`runGateCommand` from `tool/gate_command.dart`',
+          );
+        }
+      }
+    }
     super.visitFunctionDeclaration(node);
     _topLevelFunction = previous;
   }
@@ -352,6 +381,55 @@ final class _ToolBoilerplateVisitor extends RecursiveAstVisitor<void> {
       analyzeCallers.add(_topLevelFunction!);
     }
     super.visitMethodInvocation(node);
+  }
+}
+
+final class _ProcessRunnerBodyVisitor extends RecursiveAstVisitor<void> {
+  bool hasProcessRun = false;
+  bool hasCommandListProcessRun = false;
+
+  @override
+  void visitMethodInvocation(MethodInvocation node) {
+    final target = node.realTarget;
+    final name = node.methodName.name;
+    if ((name == 'run' || name == 'runSync') &&
+        target is SimpleIdentifier &&
+        target.name == 'Process') {
+      hasProcessRun = true;
+      final positional = node.argumentList.arguments
+          .whereType<Expression>()
+          .toList();
+      if (positional.length >= 2 &&
+          _isHeadElement(positional[0]) &&
+          _isTailSlice(positional[1])) {
+        hasCommandListProcessRun = true;
+      }
+    }
+    super.visitMethodInvocation(node);
+  }
+
+  static bool _isHeadElement(Expression expr) => switch (expr) {
+    PrefixedIdentifier(:final identifier) => identifier.name == 'first',
+    PropertyAccess(:final propertyName) => propertyName.name == 'first',
+    IndexExpression(:final index) =>
+      index is IntegerLiteral && index.value == 0,
+    _ => false,
+  };
+
+  static bool _isTailSlice(Expression expr) {
+    if (expr is! MethodInvocation) return false;
+    final name = expr.methodName.name;
+    if (name == 'toList') {
+      final receiver = expr.realTarget;
+      return receiver != null && _isTailSlice(receiver);
+    }
+    if (name != 'sublist' && name != 'skip') return false;
+    final positional = expr.argumentList.arguments
+        .whereType<Expression>()
+        .toList();
+    return positional.length == 1 &&
+        positional.single is IntegerLiteral &&
+        (positional.single as IntegerLiteral).value == 1;
   }
 }
 
@@ -531,8 +609,72 @@ void walk(Object d) { if (d is ExportDirective) {} }
     ]);
   });
 
-  test('tool/ does not duplicate offline pub get, AST export walking, or '
-      'migrating_cells analysis loops', () {
+  test('toolBoilerplateViolations catches duplicated _run and command-list '
+      'process-runner helpers', () {
+    const oldDuplicatedRun = '''
+import 'dart:io';
+import 'package:path/path.dart' as p;
+import 'validate_engine.dart' show kPluginCacheEnv;
+
+Future<bool> _run(
+  List<String> command,
+  Directory cwd,
+  List<String> errors,
+) async {
+  final r = await Process.run(
+    command.first,
+    command.sublist(1),
+    workingDirectory: cwd.path,
+    environment: kPluginCacheEnv,
+  );
+  if (r.exitCode == 0) return true;
+  errors.add(
+    '\${p.basename(cwd.path)}: \${command.join(' ')} exited \${r.exitCode}:\\n'
+    '\${r.stdout}\${r.stderr}',
+  );
+  return false;
+}
+''';
+    final violations = toolBoilerplateViolations({
+      'tool/migrate_moved_gates.dart': oldDuplicatedRun,
+      'tool/migrate_fixture_gates.dart': oldDuplicatedRun,
+      'tool/migrate_extra_gates.dart': '''
+import 'dart:io';
+Future<bool> _exec(List<String> cmd, Directory cwd) async =>
+    (await Process.run(cmd[0], cmd.skip(1).toList())).exitCode == 0;
+Future<void> _directPlan(Directory dir) async {
+  await Process.run('terraform', ['plan'], workingDirectory: dir.path);
+}
+''',
+      'tool/gate_command.dart': '''
+import 'dart:io';
+Future<bool> runGateCommand(List<String> command, Directory cwd) async =>
+    (await Process.run(command.first, command.sublist(1))).exitCode == 0;
+''',
+    });
+
+    expect(violations, hasLength(3));
+    expect(violations, [
+      allOf(
+        contains('tool/migrate_moved_gates.dart:5:'),
+        contains('`_run`'),
+        contains('tool/gate_command.dart'),
+      ),
+      allOf(
+        contains('tool/migrate_fixture_gates.dart:5:'),
+        contains('`_run`'),
+        contains('tool/gate_command.dart'),
+      ),
+      allOf(
+        contains('tool/migrate_extra_gates.dart:2:'),
+        contains('`_exec`'),
+        contains('tool/gate_command.dart'),
+      ),
+    ]);
+  });
+
+  test('tool/ does not duplicate offline pub get, process-runner helpers, AST '
+      'export walking, or migrating_cells analysis loops', () {
     final toolSources = <String, String>{};
     final files =
         Directory('tool')

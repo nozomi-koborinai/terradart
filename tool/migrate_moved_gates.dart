@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 import 'package:terradart_migrate/terradart_migrate.dart';
 
+import 'gate_command.dart' show runGateCommand;
 import 'lane_surface.dart';
 import 'sandbox_pub.dart' show pubGetOfflineFirst;
 import 'validate_engine.dart' show kPluginCacheEnv;
@@ -89,7 +90,7 @@ Future<bool> _gate({required String repoRoot, required bool keep}) async {
       ['dart', 'analyze', '--fatal-infos', '--fatal-warnings', 'lib', 'bin'],
       ['dart', 'run', 'bin/infra.dart'],
     ]) {
-      if (!await _run(step, temp, errors)) {
+      if (!await runGateCommand(step, temp, errors)) {
         return _finish(temp, errors, keep: keep);
       }
     }
@@ -113,7 +114,7 @@ Future<bool> _gate({required String repoRoot, required bool keep}) async {
       p.join(input.path, 'state.json'),
     ).copySync(p.join(dir.path, 'terraform.tfstate'));
 
-    if (!await _run(
+    if (!await runGateCommand(
       ['terraform', 'init', '-input=false', '-no-color'],
       dir,
       errors,
@@ -210,24 +211,5 @@ bool _finish(Directory temp, List<String> errors, {required bool keep}) {
   for (final e in errors) {
     stderr.writeln('  $e');
   }
-  return false;
-}
-
-Future<bool> _run(
-  List<String> command,
-  Directory cwd,
-  List<String> errors,
-) async {
-  final r = await Process.run(
-    command.first,
-    command.sublist(1),
-    workingDirectory: cwd.path,
-    environment: kPluginCacheEnv,
-  );
-  if (r.exitCode == 0) return true;
-  errors.add(
-    '${p.basename(cwd.path)}: ${command.join(' ')} exited ${r.exitCode}:\n'
-    '${r.stdout}${r.stderr}',
-  );
   return false;
 }
