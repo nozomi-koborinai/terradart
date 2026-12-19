@@ -59,7 +59,7 @@
   - changed-files:
       - any-glob-to-any-file:
           - '.agents/skills/**'
-          - 'website/src/content/docs/docs/agents.md'
+          - 'website/src/content/docs/docs/start/ai-agent.md'
 
 'area:migrate':
   - changed-files:
