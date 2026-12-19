@@ -717,4 +717,48 @@ final note = 'on branch `not-a-branch`';
       );
     },
   );
+
+  test(
+    'websiteReadmeStackViolations keeps Astro version matches on one line',
+    () {
+      const pkg = '{"dependencies": {"astro": "7.4.7"}}';
+      const multilineReadme = '''
+Powered by Astro
+1. Run `bun install`
+2. Run `bun run dev`
+
+Built with [Astro](https://astro.build/)
+
+6. Unrelated numbered item
+''';
+      expect(websiteReadmeStackViolations(multilineReadme, pkg), isEmpty);
+    },
+  );
+
+  test(
+    'websiteReadmeStackViolations catches stale Astro versions wrapped in markdown',
+    () {
+      const pkg = '{"dependencies": {"astro": "7.4.7"}}';
+      for (final snippet in const [
+        'Astro `6`',
+        'Astro **6**',
+        'Astro *v6*',
+        '**Astro 6**',
+        '_Astro_ _6_',
+        '[Astro](https://astro.build/) **v6**',
+        '[Astro](https://astro.build/) `6.2`',
+      ]) {
+        expect(websiteReadmeStackViolations(snippet, pkg), [
+          contains('stale Astro major version "$snippet"'),
+        ], reason: 'Expected violation for: $snippet');
+      }
+      expect(
+        websiteReadmeStackViolations(
+          'Astro `7` and [Astro](https://astro.build/) **v7**',
+          pkg,
+        ),
+        isEmpty,
+      );
+    },
+  );
 }

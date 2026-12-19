@@ -464,7 +464,16 @@ final List<_WebsiteFrameworkRule> _websiteFrameworkRules = [
 ];
 
 final _astroMajorVersionPattern = RegExp(
-  r'(?:\[Astro\]\([^)]*\)|\bAstro\b(?:\*\*|`)?)\s+v?(\d+)(?:\.(?:\d+|x))*\b',
+  r'(?<![A-Za-z0-9_-])'
+  r'(?:\*\*|\*|__|_|`)?'
+  r'(?:\[(?:\*\*|\*|__|_|`)?Astro(?:\*\*|\*|__|_|`)?\]\([^)]*\)|Astro)'
+  r'(?:\*\*|\*|__|_|`)?'
+  r'(?![A-Za-z0-9_-])'
+  r'[ \t]+'
+  r'(?:\*\*|\*|__|_|`)?'
+  r'v?(\d+)(?:\.(?:\d+|x))*'
+  r'(?:\*\*|\*|__|_|`)?'
+  r'(?![A-Za-z0-9_])',
   caseSensitive: false,
 );
 
