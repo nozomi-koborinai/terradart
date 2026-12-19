@@ -10,7 +10,45 @@ import 'lane_surface.dart';
 import 'wrap_lanes.dart';
 
 const _checkCookbookPath = 'tool/check_cookbook.sh';
+const _cookbookWorkflowPath = '.github/workflows/cookbook.yml';
 const _skipDirNames = {'.dart_tool', 'build', 'tf-out'};
+
+/// Violations in `.github/workflows/cookbook.yml` path triggers.
+///
+/// Both `on.push.paths` and `on.pull_request.paths` must include `packages/**`
+/// so changes to `terradart_core` or provider packages used by cookbook recipes
+/// trigger the full cookbook validation workflow.
+List<String> cookbookWorkflowTriggerViolations(String workflowYaml) {
+  final violations = <String>[];
+  final doc = loadYaml(workflowYaml);
+  if (doc is! YamlMap) {
+    return ['$_cookbookWorkflowPath: expected top-level YAML mapping'];
+  }
+  final onConfig = doc['on'];
+  if (onConfig is! YamlMap) {
+    return ['$_cookbookWorkflowPath: missing `on` mapping'];
+  }
+  for (final event in const ['push', 'pull_request']) {
+    final eventConfig = onConfig[event];
+    if (eventConfig is! YamlMap) {
+      violations.add('$_cookbookWorkflowPath: missing `on.$event` mapping');
+      continue;
+    }
+    final paths = eventConfig['paths'];
+    if (paths is! YamlList) {
+      violations.add('$_cookbookWorkflowPath: missing `on.$event.paths` list');
+      continue;
+    }
+    final pathPatterns = {for (final entry in paths) entry.toString()};
+    if (!pathPatterns.contains('packages/**')) {
+      violations.add(
+        '$_cookbookWorkflowPath: `on.$event.paths` must include '
+        '`packages/**` so changes under `packages/**` trigger cookbook CI',
+      );
+    }
+  }
+  return violations;
+}
 
 /// Returns whether a `pubspec.yaml` declares a Flutter SDK dependency.
 bool isFlutterPubspec(String pubspecYaml) {
@@ -329,6 +367,80 @@ final class HandCustom extends Resource {
     expect(violations.single, contains('GoogleIapWebCloudRunServiceIamMember'));
   });
 
+  test(
+    'cookbookWorkflowTriggerViolations catches workflows omitting packages/**',
+    () {
+      const oldWorkflow = '''
+name: Cookbook
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cookbook/**"
+      - "tool/check_cookbook.sh"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+  pull_request:
+    branches: [main]
+    paths:
+      - "cookbook/**"
+      - "tool/check_cookbook.sh"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+''';
+      final oldViolations = cookbookWorkflowTriggerViolations(oldWorkflow);
+      expect(oldViolations, hasLength(2));
+      expect(oldViolations[0], contains('`on.push.paths`'));
+      expect(oldViolations[0], contains('`packages/**`'));
+      expect(oldViolations[1], contains('`on.pull_request.paths`'));
+      expect(oldViolations[1], contains('`packages/**`'));
+
+      const pushOnly = '''
+on:
+  push:
+    paths:
+      - "cookbook/**"
+      - "packages/**"
+  pull_request:
+    paths:
+      - "cookbook/**"
+''';
+      final pushOnlyViolations = cookbookWorkflowTriggerViolations(pushOnly);
+      expect(pushOnlyViolations, hasLength(1));
+      expect(pushOnlyViolations.single, contains('`on.pull_request.paths`'));
+
+      const fixedWorkflow = '''
+on:
+  push:
+    branches: [main]
+    paths:
+      - "cookbook/**"
+      - "packages/**"
+      - "tool/check_cookbook.sh"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+  pull_request:
+    branches: [main]
+    paths:
+      - "cookbook/**"
+      - "packages/**"
+      - "tool/check_cookbook.sh"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+''';
+      expect(cookbookWorkflowTriggerViolations(fixedWorkflow), isEmpty);
+    },
+  );
+
+  test(
+    '$_cookbookWorkflowPath includes packages/** in push and pull_request paths',
+    () {
+      final workflow = File(_cookbookWorkflowPath).readAsStringSync();
+      expect(cookbookWorkflowTriggerViolations(workflow), isEmpty);
+    },
+  );
+
   test('tool/check_cookbook.sh enforces strict analyze, runs tests, and '
       'auto-discovers every cookbook package', () {
     final script = File(_checkCookbookPath).readAsStringSync();
@@ -406,8 +518,9 @@ final class HandCustom extends Resource {
     expect(handRolledCuratedWrapperViolations(sources, curated), isEmpty);
   });
 
-  // Runs inside CI's required `tool_tests` job (`ci_gate`) on every PR,
-  // including `packages/**` changes that do not trigger `cookbook.yml`.
+  // Runs inside CI's required `tool_tests` job (`ci_gate`) on every PR so
+  // cookbook format, analyze, and unit tests stay gated alongside
+  // `cookbook.yml`'s full synth and Terraform validation.
   test(
     'all non-Flutter cookbook packages pass strict analyze, format, and unit '
     'tests',
