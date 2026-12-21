@@ -3,11 +3,11 @@ import 'dart:io';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
 
+import 'code_spans.dart';
 import 'wrap_lanes.dart';
 
 typedef MarkdownLink = ({int line, String target, bool inMarkdownFence});
 
-final _fenceOpen = RegExp(r'^\s*(`{3,}|~{3,})(.*)$');
 final _atxHeading = RegExp(r'^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$');
 final _refDefinition = RegExp(r'^\s*\[[^\]]+\]:\s*(?:<([^>\n]+)>|([^\s]+))');
 final _scheme = RegExp(r'^[a-zA-Z][a-zA-Z0-9+.-]*:');
@@ -39,46 +39,14 @@ List<String> docLinkTargets(String repoRoot) {
 /// `terradart.dev/docs/...` URLs) from prose and `markdown`/`md` code fences.
 List<MarkdownLink> extractMarkdownLinks(String text) {
   final out = <MarkdownLink>[];
-  final lines = text.split('\n');
-  String? fenceChar;
-  var fenceLen = 0;
-  var fenceLang = '';
-
-  for (var i = 0; i < lines.length; i++) {
-    final line = lines[i].replaceFirst(RegExp(r'\r$'), '');
-    final lineNumber = i + 1;
-    if (fenceChar != null) {
-      final close = RegExp(
-        '^\\s*${RegExp.escape(fenceChar)}{$fenceLen,}\\s*\$',
-      );
-      if (close.hasMatch(line)) {
-        fenceChar = null;
-        fenceLen = 0;
-        fenceLang = '';
-        continue;
-      }
-      if (fenceLang == 'markdown' || fenceLang == 'md') {
-        _scanMarkdownLine(line, lineNumber, inMarkdownFence: true, out: out);
-      }
-      continue;
+  for (final (:lineNumber, text: line, :fenceLang) in scanFencedMarkdownLines(
+    text,
+  )) {
+    if (fenceLang == null) {
+      _scanMarkdownLine(line, lineNumber, inMarkdownFence: false, out: out);
+    } else if (fenceLang == 'markdown' || fenceLang == 'md') {
+      _scanMarkdownLine(line, lineNumber, inMarkdownFence: true, out: out);
     }
-
-    final open = _fenceOpen.firstMatch(line);
-    if (open != null) {
-      final marker = open.group(1)!;
-      final info = open.group(2)!;
-      if (!(marker.startsWith('`') && info.contains('`'))) {
-        fenceChar = marker[0];
-        fenceLen = marker.length;
-        final trimmed = info.trim();
-        fenceLang = trimmed.isEmpty
-            ? ''
-            : trimmed.split(RegExp(r'\s+')).first.toLowerCase();
-        continue;
-      }
-    }
-
-    _scanMarkdownLine(line, lineNumber, inMarkdownFence: false, out: out);
   }
   return out;
 }
@@ -302,32 +270,9 @@ Set<String> headingAnchors(String text) {
       }
     }
   }
-  String? fenceChar;
-  var fenceLen = 0;
-
-  for (var i = start; i < lines.length; i++) {
-    final line = lines[i].replaceFirst(RegExp(r'\r$'), '');
-    if (fenceChar != null) {
-      final close = RegExp(
-        '^\\s*${RegExp.escape(fenceChar)}{$fenceLen,}\\s*\$',
-      );
-      if (close.hasMatch(line)) {
-        fenceChar = null;
-        fenceLen = 0;
-      }
-      continue;
-    }
-    final open = _fenceOpen.firstMatch(line);
-    if (open != null) {
-      final marker = open.group(1)!;
-      final info = open.group(2)!;
-      if (!(marker.startsWith('`') && info.contains('`'))) {
-        fenceChar = marker[0];
-        fenceLen = marker.length;
-        continue;
-      }
-    }
-    final heading = _atxHeading.firstMatch(line);
+  for (final entry in scanFencedMarkdownLines(text, startLine: start)) {
+    if (entry.fenceLang != null) continue;
+    final heading = _atxHeading.firstMatch(entry.text);
     if (heading == null) continue;
     final slug = _slugifyHeading(heading.group(1)!);
     if (slug.isEmpty) continue;
@@ -539,10 +484,7 @@ List<String> checkSkillWrapCommands(String repoRoot, {List<String>? skills}) {
     final displayPath = p.isAbsolute(doc)
         ? p.relative(doc, from: normRoot).replaceAll(r'\', '/')
         : doc;
-    final lines = file.readAsStringSync().split('\n');
-    String? fenceChar;
-    var fenceLen = 0;
-    var inShellFence = false;
+    final source = file.readAsStringSync();
     final buf = StringBuffer();
     var cmdStartLine = 0;
 
@@ -585,50 +527,35 @@ List<String> checkSkillWrapCommands(String repoRoot, {List<String>? skills}) {
       }
     }
 
-    for (var i = 0; i < lines.length; i++) {
-      final line = lines[i].replaceFirst(RegExp(r'\r$'), '');
-      if (fenceChar != null) {
-        final close = RegExp(
-          '^\\s*${RegExp.escape(fenceChar)}{$fenceLen,}\\s*\$',
-        );
-        if (close.hasMatch(line)) {
-          if (inShellFence) inspectCommand();
-          fenceChar = null;
-          fenceLen = 0;
-          inShellFence = false;
-          continue;
-        }
-        if (!inShellFence) continue;
-        final trimmed = line.trim();
-        if (trimmed.isEmpty || trimmed.startsWith('#')) {
-          inspectCommand();
-          continue;
-        }
-        if (buf.isEmpty) cmdStartLine = i + 1;
-        if (trimmed.endsWith(r'\')) {
-          buf.write('${trimmed.substring(0, trimmed.length - 1)} ');
-        } else {
-          buf.write(trimmed);
-          inspectCommand();
-        }
+    var prevShellLine = -1;
+    for (final (:lineNumber, text: line, :fenceLang) in scanFencedMarkdownLines(
+      source,
+    )) {
+      final isShell =
+          fenceLang == 'bash' || fenceLang == 'sh' || fenceLang == 'shell';
+      if (!isShell) {
+        inspectCommand();
+        prevShellLine = -1;
         continue;
       }
-
-      final open = _fenceOpen.firstMatch(line);
-      if (open != null) {
-        final marker = open.group(1)!;
-        final info = open.group(2)!;
-        if (!(marker.startsWith('`') && info.contains('`'))) {
-          fenceChar = marker[0];
-          fenceLen = marker.length;
-          final lang = info.trim().isEmpty
-              ? ''
-              : info.trim().split(RegExp(r'\s+')).first.toLowerCase();
-          inShellFence = lang == 'bash' || lang == 'sh' || lang == 'shell';
-        }
+      if (prevShellLine != -1 && lineNumber != prevShellLine + 1) {
+        inspectCommand();
+      }
+      prevShellLine = lineNumber;
+      final trimmed = line.trim();
+      if (trimmed.isEmpty || trimmed.startsWith('#')) {
+        inspectCommand();
+        continue;
+      }
+      if (buf.isEmpty) cmdStartLine = lineNumber;
+      if (trimmed.endsWith(r'\')) {
+        buf.write('${trimmed.substring(0, trimmed.length - 1)} ');
+      } else {
+        buf.write(trimmed);
+        inspectCommand();
       }
     }
-    if (inShellFence) inspectCommand();
+    inspectCommand();
   }
   return violations;
 }

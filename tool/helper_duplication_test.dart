@@ -33,6 +33,14 @@ const _canonicalFunctions = <String, ({String owner, Set<String> aliases})>{
     owner: 'tool/code_spans.dart',
     aliases: {'markdownTableCellSlices', '_tableCellSlices'},
   ),
+  'scanFencedMarkdownLines': (
+    owner: 'tool/code_spans.dart',
+    aliases: {
+      'scanFencedMarkdownLines',
+      '_markdownProseOnly',
+      '_markdownProseLines',
+    },
+  ),
   'declaredPublicNames': (
     owner: 'tool/dart_exports.dart',
     aliases: {'declaredPublicNames', '_declaredPublicNames'},
@@ -272,6 +280,12 @@ const _gateCommandExemptPaths = {
   'tool/helper_duplication_test.dart',
 };
 
+const _fenceScanExemptPaths = {
+  'tool/code_spans.dart',
+  'tool/code_spans_test.dart',
+  'tool/helper_duplication_test.dart',
+};
+
 const _processRunnerHelperNames = {'_run', '_runCommand', '_runCmd'};
 
 /// Catches copy-pasted inline `dart pub get --offline` loops, duplicated
@@ -383,6 +397,19 @@ final class _ToolBoilerplateVisitor extends RecursiveAstVisitor<void> {
       );
     }
     super.visitNamedType(node);
+  }
+
+  @override
+  void visitVariableDeclaration(VariableDeclaration node) {
+    if (!_fenceScanExemptPaths.contains(path) &&
+        node.name.lexeme == 'fenceChar') {
+      violations.add(
+        '$path:${_lineOf(node)}: markdown fence scanning (`fenceChar`) must '
+        'not be duplicated outside `tool/code_spans.dart` — reuse '
+        '`scanFencedMarkdownLines` from `tool/code_spans.dart`',
+      );
+    }
+    super.visitVariableDeclaration(node);
   }
 
   @override
@@ -612,6 +639,10 @@ Future<void> f() async {
 void walk(Object d) {
   if (d is ExportDirective) {}
 }
+void scan(String md) {
+  String? fenceChar;
+  fenceChar = null;
+}
 ''',
       'tool/migrating_cells.dart': '''
 void analyzeDiagnostics(String d) {}
@@ -624,11 +655,18 @@ const args = ['pub', 'get', '--offline'];
       'tool/dart_exports.dart': '''
 void walk(Object d) { if (d is ExportDirective) {} }
 ''',
+      'tool/code_spans.dart': '''
+void scan() { String? fenceChar; fenceChar = null; }
+''',
     });
-    expect(violations, hasLength(3));
+    expect(violations, hasLength(4));
     expect(violations, [
       contains('tool/some_gate.dart:3:'),
       contains('tool/some_gate.dart:6:'),
+      allOf(
+        contains('tool/some_gate.dart:9:'),
+        contains('tool/code_spans.dart'),
+      ),
       contains('tool/migrating_cells.dart: multiple top-level functions'),
     ]);
   });

@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:pub_semver/pub_semver.dart';
 import 'package:yaml/yaml.dart';
 
+import 'code_spans.dart';
 import 'doc_expectations.dart';
 import 'lane_surface.dart';
 import 'quickstart_slugs.dart';
@@ -155,7 +156,6 @@ List<String> exampleReadmeVersionViolations(
   return errors;
 }
 
-final _placeholderFenceOpen = RegExp(r'^\s*(`{3,}|~{3,})(.*)$');
 final _placeholderIssuePattern = RegExp(
   r'(?:[A-Za-z0-9_.-]+/)?[A-Za-z0-9_.-]*#(?:[Xx]{3,}|TBD|TODO)\b',
 );
@@ -235,40 +235,12 @@ List<String> stalePlaceholderViolations(
   Set<String>? existingBranches,
 }) {
   final errors = <String>[];
-  final lines = text.split('\n');
-  String? fenceChar;
-  var fenceLen = 0;
-  var fenceLang = '';
 
-  for (var i = 0; i < lines.length; i++) {
-    final line = lines[i].replaceFirst(RegExp(r'\r$'), '');
-    final lineNumber = i + 1;
-    if (fenceChar != null) {
-      final close = RegExp(
-        '^\\s*${RegExp.escape(fenceChar)}{$fenceLen,}\\s*\$',
-      );
-      if (close.hasMatch(line)) {
-        fenceChar = null;
-        fenceLen = 0;
-        fenceLang = '';
-        continue;
-      }
-      if (fenceLang != 'markdown' && fenceLang != 'md') continue;
-    } else {
-      final open = _placeholderFenceOpen.firstMatch(line);
-      if (open != null) {
-        final marker = open.group(1)!;
-        final info = open.group(2)!;
-        if (!(marker.startsWith('`') && info.contains('`'))) {
-          fenceChar = marker[0];
-          fenceLen = marker.length;
-          final trimmed = info.trim();
-          fenceLang = trimmed.isEmpty
-              ? ''
-              : trimmed.split(RegExp(r'\s+')).first.toLowerCase();
-          continue;
-        }
-      }
+  for (final (:lineNumber, text: line, :fenceLang) in scanFencedMarkdownLines(
+    text,
+  )) {
+    if (fenceLang != null && fenceLang != 'markdown' && fenceLang != 'md') {
+      continue;
     }
 
     for (final match in _placeholderIssuePattern.allMatches(line)) {
@@ -352,115 +324,57 @@ typedef _WebsiteFrameworkRule = ({
   Set<String> packages,
 });
 
+_WebsiteFrameworkRule _frameworkRule(
+  String label,
+  String tokenPattern,
+  Set<String> packages, {
+  bool caseSensitive = false,
+}) => (
+  label: label,
+  pattern: RegExp(
+    '(?<![A-Za-z0-9-])$tokenPattern(?![A-Za-z0-9-])',
+    caseSensitive: caseSensitive,
+  ),
+  packages: packages,
+);
+
 final List<_WebsiteFrameworkRule> _websiteFrameworkRules = [
-  (
-    label: 'Astro',
-    pattern: RegExp(
-      r'(?<![A-Za-z0-9-])Astro(?![A-Za-z0-9-])',
-      caseSensitive: false,
-    ),
-    packages: const {'astro'},
-  ),
-  (
-    label: 'Starlight',
-    pattern: RegExp(
-      r'(?<![A-Za-z0-9-])Starlight(?![A-Za-z0-9-])',
-      caseSensitive: false,
-    ),
-    packages: const {'@astrojs/starlight'},
-  ),
-  (
-    label: 'starlight-llms-txt',
-    pattern: RegExp(
-      r'(?<![A-Za-z0-9-])starlight-llms-txt(?![A-Za-z0-9-])',
-      caseSensitive: false,
-    ),
-    packages: const {'starlight-llms-txt'},
-  ),
-  (
-    label: 'Tailwind CSS',
-    pattern: RegExp(
-      r'(?<![A-Za-z0-9-])Tailwind(?:\s*CSS)?(?![A-Za-z0-9-])',
-      caseSensitive: false,
-    ),
-    packages: const {'tailwindcss', '@tailwindcss/vite', '@astrojs/tailwind'},
-  ),
-  (
-    label: 'UnoCSS',
-    pattern: RegExp(
-      r'(?<![A-Za-z0-9-])UnoCSS(?![A-Za-z0-9-])',
-      caseSensitive: false,
-    ),
-    packages: const {'unocss', '@unocss/astro'},
-  ),
-  (
-    label: 'PostCSS',
-    pattern: RegExp(
-      r'(?<![A-Za-z0-9-])PostCSS(?![A-Za-z0-9-])',
-      caseSensitive: false,
-    ),
-    packages: const {'postcss'},
-  ),
-  (
-    label: 'Sass',
-    pattern: RegExp(r'(?<![A-Za-z0-9-])(?:Sass|SCSS)(?![A-Za-z0-9-])'),
-    packages: const {'sass', 'sass-embedded'},
-  ),
-  (
-    label: 'React',
-    pattern: RegExp(r'(?<![A-Za-z0-9-])React(?:\.js)?(?![A-Za-z0-9-])'),
-    packages: const {'react', '@astrojs/react'},
-  ),
-  (
-    label: 'Preact',
-    pattern: RegExp(
-      r'(?<![A-Za-z0-9-])Preact(?![A-Za-z0-9-])',
-      caseSensitive: false,
-    ),
-    packages: const {'preact', '@astrojs/preact'},
-  ),
-  (
-    label: 'Vue',
-    pattern: RegExp(r'(?<![A-Za-z0-9-])Vue(?:\.js)?(?![A-Za-z0-9-])'),
-    packages: const {'vue', '@astrojs/vue'},
-  ),
-  (
-    label: 'Svelte',
-    pattern: RegExp(
-      r'(?<![A-Za-z0-9-])Svelte(?![A-Za-z0-9-])',
-      caseSensitive: false,
-    ),
-    packages: const {'svelte', '@astrojs/svelte'},
-  ),
-  (
-    label: 'SolidJS',
-    pattern: RegExp(
-      r'(?<![A-Za-z0-9-])Solid\.?JS(?![A-Za-z0-9-])',
-      caseSensitive: false,
-    ),
-    packages: const {'solid-js', '@astrojs/solid-js'},
-  ),
-  (
-    label: 'Alpine.js',
-    pattern: RegExp(
-      r'(?<![A-Za-z0-9-])Alpine\.js(?![A-Za-z0-9-])',
-      caseSensitive: false,
-    ),
-    packages: const {'alpinejs', '@astrojs/alpinejs'},
-  ),
-  (
-    label: 'MDX',
-    pattern: RegExp(r'(?<![A-Za-z0-9-])MDX(?![A-Za-z0-9-])'),
-    packages: const {'@astrojs/mdx'},
-  ),
-  (
-    label: 'Mermaid',
-    pattern: RegExp(
-      r'(?<![A-Za-z0-9-])Mermaid(?![A-Za-z0-9-])',
-      caseSensitive: false,
-    ),
-    packages: const {'mermaid', 'rehype-mermaid'},
-  ),
+  _frameworkRule('Astro', 'Astro', const {'astro'}),
+  _frameworkRule('Starlight', 'Starlight', const {'@astrojs/starlight'}),
+  _frameworkRule('starlight-llms-txt', 'starlight-llms-txt', const {
+    'starlight-llms-txt',
+  }),
+  _frameworkRule('Tailwind CSS', r'Tailwind(?:\s*CSS)?', const {
+    'tailwindcss',
+    '@tailwindcss/vite',
+    '@astrojs/tailwind',
+  }),
+  _frameworkRule('UnoCSS', 'UnoCSS', const {'unocss', '@unocss/astro'}),
+  _frameworkRule('PostCSS', 'PostCSS', const {'postcss'}),
+  _frameworkRule('Sass', '(?:Sass|SCSS)', const {
+    'sass',
+    'sass-embedded',
+  }, caseSensitive: true),
+  _frameworkRule('React', r'React(?:\.js)?', const {
+    'react',
+    '@astrojs/react',
+  }, caseSensitive: true),
+  _frameworkRule('Preact', 'Preact', const {'preact', '@astrojs/preact'}),
+  _frameworkRule('Vue', r'Vue(?:\.js)?', const {
+    'vue',
+    '@astrojs/vue',
+  }, caseSensitive: true),
+  _frameworkRule('Svelte', 'Svelte', const {'svelte', '@astrojs/svelte'}),
+  _frameworkRule('SolidJS', r'Solid\.?JS', const {
+    'solid-js',
+    '@astrojs/solid-js',
+  }),
+  _frameworkRule('Alpine.js', r'Alpine\.js', const {
+    'alpinejs',
+    '@astrojs/alpinejs',
+  }),
+  _frameworkRule('MDX', 'MDX', const {'@astrojs/mdx'}, caseSensitive: true),
+  _frameworkRule('Mermaid', 'Mermaid', const {'mermaid', 'rehype-mermaid'}),
 ];
 
 final _astroMajorVersionPattern = RegExp(
@@ -480,45 +394,6 @@ final _astroMajorVersionPattern = RegExp(
 int? _parsePackageMajorVersion(String spec) {
   final match = RegExp(r'^[~^>=<\s]*v?(\d+)(?:\.|\b)').firstMatch(spec.trim());
   return match == null ? null : int.tryParse(match.group(1)!);
-}
-
-String _markdownProseOnly(String text) {
-  final kept = <String>[];
-  String? fenceChar;
-  var fenceLen = 0;
-  var fenceLang = '';
-  for (final rawLine in text.split('\n')) {
-    final line = rawLine.replaceFirst(RegExp(r'\r$'), '');
-    if (fenceChar != null) {
-      final close = RegExp(
-        '^\\s*${RegExp.escape(fenceChar)}{$fenceLen,}\\s*\$',
-      );
-      if (close.hasMatch(line)) {
-        fenceChar = null;
-        fenceLen = 0;
-        fenceLang = '';
-        continue;
-      }
-      if (fenceLang != 'markdown' && fenceLang != 'md') continue;
-    } else {
-      final open = _placeholderFenceOpen.firstMatch(line);
-      if (open != null) {
-        final marker = open.group(1)!;
-        final info = open.group(2)!;
-        if (!(marker.startsWith('`') && info.contains('`'))) {
-          fenceChar = marker[0];
-          fenceLen = marker.length;
-          final trimmed = info.trim();
-          fenceLang = trimmed.isEmpty
-              ? ''
-              : trimmed.split(RegExp(r'\s+')).first.toLowerCase();
-          continue;
-        }
-      }
-    }
-    kept.add(line);
-  }
-  return kept.join('\n');
 }
 
 /// Returns violations when `website/README.md` drifts from `website/package.json`:
@@ -554,7 +429,13 @@ List<String> websiteReadmeStackViolations(
   }
 
   final errors = <String>[];
-  final prose = _markdownProseOnly(readmeText);
+  final prose = [
+    for (final entry in scanFencedMarkdownLines(readmeText))
+      if (entry.fenceLang == null ||
+          entry.fenceLang == 'markdown' ||
+          entry.fenceLang == 'md')
+        entry.text,
+  ].join('\n');
 
   final astroSpec = deps['astro'];
   if (astroSpec != null) {
