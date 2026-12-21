@@ -13,6 +13,7 @@ import 'check_docs_consistency.dart'
         kNoStaleVersionLineGlobs,
         parseGitBranchRefs,
         placeholderDocFiles,
+        publishPhaseProseViolations,
         pubspecTerradartCaretViolations,
         stalePlaceholderViolations,
         websiteReadmeStackViolations;
@@ -761,4 +762,29 @@ Built with [Astro](https://astro.build/)
       );
     },
   );
+
+  test('publishPhaseProseViolations catches stale AGENTS.md publish.yml phase '
+      'numbers and allows DAG references', () {
+    const staleAgents = '''
+The package releases in lockstep and publishes as `publish.yml` Phase 5.
+The package releases in lockstep and publishes as `publish.yml` Phase 8, before `terradart_migrate`.
+Publishes in `publish.yml` Phase 10, after `terradart_migrate`.
+`publish.yml` publishes `terradart_hcl` in its own Phase 1 job and `terradart_migrate` in Phase 9.
+Phase 4.5 Wave 2 added Cloud DNS wrappers.
+''';
+    final violations = publishPhaseProseViolations('AGENTS.md', staleAgents);
+    expect(violations, hasLength(4));
+    expect(violations[0], startsWith('AGENTS.md:1:'));
+    expect(violations[1], startsWith('AGENTS.md:2:'));
+    expect(violations[2], startsWith('AGENTS.md:3:'));
+    expect(violations[3], startsWith('AGENTS.md:4:'));
+
+    expect(
+      publishPhaseProseViolations(
+        'AGENTS.md',
+        File('AGENTS.md').readAsStringSync(),
+      ),
+      isEmpty,
+    );
+  });
 }

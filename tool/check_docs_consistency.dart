@@ -594,6 +594,29 @@ List<String> websiteReadmeStackViolations(
   return errors;
 }
 
+final _publishPhasePattern = RegExp(
+  r'(?:publish\.yml\b[^\n]*\bPhase\s+\d+\b|\bPhase\s+\d+\b[^\n]*publish\.yml\b|'
+  r'\bpublish(?:es|ing|ed)?\b[^\n.]*\bPhase\s+\d+\b)',
+  caseSensitive: false,
+);
+
+/// Rejects docs that hard-code `publish.yml` phase numbers; `.github/workflows/publish.yml`
+/// and `tool/workflow_duplication_test.dart` own the publish DAG.
+List<String> publishPhaseProseViolations(String path, String text) {
+  final errors = <String>[];
+  final lines = text.split('\n');
+  for (var i = 0; i < lines.length; i++) {
+    if (!_publishPhasePattern.hasMatch(lines[i])) continue;
+    errors.add(
+      '$path:${i + 1}: hard-codes a `publish.yml` phase number — reference '
+      '`.github/workflows/publish.yml` (verified by '
+      '`tool/workflow_duplication_test.dart`) instead of repeating phase '
+      'numbers',
+    );
+  }
+  return errors;
+}
+
 Future<void> main(List<String> args) async {
   if (args.contains('--fix')) {
     for (final path in googleCountPages) {
@@ -700,6 +723,14 @@ Future<void> main(List<String> args) async {
   _checkCopyPasteConstraints(errors);
   _checkBumpSchedule(errors);
   _checkWebsiteReadmeStack(errors);
+  for (final path in {
+    ..._proseFiles(),
+    if (File('RELEASE.md').existsSync()) 'RELEASE.md',
+  }) {
+    errors.addAll(
+      publishPhaseProseViolations(path, File(path).readAsStringSync()),
+    );
+  }
   final branches = existingGitBranches();
   for (final path in placeholderDocFiles()) {
     errors.addAll(
