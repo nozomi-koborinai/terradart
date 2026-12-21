@@ -38,4 +38,30 @@ void main() {
     expect(row.substring(slices[0].start, slices[0].end), " `Old('|')` ");
     expect(row.substring(slices[1].start, slices[1].end), " `New('|')` ");
   });
+
+  group('scanFencedMarkdownLines', () {
+    test('tags prose vs fenced lines, handles tilde/nested fences, and '
+        'ignores inline backtick spans', () {
+      const md =
+          '---\r\n'
+          'title: Demo\r\n'
+          '---\r\n'
+          'Prose with ```inline``` span\r\n'
+          '```Dart\r\n'
+          'final x = 1;\r\n'
+          '```\r\n'
+          '~~~~md\r\n'
+          '```\r\n'
+          '[link](a.md)\r\n'
+          '~~~~\r\n'
+          'Tail';
+      expect(scanFencedMarkdownLines(md, startLine: 3).toList(), [
+        (lineNumber: 4, text: 'Prose with ```inline``` span', fenceLang: null),
+        (lineNumber: 6, text: 'final x = 1;', fenceLang: 'dart'),
+        (lineNumber: 9, text: '```', fenceLang: 'md'),
+        (lineNumber: 10, text: '[link](a.md)', fenceLang: 'md'),
+        (lineNumber: 12, text: 'Tail', fenceLang: null),
+      ]);
+    });
+  });
 }

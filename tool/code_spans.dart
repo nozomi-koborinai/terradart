@@ -244,3 +244,53 @@ List<TableCellSlice> markdownTableCellSlices(String row) {
 List<String> markdownTableCells(String row) => [
   for (final slice in markdownTableCellSlices(row)) slice.text.trim(),
 ];
+
+typedef FencedMarkdownLine = ({int lineNumber, String text, String? fenceLang});
+
+/// Yields non-delimiter lines of [text] starting at 0-based [startLine] with
+/// 1-based [lineNumber]. Lines inside a fenced code block carry the fence's
+/// lowercase language identifier (`''` for an unlabeled fence); prose lines
+/// outside fences carry `null`.
+Iterable<FencedMarkdownLine> scanFencedMarkdownLines(
+  String text, {
+  int startLine = 0,
+}) sync* {
+  final lines = text.split('\n');
+  String? fenceChar;
+  var fenceLen = 0;
+  var fenceLang = '';
+
+  for (var i = startLine; i < lines.length; i++) {
+    final line = lines[i].replaceFirst(RegExp(r'\r$'), '');
+    if (fenceChar != null) {
+      final close = RegExp(
+        '^\\s*${RegExp.escape(fenceChar)}{$fenceLen,}\\s*\$',
+      );
+      if (close.hasMatch(line)) {
+        fenceChar = null;
+        fenceLen = 0;
+        fenceLang = '';
+        continue;
+      }
+      yield (lineNumber: i + 1, text: line, fenceLang: fenceLang);
+      continue;
+    }
+
+    final open = _open.firstMatch(line);
+    if (open != null) {
+      final marker = open.group(1)!;
+      final info = open.group(2)!;
+      if (!(marker.startsWith('`') && info.contains('`'))) {
+        fenceChar = marker[0];
+        fenceLen = marker.length;
+        final trimmed = info.trim();
+        fenceLang = trimmed.isEmpty
+            ? ''
+            : trimmed.split(RegExp(r'\s+')).first.toLowerCase();
+        continue;
+      }
+    }
+
+    yield (lineNumber: i + 1, text: line, fenceLang: null);
+  }
+}
