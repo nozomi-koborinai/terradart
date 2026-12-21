@@ -6,18 +6,12 @@ import 'package:test/test.dart';
 import 'package:yaml/yaml.dart';
 
 import 'lane_surface.dart';
+import 'test_support.dart';
 import 'wrap_lanes.dart';
 
 const String _syncPrLabelsPath = '.github/scripts/sync-pr-labels.mjs';
 const String _publishActionUses = './.github/actions/publish-package';
 const String _publishActionPath = '.github/actions/publish-package/action.yml';
-
-List<String> _needsOf(YamlMap job) {
-  final needs = job['needs'];
-  if (needs is String) return [needs];
-  if (needs is YamlList) return [for (final n in needs) n.toString()];
-  return const [];
-}
 
 Set<String> _transitiveNeeds(String jobId, Map<String, List<String>> graph) {
   final visited = <String>{};
@@ -191,7 +185,7 @@ List<String> publishWorkflowViolations(
   for (final entry in jobs.entries) {
     final jobId = entry.key.toString();
     final job = entry.value as YamlMap;
-    jobNeeds[jobId] = _needsOf(job);
+    jobNeeds[jobId] = workflowJobNeeds(job);
 
     final steps = (job['steps'] as YamlList).cast<YamlMap>().toList();
     for (final step in steps) {
