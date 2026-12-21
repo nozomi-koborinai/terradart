@@ -49,6 +49,19 @@ const _canonicalFunctions = <String, ({String owner, Set<String> aliases})>{
     owner: 'tool/dart_exports.dart',
     aliases: {'entrypointNamespaces'},
   ),
+  'workflowJobNeeds': (
+    owner: 'tool/test_support.dart',
+    aliases: {'workflowJobNeeds', '_workflowJobNeeds', '_needsOf', 'needsOf'},
+  ),
+  'workflowPathTriggerViolations': (
+    owner: 'tool/test_support.dart',
+    aliases: {
+      'workflowPathTriggerViolations',
+      '_workflowPathTriggerViolations',
+      'cookbookWorkflowTriggerViolations',
+      'websiteWorkflowTriggerViolations',
+    },
+  ),
 };
 
 /// Fails if any guarded top-level helper is defined outside its canonical
@@ -524,12 +537,23 @@ class ValidValuesEmitter {
             'Object? _traversalOf(String s) => null;',
         'packages/terradart_cli/lib/src/skill/skill_command.dart':
             'class SkillCommand { void _diff(Object a, String b) {} }',
+        'tool/workflow_duplication_test.dart':
+            'List<String> _needsOf(Object job) => const [];',
+        'tool/cookbook_guard_test.dart':
+            'List<String> cookbookWorkflowTriggerViolations(String y) => '
+            'const [];',
+        'tool/website_workflow_guard_test.dart':
+            'List<String> websiteWorkflowTriggerViolations(String y) => '
+            'const [];',
       });
-      expect(violations, hasLength(3));
+      expect(violations, hasLength(6));
       expect(violations, [
         contains('tool/example_synth_gates.dart:1:'),
         contains('tool/migrate_fixture_gates.dart:1:'),
         contains('packages/terradart_migrate/lib/src/emit/expand.dart:1:'),
+        contains('tool/workflow_duplication_test.dart:1:'),
+        contains('tool/cookbook_guard_test.dart:1:'),
+        contains('tool/website_workflow_guard_test.dart:1:'),
       ]);
     },
   );
