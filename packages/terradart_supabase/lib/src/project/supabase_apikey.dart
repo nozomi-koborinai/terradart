@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../project/supabase_project.dart' show SupabaseProject;
+
 /// Sensitive field paths for `supabase_apikey`.
 const Set<String> _supabaseApikeySensitive = <String>{'api_key'};
 
@@ -31,7 +33,7 @@ final class SupabaseApikey extends Resource {
     super.localName, {
     TfArg<String>? description,
     required TfArg<String> name,
-    required TfArg<String> projectRef,
+    required RefTo<SupabaseProject> projectRef,
     ApikeyType? type,
     super.lifecycle,
     super.dependsOn,
@@ -42,7 +44,7 @@ final class SupabaseApikey extends Resource {
          argMap: {
            'description': ?description,
            'name': name,
-           'project_ref': projectRef,
+           'project_ref': projectRef.encodeAs('id'),
            'type': ?type,
          },
        );
