@@ -6090,14 +6090,14 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: '',
-          dartName: 'userIdOrEmail',
+          dartName: 'member',
           kind: MigrateSlotKind.sealed,
           required: true,
           wrapped: false,
           merged: true,
           variants: <String, String>{
-            'user_id': 'OrganizationMembershipUserIdOrEmailUserId',
-            'email': 'OrganizationMembershipUserIdOrEmailChoice',
+            'user_id': 'OrganizationMembershipMemberUserId',
+            'email': 'OrganizationMembershipMemberEmail',
           },
         ),
         MigrateSlot(
@@ -12386,8 +12386,8 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
       ],
       shorthand: 'valueWo',
     ),
-    'OrganizationMembershipUserIdOrEmailChoice': MigrateHelper(
-      className: 'OrganizationMembershipUserIdOrEmailChoice',
+    'OrganizationMembershipMemberEmail': MigrateHelper(
+      className: 'OrganizationMembershipMemberEmail',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'email',
@@ -12400,8 +12400,8 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
       ],
       shorthand: 'email',
     ),
-    'OrganizationMembershipUserIdOrEmailUserId': MigrateHelper(
-      className: 'OrganizationMembershipUserIdOrEmailUserId',
+    'OrganizationMembershipMemberUserId': MigrateHelper(
+      className: 'OrganizationMembershipMemberUserId',
       slots: <MigrateSlot>[
         MigrateSlot(
           tfName: 'user_id',

@@ -10,17 +10,16 @@ const Set<String> _appwriteOrganizationMembershipSensitive = <String>{};
 /// none and more than one, so each variant sets one of them.
 ///
 /// Pick one with a dot shorthand: `.userId(...)`.
-sealed class OrganizationMembershipUserIdOrEmail {
-  const OrganizationMembershipUserIdOrEmail();
+sealed class OrganizationMembershipMember {
+  const OrganizationMembershipMember();
 
   /// Sets `user_id`.
-  const factory OrganizationMembershipUserIdOrEmail.userId(
-    TfArg<String> userId,
-  ) = OrganizationMembershipUserIdOrEmailUserId;
+  const factory OrganizationMembershipMember.userId(TfArg<String> userId) =
+      OrganizationMembershipMemberUserId;
 
   /// Sets `email`.
-  const factory OrganizationMembershipUserIdOrEmail.email(TfArg<String> email) =
-      OrganizationMembershipUserIdOrEmailChoice;
+  const factory OrganizationMembershipMember.email(TfArg<String> email) =
+      OrganizationMembershipMemberEmail;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -35,10 +34,10 @@ sealed class OrganizationMembershipUserIdOrEmail {
   Map<String, TfArg<Object?>> get argMap;
 }
 
-/// The [OrganizationMembershipUserIdOrEmail.userId] choice: sets `user_id`.
-final class OrganizationMembershipUserIdOrEmailUserId
-    extends OrganizationMembershipUserIdOrEmail {
-  const OrganizationMembershipUserIdOrEmailUserId(this.userId);
+/// The [OrganizationMembershipMember.userId] choice: sets `user_id`.
+final class OrganizationMembershipMemberUserId
+    extends OrganizationMembershipMember {
+  const OrganizationMembershipMemberUserId(this.userId);
 
   final TfArg<String> userId;
 
@@ -55,10 +54,10 @@ final class OrganizationMembershipUserIdOrEmailUserId
   Map<String, TfArg<Object?>> get argMap => {'user_id': userId};
 }
 
-/// The [OrganizationMembershipUserIdOrEmail.email] choice: sets `email`.
-final class OrganizationMembershipUserIdOrEmailChoice
-    extends OrganizationMembershipUserIdOrEmail {
-  const OrganizationMembershipUserIdOrEmailChoice(this.email);
+/// The [OrganizationMembershipMember.email] choice: sets `email`.
+final class OrganizationMembershipMemberEmail
+    extends OrganizationMembershipMember {
+  const OrganizationMembershipMemberEmail(this.email);
 
   final TfArg<String> email;
 
@@ -86,7 +85,7 @@ final class OrganizationMembershipUserIdOrEmailChoice
 final class AppwriteOrganizationMembership extends Resource {
   AppwriteOrganizationMembership(
     super.localName, {
-    required OrganizationMembershipUserIdOrEmail userIdOrEmail,
+    required OrganizationMembershipMember member,
     TfArg<String>? name,
     TfArg<String>? organizationId,
     required TfArg<List<String>> roles,
@@ -97,7 +96,7 @@ final class AppwriteOrganizationMembership extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           ...userIdOrEmail.argMap,
+           ...member.argMap,
            'name': ?name,
            'organization_id': ?organizationId,
            'roles': roles,

@@ -113,7 +113,7 @@ final class AppwriteLeftoverStack extends Stack {
     add(
       AppwriteOrganizationMembership(
         'organization_membership',
-        userIdOrEmail: .userId(.literal('leftover')),
+        member: .userId(.literal('leftover')),
         roles: .literal(['leftover']),
       ),
     );

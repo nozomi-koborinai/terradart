@@ -10,6 +10,6 @@ export 'src/organization/appwrite_organization_installation.dart'
 export 'src/organization/appwrite_organization_membership.dart'
     show
         AppwriteOrganizationMembership,
-        OrganizationMembershipUserIdOrEmail,
-        OrganizationMembershipUserIdOrEmailChoice,
-        OrganizationMembershipUserIdOrEmailUserId;
+        OrganizationMembershipMember,
+        OrganizationMembershipMemberEmail,
+        OrganizationMembershipMemberUserId;
