@@ -2,13 +2,13 @@
 
 Curated factory wrappers for **Supabase** resources (the official [`supabase/supabase`](https://registry.terraform.io/providers/supabase/supabase) Terraform provider) for Dart-first Terraform stacks.
 
-The catalog starts with `SupabaseApikey`, which manages a project's secret and publishable API keys. The provider is pinned exactly at `kSupabaseProviderVersionConstraint`.
+The catalog at the current provider pin (`kSupabaseProviderVersionConstraint`) is filled: every resource and data source in that schema has a factory.
 
 ## Security and credentials
 
 **Credentials never appear in synth output by design.** `SupabaseProvider` has no access token parameter. Authenticate at apply time through the `SUPABASE_ACCESS_TOKEN` environment variable.
 
-The value of a key Supabase creates (`apiKey`) is stored in the Terraform state. Keep the state in a backend only your team can read.
+The database password can stay out of the Terraform state too: `.databasePasswordWo` is write-only, while `.databasePassword` is stored in plaintext. The value of an API key Supabase creates (`apiKey`) is always stored, so keep the state in a backend only your team can read.
 
 ## Installation
 
@@ -21,17 +21,28 @@ dependencies:
 ## Usage
 
 ```dart
-// lib/api_keys_stack.dart
+// lib/backend_stack.dart
 import 'package:terradart_supabase/project.dart';
 import 'package:terradart_supabase/provider.dart';
 
-final class ApiKeysStack extends Stack {
-  ApiKeysStack() : super(providers: [const SupabaseProvider()]) {
+final class BackendStack extends Stack {
+  BackendStack() : super(providers: [const SupabaseProvider()]) {
+    final dbPassword = variable<String>('db_password', sensitive: true);
+    final project = add(
+      SupabaseProject(
+        'app',
+        name: .literal('my-app'),
+        organizationId: .literal('my-org-slug'),
+        region: .usEast1,
+        databasePassword: .databasePasswordWo(dbPassword),
+        databasePasswordWoVersion: .literal(1), // raise it to rotate
+      ),
+    );
     final server = add(
       SupabaseApikey(
         'server',
         name: .literal('server'),
-        projectRef: .literal('abcdefghijklmnopqrst'),
+        projectRef: project.ref, // only a SupabaseProject fits here
         type: .secret,
       ),
     );
@@ -42,10 +53,10 @@ final class ApiKeysStack extends Stack {
 
 ```dart
 // bin/infra.dart
-import 'package:my_app/api_keys_stack.dart';
+import 'package:my_app/backend_stack.dart';
 
 Future<void> main() async {
-  final stack = ApiKeysStack();
+  final stack = BackendStack();
   await stack.writeTo('tf-out');
 }
 ```
@@ -53,7 +64,8 @@ Future<void> main() async {
 ```bash
 dart pub get
 dart install terradart_cli
-SUPABASE_ACCESS_TOKEN=... terradart apply
+export SUPABASE_ACCESS_TOKEN=... TF_VAR_db_password=...
+terradart apply
 ```
 
 ## Limitations
