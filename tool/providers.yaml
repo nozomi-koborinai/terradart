@@ -287,3 +287,11 @@ providers:
     migrateManifest: packages/terradart_migrate/lib/src/manifest/supabase.g.dart
     providerEnums: true
     references: typed
+    bump:
+      mode: pr-only # auto needs a coverage stack
+      repo: supabase/terraform-provider-supabase
+      major: 1
+      cron: '0 22 * * 5' # Friday 22:00 UTC
+      refresh: extract
+      dataSources: true
+      scaffold: lane
