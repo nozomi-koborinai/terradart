@@ -14,6 +14,7 @@ import 'generate_aws_leftover_example.dart' show awsLeftoverStack;
 import 'generate_azure_leftover_example.dart' show azureLeftoverStack;
 import 'generate_cloudflare_leftover_example.dart' show cloudflareLeftoverStack;
 import 'generate_data_source_leftover_example.dart' show googleDataSourceStack;
+import 'generate_supabase_leftover_example.dart' show supabaseLeftoverStack;
 import 'provider_diagnostics.dart';
 import 'validate_engine.dart'
     show kPluginCacheEnv, kValidateLeg, providersNotOnOpenTofu, resolveOpenTofu;
@@ -40,6 +41,7 @@ const Map<String, CoverageStackGenerator> kCoverageStacks = {
   'tool/generate_cloudflare_leftover_example.dart': cloudflareLeftoverStack,
   'tool/generate_appwrite_leftover_example.dart': appwriteLeftoverStack,
   'tool/generate_azure_leftover_example.dart': azureLeftoverStack,
+  'tool/generate_supabase_leftover_example.dart': supabaseLeftoverStack,
 };
 
 final class CoverageLane {

@@ -21,36 +21,36 @@ Import per service: `import 'package:terradart_supabase/<barrel>.dart';`
 
 | Terraform type | Dart factory | Example |
 | --- | --- | --- |
-| `supabase_third_party_auth` | `SupabaseThirdPartyAuth` | [supabase_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_quickstart) |
+| `supabase_third_party_auth` | `SupabaseThirdPartyAuth` | [supabase_leftover_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_leftover_quickstart), [supabase_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_quickstart) |
 
 ## branch
 
 | Terraform type | Dart factory | Example |
 | --- | --- | --- |
-| `supabase_branch` | `SupabaseBranch` | [supabase_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_quickstart) |
+| `supabase_branch` | `SupabaseBranch` | [supabase_leftover_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_leftover_quickstart), [supabase_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_quickstart) |
 
 ## data
 
 | Terraform type | Dart factory | Example |
 | --- | --- | --- |
-| `supabase_apikeys` (data source) | `DataSupabaseApikeys` | [supabase_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_quickstart) |
-| `supabase_branch` (data source) | `DataSupabaseBranch` | [supabase_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_quickstart) |
-| `supabase_network_bans` (data source) | `DataSupabaseNetworkBans` | [supabase_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_quickstart) |
-| `supabase_pooler` (data source) | `DataSupabasePooler` | [supabase_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_quickstart) |
+| `supabase_apikeys` (data source) | `DataSupabaseApikeys` | [supabase_leftover_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_leftover_quickstart), [supabase_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_quickstart) |
+| `supabase_branch` (data source) | `DataSupabaseBranch` | [supabase_leftover_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_leftover_quickstart), [supabase_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_quickstart) |
+| `supabase_network_bans` (data source) | `DataSupabaseNetworkBans` | [supabase_leftover_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_leftover_quickstart), [supabase_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_quickstart) |
+| `supabase_pooler` (data source) | `DataSupabasePooler` | [supabase_leftover_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_leftover_quickstart), [supabase_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_quickstart) |
 
 ## functions
 
 | Terraform type | Dart factory | Example |
 | --- | --- | --- |
-| `supabase_edge_function` | `SupabaseEdgeFunction` | [supabase_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_quickstart) |
-| `supabase_edge_function_secrets` | `SupabaseEdgeFunctionSecrets` | [supabase_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_quickstart) |
+| `supabase_edge_function` | `SupabaseEdgeFunction` | [supabase_leftover_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_leftover_quickstart), [supabase_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_quickstart) |
+| `supabase_edge_function_secrets` | `SupabaseEdgeFunctionSecrets` | [supabase_leftover_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_leftover_quickstart), [supabase_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_quickstart) |
 
 ## project
 
 | Terraform type | Dart factory | Example |
 | --- | --- | --- |
-| `supabase_apikey` | `SupabaseApikey` | [supabase_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_quickstart) |
-| `supabase_project` | `SupabaseProject` | [supabase_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_quickstart) |
-| `supabase_settings` | `SupabaseSettings` | [supabase_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_quickstart) |
+| `supabase_apikey` | `SupabaseApikey` | [supabase_leftover_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_leftover_quickstart), [supabase_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_quickstart) |
+| `supabase_project` | `SupabaseProject` | [supabase_leftover_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_leftover_quickstart), [supabase_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_quickstart) |
+| `supabase_settings` | `SupabaseSettings` | [supabase_leftover_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_leftover_quickstart), [supabase_quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/supabase_quickstart) |
 
 Release history: [GitHub Releases](https://github.com/nozomi-koborinai/terradart/releases) · per-package CHANGELOGs.

@@ -9,6 +9,7 @@ import 'generate_aws_leftover_example.dart';
 import 'generate_azure_leftover_example.dart';
 import 'generate_cloudflare_leftover_example.dart';
 import 'generate_data_source_leftover_example.dart';
+import 'generate_supabase_leftover_example.dart';
 import 'provider_diagnostics.dart' show AttrPath, TfAddress;
 
 const _manifest = MigrateManifest(
@@ -49,6 +50,7 @@ void main() {
     'aws': (awsMigrateManifest, awsLeftoverStack.bindings),
     'azure': (azureMigrateManifest, azureLeftoverStack.bindings),
     'cloudflare': (cloudflareMigrateManifest, cloudflareLeftoverStack.bindings),
+    'supabase': (supabaseMigrateManifest, supabaseLeftoverStack.bindings),
   };
 
   for (final MapEntry(key: lane, value: (manifest, bindings))

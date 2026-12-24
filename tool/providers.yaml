@@ -288,10 +288,11 @@ providers:
     providerEnums: true
     references: typed
     bump:
-      mode: pr-only # auto needs a coverage stack
+      mode: auto
       repo: supabase/terraform-provider-supabase
       major: 1
       cron: '0 22 * * 5' # Friday 22:00 UTC
       refresh: extract
       dataSources: true
       scaffold: lane
+      exampleGenerator: tool/generate_supabase_leftover_example.dart

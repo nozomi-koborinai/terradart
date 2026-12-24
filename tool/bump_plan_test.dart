@@ -130,6 +130,7 @@ void main() {
     expect(covers['cloudflare'], {'resource', 'dataSource'});
     expect(covers['aws'], {'resource', 'dataSource'});
     expect(covers['azure'], {'resource', 'dataSource'});
+    expect(covers['supabase'], {'resource', 'dataSource'});
   });
 
   group('bump.exampleCovers', () {
@@ -212,6 +213,27 @@ providers:
     );
     expect(names(planLanes(lanes, schedule: '0 22 * * 4')), 'azure');
   });
+
+  test(
+    'supabase auto-merges, extracts every type and has a coverage stack',
+    () {
+      final sb = lanes.firstWhere((l) => l.lane.name == 'supabase').toMatrix();
+      expect(sb['mode'], 'auto');
+      expect(sb['refresh'], 'extract');
+      expect(sb['scaffold'], 'lane');
+      expect(sb['data_sources'], isTrue);
+      expect(sb['api_lanes'], 'supabase');
+      expect(
+        sb['catalog'],
+        'packages/terradart_supabase/lib/src/_catalog.g.dart',
+      );
+      expect(
+        sb['example_generator'],
+        'tool/generate_supabase_leftover_example.dart',
+      );
+      expect(names(planLanes(lanes, schedule: '0 22 * * 5')), 'supabase');
+    },
+  );
 
   test('cloudflare is pr-only and extracts every type', () {
     final cf = lanes.firstWhere((l) => l.lane.name == 'cloudflare').toMatrix();
