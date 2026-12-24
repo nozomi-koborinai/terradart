@@ -173,13 +173,17 @@ GoValueSet? _readLiteralOneOf(List<GoToken> toks, int i) {
   );
 }
 
+/// The attribute and block fields that hold validators, directly or in a
+/// nested schema.
+const _validatorFields = {'Validators', 'Attributes', 'Blocks', 'NestedObject'};
+
 FrameworkSchemaScan scanFrameworkSchema(
   String src, {
   GoValueSet? Function(List<GoToken> toks, int i) readValueSet =
       _readLiteralOneOf,
 }) {
   final toks = tokenizeGo(src);
-  final frames = <({String? key, String closer})>[];
+  final frames = <({String? key, String? field, String closer})>[];
   final byPath = <String, GoEnumHint>{};
   final unresolvedSites = <String>[];
   final exact = <List<String>>[];
@@ -235,11 +239,24 @@ FrameworkSchemaScan scanFrameworkSchema(
         ident(i + 4) &&
         goSchemaNode.hasMatch(toks[i + 4].text) &&
         punct(i + 5, '{')) {
-      frames.add((key: t.text, closer: '}'));
+      frames.add((key: t.text, field: null, closer: '}'));
       i += 6;
       continue;
     }
-    final set = frames.any((f) => f.key != null) ? readValueSet(toks, i) : null;
+    if (t.kind == GoTok.ident &&
+        punct(i + 1, ':') &&
+        frames.isNotEmpty &&
+        frames.last.key != null) {
+      final (:key, field: _, :closer) = frames.removeLast();
+      frames.add((key: key, field: t.text, closer: closer));
+      i += 2;
+      continue;
+    }
+    final field = frames.reversed
+        .where((f) => f.key != null)
+        .firstOrNull
+        ?.field;
+    final set = _validatorFields.contains(field) ? readValueSet(toks, i) : null;
     if (set != null) {
       final path = [
         for (final f in frames)
@@ -264,7 +281,7 @@ FrameworkSchemaScan scanFrameworkSchema(
     if (t.kind == GoTok.punct) {
       final closer = goClosers[t.text];
       if (closer != null) {
-        frames.add((key: null, closer: closer));
+        frames.add((key: null, field: null, closer: closer));
       } else if (goClosers.containsValue(t.text)) {
         if (frames.isEmpty || frames.last.closer != t.text) {
           throw FormatException('unbalanced "${t.text}" in schema.go');

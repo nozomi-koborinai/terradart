@@ -236,6 +236,32 @@ func (r *thing) ConfigValidators(_ context.Context) []resource.ConfigValidator {
     expect(result.unresolvedSites, isEmpty);
   });
 
+  test('reads no value set from a default or a plan modifier', () async {
+    write('go.mod', '$_goMod\nreplace github.com/acme/sdk/pkg => ../pkg\n');
+    write(
+      'internal/provider/key_resource.go',
+      _resource('key', '''
+"home": schema.StringAttribute{
+	Default: stringdefault.StaticString(string(api.RegionEast)),
+	PlanModifiers: []planmodifier.String{
+		replaceUnless(stringvalidator.OneOf("east")),
+		replaceUnless(validators.Region()),
+	},
+	Validators: []validator.String{stringvalidator.OneOf("north", "south")},
+},
+"site": schema.StringAttribute{
+	PlanModifiers: []planmodifier.String{replaceUnless(validators.Region())},
+},
+'''),
+    );
+    final result = await scan(['acme_key']);
+    expect(hints(result, 'acme_key'), {
+      'home': ['north', 'south'],
+    });
+    expect(result.unresolvedSites, isEmpty);
+    expect(downloaded, isEmpty);
+  });
+
   test('reads a type name the resource writes itself', () async {
     write(
       'internal/provider/key_resource.go',
