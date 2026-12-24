@@ -1,0 +1,8 @@
+outputDir: auth
+deriveClassDoc: true
+deriveOutputGetters: true
+deriveNestedTypes: true
+deriveEnums: true
+deriveExactlyOne: true
+sealedNames:
+  "custom_jwks, jwks_url, oidc_issuer_url": jwks
