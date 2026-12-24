@@ -1,7 +1,7 @@
 ---
 import CodeWindow from "./CodeWindow.astro";
 import { excerpt, type ExcerptSpec } from "../../lib/excerpt";
-import { providers, type ProviderId } from "../../lib/providers";
+import { landingProviders, type LandingProviderId } from "../../lib/providers";
 import pubsub from "../../../../examples/pubsub_quickstart/lib/main.dart?raw";
 import lambda from "../../../../examples/aws_lambda_quickstart/lib/main.dart?raw";
 import azure from "../../../../examples/azure_dns_quickstart/lib/main.dart?raw";
@@ -101,9 +101,9 @@ const tabs = {
       "No API key in the Stack: apply reads <code>APPWRITE_API_KEY</code>",
     ],
   },
-} satisfies Record<ProviderId, TabContent>;
+} satisfies Record<LandingProviderId, TabContent>;
 
-const panels = providers.map((p) => ({
+const panels = landingProviders.map((p) => ({
   ...p,
   ...tabs[p.id],
   guide: `/docs/providers/${p.id}/`,

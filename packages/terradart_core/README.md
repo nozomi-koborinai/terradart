@@ -62,6 +62,7 @@ This package is the **runtime layer only**. It is intentionally small, and its o
 | [`terradart_cloudflare`](https://pub.dev/packages/terradart_cloudflare) | Curated factory wrappers for Cloudflare resources (`cloudflare/cloudflare`). |
 | [`terradart_aws`](https://pub.dev/packages/terradart_aws) | Curated factory wrappers for AWS resources (`hashicorp/aws`). |
 | [`terradart_azure`](https://pub.dev/packages/terradart_azure) | Curated factory wrappers for Azure Resource Manager resources (`hashicorp/azurerm`). |
+| [`terradart_supabase`](https://github.com/nozomi-koborinai/terradart/tree/main/packages/terradart_supabase) | Curated factory wrappers for Supabase resources (`supabase/supabase`). Not on pub.dev until the next release. |
 | [`terradart_time`](https://pub.dev/packages/terradart_time) | `TimeSleep` (`hashicorp/time`), the propagation wait a Stack on any provider can use. |
 | [`terradart_cli`](https://pub.dev/packages/terradart_cli) | The `terradart` command: synth, plan, apply, destroy, outputs and migrate, with OpenTofu or Terraform. |
 | [`terradart_migrate`](https://pub.dev/packages/terradart_migrate) | The HCL → Dart migrator library behind `terradart migrate`. |

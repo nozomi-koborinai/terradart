@@ -15,5 +15,6 @@ Each provider package wraps its provider's catalog at the pinned release. Its pa
 | [Azure](/docs/coverage/azure/) | `terradart_azure` | 1115 | 399 | 1313 |
 | [Cloudflare](/docs/coverage/cloudflare/) | `terradart_cloudflare` | 292 | 502 | 793 |
 | [Appwrite](/docs/coverage/appwrite/) | `terradart_appwrite` | 78 | 35 | 110 |
+| [Supabase](/docs/coverage/supabase/) | `terradart_supabase` | 1 | 0 | 0 |
 
 A factory without an example is recorded with a reason in [`tool/example_debt.yaml`](https://github.com/nozomi-koborinai/terradart/blob/main/tool/example_debt.yaml).
