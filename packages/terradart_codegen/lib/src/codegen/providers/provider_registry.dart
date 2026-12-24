@@ -4,6 +4,7 @@ import 'azure_provider_rules.dart';
 import 'cloudflare_provider_rules.dart';
 import 'google_provider_rules.dart';
 import 'provider_rules.dart';
+import 'supabase_provider_rules.dart';
 
 const Map<String, ProviderRules> providerRulesById = {
   'hashicorp/google': GoogleProviderRules(),
@@ -12,4 +13,5 @@ const Map<String, ProviderRules> providerRulesById = {
   'cloudflare/cloudflare': CloudflareProviderRules(),
   'hashicorp/aws': AwsProviderRules(),
   'hashicorp/azurerm': AzureProviderRules(),
+  'supabase/supabase': SupabaseProviderRules(),
 };
