@@ -10,6 +10,7 @@ void main() {
       'terradart_cloudflare',
       'terradart_aws',
       'terradart_azure',
+      'terradart_supabase',
       'terradart_time',
     ]);
     expect(manifestForPackage('terradart_time'), timeMigrateManifest);
@@ -19,6 +20,7 @@ void main() {
     );
     expect(manifestForPackage('terradart_aws'), awsMigrateManifest);
     expect(manifestForPackage('terradart_azure'), azureMigrateManifest);
+    expect(manifestForPackage('terradart_supabase'), supabaseMigrateManifest);
     expect(manifestForPackage('terradart_nope'), isNull);
   });
 
@@ -49,6 +51,7 @@ void main() {
           'terradart_cloudflare' => 'cloudflare_',
           'terradart_aws' => 'aws_',
           'terradart_azure' => 'azurerm_',
+          'terradart_supabase' => 'supabase_',
           'terradart_time' => 'time_',
           _ => throw StateError(manifest.package),
         };

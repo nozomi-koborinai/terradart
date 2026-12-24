@@ -26,6 +26,7 @@ dependencies:
   terradart_google: ^0.39.0
   terradart_google_beta: ^0.39.0
   terradart_hcl: ^0.39.0
+  terradart_supabase: ^0.39.0
   terradart_time: ^0.39.0
 
 dev_dependencies:

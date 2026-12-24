@@ -28,8 +28,8 @@ permissions:
 #          terradart_hcl has its own job so a failure only holds back migrate).
 # Phase 2: waits 5 minutes for terradart_core to index, then publishes all
 #          terradart_core-only packages in parallel: terradart_codegen,
-#          terradart_time, terradart_appwrite, terradart_cloudflare, and
-#          terradart_aws.
+#          terradart_time, terradart_appwrite, terradart_cloudflare,
+#          terradart_aws, and terradart_supabase.
 # Phase 3: waits 5 minutes, then publishes in parallel:
 #          - terradart_google (dev-depends on terradart_codegen; waits on
 #            publish-codegen and publish-time)
@@ -165,6 +165,20 @@ jobs:
           wait-seconds: '300'
           wait-reason: terradart_cloudflare
 
+  publish-supabase:
+    name: publish terradart_supabase
+    needs: publish-no-deps
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ./.github/actions/publish-package
+        with:
+          package: terradart_supabase
+          tag: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          lane: supabase
+          wait-seconds: '300'
+          wait-reason: terradart_core
+
   publish-google-beta:
     name: publish terradart_google_beta
     needs: publish-google
@@ -190,6 +204,7 @@ jobs:
       - publish-cloudflare
       - publish-aws
       - publish-azure
+      - publish-supabase
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6

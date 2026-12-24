@@ -19,6 +19,7 @@ import 'package:terradart_codegen/src/codegen/naming.dart'
 import 'package:terradart_google/catalog.dart' as google;
 import 'package:terradart_google_beta/catalog.dart' as beta;
 import 'package:terradart_migrate/terradart_migrate.dart';
+import 'package:terradart_supabase/catalog.dart' as supabase;
 import 'package:test/test.dart';
 
 import 'wrap_lanes.dart';
@@ -106,6 +107,7 @@ final _catalogsByPackage = <String, List<google.CatalogEntry>>{
   'terradart_cloudflare': cloudflare.terradartCloudflareCatalog,
   'terradart_aws': aws.terradartAwsCatalog,
   'terradart_azure': azure.terradartAzureCatalog,
+  'terradart_supabase': supabase.terradartSupabaseCatalog,
 };
 
 void main() {

@@ -4,7 +4,7 @@ End-to-end terradart example for a **Cloud Build v2 CI/CD pipeline**
 on GCP. Provisions a GitHub-App-backed source connection, a linked
 repository, an Artifact Registry sink for container images (with IAM
 granting the build SA push access), a private worker pool, and a v2
-push trigger -- using only Wave 7 Batch 1 resources.
+push trigger -- using only resources from Wave 7 Batch 1.
 
 ## Before you apply
 

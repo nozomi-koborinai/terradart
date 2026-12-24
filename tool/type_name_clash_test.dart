@@ -11,6 +11,7 @@ import 'package:terradart_google/catalog.dart';
 import 'package:terradart_google/terradart_google.dart';
 import 'package:terradart_google_beta/catalog.dart';
 import 'package:terradart_google_beta/terradart_google_beta.dart';
+import 'package:terradart_supabase/catalog.dart';
 import 'package:test/test.dart';
 
 import 'dart_exports.dart' show entrypointNamespaces;
@@ -133,6 +134,7 @@ void main() {
       ('azurerm_', terradartAzureCatalog),
       ('cloudflare_', terradartCloudflareCatalog),
       ('appwrite_', terradartAppwriteCatalog),
+      ('supabase_', terradartSupabaseCatalog),
     ];
     for (final (prefix, catalog) in catalogs) {
       expect(

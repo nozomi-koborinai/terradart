@@ -16,6 +16,8 @@ import 'package:terradart_google/provider.dart'
     show kGoogleProviderSource, kGoogleProviderVersionConstraint;
 import 'package:terradart_google_beta/provider.dart'
     show kBetaProviderSource, kBetaProviderVersionConstraint;
+import 'package:terradart_supabase/provider.dart'
+    show kSupabaseProviderSource, kSupabaseProviderVersionConstraint;
 import 'package:terradart_time/terradart_time.dart'
     show kTimeProviderSource, kTimeProviderVersionConstraint;
 
@@ -67,6 +69,10 @@ final providerPins = <ProviderPin>[
   const ProviderPin(
     kAppwriteProviderSource,
     kAppwriteProviderVersionConstraint,
+  ),
+  const ProviderPin(
+    kSupabaseProviderSource,
+    kSupabaseProviderVersionConstraint,
   ),
   const ProviderPin(kTimeProviderSource, kTimeProviderVersionConstraint),
 ];

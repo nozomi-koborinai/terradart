@@ -273,3 +273,17 @@ providers:
       dataSources: true
       scaffold: lane
       exampleGenerator: tool/generate_appwrite_leftover_example.dart
+  supabase:
+    source: supabase/supabase
+    schemaDir: packages/terradart_codegen/test/fixtures/wrap/source_supabase
+    schemaMode: filtered
+    mm: false
+    outputPackage: packages/terradart_supabase
+    typePrefix: supabase_
+    siteTitle: Supabase
+    overridesRoot: packages/terradart_codegen/lib/src/codegen/wrapper_overrides/supabase/yaml
+    barrelsManifest: packages/terradart_codegen/lib/src/codegen/barrels/barrels_supabase.yaml
+    resourceProvider: null # supabase_ prefix collides with nothing
+    migrateManifest: packages/terradart_migrate/lib/src/manifest/supabase.g.dart
+    providerEnums: true
+    references: typed

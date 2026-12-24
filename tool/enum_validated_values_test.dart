@@ -255,7 +255,10 @@ void main() {
   ];
 
   test('lanes with provider hints are read from tool/providers.yaml', () {
-    expect(hinted, containsAll(['aws', 'azure', 'cloudflare', 'appwrite']));
+    expect(
+      hinted,
+      containsAll(['aws', 'azure', 'cloudflare', 'appwrite', 'supabase']),
+    );
   });
 
   for (final lane in hinted) {

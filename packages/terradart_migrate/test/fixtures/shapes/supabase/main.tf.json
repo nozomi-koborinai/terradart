@@ -1,0 +1,41 @@
+{
+  "terraform": {
+    "required_version": ">= 1.11.0",
+    "required_providers": {
+      "supabase": {
+        "source": "supabase/supabase",
+        "version": "1.13.0"
+      }
+    }
+  },
+  "variable": {
+    "key_type": {
+      "type": "string"
+    }
+  },
+  "resource": {
+    "supabase_apikey": {
+      "literal": {
+        "project_ref": "abcdefghijklmnopqrst",
+        "name": "literal",
+        "type": "secret"
+      },
+      "variable": {
+        "project_ref": "abcdefghijklmnopqrst",
+        "name": "variable",
+        "description": "${supabase_apikey.literal.name}",
+        "type": "${var.key_type}"
+      },
+      "expression": {
+        "project_ref": "abcdefghijklmnopqrst",
+        "name": "expression",
+        "type": "${lower(var.key_type)}"
+      },
+      "unlisted": {
+        "project_ref": "abcdefghijklmnopqrst",
+        "name": "unlisted",
+        "type": "unlisted"
+      }
+    }
+  }
+}

@@ -18,6 +18,8 @@ import 'package:terradart_google/provider.dart'
 import 'package:terradart_google_beta/provider.dart'
     show kBetaProviderVersionConstraint;
 import 'package:terradart_hcl/terradart_hcl.dart';
+import 'package:terradart_supabase/provider.dart'
+    show kSupabaseProviderVersionConstraint;
 import 'package:terradart_time/terradart_time.dart'
     show kTimeProviderVersionConstraint;
 
@@ -168,6 +170,9 @@ const _providerRecipes = <String, _ProviderRecipe>{
     'email': _Scalar('email'),
     'user_agent_operator_suffix': _Scalar('userAgentOperatorSuffix'),
   }, kCloudflareProviderVersionConstraint),
+  'supabase': _ProviderRecipe('terradart_supabase', 'SupabaseProvider', {
+    'endpoint': _Scalar('endpoint'),
+  }, kSupabaseProviderVersionConstraint),
   'aws': _ProviderRecipe('terradart_aws', 'AwsProvider', {
     'region': _Scalar('region'),
     'profile': _Scalar('profile'),

@@ -1,0 +1,52 @@
+/// ShapesSupabaseStack — migrated from `shapes_supabase` by terradart-migrate {{version}}.
+///
+/// One Stack per Terraform module directory. Resource addresses are
+/// preserved, so `terraform plan` against the existing state reports
+/// no changes once the sidecar is in place.
+library;
+
+import 'package:terradart_supabase/project.dart';
+import 'package:terradart_supabase/provider.dart';
+
+final class ShapesSupabaseStack extends Stack {
+  ShapesSupabaseStack()
+    : super(
+        providers: [const SupabaseProvider()],
+        requiredVersion: '>= 1.11.0',
+      ) {
+    variable<String>('key_type');
+    final literal = add(
+      SupabaseApikey(
+        'literal',
+        name: .literal('literal'),
+        projectRef: .literal('abcdefghijklmnopqrst'),
+        type: .secret,
+      ),
+    );
+    add(
+      SupabaseApikey(
+        'variable',
+        description: literal.name,
+        name: .literal('variable'),
+        projectRef: .literal('abcdefghijklmnopqrst'),
+        type: .variable('key_type'),
+      ),
+    );
+    add(
+      SupabaseApikey(
+        'expression',
+        name: .literal('expression'),
+        projectRef: .literal('abcdefghijklmnopqrst'),
+        type: .expression(r'${lower(var.key_type)}'),
+      ),
+    );
+    add(
+      SupabaseApikey(
+        'unlisted',
+        name: .literal('unlisted'),
+        projectRef: .literal('abcdefghijklmnopqrst'),
+        type: .arg(.literal('unlisted')),
+      ),
+    );
+  }
+}

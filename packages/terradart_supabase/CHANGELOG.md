@@ -1,0 +1,9 @@
+# Changelog
+
+## 0.39.0
+
+- Initial catalog for `supabase/supabase` at the pin recorded by
+  `kSupabaseProviderVersionConstraint`. It starts with `SupabaseApikey`.
+- `SupabaseProvider` takes no access token. Apply authenticates through
+  `SUPABASE_ACCESS_TOKEN`, and the package synth test fails if a credential
+  argument is emitted.

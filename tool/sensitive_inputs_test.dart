@@ -19,6 +19,7 @@ import 'package:terradart_cloudflare/catalog.dart' as cloudflare;
 import 'package:terradart_google/catalog.dart' as google;
 import 'package:terradart_google_beta/catalog.dart' as beta;
 import 'package:terradart_migrate/terradart_migrate.dart';
+import 'package:terradart_supabase/catalog.dart' as supabase;
 import 'package:test/test.dart';
 
 /// Where a sensitive Terraform path lands in the Dart API: the parameter
@@ -137,6 +138,7 @@ final _catalogs = <String, List<google.CatalogEntry>>{
   'terradart_cloudflare': cloudflare.terradartCloudflareCatalog,
   'terradart_aws': aws.terradartAwsCatalog,
   'terradart_azure': azure.terradartAzureCatalog,
+  'terradart_supabase': supabase.terradartSupabaseCatalog,
 };
 
 void main() {

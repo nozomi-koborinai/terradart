@@ -83,6 +83,7 @@ export default defineConfig({
                 { label: "Azure", slug: "docs/coverage/azure" },
                 { label: "Cloudflare", slug: "docs/coverage/cloudflare" },
                 { label: "Appwrite", slug: "docs/coverage/appwrite" },
+                { label: "Supabase", slug: "docs/coverage/supabase" },
               ],
             },
             {

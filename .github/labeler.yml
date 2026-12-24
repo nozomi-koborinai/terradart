@@ -55,6 +55,13 @@
           - 'packages/terradart_codegen/test/fixtures/wrap/source_azure/**'
           - 'examples/azure_*_quickstart/**'
 
+'area:supabase':
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'packages/terradart_supabase/**'
+          - 'packages/terradart_codegen/lib/src/codegen/wrapper_overrides/supabase/**'
+          - 'packages/terradart_codegen/test/fixtures/wrap/source_supabase/**'
+
 'area:agent':
   - changed-files:
       - any-glob-to-any-file:

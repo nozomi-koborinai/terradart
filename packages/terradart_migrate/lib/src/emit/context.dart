@@ -4,6 +4,7 @@ import 'package:terradart_azure/catalog.dart';
 import 'package:terradart_cloudflare/catalog.dart';
 import 'package:terradart_google/catalog.dart';
 import 'package:terradart_google_beta/catalog.dart';
+import 'package:terradart_supabase/catalog.dart';
 
 import '../migrate_manifest.dart';
 import 'module_wrapper.dart';
@@ -82,6 +83,10 @@ final class SensitiveIndex {
     ]);
     addAll('terradart_azure', [
       for (final e in terradartAzureCatalog)
+        (tfType: e.tfType, kind: e.kind.name, sensitive: e.sensitiveFields),
+    ]);
+    addAll('terradart_supabase', [
+      for (final e in terradartSupabaseCatalog)
         (tfType: e.tfType, kind: e.kind.name, sensitive: e.sensitiveFields),
     ]);
     return SensitiveIndex._(out);
