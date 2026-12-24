@@ -4,6 +4,7 @@ import 'manifest/azure.g.dart';
 import 'manifest/cloudflare.g.dart';
 import 'manifest/google.g.dart';
 import 'manifest/google_beta.g.dart';
+import 'manifest/supabase.g.dart';
 import 'manifest/time.dart';
 import 'migrate_manifest.dart';
 
@@ -13,6 +14,7 @@ export 'manifest/azure.g.dart';
 export 'manifest/cloudflare.g.dart';
 export 'manifest/google.g.dart';
 export 'manifest/google_beta.g.dart';
+export 'manifest/supabase.g.dart';
 export 'manifest/time.dart';
 
 /// Every manifest, in lookup precedence: a `google_*` type is looked up in
@@ -25,6 +27,7 @@ const List<MigrateManifest> allMigrateManifests = [
   cloudflareMigrateManifest,
   awsMigrateManifest,
   azureMigrateManifest,
+  supabaseMigrateManifest,
   timeMigrateManifest,
 ];
 

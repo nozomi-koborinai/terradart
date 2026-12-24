@@ -10,6 +10,8 @@ import 'package:terradart_cloudflare/provider.dart'
     show kCloudflareProviderVersionConstraint;
 import 'package:terradart_hcl/terradart_hcl.dart';
 import 'package:terradart_migrate/terradart_migrate.dart';
+import 'package:terradart_supabase/provider.dart'
+    show kSupabaseProviderVersionConstraint;
 import 'package:test/test.dart';
 
 MigrationResult _migrateJson(
@@ -1576,6 +1578,38 @@ resource "appwrite_project" "demo" {
       final sidecar = r.sidecar.files.values.join('\n');
       expect(sidecar, isNot(contains('standard_secret')));
       expect(sidecar, isNot(contains('org_secret')));
+    });
+
+    test('a Supabase access token is dropped, not kept in the sidecar', () {
+      final r = _migrateHcl('''
+terraform {
+  required_providers {
+    supabase = {
+      source  = "supabase/supabase"
+      version = "$kSupabaseProviderVersionConstraint"
+    }
+  }
+}
+provider "supabase" {
+  endpoint     = "https://api.supabase.example"
+  access_token = "sbp_secret"
+}
+resource "supabase_apikey" "server" {
+  project_ref = "abcdefghijklmnopqrst"
+  name        = "server"
+  type        = "secret"
+}
+''');
+      expect(
+        r.stackSource,
+        contains(
+          "const SupabaseProvider(endpoint: 'https://api.supabase.example')",
+        ),
+      );
+      expect(r.stackSource, contains('type: .secret'));
+      expect(r.stackSource, isNot(contains('sbp_secret')));
+      expect(r.report.warnings.join('\n'), contains('"access_token"'));
+      expect(r.sidecar.files.values.join('\n'), isNot(contains('sbp_secret')));
     });
 
     test('Appwrite max_retries maps onto maxRetries', () {

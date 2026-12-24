@@ -21,6 +21,7 @@ const droppedProviderArguments = <String, Set<String>>{
   'azuread': _armClientCredentials,
   'cloudflare': {'api_token', 'api_key', 'api_user_service_key'},
   'appwrite': {'api_key', 'organization_api_key'},
+  'supabase': {'access_token'},
 };
 
 /// Credential argument names, on any provider or backend.
