@@ -91,5 +91,9 @@
 /// <!-- argument-rules:end -->
 library;
 
+export 'auth.dart';
+export 'branch.dart';
+export 'data.dart';
+export 'functions.dart';
 export 'project.dart';
 export 'provider.dart';

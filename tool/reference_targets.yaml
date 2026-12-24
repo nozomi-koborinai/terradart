@@ -805,6 +805,11 @@ appwrite/appwrite:
     slots: '^database_id$'
     types: '^appwrite_postgresql_'
 
+supabase/supabase:
+  - target: supabase_project
+    attribute: id
+    slots: '^(project_ref|parent_project_ref)$'
+
 hashicorp/google-beta:
   - principals: IamPrincipal
     slots: '^(members?|binding\.members|(.+\.)?(exempted_members|principals))$'

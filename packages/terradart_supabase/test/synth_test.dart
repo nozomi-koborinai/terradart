@@ -18,7 +18,7 @@ final class _TestStack extends Stack {
       SupabaseApikey(
         'server',
         name: const .literal('server'),
-        projectRef: const .literal('abcdefghijklmnopqrst'),
+        projectRef: .literal('abcdefghijklmnopqrst'),
         type: .secret,
       ),
     );

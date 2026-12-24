@@ -100,6 +100,19 @@ umbrellaExtraExports:
   - "export 'provider.dart';"
 
 barrels:
+  auth:
+    doc: |-
+      /// Third-party auth providers whose JWTs a project accepts.
+  branch:
+    doc: |-
+      /// Supabase database branches.
+  data:
+    doc: |-
+      /// Supabase data sources: API keys, branches, network bans and pooler
+      /// connection strings.
+  functions:
+    doc: |-
+      /// Supabase Edge Functions and their secrets.
   project:
     doc: |-
-      /// Supabase project API keys.
+      /// Supabase projects, their settings and API keys.

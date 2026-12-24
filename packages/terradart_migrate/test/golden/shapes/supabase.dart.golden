@@ -5,6 +5,8 @@
 /// no changes once the sidecar is in place.
 library;
 
+import 'package:terradart_supabase/auth.dart';
+import 'package:terradart_supabase/functions.dart';
 import 'package:terradart_supabase/project.dart';
 import 'package:terradart_supabase/provider.dart';
 
@@ -15,6 +17,39 @@ final class ShapesSupabaseStack extends Stack {
         requiredVersion: '>= 1.11.0',
       ) {
     variable<String>('key_type');
+    final dbPassword = variable<String>('db_password', sensitive: true);
+    final app = add(
+      SupabaseProject(
+        'app',
+        databasePassword: .databasePasswordWo(dbPassword),
+        databasePasswordWoVersion: .literal(1),
+        instanceSize: .v2xlarge,
+        name: .literal('app'),
+        organizationId: .literal('terradart-demo-org'),
+        region: .usEast1,
+      ),
+    );
+    add(
+      SupabaseThirdPartyAuth(
+        'firebase',
+        jwks: .oidcIssuerUrl(
+          .literal('https://securetoken.google.com/my-firebase-project'),
+        ),
+        projectRef: app.ref,
+      ),
+    );
+    add(
+      SupabaseEdgeFunctionSecrets(
+        'app',
+        projectRef: app.ref,
+        secrets: [
+          EdgeFunctionSecrets(
+            name: .literal('RESEND_API_KEY'),
+            value: dbPassword,
+          ),
+        ],
+      ),
+    );
     final literal = add(
       SupabaseApikey(
         'literal',
