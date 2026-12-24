@@ -678,7 +678,7 @@ Map<String, ({String module, String version})> awsSdkTypesModules(
       m.group(1)!: m.group(2)!,
   };
   final out = <String, ({String module, String version})>{};
-  for (final f in _goFiles(Directory(p.join(root.path, 'internal')))) {
+  for (final f in goFiles(Directory(p.join(root.path, 'internal')))) {
     for (final path in parseGoImports(f.readAsStringSync()).values) {
       final m = RegExp(
         r'^(github\.com/aws/aws-sdk-go-v2/service/[a-z0-9]+)/types$',
@@ -736,7 +736,7 @@ Future<void> downloadAwsSdkEnums(
   }
 }
 
-Iterable<File> _goFiles(Directory dir) => dir
+Iterable<File> goFiles(Directory dir) => dir
     .listSync(recursive: true)
     .whereType<File>()
     .where((f) => f.path.endsWith('.go') && !f.path.endsWith('_test.go'));
@@ -791,7 +791,7 @@ AwsHintsScan scanAwsProvider(Directory root, {required String sdkDir}) {
   final names = load(Directory(p.join(root.path, 'names')), '$module/names');
   final sdk = Directory(sdkDir);
   if (sdk.existsSync()) {
-    for (final f in _goFiles(sdk)) {
+    for (final f in goFiles(sdk)) {
       final rel = p.relative(p.dirname(f.path), from: sdkDir);
       final path = 'github.com/aws/aws-sdk-go-v2/${p.split(rel).join('/')}';
       (packages[path] ??= GoPackage()).addFile(
