@@ -1,0 +1,15 @@
+name: terradart_example_supabase_leftover_quickstart
+description: Fills every terradart_supabase factory at the current pin — synth + terraform validate only; never apply.
+publish_to: none
+
+environment:
+  sdk: ^3.12.0
+
+resolution: workspace
+
+dependencies:
+  terradart_core: ^0.39.0
+  terradart_supabase: ^0.39.0
+
+dev_dependencies:
+  lints: ^6.0.0

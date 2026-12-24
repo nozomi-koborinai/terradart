@@ -499,10 +499,11 @@ void main() {
             'cloudflare',
             'appwrite',
             'azure',
+            'supabase',
           ])
             ReportLane.fromProviders(yaml, name).hasCoverageStack,
         ],
-        [true, true, true, true, true],
+        [true, true, true, true, true, true],
       );
       expect(
         ReportLane.fromProviders('''

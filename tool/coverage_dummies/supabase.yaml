@@ -1,0 +1,16 @@
+# Dummy values for constructor arguments in the supabase coverage stack
+# (examples/supabase_leftover_quickstart). The generator asks for a value by
+# Dart owner and parameter (`CoverageDummies.valueFor`).
+#
+# Key: `Owner.param` (the Dart class holding the parameter: factory, helper
+# or sealed type), a bare `param` (any owner), or a glob of either with `*`
+# for any run of characters, matched case-sensitively. An exact
+# `Owner.param` wins, then a bare `param`, then the first glob in file
+# order. Value: a string, number, bool or list of them. `${name}` reads one
+# of the names the stack declares:
+#   leftover
+# The map form adds `why:`, or holds Dart source as `dart:` where no
+# literal can say it.
+
+'*url': 'https://example.com'
+'*Url': 'https://example.com'
