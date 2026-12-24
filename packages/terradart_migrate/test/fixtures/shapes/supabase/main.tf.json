@@ -11,9 +11,40 @@
   "variable": {
     "key_type": {
       "type": "string"
+    },
+    "db_password": {
+      "type": "string",
+      "sensitive": true
     }
   },
   "resource": {
+    "supabase_project": {
+      "app": {
+        "organization_id": "terradart-demo-org",
+        "name": "app",
+        "region": "us-east-1",
+        "instance_size": "2xlarge",
+        "database_password_wo": "${var.db_password}",
+        "database_password_wo_version": 1
+      }
+    },
+    "supabase_third_party_auth": {
+      "firebase": {
+        "project_ref": "${supabase_project.app.id}",
+        "oidc_issuer_url": "https://securetoken.google.com/my-firebase-project"
+      }
+    },
+    "supabase_edge_function_secrets": {
+      "app": {
+        "project_ref": "${supabase_project.app.id}",
+        "secrets": [
+          {
+            "name": "RESEND_API_KEY",
+            "value": "${var.db_password}"
+          }
+        ]
+      }
+    },
     "supabase_apikey": {
       "literal": {
         "project_ref": "abcdefghijklmnopqrst",
