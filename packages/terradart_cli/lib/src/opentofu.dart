@@ -13,22 +13,22 @@ import 'tar.dart';
 
 /// The OpenTofu release terradart downloads when neither `tofu` nor
 /// `terraform` is on `PATH`.
-const kOpenTofuVersion = '1.13.1';
+const kOpenTofuVersion = '1.13.13';
 
 // Verified against OpenTofu release SHA256SUMS GPG key E3E6 E43D 84CB 852E ADB0 051D 0C0A F313 E5FD 9F80.
 const kOpenTofuChecksums = <String, String>{
   'darwin_amd64':
-      'a73720443ba38712d7d96dc1e857add02c15a790919c653ad07492e9952f8c27',
+      'a6af28fad7da89039391e2b5f9b1fc98ea022c974f839f00b12caee41a102530',
   'darwin_arm64':
-      'be78f659f04ef06a9dbd9b3934d46af95d787a3aa38396d459dea395261816a9',
+      'adc367bc4250e6654d937750c45c9d07eab312ada42dabbb9c5d52faaa0e1268',
   'linux_amd64':
-      '378ada19d4bc70c43732004e8159be771b23b9a5afdf059e5f8a2b3fa2c70a69',
+      'a3abfbe70027d0fe860b3c47d8fb4cdc7c306a74cc7ffaf1761cd7a99234088f',
   'linux_arm64':
-      '9c1ef375aa1852db0b2888aa921b640c71f8140d4682aa4fec99378a64fa7dc3',
+      '379df860e3b0961bb78d25762a6ef2b670a461cf40df4da9684221b4d9625a8e',
   'windows_amd64':
-      '6825ae311e9a15747ce2ede7b7e97c8bb744a4d271fa8113259eeeee3d09438c',
+      '673b2b4ceb26ed53a72ff12f66deba083d0f67f6acedd37974111a44372173c4',
   'windows_arm64':
-      'cc189b6f7ecba6c80924ddff72b4d086d5f727a0c31180421cfb821a3e5c7587',
+      '0e5564089bcb840710b88448328b3a2c2ca6b6236942755d07eff8157e3cb8ad',
 };
 
 final kOpenTofuReleases = Uri.parse(

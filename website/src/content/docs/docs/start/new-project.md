@@ -176,9 +176,9 @@ terradart validate
 
 ```text
 env: dev (default)
-Downloading OpenTofu 1.13.1 (linux_amd64) from https://github.com/opentofu/opentofu/releases/download/...
-Installed OpenTofu 1.13.1 at ~/.cache/terradart/opentofu/1.13.1/linux_amd64/tofu
-Using OpenTofu 1.13.1 (no tofu or terraform on PATH; managed OpenTofu 1.13.1)
+Downloading OpenTofu 1.13.13 (linux_amd64) from https://github.com/opentofu/opentofu/releases/download/...
+Installed OpenTofu 1.13.13 at ~/.cache/terradart/opentofu/1.13.13/linux_amd64/tofu
+Using OpenTofu 1.13.13 (no tofu or terraform on PATH; managed OpenTofu 1.13.13)
 > tofu init -backend=false -input=false  (in tf-out/dev)
 ...
 > tofu validate  (in tf-out/dev)

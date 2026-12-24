@@ -175,7 +175,7 @@ terradart plan --env dev --json --detailed-exitcode
   "ok": true,
   "exitCode": 2,
   "env": {"name": "dev", "source": "flag"},
-  "engine": {"kind": "tofu", "version": "1.13.1", "source": "path", "path": "/usr/local/bin/tofu"},
+  "engine": {"kind": "tofu", "version": "1.13.13", "source": "path", "path": "/usr/local/bin/tofu"},
   "outDir": "tf-out/dev",
   "plan": {"add": 3, "change": 0, "destroy": 0, "replace": 0},
   "notices": [],
@@ -315,7 +315,7 @@ terradart:
   out: tf-out # where an entry point without runStack writes
   engine: tofu # or terraform
   engine_path: tools/tofu # a binary of your own
-  opentofu_version: 1.13.1 # the release to download
+  opentofu_version: 1.13.13 # the release to download
   dart_defines:
     output: dart_defines # the addDartDefineOutput name
     file: ../app/dart_defines.json # instead of .terradart/<output>.json; an env still adds .<env>
