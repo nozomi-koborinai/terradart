@@ -277,12 +277,13 @@ jobs:
     # for: download the pinned OpenTofu into an empty cache (checksum
     # verified), synthesize a Stack per environment with `dart run`, then
     # init, apply a local-state time_sleep (no cloud), write the
-    # dart-define file, and destroy.
+    # dart-define file, and destroy. macOS runs the same steps in
+    # `cli_e2e_macos`, outside `ci_gate`.
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-    steps:
+        os: [ubuntu-latest, windows-latest]
+    steps: &cli_e2e_steps
       - uses: actions/checkout@v6
       - uses: dart-lang/setup-dart@v1
         with:
@@ -291,6 +292,16 @@ jobs:
       - name: CLI e2e (managed OpenTofu)
         working-directory: packages/terradart_cli
         run: dart test -t e2e --run-skipped --reporter=github
+
+  cli_e2e_macos:
+    name: terradart cli e2e (macos-latest)
+    runs-on: macos-latest
+    # Not in `ci_gate`'s `needs`, on purpose: GitHub often assigns no macOS
+    # runner and cancels the job after about 15 minutes with no step run,
+    # which failed the gate on unrelated PRs. A job of its own, because a
+    # job that `needs` a matrix waits for every leg. The result still shows
+    # on every PR and on main; read it when a change touches the CLI.
+    steps: *cli_e2e_steps
 
   wrap_init_check:
     name: terradart wrap-init smoke
@@ -599,11 +610,12 @@ jobs:
     # job names let the required set drift: the example gates job, four of
     # the eight package test legs, and the publish dry-runs were never
     # required, so a PR with any of them red — or still pending — could
-    # auto-merge. Every job must be `success`;
+    # auto-merge. Every job must be `success`, except `cli_e2e_macos`, which
+    # the gate neither reads nor waits for (see that job);
     # `skipped` counts as failure because a job skipped by a failed
     # dependency has not proven anything.
     steps:
-      - name: Require every CI job to succeed
+      - name: Require every CI job except macOS e2e to succeed
         env:
           RESULTS: |
             select examples=${{ needs.changes.result }}

@@ -188,6 +188,32 @@ void main() {
     },
   );
 
+  test('ci_gate waits for every job except the macOS CLI e2e', () {
+    final waitedFor = <String>{};
+    final queue = workflowJobNeeds(jobs['ci_gate'] as YamlMap).toList();
+    while (queue.isNotEmpty) {
+      final id = queue.removeLast();
+      if (waitedFor.add(id)) {
+        queue.addAll(workflowJobNeeds(jobs[id] as YamlMap));
+      }
+    }
+    expect(jobs.keys.toSet().difference(waitedFor), {
+      'ci_gate',
+      'cli_e2e_macos',
+    });
+  });
+
+  test('the CLI e2e runs the same steps on Linux, Windows and macOS', () {
+    final gated = jobs['cli_e2e'] as YamlMap;
+    final macos = jobs['cli_e2e_macos'] as YamlMap;
+    expect(((gated['strategy'] as YamlMap)['matrix'] as YamlMap)['os'], [
+      'ubuntu-latest',
+      'windows-latest',
+    ]);
+    expect(macos['runs-on'], 'macos-latest');
+    expect(macos['steps'], gated['steps']);
+  });
+
   test('RELEASE.md loops cover every workspace package', () {
     final releaseMd = File('RELEASE.md').readAsStringSync();
     expect(

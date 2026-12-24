@@ -1,5 +1,5 @@
 # `e2e` downloads the pinned OpenTofu release and applies a local-state
-# Stack. It is skipped in the default loop; the CI `cli e2e` job runs it on
+# Stack. It is skipped in the default loop; the CI `cli e2e` jobs run it on
 # Linux, macOS and Windows:
 #
 #   dart test -t e2e --run-skipped
