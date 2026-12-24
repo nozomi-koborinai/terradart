@@ -52,6 +52,7 @@ void main() {
         'cloudflare/cloudflare': 'cloudflare/cloudflare',
         'hashicorp/aws': 'hashicorp/aws',
         'hashicorp/azurerm': 'hashicorp/azurerm',
+        'supabase/supabase': 'supabase/supabase',
       },
     );
   });
