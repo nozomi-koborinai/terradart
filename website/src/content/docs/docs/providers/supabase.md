@@ -3,11 +3,9 @@ title: Supabase
 description: terradart_supabase — the supabase/supabase provider as typed Dart, for the backend of a Flutter app.
 ---
 
-[`terradart_supabase`](https://github.com/nozomi-koborinai/terradart/tree/main/packages/terradart_supabase) wraps the official `supabase/supabase` provider — every resource and data source at its pinned version. A Flutter team on Supabase can declare its projects, settings, API keys, sign-in, Edge Functions and branches in Dart, next to the app that uses them.
+[`terradart_supabase`](https://pub.dev/packages/terradart_supabase) wraps the official `supabase/supabase` provider — every resource and data source at its pinned version. A Flutter team on Supabase can declare its projects, settings, API keys, sign-in, Edge Functions and branches in Dart, next to the app that uses them.
 
 ## Install
-
-`terradart_supabase` is not on pub.dev until the next release. From that release on:
 
 ```yaml
 # pubspec.yaml
@@ -104,5 +102,6 @@ TerraDart has no ephemeral resources, so the provider's ephemeral `supabase_bran
 
 ## Reference
 
+- [`terradart_supabase` API docs](https://pub.dev/documentation/terradart_supabase/latest/)
 - [Supabase coverage](/docs/coverage/supabase/) lists every factory, its barrel, and its example
 - [`lib/src/_catalog.g.dart`](https://github.com/nozomi-koborinai/terradart/blob/main/packages/terradart_supabase/lib/src/_catalog.g.dart) maps each Terraform type to its Dart class and import

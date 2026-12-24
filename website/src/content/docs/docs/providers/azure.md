@@ -46,7 +46,7 @@ final class GroupStack extends Stack {
 }
 ```
 
-The app reads the group name as `GroupStackConstants.resourceGroupName`. After apply, `GroupStackOutputs.resourceGroupId` is the group id. The Stack can sit next to a Google, AWS, Cloudflare, or Appwrite Stack in the same package. It can also share one Stack with any of them.
+The app reads the group name as `GroupStackConstants.resourceGroupName`. After apply, `GroupStackOutputs.resourceGroupId` is the group id. The Stack can sit next to a Google, AWS, Cloudflare, Appwrite, or Supabase Stack in the same package. It can also share one Stack with any of them.
 
 ## Examples
 

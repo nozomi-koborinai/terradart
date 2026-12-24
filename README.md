@@ -16,7 +16,7 @@
 
 **Type-safe IaC for full-stack Dart.** Define your cloud infrastructure in Dart and use its outputs in your Flutter app as typed code.
 
-Write stacks for Google Cloud, AWS, Azure, Cloudflare, and Appwrite in one Dart codebase with compiler-checked resource references, enums, and sealed choices. TerraDart synthesizes standard Terraform JSON and runs `plan` and `apply` with the `tofu` or `terraform` on your `PATH`, or downloads a pinned OpenTofu automatically.
+Write stacks for Google Cloud, AWS, Azure, Cloudflare, Appwrite, and Supabase in one Dart codebase with compiler-checked resource references, enums, and sealed choices. TerraDart synthesizes standard Terraform JSON and runs `plan` and `apply` with the `tofu` or `terraform` on your `PATH`, or downloads a pinned OpenTofu automatically.
 
 ```dart
 // lib/app_stack.dart
@@ -90,7 +90,7 @@ environment:
   sdk: ^3.12.0
 dependencies:
   terradart_core: ^0.39.0
-  terradart_google: ^0.39.0  # or terradart_aws / terradart_azure / terradart_cloudflare / terradart_appwrite
+  terradart_google: ^0.39.0  # or terradart_aws / terradart_azure / terradart_cloudflare / terradart_appwrite / terradart_supabase
 ```
 
 ```dart
@@ -133,7 +133,7 @@ Each package wraps an official Terraform provider: one generated factory per res
 | [`terradart_azure`](packages/terradart_azure) | `hashicorp/azurerm` | every resource and data source at the pinned provider version | [![pub](https://img.shields.io/pub/v/terradart_azure.svg)](https://pub.dev/packages/terradart_azure) |
 | [`terradart_cloudflare`](packages/terradart_cloudflare) | `cloudflare/cloudflare` | every resource and data source at the pinned provider version | [![pub](https://img.shields.io/pub/v/terradart_cloudflare.svg)](https://pub.dev/packages/terradart_cloudflare) |
 | [`terradart_appwrite`](packages/terradart_appwrite) | `appwrite/appwrite` | every resource and data source at the pinned provider version | [![pub](https://img.shields.io/pub/v/terradart_appwrite.svg)](https://pub.dev/packages/terradart_appwrite) |
-| [`terradart_supabase`](packages/terradart_supabase) | `supabase/supabase` | every resource and data source at the pinned provider version | not on pub.dev until the next release |
+| [`terradart_supabase`](packages/terradart_supabase) | `supabase/supabase` | every resource and data source at the pinned provider version | [![pub](https://img.shields.io/pub/v/terradart_supabase.svg)](https://pub.dev/packages/terradart_supabase) |
 | [`terradart_time`](packages/terradart_time) | `hashicorp/time` | `TimeSleep`, the propagation wait for a stack on any provider | [![pub](https://img.shields.io/pub/v/terradart_time.svg)](https://pub.dev/packages/terradart_time) |
 
 All of them build on [`terradart_core`](packages/terradart_core) ([![pub](https://img.shields.io/pub/v/terradart_core.svg)](https://pub.dev/packages/terradart_core)): `Stack`, `Resource`, `Data`, `TfArg`, `RefTo`, and synth. One Stack can mix providers (for example, a Cloudflare zone in front of a Cloud Run service), and credentials never enter the synthesized JSON — each provider authenticates at apply time through its usual environment variables or credential chain.

@@ -77,7 +77,7 @@ Watch `publish.yml` on GitHub Actions. The workflow ships the 13 packages in 6 p
 
 pub.dev's OIDC trusted publisher only works for **previously published** packages, so the tag run cannot create one. Publish a new package by hand before you prepare the release: `dart tool/release_ledger_check.dart`, and with it `tool/bump_version.sh`, fails until pub.dev has it.
 
-`terradart_supabase` is not on pub.dev yet and takes these steps before the next release, once its catalog is filled. The other 12 packages have automated publishing.
+`terradart_supabase` was the last package to take these steps, at 0.39.0, so all 13 packages now have automated publishing.
 
 1. Publish the package from `main` at its current version, `v0.X.Y`. Its `terradart_*` dependencies are on pub.dev at that version since the last release, so nothing has to go first. `dart pub publish` asks for interactive auth (or reads `dart pub token add`):
 

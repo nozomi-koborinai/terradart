@@ -1,11 +1,11 @@
 ---
-import { landingProviders } from "../../lib/providers";
+import { providers } from "../../lib/providers";
 ---
 
 <section class="packages" aria-label="Provider packages">
   <ul class="container packages-row">
     {
-      landingProviders.map((p) => (
+      providers.map((p) => (
         <li>
           <a href="#providers" class="packages-name" data-provider-tab={p.id}>
             {p.package}

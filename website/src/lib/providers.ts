@@ -7,8 +7,4 @@ export const providers = [
   { id: "supabase", name: "Supabase", package: "terradart_supabase" },
 ] as const;
 
-// The landing page shows a provider's example and links its pub.dev page.
-// Supabase has neither yet.
-export const landingProviders = providers.filter((p) => p.id !== "supabase");
-
-export type LandingProviderId = (typeof landingProviders)[number]["id"];
+export type ProviderId = (typeof providers)[number]["id"];
