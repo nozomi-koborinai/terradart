@@ -878,11 +878,80 @@ int _skipValue(List<GoToken> t, int i, int end) {
   return end;
 }
 
+const _frameworkValidators =
+    'github.com/hashicorp/terraform-plugin-framework-validators/';
+
+bool _isStringOneOf(String importPath, String name) =>
+    importPath == '${_frameworkValidators}stringvalidator' &&
+    (name == 'OneOf' || name == 'OneOfCaseInsensitive');
+
+final class FrameworkValueSets {
+  FrameworkValueSets(
+    Directory root,
+    String module, {
+    required Directory? Function(String importPath) external,
+  }) : _index = _PackageIndex(root, module, external);
+
+  final _PackageIndex _index;
+
+  GoValueSet? read(
+    List<GoToken> tokens,
+    int at, {
+    required Map<String, String> imports,
+    required String packagePath,
+  }) {
+    final file = _FileTok('', tokens, imports, packagePath);
+    final ref = _reference(file, at);
+    if (ref == null) return null;
+    final open =
+        ref.importPath.startsWith(_frameworkValidators) &&
+        (ref.name == 'Any' || ref.name == 'AnyWithAllWarnings');
+    final validator = open ? null : _oneOf(file, at, {});
+    if (!open && validator == null) return null;
+    final end = _skipExpr(tokens, at, tokens.length);
+    return (
+      values: open ? const [] : _index.eval.slice(file, at, end),
+      caseInsensitive: validator == 'OneOfCaseInsensitive',
+      end: end,
+    );
+  }
+
+  ({String importPath, String name})? _reference(_FileTok file, int i) {
+    final t = file.tokens;
+    if (t[i].kind != GoTok.ident || (i > 0 && t[i - 1].text == '.')) {
+      return null;
+    }
+    final imported = file.imports[t[i].text];
+    return imported != null && i + 2 < t.length && t[i + 1].text == '.'
+        ? (importPath: imported, name: t[i + 2].text)
+        : (importPath: file.packagePath, name: t[i].text);
+  }
+
+  /// The `OneOf` validator that the function or variable named at [i] holds,
+  /// evaluable or not.
+  String? _oneOf(_FileTok file, int i, Set<String> seen) {
+    final ref = _reference(file, i);
+    if (ref == null) return null;
+    if (_isStringOneOf(ref.importPath, ref.name)) return ref.name;
+    if (!seen.add('${ref.importPath} ${ref.name}')) return null;
+    final decl = _index.declaration(ref.importPath, ref.name);
+    if (decl == null) return null;
+    for (var k = decl.start; k < decl.end; k++) {
+      final found = _oneOf(decl.file, k, seen);
+      if (found != null) return found;
+    }
+    return null;
+  }
+}
+
 final class _PackageIndex {
-  _PackageIndex(this.root, this.module);
+  _PackageIndex(this.root, this.module, [this.external]);
 
   final Directory root;
   final String module;
+
+  /// Finds a package that is neither in the provider module nor vendored.
+  final Directory? Function(String importPath)? external;
   final _loaded = <String, _Package>{};
   late final eval = _GoEval(this);
 
@@ -894,6 +963,24 @@ final class _PackageIndex {
 
   String? constant(String importPath, String name) =>
       _package(importPath).consts[name];
+
+  ({_FileTok file, int start, int end})? declaration(
+    String importPath,
+    String name,
+  ) {
+    final pkg = _package(importPath);
+    if (pkg.bodies[name]?.ref case final body?) {
+      return (file: body.file, start: body.bodyStart, end: body.bodyEnd);
+    }
+    final decl = pkg.varExprs[name];
+    if (decl == null) return null;
+    final tokens = decl.file.tokens;
+    return (
+      file: decl.file,
+      start: decl.at,
+      end: _skipExpr(tokens, decl.at, tokens.length),
+    );
+  }
 
   _Package _package(String importPath) {
     final existing = _loaded[importPath];
@@ -979,7 +1066,7 @@ final class _PackageIndex {
     }
     final vendored = Directory(p.join(root.path, 'vendor', importPath));
     if (vendored.existsSync()) return vendored;
-    return null;
+    return external?.call(importPath);
   }
 
   void _readConstDecls(_Package pkg, List<GoToken> t) {
@@ -1203,25 +1290,11 @@ final class _GoEval {
     if (call && name == 'append') {
       final close = _matchParen(t, i + 1);
       final (base, j) = _expr(s, i + 2, close);
-      if (base is! List) throw const _EvalFail();
-      final out = [...base];
-      var k = j;
-      while (k < close && t[k].text == ',') {
-        final (item, next) = _expr(s, k + 1, close);
-        k = next;
-        if (k + 2 < close &&
-            t[k].text == '.' &&
-            t[k + 1].text == '.' &&
-            t[k + 2].text == '.') {
-          if (item is! List) throw const _EvalFail();
-          out.addAll(item.cast<Object>());
-          k += 3;
-        } else {
-          out.add(item);
-        }
+      if (base is! List || (j < close && t[j].text != ',')) {
+        throw const _EvalFail();
       }
-      if (k != close) throw const _EvalFail();
-      return (out, close + 1);
+      final items = _items(s, j + 1, close);
+      return ([...base.cast<Object>(), ...items], close + 1);
     }
     if (i + 2 < end && t[i + 1].text == '.' && t[i + 2].kind == GoTok.ident) {
       final member = t[i + 2].text;
@@ -1237,6 +1310,12 @@ final class _GoEval {
       if (importPath == 'golang.org/x/text/cases' && member == 'Title') {
         return _title(s, i + 3, end);
       }
+      if (_isStringOneOf(importPath, member) &&
+          i + 3 < end &&
+          t[i + 3].text == '(') {
+        final close = _matchParen(t, i + 3);
+        return (_items(s, i + 4, close), close + 1);
+      }
       if (i + 3 < end && t[i + 3].text == '(') {
         return _call(s, importPath, member, i + 3, end);
       }
@@ -1246,6 +1325,30 @@ final class _GoEval {
     final local = s.locals[name];
     if (local != null) return (local, i + 1);
     return (_named(s.file.packagePath, name), i + 1);
+  }
+
+  List<Object> _items(_Scope s, int from, int close) {
+    final t = _t(s);
+    final out = <Object>[];
+    var k = from;
+    while (k < close) {
+      final (item, next) = _expr(s, k, close);
+      k = next;
+      if (k + 2 < close &&
+          t[k].text == '.' &&
+          t[k + 1].text == '.' &&
+          t[k + 2].text == '.') {
+        if (item is! List) throw const _EvalFail();
+        out.addAll(item.cast<Object>());
+        k += 3;
+      } else {
+        out.add(item);
+      }
+      if (k == close) break;
+      if (t[k].text != ',') throw const _EvalFail();
+      k++;
+    }
+    return out;
   }
 
   (Object, int) _title(_Scope s, int open, int end) {

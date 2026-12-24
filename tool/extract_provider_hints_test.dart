@@ -226,6 +226,7 @@ func split(s string) []string { return strings.FieldsFunc(s, func(r rune) bool {
       for (final f in [
         'resource.go',
         'pooler_resource.go',
+        'pooler_ephemeral_resource.go',
         'resource_test.go',
         'data_source.go',
         'helpers.go',
@@ -847,8 +848,10 @@ func (r *gadgetResource) ConfigValidators(context.Context) []resource.ConfigVali
     );
   });
 
-  test('the azurerm unresolved ledger gives every entry a reason', () {
-    final ledger = readUnresolvedLedger('azurerm');
-    expect(ledger.values.where((r) => r.trim().length < 20), isEmpty);
-  });
+  for (final provider in ['azurerm', 'supabase']) {
+    test('the $provider unresolved ledger gives every entry a reason', () {
+      final ledger = readUnresolvedLedger(provider);
+      expect(ledger.values.where((r) => r.trim().length < 20), isEmpty);
+    });
+  }
 }

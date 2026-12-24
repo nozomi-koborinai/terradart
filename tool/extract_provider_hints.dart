@@ -12,6 +12,7 @@ import 'package:yaml/yaml.dart';
 import 'http_retry.dart';
 import 'provider_hints_aws.dart';
 import 'provider_hints_azurerm.dart';
+import 'provider_hints_framework_flat.dart';
 
 const _exitUsage = 64;
 const _exitData = 65;
@@ -136,16 +137,51 @@ const attributeValidatorKinds = {
 
 typedef FrameworkSchemaScan = ({
   List<GoEnumHint> hints,
+  List<String> unresolvedSites,
   List<List<List<String>>> groups,
   List<List<List<String>>> atMostOne,
   List<String> unsealed,
   int unresolved,
 });
 
-FrameworkSchemaScan scanFrameworkSchema(String src) {
+/// `values` is null when a validator's set is not evaluable, and empty when
+/// the validator also accepts other values.
+typedef GoValueSet = ({List<String>? values, bool caseInsensitive, int end});
+
+GoValueSet? _readLiteralOneOf(List<GoToken> toks, int i) {
+  bool at(int k, String text) => k < toks.length && toks[k].text == text;
+  if (toks[i].kind != GoTok.ident ||
+      !at(i, 'stringvalidator') ||
+      !at(i + 1, '.') ||
+      !(at(i + 2, 'OneOf') || at(i + 2, 'OneOfCaseInsensitive')) ||
+      !at(i + 3, '(')) {
+    return null;
+  }
+  final values = <String>[];
+  var depth = 1;
+  var j = i + 4;
+  for (; j < toks.length && depth > 0; j++) {
+    final u = toks[j];
+    if (u.kind == GoTok.punct && goClosers.containsKey(u.text)) depth++;
+    if (u.kind == GoTok.punct && goClosers.containsValue(u.text)) depth--;
+    if (u.kind == GoTok.string && depth == 1) values.add(u.text);
+  }
+  return (
+    values: values,
+    caseInsensitive: at(i + 2, 'OneOfCaseInsensitive'),
+    end: j,
+  );
+}
+
+FrameworkSchemaScan scanFrameworkSchema(
+  String src, {
+  GoValueSet? Function(List<GoToken> toks, int i) readValueSet =
+      _readLiteralOneOf,
+}) {
   final toks = tokenizeGo(src);
   final frames = <({String? key, String closer})>[];
   final byPath = <String, GoEnumHint>{};
+  final unresolvedSites = <String>[];
   final exact = <List<String>>[];
   final atLeast = <List<String>>[];
   final conflicts = <(String, String)>[];
@@ -203,25 +239,16 @@ FrameworkSchemaScan scanFrameworkSchema(String src) {
       i += 6;
       continue;
     }
-    if (ident(i, 'stringvalidator') &&
-        punct(i + 1, '.') &&
-        (ident(i + 2, 'OneOf') || ident(i + 2, 'OneOfCaseInsensitive')) &&
-        punct(i + 3, '(')) {
-      final caseInsensitive = toks[i + 2].text == 'OneOfCaseInsensitive';
-      final values = <String>[];
-      var depth = 1;
-      var j = i + 4;
-      for (; j < toks.length && depth > 0; j++) {
-        final u = toks[j];
-        if (u.kind == GoTok.punct && goClosers.containsKey(u.text)) depth++;
-        if (u.kind == GoTok.punct && goClosers.containsValue(u.text)) depth--;
-        if (u.kind == GoTok.string && depth == 1) values.add(u.text);
-      }
+    final set = frames.any((f) => f.key != null) ? readValueSet(toks, i) : null;
+    if (set != null) {
       final path = [
         for (final f in frames)
           if (f.key != null) f.key!,
       ];
-      if (path.isNotEmpty && values.isNotEmpty) {
+      final (:values, :caseInsensitive, :end) = set;
+      if (values == null) {
+        unresolvedSites.add(path.join('.'));
+      } else if (values.isNotEmpty) {
         byPath.putIfAbsent(
           path.join('.'),
           () => GoEnumHint(
@@ -231,7 +258,7 @@ FrameworkSchemaScan scanFrameworkSchema(String src) {
           ),
         );
       }
-      i = j;
+      i = end;
       continue;
     }
     if (t.kind == GoTok.punct) {
@@ -260,6 +287,7 @@ FrameworkSchemaScan scanFrameworkSchema(String src) {
   ];
   return (
     hints: byPath.values.toList(),
+    unresolvedSites: unresolvedSites,
     groups: split(groups.exactlyOne),
     atMostOne: split(groups.atMostOne),
     unsealed: groups.unsealed,
@@ -398,7 +426,9 @@ List<({File schema, File typeName})> resourceSources(Directory dir) {
   }
   final files = dir.listSync().whereType<File>().where((f) {
     final name = p.basename(f.path);
-    return name == 'resource.go' || name.endsWith('_resource.go');
+    return name == 'resource.go' ||
+        (name.endsWith('_resource.go') &&
+            !name.endsWith('_ephemeral_resource.go'));
   }).toList()..sort((a, b) => a.path.compareTo(b.path));
   return [for (final f in files) (schema: f, typeName: f)];
 }
@@ -545,11 +575,15 @@ enforces (${switch (dialect) {
       _HintDialect.aws => _awsSources,
       _HintDialect.azurerm => _azurermSources,
       _HintDialect.framework => _frameworkSources,
+      _HintDialect.flatFramework => _flatFrameworkSources,
     }}), as a Magic Modules YAML subset
 (`properties[].api_name` / `enum_values`). `terradart wrap
 --provider-enums` merges them into the schema IR (top-level attributes)
 and the nested helper types. `provider_version` must match
-`../provider_version.txt`; `wrap` fails otherwise.${dialect == _HintDialect.framework ? _frameworkGroups : _awsGroups}
+`../provider_version.txt`; `wrap` fails otherwise.${switch (dialect) {
+      _HintDialect.framework || _HintDialect.flatFramework => _frameworkGroups,
+      _HintDialect.aws || _HintDialect.azurerm => _awsGroups,
+    }}
 
 Never hand-edit. Re-extract at the fixture's pin with:
 
@@ -564,6 +598,11 @@ dart tool/extract_provider_hints.dart \\
 const _frameworkSources =
     '`stringvalidator.OneOf` / `OneOfCaseInsensitive` in the resource\n'
     'schemas under `internal/services/`';
+const _flatFrameworkSources =
+    '`stringvalidator.OneOf` / `OneOfCaseInsensitive` in the resource\n'
+    'schemas under `internal/provider/`, also through a helper function or a\n'
+    'slice, with an imported Go module\'s constants read at the version the\n'
+    'provider\'s `go.mod` requires';
 const _frameworkGroups =
     '\n\n`exactly_one_of_groups` lists the input sets the provider requires\n'
     'exactly one of (`<kind>validator.ExactlyOneOf` on an attribute or\n'
@@ -587,7 +626,7 @@ const _awsGroups =
     '`wrap` turns each into a nullable sealed type. A conflict neither\n'
     'expresses is listed on stdout.';
 
-enum _HintDialect { framework, aws, azurerm }
+enum _HintDialect { framework, flatFramework, aws, azurerm }
 
 const _azurermSources =
     '`validation.StringInSlice` in the resource schemas under\n'
@@ -715,13 +754,18 @@ Future<void> main(List<String> args) async {
   final root = sourceDir != null
       ? Directory(sourceDir)
       : await _download(repo, version);
-  final aws = isAwsProviderSource(root);
-  final azurerm = !aws && isAzurermProviderSource(root);
+  final dialect = isAwsProviderSource(root)
+      ? _HintDialect.aws
+      : isAzurermProviderSource(root)
+      ? _HintDialect.azurerm
+      : isFlatFrameworkProviderSource(root)
+      ? _HintDialect.flatFramework
+      : _HintDialect.framework;
   final found = byKind((_) => <String, AwsTypeHints>{});
   final unsealed = <String>[];
   var groupValidators = 0;
   var unresolvedGroups = 0;
-  if (aws) {
+  if (dialect == _HintDialect.aws) {
     var sdk = sdkDir;
     if (sdk == null) {
       sdk = (await Directory.systemTemp.createTemp('aws_sdk_enums_')).path;
@@ -744,7 +788,7 @@ Future<void> main(List<String> args) async {
       'validator(s), ${scan.unresolvedGroups} relation validator(s) not '
       'evaluable (dropped)',
     );
-  } else if (azurerm) {
+  } else if (dialect == _HintDialect.azurerm) {
     final scan = scanAzurermProvider(root);
     found.resources.addAll(scan.byType);
     found.dataSources.addAll(scan.dataSourcesByType);
@@ -765,10 +809,44 @@ Future<void> main(List<String> args) async {
       'extract_provider_hints: ${scan.groupValidators} relation '
       'validator(s), ${scan.unresolvedGroups} not evaluable (dropped)',
     );
+  } else if (dialect == _HintDialect.flatFramework) {
+    final AwsHintsScan scan;
+    try {
+      scan = await scanFlatFrameworkProvider(
+        root,
+        provider: provider,
+        resourceTypes: schemas.resources.keys,
+        modulesDir:
+            sdkDir ??
+            (await Directory.systemTemp.createTemp('go_modules_')).path,
+      );
+    } on IOException catch (e) {
+      _fail(_exitFetch, 'Go module: $e');
+    } on FormatException catch (e) {
+      _fail(_exitData, e.message);
+    }
+    final unresolved = unresolvedSiteErrors(
+      scan.unresolvedSites,
+      readUnresolvedLedger(provider),
+    );
+    if (unresolved.isNotEmpty) {
+      _fail(_exitData, unresolved.join('\n'));
+    }
+    found.resources.addAll(scan.byType);
+    unsealed.addAll(scan.unsealed);
+    print(
+      'extract_provider_hints: ${scan.groupValidators} exactly-one / '
+      'at-most-one group(s) in resource schemas, ${scan.unresolvedGroups} '
+      'relation validator(s) not evaluable (dropped)',
+    );
   } else {
     final services = Directory(p.join(root.path, 'internal', 'services'));
     if (!services.existsSync()) {
-      _fail(_exitFetch, 'no internal/services under ${root.path}');
+      _fail(
+        _exitFetch,
+        'no internal/services and no internal/provider/*_resource.go under '
+        '${root.path}',
+      );
     }
     final dirs = services.listSync().whereType<Directory>().toList()
       ..sort((a, b) => a.path.compareTo(b.path));
@@ -817,15 +895,7 @@ Future<void> main(List<String> args) async {
       version: version,
       found: found,
       schemas: schemas,
-      readme: _readme(
-        repo: repo,
-        schemaDir: schemaDir,
-        dialect: aws
-            ? _HintDialect.aws
-            : azurerm
-            ? _HintDialect.azurerm
-            : _HintDialect.framework,
-      ),
+      readme: _readme(repo: repo, schemaDir: schemaDir, dialect: dialect),
     );
   } on FormatException catch (e) {
     _fail(_exitData, e.message);
