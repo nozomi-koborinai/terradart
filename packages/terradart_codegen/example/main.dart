@@ -3,7 +3,7 @@ import 'dart:io';
 /// Example: invoke the terradart maintainer CLI.
 ///
 /// ```bash
-/// dart install terradart_codegen@^0.38.0
+/// dart install terradart_codegen@^0.39.0
 /// terradart-codegen wrap \
 ///   --provider hashicorp/google \
 ///   --source path/to/schema-dir \

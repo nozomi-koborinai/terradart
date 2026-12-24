@@ -12,8 +12,8 @@
 
 ```yaml
 dependencies:
-  terradart_core: ^0.38.0
-  terradart_time: ^0.38.0
+  terradart_core: ^0.39.0
+  terradart_time: ^0.39.0
 ```
 
 ## Usage

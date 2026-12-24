@@ -65,7 +65,7 @@ flowchart LR
 
 **Get started:** `dart install terradart_cli && terradart init` — jump to [Quickstart](#quickstart), [Start from a Flutter app](https://terradart.dev/docs/start/flutter-app/), or [terradart.dev/docs](https://terradart.dev/docs/).
 
-> **Alpha (0.38.x):** Pre-1.0 — breaking changes land only on minor bumps; pin `^0.38.0` and check [`MIGRATING.md`](MIGRATING.md) ([status](https://terradart.dev/docs/status/)).
+> **Alpha (0.39.x):** Pre-1.0 — breaking changes land only on minor bumps; pin `^0.39.0` and check [`MIGRATING.md`](MIGRATING.md) ([status](https://terradart.dev/docs/status/)).
 
 ---
 
@@ -89,8 +89,8 @@ name: my_app
 environment:
   sdk: ^3.12.0
 dependencies:
-  terradart_core: ^0.38.0
-  terradart_google: ^0.38.0  # or terradart_aws / terradart_azure / terradart_cloudflare / terradart_appwrite
+  terradart_core: ^0.39.0
+  terradart_google: ^0.39.0  # or terradart_aws / terradart_azure / terradart_cloudflare / terradart_appwrite
 ```
 
 ```dart
@@ -350,7 +350,7 @@ More on each row: [Writing arguments](https://terradart.dev/docs/arguments/).
 terradart skill install   # .agents/skills/ and .claude/skills/, the skill of this CLI's release
 ```
 
-`terradart skill update` keeps it in step with the CLI, and `terradart skill status --check` fails CI when it falls behind. Without the CLI: `npx skills add nozomi-koborinai/terradart#v0.38.1 --skill terradart`, pinned to the release tag.
+`terradart skill update` keeps it in step with the CLI, and `terradart skill status --check` fails CI when it falls behind. Without the CLI: `npx skills add nozomi-koborinai/terradart#v0.39.0 --skill terradart`, pinned to the release tag.
 
 Docs: [Let an AI agent do it](https://terradart.dev/docs/start/ai-agent/).
 
@@ -369,7 +369,7 @@ How TerraDart compares with HCL, CDKTF and Pulumi: [Why TerraDart](https://terra
 
 ## Status
 
-**Alpha** (0.38.x) is where TerraDart gets into people's hands and their feedback shapes the API. There is no SemVer until v1.0.0. Breaking changes land only on **minor** bumps, each with a section in [`MIGRATING.md`](MIGRATING.md). Pin `^0.38.0` and take patch releases freely. **Beta** starts when the API shape is settled. The beta gates are checks the maintainer runs, listed under [path to beta](https://terradart.dev/docs/status/#path-to-beta). **1.0.0** follows beta, after two minor releases in a row ship with no breaking changes. Stable SemVer then covers `terradart_core`, every provider package (`terradart_azure` included) and `terradart_cli`.
+**Alpha** (0.39.x) is where TerraDart gets into people's hands and their feedback shapes the API. There is no SemVer until v1.0.0. Breaking changes land only on **minor** bumps, each with a section in [`MIGRATING.md`](MIGRATING.md). Pin `^0.39.0` and take patch releases freely. **Beta** starts when the API shape is settled. The beta gates are checks the maintainer runs, listed under [path to beta](https://terradart.dev/docs/status/#path-to-beta). **1.0.0** follows beta, after two minor releases in a row ship with no breaking changes. Stable SemVer then covers `terradart_core`, every provider package (`terradart_azure` included) and `terradart_cli`.
 
 ## Contributing
 

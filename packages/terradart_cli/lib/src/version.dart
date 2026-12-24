@@ -1,1 +1,1 @@
-const String cliVersion = '0.38.1';
+const String cliVersion = '0.39.0';
