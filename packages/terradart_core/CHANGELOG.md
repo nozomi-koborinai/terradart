@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.39.0 - 2026-12-24
+
+- `Data` gains the protected method `refAs`, which generated data sources call to build their `ref` getter. Code that uses a data source keeps reading `ref`.
+- No synth changes.
+
 ## 0.38.1 - 2026-11-28
 
 - No API changes from 0.38.0. Lockstep recovery release that publishes all twelve packages together. The 0.38.0 publish workflow stopped in Phase 3, so only `terradart_core`, `terradart_hcl`, `terradart_codegen` and `terradart_time` reached pub.dev at 0.38.0. The workflow now verifies each provider package with the wrap gate that PR CI runs ([#1036](https://github.com/nozomi-koborinai/terradart/pull/1036)).

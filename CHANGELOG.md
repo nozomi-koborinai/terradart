@@ -4,6 +4,42 @@ All notable changes to terradart are documented here. The format follows [Keep a
 
 Per-package changelogs live alongside each package and are the system of record for `terradart_core`, `terradart_codegen`, `terradart_google`, and `terradart_migrate` — this top-level file summarises cross-cutting milestones.
 
+## [0.39.0] - 2026-12-24
+
+Lockstep release across the twelve packages. Four provider packages follow their latest upstream schemas, 27 data sources take the lookup `id` they were missing, and the OpenTofu that `terradart` downloads moves to 1.13.13.
+
+**Breaking** for the Dart APIs of `terradart_cloudflare` and `terradart_azure`. Read [MIGRATING.md](MIGRATING.md#038x--0390) before bumping. The other ten packages have no breaking changes.
+
+Provider pins move:
+- `hashicorp/aws`: 6.74.0 to 6.75.0;
+- `hashicorp/azurerm`: 5.15.0 to 5.16.0;
+- `cloudflare/cloudflare`: 5.29.0 to 5.30.0;
+- `appwrite/appwrite`: 2.7.0 to 2.9.0.
+
+`terradart_aws` grows to **1775 resources + 690 data sources**, `terradart_azure` to **1115 resources + 399 data sources**, `terradart_cloudflare` to **292 resources + 502 data sources**, and `terradart_appwrite` to **78 resources + 35 data sources**. The Google and Google beta pins and catalogs do not move.
+
+### Added
+
+- **New factories from the provider bumps.** Appwrite adds 14 resources and 6 data sources for OAuth apps, organization members, project settings, monitors and escalations (#1038, #1068). AWS adds `AwsContinuumCollector`, `AwsContinuumIntegration`, `AwsEventbridgev2EventBus`, `AwsTimestreaminfluxdbDbBackup` and `DataAwsTimestreaminfluxdbDbBackups` (#1054). Azure adds `AzurermMachineLearningRegistry` and its data source (#1039). Cloudflare adds a resource and a data source each for Security Insights configuration, `security.txt` and the WAF payload logging key (#1058).
+- **`id` on 27 data sources** (`terradart_cloudflare`, `terradart_aws`, `terradart_appwrite`, #1079). A data source whose provider accepts `id` as an optional lookup key takes it as an argument, for example `DataCloudflareRuleset` and `DataAwsVpcIpamPool`.
+
+### Changed
+
+- **Breaking: Cloudflare provider 5.30.0** (`terradart_cloudflare`, #1058). Ten resources and data sources change, among them `CloudflareTurnstileWidget`, `CloudflareWorker`, `CloudflareWorkersScript` and `CloudflareSecretsStoreSecret`. See [MIGRATING.md](MIGRATING.md#cloudflare-provider-5300).
+- **Breaking: Azure provider 5.16.0** (`terradart_azure`, #1039). Two Oracle inputs take enums instead of strings. See [MIGRATING.md](MIGRATING.md#azure-provider-5160).
+- **Managed OpenTofu 1.13.13** (`terradart_cli`, #1092). It was 1.13.1. The releases between them are security and bug fixes.
+- **Generated code carries no `// ignore:` comments** (#1059, #1072). Wrappers and barrels follow the lint rules of the repository. Their API and the Terraform JSON do not change.
+
+### Fixed
+
+- **Engine version warning** (`terradart_cli`, #1044). The warning about a state that a newer engine last applied orders prereleases, so `1.13.1-rc1` counts as older than `1.13.1`.
+- **Release tooling** (`tool/`, #1045, #1066, #1073). CI checks every caret and version line that `tool/bump_version.sh` moves, and that all packages share one version.
+
+### Docs
+
+- Rewrote the top of the README for full-stack Dart apps (#1082), and added the OpenTofu, pub version and likes badges (#1074, #1081).
+- Replaced stale placeholders in the cookbook (#1069) and stale API names in the example comments (#1056).
+
 ## [0.38.1] - 2026-11-28
 
 Lockstep recovery release with no API changes from 0.38.0. It publishes all twelve packages together. The 0.38.0 publish workflow stopped in Phase 3 (`publish terradart_google`), so only `terradart_core`, `terradart_hcl`, `terradart_codegen` and `terradart_time` reached pub.dev at 0.38.0, and the other eight packages stayed at 0.37.0. Read [0.38.0](#0380---2026-11-28) for the release notes, and [MIGRATING.md](MIGRATING.md#037x--0380) before bumping from 0.37.x.

@@ -1,6 +1,6 @@
 # Migrating terradart
 
-## Unreleased
+## 0.38.x → 0.39.0
 
 ### Cloudflare provider 5.30.0
 

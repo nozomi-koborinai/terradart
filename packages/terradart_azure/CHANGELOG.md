@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.39.0 - 2026-12-24
+
+- **Breaking (provider 5.16.0):** `AzurermOracleCloudVmCluster.licenseModel` takes `OracleCloudVmClusterLicenseModel`, and `OracleExadataInfrastructureMaintenanceWindow.patchingMode` takes `OracleExadataInfrastructurePatchingMode`, instead of a string. The Terraform JSON for the same values is unchanged. See [MIGRATING.md](../../MIGRATING.md#azure-provider-5160).
+- Follows `hashicorp/azurerm` 5.16.0 (was 5.15.0), and synth output pins that version. Adds `AzurermMachineLearningRegistry` and `DataAzurermMachineLearningRegistry` (1115 resources + 399 data sources).
+- `AzurermPublicIpPrefix` takes `edgeZone`, and `DataFactoryGithubConfiguration` takes `lastCommitId`.
+
 ## 0.38.1 - 2026-11-28
 
 - No API changes from 0.38.0. Lockstep recovery release that publishes all twelve packages together. The 0.38.0 publish workflow stopped in Phase 3, so only `terradart_core`, `terradart_hcl`, `terradart_codegen` and `terradart_time` reached pub.dev at 0.38.0. The workflow now verifies each provider package with the wrap gate that PR CI runs ([#1036](https://github.com/nozomi-koborinai/terradart/pull/1036)).

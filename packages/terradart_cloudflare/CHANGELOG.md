@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.39.0 - 2026-12-24
+
+- **Breaking (provider 5.30.0):** ten resources and data sources change. See [MIGRATING.md](../../MIGRATING.md#cloudflare-provider-5300) for each rewrite.
+  - `AccountSubscriptionRatePlan.id` takes a string, and `AccountSubscriptionRatePlanId` is removed.
+  - `CloudflareSecretsStoreSecret.scopes` takes `SecretsStoreSecretScopes` members instead of strings.
+  - `CloudflareTurnstileWidget` drops `direction`, `filter`, `order`, `page` and `perPage`, with the `TurnstileWidgetDirection` and `TurnstileWidgetOrder` enums.
+  - `WorkerPreviewsBaseConfig.observability` takes `WorkerObservability`, and `WorkerPreviewsBaseConfigObservability` is removed.
+  - `WorkersScriptOutbound.params` takes a list of `WorkersScriptParams`. Its Terraform JSON changes from strings to objects with a `name`.
+  - `DataCloudflareQueueConsumer` requires `consumerId`, and `DataCloudflareZeroTrustRiskBehavior` requires `accountId`.
+  - The type of `CloudflareFlagshipFlag.variations`, and of the getters `DataCloudflareZoneHold.includeSubdomains` and `DataCloudflareZoneSetting.value`, changes.
+- Follows `cloudflare/cloudflare` 5.30.0 (was 5.29.0), and synth output pins that version. Adds a resource factory and a data source for each of `cloudflare_security_insights_configuration`, `cloudflare_security_txt` and `cloudflare_waf_payload_logging_key` (292 resources + 502 data sources).
+- Existing factories take the arguments 5.30.0 adds, such as `CloudflareR2Bucket.forceDestroy`, `CloudflareAiGateway.multiproviderEnabled`, `CloudflareSpectrumApplication.edgeAlpnProtocols`, and `alwaysInclude` and `alwaysExclude` on the Zero Trust device profiles. `NotificationPolicyAlertType` gains 22 alert types.
+- Nineteen data sources, `DataCloudflareRuleset` and `DataCloudflareAiGateway` among them, take the optional lookup key `id`, which the generator used to leave out.
+
 ## 0.38.1 - 2026-11-28
 
 - No API changes from 0.38.0. Lockstep recovery release that publishes all twelve packages together. The 0.38.0 publish workflow stopped in Phase 3, so only `terradart_core`, `terradart_hcl`, `terradart_codegen` and `terradart_time` reached pub.dev at 0.38.0. The workflow now verifies each provider package with the wrap gate that PR CI runs ([#1036](https://github.com/nozomi-koborinai/terradart/pull/1036)).

@@ -1123,15 +1123,15 @@ const List<CatalogEntry> terradartAppwriteCatalog = <CatalogEntry>[
     summary: 'Factory wrapper for `appwrite_organization_membership`.',
     constructorParams: <String>[
       'localName',
-      'userIdOrEmail',
+      'member',
       'name',
       'organizationId',
       'roles',
     ],
     nestedTypes: <String>[
-      'OrganizationMembershipUserIdOrEmail',
-      'OrganizationMembershipUserIdOrEmailUserId',
-      'OrganizationMembershipUserIdOrEmailChoice',
+      'OrganizationMembershipMember',
+      'OrganizationMembershipMemberUserId',
+      'OrganizationMembershipMemberEmail',
     ],
     sensitiveFields: <String>[],
     docComment:

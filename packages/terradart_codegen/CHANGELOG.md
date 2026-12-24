@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.39.0 - 2026-12-24
+
+- A generated data source takes an optional `id` when the provider schema declares it as a lookup key. The generator used to skip every `id` that was not required. The synthetic `id` that Terraform SDKv2 adds to each data source stays a getter only.
+- Generated wrappers and barrels carry no `// ignore:` comments, declare constructors first, and sort their directives. The `ref` getter of a data source calls `Data.refAs` of `terradart_core`.
+- `lint-override` fails on a `# TODO(wrap-init)` comment left in an override that `tool/curation_backlog.yaml` does not list, and `wrap-init` no longer writes that comment for a value the generator derives.
+- Updated provider schemas, fixtures, and wrapper overrides for `hashicorp/aws` 6.75.0, `hashicorp/azurerm` 5.16.0, `cloudflare/cloudflare` 5.30.0, and `appwrite/appwrite` 2.9.0. The override of `appwrite_organization_membership` names its sealed group `member`.
+
 ## 0.38.1 - 2026-11-28
 
 - No API changes from 0.38.0. Lockstep recovery release that publishes all twelve packages together. The 0.38.0 publish workflow stopped in Phase 3, so only `terradart_core`, `terradart_hcl`, `terradart_codegen` and `terradart_time` reached pub.dev at 0.38.0. The workflow now verifies each provider package with the wrap gate that PR CI runs ([#1036](https://github.com/nozomi-koborinai/terradart/pull/1036)).
