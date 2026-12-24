@@ -7,10 +7,10 @@
 const String bundledSkillMd = r'''
 ---
 name: terradart
-description: Write TerraDart infrastructure code (Dart that synthesizes Terraform JSON). Use when a task mentions TerraDart, a Dart `Stack`, `terradart_google` / `terradart_aws` / `terradart_azure` / `terradart_cloudflare` / `terradart_appwrite` / `terradart_google_beta`, or translating Terraform (`.tf`) into Dart.
+description: Write TerraDart infrastructure code (Dart that synthesizes Terraform JSON). Use when a task mentions TerraDart, a Dart `Stack`, `terradart_google` / `terradart_aws` / `terradart_azure` / `terradart_cloudflare` / `terradart_appwrite` / `terradart_supabase` / `terradart_google_beta`, or translating Terraform (`.tf`) into Dart.
 metadata:
   terradart-version: "0.39.0"
-  terradart-sha256: "3ca7bf2dd043ca0317a7ce0ce6810377798ab83abdbf258322535fb78321aa34"
+  terradart-sha256: "18fb673bc01c62d63c2316adc40b4cfe59a36254b8705821bab4f00440fdc532"
 ---
 
 # TerraDart
@@ -38,6 +38,7 @@ For a bucket that already holds the state, pass `--state-bucket <name>` (or `<en
 | `azurerm_*` | `terradart_azure` | `package:terradart_azure/<barrel>.dart` |
 | `cloudflare_*` | `terradart_cloudflare` | `package:terradart_cloudflare/<barrel>.dart` |
 | `appwrite_*` | `terradart_appwrite` | `package:terradart_appwrite/<barrel>.dart` |
+| `supabase_*` | `terradart_supabase` | `package:terradart_supabase/<barrel>.dart` |
 | `time_sleep` (`TimeSleep`, with `TimeProvider`) | `terradart_time` | `package:terradart_time/terradart_time.dart` |
 
 Every barrel re-exports `terradart_core` (`Stack`, `TfArg`, synth), so a Stack imports only barrels. A data source is exported from the `data` barrel of its package and, when one matches, from its service barrel too (`DataGoogleComputeNetwork` from `compute.dart`). `terradart_time` is hand-written and has no catalog.
