@@ -1,12 +1,13 @@
 ---
 import CodeWindow from "./CodeWindow.astro";
 import { excerpt, type ExcerptSpec } from "../../lib/excerpt";
-import { landingProviders, type LandingProviderId } from "../../lib/providers";
+import { providers, type ProviderId } from "../../lib/providers";
 import pubsub from "../../../../examples/pubsub_quickstart/lib/main.dart?raw";
 import lambda from "../../../../examples/aws_lambda_quickstart/lib/main.dart?raw";
 import azure from "../../../../examples/azure_dns_quickstart/lib/main.dart?raw";
 import dns from "../../../../examples/cloudflare_dns_quickstart/lib/main.dart?raw";
 import appwrite from "../../../../examples/appwrite_quickstart/lib/main.dart?raw";
+import supabase from "../../../../examples/supabase_quickstart/lib/main.dart?raw";
 
 const repo = "https://github.com/nozomi-koborinai/terradart/tree/main/examples";
 
@@ -101,9 +102,24 @@ const tabs = {
       "No API key in the Stack: apply reads <code>APPWRITE_API_KEY</code>",
     ],
   },
-} satisfies Record<LandingProviderId, TabContent>;
+  supabase: {
+    example: "supabase_quickstart",
+    source: supabase,
+    spec: {
+      imports: ["auth.dart", "project.dart", "provider.dart"],
+      stackClass: "final class SupabaseDemoStack",
+      statements: ["final dbPassword", "SupabaseProject(", "SupabaseApikey(", "SupabaseThirdPartyAuth("],
+    },
+    summary: "A Supabase backend — projects, settings, API keys, sign-in, Edge Functions, branches — as a Stack.",
+    points: [
+      "<code>projectRef: project.ref</code> ties keys and sign-in to their project",
+      "<code>.databasePasswordWo(...)</code> keeps the password out of the Terraform state",
+      "No access token in the Stack: apply reads <code>SUPABASE_ACCESS_TOKEN</code>",
+    ],
+  },
+} satisfies Record<ProviderId, TabContent>;
 
-const panels = landingProviders.map((p) => ({
+const panels = providers.map((p) => ({
   ...p,
   ...tabs[p.id],
   guide: `/docs/providers/${p.id}/`,
@@ -179,6 +195,8 @@ const panels = landingProviders.map((p) => ({
         t.tabIndex = on ? 0 : -1;
         root.querySelector<HTMLElement>(`#${t.getAttribute("aria-controls")}`)!.hidden = !on;
       }
+      // On a phone the tab bar scrolls, and a package link can select a tab outside its view.
+      tab.scrollIntoView({ block: "nearest", inline: "nearest" });
       if (focus) tab.focus();
     };
     tabs.forEach((tab, i) => {
