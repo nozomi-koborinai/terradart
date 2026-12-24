@@ -60,6 +60,7 @@ void main() {
       'lanes/azure',
       'lanes/cloudflare',
       'lanes/appwrite',
+      'lanes/supabase',
       'lanes/time',
       'lanes/google_cloudflare',
       'lanes/aws_cloudflare',

@@ -120,6 +120,42 @@ entries:
     expect(clean.blocked, isFalse);
   });
 
+  test('a package pub.dev has no version of blocks the release', () {
+    ReleaseLedgerReport report(List<String> unpublished) =>
+        ReleaseLedgerReport.from(
+          since: 'v0.30.0',
+          sealedNameDebt: '{}\n',
+          exampleDebt: '',
+          curationBacklog: 'entries: []\n',
+          unpublished: unpublished,
+        );
+
+    final blocked = report(['terradart_new', 'terradart_newer']);
+    expect(blocked.blocked, isTrue);
+    expect(
+      blocked.render(),
+      contains(
+        '**Not on pub.dev yet — blocks the release:** '
+        'terradart_new, terradart_newer.',
+      ),
+    );
+
+    expect(report([]).blocked, isFalse);
+    expect(report([]).render(), isNot(contains('Not on pub.dev')));
+  });
+
+  test('publish.yml ships every workspace package', () {
+    final onDisk = [
+      for (final dir in Directory('packages').listSync().whereType<Directory>())
+        if (File('${dir.path}/pubspec.yaml').existsSync())
+          dir.uri.pathSegments.lastWhere((s) => s.isNotEmpty),
+    ];
+    expect(
+      packagesPublishedBy(File(publishWorkflowPath).readAsStringSync()),
+      unorderedEquals(onDisk),
+    );
+  });
+
   test('the committed ledgers parse', () {
     final sealed = File('tool/sealed_name_debt.yaml').readAsStringSync();
     final debt = File('tool/example_debt.yaml').readAsStringSync();

@@ -1,10 +1,22 @@
 import 'dart:io';
 
 import 'package:terradart_codegen/src/codegen/sealed_name_debt.dart';
+import 'package:yaml/yaml.dart';
 
 import 'bump_new_factories.dart'
     show awaitingExampleToken, curationBacklogPath, exampleDebtPath;
+import 'migrating_cells.dart' show publishedVersions;
 import 'wrap_lanes.dart' show sealedNameDebtPath;
+
+const publishWorkflowPath = '.github/workflows/publish.yml';
+
+/// The packages the tag run publishes, in workflow order.
+List<String> packagesPublishedBy(String workflow) => [
+  for (final job in ((loadYaml(workflow) as YamlMap)['jobs'] as YamlMap).values)
+    for (final step in ((job as YamlMap)['steps'] as YamlList? ?? const []))
+      if ((step as YamlMap)['with'] case final YamlMap inputs)
+        if (inputs['package'] case final String package) package,
+];
 
 List<String> sealedNameEntries(String source) => [
   for (final MapEntry(key: type, value: groups) in parseSealedNameDebt(
@@ -63,6 +75,7 @@ class ReleaseLedgerReport {
     required this.newAwaiting,
     required this.backlog,
     required this.newBacklog,
+    required this.unpublished,
   });
 
   factory ReleaseLedgerReport.from({
@@ -72,6 +85,7 @@ class ReleaseLedgerReport {
     required String curationBacklog,
     String? previousExampleDebt,
     String? previousCurationBacklog,
+    List<String> unpublished = const [],
   }) {
     final awaiting = awaitingExampleLines(exampleDebt);
     final backlog = backlogEntries(curationBacklog);
@@ -94,6 +108,7 @@ class ReleaseLedgerReport {
         for (final k in backlog.keys)
           if (!oldBacklog.containsKey(k)) k,
       ],
+      unpublished: unpublished,
     );
   }
 
@@ -104,13 +119,25 @@ class ReleaseLedgerReport {
   final Map<String, String> backlog;
   final List<String> newBacklog;
 
-  bool get blocked => sealed.isNotEmpty;
+  /// Packages [publishWorkflowPath] ships that pub.dev has no version of.
+  final List<String> unpublished;
+
+  bool get blocked => sealed.isNotEmpty || unpublished.isNotEmpty;
 
   String render() {
     final ref = since ?? 'the first release (no previous v* tag)';
     final buf = StringBuffer()
       ..writeln('## Release ledger check (since $ref)')
       ..writeln();
+    if (unpublished.isEmpty) {
+      buf.writeln('- `$publishWorkflowPath`: every package is on pub.dev.');
+    } else {
+      buf.writeln(
+        '- **Not on pub.dev yet — blocks the release:** '
+        '${unpublished.join(', ')}. The tag run publishes through OIDC, which '
+        'cannot create a package: publish each by hand first (RELEASE.md).',
+      );
+    }
     if (sealed.isEmpty) {
       buf.writeln('- `$sealedNameDebtPath`: empty — no temporary `Or` names.');
     } else {
@@ -175,7 +202,7 @@ String? showAt(String? ref, String path) {
   return r.exitCode == 0 ? '${r.stdout}' : null;
 }
 
-void main(List<String> args) {
+Future<void> main(List<String> args) async {
   String? since;
   for (var i = 0; i < args.length; i++) {
     switch (args[i]) {
@@ -202,6 +229,9 @@ void main(List<String> args) {
     exit(64);
   }
 
+  final published = await publishedVersions(
+    packagesPublishedBy(File(publishWorkflowPath).readAsStringSync()),
+  );
   final report = ReleaseLedgerReport.from(
     since: since,
     sealedNameDebt: File(sealedNameDebtPath).readAsStringSync(),
@@ -209,6 +239,10 @@ void main(List<String> args) {
     curationBacklog: File(curationBacklogPath).readAsStringSync(),
     previousExampleDebt: showAt(since, exampleDebtPath),
     previousCurationBacklog: showAt(since, curationBacklogPath),
+    unpublished: [
+      for (final MapEntry(key: package, value: versions) in published.entries)
+        if (versions.isEmpty) package,
+    ],
   );
   print(report.render());
   if (report.blocked) exit(1);

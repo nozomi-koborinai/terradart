@@ -17,16 +17,17 @@
 #   - packages/terradart_cloudflare/pubspec.yaml  (version: + terradart_core caret)
 #   - packages/terradart_aws/pubspec.yaml         (version: + terradart_core caret)
 #   - packages/terradart_azure/pubspec.yaml       (version: + terradart_{core,cloudflare} carets)
+#   - packages/terradart_supabase/pubspec.yaml    (version: + terradart_core caret)
 #   - packages/terradart_time/pubspec.yaml        (version: + terradart_core caret)
 #   - packages/terradart_hcl/pubspec.yaml         (version: line)
-#   - packages/terradart_migrate/pubspec.yaml     (version: + terradart_{core,google,google_beta,appwrite,cloudflare,aws,azure,hcl,time} carets)
+#   - packages/terradart_migrate/pubspec.yaml     (version: + terradart_{core,google,google_beta,appwrite,cloudflare,aws,azure,supabase,hcl,time} carets)
 #   - packages/terradart_cli/pubspec.yaml         (version: line)
 #   - packages/terradart_migrate/lib/src/version.dart (packageVersion const — the caret `terradart init` scaffolds and `terradart migrate` pins into generated pubspecs, and the `--version` it prints)
 #   - packages/terradart_cli/lib/src/version.dart (cliVersion const)
 #   - skills/terradart/SKILL.md                   (metadata terradart-version; then `dart tool/sync_bundled_skill.dart --fix`
 #     + packages/terradart_cli/lib/src/assets/skill_md.g.dart   re-hashes it and regenerates the CLI's bundled copy)
 #   - README.md, packages/terradart_cli/README.md, website docs cli.md + start/ai-agent.md (`npx skills add nozomi-koborinai/terradart#vX.Y.Z`)
-#   - examples/*/pubspec.yaml                     (terradart_core + terradart_google + terradart_google_beta + terradart_appwrite + terradart_cloudflare + terradart_aws + terradart_azure + terradart_time carets)
+#   - examples/*/pubspec.yaml                     (terradart_core + terradart_google + terradart_google_beta + terradart_appwrite + terradart_cloudflare + terradart_aws + terradart_azure + terradart_supabase + terradart_time carets)
 #   - cookbook/*/pubspec.yaml,                    (terradart_core + terradart_google + terradart_time carets on
 #     cookbook/*/*/pubspec.yaml                    workspace-member cookbook recipes)
 #   - README.md                                   (Quickstart pubspec sample + status blurb)
@@ -39,6 +40,7 @@
 #   - packages/terradart_cloudflare/README.md     (pubspec sample carets)
 #   - packages/terradart_aws/README.md            (pubspec sample carets)
 #   - packages/terradart_azure/README.md          (pubspec sample carets)
+#   - packages/terradart_supabase/README.md       (pubspec sample carets)
 #   - packages/terradart_time/README.md           (pubspec sample carets)
 #   - packages/terradart_codegen/README.md        (`dart install` caret)
 #   - packages/terradart_codegen/example/main.dart (`dart install` caret)
@@ -62,7 +64,8 @@
 # Idempotent: re-running with the same target version is a no-op.
 #
 # Runs `dart tool/release_ledger_check.dart` first and stops, touching
-# nothing, while tool/sealed_name_debt.yaml has an entry.
+# nothing, while tool/sealed_name_debt.yaml has an entry or a package
+# publish.yml ships is not on pub.dev yet.
 
 set -euo pipefail
 
@@ -86,8 +89,9 @@ cd "$ROOT"
 
 # Release readiness of the ledgers the weekly schema bump fills (RELEASE.md
 # "Pay down the schema-bump ledgers"). Fails before touching any file when
-# tool/sealed_name_debt.yaml still holds a temporary `Or` name; otherwise
-# prints the awaiting-example / backlog report for the release PR body.
+# tool/sealed_name_debt.yaml still holds a temporary `Or` name or pub.dev
+# lacks a package publish.yml ships; otherwise prints the awaiting-example /
+# backlog report for the release PR body.
 echo "==> Release ledger check"
 dart tool/release_ledger_check.dart
 echo
@@ -124,7 +128,7 @@ sed_inplace() {
 
 # 1. `version:` field on the package pubspecs.
 echo "  Package versions:"
-for pkg in terradart_core terradart_codegen terradart_google terradart_google_beta terradart_appwrite terradart_cloudflare terradart_aws terradart_azure terradart_time terradart_hcl terradart_migrate terradart_cli; do
+for pkg in terradart_core terradart_codegen terradart_google terradart_google_beta terradart_appwrite terradart_cloudflare terradart_aws terradart_azure terradart_supabase terradart_time terradart_hcl terradart_migrate terradart_cli; do
   sed_inplace "s#^version: ${OLD_RE}\$#version: ${NEW}#" "packages/$pkg/pubspec.yaml"
   echo "    - packages/$pkg/pubspec.yaml -> $NEW"
 done
@@ -134,8 +138,8 @@ done
 echo "  Inter-package carets:"
 sed_inplace "s#^( *terradart_core): \\^${OLD_RE}\$#\\1: ^${NEW}#" packages/terradart_codegen/pubspec.yaml
 echo "    - terradart_codegen.dependencies.terradart_core: ^${NEW}"
-sed_inplace "s#^( *terradart_(core|google|google_beta|appwrite|cloudflare|aws|azure|hcl|time)): \\^${OLD_RE}\$#\\1: ^${NEW}#" packages/terradart_migrate/pubspec.yaml
-echo "    - terradart_migrate.dependencies.terradart_{core,google,google_beta,appwrite,cloudflare,aws,azure,hcl,time}: ^${NEW}"
+sed_inplace "s#^( *terradart_(core|google|google_beta|appwrite|cloudflare|aws|azure|supabase|hcl|time)): \\^${OLD_RE}\$#\\1: ^${NEW}#" packages/terradart_migrate/pubspec.yaml
+echo "    - terradart_migrate.dependencies.terradart_{core,google,google_beta,appwrite,cloudflare,aws,azure,supabase,hcl,time}: ^${NEW}"
 sed_inplace "s#^( *terradart_core): \\^${OLD_RE}\$#\\1: ^${NEW}#" packages/terradart_google/pubspec.yaml
 echo "    - terradart_google.dependencies.terradart_core: ^${NEW}"
 sed_inplace "s#^( *terradart_codegen): \\^${OLD_RE}\$#\\1: ^${NEW}#" packages/terradart_google/pubspec.yaml
@@ -152,6 +156,8 @@ sed_inplace "s#^( *terradart_core): \\^${OLD_RE}\$#\\1: ^${NEW}#" packages/terra
 echo "    - terradart_azure.dependencies.terradart_core: ^${NEW}"
 sed_inplace "s#^( *terradart_cloudflare): \\^${OLD_RE}\$#\\1: ^${NEW}#" packages/terradart_azure/pubspec.yaml
 echo "    - terradart_azure.dev_dependencies.terradart_cloudflare: ^${NEW}"
+sed_inplace "s#^( *terradart_core): \\^${OLD_RE}\$#\\1: ^${NEW}#" packages/terradart_supabase/pubspec.yaml
+echo "    - terradart_supabase.dependencies.terradart_core: ^${NEW}"
 sed_inplace "s#^( *terradart_core): \\^${OLD_RE}\$#\\1: ^${NEW}#" packages/terradart_time/pubspec.yaml
 echo "    - terradart_time.dependencies.terradart_core: ^${NEW}"
 sed_inplace "s#^( *terradart_(hcl|migrate)): \\^${OLD_RE}\$#\\1: ^${NEW}#" packages/terradart_cli/pubspec.yaml
@@ -179,14 +185,14 @@ for f in "${NPX_SKILL_DOCS[@]}"; do
 done
 
 # 3. Every example pubspec: terradart_* carets.
-STACK_CARET_SED="s#^( *terradart_(core|google|google_beta|appwrite|cloudflare|aws|azure|time)): \\^${OLD_RE}\$#\\1: ^${NEW}#"
+STACK_CARET_SED="s#^( *terradart_(core|google|google_beta|appwrite|cloudflare|aws|azure|supabase|time)): \\^${OLD_RE}\$#\\1: ^${NEW}#"
 echo "  Example pubspecs:"
 EXAMPLE_COUNT=0
 for f in examples/*/pubspec.yaml; do
   sed_inplace "$STACK_CARET_SED" "$f"
   EXAMPLE_COUNT=$((EXAMPLE_COUNT + 1))
 done
-echo "    - bumped $EXAMPLE_COUNT examples to terradart_{core,google,google_beta,appwrite,cloudflare,aws,azure,time}: ^$NEW"
+echo "    - bumped $EXAMPLE_COUNT examples to terradart_{core,google,google_beta,appwrite,cloudflare,aws,azure,supabase,time}: ^$NEW"
 
 # 3b. Cookbook recipe pubspecs (workspace members under cookbook/, one or two
 #     levels deep — e.g. cookbook/single-project-app/ and
@@ -200,7 +206,7 @@ for f in cookbook/*/pubspec.yaml cookbook/*/*/pubspec.yaml; do
   sed_inplace "$STACK_CARET_SED" "$f"
   COOKBOOK_COUNT=$((COOKBOOK_COUNT + 1))
 done
-echo "    - scanned $COOKBOOK_COUNT cookbook pubspecs for terradart_{core,google,google_beta,appwrite,cloudflare,aws,azure,time}: ^$NEW"
+echo "    - scanned $COOKBOOK_COUNT cookbook pubspecs for terradart_{core,google,google_beta,appwrite,cloudflare,aws,azure,supabase,time}: ^$NEW"
 
 # Extract old/new minor for plain x.y.x-style references (e.g. "0.13.x").
 OLD_MINOR="$(printf '%s' "$OLD" | sed 's/\.[^.]*$//')"
@@ -274,6 +280,7 @@ for f in README.md \
          packages/terradart_cloudflare/README.md \
          packages/terradart_aws/README.md \
          packages/terradart_azure/README.md \
+         packages/terradart_supabase/README.md \
          packages/terradart_time/README.md \
          packages/terradart_codegen/README.md \
          packages/terradart_codegen/example/main.dart; do
@@ -318,7 +325,7 @@ echo "==> Verifying no stale '$OLD' references remain"
 set +e
 STALE=$(
   grep -nE "^version: ${OLD_RE}\$" packages/*/pubspec.yaml 2>/dev/null
-  grep -nE "terradart_(core|codegen|google|google_beta|appwrite|cloudflare|aws|azure|time|hcl|migrate): \\^${OLD_RE}([^0-9A-Za-z.-]|\$)" \
+  grep -nE "terradart_(core|codegen|google|google_beta|appwrite|cloudflare|aws|azure|supabase|time|hcl|migrate): \\^${OLD_RE}([^0-9A-Za-z.-]|\$)" \
     packages/*/pubspec.yaml examples/*/pubspec.yaml \
     cookbook/*/pubspec.yaml cookbook/*/*/pubspec.yaml 2>/dev/null
   grep -nE "packageVersion = '${OLD_RE}'" packages/terradart_migrate/lib/src/version.dart 2>/dev/null
@@ -352,6 +359,7 @@ STALE=$(
       packages/terradart_cloudflare/README.md \
       packages/terradart_aws/README.md \
       packages/terradart_azure/README.md \
+      packages/terradart_supabase/README.md \
       packages/terradart_time/README.md \
       packages/terradart_codegen/README.md 2>/dev/null
     grep -nE "pre-1\\.0 \\(${OLD_MINOR_RE}\\.x\\)" README.md 2>/dev/null
