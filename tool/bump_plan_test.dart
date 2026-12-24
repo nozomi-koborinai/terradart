@@ -27,6 +27,7 @@ void main() {
         'cloudflare': Weekday.tuesday,
         'appwrite': Weekday.wednesday,
         'azure': Weekday.thursday,
+        'supabase': Weekday.friday,
       },
     );
   });
@@ -106,6 +107,19 @@ void main() {
     expect(
       google['example_generator'],
       'tool/generate_data_source_leftover_example.dart',
+    );
+  });
+
+  test('every auto lane has a coverage stack', () {
+    expect(
+      [
+        for (final l in lanes)
+          if (l.mode == 'auto' && l.exampleGenerator == null) l.lane.name,
+      ],
+      isEmpty,
+      reason:
+          'without bump.exampleGenerator nothing validates a new type, and '
+          'its bump still auto-merges (coverageBlockers)',
     );
   });
 
