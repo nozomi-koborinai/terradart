@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.39.0 - 2026-12-24
+
+- Follows `appwrite/appwrite` 2.9.0 (was 2.7.0), and synth output pins that version. Adds 14 resource factories and 6 data sources (78 resources + 35 data sources):
+  - OAuth apps and installations: `AppwriteApp`, `AppwriteAppKey`, `AppwriteAppSecret`, `AppwriteAuthTeamInstallation` and `AppwriteOrganizationInstallation`.
+  - Organization members: `AppwriteOrganizationMembership`, which takes the required sealed `member` argument (`.userId(...)` or `.email(...)`).
+  - Project settings: `AppwriteProjectEnvironment`, `AppwriteProjectLabels`, `AppwriteProjectLdap` and `AppwriteProjectPrefs`.
+  - Monitoring, analytics and storage: `AppwriteMonitor`, `AppwriteEscalation`, `AppwriteAnalyticsAnnotation` and `AppwriteStorageFileToken`.
+  - Data sources: `DataAppwriteAnalyticsProperty`, `DataAppwriteEscalation`, `DataAppwriteMonitor`, `DataAppwriteProject`, `DataAppwriteProxyRule` and `DataAppwriteWafRule`.
+- `AppwriteAuthUser` takes `passwordHash`, `mfa` and `prefs`. `AppwriteProjectAuthPolicies` takes `denyRealtimeGuests`, `passkeyRpId` and `passwordRotation`. `AppwriteWafRule` takes `attempts`, `attemptsInterval`, `password` and `passwordWoVersion`. `AppwriteSite` takes `analytics`.
+- `DataAppwriteDomain` takes the optional lookup key `id`, which the generator used to leave out.
+
 ## 0.38.1 - 2026-11-28
 
 - No API changes from 0.38.0. Lockstep recovery release that publishes all twelve packages together. The 0.38.0 publish workflow stopped in Phase 3, so only `terradart_core`, `terradart_hcl`, `terradart_codegen` and `terradart_time` reached pub.dev at 0.38.0. The workflow now verifies each provider package with the wrap gate that PR CI runs ([#1036](https://github.com/nozomi-koborinai/terradart/pull/1036)).

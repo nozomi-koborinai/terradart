@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.39.0 - 2026-12-24
+
+- The `aws`, `azure`, `cloudflare` and `appwrite` manifests cover `hashicorp/aws` 6.75.0, `hashicorp/azurerm` 5.16.0, `cloudflare/cloudflare` 5.30.0 and `appwrite/appwrite` 2.9.0, including the optional `id` of 27 data sources.
+- A control character in a migrated string that interpolates a value is written as a Dart escape.
+
 ## 0.38.1 - 2026-11-28
 
 - No API changes from 0.38.0. Lockstep recovery release that publishes all twelve packages together. The 0.38.0 publish workflow stopped in Phase 3, so only `terradart_core`, `terradart_hcl`, `terradart_codegen` and `terradart_time` reached pub.dev at 0.38.0. The workflow now verifies each provider package with the wrap gate that PR CI runs ([#1036](https://github.com/nozomi-koborinai/terradart/pull/1036)).

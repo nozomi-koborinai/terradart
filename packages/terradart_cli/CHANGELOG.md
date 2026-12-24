@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.39.0 - 2026-12-24
 
 - The managed OpenTofu is 1.13.13 (was 1.13.1). The releases between them are security and bug fixes. Terradart downloads it on the next run that finds no `tofu` or `terraform` on `PATH`, unless `terradart.opentofu_version` in `pubspec.yaml` names another release.
+- The warning about a state that a newer engine last applied now orders prereleases. A run with `1.13.1-rc1` on a state from `1.13.1` warns, where the two versions used to compare equal.
 
 ## 0.38.1 - 2026-11-28
 

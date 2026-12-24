@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.39.0 - 2026-12-24
+
+- Follows `hashicorp/aws` 6.75.0 (was 6.74.0), and synth output pins that version. Adds `AwsContinuumCollector`, `AwsContinuumIntegration`, `AwsEventbridgev2EventBus`, `AwsTimestreaminfluxdbDbBackup` and `DataAwsTimestreaminfluxdbDbBackups` (1775 resources + 690 data sources).
+- `AwsTimestreaminfluxdbDbCluster` and `AwsTimestreaminfluxdbDbInstance` take `dbBackupConfiguration` and `restore`. `AwsArcregionswitchPlan` takes `serviceQuotaChecksEnabled`, its Lambda step takes `payload`, and its EC2 and ECS capacity steps take `waitElbTargetGroupHealthy`.
+- Six data sources take the optional lookup key `id`, which the generator used to leave out: `DataAwsCloudfrontCachePolicy`, `DataAwsCloudfrontOriginRequestPolicy`, `DataAwsOpensearchserverlessCollection`, `DataAwsOpensearchserverlessCollectionGroup`, `DataAwsServicecatalogappregistryAttributeGroupAssociations` and `DataAwsVpcIpamPool`.
+
 ## 0.38.1 - 2026-11-28
 
 - No API changes from 0.38.0. Lockstep recovery release that publishes all twelve packages together. The 0.38.0 publish workflow stopped in Phase 3, so only `terradart_core`, `terradart_hcl`, `terradart_codegen` and `terradart_time` reached pub.dev at 0.38.0. The workflow now verifies each provider package with the wrap gate that PR CI runs ([#1036](https://github.com/nozomi-koborinai/terradart/pull/1036)).
