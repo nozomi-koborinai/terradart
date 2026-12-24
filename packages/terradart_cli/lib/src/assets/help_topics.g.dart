@@ -225,7 +225,7 @@ implies --no-input, and goes before or after the command.
     "ok": true,
     "exitCode": 0,
     "env": {"name": "dev", "source": "flag"},
-    "engine": {"kind": "tofu", "version": "1.13.1", "source": "path", "path": "..."},
+    "engine": {"kind": "tofu", "version": "1.13.13", "source": "path", "path": "..."},
     "outDir": "tf-out/dev",
     "plan": {"add": 3, "change": 0, "destroy": 0, "replace": 0},
     "notices": [],

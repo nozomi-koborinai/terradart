@@ -36,5 +36,5 @@ jobs:
           sdk: stable
       - uses: hashicorp/setup-terraform@v4
         with:
-          terraform_version: "1.15.2"
+          terraform_version: "1.17.3"
       - run: tool/check_cookbook.sh

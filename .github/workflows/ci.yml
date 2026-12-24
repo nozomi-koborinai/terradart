@@ -406,7 +406,7 @@ jobs:
       - uses: hashicorp/setup-terraform@v4
         if: steps.synth.outputs.needs_terraform == 'true'
         with:
-          terraform_version: "1.15.2"
+          terraform_version: "1.17.3"
           terraform_wrapper: false
       - name: Restore Terraform providers
         if: steps.synth.outputs.needs_terraform == 'true'
@@ -517,7 +517,7 @@ jobs:
           sdk: stable
       - uses: hashicorp/setup-terraform@v4
         with:
-          terraform_version: "1.15.2"
+          terraform_version: "1.17.3"
           # The locals gate parses `terraform show -json`; the wrapper
           # decorates the output it would read.
           terraform_wrapper: false
@@ -560,7 +560,7 @@ jobs:
           sdk: stable
       - uses: hashicorp/setup-terraform@v4
         with:
-          terraform_version: "1.15.2"
+          terraform_version: "1.17.3"
           terraform_wrapper: false
       - name: Restore Terraform providers
         uses: actions/cache/restore@v6

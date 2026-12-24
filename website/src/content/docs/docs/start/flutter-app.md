@@ -161,7 +161,7 @@ terradart validate --env dev
 
 ```text
 env: dev (--env)
-Using OpenTofu 1.13.1 (no tofu or terraform on PATH; managed OpenTofu 1.13.1)
+Using OpenTofu 1.13.13 (no tofu or terraform on PATH; managed OpenTofu 1.13.13)
 > tofu init -backend=false -input=false  (in tf-out/dev)
 ...
 > tofu validate  (in tf-out/dev)

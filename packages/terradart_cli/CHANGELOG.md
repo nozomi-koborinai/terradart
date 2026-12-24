@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The managed OpenTofu is 1.13.13 (was 1.13.1). The releases between them are security and bug fixes. Terradart downloads it on the next run that finds no `tofu` or `terraform` on `PATH`, unless `terradart.opentofu_version` in `pubspec.yaml` names another release.
+
 ## 0.38.1 - 2026-11-28
 
 - No API changes from 0.38.0. Lockstep recovery release that publishes all twelve packages together. The 0.38.0 publish workflow stopped in Phase 3, so only `terradart_core`, `terradart_hcl`, `terradart_codegen` and `terradart_time` reached pub.dev at 0.38.0. The workflow now verifies each provider package with the wrap gate that PR CI runs ([#1036](https://github.com/nozomi-koborinai/terradart/pull/1036)).
