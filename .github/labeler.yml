@@ -65,7 +65,6 @@
 'area:agent':
   - changed-files:
       - any-glob-to-any-file:
-          - '.agents/skills/**'
           - 'website/src/content/docs/docs/start/ai-agent.md'
 
 'area:migrate':
@@ -104,10 +103,8 @@
   - changed-files:
       - any-glob-to-any-file:
           - 'AGENTS.md'
-          - 'CONTEXT.md'
           - 'README.md'
           - 'MIGRATING.md'
           - 'CONTRIBUTING.md'
           - 'RELEASE.md'
           - '.cursor/**'
-          - '.agents/**'

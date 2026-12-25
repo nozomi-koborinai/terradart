@@ -1,15 +1,3 @@
 # Paths the agent and maintainer guides name that the repository does not hold,
 # each with the reason (tool/doc_links_test.dart). An entry no guide needs
 # fails the test, so delete one once its reason is gone.
-.terradart: written by `terradart` into a user's project
-.terradart/dart_defines.<name>.json: written by `terradart` into a user's project
-.terradart/engines.json: written by `terradart` into a user's project
-MIGRATION.md: written by `terradart migrate` into the migrated package
-examples/pubsub_quickstart/tf-out: synth output, ignored by git
-lib/cloud_run_module.dart: written by `terradart migrate` for a user's `cloud_run` module
-lib/orders_stack.dart: a file of the guides' own `my_app`, not of the repository
-locals.tf: a file of the user's Terraform
-mmv1/products/<product>/<Resource>.yaml: a file of the magic-modules repository
-outputs.tf: a file of the user's Terraform
-terradart_leftover.tf: written by `terradart migrate` beside the synth output
-tf-out/main.tf.json: synth output, ignored by git

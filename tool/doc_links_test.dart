@@ -1304,14 +1304,7 @@ Map<String, String> _split(List<String> args) => $split;
       'edit', () {
     expect(
       agentDocuments(Directory.current.path),
-      containsAll([
-        '.agents/skills/terradart-ship-wave/SKILL.md',
-        '.cursor/rules/terradart.mdc',
-        'AGENTS.md',
-        'CONTEXT.md',
-        'CONTRIBUTING.md',
-        'RELEASE.md',
-      ]),
+      containsAll(['AGENTS.md', 'CONTRIBUTING.md', 'RELEASE.md']),
     );
     final tmp = Directory.systemTemp.createTempSync('agent_documents_test_');
     addTearDown(() => tmp.deleteSync(recursive: true));

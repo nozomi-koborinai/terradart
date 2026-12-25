@@ -79,7 +79,7 @@ ReleaseNotes _build({
 );
 
 void main() {
-  test('writes every section of a Wave release in the skill order', () {
+  test('writes every section of a Wave release in order', () {
     final notes = _build();
     expect(notes.problems, isEmpty);
     expect(notes.body, '''

@@ -316,12 +316,7 @@ void main() {
   });
 
   test('docs and the site name every lane a reader can import', () {
-    const docs = [
-      'README.md',
-      'CONTRIBUTING.md',
-      'AGENTS.md',
-      'skills/terradart/SKILL.md',
-    ];
+    const docs = ['README.md', 'CONTRIBUTING.md', 'skills/terradart/SKILL.md'];
     final astro = File('website/astro.config.mjs').readAsStringSync();
     final providers = File('website/src/lib/providers.ts').readAsStringSync();
     for (final lane in lanes) {

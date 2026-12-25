@@ -157,11 +157,12 @@ check fails when the two disagree:
   enables auto-merge and lands once the full CI battery is green, without
   waiting on anyone's availability. A provider set to `bump.mode: pr-only`
   in `tool/providers.yaml` always waits for review.
-- **The repository is deliberately maintainable by others — human or AI.** A
-  single agent guide is the source of truth for how to work on the codebase;
-  the ledgers make every standing decision explicit; determinism makes every
-  regeneration verifiable. A successor does not need tribal knowledge, and
-  routine maintenance runs under the gates above.
+- **The repository is deliberately maintainable by others — human or AI.** The
+  rules for working on the codebase are checks that say how to fix a failure,
+  and one short guide holds what no check can catch; the ledgers make every
+  standing decision explicit; determinism makes every regeneration verifiable.
+  A successor does not need tribal knowledge, and routine maintenance runs
+  under the gates above.
 - **Lock-in is shallow by design.** The output is standard Terraform JSON. If
   the project stopped tomorrow, your existing configurations would keep
   working with plain OpenTofu or Terraform — and migrating away is a file-format

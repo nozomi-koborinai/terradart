@@ -21,7 +21,7 @@ const _goConstantLike = {
 
 const _rawRule =
     'aws_wafv2_web_acl takes its inline rule blocks as a raw map, because '
-    'aws_wafv2_web_acl_rule owns the helper names (AGENTS.md)';
+    'aws_wafv2_web_acl_rule owns the helper names';
 const _rawObjectLock =
     'the deprecated inline object_lock_configuration is a raw map variant of '
     'S3BucketObjectLock; aws_s3_bucket_object_lock_configuration types it';

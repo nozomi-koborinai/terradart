@@ -1103,8 +1103,7 @@ deriveClassDoc: true
       });
 
       test(
-        'IAM binding/policy overrides document authoritative replace semantics '
-        '(AGENTS.md Generation Policy)',
+        'IAM binding/policy overrides document authoritative replace semantics',
         () {
           final loaded = loadWrapperOverrides(
             rootDir: p.absolute(

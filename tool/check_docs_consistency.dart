@@ -54,7 +54,6 @@ List<String> caretMinorDocFiles(List<WrapLane> lanes) => [
 const List<String> kGoogleBetaCountFiles = [
   'README.md',
   'CONTRIBUTING.md',
-  'AGENTS.md',
   'website/src/content/docs/docs/status.md',
   'packages/terradart_google/README.md',
   'packages/terradart_google_beta/README.md',
@@ -290,7 +289,6 @@ List<String> placeholderDocFiles() {
     for (final name in [
       'README.md',
       'AGENTS.md',
-      'CONTEXT.md',
       'CONTRIBUTING.md',
       'RELEASE.md',
       'SECURITY.md',
@@ -918,7 +916,6 @@ List<String> _proseFiles() {
     for (final name in [
       'README.md',
       'AGENTS.md',
-      'CONTEXT.md',
       'CONTRIBUTING.md',
       'SECURITY.md',
     ])

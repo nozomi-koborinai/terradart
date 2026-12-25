@@ -709,15 +709,7 @@ final class Foo extends Resource {
     final targets = renameScanTargets(Directory.current.path);
     expect(
       targets.docs,
-      containsAll([
-        '.agents/skills/terradart-backfill-examples/SKILL.md',
-        '.agents/skills/terradart-tighten-example-topology/SKILL.md',
-        '.cursor/rules/terradart.mdc',
-        'AGENTS.md',
-        'CONTEXT.md',
-        'CONTRIBUTING.md',
-        'RELEASE.md',
-      ]),
+      containsAll(['AGENTS.md', 'CONTRIBUTING.md', 'RELEASE.md']),
     );
     expect(
       targets.libs,
