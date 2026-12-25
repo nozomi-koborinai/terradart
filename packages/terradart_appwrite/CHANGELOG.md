@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `MessagingProviderType` gains `ses` and `appwrite`, the two types of `AppwriteMessagingProvider` it lacked. The provider has accepted both since 2.6.0.
+
 ## 0.39.0 - 2026-12-24
 
 - Follows `appwrite/appwrite` 2.9.0 (was 2.7.0), and synth output pins that version. Adds 14 resource factories and 6 data sources (78 resources + 35 data sources):

@@ -12775,6 +12775,8 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         'textmagic': 'textmagic',
         'apns': 'apns',
         'fcm': 'fcm',
+        'ses': 'ses',
+        'appwrite': 'appwrite',
       },
     ),
     'MongoBackupPolicyType': MigrateEnum(
@@ -12910,6 +12912,7 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
     'TablesdbColumnType': MigrateEnum(
       name: 'TablesdbColumnType',
       members: <String, String>{
+        'string': 'string',
         'varchar': 'varchar',
         'text': 'text',
         'longtext': 'longtext',
@@ -12927,7 +12930,6 @@ const MigrateManifest appwriteMigrateManifest = MigrateManifest(
         'line': 'line',
         'polygon': 'polygon',
         'relationship': 'relationship',
-        'string': 'string',
       },
     ),
     'VectorsdbSyncMode': MigrateEnum(
