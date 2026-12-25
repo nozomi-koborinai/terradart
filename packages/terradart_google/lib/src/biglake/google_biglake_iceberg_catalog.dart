@@ -223,6 +223,7 @@ final class GoogleBiglakeIcebergCatalog extends Resource {
     TfArg<String>? defaultLocation,
     BiglakeIcebergCatalogFederatedCatalogOptions? federatedCatalogOptions,
     BiglakeIcebergCatalogRestrictedLocationsConfig? restrictedLocationsConfig,
+    TfArg<String>? description,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -245,6 +246,7 @@ final class GoogleBiglakeIcebergCatalog extends Resource {
              'restricted_locations_config': TfArg.literal(
                restrictedLocationsConfig.encode(),
              ),
+           'description': ?description,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },

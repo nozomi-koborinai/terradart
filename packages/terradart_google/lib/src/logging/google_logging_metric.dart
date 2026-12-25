@@ -280,6 +280,7 @@ final class GoogleLoggingMetric extends Resource {
     LoggingMetricDescriptor? metricDescriptor,
     LoggingMetricBucketOptions? bucketOptions,
     RefTo<GoogleLoggingProjectBucketConfig>? bucketName,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -299,6 +300,7 @@ final class GoogleLoggingMetric extends Resource {
            if (bucketOptions != null)
              'bucket_options': TfArg.literal([bucketOptions.toArgMap()]),
            'bucket_name': ?bucketName?.encodeAs('id'),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

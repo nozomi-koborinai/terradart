@@ -84,6 +84,7 @@ final class GoogleComputeExternalVpnGateway extends Resource {
     TfArg<Map<String, String>>? labels,
     List<ComputeExternalVpnGatewayInterface>? interface,
     ComputeExternalVpnGatewayParams? params,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -101,6 +102,7 @@ final class GoogleComputeExternalVpnGateway extends Resource {
                for (final e in interface) e.encode(),
              ]),
            if (params != null) 'params': TfArg.literal(params.encode()),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

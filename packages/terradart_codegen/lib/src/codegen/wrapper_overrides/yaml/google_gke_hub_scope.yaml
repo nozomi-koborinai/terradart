@@ -8,4 +8,5 @@ paramOrder:
   - scope_id
   - labels
   - namespace_labels
+  - deletion_policy
   - project

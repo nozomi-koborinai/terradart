@@ -53,5 +53,6 @@ paramOrder:
   - allow_missing
   - ignore_backup_plan_references
   - ignore_inactive_datasources
+  - force_update_access_restriction
   - deletion_policy
   - project

@@ -40,6 +40,7 @@ paramOrder:
   - service_account
   - notebook_execution_job_id
   - execution_timeout
+  - kernel_name
   - deletion_policy
   - project
   - workbench_runtime
@@ -50,6 +51,7 @@ argMapOrder:
   - gcs_output_uri
   - notebook_execution_job_id
   - execution_timeout
+  - kernel_name
   - deletion_policy
   - project
   - dataform_repository_source

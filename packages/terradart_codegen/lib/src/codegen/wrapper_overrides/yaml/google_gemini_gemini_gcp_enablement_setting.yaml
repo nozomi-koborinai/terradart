@@ -13,4 +13,9 @@ paramOrder:
   - web_grounding_type
   - gcs_bucket
   - labels
+  - gemini_enterprise_project
+  - has_custom_instructions
+  - mutations_enabled
+  - release_channel
+  - deletion_policy
   - project

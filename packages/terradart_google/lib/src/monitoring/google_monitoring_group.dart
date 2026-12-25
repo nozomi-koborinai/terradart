@@ -30,6 +30,7 @@ final class GoogleMonitoringGroup extends Resource {
     required TfArg<String> filter,
     TfArg<bool>? isCluster,
     TfArg<String>? parentName,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -42,6 +43,7 @@ final class GoogleMonitoringGroup extends Resource {
            'filter': filter,
            'is_cluster': ?isCluster,
            'parent_name': ?parentName,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

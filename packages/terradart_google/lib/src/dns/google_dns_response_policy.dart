@@ -45,6 +45,7 @@ final class GoogleDnsResponsePolicy extends Resource {
     super.localName, {
     required TfArg<String> responsePolicyName,
     TfArg<String>? description,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     List<DnsResponsePolicyNetworks>? networks,
     List<DnsResponsePolicyGkeClusters>? gkeClusters,
@@ -57,6 +58,7 @@ final class GoogleDnsResponsePolicy extends Resource {
          argMap: {
            'response_policy_name': responsePolicyName,
            'description': ?description,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (networks != null)
              'networks': TfArg.literal([for (final e in networks) e.encode()]),

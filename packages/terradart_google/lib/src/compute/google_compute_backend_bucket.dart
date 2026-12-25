@@ -374,6 +374,7 @@ final class GoogleComputeBackendBucket extends Resource {
     BackendBucketLoadBalancingScheme? loadBalancingScheme,
     ComputeBackendBucketCdnPolicy? cdnPolicy,
     ComputeBackendBucketParams? params,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -393,6 +394,7 @@ final class GoogleComputeBackendBucket extends Resource {
            if (cdnPolicy != null)
              'cdn_policy': TfArg.literal([cdnPolicy.toArgMap()]),
            if (params != null) 'params': TfArg.literal([params.toArgMap()]),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

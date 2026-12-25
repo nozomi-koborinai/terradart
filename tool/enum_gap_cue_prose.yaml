@@ -309,6 +309,9 @@ google_clouddeploy_deploy_policy.selectors.target.id: a resource name, URL or id
 google_cloudfunctions_function.vpc_connector: a resource name, URL or id in one of the listed forms
 google_compute_firewall_policy_rule.match.src_networks: a resource name, URL or id in one of the listed forms
 google_compute_image.source_image: a resource name, URL or id in one of the listed forms
+google_compute_disk.source_disk: a resource name, URL or id in one of the listed forms
+google_compute_disk.source_instant_snapshot: a resource name, URL or id in one of the listed forms
+google_compute_region_disk.source_disk: a resource name, URL or id in one of the listed forms
 google_compute_network_firewall_policy_rule.match.src_networks: a resource name, URL or id in one of the listed forms
 google_compute_region_network_firewall_policy_rule.match.src_networks: a resource name, URL or id in one of the listed forms
 google_dataplex_entry.aspects.aspect_key: a resource name, URL or id in one of the listed forms
@@ -388,6 +391,7 @@ google_artifact_registry_repository.location: a location; the cue points at the 
 google_artifact_registry_rule.location: a location; the cue points at the artifact_registry_locations data source, an open list
 
 google_compute_network_firewall_policy_rule.target_forwarding_rules: forwarding rule URLs; the 'valid values' are example URL forms
+google_compute_region_network_firewall_policy_rule.target_forwarding_rules: forwarding rule URLs; the 'valid values' are example URL forms
 google_compute_region_network_firewall_policy_with_rules.rule.target_forwarding_rules: forwarding rule URLs; the 'valid values' are example URL forms
 
 google_compute_node_group.maintenance_window.start_time: a time with an optional UTC offset that resolves to a 4-hour slot ('13:00-5' is valid), so the literal strings are open

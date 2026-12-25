@@ -8,6 +8,7 @@ deriveOutputGetters: true
 paramOrder:
   - response_policy_name
   - description
+  - deletion_policy
   - project
   - networks
   - gke_clusters

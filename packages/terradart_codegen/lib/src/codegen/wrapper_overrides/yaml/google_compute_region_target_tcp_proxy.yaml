@@ -1,5 +1,6 @@
 outputDir: compute
 deriveClassDoc: true
+deriveEnums: true
 deriveExactlyOne: true
 deriveNestedTypes: true
 deriveOutputGetters: true
@@ -23,6 +24,8 @@ paramOrder:
   - backend_service
   - description
   - name
+  - load_balancing_scheme
+  - deletion_policy
   - project
   - proxy_bind
   - proxy_header

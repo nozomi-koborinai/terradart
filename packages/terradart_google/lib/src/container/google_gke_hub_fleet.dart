@@ -164,6 +164,8 @@ final class GoogleGkeHubFleet extends Resource {
   GoogleGkeHubFleet(
     super.localName, {
     TfArg<String>? displayName,
+    TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     GkeHubFleetDefaultClusterConfig? defaultClusterConfig,
     super.lifecycle,
@@ -174,6 +176,8 @@ final class GoogleGkeHubFleet extends Resource {
          terraformType: tfType,
          argMap: {
            'display_name': ?displayName,
+           'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (defaultClusterConfig != null)
              'default_cluster_config': TfArg.literal([

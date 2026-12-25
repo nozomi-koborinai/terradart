@@ -8,6 +8,20 @@ const Set<String> _googleApigeeDeveloperAppSensitive = <String>{
   'consumer_secret',
 };
 
+/// Apigee Developer App enum for `status`.
+extension type const ApigeeDeveloperAppStatus._(TfArg<String> _)
+    implements TfArg<String> {
+  ApigeeDeveloperAppStatus.variable(String name) : this._(TfArg.variable(name));
+  ApigeeDeveloperAppStatus.expression(String template)
+    : this._(TfArg.expression(template));
+  const ApigeeDeveloperAppStatus.arg(TfArg<String> arg) : this._(arg);
+
+  static const approved = ApigeeDeveloperAppStatus._(TfArgLiteral('approved'));
+  static const revoked = ApigeeDeveloperAppStatus._(TfArgLiteral('revoked'));
+
+  static const List<ApigeeDeveloperAppStatus> values = [approved, revoked];
+}
+
 /// Typed helper for the `attributes` block of
 /// `google_apigee_developer_app` (derived from provider schema).
 @immutable
@@ -51,6 +65,9 @@ final class GoogleApigeeDeveloperApp extends Resource {
     TfArg<String>? consumerKey,
     Sensitive<String>? consumerSecret,
     List<ApigeeDeveloperAppAttributes>? attributes,
+    TfArg<String>? appFamily,
+    ApigeeDeveloperAppStatus? status,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -71,6 +88,9 @@ final class GoogleApigeeDeveloperApp extends Resource {
              'attributes': TfArg.literal([
                for (final e in attributes) e.encode(),
              ]),
+           'app_family': ?appFamily,
+           'status': ?status,
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

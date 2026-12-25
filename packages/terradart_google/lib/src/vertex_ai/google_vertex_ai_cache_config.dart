@@ -10,6 +10,7 @@ final class GoogleVertexAiCacheConfig extends Resource {
   GoogleVertexAiCacheConfig(
     super.localName, {
     required TfArg<bool> disableCache,
+    TfArg<String>? region,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -17,7 +18,11 @@ final class GoogleVertexAiCacheConfig extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'disable_cache': disableCache, 'project': ?project},
+         argMap: {
+           'disable_cache': disableCache,
+           'region': ?region,
+           'project': ?project,
+         },
        );
 
   static const String tfType = 'google_vertex_ai_cache_config';

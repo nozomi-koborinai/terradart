@@ -310,6 +310,7 @@ final class GoogleOracleDatabaseCloudVmCluster extends Resource {
     RefTo<GoogleOracleDatabaseOdbSubnet>? backupOdbSubnet,
     OracleDatabaseCloudVmClusterProperties? properties,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? odbDnsZone,
     OracleDatabaseCloudVmClusterDeletionPolicy? deletionPolicy,
     TfArg<bool>? deletionProtection,
     TfArg<String>? project,
@@ -334,6 +335,7 @@ final class GoogleOracleDatabaseCloudVmCluster extends Resource {
            if (properties != null)
              'properties': TfArg.literal(properties.encode()),
            'labels': ?labels,
+           'odb_dns_zone': ?odbDnsZone,
            'deletion_policy': ?deletionPolicy,
            'deletion_protection': ?deletionProtection,
            'project': ?project,

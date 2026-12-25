@@ -41,5 +41,6 @@ paramOrder:
   - dynamic_tier_options
   - maintenance_policy
   - labels
+  - target_version
   - deletion_policy
   - project

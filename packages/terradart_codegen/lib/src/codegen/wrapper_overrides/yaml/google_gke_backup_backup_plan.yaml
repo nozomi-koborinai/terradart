@@ -105,6 +105,7 @@ paramOrder:
   - backup_config
   - backup_schedule
   - retention_policy
+  - deletion_policy
   - project
 
 extraGetters: |2

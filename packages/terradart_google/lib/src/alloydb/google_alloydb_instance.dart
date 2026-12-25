@@ -363,6 +363,7 @@ final class GoogleAlloydbInstance extends Resource {
     AlloydbInstancePscInstanceConfig? pscInstanceConfig,
     AlloydbInstanceQueryInsightsConfig? queryInsightsConfig,
     AlloydbInstanceReadPoolConfig? readPoolConfig,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -400,6 +401,7 @@ final class GoogleAlloydbInstance extends Resource {
              ),
            if (readPoolConfig != null)
              'read_pool_config': TfArg.literal(readPoolConfig.encode()),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

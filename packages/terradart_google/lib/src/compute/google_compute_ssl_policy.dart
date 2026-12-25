@@ -5,6 +5,33 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `google_compute_ssl_policy`.
 const Set<String> _googleComputeSslPolicySensitive = <String>{};
 
+/// Compute Ssl Policy Post Quantum Key enum for `post_quantum_key_exchange`.
+extension type const ComputeSslPolicyPostQuantumKeyExchange._(TfArg<String> _)
+    implements TfArg<String> {
+  ComputeSslPolicyPostQuantumKeyExchange.variable(String name)
+    : this._(TfArg.variable(name));
+  ComputeSslPolicyPostQuantumKeyExchange.expression(String template)
+    : this._(TfArg.expression(template));
+  const ComputeSslPolicyPostQuantumKeyExchange.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const defaultCase = ComputeSslPolicyPostQuantumKeyExchange._(
+    TfArgLiteral('DEFAULT'),
+  );
+  static const enabled = ComputeSslPolicyPostQuantumKeyExchange._(
+    TfArgLiteral('ENABLED'),
+  );
+  static const deferred = ComputeSslPolicyPostQuantumKeyExchange._(
+    TfArgLiteral('DEFERRED'),
+  );
+
+  static const List<ComputeSslPolicyPostQuantumKeyExchange> values = [
+    defaultCase,
+    enabled,
+    deferred,
+  ];
+}
+
 // Phase 4.5.1: dartTypeOverrides re-enabled. Callers pass enum values
 // directly; TfArg detects `.toTfJson()` getter.
 
@@ -135,6 +162,8 @@ final class GoogleComputeSslPolicy extends Resource {
     SslPolicyProfile? profile,
     SslPolicyMinTlsVersion? minTlsVersion,
     TfArg<List<String>>? customFeatures,
+    ComputeSslPolicyPostQuantumKeyExchange? postQuantumKeyExchange,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -148,6 +177,8 @@ final class GoogleComputeSslPolicy extends Resource {
            'profile': ?profile,
            'min_tls_version': ?minTlsVersion,
            'custom_features': ?customFeatures,
+           'post_quantum_key_exchange': ?postQuantumKeyExchange,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

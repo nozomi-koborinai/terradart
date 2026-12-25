@@ -387,6 +387,7 @@ final class GoogleComputeRegionNetworkEndpointGroup extends Resource {
     RefTo<GoogleComputeNetwork>? network,
     RefTo<GoogleComputeSubnetwork>? subnetwork,
     TfArg<String>? description,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -404,6 +405,7 @@ final class GoogleComputeRegionNetworkEndpointGroup extends Resource {
            'network': ?network?.encodeAs('id'),
            'subnetwork': ?subnetwork?.encodeAs('id'),
            'description': ?description,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

@@ -48,6 +48,7 @@ paramOrder:
   - network_endpoint_type
   - default_port
   - description
+  - deletion_policy
   - project
 
 dartTypeOverrides:

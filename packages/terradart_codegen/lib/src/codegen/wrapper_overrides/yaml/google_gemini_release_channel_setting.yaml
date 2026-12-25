@@ -10,4 +10,5 @@ paramOrder:
   - location
   - release_channel
   - labels
+  - deletion_policy
   - project

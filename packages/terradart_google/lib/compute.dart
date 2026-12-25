@@ -108,6 +108,8 @@ export 'src/compute/google_compute_cross_site_network.dart'
     show GoogleComputeCrossSiteNetwork;
 export 'src/compute/google_compute_disk.dart'
     show
+        ComputeDiskAccessMode,
+        ComputeDiskArchitecture,
         ComputeDiskAsyncPrimaryDisk,
         ComputeDiskEncryptionKey,
         ComputeDiskGuestOsFeature,
@@ -766,6 +768,7 @@ export 'src/compute/google_compute_region_composite_health_check.dart'
     show GoogleComputeRegionCompositeHealthCheck;
 export 'src/compute/google_compute_region_disk.dart'
     show
+        ComputeRegionDiskAccessMode,
         ComputeRegionDiskAsyncPrimaryDisk,
         ComputeRegionDiskEncryptionKey,
         ComputeRegionDiskGuestOsFeature,
@@ -1013,6 +1016,7 @@ export 'src/compute/google_compute_region_ssl_certificate.dart'
         GoogleComputeRegionSslCertificate;
 export 'src/compute/google_compute_region_ssl_policy.dart'
     show
+        ComputeRegionSslPolicyPostQuantumKeyExchange,
         GoogleComputeRegionSslPolicy,
         RegionSslPolicyMinTlsVersion,
         RegionSslPolicyProfile;
@@ -1025,7 +1029,10 @@ export 'src/compute/google_compute_region_target_https_proxy.dart'
         ComputeRegionTargetHttpsProxySslCertificates,
         GoogleComputeRegionTargetHttpsProxy;
 export 'src/compute/google_compute_region_target_tcp_proxy.dart'
-    show GoogleComputeRegionTargetTcpProxy, RegionTargetTcpProxyProxyHeader;
+    show
+        ComputeRegionTargetTcpProxyLoadBalancingScheme,
+        GoogleComputeRegionTargetTcpProxy,
+        RegionTargetTcpProxyProxyHeader;
 export 'src/compute/google_compute_region_url_map.dart'
     show
         ComputeRegionUrlMapAbort,
@@ -1277,7 +1284,9 @@ export 'src/compute/google_compute_service_attachment.dart'
 export 'src/compute/google_compute_shared_vpc_host_project.dart'
     show GoogleComputeSharedVpcHostProject;
 export 'src/compute/google_compute_shared_vpc_service_project.dart'
-    show GoogleComputeSharedVpcServiceProject;
+    show
+        ComputeSharedVpcServiceProjectDeletionPolicy,
+        GoogleComputeSharedVpcServiceProject;
 export 'src/compute/google_compute_snapshot.dart'
     show
         ComputeSnapshotDiskSource,
@@ -1307,7 +1316,11 @@ export 'src/compute/google_compute_ssl_certificate.dart'
         ComputeSslCertificatePrivateKeyWo,
         GoogleComputeSslCertificate;
 export 'src/compute/google_compute_ssl_policy.dart'
-    show GoogleComputeSslPolicy, SslPolicyMinTlsVersion, SslPolicyProfile;
+    show
+        ComputeSslPolicyPostQuantumKeyExchange,
+        GoogleComputeSslPolicy,
+        SslPolicyMinTlsVersion,
+        SslPolicyProfile;
 export 'src/compute/google_compute_storage_pool.dart'
     show
         ComputeStoragePoolCapacityProvisioningType,
@@ -1365,7 +1378,10 @@ export 'src/compute/google_compute_target_pool.dart'
 export 'src/compute/google_compute_target_ssl_proxy.dart'
     show GoogleComputeTargetSslProxy, TargetSslProxyProxyHeader;
 export 'src/compute/google_compute_target_tcp_proxy.dart'
-    show GoogleComputeTargetTcpProxy, TargetTcpProxyProxyHeader;
+    show
+        ComputeTargetTcpProxyLoadBalancingScheme,
+        GoogleComputeTargetTcpProxy,
+        TargetTcpProxyProxyHeader;
 export 'src/compute/google_compute_url_map.dart'
     show
         ComputeUrlMapAbort,

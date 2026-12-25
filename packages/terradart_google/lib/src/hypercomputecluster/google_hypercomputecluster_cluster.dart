@@ -875,6 +875,7 @@ final class GoogleHypercomputeclusterCluster extends Resource {
     HypercomputeclusterClusterOrchestrator? orchestrator,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -900,6 +901,7 @@ final class GoogleHypercomputeclusterCluster extends Resource {
              'orchestrator': TfArg.literal(orchestrator.encode()),
            'description': ?description,
            'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

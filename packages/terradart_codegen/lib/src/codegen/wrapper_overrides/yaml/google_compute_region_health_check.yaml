@@ -65,6 +65,7 @@ paramOrder:
   - unhealthy_threshold
   - protocol
   - log_config
+  - deletion_policy
   - project
 
 argMapOrder:
@@ -76,6 +77,7 @@ argMapOrder:
   - healthy_threshold
   - unhealthy_threshold
   - log_config
+  - deletion_policy
   - project
   - protocol
 

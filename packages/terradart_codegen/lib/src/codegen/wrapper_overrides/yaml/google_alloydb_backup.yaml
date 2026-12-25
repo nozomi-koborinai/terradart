@@ -14,6 +14,7 @@ paramOrder:
   - annotations
   - description
   - display_name
+  - deletion_policy
   - project
   - type
   - encryption_config

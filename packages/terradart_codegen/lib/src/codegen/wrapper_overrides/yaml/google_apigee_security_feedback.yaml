@@ -26,6 +26,7 @@ paramOrder:
   - comment
   - display_name
   - feedback_contexts
+  - deletion_policy
 
 dartTypeOverrides:
   feedback_type: ApigeeSecurityFeedbackType

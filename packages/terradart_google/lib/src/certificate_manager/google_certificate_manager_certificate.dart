@@ -361,6 +361,7 @@ final class GoogleCertificateManagerCertificate extends Resource {
     TfArg<String>? location,
     CertificateManagerCertificateScope? scope,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -375,6 +376,7 @@ final class GoogleCertificateManagerCertificate extends Resource {
            'location': ?location,
            'scope': ?scope,
            'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

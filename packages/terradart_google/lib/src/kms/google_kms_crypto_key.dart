@@ -354,6 +354,7 @@ final class GoogleKmsCryptoKey extends Resource {
     TfArg<bool>? importOnly,
     TfArg<String>? cryptoKeyBackend,
     KmsCryptoKeyVersionTemplate? versionTemplate,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -372,6 +373,7 @@ final class GoogleKmsCryptoKey extends Resource {
            'crypto_key_backend': ?cryptoKeyBackend,
            if (versionTemplate != null)
              'version_template': TfArg.literal([versionTemplate.toArgMap()]),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

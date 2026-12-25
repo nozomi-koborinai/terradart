@@ -51,6 +51,7 @@ paramOrder:
   - renewal_plan
   - edition
   - enforce_single_admin_project_per_org
+  - deletion_policy
   - project
 
 # `capacity_commitment_id` is `optional` in the v7 schema (the provider

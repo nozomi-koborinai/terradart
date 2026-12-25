@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_snapshot.dart' show GoogleComputeSnapshot;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
 /// Sensitive field paths for `google_compute_region_disk`.
@@ -13,6 +14,32 @@ const Set<String> _googleComputeRegionDiskSensitive = <String>{
   'source_image_encryption_key.rsa_encrypted_key',
   'source_snapshot_encryption_key.raw_key',
 };
+
+/// Compute Region Disk Access enum for `access_mode`.
+extension type const ComputeRegionDiskAccessMode._(TfArg<String> _)
+    implements TfArg<String> {
+  ComputeRegionDiskAccessMode.variable(String name)
+    : this._(TfArg.variable(name));
+  ComputeRegionDiskAccessMode.expression(String template)
+    : this._(TfArg.expression(template));
+  const ComputeRegionDiskAccessMode.arg(TfArg<String> arg) : this._(arg);
+
+  static const readOnlyMany = ComputeRegionDiskAccessMode._(
+    TfArgLiteral('READ_ONLY_MANY'),
+  );
+  static const readWriteMany = ComputeRegionDiskAccessMode._(
+    TfArgLiteral('READ_WRITE_MANY'),
+  );
+  static const readWriteSingle = ComputeRegionDiskAccessMode._(
+    TfArgLiteral('READ_WRITE_SINGLE'),
+  );
+
+  static const List<ComputeRegionDiskAccessMode> values = [
+    readOnlyMany,
+    readWriteMany,
+    readWriteSingle,
+  ];
+}
 
 /// `guest_os_features[].type` for regional persistent disks.
 extension type const ComputeRegionDiskGuestOsFeatureType._(TfArg<String> _)
@@ -328,6 +355,16 @@ final class GoogleComputeRegionDisk extends Resource {
     TfArg<Map<String, String>>? labels,
     List<ComputeRegionDiskGuestOsFeature>? guestOsFeatures,
     TfArg<String>? region,
+    ComputeRegionDiskAccessMode? accessMode,
+    TfArg<bool>? createSnapshotBeforeDestroy,
+    TfArg<String>? createSnapshotBeforeDestroyPrefix,
+    TfArg<List<String>>? licenses,
+    TfArg<num>? physicalBlockSizeBytes,
+    TfArg<num>? provisionedIops,
+    TfArg<num>? provisionedThroughput,
+    RefTo<GoogleComputeSnapshot>? snapshot,
+    TfArg<String>? sourceDisk,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     ComputeRegionDiskEncryptionKey? diskEncryptionKey,
     ComputeRegionDiskSourceImageEncryptionKey? sourceImageEncryptionKey,
@@ -352,6 +389,17 @@ final class GoogleComputeRegionDisk extends Resource {
                guestOsFeatures.map((f) => f.toArgMap()).toList(),
              ),
            'region': ?region,
+           'access_mode': ?accessMode,
+           'create_snapshot_before_destroy': ?createSnapshotBeforeDestroy,
+           'create_snapshot_before_destroy_prefix':
+               ?createSnapshotBeforeDestroyPrefix,
+           'licenses': ?licenses,
+           'physical_block_size_bytes': ?physicalBlockSizeBytes,
+           'provisioned_iops': ?provisionedIops,
+           'provisioned_throughput': ?provisionedThroughput,
+           'snapshot': ?snapshot?.encodeAs('self_link'),
+           'source_disk': ?sourceDisk,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (diskEncryptionKey != null)
              'disk_encryption_key': TfArg.literal(diskEncryptionKey.encode()),

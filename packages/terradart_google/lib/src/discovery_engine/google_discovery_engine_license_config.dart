@@ -224,6 +224,7 @@ final class GoogleDiscoveryEngineLicenseConfig extends Resource {
     DiscoveryEngineLicenseConfigEndDate? endDate,
     TfArg<bool>? autoRenew,
     TfArg<bool>? freeTrial,
+    TfArg<String>? lastUserUpdateTime,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -241,6 +242,7 @@ final class GoogleDiscoveryEngineLicenseConfig extends Resource {
            if (endDate != null) 'end_date': TfArg.literal(endDate.encode()),
            'auto_renew': ?autoRenew,
            'free_trial': ?freeTrial,
+           'last_user_update_time': ?lastUserUpdateTime,
            'project': ?project,
          },
        );

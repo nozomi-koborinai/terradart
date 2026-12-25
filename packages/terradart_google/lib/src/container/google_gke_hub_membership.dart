@@ -89,6 +89,7 @@ final class GoogleGkeHubMembership extends Resource {
     TfArg<Map<String, String>>? labels,
     GkeHubMembershipEndpoint? endpoint,
     GkeHubMembershipAuthority? authority,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -103,6 +104,7 @@ final class GoogleGkeHubMembership extends Resource {
            if (endpoint != null) 'endpoint': TfArg.literal(endpoint.encode()),
            if (authority != null)
              'authority': TfArg.literal(authority.encode()),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

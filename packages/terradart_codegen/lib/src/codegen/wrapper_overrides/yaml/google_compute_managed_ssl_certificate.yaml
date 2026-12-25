@@ -52,6 +52,7 @@ paramOrder:
   - managed
   - type
   - description
+  - deletion_policy
   - project
 
 dartTypeOverrides:

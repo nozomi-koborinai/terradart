@@ -127,5 +127,6 @@ paramOrder:
   - external_data_sources
   - mcp_data_sources
   - web_search_config
+  - math_rendering_mode
   - deletion_policy
   - project

@@ -33,6 +33,7 @@ paramOrder:
   - labels
   - notification_config
   - notification_configs
+  - deletion_policy
 
 dartTypeOverrides:
   parser_config.version: HealthcareHl7V2StoreParserConfigVersion

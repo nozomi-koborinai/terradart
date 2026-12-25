@@ -270,6 +270,7 @@ final class GoogleVmwareengineCluster extends Resource {
     List<VmwareengineClusterNodeTypeConfigs>? nodeTypeConfigs,
     VmwareengineClusterAutoscalingSettings? autoscalingSettings,
     List<VmwareengineClusterDatastoreMountConfig>? datastoreMountConfig,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -291,6 +292,7 @@ final class GoogleVmwareengineCluster extends Resource {
              'datastore_mount_config': TfArg.literal([
                for (final e in datastoreMountConfig) e.encode(),
              ]),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

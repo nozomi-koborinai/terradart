@@ -28,6 +28,7 @@ final class GoogleApigeeApi extends Resource {
     required TfArg<String> orgId,
     required TfArg<String> configBundle,
     TfArg<String>? detectMd5hash,
+    TfArg<Map<String, String>>? labels,
     TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
@@ -40,6 +41,7 @@ final class GoogleApigeeApi extends Resource {
            'org_id': orgId,
            'config_bundle': configBundle,
            'detect_md5hash': ?detectMd5hash,
+           'labels': ?labels,
            'deletion_policy': ?deletionPolicy,
          },
        );

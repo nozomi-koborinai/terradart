@@ -11,6 +11,7 @@ deriveOutputGetters: true
 
 paramOrder:
   - capability_config_id
+  - boundaries
   - deletion_policy
   - display_name
   - management_project

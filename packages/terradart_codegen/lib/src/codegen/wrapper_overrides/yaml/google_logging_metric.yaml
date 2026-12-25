@@ -70,6 +70,7 @@ paramOrder:
   - metric_descriptor
   - bucket_options
   - bucket_name
+  - deletion_policy
   - project
 
 prelude: |

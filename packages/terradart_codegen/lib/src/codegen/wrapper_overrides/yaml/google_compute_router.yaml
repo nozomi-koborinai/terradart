@@ -12,6 +12,7 @@ paramOrder:
   - name
   - network
   - region
+  - deletion_policy
   - project
   - description
   - encrypted_interconnect_router

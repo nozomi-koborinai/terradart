@@ -6,6 +6,7 @@ deriveNestedTypes: true
 
 paramOrder:
   - location
+  - deletion_policy
   - project
   - size
   - preferred_tables

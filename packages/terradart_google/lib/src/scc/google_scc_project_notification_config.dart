@@ -39,6 +39,7 @@ final class GoogleSccProjectNotificationConfig extends Resource {
   GoogleSccProjectNotificationConfig(
     super.localName, {
     required TfArg<String> configId,
+    TfArg<bool>? deletionNotificationsEnabled,
     TfArg<String>? deletionPolicy,
     TfArg<String>? description,
     TfArg<String>? project,
@@ -52,6 +53,7 @@ final class GoogleSccProjectNotificationConfig extends Resource {
          terraformType: tfType,
          argMap: {
            'config_id': configId,
+           'deletion_notifications_enabled': ?deletionNotificationsEnabled,
            'deletion_policy': ?deletionPolicy,
            'description': ?description,
            'project': ?project,

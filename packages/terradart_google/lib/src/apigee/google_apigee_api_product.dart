@@ -404,6 +404,7 @@ final class GoogleApigeeApiProduct extends Resource {
     ApigeeApiProductOperationGroup? operationGroup,
     ApigeeApiProductGraphqlOperationGroup? graphqlOperationGroup,
     ApigeeApiProductGrpcOperationGroup? grpcOperationGroup,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -437,6 +438,7 @@ final class GoogleApigeeApiProduct extends Resource {
              ),
            if (grpcOperationGroup != null)
              'grpc_operation_group': TfArg.literal(grpcOperationGroup.encode()),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

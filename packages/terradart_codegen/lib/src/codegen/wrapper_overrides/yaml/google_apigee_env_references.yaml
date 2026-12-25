@@ -20,3 +20,4 @@ paramOrder:
   - refers
   - resource_type
   - description
+  - deletion_policy

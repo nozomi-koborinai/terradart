@@ -33,4 +33,5 @@ paramOrder:
   - binary_authorization
   - description
   - annotations
+  - deletion_policy
   - project

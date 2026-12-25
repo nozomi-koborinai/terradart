@@ -11,6 +11,7 @@ paramOrder:
   - description
   - location
   - parent
+  - deletion_policy
 
 curatedDoc: |-
   /// A filtered view into a log bucket. Pass `bucket` as the bucket id

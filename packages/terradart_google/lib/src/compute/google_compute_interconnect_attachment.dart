@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_address.dart' show GoogleComputeAddress;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../compute/google_compute_router.dart' show GoogleComputeRouter;
 
@@ -346,6 +347,8 @@ final class GoogleComputeInterconnectAttachment extends Resource {
     TfArg<bool>? adminEnabled,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
+    TfArg<List<RefTo<GoogleComputeAddress>>>? ipsecInternalAddresses,
+    TfArg<num>? subnetLength,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     ComputeInterconnectAttachmentL2Forwarding? l2Forwarding,
@@ -379,6 +382,10 @@ final class GoogleComputeInterconnectAttachment extends Resource {
            'admin_enabled': ?adminEnabled,
            'description': ?description,
            'labels': ?labels,
+           'ipsec_internal_addresses': ?ipsecInternalAddresses?.encodeAs(
+             'self_link',
+           ),
+           'subnet_length': ?subnetLength,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (l2Forwarding != null)

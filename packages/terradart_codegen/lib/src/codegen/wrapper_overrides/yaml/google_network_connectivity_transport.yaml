@@ -41,6 +41,9 @@ paramOrder:
   - stack_type
   - mtu_limit
   - labels
+  - auto_accept
+  - hub
+  - psc_routing_enabled
   - deletion_policy
   - project
 

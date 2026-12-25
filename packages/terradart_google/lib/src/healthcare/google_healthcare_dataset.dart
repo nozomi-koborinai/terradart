@@ -32,6 +32,7 @@ final class GoogleHealthcareDataset extends Resource {
     required TfArg<String> name,
     required TfArg<String> location,
     TfArg<String>? timeZone,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     HealthcareDatasetEncryptionSpec? encryptionSpec,
     super.lifecycle,
@@ -44,6 +45,7 @@ final class GoogleHealthcareDataset extends Resource {
            'name': name,
            'location': location,
            'time_zone': ?timeZone,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (encryptionSpec != null)
              'encryption_spec': TfArg.literal(encryptionSpec.encode()),

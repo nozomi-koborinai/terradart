@@ -29,4 +29,5 @@ paramOrder:
   - location
   - description
   - tls_inspection_policy
+  - deletion_policy
   - project

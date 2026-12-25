@@ -22,3 +22,4 @@ paramOrder:
   - org_id
   - description
   - profile_assessment_configs
+  - deletion_policy

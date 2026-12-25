@@ -351,6 +351,7 @@ final class GoogleDialogflowGenerator extends Resource {
     TfArg<String>? publishedModel,
     DialogflowGeneratorInferenceParameter? inferenceParameter,
     TfArg<String>? project,
+    TfArg<List<String>>? tools,
     TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
@@ -368,6 +369,7 @@ final class GoogleDialogflowGenerator extends Resource {
            if (inferenceParameter != null)
              'inference_parameter': TfArg.literal(inferenceParameter.encode()),
            'project': ?project,
+           'tools': ?tools,
            'deletion_policy': ?deletionPolicy,
          },
        );

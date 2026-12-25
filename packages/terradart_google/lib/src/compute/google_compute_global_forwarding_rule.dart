@@ -485,6 +485,8 @@ final class GoogleComputeGlobalForwardingRule extends Resource {
     TfArg<bool>? noAutomateDnsZone,
     TfArg<Map<String, String>>? labels,
     TfArg<String>? description,
+    TfArg<List<String>>? ipAddresses,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -519,6 +521,8 @@ final class GoogleComputeGlobalForwardingRule extends Resource {
            'no_automate_dns_zone': ?noAutomateDnsZone,
            'labels': ?labels,
            'description': ?description,
+           'ip_addresses': ?ipAddresses,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

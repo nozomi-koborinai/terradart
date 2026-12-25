@@ -142,6 +142,7 @@ final class GoogleVertexAiFeaturestore extends Resource {
     VertexAiFeaturestoreEncryptionSpec? encryptionSpec,
     TfArg<Map<String, String>>? labels,
     TfArg<bool>? forceDestroy,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -160,6 +161,7 @@ final class GoogleVertexAiFeaturestore extends Resource {
              'encryption_spec': TfArg.literal(encryptionSpec.encode()),
            'labels': ?labels,
            'force_destroy': ?forceDestroy,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

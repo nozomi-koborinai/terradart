@@ -18,6 +18,7 @@ final class GoogleSqlSslCert extends Resource {
     super.localName, {
     required TfArg<String> commonName,
     required RefTo<GoogleSqlDatabaseInstance> instance,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -28,6 +29,7 @@ final class GoogleSqlSslCert extends Resource {
          argMap: {
            'common_name': commonName,
            'instance': instance.encodeAs('name'),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

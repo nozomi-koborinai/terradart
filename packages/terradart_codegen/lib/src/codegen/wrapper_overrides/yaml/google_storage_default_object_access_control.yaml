@@ -31,4 +31,5 @@ paramOrder:
   - bucket
   - entity
   - role
+  - object
   - deletion_policy

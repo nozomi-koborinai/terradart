@@ -24,6 +24,7 @@ paramOrder:
   - certificate_map
   - description
   - name
+  - deletion_policy
   - project
   - proxy_header
   - ssl_certificates

@@ -296,6 +296,7 @@ final class GoogleComputeSecurityPolicyRule extends Resource {
     TfArg<String>? description,
     TfArg<bool>? preview,
     required TfArg<num> priority,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     required RefTo<GoogleComputeSecurityPolicy> securityPolicy,
     ComputeSecurityPolicyRuleHeaderAction? headerAction,
@@ -314,6 +315,7 @@ final class GoogleComputeSecurityPolicyRule extends Resource {
            'description': ?description,
            'preview': ?preview,
            'priority': priority,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            'security_policy': securityPolicy.encodeAs('name'),
            if (headerAction != null)

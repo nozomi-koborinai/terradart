@@ -9,6 +9,9 @@ paramOrder:
   - link_id
   - description
   - bigquery_dataset
+  - location
+  - parent
+  - deletion_policy
 
 prelude: |
   /// `bigquery_dataset` block — destination dataset for log analytics.

@@ -9,6 +9,7 @@ paramOrder:
   - filter
   - is_cluster
   - parent_name
+  - deletion_policy
   - project
 
 curatedDoc: |-

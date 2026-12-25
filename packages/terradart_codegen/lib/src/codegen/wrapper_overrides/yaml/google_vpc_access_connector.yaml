@@ -16,6 +16,7 @@ paramOrder:
   - max_instances
   - min_throughput
   - max_throughput
+  - deletion_policy
   - project
 
 extraImports:

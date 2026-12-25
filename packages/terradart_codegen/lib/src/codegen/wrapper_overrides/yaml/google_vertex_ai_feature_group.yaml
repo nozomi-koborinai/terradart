@@ -10,4 +10,5 @@ paramOrder:
   - big_query
   - description
   - labels
+  - deletion_policy
   - project

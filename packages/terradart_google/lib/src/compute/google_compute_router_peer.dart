@@ -182,6 +182,9 @@ final class GoogleComputeRouterPeer extends Resource {
     TfArg<List<String>>? exportPolicies,
     TfArg<List<String>>? importPolicies,
     TfArg<String>? routerApplianceInstance,
+    TfArg<num>? customLearnedRoutePriority,
+    TfArg<bool>? zeroAdvertisedRoutePriority,
+    TfArg<bool>? zeroCustomLearnedRoutePriority,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     List<ComputeRouterPeerAdvertisedIpRanges>? advertisedIpRanges,
@@ -215,6 +218,10 @@ final class GoogleComputeRouterPeer extends Resource {
            'export_policies': ?exportPolicies,
            'import_policies': ?importPolicies,
            'router_appliance_instance': ?routerApplianceInstance,
+           'custom_learned_route_priority': ?customLearnedRoutePriority,
+           'zero_advertised_route_priority': ?zeroAdvertisedRoutePriority,
+           'zero_custom_learned_route_priority':
+               ?zeroCustomLearnedRoutePriority,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (advertisedIpRanges != null)

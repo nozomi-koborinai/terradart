@@ -147,6 +147,8 @@ final class GoogleNetworkSecurityTlsInspectionPolicy extends Resource {
     NetworkSecurityTlsInspectionPolicyTlsFeatureProfile? tlsFeatureProfile,
     TfArg<List<String>>? customTlsFeatures,
     TfArg<bool>? excludePublicCaSet,
+    NetworkSecurityTlsInspectionPolicyCertificateIssuanceMode?
+    certificateIssuanceMode,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -165,6 +167,7 @@ final class GoogleNetworkSecurityTlsInspectionPolicy extends Resource {
            'tls_feature_profile': ?tlsFeatureProfile,
            'custom_tls_features': ?customTlsFeatures,
            'exclude_public_ca_set': ?excludePublicCaSet,
+           'certificate_issuance_mode': ?certificateIssuanceMode,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },

@@ -51,6 +51,7 @@ paramOrder:
 - enable_inbound_forwarding
 - enable_logging
 - name
+- deletion_policy
 - project
 - alternative_name_server_config
 - dns64_config

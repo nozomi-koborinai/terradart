@@ -46,5 +46,7 @@ paramOrder:
   - ssl_config
   - traffic_shaping_configs
   - labels
+  - async_operations_enabled
+  - auth_override_enabled
   - deletion_policy
   - project

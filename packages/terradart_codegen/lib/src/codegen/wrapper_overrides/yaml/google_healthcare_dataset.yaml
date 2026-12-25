@@ -8,5 +8,6 @@ paramOrder:
   - name
   - location
   - time_zone
+  - deletion_policy
   - project
   - encryption_spec

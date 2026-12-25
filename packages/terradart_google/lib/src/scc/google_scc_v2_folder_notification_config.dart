@@ -33,6 +33,7 @@ final class GoogleSccV2FolderNotificationConfig extends Resource {
   GoogleSccV2FolderNotificationConfig(
     super.localName, {
     required TfArg<String> configId,
+    TfArg<bool>? deletionNotificationsEnabled,
     TfArg<String>? deletionPolicy,
     TfArg<String>? description,
     required TfArg<String> folder,
@@ -47,6 +48,7 @@ final class GoogleSccV2FolderNotificationConfig extends Resource {
          terraformType: tfType,
          argMap: {
            'config_id': configId,
+           'deletion_notifications_enabled': ?deletionNotificationsEnabled,
            'deletion_policy': ?deletionPolicy,
            'description': ?description,
            'folder': folder,

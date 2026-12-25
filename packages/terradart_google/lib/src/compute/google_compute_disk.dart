@@ -14,6 +14,45 @@ const Set<String> _googleComputeDiskSensitive = <String>{
   'source_snapshot_encryption_key.raw_key',
 };
 
+/// Compute Disk Access enum for `access_mode`.
+extension type const ComputeDiskAccessMode._(TfArg<String> _)
+    implements TfArg<String> {
+  ComputeDiskAccessMode.variable(String name) : this._(TfArg.variable(name));
+  ComputeDiskAccessMode.expression(String template)
+    : this._(TfArg.expression(template));
+  const ComputeDiskAccessMode.arg(TfArg<String> arg) : this._(arg);
+
+  static const readOnlyMany = ComputeDiskAccessMode._(
+    TfArgLiteral('READ_ONLY_MANY'),
+  );
+  static const readWriteMany = ComputeDiskAccessMode._(
+    TfArgLiteral('READ_WRITE_MANY'),
+  );
+  static const readWriteSingle = ComputeDiskAccessMode._(
+    TfArgLiteral('READ_WRITE_SINGLE'),
+  );
+
+  static const List<ComputeDiskAccessMode> values = [
+    readOnlyMany,
+    readWriteMany,
+    readWriteSingle,
+  ];
+}
+
+/// Compute Disk enum for `architecture`.
+extension type const ComputeDiskArchitecture._(TfArg<String> _)
+    implements TfArg<String> {
+  ComputeDiskArchitecture.variable(String name) : this._(TfArg.variable(name));
+  ComputeDiskArchitecture.expression(String template)
+    : this._(TfArg.expression(template));
+  const ComputeDiskArchitecture.arg(TfArg<String> arg) : this._(arg);
+
+  static const arm64 = ComputeDiskArchitecture._(TfArgLiteral('ARM64'));
+  static const x8664 = ComputeDiskArchitecture._(TfArgLiteral('X86_64'));
+
+  static const List<ComputeDiskArchitecture> values = [arm64, x8664];
+}
+
 /// `guest_os_features[].type` for zonal persistent disks.
 extension type const ComputeDiskGuestOsFeatureType._(TfArg<String> _)
     implements TfArg<String> {
@@ -356,6 +395,20 @@ final class GoogleComputeDisk extends Resource {
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
     List<ComputeDiskGuestOsFeature>? guestOsFeatures,
+    ComputeDiskAccessMode? accessMode,
+    ComputeDiskArchitecture? architecture,
+    TfArg<bool>? createSnapshotBeforeDestroy,
+    TfArg<String>? createSnapshotBeforeDestroyPrefix,
+    TfArg<bool>? enableConfidentialCompute,
+    TfArg<List<String>>? licenses,
+    TfArg<num>? physicalBlockSizeBytes,
+    TfArg<num>? provisionedIops,
+    TfArg<num>? provisionedThroughput,
+    TfArg<String>? sourceDisk,
+    TfArg<String>? sourceInstantSnapshot,
+    TfArg<String>? sourceStorageObject,
+    TfArg<String>? storagePool,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     ComputeDiskEncryptionKey? diskEncryptionKey,
     ComputeDiskSourceImageEncryptionKey? sourceImageEncryptionKey,
@@ -381,6 +434,21 @@ final class GoogleComputeDisk extends Resource {
              'guest_os_features': TfArg.literal(
                guestOsFeatures.map((f) => f.toArgMap()).toList(),
              ),
+           'access_mode': ?accessMode,
+           'architecture': ?architecture,
+           'create_snapshot_before_destroy': ?createSnapshotBeforeDestroy,
+           'create_snapshot_before_destroy_prefix':
+               ?createSnapshotBeforeDestroyPrefix,
+           'enable_confidential_compute': ?enableConfidentialCompute,
+           'licenses': ?licenses,
+           'physical_block_size_bytes': ?physicalBlockSizeBytes,
+           'provisioned_iops': ?provisionedIops,
+           'provisioned_throughput': ?provisionedThroughput,
+           'source_disk': ?sourceDisk,
+           'source_instant_snapshot': ?sourceInstantSnapshot,
+           'source_storage_object': ?sourceStorageObject,
+           'storage_pool': ?storagePool,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (diskEncryptionKey != null)
              'disk_encryption_key': TfArg.literal(diskEncryptionKey.encode()),

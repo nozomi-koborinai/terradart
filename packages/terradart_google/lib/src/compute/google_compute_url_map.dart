@@ -2295,6 +2295,7 @@ final class GoogleComputeUrlMap extends Resource {
     List<ComputeUrlMapTest>? test,
     ComputeUrlMapDefaultAction? defaultAction,
     ComputeUrlMapHeaderAction? headerAction,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     ComputeUrlMapDefaultCustomErrorResponsePolicy?
     defaultCustomErrorResponsePolicy,
@@ -2319,6 +2320,7 @@ final class GoogleComputeUrlMap extends Resource {
            ...?defaultAction?.argMap,
            if (headerAction != null)
              'header_action': TfArg.literal(headerAction.encode()),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (defaultCustomErrorResponsePolicy != null)
              'default_custom_error_response_policy': TfArg.literal(

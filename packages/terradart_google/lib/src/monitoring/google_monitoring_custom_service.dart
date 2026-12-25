@@ -42,6 +42,7 @@ final class GoogleMonitoringCustomService extends Resource {
     TfArg<String>? displayName,
     TfArg<Map<String, String>>? userLabels,
     MonitoringCustomServiceTelemetry? telemetry,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -55,6 +56,7 @@ final class GoogleMonitoringCustomService extends Resource {
            'user_labels': ?userLabels,
            if (telemetry != null)
              'telemetry': TfArg.literal(telemetry.encode()),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

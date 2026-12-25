@@ -380,6 +380,7 @@ final class GoogleLustreInstance extends Resource {
     LustreInstanceDynamicTierOptions? dynamicTierOptions,
     LustreInstanceMaintenancePolicy? maintenancePolicy,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? targetVersion,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -406,6 +407,7 @@ final class GoogleLustreInstance extends Resource {
            if (maintenancePolicy != null)
              'maintenance_policy': TfArg.literal(maintenancePolicy.encode()),
            'labels': ?labels,
+           'target_version': ?targetVersion,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },

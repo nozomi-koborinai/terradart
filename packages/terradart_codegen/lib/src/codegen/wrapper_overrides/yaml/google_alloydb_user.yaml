@@ -12,6 +12,8 @@ paramOrder:
   - password
   - password_wo
   - password_wo_version
+  - database_roles
+  - deletion_policy
 
 dartTypeOverrides:
   user_type: AlloydbUserType

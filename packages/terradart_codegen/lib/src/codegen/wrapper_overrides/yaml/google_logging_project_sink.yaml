@@ -33,6 +33,7 @@ paramOrder:
   - custom_writer_identity
   - bigquery_options
   - exclusions
+  - deletion_policy
   - project
 
 prelude: |

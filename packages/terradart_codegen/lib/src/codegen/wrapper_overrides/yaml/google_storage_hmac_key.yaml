@@ -11,6 +11,7 @@ dartTypeOverrides:
 paramOrder:
   - service_account_email
   - state
+  - deletion_policy
   - project
 
 curatedDoc: |-

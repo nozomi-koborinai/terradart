@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
 /// Sensitive field paths for `google_redis_instance`.
 const Set<String> _googleRedisInstanceSensitive = <String>{'auth_string'};
@@ -322,6 +323,15 @@ final class GoogleRedisInstance extends Resource {
     TfArg<bool>? deletionProtection,
     RedisInstanceMaintenancePolicy? maintenancePolicy,
     RedisInstancePersistenceConfig? persistenceConfig,
+    TfArg<String>? alternativeLocationId,
+    RefTo<GoogleKmsCryptoKey>? customerManagedKey,
+    TfArg<String>? locationId,
+    TfArg<String>? maintenanceVersion,
+    TfArg<Map<String, String>>? redisConfigs,
+    TfArg<String>? reservedIpRange,
+    TfArg<String>? secondaryIpRange,
+    TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -351,6 +361,15 @@ final class GoogleRedisInstance extends Resource {
              'persistence_config': TfArg.literal([
                persistenceConfig.toArgMap(),
              ]),
+           'alternative_location_id': ?alternativeLocationId,
+           'customer_managed_key': ?customerManagedKey?.encodeAs('id'),
+           'location_id': ?locationId,
+           'maintenance_version': ?maintenanceVersion,
+           'redis_configs': ?redisConfigs,
+           'reserved_ip_range': ?reservedIpRange,
+           'secondary_ip_range': ?secondaryIpRange,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

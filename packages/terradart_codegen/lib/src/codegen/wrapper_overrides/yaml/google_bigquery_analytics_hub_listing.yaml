@@ -34,6 +34,7 @@ paramOrder:
   - location
   - log_linked_dataset_query_user_email
   - primary_contact
+  - deletion_policy
   - project
   - request_access
   - bigquery_dataset

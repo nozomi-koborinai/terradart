@@ -11,6 +11,8 @@ paramOrder:
   - instance
   - description
   - labels
+  - deletion_policy
+  - project
 
 curatedDoc: |-
   /// Cloud Filestore snapshot — lightweight share snapshot.

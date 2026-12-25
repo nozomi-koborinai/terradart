@@ -67,6 +67,7 @@ final class GoogleSecureSourceManagerHook extends Resource {
     TfArg<bool>? disabled,
     Sensitive<String>? sensitiveQueryString,
     SecureSourceManagerHookPushOption? pushOption,
+    TfArg<bool>? serviceAccountAuth,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -85,6 +86,7 @@ final class GoogleSecureSourceManagerHook extends Resource {
            'sensitive_query_string': ?sensitiveQueryString,
            if (pushOption != null)
              'push_option': TfArg.literal(pushOption.encode()),
+           'service_account_auth': ?serviceAccountAuth,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },

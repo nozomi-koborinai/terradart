@@ -27,6 +27,7 @@ final class GoogleGkeBackupBackupChannel extends Resource {
     required TfArg<String> destinationProject,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -40,6 +41,7 @@ final class GoogleGkeBackupBackupChannel extends Resource {
            'destination_project': destinationProject,
            'description': ?description,
            'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

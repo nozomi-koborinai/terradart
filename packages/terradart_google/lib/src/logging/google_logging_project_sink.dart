@@ -68,6 +68,7 @@ final class GoogleLoggingProjectSink extends Resource {
     TfArg<String>? customWriterIdentity,
     LoggingProjectSinkBigqueryOptions? bigqueryOptions,
     List<LoggingProjectSinkLogSinkExclusion>? exclusions,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -89,6 +90,7 @@ final class GoogleLoggingProjectSink extends Resource {
              'exclusions': TfArg.literal(
                exclusions.map((e) => e.toArgMap()).toList(),
              ),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

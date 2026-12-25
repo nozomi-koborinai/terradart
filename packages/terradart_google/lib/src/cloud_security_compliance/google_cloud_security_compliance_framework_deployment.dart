@@ -421,6 +421,7 @@ final class CloudSecurityComplianceFrameworkDeploymentProjectCreationConfig {
 final class GoogleCloudSecurityComplianceFrameworkDeployment extends Resource {
   GoogleCloudSecurityComplianceFrameworkDeployment(
     super.localName, {
+    @Deprecated('Use `parent` instead.') TfArg<String>? organization,
     TfArg<String>? deletionPolicy,
     TfArg<String>? description,
     required TfArg<String> frameworkDeploymentId,
@@ -440,6 +441,7 @@ final class GoogleCloudSecurityComplianceFrameworkDeployment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
+           'organization': ?organization,
            'deletion_policy': ?deletionPolicy,
            'description': ?description,
            'framework_deployment_id': frameworkDeploymentId,

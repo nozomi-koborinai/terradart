@@ -52,5 +52,10 @@ paramOrder:
   - disabled
   - enable_logging
   - target_service_accounts
+  - security_profile_group
+  - target_forwarding_rules
+  - target_type
+  - tls_inspect
+  - deletion_policy
   - project
   - target_secure_tags

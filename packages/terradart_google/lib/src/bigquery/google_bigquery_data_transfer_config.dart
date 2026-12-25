@@ -318,6 +318,7 @@ final class GoogleBigqueryDataTransferConfig extends Resource {
     BigqueryDataTransferConfigSensitiveParams? sensitiveParams,
     BigqueryDataTransferConfigEncryptionConfiguration? encryptionConfiguration,
     TfArg<num>? dataRefreshWindowDays,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -350,6 +351,7 @@ final class GoogleBigqueryDataTransferConfig extends Resource {
                encryptionConfiguration.encode(),
              ),
            'data_refresh_window_days': ?dataRefreshWindowDays,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

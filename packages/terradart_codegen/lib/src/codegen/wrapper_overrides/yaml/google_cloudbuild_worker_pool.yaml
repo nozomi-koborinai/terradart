@@ -61,6 +61,7 @@ paramOrder:
   - worker_config
   - network_config
   - private_service_connect
+  - deletion_policy
   - project
 
 deriveNestedTypes: true

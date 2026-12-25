@@ -74,6 +74,7 @@ paramOrder:
   - arguments
   - remote_function_options
   - spark_options
+  - deletion_policy
   - project
 
 extraImports:

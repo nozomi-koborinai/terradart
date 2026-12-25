@@ -10,3 +10,4 @@ paramOrder:
   - default_consent_ttl
   - enable_consent_create_on_update
   - labels
+  - deletion_policy

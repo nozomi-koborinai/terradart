@@ -17,6 +17,7 @@ paramOrder:
   - matcher
   - description
   - labels
+  - deletion_policy
   - project
 
 # `match` carries a dynamic argMap key (`match.blockKey`), so it is emitted
@@ -29,6 +30,7 @@ argMapOrder:
   - labels
   - hostname
   - matcher
+  - deletion_policy
   - project
 
 curatedDoc: |-

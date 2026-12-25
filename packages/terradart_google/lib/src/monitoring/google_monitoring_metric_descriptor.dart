@@ -241,6 +241,7 @@ final class GoogleMonitoringMetricDescriptor extends Resource {
     List<MonitoringMetricDescriptorLabel>? labels,
     MonitoringMetricDescriptorMetadata? metadata,
     MonitoringMetricLaunchStage? launchStage,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -260,6 +261,7 @@ final class GoogleMonitoringMetricDescriptor extends Resource {
            if (metadata != null)
              'metadata': TfArg.literal([metadata.toArgMap()]),
            'launch_stage': ?launchStage,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

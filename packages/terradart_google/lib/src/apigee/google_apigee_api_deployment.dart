@@ -29,6 +29,7 @@ final class GoogleApigeeApiDeployment extends Resource {
     required TfArg<String> proxyId,
     required TfArg<String> revision,
     RefTo<GoogleServiceAccount>? serviceAccount,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -41,6 +42,7 @@ final class GoogleApigeeApiDeployment extends Resource {
            'proxy_id': proxyId,
            'revision': revision,
            'service_account': ?serviceAccount?.encodeAs('email'),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

@@ -82,6 +82,7 @@ final class GoogleAlloydbBackup extends Resource {
     TfArg<Map<String, String>>? annotations,
     TfArg<String>? description,
     TfArg<String>? displayName,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     AlloydbBackupType? type,
     AlloydbBackupEncryptionConfig? encryptionConfig,
@@ -99,6 +100,7 @@ final class GoogleAlloydbBackup extends Resource {
            'annotations': ?annotations,
            'description': ?description,
            'display_name': ?displayName,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            'type': ?type,
            if (encryptionConfig != null)

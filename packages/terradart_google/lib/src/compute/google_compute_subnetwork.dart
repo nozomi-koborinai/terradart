@@ -401,6 +401,7 @@ final class GoogleComputeSubnetwork extends Resource {
     TfArg<bool>? allowSubnetCidrRoutesOverlap,
     TfArg<String>? description,
     ComputeSubnetworkParams? params,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -434,6 +435,7 @@ final class GoogleComputeSubnetwork extends Resource {
            'allow_subnet_cidr_routes_overlap': ?allowSubnetCidrRoutesOverlap,
            'description': ?description,
            if (params != null) 'params': TfArg.literal(params.encode()),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

@@ -44,6 +44,7 @@ paramOrder:
   - import_only
   - crypto_key_backend
   - version_template
+  - deletion_policy
 
 deriveNestedTypes: true
 deriveOutputGetters: true

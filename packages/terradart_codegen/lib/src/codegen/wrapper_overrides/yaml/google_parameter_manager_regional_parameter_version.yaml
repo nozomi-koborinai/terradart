@@ -9,4 +9,5 @@ paramOrder:
   - parameter_version_id
   - parameter_data
   - disabled
+  - data_crc32c
   - deletion_policy

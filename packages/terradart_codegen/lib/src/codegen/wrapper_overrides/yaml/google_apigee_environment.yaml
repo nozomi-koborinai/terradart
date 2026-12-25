@@ -27,4 +27,7 @@ paramOrder:
   - node_config
   - properties
   - client_ip_resolution_config
+  - api_proxy_type
+  - deployment_type
+  - type
   - deletion_policy

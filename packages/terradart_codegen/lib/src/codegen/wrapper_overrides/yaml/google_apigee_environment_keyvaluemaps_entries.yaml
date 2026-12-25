@@ -19,3 +19,4 @@ paramOrder:
   - name
   - env_keyvaluemap_id
   - value
+  - deletion_policy

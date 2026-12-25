@@ -81,5 +81,6 @@ paramOrder:
   - response_policy
   - rule_name
   - dns_name
+  - deletion_policy
   - project
   - local_data

@@ -24,6 +24,7 @@ paramOrder:
   - psc_instance_config
   - query_insights_config
   - read_pool_config
+  - deletion_policy
 
 dartTypeOverrides:
   instance_type: AlloydbInstanceType

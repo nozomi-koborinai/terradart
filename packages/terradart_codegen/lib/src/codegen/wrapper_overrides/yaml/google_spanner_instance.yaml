@@ -20,6 +20,7 @@ paramOrder:
   - force_destroy
   - instance_type
   - name
+  - deletion_policy
   - project
   - autoscaling_config
 

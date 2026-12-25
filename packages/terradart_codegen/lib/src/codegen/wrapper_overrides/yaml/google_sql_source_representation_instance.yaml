@@ -15,6 +15,7 @@ paramOrder:
   - name
   - password
   - port
+  - deletion_policy
   - project
   - region
   - username

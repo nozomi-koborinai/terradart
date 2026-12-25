@@ -50,6 +50,9 @@ final class GoogleLoggingLinkedDataset extends Resource {
     required TfArg<String> linkId,
     TfArg<String>? description,
     LoggingLinkedDatasetBigqueryDataset? bigqueryDataset,
+    TfArg<String>? location,
+    TfArg<String>? parent,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -62,6 +65,9 @@ final class GoogleLoggingLinkedDataset extends Resource {
            'description': ?description,
            if (bigqueryDataset != null)
              'bigquery_dataset': TfArg.literal([bigqueryDataset.toArgMap()]),
+           'location': ?location,
+           'parent': ?parent,
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

@@ -31,6 +31,7 @@ paramOrder:
   - aliases_json
   - data_access_scopes_json
   - deletion_protection
+  - parallel_instance
   - deletion_policy
   - project
   - base64_image

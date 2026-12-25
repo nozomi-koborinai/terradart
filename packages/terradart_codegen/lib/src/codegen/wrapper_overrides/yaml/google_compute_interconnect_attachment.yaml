@@ -36,6 +36,8 @@ paramOrder:
   - admin_enabled
   - description
   - labels
+  - ipsec_internal_addresses
+  - subnet_length
   - deletion_policy
   - project
   - l2_forwarding

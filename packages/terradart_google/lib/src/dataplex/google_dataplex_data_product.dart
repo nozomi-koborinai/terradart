@@ -101,6 +101,7 @@ final class GoogleDataplexDataProduct extends Resource {
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
     DataplexDataProductAccessApprovalConfig? accessApprovalConfig,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     TfArg<String>? icon,
     List<DataplexDataProductAccessGroups>? accessGroups,
@@ -121,6 +122,7 @@ final class GoogleDataplexDataProduct extends Resource {
              'access_approval_config': TfArg.literal(
                accessApprovalConfig.encode(),
              ),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            'icon': ?icon,
            if (accessGroups != null)

@@ -3,7 +3,7 @@
 # `dart tool/wrap_lanes.dart --gate wrap` fails on a file that no
 # longer matches; `--gate regen` writes it again from upstream.
 files:
-  discovery/roots.yaml: "27545a1b4e9d4fdb"
+  discovery/roots.yaml: "0e5920ac58f80c2b"
   mm/google_access_context_manager_access_level.yaml: "ef3507ce34157f63"
   mm/google_access_context_manager_access_level_condition.yaml: "e1cfd04eb3541b33"
   mm/google_access_context_manager_access_levels.yaml: "fdb88b57c2cf7a21"

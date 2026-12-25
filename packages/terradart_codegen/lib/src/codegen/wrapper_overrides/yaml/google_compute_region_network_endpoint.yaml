@@ -10,6 +10,7 @@ paramOrder:
   - instance
   - ip_address
   - port
+  - deletion_policy
   - project
   - region
   - region_network_endpoint_group

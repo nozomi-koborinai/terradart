@@ -73,6 +73,7 @@ final class GoogleEventarcMessageBus extends Resource {
     TfArg<Map<String, String>>? labels,
     required TfArg<String> location,
     required TfArg<String> messageBusId,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     EventarcMessageBusLoggingConfig? loggingConfig,
     super.lifecycle,
@@ -88,6 +89,7 @@ final class GoogleEventarcMessageBus extends Resource {
            'labels': ?labels,
            'location': location,
            'message_bus_id': messageBusId,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (loggingConfig != null)
              'logging_config': TfArg.literal([loggingConfig.encode()]),

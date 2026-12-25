@@ -37,6 +37,7 @@ paramOrder:
   - disks
   - server_binding
   - description
+  - deletion_policy
   - project
 
 extraGetters: |2

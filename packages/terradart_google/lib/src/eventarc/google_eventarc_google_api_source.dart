@@ -136,6 +136,7 @@ final class GoogleEventarcGoogleApiSource extends Resource {
     required TfArg<String> googleApiSourceId,
     TfArg<Map<String, String>>? labels,
     required TfArg<String> location,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     EventarcMessageBusLoggingConfig? loggingConfig,
     EventarcGoogleApiSourceSubscriptions? subscriptions,
@@ -153,6 +154,7 @@ final class GoogleEventarcGoogleApiSource extends Resource {
            'google_api_source_id': googleApiSourceId,
            'labels': ?labels,
            'location': location,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (loggingConfig != null)
              'logging_config': TfArg.literal([loggingConfig.encode()]),

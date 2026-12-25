@@ -16,3 +16,5 @@ paramOrder:
   - role
   - members
   - condition
+  - location
+  - project

@@ -67,6 +67,7 @@ final class GoogleApigeeSecurityProfileV2 extends Resource {
     TfArg<String>? description,
     required List<ApigeeSecurityProfileV2ProfileAssessmentConfigs>
     profileAssessmentConfigs,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -80,6 +81,7 @@ final class GoogleApigeeSecurityProfileV2 extends Resource {
            'profile_assessment_configs': TfArg.literal([
              for (final e in profileAssessmentConfigs) e.encode(),
            ]),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

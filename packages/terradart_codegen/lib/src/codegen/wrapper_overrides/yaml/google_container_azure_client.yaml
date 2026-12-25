@@ -20,4 +20,5 @@ paramOrder:
   - location
   - application_id
   - tenant_id
+  - deletion_policy
   - project

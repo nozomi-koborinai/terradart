@@ -30,5 +30,6 @@ paramOrder:
   - description
   - metadata_template
   - data_classification
+  - labels
   - deletion_policy
   - project

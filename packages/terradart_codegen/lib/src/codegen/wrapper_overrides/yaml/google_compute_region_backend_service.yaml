@@ -25,8 +25,8 @@ curatedDoc: |-
   /// affinity for Internal Passthrough NLBs). It does *not* support the
   /// global-only blocks `locality_lb_policies`, `security_settings`, or
   /// `max_stream_duration`, nor the global-only `compression_mode`,
-  /// `custom_request_headers`, `custom_response_headers`,
-  /// `edge_security_policy`, or `service_lb_policy` attributes.
+  /// `custom_request_headers`, `custom_response_headers`, or
+  /// `edge_security_policy` attributes.
   ///
   /// Required identity:
   /// - [localName]: Terraform local name (the address segment after
@@ -48,6 +48,9 @@ curatedDoc: |-
   ///   support is restricted to certain `load_balancing_scheme` values
   ///   (notably the regional managed schemes); the API rejects
   ///   incompatible combinations at apply time.
+  /// - [serviceLbPolicy]: a `google_network_services_service_lb_policies` in
+  ///   the same region. Only settable when [loadBalancingScheme] is
+  ///   `EXTERNAL_MANAGED`, `INTERNAL_MANAGED`, or `INTERNAL_SELF_MANAGED`.
   /// - [ComputeRegionBackendServiceBackend.group]: self-link of an instance
   ///   group, regional MIG, or `region_network_endpoint_group`. All
   ///   backends in one service must share a kind (no mixing instance
@@ -142,6 +145,8 @@ paramOrder:
   - network_pass_through_lb_traffic_policy
   - tls_settings
   - params
+  - service_lb_policy
+  - deletion_policy
   - project
 
 extraImports:

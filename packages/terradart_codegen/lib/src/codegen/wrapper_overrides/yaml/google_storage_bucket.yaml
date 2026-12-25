@@ -42,6 +42,7 @@ paramOrder:
   - hierarchical_namespace
   - ip_filter
   - soft_delete_policy
+  - deletion_policy
   - project
 
 dartTypeOverrides:

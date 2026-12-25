@@ -41,6 +41,7 @@ paramOrder:
   - remote_uri
   - location
   - annotations
+  - deletion_policy
   - project
 
 deriveOutputGetters: true

@@ -62,6 +62,9 @@ final class GoogleCertificateManagerDnsAuthorization extends Resource {
     TfArg<String>? description,
     TfArg<String>? location,
     TfArg<Map<String, String>>? labels,
+    CertificateManagerDnsAuthorizationType? type,
+    TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -74,6 +77,9 @@ final class GoogleCertificateManagerDnsAuthorization extends Resource {
            'description': ?description,
            'location': ?location,
            'labels': ?labels,
+           'type': ?type,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

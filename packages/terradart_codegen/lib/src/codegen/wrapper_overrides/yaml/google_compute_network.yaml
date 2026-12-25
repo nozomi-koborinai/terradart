@@ -38,6 +38,7 @@ paramOrder:
   - bgp_inter_region_cost
   - internal_ipv6_range
   - params
+  - deletion_policy
   - project
 
 dartTypeOverrides:

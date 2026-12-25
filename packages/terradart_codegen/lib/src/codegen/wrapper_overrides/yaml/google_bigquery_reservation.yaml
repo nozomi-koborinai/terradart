@@ -54,6 +54,8 @@ paramOrder:
   - reservation_group
   - autoscale
   - scheduling_policy
+  - labels
+  - deletion_policy
   - project
 
 dartTypeOverrides:

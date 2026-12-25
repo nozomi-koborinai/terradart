@@ -7,6 +7,7 @@ deriveOutputGetters: true
 paramOrder:
   - metrics_scope
   - name
+  - deletion_policy
 
 curatedDoc: |-
   /// Adds a project to a metrics scope (multi-project observability).

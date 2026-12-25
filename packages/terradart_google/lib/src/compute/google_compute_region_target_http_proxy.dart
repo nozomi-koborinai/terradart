@@ -66,6 +66,7 @@ final class GoogleComputeRegionTargetHttpProxy extends Resource {
     required TfArg<String> region,
     TfArg<num>? httpKeepAliveTimeoutSec,
     TfArg<String>? description,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -79,6 +80,7 @@ final class GoogleComputeRegionTargetHttpProxy extends Resource {
            'region': region,
            'http_keep_alive_timeout_sec': ?httpKeepAliveTimeoutSec,
            'description': ?description,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

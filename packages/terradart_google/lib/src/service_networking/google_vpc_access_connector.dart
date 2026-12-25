@@ -215,6 +215,7 @@ final class GoogleVpcAccessConnector extends Resource {
     TfArg<String>? machineType,
     VpcAccessConnectorMinCapacity? minCapacity,
     VpcAccessConnectorMaxCapacity? maxCapacity,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -231,6 +232,7 @@ final class GoogleVpcAccessConnector extends Resource {
            'machine_type': ?machineType,
            ...?minCapacity?.argMap,
            ...?maxCapacity?.argMap,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

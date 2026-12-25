@@ -33,6 +33,8 @@ paramOrder:
   - assignee
   - job_type
   - location
+  - principal
+  - deletion_policy
   - project
   - reservation
   - scheduling_policy

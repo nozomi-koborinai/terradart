@@ -42,6 +42,7 @@ final class GoogleHealthcareDicomStore extends Resource {
     required RefTo<GoogleHealthcareDataset> dataset,
     TfArg<Map<String, String>>? labels,
     HealthcareDicomStoreNotificationConfig? notificationConfig,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -54,6 +55,7 @@ final class GoogleHealthcareDicomStore extends Resource {
            'labels': ?labels,
            if (notificationConfig != null)
              'notification_config': TfArg.literal(notificationConfig.encode()),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

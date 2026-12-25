@@ -16,6 +16,7 @@ final class GoogleGeminiLoggingSetting extends Resource {
     TfArg<bool>? logMetadata,
     TfArg<bool>? logPromptsAndResponses,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -29,6 +30,7 @@ final class GoogleGeminiLoggingSetting extends Resource {
            'log_metadata': ?logMetadata,
            'log_prompts_and_responses': ?logPromptsAndResponses,
            'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

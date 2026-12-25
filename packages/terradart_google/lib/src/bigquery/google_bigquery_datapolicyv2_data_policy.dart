@@ -171,6 +171,7 @@ final class GoogleBigqueryDatapolicyv2DataPolicy extends Resource {
     TfArg<List<String>>? grantees,
     BigqueryDatapolicyv2DataPolicyDataMaskingPolicy? dataMaskingPolicy,
     BigqueryDatapolicyv2DataPolicyDataGovernanceTag? dataGovernanceTag,
+    TfArg<String>? etag,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -188,6 +189,7 @@ final class GoogleBigqueryDatapolicyv2DataPolicy extends Resource {
              'data_masking_policy': TfArg.literal([dataMaskingPolicy.encode()]),
            if (dataGovernanceTag != null)
              'data_governance_tag': TfArg.literal([dataGovernanceTag.encode()]),
+           'etag': ?etag,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },

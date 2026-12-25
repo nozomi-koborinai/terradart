@@ -18,13 +18,20 @@ final class GooglePrivatecaCaPoolIamPolicy extends Resource {
     super.localName, {
     required RefTo<GooglePrivatecaCaPool> caPool,
     required TfArg<String> policyData,
+    TfArg<String>? location,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'ca_pool': caPool.encodeAs('id'), 'policy_data': policyData},
+         argMap: {
+           'ca_pool': caPool.encodeAs('id'),
+           'policy_data': policyData,
+           'location': ?location,
+           'project': ?project,
+         },
        );
 
   static const String tfType = 'google_privateca_ca_pool_iam_policy';

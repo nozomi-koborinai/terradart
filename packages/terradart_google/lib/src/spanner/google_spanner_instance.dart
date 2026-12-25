@@ -363,6 +363,7 @@ final class GoogleSpannerInstance extends Resource {
     TfArg<bool>? forceDestroy,
     SpannerInstanceType? instanceType,
     TfArg<String>? name,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -380,6 +381,7 @@ final class GoogleSpannerInstance extends Resource {
            'force_destroy': ?forceDestroy,
            'instance_type': ?instanceType,
            'name': ?name,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

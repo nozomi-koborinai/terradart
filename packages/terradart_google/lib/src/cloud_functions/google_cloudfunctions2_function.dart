@@ -661,6 +661,7 @@ final class GoogleCloudfunctions2Function extends Resource {
     Cloudfunctions2FunctionEventTrigger? eventTrigger,
     TfArg<Map<String, String>>? labels,
     RefTo<GoogleKmsCryptoKey>? kmsKeyName,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -680,6 +681,7 @@ final class GoogleCloudfunctions2Function extends Resource {
              'event_trigger': TfArg.literal(eventTrigger.encode()),
            'labels': ?labels,
            'kms_key_name': ?kmsKeyName?.encodeAs('id'),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

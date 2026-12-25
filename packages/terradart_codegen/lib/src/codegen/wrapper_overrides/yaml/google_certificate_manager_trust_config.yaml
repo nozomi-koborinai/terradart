@@ -12,6 +12,8 @@ paramOrder:
   - allowlisted_certificates
   - description
   - labels
+  - deletion_policy
+  - project
 
 curatedDoc: |-
   /// Trust configuration for Certificate Manager mTLS and custom trust stores.

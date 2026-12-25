@@ -1,6 +1,7 @@
 outputDir: compute
 
 deriveClassDoc: true
+deriveEnums: true
 deriveExactlyOne: true
 deriveNestedTypes: true
 deriveOutputGetters: true
@@ -75,6 +76,8 @@ paramOrder:
   - profile
   - min_tls_version
   - custom_features
+  - post_quantum_key_exchange
+  - deletion_policy
   - project
 
 dartTypeOverrides:

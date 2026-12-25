@@ -147,6 +147,7 @@ final class GoogleBigqueryDatapolicyDataPolicy extends Resource {
     required BigqueryDatapolicyDataPolicyType dataPolicyType,
     required TfArg<String> location,
     required TfArg<String> policyTag,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     BigqueryDatapolicyDataPolicyDataMaskingPolicy? dataMaskingPolicy,
     super.lifecycle,
@@ -160,6 +161,7 @@ final class GoogleBigqueryDatapolicyDataPolicy extends Resource {
            'data_policy_type': dataPolicyType,
            'location': location,
            'policy_tag': policyTag,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (dataMaskingPolicy != null)
              'data_masking_policy': TfArg.literal(dataMaskingPolicy.encode()),

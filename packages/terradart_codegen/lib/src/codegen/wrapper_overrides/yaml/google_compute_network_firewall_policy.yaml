@@ -9,4 +9,5 @@ paramOrder:
   - name
   - description
   - policy_type
+  - deletion_policy
   - project

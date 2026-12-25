@@ -1,4 +1,8 @@
 outputDir: compute
+enumValues:
+  deletion_policy:
+    - ABANDON
+deriveEnums: true
 deriveClassDoc: true
 deriveNestedTypes: true
 deriveExactlyOne: true
@@ -7,3 +11,4 @@ deriveOutputGetters: true
 paramOrder:
   - host_project
   - service_project
+  - deletion_policy

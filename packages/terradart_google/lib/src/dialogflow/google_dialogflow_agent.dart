@@ -99,6 +99,7 @@ final class GoogleDialogflowAgent extends Resource {
     DialogflowAgentApiVersion? apiVersion,
     DialogflowAgentTier? tier,
     TfArg<List<String>>? supportedLanguageCodes,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -118,6 +119,7 @@ final class GoogleDialogflowAgent extends Resource {
            'api_version': ?apiVersion,
            'tier': ?tier,
            'supported_language_codes': ?supportedLanguageCodes,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

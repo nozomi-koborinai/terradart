@@ -98,6 +98,7 @@ final class GoogleVmwareengineExternalAccessRule extends Resource {
     required List<VmwareengineExternalAccessRuleDestinationIpRanges>
     destinationIpRanges,
     TfArg<String>? description,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -119,6 +120,7 @@ final class GoogleVmwareengineExternalAccessRule extends Resource {
              for (final e in destinationIpRanges) e.encode(),
            ]),
            'description': ?description,
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

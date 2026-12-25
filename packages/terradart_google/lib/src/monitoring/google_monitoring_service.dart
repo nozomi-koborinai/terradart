@@ -106,6 +106,7 @@ final class GoogleMonitoringService extends Resource {
     TfArg<String>? displayName,
     MonitoringServiceBasicService? basicService,
     TfArg<Map<String, String>>? userLabels,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -119,6 +120,7 @@ final class GoogleMonitoringService extends Resource {
            if (basicService != null)
              'basic_service': TfArg.literal([basicService.toArgMap()]),
            'user_labels': ?userLabels,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

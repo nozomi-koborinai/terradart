@@ -599,6 +599,7 @@ final class GoogleComputeHealthCheck extends Resource {
     TfArg<List<String>>? sourceRegions,
     required ComputeHealthCheckProtocol protocol,
     ComputeHealthCheckLogConfig? logConfig,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -616,6 +617,7 @@ final class GoogleComputeHealthCheck extends Resource {
            'source_regions': ?sourceRegions,
            if (logConfig != null)
              'log_config': TfArg.literal([logConfig.toArgMap()]),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            protocol.blockKey: TfArg.literal(protocol.encode()),
          },

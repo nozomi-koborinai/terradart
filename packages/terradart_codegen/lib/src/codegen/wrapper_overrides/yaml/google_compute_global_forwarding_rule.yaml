@@ -108,6 +108,8 @@ paramOrder:
   - no_automate_dns_zone
   - labels
   - description
+  - ip_addresses
+  - deletion_policy
   - project
 
 extraImports:

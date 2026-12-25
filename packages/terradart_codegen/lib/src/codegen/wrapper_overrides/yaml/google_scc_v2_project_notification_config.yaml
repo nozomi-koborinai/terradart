@@ -50,5 +50,6 @@ paramOrder:
   - streaming_config
   - description
   - location
+  - deletion_notifications_enabled
   - deletion_policy
   - project

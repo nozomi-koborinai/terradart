@@ -34,4 +34,5 @@ curatedDoc: |-
 paramOrder:
   - name
   - database
+  - deletion_policy
   - project

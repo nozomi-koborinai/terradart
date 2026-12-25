@@ -103,6 +103,7 @@ paramOrder:
   - target
   - autoscaling_policy
   - description
+  - deletion_policy
   - project
 
 extraImports:

@@ -59,5 +59,6 @@ paramOrder:
   - broker_capacity_config
   - rebalance_config
   - tls_config
+  - kafka_version
   - deletion_policy
   - project

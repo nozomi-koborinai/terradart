@@ -473,6 +473,7 @@ final class GoogleComputeAutoscaler extends Resource {
     required RefTo<GoogleComputeInstanceGroupManager> target,
     required ComputeAutoscalerAutoscalingPolicy autoscalingPolicy,
     TfArg<String>? description,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -486,6 +487,7 @@ final class GoogleComputeAutoscaler extends Resource {
            'target': target.encodeAs('self_link'),
            'autoscaling_policy': TfArg.literal([autoscalingPolicy.toArgMap()]),
            'description': ?description,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

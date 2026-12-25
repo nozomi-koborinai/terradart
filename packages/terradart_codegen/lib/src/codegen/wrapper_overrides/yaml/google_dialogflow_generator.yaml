@@ -55,6 +55,7 @@ paramOrder:
   - published_model
   - inference_parameter
   - project
+  - tools
   - deletion_policy
 
 dartTypeOverrides:

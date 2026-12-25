@@ -53,6 +53,7 @@ final class GoogleComputeTargetHttpProxy extends Resource {
     TfArg<bool>? proxyBind,
     TfArg<num>? httpKeepAliveTimeoutSec,
     TfArg<String>? description,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -66,6 +67,7 @@ final class GoogleComputeTargetHttpProxy extends Resource {
            'proxy_bind': ?proxyBind,
            'http_keep_alive_timeout_sec': ?httpKeepAliveTimeoutSec,
            'description': ?description,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

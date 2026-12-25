@@ -57,6 +57,7 @@ paramOrder:
   - database
   - retention
   - recurrence
+  - deletion_policy
   - project
 
 # argMap places `recurrence` at the end because its key is dynamic
@@ -64,6 +65,7 @@ paramOrder:
 argMapOrder:
   - database
   - retention
+  - deletion_policy
   - project
   - recurrence
 

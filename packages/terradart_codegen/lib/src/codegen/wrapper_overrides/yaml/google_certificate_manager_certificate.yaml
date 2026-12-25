@@ -18,6 +18,7 @@ paramOrder:
   - location
   - scope
   - labels
+  - deletion_policy
   - project
 
 dartTypeOverrides:

@@ -22,6 +22,7 @@ paramOrder:
   - backend_metastores
   - labels
   - deletion_protection
+  - tags
   - deletion_policy
   - project
 

@@ -13,4 +13,5 @@ paramOrder:
   - region
   - description
   - policy_type
+  - deletion_policy
   - project

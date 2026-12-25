@@ -19,6 +19,7 @@ paramOrder:
   - display_name
   - properties
   - labels
+  - gcp_oracle_zone
   - deletion_policy
   - deletion_protection
   - project

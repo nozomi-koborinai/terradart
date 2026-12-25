@@ -24,6 +24,7 @@ paramOrder:
   - backup_odb_subnet
   - properties
   - labels
+  - odb_dns_zone
   - deletion_policy
   - deletion_protection
   - project

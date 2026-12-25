@@ -35,5 +35,6 @@ paramOrder:
   - dense_scann
   - dedicated_infrastructure
   - labels
+  - skip_wait
   - deletion_policy
   - project

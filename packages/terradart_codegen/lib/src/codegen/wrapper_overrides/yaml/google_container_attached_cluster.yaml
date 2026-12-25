@@ -39,4 +39,5 @@ paramOrder:
   - security_posture_config
   - description
   - annotations
+  - deletion_policy
   - project

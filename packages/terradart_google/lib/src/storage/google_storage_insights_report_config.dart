@@ -300,6 +300,7 @@ final class GoogleStorageInsightsReportConfig extends Resource {
     StorageInsightsReportConfigObjectMetadataReportOptions?
     objectMetadataReportOptions,
     TfArg<bool>? forceDestroy,
+    TfArg<Map<String, String>>? labels,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -318,6 +319,7 @@ final class GoogleStorageInsightsReportConfig extends Resource {
                objectMetadataReportOptions.encode(),
              ),
            'force_destroy': ?forceDestroy,
+           'labels': ?labels,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
            format.blockKey: TfArg.literal(format.encode()),

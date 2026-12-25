@@ -37,6 +37,8 @@ paramOrder:
   - envoy_headers
   - labels
   - delete_swg_autogen_router_on_destroy
+  - addresses
+  - allow_global_access
   - deletion_policy
   - project
 

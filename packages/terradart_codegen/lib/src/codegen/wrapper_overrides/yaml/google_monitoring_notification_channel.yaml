@@ -103,6 +103,7 @@ paramOrder:
   - description
   - enabled
   - force_delete
+  - deletion_policy
   - project
 
 # Schema-flagged `sensitive: true` fields under `sensitive_labels.*`

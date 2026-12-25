@@ -24,6 +24,7 @@ paramOrder:
   - description
   - labels
   - restore_config
+  - deletion_policy
   - project
 
 extraImports:

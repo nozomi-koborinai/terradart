@@ -101,6 +101,7 @@ paramOrder:
   - advanced_options_config
   - recaptcha_options_config
   - labels
+  - deletion_policy
   - project
 
 extraImports:

@@ -31,4 +31,5 @@ paramOrder:
   - kubelet_config
   - update_settings
   - annotations
+  - deletion_policy
   - project

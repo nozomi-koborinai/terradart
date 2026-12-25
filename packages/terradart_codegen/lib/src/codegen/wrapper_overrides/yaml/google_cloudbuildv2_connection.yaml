@@ -78,6 +78,7 @@ paramOrder:
   - bitbucket_cloud_config
   - disabled
   - annotations
+  - deletion_policy
   - project
 
 deriveOutputGetters: true

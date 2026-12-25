@@ -17,5 +17,7 @@ paramOrder:
   - egress_network_config
   - description
   - labels
+  - agent_compute
+  - deployment_model
   - deletion_policy
   - project

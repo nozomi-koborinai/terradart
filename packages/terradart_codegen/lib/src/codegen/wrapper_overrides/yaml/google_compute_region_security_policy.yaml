@@ -10,6 +10,7 @@ dartTypeOverrides:
 paramOrder:
   - description
   - name
+  - deletion_policy
   - project
   - region
   - type

@@ -32,4 +32,5 @@ paramOrder:
   - maintenance_window
   - share_settings
   - description
+  - deletion_policy
   - project

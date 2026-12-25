@@ -10,4 +10,5 @@ paramOrder:
   - scope
   - labels
   - namespace_labels
+  - deletion_policy
   - project

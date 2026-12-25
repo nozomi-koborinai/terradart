@@ -6,6 +6,29 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `google_discovery_engine_project_provision`.
 const Set<String> _googleDiscoveryEngineProjectProvisionSensitive = <String>{};
 
+/// Discovery Engine Project Provision enum for `provision_intent`.
+extension type const DiscoveryEngineProjectProvisionIntent._(TfArg<String> _)
+    implements TfArg<String> {
+  DiscoveryEngineProjectProvisionIntent.variable(String name)
+    : this._(TfArg.variable(name));
+  DiscoveryEngineProjectProvisionIntent.expression(String template)
+    : this._(TfArg.expression(template));
+  const DiscoveryEngineProjectProvisionIntent.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const provisionIntentSobi = DiscoveryEngineProjectProvisionIntent._(
+    TfArgLiteral('PROVISION_INTENT_SOBI'),
+  );
+  static const provisionIntentLegacy = DiscoveryEngineProjectProvisionIntent._(
+    TfArgLiteral('PROVISION_INTENT_LEGACY'),
+  );
+
+  static const List<DiscoveryEngineProjectProvisionIntent> values = [
+    provisionIntentSobi,
+    provisionIntentLegacy,
+  ];
+}
+
 /// Typed helper for the `saas_params` block of
 /// `google_discovery_engine_project_provision` (derived from provider schema).
 @immutable
@@ -36,6 +59,7 @@ final class GoogleDiscoveryEngineProjectProvision extends Resource {
     TfArg<bool>? acceptDataUseTerms,
     TfArg<String>? dataUseTermsVersion,
     TfArg<String>? location,
+    DiscoveryEngineProjectProvisionIntent? provisionIntent,
     TfArg<String>? project,
     DiscoveryEngineProjectProvisionSaasParams? saasParams,
     super.lifecycle,
@@ -48,6 +72,7 @@ final class GoogleDiscoveryEngineProjectProvision extends Resource {
            'accept_data_use_terms': ?acceptDataUseTerms,
            'data_use_terms_version': ?dataUseTermsVersion,
            'location': ?location,
+           'provision_intent': ?provisionIntent,
            'project': ?project,
            if (saasParams != null)
              'saas_params': TfArg.literal(saasParams.encode()),

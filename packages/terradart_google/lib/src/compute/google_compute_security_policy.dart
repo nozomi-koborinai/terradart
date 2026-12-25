@@ -1095,6 +1095,7 @@ final class GoogleComputeSecurityPolicy extends Resource {
     ComputeSecurityPolicyAdvancedOptionsConfig? advancedOptionsConfig,
     ComputeSecurityPolicyRecaptchaOptionsConfig? recaptchaOptionsConfig,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -1120,6 +1121,7 @@ final class GoogleComputeSecurityPolicy extends Resource {
                recaptchaOptionsConfig.toArgMap(),
              ]),
            'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

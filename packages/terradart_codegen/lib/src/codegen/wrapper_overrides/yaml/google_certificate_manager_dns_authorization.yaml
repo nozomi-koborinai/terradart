@@ -12,6 +12,9 @@ paramOrder:
   - description
   - location
   - labels
+  - type
+  - deletion_policy
+  - project
 
 curatedDoc: |-
   /// DNS authorization for a Google-managed Certificate Manager certificate.

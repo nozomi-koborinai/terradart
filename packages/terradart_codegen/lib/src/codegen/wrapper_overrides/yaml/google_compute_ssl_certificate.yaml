@@ -79,4 +79,5 @@ paramOrder:
   - private_key_wo
   - private_key_wo_version
   - description
+  - deletion_policy
   - project

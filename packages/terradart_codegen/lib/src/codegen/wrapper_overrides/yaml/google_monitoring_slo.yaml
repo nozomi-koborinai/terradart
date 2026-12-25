@@ -43,6 +43,7 @@ paramOrder:
   - rolling_period_days
   - slo_id
   - user_labels
+  - deletion_policy
   - project
 
 argMapOrder:
@@ -53,6 +54,7 @@ argMapOrder:
   - rolling_period_days
   - slo_id
   - user_labels
+  - deletion_policy
   - project
   - basic_sli
   - request_based_sli

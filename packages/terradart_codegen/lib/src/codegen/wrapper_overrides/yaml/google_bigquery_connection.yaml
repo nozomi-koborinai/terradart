@@ -116,6 +116,7 @@ paramOrder:
   - description
   - kms_key_name
   - backend
+  - deletion_policy
   - project
 
 argMapOrder:
@@ -124,6 +125,7 @@ argMapOrder:
   - friendly_name
   - description
   - kms_key_name
+  - deletion_policy
   - project
   - backend
 

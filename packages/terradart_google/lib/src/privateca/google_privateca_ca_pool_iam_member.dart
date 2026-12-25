@@ -65,6 +65,8 @@ final class GooglePrivatecaCaPoolIamMember extends Resource {
     required TfArg<String> role,
     required IamPrincipal member,
     PrivatecaCaPoolIamMemberCondition? condition,
+    TfArg<String>? location,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -77,6 +79,8 @@ final class GooglePrivatecaCaPoolIamMember extends Resource {
            'member': member,
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
+           'location': ?location,
+           'project': ?project,
          },
        );
 

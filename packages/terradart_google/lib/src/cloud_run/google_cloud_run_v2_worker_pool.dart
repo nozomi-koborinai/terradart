@@ -1034,6 +1034,7 @@ final class GoogleCloudRunV2WorkerPool extends Resource {
     CloudRunV2WorkerPoolLaunchStage? launchStage,
     required TfArg<String> location,
     required TfArg<String> name,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     CloudRunV2WorkerPoolBinaryAuthorization? binaryAuthorization,
     List<CloudRunV2WorkerPoolInstanceSplits>? instanceSplits,
@@ -1055,6 +1056,7 @@ final class GoogleCloudRunV2WorkerPool extends Resource {
            'launch_stage': ?launchStage,
            'location': location,
            'name': name,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (binaryAuthorization != null)
              'binary_authorization': TfArg.literal(

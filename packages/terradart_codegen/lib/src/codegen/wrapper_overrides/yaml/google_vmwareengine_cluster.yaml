@@ -28,3 +28,4 @@ paramOrder:
   - node_type_configs
   - autoscaling_settings
   - datastore_mount_config
+  - deletion_policy

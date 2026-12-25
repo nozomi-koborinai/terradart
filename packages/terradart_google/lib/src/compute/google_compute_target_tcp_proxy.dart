@@ -8,6 +8,33 @@ import '../compute/google_compute_backend_service.dart'
 /// Sensitive field paths for `google_compute_target_tcp_proxy`.
 const Set<String> _googleComputeTargetTcpProxySensitive = <String>{};
 
+/// Compute Target Tcp Proxy Load Balancing enum for `load_balancing_scheme`.
+extension type const ComputeTargetTcpProxyLoadBalancingScheme._(TfArg<String> _)
+    implements TfArg<String> {
+  ComputeTargetTcpProxyLoadBalancingScheme.variable(String name)
+    : this._(TfArg.variable(name));
+  ComputeTargetTcpProxyLoadBalancingScheme.expression(String template)
+    : this._(TfArg.expression(template));
+  const ComputeTargetTcpProxyLoadBalancingScheme.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const external = ComputeTargetTcpProxyLoadBalancingScheme._(
+    TfArgLiteral('EXTERNAL'),
+  );
+  static const externalManaged = ComputeTargetTcpProxyLoadBalancingScheme._(
+    TfArgLiteral('EXTERNAL_MANAGED'),
+  );
+  static const internalManaged = ComputeTargetTcpProxyLoadBalancingScheme._(
+    TfArgLiteral('INTERNAL_MANAGED'),
+  );
+
+  static const List<ComputeTargetTcpProxyLoadBalancingScheme> values = [
+    external,
+    externalManaged,
+    internalManaged,
+  ];
+}
+
 extension type const TargetTcpProxyProxyHeader._(TfArg<String> _)
     implements TfArg<String> {
   TargetTcpProxyProxyHeader.variable(String name)
@@ -32,6 +59,8 @@ final class GoogleComputeTargetTcpProxy extends Resource {
     RefTo<GoogleComputeBackendService>? backendService,
     TfArg<String>? description,
     required TfArg<String> name,
+    ComputeTargetTcpProxyLoadBalancingScheme? loadBalancingScheme,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     TfArg<bool>? proxyBind,
     TargetTcpProxyProxyHeader? proxyHeader,
@@ -45,6 +74,8 @@ final class GoogleComputeTargetTcpProxy extends Resource {
            'backend_service': ?backendService?.encodeAs('self_link'),
            'description': ?description,
            'name': name,
+           'load_balancing_scheme': ?loadBalancingScheme,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            'proxy_bind': ?proxyBind,
            'proxy_header': ?proxyHeader,

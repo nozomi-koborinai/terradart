@@ -30,6 +30,7 @@ paramOrder:
   - crypto_key
   - state
   - external_protection_level_options
+  - deletion_policy
 
 curatedDoc: |-
   /// Manages a [GoogleKmsCryptoKey] version (rotation / destroy lifecycle).

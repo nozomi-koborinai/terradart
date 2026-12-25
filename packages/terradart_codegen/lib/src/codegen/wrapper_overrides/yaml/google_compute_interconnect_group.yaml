@@ -26,4 +26,5 @@ paramOrder:
   - intent
   - interconnects
   - description
+  - deletion_policy
   - project

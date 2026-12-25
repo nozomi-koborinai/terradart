@@ -59,6 +59,8 @@ paramOrder:
   - aws
   - saml
   - x509
+  - actor_providers
+  - deletion_policy
   - project
 
 argMapOrder:
@@ -69,6 +71,8 @@ argMapOrder:
   - disabled
   - attribute_condition
   - attribute_mapping
+  - actor_providers
+  - deletion_policy
   - project
   - oidc
   - aws

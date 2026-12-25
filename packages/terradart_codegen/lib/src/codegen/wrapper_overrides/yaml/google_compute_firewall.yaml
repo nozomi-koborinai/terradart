@@ -52,6 +52,7 @@ paramOrder:
   - enable_logging
   - description
   - params
+  - deletion_policy
   - project
 
 argMapOrder:
@@ -70,6 +71,7 @@ argMapOrder:
   - enable_logging
   - description
   - params
+  - deletion_policy
   - project
   - allow
   - deny

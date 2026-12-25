@@ -37,6 +37,7 @@ final class GoogleResourceManagerCapabilityConfig extends Resource {
   GoogleResourceManagerCapabilityConfig(
     super.localName, {
     required TfArg<String> capabilityConfigId,
+    TfArg<List<String>>? boundaries,
     TfArg<String>? deletionPolicy,
     TfArg<String>? displayName,
     TfArg<String>? managementProject,
@@ -50,6 +51,7 @@ final class GoogleResourceManagerCapabilityConfig extends Resource {
          terraformType: tfType,
          argMap: {
            'capability_config_id': capabilityConfigId,
+           'boundaries': ?boundaries,
            'deletion_policy': ?deletionPolicy,
            'display_name': ?displayName,
            'management_project': ?managementProject,

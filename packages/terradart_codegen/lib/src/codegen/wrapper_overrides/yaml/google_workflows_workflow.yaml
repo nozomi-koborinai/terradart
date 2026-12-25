@@ -56,4 +56,7 @@ paramOrder:
   - user_env_vars
   - labels
   - deletion_protection
+  - name_prefix
+  - tags
+  - deletion_policy
   - project

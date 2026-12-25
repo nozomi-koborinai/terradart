@@ -74,6 +74,7 @@ google:
         key_revocation_action_type: properties.keyRevocationActionType
         reservation_affinity: properties.reservationAffinity
         scheduling: properties.scheduling
+    google_compute_region_disk: {api: compute, version: v1, schema: Disk}
     google_compute_region_instance_template: *compute_instance_template
     google_compute_instance_group_manager: &instance_group_manager
       api: compute

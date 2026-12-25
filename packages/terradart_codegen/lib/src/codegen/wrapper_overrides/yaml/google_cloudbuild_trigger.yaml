@@ -138,6 +138,7 @@ paramOrder:
   - pubsub_config
   - webhook_config
   - approval_config
+  - deletion_policy
   - project
 
 argMapOrder:
@@ -161,6 +162,7 @@ argMapOrder:
   - pubsub_config
   - webhook_config
   - approval_config
+  - deletion_policy
   - project
   - filename
   - build

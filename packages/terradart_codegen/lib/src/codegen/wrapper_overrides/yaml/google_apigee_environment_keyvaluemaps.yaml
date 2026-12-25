@@ -16,3 +16,4 @@ curatedDoc: |-
 paramOrder:
   - name
   - env_id
+  - deletion_policy

@@ -277,6 +277,7 @@ final class GoogleContainerAzureCluster extends Resource {
     TfArg<String>? client,
     TfArg<String>? description,
     TfArg<Map<String, String>>? annotations,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -300,6 +301,7 @@ final class GoogleContainerAzureCluster extends Resource {
            'client': ?client,
            'description': ?description,
            'annotations': ?annotations,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

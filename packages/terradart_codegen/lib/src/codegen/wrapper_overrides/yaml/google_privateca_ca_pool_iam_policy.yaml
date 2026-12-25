@@ -13,3 +13,5 @@ curatedDoc: |-
 paramOrder:
   - ca_pool
   - policy_data
+  - location
+  - project

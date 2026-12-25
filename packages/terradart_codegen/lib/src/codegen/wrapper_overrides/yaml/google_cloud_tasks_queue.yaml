@@ -17,6 +17,7 @@ paramOrder:
   - retry_config
   - stackdriver_logging_config
   - http_target
+  - deletion_policy
   - project
   - desired_state
 

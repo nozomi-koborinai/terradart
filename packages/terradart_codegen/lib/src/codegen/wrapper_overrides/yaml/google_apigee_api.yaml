@@ -26,4 +26,5 @@ paramOrder:
   - org_id
   - config_bundle
   - detect_md5hash
+  - labels
   - deletion_policy

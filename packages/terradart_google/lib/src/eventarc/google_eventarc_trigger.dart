@@ -287,6 +287,7 @@ final class GoogleEventarcTrigger extends Resource {
     TfArg<String>? eventDataContentType,
     EventarcTriggerRetryPolicy? retryPolicy,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -309,6 +310,7 @@ final class GoogleEventarcTrigger extends Resource {
            if (retryPolicy != null)
              'retry_policy': TfArg.literal(retryPolicy.encode()),
            'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

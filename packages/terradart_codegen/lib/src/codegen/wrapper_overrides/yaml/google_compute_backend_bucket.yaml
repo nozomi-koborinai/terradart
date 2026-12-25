@@ -100,6 +100,7 @@ paramOrder:
   - load_balancing_scheme
   - cdn_policy
   - params
+  - deletion_policy
   - project
 
 extraImports:

@@ -20,6 +20,7 @@ final class GoogleHealthcareConsentStore extends Resource {
     TfArg<String>? defaultConsentTtl,
     TfArg<bool>? enableConsentCreateOnUpdate,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -32,6 +33,7 @@ final class GoogleHealthcareConsentStore extends Resource {
            'default_consent_ttl': ?defaultConsentTtl,
            'enable_consent_create_on_update': ?enableConsentCreateOnUpdate,
            'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

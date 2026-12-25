@@ -156,6 +156,7 @@ paramOrder:
   - ip_collection
   - labels
   - description
+  - deletion_policy
   - project
 
 extraImports:

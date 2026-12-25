@@ -39,6 +39,7 @@ final class GoogleBigqueryBiReservation extends Resource {
   GoogleBigqueryBiReservation(
     super.localName, {
     required TfArg<String> location,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     TfArg<num>? size,
     List<BigqueryBiReservationPreferredTables>? preferredTables,
@@ -50,6 +51,7 @@ final class GoogleBigqueryBiReservation extends Resource {
          terraformType: tfType,
          argMap: {
            'location': location,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            'size': ?size,
            if (preferredTables != null)

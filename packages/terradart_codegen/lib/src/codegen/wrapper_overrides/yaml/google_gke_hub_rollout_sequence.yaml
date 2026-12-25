@@ -11,5 +11,7 @@ paramOrder:
   - auto_upgrade_config
   - ignored_clusters_selector
   - labels
+  - min_control_plane_version
+  - min_node_version
   - deletion_policy
   - project

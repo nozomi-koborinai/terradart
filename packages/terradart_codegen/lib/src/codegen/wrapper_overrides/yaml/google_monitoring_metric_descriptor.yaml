@@ -68,6 +68,7 @@ paramOrder:
   - labels
   - metadata
   - launch_stage
+  - deletion_policy
   - project
 
 dartTypeOverrides:

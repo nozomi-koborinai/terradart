@@ -85,4 +85,5 @@ curatedDoc: |-
 # out — they're not constructor inputs.
 paramOrder:
   - dashboard_json
+  - deletion_policy
   - project

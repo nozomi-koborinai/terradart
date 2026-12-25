@@ -69,6 +69,7 @@ paramOrder:
   - operation_group
   - graphql_operation_group
   - grpc_operation_group
+  - deletion_policy
 
 dartTypeOverrides:
   approval_type: ApigeeApiProductApprovalType

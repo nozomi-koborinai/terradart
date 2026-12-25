@@ -69,6 +69,7 @@ final class GoogleFirestoreDocument extends Resource {
     required TfArg<String> documentId,
     required TfArg<String> fields,
     RefTo<GoogleFirestoreDatabase>? database,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -81,6 +82,7 @@ final class GoogleFirestoreDocument extends Resource {
            'document_id': documentId,
            'fields': fields,
            'database': ?database?.encodeAs('name'),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

@@ -44,4 +44,5 @@ paramOrder:
   - encryption_spec
   - labels
   - force_destroy
+  - deletion_policy
   - project

@@ -208,6 +208,7 @@ final class GoogleBigqueryCapacityCommitment extends Resource {
     BigqueryCapacityCommitmentRenewalPlan? renewalPlan,
     BigqueryCapacityCommitmentEdition? edition,
     TfArg<String>? enforceSingleAdminProjectPerOrg,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -224,6 +225,7 @@ final class GoogleBigqueryCapacityCommitment extends Resource {
            'edition': ?edition,
            'enforce_single_admin_project_per_org':
                ?enforceSingleAdminProjectPerOrg,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

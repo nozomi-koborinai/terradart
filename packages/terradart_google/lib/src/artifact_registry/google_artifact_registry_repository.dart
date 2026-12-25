@@ -1337,6 +1337,8 @@ final class GoogleArtifactRegistryRepository extends Resource {
     ArtifactRegistryRepositoryVulnerabilityScanningConfig?
     vulnerabilityScanningConfig,
     ArtifactRegistryRepositoryPlatformLogsConfig? platformLogsConfig,
+    TfArg<bool>? disallowUnspecifiedMode,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -1368,6 +1370,8 @@ final class GoogleArtifactRegistryRepository extends Resource {
              ),
            if (platformLogsConfig != null)
              'platform_logs_config': TfArg.literal(platformLogsConfig.encode()),
+           'disallow_unspecified_mode': ?disallowUnspecifiedMode,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

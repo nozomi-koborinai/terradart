@@ -45,6 +45,7 @@ paramOrder:
   - proxy_bind
   - http_keep_alive_timeout_sec
   - description
+  - deletion_policy
   - project
 
 deriveOutputGetters: true

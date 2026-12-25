@@ -5,6 +5,8 @@ outputDir: discovery_engine
 
 deriveClassDoc: true
 
+deriveEnums: true
+
 deriveNestedTypes: true
 
 deriveOutputGetters: true
@@ -18,6 +20,7 @@ paramOrder:
   - accept_data_use_terms
   - data_use_terms_version
   - location
+  - provision_intent
   - project
   - saas_params
 

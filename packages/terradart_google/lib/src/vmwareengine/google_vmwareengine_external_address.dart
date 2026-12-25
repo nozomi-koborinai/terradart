@@ -27,6 +27,7 @@ final class GoogleVmwareengineExternalAddress extends Resource {
     required TfArg<String> parent,
     required TfArg<String> internalIp,
     TfArg<String>? description,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -38,6 +39,7 @@ final class GoogleVmwareengineExternalAddress extends Resource {
            'parent': parent,
            'internal_ip': internalIp,
            'description': ?description,
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

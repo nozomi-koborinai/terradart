@@ -7,4 +7,5 @@ deriveOutputGetters: true
 paramOrder:
   - common_name
   - instance
+  - deletion_policy
   - project

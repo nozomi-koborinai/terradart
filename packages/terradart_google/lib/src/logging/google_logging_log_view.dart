@@ -40,6 +40,7 @@ final class GoogleLoggingLogView extends Resource {
     TfArg<String>? description,
     TfArg<String>? location,
     TfArg<String>? parent,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -53,6 +54,7 @@ final class GoogleLoggingLogView extends Resource {
            'description': ?description,
            'location': ?location,
            'parent': ?parent,
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

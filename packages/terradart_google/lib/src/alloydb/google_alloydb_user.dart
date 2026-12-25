@@ -130,6 +130,8 @@ final class GoogleAlloydbUser extends Resource {
     required AlloydbUserType userType,
     AlloydbUserPassword? password,
     TfArg<String>? passwordWoVersion,
+    TfArg<List<String>>? databaseRoles,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -142,6 +144,8 @@ final class GoogleAlloydbUser extends Resource {
            'user_type': userType,
            ...?password?.argMap,
            'password_wo_version': ?passwordWoVersion,
+           'database_roles': ?databaseRoles,
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

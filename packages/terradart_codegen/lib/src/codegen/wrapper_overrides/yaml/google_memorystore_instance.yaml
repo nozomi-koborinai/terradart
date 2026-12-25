@@ -69,6 +69,11 @@ paramOrder:
   - kms_key
   - labels
   - deletion_protection_enabled
+  - acl_policy
+  - engine_configs
+  - maintenance_version
+  - server_ca_mode
+  - server_ca_pool
   - deletion_policy
   - project
 

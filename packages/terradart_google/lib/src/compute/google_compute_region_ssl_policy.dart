@@ -5,6 +5,35 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `google_compute_region_ssl_policy`.
 const Set<String> _googleComputeRegionSslPolicySensitive = <String>{};
 
+/// Compute Region Ssl Policy Post Quantum Key enum for `post_quantum_key_exchange`.
+extension type const ComputeRegionSslPolicyPostQuantumKeyExchange._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  ComputeRegionSslPolicyPostQuantumKeyExchange.variable(String name)
+    : this._(TfArg.variable(name));
+  ComputeRegionSslPolicyPostQuantumKeyExchange.expression(String template)
+    : this._(TfArg.expression(template));
+  const ComputeRegionSslPolicyPostQuantumKeyExchange.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const defaultCase = ComputeRegionSslPolicyPostQuantumKeyExchange._(
+    TfArgLiteral('DEFAULT'),
+  );
+  static const enabled = ComputeRegionSslPolicyPostQuantumKeyExchange._(
+    TfArgLiteral('ENABLED'),
+  );
+  static const deferred = ComputeRegionSslPolicyPostQuantumKeyExchange._(
+    TfArgLiteral('DEFERRED'),
+  );
+
+  static const List<ComputeRegionSslPolicyPostQuantumKeyExchange> values = [
+    defaultCase,
+    enabled,
+    deferred,
+  ];
+}
+
 extension type const RegionSslPolicyProfile._(TfArg<String> _)
     implements TfArg<String> {
   RegionSslPolicyProfile.variable(String name) : this._(TfArg.variable(name));
@@ -67,6 +96,8 @@ final class GoogleComputeRegionSslPolicy extends Resource {
     RegionSslPolicyMinTlsVersion? minTlsVersion,
     required TfArg<String> name,
     RegionSslPolicyProfile? profile,
+    ComputeRegionSslPolicyPostQuantumKeyExchange? postQuantumKeyExchange,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     TfArg<String>? region,
     super.lifecycle,
@@ -81,6 +112,8 @@ final class GoogleComputeRegionSslPolicy extends Resource {
            'min_tls_version': ?minTlsVersion,
            'name': name,
            'profile': ?profile,
+           'post_quantum_key_exchange': ?postQuantumKeyExchange,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            'region': ?region,
          },

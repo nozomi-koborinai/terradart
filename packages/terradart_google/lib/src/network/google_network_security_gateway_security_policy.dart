@@ -36,6 +36,7 @@ final class GoogleNetworkSecurityGatewaySecurityPolicy extends Resource {
     TfArg<String>? location,
     TfArg<String>? description,
     TfArg<String>? tlsInspectionPolicy,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -48,6 +49,7 @@ final class GoogleNetworkSecurityGatewaySecurityPolicy extends Resource {
            'location': ?location,
            'description': ?description,
            'tls_inspection_policy': ?tlsInspectionPolicy,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

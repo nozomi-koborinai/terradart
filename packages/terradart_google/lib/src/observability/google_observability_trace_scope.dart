@@ -15,6 +15,7 @@ final class GoogleObservabilityTraceScope extends Resource {
     required TfArg<String> location,
     required TfArg<List<String>> resourceNames,
     TfArg<String>? description,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -27,6 +28,7 @@ final class GoogleObservabilityTraceScope extends Resource {
            'location': location,
            'resource_names': resourceNames,
            'description': ?description,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

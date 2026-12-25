@@ -75,6 +75,7 @@ paramOrder:
   - source_regions
   - protocol
   - log_config
+  - deletion_policy
   - project
 
 argMapOrder:
@@ -86,6 +87,7 @@ argMapOrder:
   - unhealthy_threshold
   - source_regions
   - log_config
+  - deletion_policy
   - project
   - protocol
 

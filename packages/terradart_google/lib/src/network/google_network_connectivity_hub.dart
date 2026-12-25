@@ -63,6 +63,7 @@ final class GoogleNetworkConnectivityHub extends Resource {
     NetworkConnectivityHubPresetTopology? presetTopology,
     TfArg<bool>? exportPsc,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -77,6 +78,7 @@ final class GoogleNetworkConnectivityHub extends Resource {
            'preset_topology': ?presetTopology,
            'export_psc': ?exportPsc,
            'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

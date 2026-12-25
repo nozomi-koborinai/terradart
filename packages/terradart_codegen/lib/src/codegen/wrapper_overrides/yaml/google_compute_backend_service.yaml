@@ -118,6 +118,7 @@ paramOrder:
   - strong_session_affinity_cookie
   - tls_settings
   - params
+  - deletion_policy
   - project
 
 extraImports:

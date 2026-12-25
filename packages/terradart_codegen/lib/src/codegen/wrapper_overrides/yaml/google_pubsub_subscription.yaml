@@ -42,6 +42,7 @@ paramOrder:
   - enable_exactly_once_delivery
   - message_transforms
   - tags
+  - deletion_policy
   - project
 
 dartTypeOverrides:

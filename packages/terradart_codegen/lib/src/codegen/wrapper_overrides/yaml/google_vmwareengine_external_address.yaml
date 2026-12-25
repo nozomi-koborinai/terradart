@@ -23,3 +23,4 @@ paramOrder:
   - parent
   - internal_ip
   - description
+  - deletion_policy

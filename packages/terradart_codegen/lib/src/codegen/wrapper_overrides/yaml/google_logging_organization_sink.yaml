@@ -35,6 +35,7 @@ paramOrder:
   - intercept_children
   - bigquery_options
   - exclusions
+  - deletion_policy
 
 prelude: |
   /// `bigquery_options` block for `google_logging_organization_sink`.

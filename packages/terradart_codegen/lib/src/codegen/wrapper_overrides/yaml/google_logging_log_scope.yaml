@@ -10,6 +10,7 @@ paramOrder:
   - description
   - location
   - parent
+  - deletion_policy
 
 curatedDoc: |-
   /// Project log scope limiting which resources a linked analytics dataset

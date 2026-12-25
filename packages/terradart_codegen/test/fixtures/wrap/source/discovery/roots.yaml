@@ -5,7 +5,7 @@
 # and fails the wrap gate when a document no longer matches its digest.
 provider_version: 8.12.0
 upstream_ref: b374a6e8b7fa43a49eed40eaaa89854115bb8af6
-hand_roots: 2bf511f815cd71fa
+hand_roots: 36342841d068d9ef
 digests:
   accessapproval.v1: a4caf30908fde6cce46cdee180bf8cd5fc0fb444215611997cf079317405c97d
   accesscontextmanager.v1: fccc2b64e1a3d2e01e0550f7bc22425c41ee5691b667b453b4ae886923d9d4ca
@@ -1106,7 +1106,9 @@ resources:
   google_compute_region_composite_health_check:
     doc: compute.v1
     schema: CompositeHealthCheck
-  google_compute_region_disk: null  # no schema RegionDisk in compute.v1
+  google_compute_region_disk:
+    doc: compute.v1
+    schema: Disk
   google_compute_region_disk_iam_binding: null  # no Magic Modules YAML and no hand root
   google_compute_region_disk_iam_member: null  # no Magic Modules YAML and no hand root
   google_compute_region_disk_iam_policy: null  # no Magic Modules YAML and no hand root
@@ -3547,7 +3549,9 @@ data_sources:
   google_compute_region_backend_service:
     doc: compute.v1
     schema: BackendService
-  google_compute_region_disk: null  # no schema RegionDisk in compute.v1
+  google_compute_region_disk:
+    doc: compute.v1
+    schema: Disk
   google_compute_region_disk_iam_policy: null  # no Magic Modules YAML and no hand root
   google_compute_region_instance_group: null  # no Magic Modules YAML and no hand root
   google_compute_region_instance_group_manager:

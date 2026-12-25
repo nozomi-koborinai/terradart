@@ -38,6 +38,7 @@ paramOrder:
   - destination
   - description
   - project
+  - labels
   - deletion_policy
   - bypass_firewall_checks
   - related_projects

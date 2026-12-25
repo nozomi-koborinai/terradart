@@ -126,6 +126,7 @@ export 'src/discovery_engine/google_discovery_engine_license_config.dart'
         GoogleDiscoveryEngineLicenseConfig;
 export 'src/discovery_engine/google_discovery_engine_project_provision.dart'
     show
+        DiscoveryEngineProjectProvisionIntent,
         DiscoveryEngineProjectProvisionSaasParams,
         GoogleDiscoveryEngineProjectProvision;
 export 'src/discovery_engine/google_discovery_engine_recommendation_engine.dart'

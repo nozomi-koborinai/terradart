@@ -18,6 +18,8 @@ paramOrder:
   - display_name
   - properties
   - labels
+  - exadata_infrastructure
+  - gcp_oracle_zone
   - deletion_policy
   - deletion_protection
   - project

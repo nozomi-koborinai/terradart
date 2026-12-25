@@ -46,6 +46,7 @@ final class GoogleApigeeEnvReferences extends Resource {
     required TfArg<String> refers,
     required ApigeeEnvReferencesResourceType resourceType,
     TfArg<String>? description,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -58,6 +59,7 @@ final class GoogleApigeeEnvReferences extends Resource {
            'refers': refers,
            'resource_type': resourceType,
            'description': ?description,
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

@@ -38,4 +38,5 @@ paramOrder:
   - orchestrator
   - description
   - labels
+  - deletion_policy
   - project

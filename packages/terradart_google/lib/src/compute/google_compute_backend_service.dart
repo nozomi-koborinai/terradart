@@ -1433,6 +1433,7 @@ final class GoogleComputeBackendService extends Resource {
     strongSessionAffinityCookie,
     ComputeBackendServiceTlsSettings? tlsSettings,
     ComputeBackendServiceParams? params,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -1495,6 +1496,7 @@ final class GoogleComputeBackendService extends Resource {
            if (tlsSettings != null)
              'tls_settings': TfArg.literal(tlsSettings.encode()),
            if (params != null) 'params': TfArg.literal(params.encode()),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

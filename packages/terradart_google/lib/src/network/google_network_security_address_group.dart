@@ -35,6 +35,7 @@ final class GoogleNetworkSecurityAddressGroup extends Resource {
     TfArg<List<String>>? items,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -50,6 +51,7 @@ final class GoogleNetworkSecurityAddressGroup extends Resource {
            'items': ?items,
            'description': ?description,
            'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

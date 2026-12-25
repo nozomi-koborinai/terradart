@@ -333,6 +333,7 @@ final class GoogleComputeForwardingRule extends Resource {
     TfArg<String>? ipCollection,
     TfArg<Map<String, String>>? labels,
     TfArg<String>? description,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -369,6 +370,7 @@ final class GoogleComputeForwardingRule extends Resource {
            'ip_collection': ?ipCollection,
            'labels': ?labels,
            'description': ?description,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

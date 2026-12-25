@@ -9,4 +9,5 @@ paramOrder:
   - global_network_endpoint_group
   - ip_address
   - port
+  - deletion_policy
   - project

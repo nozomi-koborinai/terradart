@@ -27,5 +27,6 @@ paramOrder:
   - disabled
   - sensitive_query_string
   - push_option
+  - service_account_auth
   - deletion_policy
   - project

@@ -32,6 +32,9 @@ paramOrder:
   - export_policies
   - import_policies
   - router_appliance_instance
+  - custom_learned_route_priority
+  - zero_advertised_route_priority
+  - zero_custom_learned_route_priority
   - deletion_policy
   - project
   - advertised_ip_ranges

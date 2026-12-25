@@ -43,6 +43,7 @@ final class GoogleApigeeDeveloper extends Resource {
     required TfArg<String> firstName,
     required TfArg<String> lastName,
     List<ApigeeDeveloperAttributes>? attributes,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -59,6 +60,7 @@ final class GoogleApigeeDeveloper extends Resource {
              'attributes': TfArg.literal([
                for (final e in attributes) e.encode(),
              ]),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

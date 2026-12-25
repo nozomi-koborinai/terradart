@@ -64,6 +64,7 @@ paramOrder:
   - enabled
   - severity
   - user_labels
+  - deletion_policy
   - project
 
 dartTypeOverrides:

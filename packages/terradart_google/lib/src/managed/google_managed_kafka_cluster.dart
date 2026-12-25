@@ -242,6 +242,7 @@ final class GoogleManagedKafkaCluster extends Resource {
     ManagedKafkaClusterBrokerCapacityConfig? brokerCapacityConfig,
     ManagedKafkaClusterRebalanceConfig? rebalanceConfig,
     ManagedKafkaClusterTlsConfig? tlsConfig,
+    TfArg<String>? kafkaVersion,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -264,6 +265,7 @@ final class GoogleManagedKafkaCluster extends Resource {
              'rebalance_config': TfArg.literal(rebalanceConfig.encode()),
            if (tlsConfig != null)
              'tls_config': TfArg.literal(tlsConfig.encode()),
+           'kafka_version': ?kafkaVersion,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },

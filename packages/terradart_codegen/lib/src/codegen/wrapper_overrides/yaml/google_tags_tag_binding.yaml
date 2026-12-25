@@ -7,3 +7,4 @@ deriveOutputGetters: true
 paramOrder:
   - parent
   - tag_value
+  - deletion_policy

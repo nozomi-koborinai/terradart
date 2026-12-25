@@ -49,6 +49,7 @@ final class GoogleCloudbuildv2Repository extends Resource {
     required TfArg<String> remoteUri,
     TfArg<String>? location,
     TfArg<Map<String, String>>? annotations,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -62,6 +63,7 @@ final class GoogleCloudbuildv2Repository extends Resource {
            'remote_uri': remoteUri,
            'location': ?location,
            'annotations': ?annotations,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

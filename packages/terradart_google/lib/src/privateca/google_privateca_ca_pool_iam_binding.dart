@@ -46,6 +46,8 @@ final class GooglePrivatecaCaPoolIamBinding extends Resource {
     required TfArg<String> role,
     required TfArg<List<IamPrincipal>> members,
     PrivatecaCaPoolIamBindingCondition? condition,
+    TfArg<String>? location,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -58,6 +60,8 @@ final class GooglePrivatecaCaPoolIamBinding extends Resource {
            'members': members,
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
+           'location': ?location,
+           'project': ?project,
          },
        );
 

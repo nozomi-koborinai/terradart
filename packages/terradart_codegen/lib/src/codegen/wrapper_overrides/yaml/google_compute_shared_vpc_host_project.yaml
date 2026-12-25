@@ -5,4 +5,5 @@ deriveExactlyOne: true
 deriveOutputGetters: true
 
 paramOrder:
+  - deletion_policy
   - project
