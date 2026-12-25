@@ -85,7 +85,7 @@ final class ArtifactRegistryStack extends Stack {
       GoogleTagsTagKey(
         'ar_env',
         shortName: .literal('terradart-ar-env'),
-        parent: .literal('projects/${current.number.interpolation}'),
+        parent: .expression('projects/${current.number.interpolation}'),
         description: .literal('Artifact Registry environment tag'),
         dependsOn: [apiResourceManager],
       ),
@@ -103,7 +103,7 @@ final class ArtifactRegistryStack extends Stack {
     add(
       GoogleTagsLocationTagBinding(
         'repo_env',
-        parent: .literal(
+        parent: .expression(
           '//artifactregistry.googleapis.com/projects/'
           '${current.number.interpolation}/locations/$location/repositories/'
           '${repo.repositoryId.interpolation}',

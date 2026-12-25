@@ -122,8 +122,8 @@ final class AnalystPersonaStack extends Stack {
               'One row per account and day, with the closing balance.',
             ),
             bigqueryResource: .new(
-              bigqueryDataset: .literal(datasetPath),
-              bigqueryTable: .literal(tablePath),
+              bigqueryDataset: .expression(datasetPath),
+              bigqueryTable: .expression(tablePath),
               columnDescriptions: .literal({
                 'closing_balance': 'Closing balance in the account currency.',
               }),

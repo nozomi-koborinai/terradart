@@ -198,7 +198,7 @@ final class AwsServerlessApiStack extends Stack {
             method.toLowerCase(),
             apiId: api.id,
             routeKey: .literal('$method /items/{id}'),
-            target: .literal('integrations/${integration.id.interpolation}'),
+            target: .expression('integrations/${integration.id.interpolation}'),
             authorizationType: .none,
           ),
         ),
@@ -222,7 +222,7 @@ final class AwsServerlessApiStack extends Stack {
           action: .literal('lambda:InvokeFunction'),
           functionName: fn.ref,
           principal: .literal('apigateway.amazonaws.com'),
-          sourceArn: .literal(
+          sourceArn: .expression(
             '${api.executionArn.interpolation}/'
             '${stage.name.interpolation}/$method/items/*',
           ),

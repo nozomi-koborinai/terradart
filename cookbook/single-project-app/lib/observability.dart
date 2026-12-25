@@ -74,7 +74,7 @@ GoogleMonitoringAlertPolicy buildDownAlert(
     MonitoringAlertPolicyConditions(
       displayName: .literal('uptime check failing'),
       conditionThreshold: .new(
-        filter: .literal(
+        filter: .expression(
           'metric.type="monitoring.googleapis.com/uptime_check/check_passed" AND resource.type="uptime_url" AND metric.labels.check_id="\${google_monitoring_uptime_check_config.coffee_uptime.uptime_check_id}"',
         ),
         comparison: .lessThan,

@@ -252,7 +252,7 @@ final class ServerlessApiStack extends Stack {
       'get',
       apiId: api.id,
       routeKey: .literal('GET /items/{id}'),
-      target: .literal('integrations/${integration.id.interpolation}'),
+      target: .expression('integrations/${integration.id.interpolation}'),
       authorizationType: .none,
     ));
     final stage = add(AwsApigatewayv2Stage(
@@ -268,7 +268,7 @@ final class ServerlessApiStack extends Stack {
       action: .literal('lambda:InvokeFunction'),
       functionName: fn.ref,
       principal: .literal('apigateway.amazonaws.com'),
-      sourceArn: .literal(
+      sourceArn: .expression(
         '${api.executionArn.interpolation}/${stage.name.interpolation}/GET/items/*',
       ),
     ));

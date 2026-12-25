@@ -75,7 +75,7 @@ final class GkeHubMembershipGkeCluster {
 ///     ),
 ///   ),
 ///   authority: GkeHubMembershipAuthority(
-///     issuer: TfArg.literal(
+///     issuer: TfArg.expression(
 ///       'https://container.googleapis.com/v1/${cluster.id.interpolation}',
 ///     ),
 ///   ),

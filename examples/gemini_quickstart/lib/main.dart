@@ -56,7 +56,7 @@ final class GeminiStack extends Stack {
         geminiGcpEnablementSettingId: enablement.ref,
         settingBindingId: .literal('terradart-enablement-bind'),
         location: .literal('global'),
-        target: .literal(projectTarget),
+        target: .expression(projectTarget),
       ),
     );
 
@@ -77,7 +77,7 @@ final class GeminiStack extends Stack {
         loggingSettingId: logging.ref,
         settingBindingId: .literal('terradart-logging-bind'),
         location: .literal('global'),
-        target: .literal(projectTarget),
+        target: .expression(projectTarget),
       ),
     );
 
@@ -96,7 +96,7 @@ final class GeminiStack extends Stack {
         releaseChannelSettingId: releaseChannel.ref,
         settingBindingId: .literal('terradart-channel-bind'),
         location: .literal('global'),
-        target: .literal(projectTarget),
+        target: .expression(projectTarget),
       ),
     );
 
@@ -117,7 +117,7 @@ final class GeminiStack extends Stack {
         dataSharingWithGoogleSettingId: dataSharing.ref,
         settingBindingId: .literal('terradart-sharing-bind'),
         location: .literal('global'),
-        target: .literal(projectTarget),
+        target: .expression(projectTarget),
       ),
     );
 
@@ -150,7 +150,7 @@ final class GeminiStack extends Stack {
         gdaObservabilitySettingId: gdaObservability.ref,
         settingBindingId: .literal('terradart-gda-observability-bind'),
         location: .literal('global'),
-        target: .literal(projectTarget),
+        target: .expression(projectTarget),
       ),
     );
 
@@ -177,7 +177,7 @@ final class GeminiStack extends Stack {
         settingBindingId: .literal('terradart-gibq-observability-bind'),
         location: .literal('global'),
         product: .literal('GEMINI_IN_BIGQUERY'),
-        target: .literal(projectTarget),
+        target: .expression(projectTarget),
       ),
     );
 

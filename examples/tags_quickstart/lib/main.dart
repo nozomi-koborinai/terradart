@@ -56,7 +56,7 @@ final class TagsStack extends Stack {
       GoogleTagsTagKey(
         'env',
         shortName: .literal('terradart-env'),
-        parent: .literal('projects/${current.number.interpolation}'),
+        parent: .expression('projects/${current.number.interpolation}'),
         description: .literal('Deployment environment (terradart demo)'),
       ),
     );
@@ -76,7 +76,7 @@ final class TagsStack extends Stack {
     add(
       GoogleTagsTagBinding(
         'project_env',
-        parent: .literal(
+        parent: .expression(
           '//cloudresourcemanager.googleapis.com/projects/'
           '${current.number.interpolation}',
         ),

@@ -38,7 +38,7 @@ const Set<String> _googleTagsLocationTagBindingSensitive = <String>{};
 /// ));
 /// GoogleTagsLocationTagBinding(
 ///   'repo_env',
-///   parent: TfArg.literal(
+///   parent: TfArg.expression(
 ///     '//artifactregistry.googleapis.com/projects/'
 ///     '${project.number.interpolation}/locations/asia-northeast1/'
 ///     'repositories/${repo.repositoryId.interpolation}',

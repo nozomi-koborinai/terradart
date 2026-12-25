@@ -1,0 +1,170 @@
+import 'dart:io';
+
+import 'package:analyzer/dart/analysis/features.dart';
+import 'package:analyzer/dart/analysis/utilities.dart';
+import 'package:analyzer/dart/ast/ast.dart';
+import 'package:analyzer/dart/ast/visitor.dart';
+import 'package:path/path.dart' as p;
+import 'package:test/test.dart';
+
+import 'doc_snippets.dart';
+
+const _skippedDirs = {'.dart_tool', 'build', 'generated'};
+
+final _template = RegExp(r'(?<!\$)\$\{|(?<!%)%\{');
+
+const _fix =
+    'a string with a reference inside is `.expression(...)`, not '
+    '`.literal(...)`; pass a whole attribute as its getter, or as '
+    '`.expression(x.interpolation)` where the types differ';
+
+/// The lines of [source] that pass `.literal(...)` a string holding a
+/// reference: a getter's `.interpolation`, or a `${...}` Terraform evaluates.
+///
+/// A list or a map is a literal whatever its members hold. A string kept in a
+/// variable of the same file counts where the variable is passed.
+List<int> literalReferences(String source) {
+  final parsed = parseString(
+    content: source,
+    featureSet: FeatureSet.latestLanguageVersion(),
+    throwIfDiagnostics: false,
+  );
+  final variables = _Variables();
+  parsed.unit.accept(variables);
+  final arguments = _LiteralArguments();
+  parsed.unit.accept(arguments);
+  return [
+    for (final a in arguments.found)
+      if (_holdsReference(a, {...variables.initializers}))
+        parsed.lineInfo.getLocation(a.offset).lineNumber,
+  ];
+}
+
+bool _holdsReference(
+  Expression e,
+  Map<String, Expression> variables,
+) => switch (e) {
+  SimpleStringLiteral(:final value) => value.contains(_template),
+  AdjacentStrings(:final strings) => strings.any(
+    (s) => _holdsReference(s, variables),
+  ),
+  StringInterpolation(:final elements) =>
+    elements.whereType<InterpolationExpression>().any(
+          (i) => _holdsReference(i.expression, variables),
+        ) ||
+        elements.whereType<InterpolationString>().any(
+          (s) => s.value.contains(_template),
+        ),
+  PropertyAccess(:final propertyName) => propertyName.name == 'interpolation',
+  PrefixedIdentifier(:final identifier) => identifier.name == 'interpolation',
+  SimpleIdentifier(:final name) => switch (variables.remove(name)) {
+    final value? => _holdsReference(value, variables),
+    null => false,
+  },
+  _ => false,
+};
+
+final class _Variables extends RecursiveAstVisitor<void> {
+  final initializers = <String, Expression>{};
+
+  @override
+  void visitVariableDeclaration(VariableDeclaration node) {
+    if (node.initializer case final value?) {
+      initializers[node.name.lexeme] = value;
+    }
+    super.visitVariableDeclaration(node);
+  }
+}
+
+final class _LiteralArguments extends RecursiveAstVisitor<void> {
+  final found = <Expression>[];
+
+  @override
+  void visitArgumentList(ArgumentList node) {
+    if (node.leftParenthesis.previous?.lexeme == 'literal') {
+      found.addAll(node.arguments.whereType<Expression>());
+    }
+    super.visitArgumentList(node);
+  }
+}
+
+List<String> _fileViolations(String root) => [
+  for (final f in Directory(root).listSync(recursive: true).whereType<File>())
+    if (f.path.endsWith('.dart') && !p.split(f.path).any(_skippedDirs.contains))
+      for (final line in literalReferences(f.readAsStringSync()))
+        '${f.path}:$line: $_fix',
+];
+
+List<String> _snippetViolations(Iterable<Snippet> snippets) => [
+  for (final s in snippets)
+    if (s.code.contains('literal('))
+      for (final line in literalReferences(
+        s.isLibrary ? s.code : 'void body() {\n${s.code}\n}',
+      ))
+        '${s.doc}:${s.line + line - (s.isLibrary ? 1 : 2)}: $_fix',
+];
+
+void main() {
+  group('literalReferences', () {
+    List<int> lines(String body) => literalReferences('void f() {\n$body\n}');
+
+    for (final (name, body) in [
+      ('a dot shorthand', r"g(a: .literal('User:${x.email.interpolation}'));"),
+      ('a named type', r"g(TfArg.literal('User:${x.interpolation}'));"),
+      ('a typed RefTo', r"g(RefTo<X>.literal('User:${x.interpolation}'));"),
+      ('adjacent strings', r"g(.literal('a/' 'b/${x.id.interpolation}'));"),
+      ('a whole attribute', r'g(.literal(x.email.interpolation));'),
+      ('a hand-written address', r"g(.literal('id=\${google_x.main.id}'));"),
+      ('a raw template', r"g(.literal(r'orders-${var.suffix}'));"),
+      (
+        'a string from a variable',
+        r"final a = 'b/${x.interpolation}'; final c = '$a/d'; g(.literal(c));",
+      ),
+    ]) {
+      test('finds $name', () => expect(lines(body), [2]));
+    }
+
+    for (final (name, body) in [
+      ('an expression', r"g(.expression('User:${x.interpolation}'));"),
+      ('a Dart value', r"g(.literal('projects/$projectId/x'));"),
+      (
+        'a list',
+        r"g(.literal(['${x.arn.interpolation}/*', x.interpolation]));",
+      ),
+      ('a map', r"g(.literal({'ROLE': role.arn.interpolation}));"),
+      ('an escaped template', r"g(.literal(r'user/$${aws:username}'));"),
+      ('a stage name', r"g(.literal(r'$default'));"),
+    ]) {
+      test('takes $name', () => expect(lines(body), isEmpty));
+    }
+  });
+
+  test('a snippet violation names the line in its document', () {
+    const code = "add(\n  X(a: .literal('u:\${x.interpolation}')),\n);";
+    expect(_snippetViolations([Snippet(doc: 'd.md', line: 10, code: code)]), [
+      allOf(startsWith('d.md:11: '), contains('`.expression(...)`')),
+    ]);
+  });
+
+  test('no example, cookbook or documentation snippet passes a string with a '
+      'reference inside to `.literal`', () {
+    final root = Directory.current.path;
+    final violations = [
+      ..._fileViolations('examples'),
+      ..._fileViolations('cookbook'),
+      for (final doc in snippetDocuments(root))
+        ..._snippetViolations(
+          extractSnippets(doc, File(doc).readAsStringSync()),
+        ),
+      for (final package in docCommentPackages)
+        for (final f in Directory(
+          'packages/$package/lib',
+        ).listSync(recursive: true).whereType<File>())
+          if (f.path.endsWith('.dart'))
+            ..._snippetViolations(
+              extractDocCommentSnippets(f.path, f.readAsStringSync()).snippets,
+            ),
+    ];
+    expect(violations, isEmpty, reason: violations.join('\n'));
+  });
+}

@@ -59,7 +59,7 @@ extension type const GeminiReleaseChannelSettingBindingProduct._(
 ///   releaseChannelSettingId: .literal('terradart-channel'),
 ///   settingBindingId: TfArg.literal('terradart-channel-bind'),
 ///   location: TfArg.literal('global'),
-///   target: TfArg.literal('projects/${current.number.interpolation}'),
+///   target: TfArg.expression('projects/${current.number.interpolation}'),
 /// );
 /// ```
 final class GoogleGeminiReleaseChannelSettingBinding extends Resource {

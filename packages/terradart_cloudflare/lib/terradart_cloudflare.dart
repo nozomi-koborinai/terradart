@@ -33,6 +33,7 @@
 /// | a Terraform variable | the handle `variable<T>()` returns |
 /// | a variable in an enum or `RefTo<R>` input | `.arg(handle)` |
 /// | a secret (a `Sensitive<T>` input) | a sensitive variable, never a literal |
+/// | a string with a reference inside | `.expression(...)` around the getter's `.interpolation` |
 /// | a reference inside a literal list or map | the getter's `.interpolation` |
 /// | anything else Terraform evaluates | `.expression(...)` |
 ///
@@ -80,7 +81,8 @@
 /// add(
 ///   AwsSsmParameter(
 ///     'db_password',
-///     name: .literal('/hello/db_password'),
+///     // a string with a reference inside
+///     name: .expression('/${role.name.interpolation}/db_password'),
 ///     type: .securestring, // one of a fixed set
 ///     keyId: .literal('alias/aws/ssm'), // a resource outside this Stack
 ///     value: .value(dbPassword), // a secret

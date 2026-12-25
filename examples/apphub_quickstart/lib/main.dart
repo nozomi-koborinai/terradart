@@ -42,7 +42,7 @@ final class ApphubStack extends Stack {
       GoogleApphubBoundary(
         'host',
         location: .literal('global'),
-        crmNode: .literal('projects/${current.number.interpolation}'),
+        crmNode: .expression('projects/${current.number.interpolation}'),
         dependsOn: apiDeps,
       ),
     );

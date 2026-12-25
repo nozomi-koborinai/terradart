@@ -50,7 +50,7 @@ final class VpcFlowLogsStack extends Stack {
         'vpc_logs',
         vpcFlowLogsConfigId: .literal('terradart-vpc-flow'),
         location: .literal('global'),
-        network: .literal(
+        network: .expression(
           'projects/${current.number.interpolation}/global/networks/'
           '${network.name.interpolation}',
         ),

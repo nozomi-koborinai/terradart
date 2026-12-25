@@ -115,10 +115,10 @@ extension type const AccessContextManagerAuthorizedOrgsDescAuthorizationDirectio
 /// ));
 /// GoogleAccessContextManagerAuthorizedOrgsDesc(
 ///   'demo_orgs',
-///   parent: TfArg.literal(
+///   parent: TfArg.expression(
 ///     'accessPolicies/${policy.name.interpolation}',
 ///   ),
-///   name: TfArg.literal(
+///   name: TfArg.expression(
 ///     'accessPolicies/${policy.name.interpolation}'
 ///     '/authorizedOrgsDescs/terradart_desc',
 ///   ),

@@ -15,7 +15,7 @@ curatedDoc: |-
   /// GoogleApphubBoundary(
   ///   'host',
   ///   location: TfArg.literal('global'),
-  ///   crmNode: TfArg.literal('projects/${current.number.interpolation}'),
+  ///   crmNode: TfArg.expression('projects/${current.number.interpolation}'),
   /// );
   /// ```
 

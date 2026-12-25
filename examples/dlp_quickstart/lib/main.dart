@@ -124,7 +124,9 @@ final class DlpStack extends Stack {
           inspectTemplateName: inspect.ref,
           storageConfig: .new(
             cloudStorageOptions: .new(
-              fileSet: .url(.literal('gs://${scanBucket.name.interpolation}/')),
+              fileSet: .url(
+                .expression('gs://${scanBucket.name.interpolation}/'),
+              ),
             ),
           ),
           // Empty notification action — avoids BigQuery save_findings deps.
