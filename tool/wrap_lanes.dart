@@ -521,6 +521,7 @@ Future<String?> _refreshFixture(WrapLane lane, String repoRoot) async {
       (drifted(.discovery) || staleDiscovery(lane, repoRoot).isNotEmpty)) {
     final code = await _runTool(repoRoot, 'tool/fetch_discovery_enums.dart', [
       '--lane=${lane.name}',
+      '--keep-documents',
     ], label: 'fetch_discovery_enums (${lane.name})');
     if (code != 0) return 'discovery, exit $code';
   }

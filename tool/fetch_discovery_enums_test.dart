@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
@@ -5,6 +6,7 @@ import 'package:terradart_codegen/src/parser/discovery_enums.dart';
 import 'package:test/test.dart';
 
 import 'fetch_discovery_enums.dart';
+import 'fixture_digests.dart';
 import 'wrap_lanes.dart';
 
 void main() {
@@ -155,6 +157,200 @@ void main() {
         File(rootsPath()).deleteSync();
         expect(staleDiscovery(lane, root.path), [contains('is missing')]);
       });
+    });
+  });
+
+  group('a narrow refresh', () {
+    late Directory root;
+    late WrapLane lane;
+    late List<String> fetchedDocs;
+    var revision = '1';
+
+    File file(String rel) => File(p.join(root.path, rel));
+    void write(String rel, String text) => file(rel)
+      ..createSync(recursive: true)
+      ..writeAsStringSync(text);
+    void hand(Map<String, String> schemaOf) => write(
+      discoverySourcesPath,
+      'google:\n  types:\n${[for (final MapEntry(:key, :value) in schemaOf.entries) '    $key: {api: ${value.split('.').first}, version: v1, schema: ${value.split('.').last}}\n'].join()}',
+    );
+
+    // Upstream serves two documents whose text moves with [revision].
+    Future<String?> upstream(Uri url) async {
+      final api = discoveryApiOf(url).split('.').first;
+      if (!const {'disks', 'nets'}.contains(api)) return null;
+      fetchedDocs.add(api);
+      return jsonEncode({
+        'name': api,
+        'version': 'v1',
+        'revision': revision,
+        'schemas': {
+          for (final schema in ['Disk', 'Image', 'Late$revision'])
+            schema: {
+              'properties': {
+                'mode': {
+                  'type': 'string',
+                  'enum': ['$schema$revision'],
+                },
+              },
+            },
+        },
+      });
+    }
+
+    Map<String, String> discoveryFiles() => {
+      for (final f in Directory(
+        p.join(root.path, 'schema', discoveryDirName),
+      ).listSync().whereType<File>())
+        p.basename(f.path): f.readAsStringSync(),
+    };
+
+    /// The files a regenerate changes: it keeps the copy when it may.
+    Future<Set<String>> refresh() async {
+      final before = discoveryFiles();
+      fetchedDocs = [];
+      await fetchDiscovery(
+        lane,
+        root.path,
+        copy: discoveryCopyRefusal(lane, root.path) == null
+            ? DiscoveryCopy.read(p.join(root.path, 'schema'))
+            : null,
+        fetch: upstream,
+      );
+      expect(staleDiscovery(lane, root.path), isEmpty);
+      expect(fixtureDrift(p.join(root.path, 'schema')), isEmpty);
+      final after = discoveryFiles();
+      return {
+        for (final name in {...before.keys, ...after.keys})
+          if (before[name] != after[name]) name,
+      };
+    }
+
+    setUp(() async {
+      root = Directory.systemTemp.createTempSync('narrow_discovery_');
+      lane = parseWrapLanes('''
+providers:
+  google:
+    source: hashicorp/google
+    schemaDir: schema
+    outputPackage: out
+    overridesRoot: overrides
+    barrelsManifest: barrels.yaml
+    migrateManifest: manifest.g.dart
+    mmGroups: true
+    discovery: true
+''').single;
+      for (final type in ['google_a', 'google_b', 'google_c']) {
+        write('overrides/$type.yaml', 'outputDir: x\n');
+      }
+      write('schema/provider_version.txt', '1.0.0\n');
+      write('schema/mm_upstream_ref.txt', 'abc\n');
+      write(mmYamlSourcesPath, 'files: {}\n');
+      Directory(p.join(root.path, 'schema', discoveryDirName)).createSync();
+      recordFixture(p.join(root.path, 'schema'), FixturePart.schema);
+      recordFixture(p.join(root.path, 'schema'), FixturePart.mm);
+      hand({'google_a': 'disks.Disk', 'google_b': 'nets.Disk'});
+      revision = '1';
+      await refresh();
+      revision = '2';
+    });
+    tearDown(() => root.deleteSync(recursive: true));
+
+    test('changes roots.yaml alone for a root the copy already has', () async {
+      hand({
+        'google_a': 'disks.Disk',
+        'google_b': 'nets.Disk',
+        'google_c': 'disks.Disk',
+      });
+      expect(await refresh(), {'roots.yaml'});
+      expect(fetchedDocs, isEmpty);
+    });
+
+    test('fetches only the document that gains a root', () async {
+      hand({
+        'google_a': 'disks.Disk',
+        'google_b': 'nets.Disk',
+        'google_c': 'disks.Image',
+      });
+      expect(await refresh(), {'roots.yaml', 'disks.v1.json'});
+      expect(fetchedDocs.toSet(), {'disks'});
+      expect(
+        discoveryFiles()['disks.v1.json'],
+        allOf(contains('Disk2'), contains('Image2'), isNot(contains('Disk1'))),
+      );
+    });
+
+    test('keeps a document that was only searched', () async {
+      hand({
+        'google_a': 'disks.Disk',
+        'google_b': 'nets.Disk',
+        'google_c': 'disks.Missing',
+      });
+      expect(await refresh(), {'roots.yaml'});
+      expect(
+        discoveryFiles()['roots.yaml'],
+        contains('google_c: null  # no schema Missing in disks.v1'),
+      );
+      expect(await refresh(), isEmpty);
+      expect(fetchedDocs, isEmpty, reason: 'the miss is on record');
+    });
+
+    test('drops a document no type is in any more', () async {
+      hand({'google_a': 'disks.Disk'});
+      expect(await refresh(), {'roots.yaml', 'nets.v1.json'});
+      expect(discoveryFiles().keys, isNot(contains('nets.v1.json')));
+      expect(fetchedDocs, isEmpty);
+    });
+
+    const everything = {'roots.yaml', 'disks.v1.json', 'nets.v1.json'};
+
+    test('never builds on a hand edit to roots.yaml', () async {
+      final edited = file('schema/discovery/roots.yaml');
+      edited.writeAsStringSync(
+        edited.readAsStringSync().replaceFirst('schema: Disk', 'schema: Mine'),
+      );
+      expect(
+        discoveryCopyRefusal(lane, root.path),
+        contains('roots.yaml does not match its digest'),
+      );
+      expect(await refresh(), everything);
+      expect(discoveryFiles()['roots.yaml'], isNot(contains('Mine')));
+    });
+
+    test('never builds on a hand edit to a document', () async {
+      final doc = file('schema/discovery/nets.v1.json');
+      final roots = file('schema/discovery/roots.yaml');
+      final old = discoveryDocDigest(doc.readAsStringSync());
+      doc.writeAsStringSync(
+        doc.readAsStringSync().replaceFirst('Disk1', 'MINE'),
+      );
+      expect(
+        discoveryCopyRefusal(lane, root.path),
+        contains('nets.v1.json does not match the digest'),
+      );
+      roots.writeAsStringSync(
+        roots.readAsStringSync().replaceFirst(
+          old,
+          discoveryDocDigest(doc.readAsStringSync()),
+        ),
+      );
+      expect(
+        discoveryCopyRefusal(lane, root.path),
+        contains('roots.yaml does not match its digest'),
+      );
+      expect(await refresh(), everything);
+      expect(discoveryFiles()['nets.v1.json'], isNot(contains('MINE')));
+    });
+
+    test('fetches everything when a pin moves', () async {
+      write('schema/provider_version.txt', '1.1.0\n');
+      expect(discoveryCopyRefusal(lane, root.path), contains('moved to 1.1.0'));
+      write('schema/provider_version.txt', '1.0.0\n');
+      expect(discoveryCopyRefusal(lane, root.path), isNull);
+      write('schema/mm_upstream_ref.txt', 'def\n');
+      expect(discoveryCopyRefusal(lane, root.path), contains('moved to def'));
+      recordFixture(p.join(root.path, 'schema'), FixturePart.mm);
+      expect(await refresh(), everything);
     });
   });
 
