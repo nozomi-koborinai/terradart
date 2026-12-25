@@ -486,7 +486,9 @@ final class A {}
 | `runTerradart` | `runStack` |
 ''';
 
-    test('a guide that names a never-exported declaration fails', () async {
+    test('a guide that names a never-exported declaration fails, unless it is '
+        'a root guide for maintainers', () async {
+      const docs = ['website/guide.md', 'AGENTS.md'];
       final ws = workspace({
         'MIGRATING.md': migrating,
         'packages/terradart_core/lib/terradart_core.dart':
@@ -499,18 +501,25 @@ final class AppExportsEmitter {
   void emit(Stack stack) {}
 }
 ''',
-        'guide.md': 'Call `AppExportsEmitter.emit(stack)` after synth.\n',
+        for (final doc in docs)
+          doc:
+              'Call `AppExportsEmitter.emit(stack)`, never\n'
+              '`runTerradart(args)`, after synth.\n',
       });
       expect(
         await checkDocRenames(
           ws.path,
           migrating: p.join(ws.path, 'MIGRATING.md'),
-          docs: ['guide.md'],
+          docs: docs,
           libs: ['packages/terradart_core/lib'],
           allow: (notApi: const {}, mentions: const {}),
           released: false,
         ),
-        [startsWith('guide.md:1: `AppExportsEmitter')],
+        [
+          startsWith('website/guide.md:1: `AppExportsEmitter'),
+          startsWith('website/guide.md:2: `runTerradart` was removed'),
+          startsWith('AGENTS.md:2: `runTerradart` was removed'),
+        ],
       );
     });
 
