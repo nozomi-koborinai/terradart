@@ -27,8 +27,11 @@ git clone https://github.com/nozomi-koborinai/terradart.git
 cd terradart
 dart pub get
 
-# Run the full test suite
-dart test
+# Run one package's tests (tool/agent_verify.sh runs every package's)
+(cd packages/terradart_core && dart test)
+
+# Run the tool tests
+dart test tool/*_test.dart
 
 # Run static analysis (must pass with zero issues)
 dart analyze --fatal-infos --fatal-warnings
@@ -67,7 +70,7 @@ Before opening a PR:
 
 - [ ] New or breaking factories have a runnable example (`examples/*_quickstart` or extended existing example).
 - [ ] Breaking API changes include `MIGRATING.md` and updated examples in the same PR.
-- [ ] README **Examples** list matches `examples/` (the CI `terraform_validate` matrix derives from `examples/` automatically via `tool/select_changed_examples.dart`; nothing to wire).
+- [ ] A new example is in the `workspace:` list of the root `pubspec.yaml` (the CI `terraform_validate` matrix derives from `examples/` automatically via `tool/select_changed_examples.dart`).
 
 ## Adding a provider lane
 

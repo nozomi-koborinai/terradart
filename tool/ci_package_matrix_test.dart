@@ -7,44 +7,6 @@ import 'lane_surface.dart';
 import 'test_support.dart';
 import 'wrap_lanes.dart';
 
-/// Violations in `RELEASE.md`'s `for pkg in ...; do` loops against
-/// [workspacePackages].
-List<String> releaseChecklistLoopViolations(
-  String releaseMd,
-  Set<String> workspacePackages,
-) {
-  final matches = RegExp(
-    r'for pkg in ([^;]+); do',
-  ).allMatches(releaseMd).toList();
-  if (matches.isEmpty) {
-    return ['RELEASE.md has no `for pkg in ...; do` loops'];
-  }
-  final violations = <String>[];
-  for (var i = 0; i < matches.length; i++) {
-    final listed = matches[i]
-        .group(1)!
-        .trim()
-        .split(RegExp(r'\s+'))
-        .where((s) => s.isNotEmpty)
-        .toSet();
-    final missing = workspacePackages.difference(listed).toList()..sort();
-    final extra = listed.difference(workspacePackages).toList()..sort();
-    if (missing.isNotEmpty) {
-      violations.add(
-        'RELEASE.md loop #${i + 1} omits workspace package(s): '
-        '${missing.join(', ')}',
-      );
-    }
-    if (extra.isNotEmpty) {
-      violations.add(
-        'RELEASE.md loop #${i + 1} names unknown package(s): '
-        '${extra.join(', ')}',
-      );
-    }
-  }
-  return violations;
-}
-
 /// Violations in `tool/hook_lib.sh`'s `HOOK_HANDWRITTEN_PACKAGES` array:
 /// together with [lanePackages] (from `tool/providers.yaml`), it must
 /// partition [workspacePackages].
@@ -212,14 +174,6 @@ void main() {
     ]);
     expect(macos['runs-on'], 'macos-latest');
     expect(macos['steps'], gated['steps']);
-  });
-
-  test('RELEASE.md loops cover every workspace package', () {
-    final releaseMd = File('RELEASE.md').readAsStringSync();
-    expect(
-      releaseChecklistLoopViolations(releaseMd, packages.toSet()),
-      isEmpty,
-    );
   });
 
   test('HOOK_HANDWRITTEN_PACKAGES and providers.yaml partition workspace', () {

@@ -1,3 +1,4 @@
 # Paths the agent and maintainer guides name that the repository does not hold,
 # each with the reason (tool/doc_links_test.dart). An entry no guide needs
 # fails the test, so delete one once its reason is gone.
+notes.md: the release notes `dart tool/release_notes.dart` writes, never committed
