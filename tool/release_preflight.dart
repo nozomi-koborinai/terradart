@@ -760,7 +760,8 @@ Stream<CheckItem> _publishChecks(
     await _output('git', [
       ...['-c', 'user.name=release_preflight', '-c', 'user.email=none'],
       ...['-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null'],
-      ...['commit', '--quiet', '--all', '--message', 'Prepare publishing'],
+      ...['commit', '--quiet', '--all', '--allow-empty'],
+      ...['--message', 'Prepare publishing'],
     ], repo: repo);
 
     server = await WorkspacePubServer.start(
