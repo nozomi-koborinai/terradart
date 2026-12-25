@@ -14,8 +14,17 @@ notApi:
   Target: a placeholder for the referenced resource type (`RefTo<Target>`)
   Or: the suffix a placeholder sealed name ends with, not a type
   Ref: the suffix of the removed `<input>Ref` getters, not a type
+  Attr: the suffix of a getter whose plain name is taken, not a type
+  ResourceStem: a placeholder in a type-name pattern (`<ResourceStem><Leaf>`)
+  Leaf: a placeholder in a type-name pattern (`<ResourceStem><Leaf>`)
+  Parent: a placeholder in a type-name pattern (`<ResourceStem><Parent><Leaf>`)
+  Concept: a placeholder in a type-name pattern (`<ResourceStem><Concept>`)
   ExactlyOneOf: the provider schema rule, not a Dart symbol
+  AtLeastOneOf: the provider schema rule, not a Dart symbol
+  ConflictsWith: the provider schema rule, not a Dart symbol
+  Conflicting: the provider schema rule, not a Dart symbol
   customSlots: wrapper-override YAML axis in terradart_codegen, not public Dart API
+  nestedTypeExcludes: wrapper-override YAML axis in terradart_codegen, not public Dart API
   deriveNestedTypes: wrapper-override YAML axis in terradart_codegen, not public Dart API
   paramOrder: wrapper-override YAML axis in terradart_codegen, not public Dart API
   sealedNames: wrapper-override YAML axis in terradart_codegen, not public Dart API
@@ -23,6 +32,8 @@ notApi:
 # Mentions that are not the Dart symbol: path (or directory ending in /) to
 # symbol to reason.
 mentions:
+  AGENTS.md:
+    ComputeSnapshotSnapshotType: the doubled name the naming rule forbids
   packages/terradart_core/README.md:
     TfArg.variable: documents the low-level runtime API and generated enum extension type shape
   packages/terradart_core/lib/src/ref_to.dart:

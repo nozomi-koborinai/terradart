@@ -680,7 +680,22 @@ final class Foo extends Resource {
     });
   });
 
-  test('renameScanTargets includes committed .agents/skills docs and '
+  test('retiredMentions finds a phrase wrapped across lines, not a longer '
+      'name', () {
+    expect(
+      retiredMentions(
+        'GUIDE.md',
+        'Run `terradart codegen`.\nThen `terradart\ncodegen` again, '
+            '`terradart-codegen` or `terradart codegen-like`.\n',
+      ),
+      [
+        (file: 'GUIDE.md', line: 1, symbol: 'terradart codegen'),
+        (file: 'GUIDE.md', line: 2, symbol: 'terradart codegen'),
+      ],
+    );
+  });
+
+  test('renameScanTargets includes every agent document and '
       'example/cookbook bin dirs', () {
     final targets = renameScanTargets(Directory.current.path);
     expect(
@@ -688,6 +703,11 @@ final class Foo extends Resource {
       containsAll([
         '.agents/skills/terradart-backfill-examples/SKILL.md',
         '.agents/skills/terradart-tighten-example-topology/SKILL.md',
+        '.cursor/rules/terradart.mdc',
+        'AGENTS.md',
+        'CONTEXT.md',
+        'CONTRIBUTING.md',
+        'RELEASE.md',
       ]),
     );
     expect(

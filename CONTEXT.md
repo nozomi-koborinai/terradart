@@ -17,7 +17,7 @@ The release-time workflow that regenerates curated factories for `terradart_goog
 _Avoid_: User codegen, runtime synth
 
 **User codegen** (removed):
-A former external-user workflow (`terradart codegen`) for generating bindings outside the curated surface. Removed in favor of curation requests; users import `terradart_google` only.
+A former external-user workflow for generating bindings outside the curated surface. Removed in favor of curation requests; users import `terradart_google` only.
 _Avoid_: Maintainer generation pipeline
 
 **Wrapper override**:
@@ -121,7 +121,7 @@ _Avoid_: Multi-environment Stack, Stack template
 _Avoid_: Synth script, infra script
 
 **Environment enum**:
-The Dart enum an entry point passes to `runEnvironments`: one member per environment, any names, each carrying that environment's values. `terradart --env <name>` takes a member's name; the Terraform directory (`tf-out/<name>`) and the define file (`.terradart/dart_defines.<name>.json`) are named after it. The `Env` enum `--merge-envs` generates is one.
+The Dart enum an entry point passes to `runEnvironments`: one member per environment, any names, each carrying that environment's values. `terradart plan --env <name>` takes a member's name; the Terraform directory (`tf-out/<name>`) and the define file (`.terradart/dart_defines.<name>.json`) are named after it. The `Env` enum `--merge-envs` generates is one.
 _Avoid_: Environment config, env list
 
 **Managed engine**:
