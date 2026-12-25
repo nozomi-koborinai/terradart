@@ -6,7 +6,7 @@ import 'package:test/test.dart';
 const _script = 'tool/maintainer_tests_needed.sh';
 const _codegen = 'packages/terradart_codegen';
 
-String _run(String executable, List<String> args, {String? inDir}) {
+String _outputOf(String executable, List<String> args, {String? inDir}) {
   final result = Process.runSync(executable, args, workingDirectory: inDir);
   expect(result.exitCode, 0, reason: '$executable $args\n${result.stderr}');
   return (result.stdout as String).trim();
@@ -41,7 +41,7 @@ void main() {
       }
     }
     expect(files, contains('$_codegen/lib/src/cli/wrap_init_command.dart'));
-    final listed = _run('bash', [_script, '--list']).split('\n').toSet();
+    final listed = _outputOf('bash', [_script, '--list']).split('\n').toSet();
     expect(files.difference(listed), isEmpty);
   });
 
@@ -50,7 +50,7 @@ void main() {
     const other = '$_codegen/lib/src/codegen/wrapper_overrides/yaml/a.yaml';
     late String repo;
 
-    void git(List<String> args) => _run('git', [
+    void git(List<String> args) => _outputOf('git', [
       '-c',
       'user.name=test',
       '-c',
@@ -60,7 +60,7 @@ void main() {
     void write(String path, String text) => File('$repo/$path')
       ..createSync(recursive: true)
       ..writeAsStringSync(text);
-    String reason() => _run('bash', ['$repo/$_script']);
+    String reason() => _outputOf('bash', ['$repo/$_script']);
 
     setUp(() {
       final dir = Directory.systemTemp.createTempSync('maintainer-tests');
@@ -104,13 +104,13 @@ void main() {
     test('makes agent_verify.sh add the tests, except under --quick', () {
       for (final path in ['tool/agent_verify.sh', _script]) {
         write(path, File(path).readAsStringSync());
-        _run('chmod', ['+x', '$repo/$path']);
+        _outputOf('chmod', ['+x', '$repo/$path']);
       }
       for (final stub in ['format_check.sh', 'check_cookbook.sh', 'dart']) {
         write('tool/$stub', '#!/bin/sh\necho "\$(basename "\$0") \$*"\n');
-        _run('chmod', ['+x', '$repo/tool/$stub']);
+        _outputOf('chmod', ['+x', '$repo/tool/$stub']);
       }
-      String verify([String flag = '']) => _run('bash', [
+      String verify([String flag = '']) => _outputOf('bash', [
         '-c',
         'PATH="$repo/tool:\$PATH" "$repo/tool/agent_verify.sh" $flag',
       ]);
