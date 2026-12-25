@@ -6,7 +6,13 @@ import 'package:terradart_core/terradart_core.dart';
 import '../compute/google_compute_backend_service.dart'
     show GoogleComputeBackendService;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_public_delegated_prefix.dart'
+    show GoogleComputePublicDelegatedPrefix;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
+import '../service_directory/google_service_directory_namespace.dart'
+    show GoogleServiceDirectoryNamespace;
+import '../service_directory/google_service_directory_service.dart'
+    show GoogleServiceDirectoryService;
 
 /// Sensitive field paths for `google_compute_forwarding_rule`.
 const Set<String> _googleComputeForwardingRuleSensitive = <String>{};
@@ -162,14 +168,15 @@ class ComputeForwardingRuleServiceDirectoryRegistration {
 
   /// Service Directory namespace under which to register the rule.
   /// Defaults from API when omitted.
-  final TfArg<String>? namespace;
+  final RefTo<GoogleServiceDirectoryNamespace>? namespace;
 
   /// Service Directory service name to register the rule under.
-  final TfArg<String>? service;
+  final RefTo<GoogleServiceDirectoryService>? service;
 
   Map<String, Object?> toArgMap() => {
-    if (namespace != null) 'namespace': namespace!.toTfJson(),
-    if (service != null) 'service': service!.toTfJson(),
+    if (namespace != null)
+      'namespace': namespace!.encodeAs('namespace_id').toTfJson(),
+    if (service != null) 'service': service!.encodeAs('service_id').toTfJson(),
   };
 }
 
@@ -330,7 +337,7 @@ final class GoogleComputeForwardingRule extends Resource {
     TfArg<bool>? isMirroringCollector,
     TfArg<bool>? noAutomateDnsZone,
     TfArg<bool>? recreateClosedPsc,
-    TfArg<String>? ipCollection,
+    RefTo<GoogleComputePublicDelegatedPrefix>? ipCollection,
     TfArg<Map<String, String>>? labels,
     TfArg<String>? description,
     TfArg<String>? deletionPolicy,
@@ -367,7 +374,7 @@ final class GoogleComputeForwardingRule extends Resource {
            'is_mirroring_collector': ?isMirroringCollector,
            'no_automate_dns_zone': ?noAutomateDnsZone,
            'recreate_closed_psc': ?recreateClosedPsc,
-           'ip_collection': ?ipCollection,
+           'ip_collection': ?ipCollection?.encodeAs('id'),
            'labels': ?labels,
            'description': ?description,
            'deletion_policy': ?deletionPolicy,

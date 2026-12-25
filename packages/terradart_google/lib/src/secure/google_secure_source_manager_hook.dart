@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../secure/google_secure_source_manager_repository.dart'
+    show GoogleSecureSourceManagerRepository;
+
 /// Sensitive field paths for `google_secure_source_manager_hook`.
 const Set<String> _googleSecureSourceManagerHookSensitive = <String>{
   'sensitive_query_string',
@@ -61,7 +64,7 @@ final class GoogleSecureSourceManagerHook extends Resource {
     super.localName, {
     required TfArg<String> hookId,
     required TfArg<String> location,
-    required TfArg<String> repositoryId,
+    required RefTo<GoogleSecureSourceManagerRepository> repositoryId,
     required TfArg<String> targetUri,
     EnumList<SecureSourceManagerHookEvents>? events,
     TfArg<bool>? disabled,
@@ -79,7 +82,7 @@ final class GoogleSecureSourceManagerHook extends Resource {
          argMap: {
            'hook_id': hookId,
            'location': location,
-           'repository_id': repositoryId,
+           'repository_id': repositoryId.encodeAs('repository_id'),
            'target_uri': targetUri,
            'events': ?events,
            'disabled': ?disabled,

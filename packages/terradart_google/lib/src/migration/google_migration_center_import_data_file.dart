@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../migration/google_migration_center_import_job.dart'
+    show GoogleMigrationCenterImportJob;
+
 /// Sensitive field paths for `google_migration_center_import_data_file`.
 const Set<String> _googleMigrationCenterImportDataFileSensitive = <String>{};
 
@@ -86,7 +89,7 @@ final class GoogleMigrationCenterImportDataFile extends Resource {
   GoogleMigrationCenterImportDataFile(
     super.localName, {
     required TfArg<String> location,
-    required TfArg<String> importJob,
+    required RefTo<GoogleMigrationCenterImportJob> importJob,
     required TfArg<String> importDataFileId,
     required MigrationCenterImportDataFileFormat format,
     TfArg<String>? displayName,
@@ -100,7 +103,7 @@ final class GoogleMigrationCenterImportDataFile extends Resource {
          terraformType: tfType,
          argMap: {
            'location': location,
-           'import_job': importJob,
+           'import_job': importJob.encodeAs('import_job_id'),
            'import_data_file_id': importDataFileId,
            'format': format,
            'display_name': ?displayName,

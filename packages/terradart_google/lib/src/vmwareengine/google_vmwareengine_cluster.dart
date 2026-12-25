@@ -3,6 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vmwareengine/google_vmwareengine_datastore.dart'
+    show GoogleVmwareengineDatastore;
+import '../vmwareengine/google_vmwareengine_private_cloud.dart'
+    show GoogleVmwareenginePrivateCloud;
+import '../vmwareengine/google_vmwareengine_subnet.dart'
+    show GoogleVmwareengineSubnet;
+
 /// Sensitive field paths for `google_vmwareengine_cluster`.
 const Set<String> _googleVmwareengineClusterSensitive = <String>{};
 
@@ -144,7 +151,7 @@ final class VmwareengineClusterDatastoreMountConfig {
 
   final VmwareengineClusterAccessMode? accessMode;
 
-  final TfArg<String> datastore;
+  final RefTo<GoogleVmwareengineDatastore> datastore;
 
   final TfArg<bool>? ignoreColocation;
 
@@ -155,7 +162,7 @@ final class VmwareengineClusterDatastoreMountConfig {
   @internal
   Map<String, Object?> encode() => {
     'access_mode': ?accessMode?.toTfJson(),
-    'datastore': datastore.toTfJson(),
+    'datastore': datastore.encodeAs('id').toTfJson(),
     'ignore_colocation': ?ignoreColocation?.toTfJson(),
     'nfs_version': ?nfsVersion?.toTfJson(),
     'datastore_network': datastoreNetwork.encode(),
@@ -212,13 +219,13 @@ final class VmwareengineClusterDatastoreNetwork {
 
   final TfArg<num>? mtu;
 
-  final TfArg<String> subnet;
+  final RefTo<GoogleVmwareengineSubnet> subnet;
 
   @internal
   Map<String, Object?> encode() => {
     'connection_count': ?connectionCount?.toTfJson(),
     'mtu': ?mtu?.toTfJson(),
-    'subnet': subnet.toTfJson(),
+    'subnet': subnet.encodeAs('id').toTfJson(),
   };
 }
 
@@ -266,7 +273,7 @@ final class GoogleVmwareengineCluster extends Resource {
   GoogleVmwareengineCluster(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> parent,
+    required RefTo<GoogleVmwareenginePrivateCloud> parent,
     List<VmwareengineClusterNodeTypeConfigs>? nodeTypeConfigs,
     VmwareengineClusterAutoscalingSettings? autoscalingSettings,
     List<VmwareengineClusterDatastoreMountConfig>? datastoreMountConfig,
@@ -279,7 +286,7 @@ final class GoogleVmwareengineCluster extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'parent': parent,
+           'parent': parent.encodeAs('id'),
            if (nodeTypeConfigs != null)
              'node_type_configs': TfArg.literal([
                for (final e in nodeTypeConfigs) e.encode(),

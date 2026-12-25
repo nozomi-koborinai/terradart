@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../logging/google_logging_log_view.dart' show GoogleLoggingLogView;
 import '../logging/google_logging_log_view_iam_policy.dart';
 
 /// Sensitive field paths for `google_logging_log_view_iam_policy`.
@@ -16,7 +17,7 @@ final class DataGoogleLoggingLogViewIamPolicy extends Data {
     super.localName, {
     required TfArg<String> bucket,
     TfArg<String>? location,
-    required TfArg<String> name,
+    required RefTo<GoogleLoggingLogView> name,
     required TfArg<String> parent,
     super.dependsOn,
     super.provider,
@@ -26,7 +27,7 @@ final class DataGoogleLoggingLogViewIamPolicy extends Data {
          argMap: {
            'bucket': bucket,
            'location': ?location,
-           'name': name,
+           'name': name.encodeAs('name'),
            'parent': parent,
          },
        );

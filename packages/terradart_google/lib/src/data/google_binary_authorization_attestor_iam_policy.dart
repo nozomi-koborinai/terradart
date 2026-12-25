@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../binary_authorization/google_binary_authorization_attestor.dart'
+    show GoogleBinaryAuthorizationAttestor;
 import '../binary_authorization/google_binary_authorization_attestor_iam_policy.dart';
 
 /// Sensitive field paths for `google_binary_authorization_attestor_iam_policy`.
@@ -15,14 +17,14 @@ const Set<String> _googleBinaryAuthorizationAttestorIamPolicySensitive =
 final class DataGoogleBinaryAuthorizationAttestorIamPolicy extends Data {
   DataGoogleBinaryAuthorizationAttestorIamPolicy(
     super.localName, {
-    required TfArg<String> attestor,
+    required RefTo<GoogleBinaryAuthorizationAttestor> attestor,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'attestor': attestor, 'project': ?project},
+         argMap: {'attestor': attestor.encodeAs('name'), 'project': ?project},
        );
 
   static const String tfType =

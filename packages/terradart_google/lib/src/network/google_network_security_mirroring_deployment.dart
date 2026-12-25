@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_forwarding_rule.dart'
+    show GoogleComputeForwardingRule;
+import '../network/google_network_security_mirroring_deployment_group.dart'
+    show GoogleNetworkSecurityMirroringDeploymentGroup;
+
 /// Sensitive field paths for `google_network_security_mirroring_deployment`.
 const Set<String> _googleNetworkSecurityMirroringDeploymentSensitive =
     <String>{};
@@ -27,8 +32,9 @@ final class GoogleNetworkSecurityMirroringDeployment extends Resource {
     super.localName, {
     required TfArg<String> location,
     required TfArg<String> mirroringDeploymentId,
-    required TfArg<String> forwardingRule,
-    required TfArg<String> mirroringDeploymentGroup,
+    required RefTo<GoogleComputeForwardingRule> forwardingRule,
+    required RefTo<GoogleNetworkSecurityMirroringDeploymentGroup>
+    mirroringDeploymentGroup,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
     TfArg<String>? project,
@@ -42,8 +48,10 @@ final class GoogleNetworkSecurityMirroringDeployment extends Resource {
          argMap: {
            'location': location,
            'mirroring_deployment_id': mirroringDeploymentId,
-           'forwarding_rule': forwardingRule,
-           'mirroring_deployment_group': mirroringDeploymentGroup,
+           'forwarding_rule': forwardingRule.encodeAs('id'),
+           'mirroring_deployment_group': mirroringDeploymentGroup.encodeAs(
+             'id',
+           ),
            'description': ?description,
            'labels': ?labels,
            'project': ?project,

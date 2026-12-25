@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataproc/google_dataproc_autoscaling_policy.dart'
+    show GoogleDataprocAutoscalingPolicy;
 import '../dataproc/google_dataproc_autoscaling_policy_iam_policy.dart';
 
 /// Sensitive field paths for `google_dataproc_autoscaling_policy_iam_policy`.
@@ -16,7 +18,7 @@ final class DataGoogleDataprocAutoscalingPolicyIamPolicy extends Data {
   DataGoogleDataprocAutoscalingPolicyIamPolicy(
     super.localName, {
     TfArg<String>? location,
-    required TfArg<String> policyId,
+    required RefTo<GoogleDataprocAutoscalingPolicy> policyId,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
@@ -25,7 +27,7 @@ final class DataGoogleDataprocAutoscalingPolicyIamPolicy extends Data {
          terraformType: tfType,
          argMap: {
            'location': ?location,
-           'policy_id': policyId,
+           'policy_id': policyId.encodeAs('policy_id'),
            'project': ?project,
          },
        );

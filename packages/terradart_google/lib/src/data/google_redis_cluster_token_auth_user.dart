@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../redis/google_redis_cluster.dart' show GoogleRedisCluster;
 import '../redis/google_redis_cluster_token_auth_user.dart';
 
 /// Sensitive field paths for `google_redis_cluster_token_auth_user`.
@@ -14,7 +15,7 @@ const Set<String> _googleRedisClusterTokenAuthUserSensitive = <String>{};
 final class DataGoogleRedisClusterTokenAuthUser extends Data {
   DataGoogleRedisClusterTokenAuthUser(
     super.localName, {
-    required TfArg<String> cluster,
+    required RefTo<GoogleRedisCluster> cluster,
     TfArg<String>? project,
     TfArg<String>? region,
     required TfArg<String> userId,
@@ -24,7 +25,7 @@ final class DataGoogleRedisClusterTokenAuthUser extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cluster': cluster,
+           'cluster': cluster.encodeAs('name'),
            'project': ?project,
            'region': ?region,
            'user_id': userId,

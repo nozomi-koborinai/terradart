@@ -4,6 +4,9 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../filestore/google_filestore_instance.dart'
+    show GoogleFilestoreInstance;
+import '../netapp/google_netapp_volume.dart' show GoogleNetappVolume;
 
 /// Sensitive field paths for `google_vmwareengine_datastore`.
 const Set<String> _googleVmwareengineDatastoreSensitive = <String>{};
@@ -37,14 +40,14 @@ final class VmwareengineDatastoreGoogleFileService {
     this.netappVolume,
   });
 
-  final TfArg<String>? filestoreInstance;
+  final RefTo<GoogleFilestoreInstance>? filestoreInstance;
 
-  final TfArg<String>? netappVolume;
+  final RefTo<GoogleNetappVolume>? netappVolume;
 
   @internal
   Map<String, Object?> encode() => {
-    'filestore_instance': ?filestoreInstance?.toTfJson(),
-    'netapp_volume': ?netappVolume?.toTfJson(),
+    'filestore_instance': ?filestoreInstance?.encodeAs('id').toTfJson(),
+    'netapp_volume': ?netappVolume?.encodeAs('id').toTfJson(),
   };
 }
 

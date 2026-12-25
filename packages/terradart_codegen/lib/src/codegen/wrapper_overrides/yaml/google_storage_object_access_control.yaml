@@ -22,7 +22,7 @@ curatedDoc: |-
   /// GoogleStorageObjectAccessControl(
   ///   'object_reader',
   ///   bucket: legacy.ref,
-  ///   object: TfArg.literal('config/app.json'),
+  ///   object: .literal('config/app.json'),
   ///   entity: .literal('allAuthenticatedUsers'),
   ///   role: StorageObjectAccessControlRole.reader,
   /// );

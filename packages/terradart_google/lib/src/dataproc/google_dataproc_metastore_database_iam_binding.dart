@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataproc/google_dataproc_metastore_service.dart'
+    show GoogleDataprocMetastoreService;
 import '../iam/iam_principal.dart' show IamPrincipal;
 
 /// Sensitive field paths for `google_dataproc_metastore_database_iam_binding`.
@@ -42,7 +44,7 @@ final class DataprocMetastoreDatabaseIamBindingCondition {
 final class GoogleDataprocMetastoreDatabaseIamBinding extends Resource {
   GoogleDataprocMetastoreDatabaseIamBinding(
     super.localName, {
-    required TfArg<String> serviceId,
+    required RefTo<GoogleDataprocMetastoreService> serviceId,
     required TfArg<String> database,
     required TfArg<String> role,
     required TfArg<List<IamPrincipal>> members,
@@ -56,7 +58,7 @@ final class GoogleDataprocMetastoreDatabaseIamBinding extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'service_id': serviceId,
+           'service_id': serviceId.encodeAs('service_id'),
            'database': database,
            'role': role,
            'members': members,

@@ -30,7 +30,7 @@ curatedDoc: |-
   /// ));
   /// GoogleContainerAnalysisOccurrence(
   ///   'image_attestation',
-  ///   noteName: note.id,
+  ///   noteName: note.ref,
   ///   resourceUri: TfArg.literal('https://gcr.io/$projectId/app@sha256:…'),
   ///   attestation: ContainerAnalysisOccurrenceAttestation(
   ///     serializedPayload: TfArg.literal('<base64-payload>'),

@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../network/google_network_connectivity_hub.dart'
+    show GoogleNetworkConnectivityHub;
+import '../network/google_network_services_multicast_domain_group.dart'
+    show GoogleNetworkServicesMulticastDomainGroup;
+
 /// Sensitive field paths for `google_network_services_multicast_domain`.
 const Set<String> _googleNetworkServicesMulticastDomainSensitive = <String>{};
 
@@ -17,12 +23,12 @@ final class NetworkServicesMulticastDomainConnectionConfig {
 
   final NetworkServicesMulticastDomainConnectionType connectionType;
 
-  final TfArg<String>? nccHub;
+  final RefTo<GoogleNetworkConnectivityHub>? nccHub;
 
   @internal
   Map<String, Object?> encode() => {
     'connection_type': connectionType.toTfJson(),
-    'ncc_hub': ?nccHub?.toTfJson(),
+    'ncc_hub': ?nccHub?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -87,9 +93,9 @@ final class GoogleNetworkServicesMulticastDomain extends Resource {
     super.localName, {
     required TfArg<String> location,
     required TfArg<String> multicastDomainId,
-    required TfArg<String> adminNetwork,
+    required RefTo<GoogleComputeNetwork> adminNetwork,
     required NetworkServicesMulticastDomainConnectionConfig connectionConfig,
-    TfArg<String>? multicastDomainGroup,
+    RefTo<GoogleNetworkServicesMulticastDomainGroup>? multicastDomainGroup,
     NetworkServicesMulticastDomainUllMulticastDomain? ullMulticastDomain,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
@@ -104,9 +110,9 @@ final class GoogleNetworkServicesMulticastDomain extends Resource {
          argMap: {
            'location': location,
            'multicast_domain_id': multicastDomainId,
-           'admin_network': adminNetwork,
+           'admin_network': adminNetwork.encodeAs('id'),
            'connection_config': TfArg.literal(connectionConfig.encode()),
-           'multicast_domain_group': ?multicastDomainGroup,
+           'multicast_domain_group': ?multicastDomainGroup?.encodeAs('id'),
            if (ullMulticastDomain != null)
              'ull_multicast_domain': TfArg.literal(ullMulticastDomain.encode()),
            'description': ?description,

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+
 /// Sensitive field paths for `google_network_security_dns_threat_detector`.
 const Set<String> _googleNetworkSecurityDnsThreatDetectorSensitive = <String>{};
 
@@ -58,7 +60,7 @@ final class GoogleNetworkSecurityDnsThreatDetector extends Resource {
     required TfArg<String> name,
     TfArg<String>? location,
     NetworkSecurityDnsThreatDetectorProvider? threatDetectorProvider,
-    TfArg<List<String>>? excludedNetworks,
+    TfArg<List<RefTo<GoogleComputeNetwork>>>? excludedNetworks,
     TfArg<Map<String, String>>? labels,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
@@ -72,7 +74,7 @@ final class GoogleNetworkSecurityDnsThreatDetector extends Resource {
            'name': name,
            'location': ?location,
            'threat_detector_provider': ?threatDetectorProvider,
-           'excluded_networks': ?excludedNetworks,
+           'excluded_networks': ?excludedNetworks?.encodeAs('id'),
            'labels': ?labels,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,

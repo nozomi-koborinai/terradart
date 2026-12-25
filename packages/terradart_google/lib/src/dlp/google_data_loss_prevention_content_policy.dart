@@ -4,6 +4,9 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
+import '../bigquery/google_bigquery_table.dart' show GoogleBigqueryTable;
+import '../dlp/google_data_loss_prevention_stored_info_type.dart'
+    show GoogleDataLossPreventionStoredInfoType;
 
 /// Sensitive field paths for `google_data_loss_prevention_content_policy`.
 const Set<String> _googleDataLossPreventionContentPolicySensitive = <String>{};
@@ -683,10 +686,10 @@ final class DataLossPreventionContentPolicyRegex {
 final class DataLossPreventionContentPolicyStoredType {
   const DataLossPreventionContentPolicyStoredType({required this.name});
 
-  final TfArg<String> name;
+  final RefTo<GoogleDataLossPreventionStoredInfoType> name;
 
   @internal
-  Map<String, Object?> encode() => {'name': name.toTfJson()};
+  Map<String, Object?> encode() => {'name': name.encodeAs('id').toTfJson()};
 }
 
 /// Typed helper for the `inspect_config.custom_info_types.surrogate_type` block of
@@ -1184,13 +1187,13 @@ final class DataLossPreventionContentPolicyLogToBigQuery {
 
   final TfArg<String> projectId;
 
-  final TfArg<String> tableId;
+  final RefTo<GoogleBigqueryTable> tableId;
 
   @internal
   Map<String, Object?> encode() => {
     'dataset_id': datasetId.encodeAs('dataset_id').toTfJson(),
     'project_id': projectId.toTfJson(),
-    'table_id': tableId.toTfJson(),
+    'table_id': tableId.encodeAs('table_id').toTfJson(),
   };
 }
 

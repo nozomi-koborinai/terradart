@@ -2,8 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../sql/google_sql_database.dart' show GoogleSqlDatabase;
 import '../sql/google_sql_database_instance.dart'
     show GoogleSqlDatabaseInstance;
+import '../sql/google_sql_user.dart' show GoogleSqlUser;
 
 /// Sensitive field paths for `google_sql_provision_script`.
 const Set<String> _googleSqlProvisionScriptSensitive = <String>{};
@@ -19,9 +21,9 @@ const Set<String> _googleSqlProvisionScriptSensitive = <String>{};
 final class GoogleSqlProvisionScript extends Resource {
   GoogleSqlProvisionScript(
     super.localName, {
-    TfArg<String>? database,
+    RefTo<GoogleSqlDatabase>? database,
     TfArg<String>? passwordSecretVersion,
-    TfArg<String>? user,
+    RefTo<GoogleSqlUser>? user,
     TfArg<String>? deletionPolicy,
     TfArg<String>? description,
     required RefTo<GoogleSqlDatabaseInstance> instance,
@@ -34,9 +36,9 @@ final class GoogleSqlProvisionScript extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'database': ?database,
+           'database': ?database?.encodeAs('name'),
            'password_secret_version': ?passwordSecretVersion,
-           'user': ?user,
+           'user': ?user?.encodeAs('name'),
            'deletion_policy': ?deletionPolicy,
            'description': ?description,
            'instance': instance.encodeAs('name'),

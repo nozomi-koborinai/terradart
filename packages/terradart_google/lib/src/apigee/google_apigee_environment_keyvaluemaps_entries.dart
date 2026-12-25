@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigee/google_apigee_environment_keyvaluemaps.dart'
+    show GoogleApigeeEnvironmentKeyvaluemaps;
+
 /// Sensitive field paths for `google_apigee_environment_keyvaluemaps_entries`.
 const Set<String> _googleApigeeEnvironmentKeyvaluemapsEntriesSensitive =
     <String>{};
@@ -22,7 +25,7 @@ final class GoogleApigeeEnvironmentKeyvaluemapsEntries extends Resource {
   GoogleApigeeEnvironmentKeyvaluemapsEntries(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> envKeyvaluemapId,
+    required RefTo<GoogleApigeeEnvironmentKeyvaluemaps> envKeyvaluemapId,
     required TfArg<String> value,
     TfArg<String>? deletionPolicy,
     super.lifecycle,
@@ -33,7 +36,7 @@ final class GoogleApigeeEnvironmentKeyvaluemapsEntries extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'env_keyvaluemap_id': envKeyvaluemapId,
+           'env_keyvaluemap_id': envKeyvaluemapId.encodeAs('id'),
            'value': value,
            'deletion_policy': ?deletionPolicy,
          },

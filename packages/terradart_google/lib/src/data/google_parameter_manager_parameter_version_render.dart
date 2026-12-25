@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../parameter_manager/google_parameter_manager_parameter.dart'
+    show GoogleParameterManagerParameter;
+import '../parameter_manager/google_parameter_manager_parameter_version.dart'
+    show GoogleParameterManagerParameterVersion;
+
 /// Sensitive field paths for `google_parameter_manager_parameter_version_render`.
 const Set<String> _googleParameterManagerParameterVersionRenderSensitive =
     <String>{'parameter_data', 'rendered_parameter_data'};
@@ -13,8 +18,8 @@ const Set<String> _googleParameterManagerParameterVersionRenderSensitive =
 final class DataGoogleParameterManagerParameterVersionRender extends Data {
   DataGoogleParameterManagerParameterVersionRender(
     super.localName, {
-    required TfArg<String> parameter,
-    required TfArg<String> parameterVersionId,
+    required RefTo<GoogleParameterManagerParameter> parameter,
+    required RefTo<GoogleParameterManagerParameterVersion> parameterVersionId,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
@@ -22,8 +27,10 @@ final class DataGoogleParameterManagerParameterVersionRender extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'parameter': parameter,
-           'parameter_version_id': parameterVersionId,
+           'parameter': parameter.encodeAs('parameter_id'),
+           'parameter_version_id': parameterVersionId.encodeAs(
+             'parameter_version_id',
+           ),
            'project': ?project,
          },
        );

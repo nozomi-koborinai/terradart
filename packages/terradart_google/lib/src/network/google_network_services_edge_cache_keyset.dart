@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../secret_manager/google_secret_manager_secret_version.dart'
+    show GoogleSecretManagerSecretVersion;
+
 /// Sensitive field paths for `google_network_services_edge_cache_keyset`.
 const Set<String> _googleNetworkServicesEdgeCacheKeysetSensitive = <String>{
   'public_key.value',
@@ -40,10 +43,12 @@ final class NetworkServicesEdgeCacheKeysetValidationSharedKeys {
     required this.secretVersion,
   });
 
-  final TfArg<String> secretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> secretVersion;
 
   @internal
-  Map<String, Object?> encode() => {'secret_version': secretVersion.toTfJson()};
+  Map<String, Object?> encode() => {
+    'secret_version': secretVersion.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Factory wrapper for `google_network_services_edge_cache_keyset`.

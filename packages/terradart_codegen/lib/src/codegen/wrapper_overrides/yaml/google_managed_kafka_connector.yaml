@@ -37,7 +37,7 @@ curatedDoc: |-
   /// GoogleManagedKafkaConnector(
   ///   'sink',
   ///   connectorId: TfArg.literal('gcs-sink'),
-  ///   connectCluster: connect.connectClusterId,
+  ///   connectCluster: connect.ref,
   ///   location: TfArg.literal('us-central1'),
   ///   configs: TfArg.literal({
   ///     'connector.class': 'com.example.SinkConnector',

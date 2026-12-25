@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
+import '../storage/google_storage_managed_folder.dart'
+    show GoogleStorageManagedFolder;
 import '../storage/google_storage_managed_folder_iam_policy.dart';
 
 /// Sensitive field paths for `google_storage_managed_folder_iam_policy`.
@@ -16,7 +18,7 @@ final class DataGoogleStorageManagedFolderIamPolicy extends Data {
   DataGoogleStorageManagedFolderIamPolicy(
     super.localName, {
     required RefTo<GoogleStorageBucket> bucket,
-    required TfArg<String> managedFolder,
+    required RefTo<GoogleStorageManagedFolder> managedFolder,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -24,7 +26,7 @@ final class DataGoogleStorageManagedFolderIamPolicy extends Data {
          terraformType: tfType,
          argMap: {
            'bucket': bucket.encodeAs('name'),
-           'managed_folder': managedFolder,
+           'managed_folder': managedFolder.encodeAs('name'),
          },
        );
 

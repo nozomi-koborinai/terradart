@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../clouddeploy/google_clouddeploy_target.dart'
+    show GoogleClouddeployTarget;
 import '../clouddeploy/google_clouddeploy_target_iam_policy.dart';
 
 /// Sensitive field paths for `google_clouddeploy_target_iam_policy`.
@@ -15,14 +17,18 @@ final class DataGoogleClouddeployTargetIamPolicy extends Data {
   DataGoogleClouddeployTargetIamPolicy(
     super.localName, {
     TfArg<String>? location,
-    required TfArg<String> name,
+    required RefTo<GoogleClouddeployTarget> name,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'location': ?location, 'name': name, 'project': ?project},
+         argMap: {
+           'location': ?location,
+           'name': name.encodeAs('name'),
+           'project': ?project,
+         },
        );
 
   static const String tfType = 'google_clouddeploy_target_iam_policy';

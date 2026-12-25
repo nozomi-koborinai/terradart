@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/google_iam_workload_identity_pool.dart'
     show GoogleIamWorkloadIdentityPool;
+import '../iam/google_iam_workload_identity_pool_namespace.dart'
+    show GoogleIamWorkloadIdentityPoolNamespace;
 
 /// Sensitive field paths for `google_iam_workload_identity_pool_managed_identity`.
 const Set<String> _googleIamWorkloadIdentityPoolManagedIdentitySensitive =
@@ -45,7 +47,7 @@ final class IamWorkloadIdentityPoolManagedIdentityAttestationRules {
 /// GoogleIamWorkloadIdentityPoolManagedIdentity(
 ///   'runner',
 ///   workloadIdentityPoolId: .literal('terradart-trust'),
-///   workloadIdentityPoolNamespaceId: TfArg.literal('terradart-apps'),
+///   workloadIdentityPoolNamespaceId: .literal('terradart-apps'),
 ///   workloadIdentityPoolManagedIdentityId:
 ///       TfArg.literal('terradart-runner'),
 /// );
@@ -54,7 +56,8 @@ final class GoogleIamWorkloadIdentityPoolManagedIdentity extends Resource {
   GoogleIamWorkloadIdentityPoolManagedIdentity(
     super.localName, {
     required RefTo<GoogleIamWorkloadIdentityPool> workloadIdentityPoolId,
-    required TfArg<String> workloadIdentityPoolNamespaceId,
+    required RefTo<GoogleIamWorkloadIdentityPoolNamespace>
+    workloadIdentityPoolNamespaceId,
     required TfArg<String> workloadIdentityPoolManagedIdentityId,
     TfArg<String>? description,
     TfArg<bool>? disabled,
@@ -73,7 +76,9 @@ final class GoogleIamWorkloadIdentityPoolManagedIdentity extends Resource {
              'workload_identity_pool_id',
            ),
            'workload_identity_pool_namespace_id':
-               workloadIdentityPoolNamespaceId,
+               workloadIdentityPoolNamespaceId.encodeAs(
+                 'workload_identity_pool_namespace_id',
+               ),
            'workload_identity_pool_managed_identity_id':
                workloadIdentityPoolManagedIdentityId,
            'description': ?description,

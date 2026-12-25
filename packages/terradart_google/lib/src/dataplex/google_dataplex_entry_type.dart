@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataplex/google_dataplex_aspect_type.dart'
+    show GoogleDataplexAspectType;
+
 /// Sensitive field paths for `google_dataplex_entry_type`.
 const Set<String> _googleDataplexEntryTypeSensitive = <String>{};
 
@@ -12,10 +15,10 @@ const Set<String> _googleDataplexEntryTypeSensitive = <String>{};
 final class DataplexEntryTypeRequiredAspects {
   const DataplexEntryTypeRequiredAspects({this.type});
 
-  final TfArg<String>? type;
+  final RefTo<GoogleDataplexAspectType>? type;
 
   @internal
-  Map<String, Object?> encode() => {'type': ?type?.toTfJson()};
+  Map<String, Object?> encode() => {'type': ?type?.encodeAs('name').toTfJson()};
 }
 
 /// Factory wrapper for `google_dataplex_entry_type`.

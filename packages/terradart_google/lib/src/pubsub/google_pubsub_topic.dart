@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../pubsub/google_pubsub_schema.dart' show GooglePubsubSchema;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
 /// Sensitive field paths for `google_pubsub_topic`.
@@ -481,14 +482,14 @@ final class PubsubTopicSchemaSettings {
 
   final TfArg<String>? lastRevisionId;
 
-  final TfArg<String> schema;
+  final RefTo<GooglePubsubSchema> schema;
 
   @internal
   Map<String, Object?> encode() => {
     'encoding': ?encoding?.toTfJson(),
     'first_revision_id': ?firstRevisionId?.toTfJson(),
     'last_revision_id': ?lastRevisionId?.toTfJson(),
-    'schema': schema.toTfJson(),
+    'schema': schema.encodeAs('id').toTfJson(),
   };
 }
 

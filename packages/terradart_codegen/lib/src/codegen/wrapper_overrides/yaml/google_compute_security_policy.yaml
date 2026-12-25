@@ -909,10 +909,10 @@ prelude: |
 
     /// reCAPTCHA site key (callers are responsible for ensuring it is
     /// valid and created from the reCAPTCHA API). Required by the schema.
-    final TfArg<String> redirectSiteKey;
+    final RefTo<GoogleRecaptchaEnterpriseKey> redirectSiteKey;
 
     Map<String, Object?> toArgMap() => {
-      'redirect_site_key': redirectSiteKey.toTfJson(),
+      'redirect_site_key': redirectSiteKey.encodeAs('name').toTfJson(),
     };
   }
 

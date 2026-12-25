@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_service_attachment.dart'
+    show GoogleComputeServiceAttachment;
+
 /// Sensitive field paths for `google_apigee_endpoint_attachment`.
 const Set<String> _googleApigeeEndpointAttachmentSensitive = <String>{};
 
@@ -28,7 +31,7 @@ final class GoogleApigeeEndpointAttachment extends Resource {
     required TfArg<String> endpointAttachmentId,
     required TfArg<String> location,
     required TfArg<String> orgId,
-    required TfArg<String> serviceAttachment,
+    required RefTo<GoogleComputeServiceAttachment> serviceAttachment,
     TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
@@ -40,7 +43,7 @@ final class GoogleApigeeEndpointAttachment extends Resource {
            'endpoint_attachment_id': endpointAttachmentId,
            'location': location,
            'org_id': orgId,
-           'service_attachment': serviceAttachment,
+           'service_attachment': serviceAttachment.encodeAs('id'),
            'deletion_policy': ?deletionPolicy,
          },
        );

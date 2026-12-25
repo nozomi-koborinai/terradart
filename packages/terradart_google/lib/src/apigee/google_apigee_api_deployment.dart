@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigee/google_apigee_api.dart' show GoogleApigeeApi;
+import '../apigee/google_apigee_environment.dart' show GoogleApigeeEnvironment;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 
 /// Sensitive field paths for `google_apigee_api_deployment`.
@@ -25,8 +27,8 @@ final class GoogleApigeeApiDeployment extends Resource {
   GoogleApigeeApiDeployment(
     super.localName, {
     required TfArg<String> orgId,
-    required TfArg<String> environment,
-    required TfArg<String> proxyId,
+    required RefTo<GoogleApigeeEnvironment> environment,
+    required RefTo<GoogleApigeeApi> proxyId,
     required TfArg<String> revision,
     RefTo<GoogleServiceAccount>? serviceAccount,
     TfArg<String>? deletionPolicy,
@@ -38,8 +40,8 @@ final class GoogleApigeeApiDeployment extends Resource {
          terraformType: tfType,
          argMap: {
            'org_id': orgId,
-           'environment': environment,
-           'proxy_id': proxyId,
+           'environment': environment.encodeAs('name'),
+           'proxy_id': proxyId.encodeAs('name'),
            'revision': revision,
            'service_account': ?serviceAccount?.encodeAs('email'),
            'deletion_policy': ?deletionPolicy,

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataproc/google_dataproc_cluster.dart' show GoogleDataprocCluster;
+
 /// Sensitive field paths for `google_dataproc_job`.
 const Set<String> _googleDataprocJobSensitive = <String>{};
 
@@ -147,10 +149,12 @@ final class DataprocJobPigConfig {
 final class DataprocJobPlacement {
   const DataprocJobPlacement({required this.clusterName});
 
-  final TfArg<String> clusterName;
+  final RefTo<GoogleDataprocCluster> clusterName;
 
   @internal
-  Map<String, Object?> encode() => {'cluster_name': clusterName.toTfJson()};
+  Map<String, Object?> encode() => {
+    'cluster_name': clusterName.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `presto_config` block of

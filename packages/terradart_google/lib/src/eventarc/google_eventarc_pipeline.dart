@@ -3,9 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_network_attachment.dart'
+    show GoogleComputeNetworkAttachment;
+import '../eventarc/google_eventarc_message_bus.dart'
+    show GoogleEventarcMessageBus;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
+import '../workflows/google_workflows_workflow.dart'
+    show GoogleWorkflowsWorkflow;
 
 /// Sensitive field paths for `google_eventarc_pipeline`.
 const Set<String> _googleEventarcPipelineSensitive = <String>{};
@@ -24,11 +30,11 @@ final class EventarcPipelineDestinations {
     this.outputPayloadFormat,
   });
 
-  final TfArg<String>? messageBus;
+  final RefTo<GoogleEventarcMessageBus>? messageBus;
 
   final RefTo<GooglePubsubTopic>? topic;
 
-  final TfArg<String>? workflow;
+  final RefTo<GoogleWorkflowsWorkflow>? workflow;
 
   final EventarcPipelineAuthenticationConfig? authenticationConfig;
 
@@ -40,9 +46,9 @@ final class EventarcPipelineDestinations {
 
   @internal
   Map<String, Object?> encode() => {
-    'message_bus': ?messageBus?.toTfJson(),
+    'message_bus': ?messageBus?.encodeAs('id').toTfJson(),
     'topic': ?topic?.encodeAs('id').toTfJson(),
-    'workflow': ?workflow?.toTfJson(),
+    'workflow': ?workflow?.encodeAs('id').toTfJson(),
     'authentication_config': ?authenticationConfig?.encode(),
     'http_endpoint': ?httpEndpoint?.encode(),
     'network_config': ?networkConfig?.encode(),
@@ -133,11 +139,11 @@ final class EventarcPipelineHttpEndpoint {
 final class EventarcPipelineNetworkConfig {
   const EventarcPipelineNetworkConfig({this.networkAttachment});
 
-  final TfArg<String>? networkAttachment;
+  final RefTo<GoogleComputeNetworkAttachment>? networkAttachment;
 
   @internal
   Map<String, Object?> encode() => {
-    'network_attachment': ?networkAttachment?.toTfJson(),
+    'network_attachment': ?networkAttachment?.encodeAs('id').toTfJson(),
   };
 }
 

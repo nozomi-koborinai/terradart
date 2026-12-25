@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/google_network_management_connectivity_test.dart'
+    show GoogleNetworkManagementConnectivityTest;
+
 /// Sensitive field paths for `google_network_management_connectivity_test_run`.
 const Set<String> _googleNetworkManagementConnectivityTestRunSensitive =
     <String>{};
@@ -13,14 +16,14 @@ const Set<String> _googleNetworkManagementConnectivityTestRunSensitive =
 final class DataGoogleNetworkManagementConnectivityTestRun extends Data {
   DataGoogleNetworkManagementConnectivityTestRun(
     super.localName, {
-    required TfArg<String> name,
+    required RefTo<GoogleNetworkManagementConnectivityTest> name,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'project': ?project},
+         argMap: {'name': name.encodeAs('name'), 'project': ?project},
        );
 
   static const String tfType =

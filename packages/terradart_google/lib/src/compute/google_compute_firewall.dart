@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../iam/google_service_account.dart' show GoogleServiceAccount;
 
 /// Sensitive field paths for `google_compute_firewall`.
 const Set<String> _googleComputeFirewallSensitive = <String>{};
@@ -233,9 +234,9 @@ final class GoogleComputeFirewall extends Resource {
     required ComputeFirewallRulePolicy rulePolicy,
     TfArg<List<String>>? sourceRanges,
     TfArg<List<String>>? sourceTags,
-    TfArg<List<String>>? sourceServiceAccounts,
+    TfArg<List<RefTo<GoogleServiceAccount>>>? sourceServiceAccounts,
     TfArg<List<String>>? targetTags,
-    TfArg<List<String>>? targetServiceAccounts,
+    TfArg<List<RefTo<GoogleServiceAccount>>>? targetServiceAccounts,
     TfArg<List<String>>? destinationRanges,
     ComputeFirewallLogConfig? logConfig,
     TfArg<bool>? disabled,
@@ -257,9 +258,9 @@ final class GoogleComputeFirewall extends Resource {
            'priority': ?priority,
            'source_ranges': ?sourceRanges,
            'source_tags': ?sourceTags,
-           'source_service_accounts': ?sourceServiceAccounts,
+           'source_service_accounts': ?sourceServiceAccounts?.encodeAs('email'),
            'target_tags': ?targetTags,
-           'target_service_accounts': ?targetServiceAccounts,
+           'target_service_accounts': ?targetServiceAccounts?.encodeAs('email'),
            'destination_ranges': ?destinationRanges,
            if (logConfig != null)
              'log_config': TfArg.literal([logConfig.toArgMap()]),

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../chronicle/google_chronicle_rule.dart' show GoogleChronicleRule;
+
 /// Sensitive field paths for `google_chronicle_rule_deployment`.
 const Set<String> _googleChronicleRuleDeploymentSensitive = <String>{};
 
@@ -80,7 +82,7 @@ final class ChronicleRuleDeploymentScheduleCustomizations {
 final class GoogleChronicleRuleDeployment extends Resource {
   GoogleChronicleRuleDeployment(
     super.localName, {
-    required TfArg<String> rule,
+    required RefTo<GoogleChronicleRule> rule,
     required TfArg<String> location,
     required TfArg<String> instance,
     TfArg<bool>? enabled,
@@ -96,7 +98,7 @@ final class GoogleChronicleRuleDeployment extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'rule': rule,
+           'rule': rule.encodeAs('rule_id'),
            'location': location,
            'instance': instance,
            'enabled': ?enabled,

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataform/google_dataform_repository.dart'
+    show GoogleDataformRepository;
 import '../dataform/google_dataform_repository_iam_policy.dart';
 
 /// Sensitive field paths for `google_dataform_repository_iam_policy`.
@@ -16,7 +18,7 @@ final class DataGoogleDataformRepositoryIamPolicy extends Data {
     super.localName, {
     TfArg<String>? project,
     TfArg<String>? region,
-    required TfArg<String> repository,
+    required RefTo<GoogleDataformRepository> repository,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -25,7 +27,7 @@ final class DataGoogleDataformRepositoryIamPolicy extends Data {
          argMap: {
            'project': ?project,
            'region': ?region,
-           'repository': repository,
+           'repository': repository.encodeAs('name'),
          },
        );
 

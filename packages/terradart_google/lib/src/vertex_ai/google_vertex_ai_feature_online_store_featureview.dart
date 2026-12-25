@@ -3,6 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vertex_ai/google_vertex_ai_feature_group.dart'
+    show GoogleVertexAiFeatureGroup;
+import '../vertex_ai/google_vertex_ai_feature_group_feature.dart'
+    show GoogleVertexAiFeatureGroupFeature;
+import '../vertex_ai/google_vertex_ai_feature_online_store.dart'
+    show GoogleVertexAiFeatureOnlineStore;
+
 /// Sensitive field paths for `google_vertex_ai_feature_online_store_featureview`.
 const Set<String> _googleVertexAiFeatureOnlineStoreFeatureviewSensitive =
     <String>{};
@@ -140,14 +147,14 @@ final class VertexAiFeatureOnlineStoreFeatureviewFeatureGroups {
     required this.featureIds,
   });
 
-  final TfArg<String> featureGroupId;
+  final RefTo<GoogleVertexAiFeatureGroup> featureGroupId;
 
-  final TfArg<List<String>> featureIds;
+  final TfArg<List<RefTo<GoogleVertexAiFeatureGroupFeature>>> featureIds;
 
   @internal
   Map<String, Object?> encode() => {
-    'feature_group_id': featureGroupId.toTfJson(),
-    'feature_ids': featureIds.toTfJson(),
+    'feature_group_id': featureGroupId.encodeAs('name').toTfJson(),
+    'feature_ids': featureIds.encodeAs('name').toTfJson(),
   };
 }
 
@@ -240,7 +247,7 @@ final class VertexAiFeatureOnlineStoreFeatureviewSyncConfigContinuous
 /// ));
 /// final fv = GoogleVertexAiFeatureOnlineStoreFeatureview(
 ///   'fv',
-///   featureOnlineStore: fos.name,
+///   featureOnlineStore: fos.ref,
 ///   name: .literal('customer_view'),
 ///   region: .literal('us-central1'),
 ///   source: .featureRegistrySource(
@@ -248,7 +255,7 @@ final class VertexAiFeatureOnlineStoreFeatureviewSyncConfigContinuous
 ///       featureGroups: [
 ///         .new(
 ///           featureGroupId: .literal('terradart_customer_features'),
-///           featureIds: .literal(['feature_score']),
+///           featureIds: .literal([.literal('feature_score')]),
 ///         ),
 ///       ],
 ///     ),
@@ -258,7 +265,7 @@ final class VertexAiFeatureOnlineStoreFeatureviewSyncConfigContinuous
 final class GoogleVertexAiFeatureOnlineStoreFeatureview extends Resource {
   GoogleVertexAiFeatureOnlineStoreFeatureview(
     super.localName, {
-    required TfArg<String> featureOnlineStore,
+    required RefTo<GoogleVertexAiFeatureOnlineStore> featureOnlineStore,
     TfArg<String>? name,
     TfArg<String>? region,
     required VertexAiFeatureOnlineStoreFeatureviewSource source,
@@ -273,7 +280,7 @@ final class GoogleVertexAiFeatureOnlineStoreFeatureview extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'feature_online_store': featureOnlineStore,
+           'feature_online_store': featureOnlineStore.encodeAs('name'),
            'name': ?name,
            'region': ?region,
            if (syncConfig != null)

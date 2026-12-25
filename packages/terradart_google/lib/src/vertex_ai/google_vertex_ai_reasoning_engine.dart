@@ -3,8 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_network_attachment.dart'
+    show GoogleComputeNetworkAttachment;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../network/google_network_services_agent_gateway.dart'
+    show GoogleNetworkServicesAgentGateway;
+import '../secret_manager/google_secret_manager_secret.dart'
+    show GoogleSecretManagerSecret;
 
 /// Sensitive field paths for `google_vertex_ai_reasoning_engine`.
 const Set<String> _googleVertexAiReasoningEngineSensitive = <String>{};
@@ -1102,10 +1109,12 @@ final class VertexAiReasoningEngineAgentToAnywhereConfig {
     required this.agentGateway,
   });
 
-  final TfArg<String> agentGateway;
+  final RefTo<GoogleNetworkServicesAgentGateway> agentGateway;
 
   @internal
-  Map<String, Object?> encode() => {'agent_gateway': agentGateway.toTfJson()};
+  Map<String, Object?> encode() => {
+    'agent_gateway': agentGateway.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `spec.deployment_spec.agent_gateway_config.client_to_agent_config` block of
@@ -1116,10 +1125,12 @@ final class VertexAiReasoningEngineClientToAgentConfig {
     required this.agentGateway,
   });
 
-  final TfArg<String> agentGateway;
+  final RefTo<GoogleNetworkServicesAgentGateway> agentGateway;
 
   @internal
-  Map<String, Object?> encode() => {'agent_gateway': agentGateway.toTfJson()};
+  Map<String, Object?> encode() => {
+    'agent_gateway': agentGateway.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `spec.deployment_spec.env` block of
@@ -1148,13 +1159,13 @@ final class VertexAiReasoningEnginePscInterfaceConfig {
     this.dnsPeeringConfigs,
   });
 
-  final TfArg<String>? networkAttachment;
+  final RefTo<GoogleComputeNetworkAttachment>? networkAttachment;
 
   final List<VertexAiReasoningEngineDnsPeeringConfigs>? dnsPeeringConfigs;
 
   @internal
   Map<String, Object?> encode() => {
-    'network_attachment': ?networkAttachment?.toTfJson(),
+    'network_attachment': ?networkAttachment?.encodeAs('id').toTfJson(),
     if (dnsPeeringConfigs != null)
       'dns_peering_configs': [for (final e in dnsPeeringConfigs!) e.encode()],
   };
@@ -1172,14 +1183,14 @@ final class VertexAiReasoningEngineDnsPeeringConfigs {
 
   final TfArg<String> domain;
 
-  final TfArg<String> targetNetwork;
+  final RefTo<GoogleComputeNetwork> targetNetwork;
 
   final TfArg<String> targetProject;
 
   @internal
   Map<String, Object?> encode() => {
     'domain': domain.toTfJson(),
-    'target_network': targetNetwork.toTfJson(),
+    'target_network': targetNetwork.encodeAs('name').toTfJson(),
     'target_project': targetProject.toTfJson(),
   };
 }
@@ -1210,13 +1221,13 @@ final class VertexAiReasoningEngineSecretEnv {
 final class VertexAiReasoningEngineSecretRef {
   const VertexAiReasoningEngineSecretRef({required this.secret, this.version});
 
-  final TfArg<String> secret;
+  final RefTo<GoogleSecretManagerSecret> secret;
 
   final TfArg<String>? version;
 
   @internal
   Map<String, Object?> encode() => {
-    'secret': secret.toTfJson(),
+    'secret': secret.encodeAs('secret_id').toTfJson(),
     'version': ?version?.toTfJson(),
   };
 }

@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../container/google_container_cluster.dart' show GoogleContainerCluster;
+import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
 /// Sensitive field paths for `google_gke_backup_backup_plan`.
 const Set<String> _googleGkeBackupBackupPlanSensitive = <String>{};
@@ -234,11 +235,11 @@ final class GkeBackupBackupPlanScopeSelectedNamespaceLabels
 final class GkeBackupBackupPlanEncryptionKey {
   const GkeBackupBackupPlanEncryptionKey({required this.gcpKmsEncryptionKey});
 
-  final TfArg<String> gcpKmsEncryptionKey;
+  final RefTo<GoogleKmsCryptoKey> gcpKmsEncryptionKey;
 
   @internal
   Map<String, Object?> encode() => {
-    'gcp_kms_encryption_key': gcpKmsEncryptionKey.toTfJson(),
+    'gcp_kms_encryption_key': gcpKmsEncryptionKey.encodeAs('id').toTfJson(),
   };
 }
 

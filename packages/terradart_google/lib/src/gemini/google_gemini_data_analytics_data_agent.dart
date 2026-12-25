@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
+import '../bigquery/google_bigquery_routine.dart' show GoogleBigqueryRoutine;
+import '../bigquery/google_bigquery_table.dart' show GoogleBigqueryTable;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
 /// Sensitive field paths for `google_gemini_data_analytics_data_agent`.
@@ -175,7 +177,7 @@ final class GeminiDataAnalyticsDataAgentTableReferences {
 
   final TfArg<String> projectId;
 
-  final TfArg<String> tableId;
+  final RefTo<GoogleBigqueryTable> tableId;
 
   final GeminiDataAnalyticsDataAgentSchema? schema;
 
@@ -183,7 +185,7 @@ final class GeminiDataAnalyticsDataAgentTableReferences {
   Map<String, Object?> encode() => {
     'dataset_id': datasetId.encodeAs('dataset_id').toTfJson(),
     'project_id': projectId.toTfJson(),
-    'table_id': tableId.toTfJson(),
+    'table_id': tableId.encodeAs('table_id').toTfJson(),
     'schema': ?schema?.encode(),
   };
 }
@@ -808,13 +810,13 @@ final class GeminiDataAnalyticsDataAgentRoutineReference {
 
   final TfArg<String>? projectId;
 
-  final TfArg<String>? routineId;
+  final RefTo<GoogleBigqueryRoutine>? routineId;
 
   @internal
   Map<String, Object?> encode() => {
     'dataset_id': ?datasetId?.encodeAs('dataset_id').toTfJson(),
     'project_id': ?projectId?.toTfJson(),
-    'routine_id': ?routineId?.toTfJson(),
+    'routine_id': ?routineId?.encodeAs('routine_id').toTfJson(),
   };
 }
 

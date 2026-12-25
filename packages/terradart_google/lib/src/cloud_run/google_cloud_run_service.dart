@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/google_service_account.dart' show GoogleServiceAccount;
+import '../secret_manager/google_secret_manager_secret.dart'
+    show GoogleSecretManagerSecret;
+
 /// Sensitive field paths for `google_cloud_run_service`.
 const Set<String> _googleCloudRunServiceSensitive = <String>{};
 
@@ -92,7 +96,7 @@ final class CloudRunServiceSpec {
 
   final TfArg<Map<String, String>>? nodeSelector;
 
-  final TfArg<String>? serviceAccountName;
+  final RefTo<GoogleServiceAccount>? serviceAccountName;
 
   final TfArg<num>? timeoutSeconds;
 
@@ -104,7 +108,7 @@ final class CloudRunServiceSpec {
   Map<String, Object?> encode() => {
     'container_concurrency': ?containerConcurrency?.toTfJson(),
     'node_selector': ?nodeSelector?.toTfJson(),
-    'service_account_name': ?serviceAccountName?.toTfJson(),
+    'service_account_name': ?serviceAccountName?.encodeAs('email').toTfJson(),
     'timeout_seconds': ?timeoutSeconds?.toTfJson(),
     if (containers != null)
       'containers': [for (final e in containers!) e.encode()],
@@ -221,12 +225,12 @@ final class CloudRunServiceSecretKeyRef {
 
   final TfArg<String> key;
 
-  final TfArg<String> name;
+  final RefTo<GoogleSecretManagerSecret> name;
 
   @internal
   Map<String, Object?> encode() => {
     'key': key.toTfJson(),
-    'name': name.toTfJson(),
+    'name': name.encodeAs('secret_id').toTfJson(),
   };
 }
 
@@ -703,14 +707,14 @@ final class CloudRunServiceSecret {
 
   final TfArg<num>? defaultMode;
 
-  final TfArg<String> secretName;
+  final RefTo<GoogleSecretManagerSecret> secretName;
 
   final List<CloudRunServiceItems>? items;
 
   @internal
   Map<String, Object?> encode() => {
     'default_mode': ?defaultMode?.toTfJson(),
-    'secret_name': secretName.toTfJson(),
+    'secret_name': secretName.encodeAs('secret_id').toTfJson(),
     if (items != null) 'items': [for (final e in items!) e.encode()],
   };
 }

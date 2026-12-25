@@ -27,7 +27,7 @@ curatedDoc: |-
   ///   'snap',
   ///   name: TfArg.literal('daily'),
   ///   location: TfArg.literal('us-central1'),
-  ///   volumeName: vol.name,
+  ///   volumeName: vol.ref,
   /// );
   /// ```
 

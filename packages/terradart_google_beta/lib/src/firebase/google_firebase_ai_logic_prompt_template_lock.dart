@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../firebase/google_firebase_ai_logic_prompt_template.dart'
+    show GoogleFirebaseAiLogicPromptTemplate;
+
 /// Sensitive field paths for `google_firebase_ai_logic_prompt_template_lock`.
 const Set<String> _googleFirebaseAiLogicPromptTemplateLockSensitive =
     <String>{};
@@ -18,7 +21,7 @@ final class GoogleFirebaseAiLogicPromptTemplateLock extends Resource {
     required TfArg<String> location,
     TfArg<String>? project,
     TfArg<bool>? regionalPropagationDisabled,
-    required TfArg<String> templateId,
+    required RefTo<GoogleFirebaseAiLogicPromptTemplate> templateId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -30,7 +33,7 @@ final class GoogleFirebaseAiLogicPromptTemplateLock extends Resource {
            'location': location,
            'project': ?project,
            'regional_propagation_disabled': ?regionalPropagationDisabled,
-           'template_id': templateId,
+           'template_id': templateId.encodeAs('template_id'),
          },
        );
 

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataplex/google_dataplex_data_product.dart'
+    show GoogleDataplexDataProduct;
 import '../dataplex/google_dataplex_data_product_iam_policy.dart';
 
 /// Sensitive field paths for `google_dataplex_data_product_iam_policy`.
@@ -14,7 +16,7 @@ const Set<String> _googleDataplexDataProductIamPolicySensitive = <String>{};
 final class DataGoogleDataplexDataProductIamPolicy extends Data {
   DataGoogleDataplexDataProductIamPolicy(
     super.localName, {
-    required TfArg<String> dataProductId,
+    required RefTo<GoogleDataplexDataProduct> dataProductId,
     TfArg<String>? location,
     TfArg<String>? project,
     super.dependsOn,
@@ -23,7 +25,7 @@ final class DataGoogleDataplexDataProductIamPolicy extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'data_product_id': dataProductId,
+           'data_product_id': dataProductId.encodeAs('data_product_id'),
            'location': ?location,
            'project': ?project,
          },

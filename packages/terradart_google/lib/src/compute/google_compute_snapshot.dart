@@ -6,6 +6,7 @@ import 'package:terradart_core/terradart_core.dart';
 import '../compute/google_compute_disk.dart' show GoogleComputeDisk;
 import '../compute/google_compute_instant_snapshot.dart'
     show GoogleComputeInstantSnapshot;
+import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
 /// Sensitive field paths for `google_compute_snapshot`.
@@ -114,7 +115,7 @@ final class ComputeSnapshotEncryptionKey {
 
   final RefTo<GoogleKmsCryptoKey>? kmsKeySelfLink;
 
-  final TfArg<String>? kmsKeyServiceAccount;
+  final RefTo<GoogleServiceAccount>? kmsKeyServiceAccount;
 
   final Sensitive<String>? rawKey;
 
@@ -123,7 +124,9 @@ final class ComputeSnapshotEncryptionKey {
   @internal
   Map<String, Object?> encode() => {
     'kms_key_self_link': ?kmsKeySelfLink?.encodeAs('id').toTfJson(),
-    'kms_key_service_account': ?kmsKeyServiceAccount?.toTfJson(),
+    'kms_key_service_account': ?kmsKeyServiceAccount
+        ?.encodeAs('email')
+        .toTfJson(),
     'raw_key': ?rawKey?.toTfJson(),
     'rsa_encrypted_key': ?rsaEncryptedKey?.toTfJson(),
   };

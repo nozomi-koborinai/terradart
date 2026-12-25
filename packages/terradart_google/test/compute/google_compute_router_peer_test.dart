@@ -7,7 +7,7 @@ void main() {
       'peer',
       name: const TfArg.literal('peer'),
       router: RefTo.literal('router'),
-      interface: const TfArg.literal('if-0'),
+      interface: .literal('if-0'),
       peerAsn: const TfArg.literal(65001),
       advertiseMode: ComputeRouterPeerAdvertiseMode.custom,
     );

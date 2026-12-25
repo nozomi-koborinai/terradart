@@ -3,8 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../developer_connect/google_developer_connect_git_repository_link.dart'
+    show GoogleDeveloperConnectGitRepositoryLink;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../secret_manager/google_secret_manager_secret_version.dart'
+    show GoogleSecretManagerSecretVersion;
 
 /// Sensitive field paths for `google_dataform_repository`.
 const Set<String> _googleDataformRepositorySensitive = <String>{};
@@ -42,7 +46,7 @@ sealed class DataformRepositoryAuthentication {
 
   /// Sets `authentication_token_secret_version`.
   const factory DataformRepositoryAuthentication.authenticationTokenSecretVersion(
-    TfArg<String> authenticationTokenSecretVersion,
+    RefTo<GoogleSecretManagerSecretVersion> authenticationTokenSecretVersion,
   ) = DataformRepositoryAuthenticationTokenSecretVersion;
 
   /// Sets `ssh_authentication_config`.
@@ -52,7 +56,7 @@ sealed class DataformRepositoryAuthentication {
 
   /// Sets `git_repository_link`.
   const factory DataformRepositoryAuthentication.gitRepositoryLink(
-    TfArg<String> gitRepositoryLink,
+    RefTo<GoogleDeveloperConnectGitRepositoryLink> gitRepositoryLink,
   ) = DataformRepositoryAuthenticationGitRepositoryLink;
 
   /// The Terraform argument this choice sets.
@@ -70,7 +74,8 @@ final class DataformRepositoryAuthenticationTokenSecretVersion
     this.authenticationTokenSecretVersion,
   );
 
-  final TfArg<String> authenticationTokenSecretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion>
+  authenticationTokenSecretVersion;
 
   @internal
   @override
@@ -80,6 +85,7 @@ final class DataformRepositoryAuthenticationTokenSecretVersion
   @override
   Map<String, Object?> encode() => {
     'authentication_token_secret_version': authenticationTokenSecretVersion
+        .encodeAs('id')
         .toTfJson(),
   };
 }
@@ -111,7 +117,7 @@ final class DataformRepositoryAuthenticationGitRepositoryLink
     this.gitRepositoryLink,
   );
 
-  final TfArg<String> gitRepositoryLink;
+  final RefTo<GoogleDeveloperConnectGitRepositoryLink> gitRepositoryLink;
 
   @internal
   @override
@@ -120,7 +126,7 @@ final class DataformRepositoryAuthenticationGitRepositoryLink
   @internal
   @override
   Map<String, Object?> encode() => {
-    'git_repository_link': gitRepositoryLink.toTfJson(),
+    'git_repository_link': gitRepositoryLink.encodeAs('id').toTfJson(),
   };
 }
 
@@ -135,12 +141,14 @@ final class DataformRepositorySshAuthenticationConfig {
 
   final TfArg<String> hostPublicKey;
 
-  final TfArg<String> userPrivateKeySecretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> userPrivateKeySecretVersion;
 
   @internal
   Map<String, Object?> encode() => {
     'host_public_key': hostPublicKey.toTfJson(),
-    'user_private_key_secret_version': userPrivateKeySecretVersion.toTfJson(),
+    'user_private_key_secret_version': userPrivateKeySecretVersion
+        .encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -211,7 +219,8 @@ final class GoogleDataformRepository extends Resource {
     TfArg<String>? displayName,
     RefTo<GoogleServiceAccount>? serviceAccount,
     RefTo<GoogleKmsCryptoKey>? kmsKeyName,
-    TfArg<String>? npmrcEnvironmentVariablesSecretVersion,
+    RefTo<GoogleSecretManagerSecretVersion>?
+    npmrcEnvironmentVariablesSecretVersion,
     DataformRepositoryWorkspaceCompilationOverrides?
     workspaceCompilationOverrides,
     TfArg<Map<String, String>>? labels,
@@ -231,7 +240,7 @@ final class GoogleDataformRepository extends Resource {
            'service_account': ?serviceAccount?.encodeAs('email'),
            'kms_key_name': ?kmsKeyName?.encodeAs('id'),
            'npmrc_environment_variables_secret_version':
-               ?npmrcEnvironmentVariablesSecretVersion,
+               ?npmrcEnvironmentVariablesSecretVersion?.encodeAs('id'),
            if (workspaceCompilationOverrides != null)
              'workspace_compilation_overrides': TfArg.literal(
                workspaceCompilationOverrides.encode(),

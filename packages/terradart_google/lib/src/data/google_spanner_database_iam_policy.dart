@@ -2,7 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../spanner/google_spanner_database.dart' show GoogleSpannerDatabase;
 import '../spanner/google_spanner_database_iam_policy.dart';
+import '../spanner/google_spanner_instance.dart' show GoogleSpannerInstance;
 
 /// Sensitive field paths for `google_spanner_database_iam_policy`.
 const Set<String> _googleSpannerDatabaseIamPolicySensitive = <String>{};
@@ -14,8 +16,8 @@ const Set<String> _googleSpannerDatabaseIamPolicySensitive = <String>{};
 final class DataGoogleSpannerDatabaseIamPolicy extends Data {
   DataGoogleSpannerDatabaseIamPolicy(
     super.localName, {
-    required TfArg<String> database,
-    required TfArg<String> instance,
+    required RefTo<GoogleSpannerDatabase> database,
+    required RefTo<GoogleSpannerInstance> instance,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
@@ -23,8 +25,8 @@ final class DataGoogleSpannerDatabaseIamPolicy extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'database': database,
-           'instance': instance,
+           'database': database.encodeAs('name'),
+           'instance': instance.encodeAs('name'),
            'project': ?project,
          },
        );

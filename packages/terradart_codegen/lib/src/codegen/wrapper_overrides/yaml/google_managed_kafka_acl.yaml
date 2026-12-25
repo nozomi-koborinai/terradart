@@ -44,7 +44,7 @@ curatedDoc: |-
   /// GoogleManagedKafkaAcl(
   ///   'eventsAcl',
   ///   aclId: TfArg.literal('topic/events'),
-  ///   cluster: cluster.clusterId,
+  ///   cluster: cluster.ref,
   ///   location: TfArg.literal('us-central1'),
   ///   aclEntries: [
   ///     ManagedKafkaAclEntries(

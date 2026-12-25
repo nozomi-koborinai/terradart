@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apihub/google_apihub_curation.dart' show GoogleApihubCuration;
+import '../apihub/google_apihub_plugin.dart' show GoogleApihubPlugin;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 
 /// Sensitive field paths for `google_apihub_plugin_instance`.
@@ -86,10 +88,12 @@ extension type const ApihubPluginInstanceCurationType._(TfArg<String> _)
 final class ApihubPluginInstanceCustomCuration {
   const ApihubPluginInstanceCustomCuration({required this.curation});
 
-  final TfArg<String> curation;
+  final RefTo<GoogleApihubCuration> curation;
 
   @internal
-  Map<String, Object?> encode() => {'curation': curation.toTfJson()};
+  Map<String, Object?> encode() => {
+    'curation': curation.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `auth_config` block of
@@ -326,7 +330,7 @@ final class GoogleApihubPluginInstance extends Resource {
   GoogleApihubPluginInstance(
     super.localName, {
     required TfArg<String> location,
-    required TfArg<String> plugin,
+    required RefTo<GoogleApihubPlugin> plugin,
     required TfArg<String> pluginInstanceId,
     required TfArg<String> displayName,
     TfArg<bool>? disable,
@@ -343,7 +347,7 @@ final class GoogleApihubPluginInstance extends Resource {
          terraformType: tfType,
          argMap: {
            'location': location,
-           'plugin': plugin,
+           'plugin': plugin.encodeAs('plugin_id'),
            'plugin_instance_id': pluginInstanceId,
            'display_name': displayName,
            'disable': ?disable,

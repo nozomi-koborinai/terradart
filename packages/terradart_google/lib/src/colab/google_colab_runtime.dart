@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../colab/google_colab_runtime_template.dart'
+    show GoogleColabRuntimeTemplate;
+
 /// Sensitive field paths for `google_colab_runtime`.
 const Set<String> _googleColabRuntimeSensitive = <String>{};
 
@@ -32,11 +35,13 @@ final class ColabRuntimeNotebookRuntimeTemplateRef {
     required this.notebookRuntimeTemplate,
   });
 
-  final TfArg<String> notebookRuntimeTemplate;
+  final RefTo<GoogleColabRuntimeTemplate> notebookRuntimeTemplate;
 
   @internal
   Map<String, Object?> encode() => {
-    'notebook_runtime_template': notebookRuntimeTemplate.toTfJson(),
+    'notebook_runtime_template': notebookRuntimeTemplate
+        .encodeAs('id')
+        .toTfJson(),
   };
 }
 

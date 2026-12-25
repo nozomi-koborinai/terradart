@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigee/google_apigee_environment.dart' show GoogleApigeeEnvironment;
+
 /// Sensitive field paths for `google_apigee_target_server`.
 const Set<String> _googleApigeeTargetServerSensitive = <String>{};
 
@@ -120,7 +122,7 @@ final class GoogleApigeeTargetServer extends Resource {
   GoogleApigeeTargetServer(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> envId,
+    required RefTo<GoogleApigeeEnvironment> envId,
     required TfArg<String> host,
     required TfArg<num> port,
     TfArg<String>? description,
@@ -136,7 +138,7 @@ final class GoogleApigeeTargetServer extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'env_id': envId,
+           'env_id': envId.encodeAs('id'),
            'host': host,
            'port': port,
            'description': ?description,

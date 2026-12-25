@@ -160,8 +160,8 @@ prelude: |
   /// One entry inside `private_visibility_config.gke_clusters`.
   class DnsManagedZonePrivateVisibilityGkeCluster {
     const DnsManagedZonePrivateVisibilityGkeCluster({required this.gkeClusterName});
-    final TfArg<String> gkeClusterName;
-    Map<String, Object?> toArgMap() => {'gke_cluster_name': gkeClusterName};
+    final RefTo<GoogleContainerCluster> gkeClusterName;
+    Map<String, Object?> toArgMap() => {'gke_cluster_name': gkeClusterName.encodeAs('id')};
   }
 
   /// One entry inside `private_visibility_config.networks`.

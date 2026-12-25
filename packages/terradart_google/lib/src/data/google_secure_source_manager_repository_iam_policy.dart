@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../secure/google_secure_source_manager_repository.dart'
+    show GoogleSecureSourceManagerRepository;
 import '../secure/google_secure_source_manager_repository_iam_policy.dart';
 
 /// Sensitive field paths for `google_secure_source_manager_repository_iam_policy`.
@@ -17,7 +19,7 @@ final class DataGoogleSecureSourceManagerRepositoryIamPolicy extends Data {
     super.localName, {
     TfArg<String>? location,
     TfArg<String>? project,
-    required TfArg<String> repositoryId,
+    required RefTo<GoogleSecureSourceManagerRepository> repositoryId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -26,7 +28,7 @@ final class DataGoogleSecureSourceManagerRepositoryIamPolicy extends Data {
          argMap: {
            'location': ?location,
            'project': ?project,
-           'repository_id': repositoryId,
+           'repository_id': repositoryId.encodeAs('repository_id'),
          },
        );
 

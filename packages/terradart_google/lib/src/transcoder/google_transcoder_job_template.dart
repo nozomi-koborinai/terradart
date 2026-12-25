@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
+import '../secret_manager/google_secret_manager_secret_version.dart'
+    show GoogleSecretManagerSecretVersion;
 
 /// Sensitive field paths for `google_transcoder_job_template`.
 const Set<String> _googleTranscoderJobTemplateSensitive = <String>{};
@@ -406,10 +408,12 @@ final class TranscoderJobTemplateSecretManagerKeySource {
     required this.secretVersion,
   });
 
-  final TfArg<String> secretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> secretVersion;
 
   @internal
-  Map<String, Object?> encode() => {'secret_version': secretVersion.toTfJson()};
+  Map<String, Object?> encode() => {
+    'secret_version': secretVersion.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `config.inputs` block of

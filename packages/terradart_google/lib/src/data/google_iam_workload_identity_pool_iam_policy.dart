@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/google_iam_workload_identity_pool.dart'
+    show GoogleIamWorkloadIdentityPool;
 import '../iam/google_iam_workload_identity_pool_iam_policy.dart';
 
 /// Sensitive field paths for `google_iam_workload_identity_pool_iam_policy`.
@@ -15,7 +17,7 @@ final class DataGoogleIamWorkloadIdentityPoolIamPolicy extends Data {
   DataGoogleIamWorkloadIdentityPoolIamPolicy(
     super.localName, {
     TfArg<String>? project,
-    required TfArg<String> workloadIdentityPoolId,
+    required RefTo<GoogleIamWorkloadIdentityPool> workloadIdentityPoolId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -23,7 +25,9 @@ final class DataGoogleIamWorkloadIdentityPoolIamPolicy extends Data {
          terraformType: tfType,
          argMap: {
            'project': ?project,
-           'workload_identity_pool_id': workloadIdentityPoolId,
+           'workload_identity_pool_id': workloadIdentityPoolId.encodeAs(
+             'workload_identity_pool_id',
+           ),
          },
        );
 

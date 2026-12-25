@@ -3,11 +3,17 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../artifact_registry/google_artifact_registry_repository.dart'
+    show GoogleArtifactRegistryRepository;
+import '../cloud_build/google_cloudbuild_worker_pool.dart'
+    show GoogleCloudbuildWorkerPool;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
+import '../secret_manager/google_secret_manager_secret.dart'
+    show GoogleSecretManagerSecret;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 import '../storage/google_storage_bucket_object.dart'
     show GoogleStorageBucketObject;
@@ -138,7 +144,7 @@ final class Cloudfunctions2FunctionBuildConfig {
     this.source,
   });
 
-  final TfArg<String>? dockerRepository;
+  final RefTo<GoogleArtifactRegistryRepository>? dockerRepository;
 
   final TfArg<String>? entryPoint;
 
@@ -148,7 +154,7 @@ final class Cloudfunctions2FunctionBuildConfig {
 
   final RefTo<GoogleServiceAccount>? serviceAccount;
 
-  final TfArg<String>? workerPool;
+  final RefTo<GoogleCloudbuildWorkerPool>? workerPool;
 
   final Cloudfunctions2FunctionAutomaticUpdatePolicy? automaticUpdatePolicy;
 
@@ -158,12 +164,12 @@ final class Cloudfunctions2FunctionBuildConfig {
 
   @internal
   Map<String, Object?> encode() => {
-    'docker_repository': ?dockerRepository?.toTfJson(),
+    'docker_repository': ?dockerRepository?.encodeAs('id').toTfJson(),
     'entry_point': ?entryPoint?.toTfJson(),
     'environment_variables': ?environmentVariables?.toTfJson(),
     'runtime': ?runtime?.toTfJson(),
     'service_account': ?serviceAccount?.encodeAs('name').toTfJson(),
-    'worker_pool': ?workerPool?.toTfJson(),
+    'worker_pool': ?workerPool?.encodeAs('id').toTfJson(),
     'automatic_update_policy': ?automaticUpdatePolicy?.encode(),
     'on_deploy_update_policy': ?onDeployUpdatePolicy?.encode(),
     'source': ?source?.encode(),
@@ -519,7 +525,7 @@ final class Cloudfunctions2FunctionSecretEnvironmentVariables {
 
   final TfArg<String> projectId;
 
-  final TfArg<String> secret;
+  final RefTo<GoogleSecretManagerSecret> secret;
 
   final TfArg<String> version;
 
@@ -527,7 +533,7 @@ final class Cloudfunctions2FunctionSecretEnvironmentVariables {
   Map<String, Object?> encode() => {
     'key': key.toTfJson(),
     'project_id': projectId.toTfJson(),
-    'secret': secret.toTfJson(),
+    'secret': secret.encodeAs('secret_id').toTfJson(),
     'version': version.toTfJson(),
   };
 }
@@ -547,7 +553,7 @@ final class Cloudfunctions2FunctionSecretVolumes {
 
   final TfArg<String> projectId;
 
-  final TfArg<String> secret;
+  final RefTo<GoogleSecretManagerSecret> secret;
 
   final List<Cloudfunctions2FunctionVersions>? versions;
 
@@ -555,7 +561,7 @@ final class Cloudfunctions2FunctionSecretVolumes {
   Map<String, Object?> encode() => {
     'mount_path': mountPath.toTfJson(),
     'project_id': projectId.toTfJson(),
-    'secret': secret.toTfJson(),
+    'secret': secret.encodeAs('secret_id').toTfJson(),
     if (versions != null) 'versions': [for (final e in versions!) e.encode()],
   };
 }

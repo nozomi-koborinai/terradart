@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
+import '../dns/google_dns_managed_zone.dart' show GoogleDnsManagedZone;
 
 /// Sensitive field paths for `google_vertex_ai_semantic_governance_policy_engine`.
 const Set<String> _googleVertexAiSemanticGovernancePolicyEngineSensitive =
@@ -24,7 +25,7 @@ final class VertexAiSemanticGovernancePolicyEngineGatewayConfigs {
 
   final TfArg<List<String>>? allowedProjects;
 
-  final TfArg<String>? dnsZoneName;
+  final RefTo<GoogleDnsManagedZone>? dnsZoneName;
 
   final TfArg<String> name;
 
@@ -35,7 +36,7 @@ final class VertexAiSemanticGovernancePolicyEngineGatewayConfigs {
   @internal
   Map<String, Object?> encode() => {
     'allowed_projects': ?allowedProjects?.toTfJson(),
-    'dns_zone_name': ?dnsZoneName?.toTfJson(),
+    'dns_zone_name': ?dnsZoneName?.encodeAs('name').toTfJson(),
     'name': name.toTfJson(),
     'network': ?network?.encodeAs('id').toTfJson(),
     'subnetwork': ?subnetwork?.encodeAs('id').toTfJson(),

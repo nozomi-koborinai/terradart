@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../network/google_network_security_mirroring_endpoint_group.dart'
+    show GoogleNetworkSecurityMirroringEndpointGroup;
 
 /// Sensitive field paths for `google_network_security_mirroring_endpoint_group_association`.
 const Set<String>
@@ -31,7 +33,8 @@ final class GoogleNetworkSecurityMirroringEndpointGroupAssociation
   GoogleNetworkSecurityMirroringEndpointGroupAssociation(
     super.localName, {
     required TfArg<String> location,
-    required TfArg<String> mirroringEndpointGroup,
+    required RefTo<GoogleNetworkSecurityMirroringEndpointGroup>
+    mirroringEndpointGroup,
     required RefTo<GoogleComputeNetwork> network,
     TfArg<String>? mirroringEndpointGroupAssociationId,
     TfArg<Map<String, String>>? labels,
@@ -45,7 +48,7 @@ final class GoogleNetworkSecurityMirroringEndpointGroupAssociation
          terraformType: tfType,
          argMap: {
            'location': location,
-           'mirroring_endpoint_group': mirroringEndpointGroup,
+           'mirroring_endpoint_group': mirroringEndpointGroup.encodeAs('id'),
            'network': network.encodeAs('id'),
            'mirroring_endpoint_group_association_id':
                ?mirroringEndpointGroupAssociationId,

@@ -61,12 +61,12 @@ prelude: |
 
     /// Match a single deployment group (DIRECT endpoint groups).
     const factory NetworkSecurityMirroringEndpointGroupDeploymentLink.direct(
-      TfArg<String> mirroringDeploymentGroup,
+      RefTo<GoogleNetworkSecurityMirroringDeploymentGroup> mirroringDeploymentGroup,
     ) = NetworkSecurityMirroringEndpointGroupDirectDeploymentLink;
 
     /// Match one or more deployment groups (BROKER endpoint groups).
     const factory NetworkSecurityMirroringEndpointGroupDeploymentLink.broker(
-      TfArg<List<String>> mirroringDeploymentGroups,
+      TfArg<List<RefTo<GoogleNetworkSecurityMirroringDeploymentGroup>>> mirroringDeploymentGroups,
     ) = NetworkSecurityMirroringEndpointGroupBrokerDeploymentLink;
 
     /// argMap key (`mirroring_deployment_group` or
@@ -87,7 +87,7 @@ prelude: |
       this.mirroringDeploymentGroup,
     );
 
-    final TfArg<String> mirroringDeploymentGroup;
+    final RefTo<GoogleNetworkSecurityMirroringDeploymentGroup> mirroringDeploymentGroup;
 
     @override
     @internal
@@ -96,7 +96,7 @@ prelude: |
     @override
     @internal
     Map<String, Object?> encode() => {
-          blockKey: mirroringDeploymentGroup.toTfJson(),
+          blockKey: mirroringDeploymentGroup.encodeAs('id').toTfJson(),
         };
   }
 
@@ -108,7 +108,7 @@ prelude: |
       this.mirroringDeploymentGroups,
     );
 
-    final TfArg<List<String>> mirroringDeploymentGroups;
+    final TfArg<List<RefTo<GoogleNetworkSecurityMirroringDeploymentGroup>>> mirroringDeploymentGroups;
 
     @override
     @internal
@@ -117,7 +117,7 @@ prelude: |
     @override
     @internal
     Map<String, Object?> encode() => {
-          blockKey: mirroringDeploymentGroups.toTfJson(),
+          blockKey: mirroringDeploymentGroups.encodeAs('id').toTfJson(),
         };
   }
 

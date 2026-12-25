@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../service_directory/google_service_directory_service.dart'
+    show GoogleServiceDirectoryService;
+
 /// Sensitive field paths for `google_kms_ekm_connection`.
 const Set<String> _googleKmsEkmConnectionSensitive = <String>{};
 
@@ -43,7 +46,7 @@ final class KmsEkmConnectionServiceResolvers {
 
   final TfArg<String> hostname;
 
-  final TfArg<String> serviceDirectoryService;
+  final RefTo<GoogleServiceDirectoryService> serviceDirectoryService;
 
   final List<KmsEkmConnectionServerCertificates> serverCertificates;
 
@@ -51,7 +54,9 @@ final class KmsEkmConnectionServiceResolvers {
   Map<String, Object?> encode() => {
     'endpoint_filter': ?endpointFilter?.toTfJson(),
     'hostname': hostname.toTfJson(),
-    'service_directory_service': serviceDirectoryService.toTfJson(),
+    'service_directory_service': serviceDirectoryService
+        .encodeAs('id')
+        .toTfJson(),
     'server_certificates': [for (final e in serverCertificates) e.encode()],
   };
 }

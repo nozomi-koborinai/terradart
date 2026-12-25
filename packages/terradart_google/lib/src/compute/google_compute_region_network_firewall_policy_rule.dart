@@ -3,8 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_forwarding_rule.dart'
+    show GoogleComputeForwardingRule;
+import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../compute/google_compute_region_network_firewall_policy.dart'
     show GoogleComputeRegionNetworkFirewallPolicy;
+import '../iam/google_service_account.dart' show GoogleServiceAccount;
+import '../network/google_network_security_address_group.dart'
+    show GoogleNetworkSecurityAddressGroup;
+import '../tags/google_tags_tag_value.dart' show GoogleTagsTagValue;
 
 /// Sensitive field paths for `google_compute_region_network_firewall_policy_rule`.
 const Set<String> _googleComputeRegionNetworkFirewallPolicyRuleSensitive =
@@ -83,7 +90,8 @@ final class ComputeRegionNetworkFirewallPolicyRuleMatch {
     this.srcSecureTags,
   });
 
-  final TfArg<List<String>>? destAddressGroups;
+  final TfArg<List<RefTo<GoogleNetworkSecurityAddressGroup>>>?
+  destAddressGroups;
 
   final TfArg<List<String>>? destFqdns;
 
@@ -96,7 +104,7 @@ final class ComputeRegionNetworkFirewallPolicyRuleMatch {
 
   final TfArg<List<String>>? destThreatIntelligences;
 
-  final TfArg<List<String>>? srcAddressGroups;
+  final TfArg<List<RefTo<GoogleNetworkSecurityAddressGroup>>>? srcAddressGroups;
 
   final TfArg<List<String>>? srcFqdns;
 
@@ -105,7 +113,7 @@ final class ComputeRegionNetworkFirewallPolicyRuleMatch {
   final ComputeRegionNetworkFirewallPolicyRuleSrcNetworkContext?
   srcNetworkContext;
 
-  final TfArg<List<String>>? srcNetworks;
+  final TfArg<List<RefTo<GoogleComputeNetwork>>>? srcNetworks;
 
   final TfArg<List<String>>? srcRegionCodes;
 
@@ -118,17 +126,17 @@ final class ComputeRegionNetworkFirewallPolicyRuleMatch {
 
   @internal
   Map<String, Object?> encode() => {
-    'dest_address_groups': ?destAddressGroups?.toTfJson(),
+    'dest_address_groups': ?destAddressGroups?.encodeAs('id').toTfJson(),
     'dest_fqdns': ?destFqdns?.toTfJson(),
     'dest_ip_ranges': ?destIpRanges?.toTfJson(),
     'dest_network_context': ?destNetworkContext?.toTfJson(),
     'dest_region_codes': ?destRegionCodes?.toTfJson(),
     'dest_threat_intelligences': ?destThreatIntelligences?.toTfJson(),
-    'src_address_groups': ?srcAddressGroups?.toTfJson(),
+    'src_address_groups': ?srcAddressGroups?.encodeAs('id').toTfJson(),
     'src_fqdns': ?srcFqdns?.toTfJson(),
     'src_ip_ranges': ?srcIpRanges?.toTfJson(),
     'src_network_context': ?srcNetworkContext?.toTfJson(),
-    'src_networks': ?srcNetworks?.toTfJson(),
+    'src_networks': ?srcNetworks?.encodeAs('id').toTfJson(),
     'src_region_codes': ?srcRegionCodes?.toTfJson(),
     'src_threat_intelligences': ?srcThreatIntelligences?.toTfJson(),
     'layer4_configs': [for (final e in layer4Configs) e.encode()],
@@ -241,10 +249,10 @@ final class ComputeRegionNetworkFirewallPolicyRuleLayer4Configs {
 final class ComputeRegionNetworkFirewallPolicyRuleSrcSecureTags {
   const ComputeRegionNetworkFirewallPolicyRuleSrcSecureTags({this.name});
 
-  final TfArg<String>? name;
+  final RefTo<GoogleTagsTagValue>? name;
 
   @internal
-  Map<String, Object?> encode() => {'name': ?name?.toTfJson()};
+  Map<String, Object?> encode() => {'name': ?name?.encodeAs('id').toTfJson()};
 }
 
 /// Typed helper for the `target_secure_tags` block of
@@ -253,10 +261,10 @@ final class ComputeRegionNetworkFirewallPolicyRuleSrcSecureTags {
 final class ComputeRegionNetworkFirewallPolicyRuleTargetSecureTags {
   const ComputeRegionNetworkFirewallPolicyRuleTargetSecureTags({this.name});
 
-  final TfArg<String>? name;
+  final RefTo<GoogleTagsTagValue>? name;
 
   @internal
-  Map<String, Object?> encode() => {'name': ?name?.toTfJson()};
+  Map<String, Object?> encode() => {'name': ?name?.encodeAs('id').toTfJson()};
 }
 
 /// Factory wrapper for `google_compute_region_network_firewall_policy_rule`.
@@ -304,9 +312,9 @@ final class GoogleComputeRegionNetworkFirewallPolicyRule extends Resource {
     TfArg<String>? description,
     TfArg<bool>? disabled,
     TfArg<bool>? enableLogging,
-    TfArg<List<String>>? targetServiceAccounts,
+    TfArg<List<RefTo<GoogleServiceAccount>>>? targetServiceAccounts,
     TfArg<String>? securityProfileGroup,
-    TfArg<List<String>>? targetForwardingRules,
+    TfArg<List<RefTo<GoogleComputeForwardingRule>>>? targetForwardingRules,
     ComputeRegionNetworkFirewallPolicyRuleTargetType? targetType,
     TfArg<bool>? tlsInspect,
     TfArg<String>? deletionPolicy,
@@ -330,9 +338,9 @@ final class GoogleComputeRegionNetworkFirewallPolicyRule extends Resource {
            'description': ?description,
            'disabled': ?disabled,
            'enable_logging': ?enableLogging,
-           'target_service_accounts': ?targetServiceAccounts,
+           'target_service_accounts': ?targetServiceAccounts?.encodeAs('email'),
            'security_profile_group': ?securityProfileGroup,
-           'target_forwarding_rules': ?targetForwardingRules,
+           'target_forwarding_rules': ?targetForwardingRules?.encodeAs('id'),
            'target_type': ?targetType,
            'tls_inspect': ?tlsInspect,
            'deletion_policy': ?deletionPolicy,

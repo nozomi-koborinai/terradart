@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_disk.dart' show GoogleComputeDisk;
 import '../compute/google_compute_disk_iam_policy.dart';
 
 /// Sensitive field paths for `google_compute_disk_iam_policy`.
@@ -14,7 +15,7 @@ const Set<String> _googleComputeDiskIamPolicySensitive = <String>{};
 final class DataGoogleComputeDiskIamPolicy extends Data {
   DataGoogleComputeDiskIamPolicy(
     super.localName, {
-    required TfArg<String> name,
+    required RefTo<GoogleComputeDisk> name,
     TfArg<String>? project,
     TfArg<String>? zone,
     super.dependsOn,
@@ -22,7 +23,11 @@ final class DataGoogleComputeDiskIamPolicy extends Data {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'project': ?project, 'zone': ?zone},
+         argMap: {
+           'name': name.encodeAs('name'),
+           'project': ?project,
+           'zone': ?zone,
+         },
        );
 
   static const String tfType = 'google_compute_disk_iam_policy';

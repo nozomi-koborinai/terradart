@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_instance.dart' show GoogleComputeInstance;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 
 /// Sensitive field paths for `google_compute_instance_group`.
@@ -47,7 +48,7 @@ final class GoogleComputeInstanceGroup extends Resource {
     required TfArg<String> name,
     TfArg<String>? zone,
     RefTo<GoogleComputeNetwork>? network,
-    TfArg<List<String>>? instances,
+    TfArg<List<RefTo<GoogleComputeInstance>>>? instances,
     List<ComputeInstanceGroupNamedPort>? namedPort,
     TfArg<String>? description,
     TfArg<String>? deletionPolicy,
@@ -62,7 +63,7 @@ final class GoogleComputeInstanceGroup extends Resource {
            'name': name,
            'zone': ?zone,
            'network': ?network?.encodeAs('id'),
-           'instances': ?instances,
+           'instances': ?instances?.encodeAs('id'),
            if (namedPort != null)
              'named_port': TfArg.literal([
                for (final e in namedPort) e.encode(),

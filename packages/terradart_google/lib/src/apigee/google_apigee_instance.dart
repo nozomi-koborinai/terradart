@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+
 /// Sensitive field paths for `google_apigee_instance`.
 const Set<String> _googleApigeeInstanceSensitive = <String>{};
 
@@ -105,7 +107,7 @@ final class GoogleApigeeInstance extends Resource {
     TfArg<String>? ipRange,
     TfArg<String>? displayName,
     TfArg<String>? description,
-    TfArg<String>? diskEncryptionKeyName,
+    RefTo<GoogleKmsCryptoKey>? diskEncryptionKeyName,
     TfArg<List<String>>? consumerAcceptList,
     ApigeeInstanceAccessLoggingConfig? accessLoggingConfig,
     TfArg<String>? deletionPolicy,
@@ -123,7 +125,7 @@ final class GoogleApigeeInstance extends Resource {
            'ip_range': ?ipRange,
            'display_name': ?displayName,
            'description': ?description,
-           'disk_encryption_key_name': ?diskEncryptionKeyName,
+           'disk_encryption_key_name': ?diskEncryptionKeyName?.encodeAs('id'),
            'consumer_accept_list': ?consumerAcceptList,
            if (accessLoggingConfig != null)
              'access_logging_config': TfArg.literal(

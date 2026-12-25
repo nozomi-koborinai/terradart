@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
+import '../bigquery/google_bigquery_table.dart' show GoogleBigqueryTable;
+
 /// Sensitive field paths for `google_agentic_applications_analyst_agent_persona`.
 const Set<String> _googleAgenticApplicationsAnalystAgentPersonaSensitive =
     <String>{'mcp_data_sources.api_key', 'mcp_data_sources.client_secret'};
@@ -250,16 +253,16 @@ final class AgenticApplicationsAnalystAgentPersonaBigqueryResource {
     this.columnDescriptions,
   });
 
-  final TfArg<String>? bigqueryDataset;
+  final RefTo<GoogleBigqueryDataset>? bigqueryDataset;
 
-  final TfArg<String>? bigqueryTable;
+  final RefTo<GoogleBigqueryTable>? bigqueryTable;
 
   final TfArg<Map<String, String>>? columnDescriptions;
 
   @internal
   Map<String, Object?> encode() => {
-    'bigquery_dataset': ?bigqueryDataset?.toTfJson(),
-    'bigquery_table': ?bigqueryTable?.toTfJson(),
+    'bigquery_dataset': ?bigqueryDataset?.encodeAs('id').toTfJson(),
+    'bigquery_table': ?bigqueryTable?.encodeAs('id').toTfJson(),
     'column_descriptions': ?columnDescriptions?.toTfJson(),
   };
 }

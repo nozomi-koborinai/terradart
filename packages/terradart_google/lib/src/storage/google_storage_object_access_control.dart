@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
+import '../storage/google_storage_bucket_object.dart'
+    show GoogleStorageBucketObject;
 
 /// Sensitive field paths for `google_storage_object_access_control`.
 const Set<String> _googleStorageObjectAccessControlSensitive = <String>{};
@@ -51,7 +53,7 @@ extension type const StorageObjectAccessControlRole._(TfArg<String> _)
 /// GoogleStorageObjectAccessControl(
 ///   'object_reader',
 ///   bucket: legacy.ref,
-///   object: TfArg.literal('config/app.json'),
+///   object: .literal('config/app.json'),
 ///   entity: .literal('allAuthenticatedUsers'),
 ///   role: StorageObjectAccessControlRole.reader,
 /// );
@@ -60,7 +62,7 @@ final class GoogleStorageObjectAccessControl extends Resource {
   GoogleStorageObjectAccessControl(
     super.localName, {
     required RefTo<GoogleStorageBucket> bucket,
-    required TfArg<String> object,
+    required RefTo<GoogleStorageBucketObject> object,
     required TfArg<String> entity,
     required StorageObjectAccessControlRole role,
     TfArg<String>? deletionPolicy,
@@ -72,7 +74,7 @@ final class GoogleStorageObjectAccessControl extends Resource {
          terraformType: tfType,
          argMap: {
            'bucket': bucket.encodeAs('name'),
-           'object': object,
+           'object': object.encodeAs('name'),
            'entity': entity,
            'role': role,
            'deletion_policy': ?deletionPolicy,

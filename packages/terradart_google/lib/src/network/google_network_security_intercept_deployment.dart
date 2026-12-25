@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_forwarding_rule.dart'
+    show GoogleComputeForwardingRule;
+import '../network/google_network_security_intercept_deployment_group.dart'
+    show GoogleNetworkSecurityInterceptDeploymentGroup;
+
 /// Sensitive field paths for `google_network_security_intercept_deployment`.
 const Set<String> _googleNetworkSecurityInterceptDeploymentSensitive =
     <String>{};
@@ -27,8 +32,9 @@ final class GoogleNetworkSecurityInterceptDeployment extends Resource {
     super.localName, {
     required TfArg<String> location,
     required TfArg<String> interceptDeploymentId,
-    required TfArg<String> forwardingRule,
-    required TfArg<String> interceptDeploymentGroup,
+    required RefTo<GoogleComputeForwardingRule> forwardingRule,
+    required RefTo<GoogleNetworkSecurityInterceptDeploymentGroup>
+    interceptDeploymentGroup,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
     TfArg<String>? project,
@@ -42,8 +48,10 @@ final class GoogleNetworkSecurityInterceptDeployment extends Resource {
          argMap: {
            'location': location,
            'intercept_deployment_id': interceptDeploymentId,
-           'forwarding_rule': forwardingRule,
-           'intercept_deployment_group': interceptDeploymentGroup,
+           'forwarding_rule': forwardingRule.encodeAs('id'),
+           'intercept_deployment_group': interceptDeploymentGroup.encodeAs(
+             'id',
+           ),
            'description': ?description,
            'labels': ?labels,
            'project': ?project,

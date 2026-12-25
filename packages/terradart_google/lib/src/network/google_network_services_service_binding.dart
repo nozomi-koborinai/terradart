@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../service_directory/google_service_directory_service.dart'
+    show GoogleServiceDirectoryService;
+
 /// Sensitive field paths for `google_network_services_service_binding`.
 const Set<String> _googleNetworkServicesServiceBindingSensitive = <String>{};
 
@@ -22,7 +25,7 @@ final class GoogleNetworkServicesServiceBinding extends Resource {
   GoogleNetworkServicesServiceBinding(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> service,
+    required RefTo<GoogleServiceDirectoryService> service,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
     TfArg<String>? deletionPolicy,
@@ -35,7 +38,7 @@ final class GoogleNetworkServicesServiceBinding extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'service': service,
+           'service': service.encodeAs('id'),
            'description': ?description,
            'labels': ?labels,
            'deletion_policy': ?deletionPolicy,

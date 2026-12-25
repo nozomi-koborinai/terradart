@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../biglake/google_biglake_hive_catalog.dart'
+    show GoogleBiglakeHiveCatalog;
+
 /// Sensitive field paths for `google_biglake_hive_database`.
 const Set<String> _googleBiglakeHiveDatabaseSensitive = <String>{};
 
@@ -12,7 +15,7 @@ const Set<String> _googleBiglakeHiveDatabaseSensitive = <String>{};
 final class GoogleBiglakeHiveDatabase extends Resource {
   GoogleBiglakeHiveDatabase(
     super.localName, {
-    required TfArg<String> catalog,
+    required RefTo<GoogleBiglakeHiveCatalog> catalog,
     TfArg<String>? deletionPolicy,
     TfArg<String>? description,
     TfArg<String>? locationUri,
@@ -26,7 +29,7 @@ final class GoogleBiglakeHiveDatabase extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'catalog': catalog,
+           'catalog': catalog.encodeAs('name'),
            'deletion_policy': ?deletionPolicy,
            'description': ?description,
            'location_uri': ?locationUri,

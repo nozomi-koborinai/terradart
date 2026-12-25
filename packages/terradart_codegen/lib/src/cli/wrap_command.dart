@@ -454,6 +454,7 @@ class WrapCommand extends Command<int> {
     }
     var references = const <String, Map<String, ResolvedReference>>{};
     var dataReferences = const <String, Map<String, ResolvedReference>>{};
+    var staleReferenceInputs = const <String>[];
     ResolvedReference? principal;
     var principalResources = const <String>{};
     var principalDataSources = const <String>{};
@@ -524,6 +525,10 @@ class WrapCommand extends Command<int> {
         }
         return CliExitCodes.dataError;
       }
+      staleReferenceInputs = [
+        for (final e in resolution.stale)
+          '$referenceLedger: inputs entry $e; remove or fix it',
+      ];
       if (typedReferences) {
         references = resolution.byResource;
         dataReferences = resolution.byDataSource;
@@ -897,12 +902,18 @@ class WrapCommand extends Command<int> {
           '$u (seal it, or give the reason in the override\'s '
               'unsealedGroups)',
         ...staleUnsealed,
+        ...staleReferenceInputs,
         for (final u in unreachable)
           '$u (add the block to paramOrder, or list it in '
               'nestedTypeExcludes)',
       ]);
     }
-    for (final u in [...unsealed, ...staleUnsealed, ...unreachable]) {
+    for (final u in [
+      ...unsealed,
+      ...staleUnsealed,
+      ...staleReferenceInputs,
+      ...unreachable,
+    ]) {
       stderr.writeln('terradart wrap: $u');
     }
 

@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../database_migration/google_database_migration_service_connection_profile.dart'
+    show GoogleDatabaseMigrationServiceConnectionProfile;
+
 /// Sensitive field paths for `google_database_migration_service_migration_job`.
 const Set<String> _googleDatabaseMigrationServiceMigrationJobSensitive =
     <String>{};
@@ -487,10 +491,10 @@ final class DatabaseMigrationServiceMigrationJobStaticIpConnectivity {
 final class DatabaseMigrationServiceMigrationJobVpcPeeringConnectivity {
   const DatabaseMigrationServiceMigrationJobVpcPeeringConnectivity({this.vpc});
 
-  final TfArg<String>? vpc;
+  final RefTo<GoogleComputeNetwork>? vpc;
 
   @internal
-  Map<String, Object?> encode() => {'vpc': ?vpc?.toTfJson()};
+  Map<String, Object?> encode() => {'vpc': ?vpc?.encodeAs('id').toTfJson()};
 }
 
 /// Factory wrapper for `google_database_migration_service_migration_job`.
@@ -508,7 +512,7 @@ final class GoogleDatabaseMigrationServiceMigrationJob extends Resource {
     super.localName, {
     TfArg<String>? deletionPolicy,
     DatabaseMigrationServiceMigrationJobDesiredState? desiredState,
-    required TfArg<String> destination,
+    required RefTo<GoogleDatabaseMigrationServiceConnectionProfile> destination,
     TfArg<String>? displayName,
     TfArg<String>? dumpPath,
     DatabaseMigrationServiceMigrationJobDumpType? dumpType,
@@ -516,7 +520,7 @@ final class GoogleDatabaseMigrationServiceMigrationJob extends Resource {
     TfArg<String>? location,
     required TfArg<String> migrationJobId,
     TfArg<String>? project,
-    required TfArg<String> source,
+    required RefTo<GoogleDatabaseMigrationServiceConnectionProfile> source,
     TfArg<bool>? stopOnWarnings,
     required DatabaseMigrationServiceMigrationJobType type,
     DatabaseMigrationServiceMigrationJobDumpFlags? dumpFlags,
@@ -534,7 +538,7 @@ final class GoogleDatabaseMigrationServiceMigrationJob extends Resource {
          argMap: {
            'deletion_policy': ?deletionPolicy,
            'desired_state': ?desiredState,
-           'destination': destination,
+           'destination': destination.encodeAs('name'),
            'display_name': ?displayName,
            'dump_path': ?dumpPath,
            'dump_type': ?dumpType,
@@ -542,7 +546,7 @@ final class GoogleDatabaseMigrationServiceMigrationJob extends Resource {
            'location': ?location,
            'migration_job_id': migrationJobId,
            'project': ?project,
-           'source': source,
+           'source': source.encodeAs('name'),
            'stop_on_warnings': ?stopOnWarnings,
            'type': type,
            if (dumpFlags != null)

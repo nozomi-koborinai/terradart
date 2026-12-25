@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigee/google_apigee_env_keystore.dart' show GoogleApigeeEnvKeystore;
+import '../apigee/google_apigee_environment.dart' show GoogleApigeeEnvironment;
+
 /// Sensitive field paths for `google_apigee_keystores_aliases_self_signed_cert`.
 const Set<String> _googleApigeeKeystoresAliasesSelfSignedCertSensitive =
     <String>{};
@@ -109,8 +112,8 @@ final class GoogleApigeeKeystoresAliasesSelfSignedCert extends Resource {
     super.localName, {
     required TfArg<String> alias,
     required TfArg<String> orgId,
-    required TfArg<String> environment,
-    required TfArg<String> keystore,
+    required RefTo<GoogleApigeeEnvironment> environment,
+    required RefTo<GoogleApigeeEnvKeystore> keystore,
     required ApigeeKeystoresAliasesSelfSignedCertSigAlg sigAlg,
     TfArg<String>? keySize,
     TfArg<num>? certValidityInDays,
@@ -127,8 +130,8 @@ final class GoogleApigeeKeystoresAliasesSelfSignedCert extends Resource {
          argMap: {
            'alias': alias,
            'org_id': orgId,
-           'environment': environment,
-           'keystore': keystore,
+           'environment': environment.encodeAs('name'),
+           'keystore': keystore.encodeAs('name'),
            'sig_alg': sigAlg,
            'key_size': ?keySize,
            'cert_validity_in_days': ?certValidityInDays,

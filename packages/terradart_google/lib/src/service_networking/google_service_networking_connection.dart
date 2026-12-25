@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_global_address.dart'
+    show GoogleComputeGlobalAddress;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 
 /// Sensitive field paths for `google_service_networking_connection`.
@@ -57,7 +59,7 @@ const Set<String> _googleServiceNetworkingConnectionSensitive = <String>{};
 ///   'psa',
 ///   network: vpc.ref,
 ///   service: TfArg.literal('servicenetworking.googleapis.com'),
-///   reservedPeeringRanges: TfArg.literal([psaRange.name.interpolation]),
+///   reservedPeeringRanges: .literal([psaRange.ref]),
 /// );
 /// ```
 final class GoogleServiceNetworkingConnection extends Resource {
@@ -65,7 +67,8 @@ final class GoogleServiceNetworkingConnection extends Resource {
     super.localName, {
     required RefTo<GoogleComputeNetwork> network,
     required TfArg<String> service,
-    required TfArg<List<String>> reservedPeeringRanges,
+    required TfArg<List<RefTo<GoogleComputeGlobalAddress>>>
+    reservedPeeringRanges,
     TfArg<String>? deletionPolicy,
     TfArg<bool>? updateOnCreationFail,
     super.lifecycle,
@@ -77,7 +80,7 @@ final class GoogleServiceNetworkingConnection extends Resource {
          argMap: {
            'network': network.encodeAs('id'),
            'service': service,
-           'reserved_peering_ranges': reservedPeeringRanges,
+           'reserved_peering_ranges': reservedPeeringRanges.encodeAs('name'),
            'deletion_policy': ?deletionPolicy,
            'update_on_creation_fail': ?updateOnCreationFail,
          },

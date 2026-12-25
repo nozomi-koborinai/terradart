@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/google_network_services_edge_cache_keyset.dart'
+    show GoogleNetworkServicesEdgeCacheKeyset;
+import '../network/google_network_services_edge_cache_origin.dart'
+    show GoogleNetworkServicesEdgeCacheOrigin;
+
 /// Sensitive field paths for `google_network_services_edge_cache_service`.
 const Set<String> _googleNetworkServicesEdgeCacheServiceSensitive = <String>{};
 
@@ -111,7 +116,7 @@ final class NetworkServicesEdgeCacheServiceRouteRule {
 
   final TfArg<String>? description;
 
-  final TfArg<String>? origin;
+  final RefTo<GoogleNetworkServicesEdgeCacheOrigin>? origin;
 
   final TfArg<String> priority;
 
@@ -128,7 +133,7 @@ final class NetworkServicesEdgeCacheServiceRouteRule {
   @internal
   Map<String, Object?> encode() => {
     'description': ?description?.toTfJson(),
-    'origin': ?origin?.toTfJson(),
+    'origin': ?origin?.encodeAs('name').toTfJson(),
     'priority': priority.toTfJson(),
     'header_action': ?headerAction?.encode(),
     'match_rule': [for (final e in matchRule) e.encode()],
@@ -443,7 +448,7 @@ final class NetworkServicesEdgeCacheServiceCdnPolicy {
 
   final TfArg<Map<String, String>>? negativeCachingPolicy;
 
-  final TfArg<String>? signedRequestKeyset;
+  final RefTo<GoogleNetworkServicesEdgeCacheKeyset>? signedRequestKeyset;
 
   final TfArg<String>? signedRequestMaximumExpirationTtl;
 
@@ -463,7 +468,7 @@ final class NetworkServicesEdgeCacheServiceCdnPolicy {
     'max_ttl': ?maxTtl?.toTfJson(),
     'negative_caching': ?negativeCaching?.toTfJson(),
     'negative_caching_policy': ?negativeCachingPolicy?.toTfJson(),
-    'signed_request_keyset': ?signedRequestKeyset?.toTfJson(),
+    'signed_request_keyset': ?signedRequestKeyset?.encodeAs('id').toTfJson(),
     'signed_request_maximum_expiration_ttl': ?signedRequestMaximumExpirationTtl
         ?.toTfJson(),
     'signed_request_mode': ?signedRequestMode?.toTfJson(),
@@ -551,7 +556,7 @@ final class NetworkServicesEdgeCacheServiceAddSignatures {
 
   final TfArg<List<String>>? copiedParameters;
 
-  final TfArg<String>? keyset;
+  final RefTo<GoogleNetworkServicesEdgeCacheKeyset>? keyset;
 
   final TfArg<String>? tokenQueryParameter;
 
@@ -561,7 +566,7 @@ final class NetworkServicesEdgeCacheServiceAddSignatures {
   Map<String, Object?> encode() => {
     'actions': actions.toTfJson(),
     'copied_parameters': ?copiedParameters?.toTfJson(),
-    'keyset': ?keyset?.toTfJson(),
+    'keyset': ?keyset?.encodeAs('id').toTfJson(),
     'token_query_parameter': ?tokenQueryParameter?.toTfJson(),
     'token_ttl': ?tokenTtl?.toTfJson(),
   };

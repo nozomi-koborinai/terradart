@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_catalog/google_data_catalog_taxonomy.dart'
+    show GoogleDataCatalogTaxonomy;
 import '../data_catalog/google_data_catalog_taxonomy_iam_policy.dart';
 
 /// Sensitive field paths for `google_data_catalog_taxonomy_iam_policy`.
@@ -16,13 +18,17 @@ final class DataGoogleDataCatalogTaxonomyIamPolicy extends Data {
     super.localName, {
     TfArg<String>? project,
     TfArg<String>? region,
-    required TfArg<String> taxonomy,
+    required RefTo<GoogleDataCatalogTaxonomy> taxonomy,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'project': ?project, 'region': ?region, 'taxonomy': taxonomy},
+         argMap: {
+           'project': ?project,
+           'region': ?region,
+           'taxonomy': taxonomy.encodeAs('name'),
+         },
        );
 
   static const String tfType = 'google_data_catalog_taxonomy_iam_policy';

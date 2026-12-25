@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_router.dart' show GoogleComputeRouter;
 import '../compute/google_compute_router_nat.dart';
 
 /// Sensitive field paths for `google_compute_router_nat`.
@@ -17,7 +18,7 @@ final class DataGoogleComputeRouterNat extends Data {
     required TfArg<String> name,
     TfArg<String>? project,
     TfArg<String>? region,
-    required TfArg<String> router,
+    required RefTo<GoogleComputeRouter> router,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -27,7 +28,7 @@ final class DataGoogleComputeRouterNat extends Data {
            'name': name,
            'project': ?project,
            'region': ?region,
-           'router': router,
+           'router': router.encodeAs('name'),
          },
        );
 

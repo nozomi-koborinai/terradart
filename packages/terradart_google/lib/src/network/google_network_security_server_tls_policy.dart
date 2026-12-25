@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../certificate_manager/google_certificate_manager_trust_config.dart'
+    show GoogleCertificateManagerTrustConfig;
+
 /// Sensitive field paths for `google_network_security_server_tls_policy`.
 const Set<String> _googleNetworkSecurityServerTlsPolicySensitive = <String>{};
 
@@ -23,7 +26,7 @@ final class NetworkSecurityServerTlsPolicyMtlsPolicy {
   final EnumList<NetworkSecurityServerTlsPolicyClientValidationRelaxations>?
   clientValidationRelaxations;
 
-  final TfArg<String>? clientValidationTrustConfig;
+  final RefTo<GoogleCertificateManagerTrustConfig>? clientValidationTrustConfig;
 
   final List<NetworkSecurityServerTlsPolicyClientValidationCa>?
   clientValidationCa;
@@ -32,7 +35,9 @@ final class NetworkSecurityServerTlsPolicyMtlsPolicy {
   Map<String, Object?> encode() => {
     'client_validation_mode': ?clientValidationMode?.toTfJson(),
     'client_validation_relaxations': ?clientValidationRelaxations?.toTfJson(),
-    'client_validation_trust_config': ?clientValidationTrustConfig?.toTfJson(),
+    'client_validation_trust_config': ?clientValidationTrustConfig
+        ?.encodeAs('id')
+        .toTfJson(),
     if (clientValidationCa != null)
       'client_validation_ca': [for (final e in clientValidationCa!) e.encode()],
   };

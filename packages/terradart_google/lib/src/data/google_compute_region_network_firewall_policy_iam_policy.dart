@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_region_network_firewall_policy.dart'
+    show GoogleComputeRegionNetworkFirewallPolicy;
 import '../compute/google_compute_region_network_firewall_policy_iam_policy.dart';
 
 /// Sensitive field paths for `google_compute_region_network_firewall_policy_iam_policy`.
@@ -15,7 +17,7 @@ const Set<String> _googleComputeRegionNetworkFirewallPolicyIamPolicySensitive =
 final class DataGoogleComputeRegionNetworkFirewallPolicyIamPolicy extends Data {
   DataGoogleComputeRegionNetworkFirewallPolicyIamPolicy(
     super.localName, {
-    required TfArg<String> name,
+    required RefTo<GoogleComputeRegionNetworkFirewallPolicy> name,
     TfArg<String>? project,
     TfArg<String>? region,
     super.dependsOn,
@@ -23,7 +25,11 @@ final class DataGoogleComputeRegionNetworkFirewallPolicyIamPolicy extends Data {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'project': ?project, 'region': ?region},
+         argMap: {
+           'name': name.encodeAs('name'),
+           'project': ?project,
+           'region': ?region,
+         },
        );
 
   static const String tfType =

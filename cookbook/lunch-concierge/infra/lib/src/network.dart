@@ -56,7 +56,7 @@ LunchNetwork addNetwork(Stack stack, List<TfAddressed> apiDeps) {
       'psa',
       network: vpc.ref,
       service: .literal('servicenetworking.googleapis.com'),
-      reservedPeeringRanges: .literal([psaRange.name.interpolation]),
+      reservedPeeringRanges: .literal([psaRange.ref]),
       dependsOn: [...apiDeps, psaRange],
     ),
   );

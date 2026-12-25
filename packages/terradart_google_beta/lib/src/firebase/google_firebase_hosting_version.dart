@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../firebase/google_firebase_hosting_site.dart'
+    show GoogleFirebaseHostingSite;
+
 /// Sensitive field paths for `google_firebase_hosting_version`.
 const Set<String> _googleFirebaseHostingVersionSensitive = <String>{};
 
@@ -139,7 +142,7 @@ final class FirebaseHostingVersionRun {
 final class GoogleFirebaseHostingVersion extends Resource {
   GoogleFirebaseHostingVersion(
     super.localName, {
-    required TfArg<String> siteId,
+    required RefTo<GoogleFirebaseHostingSite> siteId,
     FirebaseHostingVersionConfig? config,
     super.lifecycle,
     super.dependsOn,
@@ -148,7 +151,7 @@ final class GoogleFirebaseHostingVersion extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'site_id': siteId,
+           'site_id': siteId.encodeAs('site_id'),
            if (config != null) 'config': TfArg.literal(config.encode()),
          },
        );

@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/google_iam_workforce_pool.dart' show GoogleIamWorkforcePool;
+import '../iam/google_iam_workforce_pool_provider.dart'
+    show GoogleIamWorkforcePoolProvider;
+
 /// Sensitive field paths for `google_iam_workforce_pool_provider_scim_tenant`.
 const Set<String> _googleIamWorkforcePoolProviderScimTenantSensitive =
     <String>{};
@@ -27,9 +31,9 @@ final class GoogleIamWorkforcePoolProviderScimTenant extends Resource {
     TfArg<String>? displayName,
     TfArg<bool>? hardDelete,
     required TfArg<String> location,
-    required TfArg<String> providerId,
+    required RefTo<GoogleIamWorkforcePoolProvider> providerId,
     required TfArg<String> scimTenantId,
-    required TfArg<String> workforcePoolId,
+    required RefTo<GoogleIamWorkforcePool> workforcePoolId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -43,9 +47,9 @@ final class GoogleIamWorkforcePoolProviderScimTenant extends Resource {
            'display_name': ?displayName,
            'hard_delete': ?hardDelete,
            'location': location,
-           'provider_id': providerId,
+           'provider_id': providerId.encodeAs('provider_id'),
            'scim_tenant_id': scimTenantId,
-           'workforce_pool_id': workforcePoolId,
+           'workforce_pool_id': workforcePoolId.encodeAs('workforce_pool_id'),
          },
        );
 

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_analysis/google_container_analysis_note.dart'
+    show GoogleContainerAnalysisNote;
+
 /// Sensitive field paths for `google_binary_authorization_attestor`.
 const Set<String> _googleBinaryAuthorizationAttestorSensitive = <String>{};
 
@@ -15,13 +18,13 @@ final class BinaryAuthorizationAttestorAttestationAuthorityNote {
     this.publicKeys,
   });
 
-  final TfArg<String> noteReference;
+  final RefTo<GoogleContainerAnalysisNote> noteReference;
 
   final List<BinaryAuthorizationAttestorPublicKeys>? publicKeys;
 
   @internal
   Map<String, Object?> encode() => {
-    'note_reference': noteReference.toTfJson(),
+    'note_reference': noteReference.encodeAs('name').toTfJson(),
     if (publicKeys != null)
       'public_keys': [for (final e in publicKeys!) e.encode()],
   };
@@ -204,7 +207,7 @@ extension type const BinaryAuthorizationAttestorSignatureAlgorithm._(
 ///   'ci_attestor',
 ///   name: TfArg.literal('ci-attestor'),
 ///   attestationAuthorityNote: BinaryAuthorizationAttestorAttestationAuthorityNote(
-///     noteReference: TfArg.literal(
+///     noteReference: .literal(
 ///       'projects/$projectId/notes/ci-attestor',
 ///     ),
 ///   ),

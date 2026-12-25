@@ -4,7 +4,12 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_reservation.dart'
+    show GoogleComputeReservation;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
+import '../filestore/google_filestore_instance.dart'
+    show GoogleFilestoreInstance;
+import '../lustre/google_lustre_instance.dart' show GoogleLustreInstance;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
 /// Sensitive field paths for `google_hypercomputecluster_cluster`.
@@ -108,10 +113,12 @@ final class HypercomputeclusterClusterNewOnDemandInstances {
 final class HypercomputeclusterClusterNewReservedInstances {
   const HypercomputeclusterClusterNewReservedInstances({this.reservation});
 
-  final TfArg<String>? reservation;
+  final RefTo<GoogleComputeReservation>? reservation;
 
   @internal
-  Map<String, Object?> encode() => {'reservation': ?reservation?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'reservation': ?reservation?.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `compute_resources.config.new_spot_instances` block of
@@ -539,10 +546,12 @@ final class HypercomputeclusterClusterExistingBucket {
 final class HypercomputeclusterClusterExistingFilestore {
   const HypercomputeclusterClusterExistingFilestore({required this.filestore});
 
-  final TfArg<String> filestore;
+  final RefTo<GoogleFilestoreInstance> filestore;
 
   @internal
-  Map<String, Object?> encode() => {'filestore': filestore.toTfJson()};
+  Map<String, Object?> encode() => {
+    'filestore': filestore.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `storage_resources.config.existing_lustre` block of
@@ -551,10 +560,10 @@ final class HypercomputeclusterClusterExistingFilestore {
 final class HypercomputeclusterClusterExistingLustre {
   const HypercomputeclusterClusterExistingLustre({required this.lustre});
 
-  final TfArg<String> lustre;
+  final RefTo<GoogleLustreInstance> lustre;
 
   @internal
-  Map<String, Object?> encode() => {'lustre': lustre.toTfJson()};
+  Map<String, Object?> encode() => {'lustre': lustre.encodeAs('id').toTfJson()};
 }
 
 /// Typed helper for the `storage_resources.config.new_bucket` block of

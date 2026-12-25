@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../secret_manager/google_secret_manager_secret_version.dart'
+    show GoogleSecretManagerSecretVersion;
 
 /// Sensitive field paths for `google_artifact_registry_repository`.
 const Set<String> _googleArtifactRegistryRepositorySensitive = <String>{};
@@ -1213,13 +1215,15 @@ final class ArtifactRegistryRepositoryUsernamePasswordCredentials {
     this.username,
   });
 
-  final TfArg<String>? passwordSecretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion>? passwordSecretVersion;
 
   final TfArg<String>? username;
 
   @internal
   Map<String, Object?> encode() => {
-    'password_secret_version': ?passwordSecretVersion?.toTfJson(),
+    'password_secret_version': ?passwordSecretVersion
+        ?.encodeAs('name')
+        .toTfJson(),
     'username': ?username?.toTfJson(),
   };
 }
@@ -1290,13 +1294,13 @@ final class ArtifactRegistryRepositoryUpstreamPolicies {
 
   final TfArg<num>? priority;
 
-  final TfArg<String>? repository;
+  final RefTo<GoogleArtifactRegistryRepository>? repository;
 
   @internal
   Map<String, Object?> encode() => {
     'id': ?id?.toTfJson(),
     'priority': ?priority?.toTfJson(),
-    'repository': ?repository?.toTfJson(),
+    'repository': ?repository?.encodeAs('id').toTfJson(),
   };
 }
 

@@ -21,7 +21,7 @@ curatedDoc: |-
   /// GoogleIamWorkloadIdentityPoolManagedIdentity(
   ///   'runner',
   ///   workloadIdentityPoolId: .literal('terradart-trust'),
-  ///   workloadIdentityPoolNamespaceId: TfArg.literal('terradart-apps'),
+  ///   workloadIdentityPoolNamespaceId: .literal('terradart-apps'),
   ///   workloadIdentityPoolManagedIdentityId:
   ///       TfArg.literal('terradart-runner'),
   /// );

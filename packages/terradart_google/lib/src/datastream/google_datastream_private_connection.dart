@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_network_attachment.dart'
+    show GoogleComputeNetworkAttachment;
+
 /// Sensitive field paths for `google_datastream_private_connection`.
 const Set<String> _googleDatastreamPrivateConnectionSensitive = <String>{};
 
@@ -96,11 +100,11 @@ final class DatastreamPrivateConnectionPscInterfaceConfig {
     required this.networkAttachment,
   });
 
-  final TfArg<String> networkAttachment;
+  final RefTo<GoogleComputeNetworkAttachment> networkAttachment;
 
   @internal
   Map<String, Object?> encode() => {
-    'network_attachment': networkAttachment.toTfJson(),
+    'network_attachment': networkAttachment.encodeAs('id').toTfJson(),
   };
 }
 
@@ -115,12 +119,12 @@ final class DatastreamPrivateConnectionVpcPeeringConfig {
 
   final TfArg<String> subnet;
 
-  final TfArg<String> vpc;
+  final RefTo<GoogleComputeNetwork> vpc;
 
   @internal
   Map<String, Object?> encode() => {
     'subnet': subnet.toTfJson(),
-    'vpc': vpc.toTfJson(),
+    'vpc': vpc.encodeAs('id').toTfJson(),
   };
 }
 

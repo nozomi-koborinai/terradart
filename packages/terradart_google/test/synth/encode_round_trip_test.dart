@@ -62,7 +62,7 @@ final Map<String, Object? Function()> _syntheticInstances = {
     view: BigqueryDatasetView(
       projectId: const TfArg.literal('p'),
       datasetId: RefTo.literal('d'),
-      tableId: const TfArg.literal('t'),
+      tableId: .literal('t'),
     ),
   ).encode(),
   'BigqueryDatasetAccessDataset': () => BigqueryDatasetAccessDataset(
@@ -78,7 +78,7 @@ final Map<String, Object? Function()> _syntheticInstances = {
     routine: BigqueryDatasetRoutineRef(
       projectId: const TfArg.literal('p'),
       datasetId: RefTo.literal('d'),
-      routineId: const TfArg.literal('r'),
+      routineId: .literal('r'),
     ),
   ).encode(),
   'BigtableGcPolicyMaxAge': () =>
@@ -208,9 +208,8 @@ final Map<String, Object? Function()> _syntheticInstances = {
   ).encode(),
   'ComputeImageSourceDisk': () =>
       ComputeImageSourceDisk(.literal('projects/p/zones/z/disks/d')).encode(),
-  'ComputeImageSourceImage': () => const ComputeImageSourceImage(
-    TfArg.literal('projects/p/global/images/i'),
-  ).encode(),
+  'ComputeImageSourceImage': () =>
+      ComputeImageSourceImage(.literal('projects/p/global/images/i')).encode(),
   'ComputeImageSourceSnapshot': () => ComputeImageSourceSnapshot(
     .literal('projects/p/global/snapshots/s'),
   ).encode(),
@@ -337,16 +336,14 @@ final Map<String, Object? Function()> _syntheticInstances = {
         NetworkConnectivityPolicyBasedRouteNextHopOtherRoutes.defaultRouting,
       ).encode(),
   'NetworkSecurityMirroringEndpointGroupDirectDeploymentLink': () =>
-      const NetworkSecurityMirroringEndpointGroupDirectDeploymentLink(
-        TfArg.literal(
-          'projects/p/locations/global/mirroringDeploymentGroups/dg',
-        ),
+      NetworkSecurityMirroringEndpointGroupDirectDeploymentLink(
+        .literal('projects/p/locations/global/mirroringDeploymentGroups/dg'),
       ).encode(),
   'NetworkSecurityMirroringEndpointGroupBrokerDeploymentLink': () =>
-      const NetworkSecurityMirroringEndpointGroupBrokerDeploymentLink(
+      NetworkSecurityMirroringEndpointGroupBrokerDeploymentLink(
         TfArg.literal([
-          'projects/p/locations/global/mirroringDeploymentGroups/dg1',
-          'projects/p/locations/global/mirroringDeploymentGroups/dg2',
+          .literal('projects/p/locations/global/mirroringDeploymentGroups/dg1'),
+          .literal('projects/p/locations/global/mirroringDeploymentGroups/dg2'),
         ]),
       ).encode(),
   'VertexAiFeatureOnlineStoreBigtable': () =>

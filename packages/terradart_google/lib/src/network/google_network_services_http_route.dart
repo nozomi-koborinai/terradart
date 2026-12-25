@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/google_network_services_gateway.dart'
+    show GoogleNetworkServicesGateway;
+import '../network/google_network_services_mesh.dart'
+    show GoogleNetworkServicesMesh;
+
 /// Sensitive field paths for `google_network_services_http_route`.
 const Set<String> _googleNetworkServicesHttpRouteSensitive = <String>{};
 
@@ -568,8 +573,8 @@ final class GoogleNetworkServicesHttpRoute extends Resource {
     required TfArg<String> name,
     required TfArg<List<String>> hostnames,
     required List<NetworkServicesHttpRouteRules> rules,
-    TfArg<List<String>>? meshes,
-    TfArg<List<String>>? gateways,
+    TfArg<List<RefTo<GoogleNetworkServicesMesh>>>? meshes,
+    TfArg<List<RefTo<GoogleNetworkServicesGateway>>>? gateways,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
     TfArg<String>? deletionPolicy,
@@ -584,8 +589,8 @@ final class GoogleNetworkServicesHttpRoute extends Resource {
            'name': name,
            'hostnames': hostnames,
            'rules': TfArg.literal([for (final e in rules) e.encode()]),
-           'meshes': ?meshes,
-           'gateways': ?gateways,
+           'meshes': ?meshes?.encodeAs('id'),
+           'gateways': ?gateways?.encodeAs('id'),
            'description': ?description,
            'labels': ?labels,
            'deletion_policy': ?deletionPolicy,

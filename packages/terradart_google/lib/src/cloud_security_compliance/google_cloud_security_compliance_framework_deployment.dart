@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloud_security_compliance/google_cloud_security_compliance_cloud_control.dart'
+    show GoogleCloudSecurityComplianceCloudControl;
+import '../cloud_security_compliance/google_cloud_security_compliance_framework.dart'
+    show GoogleCloudSecurityComplianceFramework;
+
 /// Sensitive field paths for `google_cloud_security_compliance_framework_deployment`.
 const Set<String> _googleCloudSecurityComplianceFrameworkDeploymentSensitive =
     <String>{};
@@ -73,14 +78,14 @@ final class CloudSecurityComplianceFrameworkDeploymentCloudControlDetails {
 
   final TfArg<String> majorRevisionId;
 
-  final TfArg<String> name;
+  final RefTo<GoogleCloudSecurityComplianceCloudControl> name;
 
   final List<CloudSecurityComplianceFrameworkDeploymentParameters>? parameters;
 
   @internal
   Map<String, Object?> encode() => {
     'major_revision_id': majorRevisionId.toTfJson(),
-    'name': name.toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
     if (parameters != null)
       'parameters': [for (final e in parameters!) e.encode()],
   };
@@ -213,13 +218,13 @@ final class CloudSecurityComplianceFrameworkDeploymentFramework {
     required this.majorRevisionId,
   });
 
-  final TfArg<String> framework;
+  final RefTo<GoogleCloudSecurityComplianceFramework> framework;
 
   final TfArg<String> majorRevisionId;
 
   @internal
   Map<String, Object?> encode() => {
-    'framework': framework.toTfJson(),
+    'framework': framework.encodeAs('name').toTfJson(),
     'major_revision_id': majorRevisionId.toTfJson(),
   };
 }

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vertex_ai/google_vertex_ai_featurestore.dart'
+    show GoogleVertexAiFeaturestore;
+
 /// Sensitive field paths for `google_vertex_ai_featurestore_entitytype`.
 const Set<String> _googleVertexAiFeaturestoreEntitytypeSensitive = <String>{};
 
@@ -191,14 +194,14 @@ final class VertexAiFeaturestoreEntitytypeSnapshotAnalysis {
 /// final store = add(GoogleVertexAiFeaturestore('store'));
 /// GoogleVertexAiFeaturestoreEntitytype(
 ///   'user',
-///   featurestore: store.name,
+///   featurestore: store.ref,
 ///   name: TfArg.literal('user'),
 /// );
 /// ```
 final class GoogleVertexAiFeaturestoreEntitytype extends Resource {
   GoogleVertexAiFeaturestoreEntitytype(
     super.localName, {
-    required TfArg<String> featurestore,
+    required RefTo<GoogleVertexAiFeaturestore> featurestore,
     TfArg<String>? name,
     TfArg<String>? description,
     VertexAiFeaturestoreEntitytypeMonitoringConfig? monitoringConfig,
@@ -211,7 +214,7 @@ final class GoogleVertexAiFeaturestoreEntitytype extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'featurestore': featurestore,
+           'featurestore': featurestore.encodeAs('id'),
            'name': ?name,
            'description': ?description,
            if (monitoringConfig != null)

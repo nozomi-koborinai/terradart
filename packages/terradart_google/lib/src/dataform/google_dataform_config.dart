@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+
 /// Sensitive field paths for `google_dataform_config`.
 const Set<String> _googleDataformConfigSensitive = <String>{};
 
@@ -12,7 +14,7 @@ const Set<String> _googleDataformConfigSensitive = <String>{};
 final class GoogleDataformConfig extends Resource {
   GoogleDataformConfig(
     super.localName, {
-    TfArg<String>? defaultKmsKeyName,
+    RefTo<GoogleKmsCryptoKey>? defaultKmsKeyName,
     TfArg<String>? project,
     required TfArg<String> region,
     super.lifecycle,
@@ -22,7 +24,7 @@ final class GoogleDataformConfig extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'default_kms_key_name': ?defaultKmsKeyName,
+           'default_kms_key_name': ?defaultKmsKeyName?.encodeAs('id'),
            'project': ?project,
            'region': region,
          },

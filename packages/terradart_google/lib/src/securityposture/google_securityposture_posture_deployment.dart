@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../securityposture/google_securityposture_posture.dart'
+    show GoogleSecurityposturePosture;
+
 /// Sensitive field paths for `google_securityposture_posture_deployment`.
 const Set<String> _googleSecurityposturePostureDeploymentSensitive = <String>{};
 
@@ -29,7 +32,7 @@ final class GoogleSecurityposturePostureDeployment extends Resource {
     required TfArg<String> location,
     required TfArg<String> parent,
     required TfArg<String> postureDeploymentId,
-    required TfArg<String> postureId,
+    required RefTo<GoogleSecurityposturePosture> postureId,
     required TfArg<String> postureRevisionId,
     required TfArg<String> targetResource,
     super.lifecycle,
@@ -44,7 +47,7 @@ final class GoogleSecurityposturePostureDeployment extends Resource {
            'location': location,
            'parent': parent,
            'posture_deployment_id': postureDeploymentId,
-           'posture_id': postureId,
+           'posture_id': postureId.encodeAs('name'),
            'posture_revision_id': postureRevisionId,
            'target_resource': targetResource,
          },

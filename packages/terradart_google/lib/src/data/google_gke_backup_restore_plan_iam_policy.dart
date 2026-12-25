@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../gke_backup/google_gke_backup_restore_plan.dart'
+    show GoogleGkeBackupRestorePlan;
 import '../gke_backup/google_gke_backup_restore_plan_iam_policy.dart';
 
 /// Sensitive field paths for `google_gke_backup_restore_plan_iam_policy`.
@@ -15,14 +17,18 @@ final class DataGoogleGkeBackupRestorePlanIamPolicy extends Data {
   DataGoogleGkeBackupRestorePlanIamPolicy(
     super.localName, {
     TfArg<String>? location,
-    required TfArg<String> name,
+    required RefTo<GoogleGkeBackupRestorePlan> name,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'location': ?location, 'name': name, 'project': ?project},
+         argMap: {
+           'location': ?location,
+           'name': name.encodeAs('name'),
+           'project': ?project,
+         },
        );
 
   static const String tfType = 'google_gke_backup_restore_plan_iam_policy';

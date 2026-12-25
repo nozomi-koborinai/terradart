@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../secret_manager/google_secret_manager_secret_version.dart'
+    show GoogleSecretManagerSecretVersion;
+
 /// Sensitive field paths for `google_developer_connect_connection`.
 const Set<String> _googleDeveloperConnectConnectionSensitive = <String>{};
 
@@ -17,7 +20,7 @@ final class DeveloperConnectConnectionBitbucketCloudConfig {
     required this.readAuthorizerCredential,
   });
 
-  final TfArg<String> webhookSecretSecretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> webhookSecretSecretVersion;
 
   final TfArg<String> workspace;
 
@@ -29,7 +32,9 @@ final class DeveloperConnectConnectionBitbucketCloudConfig {
 
   @internal
   Map<String, Object?> encode() => {
-    'webhook_secret_secret_version': webhookSecretSecretVersion.toTfJson(),
+    'webhook_secret_secret_version': webhookSecretSecretVersion
+        .encodeAs('id')
+        .toTfJson(),
     'workspace': workspace.toTfJson(),
     'authorizer_credential': authorizerCredential.encode(),
     'read_authorizer_credential': readAuthorizerCredential.encode(),
@@ -45,11 +50,13 @@ final class DeveloperConnectConnectionBitbucketCloudConfigAuthorizerCredential {
     required this.userTokenSecretVersion,
   });
 
-  final TfArg<String> userTokenSecretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> userTokenSecretVersion;
 
   @internal
   Map<String, Object?> encode() => {
-    'user_token_secret_version': userTokenSecretVersion.toTfJson(),
+    'user_token_secret_version': userTokenSecretVersion
+        .encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -62,11 +69,13 @@ final class DeveloperConnectConnectionReadAuthorizerCredential {
     required this.userTokenSecretVersion,
   });
 
-  final TfArg<String> userTokenSecretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> userTokenSecretVersion;
 
   @internal
   Map<String, Object?> encode() => {
-    'user_token_secret_version': userTokenSecretVersion.toTfJson(),
+    'user_token_secret_version': userTokenSecretVersion
+        .encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -87,7 +96,7 @@ final class DeveloperConnectConnectionBitbucketDataCenterConfig {
 
   final TfArg<String>? sslCaCertificate;
 
-  final TfArg<String> webhookSecretSecretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> webhookSecretSecretVersion;
 
   final DeveloperConnectConnectionBitbucketCloudConfigAuthorizerCredential
   authorizerCredential;
@@ -102,7 +111,9 @@ final class DeveloperConnectConnectionBitbucketDataCenterConfig {
   Map<String, Object?> encode() => {
     'host_uri': hostUri.toTfJson(),
     'ssl_ca_certificate': ?sslCaCertificate?.toTfJson(),
-    'webhook_secret_secret_version': webhookSecretSecretVersion.toTfJson(),
+    'webhook_secret_secret_version': webhookSecretSecretVersion
+        .encodeAs('id')
+        .toTfJson(),
     'authorizer_credential': authorizerCredential.encode(),
     'read_authorizer_credential': readAuthorizerCredential.encode(),
     'service_directory_config': ?serviceDirectoryConfig?.encode(),
@@ -200,11 +211,13 @@ final class DeveloperConnectConnectionGithubConfigAuthorizerCredential {
     required this.oauthTokenSecretVersion,
   });
 
-  final TfArg<String> oauthTokenSecretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> oauthTokenSecretVersion;
 
   @internal
   Map<String, Object?> encode() => {
-    'oauth_token_secret_version': oauthTokenSecretVersion.toTfJson(),
+    'oauth_token_secret_version': oauthTokenSecretVersion
+        .encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -228,11 +241,11 @@ final class DeveloperConnectConnectionGithubEnterpriseConfig {
 
   final TfArg<String> hostUri;
 
-  final TfArg<String>? privateKeySecretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion>? privateKeySecretVersion;
 
   final TfArg<String>? sslCaCertificate;
 
-  final TfArg<String>? webhookSecretSecretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion>? webhookSecretSecretVersion;
 
   final DeveloperConnectConnectionServiceDirectoryConfig?
   serviceDirectoryConfig;
@@ -242,9 +255,13 @@ final class DeveloperConnectConnectionGithubEnterpriseConfig {
     'app_id': ?appId?.toTfJson(),
     'app_installation_id': ?appInstallationId?.toTfJson(),
     'host_uri': hostUri.toTfJson(),
-    'private_key_secret_version': ?privateKeySecretVersion?.toTfJson(),
+    'private_key_secret_version': ?privateKeySecretVersion
+        ?.encodeAs('id')
+        .toTfJson(),
     'ssl_ca_certificate': ?sslCaCertificate?.toTfJson(),
-    'webhook_secret_secret_version': ?webhookSecretSecretVersion?.toTfJson(),
+    'webhook_secret_secret_version': ?webhookSecretSecretVersion
+        ?.encodeAs('id')
+        .toTfJson(),
     'service_directory_config': ?serviceDirectoryConfig?.encode(),
   };
 }
@@ -259,7 +276,7 @@ final class DeveloperConnectConnectionGitlabConfig {
     required this.readAuthorizerCredential,
   });
 
-  final TfArg<String> webhookSecretSecretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> webhookSecretSecretVersion;
 
   final DeveloperConnectConnectionBitbucketCloudConfigAuthorizerCredential
   authorizerCredential;
@@ -269,7 +286,9 @@ final class DeveloperConnectConnectionGitlabConfig {
 
   @internal
   Map<String, Object?> encode() => {
-    'webhook_secret_secret_version': webhookSecretSecretVersion.toTfJson(),
+    'webhook_secret_secret_version': webhookSecretSecretVersion
+        .encodeAs('id')
+        .toTfJson(),
     'authorizer_credential': authorizerCredential.encode(),
     'read_authorizer_credential': readAuthorizerCredential.encode(),
   };
@@ -292,7 +311,7 @@ final class DeveloperConnectConnectionGitlabEnterpriseConfig {
 
   final TfArg<String>? sslCaCertificate;
 
-  final TfArg<String> webhookSecretSecretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> webhookSecretSecretVersion;
 
   final DeveloperConnectConnectionBitbucketCloudConfigAuthorizerCredential
   authorizerCredential;
@@ -307,7 +326,9 @@ final class DeveloperConnectConnectionGitlabEnterpriseConfig {
   Map<String, Object?> encode() => {
     'host_uri': hostUri.toTfJson(),
     'ssl_ca_certificate': ?sslCaCertificate?.toTfJson(),
-    'webhook_secret_secret_version': webhookSecretSecretVersion.toTfJson(),
+    'webhook_secret_secret_version': webhookSecretSecretVersion
+        .encodeAs('id')
+        .toTfJson(),
     'authorizer_credential': authorizerCredential.encode(),
     'read_authorizer_credential': readAuthorizerCredential.encode(),
     'service_directory_config': ?serviceDirectoryConfig?.encode(),

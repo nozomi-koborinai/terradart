@@ -5,10 +5,16 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_node_group.dart' show GoogleComputeNodeGroup;
+import '../compute/google_compute_resource_policy.dart'
+    show GoogleComputeResourcePolicy;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../privateca/google_privateca_ca_pool.dart' show GooglePrivatecaCaPool;
 import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
+import '../secret_manager/google_secret_manager_secret_version.dart'
+    show GoogleSecretManagerSecretVersion;
 
 /// Sensitive field paths for `google_container_cluster`.
 const Set<String> _googleContainerClusterSensitive = <String>{
@@ -2272,7 +2278,7 @@ final class ContainerClusterNodeConfig {
 
   final TfArg<String>? minCpuPlatform;
 
-  final TfArg<String>? nodeGroup;
+  final RefTo<GoogleComputeNodeGroup>? nodeGroup;
 
   final TfArg<List<String>>? oauthScopes;
 
@@ -2352,7 +2358,7 @@ final class ContainerClusterNodeConfig {
     'max_run_duration': ?maxRunDuration?.toTfJson(),
     'metadata': ?metadata?.toTfJson(),
     'min_cpu_platform': ?minCpuPlatform?.toTfJson(),
-    'node_group': ?nodeGroup?.toTfJson(),
+    'node_group': ?nodeGroup?.encodeAs('name').toTfJson(),
     'oauth_scopes': ?oauthScopes?.toTfJson(),
     'preemptible': ?preemptible?.toTfJson(),
     'resource_labels': ?resourceLabels?.toTfJson(),
@@ -2617,10 +2623,12 @@ final class ContainerClusterGcpSecretManagerCertificateConfig {
     required this.secretUri,
   });
 
-  final TfArg<String> secretUri;
+  final RefTo<GoogleSecretManagerSecretVersion> secretUri;
 
   @internal
-  Map<String, Object?> encode() => {'secret_uri': secretUri.toTfJson()};
+  Map<String, Object?> encode() => {
+    'secret_uri': secretUri.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `node_config.containerd_config.registry_hosts` block of
@@ -2715,11 +2723,13 @@ extension type const ContainerClusterCapabilities._(TfArg<String> _)
 final class ContainerClusterCa {
   const ContainerClusterCa({this.gcpSecretManagerSecretUri});
 
-  final TfArg<String>? gcpSecretManagerSecretUri;
+  final RefTo<GoogleSecretManagerSecretVersion>? gcpSecretManagerSecretUri;
 
   @internal
   Map<String, Object?> encode() => {
-    'gcp_secret_manager_secret_uri': ?gcpSecretManagerSecretUri?.toTfJson(),
+    'gcp_secret_manager_secret_uri': ?gcpSecretManagerSecretUri
+        ?.encodeAs('name')
+        .toTfJson(),
   };
 }
 
@@ -2748,11 +2758,13 @@ final class ContainerClusterClient {
 final class ContainerClusterCert {
   const ContainerClusterCert({this.gcpSecretManagerSecretUri});
 
-  final TfArg<String>? gcpSecretManagerSecretUri;
+  final RefTo<GoogleSecretManagerSecretVersion>? gcpSecretManagerSecretUri;
 
   @internal
   Map<String, Object?> encode() => {
-    'gcp_secret_manager_secret_uri': ?gcpSecretManagerSecretUri?.toTfJson(),
+    'gcp_secret_manager_secret_uri': ?gcpSecretManagerSecretUri
+        ?.encodeAs('name')
+        .toTfJson(),
   };
 }
 
@@ -2763,11 +2775,13 @@ final class ContainerClusterCert {
 final class ContainerClusterKey {
   const ContainerClusterKey({this.gcpSecretManagerSecretUri});
 
-  final TfArg<String>? gcpSecretManagerSecretUri;
+  final RefTo<GoogleSecretManagerSecretVersion>? gcpSecretManagerSecretUri;
 
   @internal
   Map<String, Object?> encode() => {
-    'gcp_secret_manager_secret_uri': ?gcpSecretManagerSecretUri?.toTfJson(),
+    'gcp_secret_manager_secret_uri': ?gcpSecretManagerSecretUri
+        ?.encodeAs('name')
+        .toTfJson(),
   };
 }
 
@@ -3481,7 +3495,7 @@ final class ContainerClusterInitScript {
     this.gcsUri,
   });
 
-  final TfArg<String>? gcpSecretManagerSecretUri;
+  final RefTo<GoogleSecretManagerSecretVersion>? gcpSecretManagerSecretUri;
 
   final TfArg<num>? gcsGeneration;
 
@@ -3489,7 +3503,9 @@ final class ContainerClusterInitScript {
 
   @internal
   Map<String, Object?> encode() => {
-    'gcp_secret_manager_secret_uri': ?gcpSecretManagerSecretUri?.toTfJson(),
+    'gcp_secret_manager_secret_uri': ?gcpSecretManagerSecretUri
+        ?.encodeAs('name')
+        .toTfJson(),
     'gcs_generation': ?gcsGeneration?.toTfJson(),
     'gcs_uri': ?gcsUri?.toTfJson(),
   };
@@ -4399,7 +4415,7 @@ final class ContainerClusterPlacementPolicy {
     required this.type,
   });
 
-  final TfArg<String>? policyName;
+  final RefTo<GoogleComputeResourcePolicy>? policyName;
 
   final TfArg<String>? tpuTopology;
 
@@ -4407,7 +4423,7 @@ final class ContainerClusterPlacementPolicy {
 
   @internal
   Map<String, Object?> encode() => {
-    'policy_name': ?policyName?.toTfJson(),
+    'policy_name': ?policyName?.encodeAs('name').toTfJson(),
     'tpu_topology': ?tpuTopology?.toTfJson(),
     'type': type.toTfJson(),
   };
@@ -5062,15 +5078,15 @@ final class ContainerClusterUserManagedKeysConfig {
     this.serviceAccountVerificationKeys,
   });
 
-  final TfArg<String>? aggregationCa;
+  final RefTo<GooglePrivatecaCaPool>? aggregationCa;
 
-  final TfArg<String>? clusterCa;
+  final RefTo<GooglePrivatecaCaPool>? clusterCa;
 
   final TfArg<String>? controlPlaneDiskEncryptionKey;
 
-  final TfArg<String>? etcdApiCa;
+  final RefTo<GooglePrivatecaCaPool>? etcdApiCa;
 
-  final TfArg<String>? etcdPeerCa;
+  final RefTo<GooglePrivatecaCaPool>? etcdPeerCa;
 
   final TfArg<String>? gkeopsEtcdBackupEncryptionKey;
 
@@ -5080,12 +5096,12 @@ final class ContainerClusterUserManagedKeysConfig {
 
   @internal
   Map<String, Object?> encode() => {
-    'aggregation_ca': ?aggregationCa?.toTfJson(),
-    'cluster_ca': ?clusterCa?.toTfJson(),
+    'aggregation_ca': ?aggregationCa?.encodeAs('id').toTfJson(),
+    'cluster_ca': ?clusterCa?.encodeAs('id').toTfJson(),
     'control_plane_disk_encryption_key': ?controlPlaneDiskEncryptionKey
         ?.toTfJson(),
-    'etcd_api_ca': ?etcdApiCa?.toTfJson(),
-    'etcd_peer_ca': ?etcdPeerCa?.toTfJson(),
+    'etcd_api_ca': ?etcdApiCa?.encodeAs('id').toTfJson(),
+    'etcd_peer_ca': ?etcdPeerCa?.encodeAs('id').toTfJson(),
     'gkeops_etcd_backup_encryption_key': ?gkeopsEtcdBackupEncryptionKey
         ?.toTfJson(),
     'service_account_signing_keys': ?serviceAccountSigningKeys?.toTfJson(),

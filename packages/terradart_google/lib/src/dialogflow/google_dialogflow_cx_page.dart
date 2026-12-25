@@ -3,6 +3,13 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dialogflow/google_dialogflow_cx_intent.dart'
+    show GoogleDialogflowCxIntent;
+import '../dialogflow/google_dialogflow_cx_webhook.dart'
+    show GoogleDialogflowCxWebhook;
+import '../discovery_engine/google_discovery_engine_data_store.dart'
+    show GoogleDiscoveryEngineDataStore;
+
 /// Sensitive field paths for `google_dialogflow_cx_page`.
 const Set<String> _googleDialogflowCxPageSensitive = <String>{};
 
@@ -61,7 +68,7 @@ final class DialogflowCxPageEntryFulfillment {
 
   final TfArg<String>? tag;
 
-  final TfArg<String>? webhook;
+  final RefTo<GoogleDialogflowCxWebhook>? webhook;
 
   final List<DialogflowCxPageConditionalCases>? conditionalCases;
 
@@ -73,7 +80,7 @@ final class DialogflowCxPageEntryFulfillment {
   Map<String, Object?> encode() => {
     'return_partial_responses': ?returnPartialResponses?.toTfJson(),
     'tag': ?tag?.toTfJson(),
-    'webhook': ?webhook?.toTfJson(),
+    'webhook': ?webhook?.encodeAs('id').toTfJson(),
     if (conditionalCases != null)
       'conditional_cases': [for (final e in conditionalCases!) e.encode()],
     if (messages != null) 'messages': [for (final e in messages!) e.encode()],
@@ -258,7 +265,7 @@ final class DialogflowCxPageEventHandlers {
 
   final TfArg<String>? targetFlow;
 
-  final TfArg<String>? targetPage;
+  final RefTo<GoogleDialogflowCxPage>? targetPage;
 
   final DialogflowCxPageEventHandlersTriggerFulfillment? triggerFulfillment;
 
@@ -266,7 +273,7 @@ final class DialogflowCxPageEventHandlers {
   Map<String, Object?> encode() => {
     'event': ?event?.toTfJson(),
     'target_flow': ?targetFlow?.toTfJson(),
-    'target_page': ?targetPage?.toTfJson(),
+    'target_page': ?targetPage?.encodeAs('id').toTfJson(),
     'trigger_fulfillment': ?triggerFulfillment?.encode(),
   };
 }
@@ -289,7 +296,7 @@ final class DialogflowCxPageEventHandlersTriggerFulfillment {
 
   final TfArg<String>? tag;
 
-  final TfArg<String>? webhook;
+  final RefTo<GoogleDialogflowCxWebhook>? webhook;
 
   final List<DialogflowCxPageConditionalCases>? conditionalCases;
 
@@ -301,7 +308,7 @@ final class DialogflowCxPageEventHandlersTriggerFulfillment {
   Map<String, Object?> encode() => {
     'return_partial_responses': ?returnPartialResponses?.toTfJson(),
     'tag': ?tag?.toTfJson(),
-    'webhook': ?webhook?.toTfJson(),
+    'webhook': ?webhook?.encodeAs('id').toTfJson(),
     if (conditionalCases != null)
       'conditional_cases': [for (final e in conditionalCases!) e.encode()],
     if (messages != null) 'messages': [for (final e in messages!) e.encode()],
@@ -411,7 +418,7 @@ final class DialogflowCxPageInitialPromptFulfillment {
 
   final TfArg<String>? tag;
 
-  final TfArg<String>? webhook;
+  final RefTo<GoogleDialogflowCxWebhook>? webhook;
 
   final List<DialogflowCxPageConditionalCases>? conditionalCases;
 
@@ -423,7 +430,7 @@ final class DialogflowCxPageInitialPromptFulfillment {
   Map<String, Object?> encode() => {
     'return_partial_responses': ?returnPartialResponses?.toTfJson(),
     'tag': ?tag?.toTfJson(),
-    'webhook': ?webhook?.toTfJson(),
+    'webhook': ?webhook?.encodeAs('id').toTfJson(),
     if (conditionalCases != null)
       'conditional_cases': [for (final e in conditionalCases!) e.encode()],
     if (messages != null) 'messages': [for (final e in messages!) e.encode()],
@@ -449,7 +456,7 @@ final class DialogflowCxPageRepromptEventHandlers {
 
   final TfArg<String>? targetFlow;
 
-  final TfArg<String>? targetPage;
+  final RefTo<GoogleDialogflowCxPage>? targetPage;
 
   final DialogflowCxPageEventHandlersTriggerFulfillment? triggerFulfillment;
 
@@ -457,7 +464,7 @@ final class DialogflowCxPageRepromptEventHandlers {
   Map<String, Object?> encode() => {
     'event': ?event?.toTfJson(),
     'target_flow': ?targetFlow?.toTfJson(),
-    'target_page': ?targetPage?.toTfJson(),
+    'target_page': ?targetPage?.encodeAs('id').toTfJson(),
     'trigger_fulfillment': ?triggerFulfillment?.encode(),
   };
 }
@@ -478,7 +485,7 @@ final class DialogflowCxPageKnowledgeConnectorSettings {
 
   final TfArg<String>? targetFlow;
 
-  final TfArg<String>? targetPage;
+  final RefTo<GoogleDialogflowCxPage>? targetPage;
 
   final List<DialogflowCxPageDataStoreConnections>? dataStoreConnections;
 
@@ -489,7 +496,7 @@ final class DialogflowCxPageKnowledgeConnectorSettings {
   Map<String, Object?> encode() => {
     'enabled': ?enabled?.toTfJson(),
     'target_flow': ?targetFlow?.toTfJson(),
-    'target_page': ?targetPage?.toTfJson(),
+    'target_page': ?targetPage?.encodeAs('id').toTfJson(),
     if (dataStoreConnections != null)
       'data_store_connections': [
         for (final e in dataStoreConnections!) e.encode(),
@@ -508,7 +515,7 @@ final class DialogflowCxPageDataStoreConnections {
     this.documentProcessingMode,
   });
 
-  final TfArg<String>? dataStore;
+  final RefTo<GoogleDiscoveryEngineDataStore>? dataStore;
 
   final DialogflowCxPageDataStoreType? dataStoreType;
 
@@ -516,7 +523,7 @@ final class DialogflowCxPageDataStoreConnections {
 
   @internal
   Map<String, Object?> encode() => {
-    'data_store': ?dataStore?.toTfJson(),
+    'data_store': ?dataStore?.encodeAs('id').toTfJson(),
     'data_store_type': ?dataStoreType?.toTfJson(),
     'document_processing_mode': ?documentProcessingMode?.toTfJson(),
   };
@@ -592,7 +599,7 @@ final class DialogflowCxPageKnowledgeConnectorSettingsTriggerFulfillment {
 
   final TfArg<String>? tag;
 
-  final TfArg<String>? webhook;
+  final RefTo<GoogleDialogflowCxWebhook>? webhook;
 
   final DialogflowCxPageTriggerFulfillmentAdvancedSettings? advancedSettings;
 
@@ -607,7 +614,7 @@ final class DialogflowCxPageKnowledgeConnectorSettingsTriggerFulfillment {
     'enable_generative_fallback': ?enableGenerativeFallback?.toTfJson(),
     'return_partial_responses': ?returnPartialResponses?.toTfJson(),
     'tag': ?tag?.toTfJson(),
-    'webhook': ?webhook?.toTfJson(),
+    'webhook': ?webhook?.encodeAs('id').toTfJson(),
     'advanced_settings': ?advancedSettings?.encode(),
     if (conditionalCases != null)
       'conditional_cases': [for (final e in conditionalCases!) e.encode()],
@@ -799,20 +806,20 @@ final class DialogflowCxPageTransitionRoutes {
 
   final TfArg<String>? condition;
 
-  final TfArg<String>? intent;
+  final RefTo<GoogleDialogflowCxIntent>? intent;
 
   final TfArg<String>? targetFlow;
 
-  final TfArg<String>? targetPage;
+  final RefTo<GoogleDialogflowCxPage>? targetPage;
 
   final DialogflowCxPageEventHandlersTriggerFulfillment? triggerFulfillment;
 
   @internal
   Map<String, Object?> encode() => {
     'condition': ?condition?.toTfJson(),
-    'intent': ?intent?.toTfJson(),
+    'intent': ?intent?.encodeAs('id').toTfJson(),
     'target_flow': ?targetFlow?.toTfJson(),
-    'target_page': ?targetPage?.toTfJson(),
+    'target_page': ?targetPage?.encodeAs('id').toTfJson(),
     'trigger_fulfillment': ?triggerFulfillment?.encode(),
   };
 }

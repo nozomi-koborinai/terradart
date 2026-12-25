@@ -3,7 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_image.dart' show GoogleComputeImage;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_network_attachment.dart'
+    show GoogleComputeNetworkAttachment;
+import '../compute/google_compute_resource_policy.dart'
+    show GoogleComputeResourcePolicy;
+import '../compute/google_compute_snapshot.dart' show GoogleComputeSnapshot;
+import '../compute/google_compute_storage_pool.dart'
+    show GoogleComputeStoragePool;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
@@ -222,15 +230,15 @@ final class ComputeRegionInstanceTemplateDisk {
 
   final TfArg<Map<String, String>>? resourceManagerTags;
 
-  final TfArg<List<String>>? resourcePolicies;
+  final TfArg<List<RefTo<GoogleComputeResourcePolicy>>>? resourcePolicies;
 
   final TfArg<String>? source;
 
-  final TfArg<String>? sourceImage;
+  final RefTo<GoogleComputeImage>? sourceImage;
 
-  final TfArg<String>? sourceSnapshot;
+  final RefTo<GoogleComputeSnapshot>? sourceSnapshot;
 
-  final TfArg<String>? storagePool;
+  final RefTo<GoogleComputeStoragePool>? storagePool;
 
   final ComputeRegionInstanceTemplateType? type;
 
@@ -258,11 +266,11 @@ final class ComputeRegionInstanceTemplateDisk {
     'provisioned_iops': ?provisionedIops?.toTfJson(),
     'provisioned_throughput': ?provisionedThroughput?.toTfJson(),
     'resource_manager_tags': ?resourceManagerTags?.toTfJson(),
-    'resource_policies': ?resourcePolicies?.toTfJson(),
+    'resource_policies': ?resourcePolicies?.encodeAs('name').toTfJson(),
     'source': ?source?.toTfJson(),
-    'source_image': ?sourceImage?.toTfJson(),
-    'source_snapshot': ?sourceSnapshot?.toTfJson(),
-    'storage_pool': ?storagePool?.toTfJson(),
+    'source_image': ?sourceImage?.encodeAs('self_link').toTfJson(),
+    'source_snapshot': ?sourceSnapshot?.encodeAs('self_link').toTfJson(),
+    'storage_pool': ?storagePool?.encodeAs('id').toTfJson(),
     'type': ?type?.toTfJson(),
     'disk_encryption_key': ?diskEncryptionKey?.encode(),
     'source_image_encryption_key': ?sourceImageEncryptionKey?.encode(),
@@ -395,7 +403,7 @@ final class ComputeRegionInstanceTemplateSourceImageEncryptionKey {
 
   final RefTo<GoogleKmsCryptoKey>? kmsKeySelfLink;
 
-  final TfArg<String>? kmsKeyServiceAccount;
+  final RefTo<GoogleServiceAccount>? kmsKeyServiceAccount;
 
   final Sensitive<String>? rawKey;
 
@@ -404,7 +412,9 @@ final class ComputeRegionInstanceTemplateSourceImageEncryptionKey {
   @internal
   Map<String, Object?> encode() => {
     'kms_key_self_link': ?kmsKeySelfLink?.encodeAs('id').toTfJson(),
-    'kms_key_service_account': ?kmsKeyServiceAccount?.toTfJson(),
+    'kms_key_service_account': ?kmsKeyServiceAccount
+        ?.encodeAs('email')
+        .toTfJson(),
     'raw_key': ?rawKey?.toTfJson(),
     'rsa_encrypted_key': ?rsaEncryptedKey?.toTfJson(),
   };
@@ -423,7 +433,7 @@ final class ComputeRegionInstanceTemplateSourceSnapshotEncryptionKey {
 
   final RefTo<GoogleKmsCryptoKey>? kmsKeySelfLink;
 
-  final TfArg<String>? kmsKeyServiceAccount;
+  final RefTo<GoogleServiceAccount>? kmsKeyServiceAccount;
 
   final Sensitive<String>? rawKey;
 
@@ -432,7 +442,9 @@ final class ComputeRegionInstanceTemplateSourceSnapshotEncryptionKey {
   @internal
   Map<String, Object?> encode() => {
     'kms_key_self_link': ?kmsKeySelfLink?.encodeAs('id').toTfJson(),
-    'kms_key_service_account': ?kmsKeyServiceAccount?.toTfJson(),
+    'kms_key_service_account': ?kmsKeyServiceAccount
+        ?.encodeAs('email')
+        .toTfJson(),
     'raw_key': ?rawKey?.toTfJson(),
     'rsa_encrypted_key': ?rsaEncryptedKey?.toTfJson(),
   };
@@ -492,7 +504,7 @@ final class ComputeRegionInstanceTemplateNetworkInterface {
 
   final RefTo<GoogleComputeNetwork>? network;
 
-  final TfArg<String>? networkAttachment;
+  final RefTo<GoogleComputeNetworkAttachment>? networkAttachment;
 
   final TfArg<String>? networkIp;
 
@@ -523,7 +535,7 @@ final class ComputeRegionInstanceTemplateNetworkInterface {
     'internal_ipv6_prefix_length': ?internalIpv6PrefixLength?.toTfJson(),
     'ipv6_address': ?ipv6Address?.toTfJson(),
     'network': ?network?.encodeAs('id').toTfJson(),
-    'network_attachment': ?networkAttachment?.toTfJson(),
+    'network_attachment': ?networkAttachment?.encodeAs('id').toTfJson(),
     'network_ip': ?networkIp?.toTfJson(),
     'nic_type': ?nicType?.toTfJson(),
     'queue_count': ?queueCount?.toTfJson(),
@@ -1163,7 +1175,7 @@ final class GoogleComputeRegionInstanceTemplate extends Resource {
     TfArg<bool>? canIpForward,
     TfArg<String>? minCpuPlatform,
     TfArg<Map<String, String>>? resourceManagerTags,
-    TfArg<List<String>>? resourcePolicies,
+    TfArg<List<RefTo<GoogleComputeResourcePolicy>>>? resourcePolicies,
     ComputeRegionInstanceTemplateKeyRevocationActionType?
     keyRevocationActionType,
     TfArg<String>? instanceDescription,
@@ -1202,7 +1214,7 @@ final class GoogleComputeRegionInstanceTemplate extends Resource {
            'can_ip_forward': ?canIpForward,
            'min_cpu_platform': ?minCpuPlatform,
            'resource_manager_tags': ?resourceManagerTags,
-           'resource_policies': ?resourcePolicies,
+           'resource_policies': ?resourcePolicies?.encodeAs('self_link'),
            'key_revocation_action_type': ?keyRevocationActionType,
            'instance_description': ?instanceDescription,
            'deletion_policy': ?deletionPolicy,

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../tags/google_tags_tag_key.dart' show GoogleTagsTagKey;
 import '../tags/google_tags_tag_key_iam_policy.dart';
 
 /// Sensitive field paths for `google_tags_tag_key_iam_policy`.
@@ -14,11 +15,14 @@ const Set<String> _googleTagsTagKeyIamPolicySensitive = <String>{};
 final class DataGoogleTagsTagKeyIamPolicy extends Data {
   DataGoogleTagsTagKeyIamPolicy(
     super.localName, {
-    required TfArg<String> tagKey,
+    required RefTo<GoogleTagsTagKey> tagKey,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'tag_key': tagKey});
+  }) : super(
+         terraformType: tfType,
+         argMap: {'tag_key': tagKey.encodeAs('name')},
+       );
 
   static const String tfType = 'google_tags_tag_key_iam_policy';
 

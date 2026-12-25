@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/google_iam_oauth_client.dart' show GoogleIamOauthClient;
+
 /// Sensitive field paths for `google_iam_oauth_client_credential`.
 const Set<String> _googleIamOauthClientCredentialSensitive = <String>{
   'client_secret',
@@ -27,7 +29,7 @@ final class GoogleIamOauthClientCredential extends Resource {
     TfArg<String>? displayName,
     required TfArg<String> location,
     required TfArg<String> oauthClientCredentialId,
-    required TfArg<String> oauthclient,
+    required RefTo<GoogleIamOauthClient> oauthclient,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -41,7 +43,7 @@ final class GoogleIamOauthClientCredential extends Resource {
            'display_name': ?displayName,
            'location': location,
            'oauth_client_credential_id': oauthClientCredentialId,
-           'oauthclient': oauthclient,
+           'oauthclient': oauthclient.encodeAs('oauth_client_id'),
            'project': ?project,
          },
        );

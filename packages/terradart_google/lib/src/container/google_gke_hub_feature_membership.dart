@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container/google_gke_hub_feature.dart' show GoogleGkeHubFeature;
+import '../container/google_gke_hub_membership.dart'
+    show GoogleGkeHubMembership;
+import '../iam/google_service_account.dart' show GoogleServiceAccount;
+
 /// Sensitive field paths for `google_gke_hub_feature_membership`.
 const Set<String> _googleGkeHubFeatureMembershipSensitive = <String>{};
 
@@ -263,7 +268,7 @@ final class GkeHubFeatureMembershipOci {
     this.syncWaitSecs,
   });
 
-  final TfArg<String>? gcpServiceAccountEmail;
+  final RefTo<GoogleServiceAccount>? gcpServiceAccountEmail;
 
   final TfArg<String>? policyDir;
 
@@ -275,7 +280,9 @@ final class GkeHubFeatureMembershipOci {
 
   @internal
   Map<String, Object?> encode() => {
-    'gcp_service_account_email': ?gcpServiceAccountEmail?.toTfJson(),
+    'gcp_service_account_email': ?gcpServiceAccountEmail
+        ?.encodeAs('email')
+        .toTfJson(),
     'policy_dir': ?policyDir?.toTfJson(),
     'secret_type': ?secretType?.toTfJson(),
     'sync_repo': ?syncRepo?.toTfJson(),
@@ -804,9 +811,9 @@ final class GoogleGkeHubFeatureMembership extends Resource {
   GoogleGkeHubFeatureMembership(
     super.localName, {
     TfArg<String>? deletionPolicy,
-    required TfArg<String> feature,
+    required RefTo<GoogleGkeHubFeature> feature,
     required TfArg<String> location,
-    required TfArg<String> membership,
+    required RefTo<GoogleGkeHubMembership> membership,
     TfArg<String>? membershipLocation,
     TfArg<String>? project,
     GkeHubFeatureMembershipConfigmanagement? configmanagement,
@@ -820,9 +827,9 @@ final class GoogleGkeHubFeatureMembership extends Resource {
          terraformType: tfType,
          argMap: {
            'deletion_policy': ?deletionPolicy,
-           'feature': feature,
+           'feature': feature.encodeAs('name'),
            'location': location,
-           'membership': membership,
+           'membership': membership.encodeAs('membership_id'),
            'membership_location': ?membershipLocation,
            'project': ?project,
            if (configmanagement != null)

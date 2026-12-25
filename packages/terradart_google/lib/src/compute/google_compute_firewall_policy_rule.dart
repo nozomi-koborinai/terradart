@@ -5,6 +5,11 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_firewall_policy.dart'
     show GoogleComputeFirewallPolicy;
+import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../iam/google_service_account.dart' show GoogleServiceAccount;
+import '../network/google_network_security_address_group.dart'
+    show GoogleNetworkSecurityAddressGroup;
+import '../tags/google_tags_tag_value.dart' show GoogleTagsTagValue;
 
 /// Sensitive field paths for `google_compute_firewall_policy_rule`.
 const Set<String> _googleComputeFirewallPolicyRuleSensitive = <String>{};
@@ -53,7 +58,8 @@ final class ComputeFirewallPolicyRuleMatch {
     this.srcSecureTags,
   });
 
-  final TfArg<List<String>>? destAddressGroups;
+  final TfArg<List<RefTo<GoogleNetworkSecurityAddressGroup>>>?
+  destAddressGroups;
 
   final TfArg<List<String>>? destFqdns;
 
@@ -65,7 +71,7 @@ final class ComputeFirewallPolicyRuleMatch {
 
   final TfArg<List<String>>? destThreatIntelligences;
 
-  final TfArg<List<String>>? srcAddressGroups;
+  final TfArg<List<RefTo<GoogleNetworkSecurityAddressGroup>>>? srcAddressGroups;
 
   final TfArg<List<String>>? srcFqdns;
 
@@ -73,7 +79,7 @@ final class ComputeFirewallPolicyRuleMatch {
 
   final ComputeFirewallPolicyRuleSrcNetworkContext? srcNetworkContext;
 
-  final TfArg<List<String>>? srcNetworks;
+  final TfArg<List<RefTo<GoogleComputeNetwork>>>? srcNetworks;
 
   final TfArg<List<String>>? srcRegionCodes;
 
@@ -85,17 +91,17 @@ final class ComputeFirewallPolicyRuleMatch {
 
   @internal
   Map<String, Object?> encode() => {
-    'dest_address_groups': ?destAddressGroups?.toTfJson(),
+    'dest_address_groups': ?destAddressGroups?.encodeAs('id').toTfJson(),
     'dest_fqdns': ?destFqdns?.toTfJson(),
     'dest_ip_ranges': ?destIpRanges?.toTfJson(),
     'dest_network_context': ?destNetworkContext?.toTfJson(),
     'dest_region_codes': ?destRegionCodes?.toTfJson(),
     'dest_threat_intelligences': ?destThreatIntelligences?.toTfJson(),
-    'src_address_groups': ?srcAddressGroups?.toTfJson(),
+    'src_address_groups': ?srcAddressGroups?.encodeAs('id').toTfJson(),
     'src_fqdns': ?srcFqdns?.toTfJson(),
     'src_ip_ranges': ?srcIpRanges?.toTfJson(),
     'src_network_context': ?srcNetworkContext?.toTfJson(),
-    'src_networks': ?srcNetworks?.toTfJson(),
+    'src_networks': ?srcNetworks?.encodeAs('id').toTfJson(),
     'src_region_codes': ?srcRegionCodes?.toTfJson(),
     'src_threat_intelligences': ?srcThreatIntelligences?.toTfJson(),
     'layer4_configs': [for (final e in layer4Configs) e.encode()],
@@ -204,10 +210,10 @@ final class ComputeFirewallPolicyRuleLayer4Configs {
 final class ComputeFirewallPolicyRuleSrcSecureTags {
   const ComputeFirewallPolicyRuleSrcSecureTags({this.name});
 
-  final TfArg<String>? name;
+  final RefTo<GoogleTagsTagValue>? name;
 
   @internal
-  Map<String, Object?> encode() => {'name': ?name?.toTfJson()};
+  Map<String, Object?> encode() => {'name': ?name?.encodeAs('id').toTfJson()};
 }
 
 /// Typed helper for the `target_secure_tags` block of
@@ -216,10 +222,10 @@ final class ComputeFirewallPolicyRuleSrcSecureTags {
 final class ComputeFirewallPolicyRuleTargetSecureTags {
   const ComputeFirewallPolicyRuleTargetSecureTags({this.name});
 
-  final TfArg<String>? name;
+  final RefTo<GoogleTagsTagValue>? name;
 
   @internal
-  Map<String, Object?> encode() => {'name': ?name?.toTfJson()};
+  Map<String, Object?> encode() => {'name': ?name?.encodeAs('id').toTfJson()};
 }
 
 /// Factory wrapper for `google_compute_firewall_policy_rule`.
@@ -244,8 +250,8 @@ final class GoogleComputeFirewallPolicyRule extends Resource {
     TfArg<String>? description,
     TfArg<bool>? disabled,
     TfArg<bool>? enableLogging,
-    TfArg<List<String>>? targetResources,
-    TfArg<List<String>>? targetServiceAccounts,
+    TfArg<List<RefTo<GoogleComputeNetwork>>>? targetResources,
+    TfArg<List<RefTo<GoogleServiceAccount>>>? targetServiceAccounts,
     List<ComputeFirewallPolicyRuleTargetSecureTags>? targetSecureTags,
     TfArg<String>? securityProfileGroup,
     TfArg<bool>? tlsInspect,
@@ -265,8 +271,8 @@ final class GoogleComputeFirewallPolicyRule extends Resource {
            'description': ?description,
            'disabled': ?disabled,
            'enable_logging': ?enableLogging,
-           'target_resources': ?targetResources,
-           'target_service_accounts': ?targetServiceAccounts,
+           'target_resources': ?targetResources?.encodeAs('self_link'),
+           'target_service_accounts': ?targetServiceAccounts?.encodeAs('email'),
            if (targetSecureTags != null)
              'target_secure_tags': TfArg.literal([
                for (final e in targetSecureTags) e.encode(),

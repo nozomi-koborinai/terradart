@@ -3,7 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_global_address.dart'
+    show GoogleComputeGlobalAddress;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_network_attachment.dart'
+    show GoogleComputeNetworkAttachment;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
 /// Sensitive field paths for `google_vertex_ai_persistent_resource`.
@@ -32,13 +36,13 @@ final class VertexAiPersistentResourcePscInterfaceConfig {
     this.dnsPeeringConfigs,
   });
 
-  final TfArg<String>? networkAttachment;
+  final RefTo<GoogleComputeNetworkAttachment>? networkAttachment;
 
   final List<VertexAiPersistentResourceDnsPeeringConfigs>? dnsPeeringConfigs;
 
   @internal
   Map<String, Object?> encode() => {
-    'network_attachment': ?networkAttachment?.toTfJson(),
+    'network_attachment': ?networkAttachment?.encodeAs('id').toTfJson(),
     if (dnsPeeringConfigs != null)
       'dns_peering_configs': [for (final e in dnsPeeringConfigs!) e.encode()],
   };
@@ -56,14 +60,14 @@ final class VertexAiPersistentResourceDnsPeeringConfigs {
 
   final TfArg<String> domain;
 
-  final TfArg<String> targetNetwork;
+  final RefTo<GoogleComputeNetwork> targetNetwork;
 
   final TfArg<String> targetProject;
 
   @internal
   Map<String, Object?> encode() => {
     'domain': domain.toTfJson(),
-    'target_network': targetNetwork.toTfJson(),
+    'target_network': targetNetwork.encodeAs('name').toTfJson(),
     'target_project': targetProject.toTfJson(),
   };
 }
@@ -356,7 +360,7 @@ final class GoogleVertexAiPersistentResource extends Resource {
     TfArg<String>? displayName,
     required List<VertexAiPersistentResourcePools> resourcePools,
     RefTo<GoogleComputeNetwork>? network,
-    TfArg<List<String>>? reservedIpRanges,
+    TfArg<List<RefTo<GoogleComputeGlobalAddress>>>? reservedIpRanges,
     VertexAiPersistentResourceEncryptionSpec? encryptionSpec,
     VertexAiPersistentResourcePscInterfaceConfig? pscInterfaceConfig,
     VertexAiPersistentResourceRuntimeSpec? resourceRuntimeSpec,
@@ -377,7 +381,7 @@ final class GoogleVertexAiPersistentResource extends Resource {
              for (final e in resourcePools) e.encode(),
            ]),
            'network': ?network?.encodeAs('id'),
-           'reserved_ip_ranges': ?reservedIpRanges,
+           'reserved_ip_ranges': ?reservedIpRanges?.encodeAs('name'),
            if (encryptionSpec != null)
              'encryption_spec': TfArg.literal(encryptionSpec.encode()),
            if (pscInterfaceConfig != null)

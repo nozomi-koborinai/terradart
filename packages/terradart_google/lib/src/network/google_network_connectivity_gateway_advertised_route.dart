@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/google_network_connectivity_spoke.dart'
+    show GoogleNetworkConnectivitySpoke;
+
 /// Sensitive field paths for `google_network_connectivity_gateway_advertised_route`.
 const Set<String> _googleNetworkConnectivityGatewayAdvertisedRouteSensitive =
     <String>{};
@@ -54,7 +57,7 @@ final class GoogleNetworkConnectivityGatewayAdvertisedRoute extends Resource {
     super.localName, {
     required TfArg<String> name,
     required TfArg<String> location,
-    required TfArg<String> spoke,
+    required RefTo<GoogleNetworkConnectivitySpoke> spoke,
     TfArg<String>? ipRange,
     NetworkConnectivityGatewayAdvertisedRouteRecipient? recipient,
     TfArg<num>? priority,
@@ -71,7 +74,7 @@ final class GoogleNetworkConnectivityGatewayAdvertisedRoute extends Resource {
          argMap: {
            'name': name,
            'location': location,
-           'spoke': spoke,
+           'spoke': spoke.encodeAs('name'),
            'ip_range': ?ipRange,
            'recipient': ?recipient,
            'priority': ?priority,

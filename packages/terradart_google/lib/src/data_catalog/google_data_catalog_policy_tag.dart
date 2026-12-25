@@ -35,7 +35,7 @@ final class GoogleDataCatalogPolicyTag extends Resource {
     required TfArg<String> displayName,
     required RefTo<GoogleDataCatalogTaxonomy> taxonomy,
     TfArg<String>? description,
-    TfArg<String>? parentPolicyTag,
+    RefTo<GoogleDataCatalogPolicyTag>? parentPolicyTag,
     TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
@@ -47,7 +47,7 @@ final class GoogleDataCatalogPolicyTag extends Resource {
            'display_name': displayName,
            'taxonomy': taxonomy.encodeAs('id'),
            'description': ?description,
-           'parent_policy_tag': ?parentPolicyTag,
+           'parent_policy_tag': ?parentPolicyTag?.encodeAs('id'),
            'deletion_policy': ?deletionPolicy,
          },
        );

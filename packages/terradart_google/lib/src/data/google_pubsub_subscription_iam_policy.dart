@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../pubsub/google_pubsub_subscription.dart'
+    show GooglePubsubSubscription;
 import '../pubsub/google_pubsub_subscription_iam_policy.dart';
 
 /// Sensitive field paths for `google_pubsub_subscription_iam_policy`.
@@ -15,13 +17,16 @@ final class DataGooglePubsubSubscriptionIamPolicy extends Data {
   DataGooglePubsubSubscriptionIamPolicy(
     super.localName, {
     TfArg<String>? project,
-    required TfArg<String> subscription,
+    required RefTo<GooglePubsubSubscription> subscription,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'project': ?project, 'subscription': subscription},
+         argMap: {
+           'project': ?project,
+           'subscription': subscription.encodeAs('id'),
+         },
        );
 
   static const String tfType = 'google_pubsub_subscription_iam_policy';

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../netapp/google_netapp_storage_pool.dart' show GoogleNetappStoragePool;
+import '../netapp/google_netapp_volume.dart' show GoogleNetappVolume;
+
 /// Sensitive field paths for `google_netapp_volume_replication`.
 const Set<String> _googleNetappVolumeReplicationSensitive = <String>{};
 
@@ -51,7 +54,7 @@ final class NetappVolumeReplicationDestinationVolumeParameters {
 
   final TfArg<String>? shareName;
 
-  final TfArg<String> storagePool;
+  final RefTo<GoogleNetappStoragePool> storagePool;
 
   final TfArg<String>? volumeId;
 
@@ -61,7 +64,7 @@ final class NetappVolumeReplicationDestinationVolumeParameters {
   Map<String, Object?> encode() => {
     'description': ?description?.toTfJson(),
     'share_name': ?shareName?.toTfJson(),
-    'storage_pool': storagePool.toTfJson(),
+    'storage_pool': storagePool.encodeAs('id').toTfJson(),
     'volume_id': ?volumeId?.toTfJson(),
     'tiering_policy': ?tieringPolicy?.encode(),
   };
@@ -143,7 +146,7 @@ final class GoogleNetappVolumeReplication extends Resource {
     super.localName, {
     required TfArg<String> name,
     required TfArg<String> location,
-    required TfArg<String> volumeName,
+    required RefTo<GoogleNetappVolume> volumeName,
     required NetappVolumeReplicationReplicationSchedule replicationSchedule,
     NetappVolumeReplicationDestinationVolumeParameters?
     destinationVolumeParameters,
@@ -164,7 +167,7 @@ final class GoogleNetappVolumeReplication extends Resource {
          argMap: {
            'name': name,
            'location': location,
-           'volume_name': volumeName,
+           'volume_name': volumeName.encodeAs('name'),
            'replication_schedule': replicationSchedule,
            if (destinationVolumeParameters != null)
              'destination_volume_parameters': TfArg.literal(

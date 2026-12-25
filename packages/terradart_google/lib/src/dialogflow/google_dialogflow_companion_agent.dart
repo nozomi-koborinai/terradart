@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ces/google_ces_tool.dart' show GoogleCesTool;
+import '../ces/google_ces_toolset.dart' show GoogleCesToolset;
+
 /// Sensitive field paths for `google_dialogflow_companion_agent`.
 const Set<String> _googleDialogflowCompanionAgentSensitive = <String>{};
 
@@ -18,7 +21,7 @@ final class DialogflowCompanionAgentCesToolSpecs {
     this.parameterOverrides,
   });
 
-  final TfArg<String>? cesTool;
+  final RefTo<GoogleCesTool>? cesTool;
 
   final DialogflowCompanionAgentConfirmationRequirement?
   confirmationRequirement;
@@ -31,7 +34,7 @@ final class DialogflowCompanionAgentCesToolSpecs {
 
   @internal
   Map<String, Object?> encode() => {
-    'ces_tool': ?cesTool?.toTfJson(),
+    'ces_tool': ?cesTool?.encodeAs('id').toTfJson(),
     'confirmation_requirement': ?confirmationRequirement?.toTfJson(),
     'proactive_enabled': ?proactiveEnabled?.toTfJson(),
     'reactive_enabled': ?reactiveEnabled?.toTfJson(),
@@ -260,7 +263,7 @@ final class DialogflowCompanionAgentToolsetTools {
 
   final TfArg<bool>? reactiveEnabled;
 
-  final TfArg<String> toolset;
+  final RefTo<GoogleCesToolset> toolset;
 
   final List<DialogflowCompanionAgentParameterOverrides>? parameterOverrides;
 
@@ -270,7 +273,7 @@ final class DialogflowCompanionAgentToolsetTools {
     'operation_id': ?operationId?.toTfJson(),
     'proactive_enabled': ?proactiveEnabled?.toTfJson(),
     'reactive_enabled': ?reactiveEnabled?.toTfJson(),
-    'toolset': toolset.toTfJson(),
+    'toolset': toolset.encodeAs('id').toTfJson(),
     if (parameterOverrides != null)
       'parameter_overrides': [for (final e in parameterOverrides!) e.encode()],
   };

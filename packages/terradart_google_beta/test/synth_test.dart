@@ -38,7 +38,7 @@ final class _TypedStack extends Stack {
     add(
       GoogleApiGatewayApiConfig(
         'config',
-        api: const TfArg.literal('api'),
+        api: .literal('api'),
         spec: const .grpcServices([
           ApiGatewayApiConfigGrpcServices(
             fileDescriptorSet: ApiGatewayApiConfigFileDescriptorSet(

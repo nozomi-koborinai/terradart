@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigee/google_apigee_api_product.dart' show GoogleApigeeApiProduct;
+import '../apigee/google_apigee_developer.dart' show GoogleApigeeDeveloper;
+
 /// Sensitive field paths for `google_apigee_developer_app`.
 const Set<String> _googleApigeeDeveloperAppSensitive = <String>{
   'consumer_secret',
@@ -57,9 +60,9 @@ final class GoogleApigeeDeveloperApp extends Resource {
     super.localName, {
     required TfArg<String> name,
     required TfArg<String> orgId,
-    required TfArg<String> developerEmail,
+    required RefTo<GoogleApigeeDeveloper> developerEmail,
     required TfArg<String> callbackUrl,
-    TfArg<List<String>>? apiProducts,
+    TfArg<List<RefTo<GoogleApigeeApiProduct>>>? apiProducts,
     TfArg<List<String>>? scopes,
     TfArg<String>? keyExpiresIn,
     TfArg<String>? consumerKey,
@@ -77,9 +80,9 @@ final class GoogleApigeeDeveloperApp extends Resource {
          argMap: {
            'name': name,
            'org_id': orgId,
-           'developer_email': developerEmail,
+           'developer_email': developerEmail.encodeAs('email'),
            'callback_url': callbackUrl,
-           'api_products': ?apiProducts,
+           'api_products': ?apiProducts?.encodeAs('name'),
            'scopes': ?scopes,
            'key_expires_in': ?keyExpiresIn,
            'consumer_key': ?consumerKey,

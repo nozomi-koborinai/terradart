@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../endpoints/google_endpoints_service.dart' show GoogleEndpointsService;
 import '../endpoints/google_endpoints_service_consumers_iam_policy.dart';
 
 /// Sensitive field paths for `google_endpoints_service_consumers_iam_policy`.
@@ -16,7 +17,7 @@ final class DataGoogleEndpointsServiceConsumersIamPolicy extends Data {
   DataGoogleEndpointsServiceConsumersIamPolicy(
     super.localName, {
     required TfArg<String> consumerProject,
-    required TfArg<String> serviceName,
+    required RefTo<GoogleEndpointsService> serviceName,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -24,7 +25,7 @@ final class DataGoogleEndpointsServiceConsumersIamPolicy extends Data {
          terraformType: tfType,
          argMap: {
            'consumer_project': consumerProject,
-           'service_name': serviceName,
+           'service_name': serviceName.encodeAs('service_name'),
          },
        );
 

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../beyondcorp/google_beyondcorp_security_gateway.dart'
+    show GoogleBeyondcorpSecurityGateway;
 import '../beyondcorp/google_beyondcorp_security_gateway_iam_policy.dart';
 
 /// Sensitive field paths for `google_beyondcorp_security_gateway_iam_policy`.
@@ -17,7 +19,7 @@ final class DataGoogleBeyondcorpSecurityGatewayIamPolicy extends Data {
     super.localName, {
     TfArg<String>? location,
     TfArg<String>? project,
-    required TfArg<String> securityGatewayId,
+    required RefTo<GoogleBeyondcorpSecurityGateway> securityGatewayId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -26,7 +28,9 @@ final class DataGoogleBeyondcorpSecurityGatewayIamPolicy extends Data {
          argMap: {
            'location': ?location,
            'project': ?project,
-           'security_gateway_id': securityGatewayId,
+           'security_gateway_id': securityGatewayId.encodeAs(
+             'security_gateway_id',
+           ),
          },
        );
 

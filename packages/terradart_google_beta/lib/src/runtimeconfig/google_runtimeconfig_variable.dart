@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../runtimeconfig/google_runtimeconfig_config.dart'
+    show GoogleRuntimeconfigConfig;
+
 /// Sensitive field paths for `google_runtimeconfig_variable`.
 const Set<String> _googleRuntimeconfigVariableSensitive = <String>{
   'text',
@@ -14,7 +17,7 @@ final class GoogleRuntimeconfigVariable extends Resource {
     super.localName, {
     TfArg<String>? deletionPolicy,
     required TfArg<String> name,
-    required TfArg<String> parent,
+    required RefTo<GoogleRuntimeconfigConfig> parent,
     TfArg<String>? project,
     Sensitive<String>? text,
     Sensitive<String>? value,
@@ -27,7 +30,7 @@ final class GoogleRuntimeconfigVariable extends Resource {
          argMap: {
            'deletion_policy': ?deletionPolicy,
            'name': name,
-           'parent': parent,
+           'parent': parent.encodeAs('name'),
            'project': ?project,
            'text': ?text,
            'value': ?value,

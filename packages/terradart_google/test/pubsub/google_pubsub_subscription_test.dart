@@ -67,7 +67,7 @@ void main() {
         name: const TfArg.literal('s'),
         topic: topic.ref,
         deadLetterPolicy: PubsubSubscriptionDeadLetterPolicy(
-          deadLetterTopic: dlq.id,
+          deadLetterTopic: dlq.ref,
           maxDeliveryAttempts: const TfArg.literal(5),
         ),
         retryPolicy: const PubsubSubscriptionRetryPolicy(

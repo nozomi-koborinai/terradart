@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../dataproc/google_dataproc_metastore_database_iam_policy.dart';
+import '../dataproc/google_dataproc_metastore_service.dart'
+    show GoogleDataprocMetastoreService;
 
 /// Sensitive field paths for `google_dataproc_metastore_database_iam_policy`.
 const Set<String> _googleDataprocMetastoreDatabaseIamPolicySensitive =
@@ -18,7 +20,7 @@ final class DataGoogleDataprocMetastoreDatabaseIamPolicy extends Data {
     required TfArg<String> database,
     TfArg<String>? location,
     TfArg<String>? project,
-    required TfArg<String> serviceId,
+    required RefTo<GoogleDataprocMetastoreService> serviceId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -28,7 +30,7 @@ final class DataGoogleDataprocMetastoreDatabaseIamPolicy extends Data {
            'database': database,
            'location': ?location,
            'project': ?project,
-           'service_id': serviceId,
+           'service_id': serviceId.encodeAs('service_id'),
          },
        );
 

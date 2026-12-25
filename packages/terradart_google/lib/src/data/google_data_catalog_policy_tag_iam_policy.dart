@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../data_catalog/google_data_catalog_policy_tag.dart'
+    show GoogleDataCatalogPolicyTag;
 import '../data_catalog/google_data_catalog_policy_tag_iam_policy.dart';
 
 /// Sensitive field paths for `google_data_catalog_policy_tag_iam_policy`.
@@ -14,11 +16,14 @@ const Set<String> _googleDataCatalogPolicyTagIamPolicySensitive = <String>{};
 final class DataGoogleDataCatalogPolicyTagIamPolicy extends Data {
   DataGoogleDataCatalogPolicyTagIamPolicy(
     super.localName, {
-    required TfArg<String> policyTag,
+    required RefTo<GoogleDataCatalogPolicyTag> policyTag,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'policy_tag': policyTag});
+  }) : super(
+         terraformType: tfType,
+         argMap: {'policy_tag': policyTag.encodeAs('name')},
+       );
 
   static const String tfType = 'google_data_catalog_policy_tag_iam_policy';
 

@@ -8,6 +8,10 @@ import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../secret_manager/google_secret_manager_secret.dart'
     show GoogleSecretManagerSecret;
+import '../service_networking/google_vpc_access_connector.dart'
+    show GoogleVpcAccessConnector;
+import '../sql/google_sql_database_instance.dart'
+    show GoogleSqlDatabaseInstance;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
 /// Sensitive field paths for `google_cloud_run_v2_job`.
@@ -895,10 +899,12 @@ final class CloudRunV2JobSourceSecret extends CloudRunV2JobSource {
 final class CloudRunV2JobCloudSqlInstance {
   const CloudRunV2JobCloudSqlInstance({this.instances});
 
-  final TfArg<List<String>>? instances;
+  final TfArg<List<RefTo<GoogleSqlDatabaseInstance>>>? instances;
 
   @internal
-  Map<String, Object?> encode() => {'instances': ?instances?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'instances': ?instances?.encodeAs('connection_name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `template.template.volumes.empty_dir` block of
@@ -1020,7 +1026,7 @@ final class CloudRunV2JobVpcAccess {
     this.networkInterfaces,
   });
 
-  final TfArg<String>? connector;
+  final RefTo<GoogleVpcAccessConnector>? connector;
 
   final CloudRunV2JobVpcAccessEgress? egress;
 
@@ -1028,7 +1034,7 @@ final class CloudRunV2JobVpcAccess {
 
   @internal
   Map<String, Object?> encode() => {
-    'connector': ?connector?.toTfJson(),
+    'connector': ?connector?.encodeAs('id').toTfJson(),
     'egress': ?egress?.toTfJson(),
     if (networkInterfaces != null)
       'network_interfaces': [for (final e in networkInterfaces!) e.encode()],

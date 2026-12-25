@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vertex_ai/google_vertex_ai_reasoning_engine.dart'
+    show GoogleVertexAiReasoningEngine;
+
 /// Sensitive field paths for `google_vertex_ai_reasoning_engine_query`.
 const Set<String> _googleVertexAiReasoningEngineQuerySensitive = <String>{};
 
@@ -15,7 +18,7 @@ final class DataGoogleVertexAiReasoningEngineQuery extends Data {
     TfArg<String>? classMethod,
     TfArg<String>? input,
     TfArg<String>? project,
-    required TfArg<String> reasoningEngineId,
+    required RefTo<GoogleVertexAiReasoningEngine> reasoningEngineId,
     required TfArg<String> region,
     super.dependsOn,
     super.provider,
@@ -26,7 +29,7 @@ final class DataGoogleVertexAiReasoningEngineQuery extends Data {
            'class_method': ?classMethod,
            'input': ?input,
            'project': ?project,
-           'reasoning_engine_id': reasoningEngineId,
+           'reasoning_engine_id': reasoningEngineId.encodeAs('name'),
            'region': region,
          },
        );

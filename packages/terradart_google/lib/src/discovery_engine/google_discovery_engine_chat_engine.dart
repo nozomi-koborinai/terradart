@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dialogflow/google_dialogflow_cx_agent.dart'
+    show GoogleDialogflowCxAgent;
+import '../discovery_engine/google_discovery_engine_data_store.dart'
+    show GoogleDiscoveryEngineDataStore;
+
 /// Sensitive field paths for `google_discovery_engine_chat_engine`.
 const Set<String> _googleDiscoveryEngineChatEngineSensitive = <String>{};
 
@@ -61,7 +66,7 @@ sealed class DiscoveryEngineChatEngineAgent {
 
   /// Sets `dialogflow_agent_to_link`.
   const factory DiscoveryEngineChatEngineAgent.dialogflowAgentToLink(
-    TfArg<String> dialogflowAgentToLink,
+    RefTo<GoogleDialogflowCxAgent> dialogflowAgentToLink,
   ) = DiscoveryEngineChatEngineAgentDialogflowAgentToLink;
 
   /// The Terraform argument this choice sets.
@@ -99,7 +104,7 @@ final class DiscoveryEngineChatEngineAgentDialogflowAgentToLink
     this.dialogflowAgentToLink,
   );
 
-  final TfArg<String> dialogflowAgentToLink;
+  final RefTo<GoogleDialogflowCxAgent> dialogflowAgentToLink;
 
   @internal
   @override
@@ -108,7 +113,7 @@ final class DiscoveryEngineChatEngineAgentDialogflowAgentToLink
   @internal
   @override
   Map<String, Object?> encode() => {
-    'dialogflow_agent_to_link': dialogflowAgentToLink.toTfJson(),
+    'dialogflow_agent_to_link': dialogflowAgentToLink.encodeAs('id').toTfJson(),
   };
 }
 
@@ -205,7 +210,7 @@ final class GoogleDiscoveryEngineChatEngine extends Resource {
     required TfArg<String> collectionId,
     required TfArg<String> engineId,
     required TfArg<String> displayName,
-    required TfArg<List<String>> dataStoreIds,
+    required TfArg<List<RefTo<GoogleDiscoveryEngineDataStore>>> dataStoreIds,
     required DiscoveryEngineChatEngineConfig chatEngineConfig,
     DiscoveryEngineChatEngineIndustryVertical? industryVertical,
     DiscoveryEngineChatEngineCommonConfig? commonConfig,
@@ -222,7 +227,7 @@ final class GoogleDiscoveryEngineChatEngine extends Resource {
            'collection_id': collectionId,
            'engine_id': engineId,
            'display_name': displayName,
-           'data_store_ids': dataStoreIds,
+           'data_store_ids': dataStoreIds.encodeAs('data_store_id'),
            'chat_engine_config': TfArg.literal(chatEngineConfig.encode()),
            'industry_vertical': ?industryVertical,
            if (commonConfig != null)

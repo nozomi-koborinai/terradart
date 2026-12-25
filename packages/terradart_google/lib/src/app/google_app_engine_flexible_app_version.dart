@@ -3,8 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
+import '../service_networking/google_vpc_access_connector.dart'
+    show GoogleVpcAccessConnector;
 
 /// Sensitive field paths for `google_app_engine_flexible_app_version`.
 const Set<String> _googleAppEngineFlexibleAppVersionSensitive = <String>{};
@@ -691,7 +694,7 @@ final class AppEngineFlexibleAppVersionNetwork {
 
   final TfArg<String>? instanceTag;
 
-  final TfArg<String> name;
+  final RefTo<GoogleComputeNetwork> name;
 
   final TfArg<bool>? sessionAffinity;
 
@@ -701,7 +704,7 @@ final class AppEngineFlexibleAppVersionNetwork {
   Map<String, Object?> encode() => {
     'forwarded_ports': ?forwardedPorts?.toTfJson(),
     'instance_tag': ?instanceTag?.toTfJson(),
-    'name': name.toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
     'session_affinity': ?sessionAffinity?.toTfJson(),
     'subnetwork': ?subnetwork?.encodeAs('id').toTfJson(),
   };
@@ -805,10 +808,10 @@ final class AppEngineFlexibleAppVersionVolumes {
 final class AppEngineFlexibleAppVersionVpcAccessConnector {
   const AppEngineFlexibleAppVersionVpcAccessConnector({required this.name});
 
-  final TfArg<String> name;
+  final RefTo<GoogleVpcAccessConnector> name;
 
   @internal
-  Map<String, Object?> encode() => {'name': name.toTfJson()};
+  Map<String, Object?> encode() => {'name': name.encodeAs('id').toTfJson()};
 }
 
 /// Factory wrapper for `google_app_engine_flexible_app_version`.

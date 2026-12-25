@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../service_directory/google_service_directory_namespace.dart'
+    show GoogleServiceDirectoryNamespace;
 import '../service_directory/google_service_directory_namespace_iam_policy.dart';
 
 /// Sensitive field paths for `google_service_directory_namespace_iam_policy`.
@@ -15,11 +17,11 @@ const Set<String> _googleServiceDirectoryNamespaceIamPolicySensitive =
 final class DataGoogleServiceDirectoryNamespaceIamPolicy extends Data {
   DataGoogleServiceDirectoryNamespaceIamPolicy(
     super.localName, {
-    required TfArg<String> name,
+    required RefTo<GoogleServiceDirectoryNamespace> name,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'name': name});
+  }) : super(terraformType: tfType, argMap: {'name': name.encodeAs('name')});
 
   static const String tfType = 'google_service_directory_namespace_iam_policy';
 

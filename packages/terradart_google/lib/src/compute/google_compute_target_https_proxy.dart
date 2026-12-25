@@ -3,8 +3,14 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../certificate_manager/google_certificate_manager_certificate.dart'
+    show GoogleCertificateManagerCertificate;
+import '../certificate_manager/google_certificate_manager_certificate_map.dart'
+    show GoogleCertificateManagerCertificateMap;
 import '../compute/google_compute_ssl_policy.dart' show GoogleComputeSslPolicy;
 import '../compute/google_compute_url_map.dart' show GoogleComputeUrlMap;
+import '../network/google_network_security_server_tls_policy.dart'
+    show GoogleNetworkSecurityServerTlsPolicy;
 
 /// Sensitive field paths for `google_compute_target_https_proxy`.
 const Set<String> _googleComputeTargetHttpsProxySensitive = <String>{};
@@ -67,7 +73,8 @@ sealed class ComputeTargetHttpsProxyCertificates {
 
   /// Sets `certificate_manager_certificates`.
   const factory ComputeTargetHttpsProxyCertificates.certificateManagerCertificates(
-    TfArg<List<String>> certificateManagerCertificates,
+    TfArg<List<RefTo<GoogleCertificateManagerCertificate>>>
+    certificateManagerCertificates,
   ) = ComputeTargetHttpsProxyCertificateManagerCertificates;
 
   /// Sets `ssl_certificates`.
@@ -95,7 +102,8 @@ final class ComputeTargetHttpsProxyCertificateManagerCertificates
     this.certificateManagerCertificates,
   );
 
-  final TfArg<List<String>> certificateManagerCertificates;
+  final TfArg<List<RefTo<GoogleCertificateManagerCertificate>>>
+  certificateManagerCertificates;
 
   @internal
   @override
@@ -105,13 +113,16 @@ final class ComputeTargetHttpsProxyCertificateManagerCertificates
   @override
   Map<String, Object?> encode() => {
     'certificate_manager_certificates': certificateManagerCertificates
+        .encodeAs('id')
         .toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'certificate_manager_certificates': certificateManagerCertificates,
+    'certificate_manager_certificates': certificateManagerCertificates.encodeAs(
+      'id',
+    ),
   };
 }
 
@@ -211,9 +222,9 @@ final class GoogleComputeTargetHttpsProxy extends Resource {
     required TfArg<String> name,
     required RefTo<GoogleComputeUrlMap> urlMap,
     ComputeTargetHttpsProxyCertificates? certificates,
-    TfArg<String>? certificateMap,
+    RefTo<GoogleCertificateManagerCertificateMap>? certificateMap,
     RefTo<GoogleComputeSslPolicy>? sslPolicy,
-    TfArg<String>? serverTlsPolicy,
+    RefTo<GoogleNetworkSecurityServerTlsPolicy>? serverTlsPolicy,
     QuicOverride? quicOverride,
     TlsEarlyData? tlsEarlyData,
     TfArg<bool>? proxyBind,
@@ -231,9 +242,9 @@ final class GoogleComputeTargetHttpsProxy extends Resource {
            'name': name,
            'url_map': urlMap.encodeAs('self_link'),
            ...?certificates?.argMap,
-           'certificate_map': ?certificateMap,
+           'certificate_map': ?certificateMap?.encodeAs('id'),
            'ssl_policy': ?sslPolicy?.encodeAs('self_link'),
-           'server_tls_policy': ?serverTlsPolicy,
+           'server_tls_policy': ?serverTlsPolicy?.encodeAs('id'),
            'quic_override': ?quicOverride,
            'tls_early_data': ?tlsEarlyData,
            'proxy_bind': ?proxyBind,

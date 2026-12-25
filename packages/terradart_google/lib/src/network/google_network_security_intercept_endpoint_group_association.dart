@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../network/google_network_security_intercept_endpoint_group.dart'
+    show GoogleNetworkSecurityInterceptEndpointGroup;
 
 /// Sensitive field paths for `google_network_security_intercept_endpoint_group_association`.
 const Set<String>
@@ -32,7 +34,8 @@ final class GoogleNetworkSecurityInterceptEndpointGroupAssociation
   GoogleNetworkSecurityInterceptEndpointGroupAssociation(
     super.localName, {
     required TfArg<String> location,
-    required TfArg<String> interceptEndpointGroup,
+    required RefTo<GoogleNetworkSecurityInterceptEndpointGroup>
+    interceptEndpointGroup,
     required RefTo<GoogleComputeNetwork> network,
     TfArg<String>? interceptEndpointGroupAssociationId,
     TfArg<Map<String, String>>? labels,
@@ -46,7 +49,7 @@ final class GoogleNetworkSecurityInterceptEndpointGroupAssociation
          terraformType: tfType,
          argMap: {
            'location': location,
-           'intercept_endpoint_group': interceptEndpointGroup,
+           'intercept_endpoint_group': interceptEndpointGroup.encodeAs('id'),
            'network': network.encodeAs('id'),
            'intercept_endpoint_group_association_id':
                ?interceptEndpointGroupAssociationId,

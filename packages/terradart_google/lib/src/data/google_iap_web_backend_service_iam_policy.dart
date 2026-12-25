@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_backend_service.dart'
+    show GoogleComputeBackendService;
 import '../iap/google_iap_web_backend_service_iam_policy.dart';
 
 /// Sensitive field paths for `google_iap_web_backend_service_iam_policy`.
@@ -15,7 +17,7 @@ final class DataGoogleIapWebBackendServiceIamPolicy extends Data {
   DataGoogleIapWebBackendServiceIamPolicy(
     super.localName, {
     TfArg<String>? project,
-    required TfArg<String> webBackendService,
+    required RefTo<GoogleComputeBackendService> webBackendService,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -23,7 +25,7 @@ final class DataGoogleIapWebBackendServiceIamPolicy extends Data {
          terraformType: tfType,
          argMap: {
            'project': ?project,
-           'web_backend_service': webBackendService,
+           'web_backend_service': webBackendService.encodeAs('name'),
          },
        );
 

@@ -15,6 +15,7 @@ import 'fetch_discovery_enums.dart' show mmYamlSourcesPath, staleDiscovery;
 import 'fixture_digests.dart';
 import 'migrate_fixture_pins.dart';
 import 'record_dropped_inputs.dart';
+import 'reference_debt.dart' show referenceDebtLanes;
 import 'refresh_migrating_cells.dart';
 import 'retire_removed_overrides.dart';
 import 'self_heal_overrides.dart';
@@ -863,6 +864,14 @@ Future<void> main(List<String> args) async {
             );
             if (code != 0) {
               failed.add('${lane.name} (prose sources, exit $code)');
+            }
+          }
+          if (referenceDebtLanes.containsKey(lane.name)) {
+            final code = await _runTool(repoRoot, 'tool/reference_debt.dart', [
+              '--fix',
+            ], label: 'reference_debt --fix');
+            if (code != 0) {
+              failed.add('${lane.name} (reference debt, exit $code)');
             }
           }
         }

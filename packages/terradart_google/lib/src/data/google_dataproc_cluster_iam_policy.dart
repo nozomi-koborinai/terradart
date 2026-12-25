@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataproc/google_dataproc_cluster.dart' show GoogleDataprocCluster;
 import '../dataproc/google_dataproc_cluster_iam_policy.dart';
 
 /// Sensitive field paths for `google_dataproc_cluster_iam_policy`.
@@ -14,7 +15,7 @@ const Set<String> _googleDataprocClusterIamPolicySensitive = <String>{};
 final class DataGoogleDataprocClusterIamPolicy extends Data {
   DataGoogleDataprocClusterIamPolicy(
     super.localName, {
-    required TfArg<String> cluster,
+    required RefTo<GoogleDataprocCluster> cluster,
     TfArg<String>? project,
     TfArg<String>? region,
     super.dependsOn,
@@ -22,7 +23,11 @@ final class DataGoogleDataprocClusterIamPolicy extends Data {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'cluster': cluster, 'project': ?project, 'region': ?region},
+         argMap: {
+           'cluster': cluster.encodeAs('name'),
+           'project': ?project,
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'google_dataproc_cluster_iam_policy';

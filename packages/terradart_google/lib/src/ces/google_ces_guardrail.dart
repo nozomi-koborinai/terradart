@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ces/google_ces_agent.dart' show GoogleCesAgent;
 import '../ces/google_ces_app.dart' show GoogleCesApp;
 
 /// Sensitive field paths for `google_ces_guardrail`.
@@ -81,10 +82,10 @@ final class CesGuardrailResponses {
 final class CesGuardrailTransferAgent {
   const CesGuardrailTransferAgent({required this.agent});
 
-  final TfArg<String> agent;
+  final RefTo<GoogleCesAgent> agent;
 
   @internal
-  Map<String, Object?> encode() => {'agent': agent.toTfJson()};
+  Map<String, Object?> encode() => {'agent': agent.encodeAs('id').toTfJson()};
 }
 
 /// Typed helper for the `code_callback` block of

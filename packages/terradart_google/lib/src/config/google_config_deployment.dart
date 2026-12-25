@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloud_build/google_cloudbuild_worker_pool.dart'
+    show GoogleCloudbuildWorkerPool;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 
 /// Sensitive field paths for `google_config_deployment`.
@@ -173,7 +175,7 @@ final class GoogleConfigDeployment extends Resource {
     TfArg<Map<String, String>>? annotations,
     TfArg<String>? tfVersionConstraint,
     TfArg<String>? artifactsGcsBucket,
-    TfArg<String>? workerPool,
+    RefTo<GoogleCloudbuildWorkerPool>? workerPool,
     TfArg<bool>? importExistingResources,
     ConfigDeploymentQuotaValidation? quotaValidation,
     TfArg<bool>? forceDestroy,
@@ -194,7 +196,7 @@ final class GoogleConfigDeployment extends Resource {
            'annotations': ?annotations,
            'tf_version_constraint': ?tfVersionConstraint,
            'artifacts_gcs_bucket': ?artifactsGcsBucket,
-           'worker_pool': ?workerPool,
+           'worker_pool': ?workerPool?.encodeAs('id'),
            'import_existing_resources': ?importExistingResources,
            'quota_validation': ?quotaValidation,
            'force_destroy': ?forceDestroy,

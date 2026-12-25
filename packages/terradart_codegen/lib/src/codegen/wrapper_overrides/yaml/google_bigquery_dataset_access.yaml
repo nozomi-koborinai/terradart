@@ -121,13 +121,13 @@ prelude: |
 
     final RefTo<GoogleBigqueryDataset> datasetId;
     final TfArg<String> projectId;
-    final TfArg<String> tableId;
+    final RefTo<GoogleBigqueryTable> tableId;
 
     @internal
     Map<String, Object?> encode() => {
           'dataset_id': datasetId.encodeAs('dataset_id').toTfJson(),
           'project_id': projectId.toTfJson(),
-          'table_id': tableId.toTfJson(),
+          'table_id': tableId.encodeAs('table_id').toTfJson(),
         };
   }
 
@@ -143,13 +143,13 @@ prelude: |
 
     final RefTo<GoogleBigqueryDataset> datasetId;
     final TfArg<String> projectId;
-    final TfArg<String> routineId;
+    final RefTo<GoogleBigqueryRoutine> routineId;
 
     @internal
     Map<String, Object?> encode() => {
           'dataset_id': datasetId.encodeAs('dataset_id').toTfJson(),
           'project_id': projectId.toTfJson(),
-          'routine_id': routineId.toTfJson(),
+          'routine_id': routineId.encodeAs('routine_id').toTfJson(),
         };
   }
 

@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../certificate_manager/google_certificate_manager_certificate.dart'
+    show GoogleCertificateManagerCertificate;
+import '../certificate_manager/google_certificate_manager_trust_config.dart'
+    show GoogleCertificateManagerTrustConfig;
+
 /// Sensitive field paths for `google_network_security_backend_authentication_config`.
 const Set<String> _googleNetworkSecurityBackendAuthenticationConfigSensitive =
     <String>{};
@@ -66,8 +71,8 @@ final class GoogleNetworkSecurityBackendAuthenticationConfig extends Resource {
     TfArg<String>? location,
     TfArg<String>? description,
     NetworkSecurityBackendAuthenticationConfigWellKnownRoots? wellKnownRoots,
-    TfArg<String>? trustConfig,
-    TfArg<String>? clientCertificate,
+    RefTo<GoogleCertificateManagerTrustConfig>? trustConfig,
+    RefTo<GoogleCertificateManagerCertificate>? clientCertificate,
     TfArg<Map<String, String>>? labels,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
@@ -82,8 +87,8 @@ final class GoogleNetworkSecurityBackendAuthenticationConfig extends Resource {
            'location': ?location,
            'description': ?description,
            'well_known_roots': ?wellKnownRoots,
-           'trust_config': ?trustConfig,
-           'client_certificate': ?clientCertificate,
+           'trust_config': ?trustConfig?.encodeAs('id'),
+           'client_certificate': ?clientCertificate?.encodeAs('id'),
            'labels': ?labels,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,

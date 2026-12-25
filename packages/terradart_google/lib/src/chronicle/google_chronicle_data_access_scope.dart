@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../chronicle/google_chronicle_data_access_label.dart'
+    show GoogleChronicleDataAccessLabel;
+
 /// Sensitive field paths for `google_chronicle_data_access_scope`.
 const Set<String> _googleChronicleDataAccessScopeSensitive = <String>{};
 
@@ -19,7 +22,7 @@ final class ChronicleDataAccessScopeAllowedDataAccessLabels {
 
   final TfArg<String>? assetNamespace;
 
-  final TfArg<String>? dataAccessLabel;
+  final RefTo<GoogleChronicleDataAccessLabel>? dataAccessLabel;
 
   final TfArg<String>? logType;
 
@@ -28,7 +31,9 @@ final class ChronicleDataAccessScopeAllowedDataAccessLabels {
   @internal
   Map<String, Object?> encode() => {
     'asset_namespace': ?assetNamespace?.toTfJson(),
-    'data_access_label': ?dataAccessLabel?.toTfJson(),
+    'data_access_label': ?dataAccessLabel
+        ?.encodeAs('data_access_label_id')
+        .toTfJson(),
     'log_type': ?logType?.toTfJson(),
     'ingestion_label': ?ingestionLabel?.encode(),
   };
@@ -68,7 +73,7 @@ final class ChronicleDataAccessScopeDeniedDataAccessLabels {
 
   final TfArg<String>? assetNamespace;
 
-  final TfArg<String>? dataAccessLabel;
+  final RefTo<GoogleChronicleDataAccessLabel>? dataAccessLabel;
 
   final TfArg<String>? logType;
 
@@ -77,7 +82,9 @@ final class ChronicleDataAccessScopeDeniedDataAccessLabels {
   @internal
   Map<String, Object?> encode() => {
     'asset_namespace': ?assetNamespace?.toTfJson(),
-    'data_access_label': ?dataAccessLabel?.toTfJson(),
+    'data_access_label': ?dataAccessLabel
+        ?.encodeAs('data_access_label_id')
+        .toTfJson(),
     'log_type': ?logType?.toTfJson(),
     'ingestion_label': ?ingestionLabel?.encode(),
   };

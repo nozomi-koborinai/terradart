@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vmwareengine/google_vmwareengine_private_cloud.dart'
+    show GoogleVmwareenginePrivateCloud;
 import '../vmwareengine/google_vmwareengine_subnet.dart';
 
 /// Sensitive field paths for `google_vmwareengine_subnet`.
@@ -15,11 +17,14 @@ final class DataGoogleVmwareengineSubnet extends Data {
   DataGoogleVmwareengineSubnet(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> parent,
+    required RefTo<GoogleVmwareenginePrivateCloud> parent,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'name': name, 'parent': parent});
+  }) : super(
+         terraformType: tfType,
+         argMap: {'name': name, 'parent': parent.encodeAs('id')},
+       );
 
   static const String tfType = 'google_vmwareengine_subnet';
 

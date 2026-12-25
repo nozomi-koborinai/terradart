@@ -3,8 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../colab/google_colab_runtime_template.dart'
+    show GoogleColabRuntimeTemplate;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
+import '../dataform/google_dataform_repository.dart'
+    show GoogleDataformRepository;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 
 /// Sensitive field paths for `google_colab_notebook_execution`.
@@ -132,7 +136,7 @@ sealed class ColabNotebookExecutionCompute {
 
   /// Sets `notebook_runtime_template_resource_name`.
   const factory ColabNotebookExecutionCompute.notebookRuntimeTemplateResourceName(
-    TfArg<String> notebookRuntimeTemplateResourceName,
+    RefTo<GoogleColabRuntimeTemplate> notebookRuntimeTemplateResourceName,
   ) = ColabNotebookExecutionComputeNotebookRuntimeTemplateResourceName;
 
   /// Sets `custom_environment_spec`.
@@ -160,7 +164,7 @@ final class ColabNotebookExecutionComputeNotebookRuntimeTemplateResourceName
     this.notebookRuntimeTemplateResourceName,
   );
 
-  final TfArg<String> notebookRuntimeTemplateResourceName;
+  final RefTo<GoogleColabRuntimeTemplate> notebookRuntimeTemplateResourceName;
 
   @internal
   @override
@@ -170,14 +174,14 @@ final class ColabNotebookExecutionComputeNotebookRuntimeTemplateResourceName
   @override
   Map<String, Object?> encode() => {
     'notebook_runtime_template_resource_name':
-        notebookRuntimeTemplateResourceName.toTfJson(),
+        notebookRuntimeTemplateResourceName.encodeAs('id').toTfJson(),
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
     'notebook_runtime_template_resource_name':
-        notebookRuntimeTemplateResourceName,
+        notebookRuntimeTemplateResourceName.encodeAs('id'),
   };
 }
 
@@ -499,12 +503,13 @@ final class ColabNotebookExecutionDataformRepositorySource {
 
   final TfArg<String>? commitSha;
 
-  final TfArg<String> dataformRepositoryResourceName;
+  final RefTo<GoogleDataformRepository> dataformRepositoryResourceName;
 
   @internal
   Map<String, Object?> encode() => {
     'commit_sha': ?commitSha?.toTfJson(),
     'dataform_repository_resource_name': dataformRepositoryResourceName
+        .encodeAs('id')
         .toTfJson(),
   };
 }

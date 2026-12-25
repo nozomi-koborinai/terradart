@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigee/google_apigee_space.dart' show GoogleApigeeSpace;
+
 /// Sensitive field paths for `google_apigee_api_product`.
 const Set<String> _googleApigeeApiProductSensitive = <String>{};
 
@@ -395,7 +397,7 @@ final class GoogleApigeeApiProduct extends Resource {
     TfArg<List<String>>? environments,
     TfArg<List<String>>? proxies,
     TfArg<List<String>>? scopes,
-    TfArg<String>? space,
+    RefTo<GoogleApigeeSpace>? space,
     TfArg<String>? quota,
     TfArg<String>? quotaInterval,
     ApigeeApiProductQuotaTimeUnit? quotaTimeUnit,
@@ -421,7 +423,7 @@ final class GoogleApigeeApiProduct extends Resource {
            'environments': ?environments,
            'proxies': ?proxies,
            'scopes': ?scopes,
-           'space': ?space,
+           'space': ?space?.encodeAs('space_id'),
            'quota': ?quota,
            'quota_interval': ?quotaInterval,
            'quota_time_unit': ?quotaTimeUnit,

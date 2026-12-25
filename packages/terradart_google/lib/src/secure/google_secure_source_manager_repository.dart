@@ -3,7 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dlp/google_data_loss_prevention_inspect_template.dart'
+    show GoogleDataLossPreventionInspectTemplate;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
+import '../secure/google_secure_source_manager_instance.dart'
+    show GoogleSecureSourceManagerInstance;
 
 /// Sensitive field paths for `google_secure_source_manager_repository`.
 const Set<String> _googleSecureSourceManagerRepositorySensitive = <String>{};
@@ -78,12 +82,12 @@ final class SecureSourceManagerRepositorySecretScanConfig {
 
   final TfArg<bool>? enabled;
 
-  final TfArg<String>? inspectTemplate;
+  final RefTo<GoogleDataLossPreventionInspectTemplate>? inspectTemplate;
 
   @internal
   Map<String, Object?> encode() => {
     'enabled': ?enabled?.toTfJson(),
-    'inspect_template': ?inspectTemplate?.toTfJson(),
+    'inspect_template': ?inspectTemplate?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -107,7 +111,7 @@ final class GoogleSecureSourceManagerRepository extends Resource {
     super.localName, {
     required TfArg<String> location,
     required TfArg<String> repositoryId,
-    required TfArg<String> instance,
+    required RefTo<GoogleSecureSourceManagerInstance> instance,
     TfArg<String>? description,
     SecureSourceManagerRepositoryInitialConfig? initialConfig,
     TfArg<String>? deletionPolicy,
@@ -123,7 +127,7 @@ final class GoogleSecureSourceManagerRepository extends Resource {
          argMap: {
            'location': location,
            'repository_id': repositoryId,
-           'instance': instance,
+           'instance': instance.encodeAs('name'),
            'description': ?description,
            if (initialConfig != null)
              'initial_config': TfArg.literal(initialConfig.encode()),

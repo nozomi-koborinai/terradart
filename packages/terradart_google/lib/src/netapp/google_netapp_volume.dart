@@ -3,6 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../netapp/google_netapp_backup.dart' show GoogleNetappBackup;
+import '../netapp/google_netapp_backup_policy.dart'
+    show GoogleNetappBackupPolicy;
+import '../netapp/google_netapp_backup_vault.dart' show GoogleNetappBackupVault;
+import '../netapp/google_netapp_host_group.dart' show GoogleNetappHostGroup;
+import '../netapp/google_netapp_storage_pool.dart' show GoogleNetappStoragePool;
+import '../netapp/google_netapp_volume_snapshot.dart'
+    show GoogleNetappVolumeSnapshot;
+
 /// Sensitive field paths for `google_netapp_volume`.
 const Set<String> _googleNetappVolumeSensitive = <String>{};
 
@@ -112,16 +121,16 @@ final class NetappVolumeBackupConfig {
     this.scheduledBackupEnabled,
   });
 
-  final TfArg<List<String>>? backupPolicies;
+  final TfArg<List<RefTo<GoogleNetappBackupPolicy>>>? backupPolicies;
 
-  final TfArg<String>? backupVault;
+  final RefTo<GoogleNetappBackupVault>? backupVault;
 
   final TfArg<bool>? scheduledBackupEnabled;
 
   @internal
   Map<String, Object?> encode() => {
-    'backup_policies': ?backupPolicies?.toTfJson(),
-    'backup_vault': ?backupVault?.toTfJson(),
+    'backup_policies': ?backupPolicies?.encodeAs('id').toTfJson(),
+    'backup_vault': ?backupVault?.encodeAs('id').toTfJson(),
     'scheduled_backup_enabled': ?scheduledBackupEnabled?.toTfJson(),
   };
 }
@@ -136,7 +145,7 @@ final class NetappVolumeBlockDevices {
     required this.osType,
   });
 
-  final TfArg<List<String>>? hostGroups;
+  final TfArg<List<RefTo<GoogleNetappHostGroup>>>? hostGroups;
 
   final TfArg<String>? name;
 
@@ -144,7 +153,7 @@ final class NetappVolumeBlockDevices {
 
   @internal
   Map<String, Object?> encode() => {
-    'host_groups': ?hostGroups?.toTfJson(),
+    'host_groups': ?hostGroups?.encodeAs('id').toTfJson(),
     'name': ?name?.toTfJson(),
     'os_type': osType.toTfJson(),
   };
@@ -476,12 +485,12 @@ sealed class NetappVolumeRestoreParameters {
 
   /// Sets `source_backup`.
   const factory NetappVolumeRestoreParameters.sourceBackup(
-    TfArg<String> sourceBackup,
+    RefTo<GoogleNetappBackup> sourceBackup,
   ) = NetappVolumeRestoreParametersSourceBackup;
 
   /// Sets `source_snapshot`.
   const factory NetappVolumeRestoreParameters.sourceSnapshot(
-    TfArg<String> sourceSnapshot,
+    RefTo<GoogleNetappVolumeSnapshot> sourceSnapshot,
   ) = NetappVolumeRestoreParametersSourceSnapshot;
 
   /// The Terraform argument this choice sets.
@@ -497,7 +506,7 @@ final class NetappVolumeRestoreParametersSourceBackup
     extends NetappVolumeRestoreParameters {
   const NetappVolumeRestoreParametersSourceBackup(this.sourceBackup);
 
-  final TfArg<String> sourceBackup;
+  final RefTo<GoogleNetappBackup> sourceBackup;
 
   @internal
   @override
@@ -505,7 +514,9 @@ final class NetappVolumeRestoreParametersSourceBackup
 
   @internal
   @override
-  Map<String, Object?> encode() => {'source_backup': sourceBackup.toTfJson()};
+  Map<String, Object?> encode() => {
+    'source_backup': sourceBackup.encodeAs('id').toTfJson(),
+  };
 }
 
 /// The [NetappVolumeRestoreParameters.sourceSnapshot] choice: sets `source_snapshot`.
@@ -513,7 +524,7 @@ final class NetappVolumeRestoreParametersSourceSnapshot
     extends NetappVolumeRestoreParameters {
   const NetappVolumeRestoreParametersSourceSnapshot(this.sourceSnapshot);
 
-  final TfArg<String> sourceSnapshot;
+  final RefTo<GoogleNetappVolumeSnapshot> sourceSnapshot;
 
   @internal
   @override
@@ -522,7 +533,7 @@ final class NetappVolumeRestoreParametersSourceSnapshot
   @internal
   @override
   Map<String, Object?> encode() => {
-    'source_snapshot': sourceSnapshot.toTfJson(),
+    'source_snapshot': sourceSnapshot.encodeAs('id').toTfJson(),
   };
 }
 
@@ -728,7 +739,7 @@ extension type const NetappVolumeTierAction._(TfArg<String> _)
 ///   'vol',
 ///   name: TfArg.literal('data'),
 ///   location: TfArg.literal('us-central1'),
-///   storagePool: pool.name,
+///   storagePool: pool.ref,
 ///   capacityGib: TfArg.literal('100'),
 ///   protocols: .literal([.nfsv3]),
 ///   shareName: TfArg.literal('data'),
@@ -739,7 +750,7 @@ final class GoogleNetappVolume extends Resource {
     super.localName, {
     required TfArg<String> name,
     required TfArg<String> location,
-    required TfArg<String> storagePool,
+    required RefTo<GoogleNetappStoragePool> storagePool,
     required TfArg<String> capacityGib,
     required EnumList<GoogleNetappVolumeProtocols> protocols,
     TfArg<String>? shareName,
@@ -775,7 +786,7 @@ final class GoogleNetappVolume extends Resource {
          argMap: {
            'name': name,
            'location': location,
-           'storage_pool': storagePool,
+           'storage_pool': storagePool.encodeAs('name'),
            'capacity_gib': capacityGib,
            'protocols': protocols,
            'share_name': ?shareName,

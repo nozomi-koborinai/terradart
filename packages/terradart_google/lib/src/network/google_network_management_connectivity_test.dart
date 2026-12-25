@@ -3,7 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_instance.dart' show GoogleComputeInstance;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../redis/google_redis_cluster.dart' show GoogleRedisCluster;
+import '../redis/google_redis_instance.dart' show GoogleRedisInstance;
 
 /// Sensitive field paths for `google_network_management_connectivity_test`.
 const Set<String> _googleNetworkManagementConnectivityTestSensitive =
@@ -39,7 +42,7 @@ final class NetworkManagementConnectivityTestDestination {
 
   final TfArg<String>? gkePod;
 
-  final TfArg<String>? instance;
+  final RefTo<GoogleComputeInstance>? instance;
 
   final TfArg<String>? ipAddress;
 
@@ -51,9 +54,9 @@ final class NetworkManagementConnectivityTestDestination {
 
   final TfArg<String>? projectId;
 
-  final TfArg<String>? redisCluster;
+  final RefTo<GoogleRedisCluster>? redisCluster;
 
-  final TfArg<String>? redisInstance;
+  final RefTo<GoogleRedisInstance>? redisInstance;
 
   @internal
   Map<String, Object?> encode() => {
@@ -62,14 +65,14 @@ final class NetworkManagementConnectivityTestDestination {
     'fqdn': ?fqdn?.toTfJson(),
     'gke_master_cluster': ?gkeMasterCluster?.toTfJson(),
     'gke_pod': ?gkePod?.toTfJson(),
-    'instance': ?instance?.toTfJson(),
+    'instance': ?instance?.encodeAs('id').toTfJson(),
     'ip_address': ?ipAddress?.toTfJson(),
     'network': ?network?.encodeAs('id').toTfJson(),
     'network_type': ?networkType?.toTfJson(),
     'port': ?port?.toTfJson(),
     'project_id': ?projectId?.toTfJson(),
-    'redis_cluster': ?redisCluster?.toTfJson(),
-    'redis_instance': ?redisInstance?.toTfJson(),
+    'redis_cluster': ?redisCluster?.encodeAs('id').toTfJson(),
+    'redis_instance': ?redisInstance?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -126,7 +129,7 @@ final class NetworkManagementConnectivityTestSource {
 
   final TfArg<String>? gkeMasterCluster;
 
-  final TfArg<String>? instance;
+  final RefTo<GoogleComputeInstance>? instance;
 
   final TfArg<String>? ipAddress;
 
@@ -148,7 +151,7 @@ final class NetworkManagementConnectivityTestSource {
   Map<String, Object?> encode() => {
     'cloud_sql_instance': ?cloudSqlInstance?.toTfJson(),
     'gke_master_cluster': ?gkeMasterCluster?.toTfJson(),
-    'instance': ?instance?.toTfJson(),
+    'instance': ?instance?.encodeAs('id').toTfJson(),
     'ip_address': ?ipAddress?.toTfJson(),
     'network': ?network?.encodeAs('id').toTfJson(),
     'network_type': ?networkType?.toTfJson(),

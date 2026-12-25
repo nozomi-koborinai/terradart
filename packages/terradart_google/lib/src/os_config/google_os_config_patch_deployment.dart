@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_instance.dart' show GoogleComputeInstance;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
 /// Sensitive field paths for `google_os_config_patch_deployment`.
@@ -102,7 +103,7 @@ final class OsConfigPatchDeploymentInstanceFilter {
 
   final TfArg<List<String>>? instanceNamePrefixes;
 
-  final TfArg<List<String>>? instances;
+  final TfArg<List<RefTo<GoogleComputeInstance>>>? instances;
 
   final TfArg<List<String>>? zones;
 
@@ -112,7 +113,7 @@ final class OsConfigPatchDeploymentInstanceFilter {
   Map<String, Object?> encode() => {
     'all': ?all?.toTfJson(),
     'instance_name_prefixes': ?instanceNamePrefixes?.toTfJson(),
-    'instances': ?instances?.toTfJson(),
+    'instances': ?instances?.encodeAs('id').toTfJson(),
     'zones': ?zones?.toTfJson(),
     if (groupLabels != null)
       'group_labels': [for (final e in groupLabels!) e.encode()],

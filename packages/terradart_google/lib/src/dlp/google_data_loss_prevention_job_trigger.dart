@@ -4,8 +4,11 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
+import '../bigquery/google_bigquery_table.dart' show GoogleBigqueryTable;
 import '../dlp/google_data_loss_prevention_inspect_template.dart'
     show GoogleDataLossPreventionInspectTemplate;
+import '../dlp/google_data_loss_prevention_stored_info_type.dart'
+    show GoogleDataLossPreventionStoredInfoType;
 import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
@@ -226,13 +229,13 @@ final class DataLossPreventionJobTriggerTable {
 
   final TfArg<String> projectId;
 
-  final TfArg<String>? tableId;
+  final RefTo<GoogleBigqueryTable>? tableId;
 
   @internal
   Map<String, Object?> encode() => {
     'dataset_id': datasetId.encodeAs('dataset_id').toTfJson(),
     'project_id': projectId.toTfJson(),
-    'table_id': ?tableId?.toTfJson(),
+    'table_id': ?tableId?.encodeAs('table_id').toTfJson(),
   };
 }
 
@@ -689,10 +692,10 @@ final class DataLossPreventionJobTriggerRegex {
 final class DataLossPreventionJobTriggerStoredType {
   const DataLossPreventionJobTriggerStoredType({required this.name});
 
-  final TfArg<String> name;
+  final RefTo<GoogleDataLossPreventionStoredInfoType> name;
 
   @internal
-  Map<String, Object?> encode() => {'name': name.toTfJson()};
+  Map<String, Object?> encode() => {'name': name.encodeAs('id').toTfJson()};
 }
 
 /// Typed helper for the `inspect_job.inspect_config.custom_info_types.surrogate_type` block of

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataplex/google_dataplex_task.dart' show GoogleDataplexTask;
 import '../dataplex/google_dataplex_task_iam_policy.dart';
 
 /// Sensitive field paths for `google_dataplex_task_iam_policy`.
@@ -17,7 +18,7 @@ final class DataGoogleDataplexTaskIamPolicy extends Data {
     required TfArg<String> lake,
     TfArg<String>? location,
     TfArg<String>? project,
-    required TfArg<String> taskId,
+    required RefTo<GoogleDataplexTask> taskId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -27,7 +28,7 @@ final class DataGoogleDataplexTaskIamPolicy extends Data {
            'lake': lake,
            'location': ?location,
            'project': ?project,
-           'task_id': taskId,
+           'task_id': taskId.encodeAs('task_id'),
          },
        );
 

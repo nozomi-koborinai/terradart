@@ -5,9 +5,13 @@ import 'package:terradart_core/terradart_core.dart';
 import 'package:terradart_google/terradart_google.dart'
     show
         GoogleComputeNetwork,
+        GoogleComputeNetworkAttachment,
         GoogleComputeSubnetwork,
         GoogleKmsCryptoKey,
         GoogleServiceAccount;
+
+import '../compute/google_compute_machine_image.dart'
+    show GoogleComputeMachineImage;
 
 /// Sensitive field paths for `google_compute_instance_from_machine_image`.
 const Set<String> _googleComputeInstanceFromMachineImageSensitive = <String>{
@@ -270,7 +274,7 @@ final class ComputeInstanceFromMachineImageNetworkInterface {
 
   final RefTo<GoogleComputeNetwork>? network;
 
-  final TfArg<String>? networkAttachment;
+  final RefTo<GoogleComputeNetworkAttachment>? networkAttachment;
 
   final TfArg<String>? networkIp;
 
@@ -305,7 +309,7 @@ final class ComputeInstanceFromMachineImageNetworkInterface {
     'internal_ipv6_prefix_length': ?internalIpv6PrefixLength?.toTfJson(),
     'ipv6_address': ?ipv6Address?.toTfJson(),
     'network': ?network?.encodeAs('id').toTfJson(),
-    'network_attachment': ?networkAttachment?.toTfJson(),
+    'network_attachment': ?networkAttachment?.encodeAs('self_link').toTfJson(),
     'network_ip': ?networkIp?.toTfJson(),
     'nic_type': ?nicType?.toTfJson(),
     'queue_count': ?queueCount?.toTfJson(),
@@ -1057,7 +1061,7 @@ final class ComputeInstanceFromMachineImageSourceMachineImageEncryptionKey {
 
   final RefTo<GoogleKmsCryptoKey>? kmsKeyName;
 
-  final TfArg<String>? kmsKeyServiceAccount;
+  final RefTo<GoogleServiceAccount>? kmsKeyServiceAccount;
 
   final Sensitive<String>? rawKey;
 
@@ -1066,7 +1070,9 @@ final class ComputeInstanceFromMachineImageSourceMachineImageEncryptionKey {
   @internal
   Map<String, Object?> encode() => {
     'kms_key_name': ?kmsKeyName?.encodeAs('id').toTfJson(),
-    'kms_key_service_account': ?kmsKeyServiceAccount?.toTfJson(),
+    'kms_key_service_account': ?kmsKeyServiceAccount
+        ?.encodeAs('email')
+        .toTfJson(),
     'raw_key': ?rawKey?.toTfJson(),
     'rsa_encrypted_key': ?rsaEncryptedKey?.toTfJson(),
   };
@@ -1116,7 +1122,7 @@ final class GoogleComputeInstanceFromMachineImage extends Resource {
     TfArg<Map<String, String>>? partnerMetadata,
     TfArg<String>? project,
     TfArg<List<String>>? resourcePolicies,
-    required TfArg<String> sourceMachineImage,
+    required RefTo<GoogleComputeMachineImage> sourceMachineImage,
     TfArg<List<String>>? tags,
     TfArg<String>? zone,
     ComputeInstanceFromMachineImageAdvancedMachineFeatures?
@@ -1164,7 +1170,7 @@ final class GoogleComputeInstanceFromMachineImage extends Resource {
            'partner_metadata': ?partnerMetadata,
            'project': ?project,
            'resource_policies': ?resourcePolicies,
-           'source_machine_image': sourceMachineImage,
+           'source_machine_image': sourceMachineImage.encodeAs('self_link'),
            'tags': ?tags,
            'zone': ?zone,
            if (advancedMachineFeatures != null)

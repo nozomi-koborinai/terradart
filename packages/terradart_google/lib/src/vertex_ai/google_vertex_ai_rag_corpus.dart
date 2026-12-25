@@ -3,7 +3,16 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../discovery_engine/google_discovery_engine_serving_config.dart'
+    show GoogleDiscoveryEngineServingConfig;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../secret_manager/google_secret_manager_secret_version.dart'
+    show GoogleSecretManagerSecretVersion;
+import '../vertex_ai/google_vertex_ai_endpoint.dart'
+    show GoogleVertexAiEndpoint;
+import '../vertex_ai/google_vertex_ai_index.dart' show GoogleVertexAiIndex;
+import '../vertex_ai/google_vertex_ai_index_endpoint.dart'
+    show GoogleVertexAiIndexEndpoint;
 
 /// Sensitive field paths for `google_vertex_ai_rag_corpus`.
 const Set<String> _googleVertexAiRagCorpusSensitive = <String>{
@@ -231,7 +240,7 @@ sealed class VertexAiRagCorpusApiKeyConfig {
 
   /// Sets `api_key_secret_version`.
   const factory VertexAiRagCorpusApiKeyConfig.apiKeySecretVersion(
-    TfArg<String> apiKeySecretVersion,
+    RefTo<GoogleSecretManagerSecretVersion> apiKeySecretVersion,
   ) = VertexAiRagCorpusApiKeyConfigApiKeySecretVersion;
 
   /// Sets `api_key_string`.
@@ -254,7 +263,7 @@ final class VertexAiRagCorpusApiKeyConfigApiKeySecretVersion
     this.apiKeySecretVersion,
   );
 
-  final TfArg<String> apiKeySecretVersion;
+  final RefTo<GoogleSecretManagerSecretVersion> apiKeySecretVersion;
 
   @internal
   @override
@@ -263,7 +272,7 @@ final class VertexAiRagCorpusApiKeyConfigApiKeySecretVersion
   @internal
   @override
   Map<String, Object?> encode() => {
-    'api_key_secret_version': apiKeySecretVersion.toTfJson(),
+    'api_key_secret_version': apiKeySecretVersion.encodeAs('name').toTfJson(),
   };
 }
 
@@ -317,10 +326,12 @@ final class VertexAiRagCorpusRagEmbeddingModelConfig {
 final class VertexAiRagCorpusVertexPredictionEndpoint {
   const VertexAiRagCorpusVertexPredictionEndpoint({required this.endpoint});
 
-  final TfArg<String> endpoint;
+  final RefTo<GoogleVertexAiEndpoint> endpoint;
 
   @internal
-  Map<String, Object?> encode() => {'endpoint': endpoint.toTfJson()};
+  Map<String, Object?> encode() => {
+    'endpoint': endpoint.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Exactly one of `knn`, `ann` on the `vector_db_config.rag_managed_db` block of `google_vertex_ai_rag_corpus`: the provider rejects
@@ -416,14 +427,14 @@ final class VertexAiRagCorpusVertexVectorSearch {
     required this.indexEndpoint,
   });
 
-  final TfArg<String> index;
+  final RefTo<GoogleVertexAiIndex> index;
 
-  final TfArg<String> indexEndpoint;
+  final RefTo<GoogleVertexAiIndexEndpoint> indexEndpoint;
 
   @internal
   Map<String, Object?> encode() => {
-    'index': index.toTfJson(),
-    'index_endpoint': indexEndpoint.toTfJson(),
+    'index': index.encodeAs('id').toTfJson(),
+    'index_endpoint': indexEndpoint.encodeAs('id').toTfJson(),
   };
 }
 
@@ -433,10 +444,12 @@ final class VertexAiRagCorpusVertexVectorSearch {
 final class VertexAiRagCorpusVertexAiSearchConfig {
   const VertexAiRagCorpusVertexAiSearchConfig({required this.servingConfig});
 
-  final TfArg<String> servingConfig;
+  final RefTo<GoogleDiscoveryEngineServingConfig> servingConfig;
 
   @internal
-  Map<String, Object?> encode() => {'serving_config': servingConfig.toTfJson()};
+  Map<String, Object?> encode() => {
+    'serving_config': servingConfig.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Factory wrapper for `google_vertex_ai_rag_corpus`.

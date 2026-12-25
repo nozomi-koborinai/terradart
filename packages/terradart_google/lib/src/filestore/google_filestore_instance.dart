@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../filestore/google_filestore_backup.dart' show GoogleFilestoreBackup;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
 /// Sensitive field paths for `google_filestore_instance`.
@@ -231,7 +232,7 @@ final class FilestoreInstanceFileShares {
 
   final TfArg<String> name;
 
-  final TfArg<String>? sourceBackup;
+  final RefTo<GoogleFilestoreBackup>? sourceBackup;
 
   final TfArg<String>? sourceBackupdrBackup;
 
@@ -241,7 +242,7 @@ final class FilestoreInstanceFileShares {
   Map<String, Object?> encode() => {
     'capacity_gb': capacityGb.toTfJson(),
     'name': name.toTfJson(),
-    'source_backup': ?sourceBackup?.toTfJson(),
+    'source_backup': ?sourceBackup?.encodeAs('id').toTfJson(),
     'source_backupdr_backup': ?sourceBackupdrBackup?.toTfJson(),
     if (nfsExportOptions != null)
       'nfs_export_options': [for (final e in nfsExportOptions!) e.encode()],
@@ -307,10 +308,12 @@ final class FilestoreInstanceInitialReplication {
 final class FilestoreInstanceReplicas {
   const FilestoreInstanceReplicas({required this.peerInstance});
 
-  final TfArg<String> peerInstance;
+  final RefTo<GoogleFilestoreInstance> peerInstance;
 
   @internal
-  Map<String, Object?> encode() => {'peer_instance': peerInstance.toTfJson()};
+  Map<String, Object?> encode() => {
+    'peer_instance': peerInstance.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `networks` block of

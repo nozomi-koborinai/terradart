@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../discovery_engine/google_discovery_engine_data_store.dart'
+    show GoogleDiscoveryEngineDataStore;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
 /// Sensitive field paths for `google_discovery_engine_search_engine`.
@@ -290,7 +292,7 @@ final class GoogleDiscoveryEngineSearchEngine extends Resource {
     required TfArg<String> collectionId,
     required TfArg<String> engineId,
     required TfArg<String> displayName,
-    required TfArg<List<String>> dataStoreIds,
+    required TfArg<List<RefTo<GoogleDiscoveryEngineDataStore>>> dataStoreIds,
     required DiscoveryEngineSearchEngineConfig searchEngineConfig,
     DiscoveryEngineSearchEngineIndustryVertical? industryVertical,
     TfArg<Map<String, String>>? modelConfigs,
@@ -314,7 +316,7 @@ final class GoogleDiscoveryEngineSearchEngine extends Resource {
            'collection_id': collectionId,
            'engine_id': engineId,
            'display_name': displayName,
-           'data_store_ids': dataStoreIds,
+           'data_store_ids': dataStoreIds.encodeAs('data_store_id'),
            'search_engine_config': TfArg.literal(searchEngineConfig.encode()),
            'industry_vertical': ?industryVertical,
            'model_configs': ?modelConfigs,

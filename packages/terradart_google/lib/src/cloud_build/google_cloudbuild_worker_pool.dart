@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+
 /// Sensitive field paths for `google_cloudbuild_worker_pool`.
 const Set<String> _googleCloudbuildWorkerPoolSensitive = <String>{};
 
@@ -67,7 +69,7 @@ class CloudbuildWorkerPoolNetworkConfig {
   /// `projects/{project_number}/global/networks/{network}` form — pass
   /// `vpc.selfLink` so the value resolves correctly. Note
   /// the path requires a project NUMBER, not a project ID.
-  final TfArg<String> peeredNetwork;
+  final RefTo<GoogleComputeNetwork> peeredNetwork;
 
   /// Optional CIDR range allocated to workers inside the peered VPC.
   /// Specify either a full CIDR (e.g. `'192.168.0.0/29'`) or just a
@@ -76,7 +78,7 @@ class CloudbuildWorkerPoolNetworkConfig {
   final TfArg<String>? peeredNetworkIpRange;
 
   Map<String, Object?> toArgMap() => {
-    'peered_network': peeredNetwork.toTfJson(),
+    'peered_network': peeredNetwork.encodeAs('id').toTfJson(),
     if (peeredNetworkIpRange != null)
       'peered_network_ip_range': peeredNetworkIpRange!.toTfJson(),
   };
@@ -154,7 +156,7 @@ class CloudbuildWorkerPoolPrivateServiceConnect {
 ///     noExternalIp: TfArg.literal(true),
 ///   ),
 ///   networkConfig: CloudbuildWorkerPoolNetworkConfig(
-///     peeredNetwork: vpc.selfLink,
+///     peeredNetwork: vpc.ref,
 ///     peeredNetworkIpRange: TfArg.literal('/29'),
 ///   ),
 /// );

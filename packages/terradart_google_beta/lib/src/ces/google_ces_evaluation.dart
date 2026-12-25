@@ -3,7 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 import 'package:terradart_google/terradart_google.dart'
-    show GoogleCesApp, GoogleCesToolset;
+    show GoogleCesAgent, GoogleCesApp, GoogleCesTool, GoogleCesToolset;
 
 /// Sensitive field paths for `google_ces_evaluation`.
 const Set<String> _googleCesEvaluationSensitive = <String>{};
@@ -70,10 +70,12 @@ final class CesEvaluationSteps {
 final class CesEvaluationAgentTransfer {
   const CesEvaluationAgentTransfer({required this.targetAgent});
 
-  final TfArg<String> targetAgent;
+  final RefTo<GoogleCesAgent> targetAgent;
 
   @internal
-  Map<String, Object?> encode() => {'target_agent': targetAgent.toTfJson()};
+  Map<String, Object?> encode() => {
+    'target_agent': targetAgent.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `golden.turns.steps.expectation` block of
@@ -227,7 +229,7 @@ final class CesEvaluationToolCall {
 
   final TfArg<String>? id;
 
-  final TfArg<String>? tool;
+  final RefTo<GoogleCesTool>? tool;
 
   final CesEvaluationMockToolResponseToolsetTool? toolsetTool;
 
@@ -235,7 +237,7 @@ final class CesEvaluationToolCall {
   Map<String, Object?> encode() => {
     'args': ?args?.toTfJson(),
     'id': ?id?.toTfJson(),
-    'tool': ?tool?.toTfJson(),
+    'tool': ?tool?.encodeAs('id').toTfJson(),
     'toolset_tool': ?toolsetTool?.encode(),
   };
 }
@@ -277,7 +279,7 @@ final class CesEvaluationToolResponse {
 
   final TfArg<Map<String, String>>? response;
 
-  final TfArg<String>? tool;
+  final RefTo<GoogleCesTool>? tool;
 
   final CesEvaluationMockToolResponseToolsetTool? toolsetTool;
 
@@ -285,7 +287,7 @@ final class CesEvaluationToolResponse {
   Map<String, Object?> encode() => {
     'id': ?id?.toTfJson(),
     'response': ?response?.toTfJson(),
-    'tool': ?tool?.toTfJson(),
+    'tool': ?tool?.encodeAs('id').toTfJson(),
     'toolset_tool': ?toolsetTool?.encode(),
   };
 }
@@ -301,12 +303,12 @@ final class CesEvaluationExpectationAgentTransfer {
 
   final TfArg<String>? displayName;
 
-  final TfArg<String>? targetAgent;
+  final RefTo<GoogleCesAgent>? targetAgent;
 
   @internal
   Map<String, Object?> encode() => {
     'display_name': ?displayName?.toTfJson(),
-    'target_agent': ?targetAgent?.toTfJson(),
+    'target_agent': ?targetAgent?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -325,7 +327,7 @@ final class CesEvaluationExpectationMockToolResponse {
 
   final TfArg<Map<String, String>>? response;
 
-  final TfArg<String>? tool;
+  final RefTo<GoogleCesTool>? tool;
 
   final CesEvaluationMockToolResponseToolsetTool? toolsetTool;
 
@@ -333,7 +335,7 @@ final class CesEvaluationExpectationMockToolResponse {
   Map<String, Object?> encode() => {
     'id': ?id?.toTfJson(),
     'response': ?response?.toTfJson(),
-    'tool': ?tool?.toTfJson(),
+    'tool': ?tool?.encodeAs('id').toTfJson(),
     'toolset_tool': ?toolsetTool?.encode(),
   };
 }
@@ -440,7 +442,7 @@ final class CesEvaluationToolResponsesToolResponses {
 
   final TfArg<Map<String, String>> response;
 
-  final TfArg<String>? tool;
+  final RefTo<GoogleCesTool>? tool;
 
   final CesEvaluationMockToolResponseToolsetTool? toolsetTool;
 
@@ -448,7 +450,7 @@ final class CesEvaluationToolResponsesToolResponses {
   Map<String, Object?> encode() => {
     'id': ?id?.toTfJson(),
     'response': response.toTfJson(),
-    'tool': ?tool?.toTfJson(),
+    'tool': ?tool?.encodeAs('id').toTfJson(),
     'toolset_tool': ?toolsetTool?.encode(),
   };
 }
@@ -606,7 +608,7 @@ final class CesEvaluationExpectedToolCall {
 
   final TfArg<String>? id;
 
-  final TfArg<String>? tool;
+  final RefTo<GoogleCesTool>? tool;
 
   final CesEvaluationToolsetTool? toolsetTool;
 
@@ -614,7 +616,7 @@ final class CesEvaluationExpectedToolCall {
   Map<String, Object?> encode() => {
     'args': ?args?.toTfJson(),
     'id': ?id?.toTfJson(),
-    'tool': ?tool?.toTfJson(),
+    'tool': ?tool?.encodeAs('id').toTfJson(),
     'toolset_tool': ?toolsetTool?.encode(),
   };
 }
@@ -652,7 +654,7 @@ final class CesEvaluationMockToolResponse {
 
   final TfArg<Map<String, String>>? response;
 
-  final TfArg<String>? tool;
+  final RefTo<GoogleCesTool>? tool;
 
   final CesEvaluationToolsetTool? toolsetTool;
 
@@ -660,7 +662,7 @@ final class CesEvaluationMockToolResponse {
   Map<String, Object?> encode() => {
     'id': ?id?.toTfJson(),
     'response': ?response?.toTfJson(),
-    'tool': ?tool?.toTfJson(),
+    'tool': ?tool?.encodeAs('id').toTfJson(),
     'toolset_tool': ?toolsetTool?.encode(),
   };
 }

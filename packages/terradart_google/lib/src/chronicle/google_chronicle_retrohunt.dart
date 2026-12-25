@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../chronicle/google_chronicle_rule.dart' show GoogleChronicleRule;
+
 /// Sensitive field paths for `google_chronicle_retrohunt`.
 const Set<String> _googleChronicleRetrohuntSensitive = <String>{};
 
@@ -45,7 +47,7 @@ final class ChronicleRetrohuntProcessInterval {
 final class GoogleChronicleRetrohunt extends Resource {
   GoogleChronicleRetrohunt(
     super.localName, {
-    required TfArg<String> rule,
+    required RefTo<GoogleChronicleRule> rule,
     required TfArg<String> location,
     required TfArg<String> instance,
     required ChronicleRetrohuntProcessInterval processInterval,
@@ -58,7 +60,7 @@ final class GoogleChronicleRetrohunt extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'rule': rule,
+           'rule': rule.encodeAs('rule_id'),
            'location': location,
            'instance': instance,
            'process_interval': TfArg.literal(processInterval.encode()),

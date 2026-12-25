@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vertex_ai/google_vertex_ai_evaluation_metric.dart'
+    show GoogleVertexAiEvaluationMetric;
+import '../vertex_ai/google_vertex_ai_reasoning_engine.dart'
+    show GoogleVertexAiReasoningEngine;
+
 /// Sensitive field paths for `google_vertex_ai_online_evaluator`.
 const Set<String> _googleVertexAiOnlineEvaluatorSensitive = <String>{};
 
@@ -384,12 +389,12 @@ final class VertexAiOnlineEvaluatorMetricSources {
 
   final TfArg<String>? metric;
 
-  final TfArg<String>? metricResourceName;
+  final RefTo<GoogleVertexAiEvaluationMetric>? metricResourceName;
 
   @internal
   Map<String, Object?> encode() => {
     'metric': ?metric?.toTfJson(),
-    'metric_resource_name': ?metricResourceName?.toTfJson(),
+    'metric_resource_name': ?metricResourceName?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -401,7 +406,7 @@ final class VertexAiOnlineEvaluatorMetricSources {
 final class GoogleVertexAiOnlineEvaluator extends Resource {
   GoogleVertexAiOnlineEvaluator(
     super.localName, {
-    required TfArg<String> agentResource,
+    required RefTo<GoogleVertexAiReasoningEngine> agentResource,
     TfArg<String>? deletionPolicy,
     TfArg<String>? displayName,
     TfArg<String>? project,
@@ -416,7 +421,7 @@ final class GoogleVertexAiOnlineEvaluator extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'agent_resource': agentResource,
+           'agent_resource': agentResource.encodeAs('id'),
            'deletion_policy': ?deletionPolicy,
            'display_name': ?displayName,
            'project': ?project,

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dialogflow/google_dialogflow_cx_security_settings.dart'
+    show GoogleDialogflowCxSecuritySettings;
+
 /// Sensitive field paths for `google_dialogflow_cx_agent`.
 const Set<String> _googleDialogflowCxAgentSensitive = <String>{
   'git_integration_settings.github_settings.access_token',
@@ -290,7 +293,7 @@ final class GoogleDialogflowCxAgent extends Resource {
     required TfArg<String> timeZone,
     TfArg<String>? description,
     TfArg<List<String>>? supportedLanguageCodes,
-    TfArg<String>? securitySettings,
+    RefTo<GoogleDialogflowCxSecuritySettings>? securitySettings,
     TfArg<String>? startPlaybook,
     TfArg<bool>? enableStackdriverLogging,
     TfArg<bool>? enableSpellCorrection,
@@ -321,7 +324,7 @@ final class GoogleDialogflowCxAgent extends Resource {
            'time_zone': timeZone,
            'description': ?description,
            'supported_language_codes': ?supportedLanguageCodes,
-           'security_settings': ?securitySettings,
+           'security_settings': ?securitySettings?.encodeAs('id'),
            'start_playbook': ?startPlaybook,
            'enable_stackdriver_logging': ?enableStackdriverLogging,
            'enable_spell_correction': ?enableSpellCorrection,

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/google_kms_crypto_key_version.dart'
+    show GoogleKmsCryptoKeyVersion;
 import '../privateca/google_privateca_ca_pool.dart' show GooglePrivatecaCaPool;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
@@ -542,7 +544,7 @@ sealed class PrivatecaCertificateAuthorityKeySpec {
 
   /// Sets `cloud_kms_key_version`.
   const factory PrivatecaCertificateAuthorityKeySpec.cloudKmsKeyVersion(
-    TfArg<String> cloudKmsKeyVersion,
+    RefTo<GoogleKmsCryptoKeyVersion> cloudKmsKeyVersion,
   ) = PrivatecaCertificateAuthorityKeySpecCloudKmsKeyVersion;
 
   /// Sets `algorithm`.
@@ -565,7 +567,7 @@ final class PrivatecaCertificateAuthorityKeySpecCloudKmsKeyVersion
     this.cloudKmsKeyVersion,
   );
 
-  final TfArg<String> cloudKmsKeyVersion;
+  final RefTo<GoogleKmsCryptoKeyVersion> cloudKmsKeyVersion;
 
   @internal
   @override
@@ -574,7 +576,7 @@ final class PrivatecaCertificateAuthorityKeySpecCloudKmsKeyVersion
   @internal
   @override
   Map<String, Object?> encode() => {
-    'cloud_kms_key_version': cloudKmsKeyVersion.toTfJson(),
+    'cloud_kms_key_version': cloudKmsKeyVersion.encodeAs('name').toTfJson(),
   };
 }
 
@@ -603,7 +605,7 @@ sealed class PrivatecaCertificateAuthoritySubordinateConfig {
 
   /// Sets `certificate_authority`.
   const factory PrivatecaCertificateAuthoritySubordinateConfig.certificateAuthority(
-    TfArg<String> certificateAuthority,
+    RefTo<GooglePrivatecaCertificateAuthority> certificateAuthority,
   ) = PrivatecaCertificateAuthoritySubordinateConfigCertificateAuthority;
 
   /// Sets `pem_issuer_chain`.
@@ -626,7 +628,7 @@ final class PrivatecaCertificateAuthoritySubordinateConfigCertificateAuthority
     this.certificateAuthority,
   );
 
-  final TfArg<String> certificateAuthority;
+  final RefTo<GooglePrivatecaCertificateAuthority> certificateAuthority;
 
   @internal
   @override
@@ -635,7 +637,7 @@ final class PrivatecaCertificateAuthoritySubordinateConfigCertificateAuthority
   @internal
   @override
   Map<String, Object?> encode() => {
-    'certificate_authority': certificateAuthority.toTfJson(),
+    'certificate_authority': certificateAuthority.encodeAs('name').toTfJson(),
   };
 }
 

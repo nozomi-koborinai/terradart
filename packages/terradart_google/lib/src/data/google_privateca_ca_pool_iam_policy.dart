@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../privateca/google_privateca_ca_pool.dart' show GooglePrivatecaCaPool;
 import '../privateca/google_privateca_ca_pool_iam_policy.dart';
 
 /// Sensitive field paths for `google_privateca_ca_pool_iam_policy`.
@@ -14,7 +15,7 @@ const Set<String> _googlePrivatecaCaPoolIamPolicySensitive = <String>{};
 final class DataGooglePrivatecaCaPoolIamPolicy extends Data {
   DataGooglePrivatecaCaPoolIamPolicy(
     super.localName, {
-    required TfArg<String> caPool,
+    required RefTo<GooglePrivatecaCaPool> caPool,
     TfArg<String>? location,
     TfArg<String>? project,
     super.dependsOn,
@@ -23,7 +24,7 @@ final class DataGooglePrivatecaCaPoolIamPolicy extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'ca_pool': caPool,
+           'ca_pool': caPool.encodeAs('id'),
            'location': ?location,
            'project': ?project,
          },

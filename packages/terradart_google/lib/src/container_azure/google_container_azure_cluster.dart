@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_azure/google_container_azure_client.dart'
+    show GoogleContainerAzureClient;
+
 /// Sensitive field paths for `google_container_azure_cluster`.
 const Set<String> _googleContainerAzureClusterSensitive = <String>{};
 
@@ -274,7 +277,7 @@ final class GoogleContainerAzureCluster extends Resource {
     required ContainerAzureClusterNetworking networking,
     ContainerAzureClusterAzureServicesAuthentication?
     azureServicesAuthentication,
-    TfArg<String>? client,
+    RefTo<GoogleContainerAzureClient>? client,
     TfArg<String>? description,
     TfArg<Map<String, String>>? annotations,
     TfArg<String>? deletionPolicy,
@@ -298,7 +301,7 @@ final class GoogleContainerAzureCluster extends Resource {
              'azure_services_authentication': TfArg.literal(
                azureServicesAuthentication.encode(),
              ),
-           'client': ?client,
+           'client': ?client?.encodeAs('id'),
            'description': ?description,
            'annotations': ?annotations,
            'deletion_policy': ?deletionPolicy,

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
+import 'package:terradart_google/terradart_google.dart'
+    show GoogleBigqueryAnalyticsHubDataExchange;
 
 /// Sensitive field paths for `google_bigquery_analytics_hub_data_exchange_subscription`.
 const Set<String> _googleBigqueryAnalyticsHubDataExchangeSubscriptionSensitive =
@@ -99,7 +101,7 @@ final class GoogleBigqueryAnalyticsHubDataExchangeSubscription
     extends Resource {
   GoogleBigqueryAnalyticsHubDataExchangeSubscription(
     super.localName, {
-    required TfArg<String> dataExchangeId,
+    required RefTo<GoogleBigqueryAnalyticsHubDataExchange> dataExchangeId,
     required TfArg<String> dataExchangeLocation,
     required TfArg<String> dataExchangeProject,
     TfArg<String>? deletionPolicy,
@@ -117,7 +119,7 @@ final class GoogleBigqueryAnalyticsHubDataExchangeSubscription
   }) : super(
          terraformType: tfType,
          argMap: {
-           'data_exchange_id': dataExchangeId,
+           'data_exchange_id': dataExchangeId.encodeAs('data_exchange_id'),
            'data_exchange_location': dataExchangeLocation,
            'data_exchange_project': dataExchangeProject,
            'deletion_policy': ?deletionPolicy,

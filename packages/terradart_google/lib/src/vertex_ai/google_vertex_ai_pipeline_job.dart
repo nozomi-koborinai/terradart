@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_global_address.dart'
+    show GoogleComputeGlobalAddress;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
@@ -158,7 +160,7 @@ final class GoogleVertexAiPipelineJob extends Resource {
     TfArg<bool>? preflightValidations,
     TfArg<String>? project,
     TfArg<String>? region,
-    TfArg<List<String>>? reservedIpRanges,
+    TfArg<List<RefTo<GoogleComputeGlobalAddress>>>? reservedIpRanges,
     RefTo<GoogleServiceAccount>? serviceAccount,
     TfArg<String>? templateUri,
     VertexAiPipelineJobEncryptionSpec? encryptionSpec,
@@ -180,7 +182,7 @@ final class GoogleVertexAiPipelineJob extends Resource {
            'preflight_validations': ?preflightValidations,
            'project': ?project,
            'region': ?region,
-           'reserved_ip_ranges': ?reservedIpRanges,
+           'reserved_ip_ranges': ?reservedIpRanges?.encodeAs('name'),
            'service_account': ?serviceAccount?.encodeAs('email'),
            'template_uri': ?templateUri,
            if (encryptionSpec != null)

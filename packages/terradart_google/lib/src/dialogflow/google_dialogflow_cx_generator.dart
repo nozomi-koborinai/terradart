@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dialogflow/google_dialogflow_cx_agent.dart'
+    show GoogleDialogflowCxAgent;
+
 /// Sensitive field paths for `google_dialogflow_cx_generator`.
 const Set<String> _googleDialogflowCxGeneratorSensitive = <String>{};
 
@@ -100,7 +103,7 @@ final class GoogleDialogflowCxGenerator extends Resource {
     super.localName, {
     required TfArg<String> displayName,
     required DialogflowCxGeneratorPromptText promptText,
-    TfArg<String>? parent,
+    RefTo<GoogleDialogflowCxAgent>? parent,
     TfArg<String>? languageCode,
     DialogflowCxGeneratorLlmModelSettings? llmModelSettings,
     DialogflowCxGeneratorModelParameter? modelParameter,
@@ -115,7 +118,7 @@ final class GoogleDialogflowCxGenerator extends Resource {
          argMap: {
            'display_name': displayName,
            'prompt_text': TfArg.literal(promptText.encode()),
-           'parent': ?parent,
+           'parent': ?parent?.encodeAs('id'),
            'language_code': ?languageCode,
            if (llmModelSettings != null)
              'llm_model_settings': TfArg.literal(llmModelSettings.encode()),

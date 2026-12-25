@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloud_security_compliance/google_cloud_security_compliance_cloud_control.dart'
+    show GoogleCloudSecurityComplianceCloudControl;
+
 /// Sensitive field paths for `google_cloud_security_compliance_framework`.
 const Set<String> _googleCloudSecurityComplianceFrameworkSensitive = <String>{};
 
@@ -18,14 +21,14 @@ final class CloudSecurityComplianceFrameworkCloudControlDetails {
 
   final TfArg<String> majorRevisionId;
 
-  final TfArg<String> name;
+  final RefTo<GoogleCloudSecurityComplianceCloudControl> name;
 
   final List<CloudSecurityComplianceFrameworkParameters>? parameters;
 
   @internal
   Map<String, Object?> encode() => {
     'major_revision_id': majorRevisionId.toTfJson(),
-    'name': name.toTfJson(),
+    'name': name.encodeAs('name').toTfJson(),
     if (parameters != null)
       'parameters': [for (final e in parameters!) e.encode()],
   };

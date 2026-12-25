@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/google_network_security_tls_inspection_policy.dart'
+    show GoogleNetworkSecurityTlsInspectionPolicy;
+
 /// Sensitive field paths for `google_network_security_gateway_security_policy`.
 const Set<String> _googleNetworkSecurityGatewaySecurityPolicySensitive =
     <String>{};
@@ -35,7 +38,7 @@ final class GoogleNetworkSecurityGatewaySecurityPolicy extends Resource {
     required TfArg<String> name,
     TfArg<String>? location,
     TfArg<String>? description,
-    TfArg<String>? tlsInspectionPolicy,
+    RefTo<GoogleNetworkSecurityTlsInspectionPolicy>? tlsInspectionPolicy,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -48,7 +51,7 @@ final class GoogleNetworkSecurityGatewaySecurityPolicy extends Resource {
            'name': name,
            'location': ?location,
            'description': ?description,
-           'tls_inspection_policy': ?tlsInspectionPolicy,
+           'tls_inspection_policy': ?tlsInspectionPolicy?.encodeAs('id'),
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },

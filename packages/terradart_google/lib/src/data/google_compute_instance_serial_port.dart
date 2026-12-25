@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_instance.dart' show GoogleComputeInstance;
+
 /// Sensitive field paths for `google_compute_instance_serial_port`.
 const Set<String> _googleComputeInstanceSerialPortSensitive = <String>{};
 
@@ -12,7 +14,7 @@ const Set<String> _googleComputeInstanceSerialPortSensitive = <String>{};
 final class DataGoogleComputeInstanceSerialPort extends Data {
   DataGoogleComputeInstanceSerialPort(
     super.localName, {
-    required TfArg<String> instance,
+    required RefTo<GoogleComputeInstance> instance,
     required TfArg<num> port,
     TfArg<String>? project,
     TfArg<String>? zone,
@@ -22,7 +24,7 @@ final class DataGoogleComputeInstanceSerialPort extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'instance': instance,
+           'instance': instance.encodeAs('name'),
            'port': port,
            'project': ?project,
            'zone': ?zone,

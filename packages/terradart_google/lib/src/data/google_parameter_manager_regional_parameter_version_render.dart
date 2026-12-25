@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../parameter_manager/google_parameter_manager_regional_parameter.dart'
+    show GoogleParameterManagerRegionalParameter;
+import '../parameter_manager/google_parameter_manager_regional_parameter_version.dart'
+    show GoogleParameterManagerRegionalParameterVersion;
+
 /// Sensitive field paths for `google_parameter_manager_regional_parameter_version_render`.
 const Set<String>
 _googleParameterManagerRegionalParameterVersionRenderSensitive = <String>{
@@ -18,8 +23,9 @@ final class DataGoogleParameterManagerRegionalParameterVersionRender
   DataGoogleParameterManagerRegionalParameterVersionRender(
     super.localName, {
     TfArg<String>? location,
-    required TfArg<String> parameter,
-    required TfArg<String> parameterVersionId,
+    required RefTo<GoogleParameterManagerRegionalParameter> parameter,
+    required RefTo<GoogleParameterManagerRegionalParameterVersion>
+    parameterVersionId,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
@@ -28,8 +34,10 @@ final class DataGoogleParameterManagerRegionalParameterVersionRender
          terraformType: tfType,
          argMap: {
            'location': ?location,
-           'parameter': parameter,
-           'parameter_version_id': parameterVersionId,
+           'parameter': parameter.encodeAs('parameter_id'),
+           'parameter_version_id': parameterVersionId.encodeAs(
+             'parameter_version_id',
+           ),
            'project': ?project,
          },
        );

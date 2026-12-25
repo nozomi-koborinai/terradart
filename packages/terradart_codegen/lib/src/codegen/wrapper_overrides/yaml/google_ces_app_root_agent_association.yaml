@@ -38,7 +38,7 @@ curatedDoc: |-
   /// GoogleCesAppRootAgentAssociation(
   ///   'root',
   ///   appId: app.ref,
-  ///   agentId: agent.agentId,
+  ///   agentId: agent.ref,
   /// );
   /// ```
 

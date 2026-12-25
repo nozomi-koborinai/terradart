@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../certificate_manager/google_certificate_manager_trust_config.dart'
+    show GoogleCertificateManagerTrustConfig;
+import '../privateca/google_privateca_ca_pool.dart' show GooglePrivatecaCaPool;
+
 /// Sensitive field paths for `google_network_security_tls_inspection_policy`.
 const Set<String> _googleNetworkSecurityTlsInspectionPolicySensitive =
     <String>{};
@@ -139,10 +143,10 @@ final class GoogleNetworkSecurityTlsInspectionPolicy extends Resource {
   GoogleNetworkSecurityTlsInspectionPolicy(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> caPool,
+    required RefTo<GooglePrivatecaCaPool> caPool,
     TfArg<String>? location,
     TfArg<String>? description,
-    TfArg<String>? trustConfig,
+    RefTo<GoogleCertificateManagerTrustConfig>? trustConfig,
     NetworkSecurityTlsInspectionPolicyMinTlsVersion? minTlsVersion,
     NetworkSecurityTlsInspectionPolicyTlsFeatureProfile? tlsFeatureProfile,
     TfArg<List<String>>? customTlsFeatures,
@@ -159,10 +163,10 @@ final class GoogleNetworkSecurityTlsInspectionPolicy extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'ca_pool': caPool,
+           'ca_pool': caPool.encodeAs('id'),
            'location': ?location,
            'description': ?description,
-           'trust_config': ?trustConfig,
+           'trust_config': ?trustConfig?.encodeAs('id'),
            'min_tls_version': ?minTlsVersion,
            'tls_feature_profile': ?tlsFeatureProfile,
            'custom_tls_features': ?customTlsFeatures,

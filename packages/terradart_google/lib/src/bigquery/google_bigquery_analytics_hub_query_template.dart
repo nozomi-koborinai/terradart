@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bigquery/google_bigquery_analytics_hub_data_exchange.dart'
+    show GoogleBigqueryAnalyticsHubDataExchange;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
 /// Sensitive field paths for `google_bigquery_analytics_hub_query_template`.
@@ -100,7 +102,7 @@ extension type const BigqueryAnalyticsHubQueryTemplateRoutineType._(
 final class GoogleBigqueryAnalyticsHubQueryTemplate extends Resource {
   GoogleBigqueryAnalyticsHubQueryTemplate(
     super.localName, {
-    required TfArg<String> dataExchangeId,
+    required RefTo<GoogleBigqueryAnalyticsHubDataExchange> dataExchangeId,
     required TfArg<String> queryTemplateId,
     required TfArg<String> location,
     required TfArg<String> displayName,
@@ -120,7 +122,7 @@ final class GoogleBigqueryAnalyticsHubQueryTemplate extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'data_exchange_id': dataExchangeId,
+           'data_exchange_id': dataExchangeId.encodeAs('data_exchange_id'),
            'query_template_id': queryTemplateId,
            'location': location,
            'display_name': displayName,

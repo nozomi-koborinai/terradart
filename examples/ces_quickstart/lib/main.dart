@@ -135,9 +135,9 @@ final class CesStack extends Stack {
         displayName: .literal('terradart-ces-agent'),
         instruction: .literal('You are a helpful assistant.'),
         llmAgent: const CesAgentLlmAgent(),
-        tools: .literal([search.name.interpolation]),
+        tools: .literal([.arg(search.name)]),
         toolsets: [CesAgentToolsets(toolset: openapi.ref)],
-        guardrails: .literal([safety.name.interpolation]),
+        guardrails: .literal([.arg(safety.name)]),
         dependsOn: [app, search, openapi, safety],
       ),
     );
@@ -146,7 +146,7 @@ final class CesStack extends Stack {
       GoogleCesAppRootAgentAssociation(
         'root',
         appId: app.ref,
-        agentId: agent.agentId,
+        agentId: agent.ref,
         dependsOn: [app, agent],
       ),
     );

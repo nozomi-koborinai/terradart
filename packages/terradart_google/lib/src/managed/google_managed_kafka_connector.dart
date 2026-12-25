@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../managed/google_managed_kafka_connect_cluster.dart'
+    show GoogleManagedKafkaConnectCluster;
+
 /// Sensitive field paths for `google_managed_kafka_connector`.
 const Set<String> _googleManagedKafkaConnectorSensitive = <String>{};
 
@@ -58,7 +61,7 @@ final class ManagedKafkaConnectorTaskRestartPolicy {
 /// GoogleManagedKafkaConnector(
 ///   'sink',
 ///   connectorId: TfArg.literal('gcs-sink'),
-///   connectCluster: connect.connectClusterId,
+///   connectCluster: connect.ref,
 ///   location: TfArg.literal('us-central1'),
 ///   configs: TfArg.literal({
 ///     'connector.class': 'com.example.SinkConnector',
@@ -70,7 +73,7 @@ final class GoogleManagedKafkaConnector extends Resource {
   GoogleManagedKafkaConnector(
     super.localName, {
     required TfArg<String> connectorId,
-    required TfArg<String> connectCluster,
+    required RefTo<GoogleManagedKafkaConnectCluster> connectCluster,
     required TfArg<String> location,
     TfArg<Map<String, String>>? configs,
     ManagedKafkaConnectorTaskRestartPolicy? taskRestartPolicy,
@@ -84,7 +87,7 @@ final class GoogleManagedKafkaConnector extends Resource {
          terraformType: tfType,
          argMap: {
            'connector_id': connectorId,
-           'connect_cluster': connectCluster,
+           'connect_cluster': connectCluster.encodeAs('connect_cluster_id'),
            'location': location,
            'configs': ?configs,
            if (taskRestartPolicy != null)

@@ -2,6 +2,11 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/google_network_services_multicast_group_range_activation.dart'
+    show GoogleNetworkServicesMulticastGroupRangeActivation;
+import '../network/google_network_services_multicast_producer_association.dart'
+    show GoogleNetworkServicesMulticastProducerAssociation;
+
 /// Sensitive field paths for `google_network_services_multicast_group_producer_activation`.
 const Set<String>
 _googleNetworkServicesMulticastGroupProducerActivationSensitive = <String>{};
@@ -28,8 +33,10 @@ final class GoogleNetworkServicesMulticastGroupProducerActivation
     super.localName, {
     required TfArg<String> location,
     required TfArg<String> multicastGroupProducerActivationId,
-    required TfArg<String> multicastProducerAssociation,
-    required TfArg<String> multicastGroupRangeActivation,
+    required RefTo<GoogleNetworkServicesMulticastProducerAssociation>
+    multicastProducerAssociation,
+    required RefTo<GoogleNetworkServicesMulticastGroupRangeActivation>
+    multicastGroupRangeActivation,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
     TfArg<String>? project,
@@ -44,8 +51,10 @@ final class GoogleNetworkServicesMulticastGroupProducerActivation
            'location': location,
            'multicast_group_producer_activation_id':
                multicastGroupProducerActivationId,
-           'multicast_producer_association': multicastProducerAssociation,
-           'multicast_group_range_activation': multicastGroupRangeActivation,
+           'multicast_producer_association': multicastProducerAssociation
+               .encodeAs('id'),
+           'multicast_group_range_activation': multicastGroupRangeActivation
+               .encodeAs('id'),
            'description': ?description,
            'labels': ?labels,
            'project': ?project,

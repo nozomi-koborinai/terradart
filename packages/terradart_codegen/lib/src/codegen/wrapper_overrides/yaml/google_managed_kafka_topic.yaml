@@ -40,7 +40,7 @@ curatedDoc: |-
   /// GoogleManagedKafkaTopic(
   ///   'events',
   ///   topicId: TfArg.literal('events'),
-  ///   cluster: cluster.clusterId,
+  ///   cluster: cluster.ref,
   ///   location: TfArg.literal('us-central1'),
   ///   replicationFactor: TfArg.literal(3),
   ///   partitionCount: TfArg.literal(3),

@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vmwareengine/google_vmwareengine_external_address.dart'
+    show GoogleVmwareengineExternalAddress;
+import '../vmwareengine/google_vmwareengine_network_policy.dart'
+    show GoogleVmwareengineNetworkPolicy;
+
 /// Sensitive field paths for `google_vmwareengine_external_access_rule`.
 const Set<String> _googleVmwareengineExternalAccessRuleSensitive = <String>{};
 
@@ -38,13 +43,13 @@ final class VmwareengineExternalAccessRuleDestinationIpRanges {
     this.ipAddressRange,
   });
 
-  final TfArg<String>? externalAddress;
+  final RefTo<GoogleVmwareengineExternalAddress>? externalAddress;
 
   final TfArg<String>? ipAddressRange;
 
   @internal
   Map<String, Object?> encode() => {
-    'external_address': ?externalAddress?.toTfJson(),
+    'external_address': ?externalAddress?.encodeAs('id').toTfJson(),
     'ip_address_range': ?ipAddressRange?.toTfJson(),
   };
 }
@@ -88,7 +93,7 @@ final class GoogleVmwareengineExternalAccessRule extends Resource {
   GoogleVmwareengineExternalAccessRule(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> parent,
+    required RefTo<GoogleVmwareengineNetworkPolicy> parent,
     required VmwareengineExternalAccessRuleAction action,
     required TfArg<String> ipProtocol,
     required TfArg<num> priority,
@@ -107,7 +112,7 @@ final class GoogleVmwareengineExternalAccessRule extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'parent': parent,
+           'parent': parent.encodeAs('id'),
            'action': action,
            'ip_protocol': ipProtocol,
            'priority': priority,

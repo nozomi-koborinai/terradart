@@ -33,7 +33,7 @@ curatedDoc: |-
   /// GoogleWorkstationsWorkstationConfig(
   ///   'cfg',
   ///   workstationConfigId: TfArg.literal('dev'),
-  ///   workstationClusterId: cluster.workstationClusterId,
+  ///   workstationClusterId: cluster.ref,
   ///   location: TfArg.literal('us-central1'),
   ///   host: WorkstationsWorkstationConfigHost(
   ///     gceInstance: .new(

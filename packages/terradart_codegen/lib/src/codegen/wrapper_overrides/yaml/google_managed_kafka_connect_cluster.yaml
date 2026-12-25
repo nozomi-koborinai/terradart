@@ -45,7 +45,7 @@ curatedDoc: |-
   /// GoogleManagedKafkaConnectCluster(
   ///   'connect',
   ///   connectClusterId: TfArg.literal('terradart-connect'),
-  ///   kafkaCluster: cluster.name,
+  ///   kafkaCluster: cluster.ref,
   ///   location: TfArg.literal('us-central1'),
   ///   capacityConfig: ManagedKafkaConnectClusterCapacityConfig(
   ///     vcpuCount: TfArg.literal('3'),

@@ -3,8 +3,19 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../artifact_registry/google_artifact_registry_repository.dart'
+    show GoogleArtifactRegistryRepository;
+import '../cloud_build/google_cloudbuild_worker_pool.dart'
+    show GoogleCloudbuildWorkerPool;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../secret_manager/google_secret_manager_secret.dart'
+    show GoogleSecretManagerSecret;
+import '../service_networking/google_vpc_access_connector.dart'
+    show GoogleVpcAccessConnector;
+import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
+import '../storage/google_storage_bucket_object.dart'
+    show GoogleStorageBucketObject;
 
 /// Sensitive field paths for `google_cloudfunctions_function`.
 const Set<String> _googleCloudfunctionsFunctionSensitive = <String>{};
@@ -156,7 +167,7 @@ final class CloudfunctionsFunctionSecretEnvironmentVariables {
 
   final TfArg<String>? projectId;
 
-  final TfArg<String> secret;
+  final RefTo<GoogleSecretManagerSecret> secret;
 
   final TfArg<String> version;
 
@@ -164,7 +175,7 @@ final class CloudfunctionsFunctionSecretEnvironmentVariables {
   Map<String, Object?> encode() => {
     'key': key.toTfJson(),
     'project_id': ?projectId?.toTfJson(),
-    'secret': secret.toTfJson(),
+    'secret': secret.encodeAs('secret_id').toTfJson(),
     'version': version.toTfJson(),
   };
 }
@@ -184,7 +195,7 @@ final class CloudfunctionsFunctionSecretVolumes {
 
   final TfArg<String>? projectId;
 
-  final TfArg<String> secret;
+  final RefTo<GoogleSecretManagerSecret> secret;
 
   final List<CloudfunctionsFunctionVersions>? versions;
 
@@ -192,7 +203,7 @@ final class CloudfunctionsFunctionSecretVolumes {
   Map<String, Object?> encode() => {
     'mount_path': mountPath.toTfJson(),
     'project_id': ?projectId?.toTfJson(),
-    'secret': secret.toTfJson(),
+    'secret': secret.encodeAs('secret_id').toTfJson(),
     if (versions != null) 'versions': [for (final e in versions!) e.encode()],
   };
 }
@@ -246,11 +257,11 @@ final class GoogleCloudfunctionsFunction extends Resource {
     TfArg<num>? availableMemoryMb,
     TfArg<Map<String, String>>? buildEnvironmentVariables,
     TfArg<String>? buildServiceAccount,
-    TfArg<String>? buildWorkerPool,
+    RefTo<GoogleCloudbuildWorkerPool>? buildWorkerPool,
     TfArg<String>? deletionPolicy,
     TfArg<String>? description,
     CloudfunctionsFunctionDockerRegistry? dockerRegistry,
-    TfArg<String>? dockerRepository,
+    RefTo<GoogleArtifactRegistryRepository>? dockerRepository,
     TfArg<String>? entryPoint,
     TfArg<Map<String, String>>? environmentVariables,
     TfArg<String>? httpsTriggerSecurityLevel,
@@ -265,11 +276,11 @@ final class GoogleCloudfunctionsFunction extends Resource {
     TfArg<String>? region,
     required TfArg<String> runtime,
     RefTo<GoogleServiceAccount>? serviceAccountEmail,
-    TfArg<String>? sourceArchiveBucket,
-    TfArg<String>? sourceArchiveObject,
+    RefTo<GoogleStorageBucket>? sourceArchiveBucket,
+    RefTo<GoogleStorageBucketObject>? sourceArchiveObject,
     TfArg<num>? timeout,
     TfArg<bool>? triggerHttp,
-    TfArg<String>? vpcConnector,
+    RefTo<GoogleVpcAccessConnector>? vpcConnector,
     CloudfunctionsFunctionVpcConnectorEgressSettings?
     vpcConnectorEgressSettings,
     CloudfunctionsFunctionAutomaticUpdatePolicy? automaticUpdatePolicy,
@@ -289,11 +300,11 @@ final class GoogleCloudfunctionsFunction extends Resource {
            'available_memory_mb': ?availableMemoryMb,
            'build_environment_variables': ?buildEnvironmentVariables,
            'build_service_account': ?buildServiceAccount,
-           'build_worker_pool': ?buildWorkerPool,
+           'build_worker_pool': ?buildWorkerPool?.encodeAs('id'),
            'deletion_policy': ?deletionPolicy,
            'description': ?description,
            'docker_registry': ?dockerRegistry,
-           'docker_repository': ?dockerRepository,
+           'docker_repository': ?dockerRepository?.encodeAs('id'),
            'entry_point': ?entryPoint,
            'environment_variables': ?environmentVariables,
            'https_trigger_security_level': ?httpsTriggerSecurityLevel,
@@ -308,11 +319,11 @@ final class GoogleCloudfunctionsFunction extends Resource {
            'region': ?region,
            'runtime': runtime,
            'service_account_email': ?serviceAccountEmail?.encodeAs('email'),
-           'source_archive_bucket': ?sourceArchiveBucket,
-           'source_archive_object': ?sourceArchiveObject,
+           'source_archive_bucket': ?sourceArchiveBucket?.encodeAs('name'),
+           'source_archive_object': ?sourceArchiveObject?.encodeAs('name'),
            'timeout': ?timeout,
            'trigger_http': ?triggerHttp,
-           'vpc_connector': ?vpcConnector,
+           'vpc_connector': ?vpcConnector?.encodeAs('id'),
            'vpc_connector_egress_settings': ?vpcConnectorEgressSettings,
            if (automaticUpdatePolicy != null)
              'automatic_update_policy': TfArg.literal(

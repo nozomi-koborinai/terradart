@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_backend_service.dart'
+    show GoogleComputeBackendService;
 import '../iam/iam_principal.dart' show IamPrincipal;
 
 /// Sensitive field paths for `google_iap_web_backend_service_iam_member`.
@@ -39,7 +41,7 @@ final class GoogleIapWebBackendServiceIamMember extends Resource {
     required IamPrincipal member,
     TfArg<String>? project,
     required TfArg<String> role,
-    required TfArg<String> webBackendService,
+    required RefTo<GoogleComputeBackendService> webBackendService,
     IapWebBackendServiceIamMemberCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -51,7 +53,7 @@ final class GoogleIapWebBackendServiceIamMember extends Resource {
            'member': member,
            'project': ?project,
            'role': role,
-           'web_backend_service': webBackendService,
+           'web_backend_service': webBackendService.encodeAs('name'),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

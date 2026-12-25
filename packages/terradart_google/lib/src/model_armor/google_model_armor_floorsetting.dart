@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dlp/google_data_loss_prevention_inspect_template.dart'
+    show GoogleDataLossPreventionInspectTemplate;
+
 /// Sensitive field paths for `google_model_armor_floorsetting`.
 const Set<String> _googleModelArmorFloorsettingSensitive = <String>{};
 
@@ -264,12 +267,12 @@ final class ModelArmorFloorsettingAdvancedConfig {
 
   final TfArg<String>? deidentifyTemplate;
 
-  final TfArg<String>? inspectTemplate;
+  final RefTo<GoogleDataLossPreventionInspectTemplate>? inspectTemplate;
 
   @internal
   Map<String, Object?> encode() => {
     'deidentify_template': ?deidentifyTemplate?.toTfJson(),
-    'inspect_template': ?inspectTemplate?.toTfJson(),
+    'inspect_template': ?inspectTemplate?.encodeAs('id').toTfJson(),
   };
 }
 

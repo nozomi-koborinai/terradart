@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_url_map.dart' show GoogleComputeUrlMap;
+
 /// Sensitive field paths for `google_compute_target_grpc_proxy`.
 const Set<String> _googleComputeTargetGrpcProxySensitive = <String>{};
 
@@ -20,7 +22,7 @@ final class GoogleComputeTargetGrpcProxy extends Resource {
   GoogleComputeTargetGrpcProxy(
     super.localName, {
     required TfArg<String> name,
-    TfArg<String>? urlMap,
+    RefTo<GoogleComputeUrlMap>? urlMap,
     TfArg<String>? description,
     TfArg<bool>? validateForProxyless,
     TfArg<String>? deletionPolicy,
@@ -33,7 +35,7 @@ final class GoogleComputeTargetGrpcProxy extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'url_map': ?urlMap,
+           'url_map': ?urlMap?.encodeAs('id'),
            'description': ?description,
            'validate_for_proxyless': ?validateForProxyless,
            'deletion_policy': ?deletionPolicy,

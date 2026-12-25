@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_snapshot.dart' show GoogleComputeSnapshot;
 import '../compute/google_compute_snapshot_iam_policy.dart';
 
 /// Sensitive field paths for `google_compute_snapshot_iam_policy`.
@@ -14,14 +15,14 @@ const Set<String> _googleComputeSnapshotIamPolicySensitive = <String>{};
 final class DataGoogleComputeSnapshotIamPolicy extends Data {
   DataGoogleComputeSnapshotIamPolicy(
     super.localName, {
-    required TfArg<String> name,
+    required RefTo<GoogleComputeSnapshot> name,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'project': ?project},
+         argMap: {'name': name.encodeAs('name'), 'project': ?project},
        );
 
   static const String tfType = 'google_compute_snapshot_iam_policy';

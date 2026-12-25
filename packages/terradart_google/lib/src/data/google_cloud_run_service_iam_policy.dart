@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloud_run/google_cloud_run_service.dart' show GoogleCloudRunService;
 import '../cloud_run/google_cloud_run_service_iam_policy.dart';
 
 /// Sensitive field paths for `google_cloud_run_service_iam_policy`.
@@ -16,7 +17,7 @@ final class DataGoogleCloudRunServiceIamPolicy extends Data {
     super.localName, {
     TfArg<String>? location,
     TfArg<String>? project,
-    required TfArg<String> service,
+    required RefTo<GoogleCloudRunService> service,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -25,7 +26,7 @@ final class DataGoogleCloudRunServiceIamPolicy extends Data {
          argMap: {
            'location': ?location,
            'project': ?project,
-           'service': service,
+           'service': service.encodeAs('name'),
          },
        );
 

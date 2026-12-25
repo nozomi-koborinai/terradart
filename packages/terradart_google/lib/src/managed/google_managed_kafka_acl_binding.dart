@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../managed/google_managed_kafka_acl.dart' show GoogleManagedKafkaAcl;
+import '../managed/google_managed_kafka_cluster.dart'
+    show GoogleManagedKafkaCluster;
+
 /// Sensitive field paths for `google_managed_kafka_acl_binding`.
 const Set<String> _googleManagedKafkaAclBindingSensitive = <String>{};
 
@@ -91,8 +95,8 @@ extension type const ManagedKafkaAclBindingPermissionType._(TfArg<String> _)
 final class GoogleManagedKafkaAclBinding extends Resource {
   GoogleManagedKafkaAclBinding(
     super.localName, {
-    required TfArg<String> aclId,
-    required TfArg<String> cluster,
+    required RefTo<GoogleManagedKafkaAcl> aclId,
+    required RefTo<GoogleManagedKafkaCluster> cluster,
     TfArg<String>? deletionPolicy,
     TfArg<String>? host,
     required TfArg<String> location,
@@ -107,8 +111,8 @@ final class GoogleManagedKafkaAclBinding extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'acl_id': aclId,
-           'cluster': cluster,
+           'acl_id': aclId.encodeAs('acl_id'),
+           'cluster': cluster.encodeAs('cluster_id'),
            'deletion_policy': ?deletionPolicy,
            'host': ?host,
            'location': location,

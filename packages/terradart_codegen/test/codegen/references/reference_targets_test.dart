@@ -278,6 +278,57 @@ void main() {
       );
     });
 
+    group('listed inputs', () {
+      ReferenceRule listed(
+        Set<String> inputs, {
+        String target = 'google_x_network',
+        String attribute = 'self_link',
+      }) => ReferenceRule(target: target, attribute: attribute, inputs: inputs);
+
+      test('types the listed inputs only', () {
+        final r = _resolve([
+          listed({'google_x_vm.nic.network'}),
+          listed({'google_x_vm.networks'}, attribute: 'name'),
+        ]);
+        expect(r.errors, isEmpty);
+        expect(r.stale, isEmpty);
+        final vm = r.byResource['google_x_vm']!;
+        expect(vm.keys, unorderedEquals(['networks', 'nic.network']));
+        expect(vm['networks']!.attribute, 'name');
+        expect(vm['nic.network']!.attribute, 'self_link');
+      });
+
+      test('an entry the schema dropped is stale, not an error', () {
+        for (final (rule, reason) in [
+          (listed({'google_x_vm.gone'}), 'no such string input'),
+          (
+            listed({'google_x_vm.network'}, target: 'google_x_gone'),
+            'google_x_gone: target is not a curated resource',
+          ),
+          (
+            listed({'google_x_vm.network'}, attribute: 'arn'),
+            'google_x_network does not export "arn"',
+          ),
+        ]) {
+          final r = _resolve([rule]);
+          expect(r.errors, isEmpty);
+          expect(r.byResource, isEmpty);
+          expect(r.stale.single, contains(rule.inputs.single));
+          expect(r.stale.single, contains(reason));
+        }
+      });
+
+      test('an input a pattern also matches is claimed twice', () {
+        expect(
+          _resolve([
+            _rule(),
+            listed({'google_x_vm.network'}),
+          ]).errors.single,
+          contains('google_x_vm.network: matched by both'),
+        );
+      });
+    });
+
     group('data sources', () {
       ReferenceResolution resolveData(ReferenceRule rule) => resolveReferences(
         rules: [rule],
@@ -614,6 +665,36 @@ hashicorp/google-beta:
         () => loadReferenceRules(
           write('hashicorp/google-beta:\n  - inherit: hashicorp/nope\n'),
           'hashicorp/google-beta',
+        ),
+        throwsA(isA<FormatException>()),
+      );
+    });
+
+    test('reads an inputs map, which another lane does not inherit', () {
+      final path = write('''
+hashicorp/google:
+  - inputs:
+      google_x_vm.network: google_x_network.self_link
+      google_x_vm.networks: google_x_network.name
+      google_x_vm.nic.network: google_x_network.self_link
+hashicorp/google-beta:
+  - inherit: hashicorp/google
+''');
+      final rules = loadReferenceRules(path, 'hashicorp/google');
+      expect(
+        {for (final r in rules) r.attribute: r.inputs},
+        {
+          'self_link': {'google_x_vm.network', 'google_x_vm.nic.network'},
+          'name': {'google_x_vm.networks'},
+        },
+      );
+      expect(loadReferenceRules(path, 'hashicorp/google-beta'), isEmpty);
+      expect(
+        () => loadReferenceRules(
+          write(
+            'hashicorp/google:\n  - inputs:\n      google_x_vm.network: id',
+          ),
+          'hashicorp/google',
         ),
         throwsA(isA<FormatException>()),
       );

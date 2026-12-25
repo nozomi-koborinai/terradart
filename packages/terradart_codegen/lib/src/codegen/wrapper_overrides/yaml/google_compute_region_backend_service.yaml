@@ -77,7 +77,7 @@ curatedDoc: |-
   ///     // `google_compute_region_health_check` is acceptable.
   ///     'projects/p/regions/asia-northeast1/healthChecks/api-hc',
   ///   ]),
-  ///   securityPolicy: TfArg.literal(
+  ///   securityPolicy: .literal(
   ///     // var.security_policy_id — see Batch 4 regional Cloud Armor.
   ///     'projects/p/regions/asia-northeast1/securityPolicies/edge-deny-all',
   ///   ),

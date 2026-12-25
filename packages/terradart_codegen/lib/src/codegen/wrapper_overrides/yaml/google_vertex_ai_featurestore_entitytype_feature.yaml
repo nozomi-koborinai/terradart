@@ -27,7 +27,7 @@ curatedDoc: |-
   /// ));
   /// GoogleVertexAiFeaturestoreEntitytypeFeature(
   ///   'age',
-  ///   entitytype: entity.name,
+  ///   entitytype: entity.ref,
   ///   name: TfArg.literal('age'),
   ///   valueType: .int64,
   /// );

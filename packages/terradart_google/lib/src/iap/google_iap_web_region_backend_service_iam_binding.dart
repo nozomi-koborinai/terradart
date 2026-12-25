@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_region_backend_service.dart'
+    show GoogleComputeRegionBackendService;
 import '../iam/iam_principal.dart' show IamPrincipal;
 
 /// Sensitive field paths for `google_iap_web_region_backend_service_iam_binding`.
@@ -43,7 +45,7 @@ final class IapWebRegionBackendServiceIamBindingCondition {
 final class GoogleIapWebRegionBackendServiceIamBinding extends Resource {
   GoogleIapWebRegionBackendServiceIamBinding(
     super.localName, {
-    required TfArg<String> webRegionBackendService,
+    required RefTo<GoogleComputeRegionBackendService> webRegionBackendService,
     required TfArg<String> role,
     required TfArg<List<IamPrincipal>> members,
     IapWebRegionBackendServiceIamBindingCondition? condition,
@@ -56,7 +58,9 @@ final class GoogleIapWebRegionBackendServiceIamBinding extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'web_region_backend_service': webRegionBackendService,
+           'web_region_backend_service': webRegionBackendService.encodeAs(
+             'name',
+           ),
            'role': role,
            'members': members,
            if (condition != null)

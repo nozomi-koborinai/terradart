@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dialogflow/google_dialogflow_cx_security_settings.dart'
+    show GoogleDialogflowCxSecuritySettings;
+import '../dialogflow/google_dialogflow_generator.dart'
+    show GoogleDialogflowGenerator;
 import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
 
 /// Sensitive field paths for `google_dialogflow_conversation_profile`.
@@ -72,7 +76,7 @@ final class DialogflowConversationProfileEndUserSuggestionConfig {
 
   final TfArg<bool>? disableHighLatencyFeaturesSyncDelivery;
 
-  final TfArg<List<String>>? generators;
+  final TfArg<List<RefTo<GoogleDialogflowGenerator>>>? generators;
 
   final TfArg<bool>? groupSuggestionResponses;
 
@@ -85,7 +89,7 @@ final class DialogflowConversationProfileEndUserSuggestionConfig {
   Map<String, Object?> encode() => {
     'disable_high_latency_features_sync_delivery':
         ?disableHighLatencyFeaturesSyncDelivery?.toTfJson(),
-    'generators': ?generators?.toTfJson(),
+    'generators': ?generators?.encodeAs('name').toTfJson(),
     'group_suggestion_responses': ?groupSuggestionResponses?.toTfJson(),
     if (featureConfigs != null)
       'feature_configs': [for (final e in featureConfigs!) e.encode()],
@@ -464,7 +468,7 @@ final class DialogflowConversationProfileHumanAgentSuggestionConfig {
 
   final TfArg<bool>? disableHighLatencyFeaturesSyncDelivery;
 
-  final TfArg<List<String>>? generators;
+  final TfArg<List<RefTo<GoogleDialogflowGenerator>>>? generators;
 
   final TfArg<bool>? groupSuggestionResponses;
 
@@ -477,7 +481,7 @@ final class DialogflowConversationProfileHumanAgentSuggestionConfig {
   Map<String, Object?> encode() => {
     'disable_high_latency_features_sync_delivery':
         ?disableHighLatencyFeaturesSyncDelivery?.toTfJson(),
-    'generators': ?generators?.toTfJson(),
+    'generators': ?generators?.encodeAs('name').toTfJson(),
     'group_suggestion_responses': ?groupSuggestionResponses?.toTfJson(),
     if (featureConfigs != null)
       'feature_configs': [for (final e in featureConfigs!) e.encode()],
@@ -1080,7 +1084,7 @@ final class GoogleDialogflowConversationProfile extends Resource {
     TfArg<String>? timeZone,
     TfArg<String>? project,
     TfArg<String>? deletionPolicy,
-    TfArg<String>? securitySettings,
+    RefTo<GoogleDialogflowCxSecuritySettings>? securitySettings,
     DialogflowConversationProfileAutomatedAgentConfig? automatedAgentConfig,
     DialogflowConversationProfileHumanAgentAssistantConfig?
     humanAgentAssistantConfig,
@@ -1107,7 +1111,7 @@ final class GoogleDialogflowConversationProfile extends Resource {
            'time_zone': ?timeZone,
            'project': ?project,
            'deletion_policy': ?deletionPolicy,
-           'security_settings': ?securitySettings,
+           'security_settings': ?securitySettings?.encodeAs('id'),
            if (automatedAgentConfig != null)
              'automated_agent_config': TfArg.literal(
                automatedAgentConfig.encode(),

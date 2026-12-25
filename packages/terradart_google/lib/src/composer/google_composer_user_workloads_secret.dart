@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../composer/google_composer_environment.dart'
+    show GoogleComposerEnvironment;
+
 /// Sensitive field paths for `google_composer_user_workloads_secret`.
 const Set<String> _googleComposerUserWorkloadsSecretSensitive = <String>{
   'data',
@@ -24,7 +27,7 @@ const Set<String> _googleComposerUserWorkloadsSecretSensitive = <String>{
 /// GoogleComposerUserWorkloadsSecret(
 ///   'sec',
 ///   name: TfArg.literal('app-secret'),
-///   environment: env.name,
+///   environment: env.ref,
 ///   region: TfArg.literal('us-central1'),
 ///   data: .variable('workload_secrets'),
 /// );
@@ -33,7 +36,7 @@ final class GoogleComposerUserWorkloadsSecret extends Resource {
   GoogleComposerUserWorkloadsSecret(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> environment,
+    required RefTo<GoogleComposerEnvironment> environment,
     TfArg<String>? region,
     Sensitive<Map<String, String>>? data,
     TfArg<String>? deletionPolicy,
@@ -46,7 +49,7 @@ final class GoogleComposerUserWorkloadsSecret extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'environment': environment,
+           'environment': environment.encodeAs('name'),
            'region': ?region,
            'data': ?data,
            'deletion_policy': ?deletionPolicy,

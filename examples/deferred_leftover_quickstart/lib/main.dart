@@ -1265,7 +1265,9 @@ final class DeferredLeftoverStack extends Stack {
         'monitoring_snooze',
         displayName: .literal('terradart leftover'),
         criteria: MonitoringSnoozeCriteria(
-          policies: .literal(['projects/$projectId/alertPolicies/123456789']),
+          policies: .literal([
+            .literal('projects/$projectId/alertPolicies/123456789'),
+          ]),
         ),
         interval: MonitoringSnoozeInterval(
           startTime: .literal('2030-01-01T00:00:00Z'),

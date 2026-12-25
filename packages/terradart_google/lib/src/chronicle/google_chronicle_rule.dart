@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../chronicle/google_chronicle_data_access_scope.dart'
+    show GoogleChronicleDataAccessScope;
+
 /// Sensitive field paths for `google_chronicle_rule`.
 const Set<String> _googleChronicleRuleSensitive = <String>{};
 
@@ -30,7 +33,7 @@ final class GoogleChronicleRule extends Resource {
     required TfArg<String> location,
     required TfArg<String> instance,
     TfArg<String>? ruleId,
-    TfArg<String>? scope,
+    RefTo<GoogleChronicleDataAccessScope>? scope,
     TfArg<String>? etag,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
@@ -45,7 +48,7 @@ final class GoogleChronicleRule extends Resource {
            'location': location,
            'instance': instance,
            'rule_id': ?ruleId,
-           'scope': ?scope,
+           'scope': ?scope?.encodeAs('id'),
            'etag': ?etag,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,

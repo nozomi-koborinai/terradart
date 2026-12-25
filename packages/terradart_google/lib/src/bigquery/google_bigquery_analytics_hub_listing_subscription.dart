@@ -3,7 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bigquery/google_bigquery_analytics_hub_data_exchange.dart'
+    show GoogleBigqueryAnalyticsHubDataExchange;
+import '../bigquery/google_bigquery_analytics_hub_listing.dart'
+    show GoogleBigqueryAnalyticsHubListing;
+import '../bigtable/google_bigtable_table.dart' show GoogleBigtableTable;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
+import '../pubsub/google_pubsub_subscription.dart'
+    show GooglePubsubSubscription;
+import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
 /// Sensitive field paths for `google_bigquery_analytics_hub_listing_subscription`.
@@ -208,7 +216,7 @@ final class BigqueryAnalyticsHubListingSubscriptionPubsubSubscription {
 
   final TfArg<String>? messageRetentionDuration;
 
-  final TfArg<String> name;
+  final RefTo<GooglePubsubSubscription> name;
 
   final TfArg<bool>? retainAckedMessages;
 
@@ -236,7 +244,7 @@ final class BigqueryAnalyticsHubListingSubscriptionPubsubSubscription {
     'filter': ?filter?.toTfJson(),
     'labels': ?labels?.toTfJson(),
     'message_retention_duration': ?messageRetentionDuration?.toTfJson(),
-    'name': name.toTfJson(),
+    'name': name.encodeAs('id').toTfJson(),
     'retain_acked_messages': ?retainAckedMessages?.toTfJson(),
     'bigquery_config': ?bigqueryConfig?.encode(),
     'cloud_storage_config': ?cloudStorageConfig?.encode(),
@@ -264,7 +272,7 @@ final class BigqueryAnalyticsHubListingSubscriptionBigqueryConfig {
 
   final RefTo<GoogleServiceAccount>? serviceAccountEmail;
 
-  final TfArg<String>? table;
+  final RefTo<GoogleBigtableTable>? table;
 
   final TfArg<bool>? useTableSchema;
 
@@ -276,7 +284,7 @@ final class BigqueryAnalyticsHubListingSubscriptionBigqueryConfig {
   Map<String, Object?> encode() => {
     'drop_unknown_fields': ?dropUnknownFields?.toTfJson(),
     'service_account_email': ?serviceAccountEmail?.encodeAs('email').toTfJson(),
-    'table': ?table?.toTfJson(),
+    'table': ?table?.encodeAs('id').toTfJson(),
     'use_table_schema': ?useTableSchema?.toTfJson(),
     'use_topic_schema': ?useTopicSchema?.toTfJson(),
     'write_metadata': ?writeMetadata?.toTfJson(),
@@ -360,13 +368,13 @@ final class BigqueryAnalyticsHubListingSubscriptionDeadLetterPolicy {
     this.maxDeliveryAttempts,
   });
 
-  final TfArg<String>? deadLetterTopic;
+  final RefTo<GooglePubsubTopic>? deadLetterTopic;
 
   final TfArg<num>? maxDeliveryAttempts;
 
   @internal
   Map<String, Object?> encode() => {
-    'dead_letter_topic': ?deadLetterTopic?.toTfJson(),
+    'dead_letter_topic': ?deadLetterTopic?.encodeAs('id').toTfJson(),
     'max_delivery_attempts': ?maxDeliveryAttempts?.toTfJson(),
   };
 }
@@ -471,8 +479,8 @@ final class BigqueryAnalyticsHubListingSubscriptionRetryPolicy {
 final class GoogleBigqueryAnalyticsHubListingSubscription extends Resource {
   GoogleBigqueryAnalyticsHubListingSubscription(
     super.localName, {
-    required TfArg<String> dataExchangeId,
-    required TfArg<String> listingId,
+    required RefTo<GoogleBigqueryAnalyticsHubDataExchange> dataExchangeId,
+    required RefTo<GoogleBigqueryAnalyticsHubListing> listingId,
     required TfArg<String> location,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
@@ -484,8 +492,8 @@ final class GoogleBigqueryAnalyticsHubListingSubscription extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'data_exchange_id': dataExchangeId,
-           'listing_id': listingId,
+           'data_exchange_id': dataExchangeId.encodeAs('data_exchange_id'),
+           'listing_id': listingId.encodeAs('listing_id'),
            'location': location,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,

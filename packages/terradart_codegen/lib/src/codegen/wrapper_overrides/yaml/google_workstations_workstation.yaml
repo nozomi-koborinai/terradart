@@ -30,14 +30,14 @@ curatedDoc: |-
   /// final cfg = add(GoogleWorkstationsWorkstationConfig(
   ///   'cfg',
   ///   workstationConfigId: .literal('cfg'),
-  ///   workstationClusterId: cluster.workstationClusterId,
+  ///   workstationClusterId: cluster.ref,
   ///   location: .literal('us-central1'),
   /// ));
   /// GoogleWorkstationsWorkstation(
   ///   'alice',
   ///   workstationId: TfArg.literal('alice'),
-  ///   workstationConfigId: cfg.workstationConfigId,
-  ///   workstationClusterId: cluster.workstationClusterId,
+  ///   workstationConfigId: cfg.ref,
+  ///   workstationClusterId: cluster.ref,
   ///   location: TfArg.literal('us-central1'),
   /// );
   /// ```

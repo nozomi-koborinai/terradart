@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../pubsub/google_pubsub_topic.dart' show GooglePubsubTopic;
+
 /// Sensitive field paths for `google_cloud_support_support_event_subscription`.
 const Set<String> _googleCloudSupportSupportEventSubscriptionSensitive =
     <String>{};
@@ -27,7 +29,7 @@ final class GoogleCloudSupportSupportEventSubscription extends Resource {
   GoogleCloudSupportSupportEventSubscription(
     super.localName, {
     required TfArg<String> organization,
-    required TfArg<String> pubSubTopic,
+    required RefTo<GooglePubsubTopic> pubSubTopic,
     TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
@@ -37,7 +39,7 @@ final class GoogleCloudSupportSupportEventSubscription extends Resource {
          terraformType: tfType,
          argMap: {
            'organization': organization,
-           'pub_sub_topic': pubSubTopic,
+           'pub_sub_topic': pubSubTopic.encodeAs('id'),
            'deletion_policy': ?deletionPolicy,
          },
        );

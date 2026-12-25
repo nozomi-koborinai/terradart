@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../chronicle/google_chronicle_data_table.dart'
+    show GoogleChronicleDataTable;
+
 /// Sensitive field paths for `google_chronicle_data_table_row`.
 const Set<String> _googleChronicleDataTableRowSensitive = <String>{};
 
@@ -22,7 +25,7 @@ const Set<String> _googleChronicleDataTableRowSensitive = <String>{};
 final class GoogleChronicleDataTableRow extends Resource {
   GoogleChronicleDataTableRow(
     super.localName, {
-    required TfArg<String> dataTableId,
+    required RefTo<GoogleChronicleDataTable> dataTableId,
     required TfArg<List<String>> values,
     required TfArg<String> location,
     required TfArg<String> instance,
@@ -36,7 +39,7 @@ final class GoogleChronicleDataTableRow extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'data_table_id': dataTableId,
+           'data_table_id': dataTableId.encodeAs('data_table_id'),
            'values': values,
            'location': location,
            'instance': instance,

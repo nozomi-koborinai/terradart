@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigee/google_apigee_environment.dart' show GoogleApigeeEnvironment;
+
 /// Sensitive field paths for `google_apigee_environment_addons_config`.
 const Set<String> _googleApigeeEnvironmentAddonsConfigSensitive = <String>{};
 
@@ -18,7 +20,7 @@ const Set<String> _googleApigeeEnvironmentAddonsConfigSensitive = <String>{};
 final class GoogleApigeeEnvironmentAddonsConfig extends Resource {
   GoogleApigeeEnvironmentAddonsConfig(
     super.localName, {
-    required TfArg<String> envId,
+    required RefTo<GoogleApigeeEnvironment> envId,
     TfArg<bool>? analyticsEnabled,
     super.lifecycle,
     super.dependsOn,
@@ -26,7 +28,10 @@ final class GoogleApigeeEnvironmentAddonsConfig extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'env_id': envId, 'analytics_enabled': ?analyticsEnabled},
+         argMap: {
+           'env_id': envId.encodeAs('id'),
+           'analytics_enabled': ?analyticsEnabled,
+         },
        );
 
   static const String tfType = 'google_apigee_environment_addons_config';

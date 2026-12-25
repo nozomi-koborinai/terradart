@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../artifact_registry/google_artifact_registry_repository.dart'
+    show GoogleArtifactRegistryRepository;
 import '../artifact_registry/google_artifact_registry_repository_iam_policy.dart';
 
 /// Sensitive field paths for `google_artifact_registry_repository_iam_policy`.
@@ -17,7 +19,7 @@ final class DataGoogleArtifactRegistryRepositoryIamPolicy extends Data {
     super.localName, {
     TfArg<String>? location,
     TfArg<String>? project,
-    required TfArg<String> repository,
+    required RefTo<GoogleArtifactRegistryRepository> repository,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -26,7 +28,7 @@ final class DataGoogleArtifactRegistryRepositoryIamPolicy extends Data {
          argMap: {
            'location': ?location,
            'project': ?project,
-           'repository': repository,
+           'repository': repository.encodeAs('name'),
          },
        );
 

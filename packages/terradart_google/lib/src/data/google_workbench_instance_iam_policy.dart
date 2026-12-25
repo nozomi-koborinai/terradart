@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../workbench/google_workbench_instance.dart'
+    show GoogleWorkbenchInstance;
 import '../workbench/google_workbench_instance_iam_policy.dart';
 
 /// Sensitive field paths for `google_workbench_instance_iam_policy`.
@@ -15,14 +17,18 @@ final class DataGoogleWorkbenchInstanceIamPolicy extends Data {
   DataGoogleWorkbenchInstanceIamPolicy(
     super.localName, {
     TfArg<String>? location,
-    required TfArg<String> name,
+    required RefTo<GoogleWorkbenchInstance> name,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'location': ?location, 'name': name, 'project': ?project},
+         argMap: {
+           'location': ?location,
+           'name': name.encodeAs('name'),
+           'project': ?project,
+         },
        );
 
   static const String tfType = 'google_workbench_instance_iam_policy';

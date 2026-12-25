@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../discovery_engine/google_discovery_engine_license_config.dart'
+    show GoogleDiscoveryEngineLicenseConfig;
+
 /// Sensitive field paths for `google_discovery_engine_user_store`.
 const Set<String> _googleDiscoveryEngineUserStoreSensitive = <String>{};
 
@@ -43,7 +46,7 @@ final class GoogleDiscoveryEngineUserStore extends Resource {
     super.localName, {
     required DiscoveryEngineUserStoreLocation location,
     TfArg<String>? userStoreId,
-    TfArg<String>? defaultLicenseConfig,
+    RefTo<GoogleDiscoveryEngineLicenseConfig>? defaultLicenseConfig,
     TfArg<bool>? enableLicenseAutoRegister,
     TfArg<bool>? enableExpiredLicenseAutoUpdate,
     TfArg<String>? project,
@@ -56,7 +59,7 @@ final class GoogleDiscoveryEngineUserStore extends Resource {
          argMap: {
            'location': location,
            'user_store_id': ?userStoreId,
-           'default_license_config': ?defaultLicenseConfig,
+           'default_license_config': ?defaultLicenseConfig?.encodeAs('id'),
            'enable_license_auto_register': ?enableLicenseAutoRegister,
            'enable_expired_license_auto_update':
                ?enableExpiredLicenseAutoUpdate,

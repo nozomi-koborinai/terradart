@@ -3,6 +3,12 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../certificate_manager/google_certificate_manager_trust_config.dart'
+    show GoogleCertificateManagerTrustConfig;
+import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_network_attachment.dart'
+    show GoogleComputeNetworkAttachment;
+
 /// Sensitive field paths for `google_network_services_agent_connectivity_template`.
 const Set<String> _googleNetworkServicesAgentConnectivityTemplateSensitive =
     <String>{};
@@ -128,7 +134,7 @@ final class NetworkServicesAgentConnectivityTemplateEgressNetworkConfig {
     this.tlsConfig,
   });
 
-  final TfArg<String>? networkAttachment;
+  final RefTo<GoogleComputeNetworkAttachment>? networkAttachment;
 
   final NetworkServicesAgentConnectivityTemplateVpcEgress? vpcEgress;
 
@@ -139,7 +145,7 @@ final class NetworkServicesAgentConnectivityTemplateEgressNetworkConfig {
 
   @internal
   Map<String, Object?> encode() => {
-    'network_attachment': ?networkAttachment?.toTfJson(),
+    'network_attachment': ?networkAttachment?.encodeAs('id').toTfJson(),
     'vpc_egress': ?vpcEgress?.toTfJson(),
     'dns_peering_config': ?dnsPeeringConfig?.encode(),
     'tls_config': ?tlsConfig?.encode(),
@@ -184,13 +190,13 @@ final class NetworkServicesAgentConnectivityTemplateDnsPeeringConfig {
 
   final TfArg<List<String>>? domains;
 
-  final TfArg<String> targetNetwork;
+  final RefTo<GoogleComputeNetwork> targetNetwork;
 
   @internal
   Map<String, Object?> encode() => {
     'domain': ?domain?.toTfJson(),
     'domains': ?domains?.toTfJson(),
-    'target_network': targetNetwork.toTfJson(),
+    'target_network': targetNetwork.encodeAs('id').toTfJson(),
   };
 }
 
@@ -205,12 +211,12 @@ final class NetworkServicesAgentConnectivityTemplateTlsConfig {
 
   final NetworkServicesAgentConnectivityTemplateAdditionalRoots additionalRoots;
 
-  final TfArg<String>? trustConfig;
+  final RefTo<GoogleCertificateManagerTrustConfig>? trustConfig;
 
   @internal
   Map<String, Object?> encode() => {
     'additional_roots': additionalRoots.toTfJson(),
-    'trust_config': ?trustConfig?.toTfJson(),
+    'trust_config': ?trustConfig?.encodeAs('id').toTfJson(),
   };
 }
 

@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataplex/google_dataplex_asset.dart' show GoogleDataplexAsset;
 import '../dataplex/google_dataplex_asset_iam_policy.dart';
 
 /// Sensitive field paths for `google_dataplex_asset_iam_policy`.
@@ -14,7 +15,7 @@ const Set<String> _googleDataplexAssetIamPolicySensitive = <String>{};
 final class DataGoogleDataplexAssetIamPolicy extends Data {
   DataGoogleDataplexAssetIamPolicy(
     super.localName, {
-    required TfArg<String> asset,
+    required RefTo<GoogleDataplexAsset> asset,
     required TfArg<String> dataplexZone,
     required TfArg<String> lake,
     TfArg<String>? location,
@@ -25,7 +26,7 @@ final class DataGoogleDataplexAssetIamPolicy extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'asset': asset,
+           'asset': asset.encodeAs('name'),
            'dataplex_zone': dataplexZone,
            'lake': lake,
            'location': ?location,

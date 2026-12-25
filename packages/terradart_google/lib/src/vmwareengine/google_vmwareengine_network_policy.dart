@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vmwareengine/google_vmwareengine_network.dart'
+    show GoogleVmwareengineNetwork;
+
 /// Sensitive field paths for `google_vmwareengine_network_policy`.
 const Set<String> _googleVmwareengineNetworkPolicySensitive = <String>{};
 
@@ -53,7 +56,7 @@ final class GoogleVmwareengineNetworkPolicy extends Resource {
     required TfArg<String> name,
     required TfArg<String> location,
     required TfArg<String> edgeServicesCidr,
-    required TfArg<String> vmwareEngineNetwork,
+    required RefTo<GoogleVmwareengineNetwork> vmwareEngineNetwork,
     TfArg<String>? description,
     VmwareengineNetworkPolicyExternalIp? externalIp,
     VmwareengineNetworkPolicyInternetAccess? internetAccess,
@@ -69,7 +72,7 @@ final class GoogleVmwareengineNetworkPolicy extends Resource {
            'name': name,
            'location': location,
            'edge_services_cidr': edgeServicesCidr,
-           'vmware_engine_network': vmwareEngineNetwork,
+           'vmware_engine_network': vmwareEngineNetwork.encodeAs('id'),
            'description': ?description,
            if (externalIp != null)
              'external_ip': TfArg.literal(externalIp.encode()),

@@ -5,6 +5,9 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../privateca/google_privateca_ca_pool.dart' show GooglePrivatecaCaPool;
+import '../redis/google_redis_cluster_acl_policy.dart'
+    show GoogleRedisClusterAclPolicy;
 
 /// Sensitive field paths for `google_redis_cluster`.
 const Set<String> _googleRedisClusterSensitive = <String>{};
@@ -311,10 +314,12 @@ extension type const RedisClusterRole._(TfArg<String> _)
 final class RedisClusterPrimaryCluster {
   const RedisClusterPrimaryCluster({this.cluster});
 
-  final TfArg<String>? cluster;
+  final RefTo<GoogleRedisCluster>? cluster;
 
   @internal
-  Map<String, Object?> encode() => {'cluster': ?cluster?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'cluster': ?cluster?.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `cross_cluster_replication_config.secondary_clusters` block of
@@ -323,10 +328,12 @@ final class RedisClusterPrimaryCluster {
 final class RedisClusterSecondaryClusters {
   const RedisClusterSecondaryClusters({this.cluster});
 
-  final TfArg<String>? cluster;
+  final RefTo<GoogleRedisCluster>? cluster;
 
   @internal
-  Map<String, Object?> encode() => {'cluster': ?cluster?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'cluster': ?cluster?.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `gcs_source` block of
@@ -702,10 +709,10 @@ final class GoogleRedisCluster extends Resource {
     TfArg<bool>? deletionProtectionEnabled,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
-    TfArg<String>? aclPolicy,
+    RefTo<GoogleRedisClusterAclPolicy>? aclPolicy,
     TfArg<String>? maintenanceVersion,
     RedisClusterServerCaMode? serverCaMode,
-    TfArg<String>? serverCaPool,
+    RefTo<GooglePrivatecaCaPool>? serverCaPool,
     RedisClusterCrossClusterReplicationConfig? crossClusterReplicationConfig,
     RedisClusterSource? source,
     super.lifecycle,
@@ -744,10 +751,10 @@ final class GoogleRedisCluster extends Resource {
            'deletion_protection_enabled': ?deletionProtectionEnabled,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
-           'acl_policy': ?aclPolicy,
+           'acl_policy': ?aclPolicy?.encodeAs('id'),
            'maintenance_version': ?maintenanceVersion,
            'server_ca_mode': ?serverCaMode,
-           'server_ca_pool': ?serverCaPool,
+           'server_ca_pool': ?serverCaPool?.encodeAs('id'),
            if (crossClusterReplicationConfig != null)
              'cross_cluster_replication_config': TfArg.literal(
                crossClusterReplicationConfig.encode(),

@@ -238,7 +238,7 @@ final class CloudBuildStack extends Stack {
         name: .literal('myapp-main-push'),
         location: .literal(region),
         repositoryEventConfig: CloudbuildTriggerRepositoryEventConfig(
-          repository: lbRepo.id,
+          repository: lbRepo.ref,
           push: .new(branch: .literal('^main\$')),
         ),
         buildSpec: .filename(.literal('cloudbuild.yaml')),

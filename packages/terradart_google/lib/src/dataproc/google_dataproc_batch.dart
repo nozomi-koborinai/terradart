@@ -5,8 +5,12 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
+import '../dataproc/google_dataproc_cluster.dart' show GoogleDataprocCluster;
+import '../dataproc/google_dataproc_metastore_service.dart'
+    show GoogleDataprocMetastoreService;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
 /// Sensitive field paths for `google_dataproc_batch`.
 const Set<String> _googleDataprocBatchSensitive = <String>{};
@@ -240,7 +244,7 @@ final class DataprocBatchExecutionConfig {
 
   final RefTo<GoogleServiceAccount>? serviceAccount;
 
-  final TfArg<String>? stagingBucket;
+  final RefTo<GoogleStorageBucket>? stagingBucket;
 
   final TfArg<String>? ttl;
 
@@ -252,7 +256,7 @@ final class DataprocBatchExecutionConfig {
     'network_tags': ?networkTags?.toTfJson(),
     ...?network?.encode(),
     'service_account': ?serviceAccount?.encodeAs('email').toTfJson(),
-    'staging_bucket': ?stagingBucket?.toTfJson(),
+    'staging_bucket': ?stagingBucket?.encodeAs('name').toTfJson(),
     'ttl': ?ttl?.toTfJson(),
     'authentication_config': ?authenticationConfig?.encode(),
   };
@@ -371,13 +375,13 @@ final class DataprocBatchPeripheralsConfig {
     this.sparkHistoryServerConfig,
   });
 
-  final TfArg<String>? metastoreService;
+  final RefTo<GoogleDataprocMetastoreService>? metastoreService;
 
   final DataprocBatchSparkHistoryServerConfig? sparkHistoryServerConfig;
 
   @internal
   Map<String, Object?> encode() => {
-    'metastore_service': ?metastoreService?.toTfJson(),
+    'metastore_service': ?metastoreService?.encodeAs('name').toTfJson(),
     'spark_history_server_config': ?sparkHistoryServerConfig?.encode(),
   };
 }
@@ -388,11 +392,11 @@ final class DataprocBatchPeripheralsConfig {
 final class DataprocBatchSparkHistoryServerConfig {
   const DataprocBatchSparkHistoryServerConfig({this.dataprocCluster});
 
-  final TfArg<String>? dataprocCluster;
+  final RefTo<GoogleDataprocCluster>? dataprocCluster;
 
   @internal
   Map<String, Object?> encode() => {
-    'dataproc_cluster': ?dataprocCluster?.toTfJson(),
+    'dataproc_cluster': ?dataprocCluster?.encodeAs('id').toTfJson(),
   };
 }
 

@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_network_attachment.dart'
+    show GoogleComputeNetworkAttachment;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
@@ -401,7 +403,7 @@ final class ComposerEnvironmentNodeConfig {
 
   final TfArg<String>? composerInternalIpv4CidrBlock;
 
-  final TfArg<String>? composerNetworkAttachment;
+  final RefTo<GoogleComputeNetworkAttachment>? composerNetworkAttachment;
 
   final TfArg<num>? diskSizeGb;
 
@@ -427,7 +429,9 @@ final class ComposerEnvironmentNodeConfig {
   Map<String, Object?> encode() => {
     'composer_internal_ipv4_cidr_block': ?composerInternalIpv4CidrBlock
         ?.toTfJson(),
-    'composer_network_attachment': ?composerNetworkAttachment?.toTfJson(),
+    'composer_network_attachment': ?composerNetworkAttachment
+        ?.encodeAs('id')
+        .toTfJson(),
     'disk_size_gb': ?diskSizeGb?.toTfJson(),
     'enable_ip_masq_agent': ?enableIpMasqAgent?.toTfJson(),
     'machine_type': ?machineType?.toTfJson(),

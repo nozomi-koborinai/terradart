@@ -4,8 +4,12 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
+import '../dataproc/google_dataproc_cluster.dart' show GoogleDataprocCluster;
+import '../dataproc/google_dataproc_metastore_service.dart'
+    show GoogleDataprocMetastoreService;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
 /// Sensitive field paths for `google_dataproc_session_template`.
 const Set<String> _googleDataprocSessionTemplateSensitive = <String>{};
@@ -53,7 +57,7 @@ final class DataprocSessionTemplateExecutionConfig {
 
   final RefTo<GoogleServiceAccount>? serviceAccount;
 
-  final TfArg<String>? stagingBucket;
+  final RefTo<GoogleStorageBucket>? stagingBucket;
 
   final RefTo<GoogleComputeSubnetwork>? subnetworkUri;
 
@@ -67,7 +71,7 @@ final class DataprocSessionTemplateExecutionConfig {
     'kms_key': ?kmsKey?.encodeAs('id').toTfJson(),
     'network_tags': ?networkTags?.toTfJson(),
     'service_account': ?serviceAccount?.encodeAs('email').toTfJson(),
-    'staging_bucket': ?stagingBucket?.toTfJson(),
+    'staging_bucket': ?stagingBucket?.encodeAs('name').toTfJson(),
     'subnetwork_uri': ?subnetworkUri?.encodeAs('id').toTfJson(),
     'ttl': ?ttl?.toTfJson(),
     'authentication_config': ?authenticationConfig?.encode(),
@@ -128,14 +132,14 @@ final class DataprocSessionTemplatePeripheralsConfig {
     this.sparkHistoryServerConfig,
   });
 
-  final TfArg<String>? metastoreService;
+  final RefTo<GoogleDataprocMetastoreService>? metastoreService;
 
   final DataprocSessionTemplateSparkHistoryServerConfig?
   sparkHistoryServerConfig;
 
   @internal
   Map<String, Object?> encode() => {
-    'metastore_service': ?metastoreService?.toTfJson(),
+    'metastore_service': ?metastoreService?.encodeAs('name').toTfJson(),
     'spark_history_server_config': ?sparkHistoryServerConfig?.encode(),
   };
 }
@@ -146,11 +150,11 @@ final class DataprocSessionTemplatePeripheralsConfig {
 final class DataprocSessionTemplateSparkHistoryServerConfig {
   const DataprocSessionTemplateSparkHistoryServerConfig({this.dataprocCluster});
 
-  final TfArg<String>? dataprocCluster;
+  final RefTo<GoogleDataprocCluster>? dataprocCluster;
 
   @internal
   Map<String, Object?> encode() => {
-    'dataproc_cluster': ?dataprocCluster?.toTfJson(),
+    'dataproc_cluster': ?dataprocCluster?.encodeAs('id').toTfJson(),
   };
 }
 

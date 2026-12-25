@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../tags/google_tags_tag_key.dart' show GoogleTagsTagKey;
+
 /// Sensitive field paths for `google_resource_manager_boundary_config`.
 const Set<String> _googleResourceManagerBoundaryConfigSensitive = <String>{};
 
@@ -28,7 +30,7 @@ final class GoogleResourceManagerBoundaryConfig extends Resource {
     super.localName, {
     TfArg<String>? deletionPolicy,
     required TfArg<String> parent,
-    required TfArg<String> tagKey,
+    required RefTo<GoogleTagsTagKey> tagKey,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -38,7 +40,7 @@ final class GoogleResourceManagerBoundaryConfig extends Resource {
          argMap: {
            'deletion_policy': ?deletionPolicy,
            'parent': parent,
-           'tag_key': tagKey,
+           'tag_key': tagKey.encodeAs('namespaced_name'),
          },
        );
 

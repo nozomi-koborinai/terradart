@@ -6,6 +6,8 @@ import 'package:terradart_core/terradart_core.dart';
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
+import '../service_networking/google_vpc_access_connector.dart'
+    show GoogleVpcAccessConnector;
 
 /// Sensitive field paths for `google_app_engine_standard_app_version`.
 const Set<String> _googleAppEngineStandardAppVersionSensitive = <String>{};
@@ -949,12 +951,12 @@ final class AppEngineStandardAppVersionVpcAccessConnector {
 
   final AppEngineStandardAppVersionEgressSetting? egressSetting;
 
-  final TfArg<String> name;
+  final RefTo<GoogleVpcAccessConnector> name;
 
   @internal
   Map<String, Object?> encode() => {
     'egress_setting': ?egressSetting?.toTfJson(),
-    'name': name.toTfJson(),
+    'name': name.encodeAs('id').toTfJson(),
   };
 }
 

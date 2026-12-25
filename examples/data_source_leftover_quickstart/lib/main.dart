@@ -51,7 +51,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleAccessContextManagerAccessPolicyIamPolicy(
         'access_context_manager_access_policy_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -79,7 +79,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleAgentIdentityAuthProviderIamPolicy(
         'agent_identity_auth_provider_iam_policy',
-        authProviderId: TfArg.literal(leftover),
+        authProviderId: RefTo.literal(leftover),
       ),
     );
 
@@ -114,7 +114,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleAlloydbInstance(
         'alloydb_instance',
-        clusterId: TfArg.literal(leftover),
+        clusterId: RefTo.literal(leftover),
         instanceId: TfArg.literal(leftover),
       ),
     );
@@ -131,7 +131,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleApigeeEnvironmentIamPolicy(
         'apigee_environment_iam_policy',
-        envId: TfArg.literal(leftover),
+        envId: RefTo.literal(leftover),
         orgId: TfArg.literal(leftover),
       ),
     );
@@ -291,7 +291,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleArtifactRegistryRepositoryIamPolicy(
         'artifact_registry_repository_iam_policy',
-        repository: TfArg.literal(leftover),
+        repository: RefTo.literal(leftover),
       ),
     );
 
@@ -336,7 +336,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleBackupDrBackup(
         'backup_dr_backup',
-        backupVaultId: TfArg.literal(leftover),
+        backupVaultId: RefTo.literal(leftover),
         dataSourceId: TfArg.literal(leftover),
         location: TfArg.literal(leftover),
         project: TfArg.literal(projectId),
@@ -377,7 +377,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleBackupDrDataSource(
         'backup_dr_data_source',
-        backupVaultId: TfArg.literal(leftover),
+        backupVaultId: RefTo.literal(leftover),
         dataSourceId: TfArg.literal(leftover),
         location: TfArg.literal(leftover),
       ),
@@ -423,22 +423,22 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleBeyondcorpSecurityGatewayApplicationIamPolicy(
         'beyondcorp_security_gateway_application_iam_poli',
-        applicationId: TfArg.literal(leftover),
-        securityGatewayId: TfArg.literal(leftover),
+        applicationId: RefTo.literal(leftover),
+        securityGatewayId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleBeyondcorpSecurityGatewayIamPolicy(
         'beyondcorp_security_gateway_iam_policy',
-        securityGatewayId: TfArg.literal(leftover),
+        securityGatewayId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleBiglakeHiveCatalogIamPolicy(
         'biglake_hive_catalog_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -446,7 +446,7 @@ final class DataSourceLeftoverStack extends Stack {
       DataGoogleBiglakeHiveDatabaseIamPolicy(
         'biglake_hive_database_iam_policy',
         catalog: TfArg.literal(leftover),
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -455,30 +455,30 @@ final class DataSourceLeftoverStack extends Stack {
         'biglake_hive_table_iam_policy',
         catalog: TfArg.literal(leftover),
         database: TfArg.literal(leftover),
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleBiglakeIcebergCatalogIamPolicy(
         'biglake_iceberg_catalog_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleBiglakeIcebergNamespaceIamPolicy(
         'biglake_iceberg_namespace_iam_policy',
-        catalog: TfArg.literal(leftover),
-        namespaceId: TfArg.literal(leftover),
+        catalog: RefTo.literal(leftover),
+        namespaceId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleBiglakeIcebergTableIamPolicy(
         'biglake_iceberg_table_iam_policy',
-        catalog: TfArg.literal(leftover),
-        name: TfArg.literal(leftover),
+        catalog: RefTo.literal(leftover),
+        name: RefTo.literal(leftover),
         namespace: TfArg.literal(leftover),
       ),
     );
@@ -486,36 +486,36 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleBigqueryAnalyticsHubDataExchangeIamPolicy(
         'bigquery_analytics_hub_data_exchange_iam_policy',
-        dataExchangeId: TfArg.literal(leftover),
+        dataExchangeId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleBigqueryAnalyticsHubListingIamPolicy(
         'bigquery_analytics_hub_listing_iam_policy',
-        dataExchangeId: TfArg.literal(leftover),
-        listingId: TfArg.literal(leftover),
+        dataExchangeId: RefTo.literal(leftover),
+        listingId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleBigqueryConnectionIamPolicy(
         'bigquery_connection_iam_policy',
-        connectionId: TfArg.literal(leftover),
+        connectionId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleBigqueryDatapolicyDataPolicyIamPolicy(
         'bigquery_datapolicy_data_policy_iam_policy',
-        dataPolicyId: TfArg.literal(leftover),
+        dataPolicyId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleBigqueryDatapolicyv2DataPolicyIamPolicy(
         'bigquery_datapolicyv2_data_policy_iam_policy',
-        dataPolicyId: TfArg.literal(leftover),
+        dataPolicyId: RefTo.literal(leftover),
       ),
     );
 
@@ -545,7 +545,7 @@ final class DataSourceLeftoverStack extends Stack {
       DataGoogleBigqueryRoutineIamPolicy(
         'bigquery_routine_iam_policy',
         datasetId: RefTo.literal(leftover),
-        routineId: TfArg.literal(leftover),
+        routineId: RefTo.literal(leftover),
       ),
     );
 
@@ -561,7 +561,7 @@ final class DataSourceLeftoverStack extends Stack {
       DataGoogleBigqueryTableIamPolicy(
         'bigquery_table_iam_policy',
         datasetId: RefTo.literal(leftover),
-        tableId: TfArg.literal(leftover),
+        tableId: RefTo.literal(leftover),
       ),
     );
 
@@ -575,15 +575,15 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleBigtableInstanceIamPolicy(
         'bigtable_instance_iam_policy',
-        instance: TfArg.literal(leftover),
+        instance: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleBigtableTableIamPolicy(
         'bigtable_table_iam_policy',
-        instanceName: TfArg.literal(leftover),
-        table: TfArg.literal(leftover),
+        instanceName: RefTo.literal(leftover),
+        table: RefTo.literal(leftover),
       ),
     );
 
@@ -599,7 +599,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleBinaryAuthorizationAttestorIamPolicy(
         'binary_authorization_attestor_iam_policy',
-        attestor: TfArg.literal(leftover),
+        attestor: RefTo.literal(leftover),
       ),
     );
 
@@ -652,7 +652,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleCloudIdentityGroupTransitiveMemberships(
         'cloud_identity_group_transitive_memberships',
-        group: TfArg.literal(leftover),
+        group: RefTo.literal(leftover),
       ),
     );
 
@@ -702,14 +702,14 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleCloudRunServiceIamPolicy(
         'cloud_run_service_iam_policy',
-        service: TfArg.literal(leftover),
+        service: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleCloudRunV2InstanceIamPolicy(
         'cloud_run_v2_instance_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -723,7 +723,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleCloudRunV2JobIamPolicy(
         'cloud_run_v2_job_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -737,7 +737,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleCloudRunV2ServiceIamPolicy(
         'cloud_run_v2_service_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -751,14 +751,14 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleCloudRunV2WorkerPoolIamPolicy(
         'cloud_run_v2_worker_pool_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleCloudTasksQueueIamPolicy(
         'cloud_tasks_queue_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -781,28 +781,28 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleCloudbuildv2ConnectionIamPolicy(
         'cloudbuildv2_connection_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleClouddeployCustomTargetTypeIamPolicy(
         'clouddeploy_custom_target_type_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleClouddeployDeliveryPipelineIamPolicy(
         'clouddeploy_delivery_pipeline_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleClouddeployTargetIamPolicy(
         'clouddeploy_target_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -817,7 +817,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleCloudfunctions2FunctionIamPolicy(
         'cloudfunctions2_function_iam_policy',
-        cloudFunction: TfArg.literal(leftover),
+        cloudFunction: RefTo.literal(leftover),
       ),
     );
 
@@ -831,14 +831,14 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleCloudfunctionsFunctionIamPolicy(
         'cloudfunctions_function_iam_policy',
-        cloudFunction: TfArg.literal(leftover),
+        cloudFunction: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleColabRuntimeTemplateIamPolicy(
         'colab_runtime_template_iam_policy',
-        runtimeTemplate: TfArg.literal(leftover),
+        runtimeTemplate: RefTo.literal(leftover),
       ),
     );
 
@@ -854,7 +854,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleComposerUserWorkloadsConfigMap(
         'composer_user_workloads_config_map',
-        environment: TfArg.literal(leftover),
+        environment: RefTo.literal(leftover),
         name: TfArg.literal(leftover),
       ),
     );
@@ -862,7 +862,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleComposerUserWorkloadsSecret(
         'composer_user_workloads_secret',
-        environment: TfArg.literal(leftover),
+        environment: RefTo.literal(leftover),
         name: TfArg.literal(leftover),
       ),
     );
@@ -899,14 +899,14 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleComputeDiskIamPolicy(
         'compute_disk_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleComputeFirewallPolicyIamPolicy(
         'compute_firewall_policy_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -952,7 +952,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleComputeImageIamPolicy(
         'compute_image_iam_policy',
-        image: TfArg.literal(leftover),
+        image: RefTo.literal(leftover),
       ),
     );
 
@@ -971,21 +971,21 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleComputeInstanceGuestAttributes(
         'compute_instance_guest_attributes',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleComputeInstanceIamPolicy(
         'compute_instance_iam_policy',
-        instanceName: TfArg.literal(leftover),
+        instanceName: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleComputeInstanceSerialPort(
         'compute_instance_serial_port',
-        instance: TfArg.literal(leftover),
+        instance: RefTo.literal(leftover),
         port: TfArg.literal(1),
       ),
     );
@@ -1000,14 +1000,14 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleComputeInstanceTemplateIamPolicy(
         'compute_instance_template_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleComputeInstantSnapshotIamPolicy(
         'compute_instant_snapshot_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -1047,7 +1047,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleComputeNetworkFirewallPolicyIamPolicy(
         'compute_network_firewall_policy_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -1080,7 +1080,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleComputeRegionDiskIamPolicy(
         'compute_region_disk_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -1102,7 +1102,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleComputeRegionInstantSnapshotIamPolicy(
         'compute_region_instant_snapshot_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -1115,7 +1115,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleComputeRegionNetworkFirewallPolicyIamPolicy(
         'compute_region_network_firewall_policy_iam_polic',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -1168,7 +1168,7 @@ final class DataSourceLeftoverStack extends Stack {
       DataGoogleComputeReservationBlock(
         'compute_reservation_block',
         name: TfArg.literal(leftover),
-        reservation: TfArg.literal(leftover),
+        reservation: RefTo.literal(leftover),
       ),
     );
 
@@ -1176,7 +1176,7 @@ final class DataSourceLeftoverStack extends Stack {
       DataGoogleComputeReservationSubBlock(
         'compute_reservation_sub_block',
         name: TfArg.literal(leftover),
-        reservation: TfArg.literal(leftover),
+        reservation: RefTo.literal(leftover),
         reservationBlock: TfArg.literal(leftover),
       ),
     );
@@ -1200,14 +1200,14 @@ final class DataSourceLeftoverStack extends Stack {
       DataGoogleComputeRouterNat(
         'compute_router_nat',
         name: TfArg.literal(leftover),
-        router: TfArg.literal(leftover),
+        router: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleComputeRouterStatus(
         'compute_router_status',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -1234,7 +1234,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleComputeSnapshotIamPolicy(
         'compute_snapshot_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -1263,7 +1263,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleComputeStoragePoolIamPolicy(
         'compute_storage_pool_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -1312,7 +1312,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleContainerAnalysisNoteIamPolicy(
         'container_analysis_note_iam_policy',
-        note: TfArg.literal(leftover),
+        note: RefTo.literal(leftover),
       ),
     );
 
@@ -1359,21 +1359,21 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleDataCatalogEntryGroupIamPolicy(
         'data_catalog_entry_group_iam_policy',
-        entryGroup: TfArg.literal(leftover),
+        entryGroup: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleDataCatalogPolicyTagIamPolicy(
         'data_catalog_policy_tag_iam_policy',
-        policyTag: TfArg.literal(leftover),
+        policyTag: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleDataCatalogTagTemplateIamPolicy(
         'data_catalog_tag_template_iam_policy',
-        tagTemplate: TfArg.literal(leftover),
+        tagTemplate: RefTo.literal(leftover),
       ),
     );
 
@@ -1388,14 +1388,14 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleDataCatalogTaxonomyIamPolicy(
         'data_catalog_taxonomy_iam_policy',
-        taxonomy: TfArg.literal(leftover),
+        taxonomy: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleDataFusionInstanceIamPolicy(
         'data_fusion_instance_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -1410,21 +1410,21 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleDataformRepositoryIamPolicy(
         'dataform_repository_iam_policy',
-        repository: TfArg.literal(leftover),
+        repository: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleDataplexAspectTypeIamPolicy(
         'dataplex_aspect_type_iam_policy',
-        aspectTypeId: TfArg.literal(leftover),
+        aspectTypeId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleDataplexAssetIamPolicy(
         'dataplex_asset_iam_policy',
-        asset: TfArg.literal(leftover),
+        asset: RefTo.literal(leftover),
         dataplexZone: TfArg.literal(leftover),
         lake: TfArg.literal(leftover),
       ),
@@ -1433,49 +1433,49 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleDataplexDataProductIamPolicy(
         'dataplex_data_product_iam_policy',
-        dataProductId: TfArg.literal(leftover),
+        dataProductId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleDataplexDataQualityRules(
         'dataplex_data_quality_rules',
-        dataScanId: TfArg.literal(leftover),
+        dataScanId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleDataplexDatascanIamPolicy(
         'dataplex_datascan_iam_policy',
-        dataScanId: TfArg.literal(leftover),
+        dataScanId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleDataplexEntryGroupIamPolicy(
         'dataplex_entry_group_iam_policy',
-        entryGroupId: TfArg.literal(leftover),
+        entryGroupId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleDataplexEntryTypeIamPolicy(
         'dataplex_entry_type_iam_policy',
-        entryTypeId: TfArg.literal(leftover),
+        entryTypeId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleDataplexGlossaryIamPolicy(
         'dataplex_glossary_iam_policy',
-        glossaryId: TfArg.literal(leftover),
+        glossaryId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleDataplexLakeIamPolicy(
         'dataplex_lake_iam_policy',
-        lake: TfArg.literal(leftover),
+        lake: RefTo.literal(leftover),
       ),
     );
 
@@ -1483,14 +1483,14 @@ final class DataSourceLeftoverStack extends Stack {
       DataGoogleDataplexTaskIamPolicy(
         'dataplex_task_iam_policy',
         lake: TfArg.literal(leftover),
-        taskId: TfArg.literal(leftover),
+        taskId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleDataplexZoneIamPolicy(
         'dataplex_zone_iam_policy',
-        dataplexZone: TfArg.literal(leftover),
+        dataplexZone: RefTo.literal(leftover),
         lake: TfArg.literal(leftover),
       ),
     );
@@ -1498,14 +1498,14 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleDataprocAutoscalingPolicyIamPolicy(
         'dataproc_autoscaling_policy_iam_policy',
-        policyId: TfArg.literal(leftover),
+        policyId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleDataprocClusterIamPolicy(
         'dataproc_cluster_iam_policy',
-        cluster: TfArg.literal(leftover),
+        cluster: RefTo.literal(leftover),
       ),
     );
 
@@ -1520,14 +1520,14 @@ final class DataSourceLeftoverStack extends Stack {
       DataGoogleDataprocMetastoreDatabaseIamPolicy(
         'dataproc_metastore_database_iam_policy',
         database: TfArg.literal(leftover),
-        serviceId: TfArg.literal(leftover),
+        serviceId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleDataprocMetastoreFederationIamPolicy(
         'dataproc_metastore_federation_iam_policy',
-        federationId: TfArg.literal(leftover),
+        federationId: RefTo.literal(leftover),
       ),
     );
 
@@ -1542,7 +1542,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleDataprocMetastoreServiceIamPolicy(
         'dataproc_metastore_service_iam_policy',
-        serviceId: TfArg.literal(leftover),
+        serviceId: RefTo.literal(leftover),
       ),
     );
 
@@ -1550,7 +1550,7 @@ final class DataSourceLeftoverStack extends Stack {
       DataGoogleDataprocMetastoreTableIamPolicy(
         'dataproc_metastore_table_iam_policy',
         databaseId: TfArg.literal(leftover),
-        serviceId: TfArg.literal(leftover),
+        serviceId: RefTo.literal(leftover),
         table: TfArg.literal(leftover),
       ),
     );
@@ -1565,7 +1565,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleDesignCenterSpaceIamPolicy(
         'design_center_space_iam_policy',
-        spaceId: TfArg.literal(leftover),
+        spaceId: RefTo.literal(leftover),
       ),
     );
 
@@ -1581,8 +1581,8 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleDiscoveryEngineSearchEngineIamPolicy(
         'discovery_engine_search_engine_iam_policy',
-        collectionId: TfArg.literal(leftover),
-        engineId: TfArg.literal(leftover),
+        collectionId: RefTo.literal(leftover),
+        engineId: RefTo.literal(leftover),
       ),
     );
 
@@ -1598,7 +1598,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleDnsManagedZoneIamPolicy(
         'dns_managed_zone_iam_policy',
-        managedZone: TfArg.literal(leftover),
+        managedZone: RefTo.literal(leftover),
       ),
     );
 
@@ -1624,21 +1624,21 @@ final class DataSourceLeftoverStack extends Stack {
       DataGoogleEndpointsServiceConsumersIamPolicy(
         'endpoints_service_consumers_iam_policy',
         consumerProject: TfArg.literal(leftover),
-        serviceName: TfArg.literal(leftover),
+        serviceName: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleEndpointsServiceIamPolicy(
         'endpoints_service_iam_policy',
-        serviceName: TfArg.literal(leftover),
+        serviceName: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleEventarcPipelineIamPolicy(
         'eventarc_pipeline_iam_policy',
-        pipelineId: TfArg.literal(leftover),
+        pipelineId: RefTo.literal(leftover),
       ),
     );
 
@@ -1680,7 +1680,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleGeminiDataAnalyticsDataAgentIamPolicy(
         'gemini_data_analytics_data_agent_iam_policy',
-        dataAgentId: TfArg.literal(leftover),
+        dataAgentId: RefTo.literal(leftover),
       ),
     );
 
@@ -1695,14 +1695,14 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleGkeBackupBackupPlanIamPolicy(
         'gke_backup_backup_plan_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleGkeBackupRestorePlanIamPolicy(
         'gke_backup_restore_plan_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -1717,7 +1717,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleGkeHubFeatureIamPolicy(
         'gke_hub_feature_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -1734,57 +1734,57 @@ final class DataSourceLeftoverStack extends Stack {
         'gke_hub_membership_binding',
         location: TfArg.literal(leftover),
         membershipBindingId: TfArg.literal(leftover),
-        membershipId: TfArg.literal(leftover),
+        membershipId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleGkeHubMembershipIamPolicy(
         'gke_hub_membership_iam_policy',
-        membershipId: TfArg.literal(leftover),
+        membershipId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleGkeHubScopeIamPolicy(
         'gke_hub_scope_iam_policy',
-        scopeId: TfArg.literal(leftover),
+        scopeId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleHealthcareConsentStoreIamPolicy(
         'healthcare_consent_store_iam_policy',
-        consentStoreId: TfArg.literal(leftover),
-        dataset: TfArg.literal(leftover),
+        consentStoreId: RefTo.literal(leftover),
+        dataset: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleHealthcareDatasetIamPolicy(
         'healthcare_dataset_iam_policy',
-        datasetId: TfArg.literal(leftover),
+        datasetId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleHealthcareDicomStoreIamPolicy(
         'healthcare_dicom_store_iam_policy',
-        dicomStoreId: TfArg.literal(leftover),
+        dicomStoreId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleHealthcareFhirStoreIamPolicy(
         'healthcare_fhir_store_iam_policy',
-        fhirStoreId: TfArg.literal(leftover),
+        fhirStoreId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleHealthcareHl7V2StoreIamPolicy(
         'healthcare_hl7_v2_store_iam_policy',
-        hl7V2StoreId: TfArg.literal(leftover),
+        hl7V2StoreId: RefTo.literal(leftover),
       ),
     );
 
@@ -1802,7 +1802,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleIamWorkforcePoolIamPolicy(
         'iam_workforce_pool_iam_policy',
-        workforcePoolId: TfArg.literal(leftover),
+        workforcePoolId: RefTo.literal(leftover),
       ),
     );
 
@@ -1816,7 +1816,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleIamWorkloadIdentityPoolIamPolicy(
         'iam_workload_identity_pool_iam_policy',
-        workloadIdentityPoolId: TfArg.literal(leftover),
+        workloadIdentityPoolId: RefTo.literal(leftover),
       ),
     );
 
@@ -1899,7 +1899,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleIapTunnelDestGroupIamPolicy(
         'iap_tunnel_dest_group_iam_policy',
-        destGroup: TfArg.literal(leftover),
+        destGroup: RefTo.literal(leftover),
       ),
     );
 
@@ -1908,14 +1908,14 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleIapTunnelInstanceIamPolicy(
         'iap_tunnel_instance_iam_policy',
-        instance: TfArg.literal(leftover),
+        instance: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleIapWebBackendServiceIamPolicy(
         'iap_web_backend_service_iam_policy',
-        webBackendService: TfArg.literal(leftover),
+        webBackendService: RefTo.literal(leftover),
       ),
     );
 
@@ -1929,7 +1929,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleIapWebForwardingRuleServiceIamPolicy(
         'iap_web_forwarding_rule_service_iam_policy',
-        forwardingRuleServiceName: TfArg.literal(leftover),
+        forwardingRuleServiceName: RefTo.literal(leftover),
       ),
     );
 
@@ -1938,21 +1938,21 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleIapWebRegionBackendServiceIamPolicy(
         'iap_web_region_backend_service_iam_policy',
-        webRegionBackendService: TfArg.literal(leftover),
+        webRegionBackendService: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleIapWebRegionForwardingRuleServiceIamPolicy(
         'iap_web_region_forwarding_rule_service_iam_polic',
-        forwardingRuleRegionServiceName: TfArg.literal(leftover),
+        forwardingRuleRegionServiceName: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleIapWebTypeAppEngineIamPolicy(
         'iap_web_type_app_engine_iam_policy',
-        appId: TfArg.literal(leftover),
+        appId: RefTo.literal(leftover),
       ),
     );
 
@@ -1978,7 +1978,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleKmsCryptoKeyIamPolicy(
         'kms_crypto_key_iam_policy',
-        cryptoKeyId: TfArg.literal(leftover),
+        cryptoKeyId: RefTo.literal(leftover),
       ),
     );
 
@@ -2013,7 +2013,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleKmsEkmConnectionIamPolicy(
         'kms_ekm_connection_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -2044,7 +2044,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleKmsKeyRingIamPolicy(
         'kms_key_ring_iam_policy',
-        keyRingId: TfArg.literal(leftover),
+        keyRingId: RefTo.literal(leftover),
       ),
     );
 
@@ -2064,7 +2064,7 @@ final class DataSourceLeftoverStack extends Stack {
       DataGoogleKmsSecretAsymmetric(
         'kms_secret_asymmetric',
         ciphertext: TfArg.literal('dGVycmFkYXJ0'),
-        cryptoKeyVersion: TfArg.literal(kmsVersion),
+        cryptoKeyVersion: RefTo.literal(kmsVersion),
       ),
     );
 
@@ -2097,7 +2097,7 @@ final class DataSourceLeftoverStack extends Stack {
       DataGoogleLoggingLogViewIamPolicy(
         'logging_log_view_iam_policy',
         bucket: TfArg.literal(leftover),
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
         parent: TfArg.literal(leftover),
       ),
     );
@@ -2201,14 +2201,14 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleNetworkConnectivityHubIamPolicy(
         'network_connectivity_hub_iam_policy',
-        hub: TfArg.literal(leftover),
+        hub: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleNetworkManagementConnectivityTestRun(
         'network_management_connectivity_test_run',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -2221,7 +2221,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleNetworkSecurityAddressGroupIamPolicy(
         'network_security_address_group_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -2320,7 +2320,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleOracleDatabaseDbServers(
         'oracle_database_db_servers',
-        cloudExadataInfrastructure: TfArg.literal(leftover),
+        cloudExadataInfrastructure: RefTo.literal(leftover),
         location: TfArg.literal(leftover),
       ),
     );
@@ -2424,7 +2424,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleParameterManagerParameterVersion(
         'parameter_manager_parameter_version',
-        parameter: TfArg.literal(leftover),
+        parameter: RefTo.literal(leftover),
         parameterVersionId: TfArg.literal(leftover),
       ),
     );
@@ -2432,8 +2432,8 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleParameterManagerParameterVersionRender(
         'parameter_manager_parameter_version_render',
-        parameter: TfArg.literal(leftover),
-        parameterVersionId: TfArg.literal(leftover),
+        parameter: RefTo.literal(leftover),
+        parameterVersionId: RefTo.literal(leftover),
       ),
     );
 
@@ -2450,7 +2450,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleParameterManagerRegionalParameterVersion(
         'parameter_manager_regional_parameter_version',
-        parameter: TfArg.literal(leftover),
+        parameter: RefTo.literal(leftover),
         parameterVersionId: TfArg.literal(leftover),
       ),
     );
@@ -2458,8 +2458,8 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleParameterManagerRegionalParameterVersionRender(
         'parameter_manager_regional_parameter_version_ren',
-        parameter: TfArg.literal(leftover),
-        parameterVersionId: TfArg.literal(leftover),
+        parameter: RefTo.literal(leftover),
+        parameterVersionId: RefTo.literal(leftover),
       ),
     );
 
@@ -2473,7 +2473,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGooglePrivatecaCaPoolIamPolicy(
         'privateca_ca_pool_iam_policy',
-        caPool: TfArg.literal(leftover),
+        caPool: RefTo.literal(leftover),
       ),
     );
 
@@ -2486,7 +2486,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGooglePrivatecaCertificateTemplateIamPolicy(
         'privateca_certificate_template_iam_policy',
-        certificateTemplate: TfArg.literal(leftover),
+        certificateTemplate: RefTo.literal(leftover),
       ),
     );
 
@@ -2536,7 +2536,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGooglePubsubSchemaIamPolicy(
         'pubsub_schema_iam_policy',
-        schema: TfArg.literal(leftover),
+        schema: RefTo.literal(leftover),
       ),
     );
 
@@ -2550,7 +2550,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGooglePubsubSubscriptionIamPolicy(
         'pubsub_subscription_iam_policy',
-        subscription: TfArg.literal(leftover),
+        subscription: RefTo.literal(leftover),
       ),
     );
 
@@ -2575,7 +2575,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleRedisClusterTokenAuthUser(
         'redis_cluster_token_auth_user',
-        cluster: TfArg.literal(leftover),
+        cluster: RefTo.literal(leftover),
         userId: TfArg.literal(leftover),
       ),
     );
@@ -2588,7 +2588,7 @@ final class DataSourceLeftoverStack extends Stack {
       DataGoogleSccSourceIamPolicy(
         'scc_source_iam_policy',
         organization: TfArg.literal(leftover),
-        source: TfArg.literal(leftover),
+        source: RefTo.literal(leftover),
       ),
     );
 
@@ -2596,7 +2596,7 @@ final class DataSourceLeftoverStack extends Stack {
       DataGoogleSccV2OrganizationSourceIamPolicy(
         'scc_v2_organization_source_iam_policy',
         organization: TfArg.literal(leftover),
-        source: TfArg.literal(leftover),
+        source: RefTo.literal(leftover),
       ),
     );
 
@@ -2611,14 +2611,14 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleSecretManagerRegionalSecretIamPolicy(
         'secret_manager_regional_secret_iam_policy',
-        secretId: TfArg.literal(leftover),
+        secretId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleSecretManagerRegionalSecretVersion(
         'secret_manager_regional_secret_version',
-        secret: TfArg.literal(leftover),
+        secret: RefTo.literal(leftover),
       ),
     );
 
@@ -2646,7 +2646,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleSecretManagerSecretIamPolicy(
         'secret_manager_secret_iam_policy',
-        secretId: TfArg.literal(leftover),
+        secretId: RefTo.literal(leftover),
       ),
     );
 
@@ -2660,7 +2660,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleSecretManagerSecretVersionAccess(
         'secret_manager_secret_version_access',
-        secret: TfArg.literal(leftover),
+        secret: RefTo.literal(leftover),
       ),
     );
 
@@ -2669,14 +2669,14 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleSecureSourceManagerInstanceIamPolicy(
         'secure_source_manager_instance_iam_policy',
-        instanceId: TfArg.literal(leftover),
+        instanceId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleSecureSourceManagerRepositoryIamPolicy(
         'secure_source_manager_repository_iam_policy',
-        repositoryId: TfArg.literal(leftover),
+        repositoryId: RefTo.literal(leftover),
       ),
     );
 
@@ -2729,14 +2729,14 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleServiceDirectoryNamespaceIamPolicy(
         'service_directory_namespace_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleServiceDirectoryServiceIamPolicy(
         'service_directory_service_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -2769,14 +2769,14 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleSourcerepoRepositoryIamPolicy(
         'sourcerepo_repository_iam_policy',
-        repository: TfArg.literal(leftover),
+        repository: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleSpannerDatabase(
         'spanner_database',
-        instance: TfArg.literal(leftover),
+        instance: RefTo.literal(leftover),
         name: TfArg.literal(leftover),
       ),
     );
@@ -2784,8 +2784,8 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleSpannerDatabaseIamPolicy(
         'spanner_database_iam_policy',
-        database: TfArg.literal(leftover),
-        instance: TfArg.literal(leftover),
+        database: RefTo.literal(leftover),
+        instance: RefTo.literal(leftover),
       ),
     );
 
@@ -2799,7 +2799,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleSpannerInstanceIamPolicy(
         'spanner_instance_iam_policy',
-        instance: TfArg.literal(leftover),
+        instance: RefTo.literal(leftover),
       ),
     );
 
@@ -2864,7 +2864,7 @@ final class DataSourceLeftoverStack extends Stack {
       DataGoogleStorageBucketObjectContent(
         'storage_bucket_object_content',
         bucket: RefTo.literal(leftover),
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
@@ -2965,7 +2965,7 @@ final class DataSourceLeftoverStack extends Stack {
       DataGoogleStorageManagedFolderIamPolicy(
         'storage_managed_folder_iam_policy',
         bucket: RefTo.literal(leftover),
-        managedFolder: TfArg.literal('terradart-leftover/'),
+        managedFolder: RefTo.literal('terradart-leftover/'),
       ),
     );
 
@@ -2973,7 +2973,7 @@ final class DataSourceLeftoverStack extends Stack {
       DataGoogleStorageObjectSignedUrl(
         'storage_object_signed_url',
         bucket: RefTo.literal(leftover),
-        path: TfArg.literal(leftover),
+        path: RefTo.literal(leftover),
       ),
     );
 
@@ -2998,7 +2998,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleTagsTagKeyIamPolicy(
         'tags_tag_key_iam_policy',
-        tagKey: TfArg.literal(leftover),
+        tagKey: RefTo.literal(leftover),
       ),
     );
 
@@ -3017,7 +3017,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleTagsTagValueIamPolicy(
         'tags_tag_value_iam_policy',
-        tagValue: TfArg.literal(leftover),
+        tagValue: RefTo.literal(leftover),
       ),
     );
 
@@ -3039,14 +3039,14 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleVertexAiReasoningEngineIamPolicy(
         'vertex_ai_reasoning_engine_iam_policy',
-        reasoningEngine: TfArg.literal(leftover),
+        reasoningEngine: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleVertexAiReasoningEngineQuery(
         'vertex_ai_reasoning_engine_query',
-        reasoningEngineId: TfArg.literal(leftover),
+        reasoningEngineId: RefTo.literal(leftover),
         region: TfArg.literal(leftover),
       ),
     );
@@ -3062,7 +3062,7 @@ final class DataSourceLeftoverStack extends Stack {
       DataGoogleVmwareengineCluster(
         'vmwareengine_cluster',
         name: TfArg.literal(leftover),
-        parent: TfArg.literal(leftover),
+        parent: RefTo.literal(leftover),
       ),
     );
 
@@ -3078,7 +3078,7 @@ final class DataSourceLeftoverStack extends Stack {
       DataGoogleVmwareengineExternalAccessRule(
         'vmwareengine_external_access_rule',
         name: TfArg.literal(leftover),
-        parent: TfArg.literal(leftover),
+        parent: RefTo.literal(leftover),
       ),
     );
 
@@ -3086,7 +3086,7 @@ final class DataSourceLeftoverStack extends Stack {
       DataGoogleVmwareengineExternalAddress(
         'vmwareengine_external_address',
         name: TfArg.literal(leftover),
-        parent: TfArg.literal(leftover),
+        parent: RefTo.literal(leftover),
       ),
     );
 
@@ -3116,7 +3116,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleVmwareengineNsxCredentials(
         'vmwareengine_nsx_credentials',
-        parent: TfArg.literal(leftover),
+        parent: RefTo.literal(leftover),
       ),
     );
 
@@ -3132,21 +3132,21 @@ final class DataSourceLeftoverStack extends Stack {
       DataGoogleVmwareengineSubnet(
         'vmwareengine_subnet',
         name: TfArg.literal(leftover),
-        parent: TfArg.literal(leftover),
+        parent: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleVmwareengineUpgrades(
         'vmwareengine_upgrades',
-        parent: TfArg.literal(leftover),
+        parent: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleVmwareengineVcenterCredentials(
         'vmwareengine_vcenter_credentials',
-        parent: TfArg.literal(leftover),
+        parent: RefTo.literal(leftover),
       ),
     );
 
@@ -3160,24 +3160,24 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleWorkbenchInstanceIamPolicy(
         'workbench_instance_iam_policy',
-        name: TfArg.literal(leftover),
+        name: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleWorkstationsWorkstationConfigIamPolicy(
         'workstations_workstation_config_iam_policy',
-        workstationClusterId: TfArg.literal(leftover),
-        workstationConfigId: TfArg.literal(leftover),
+        workstationClusterId: RefTo.literal(leftover),
+        workstationConfigId: RefTo.literal(leftover),
       ),
     );
 
     add(
       DataGoogleWorkstationsWorkstationIamPolicy(
         'workstations_workstation_iam_policy',
-        workstationClusterId: TfArg.literal(leftover),
-        workstationConfigId: TfArg.literal(leftover),
-        workstationId: TfArg.literal(leftover),
+        workstationClusterId: RefTo.literal(leftover),
+        workstationConfigId: RefTo.literal(leftover),
+        workstationId: RefTo.literal(leftover),
       ),
     );
   }

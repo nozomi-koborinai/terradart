@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../biglake/google_biglake_iceberg_catalog.dart'
+    show GoogleBiglakeIcebergCatalog;
 import '../biglake/google_biglake_iceberg_catalog_iam_policy.dart';
 
 /// Sensitive field paths for `google_biglake_iceberg_catalog_iam_policy`.
@@ -14,14 +16,14 @@ const Set<String> _googleBiglakeIcebergCatalogIamPolicySensitive = <String>{};
 final class DataGoogleBiglakeIcebergCatalogIamPolicy extends Data {
   DataGoogleBiglakeIcebergCatalogIamPolicy(
     super.localName, {
-    required TfArg<String> name,
+    required RefTo<GoogleBiglakeIcebergCatalog> name,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'project': ?project},
+         argMap: {'name': name.encodeAs('name'), 'project': ?project},
        );
 
   static const String tfType = 'google_biglake_iceberg_catalog_iam_policy';

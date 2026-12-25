@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/google_network_services_multicast_domain_activation.dart'
+    show GoogleNetworkServicesMulticastDomainActivation;
+import '../network/google_network_services_multicast_group_range.dart'
+    show GoogleNetworkServicesMulticastGroupRange;
+
 /// Sensitive field paths for `google_network_services_multicast_group_range_activation`.
 const Set<String> _googleNetworkServicesMulticastGroupRangeActivationSensitive =
     <String>{};
@@ -41,8 +46,10 @@ final class GoogleNetworkServicesMulticastGroupRangeActivation
     super.localName, {
     required TfArg<String> location,
     required TfArg<String> multicastGroupRangeActivationId,
-    required TfArg<String> multicastGroupRange,
-    required TfArg<String> multicastDomainActivation,
+    required RefTo<GoogleNetworkServicesMulticastGroupRange>
+    multicastGroupRange,
+    required RefTo<GoogleNetworkServicesMulticastDomainActivation>
+    multicastDomainActivation,
     NetworkServicesMulticastGroupRangeActivationLogConfig? logConfig,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
@@ -58,8 +65,10 @@ final class GoogleNetworkServicesMulticastGroupRangeActivation
            'location': location,
            'multicast_group_range_activation_id':
                multicastGroupRangeActivationId,
-           'multicast_group_range': multicastGroupRange,
-           'multicast_domain_activation': multicastDomainActivation,
+           'multicast_group_range': multicastGroupRange.encodeAs('id'),
+           'multicast_domain_activation': multicastDomainActivation.encodeAs(
+             'id',
+           ),
            if (logConfig != null)
              'log_config': TfArg.literal(logConfig.encode()),
            'description': ?description,

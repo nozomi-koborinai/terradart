@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../backup_dr/google_backup_dr_backup_plan.dart'
+    show GoogleBackupDrBackupPlan;
+
 /// Sensitive field paths for `google_backup_dr_auto_protection_policy`.
 const Set<String> _googleBackupDrAutoProtectionPolicySensitive = <String>{};
 
@@ -15,13 +18,13 @@ final class BackupDrAutoProtectionPolicyBackupPlanDetails {
     required this.resourceType,
   });
 
-  final TfArg<String> backupPlan;
+  final RefTo<GoogleBackupDrBackupPlan> backupPlan;
 
   final TfArg<String> resourceType;
 
   @internal
   Map<String, Object?> encode() => {
-    'backup_plan': backupPlan.toTfJson(),
+    'backup_plan': backupPlan.encodeAs('name').toTfJson(),
     'resource_type': resourceType.toTfJson(),
   };
 }

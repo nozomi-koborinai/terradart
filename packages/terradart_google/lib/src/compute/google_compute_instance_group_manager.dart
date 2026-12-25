@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_resource_policy.dart'
+    show GoogleComputeResourcePolicy;
 import '../compute/google_compute_target_pool.dart'
     show GoogleComputeTargetPool;
 
@@ -616,10 +618,11 @@ class ComputeInstanceGroupManagerResourcePolicies {
   const ComputeInstanceGroupManagerResourcePolicies({this.workloadPolicy});
 
   /// Full or partial URL of the workload policy.
-  final TfArg<String>? workloadPolicy;
+  final RefTo<GoogleComputeResourcePolicy>? workloadPolicy;
 
   Map<String, Object?> toArgMap() => {
-    if (workloadPolicy != null) 'workload_policy': workloadPolicy!.toTfJson(),
+    if (workloadPolicy != null)
+      'workload_policy': workloadPolicy!.encodeAs('self_link').toTfJson(),
   };
 }
 

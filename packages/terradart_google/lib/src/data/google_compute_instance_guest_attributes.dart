@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_instance.dart' show GoogleComputeInstance;
+
 /// Sensitive field paths for `google_compute_instance_guest_attributes`.
 const Set<String> _googleComputeInstanceGuestAttributesSensitive = <String>{};
 
@@ -12,7 +14,7 @@ const Set<String> _googleComputeInstanceGuestAttributesSensitive = <String>{};
 final class DataGoogleComputeInstanceGuestAttributes extends Data {
   DataGoogleComputeInstanceGuestAttributes(
     super.localName, {
-    required TfArg<String> name,
+    required RefTo<GoogleComputeInstance> name,
     TfArg<String>? project,
     TfArg<String>? queryPath,
     TfArg<String>? region,
@@ -24,7 +26,7 @@ final class DataGoogleComputeInstanceGuestAttributes extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'name': name,
+           'name': name.encodeAs('name'),
            'project': ?project,
            'query_path': ?queryPath,
            'region': ?region,

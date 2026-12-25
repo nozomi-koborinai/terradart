@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../access_context_manager/google_access_context_manager_access_level.dart'
+    show GoogleAccessContextManagerAccessLevel;
+
 /// Sensitive field paths for `google_access_context_manager_access_levels`.
 const Set<String> _googleAccessContextManagerAccessLevelsSensitive = <String>{};
 
@@ -103,7 +106,8 @@ final class AccessContextManagerAccessLevelsConditions {
 
   final TfArg<List<String>>? regions;
 
-  final TfArg<List<String>>? requiredAccessLevels;
+  final TfArg<List<RefTo<GoogleAccessContextManagerAccessLevel>>>?
+  requiredAccessLevels;
 
   final AccessContextManagerAccessLevelsDevicePolicy? devicePolicy;
 
@@ -116,7 +120,9 @@ final class AccessContextManagerAccessLevelsConditions {
     'members': ?members?.toTfJson(),
     'negate': ?negate?.toTfJson(),
     'regions': ?regions?.toTfJson(),
-    'required_access_levels': ?requiredAccessLevels?.toTfJson(),
+    'required_access_levels': ?requiredAccessLevels
+        ?.encodeAs('name')
+        .toTfJson(),
     'device_policy': ?devicePolicy?.encode(),
     if (vpcNetworkSources != null)
       'vpc_network_sources': [for (final e in vpcNetworkSources!) e.encode()],

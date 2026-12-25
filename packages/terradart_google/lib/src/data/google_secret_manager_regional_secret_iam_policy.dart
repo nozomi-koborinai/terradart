@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../secret_manager/google_secret_manager_regional_secret.dart'
+    show GoogleSecretManagerRegionalSecret;
 import '../secret_manager/google_secret_manager_regional_secret_iam_policy.dart';
 
 /// Sensitive field paths for `google_secret_manager_regional_secret_iam_policy`.
@@ -17,7 +19,7 @@ final class DataGoogleSecretManagerRegionalSecretIamPolicy extends Data {
     super.localName, {
     TfArg<String>? location,
     TfArg<String>? project,
-    required TfArg<String> secretId,
+    required RefTo<GoogleSecretManagerRegionalSecret> secretId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -26,7 +28,7 @@ final class DataGoogleSecretManagerRegionalSecretIamPolicy extends Data {
          argMap: {
            'location': ?location,
            'project': ?project,
-           'secret_id': secretId,
+           'secret_id': secretId.encodeAs('secret_id'),
          },
        );
 

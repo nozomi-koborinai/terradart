@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../vmwareengine/google_vmwareengine_cluster.dart';
+import '../vmwareengine/google_vmwareengine_private_cloud.dart'
+    show GoogleVmwareenginePrivateCloud;
 
 /// Sensitive field paths for `google_vmwareengine_cluster`.
 const Set<String> _googleVmwareengineClusterSensitive = <String>{};
@@ -15,11 +17,14 @@ final class DataGoogleVmwareengineCluster extends Data {
   DataGoogleVmwareengineCluster(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> parent,
+    required RefTo<GoogleVmwareenginePrivateCloud> parent,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'name': name, 'parent': parent});
+  }) : super(
+         terraformType: tfType,
+         argMap: {'name': name, 'parent': parent.encodeAs('id')},
+       );
 
   static const String tfType = 'google_vmwareengine_cluster';
 

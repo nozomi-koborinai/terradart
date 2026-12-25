@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container/google_gke_hub_membership.dart'
+    show GoogleGkeHubMembership;
 import '../container/google_gke_hub_membership_iam_policy.dart';
 
 /// Sensitive field paths for `google_gke_hub_membership_iam_policy`.
@@ -15,7 +17,7 @@ final class DataGoogleGkeHubMembershipIamPolicy extends Data {
   DataGoogleGkeHubMembershipIamPolicy(
     super.localName, {
     TfArg<String>? location,
-    required TfArg<String> membershipId,
+    required RefTo<GoogleGkeHubMembership> membershipId,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
@@ -24,7 +26,7 @@ final class DataGoogleGkeHubMembershipIamPolicy extends Data {
          terraformType: tfType,
          argMap: {
            'location': ?location,
-           'membership_id': membershipId,
+           'membership_id': membershipId.encodeAs('membership_id'),
            'project': ?project,
          },
        );

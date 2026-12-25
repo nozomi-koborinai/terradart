@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vmwareengine/google_vmwareengine_private_cloud.dart'
+    show GoogleVmwareenginePrivateCloud;
+
 /// Sensitive field paths for `google_vmwareengine_nsx_credentials`.
 const Set<String> _googleVmwareengineNsxCredentialsSensitive = <String>{};
 
@@ -12,11 +15,11 @@ const Set<String> _googleVmwareengineNsxCredentialsSensitive = <String>{};
 final class DataGoogleVmwareengineNsxCredentials extends Data {
   DataGoogleVmwareengineNsxCredentials(
     super.localName, {
-    required TfArg<String> parent,
+    required RefTo<GoogleVmwareenginePrivateCloud> parent,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'parent': parent});
+  }) : super(terraformType: tfType, argMap: {'parent': parent.encodeAs('id')});
 
   static const String tfType = 'google_vmwareengine_nsx_credentials';
 

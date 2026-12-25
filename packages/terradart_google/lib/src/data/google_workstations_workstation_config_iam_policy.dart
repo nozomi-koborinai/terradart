@@ -2,6 +2,10 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../workstations/google_workstations_workstation_cluster.dart'
+    show GoogleWorkstationsWorkstationCluster;
+import '../workstations/google_workstations_workstation_config.dart'
+    show GoogleWorkstationsWorkstationConfig;
 import '../workstations/google_workstations_workstation_config_iam_policy.dart';
 
 /// Sensitive field paths for `google_workstations_workstation_config_iam_policy`.
@@ -17,8 +21,8 @@ final class DataGoogleWorkstationsWorkstationConfigIamPolicy extends Data {
     super.localName, {
     TfArg<String>? location,
     TfArg<String>? project,
-    required TfArg<String> workstationClusterId,
-    required TfArg<String> workstationConfigId,
+    required RefTo<GoogleWorkstationsWorkstationCluster> workstationClusterId,
+    required RefTo<GoogleWorkstationsWorkstationConfig> workstationConfigId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -27,8 +31,12 @@ final class DataGoogleWorkstationsWorkstationConfigIamPolicy extends Data {
          argMap: {
            'location': ?location,
            'project': ?project,
-           'workstation_cluster_id': workstationClusterId,
-           'workstation_config_id': workstationConfigId,
+           'workstation_cluster_id': workstationClusterId.encodeAs(
+             'workstation_cluster_id',
+           ),
+           'workstation_config_id': workstationConfigId.encodeAs(
+             'workstation_config_id',
+           ),
          },
        );
 

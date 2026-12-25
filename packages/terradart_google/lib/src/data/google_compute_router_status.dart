@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_router.dart' show GoogleComputeRouter;
+
 /// Sensitive field paths for `google_compute_router_status`.
 const Set<String> _googleComputeRouterStatusSensitive = <String>{};
 
@@ -12,7 +14,7 @@ const Set<String> _googleComputeRouterStatusSensitive = <String>{};
 final class DataGoogleComputeRouterStatus extends Data {
   DataGoogleComputeRouterStatus(
     super.localName, {
-    required TfArg<String> name,
+    required RefTo<GoogleComputeRouter> name,
     TfArg<String>? project,
     TfArg<String>? region,
     super.dependsOn,
@@ -20,7 +22,11 @@ final class DataGoogleComputeRouterStatus extends Data {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'project': ?project, 'region': ?region},
+         argMap: {
+           'name': name.encodeAs('name'),
+           'project': ?project,
+           'region': ?region,
+         },
        );
 
   static const String tfType = 'google_compute_router_status';

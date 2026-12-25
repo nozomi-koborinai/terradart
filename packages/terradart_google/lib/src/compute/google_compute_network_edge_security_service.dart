@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_region_security_policy.dart'
+    show GoogleComputeRegionSecurityPolicy;
+
 /// Sensitive field paths for `google_compute_network_edge_security_service`.
 const Set<String> _googleComputeNetworkEdgeSecurityServiceSensitive =
     <String>{};
@@ -32,7 +35,7 @@ final class GoogleComputeNetworkEdgeSecurityService extends Resource {
     required TfArg<String> name,
     TfArg<String>? project,
     TfArg<String>? region,
-    TfArg<String>? securityPolicy,
+    RefTo<GoogleComputeRegionSecurityPolicy>? securityPolicy,
     ComputeNetworkEdgeSecurityServiceParams? params,
     super.lifecycle,
     super.dependsOn,
@@ -46,7 +49,7 @@ final class GoogleComputeNetworkEdgeSecurityService extends Resource {
            'name': name,
            'project': ?project,
            'region': ?region,
-           'security_policy': ?securityPolicy,
+           'security_policy': ?securityPolicy?.encodeAs('self_link'),
            if (params != null) 'params': TfArg.literal(params.encode()),
          },
        );

@@ -4,6 +4,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_forwarding_rule.dart'
     show GoogleComputeForwardingRule;
+import '../compute/google_compute_region_health_source.dart'
+    show GoogleComputeRegionHealthSource;
 
 /// Sensitive field paths for `google_compute_region_composite_health_check`.
 const Set<String> _googleComputeRegionCompositeHealthCheckSensitive =
@@ -24,7 +26,7 @@ final class GoogleComputeRegionCompositeHealthCheck extends Resource {
     required TfArg<String> name,
     required TfArg<String> region,
     required RefTo<GoogleComputeForwardingRule> healthDestination,
-    TfArg<List<String>>? healthSources,
+    TfArg<List<RefTo<GoogleComputeRegionHealthSource>>>? healthSources,
     TfArg<String>? description,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
@@ -38,7 +40,7 @@ final class GoogleComputeRegionCompositeHealthCheck extends Resource {
            'name': name,
            'region': region,
            'health_destination': healthDestination.encodeAs('self_link'),
-           'health_sources': ?healthSources,
+           'health_sources': ?healthSources?.encodeAs('id'),
            'description': ?description,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,

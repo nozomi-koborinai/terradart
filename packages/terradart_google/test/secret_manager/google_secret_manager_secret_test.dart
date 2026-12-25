@@ -87,7 +87,7 @@ void main() {
         'rotated',
         secretId: const TfArg.literal('rotated'),
         replication: const .auto(SecretManagerSecretAuto()),
-        topics: [SecretManagerSecretTopics(name: notifyTopic.id)],
+        topics: [SecretManagerSecretTopics(name: notifyTopic.ref)],
         rotation: const SecretManagerSecretRotation(
           nextRotationTime: TfArgLiteral<String>('2026-06-01T00:00:00Z'),
           rotationPeriod: TfArgLiteral<String>('86400s'),

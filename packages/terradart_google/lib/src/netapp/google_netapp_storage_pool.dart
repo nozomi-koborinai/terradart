@@ -3,6 +3,9 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../netapp/google_netapp_active_directory.dart'
+    show GoogleNetappActiveDirectory;
+import '../netapp/google_netapp_kmsconfig.dart' show GoogleNetappKmsconfig;
 
 /// Sensitive field paths for `google_netapp_storage_pool`.
 const Set<String> _googleNetappStoragePoolSensitive = <String>{};
@@ -185,8 +188,8 @@ final class GoogleNetappStoragePool extends Resource {
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
     TfArg<bool>? ldapEnabled,
-    TfArg<String>? activeDirectory,
-    TfArg<String>? kmsConfig,
+    RefTo<GoogleNetappActiveDirectory>? activeDirectory,
+    RefTo<GoogleNetappKmsconfig>? kmsConfig,
     TfArg<bool>? allowAutoTiering,
     TfArg<bool>? customPerformanceEnabled,
     TfArg<String>? totalThroughputMibps,
@@ -216,8 +219,8 @@ final class GoogleNetappStoragePool extends Resource {
            'description': ?description,
            'labels': ?labels,
            'ldap_enabled': ?ldapEnabled,
-           'active_directory': ?activeDirectory,
-           'kms_config': ?kmsConfig,
+           'active_directory': ?activeDirectory?.encodeAs('id'),
+           'kms_config': ?kmsConfig?.encodeAs('id'),
            'allow_auto_tiering': ?allowAutoTiering,
            'custom_performance_enabled': ?customPerformanceEnabled,
            'total_throughput_mibps': ?totalThroughputMibps,

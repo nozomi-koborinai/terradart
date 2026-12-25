@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../ces/google_ces_agent.dart' show GoogleCesAgent;
 import '../ces/google_ces_app.dart' show GoogleCesApp;
 
 /// Sensitive field paths for `google_ces_app_root_agent_association`.
@@ -53,7 +54,7 @@ const Set<String> _googleCesAppRootAgentAssociationSensitive = <String>{};
 /// GoogleCesAppRootAgentAssociation(
 ///   'root',
 ///   appId: app.ref,
-///   agentId: agent.agentId,
+///   agentId: agent.ref,
 /// );
 /// ```
 final class GoogleCesAppRootAgentAssociation extends Resource {
@@ -61,7 +62,7 @@ final class GoogleCesAppRootAgentAssociation extends Resource {
     super.localName, {
     TfArg<String>? location,
     required RefTo<GoogleCesApp> appId,
-    required TfArg<String> agentId,
+    required RefTo<GoogleCesAgent> agentId,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -73,7 +74,7 @@ final class GoogleCesAppRootAgentAssociation extends Resource {
          argMap: {
            'location': ?(location ?? appId.alsoAs('location')),
            'app_id': appId.encodeAs('app_id'),
-           'agent_id': agentId,
+           'agent_id': agentId.encodeAs('agent_id'),
            'deletion_policy': ?deletionPolicy,
            'project': ?(project ?? appId.alsoAs('project')),
          },

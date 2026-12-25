@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/google_network_security_address_group.dart'
+    show GoogleNetworkSecurityAddressGroup;
+import '../tags/google_tags_tag_value.dart' show GoogleTagsTagValue;
+
 /// Sensitive field paths for `google_compute_network_firewall_policy_with_rules`.
 const Set<String> _googleComputeNetworkFirewallPolicyWithRulesSensitive =
     <String>{};
@@ -168,7 +172,8 @@ final class ComputeNetworkFirewallPolicyWithRulesMatch {
     this.srcSecureTag,
   });
 
-  final TfArg<List<String>>? destAddressGroups;
+  final TfArg<List<RefTo<GoogleNetworkSecurityAddressGroup>>>?
+  destAddressGroups;
 
   final TfArg<List<String>>? destFqdns;
 
@@ -178,7 +183,7 @@ final class ComputeNetworkFirewallPolicyWithRulesMatch {
 
   final TfArg<List<String>>? destThreatIntelligences;
 
-  final TfArg<List<String>>? srcAddressGroups;
+  final TfArg<List<RefTo<GoogleNetworkSecurityAddressGroup>>>? srcAddressGroups;
 
   final TfArg<List<String>>? srcFqdns;
 
@@ -194,12 +199,12 @@ final class ComputeNetworkFirewallPolicyWithRulesMatch {
 
   @internal
   Map<String, Object?> encode() => {
-    'dest_address_groups': ?destAddressGroups?.toTfJson(),
+    'dest_address_groups': ?destAddressGroups?.encodeAs('id').toTfJson(),
     'dest_fqdns': ?destFqdns?.toTfJson(),
     'dest_ip_ranges': ?destIpRanges?.toTfJson(),
     'dest_region_codes': ?destRegionCodes?.toTfJson(),
     'dest_threat_intelligences': ?destThreatIntelligences?.toTfJson(),
-    'src_address_groups': ?srcAddressGroups?.toTfJson(),
+    'src_address_groups': ?srcAddressGroups?.encodeAs('id').toTfJson(),
     'src_fqdns': ?srcFqdns?.toTfJson(),
     'src_ip_ranges': ?srcIpRanges?.toTfJson(),
     'src_region_codes': ?srcRegionCodes?.toTfJson(),
@@ -236,10 +241,10 @@ final class ComputeNetworkFirewallPolicyWithRulesLayer4Config {
 final class ComputeNetworkFirewallPolicyWithRulesSrcSecureTag {
   const ComputeNetworkFirewallPolicyWithRulesSrcSecureTag({this.name});
 
-  final TfArg<String>? name;
+  final RefTo<GoogleTagsTagValue>? name;
 
   @internal
-  Map<String, Object?> encode() => {'name': ?name?.toTfJson()};
+  Map<String, Object?> encode() => {'name': ?name?.encodeAs('id').toTfJson()};
 }
 
 /// Typed helper for the `rule.target_secure_tag` block of
@@ -248,10 +253,10 @@ final class ComputeNetworkFirewallPolicyWithRulesSrcSecureTag {
 final class ComputeNetworkFirewallPolicyWithRulesTargetSecureTag {
   const ComputeNetworkFirewallPolicyWithRulesTargetSecureTag({this.name});
 
-  final TfArg<String>? name;
+  final RefTo<GoogleTagsTagValue>? name;
 
   @internal
-  Map<String, Object?> encode() => {'name': ?name?.toTfJson()};
+  Map<String, Object?> encode() => {'name': ?name?.encodeAs('id').toTfJson()};
 }
 
 /// Factory wrapper for `google_compute_network_firewall_policy_with_rules`.

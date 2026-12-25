@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../biglake/google_biglake_hive_database.dart'
+    show GoogleBiglakeHiveDatabase;
 import '../biglake/google_biglake_hive_database_iam_policy.dart';
 
 /// Sensitive field paths for `google_biglake_hive_database_iam_policy`.
@@ -15,14 +17,18 @@ final class DataGoogleBiglakeHiveDatabaseIamPolicy extends Data {
   DataGoogleBiglakeHiveDatabaseIamPolicy(
     super.localName, {
     required TfArg<String> catalog,
-    required TfArg<String> name,
+    required RefTo<GoogleBiglakeHiveDatabase> name,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'catalog': catalog, 'name': name, 'project': ?project},
+         argMap: {
+           'catalog': catalog,
+           'name': name.encodeAs('name'),
+           'project': ?project,
+         },
        );
 
   static const String tfType = 'google_biglake_hive_database_iam_policy';

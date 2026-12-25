@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bigquery/google_bigquery_dataset.dart' show GoogleBigqueryDataset;
+
 /// Sensitive field paths for `google_scc_v2_organization_scc_big_query_exports`.
 const Set<String> _googleSccV2OrganizationSccBigQueryExportsSensitive =
     <String>{};
@@ -24,7 +26,7 @@ final class GoogleSccV2OrganizationSccBigQueryExports extends Resource {
   GoogleSccV2OrganizationSccBigQueryExports(
     super.localName, {
     required TfArg<String> bigQueryExportId,
-    TfArg<String>? dataset,
+    RefTo<GoogleBigqueryDataset>? dataset,
     TfArg<bool>? deletionNotificationsEnabled,
     TfArg<String>? deletionPolicy,
     TfArg<String>? description,
@@ -40,7 +42,7 @@ final class GoogleSccV2OrganizationSccBigQueryExports extends Resource {
          terraformType: tfType,
          argMap: {
            'big_query_export_id': bigQueryExportId,
-           'dataset': ?dataset,
+           'dataset': ?dataset?.encodeAs('id'),
            'deletion_notifications_enabled': ?deletionNotificationsEnabled,
            'deletion_policy': ?deletionPolicy,
            'description': ?description,

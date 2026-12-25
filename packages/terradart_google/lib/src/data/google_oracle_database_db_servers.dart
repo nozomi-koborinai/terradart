@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../oracle/google_oracle_database_cloud_exadata_infrastructure.dart'
+    show GoogleOracleDatabaseCloudExadataInfrastructure;
+
 /// Sensitive field paths for `google_oracle_database_db_servers`.
 const Set<String> _googleOracleDatabaseDbServersSensitive = <String>{};
 
@@ -12,7 +15,8 @@ const Set<String> _googleOracleDatabaseDbServersSensitive = <String>{};
 final class DataGoogleOracleDatabaseDbServers extends Data {
   DataGoogleOracleDatabaseDbServers(
     super.localName, {
-    required TfArg<String> cloudExadataInfrastructure,
+    required RefTo<GoogleOracleDatabaseCloudExadataInfrastructure>
+    cloudExadataInfrastructure,
     required TfArg<String> location,
     TfArg<String>? project,
     super.dependsOn,
@@ -21,7 +25,9 @@ final class DataGoogleOracleDatabaseDbServers extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'cloud_exadata_infrastructure': cloudExadataInfrastructure,
+           'cloud_exadata_infrastructure': cloudExadataInfrastructure.encodeAs(
+             'cloud_exadata_infrastructure_id',
+           ),
            'location': location,
            'project': ?project,
          },

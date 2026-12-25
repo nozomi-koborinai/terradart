@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../access_context_manager/google_access_context_manager_access_level.dart'
+    show GoogleAccessContextManagerAccessLevel;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 
 /// Sensitive field paths for `google_access_context_manager_gcp_user_access_binding`.
@@ -141,14 +143,14 @@ final class AccessContextManagerGcpUserAccessBindingActiveSettings {
     this.sessionSettings,
   });
 
-  final TfArg<List<String>>? accessLevels;
+  final TfArg<List<RefTo<GoogleAccessContextManagerAccessLevel>>>? accessLevels;
 
   final AccessContextManagerGcpUserAccessBindingSessionSettings?
   sessionSettings;
 
   @internal
   Map<String, Object?> encode() => {
-    'access_levels': ?accessLevels?.toTfJson(),
+    'access_levels': ?accessLevels?.encodeAs('name').toTfJson(),
     'session_settings': ?sessionSettings?.encode(),
   };
 }
@@ -227,10 +229,12 @@ final class AccessContextManagerGcpUserAccessBindingDryRunSettings {
     this.accessLevels,
   });
 
-  final TfArg<List<String>>? accessLevels;
+  final TfArg<List<RefTo<GoogleAccessContextManagerAccessLevel>>>? accessLevels;
 
   @internal
-  Map<String, Object?> encode() => {'access_levels': ?accessLevels?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'access_levels': ?accessLevels?.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Typed helper for the `scoped_access_settings.scope` block of
@@ -314,14 +318,15 @@ final class AccessContextManagerGcpUserAccessBindingRestrictedProject {
 final class GoogleAccessContextManagerGcpUserAccessBinding extends Resource {
   GoogleAccessContextManagerGcpUserAccessBinding(
     super.localName, {
-    TfArg<List<String>>? accessLevels,
+    TfArg<List<RefTo<GoogleAccessContextManagerAccessLevel>>>? accessLevels,
     TfArg<String>? deletionPolicy,
     AccessContextManagerGcpUserAccessBindingSubject? subject,
     required TfArg<String> organizationId,
     List<AccessContextManagerGcpUserAccessBindingScopedAccessSettings>?
     scopedAccessSettings,
     AccessContextManagerGcpUserAccessBindingSessionSettings? sessionSettings,
-    TfArg<List<String>>? dryRunAccessLevels,
+    TfArg<List<RefTo<GoogleAccessContextManagerAccessLevel>>>?
+    dryRunAccessLevels,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -329,7 +334,7 @@ final class GoogleAccessContextManagerGcpUserAccessBinding extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'access_levels': ?accessLevels,
+           'access_levels': ?accessLevels?.encodeAs('name'),
            'deletion_policy': ?deletionPolicy,
            ...?subject?.argMap,
            'organization_id': organizationId,
@@ -339,7 +344,7 @@ final class GoogleAccessContextManagerGcpUserAccessBinding extends Resource {
              ]),
            if (sessionSettings != null)
              'session_settings': TfArg.literal(sessionSettings.encode()),
-           'dry_run_access_levels': ?dryRunAccessLevels,
+           'dry_run_access_levels': ?dryRunAccessLevels?.encodeAs('name'),
          },
        );
 

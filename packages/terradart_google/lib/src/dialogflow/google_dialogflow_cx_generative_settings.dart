@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dialogflow/google_dialogflow_cx_agent.dart'
+    show GoogleDialogflowCxAgent;
+
 /// Sensitive field paths for `google_dialogflow_cx_generative_settings`.
 const Set<String> _googleDialogflowCxGenerativeSettingsSensitive = <String>{};
 
@@ -197,7 +200,7 @@ final class GoogleDialogflowCxGenerativeSettings extends Resource {
   GoogleDialogflowCxGenerativeSettings(
     super.localName, {
     required TfArg<String> languageCode,
-    TfArg<String>? parent,
+    RefTo<GoogleDialogflowCxAgent>? parent,
     DialogflowCxGenerativeSettingsFallbackSettings? fallbackSettings,
     DialogflowCxGenerativeSettingsGenerativeSafetySettings?
     generativeSafetySettings,
@@ -212,7 +215,7 @@ final class GoogleDialogflowCxGenerativeSettings extends Resource {
          terraformType: tfType,
          argMap: {
            'language_code': languageCode,
-           'parent': ?parent,
+           'parent': ?parent?.encodeAs('id'),
            if (fallbackSettings != null)
              'fallback_settings': TfArg.literal(fallbackSettings.encode()),
            if (generativeSafetySettings != null)

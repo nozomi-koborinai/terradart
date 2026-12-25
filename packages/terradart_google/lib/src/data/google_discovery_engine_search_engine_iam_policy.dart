@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../discovery_engine/google_discovery_engine_search_engine.dart'
+    show GoogleDiscoveryEngineSearchEngine;
 import '../discovery_engine/google_discovery_engine_search_engine_iam_policy.dart';
 
 /// Sensitive field paths for `google_discovery_engine_search_engine_iam_policy`.
@@ -15,8 +17,8 @@ const Set<String> _googleDiscoveryEngineSearchEngineIamPolicySensitive =
 final class DataGoogleDiscoveryEngineSearchEngineIamPolicy extends Data {
   DataGoogleDiscoveryEngineSearchEngineIamPolicy(
     super.localName, {
-    required TfArg<String> collectionId,
-    required TfArg<String> engineId,
+    required RefTo<GoogleDiscoveryEngineSearchEngine> collectionId,
+    required RefTo<GoogleDiscoveryEngineSearchEngine> engineId,
     TfArg<String>? location,
     TfArg<String>? project,
     super.dependsOn,
@@ -25,8 +27,8 @@ final class DataGoogleDiscoveryEngineSearchEngineIamPolicy extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'collection_id': collectionId,
-           'engine_id': engineId,
+           'collection_id': collectionId.encodeAs('collection_id'),
+           'engine_id': engineId.encodeAs('engine_id'),
            'location': ?location,
            'project': ?project,
          },

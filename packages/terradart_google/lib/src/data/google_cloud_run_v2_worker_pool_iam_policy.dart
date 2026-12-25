@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../cloud_run/google_cloud_run_v2_worker_pool.dart'
+    show GoogleCloudRunV2WorkerPool;
 import '../cloud_run/google_cloud_run_v2_worker_pool_iam_policy.dart';
 
 /// Sensitive field paths for `google_cloud_run_v2_worker_pool_iam_policy`.
@@ -15,14 +17,18 @@ final class DataGoogleCloudRunV2WorkerPoolIamPolicy extends Data {
   DataGoogleCloudRunV2WorkerPoolIamPolicy(
     super.localName, {
     TfArg<String>? location,
-    required TfArg<String> name,
+    required RefTo<GoogleCloudRunV2WorkerPool> name,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'location': ?location, 'name': name, 'project': ?project},
+         argMap: {
+           'location': ?location,
+           'name': name.encodeAs('name'),
+           'project': ?project,
+         },
        );
 
   static const String tfType = 'google_cloud_run_v2_worker_pool_iam_policy';

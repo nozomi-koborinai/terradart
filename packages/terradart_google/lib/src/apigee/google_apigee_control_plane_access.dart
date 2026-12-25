@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigee/google_apigee_organization.dart'
+    show GoogleApigeeOrganization;
+
 /// Sensitive field paths for `google_apigee_control_plane_access`.
 const Set<String> _googleApigeeControlPlaneAccessSensitive = <String>{};
 
@@ -21,7 +24,7 @@ const Set<String> _googleApigeeControlPlaneAccessSensitive = <String>{};
 final class GoogleApigeeControlPlaneAccess extends Resource {
   GoogleApigeeControlPlaneAccess(
     super.localName, {
-    required TfArg<String> name,
+    required RefTo<GoogleApigeeOrganization> name,
     TfArg<List<String>>? synchronizerIdentities,
     TfArg<List<String>>? analyticsPublisherIdentities,
     super.lifecycle,
@@ -31,7 +34,7 @@ final class GoogleApigeeControlPlaneAccess extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'name': name,
+           'name': name.encodeAs('name'),
            'synchronizer_identities': ?synchronizerIdentities,
            'analytics_publisher_identities': ?analyticsPublisherIdentities,
          },

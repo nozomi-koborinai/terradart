@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_forwarding_rule.dart'
+    show GoogleComputeForwardingRule;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 
 /// Sensitive field paths for `google_redis_cluster_user_created_connections`.
@@ -51,7 +53,7 @@ final class RedisClusterUserCreatedConnectionsPscConnection {
 
   final TfArg<String> address;
 
-  final TfArg<String> forwardingRule;
+  final RefTo<GoogleComputeForwardingRule> forwardingRule;
 
   final RefTo<GoogleComputeNetwork> network;
 
@@ -64,7 +66,7 @@ final class RedisClusterUserCreatedConnectionsPscConnection {
   @internal
   Map<String, Object?> encode() => {
     'address': address.toTfJson(),
-    'forwarding_rule': forwardingRule.toTfJson(),
+    'forwarding_rule': forwardingRule.encodeAs('id').toTfJson(),
     'network': network.encodeAs('id').toTfJson(),
     'project_id': ?projectId?.toTfJson(),
     'psc_connection_id': pscConnectionId.toTfJson(),

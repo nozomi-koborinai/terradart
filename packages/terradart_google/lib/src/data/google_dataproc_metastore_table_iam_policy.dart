@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataproc/google_dataproc_metastore_service.dart'
+    show GoogleDataprocMetastoreService;
 import '../dataproc/google_dataproc_metastore_table_iam_policy.dart';
 
 /// Sensitive field paths for `google_dataproc_metastore_table_iam_policy`.
@@ -17,7 +19,7 @@ final class DataGoogleDataprocMetastoreTableIamPolicy extends Data {
     required TfArg<String> databaseId,
     TfArg<String>? location,
     TfArg<String>? project,
-    required TfArg<String> serviceId,
+    required RefTo<GoogleDataprocMetastoreService> serviceId,
     required TfArg<String> table,
     super.dependsOn,
     super.provider,
@@ -28,7 +30,7 @@ final class DataGoogleDataprocMetastoreTableIamPolicy extends Data {
            'database_id': databaseId,
            'location': ?location,
            'project': ?project,
-           'service_id': serviceId,
+           'service_id': serviceId.encodeAs('service_id'),
            'table': table,
          },
        );

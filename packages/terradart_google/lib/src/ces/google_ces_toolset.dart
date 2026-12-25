@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../ces/google_ces_app.dart' show GoogleCesApp;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
+import '../integration_connectors/google_integration_connectors_connection.dart'
+    show GoogleIntegrationConnectorsConnection;
 
 /// Sensitive field paths for `google_ces_toolset`.
 const Set<String> _googleCesToolsetSensitive = <String>{};
@@ -40,7 +42,7 @@ final class CesToolsetConnectorToolset {
     required this.connectorActions,
   });
 
-  final TfArg<String> connection;
+  final RefTo<GoogleIntegrationConnectorsConnection> connection;
 
   final CesToolsetAuthConfig? authConfig;
 
@@ -48,7 +50,7 @@ final class CesToolsetConnectorToolset {
 
   @internal
   Map<String, Object?> encode() => {
-    'connection': connection.toTfJson(),
+    'connection': connection.encodeAs('id').toTfJson(),
     'auth_config': ?authConfig?.encode(),
     'connector_actions': [for (final e in connectorActions) e.encode()],
   };

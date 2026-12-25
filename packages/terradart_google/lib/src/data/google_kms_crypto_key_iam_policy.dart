@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 import '../kms/google_kms_crypto_key_iam_policy.dart';
 
 /// Sensitive field paths for `google_kms_crypto_key_iam_policy`.
@@ -14,11 +15,14 @@ const Set<String> _googleKmsCryptoKeyIamPolicySensitive = <String>{};
 final class DataGoogleKmsCryptoKeyIamPolicy extends Data {
   DataGoogleKmsCryptoKeyIamPolicy(
     super.localName, {
-    required TfArg<String> cryptoKeyId,
+    required RefTo<GoogleKmsCryptoKey> cryptoKeyId,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'crypto_key_id': cryptoKeyId});
+  }) : super(
+         terraformType: tfType,
+         argMap: {'crypto_key_id': cryptoKeyId.encodeAs('id')},
+       );
 
   static const String tfType = 'google_kms_crypto_key_iam_policy';
 

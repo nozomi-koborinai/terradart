@@ -3,7 +3,15 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_image.dart' show GoogleComputeImage;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_network_attachment.dart'
+    show GoogleComputeNetworkAttachment;
+import '../compute/google_compute_resource_policy.dart'
+    show GoogleComputeResourcePolicy;
+import '../compute/google_compute_snapshot.dart' show GoogleComputeSnapshot;
+import '../compute/google_compute_storage_pool.dart'
+    show GoogleComputeStoragePool;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
@@ -418,15 +426,15 @@ final class ComputeInstanceTemplateDisk {
 
   final TfArg<Map<String, String>>? resourceManagerTags;
 
-  final TfArg<List<String>>? resourcePolicies;
+  final TfArg<List<RefTo<GoogleComputeResourcePolicy>>>? resourcePolicies;
 
   final TfArg<String>? source;
 
-  final TfArg<String>? sourceImage;
+  final RefTo<GoogleComputeImage>? sourceImage;
 
-  final TfArg<String>? sourceSnapshot;
+  final RefTo<GoogleComputeSnapshot>? sourceSnapshot;
 
-  final TfArg<String>? storagePool;
+  final RefTo<GoogleComputeStoragePool>? storagePool;
 
   final ComputeInstanceTemplateType? type;
 
@@ -454,11 +462,11 @@ final class ComputeInstanceTemplateDisk {
     'provisioned_iops': ?provisionedIops?.toTfJson(),
     'provisioned_throughput': ?provisionedThroughput?.toTfJson(),
     'resource_manager_tags': ?resourceManagerTags?.toTfJson(),
-    'resource_policies': ?resourcePolicies?.toTfJson(),
+    'resource_policies': ?resourcePolicies?.encodeAs('id').toTfJson(),
     'source': ?source?.toTfJson(),
-    'source_image': ?sourceImage?.toTfJson(),
-    'source_snapshot': ?sourceSnapshot?.toTfJson(),
-    'storage_pool': ?storagePool?.toTfJson(),
+    'source_image': ?sourceImage?.encodeAs('self_link').toTfJson(),
+    'source_snapshot': ?sourceSnapshot?.encodeAs('self_link').toTfJson(),
+    'storage_pool': ?storagePool?.encodeAs('id').toTfJson(),
     'type': ?type?.toTfJson(),
     'disk_encryption_key': ?diskEncryptionKey?.encode(),
     'source_image_encryption_key': ?sourceImageEncryptionKey?.encode(),
@@ -532,12 +540,14 @@ final class ComputeInstanceTemplateDiskEncryptionKey {
 
   final RefTo<GoogleKmsCryptoKey>? kmsKeySelfLink;
 
-  final TfArg<String>? kmsKeyServiceAccount;
+  final RefTo<GoogleServiceAccount>? kmsKeyServiceAccount;
 
   @internal
   Map<String, Object?> encode() => {
     'kms_key_self_link': ?kmsKeySelfLink?.encodeAs('id').toTfJson(),
-    'kms_key_service_account': ?kmsKeyServiceAccount?.toTfJson(),
+    'kms_key_service_account': ?kmsKeyServiceAccount
+        ?.encodeAs('email')
+        .toTfJson(),
   };
 }
 
@@ -554,7 +564,7 @@ final class ComputeInstanceTemplateSourceImageEncryptionKey {
 
   final RefTo<GoogleKmsCryptoKey>? kmsKeySelfLink;
 
-  final TfArg<String>? kmsKeyServiceAccount;
+  final RefTo<GoogleServiceAccount>? kmsKeyServiceAccount;
 
   final Sensitive<String>? rawKey;
 
@@ -563,7 +573,9 @@ final class ComputeInstanceTemplateSourceImageEncryptionKey {
   @internal
   Map<String, Object?> encode() => {
     'kms_key_self_link': ?kmsKeySelfLink?.encodeAs('id').toTfJson(),
-    'kms_key_service_account': ?kmsKeyServiceAccount?.toTfJson(),
+    'kms_key_service_account': ?kmsKeyServiceAccount
+        ?.encodeAs('email')
+        .toTfJson(),
     'raw_key': ?rawKey?.toTfJson(),
     'rsa_encrypted_key': ?rsaEncryptedKey?.toTfJson(),
   };
@@ -582,7 +594,7 @@ final class ComputeInstanceTemplateSourceSnapshotEncryptionKey {
 
   final RefTo<GoogleKmsCryptoKey>? kmsKeySelfLink;
 
-  final TfArg<String>? kmsKeyServiceAccount;
+  final RefTo<GoogleServiceAccount>? kmsKeyServiceAccount;
 
   final Sensitive<String>? rawKey;
 
@@ -591,7 +603,9 @@ final class ComputeInstanceTemplateSourceSnapshotEncryptionKey {
   @internal
   Map<String, Object?> encode() => {
     'kms_key_self_link': ?kmsKeySelfLink?.encodeAs('id').toTfJson(),
-    'kms_key_service_account': ?kmsKeyServiceAccount?.toTfJson(),
+    'kms_key_service_account': ?kmsKeyServiceAccount
+        ?.encodeAs('email')
+        .toTfJson(),
     'raw_key': ?rawKey?.toTfJson(),
     'rsa_encrypted_key': ?rsaEncryptedKey?.toTfJson(),
   };
@@ -651,7 +665,7 @@ final class ComputeInstanceTemplateNetworkInterface {
 
   final RefTo<GoogleComputeNetwork>? network;
 
-  final TfArg<String>? networkAttachment;
+  final RefTo<GoogleComputeNetworkAttachment>? networkAttachment;
 
   final TfArg<String>? networkIp;
 
@@ -682,7 +696,7 @@ final class ComputeInstanceTemplateNetworkInterface {
     'internal_ipv6_prefix_length': ?internalIpv6PrefixLength?.toTfJson(),
     'ipv6_address': ?ipv6Address?.toTfJson(),
     'network': ?network?.encodeAs('id').toTfJson(),
-    'network_attachment': ?networkAttachment?.toTfJson(),
+    'network_attachment': ?networkAttachment?.encodeAs('id').toTfJson(),
     'network_ip': ?networkIp?.toTfJson(),
     'nic_type': ?nicType?.toTfJson(),
     'queue_count': ?queueCount?.toTfJson(),
@@ -1201,7 +1215,7 @@ final class GoogleComputeInstanceTemplate extends Resource {
     TfArg<String>? minCpuPlatform,
     TfArg<String>? region,
     TfArg<Map<String, String>>? resourceManagerTags,
-    TfArg<List<String>>? resourcePolicies,
+    TfArg<List<RefTo<GoogleComputeResourcePolicy>>>? resourcePolicies,
     ComputeInstanceTemplateKeyRevocationActionType? keyRevocationActionType,
     required List<ComputeInstanceTemplateDisk> disk,
     List<ComputeInstanceTemplateNetworkInterface>? networkInterface,
@@ -1236,7 +1250,7 @@ final class GoogleComputeInstanceTemplate extends Resource {
            'min_cpu_platform': ?minCpuPlatform,
            'region': ?region,
            'resource_manager_tags': ?resourceManagerTags,
-           'resource_policies': ?resourcePolicies,
+           'resource_policies': ?resourcePolicies?.encodeAs('self_link'),
            'key_revocation_action_type': ?keyRevocationActionType,
            'disk': TfArg.literal([for (final e in disk) e.encode()]),
            if (networkInterface != null)

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../backup_dr/google_backup_dr_backup_vault.dart'
+    show GoogleBackupDrBackupVault;
+
 /// Sensitive field paths for `google_backup_dr_backup_plan`.
 const Set<String> _googleBackupDrBackupPlanSensitive = <String>{};
 
@@ -342,7 +345,7 @@ final class GoogleBackupDrBackupPlan extends Resource {
     super.localName, {
     required TfArg<String> backupPlanId,
     required TfArg<String> location,
-    required TfArg<String> backupVault,
+    required RefTo<GoogleBackupDrBackupVault> backupVault,
     required TfArg<String> resourceType,
     List<BackupDrBackupPlanBackupRules>? backupRules,
     TfArg<String>? description,
@@ -363,7 +366,7 @@ final class GoogleBackupDrBackupPlan extends Resource {
          argMap: {
            'backup_plan_id': backupPlanId,
            'location': location,
-           'backup_vault': backupVault,
+           'backup_vault': backupVault.encodeAs('id'),
            'resource_type': resourceType,
            if (backupRules != null)
              'backup_rules': TfArg.literal([

@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bigquery/google_bigquery_routine.dart' show GoogleBigqueryRoutine;
+import '../data_catalog/google_data_catalog_policy_tag.dart'
+    show GoogleDataCatalogPolicyTag;
+
 /// Sensitive field paths for `google_bigquery_datapolicy_data_policy`.
 const Set<String> _googleBigqueryDatapolicyDataPolicySensitive = <String>{};
 
@@ -90,7 +94,7 @@ sealed class BigqueryDatapolicyDataPolicyDataMaskingPolicy {
 
   /// Sets `routine`.
   const factory BigqueryDatapolicyDataPolicyDataMaskingPolicy.routine(
-    TfArg<String> routine,
+    RefTo<GoogleBigqueryRoutine> routine,
   ) = BigqueryDatapolicyDataPolicyDataMaskingPolicyRoutine;
 
   /// The Terraform argument this choice sets.
@@ -126,7 +130,7 @@ final class BigqueryDatapolicyDataPolicyDataMaskingPolicyRoutine
     extends BigqueryDatapolicyDataPolicyDataMaskingPolicy {
   const BigqueryDatapolicyDataPolicyDataMaskingPolicyRoutine(this.routine);
 
-  final TfArg<String> routine;
+  final RefTo<GoogleBigqueryRoutine> routine;
 
   @internal
   @override
@@ -134,7 +138,9 @@ final class BigqueryDatapolicyDataPolicyDataMaskingPolicyRoutine
 
   @internal
   @override
-  Map<String, Object?> encode() => {'routine': routine.toTfJson()};
+  Map<String, Object?> encode() => {
+    'routine': routine.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Factory wrapper for `google_bigquery_datapolicy_data_policy`.
@@ -146,7 +152,7 @@ final class GoogleBigqueryDatapolicyDataPolicy extends Resource {
     required TfArg<String> dataPolicyId,
     required BigqueryDatapolicyDataPolicyType dataPolicyType,
     required TfArg<String> location,
-    required TfArg<String> policyTag,
+    required RefTo<GoogleDataCatalogPolicyTag> policyTag,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     BigqueryDatapolicyDataPolicyDataMaskingPolicy? dataMaskingPolicy,
@@ -160,7 +166,7 @@ final class GoogleBigqueryDatapolicyDataPolicy extends Resource {
            'data_policy_id': dataPolicyId,
            'data_policy_type': dataPolicyType,
            'location': location,
-           'policy_tag': policyTag,
+           'policy_tag': policyTag.encodeAs('name'),
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (dataMaskingPolicy != null)

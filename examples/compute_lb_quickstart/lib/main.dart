@@ -322,7 +322,7 @@ final class ComputeLbStack extends Stack {
       provisioning: .managed(
         .new(
           domains: .literal(['app.example.com']),
-          dnsAuthorizations: .literal([cmDnsAuth.id.interpolation]),
+          dnsAuthorizations: .literal([cmDnsAuth.ref]),
         ),
       ),
       dependsOn: [cmDnsAuth],
@@ -344,7 +344,7 @@ final class ComputeLbStack extends Stack {
         match: CertificateManagerCertificateMapEntryMatch.hostname(
           .literal('app.example.com'),
         ),
-        certificates: .literal([cmCert.id.interpolation]),
+        certificates: .literal([cmCert.ref]),
         dependsOn: [cmMap, cmCert],
       ),
     );
@@ -872,7 +872,7 @@ final class ComputeLbStack extends Stack {
         'regional_web_autoscaler',
         name: .literal('app-regional-web-autoscaler'),
         region: .literal(region),
-        target: regionalMig.selfLink,
+        target: regionalMig.ref,
         autoscalingPolicy: ComputeRegionAutoscalerAutoscalingPolicy(
           minReplicas: .literal(2),
           maxReplicas: .literal(6),
@@ -928,7 +928,7 @@ final class ComputeLbStack extends Stack {
     add(
       GoogleIapWebBackendServiceIamMember(
         'lb_iap_accessor',
-        webBackendService: lbBackend.name,
+        webBackendService: lbBackend.ref,
         role: .literal('roles/iap.httpsResourceAccessor'),
         member: .allAuthenticatedUsers,
         dependsOn: [lbBackend, apiIap],
@@ -938,7 +938,7 @@ final class ComputeLbStack extends Stack {
     add(
       GoogleIapWebBackendServiceIamBinding(
         'lb_iap_binding',
-        webBackendService: lbBackend.name,
+        webBackendService: lbBackend.ref,
         role: .literal('roles/iap.httpsResourceAccessor'),
         members: .literal([.group('platform-admins@example.com')]),
         dependsOn: [lbBackend, apiIap],
@@ -949,7 +949,7 @@ final class ComputeLbStack extends Stack {
     add(
       GoogleIapWebForwardingRuleServiceIamMember(
         'ilb_https_iap_accessor',
-        forwardingRuleServiceName: ilbHttps.name,
+        forwardingRuleServiceName: .arg(ilbHttps.name),
         role: .literal('roles/iap.httpsResourceAccessor'),
         member: .allAuthenticatedUsers,
         dependsOn: [ilbHttps, apiIap],
@@ -959,7 +959,7 @@ final class ComputeLbStack extends Stack {
     add(
       GoogleIapWebRegionForwardingRuleServiceIamMember(
         'ilb_https_region_iap_accessor',
-        forwardingRuleRegionServiceName: ilbHttps.name,
+        forwardingRuleRegionServiceName: ilbHttps.ref,
         role: .literal('roles/iap.httpsResourceAccessor'),
         member: .allAuthenticatedUsers,
         region: .literal(region),
@@ -970,7 +970,7 @@ final class ComputeLbStack extends Stack {
     add(
       GoogleIapWebRegionBackendServiceIamMember(
         'regional_backend_iap_accessor',
-        webRegionBackendService: regionalBackend.name,
+        webRegionBackendService: regionalBackend.ref,
         role: .literal('roles/iap.httpsResourceAccessor'),
         member: .allAuthenticatedUsers,
         region: .literal(region),

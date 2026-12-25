@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_storage_pool.dart'
+    show GoogleComputeStoragePool;
 import '../compute/google_compute_storage_pool_iam_policy.dart';
 
 /// Sensitive field paths for `google_compute_storage_pool_iam_policy`.
@@ -14,7 +16,7 @@ const Set<String> _googleComputeStoragePoolIamPolicySensitive = <String>{};
 final class DataGoogleComputeStoragePoolIamPolicy extends Data {
   DataGoogleComputeStoragePoolIamPolicy(
     super.localName, {
-    required TfArg<String> name,
+    required RefTo<GoogleComputeStoragePool> name,
     TfArg<String>? project,
     TfArg<String>? zone,
     super.dependsOn,
@@ -22,7 +24,11 @@ final class DataGoogleComputeStoragePoolIamPolicy extends Data {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'project': ?project, 'zone': ?zone},
+         argMap: {
+           'name': name.encodeAs('name'),
+           'project': ?project,
+           'zone': ?zone,
+         },
        );
 
   static const String tfType = 'google_compute_storage_pool_iam_policy';

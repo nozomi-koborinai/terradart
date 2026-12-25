@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../chronicle/google_chronicle_data_access_scope.dart'
+    show GoogleChronicleDataAccessScope;
+
 /// Sensitive field paths for `google_chronicle_data_table`.
 const Set<String> _googleChronicleDataTableSensitive = <String>{};
 
@@ -70,11 +73,11 @@ extension type const ChronicleDataTableColumnType._(TfArg<String> _)
 final class ChronicleDataTableScopeInfo {
   const ChronicleDataTableScopeInfo({required this.dataAccessScopes});
 
-  final TfArg<List<String>> dataAccessScopes;
+  final TfArg<List<RefTo<GoogleChronicleDataAccessScope>>> dataAccessScopes;
 
   @internal
   Map<String, Object?> encode() => {
-    'data_access_scopes': dataAccessScopes.toTfJson(),
+    'data_access_scopes': dataAccessScopes.encodeAs('name').toTfJson(),
   };
 }
 

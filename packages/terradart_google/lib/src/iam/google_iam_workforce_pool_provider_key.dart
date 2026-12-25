@@ -3,6 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/google_iam_workforce_pool.dart' show GoogleIamWorkforcePool;
+import '../iam/google_iam_workforce_pool_provider.dart'
+    show GoogleIamWorkforcePoolProvider;
+
 /// Sensitive field paths for `google_iam_workforce_pool_provider_key`.
 const Set<String> _googleIamWorkforcePoolProviderKeySensitive = <String>{};
 
@@ -78,9 +82,9 @@ final class GoogleIamWorkforcePoolProviderKey extends Resource {
     TfArg<String>? deletionPolicy,
     required TfArg<String> keyId,
     required TfArg<String> location,
-    required TfArg<String> providerId,
+    required RefTo<GoogleIamWorkforcePoolProvider> providerId,
     required IamWorkforcePoolProviderKeyUse use,
-    required TfArg<String> workforcePoolId,
+    required RefTo<GoogleIamWorkforcePool> workforcePoolId,
     required IamWorkforcePoolProviderKeyData keyData,
     super.lifecycle,
     super.dependsOn,
@@ -92,9 +96,9 @@ final class GoogleIamWorkforcePoolProviderKey extends Resource {
            'deletion_policy': ?deletionPolicy,
            'key_id': keyId,
            'location': location,
-           'provider_id': providerId,
+           'provider_id': providerId.encodeAs('provider_id'),
            'use': use,
-           'workforce_pool_id': workforcePoolId,
+           'workforce_pool_id': workforcePoolId.encodeAs('workforce_pool_id'),
            'key_data': TfArg.literal(keyData.encode()),
          },
        );

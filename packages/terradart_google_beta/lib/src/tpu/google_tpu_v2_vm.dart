@@ -3,7 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 import 'package:terradart_google/terradart_google.dart'
-    show GoogleComputeNetwork, GoogleComputeSubnetwork, GoogleServiceAccount;
+    show
+        GoogleComputeDisk,
+        GoogleComputeNetwork,
+        GoogleComputeSubnetwork,
+        GoogleServiceAccount;
 
 /// Sensitive field paths for `google_tpu_v2_vm`.
 const Set<String> _googleTpuV2VmSensitive = <String>{};
@@ -203,12 +207,12 @@ final class TpuV2VmDataDisks {
 
   final TpuV2VmMode? mode;
 
-  final TfArg<String> sourceDisk;
+  final RefTo<GoogleComputeDisk> sourceDisk;
 
   @internal
   Map<String, Object?> encode() => {
     'mode': ?mode?.toTfJson(),
-    'source_disk': sourceDisk.toTfJson(),
+    'source_disk': sourceDisk.encodeAs('id').toTfJson(),
   };
 }
 

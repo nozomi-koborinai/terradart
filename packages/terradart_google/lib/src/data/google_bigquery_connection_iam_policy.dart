@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../bigquery/google_bigquery_connection.dart'
+    show GoogleBigqueryConnection;
 import '../bigquery/google_bigquery_connection_iam_policy.dart';
 
 /// Sensitive field paths for `google_bigquery_connection_iam_policy`.
@@ -14,7 +16,7 @@ const Set<String> _googleBigqueryConnectionIamPolicySensitive = <String>{};
 final class DataGoogleBigqueryConnectionIamPolicy extends Data {
   DataGoogleBigqueryConnectionIamPolicy(
     super.localName, {
-    required TfArg<String> connectionId,
+    required RefTo<GoogleBigqueryConnection> connectionId,
     TfArg<String>? location,
     TfArg<String>? project,
     super.dependsOn,
@@ -23,7 +25,7 @@ final class DataGoogleBigqueryConnectionIamPolicy extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'connection_id': connectionId,
+           'connection_id': connectionId.encodeAs('connection_id'),
            'location': ?location,
            'project': ?project,
          },

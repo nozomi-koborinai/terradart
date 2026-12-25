@@ -3,7 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 import 'package:terradart_google/terradart_google.dart'
-    show GoogleComputeInstance, GoogleKmsCryptoKey;
+    show GoogleComputeInstance, GoogleKmsCryptoKey, GoogleServiceAccount;
 
 /// Sensitive field paths for `google_compute_machine_image`.
 const Set<String> _googleComputeMachineImageSensitive = <String>{
@@ -22,14 +22,16 @@ final class ComputeMachineImageEncryptionKey {
 
   final RefTo<GoogleKmsCryptoKey>? kmsKeyName;
 
-  final TfArg<String>? kmsKeyServiceAccount;
+  final RefTo<GoogleServiceAccount>? kmsKeyServiceAccount;
 
   final Sensitive<String>? rawKey;
 
   @internal
   Map<String, Object?> encode() => {
     'kms_key_name': ?kmsKeyName?.encodeAs('id').toTfJson(),
-    'kms_key_service_account': ?kmsKeyServiceAccount?.toTfJson(),
+    'kms_key_service_account': ?kmsKeyServiceAccount
+        ?.encodeAs('email')
+        .toTfJson(),
     'raw_key': ?rawKey?.toTfJson(),
   };
 }

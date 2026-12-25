@@ -20,7 +20,7 @@ curatedDoc: |-
   ///   'ci_attestor',
   ///   name: TfArg.literal('ci-attestor'),
   ///   attestationAuthorityNote: BinaryAuthorizationAttestorAttestationAuthorityNote(
-  ///     noteReference: TfArg.literal(
+  ///     noteReference: .literal(
   ///       'projects/$projectId/notes/ci-attestor',
   ///     ),
   ///   ),

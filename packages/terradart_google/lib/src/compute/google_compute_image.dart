@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_disk.dart' show GoogleComputeDisk;
 import '../compute/google_compute_snapshot.dart' show GoogleComputeSnapshot;
+import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 
 /// Sensitive field paths for `google_compute_image`.
@@ -31,8 +32,9 @@ sealed class ComputeImageSource {
       ComputeImageSourceDisk;
 
   /// Create the image from another Image (name or self-link).
-  const factory ComputeImageSource.image(TfArg<String> sourceImage) =
-      ComputeImageSourceImage;
+  const factory ComputeImageSource.image(
+    RefTo<GoogleComputeImage> sourceImage,
+  ) = ComputeImageSourceImage;
 
   /// Create the image from a Persistent Disk Snapshot.
   const factory ComputeImageSource.snapshot(
@@ -75,14 +77,14 @@ final class ComputeImageSourceDisk extends ComputeImageSource {
 final class ComputeImageSourceImage extends ComputeImageSource {
   const ComputeImageSourceImage(this.sourceImage);
 
-  final TfArg<String> sourceImage;
+  final RefTo<GoogleComputeImage> sourceImage;
 
   @override
   @internal
   String get blockKey => 'source_image';
 
   @override
-  TfArg<String> get value => sourceImage;
+  TfArg<String> get value => sourceImage.encodeAs('self_link');
 }
 
 /// Create the image from a Persistent Disk Snapshot.
@@ -201,7 +203,7 @@ final class ComputeImageEncryptionKey {
 
   final RefTo<GoogleKmsCryptoKey>? kmsKeySelfLink;
 
-  final TfArg<String>? kmsKeyServiceAccount;
+  final RefTo<GoogleServiceAccount>? kmsKeyServiceAccount;
 
   final Sensitive<String>? rawKey;
 
@@ -210,7 +212,9 @@ final class ComputeImageEncryptionKey {
   @internal
   Map<String, Object?> encode() => {
     'kms_key_self_link': ?kmsKeySelfLink?.encodeAs('id').toTfJson(),
-    'kms_key_service_account': ?kmsKeyServiceAccount?.toTfJson(),
+    'kms_key_service_account': ?kmsKeyServiceAccount
+        ?.encodeAs('email')
+        .toTfJson(),
     'raw_key': ?rawKey?.toTfJson(),
     'rsa_encrypted_key': ?rsaEncryptedKey?.toTfJson(),
   };

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+
 /// Sensitive field paths for `google_cloudbuild_bitbucket_server_config`.
 const Set<String> _googleCloudbuildBitbucketServerConfigSensitive = <String>{};
 
@@ -68,7 +70,7 @@ final class GoogleCloudbuildBitbucketServerConfig extends Resource {
     TfArg<String>? deletionPolicy,
     required TfArg<String> hostUri,
     required TfArg<String> location,
-    TfArg<String>? peeredNetwork,
+    RefTo<GoogleComputeNetwork>? peeredNetwork,
     TfArg<String>? project,
     TfArg<String>? sslCa,
     required TfArg<String> username,
@@ -87,7 +89,7 @@ final class GoogleCloudbuildBitbucketServerConfig extends Resource {
            'deletion_policy': ?deletionPolicy,
            'host_uri': hostUri,
            'location': location,
-           'peered_network': ?peeredNetwork,
+           'peered_network': ?peeredNetwork?.encodeAs('id'),
            'project': ?project,
            'ssl_ca': ?sslCa,
            'username': username,

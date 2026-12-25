@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../saas/google_saas_runtime_unit_kind.dart'
+    show GoogleSaasRuntimeUnitKind;
+
 /// Sensitive field paths for `google_saas_runtime_rollout_kind`.
 const Set<String> _googleSaasRuntimeRolloutKindSensitive = <String>{};
 
@@ -70,7 +73,7 @@ final class GoogleSaasRuntimeRolloutKind extends Resource {
     required TfArg<String> rolloutKindId,
     TfArg<String>? rolloutOrchestrationStrategy,
     TfArg<String>? unitFilter,
-    required TfArg<String> unitKind,
+    required RefTo<GoogleSaasRuntimeUnitKind> unitKind,
     SaasRuntimeRolloutKindUpdateUnitKindStrategy? updateUnitKindStrategy,
     SaasRuntimeRolloutKindErrorBudget? errorBudget,
     super.lifecycle,
@@ -88,7 +91,7 @@ final class GoogleSaasRuntimeRolloutKind extends Resource {
            'rollout_kind_id': rolloutKindId,
            'rollout_orchestration_strategy': ?rolloutOrchestrationStrategy,
            'unit_filter': ?unitFilter,
-           'unit_kind': unitKind,
+           'unit_kind': unitKind.encodeAs('id'),
            'update_unit_kind_strategy': ?updateUnitKindStrategy,
            if (errorBudget != null)
              'error_budget': TfArg.literal(errorBudget.encode()),

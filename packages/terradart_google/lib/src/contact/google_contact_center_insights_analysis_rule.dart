@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dialogflow/google_dialogflow_conversation_profile.dart'
+    show GoogleDialogflowConversationProfile;
+
 /// Sensitive field paths for `google_contact_center_insights_analysis_rule`.
 const Set<String> _googleContactCenterInsightsAnalysisRuleSensitive =
     <String>{};
@@ -109,13 +112,13 @@ final class ContactCenterInsightsAnalysisRuleSummarizationConfig {
     this.summarizationModel,
   });
 
-  final TfArg<String>? conversationProfile;
+  final RefTo<GoogleDialogflowConversationProfile>? conversationProfile;
 
   final ContactCenterInsightsAnalysisRuleSummarizationModel? summarizationModel;
 
   @internal
   Map<String, Object?> encode() => {
-    'conversation_profile': ?conversationProfile?.toTfJson(),
+    'conversation_profile': ?conversationProfile?.encodeAs('id').toTfJson(),
     'summarization_model': ?summarizationModel?.toTfJson(),
   };
 }

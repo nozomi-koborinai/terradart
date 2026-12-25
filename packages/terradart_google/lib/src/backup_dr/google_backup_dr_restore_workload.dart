@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../backup_dr/google_backup_dr_backup_vault.dart'
+    show GoogleBackupDrBackupVault;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
@@ -1655,7 +1657,7 @@ final class GoogleBackupDrRestoreWorkload extends Resource {
   GoogleBackupDrRestoreWorkload(
     super.localName, {
     required TfArg<String> location,
-    required TfArg<String> backupVaultId,
+    required RefTo<GoogleBackupDrBackupVault> backupVaultId,
     required TfArg<String> dataSourceId,
     required TfArg<String> backupId,
     TfArg<String>? name,
@@ -1679,7 +1681,7 @@ final class GoogleBackupDrRestoreWorkload extends Resource {
          terraformType: tfType,
          argMap: {
            'location': location,
-           'backup_vault_id': backupVaultId,
+           'backup_vault_id': backupVaultId.encodeAs('backup_vault_id'),
            'data_source_id': dataSourceId,
            'backup_id': backupId,
            'name': ?name,

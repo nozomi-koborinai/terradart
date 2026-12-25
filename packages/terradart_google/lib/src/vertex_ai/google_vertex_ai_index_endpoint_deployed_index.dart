@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/google_service_account.dart' show GoogleServiceAccount;
+import '../vertex_ai/google_vertex_ai_index.dart' show GoogleVertexAiIndex;
 import '../vertex_ai/google_vertex_ai_index_endpoint.dart'
     show GoogleVertexAiIndexEndpoint;
 
@@ -87,13 +89,13 @@ final class VertexAiIndexEndpointDeployedIndexAuthProvider {
     this.audiences,
   });
 
-  final TfArg<List<String>>? allowedIssuers;
+  final TfArg<List<RefTo<GoogleServiceAccount>>>? allowedIssuers;
 
   final TfArg<List<String>>? audiences;
 
   @internal
   Map<String, Object?> encode() => {
-    'allowed_issuers': ?allowedIssuers?.toTfJson(),
+    'allowed_issuers': ?allowedIssuers?.encodeAs('email').toTfJson(),
     'audiences': ?audiences?.toTfJson(),
   };
 }
@@ -134,7 +136,7 @@ final class VertexAiIndexEndpointDeployedIndexAuthProvider {
 ///   'dep',
 ///   deployedIndexId: TfArg.literal('terradart_dep'),
 ///   indexEndpoint: endpoint.ref,
-///   index: index.name,
+///   index: index.ref,
 ///   region: TfArg.literal('us-central1'),
 ///   automaticResources: VertexAiIndexEndpointDeployedIndexAutomaticResources(
 ///     minReplicaCount: TfArg.literal(1),
@@ -147,7 +149,7 @@ final class GoogleVertexAiIndexEndpointDeployedIndex extends Resource {
     super.localName, {
     required TfArg<String> deployedIndexId,
     required RefTo<GoogleVertexAiIndexEndpoint> indexEndpoint,
-    required TfArg<String> index,
+    required RefTo<GoogleVertexAiIndex> index,
     TfArg<String>? region,
     TfArg<String>? displayName,
     VertexAiIndexEndpointDeployedIndexAutomaticResources? automaticResources,
@@ -166,7 +168,7 @@ final class GoogleVertexAiIndexEndpointDeployedIndex extends Resource {
          argMap: {
            'deployed_index_id': deployedIndexId,
            'index_endpoint': indexEndpoint.encodeAs('name'),
-           'index': index,
+           'index': index.encodeAs('id'),
            'region': ?region,
            'display_name': ?displayName,
            if (automaticResources != null)

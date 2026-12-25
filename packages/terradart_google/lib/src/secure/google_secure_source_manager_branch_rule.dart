@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../secure/google_secure_source_manager_repository.dart'
+    show GoogleSecureSourceManagerRepository;
+
 /// Sensitive field paths for `google_secure_source_manager_branch_rule`.
 const Set<String> _googleSecureSourceManagerBranchRuleSensitive = <String>{};
 
@@ -23,7 +26,7 @@ final class GoogleSecureSourceManagerBranchRule extends Resource {
     super.localName, {
     required TfArg<String> branchRuleId,
     required TfArg<String> location,
-    required TfArg<String> repositoryId,
+    required RefTo<GoogleSecureSourceManagerRepository> repositoryId,
     required TfArg<String> includePattern,
     TfArg<bool>? disabled,
     TfArg<bool>? requirePullRequest,
@@ -43,7 +46,7 @@ final class GoogleSecureSourceManagerBranchRule extends Resource {
          argMap: {
            'branch_rule_id': branchRuleId,
            'location': location,
-           'repository_id': repositoryId,
+           'repository_id': repositoryId.encodeAs('repository_id'),
            'include_pattern': includePattern,
            'disabled': ?disabled,
            'require_pull_request': ?requirePullRequest,

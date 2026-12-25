@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../vmwareengine/google_vmwareengine_external_access_rule.dart';
+import '../vmwareengine/google_vmwareengine_network_policy.dart'
+    show GoogleVmwareengineNetworkPolicy;
 
 /// Sensitive field paths for `google_vmwareengine_external_access_rule`.
 const Set<String> _googleVmwareengineExternalAccessRuleSensitive = <String>{};
@@ -15,11 +17,14 @@ final class DataGoogleVmwareengineExternalAccessRule extends Data {
   DataGoogleVmwareengineExternalAccessRule(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> parent,
+    required RefTo<GoogleVmwareengineNetworkPolicy> parent,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'name': name, 'parent': parent});
+  }) : super(
+         terraformType: tfType,
+         argMap: {'name': name, 'parent': parent.encodeAs('id')},
+       );
 
   static const String tfType = 'google_vmwareengine_external_access_rule';
 

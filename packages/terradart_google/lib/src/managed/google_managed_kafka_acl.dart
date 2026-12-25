@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../managed/google_managed_kafka_cluster.dart'
+    show GoogleManagedKafkaCluster;
+
 /// Sensitive field paths for `google_managed_kafka_acl`.
 const Set<String> _googleManagedKafkaAclSensitive = <String>{};
 
@@ -132,7 +135,7 @@ extension type const ManagedKafkaAclPermissionType._(TfArg<String> _)
 /// GoogleManagedKafkaAcl(
 ///   'eventsAcl',
 ///   aclId: TfArg.literal('topic/events'),
-///   cluster: cluster.clusterId,
+///   cluster: cluster.ref,
 ///   location: TfArg.literal('us-central1'),
 ///   aclEntries: [
 ///     ManagedKafkaAclEntries(
@@ -147,7 +150,7 @@ final class GoogleManagedKafkaAcl extends Resource {
   GoogleManagedKafkaAcl(
     super.localName, {
     required TfArg<String> aclId,
-    required TfArg<String> cluster,
+    required RefTo<GoogleManagedKafkaCluster> cluster,
     required TfArg<String> location,
     required List<ManagedKafkaAclEntries> aclEntries,
     TfArg<String>? deletionPolicy,
@@ -160,7 +163,7 @@ final class GoogleManagedKafkaAcl extends Resource {
          terraformType: tfType,
          argMap: {
            'acl_id': aclId,
-           'cluster': cluster,
+           'cluster': cluster.encodeAs('cluster_id'),
            'location': location,
            'acl_entries': TfArg.literal([
              for (final e in aclEntries) e.encode(),

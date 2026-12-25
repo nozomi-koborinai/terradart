@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/google_network_services_authz_extension.dart'
+    show GoogleNetworkServicesAuthzExtension;
+
 /// Sensitive field paths for `google_network_security_authz_policy`.
 const Set<String> _googleNetworkSecurityAuthzPolicySensitive = <String>{};
 
@@ -78,10 +81,12 @@ final class NetworkSecurityAuthzPolicyCustomProvider {
 final class NetworkSecurityAuthzPolicyAuthzExtension {
   const NetworkSecurityAuthzPolicyAuthzExtension({required this.resources});
 
-  final TfArg<List<String>> resources;
+  final TfArg<List<RefTo<GoogleNetworkServicesAuthzExtension>>> resources;
 
   @internal
-  Map<String, Object?> encode() => {'resources': resources.toTfJson()};
+  Map<String, Object?> encode() => {
+    'resources': resources.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `custom_provider.cloud_iap` block of

@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../chronicle/google_chronicle_data_access_scope.dart'
+    show GoogleChronicleDataAccessScope;
+
 /// Sensitive field paths for `google_chronicle_reference_list`.
 const Set<String> _googleChronicleReferenceListSensitive = <String>{};
 
@@ -66,10 +69,12 @@ final class ChronicleReferenceListScopeInfo {
 final class ChronicleReferenceListScope {
   const ChronicleReferenceListScope({this.scopeNames});
 
-  final TfArg<List<String>>? scopeNames;
+  final TfArg<List<RefTo<GoogleChronicleDataAccessScope>>>? scopeNames;
 
   @internal
-  Map<String, Object?> encode() => {'scope_names': ?scopeNames?.toTfJson()};
+  Map<String, Object?> encode() => {
+    'scope_names': ?scopeNames?.encodeAs('name').toTfJson(),
+  };
 }
 
 /// Factory wrapper for `google_chronicle_reference_list`.

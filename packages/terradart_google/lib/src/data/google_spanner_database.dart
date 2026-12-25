@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../spanner/google_spanner_database.dart';
+import '../spanner/google_spanner_instance.dart' show GoogleSpannerInstance;
 
 /// Sensitive field paths for `google_spanner_database`.
 const Set<String> _googleSpannerDatabaseSensitive = <String>{};
@@ -14,7 +15,7 @@ const Set<String> _googleSpannerDatabaseSensitive = <String>{};
 final class DataGoogleSpannerDatabase extends Data {
   DataGoogleSpannerDatabase(
     super.localName, {
-    required TfArg<String> instance,
+    required RefTo<GoogleSpannerInstance> instance,
     required TfArg<String> name,
     TfArg<String>? project,
     super.dependsOn,
@@ -22,7 +23,11 @@ final class DataGoogleSpannerDatabase extends Data {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'instance': instance, 'name': name, 'project': ?project},
+         argMap: {
+           'instance': instance.encodeAs('name'),
+           'name': name,
+           'project': ?project,
+         },
        );
 
   static const String tfType = 'google_spanner_database';

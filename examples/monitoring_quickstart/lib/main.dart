@@ -173,7 +173,7 @@ final class LatencyAlertStack extends Stack {
         // <numeric-id>` (server-assigned), NOT its display name. Reference the
         // in-stack channel's `id` so the alert policy gets the real path
         // instead of a hardcoded `.../oncall-email` (404 at apply).
-        notificationChannels: .literal([oncallEmail.id.interpolation]),
+        notificationChannels: .literal([oncallEmail.ref]),
         conditions: [
           MonitoringAlertPolicyConditions(
             displayName: .literal('p95 > 1500ms for 5m'),

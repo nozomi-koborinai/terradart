@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/google_storage_anywhere_cache.dart'
+    show GoogleStorageAnywhereCache;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
 /// Sensitive field paths for `google_storage_managed_folder`.
@@ -33,12 +35,12 @@ final class StorageManagedFolderPolicies {
 
   final StorageManagedFolderIngestOnWrite? ingestOnWrite;
 
-  final TfArg<String> rapidCacheId;
+  final RefTo<GoogleStorageAnywhereCache> rapidCacheId;
 
   @internal
   Map<String, Object?> encode() => {
     'ingest_on_write': ?ingestOnWrite?.toTfJson(),
-    'rapid_cache_id': rapidCacheId.toTfJson(),
+    'rapid_cache_id': rapidCacheId.encodeAs('anywhere_cache_id').toTfJson(),
   };
 }
 

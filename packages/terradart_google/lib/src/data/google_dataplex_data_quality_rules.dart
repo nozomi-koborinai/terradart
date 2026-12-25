@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataplex/google_dataplex_datascan.dart' show GoogleDataplexDatascan;
+
 /// Sensitive field paths for `google_dataplex_data_quality_rules`.
 const Set<String> _googleDataplexDataQualityRulesSensitive = <String>{};
 
@@ -12,7 +14,7 @@ const Set<String> _googleDataplexDataQualityRulesSensitive = <String>{};
 final class DataGoogleDataplexDataQualityRules extends Data {
   DataGoogleDataplexDataQualityRules(
     super.localName, {
-    required TfArg<String> dataScanId,
+    required RefTo<GoogleDataplexDatascan> dataScanId,
     TfArg<String>? location,
     TfArg<String>? project,
     super.dependsOn,
@@ -21,7 +23,7 @@ final class DataGoogleDataplexDataQualityRules extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'data_scan_id': dataScanId,
+           'data_scan_id': dataScanId.encodeAs('data_scan_id'),
            'location': ?location,
            'project': ?project,
          },

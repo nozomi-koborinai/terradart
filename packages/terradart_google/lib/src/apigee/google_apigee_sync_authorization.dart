@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigee/google_apigee_organization.dart'
+    show GoogleApigeeOrganization;
+
 /// Sensitive field paths for `google_apigee_sync_authorization`.
 const Set<String> _googleApigeeSyncAuthorizationSensitive = <String>{};
 
@@ -21,7 +24,7 @@ const Set<String> _googleApigeeSyncAuthorizationSensitive = <String>{};
 final class GoogleApigeeSyncAuthorization extends Resource {
   GoogleApigeeSyncAuthorization(
     super.localName, {
-    required TfArg<String> name,
+    required RefTo<GoogleApigeeOrganization> name,
     required TfArg<List<String>> identities,
     super.lifecycle,
     super.dependsOn,
@@ -29,7 +32,7 @@ final class GoogleApigeeSyncAuthorization extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'identities': identities},
+         argMap: {'name': name.encodeAs('name'), 'identities': identities},
        );
 
   static const String tfType = 'google_apigee_sync_authorization';

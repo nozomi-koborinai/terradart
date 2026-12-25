@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../datastream/google_datastream_private_connection.dart'
+    show GoogleDatastreamPrivateConnection;
+import '../sql/google_sql_database.dart' show GoogleSqlDatabase;
 import '../storage/google_storage_bucket.dart' show GoogleStorageBucket;
 
 /// Sensitive field paths for `google_datastream_connection_profile`.
@@ -687,7 +690,7 @@ final class DatastreamConnectionProfilePostgresqlProfile {
     this.sslConfig,
   });
 
-  final TfArg<String> database;
+  final RefTo<GoogleSqlDatabase> database;
 
   final TfArg<String> hostname;
 
@@ -703,7 +706,7 @@ final class DatastreamConnectionProfilePostgresqlProfile {
 
   @internal
   Map<String, Object?> encode() => {
-    'database': database.toTfJson(),
+    'database': database.encodeAs('name').toTfJson(),
     'hostname': hostname.toTfJson(),
     'password': ?password?.toTfJson(),
     'port': ?port?.toTfJson(),
@@ -780,11 +783,11 @@ final class DatastreamConnectionProfilePrivateConnectivity {
     required this.privateConnection,
   });
 
-  final TfArg<String> privateConnection;
+  final RefTo<GoogleDatastreamPrivateConnection> privateConnection;
 
   @internal
   Map<String, Object?> encode() => {
-    'private_connection': privateConnection.toTfJson(),
+    'private_connection': privateConnection.encodeAs('id').toTfJson(),
   };
 }
 
@@ -801,7 +804,7 @@ final class DatastreamConnectionProfileSqlServerProfile {
     required this.username,
   });
 
-  final TfArg<String> database;
+  final RefTo<GoogleSqlDatabase> database;
 
   final TfArg<String> hostname;
 
@@ -815,7 +818,7 @@ final class DatastreamConnectionProfileSqlServerProfile {
 
   @internal
   Map<String, Object?> encode() => {
-    'database': database.toTfJson(),
+    'database': database.encodeAs('name').toTfJson(),
     'hostname': hostname.toTfJson(),
     'password': ?password?.toTfJson(),
     'port': ?port?.toTfJson(),

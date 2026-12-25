@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../scc/google_scc_source.dart' show GoogleSccSource;
 import '../scc/google_scc_source_iam_policy.dart';
 
 /// Sensitive field paths for `google_scc_source_iam_policy`.
@@ -15,13 +16,16 @@ final class DataGoogleSccSourceIamPolicy extends Data {
   DataGoogleSccSourceIamPolicy(
     super.localName, {
     required TfArg<String> organization,
-    required TfArg<String> source,
+    required RefTo<GoogleSccSource> source,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'organization': organization, 'source': source},
+         argMap: {
+           'organization': organization,
+           'source': source.encodeAs('name'),
+         },
        );
 
   static const String tfType = 'google_scc_source_iam_policy';

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../kms/google_kms_crypto_key_version.dart'
+    show GoogleKmsCryptoKeyVersion;
+
 /// Sensitive field paths for `google_kms_secret_asymmetric`.
 const Set<String> _googleKmsSecretAsymmetricSensitive = <String>{'plaintext'};
 
@@ -14,7 +17,7 @@ final class DataGoogleKmsSecretAsymmetric extends Data {
     super.localName, {
     required TfArg<String> ciphertext,
     TfArg<String>? crc32,
-    required TfArg<String> cryptoKeyVersion,
+    required RefTo<GoogleKmsCryptoKeyVersion> cryptoKeyVersion,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -23,7 +26,7 @@ final class DataGoogleKmsSecretAsymmetric extends Data {
          argMap: {
            'ciphertext': ciphertext,
            'crc32': ?crc32,
-           'crypto_key_version': cryptoKeyVersion,
+           'crypto_key_version': cryptoKeyVersion.encodeAs('id'),
          },
        );
 

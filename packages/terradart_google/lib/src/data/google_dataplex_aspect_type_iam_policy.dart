@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataplex/google_dataplex_aspect_type.dart'
+    show GoogleDataplexAspectType;
 import '../dataplex/google_dataplex_aspect_type_iam_policy.dart';
 
 /// Sensitive field paths for `google_dataplex_aspect_type_iam_policy`.
@@ -14,7 +16,7 @@ const Set<String> _googleDataplexAspectTypeIamPolicySensitive = <String>{};
 final class DataGoogleDataplexAspectTypeIamPolicy extends Data {
   DataGoogleDataplexAspectTypeIamPolicy(
     super.localName, {
-    required TfArg<String> aspectTypeId,
+    required RefTo<GoogleDataplexAspectType> aspectTypeId,
     TfArg<String>? location,
     TfArg<String>? project,
     super.dependsOn,
@@ -23,7 +25,7 @@ final class DataGoogleDataplexAspectTypeIamPolicy extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'aspect_type_id': aspectTypeId,
+           'aspect_type_id': aspectTypeId.encodeAs('aspect_type_id'),
            'location': ?location,
            'project': ?project,
          },

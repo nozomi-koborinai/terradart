@@ -235,6 +235,1789 @@ too, and each string in the `subnetworks` list needs its own `.literal(...)`.
 | `DataplexTaskVpcNetwork(subNetwork: GoogleComputeSubnetwork('jobs', ...).id)` | `DataplexTaskVpcNetwork(subNetwork: GoogleComputeSubnetwork('jobs', ...).ref)` |
 | `VpcAccessConnectorSubnet(name: GoogleComputeSubnetwork('connector', ...).name)` | `VpcAccessConnectorSubnet(name: GoogleComputeSubnetwork('connector', ...).ref)` |
 
+### Google inputs that name another resource take `RefTo<R>`
+
+**Breaking (`terradart_google`, `terradart_google_beta`).** 975 inputs of
+`terradart_google` and 31 of `terradart_google_beta` that took a
+`TfArg<String>` or a `TfArg<List<String>>` now take the `ref` of the resource
+they name, or of the data source that reads it. To rewrite a call:
+
+1. Pass the `ref` where you passed an attribute of the resource. It emits the
+   attribute listed below. For the same Terraform JSON with another attribute,
+   wrap the attribute in `.arg(...)`.
+2. Leave `.literal(...)`, `.variable(...)` and `.expression(...)` as they are.
+   Drop an explicit `TfArg` from them, and drop a `const` around them, because
+   `RefTo.literal` is not `const`.
+3. Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
+4. In a list, give each string its own `.literal(...)`.
+
+| Before | After |
+|---|---|
+| `GoogleComputeInstance('vm', resourcePolicies: .literal([GoogleComputeResourcePolicy('daily', ...).selfLink.interpolation]), ...)` | `GoogleComputeInstance('vm', resourcePolicies: .literal([GoogleComputeResourcePolicy('daily', ...).ref]), ...)` |
+| `GoogleComputeInstance('vm', resourcePolicies: .literal(['projects/p/regions/us-central1/resourcePolicies/daily']), ...)` | `GoogleComputeInstance('vm', resourcePolicies: .literal([.literal('projects/p/regions/us-central1/resourcePolicies/daily')]), ...)` |
+| `GoogleFirebaseHostingRelease('live', siteId: GoogleFirebaseHostingSite('app', ...).siteId, ...)` | `GoogleFirebaseHostingRelease('live', siteId: GoogleFirebaseHostingSite('app', ...).ref, ...)` |
+| `GoogleFirebaseHostingRelease('live', siteId: TfArg.variable('site_id'), ...)` | `GoogleFirebaseHostingRelease('live', siteId: .variable('site_id'), ...)` |
+| `GoogleFirebaseHostingRelease('live', siteId: GoogleFirebaseHostingSite('app', ...).name, ...)` | `GoogleFirebaseHostingRelease('live', siteId: .arg(GoogleFirebaseHostingSite('app', ...).name), ...)` |
+| `const CloudRunV2ServiceCloudSqlInstance(instances: .literal(['p:us-central1:orders']))` | `CloudRunV2ServiceCloudSqlInstance(instances: .literal([.literal('p:us-central1:orders')]))` |
+
+The inputs follow by library. Each line gives the resource to pass, the
+attribute its `ref` emits, and the inputs that take it.
+
+#### `terradart_google/access_context_manager.dart`
+
+- `GoogleAccessContextManagerAccessLevel`, `name`:
+  `AccessContextManagerAccessLevelConditions.requiredAccessLevels`,
+  `AccessContextManagerAccessLevelsConditions.requiredAccessLevels`,
+  `AccessContextManagerGcpUserAccessBindingActiveSettings.accessLevels`,
+  `AccessContextManagerGcpUserAccessBindingDryRunSettings.accessLevels`,
+  `AccessContextManagerServicePerimeterDryRunEgressPolicySources.accessLevel`,
+  `AccessContextManagerServicePerimeterDryRunIngressPolicySources.accessLevel`,
+  `AccessContextManagerServicePerimeterEgressPolicySources.accessLevel`,
+  `AccessContextManagerServicePerimeterIngressPolicySources.accessLevel`,
+  `AccessContextManagerServicePerimeterSources.accessLevel`,
+  `AccessContextManagerServicePerimeterSpec.accessLevels`,
+  `AccessContextManagerServicePerimeterStatus.accessLevels`,
+  `AccessContextManagerServicePerimetersSources.accessLevel`,
+  `AccessContextManagerServicePerimetersSpec.accessLevels`,
+  `AccessContextManagerServicePerimetersStatus.accessLevels`,
+  `GoogleAccessContextManagerAccessLevelCondition.requiredAccessLevels`,
+  `GoogleAccessContextManagerGcpUserAccessBinding.accessLevels`,
+  `GoogleAccessContextManagerGcpUserAccessBinding.dryRunAccessLevels`.
+- `GoogleAccessContextManagerAccessPolicy`, `name`:
+  `DataGoogleAccessContextManagerAccessPolicyIamPolicy.name`.
+
+#### `terradart_google/active_directory.dart`
+
+- `GoogleComputeNetwork`, `id`:
+  `GoogleActiveDirectoryDomain.authorizedNetworks`.
+
+#### `terradart_google/agent.dart`
+
+- `GoogleAgentIdentityAuthProvider`, `auth_provider_id`:
+  `DataGoogleAgentIdentityAuthProviderIamPolicy.authProviderId`.
+- `GoogleAgentIdentityAuthProvider`, `id`:
+  `AgentIdentityAuthProviderIdTokenInput.idJagAuthProvider`,
+  `AgentRegistryBindingAuthProviderBinding.authProvider`.
+
+#### `terradart_google/agentic_applications.dart`
+
+- `GoogleBigqueryDataset`, `id`:
+  `AgenticApplicationsAnalystAgentPersonaBigqueryResource.bigqueryDataset`.
+- `GoogleBigqueryTable`, `id`:
+  `AgenticApplicationsAnalystAgentPersonaBigqueryResource.bigqueryTable`.
+
+#### `terradart_google/alloydb.dart`
+
+- `GoogleAlloydbBackup`, `name`:
+  `AlloydbClusterRestoreBackupSource.backupName`.
+- `GoogleAlloydbCluster`, `cluster_id`: `DataGoogleAlloydbInstance.clusterId`.
+- `GoogleAlloydbCluster`, `name`:
+  `AlloydbClusterRestoreContinuousBackupSource.cluster`,
+  `AlloydbClusterSecondaryConfig.primaryClusterName`.
+- `GoogleComputeGlobalAddress`, `name`:
+  `AlloydbInstanceNetworkConfig.allocatedIpRangeOverride`.
+- `GoogleComputeNetworkAttachment`, `id`:
+  `AlloydbInstancePscInterfaceConfigs.networkAttachmentResource`.
+
+#### `terradart_google/apigee.dart`
+
+- `GoogleApigeeApi`, `name`: `GoogleApigeeApiDeployment.proxyId`,
+  `GoogleApigeeEnvironmentApiRevisionDeployment.api`,
+  `GoogleApigeeSecurityAction.apiProxies`.
+- `GoogleApigeeApiProduct`, `name`: `GoogleApigeeDeveloperApp.apiProducts`.
+- `GoogleApigeeDeveloper`, `email`: `GoogleApigeeDeveloperApp.developerEmail`.
+- `GoogleApigeeEnvKeystore`, `name`:
+  `GoogleApigeeKeystoresAliasesKeyCertFile.keystore`,
+  `GoogleApigeeKeystoresAliasesPkcs12.keystore`,
+  `GoogleApigeeKeystoresAliasesSelfSignedCert.keystore`.
+- `GoogleApigeeEnvgroup`, `id`: `GoogleApigeeEnvgroupAttachment.envgroupId`.
+- `GoogleApigeeEnvironment`, `id`: `GoogleApigeeEnvKeystore.envId`,
+  `GoogleApigeeEnvReferences.envId`,
+  `GoogleApigeeEnvironmentAddonsConfig.envId`,
+  `GoogleApigeeEnvironmentDebugmask.envId`,
+  `GoogleApigeeEnvironmentKeyvaluemaps.envId`,
+  `GoogleApigeeTargetServer.envId`.
+- `GoogleApigeeEnvironment`, `name`:
+  `DataGoogleApigeeEnvironmentIamPolicy.envId`,
+  `GoogleApigeeApiDeployment.environment`,
+  `GoogleApigeeEnvgroupAttachment.environment`,
+  `GoogleApigeeEnvironmentApiRevisionDeployment.environment`,
+  `GoogleApigeeFlowhook.environment`,
+  `GoogleApigeeInstanceAttachment.environment`,
+  `GoogleApigeeKeystoresAliasesKeyCertFile.environment`,
+  `GoogleApigeeKeystoresAliasesPkcs12.environment`,
+  `GoogleApigeeKeystoresAliasesSelfSignedCert.environment`,
+  `GoogleApigeeSecurityAction.envId`,
+  `GoogleApigeeSharedflowDeployment.environment`.
+- `GoogleApigeeEnvironmentKeyvaluemaps`, `id`:
+  `GoogleApigeeEnvironmentKeyvaluemapsEntries.envKeyvaluemapId`.
+- `GoogleApigeeInstance`, `id`: `GoogleApigeeInstanceAttachment.instanceId`,
+  `GoogleApigeeNatAddress.instanceId`.
+- `GoogleApigeeOrganization`, `name`: `GoogleApigeeAddonsConfig.org`,
+  `GoogleApigeeControlPlaneAccess.name`, `GoogleApigeeSyncAuthorization.name`.
+- `GoogleApigeeSharedflow`, `name`: `GoogleApigeeFlowhook.sharedflow`,
+  `GoogleApigeeSharedflowDeployment.sharedflowId`.
+- `GoogleApigeeSpace`, `space_id`: `GoogleApigeeApiProduct.space`.
+- `GoogleBigqueryDataset`, `dataset_id`: `ApigeeDatastoreConfig.datasetName`.
+- `GoogleComputeNetwork`, `id`: `ApigeeDnsZonePeeringConfig.targetNetworkId`.
+- `GoogleComputeServiceAttachment`, `id`:
+  `GoogleApigeeEndpointAttachment.serviceAttachment`.
+- `GoogleKmsCryptoKey`, `id`: `GoogleApigeeInstance.diskEncryptionKeyName`,
+  `GoogleApigeeOrganization.apiConsumerDataEncryptionKeyName`,
+  `GoogleApigeeOrganization.runtimeDatabaseEncryptionKeyName`.
+
+#### `terradart_google/apihub.dart`
+
+- `GoogleApihubCuration`, `id`: `ApihubPluginInstanceCustomCuration.curation`.
+- `GoogleApihubPlugin`, `plugin_id`: `GoogleApihubPluginInstance.plugin`.
+- `GoogleApihubPluginInstance`, `id`:
+  `ApihubAddonGatewayPluginConfigs.pluginInstance`.
+
+#### `terradart_google/app.dart`
+
+- `GoogleComputeNetwork`, `name`: `AppEngineFlexibleAppVersionNetwork.name`.
+- `GoogleVpcAccessConnector`, `id`:
+  `AppEngineFlexibleAppVersionVpcAccessConnector.name`,
+  `AppEngineStandardAppVersionVpcAccessConnector.name`.
+
+#### `terradart_google/apphub.dart`
+
+- `GoogleApphubApplication`, `application_id`:
+  `GoogleApphubService.applicationId`, `GoogleApphubWorkload.applicationId`.
+
+#### `terradart_google/artifact_registry.dart`
+
+- `GoogleArtifactRegistryRepository`, `id`:
+  `ArtifactRegistryRepositoryUpstreamPolicies.repository`.
+- `GoogleArtifactRegistryRepository`, `name`:
+  `DataGoogleArtifactRegistryRepositoryIamPolicy.repository`.
+- `GoogleSecretManagerSecretVersion`, `name`:
+  `ArtifactRegistryRepositoryUsernamePasswordCredentials.passwordSecretVersion`.
+
+#### `terradart_google/backup_dr.dart`
+
+- `GoogleBackupDrAutoProtectionPolicy`, `auto_protection_policy_id`:
+  `GoogleBackupDrAutoProtectionPolicyBinding.autoProtectionPolicyId`.
+- `GoogleBackupDrBackupPlan`, `name`:
+  `BackupDrAutoProtectionPolicyBackupPlanDetails.backupPlan`,
+  `GoogleBackupDrBackupPlanAssociation.backupPlan`.
+- `GoogleBackupDrBackupVault`, `backup_vault_id`:
+  `DataGoogleBackupDrBackup.backupVaultId`,
+  `DataGoogleBackupDrDataSource.backupVaultId`,
+  `GoogleBackupDrRestoreWorkload.backupVaultId`.
+- `GoogleBackupDrBackupVault`, `id`: `GoogleBackupDrBackupPlan.backupVault`.
+
+#### `terradart_google/beyondcorp.dart`
+
+- `GoogleBeyondcorpSecurityGateway`, `security_gateway_id`:
+  `DataGoogleBeyondcorpSecurityGatewayApplicationIamPolicy.securityGatewayId`,
+  `DataGoogleBeyondcorpSecurityGatewayIamPolicy.securityGatewayId`,
+  `GoogleBeyondcorpSecurityGatewayApplication.securityGatewayId`.
+- `GoogleBeyondcorpSecurityGatewayApplication`, `application_id`:
+  `DataGoogleBeyondcorpSecurityGatewayApplicationIamPolicy.applicationId`.
+- `GoogleComputeNetwork`, `id`:
+  `BeyondcorpSecurityGatewayApplicationNetwork.name`.
+
+#### `terradart_google/biglake.dart`
+
+- `GoogleBiglakeHiveCatalog`, `name`:
+  `DataGoogleBiglakeHiveCatalogIamPolicy.name`,
+  `GoogleBiglakeHiveDatabase.catalog`, `GoogleBiglakeHiveTable.catalog`.
+- `GoogleBiglakeHiveDatabase`, `name`:
+  `DataGoogleBiglakeHiveDatabaseIamPolicy.name`,
+  `GoogleBiglakeHiveTable.database`.
+- `GoogleBiglakeHiveTable`, `name`: `DataGoogleBiglakeHiveTableIamPolicy.name`.
+- `GoogleBiglakeIcebergCatalog`, `name`:
+  `DataGoogleBiglakeIcebergCatalogIamPolicy.name`,
+  `DataGoogleBiglakeIcebergNamespaceIamPolicy.catalog`,
+  `DataGoogleBiglakeIcebergTableIamPolicy.catalog`.
+- `GoogleBiglakeIcebergNamespace`, `id`:
+  `DataGoogleBiglakeIcebergNamespaceIamPolicy.namespaceId`.
+- `GoogleBiglakeIcebergTable`, `name`:
+  `DataGoogleBiglakeIcebergTableIamPolicy.name`.
+- `GoogleSecretManagerRegionalSecret`, `id`:
+  `BiglakeIcebergCatalogFederatedCatalogOptions.secretName`.
+
+#### `terradart_google/bigquery.dart`
+
+- `GoogleBigqueryAnalyticsHubDataExchange`, `data_exchange_id`:
+  `DataGoogleBigqueryAnalyticsHubDataExchangeIamPolicy.dataExchangeId`,
+  `DataGoogleBigqueryAnalyticsHubListingIamPolicy.dataExchangeId`,
+  `GoogleBigqueryAnalyticsHubListing.dataExchangeId`,
+  `GoogleBigqueryAnalyticsHubListingSubscription.dataExchangeId`,
+  `GoogleBigqueryAnalyticsHubQueryTemplate.dataExchangeId`.
+- `GoogleBigqueryAnalyticsHubListing`, `listing_id`:
+  `DataGoogleBigqueryAnalyticsHubListingIamPolicy.listingId`,
+  `GoogleBigqueryAnalyticsHubListingSubscription.listingId`.
+- `GoogleBigqueryConnection`, `connection_id`:
+  `DataGoogleBigqueryConnectionIamPolicy.connectionId`.
+- `GoogleBigqueryConnection`, `id`:
+  `BigqueryDatasetExternalDatasetReference.connection`,
+  `BigqueryTableExternalDataConfiguration.connectionId`.
+- `GoogleBigqueryConnection`, `name`:
+  `BigqueryRoutineRemoteFunctionOptions.connection`,
+  `BigqueryRoutineSparkOptions.connection`,
+  `BigqueryTableBiglakeConfiguration.connectionId`,
+  `BigqueryTableExternalCatalogTableOptions.connectionId`.
+- `GoogleBigqueryDatapolicyDataPolicy`, `data_policy_id`:
+  `DataGoogleBigqueryDatapolicyDataPolicyIamPolicy.dataPolicyId`.
+- `GoogleBigqueryDatapolicyv2DataPolicy`, `data_policy_id`:
+  `DataGoogleBigqueryDatapolicyv2DataPolicyIamPolicy.dataPolicyId`.
+- `GoogleBigqueryDataset`, `dataset_id`:
+  `BigqueryTableReplicationInfo.sourceDatasetId`.
+- `GoogleBigqueryDataset`, `id`:
+  `BigqueryAnalyticsHubListingBigqueryDataset.dataset`.
+- `GoogleBigqueryRoutine`, `id`:
+  `BigqueryAnalyticsHubListingSelectedResources.routine`,
+  `BigqueryDatapolicyDataPolicyDataMaskingPolicyRoutine.routine`,
+  `BigqueryDatapolicyv2DataPolicyDataMaskingPolicy.routine`.
+- `GoogleBigqueryRoutine`, `routine_id`:
+  `BigqueryDatasetAccessAuthorizedRoutine.routineId`,
+  `BigqueryDatasetRoutineRef.routineId`,
+  `DataGoogleBigqueryRoutineIamPolicy.routineId`.
+- `GoogleBigqueryTable`, `id`:
+  `BigqueryAnalyticsHubListingSelectedResources.table`,
+  `BigqueryJobSourceTables.tableId`.
+- `GoogleBigqueryTable`, `table_id`:
+  `BigqueryBiReservationPreferredTables.tableId`,
+  `BigqueryDatasetAccessAuthorizedView.tableId`, `BigqueryDatasetView.tableId`,
+  `BigqueryJobDestinationTable.tableId`, `BigqueryJobSourceTable.tableId`,
+  `BigqueryTableReferencedTable.tableId`,
+  `DataGoogleBigqueryTableIamPolicy.tableId`.
+- `GoogleBigtableTable`, `id`:
+  `BigqueryAnalyticsHubListingSubscriptionBigqueryConfig.table`.
+- `GoogleComputeNetworkAttachment`, `id`:
+  `BigqueryConnectionConfigurationNetworkPrivateServiceConnect.networkAttachment`.
+- `GoogleDataCatalogPolicyTag`, `name`:
+  `GoogleBigqueryDatapolicyDataPolicy.policyTag`.
+- `GoogleDataprocCluster`, `id`:
+  `BigqueryConnectionSparkSparkHistoryServerConfig.dataprocCluster`.
+- `GoogleDataprocMetastoreService`, `id`:
+  `BigqueryConnectionSparkMetastoreServiceConfig.metastoreService`.
+- `GooglePubsubSubscription`, `id`:
+  `BigqueryAnalyticsHubListingSubscriptionPubsubSubscription.name`,
+  `BigqueryDataTransferConfigEventDrivenSchedule.pubsubSubscription`.
+- `GooglePubsubTopic`, `id`:
+  `BigqueryAnalyticsHubListingSubscriptionDeadLetterPolicy.deadLetterTopic`,
+  `GoogleBigqueryDataTransferConfig.notificationPubsubTopic`.
+- `GoogleServiceAccount`, `email`:
+  `GoogleBigqueryDataTransferConfig.serviceAccountName`.
+- `GoogleTagsTagKey`, `namespaced_name`:
+  `BigqueryDatapolicyv2DataPolicyDataGovernanceTag.key`.
+
+#### `terradart_google/bigtable.dart`
+
+- `GoogleBigtableInstance`, `name`:
+  `DataGoogleBigtableInstanceIamPolicy.instance`,
+  `DataGoogleBigtableTableIamPolicy.instanceName`.
+- `GoogleBigtableTable`, `name`: `DataGoogleBigtableTableIamPolicy.table`.
+
+#### `terradart_google/billing.dart`
+
+- `GoogleMonitoringNotificationChannel`, `id`:
+  `BillingBudgetAllUpdatesRule.monitoringNotificationChannels`.
+
+#### `terradart_google/binary_authorization.dart`
+
+- `GoogleBinaryAuthorizationAttestor`, `name`:
+  `BinaryAuthorizationPolicyClusterAdmissionRules.requireAttestationsBy`,
+  `BinaryAuthorizationPolicyDefaultAdmissionRule.requireAttestationsBy`,
+  `DataGoogleBinaryAuthorizationAttestorIamPolicy.attestor`.
+- `GoogleContainerAnalysisNote`, `name`:
+  `BinaryAuthorizationAttestorAttestationAuthorityNote.noteReference`.
+
+#### `terradart_google/certificate_manager.dart`
+
+- `GoogleCertificateManagerCertificate`, `id`:
+  `GoogleCertificateManagerCertificateMapEntry.certificates`.
+- `GoogleCertificateManagerCertificateIssuanceConfig`, `id`:
+  `CertificateManagerCertificateManaged.issuanceConfig`.
+- `GoogleCertificateManagerDnsAuthorization`, `id`:
+  `CertificateManagerCertificateManaged.dnsAuthorizations`.
+
+#### `terradart_google/ces.dart`
+
+- `GoogleCesAgent`, `agent_id`: `GoogleCesAppRootAgentAssociation.agentId`.
+- `GoogleCesAgent`, `id`: `CesAgentTransferRules.childAgent`,
+  `CesExampleAgentTransfer.targetAgent`, `CesGuardrailTransferAgent.agent`,
+  `GoogleCesAgent.childAgents`.
+- `GoogleCesGuardrail`, `id`: `GoogleCesAgent.guardrails`.
+- `GoogleCesTool`, `id`: `CesExampleToolCall.tool`,
+  `CesExampleToolResponse.tool`, `CesToolDataMapping.sourceToolName`,
+  `GoogleCesAgent.tools`.
+- `GoogleDialogflowCxAgent`, `id`: `CesAgentRemoteDialogflowAgent.agent`.
+- `GoogleDiscoveryEngineDataStore`, `name`: `CesToolBoostSpecs.dataStores`,
+  `CesToolDataStore.name`.
+- `GoogleDiscoveryEngineSearchEngine`, `name`: `CesToolEngineSource.engine`.
+- `GoogleIntegrationConnectorsConnection`, `id`:
+  `CesToolsetConnectorToolset.connection`.
+- `GoogleVertexAiRagCorpus`, `id`: `CesToolFileSearchTool.fileCorpus`.
+
+#### `terradart_google/chronicle.dart`
+
+- `GoogleChronicleDataAccessLabel`, `data_access_label_id`:
+  `ChronicleDataAccessScopeAllowedDataAccessLabels.dataAccessLabel`,
+  `ChronicleDataAccessScopeDeniedDataAccessLabels.dataAccessLabel`.
+- `GoogleChronicleDataAccessScope`, `id`: `GoogleChronicleRule.scope`.
+- `GoogleChronicleDataAccessScope`, `name`:
+  `ChronicleDataTableScopeInfo.dataAccessScopes`,
+  `ChronicleReferenceListScope.scopeNames`.
+- `GoogleChronicleDataTable`, `data_table_id`:
+  `GoogleChronicleDataTableRow.dataTableId`.
+- `GoogleChronicleFindingsRefinement`, `name`:
+  `GoogleChronicleFindingsRefinementDeployment.findingsRefinement`.
+- `GoogleChronicleRule`, `id`:
+  `ChronicleFindingsRefinementDeploymentDetectionExclusionApplication.rules`.
+- `GoogleChronicleRule`, `rule_id`: `GoogleChronicleRetrohunt.rule`,
+  `GoogleChronicleRuleDeployment.rule`.
+
+#### `terradart_google/cloud_build.dart`
+
+- `GoogleCloudbuildBitbucketServerConfig`, `id`:
+  `CloudbuildTriggerGitFileSource.bitbucketServerConfig`,
+  `CloudbuildTriggerSourceToBuild.bitbucketServerConfig`.
+- `GoogleCloudbuildv2Connection`, `name`:
+  `DataGoogleCloudbuildv2ConnectionIamPolicy.name`.
+- `GoogleCloudbuildv2Repository`, `id`:
+  `CloudbuildTriggerGitFileSource.repository`,
+  `CloudbuildTriggerRepositoryEventConfig.repository`,
+  `CloudbuildTriggerSourceToBuild.repository`.
+- `GoogleComputeNetwork`, `id`:
+  `CloudbuildWorkerPoolNetworkConfig.peeredNetwork`,
+  `GoogleCloudbuildBitbucketServerConfig.peeredNetwork`.
+- `GoogleSecretManagerSecretVersion`, `id`:
+  `CloudbuildTriggerWebhookConfig.secret`,
+  `Cloudbuildv2ConnectionBitbucketCloudConfig.webhookSecretSecretVersion`,
+  `Cloudbuildv2ConnectionBitbucketDataCenterConfig.webhookSecretSecretVersion`,
+  `Cloudbuildv2ConnectionGithubAuthorizerCredential.oauthTokenSecretVersion`,
+  `Cloudbuildv2ConnectionGithubEnterpriseConfig.privateKeySecretVersion`,
+  `Cloudbuildv2ConnectionGithubEnterpriseConfig.webhookSecretSecretVersion`,
+  `Cloudbuildv2ConnectionGitlabConfig.webhookSecretSecretVersion`,
+  `Cloudbuildv2ConnectionUserCredential.userTokenSecretVersion`.
+
+#### `terradart_google/cloud_functions.dart`
+
+- `GoogleArtifactRegistryRepository`, `id`:
+  `Cloudfunctions2FunctionBuildConfig.dockerRepository`.
+- `GoogleCloudbuildWorkerPool`, `id`:
+  `Cloudfunctions2FunctionBuildConfig.workerPool`.
+- `GoogleCloudfunctions2Function`, `name`:
+  `DataGoogleCloudfunctions2FunctionIamPolicy.cloudFunction`.
+- `GoogleSecretManagerSecret`, `secret_id`:
+  `Cloudfunctions2FunctionSecretEnvironmentVariables.secret`,
+  `Cloudfunctions2FunctionSecretVolumes.secret`.
+
+#### `terradart_google/cloud_run.dart`
+
+- `GoogleCloudRunService`, `name`:
+  `DataGoogleCloudRunServiceIamPolicy.service`.
+- `GoogleCloudRunV2Instance`, `name`:
+  `DataGoogleCloudRunV2InstanceIamPolicy.name`.
+- `GoogleCloudRunV2Job`, `name`: `DataGoogleCloudRunV2JobIamPolicy.name`.
+- `GoogleCloudRunV2Service`, `name`:
+  `DataGoogleCloudRunV2ServiceIamPolicy.name`.
+- `GoogleCloudRunV2WorkerPool`, `id`:
+  `CloudRunV2ServiceBuildConfig.workerPool`.
+- `GoogleCloudRunV2WorkerPool`, `name`:
+  `DataGoogleCloudRunV2WorkerPoolIamPolicy.name`.
+- `GoogleSecretManagerSecret`, `secret_id`: `CloudRunServiceSecret.secretName`,
+  `CloudRunServiceSecretKeyRef.name`, `CloudRunV2InstanceSecret.secret`.
+- `GoogleServiceAccount`, `email`: `CloudRunServiceSpec.serviceAccountName`.
+- `GoogleSqlDatabaseInstance`, `connection_name`:
+  `CloudRunV2JobCloudSqlInstance.instances`,
+  `CloudRunV2ServiceCloudSqlInstance.instances`,
+  `CloudRunV2WorkerPoolCloudSqlInstance.instances`.
+- `GoogleVpcAccessConnector`, `id`: `CloudRunV2JobVpcAccess.connector`,
+  `CloudRunV2WorkerPoolVpcAccess.connector`.
+- `GoogleVpcAccessConnector`, `self_link`:
+  `CloudRunV2ServiceConnectionConnector.connector`.
+
+#### `terradart_google/cloud_security_compliance.dart`
+
+- `GoogleCloudSecurityComplianceCloudControl`, `name`:
+  `CloudSecurityComplianceFrameworkCloudControlDetails.name`,
+  `CloudSecurityComplianceFrameworkDeploymentCloudControlDetails.name`.
+- `GoogleCloudSecurityComplianceFramework`, `name`:
+  `CloudSecurityComplianceFrameworkDeploymentFramework.framework`.
+
+#### `terradart_google/cloud_sql.dart`
+
+- `GoogleComputeNetworkAttachment`, `id`:
+  `SqlDatabaseInstancePscConfig.networkAttachmentUri`.
+- `GooglePrivatecaCaPool`, `id`:
+  `SqlDatabaseInstanceIpConfiguration.serverCaPool`.
+- `GoogleSecretManagerSecret`, `id`:
+  `SqlDatabaseInstanceActiveDirectoryConfig.adminCredentialSecretName`.
+- `GoogleSqlDatabase`, `name`: `GoogleSqlProvisionScript.database`.
+- `GoogleSqlDatabaseInstance`, `name`:
+  `GoogleSqlDatabaseInstance.masterInstanceName`,
+  `GoogleSqlDatabaseInstance.replicaNames`,
+  `SqlDatabaseInstanceClone.sourceInstanceName`.
+- `GoogleSqlUser`, `name`: `GoogleSqlProvisionScript.user`.
+
+#### `terradart_google/cloud_support.dart`
+
+- `GooglePubsubTopic`, `id`:
+  `GoogleCloudSupportSupportEventSubscription.pubSubTopic`.
+
+#### `terradart_google/cloud_tasks.dart`
+
+- `GoogleCloudTasksQueue`, `name`: `DataGoogleCloudTasksQueueIamPolicy.name`.
+
+#### `terradart_google/clouddeploy.dart`
+
+- `GoogleCloudbuildWorkerPool`, `id`:
+  `ClouddeployTargetExecutionConfigs.workerPool`,
+  `ClouddeployTargetPrivatePool.workerPool`.
+- `GoogleCloudbuildv2Repository`, `id`:
+  `ClouddeployCustomTargetTypeGoogleCloudBuildRepo.repository`.
+- `GoogleClouddeployCustomTargetType`, `id`:
+  `ClouddeployTargetCustomTarget.customTargetType`.
+- `GoogleClouddeployCustomTargetType`, `name`:
+  `DataGoogleClouddeployCustomTargetTypeIamPolicy.name`.
+- `GoogleClouddeployDeliveryPipeline`, `name`:
+  `DataGoogleClouddeployDeliveryPipelineIamPolicy.name`.
+- `GoogleClouddeployTarget`, `id`:
+  `ClouddeployDeliveryPipelineStages.targetId`.
+- `GoogleClouddeployTarget`, `name`:
+  `DataGoogleClouddeployTargetIamPolicy.name`.
+- `GoogleContainerCluster`, `id`: `ClouddeployTargetGke.cluster`,
+  `ClouddeployTargetGkeClusters.cluster`.
+- `GoogleGkeHubMembership`, `id`: `ClouddeployTargetAnthosCluster.membership`,
+  `ClouddeployTargetAnthosClusters.membership`.
+
+#### `terradart_google/cloudfunctions.dart`
+
+- `GoogleArtifactRegistryRepository`, `id`:
+  `GoogleCloudfunctionsFunction.dockerRepository`.
+- `GoogleCloudbuildWorkerPool`, `id`:
+  `GoogleCloudfunctionsFunction.buildWorkerPool`.
+- `GoogleCloudfunctionsFunction`, `name`:
+  `DataGoogleCloudfunctionsFunctionIamPolicy.cloudFunction`.
+- `GoogleSecretManagerSecret`, `secret_id`:
+  `CloudfunctionsFunctionSecretEnvironmentVariables.secret`,
+  `CloudfunctionsFunctionSecretVolumes.secret`.
+- `GoogleStorageBucket`, `name`:
+  `GoogleCloudfunctionsFunction.sourceArchiveBucket`.
+- `GoogleStorageBucketObject`, `name`:
+  `GoogleCloudfunctionsFunction.sourceArchiveObject`.
+- `GoogleVpcAccessConnector`, `id`:
+  `GoogleCloudfunctionsFunction.vpcConnector`.
+
+#### `terradart_google/colab.dart`
+
+- `GoogleColabRuntimeTemplate`, `id`:
+  `ColabNotebookExecutionComputeNotebookRuntimeTemplateResourceName.notebookRuntimeTemplateResourceName`,
+  `ColabRuntimeNotebookRuntimeTemplateRef.notebookRuntimeTemplate`,
+  `ColabScheduleComputeNotebookRuntimeTemplateResourceName.notebookRuntimeTemplateResourceName`.
+- `GoogleColabRuntimeTemplate`, `name`:
+  `DataGoogleColabRuntimeTemplateIamPolicy.runtimeTemplate`.
+- `GoogleComputeNetwork`, `id`: `ColabScheduleDnsPeeringConfigs.targetNetwork`.
+- `GoogleDataformRepository`, `id`:
+  `ColabNotebookExecutionDataformRepositorySource.dataformRepositoryResourceName`,
+  `ColabScheduleDataformRepositorySource.dataformRepositoryResourceName`.
+
+#### `terradart_google/composer.dart`
+
+- `GoogleComposerEnvironment`, `name`:
+  `DataGoogleComposerUserWorkloadsConfigMap.environment`,
+  `DataGoogleComposerUserWorkloadsSecret.environment`,
+  `GoogleComposerUserWorkloadsConfigMap.environment`,
+  `GoogleComposerUserWorkloadsSecret.environment`.
+- `GoogleComputeNetworkAttachment`, `id`:
+  `ComposerEnvironmentNodeConfig.composerNetworkAttachment`.
+
+#### `terradart_google/compute.dart`
+
+- `GoogleCertificateManagerCertificate`, `id`:
+  `ComputeRegionTargetHttpsProxyCertificateManagerCertificates.certificateManagerCertificates`,
+  `ComputeTargetHttpsProxyCertificateManagerCertificates.certificateManagerCertificates`.
+- `GoogleCertificateManagerCertificateMap`, `id`:
+  `GoogleComputeTargetHttpsProxy.certificateMap`,
+  `GoogleComputeTargetSslProxy.certificateMap`.
+- `GoogleComputeDisk`, `id`: `ComputeDiskAsyncPrimaryDisk.disk`.
+- `GoogleComputeDisk`, `name`: `DataGoogleComputeDiskIamPolicy.name`.
+- `GoogleComputeFirewallPolicy`, `name`:
+  `DataGoogleComputeFirewallPolicyIamPolicy.name`.
+- `GoogleComputeForwardingRule`, `id`:
+  `GoogleComputeNetworkFirewallPolicyRule.targetForwardingRules`,
+  `GoogleComputeRegionNetworkFirewallPolicyRule.targetForwardingRules`.
+- `GoogleComputeForwardingRule`, `self_link`:
+  `ComputeRegionNetworkFirewallPolicyWithRulesRule.targetForwardingRules`.
+- `GoogleComputeHttpHealthCheck`, `self_link`:
+  `GoogleComputeTargetPool.healthChecks`.
+- `GoogleComputeImage`, `name`: `DataGoogleComputeImageIamPolicy.image`.
+- `GoogleComputeImage`, `self_link`: `ComputeImageSourceImage.sourceImage`,
+  `ComputeInstanceFromTemplateInitializeParams.image`,
+  `ComputeInstanceInitializeParams.image`,
+  `ComputeInstanceTemplateDisk.sourceImage`,
+  `ComputeRegionInstanceTemplateDisk.sourceImage`, `GoogleComputeDisk.image`,
+  `GoogleComputeRegionDisk.image`.
+- `GoogleComputeInstance`, `id`: `GoogleComputeInstanceGroup.instances`.
+- `GoogleComputeInstance`, `name`:
+  `ComputeRegionBackendServiceNetworkEndpoint.instance`,
+  `DataGoogleComputeInstanceGuestAttributes.name`,
+  `DataGoogleComputeInstanceIamPolicy.instanceName`,
+  `DataGoogleComputeInstanceSerialPort.instance`.
+- `GoogleComputeInstance`, `self_link`: `GoogleComputeAttachedDisk.instance`,
+  `GoogleComputeRouterPeer.routerApplianceInstance`,
+  `GoogleComputeTargetPool.instances`.
+- `GoogleComputeInstanceTemplate`, `name`:
+  `DataGoogleComputeInstanceTemplateIamPolicy.name`.
+- `GoogleComputeInstantSnapshot`, `id`:
+  `GoogleComputeDisk.sourceInstantSnapshot`.
+- `GoogleComputeInstantSnapshot`, `name`:
+  `DataGoogleComputeInstantSnapshotIamPolicy.name`.
+- `GoogleComputeInterconnect`, `id`:
+  `GoogleComputeInterconnectAttachment.interconnect`.
+- `GoogleComputeNetwork`, `id`: `ComputeFirewallPolicyRuleMatch.srcNetworks`,
+  `ComputeNetworkFirewallPolicyRuleMatch.srcNetworks`,
+  `ComputeRegionNetworkFirewallPolicyRuleMatch.srcNetworks`.
+- `GoogleComputeNetwork`, `self_link`:
+  `ComputeFirewallPolicyWithRulesRule.targetResources`,
+  `GoogleComputeFirewallPolicyRule.targetResources`.
+- `GoogleComputeNetworkAttachment`, `id`:
+  `ComputeInstanceTemplateNetworkInterface.networkAttachment`,
+  `ComputeRegionInstanceTemplateNetworkInterface.networkAttachment`.
+- `GoogleComputeNetworkAttachment`, `self_link`:
+  `ComputeInstanceFromTemplateNetworkInterface.networkAttachment`.
+- `GoogleComputeNetworkEndpointGroup`, `self_link`:
+  `ComputeRegionBackendServiceLeader.backendGroup`.
+- `GoogleComputeNetworkFirewallPolicy`, `name`:
+  `DataGoogleComputeNetworkFirewallPolicyIamPolicy.name`.
+- `GoogleComputeNetworkPeering`, `name`:
+  `GoogleComputeNetworkPeeringRoutesConfig.peering`.
+- `GoogleComputePublicDelegatedPrefix`, `id`:
+  `GoogleComputeForwardingRule.ipCollection`,
+  `GoogleComputeSubnetwork.ipCollection`.
+- `GoogleComputePublicDelegatedPrefix`, `self_link`:
+  `GoogleComputeAddress.ipCollection`.
+- `GoogleComputeRegionDisk`, `id`: `ComputeRegionDiskAsyncPrimaryDisk.disk`.
+- `GoogleComputeRegionDisk`, `name`:
+  `DataGoogleComputeRegionDiskIamPolicy.name`.
+- `GoogleComputeRegionHealthAggregationPolicy`, `id`:
+  `GoogleComputeRegionHealthSource.healthAggregationPolicy`.
+- `GoogleComputeRegionHealthSource`, `id`:
+  `GoogleComputeRegionCompositeHealthCheck.healthSources`.
+- `GoogleComputeRegionInstanceGroupManager`, `self_link`:
+  `GoogleComputeRegionAutoscaler.target`.
+- `GoogleComputeRegionInstantSnapshot`, `name`:
+  `DataGoogleComputeRegionInstantSnapshotIamPolicy.name`.
+- `GoogleComputeRegionNetworkFirewallPolicy`, `name`:
+  `DataGoogleComputeRegionNetworkFirewallPolicyIamPolicy.name`.
+- `GoogleComputeRegionSecurityPolicy`, `id`:
+  `GoogleComputeRegionBackendService.securityPolicy`.
+- `GoogleComputeRegionSecurityPolicy`, `self_link`:
+  `GoogleComputeNetworkEdgeSecurityService.securityPolicy`.
+- `GoogleComputeReservation`, `name`:
+  `DataGoogleComputeReservationBlock.reservation`,
+  `DataGoogleComputeReservationSubBlock.reservation`.
+- `GoogleComputeResourcePolicy`, `id`:
+  `ComputeInstanceInitializeParams.resourcePolicies`,
+  `ComputeInstanceTemplateDisk.resourcePolicies`.
+- `GoogleComputeResourcePolicy`, `name`:
+  `ComputeRegionInstanceTemplateDisk.resourcePolicies`.
+- `GoogleComputeResourcePolicy`, `self_link`:
+  `ComputeInstanceGroupManagerResourcePolicies.workloadPolicy`,
+  `GoogleComputeInstance.resourcePolicies`,
+  `GoogleComputeInstanceTemplate.resourcePolicies`,
+  `GoogleComputeRegionInstanceTemplate.resourcePolicies`.
+- `GoogleComputeRouter`, `name`: `DataGoogleComputeRouterNat.router`,
+  `DataGoogleComputeRouterStatus.name`.
+- `GoogleComputeRouterInterface`, `name`:
+  `GoogleComputeRouterInterface.redundantInterface`,
+  `GoogleComputeRouterPeer.interface`.
+- `GoogleComputeRouterRoutePolicy`, `name`:
+  `GoogleComputeRouterPeer.exportPolicies`,
+  `GoogleComputeRouterPeer.importPolicies`.
+- `GoogleComputeSecurityPolicy`, `id`:
+  `GoogleComputeBackendBucket.edgeSecurityPolicy`.
+- `GoogleComputeServiceAttachment`, `self_link`:
+  `GoogleComputeRegionNetworkEndpointGroup.pscTargetService`.
+- `GoogleComputeSnapshot`, `name`: `ComputeInstanceInitializeParams.snapshot`,
+  `DataGoogleComputeSnapshotIamPolicy.name`.
+- `GoogleComputeSnapshot`, `self_link`:
+  `ComputeInstanceTemplateDisk.sourceSnapshot`,
+  `ComputeRegionInstanceTemplateDisk.sourceSnapshot`.
+- `GoogleComputeStoragePool`, `id`:
+  `ComputeInstanceInitializeParams.storagePool`,
+  `ComputeInstanceTemplateDisk.storagePool`,
+  `ComputeRegionInstanceTemplateDisk.storagePool`,
+  `GoogleComputeDisk.storagePool`.
+- `GoogleComputeStoragePool`, `name`:
+  `DataGoogleComputeStoragePoolIamPolicy.name`.
+- `GoogleComputeUrlMap`, `id`: `GoogleComputeTargetGrpcProxy.urlMap`.
+- `GoogleComputeVpnTunnel`, `name`: `GoogleComputeRouterInterface.vpnTunnel`.
+- `GoogleNetworkConnectivityInternalRange`, `id`:
+  `ComputeSubnetworkSecondaryIpRange.reservedInternalRange`,
+  `GoogleComputeSubnetwork.reservedInternalRange`.
+- `GoogleNetworkConnectivitySpoke`, `id`:
+  `ComputeRouterNetworkNccGateway.nccGateway`.
+- `GoogleNetworkSecurityAddressGroup`, `id`:
+  `ComputeFirewallPolicyRuleMatch.destAddressGroups`,
+  `ComputeFirewallPolicyRuleMatch.srcAddressGroups`,
+  `ComputeFirewallPolicyWithRulesMatch.destAddressGroups`,
+  `ComputeFirewallPolicyWithRulesMatch.srcAddressGroups`,
+  `ComputeNetworkFirewallPolicyRuleMatch.destAddressGroups`,
+  `ComputeNetworkFirewallPolicyRuleMatch.srcAddressGroups`,
+  `ComputeNetworkFirewallPolicyWithRulesMatch.destAddressGroups`,
+  `ComputeNetworkFirewallPolicyWithRulesMatch.srcAddressGroups`,
+  `ComputeRegionNetworkFirewallPolicyRuleMatch.destAddressGroups`,
+  `ComputeRegionNetworkFirewallPolicyRuleMatch.srcAddressGroups`,
+  `ComputeRegionNetworkFirewallPolicyWithRulesMatch.destAddressGroups`,
+  `ComputeRegionNetworkFirewallPolicyWithRulesMatch.srcAddressGroups`.
+- `GoogleNetworkSecurityServerTlsPolicy`, `id`:
+  `GoogleComputeTargetHttpsProxy.serverTlsPolicy`.
+- `GoogleRecaptchaEnterpriseKey`, `name`:
+  `ComputeSecurityPolicyRecaptchaOptionsConfig.redirectSiteKey`.
+- `GoogleServiceAccount`, `email`:
+  `ComputeDiskEncryptionKey.kmsKeyServiceAccount`,
+  `ComputeImageEncryptionKey.kmsKeyServiceAccount`,
+  `ComputeInstanceTemplateDiskEncryptionKey.kmsKeyServiceAccount`,
+  `ComputeInstanceTemplateSourceImageEncryptionKey.kmsKeyServiceAccount`,
+  `ComputeInstanceTemplateSourceSnapshotEncryptionKey.kmsKeyServiceAccount`,
+  `ComputeRegionInstanceTemplateSourceImageEncryptionKey.kmsKeyServiceAccount`,
+  `ComputeRegionInstanceTemplateSourceSnapshotEncryptionKey.kmsKeyServiceAccount`,
+  `ComputeSnapshotEncryptionKey.kmsKeyServiceAccount`,
+  `GoogleComputeFirewall.sourceServiceAccounts`,
+  `GoogleComputeFirewall.targetServiceAccounts`,
+  `GoogleComputeFirewallPolicyRule.targetServiceAccounts`,
+  `GoogleComputeNetworkFirewallPolicyRule.targetServiceAccounts`,
+  `GoogleComputeRegionNetworkFirewallPolicyRule.targetServiceAccounts`.
+- `GoogleServiceDirectoryNamespace`, `namespace_id`:
+  `ComputeForwardingRuleServiceDirectoryRegistration.namespace`.
+- `GoogleServiceDirectoryService`, `service_id`:
+  `ComputeForwardingRuleServiceDirectoryRegistration.service`.
+- `GoogleTagsTagValue`, `id`: `ComputeFirewallPolicyRuleSrcSecureTags.name`,
+  `ComputeFirewallPolicyRuleTargetSecureTags.name`,
+  `ComputeFirewallPolicyWithRulesSrcSecureTag.name`,
+  `ComputeFirewallPolicyWithRulesTargetSecureTag.name`,
+  `ComputeNetworkFirewallPolicyRuleSrcSecureTags.name`,
+  `ComputeNetworkFirewallPolicyRuleTargetSecureTags.name`,
+  `ComputeNetworkFirewallPolicyWithRulesSrcSecureTag.name`,
+  `ComputeNetworkFirewallPolicyWithRulesTargetSecureTag.name`,
+  `ComputeRegionNetworkFirewallPolicyRuleSrcSecureTags.name`,
+  `ComputeRegionNetworkFirewallPolicyRuleTargetSecureTags.name`,
+  `ComputeRegionNetworkFirewallPolicyWithRulesSrcSecureTag.name`,
+  `ComputeRegionNetworkFirewallPolicyWithRulesTargetSecureTag.name`.
+
+#### `terradart_google/config.dart`
+
+- `GoogleCloudbuildWorkerPool`, `id`: `GoogleConfigDeployment.workerPool`.
+
+#### `terradart_google/contact.dart`
+
+- `GoogleContactCenterInsightsQaScorecard`, `qa_scorecard_id`:
+  `GoogleContactCenterInsightsQaQuestion.qaScorecard`,
+  `GoogleContactCenterInsightsQaScorecardRevision.qaScorecard`.
+- `GoogleContactCenterInsightsQaScorecardRevision`, `qa_scorecard_revision_id`:
+  `GoogleContactCenterInsightsQaQuestion.revision`.
+- `GoogleDialogflowConversationProfile`, `id`:
+  `ContactCenterInsightsAnalysisRuleSummarizationConfig.conversationProfile`.
+
+#### `terradart_google/container.dart`
+
+- `GoogleComputeNodeGroup`, `name`: `ContainerClusterNodeConfig.nodeGroup`.
+- `GoogleComputeResourcePolicy`, `name`:
+  `ContainerClusterPlacementPolicy.policyName`,
+  `ContainerNodePoolPlacementPolicy.policyName`.
+- `GoogleGkeHubFeature`, `name`: `DataGoogleGkeHubFeatureIamPolicy.name`,
+  `GoogleGkeHubFeatureMembership.feature`.
+- `GoogleGkeHubMembership`, `id`:
+  `GkeHubFeatureMulticlusteringress.configMembership`.
+- `GoogleGkeHubMembership`, `membership_id`:
+  `DataGoogleGkeHubMembershipBinding.membershipId`,
+  `DataGoogleGkeHubMembershipIamPolicy.membershipId`,
+  `GoogleGkeHubFeatureMembership.membership`,
+  `GoogleGkeHubMembershipBinding.membershipId`.
+- `GoogleGkeHubScope`, `scope_id`: `DataGoogleGkeHubScopeIamPolicy.scopeId`.
+- `GoogleIamWorkloadIdentityPool`, `name`:
+  `GkeHubFeatureWorkloadidentity.scopeTenancyPool`.
+- `GoogleKmsCryptoKey`, `id`: `ContainerNodePoolNodeConfig.bootDiskKmsKey`.
+- `GooglePrivatecaCaPool`, `id`:
+  `ContainerClusterUserManagedKeysConfig.aggregationCa`,
+  `ContainerClusterUserManagedKeysConfig.clusterCa`,
+  `ContainerClusterUserManagedKeysConfig.etcdApiCa`,
+  `ContainerClusterUserManagedKeysConfig.etcdPeerCa`.
+- `GoogleSecretManagerSecretVersion`, `name`:
+  `ContainerClusterCa.gcpSecretManagerSecretUri`,
+  `ContainerClusterCert.gcpSecretManagerSecretUri`,
+  `ContainerClusterGcpSecretManagerCertificateConfig.secretUri`,
+  `ContainerClusterInitScript.gcpSecretManagerSecretUri`,
+  `ContainerClusterKey.gcpSecretManagerSecretUri`,
+  `ContainerNodePoolCa.gcpSecretManagerSecretUri`,
+  `ContainerNodePoolCert.gcpSecretManagerSecretUri`,
+  `ContainerNodePoolGcpSecretManagerCertificateConfig.secretUri`,
+  `ContainerNodePoolInitScript.gcpSecretManagerSecretUri`,
+  `ContainerNodePoolKey.gcpSecretManagerSecretUri`.
+- `GoogleServiceAccount`, `email`:
+  `GkeHubFeatureMembershipOci.gcpServiceAccountEmail`.
+
+#### `terradart_google/container_analysis.dart`
+
+- `GoogleContainerAnalysisNote`, `id`:
+  `GoogleContainerAnalysisOccurrence.noteName`.
+- `GoogleContainerAnalysisNote`, `name`:
+  `DataGoogleContainerAnalysisNoteIamPolicy.note`.
+
+#### `terradart_google/container_aws.dart`
+
+- `GoogleContainerAwsCluster`, `name`: `GoogleContainerAwsNodePool.cluster`.
+
+#### `terradart_google/container_azure.dart`
+
+- `GoogleContainerAzureClient`, `id`: `GoogleContainerAzureCluster.client`.
+- `GoogleContainerAzureCluster`, `name`:
+  `GoogleContainerAzureNodePool.cluster`.
+
+#### `terradart_google/data_catalog.dart`
+
+- `GoogleDataCatalogEntryGroup`, `name`:
+  `DataGoogleDataCatalogEntryGroupIamPolicy.entryGroup`.
+- `GoogleDataCatalogPolicyTag`, `id`:
+  `GoogleDataCatalogPolicyTag.parentPolicyTag`.
+- `GoogleDataCatalogPolicyTag`, `name`:
+  `DataGoogleDataCatalogPolicyTagIamPolicy.policyTag`.
+- `GoogleDataCatalogTagTemplate`, `name`:
+  `DataGoogleDataCatalogTagTemplateIamPolicy.tagTemplate`.
+- `GoogleDataCatalogTaxonomy`, `name`:
+  `DataGoogleDataCatalogTaxonomyIamPolicy.taxonomy`.
+
+#### `terradart_google/data_fusion.dart`
+
+- `GoogleComputeNetworkAttachment`, `id`:
+  `DataFusionInstancePrivateServiceConnectConfig.networkAttachment`.
+- `GoogleDataFusionInstance`, `name`:
+  `DataGoogleDataFusionInstanceIamPolicy.name`.
+- `GoogleKmsCryptoKey`, `id`: `DataFusionInstanceCryptoKeyConfig.keyReference`.
+
+#### `terradart_google/database_migration.dart`
+
+- `GoogleComputeNetwork`, `id`:
+  `DatabaseMigrationServiceMigrationJobVpcPeeringConnectivity.vpc`.
+- `GoogleComputeNetworkAttachment`, `id`:
+  `DatabaseMigrationServicePrivateConnectionPscInterfaceConfig.networkAttachment`.
+- `GoogleDatabaseMigrationServiceConnectionProfile`, `name`:
+  `GoogleDatabaseMigrationServiceMigrationJob.destination`,
+  `GoogleDatabaseMigrationServiceMigrationJob.source`.
+- `GoogleDatabaseMigrationServicePrivateConnection`, `id`:
+  `DatabaseMigrationServiceConnectionProfilePrivateConnectivity.privateConnection`.
+- `GoogleSqlDatabaseInstance`, `name`:
+  `DatabaseMigrationServiceConnectionProfilePostgresql.cloudSqlId`.
+
+#### `terradart_google/dataform.dart`
+
+- `GoogleDataformRepository`, `name`:
+  `DataGoogleDataformRepositoryIamPolicy.repository`,
+  `GoogleDataformRepositoryReleaseConfig.repository`,
+  `GoogleDataformRepositoryWorkflowConfig.repository`.
+- `GoogleDataformRepositoryReleaseConfig`, `id`:
+  `GoogleDataformRepositoryWorkflowConfig.releaseConfig`.
+- `GoogleDeveloperConnectGitRepositoryLink`, `id`:
+  `DataformRepositoryAuthenticationGitRepositoryLink.gitRepositoryLink`.
+- `GoogleKmsCryptoKey`, `id`: `GoogleDataformConfig.defaultKmsKeyName`.
+- `GoogleSecretManagerSecretVersion`, `id`:
+  `DataformRepositoryAuthenticationTokenSecretVersion.authenticationTokenSecretVersion`,
+  `DataformRepositorySshAuthenticationConfig.userPrivateKeySecretVersion`,
+  `GoogleDataformRepository.npmrcEnvironmentVariablesSecretVersion`.
+
+#### `terradart_google/dataplex.dart`
+
+- `GoogleBigqueryConnection`, `id`:
+  `DataplexDatascanBigqueryPublishingConfig.connection`.
+- `GoogleDataplexAspectType`, `aspect_type_id`:
+  `DataGoogleDataplexAspectTypeIamPolicy.aspectTypeId`.
+- `GoogleDataplexAspectType`, `id`: `DataplexMetadataFeedFilters.aspectTypes`.
+- `GoogleDataplexAspectType`, `name`: `DataplexEntryTypeRequiredAspects.type`.
+- `GoogleDataplexAsset`, `name`: `DataGoogleDataplexAssetIamPolicy.asset`.
+- `GoogleDataplexDataProduct`, `data_product_id`:
+  `DataGoogleDataplexDataProductIamPolicy.dataProductId`.
+- `GoogleDataplexDatascan`, `data_scan_id`:
+  `DataGoogleDataplexDataQualityRules.dataScanId`,
+  `DataGoogleDataplexDatascanIamPolicy.dataScanId`.
+- `GoogleDataplexEntry`, `id`: `GoogleDataplexEntry.parentEntry`.
+- `GoogleDataplexEntry`, `name`: `DataplexDatascanTemplateReference.name`,
+  `DataplexEntryLinkEntryReferences.name`.
+- `GoogleDataplexEntryGroup`, `entry_group_id`:
+  `DataGoogleDataplexEntryGroupIamPolicy.entryGroupId`,
+  `GoogleDataplexEntry.entryGroupId`, `GoogleDataplexEntryLink.entryGroupId`.
+- `GoogleDataplexEntryGroup`, `id`: `DataplexMetadataFeedScope.entryGroups`.
+- `GoogleDataplexEntryType`, `entry_type_id`:
+  `DataGoogleDataplexEntryTypeIamPolicy.entryTypeId`.
+- `GoogleDataplexEntryType`, `id`: `DataplexMetadataFeedFilters.entryTypes`.
+- `GoogleDataplexEntryType`, `name`: `GoogleDataplexEntry.entryType`.
+- `GoogleDataplexGlossary`, `glossary_id`:
+  `DataGoogleDataplexGlossaryIamPolicy.glossaryId`,
+  `GoogleDataplexGlossaryCategory.glossaryId`,
+  `GoogleDataplexGlossaryTerm.glossaryId`.
+- `GoogleDataplexLake`, `name`: `DataGoogleDataplexLakeIamPolicy.lake`.
+- `GoogleDataplexTask`, `task_id`: `DataGoogleDataplexTaskIamPolicy.taskId`.
+- `GoogleDataplexZone`, `name`: `DataGoogleDataplexZoneIamPolicy.dataplexZone`.
+- `GoogleDataprocMetastoreService`, `id`: `DataplexLakeMetastore.service`.
+
+#### `terradart_google/dataproc.dart`
+
+- `GoogleComputeNodeGroup`, `name`:
+  `DataprocClusterNodeGroupAffinity.nodeGroupUri`.
+- `GoogleContainerCluster`, `id`:
+  `DataprocClusterGkeClusterConfig.gkeClusterTarget`.
+- `GoogleDataprocAutoscalingPolicy`, `name`:
+  `DataprocClusterAutoscalingConfig.policyUri`.
+- `GoogleDataprocAutoscalingPolicy`, `policy_id`:
+  `DataGoogleDataprocAutoscalingPolicyIamPolicy.policyId`.
+- `GoogleDataprocCluster`, `id`:
+  `DataprocBatchSparkHistoryServerConfig.dataprocCluster`,
+  `DataprocSessionTemplateSparkHistoryServerConfig.dataprocCluster`.
+- `GoogleDataprocCluster`, `name`:
+  `DataGoogleDataprocClusterIamPolicy.cluster`,
+  `DataprocJobPlacement.clusterName`.
+- `GoogleDataprocGdcApplicationEnvironment`, `name`:
+  `GoogleDataprocGdcSparkApplication.applicationEnvironment`.
+- `GoogleDataprocMetastoreFederation`, `federation_id`:
+  `DataGoogleDataprocMetastoreFederationIamPolicy.federationId`.
+- `GoogleDataprocMetastoreService`, `id`:
+  `DataprocClusterAuxiliaryServicesConfigMetastoreConfig.dataprocMetastoreService`.
+- `GoogleDataprocMetastoreService`, `name`:
+  `DataprocBatchPeripheralsConfig.metastoreService`,
+  `DataprocClusterMetastoreConfig.dataprocMetastoreService`,
+  `DataprocSessionTemplatePeripheralsConfig.metastoreService`.
+- `GoogleDataprocMetastoreService`, `service_id`:
+  `DataGoogleDataprocMetastoreDatabaseIamPolicy.serviceId`,
+  `DataGoogleDataprocMetastoreServiceIamPolicy.serviceId`,
+  `DataGoogleDataprocMetastoreTableIamPolicy.serviceId`,
+  `GoogleDataprocMetastoreDatabaseIamBinding.serviceId`,
+  `GoogleDataprocMetastoreDatabaseIamMember.serviceId`,
+  `GoogleDataprocMetastoreDatabaseIamPolicy.serviceId`,
+  `GoogleDataprocMetastoreTableIamBinding.serviceId`,
+  `GoogleDataprocMetastoreTableIamMember.serviceId`,
+  `GoogleDataprocMetastoreTableIamPolicy.serviceId`.
+- `GoogleStorageBucket`, `name`: `DataprocBatchExecutionConfig.stagingBucket`,
+  `DataprocClusterConfig.stagingBucket`, `DataprocClusterConfig.tempBucket`,
+  `DataprocSessionTemplateExecutionConfig.stagingBucket`.
+
+#### `terradart_google/datastream.dart`
+
+- `GoogleComputeNetwork`, `id`:
+  `DatastreamPrivateConnectionVpcPeeringConfig.vpc`.
+- `GoogleComputeNetworkAttachment`, `id`:
+  `DatastreamPrivateConnectionPscInterfaceConfig.networkAttachment`.
+- `GoogleDatastreamConnectionProfile`, `id`:
+  `DatastreamStreamDestinationConfig.destinationConnectionProfile`,
+  `DatastreamStreamSourceConfig.sourceConnectionProfile`.
+- `GoogleDatastreamPrivateConnection`, `id`:
+  `DatastreamConnectionProfilePrivateConnectivity.privateConnection`.
+- `GoogleSqlDatabase`, `name`:
+  `DatastreamConnectionProfilePostgresqlProfile.database`,
+  `DatastreamConnectionProfileSqlServerProfile.database`.
+
+#### `terradart_google/design.dart`
+
+- `GoogleDesignCenterSpace`, `space_id`:
+  `DataGoogleDesignCenterSpaceIamPolicy.spaceId`.
+
+#### `terradart_google/developer_connect.dart`
+
+- `GoogleApphubApplication`, `id`:
+  `DeveloperConnectInsightsConfigScopeAppHubApplication.appHubApplication`.
+- `GoogleDeveloperConnectConnection`, `connection_id`:
+  `GoogleDeveloperConnectGitRepositoryLink.parentConnection`.
+- `GoogleSecretManagerSecretVersion`, `id`:
+  `DeveloperConnectConnectionBitbucketCloudConfig.webhookSecretSecretVersion`,
+  `DeveloperConnectConnectionBitbucketCloudConfigAuthorizerCredential.userTokenSecretVersion`,
+  `DeveloperConnectConnectionBitbucketDataCenterConfig.webhookSecretSecretVersion`,
+  `DeveloperConnectConnectionGithubConfigAuthorizerCredential.oauthTokenSecretVersion`,
+  `DeveloperConnectConnectionGithubEnterpriseConfig.privateKeySecretVersion`,
+  `DeveloperConnectConnectionGithubEnterpriseConfig.webhookSecretSecretVersion`,
+  `DeveloperConnectConnectionGitlabConfig.webhookSecretSecretVersion`,
+  `DeveloperConnectConnectionGitlabEnterpriseConfig.webhookSecretSecretVersion`,
+  `DeveloperConnectConnectionReadAuthorizerCredential.userTokenSecretVersion`.
+
+#### `terradart_google/dialogflow.dart`
+
+- `GoogleCesTool`, `id`: `DialogflowCompanionAgentCesToolSpecs.cesTool`.
+- `GoogleCesToolset`, `id`: `DialogflowCompanionAgentToolsetTools.toolset`.
+- `GoogleDataLossPreventionDeidentifyTemplate`, `id`:
+  `GoogleDialogflowCxSecuritySettings.deidentifyTemplate`.
+- `GoogleDataLossPreventionInspectTemplate`, `id`:
+  `GoogleDialogflowCxSecuritySettings.inspectTemplate`.
+- `GoogleDialogflowCxAgent`, `id`: `GoogleDialogflowCxEntityType.parent`,
+  `GoogleDialogflowCxEnvironment.parent`, `GoogleDialogflowCxFlow.parent`,
+  `GoogleDialogflowCxGenerativeSettings.parent`,
+  `GoogleDialogflowCxGenerator.parent`, `GoogleDialogflowCxIntent.parent`,
+  `GoogleDialogflowCxPlaybook.parent`, `GoogleDialogflowCxTestCase.parent`,
+  `GoogleDialogflowCxTool.parent`, `GoogleDialogflowCxWebhook.parent`.
+- `GoogleDialogflowCxFlow`, `id`: `DialogflowCxTestCaseStartFlow.flow`.
+- `GoogleDialogflowCxIntent`, `id`: `DialogflowCxFlowTransitionRoutes.intent`,
+  `DialogflowCxPageTransitionRoutes.intent`,
+  `DialogflowCxTestCaseTriggeredIntent.name`.
+- `GoogleDialogflowCxPage`, `id`: `DialogflowCxFlowEventHandlers.targetPage`,
+  `DialogflowCxFlowKnowledgeConnectorSettings.targetPage`,
+  `DialogflowCxFlowTransitionRoutes.targetPage`,
+  `DialogflowCxPageEventHandlers.targetPage`,
+  `DialogflowCxPageKnowledgeConnectorSettings.targetPage`,
+  `DialogflowCxPageRepromptEventHandlers.targetPage`,
+  `DialogflowCxPageTransitionRoutes.targetPage`,
+  `DialogflowCxTestCaseCurrentPage.name`, `DialogflowCxTestCaseStartPage.page`.
+- `GoogleDialogflowCxSecuritySettings`, `id`:
+  `GoogleDialogflowConversationProfile.securitySettings`,
+  `GoogleDialogflowCxAgent.securitySettings`.
+- `GoogleDialogflowCxTool`, `id`: `GoogleDialogflowCxPlaybook.referencedTools`,
+  `GoogleDialogflowCxToolVersion.parent`.
+- `GoogleDialogflowCxVersion`, `id`:
+  `DialogflowCxEnvironmentVersionConfigs.version`.
+- `GoogleDialogflowCxWebhook`, `id`:
+  `DialogflowCxFlowEventHandlersTriggerFulfillment.webhook`,
+  `DialogflowCxFlowKnowledgeConnectorSettingsTriggerFulfillment.webhook`,
+  `DialogflowCxFlowTransitionRoutesTriggerFulfillment.webhook`,
+  `DialogflowCxPageEntryFulfillment.webhook`,
+  `DialogflowCxPageEventHandlersTriggerFulfillment.webhook`,
+  `DialogflowCxPageInitialPromptFulfillment.webhook`,
+  `DialogflowCxPageKnowledgeConnectorSettingsTriggerFulfillment.webhook`.
+- `GoogleDialogflowGenerator`, `name`:
+  `DialogflowConversationProfileEndUserSuggestionConfig.generators`,
+  `DialogflowConversationProfileHumanAgentSuggestionConfig.generators`.
+- `GoogleDialogflowIntent`, `name`:
+  `GoogleDialogflowIntent.parentFollowupIntentName`.
+- `GoogleDialogflowTool`, `name`: `GoogleDialogflowGenerator.tools`.
+- `GoogleDiscoveryEngineDataStore`, `id`:
+  `DialogflowCxFlowDataStoreConnections.dataStore`,
+  `DialogflowCxPageDataStoreConnections.dataStore`,
+  `DialogflowCxToolDataStoreConnections.dataStore`,
+  `DialogflowCxToolVersionDataStoreConnections.dataStore`.
+- `GoogleIntegrationConnectorsConnection`, `id`:
+  `DialogflowToolConnectorSpec.name`.
+
+#### `terradart_google/discovery_engine.dart`
+
+- `GoogleDialogflowCxAgent`, `id`:
+  `DiscoveryEngineChatEngineAgentDialogflowAgentToLink.dialogflowAgentToLink`.
+- `GoogleDiscoveryEngineControl`, `control_id`:
+  `GoogleDiscoveryEngineServingConfig.boostControlIds`,
+  `GoogleDiscoveryEngineServingConfig.filterControlIds`,
+  `GoogleDiscoveryEngineServingConfig.promoteControlIds`,
+  `GoogleDiscoveryEngineServingConfig.redirectControlIds`,
+  `GoogleDiscoveryEngineServingConfig.synonymsControlIds`.
+- `GoogleDiscoveryEngineDataStore`, `data_store_id`:
+  `GoogleDiscoveryEngineChatEngine.dataStoreIds`,
+  `GoogleDiscoveryEngineRecommendationEngine.dataStoreIds`,
+  `GoogleDiscoveryEngineSearchEngine.dataStoreIds`.
+- `GoogleDiscoveryEngineLicenseConfig`, `id`:
+  `GoogleDiscoveryEngineUserStore.defaultLicenseConfig`.
+- `GoogleDiscoveryEngineSearchEngine`, `collection_id`:
+  `DataGoogleDiscoveryEngineSearchEngineIamPolicy.collectionId`.
+- `GoogleDiscoveryEngineSearchEngine`, `engine_id`:
+  `DataGoogleDiscoveryEngineSearchEngineIamPolicy.engineId`,
+  `GoogleDiscoveryEngineAssistant.engineId`,
+  `GoogleDiscoveryEngineWidgetConfig.engineId`.
+- `GoogleIamWorkforcePool`, `id`:
+  `DiscoveryEngineAclConfigExternalIdpConfig.workforcePoolName`.
+- `GoogleModelArmorTemplate`, `id`:
+  `DiscoveryEngineAssistantModelArmorConfig.responseTemplate`,
+  `DiscoveryEngineAssistantModelArmorConfig.userPromptTemplate`.
+
+#### `terradart_google/dlp.dart`
+
+- `GoogleBigqueryTable`, `table_id`:
+  `DataLossPreventionContentPolicyLogToBigQuery.tableId`,
+  `DataLossPreventionDiscoveryConfigTableReference.tableId`,
+  `DataLossPreventionJobTriggerTable.tableId`.
+- `GoogleDataLossPreventionStoredInfoType`, `id`:
+  `DataLossPreventionContentPolicyStoredType.name`,
+  `DataLossPreventionJobTriggerStoredType.name`.
+- `GoogleSqlDatabaseInstance`, `name`:
+  `DataLossPreventionDiscoveryConfigDatabaseResourceReference.instance`.
+
+#### `terradart_google/dns.dart`
+
+- `GoogleContainerCluster`, `id`:
+  `DnsManagedZonePrivateVisibilityGkeCluster.gkeClusterName`,
+  `DnsResponsePolicyGkeClusters.gkeClusterName`.
+- `GoogleDnsManagedZone`, `name`:
+  `DataGoogleDnsManagedZoneIamPolicy.managedZone`.
+
+#### `terradart_google/document_ai.dart`
+
+- `GoogleDocumentAiSchema`, `name`: `GoogleDocumentAiSchemaVersion.schemaId`.
+
+#### `terradart_google/edgecontainer.dart`
+
+- `GoogleComputeNetwork`, `name`: `GoogleEdgecontainerVpnConnection.vpc`.
+- `GoogleEdgecontainerCluster`, `id`:
+  `GoogleEdgecontainerVpnConnection.cluster`.
+- `GoogleEdgecontainerCluster`, `name`: `GoogleEdgecontainerNodePool.cluster`.
+
+#### `terradart_google/endpoints.dart`
+
+- `GoogleEndpointsService`, `service_name`:
+  `DataGoogleEndpointsServiceConsumersIamPolicy.serviceName`,
+  `DataGoogleEndpointsServiceIamPolicy.serviceName`,
+  `GoogleEndpointsServiceConsumersIamBinding.serviceName`,
+  `GoogleEndpointsServiceConsumersIamMember.serviceName`,
+  `GoogleEndpointsServiceConsumersIamPolicy.serviceName`.
+
+#### `terradart_google/eventarc.dart`
+
+- `GoogleComputeNetworkAttachment`, `id`:
+  `EventarcPipelineNetworkConfig.networkAttachment`,
+  `EventarcTriggerNetworkConfig.networkAttachment`.
+- `GoogleEventarcChannel`, `id`: `GoogleEventarcTrigger.channel`.
+- `GoogleEventarcMessageBus`, `id`: `EventarcPipelineDestinations.messageBus`.
+- `GoogleEventarcPipeline`, `pipeline_id`:
+  `DataGoogleEventarcPipelineIamPolicy.pipelineId`.
+- `GoogleWorkflowsWorkflow`, `id`: `EventarcPipelineDestinations.workflow`,
+  `EventarcTriggerDestination.workflow`.
+
+#### `terradart_google/filestore.dart`
+
+- `GoogleFilestoreBackup`, `id`: `FilestoreInstanceFileShares.sourceBackup`.
+- `GoogleFilestoreInstance`, `id`: `FilestoreInstanceReplicas.peerInstance`.
+
+#### `terradart_google/firebase_app_hosting.dart`
+
+- `GoogleDeveloperConnectGitRepositoryLink`, `name`:
+  `FirebaseAppHostingBackendCodebase.repository`.
+
+#### `terradart_google/firebaserules.dart`
+
+- `GoogleFirebaserulesRuleset`, `id`: `GoogleFirebaserulesRelease.rulesetName`.
+
+#### `terradart_google/folder.dart`
+
+- `GoogleKmsCryptoKeyVersion`, `name`:
+  `GoogleFolderAccessApprovalSettings.activeKeyVersion`.
+
+#### `terradart_google/gemini.dart`
+
+- `GoogleBigqueryRoutine`, `routine_id`:
+  `GeminiDataAnalyticsDataAgentRoutineReference.routineId`.
+- `GoogleBigqueryTable`, `table_id`:
+  `GeminiDataAnalyticsDataAgentTableReferences.tableId`.
+- `GoogleDeveloperConnectAccountConnector`, `id`:
+  `GeminiCodeToolsSettingEnabledTool.accountConnector`.
+- `GoogleGeminiDataAnalyticsDataAgent`, `data_agent_id`:
+  `DataGoogleGeminiDataAnalyticsDataAgentIamPolicy.dataAgentId`.
+
+#### `terradart_google/gke_backup.dart`
+
+- `GoogleGkeBackupBackupPlan`, `name`:
+  `DataGoogleGkeBackupBackupPlanIamPolicy.name`.
+- `GoogleGkeBackupRestorePlan`, `name`:
+  `DataGoogleGkeBackupRestorePlanIamPolicy.name`.
+- `GoogleKmsCryptoKey`, `id`:
+  `GkeBackupBackupPlanEncryptionKey.gcpKmsEncryptionKey`.
+
+#### `terradart_google/healthcare.dart`
+
+- `GoogleHealthcareConsentStore`, `name`:
+  `DataGoogleHealthcareConsentStoreIamPolicy.consentStoreId`.
+- `GoogleHealthcareDataset`, `id`:
+  `DataGoogleHealthcareConsentStoreIamPolicy.dataset`,
+  `DataGoogleHealthcareDatasetIamPolicy.datasetId`,
+  `GoogleHealthcarePipelineJob.dataset`.
+- `GoogleHealthcareDicomStore`, `id`:
+  `DataGoogleHealthcareDicomStoreIamPolicy.dicomStoreId`.
+- `GoogleHealthcareFhirStore`, `id`:
+  `DataGoogleHealthcareFhirStoreIamPolicy.fhirStoreId`.
+- `GoogleHealthcareHl7V2Store`, `id`:
+  `DataGoogleHealthcareHl7V2StoreIamPolicy.hl7V2StoreId`.
+
+#### `terradart_google/hypercomputecluster.dart`
+
+- `GoogleComputeReservation`, `id`:
+  `HypercomputeclusterClusterNewReservedInstances.reservation`.
+- `GoogleFilestoreInstance`, `id`:
+  `HypercomputeclusterClusterExistingFilestore.filestore`.
+- `GoogleLustreInstance`, `id`:
+  `HypercomputeclusterClusterExistingLustre.lustre`.
+
+#### `terradart_google/iam.dart`
+
+- `GoogleIamOauthClient`, `oauth_client_id`:
+  `GoogleIamOauthClientCredential.oauthclient`.
+- `GoogleIamWorkforcePool`, `workforce_pool_id`:
+  `DataGoogleIamWorkforcePoolIamPolicy.workforcePoolId`,
+  `GoogleIamWorkforcePoolProvider.workforcePoolId`,
+  `GoogleIamWorkforcePoolProviderKey.workforcePoolId`,
+  `GoogleIamWorkforcePoolProviderScimTenant.workforcePoolId`,
+  `GoogleIamWorkforcePoolProviderScimToken.workforcePoolId`.
+- `GoogleIamWorkforcePoolProvider`, `provider_id`:
+  `GoogleIamWorkforcePoolProviderKey.providerId`,
+  `GoogleIamWorkforcePoolProviderScimTenant.providerId`,
+  `GoogleIamWorkforcePoolProviderScimToken.providerId`.
+- `GoogleIamWorkforcePoolProviderScimTenant`, `scim_tenant_id`:
+  `GoogleIamWorkforcePoolProviderScimToken.scimTenantId`.
+- `GoogleIamWorkloadIdentityPool`, `workload_identity_pool_id`:
+  `DataGoogleIamWorkloadIdentityPoolIamPolicy.workloadIdentityPoolId`.
+- `GoogleIamWorkloadIdentityPoolNamespace`,
+  `workload_identity_pool_namespace_id`:
+  `GoogleIamWorkloadIdentityPoolManagedIdentity.workloadIdentityPoolNamespaceId`.
+- `GoogleIamWorkloadIdentityPoolProvider`, `id`:
+  `GoogleIamWorkloadIdentityPoolProvider.actorProviders`.
+
+#### `terradart_google/iap.dart`
+
+- `GoogleAppEngineApplication`, `app_id`:
+  `DataGoogleIapWebTypeAppEngineIamPolicy.appId`,
+  `GoogleIapWebTypeAppEngineIamBinding.appId`,
+  `GoogleIapWebTypeAppEngineIamMember.appId`,
+  `GoogleIapWebTypeAppEngineIamPolicy.appId`.
+- `GoogleComputeBackendService`, `name`:
+  `DataGoogleIapWebBackendServiceIamPolicy.webBackendService`,
+  `GoogleIapWebBackendServiceIamBinding.webBackendService`,
+  `GoogleIapWebBackendServiceIamMember.webBackendService`,
+  `GoogleIapWebBackendServiceIamPolicy.webBackendService`.
+- `GoogleComputeForwardingRule`, `name`:
+  `DataGoogleIapWebRegionForwardingRuleServiceIamPolicy.forwardingRuleRegionServiceName`,
+  `GoogleIapWebRegionForwardingRuleServiceIamBinding.forwardingRuleRegionServiceName`,
+  `GoogleIapWebRegionForwardingRuleServiceIamMember.forwardingRuleRegionServiceName`,
+  `GoogleIapWebRegionForwardingRuleServiceIamPolicy.forwardingRuleRegionServiceName`.
+- `GoogleComputeGlobalForwardingRule`, `name`:
+  `DataGoogleIapWebForwardingRuleServiceIamPolicy.forwardingRuleServiceName`,
+  `GoogleIapWebForwardingRuleServiceIamBinding.forwardingRuleServiceName`,
+  `GoogleIapWebForwardingRuleServiceIamMember.forwardingRuleServiceName`,
+  `GoogleIapWebForwardingRuleServiceIamPolicy.forwardingRuleServiceName`.
+- `GoogleComputeInstance`, `name`:
+  `DataGoogleIapTunnelInstanceIamPolicy.instance`,
+  `GoogleIapTunnelInstanceIamBinding.instance`,
+  `GoogleIapTunnelInstanceIamMember.instance`,
+  `GoogleIapTunnelInstanceIamPolicy.instance`.
+- `GoogleComputeRegionBackendService`, `name`:
+  `DataGoogleIapWebRegionBackendServiceIamPolicy.webRegionBackendService`,
+  `GoogleIapWebRegionBackendServiceIamBinding.webRegionBackendService`,
+  `GoogleIapWebRegionBackendServiceIamMember.webRegionBackendService`,
+  `GoogleIapWebRegionBackendServiceIamPolicy.webRegionBackendService`.
+- `GoogleIapTunnelDestGroup`, `group_name`:
+  `DataGoogleIapTunnelDestGroupIamPolicy.destGroup`.
+
+#### `terradart_google/identity.dart`
+
+- `GoogleCloudIdentityGroup`, `id`:
+  `DataGoogleCloudIdentityGroupTransitiveMemberships.group`.
+
+#### `terradart_google/integration_connectors.dart`
+
+- `GoogleComputeServiceAttachment`, `id`:
+  `IntegrationConnectorsConnectionDestination.serviceAttachment`.
+- `GoogleSecretManagerSecretVersion`, `name`:
+  `IntegrationConnectorsConnectionClientCertificate.secretVersion`,
+  `IntegrationConnectorsConnectionClientKey.secretVersion`,
+  `IntegrationConnectorsConnectionClientPrivateKey.secretVersion`,
+  `IntegrationConnectorsConnectionClientPrivateKeyPass.secretVersion`,
+  `IntegrationConnectorsConnectionClientSecret.secretVersion`,
+  `IntegrationConnectorsConnectionPassword.secretVersion`,
+  `IntegrationConnectorsConnectionPrivateServerCertificate.secretVersion`,
+  `IntegrationConnectorsConnectionSecretValue.secretVersion`,
+  `IntegrationConnectorsConnectionSshClientCert.secretVersion`,
+  `IntegrationConnectorsConnectionSshClientCertPass.secretVersion`.
+
+#### `terradart_google/kms.dart`
+
+- `GoogleKmsCryptoKey`, `id`: `DataGoogleKmsCryptoKeyIamPolicy.cryptoKeyId`.
+- `GoogleKmsCryptoKeyVersion`, `id`:
+  `DataGoogleKmsSecretAsymmetric.cryptoKeyVersion`.
+- `GoogleKmsEkmConnection`, `id`: `GoogleKmsCryptoKey.cryptoKeyBackend`.
+- `GoogleKmsEkmConnection`, `name`: `DataGoogleKmsEkmConnectionIamPolicy.name`.
+- `GoogleKmsKeyRing`, `id`: `DataGoogleKmsKeyRingIamPolicy.keyRingId`.
+- `GoogleServiceDirectoryService`, `id`:
+  `KmsEkmConnectionServiceResolvers.serviceDirectoryService`.
+
+#### `terradart_google/logging.dart`
+
+- `GoogleLoggingLogView`, `name`: `DataGoogleLoggingLogViewIamPolicy.name`.
+
+#### `terradart_google/looker.dart`
+
+- `GoogleComputeGlobalAddress`, `name`: `GoogleLookerInstance.reservedRange`.
+
+#### `terradart_google/lustre.dart`
+
+- `GoogleComputeResourcePolicy`, `id`: `GoogleLustreInstance.placementPolicy`.
+
+#### `terradart_google/managed.dart`
+
+- `GoogleManagedKafkaAcl`, `acl_id`: `GoogleManagedKafkaAclBinding.aclId`.
+- `GoogleManagedKafkaCluster`, `cluster_id`: `GoogleManagedKafkaAcl.cluster`,
+  `GoogleManagedKafkaAclBinding.cluster`, `GoogleManagedKafkaTopic.cluster`.
+- `GoogleManagedKafkaCluster`, `id`:
+  `GoogleManagedKafkaConnectCluster.kafkaCluster`.
+- `GoogleManagedKafkaConnectCluster`, `connect_cluster_id`:
+  `GoogleManagedKafkaConnector.connectCluster`.
+- `GooglePrivatecaCaPool`, `id`: `ManagedKafkaClusterCasConfigs.caPool`.
+
+#### `terradart_google/memorystore.dart`
+
+- `GoogleComputeForwardingRule`, `id`:
+  `MemorystoreInstanceDesiredUserCreatedEndpointsPscConnection.forwardingRule`.
+- `GoogleMemorystoreAclPolicy`, `id`: `GoogleMemorystoreInstance.aclPolicy`.
+- `GoogleMemorystoreInstance`, `id`:
+  `MemorystoreInstancePrimaryInstance.instance`,
+  `MemorystoreInstanceSecondaryInstances.instance`.
+- `GooglePrivatecaCaPool`, `id`: `GoogleMemorystoreInstance.serverCaPool`.
+
+#### `terradart_google/migration.dart`
+
+- `GoogleMigrationCenterImportJob`, `import_job_id`:
+  `GoogleMigrationCenterImportDataFile.importJob`.
+- `GoogleMigrationCenterReportConfig`, `report_config_id`:
+  `GoogleMigrationCenterReport.reportConfig`.
+
+#### `terradart_google/model_armor.dart`
+
+- `GoogleDataLossPreventionInspectTemplate`, `id`:
+  `ModelArmorFloorsettingAdvancedConfig.inspectTemplate`.
+
+#### `terradart_google/monitoring.dart`
+
+- `GoogleCloudfunctions2Function`, `id`:
+  `MonitoringUptimeCheckConfigCloudFunctionV2.name`.
+- `GoogleMonitoringAlertPolicy`, `id`: `MonitoringSnoozeCriteria.policies`.
+- `GoogleMonitoringGroup`, `name`: `GoogleMonitoringGroup.parentName`.
+- `GoogleMonitoringNotificationChannel`, `id`:
+  `GoogleMonitoringAlertPolicy.notificationChannels`.
+- `GoogleMonitoringNotificationChannel`, `name`:
+  `MonitoringAlertPolicyNotificationChannelStrategy.notificationChannelNames`.
+
+#### `terradart_google/netapp.dart`
+
+- `GoogleNetappActiveDirectory`, `id`:
+  `GoogleNetappStoragePool.activeDirectory`.
+- `GoogleNetappBackup`, `id`:
+  `NetappVolumeRestoreParametersSourceBackup.sourceBackup`.
+- `GoogleNetappBackupPolicy`, `id`: `NetappVolumeBackupConfig.backupPolicies`.
+- `GoogleNetappBackupVault`, `id`: `NetappVolumeBackupConfig.backupVault`.
+- `GoogleNetappBackupVault`, `name`: `GoogleNetappBackup.vaultName`.
+- `GoogleNetappHostGroup`, `id`: `NetappVolumeBlockDevices.hostGroups`.
+- `GoogleNetappKmsconfig`, `id`: `GoogleNetappBackupVault.kmsConfig`,
+  `GoogleNetappStoragePool.kmsConfig`.
+- `GoogleNetappStoragePool`, `id`: `NetappBackupOntapSource.storagePool`,
+  `NetappVolumeReplicationDestinationVolumeParameters.storagePool`.
+- `GoogleNetappStoragePool`, `name`: `GoogleNetappVolume.storagePool`.
+- `GoogleNetappVolume`, `id`: `GoogleNetappBackup.sourceVolume`.
+- `GoogleNetappVolume`, `name`: `GoogleNetappVolumeQuotaRule.volumeName`,
+  `GoogleNetappVolumeReplication.volumeName`,
+  `GoogleNetappVolumeSnapshot.volumeName`.
+- `GoogleNetappVolumeSnapshot`, `id`: `GoogleNetappBackup.sourceSnapshot`,
+  `NetappVolumeRestoreParametersSourceSnapshot.sourceSnapshot`.
+
+#### `terradart_google/network.dart`
+
+- `GoogleCertificateManagerCertificate`, `id`:
+  `GoogleNetworkSecurityBackendAuthenticationConfig.clientCertificate`,
+  `GoogleNetworkServicesGateway.certificateUrls`.
+- `GoogleCertificateManagerTrustConfig`, `id`:
+  `GoogleNetworkSecurityBackendAuthenticationConfig.trustConfig`,
+  `GoogleNetworkSecurityTlsInspectionPolicy.trustConfig`,
+  `NetworkSecurityServerTlsPolicyMtlsPolicy.clientValidationTrustConfig`,
+  `NetworkServicesAgentConnectivityTemplateTlsConfig.trustConfig`.
+- `GoogleComputeForwardingRule`, `id`:
+  `GoogleNetworkSecurityInterceptDeployment.forwardingRule`,
+  `GoogleNetworkSecurityMirroringDeployment.forwardingRule`,
+  `GoogleNetworkSecurityUllMirroringCollector.forwardingRule`.
+- `GoogleComputeGlobalForwardingRule`, `self_link`:
+  `GoogleNetworkServicesLbEdgeExtension.forwardingRules`.
+- `GoogleComputeInstance`, `id`:
+  `NetworkManagementConnectivityTestDestination.instance`,
+  `NetworkManagementConnectivityTestSource.instance`.
+- `GoogleComputeInstance`, `self_link`:
+  `NetworkConnectivitySpokeInstances.virtualMachine`.
+- `GoogleComputeInterconnectAttachment`, `id`:
+  `GoogleNetworkManagementVpcFlowLogsConfig.interconnectAttachment`.
+- `GoogleComputeInterconnectAttachment`, `self_link`:
+  `NetworkConnectivitySpokeLinkedInterconnectAttachments.uris`.
+- `GoogleComputeNetwork`, `id`:
+  `GoogleNetworkSecurityDnsThreatDetector.excludedNetworks`,
+  `GoogleNetworkServicesMulticastDomain.adminNetwork`,
+  `NetworkServicesAgentConnectivityTemplateDnsPeeringConfig.targetNetwork`,
+  `NetworkServicesAgentGatewayDnsPeeringConfig.targetNetwork`.
+- `GoogleComputeNetworkAttachment`, `id`:
+  `NetworkServicesAgentConnectivityTemplateEgressNetworkConfig.networkAttachment`,
+  `NetworkServicesAgentGatewayEgress.networkAttachment`.
+- `GoogleComputeVpnTunnel`, `id`:
+  `GoogleNetworkManagementVpcFlowLogsConfig.vpnTunnel`.
+- `GoogleComputeVpnTunnel`, `self_link`:
+  `NetworkConnectivitySpokeLinkedVpnTunnels.uris`.
+- `GoogleNetworkConnectivityHub`, `id`:
+  `NetworkServicesMulticastDomainConnectionConfig.nccHub`.
+- `GoogleNetworkConnectivityHub`, `name`:
+  `DataGoogleNetworkConnectivityHubIamPolicy.hub`.
+- `GoogleNetworkConnectivityInternalRange`, `id`:
+  `GoogleNetworkServicesMulticastGroupRange.reservedInternalRange`.
+- `GoogleNetworkConnectivityMulticloudDataTransferConfig`, `name`:
+  `GoogleNetworkConnectivityDestination.multicloudDataTransferConfig`.
+- `GoogleNetworkConnectivitySpoke`, `name`:
+  `GoogleNetworkConnectivityGatewayAdvertisedRoute.spoke`.
+- `GoogleNetworkManagementConnectivityTest`, `name`:
+  `DataGoogleNetworkManagementConnectivityTestRun.name`.
+- `GoogleNetworkSecurityAddressGroup`, `name`:
+  `DataGoogleNetworkSecurityAddressGroupIamPolicy.name`.
+- `GoogleNetworkSecurityFirewallEndpoint`, `id`:
+  `GoogleNetworkSecurityFirewallEndpointAssociation.firewallEndpoint`.
+- `GoogleNetworkSecurityInterceptDeploymentGroup`, `id`:
+  `GoogleNetworkSecurityInterceptDeployment.interceptDeploymentGroup`,
+  `GoogleNetworkSecurityInterceptEndpointGroup.interceptDeploymentGroup`.
+- `GoogleNetworkSecurityInterceptEndpointGroup`, `id`:
+  `GoogleNetworkSecurityInterceptEndpointGroupAssociation.interceptEndpointGroup`,
+  `NetworkSecuritySecurityProfileCustomInterceptProfile.interceptEndpointGroup`.
+- `GoogleNetworkSecurityMirroringDeploymentGroup`, `id`:
+  `GoogleNetworkSecurityMirroringDeployment.mirroringDeploymentGroup`,
+  `NetworkSecurityMirroringEndpointGroupBrokerDeploymentLink.mirroringDeploymentGroups`,
+  `NetworkSecurityMirroringEndpointGroupDirectDeploymentLink.mirroringDeploymentGroup`,
+  `NetworkSecuritySecurityProfileCustomMirroringProfile.mirroringDeploymentGroups`.
+- `GoogleNetworkSecurityMirroringEndpointGroup`, `id`:
+  `GoogleNetworkSecurityMirroringEndpoint.mirroringEndpointGroup`,
+  `GoogleNetworkSecurityMirroringEndpointGroupAssociation.mirroringEndpointGroup`,
+  `NetworkSecuritySecurityProfileCustomMirroringProfile.mirroringEndpointGroup`.
+- `GoogleNetworkSecuritySecurityProfile`, `id`:
+  `GoogleNetworkSecuritySecurityProfileGroup.customInterceptProfile`,
+  `GoogleNetworkSecuritySecurityProfileGroup.customMirroringProfile`,
+  `GoogleNetworkSecuritySecurityProfileGroup.threatPreventionProfile`,
+  `GoogleNetworkSecuritySecurityProfileGroup.urlFilteringProfile`,
+  `GoogleNetworkSecuritySecurityProfileGroup.wildfireAnalysisProfile`.
+- `GoogleNetworkSecurityServerTlsPolicy`, `id`:
+  `GoogleNetworkServicesGateway.serverTlsPolicy`.
+- `GoogleNetworkSecurityTlsInspectionPolicy`, `id`:
+  `GoogleNetworkSecurityGatewaySecurityPolicy.tlsInspectionPolicy`.
+- `GoogleNetworkServicesAgentConnectivityTemplate`, `id`:
+  `GoogleNetworkServicesAgentGateway.agentConnectivityTemplate`.
+- `GoogleNetworkServicesAuthzExtension`, `id`:
+  `NetworkSecurityAuthzPolicyAuthzExtension.resources`.
+- `GoogleNetworkServicesEdgeCacheKeyset`, `id`:
+  `NetworkServicesEdgeCacheServiceAddSignatures.keyset`,
+  `NetworkServicesEdgeCacheServiceCdnPolicy.signedRequestKeyset`.
+- `GoogleNetworkServicesEdgeCacheOrigin`, `id`:
+  `GoogleNetworkServicesEdgeCacheOrigin.failoverOrigin`.
+- `GoogleNetworkServicesEdgeCacheOrigin`, `name`:
+  `NetworkServicesEdgeCacheServiceRouteRule.origin`.
+- `GoogleNetworkServicesGateway`, `id`:
+  `GoogleNetworkServicesHttpRoute.gateways`,
+  `GoogleNetworkServicesTcpRoute.gateways`,
+  `GoogleNetworkServicesTlsRoute.gateways`.
+- `GoogleNetworkServicesMesh`, `id`: `GoogleNetworkServicesHttpRoute.meshes`,
+  `GoogleNetworkServicesTcpRoute.meshes`,
+  `GoogleNetworkServicesTlsRoute.meshes`.
+- `GoogleNetworkServicesMulticastConsumerAssociation`, `id`:
+  `GoogleNetworkServicesMulticastGroupConsumerActivation.multicastConsumerAssociation`.
+- `GoogleNetworkServicesMulticastDomain`, `id`:
+  `GoogleNetworkServicesMulticastDomainActivation.multicastDomain`,
+  `GoogleNetworkServicesMulticastGroupRange.multicastDomain`.
+- `GoogleNetworkServicesMulticastDomainActivation`, `id`:
+  `GoogleNetworkServicesMulticastConsumerAssociation.multicastDomainActivation`,
+  `GoogleNetworkServicesMulticastGroupRangeActivation.multicastDomainActivation`,
+  `GoogleNetworkServicesMulticastProducerAssociation.multicastDomainActivation`.
+- `GoogleNetworkServicesMulticastDomainGroup`, `id`:
+  `GoogleNetworkServicesMulticastDomain.multicastDomainGroup`.
+- `GoogleNetworkServicesMulticastGroupRange`, `id`:
+  `GoogleNetworkServicesMulticastGroupRangeActivation.multicastGroupRange`.
+- `GoogleNetworkServicesMulticastGroupRangeActivation`, `id`:
+  `GoogleNetworkServicesMulticastGroupConsumerActivation.multicastGroupRangeActivation`,
+  `GoogleNetworkServicesMulticastGroupProducerActivation.multicastGroupRangeActivation`.
+- `GoogleNetworkServicesMulticastProducerAssociation`, `id`:
+  `GoogleNetworkServicesMulticastGroupProducerActivation.multicastProducerAssociation`.
+- `GoogleNetworkServicesWasmPlugin`, `id`:
+  `NetworkServicesLbEdgeExtensionExtensions.service`.
+- `GooglePrivatecaCaPool`, `id`:
+  `GoogleNetworkSecurityTlsInspectionPolicy.caPool`.
+- `GoogleRedisCluster`, `id`:
+  `NetworkManagementConnectivityTestDestination.redisCluster`.
+- `GoogleRedisInstance`, `id`:
+  `NetworkManagementConnectivityTestDestination.redisInstance`.
+- `GoogleSecretManagerSecretVersion`, `id`:
+  `NetworkServicesEdgeCacheKeysetValidationSharedKeys.secretVersion`,
+  `NetworkServicesEdgeCacheOriginAwsV4Authentication.secretAccessKeyVersion`.
+- `GoogleServiceDirectoryService`, `id`:
+  `GoogleNetworkServicesServiceBinding.service`.
+
+#### `terradart_google/oracle.dart`
+
+- `GoogleOracleDatabaseCloudExadataInfrastructure`,
+  `cloud_exadata_infrastructure_id`:
+  `DataGoogleOracleDatabaseDbServers.cloudExadataInfrastructure`.
+- `GoogleOracleDatabaseGoldengateDeployment`, `id`:
+  `OracleDatabaseGoldengateConnectionGoldengateConnectionProperties.goldengateDeploymentId`.
+- `GoogleOracleDatabaseOdbDnsZone`, `id`:
+  `GoogleOracleDatabaseCloudVmCluster.odbDnsZone`.
+
+#### `terradart_google/organization.dart`
+
+- `GoogleKmsCryptoKeyVersion`, `name`:
+  `GoogleOrganizationAccessApprovalSettings.activeKeyVersion`.
+
+#### `terradart_google/os_config.dart`
+
+- `GoogleComputeInstance`, `id`:
+  `OsConfigPatchDeploymentInstanceFilter.instances`.
+
+#### `terradart_google/parameter_manager.dart`
+
+- `GoogleParameterManagerParameter`, `parameter_id`:
+  `DataGoogleParameterManagerParameterVersion.parameter`,
+  `DataGoogleParameterManagerParameterVersionRender.parameter`.
+- `GoogleParameterManagerParameterVersion`, `parameter_version_id`:
+  `DataGoogleParameterManagerParameterVersionRender.parameterVersionId`.
+- `GoogleParameterManagerRegionalParameter`, `parameter_id`:
+  `DataGoogleParameterManagerRegionalParameterVersion.parameter`,
+  `DataGoogleParameterManagerRegionalParameterVersionRender.parameter`.
+- `GoogleParameterManagerRegionalParameterVersion`, `parameter_version_id`:
+  `DataGoogleParameterManagerRegionalParameterVersionRender.parameterVersionId`.
+
+#### `terradart_google/privateca.dart`
+
+- `GoogleKmsCryptoKeyVersion`, `name`:
+  `PrivatecaCertificateAuthorityKeySpecCloudKmsKeyVersion.cloudKmsKeyVersion`.
+- `GooglePrivatecaCaPool`, `id`: `DataGooglePrivatecaCaPoolIamPolicy.caPool`.
+- `GooglePrivatecaCertificateAuthority`, `certificate_authority_id`:
+  `GooglePrivatecaCertificate.certificateAuthority`.
+- `GooglePrivatecaCertificateAuthority`, `name`:
+  `PrivatecaCertificateAuthoritySubordinateConfigCertificateAuthority.certificateAuthority`.
+- `GooglePrivatecaCertificateTemplate`, `id`:
+  `DataGooglePrivatecaCertificateTemplateIamPolicy.certificateTemplate`.
+
+#### `terradart_google/project.dart`
+
+- `GoogleKmsCryptoKeyVersion`, `name`:
+  `GoogleProjectAccessApprovalSettings.activeKeyVersion`.
+- `GoogleResourceManagerBoundary`, `name`:
+  `GoogleResourceManagerCapabilityConfig.boundaries`.
+- `GoogleTagsTagKey`, `namespaced_name`:
+  `GoogleResourceManagerBoundaryConfig.tagKey`.
+- `GoogleTagsTagValue`, `short_name`:
+  `ResourceManagerBoundaryTagFilter.tagValue`.
+
+#### `terradart_google/pubsub.dart`
+
+- `GoogleBigtableAppProfile`, `app_profile_id`:
+  `PubsubSubscriptionBigtableConfig.appProfileId`.
+- `GoogleBigtableTable`, `id`: `PubsubSubscriptionBigtableConfig.table`.
+- `GooglePubsubSchema`, `id`: `PubsubTopicSchemaSettings.schema`.
+- `GooglePubsubSchema`, `name`: `DataGooglePubsubSchemaIamPolicy.schema`.
+- `GooglePubsubSubscription`, `id`:
+  `DataGooglePubsubSubscriptionIamPolicy.subscription`.
+- `GooglePubsubTopic`, `id`:
+  `PubsubSubscriptionDeadLetterPolicy.deadLetterTopic`.
+
+#### `terradart_google/redis.dart`
+
+- `GoogleComputeForwardingRule`, `id`:
+  `RedisClusterUserCreatedConnectionsPscConnection.forwardingRule`.
+- `GooglePrivatecaCaPool`, `id`: `GoogleRedisCluster.serverCaPool`.
+- `GoogleRedisCluster`, `id`: `RedisClusterPrimaryCluster.cluster`,
+  `RedisClusterSecondaryClusters.cluster`.
+- `GoogleRedisCluster`, `name`: `DataGoogleRedisClusterTokenAuthUser.cluster`.
+- `GoogleRedisClusterAclPolicy`, `id`: `GoogleRedisCluster.aclPolicy`.
+
+#### `terradart_google/saas_runtime.dart`
+
+- `GoogleApphubApplication`, `id`: `GoogleSaasRuntimeUnit.application`.
+- `GoogleSaasRuntimeRelease`, `id`: `GoogleSaasRuntimeUnitKind.defaultRelease`,
+  `SaasRuntimeReleaseRequirements.upgradeableFromReleases`,
+  `SaasRuntimeUnitOperationProvision.release`,
+  `SaasRuntimeUnitOperationUpgrade.release`.
+- `GoogleSaasRuntimeSaas`, `id`: `GoogleSaasRuntimeTenant.saas`,
+  `GoogleSaasRuntimeUnitKind.saas`.
+- `GoogleSaasRuntimeTenant`, `id`: `GoogleSaasRuntimeUnit.tenant`.
+- `GoogleSaasRuntimeUnit`, `id`: `GoogleSaasRuntimeUnitOperation.unit`.
+- `GoogleSaasRuntimeUnitKind`, `id`: `GoogleSaasRuntimeRelease.unitKind`,
+  `GoogleSaasRuntimeRolloutKind.unitKind`, `GoogleSaasRuntimeUnit.unitKind`,
+  `SaasRuntimeUnitKindDependencies.unitKind`.
+
+#### `terradart_google/scc.dart`
+
+- `GoogleBigqueryDataset`, `id`: `GoogleSccFolderSccBigQueryExport.dataset`,
+  `GoogleSccOrganizationSccBigQueryExport.dataset`,
+  `GoogleSccProjectSccBigQueryExport.dataset`,
+  `GoogleSccV2FolderSccBigQueryExport.dataset`,
+  `GoogleSccV2OrganizationSccBigQueryExport.dataset`,
+  `GoogleSccV2OrganizationSccBigQueryExports.dataset`,
+  `GoogleSccV2ProjectSccBigQueryExport.dataset`.
+- `GoogleSccSource`, `name`: `DataGoogleSccSourceIamPolicy.source`.
+- `GoogleSccV2OrganizationSource`, `name`:
+  `DataGoogleSccV2OrganizationSourceIamPolicy.source`.
+
+#### `terradart_google/secret_manager.dart`
+
+- `GooglePubsubTopic`, `id`: `SecretManagerRegionalSecretTopics.name`,
+  `SecretManagerSecretTopics.name`.
+- `GoogleSecretManagerRegionalSecret`, `secret_id`:
+  `DataGoogleSecretManagerRegionalSecretIamPolicy.secretId`,
+  `DataGoogleSecretManagerRegionalSecretVersion.secret`,
+  `GoogleSecretManagerRegionalSecretManagedRotation.secretId`.
+- `GoogleSecretManagerSecret`, `secret_id`:
+  `DataGoogleSecretManagerSecretIamPolicy.secretId`.
+- `GoogleSecretManagerSecretVersion`, `secret`:
+  `DataGoogleSecretManagerSecretVersionAccess.secret`.
+- `GoogleSqlDatabaseInstance`, `name`:
+  `SecretManagerRegionalSecretManagedRotationCloudSqlSingleUserCredentials.instanceId`.
+
+#### `terradart_google/secure.dart`
+
+- `GoogleDataLossPreventionInspectTemplate`, `id`:
+  `SecureSourceManagerRepositorySecretScanConfig.inspectTemplate`.
+- `GooglePrivatecaCaPool`, `id`:
+  `SecureSourceManagerInstancePrivateConfig.caPool`.
+- `GoogleSecureSourceManagerInstance`, `instance_id`:
+  `DataGoogleSecureSourceManagerInstanceIamPolicy.instanceId`.
+- `GoogleSecureSourceManagerInstance`, `name`:
+  `GoogleSecureSourceManagerRepository.instance`.
+- `GoogleSecureSourceManagerRepository`, `repository_id`:
+  `DataGoogleSecureSourceManagerRepositoryIamPolicy.repositoryId`,
+  `GoogleSecureSourceManagerBranchRule.repositoryId`,
+  `GoogleSecureSourceManagerHook.repositoryId`.
+
+#### `terradart_google/securityposture.dart`
+
+- `GoogleSecurityposturePosture`, `name`:
+  `GoogleSecurityposturePostureDeployment.postureId`.
+
+#### `terradart_google/service_directory.dart`
+
+- `GoogleServiceDirectoryNamespace`, `name`:
+  `DataGoogleServiceDirectoryNamespaceIamPolicy.name`.
+- `GoogleServiceDirectoryService`, `name`:
+  `DataGoogleServiceDirectoryServiceIamPolicy.name`.
+
+#### `terradart_google/service_networking.dart`
+
+- `GoogleComputeGlobalAddress`, `name`:
+  `GoogleServiceNetworkingConnection.reservedPeeringRanges`.
+
+#### `terradart_google/site_verification.dart`
+
+- `GoogleSiteVerificationWebResource`, `id`:
+  `GoogleSiteVerificationOwner.webResourceId`.
+
+#### `terradart_google/sourcerepo.dart`
+
+- `GoogleSourcerepoRepository`, `name`:
+  `DataGoogleSourcerepoRepositoryIamPolicy.repository`.
+
+#### `terradart_google/spanner.dart`
+
+- `GoogleSpannerDatabase`, `name`:
+  `DataGoogleSpannerDatabaseIamPolicy.database`.
+- `GoogleSpannerInstance`, `name`: `DataGoogleSpannerDatabase.instance`,
+  `DataGoogleSpannerDatabaseIamPolicy.instance`,
+  `DataGoogleSpannerInstanceIamPolicy.instance`.
+
+#### `terradart_google/storage.dart`
+
+- `GoogleKmsCryptoKey`, `id`: `StorageBucketEncryption.defaultKmsKeyName`.
+- `GoogleSecretManagerSecret`, `name`:
+  `StorageTransferJobAwsS3DataSource.credentialsSecret`,
+  `StorageTransferJobAzureBlobStorageDataSource.credentialsSecret`.
+- `GoogleStorageAnywhereCache`, `anywhere_cache_id`:
+  `StorageManagedFolderPolicies.rapidCacheId`.
+- `GoogleStorageBucketObject`, `name`:
+  `DataGoogleStorageBucketObjectContent.name`,
+  `DataGoogleStorageObjectSignedUrl.path`,
+  `GoogleStorageObjectAccessControl.object`.
+- `GoogleStorageFtpServer`, `server_id`: `GoogleStorageFtpUser.serverId`.
+- `GoogleStorageManagedFolder`, `name`:
+  `DataGoogleStorageManagedFolderIamPolicy.managedFolder`.
+- `GoogleStorageTransferAgentPool`, `id`:
+  `StorageTransferJobTransferSpec.sinkAgentPoolName`,
+  `StorageTransferJobTransferSpec.sourceAgentPoolName`.
+
+#### `terradart_google/tags.dart`
+
+- `GoogleTagsTagKey`, `name`: `DataGoogleTagsTagKeyIamPolicy.tagKey`.
+- `GoogleTagsTagValue`, `name`: `DataGoogleTagsTagValueIamPolicy.tagValue`.
+
+#### `terradart_google/transcoder.dart`
+
+- `GoogleSecretManagerSecretVersion`, `name`:
+  `TranscoderJobSecretManagerKeySource.secretVersion`,
+  `TranscoderJobTemplateSecretManagerKeySource.secretVersion`.
+- `GoogleTranscoderJobTemplate`, `name`: `GoogleTranscoderJob.templateId`.
+
+#### `terradart_google/vertex_ai.dart`
+
+- `GoogleComputeGlobalAddress`, `name`:
+  `GoogleVertexAiPersistentResource.reservedIpRanges`,
+  `GoogleVertexAiPipelineJob.reservedIpRanges`,
+  `VertexAiCustomJobSpec.reservedIpRanges`.
+- `GoogleComputeNetwork`, `name`:
+  `VertexAiPersistentResourceDnsPeeringConfigs.targetNetwork`,
+  `VertexAiReasoningEngineDnsPeeringConfigs.targetNetwork`.
+- `GoogleComputeNetworkAttachment`, `id`:
+  `VertexAiCustomJobPscInterfaceConfig.networkAttachment`,
+  `VertexAiPersistentResourcePscInterfaceConfig.networkAttachment`,
+  `VertexAiReasoningEnginePscInterfaceConfig.networkAttachment`.
+- `GoogleDiscoveryEngineServingConfig`, `id`:
+  `VertexAiRagCorpusVertexAiSearchConfig.servingConfig`.
+- `GoogleDnsManagedZone`, `name`:
+  `VertexAiSemanticGovernancePolicyEngineGatewayConfigs.dnsZoneName`.
+- `GoogleDocumentAiProcessor`, `id`:
+  `VertexAiRagFileLayoutParser.processorName`.
+- `GoogleNetworkServicesAgentGateway`, `id`:
+  `VertexAiReasoningEngineAgentToAnywhereConfig.agentGateway`,
+  `VertexAiReasoningEngineClientToAgentConfig.agentGateway`.
+- `GoogleSecretManagerSecret`, `secret_id`:
+  `VertexAiReasoningEngineSecretRef.secret`.
+- `GoogleSecretManagerSecretVersion`, `name`:
+  `VertexAiRagCorpusApiKeyConfigApiKeySecretVersion.apiKeySecretVersion`.
+- `GoogleServiceAccount`, `email`:
+  `VertexAiIndexEndpointDeployedIndexAuthProvider.allowedIssuers`.
+- `GoogleVertexAiEndpoint`, `id`:
+  `VertexAiRagCorpusVertexPredictionEndpoint.endpoint`.
+- `GoogleVertexAiEvaluationMetric`, `id`:
+  `VertexAiOnlineEvaluatorMetricSources.metricResourceName`.
+- `GoogleVertexAiFeatureGroup`, `name`:
+  `VertexAiFeatureOnlineStoreFeatureviewFeatureGroups.featureGroupId`.
+- `GoogleVertexAiFeatureGroupFeature`, `name`:
+  `VertexAiFeatureOnlineStoreFeatureviewFeatureGroups.featureIds`.
+- `GoogleVertexAiFeatureOnlineStore`, `name`:
+  `GoogleVertexAiFeatureOnlineStoreFeatureview.featureOnlineStore`.
+- `GoogleVertexAiFeaturestore`, `id`:
+  `GoogleVertexAiFeaturestoreEntitytype.featurestore`.
+- `GoogleVertexAiFeaturestoreEntitytype`, `id`:
+  `GoogleVertexAiFeaturestoreEntitytypeFeature.entitytype`.
+- `GoogleVertexAiIndex`, `id`:
+  `GoogleVertexAiIndexEndpointDeployedIndex.index`,
+  `VertexAiRagCorpusVertexVectorSearch.index`.
+- `GoogleVertexAiIndexEndpoint`, `id`:
+  `VertexAiRagCorpusVertexVectorSearch.indexEndpoint`.
+- `GoogleVertexAiRagCorpus`, `name`: `GoogleVertexAiRagFile.ragCorpus`.
+- `GoogleVertexAiReasoningEngine`, `id`:
+  `GoogleVertexAiOnlineEvaluator.agentResource`.
+- `GoogleVertexAiReasoningEngine`, `name`:
+  `DataGoogleVertexAiReasoningEngineIamPolicy.reasoningEngine`,
+  `DataGoogleVertexAiReasoningEngineQuery.reasoningEngineId`.
+- `GoogleVertexAiTensorboard`, `id`: `VertexAiCustomJobSpec.tensorboard`.
+- `GoogleVertexAiTensorboardExperiment`, `tensorboard_experiment_id`:
+  `GoogleVertexAiTensorboardRun.experiment`.
+
+#### `terradart_google/vmwareengine.dart`
+
+- `GoogleFilestoreInstance`, `id`:
+  `VmwareengineDatastoreGoogleFileService.filestoreInstance`.
+- `GoogleNetappVolume`, `id`:
+  `VmwareengineDatastoreGoogleFileService.netappVolume`.
+- `GoogleVmwareengineDatastore`, `id`:
+  `VmwareengineClusterDatastoreMountConfig.datastore`.
+- `GoogleVmwareengineExternalAddress`, `id`:
+  `VmwareengineExternalAccessRuleDestinationIpRanges.externalAddress`.
+- `GoogleVmwareengineNetwork`, `id`:
+  `GoogleVmwareengineNetworkPeering.vmwareEngineNetwork`,
+  `GoogleVmwareengineNetworkPolicy.vmwareEngineNetwork`,
+  `VmwareenginePrivateCloudNetworkConfig.vmwareEngineNetwork`.
+- `GoogleVmwareengineNetworkPolicy`, `id`:
+  `DataGoogleVmwareengineExternalAccessRule.parent`,
+  `GoogleVmwareengineExternalAccessRule.parent`.
+- `GoogleVmwareenginePrivateCloud`, `id`:
+  `DataGoogleVmwareengineCluster.parent`,
+  `DataGoogleVmwareengineExternalAddress.parent`,
+  `DataGoogleVmwareengineNsxCredentials.parent`,
+  `DataGoogleVmwareengineSubnet.parent`,
+  `DataGoogleVmwareengineUpgrades.parent`,
+  `DataGoogleVmwareengineVcenterCredentials.parent`,
+  `GoogleVmwareengineCluster.parent`,
+  `GoogleVmwareengineExternalAddress.parent`,
+  `GoogleVmwareengineSubnet.parent`.
+- `GoogleVmwareengineSubnet`, `id`:
+  `VmwareengineClusterDatastoreNetwork.subnet`.
+
+#### `terradart_google/workbench.dart`
+
+- `GoogleComputeResourcePolicy`, `id`:
+  `WorkbenchInstanceDataDisks.resourcePolicies`.
+- `GoogleWorkbenchInstance`, `name`:
+  `DataGoogleWorkbenchInstanceIamPolicy.name`.
+
+#### `terradart_google/workstations.dart`
+
+- `GoogleComputeImage`, `id`:
+  `WorkstationsWorkstationConfigEphemeralDirectoriesGcePd.sourceImage`.
+- `GoogleComputeSnapshot`, `id`:
+  `WorkstationsWorkstationConfigEphemeralDirectoriesGcePd.sourceSnapshot`,
+  `WorkstationsWorkstationConfigGceHd.sourceSnapshot`,
+  `WorkstationsWorkstationConfigPersistentDirectoriesGcePd.sourceSnapshot`.
+- `GoogleServiceAccount`, `email`:
+  `WorkstationsWorkstationConfigEncryptionKey.kmsKeyServiceAccount`.
+- `GoogleWorkstationsWorkstation`, `workstation_id`:
+  `DataGoogleWorkstationsWorkstationIamPolicy.workstationId`.
+- `GoogleWorkstationsWorkstationCluster`, `workstation_cluster_id`:
+  `DataGoogleWorkstationsWorkstationConfigIamPolicy.workstationClusterId`,
+  `DataGoogleWorkstationsWorkstationIamPolicy.workstationClusterId`,
+  `GoogleWorkstationsWorkstation.workstationClusterId`,
+  `GoogleWorkstationsWorkstationConfig.workstationClusterId`.
+- `GoogleWorkstationsWorkstationConfig`, `workstation_config_id`:
+  `DataGoogleWorkstationsWorkstationConfigIamPolicy.workstationConfigId`,
+  `DataGoogleWorkstationsWorkstationIamPolicy.workstationConfigId`,
+  `GoogleWorkstationsWorkstation.workstationConfigId`.
+
+#### `terradart_google_beta/active_directory.dart`
+
+- `GoogleActiveDirectoryDomain`, `name`:
+  `GoogleActiveDirectoryPeering.domainResource`.
+
+#### `terradart_google_beta/api_gateway.dart`
+
+- `GoogleApiGatewayApi`, `api_id`: `GoogleApiGatewayApiConfig.api`.
+- `GoogleApiGatewayApiConfig`, `id`: `GoogleApiGatewayGateway.apiConfig`.
+
+#### `terradart_google_beta/bigquery.dart`
+
+- `GoogleBigqueryAnalyticsHubDataExchange`, `data_exchange_id`:
+  `GoogleBigqueryAnalyticsHubDataExchangeSubscription.dataExchangeId`.
+
+#### `terradart_google_beta/ces.dart`
+
+- `GoogleCesAgent`, `id`: `CesEvaluationAgentTransfer.targetAgent`,
+  `CesEvaluationExpectationAgentTransfer.targetAgent`.
+- `GoogleCesTool`, `id`: `CesEvaluationExpectationMockToolResponse.tool`,
+  `CesEvaluationExpectedToolCall.tool`, `CesEvaluationMockToolResponse.tool`,
+  `CesEvaluationToolCall.tool`, `CesEvaluationToolResponse.tool`,
+  `CesEvaluationToolResponsesToolResponses.tool`.
+
+#### `terradart_google_beta/compute.dart`
+
+- `GoogleComputeMachineImage`, `self_link`:
+  `GoogleComputeInstanceFromMachineImage.sourceMachineImage`.
+- `GoogleComputeNetworkAttachment`, `self_link`:
+  `ComputeInstanceFromMachineImageNetworkInterface.networkAttachment`.
+- `GoogleServiceAccount`, `email`:
+  `ComputeInstanceFromMachineImageSourceMachineImageEncryptionKey.kmsKeyServiceAccount`,
+  `ComputeMachineImageEncryptionKey.kmsKeyServiceAccount`.
+- `GoogleTagsTagValue`, `id`:
+  `ComputeRegionNetworkPolicyTrafficClassificationRuleTargetSecureTags.name`.
+
+#### `terradart_google_beta/container.dart`
+
+- `GoogleGkeHubMembership`, `membership_id`:
+  `GoogleGkeHubMembershipRbacRoleBinding.membershipId`.
+
+#### `terradart_google_beta/firebase.dart`
+
+- `GoogleEventarcChannel`, `id`:
+  `FirebaseExtensionsInstanceConfig.eventarcChannel`.
+- `GoogleFirebaseAiLogicPromptTemplate`, `template_id`:
+  `GoogleFirebaseAiLogicPromptTemplateLock.templateId`.
+- `GoogleFirebaseHostingChannel`, `channel_id`:
+  `GoogleFirebaseHostingRelease.channelId`.
+- `GoogleFirebaseHostingSite`, `site_id`:
+  `GoogleFirebaseHostingChannel.siteId`,
+  `GoogleFirebaseHostingCustomDomain.siteId`,
+  `GoogleFirebaseHostingRelease.siteId`, `GoogleFirebaseHostingVersion.siteId`.
+- `GoogleFirebaseWebApp`, `app_id`: `GoogleFirebaseHostingSite.appId`.
+- `GoogleStorageBucket`, `name`: `GoogleFirebaseStorageBucket.bucketId`.
+
+#### `terradart_google_beta/network.dart`
+
+- `GoogleNetworkSecuritySacRealm`, `id`:
+  `GoogleNetworkSecuritySacAttachment.sacRealm`.
+
+#### `terradart_google_beta/os_config.dart`
+
+- `GoogleComputeInstance`, `id`: `OsConfigGuestPoliciesAssignment.instances`.
+
+#### `terradart_google_beta/runtimeconfig.dart`
+
+- `GoogleRuntimeconfigConfig`, `name`: `GoogleRuntimeconfigVariable.parent`.
+
+#### `terradart_google_beta/tpu.dart`
+
+- `GoogleComputeDisk`, `id`: `TpuV2VmDataDisks.sourceDisk`.
+
 ## 0.38.x → 0.39.0
 
 ### Cloudflare provider 5.30.0

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../dataproc/google_dataproc_metastore_service.dart'
+    show GoogleDataprocMetastoreService;
+
 /// Sensitive field paths for `google_dataproc_metastore_database_iam_policy`.
 const Set<String> _googleDataprocMetastoreDatabaseIamPolicySensitive =
     <String>{};
@@ -15,7 +18,7 @@ const Set<String> _googleDataprocMetastoreDatabaseIamPolicySensitive =
 final class GoogleDataprocMetastoreDatabaseIamPolicy extends Resource {
   GoogleDataprocMetastoreDatabaseIamPolicy(
     super.localName, {
-    required TfArg<String> serviceId,
+    required RefTo<GoogleDataprocMetastoreService> serviceId,
     required TfArg<String> database,
     required TfArg<String> policyData,
     TfArg<String>? location,
@@ -27,7 +30,7 @@ final class GoogleDataprocMetastoreDatabaseIamPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'service_id': serviceId,
+           'service_id': serviceId.encodeAs('service_id'),
            'database': database,
            'policy_data': policyData,
            'location': ?location,

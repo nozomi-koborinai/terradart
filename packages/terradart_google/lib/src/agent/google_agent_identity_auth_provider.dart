@@ -533,12 +533,12 @@ final class AgentIdentityAuthProviderIdTokenInput {
 
   final TfArg<String>? idJagAdditionalClaims;
 
-  final TfArg<String>? idJagAuthProvider;
+  final RefTo<GoogleAgentIdentityAuthProvider>? idJagAuthProvider;
 
   @internal
   Map<String, Object?> encode() => {
     'id_jag_additional_claims': ?idJagAdditionalClaims?.toTfJson(),
-    'id_jag_auth_provider': ?idJagAuthProvider?.toTfJson(),
+    'id_jag_auth_provider': ?idJagAuthProvider?.encodeAs('id').toTfJson(),
   };
 }
 

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_forwarding_rule.dart'
+    show GoogleComputeForwardingRule;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 
 /// Sensitive field paths for `google_memorystore_instance_desired_user_created_endpoints`.
@@ -53,7 +55,7 @@ final class MemorystoreInstanceDesiredUserCreatedEndpointsPscConnection {
     required this.serviceAttachment,
   });
 
-  final TfArg<String> forwardingRule;
+  final RefTo<GoogleComputeForwardingRule> forwardingRule;
 
   final TfArg<String> ipAddress;
 
@@ -67,7 +69,7 @@ final class MemorystoreInstanceDesiredUserCreatedEndpointsPscConnection {
 
   @internal
   Map<String, Object?> encode() => {
-    'forwarding_rule': forwardingRule.toTfJson(),
+    'forwarding_rule': forwardingRule.encodeAs('id').toTfJson(),
     'ip_address': ipAddress.toTfJson(),
     'network': network.encodeAs('id').toTfJson(),
     'project_id': ?projectId?.toTfJson(),

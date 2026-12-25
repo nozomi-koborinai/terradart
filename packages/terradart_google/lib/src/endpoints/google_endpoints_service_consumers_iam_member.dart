@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../endpoints/google_endpoints_service.dart' show GoogleEndpointsService;
 import '../iam/iam_principal.dart' show IamPrincipal;
 
 /// Sensitive field paths for `google_endpoints_service_consumers_iam_member`.
@@ -37,7 +38,7 @@ final class EndpointsServiceConsumersIamMemberCondition {
 final class GoogleEndpointsServiceConsumersIamMember extends Resource {
   GoogleEndpointsServiceConsumersIamMember(
     super.localName, {
-    required TfArg<String> serviceName,
+    required RefTo<GoogleEndpointsService> serviceName,
     required TfArg<String> consumerProject,
     required TfArg<String> role,
     required IamPrincipal member,
@@ -49,7 +50,7 @@ final class GoogleEndpointsServiceConsumersIamMember extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'service_name': serviceName,
+           'service_name': serviceName.encodeAs('service_name'),
            'consumer_project': consumerProject,
            'role': role,
            'member': member,

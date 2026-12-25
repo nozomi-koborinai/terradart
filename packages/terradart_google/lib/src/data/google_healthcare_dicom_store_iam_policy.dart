@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../healthcare/google_healthcare_dicom_store.dart'
+    show GoogleHealthcareDicomStore;
 import '../healthcare/google_healthcare_dicom_store_iam_policy.dart';
 
 /// Sensitive field paths for `google_healthcare_dicom_store_iam_policy`.
@@ -14,11 +16,14 @@ const Set<String> _googleHealthcareDicomStoreIamPolicySensitive = <String>{};
 final class DataGoogleHealthcareDicomStoreIamPolicy extends Data {
   DataGoogleHealthcareDicomStoreIamPolicy(
     super.localName, {
-    required TfArg<String> dicomStoreId,
+    required RefTo<GoogleHealthcareDicomStore> dicomStoreId,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'dicom_store_id': dicomStoreId});
+  }) : super(
+         terraformType: tfType,
+         argMap: {'dicom_store_id': dicomStoreId.encodeAs('id')},
+       );
 
   static const String tfType = 'google_healthcare_dicom_store_iam_policy';
 

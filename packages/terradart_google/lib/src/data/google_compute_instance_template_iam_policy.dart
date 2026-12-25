@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_instance_template.dart'
+    show GoogleComputeInstanceTemplate;
 import '../compute/google_compute_instance_template_iam_policy.dart';
 
 /// Sensitive field paths for `google_compute_instance_template_iam_policy`.
@@ -14,14 +16,14 @@ const Set<String> _googleComputeInstanceTemplateIamPolicySensitive = <String>{};
 final class DataGoogleComputeInstanceTemplateIamPolicy extends Data {
   DataGoogleComputeInstanceTemplateIamPolicy(
     super.localName, {
-    required TfArg<String> name,
+    required RefTo<GoogleComputeInstanceTemplate> name,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'project': ?project},
+         argMap: {'name': name.encodeAs('name'), 'project': ?project},
        );
 
   static const String tfType = 'google_compute_instance_template_iam_policy';

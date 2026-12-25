@@ -2,6 +2,12 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../iam/google_iam_workforce_pool.dart' show GoogleIamWorkforcePool;
+import '../iam/google_iam_workforce_pool_provider.dart'
+    show GoogleIamWorkforcePoolProvider;
+import '../iam/google_iam_workforce_pool_provider_scim_tenant.dart'
+    show GoogleIamWorkforcePoolProviderScimTenant;
+
 /// Sensitive field paths for `google_iam_workforce_pool_provider_scim_token`.
 const Set<String> _googleIamWorkforcePoolProviderScimTokenSensitive = <String>{
   'security_token',
@@ -27,10 +33,10 @@ final class GoogleIamWorkforcePoolProviderScimToken extends Resource {
     TfArg<String>? deletionPolicy,
     TfArg<String>? displayName,
     required TfArg<String> location,
-    required TfArg<String> providerId,
-    required TfArg<String> scimTenantId,
+    required RefTo<GoogleIamWorkforcePoolProvider> providerId,
+    required RefTo<GoogleIamWorkforcePoolProviderScimTenant> scimTenantId,
     required TfArg<String> scimTokenId,
-    required TfArg<String> workforcePoolId,
+    required RefTo<GoogleIamWorkforcePool> workforcePoolId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -41,10 +47,10 @@ final class GoogleIamWorkforcePoolProviderScimToken extends Resource {
            'deletion_policy': ?deletionPolicy,
            'display_name': ?displayName,
            'location': location,
-           'provider_id': providerId,
-           'scim_tenant_id': scimTenantId,
+           'provider_id': providerId.encodeAs('provider_id'),
+           'scim_tenant_id': scimTenantId.encodeAs('scim_tenant_id'),
            'scim_token_id': scimTokenId,
-           'workforce_pool_id': workforcePoolId,
+           'workforce_pool_id': workforcePoolId.encodeAs('workforce_pool_id'),
          },
        );
 

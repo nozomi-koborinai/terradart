@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/google_network_security_mirroring_deployment_group.dart'
+    show GoogleNetworkSecurityMirroringDeploymentGroup;
+
 /// Sensitive field paths for `google_network_security_mirroring_endpoint_group`.
 const Set<String> _googleNetworkSecurityMirroringEndpointGroupSensitive =
     <String>{};
@@ -39,12 +42,14 @@ sealed class NetworkSecurityMirroringEndpointGroupDeploymentLink {
 
   /// Match a single deployment group (DIRECT endpoint groups).
   const factory NetworkSecurityMirroringEndpointGroupDeploymentLink.direct(
-    TfArg<String> mirroringDeploymentGroup,
+    RefTo<GoogleNetworkSecurityMirroringDeploymentGroup>
+    mirroringDeploymentGroup,
   ) = NetworkSecurityMirroringEndpointGroupDirectDeploymentLink;
 
   /// Match one or more deployment groups (BROKER endpoint groups).
   const factory NetworkSecurityMirroringEndpointGroupDeploymentLink.broker(
-    TfArg<List<String>> mirroringDeploymentGroups,
+    TfArg<List<RefTo<GoogleNetworkSecurityMirroringDeploymentGroup>>>
+    mirroringDeploymentGroups,
   ) = NetworkSecurityMirroringEndpointGroupBrokerDeploymentLink;
 
   /// argMap key (`mirroring_deployment_group` or
@@ -65,7 +70,8 @@ final class NetworkSecurityMirroringEndpointGroupDirectDeploymentLink
     this.mirroringDeploymentGroup,
   );
 
-  final TfArg<String> mirroringDeploymentGroup;
+  final RefTo<GoogleNetworkSecurityMirroringDeploymentGroup>
+  mirroringDeploymentGroup;
 
   @override
   @internal
@@ -74,7 +80,7 @@ final class NetworkSecurityMirroringEndpointGroupDirectDeploymentLink
   @override
   @internal
   Map<String, Object?> encode() => {
-    blockKey: mirroringDeploymentGroup.toTfJson(),
+    blockKey: mirroringDeploymentGroup.encodeAs('id').toTfJson(),
   };
 }
 
@@ -86,7 +92,8 @@ final class NetworkSecurityMirroringEndpointGroupBrokerDeploymentLink
     this.mirroringDeploymentGroups,
   );
 
-  final TfArg<List<String>> mirroringDeploymentGroups;
+  final TfArg<List<RefTo<GoogleNetworkSecurityMirroringDeploymentGroup>>>
+  mirroringDeploymentGroups;
 
   @override
   @internal
@@ -95,7 +102,7 @@ final class NetworkSecurityMirroringEndpointGroupBrokerDeploymentLink
   @override
   @internal
   Map<String, Object?> encode() => {
-    blockKey: mirroringDeploymentGroups.toTfJson(),
+    blockKey: mirroringDeploymentGroups.encodeAs('id').toTfJson(),
   };
 }
 

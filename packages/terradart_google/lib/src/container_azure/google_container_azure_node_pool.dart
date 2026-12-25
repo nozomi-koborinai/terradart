@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../container_azure/google_container_azure_cluster.dart'
+    show GoogleContainerAzureCluster;
+
 /// Sensitive field paths for `google_container_azure_node_pool`.
 const Set<String> _googleContainerAzureNodePoolSensitive = <String>{};
 
@@ -146,7 +149,7 @@ final class GoogleContainerAzureNodePool extends Resource {
     super.localName, {
     required TfArg<String> name,
     required TfArg<String> location,
-    required TfArg<String> cluster,
+    required RefTo<GoogleContainerAzureCluster> cluster,
     required TfArg<String> subnetId,
     required TfArg<String> version,
     required ContainerAzureNodePoolAutoscaling autoscaling,
@@ -166,7 +169,7 @@ final class GoogleContainerAzureNodePool extends Resource {
          argMap: {
            'name': name,
            'location': location,
-           'cluster': cluster,
+           'cluster': cluster.encodeAs('name'),
            'subnet_id': subnetId,
            'version': version,
            'autoscaling': TfArg.literal(autoscaling.encode()),

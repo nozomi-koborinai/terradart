@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../firebase/google_firebase_hosting_site.dart'
+    show GoogleFirebaseHostingSite;
+
 /// Sensitive field paths for `google_firebase_hosting_custom_domain`.
 const Set<String> _googleFirebaseHostingCustomDomainSensitive = <String>{};
 
@@ -47,7 +50,7 @@ final class GoogleFirebaseHostingCustomDomain extends Resource {
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     TfArg<String>? redirectTarget,
-    required TfArg<String> siteId,
+    required RefTo<GoogleFirebaseHostingSite> siteId,
     TfArg<bool>? waitDnsVerification,
     super.lifecycle,
     super.dependsOn,
@@ -61,7 +64,7 @@ final class GoogleFirebaseHostingCustomDomain extends Resource {
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
            'redirect_target': ?redirectTarget,
-           'site_id': siteId,
+           'site_id': siteId.encodeAs('site_id'),
            'wait_dns_verification': ?waitDnsVerification,
          },
        );

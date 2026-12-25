@@ -3,6 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../secret_manager/google_secret_manager_regional_secret.dart'
+    show GoogleSecretManagerRegionalSecret;
+import '../sql/google_sql_database_instance.dart'
+    show GoogleSqlDatabaseInstance;
+
 /// Sensitive field paths for `google_secret_manager_regional_secret_managed_rotation`.
 const Set<String> _googleSecretManagerRegionalSecretManagedRotationSensitive =
     <String>{'cloud_sql_single_user_credentials.password'};
@@ -18,7 +23,7 @@ final class SecretManagerRegionalSecretManagedRotationCloudSqlSingleUserCredenti
     required this.username,
   });
 
-  final TfArg<String> instanceId;
+  final RefTo<GoogleSqlDatabaseInstance> instanceId;
 
   final SecretManagerRegionalSecretManagedRotationPassword? password;
 
@@ -28,7 +33,7 @@ final class SecretManagerRegionalSecretManagedRotationCloudSqlSingleUserCredenti
 
   @internal
   Map<String, Object?> encode() => {
-    'instance_id': instanceId.toTfJson(),
+    'instance_id': instanceId.encodeAs('name').toTfJson(),
     ...?password?.encode(),
     'password_wo_version': ?passwordWoVersion?.toTfJson(),
     'username': username.toTfJson(),
@@ -104,7 +109,7 @@ final class GoogleSecretManagerRegionalSecretManagedRotation extends Resource {
     super.localName, {
     required TfArg<String> location,
     TfArg<String>? project,
-    required TfArg<String> secretId,
+    required RefTo<GoogleSecretManagerRegionalSecret> secretId,
     required SecretManagerRegionalSecretManagedRotationCloudSqlSingleUserCredentials
     cloudSqlSingleUserCredentials,
     super.lifecycle,
@@ -116,7 +121,7 @@ final class GoogleSecretManagerRegionalSecretManagedRotation extends Resource {
          argMap: {
            'location': location,
            'project': ?project,
-           'secret_id': secretId,
+           'secret_id': secretId.encodeAs('secret_id'),
            'cloud_sql_single_user_credentials': TfArg.literal(
              cloudSqlSingleUserCredentials.encode(),
            ),

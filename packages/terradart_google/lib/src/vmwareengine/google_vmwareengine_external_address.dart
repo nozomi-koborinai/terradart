@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../vmwareengine/google_vmwareengine_private_cloud.dart'
+    show GoogleVmwareenginePrivateCloud;
+
 /// Sensitive field paths for `google_vmwareengine_external_address`.
 const Set<String> _googleVmwareengineExternalAddressSensitive = <String>{};
 
@@ -24,7 +27,7 @@ final class GoogleVmwareengineExternalAddress extends Resource {
   GoogleVmwareengineExternalAddress(
     super.localName, {
     required TfArg<String> name,
-    required TfArg<String> parent,
+    required RefTo<GoogleVmwareenginePrivateCloud> parent,
     required TfArg<String> internalIp,
     TfArg<String>? description,
     TfArg<String>? deletionPolicy,
@@ -36,7 +39,7 @@ final class GoogleVmwareengineExternalAddress extends Resource {
          terraformType: tfType,
          argMap: {
            'name': name,
-           'parent': parent,
+           'parent': parent.encodeAs('id'),
            'internal_ip': internalIp,
            'description': ?description,
            'deletion_policy': ?deletionPolicy,

@@ -59,7 +59,7 @@ final class _NetappStack extends Stack {
         'shared',
         name: const .literal('shared'),
         location: const .literal('us-central1'),
-        storagePool: const .literal('terradart-pool'),
+        storagePool: .literal('terradart-pool'),
         capacityGib: const .literal('100'),
         protocols: const .literal([.nfsv3]),
         shareName: const .literal('shared'),

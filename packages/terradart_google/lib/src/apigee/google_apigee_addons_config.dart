@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../apigee/google_apigee_organization.dart'
+    show GoogleApigeeOrganization;
+
 /// Sensitive field paths for `google_apigee_addons_config`.
 const Set<String> _googleApigeeAddonsConfigSensitive = <String>{};
 
@@ -114,7 +117,7 @@ final class ApigeeAddonsConfigMonetizationConfig {
 final class GoogleApigeeAddonsConfig extends Resource {
   GoogleApigeeAddonsConfig(
     super.localName, {
-    required TfArg<String> org,
+    required RefTo<GoogleApigeeOrganization> org,
     ApigeeAddonsConfig? addonsConfig,
     TfArg<String>? deletionPolicy,
     super.lifecycle,
@@ -124,7 +127,7 @@ final class GoogleApigeeAddonsConfig extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'org': org,
+           'org': org.encodeAs('name'),
            if (addonsConfig != null)
              'addons_config': TfArg.literal(addonsConfig.encode()),
            'deletion_policy': ?deletionPolicy,

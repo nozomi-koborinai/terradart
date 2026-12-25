@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../eventarc/google_eventarc_pipeline.dart' show GoogleEventarcPipeline;
 import '../eventarc/google_eventarc_pipeline_iam_policy.dart';
 
 /// Sensitive field paths for `google_eventarc_pipeline_iam_policy`.
@@ -15,7 +16,7 @@ final class DataGoogleEventarcPipelineIamPolicy extends Data {
   DataGoogleEventarcPipelineIamPolicy(
     super.localName, {
     TfArg<String>? location,
-    required TfArg<String> pipelineId,
+    required RefTo<GoogleEventarcPipeline> pipelineId,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
@@ -24,7 +25,7 @@ final class DataGoogleEventarcPipelineIamPolicy extends Data {
          terraformType: tfType,
          argMap: {
            'location': ?location,
-           'pipeline_id': pipelineId,
+           'pipeline_id': pipelineId.encodeAs('pipeline_id'),
            'project': ?project,
          },
        );

@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../contact/google_contact_center_insights_qa_scorecard.dart'
+    show GoogleContactCenterInsightsQaScorecard;
+
 /// Sensitive field paths for `google_contact_center_insights_qa_scorecard_revision`.
 const Set<String> _googleContactCenterInsightsQaScorecardRevisionSensitive =
     <String>{};
@@ -20,7 +23,7 @@ final class GoogleContactCenterInsightsQaScorecardRevision extends Resource {
   GoogleContactCenterInsightsQaScorecardRevision(
     super.localName, {
     required TfArg<String> location,
-    required TfArg<String> qaScorecard,
+    required RefTo<GoogleContactCenterInsightsQaScorecard> qaScorecard,
     TfArg<String>? qaScorecardRevisionId,
     TfArg<String>? project,
     super.lifecycle,
@@ -31,7 +34,7 @@ final class GoogleContactCenterInsightsQaScorecardRevision extends Resource {
          terraformType: tfType,
          argMap: {
            'location': location,
-           'qa_scorecard': qaScorecard,
+           'qa_scorecard': qaScorecard.encodeAs('qa_scorecard_id'),
            'qa_scorecard_revision_id': ?qaScorecardRevisionId,
            'project': ?project,
          },

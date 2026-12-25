@@ -18,7 +18,7 @@ curatedDoc: |-
   /// GoogleComposerUserWorkloadsConfigMap(
   ///   'cfg',
   ///   name: TfArg.literal('app-config'),
-  ///   environment: env.name,
+  ///   environment: env.ref,
   ///   region: TfArg.literal('us-central1'),
   ///   data: TfArg.literal({
   ///     'KEY': 'value',
