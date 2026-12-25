@@ -585,6 +585,23 @@ jobs:
       - name: Migrate, synthesize and plan against the indexed state
         run: dart tool/migrate_moved_gates.dart
 
+  migrating_entries:
+    name: breaking changes recorded in MIGRATING.md
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # The check reads the base commit and the newest release tag.
+          fetch-depth: 0
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      # HEAD is the pull request merged into HEAD^1. A push has no pull
+      # request to check, and `ci_gate` fails on a skipped job.
+      - if: github.event_name == 'pull_request'
+        run: dart tool/check_migrating_entries.dart --base=HEAD^1
+
   ci_gate:
     name: ci gate
     runs-on: ubuntu-latest
@@ -598,6 +615,7 @@ jobs:
       - migrate_roundtrip
       - migrate_fixtures
       - migrate_moved
+      - migrating_entries
       - override_lint
       - google_lane_gates
       - publish_dry_run
@@ -627,6 +645,7 @@ jobs:
             migrate round-trip gate=${{ needs.migrate_roundtrip.result }}
             migrate fixture gate=${{ needs.migrate_fixtures.result }}
             migrate moved gate=${{ needs.migrate_moved.result }}
+            breaking changes recorded in MIGRATING.md=${{ needs.migrating_entries.result }}
             override lint=${{ needs.override_lint.result }}
             google lane gates=${{ needs.google_lane_gates.result }}
             pub publish --dry-run=${{ needs.publish_dry_run.result }}

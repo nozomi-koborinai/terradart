@@ -16,10 +16,12 @@ void main(List<String> args) {
   if (command == 'dump' && flags['out'] != null) {
     final List<MigrateManifest> manifests;
     try {
-      manifests = laneManifests(
-        File('tool/providers.yaml').readAsStringSync(),
-        (flags['lanes'] ?? 'google,google-beta').split(','),
-      );
+      manifests = flags['lanes'] == 'all'
+          ? allMigrateManifests
+          : laneManifests(
+              File('tool/providers.yaml').readAsStringSync(),
+              (flags['lanes'] ?? 'google,google-beta').split(','),
+            );
     } on FormatException catch (e) {
       stderr.writeln('bump_api_surface: ${e.message}');
       exit(_exitUsage);
@@ -36,8 +38,8 @@ void main(List<String> args) {
       flags['after'] != null &&
       flags['out'] != null) {
     final diff = diffApiSurface(
-      _readSurface(flags['before']!),
-      _readSurface(flags['after']!),
+      readSurface(flags['before']!),
+      readSurface(flags['after']!),
     );
     File(flags['out']!)
       ..createSync(recursive: true)
@@ -49,7 +51,7 @@ void main(List<String> args) {
     return;
   }
   stderr.writeln(
-    'Usage: dart tool/bump_api_surface.dart dump [--lanes=<a,b>] '
+    'Usage: dart tool/bump_api_surface.dart dump [--lanes=<a,b>|all] '
     '--out=<json>\n'
     '       dart tool/bump_api_surface.dart diff --before=<json> '
     '--after=<json> --out=<json>',
@@ -57,7 +59,7 @@ void main(List<String> args) {
   exit(_exitUsage);
 }
 
-Map<String, Map<String, Object?>> _readSurface(String path) {
+Map<String, Map<String, Object?>> readSurface(String path) {
   final raw = jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
   return {
     for (final e in raw.entries)
@@ -136,21 +138,24 @@ void _addSlots(
   }
 }
 
-Map<String, Object> diffApiSurface(
+typedef ApiBreak = ({String change, String key, String detail});
+
+({List<ApiBreak> breaking, int added}) compareApiSurface(
   Map<String, Map<String, Object?>> before,
   Map<String, Map<String, Object?>> after,
 ) {
-  final breaking = <String>[];
+  final breaking = <ApiBreak>[];
   var added = 0;
   for (final key in before.keys) {
     final b = before[key]!;
     final a = after[key];
     if (a == null) {
-      breaking.add('removed $key');
+      breaking.add((change: 'removed', key: key, detail: ''));
     } else if (a['sig'] != b['sig']) {
-      breaking.add('changed $key: ${b['sig']} → ${a['sig']}');
+      final detail = '${b['sig']} → ${a['sig']}';
+      breaking.add((change: 'changed', key: key, detail: detail));
     } else if (a['required'] == true && b['required'] != true) {
-      breaking.add('now required $key');
+      breaking.add((change: 'now required', key: key, detail: ''));
     }
   }
   for (final key in after.keys) {
@@ -158,9 +163,22 @@ Map<String, Object> diffApiSurface(
     added++;
     final a = after[key]!;
     if (a['required'] == true && before.containsKey(a['owner'])) {
-      breaking.add('new required $key');
+      breaking.add((change: 'new required', key: key, detail: ''));
     }
   }
-  breaking.sort();
-  return {'breaking': breaking, 'added': added};
+  return (breaking: breaking, added: added);
+}
+
+Map<String, Object> diffApiSurface(
+  Map<String, Map<String, Object?>> before,
+  Map<String, Map<String, Object?>> after,
+) {
+  final (:breaking, :added) = compareApiSurface(before, after);
+  return {
+    'breaking': [
+      for (final b in breaking)
+        '${b.change} ${b.key}${b.detail.isEmpty ? '' : ': ${b.detail}'}',
+    ]..sort(),
+    'added': added,
+  };
 }

@@ -99,6 +99,9 @@ dart test tool/*_test.dart
 echo ">> wrap lanes (terradart wrap --check + lint-override for every tool/providers.yaml lane)"
 dart tool/wrap_lanes.dart
 
+echo ">> check_migrating_entries (breaking API changes since origin/main have a MIGRATING.md entry)"
+dart tool/check_migrating_entries.dart --base=origin/main
+
 # --strict-nested restored: the 0.24.0 flip (deriveNestedTypes across 19
 # NESTED_THIN resources) paid down the 56-advisory rot this gate silently
 # accumulated after Wave 76. Remaining NESTED_THIN sites are only the ones a
