@@ -1,5 +1,143 @@
 # Migrating terradart
 
+## Unreleased
+
+### Azure inputs inside a block take `RefTo<R>`
+
+**Breaking (`terradart_azure`).** An input that names another resource now
+takes that resource's `ref` inside a nested block too, as `subnetId` on
+`AzurermPrivateEndpoint` already did. These 132 fields of nested helpers took a
+`TfArg<String>`. Pass the `ref` of the resource, or of the data source that
+reads it:
+
+- `.literal(...)`, `.variable(...)` and `.expression(...)` compile unchanged
+  when you write them as dot shorthands outside a `const` expression. Drop an
+  explicit `TfArg` from them.
+- A `const` helper that holds a `.literal(...)` at one of these fields stops
+  compiling, because `RefTo.literal` is not `const`. Drop the `const`.
+- Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
+
+The Terraform JSON does not change for a Stack that passed the attribute
+listed below.
+
+| Before | After |
+|---|---|
+| `NetworkInterfaceIpConfiguration(name: ..., privateIpAddressAllocation: .dynamic, subnetId: AzurermSubnet('app', ...).id)` | `NetworkInterfaceIpConfiguration(name: ..., privateIpAddressAllocation: .dynamic, subnetId: AzurermSubnet('app', ...).ref)` |
+| `NetworkInterfaceIpConfiguration(name: ..., privateIpAddressAllocation: .dynamic, subnetId: TfArg.variable('subnet_id'))` | `NetworkInterfaceIpConfiguration(name: ..., privateIpAddressAllocation: .dynamic, subnetId: .variable('subnet_id'))` |
+| `const BastionHostIpConfiguration(name: .literal('b'), publicIpAddressId: .literal('/subscriptions/s/publicIPAddresses/b'), subnetId: .literal('/subscriptions/s/subnets/app'))` | `BastionHostIpConfiguration(name: .literal('b'), publicIpAddressId: .literal('/subscriptions/s/publicIPAddresses/b'), subnetId: .literal('/subscriptions/s/subnets/app'))` |
+| `DataFactoryIntegrationRuntimeAzureSsisNetwork.subnetId(AzurermSubnet('app', ...).id)` | `DataFactoryIntegrationRuntimeAzureSsisNetwork.subnetId(AzurermSubnet('app', ...).ref)` |
+| `ServiceFabricClusterDiagnosticsConfig(storageAccountName: AzurermStorageAccount('logs', ...).name, ...)` | `ServiceFabricClusterDiagnosticsConfig(storageAccountName: AzurermStorageAccount('logs', ...).ref, ...)` |
+
+The fields, by the resource they name:
+
+- `subnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `ActiveDirectoryDomainServiceInitialReplicaSet`,
+  `ApiManagementVirtualNetworkConfiguration`,
+  `ApplicationGatewayFrontendIpConfiguration`,
+  `ApplicationGatewayIpConfiguration`,
+  `ApplicationGatewayPrivateLinkConfigurationIpConfiguration`,
+  `BastionHostIpConfiguration`, `BatchPoolNetworkConfiguration`,
+  `CognitiveAccountNetworkInjection`, `CognitiveAccountVirtualNetworkRules`,
+  `DataFactoryIntegrationRuntimeAzureSsisExpressVnetIntegration`,
+  `DataFactoryIntegrationRuntimeAzureSsisNetworkSubnetId`,
+  `DedicatedHardwareSecurityModuleManagementNetworkProfile`,
+  `DedicatedHardwareSecurityModuleNetworkProfile`,
+  `ElasticSanVolumeGroupNetworkRule`, `FirewallIpConfiguration`,
+  `FirewallManagementIpConfiguration`, `HdinsightHadoopClusterHeadNode`,
+  `HdinsightHadoopClusterIpConfiguration`, `HdinsightHadoopClusterWorkerNode`,
+  `HdinsightHadoopClusterZookeeperNode`, `HdinsightHbaseClusterHeadNode`,
+  `HdinsightHbaseClusterIpConfiguration`, `HdinsightHbaseClusterWorkerNode`,
+  `HdinsightHbaseClusterZookeeperNode`,
+  `HdinsightInteractiveQueryClusterHeadNode`,
+  `HdinsightInteractiveQueryClusterIpConfiguration`,
+  `HdinsightInteractiveQueryClusterWorkerNode`,
+  `HdinsightInteractiveQueryClusterZookeeperNode`,
+  `HdinsightKafkaClusterHeadNode`, `HdinsightKafkaClusterIpConfiguration`,
+  `HdinsightKafkaClusterKafkaManagementNode`,
+  `HdinsightKafkaClusterWorkerNode`, `HdinsightKafkaClusterZookeeperNode`,
+  `HdinsightSparkClusterHeadNode`, `HdinsightSparkClusterIpConfiguration`,
+  `HdinsightSparkClusterWorkerNode`, `HdinsightSparkClusterZookeeperNode`,
+  `KubernetesAutomaticClusterApiServerAccess`,
+  `KubernetesClusterApiServerAccessProfile`,
+  `KubernetesClusterIngressApplicationGateway`, `LbFrontendIpConfiguration`,
+  `LinuxVirtualMachineScaleSetIpConfiguration`,
+  `MachineLearningWorkspaceServerlessCompute`,
+  `ManagedDevopsPoolVirtualMachineScaleSetFabric`,
+  `MssqlVirtualMachineAvailabilityGroupListenerLoadBalancerConfiguration`,
+  `MssqlVirtualMachineAvailabilityGroupListenerMultiSubnetIpConfiguration`,
+  `NetappVolumeGroupOracleVolume`, `NetappVolumeGroupSapHanaVolume`,
+  `NetworkInterfaceIpConfiguration`, `NetworkProfileIpConfiguration`,
+  `NginxDeploymentFrontendPrivate`, `NginxDeploymentNetworkInterface`,
+  `OrchestratedVirtualMachineScaleSetIpConfiguration`,
+  `PrivateDnsResolverInboundEndpointIpConfigurations`,
+  `PrivateLinkServiceNatIpConfiguration`, `RedhatOpenshiftClusterMainProfile`,
+  `RedhatOpenshiftClusterWorkerProfile`, `ServicebusNamespaceNetworkRules`,
+  `VirtualMachineScaleSetIpConfiguration`,
+  `VirtualNetworkGatewayIpConfiguration`,
+  `WindowsVirtualMachineScaleSetIpConfiguration`,
+  `WorkloadsSapSingleNodeVirtualInstanceSingleServerConfiguration`,
+  `WorkloadsSapThreeTierVirtualInstanceApplicationServerConfiguration`,
+  `WorkloadsSapThreeTierVirtualInstanceCentralServerConfiguration`,
+  `WorkloadsSapThreeTierVirtualInstanceDatabaseServerConfiguration`.
+- `virtualNetworkId` takes `RefTo<AzurermVirtualNetwork>` and emits its `id`:
+  `DatabricksWorkspaceCustomParameters`, `HdinsightHadoopClusterHeadNode`,
+  `HdinsightHadoopClusterWorkerNode`, `HdinsightHadoopClusterZookeeperNode`,
+  `HdinsightHbaseClusterHeadNode`, `HdinsightHbaseClusterWorkerNode`,
+  `HdinsightHbaseClusterZookeeperNode`,
+  `HdinsightInteractiveQueryClusterHeadNode`,
+  `HdinsightInteractiveQueryClusterWorkerNode`,
+  `HdinsightInteractiveQueryClusterZookeeperNode`,
+  `HdinsightKafkaClusterHeadNode`, `HdinsightKafkaClusterKafkaManagementNode`,
+  `HdinsightKafkaClusterWorkerNode`, `HdinsightKafkaClusterZookeeperNode`,
+  `HdinsightSparkClusterHeadNode`, `HdinsightSparkClusterWorkerNode`,
+  `HdinsightSparkClusterZookeeperNode`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkLocalRulestackVnetConfiguration`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkPanoramaVnetConfiguration`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerVnetConfiguration`.
+- `networkSecurityGroupId` takes `RefTo<AzurermNetworkSecurityGroup>` and
+  emits its `id`: `LinuxVirtualMachineScaleSetNetworkInterface`,
+  `OrchestratedVirtualMachineScaleSetNetworkInterface`,
+  `VirtualMachineScaleSetNetworkProfile`,
+  `WindowsVirtualMachineScaleSetNetworkInterface`.
+- `keyVaultId` takes `RefTo<AzurermKeyVault>` and emits its `id`:
+  `AiFoundryEncryption`, `AppServiceConnectionSecretStore`,
+  `FunctionAppConnectionSecretStore`,
+  `KubernetesAutomaticClusterCertificateAuthority`,
+  `KubernetesClusterCertificateAuthority`,
+  `KubernetesClusterKeyManagementService`,
+  `LinuxVirtualMachineScaleSetSecret`, `LinuxVirtualMachineSecret`,
+  `LogicAppIntegrationAccountCertificateKeyVaultKey`,
+  `MachineLearningWorkspaceEncryption`,
+  `OrchestratedVirtualMachineScaleSetLinuxConfigurationSecret`,
+  `OrchestratedVirtualMachineScaleSetWindowsConfigurationSecret`,
+  `SpringCloudConnectionSecretStore`, `WindowsVirtualMachineScaleSetSecret`,
+  `WindowsVirtualMachineSecret`.
+- `storageAccountId` takes `RefTo<AzurermStorageAccount>` and emits its `id`:
+  `CognitiveAccountStorage`,
+  `EventgridEventSubscriptionStorageBlobDeadLetterDestination`,
+  `EventgridEventSubscriptionStorageQueueEndpoint`,
+  `EventgridSystemTopicEventSubscriptionStorageBlobDeadLetterDestination`,
+  `EventgridSystemTopicEventSubscriptionStorageQueueEndpoint`,
+  `EventhubDestination`, `HdinsightHadoopClusterStorageAccount`,
+  `HdinsightHadoopClusterStorageAccountGen2`,
+  `HdinsightHbaseClusterStorageAccount`,
+  `HdinsightHbaseClusterStorageAccountGen2`,
+  `HdinsightInteractiveQueryClusterStorageAccount`,
+  `HdinsightInteractiveQueryClusterStorageAccountGen2`,
+  `HdinsightKafkaClusterStorageAccount`,
+  `HdinsightKafkaClusterStorageAccountGen2`,
+  `HdinsightSparkClusterStorageAccount`,
+  `HdinsightSparkClusterStorageAccountGen2`, `HealthcareDicomServiceStorage`,
+  `MapsAccountDataStore`, `MonitorDataCollectionRuleStorageBlob`,
+  `MonitorDataCollectionRuleStorageBlobDirect`,
+  `MonitorDataCollectionRuleStorageTableDirect`, `MssqlDatabaseImport`,
+  `VideoIndexerAccountStorage`, `VirtualMachinePacketCaptureStorageLocation`,
+  `VirtualMachineScaleSetPacketCaptureStorageLocation`.
+- `storageAccountName` takes `RefTo<AzurermStorageAccount>` and emits its
+  `name`: `ContainerGroupVolume`, `ServiceFabricClusterDiagnosticsConfig`.
+- `resourceGroupName` takes `RefTo<AzurermResourceGroup>` and emits its
+  `name`: `DataShareDatasetBlobStorageAccount`.
+
 ## 0.38.x → 0.39.0
 
 ### Cloudflare provider 5.30.0

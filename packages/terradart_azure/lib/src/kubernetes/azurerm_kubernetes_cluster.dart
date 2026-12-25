@@ -3,7 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_kubernetes_cluster`.
 const Set<String> _azurermKubernetesClusterSensitive = <String>{
@@ -292,14 +294,14 @@ final class KubernetesClusterApiServerAccessProfile {
 
   final TfArg<List<String>>? authorizedIpRanges;
 
-  final TfArg<String>? subnetId;
+  final RefTo<AzurermSubnet>? subnetId;
 
   final TfArg<bool>? virtualNetworkIntegrationEnabled;
 
   @internal
   Map<String, Object?> encode() => {
     'authorized_ip_ranges': ?authorizedIpRanges?.toTfJson(),
-    'subnet_id': ?subnetId?.toTfJson(),
+    'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
     'virtual_network_integration_enabled': ?virtualNetworkIntegrationEnabled
         ?.toTfJson(),
   };
@@ -1036,14 +1038,14 @@ final class KubernetesClusterIngressApplicationGateway {
 
   final TfArg<String>? subnetCidr;
 
-  final TfArg<String>? subnetId;
+  final RefTo<AzurermSubnet>? subnetId;
 
   @internal
   Map<String, Object?> encode() => {
     'gateway_id': ?gatewayId?.toTfJson(),
     'gateway_name': ?gatewayName?.toTfJson(),
     'subnet_cidr': ?subnetCidr?.toTfJson(),
-    'subnet_id': ?subnetId?.toTfJson(),
+    'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -1057,7 +1059,7 @@ final class KubernetesClusterKeyManagementService {
     this.keyVaultNetworkAccess,
   });
 
-  final TfArg<String>? keyVaultId;
+  final RefTo<AzurermKeyVault>? keyVaultId;
 
   final TfArg<String> keyVaultKeyId;
 
@@ -1065,7 +1067,7 @@ final class KubernetesClusterKeyManagementService {
 
   @internal
   Map<String, Object?> encode() => {
-    'key_vault_id': ?keyVaultId?.toTfJson(),
+    'key_vault_id': ?keyVaultId?.encodeAs('id').toTfJson(),
     'key_vault_key_id': keyVaultKeyId.toTfJson(),
     'key_vault_network_access': ?keyVaultNetworkAccess?.toTfJson(),
   };
@@ -2016,7 +2018,7 @@ final class KubernetesClusterCertificateAuthority {
 
   final TfArg<String> keyObjectName;
 
-  final TfArg<String> keyVaultId;
+  final RefTo<AzurermKeyVault> keyVaultId;
 
   final TfArg<String> rootCertObjectName;
 
@@ -2025,7 +2027,7 @@ final class KubernetesClusterCertificateAuthority {
     'cert_chain_object_name': certChainObjectName.toTfJson(),
     'cert_object_name': certObjectName.toTfJson(),
     'key_object_name': keyObjectName.toTfJson(),
-    'key_vault_id': keyVaultId.toTfJson(),
+    'key_vault_id': keyVaultId.encodeAs('id').toTfJson(),
     'root_cert_object_name': rootCertObjectName.toTfJson(),
   };
 }

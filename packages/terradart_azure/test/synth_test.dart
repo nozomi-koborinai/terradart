@@ -3,9 +3,11 @@ import 'dart:io';
 import 'package:terradart_azure/catalog.dart';
 import 'package:terradart_azure/compute.dart';
 import 'package:terradart_azure/data.dart';
+import 'package:terradart_azure/network.dart';
 import 'package:terradart_azure/provider.dart';
 import 'package:terradart_azure/resource.dart';
 import 'package:terradart_azure/site_recovery.dart';
+import 'package:terradart_azure/subnet.dart';
 import 'package:test/test.dart';
 
 import '../../terradart_core/test/helpers/provider_synth_helpers.dart';
@@ -116,6 +118,59 @@ final class _LookupStack extends Stack {
       DataAzurermOracleDatabaseSystemVersions(
         'any',
         location: const .literal('eastus'),
+      ),
+    );
+  }
+}
+
+final class _NestedReferenceStack extends Stack {
+  _NestedReferenceStack() : super(providers: const [AzureProvider()]) {
+    final group = add(_resourceGroup('app'));
+    final network = add(
+      AzurermVirtualNetwork(
+        'app',
+        addressing: const .addressSpace(.literal(['10.0.0.0/16'])),
+        location: const .literal('eastus'),
+        name: const .literal('app'),
+        resourceGroupName: group.ref,
+      ),
+    );
+    final subnet = add(
+      AzurermSubnet(
+        'app',
+        addressing: const .addressPrefixes(.literal(['10.0.1.0/24'])),
+        name: const .literal('app'),
+        resourceGroupName: group.ref,
+        virtualNetworkName: network.name,
+      ),
+    );
+    final shared = add(
+      DataAzurermSubnet(
+        'shared',
+        name: const .literal('shared'),
+        resourceGroupName: .literal('shared'),
+        virtualNetworkName: const .literal('shared'),
+      ),
+    );
+    add(
+      AzurermNetworkInterface(
+        'app',
+        ipConfiguration: [
+          for (final (name, subnetId) in <(String, RefTo<AzurermSubnet>)>[
+            ('resource', subnet.ref),
+            ('data', shared.ref),
+            ('literal', .literal('/subscriptions/s/subnets/other')),
+            ('arg', .arg(subnet.id)),
+          ])
+            NetworkInterfaceIpConfiguration(
+              name: .literal(name),
+              privateIpAddressAllocation: .dynamic,
+              subnetId: subnetId,
+            ),
+        ],
+        location: const .literal('eastus'),
+        name: const .literal('app'),
+        resourceGroupName: group.ref,
       ),
     );
   }
@@ -249,6 +304,27 @@ void main() {
       'exadata': {'location': 'eastus', 'shape_family': 'EXADATA'},
       'any': {'location': 'eastus'},
     });
+  });
+
+  test('a nested subnet input takes a reference and emits its id', () {
+    final resources =
+        _NestedReferenceStack().synth().tfJson['resource']
+            as Map<String, dynamic>;
+    final nic =
+        (resources['azurerm_network_interface'] as Map<String, dynamic>)['app']
+            as Map<String, dynamic>;
+    expect(
+      {
+        for (final c in nic['ip_configuration'] as List)
+          (c as Map)['name']: c['subnet_id'],
+      },
+      {
+        'resource': r'${azurerm_subnet.app.id}',
+        'data': r'${data.azurerm_subnet.shared.id}',
+        'literal': '/subscriptions/s/subnets/other',
+        'arg': r'${azurerm_subnet.app.id}',
+      },
+    );
   });
 
   test('features is always emitted, including when omitted', () {

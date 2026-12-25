@@ -155,8 +155,10 @@ PrincipalRule? loadPrincipalRule(String path, String providerSource) {
       );
     }
     return PrincipalRule(
-      slots: RegExp(slots),
-      types: types is String ? RegExp(types) : null,
+      slots: _pattern(slots, key: 'slots', context: context),
+      types: types is String
+          ? _pattern(types, key: 'types', context: context)
+          : null,
       className: className,
     );
   }
@@ -208,6 +210,19 @@ List<ReferenceRule> loadReferenceRules(String path, String providerSource) {
       else if (!_isSectionEntry(raw))
         _parseRule(raw, context: '$path: $providerSource[$i]'),
   ];
+}
+
+/// A path or type never holds a backslash, so an alternative that asks for one
+/// is dead. The rule may still match through its others, and then nothing else
+/// reports the inputs it misses.
+RegExp _pattern(String source, {required String key, required String context}) {
+  if (source.contains(r'\\')) {
+    throw FormatException(
+      '$context: "$key" matches a literal backslash: $source. A single-quoted '
+      r'YAML string keeps backslashes as they are, so write `\.` for a dot',
+    );
+  }
+  return RegExp(source);
 }
 
 bool _isSectionEntry(Object? raw) =>
@@ -306,8 +321,18 @@ ReferenceRule _parseRule(Object? raw, {required String context}) {
   return ReferenceRule(
     target: target,
     attribute: requireString('attribute'),
-    slots: RegExp(requireString('slots')),
-    types: raw.containsKey('types') ? RegExp(requireString('types')) : null,
+    slots: _pattern(
+      requireString('slots'),
+      key: 'slots',
+      context: '$context ($target)',
+    ),
+    types: raw.containsKey('types')
+        ? _pattern(
+            requireString('types'),
+            key: 'types',
+            context: '$context ($target)',
+          )
+        : null,
     attributes: attributes,
     exclude: exclude,
     withKeys: [

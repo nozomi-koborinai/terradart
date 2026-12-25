@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_private_link_service`.
 const Set<String> _azurermPrivateLinkServiceSensitive = <String>{};
@@ -110,7 +111,7 @@ final class PrivateLinkServiceNatIpConfiguration {
 
   final PrivateLinkServicePrivateIpAddressVersion? privateIpAddressVersion;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -118,7 +119,7 @@ final class PrivateLinkServiceNatIpConfiguration {
     'primary': primary.toTfJson(),
     'private_ip_address': ?privateIpAddress?.toTfJson(),
     'private_ip_address_version': ?privateIpAddressVersion?.toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
   };
 }
 

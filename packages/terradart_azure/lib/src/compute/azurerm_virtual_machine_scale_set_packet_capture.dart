@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+
 /// Sensitive field paths for `azurerm_virtual_machine_scale_set_packet_capture`.
 const Set<String> _azurermVirtualMachineScaleSetPacketCaptureSensitive =
     <String>{};
@@ -145,12 +147,12 @@ final class VirtualMachineScaleSetPacketCaptureStorageLocation {
 
   final TfArg<String>? filePath;
 
-  final TfArg<String>? storageAccountId;
+  final RefTo<AzurermStorageAccount>? storageAccountId;
 
   @internal
   Map<String, Object?> encode() => {
     'file_path': ?filePath?.toTfJson(),
-    'storage_account_id': ?storageAccountId?.toTfJson(),
+    'storage_account_id': ?storageAccountId?.encodeAs('id').toTfJson(),
   };
 }
 

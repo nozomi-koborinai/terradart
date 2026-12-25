@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_workloads_sap_three_tier_virtual_instance`.
 const Set<String>
@@ -205,7 +206,7 @@ final class WorkloadsSapThreeTierVirtualInstanceApplicationServerConfiguration {
 
   final TfArg<num> instanceCount;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   final WorkloadsSapThreeTierVirtualInstanceVirtualMachineConfiguration
   virtualMachineConfiguration;
@@ -213,7 +214,7 @@ final class WorkloadsSapThreeTierVirtualInstanceApplicationServerConfiguration {
   @internal
   Map<String, Object?> encode() => {
     'instance_count': instanceCount.toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
     'virtual_machine_configuration': virtualMachineConfiguration.encode(),
   };
 }
@@ -334,7 +335,7 @@ final class WorkloadsSapThreeTierVirtualInstanceCentralServerConfiguration {
 
   final TfArg<num> instanceCount;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   final WorkloadsSapThreeTierVirtualInstanceVirtualMachineConfiguration
   virtualMachineConfiguration;
@@ -342,7 +343,7 @@ final class WorkloadsSapThreeTierVirtualInstanceCentralServerConfiguration {
   @internal
   Map<String, Object?> encode() => {
     'instance_count': instanceCount.toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
     'virtual_machine_configuration': virtualMachineConfiguration.encode(),
   };
 }
@@ -363,7 +364,7 @@ final class WorkloadsSapThreeTierVirtualInstanceDatabaseServerConfiguration {
 
   final TfArg<num> instanceCount;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   final List<WorkloadsSapThreeTierVirtualInstanceDiskVolumeConfiguration>?
   diskVolumeConfiguration;
@@ -375,7 +376,7 @@ final class WorkloadsSapThreeTierVirtualInstanceDatabaseServerConfiguration {
   Map<String, Object?> encode() => {
     'database_type': ?databaseType?.toTfJson(),
     'instance_count': instanceCount.toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
     if (diskVolumeConfiguration != null)
       'disk_volume_configuration': [
         for (final e in diskVolumeConfiguration!) e.encode(),

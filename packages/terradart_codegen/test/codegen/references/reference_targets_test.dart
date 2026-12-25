@@ -637,6 +637,44 @@ hashicorp/google:
         ),
       );
     });
+
+    test('rejects a pattern that asks for a literal backslash', () {
+      Matcher rejects(String key) => throwsA(
+        isA<FormatException>().having(
+          (e) => e.message,
+          'message',
+          contains('"$key" matches a literal backslash'),
+        ),
+      );
+      for (final (key, body) in const [
+        ('slots', r"    slots: '(^|\\.)subnet_id$'"),
+        (
+          'types',
+          "    slots: '^subnet_id\$'\n"
+              r"    types: '^data\\.google_x_vm$'",
+        ),
+      ]) {
+        final target = write(
+          'hashicorp/google:\n'
+          '  - target: google_x_subnet\n'
+          '    attribute: id\n'
+          '$body\n',
+        );
+        expect(
+          () => loadReferenceRules(target, 'hashicorp/google'),
+          rejects(key),
+        );
+        final principals = write(
+          'hashicorp/google:\n'
+          '  - principals: IamPrincipal\n'
+          '$body\n',
+        );
+        expect(
+          () => loadPrincipalRule(principals, 'hashicorp/google'),
+          rejects(key),
+        );
+      }
+    });
   });
 
   group('typed emission', () {

@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_managed_devops_pool`.
 const Set<String> _azurermManagedDevopsPoolSensitive = <String>{};
@@ -528,7 +529,7 @@ final class ManagedDevopsPoolVirtualMachineScaleSetFabric {
 
   final TfArg<String> skuName;
 
-  final TfArg<String>? subnetId;
+  final RefTo<AzurermSubnet>? subnetId;
 
   final List<ManagedDevopsPoolImage> image;
 
@@ -540,7 +541,7 @@ final class ManagedDevopsPoolVirtualMachineScaleSetFabric {
   Map<String, Object?> encode() => {
     'os_disk_storage_account_type': ?osDiskStorageAccountType?.toTfJson(),
     'sku_name': skuName.toTfJson(),
-    'subnet_id': ?subnetId?.toTfJson(),
+    'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
     'image': [for (final e in image) e.encode()],
     'security': ?security?.encode(),
     'storage': ?storage?.encode(),

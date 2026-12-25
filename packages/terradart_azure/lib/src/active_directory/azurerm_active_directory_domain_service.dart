@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_active_directory_domain_service`.
 const Set<String> _azurermActiveDirectoryDomainServiceSensitive = <String>{
@@ -70,10 +71,12 @@ extension type const ActiveDirectoryDomainServiceSku._(TfArg<String> _)
 final class ActiveDirectoryDomainServiceInitialReplicaSet {
   const ActiveDirectoryDomainServiceInitialReplicaSet({required this.subnetId});
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   @internal
-  Map<String, Object?> encode() => {'subnet_id': subnetId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `notifications` block of

@@ -3,7 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+import '../network/azurerm_network_security_group.dart'
+    show AzurermNetworkSecurityGroup;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_windows_virtual_machine_scale_set`.
 const Set<String> _azurermWindowsVirtualMachineScaleSetSensitive = <String>{
@@ -796,7 +800,7 @@ final class WindowsVirtualMachineScaleSetNetworkInterface {
 
   final TfArg<String> name;
 
-  final TfArg<String>? networkSecurityGroupId;
+  final RefTo<AzurermNetworkSecurityGroup>? networkSecurityGroupId;
 
   final TfArg<bool>? primary;
 
@@ -810,7 +814,9 @@ final class WindowsVirtualMachineScaleSetNetworkInterface {
     'dns_servers': ?dnsServers?.toTfJson(),
     'ip_forwarding_enabled': ?ipForwardingEnabled?.toTfJson(),
     'name': name.toTfJson(),
-    'network_security_group_id': ?networkSecurityGroupId?.toTfJson(),
+    'network_security_group_id': ?networkSecurityGroupId
+        ?.encodeAs('id')
+        .toTfJson(),
     'primary': ?primary?.toTfJson(),
     'ip_configuration': [for (final e in ipConfiguration) e.encode()],
   };
@@ -903,7 +909,7 @@ final class WindowsVirtualMachineScaleSetIpConfiguration {
 
   final TfArg<bool>? primary;
 
-  final TfArg<String>? subnetId;
+  final RefTo<AzurermSubnet>? subnetId;
 
   final WindowsVirtualMachineScaleSetVersion? version;
 
@@ -920,7 +926,7 @@ final class WindowsVirtualMachineScaleSetIpConfiguration {
         ?.toTfJson(),
     'name': name.toTfJson(),
     'primary': ?primary?.toTfJson(),
-    'subnet_id': ?subnetId?.toTfJson(),
+    'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
     'version': ?version?.toTfJson(),
     if (publicIpAddress != null)
       'public_ip_address': [for (final e in publicIpAddress!) e.encode()],
@@ -1369,13 +1375,13 @@ final class WindowsVirtualMachineScaleSetSecret {
     required this.certificate,
   });
 
-  final TfArg<String> keyVaultId;
+  final RefTo<AzurermKeyVault> keyVaultId;
 
   final List<WindowsVirtualMachineScaleSetCertificate> certificate;
 
   @internal
   Map<String, Object?> encode() => {
-    'key_vault_id': keyVaultId.toTfJson(),
+    'key_vault_id': keyVaultId.encodeAs('id').toTfJson(),
     'certificate': [for (final e in certificate) e.encode()],
   };
 }

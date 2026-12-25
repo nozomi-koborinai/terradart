@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_monitor_data_collection_rule`.
 const Set<String> _azurermMonitorDataCollectionRuleSensitive = <String>{};
@@ -891,13 +892,13 @@ final class MonitorDataCollectionRuleStorageBlob {
 
   final TfArg<String> name;
 
-  final TfArg<String> storageAccountId;
+  final RefTo<AzurermStorageAccount> storageAccountId;
 
   @internal
   Map<String, Object?> encode() => {
     'container_name': containerName.toTfJson(),
     'name': name.toTfJson(),
-    'storage_account_id': storageAccountId.toTfJson(),
+    'storage_account_id': storageAccountId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -915,13 +916,13 @@ final class MonitorDataCollectionRuleStorageBlobDirect {
 
   final TfArg<String> name;
 
-  final TfArg<String> storageAccountId;
+  final RefTo<AzurermStorageAccount> storageAccountId;
 
   @internal
   Map<String, Object?> encode() => {
     'container_name': containerName.toTfJson(),
     'name': name.toTfJson(),
-    'storage_account_id': storageAccountId.toTfJson(),
+    'storage_account_id': storageAccountId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -937,14 +938,14 @@ final class MonitorDataCollectionRuleStorageTableDirect {
 
   final TfArg<String> name;
 
-  final TfArg<String> storageAccountId;
+  final RefTo<AzurermStorageAccount> storageAccountId;
 
   final TfArg<String> tableName;
 
   @internal
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
-    'storage_account_id': storageAccountId.toTfJson(),
+    'storage_account_id': storageAccountId.encodeAs('id').toTfJson(),
     'table_name': tableName.toTfJson(),
   };
 }

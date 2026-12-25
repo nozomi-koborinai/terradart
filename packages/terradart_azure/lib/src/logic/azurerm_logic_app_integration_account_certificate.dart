@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_logic_app_integration_account_certificate`.
@@ -21,14 +22,14 @@ final class LogicAppIntegrationAccountCertificateKeyVaultKey {
 
   final TfArg<String> keyName;
 
-  final TfArg<String> keyVaultId;
+  final RefTo<AzurermKeyVault> keyVaultId;
 
   final TfArg<String>? keyVersion;
 
   @internal
   Map<String, Object?> encode() => {
     'key_name': keyName.toTfJson(),
-    'key_vault_id': keyVaultId.toTfJson(),
+    'key_vault_id': keyVaultId.encodeAs('id').toTfJson(),
     'key_version': ?keyVersion?.toTfJson(),
   };
 }

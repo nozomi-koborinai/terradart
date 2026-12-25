@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+
 /// Sensitive field paths for `azurerm_eventgrid_event_subscription`.
 const Set<String> _azurermEventgridEventSubscriptionSensitive = <String>{
   'delivery_property.value',
@@ -696,13 +698,13 @@ final class EventgridEventSubscriptionStorageBlobDeadLetterDestination {
     required this.storageBlobContainerName,
   });
 
-  final TfArg<String> storageAccountId;
+  final RefTo<AzurermStorageAccount> storageAccountId;
 
   final TfArg<String> storageBlobContainerName;
 
   @internal
   Map<String, Object?> encode() => {
-    'storage_account_id': storageAccountId.toTfJson(),
+    'storage_account_id': storageAccountId.encodeAs('id').toTfJson(),
     'storage_blob_container_name': storageBlobContainerName.toTfJson(),
   };
 }
@@ -721,14 +723,14 @@ final class EventgridEventSubscriptionStorageQueueEndpoint {
 
   final TfArg<String> queueName;
 
-  final TfArg<String> storageAccountId;
+  final RefTo<AzurermStorageAccount> storageAccountId;
 
   @internal
   Map<String, Object?> encode() => {
     'queue_message_time_to_live_in_seconds': ?queueMessageTimeToLiveInSeconds
         ?.toTfJson(),
     'queue_name': queueName.toTfJson(),
-    'storage_account_id': storageAccountId.toTfJson(),
+    'storage_account_id': storageAccountId.encodeAs('id').toTfJson(),
   };
 }
 

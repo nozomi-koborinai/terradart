@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_redhat_openshift_cluster`.
 const Set<String> _azurermRedhatOpenshiftClusterSensitive = <String>{
@@ -218,7 +219,7 @@ final class RedhatOpenshiftClusterMainProfile {
 
   final TfArg<bool>? encryptionAtHostEnabled;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   final TfArg<String> vmSize;
 
@@ -226,7 +227,7 @@ final class RedhatOpenshiftClusterMainProfile {
   Map<String, Object?> encode() => {
     'disk_encryption_set_id': ?diskEncryptionSetId?.toTfJson(),
     'encryption_at_host_enabled': ?encryptionAtHostEnabled?.toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
     'vm_size': vmSize.toTfJson(),
   };
 }
@@ -386,7 +387,7 @@ final class RedhatOpenshiftClusterWorkerProfile {
 
   final TfArg<num> nodeCount;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   final TfArg<String> vmSize;
 
@@ -396,7 +397,7 @@ final class RedhatOpenshiftClusterWorkerProfile {
     'disk_size_gb': diskSizeGb.toTfJson(),
     'encryption_at_host_enabled': ?encryptionAtHostEnabled?.toTfJson(),
     'node_count': nodeCount.toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
     'vm_size': vmSize.toTfJson(),
   };
 }

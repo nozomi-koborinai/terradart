@@ -3,7 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_hdinsight_hadoop_cluster`.
 const Set<String> _azurermHdinsightHadoopClusterSensitive = <String>{
@@ -411,7 +414,7 @@ final class HdinsightHadoopClusterIpConfiguration {
   final HdinsightHadoopClusterPrivateIpAllocationMethod?
   privateIpAllocationMethod;
 
-  final TfArg<String>? subnetId;
+  final RefTo<AzurermSubnet>? subnetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -419,7 +422,7 @@ final class HdinsightHadoopClusterIpConfiguration {
     'primary': ?primary?.toTfJson(),
     'private_ip_address': ?privateIpAddress?.toTfJson(),
     'private_ip_allocation_method': ?privateIpAllocationMethod?.toTfJson(),
-    'subnet_id': ?subnetId?.toTfJson(),
+    'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -1061,11 +1064,11 @@ final class HdinsightHadoopClusterHeadNode {
 
   final TfArg<List<String>>? sshKeys;
 
-  final TfArg<String>? subnetId;
+  final RefTo<AzurermSubnet>? subnetId;
 
   final TfArg<String> username;
 
-  final TfArg<String>? virtualNetworkId;
+  final RefTo<AzurermVirtualNetwork>? virtualNetworkId;
 
   final HdinsightHadoopClusterVmSize vmSize;
 
@@ -1075,9 +1078,9 @@ final class HdinsightHadoopClusterHeadNode {
   Map<String, Object?> encode() => {
     'password': ?password?.toTfJson(),
     'ssh_keys': ?sshKeys?.toTfJson(),
-    'subnet_id': ?subnetId?.toTfJson(),
+    'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
     'username': username.toTfJson(),
-    'virtual_network_id': ?virtualNetworkId?.toTfJson(),
+    'virtual_network_id': ?virtualNetworkId?.encodeAs('id').toTfJson(),
     'vm_size': vmSize.toTfJson(),
     if (scriptActions != null)
       'script_actions': [for (final e in scriptActions!) e.encode()],
@@ -1129,13 +1132,13 @@ final class HdinsightHadoopClusterWorkerNode {
 
   final TfArg<List<String>>? sshKeys;
 
-  final TfArg<String>? subnetId;
+  final RefTo<AzurermSubnet>? subnetId;
 
   final TfArg<num> targetInstanceCount;
 
   final TfArg<String> username;
 
-  final TfArg<String>? virtualNetworkId;
+  final RefTo<AzurermVirtualNetwork>? virtualNetworkId;
 
   final HdinsightHadoopClusterVmSize vmSize;
 
@@ -1147,10 +1150,10 @@ final class HdinsightHadoopClusterWorkerNode {
   Map<String, Object?> encode() => {
     'password': ?password?.toTfJson(),
     'ssh_keys': ?sshKeys?.toTfJson(),
-    'subnet_id': ?subnetId?.toTfJson(),
+    'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
     'target_instance_count': targetInstanceCount.toTfJson(),
     'username': username.toTfJson(),
-    'virtual_network_id': ?virtualNetworkId?.toTfJson(),
+    'virtual_network_id': ?virtualNetworkId?.encodeAs('id').toTfJson(),
     'vm_size': vmSize.toTfJson(),
     'autoscale': ?autoscale?.encode(),
     if (scriptActions != null)
@@ -1257,11 +1260,11 @@ final class HdinsightHadoopClusterZookeeperNode {
 
   final TfArg<List<String>>? sshKeys;
 
-  final TfArg<String>? subnetId;
+  final RefTo<AzurermSubnet>? subnetId;
 
   final TfArg<String> username;
 
-  final TfArg<String>? virtualNetworkId;
+  final RefTo<AzurermVirtualNetwork>? virtualNetworkId;
 
   final HdinsightHadoopClusterVmSize vmSize;
 
@@ -1271,9 +1274,9 @@ final class HdinsightHadoopClusterZookeeperNode {
   Map<String, Object?> encode() => {
     'password': ?password?.toTfJson(),
     'ssh_keys': ?sshKeys?.toTfJson(),
-    'subnet_id': ?subnetId?.toTfJson(),
+    'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
     'username': username.toTfJson(),
-    'virtual_network_id': ?virtualNetworkId?.toTfJson(),
+    'virtual_network_id': ?virtualNetworkId?.encodeAs('id').toTfJson(),
     'vm_size': vmSize.toTfJson(),
     if (scriptActions != null)
       'script_actions': [for (final e in scriptActions!) e.encode()],
@@ -1333,7 +1336,7 @@ final class HdinsightHadoopClusterStorageAccount {
 
   final TfArg<bool> isDefault;
 
-  final TfArg<String>? storageAccountId;
+  final RefTo<AzurermStorageAccount>? storageAccountId;
 
   final Sensitive<String> storageAccountKey;
 
@@ -1342,7 +1345,7 @@ final class HdinsightHadoopClusterStorageAccount {
   @internal
   Map<String, Object?> encode() => {
     'is_default': isDefault.toTfJson(),
-    'storage_account_id': ?storageAccountId?.toTfJson(),
+    'storage_account_id': ?storageAccountId?.encodeAs('id').toTfJson(),
     'storage_account_key': storageAccountKey.toTfJson(),
     'storage_container_url': storageContainerUrl.toTfJson(),
   };
@@ -1363,7 +1366,7 @@ final class HdinsightHadoopClusterStorageAccountGen2 {
 
   final TfArg<bool> isDefault;
 
-  final TfArg<String> storageAccountId;
+  final RefTo<AzurermStorageAccount> storageAccountId;
 
   final TfArg<String> userAssignedIdentityId;
 
@@ -1371,7 +1374,7 @@ final class HdinsightHadoopClusterStorageAccountGen2 {
   Map<String, Object?> encode() => {
     'filesystem_id': filesystemId.toTfJson(),
     'is_default': isDefault.toTfJson(),
-    'storage_account_id': storageAccountId.toTfJson(),
+    'storage_account_id': storageAccountId.encodeAs('id').toTfJson(),
     'user_assigned_identity_id': userAssignedIdentityId.toTfJson(),
   };
 }

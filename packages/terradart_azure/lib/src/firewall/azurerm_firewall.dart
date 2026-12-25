@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_firewall`.
 const Set<String> _azurermFirewallSensitive = <String>{};
@@ -66,13 +67,13 @@ final class FirewallIpConfiguration {
 
   final TfArg<String>? publicIpAddressId;
 
-  final TfArg<String>? subnetId;
+  final RefTo<AzurermSubnet>? subnetId;
 
   @internal
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
     'public_ip_address_id': ?publicIpAddressId?.toTfJson(),
-    'subnet_id': ?subnetId?.toTfJson(),
+    'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -90,13 +91,13 @@ final class FirewallManagementIpConfiguration {
 
   final TfArg<String> publicIpAddressId;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   @internal
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
     'public_ip_address_id': publicIpAddressId.toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
   };
 }
 

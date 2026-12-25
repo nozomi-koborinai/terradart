@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_virtual_network_gateway`.
 const Set<String> _azurermVirtualNetworkGatewaySensitive = <String>{
@@ -151,14 +152,14 @@ final class VirtualNetworkGatewayIpConfiguration {
 
   final TfArg<String>? publicIpAddressId;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   @internal
   Map<String, Object?> encode() => {
     'name': ?name?.toTfJson(),
     'private_ip_address_allocation': ?privateIpAddressAllocation?.toTfJson(),
     'public_ip_address_id': ?publicIpAddressId?.toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
   };
 }
 

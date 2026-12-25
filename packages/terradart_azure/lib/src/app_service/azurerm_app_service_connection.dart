@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+
 /// Sensitive field paths for `azurerm_app_service_connection`.
 const Set<String> _azurermAppServiceConnectionSensitive = <String>{
   'authentication.certificate',
@@ -152,10 +154,12 @@ extension type const AppServiceConnectionType._(TfArg<String> _)
 final class AppServiceConnectionSecretStore {
   const AppServiceConnectionSecretStore({required this.keyVaultId});
 
-  final TfArg<String> keyVaultId;
+  final RefTo<AzurermKeyVault> keyVaultId;
 
   @internal
-  Map<String, Object?> encode() => {'key_vault_id': keyVaultId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'key_vault_id': keyVaultId.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Factory wrapper for `azurerm_app_service_connection`.

@@ -3,7 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+import '../network/azurerm_network_security_group.dart'
+    show AzurermNetworkSecurityGroup;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_orchestrated_virtual_machine_scale_set`.
 const Set<String> _azurermOrchestratedVirtualMachineScaleSetSensitive =
@@ -750,7 +754,7 @@ final class OrchestratedVirtualMachineScaleSetNetworkInterface {
 
   final TfArg<String> name;
 
-  final TfArg<String>? networkSecurityGroupId;
+  final RefTo<AzurermNetworkSecurityGroup>? networkSecurityGroupId;
 
   final TfArg<bool>? primary;
 
@@ -766,7 +770,9 @@ final class OrchestratedVirtualMachineScaleSetNetworkInterface {
     'dns_servers': ?dnsServers?.toTfJson(),
     'ip_forwarding_enabled': ?ipForwardingEnabled?.toTfJson(),
     'name': name.toTfJson(),
-    'network_security_group_id': ?networkSecurityGroupId?.toTfJson(),
+    'network_security_group_id': ?networkSecurityGroupId
+        ?.encodeAs('id')
+        .toTfJson(),
     'primary': ?primary?.toTfJson(),
     'tags': ?tags?.toTfJson(),
     'ip_configuration': [for (final e in ipConfiguration) e.encode()],
@@ -857,7 +863,7 @@ final class OrchestratedVirtualMachineScaleSetIpConfiguration {
 
   final TfArg<bool>? primary;
 
-  final TfArg<String>? subnetId;
+  final RefTo<AzurermSubnet>? subnetId;
 
   final OrchestratedVirtualMachineScaleSetVersion? version;
 
@@ -873,7 +879,7 @@ final class OrchestratedVirtualMachineScaleSetIpConfiguration {
         ?.toTfJson(),
     'name': name.toTfJson(),
     'primary': ?primary?.toTfJson(),
-    'subnet_id': ?subnetId?.toTfJson(),
+    'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
     'version': ?version?.toTfJson(),
     if (publicIpAddress != null)
       'public_ip_address': [for (final e in publicIpAddress!) e.encode()],
@@ -1279,14 +1285,14 @@ final class OrchestratedVirtualMachineScaleSetLinuxConfigurationSecret {
     required this.certificate,
   });
 
-  final TfArg<String> keyVaultId;
+  final RefTo<AzurermKeyVault> keyVaultId;
 
   final List<OrchestratedVirtualMachineScaleSetLinuxConfigurationCertificate>
   certificate;
 
   @internal
   Map<String, Object?> encode() => {
-    'key_vault_id': keyVaultId.toTfJson(),
+    'key_vault_id': keyVaultId.encodeAs('id').toTfJson(),
     'certificate': [for (final e in certificate) e.encode()],
   };
 }
@@ -1461,14 +1467,14 @@ final class OrchestratedVirtualMachineScaleSetWindowsConfigurationSecret {
     required this.certificate,
   });
 
-  final TfArg<String> keyVaultId;
+  final RefTo<AzurermKeyVault> keyVaultId;
 
   final List<OrchestratedVirtualMachineScaleSetWindowsConfigurationCertificate>
   certificate;
 
   @internal
   Map<String, Object?> encode() => {
-    'key_vault_id': keyVaultId.toTfJson(),
+    'key_vault_id': keyVaultId.encodeAs('id').toTfJson(),
     'certificate': [for (final e in certificate) e.encode()],
   };
 }
