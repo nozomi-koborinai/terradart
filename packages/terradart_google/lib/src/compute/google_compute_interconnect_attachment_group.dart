@@ -101,6 +101,7 @@ final class GoogleComputeInterconnectAttachmentGroup extends Resource {
     TfArg<String>? interconnectGroup,
     List<ComputeInterconnectAttachmentGroupAttachments>? attachments,
     TfArg<String>? description,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -117,6 +118,7 @@ final class GoogleComputeInterconnectAttachmentGroup extends Resource {
                for (final e in attachments) e.encode(),
              ]),
            'description': ?description,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

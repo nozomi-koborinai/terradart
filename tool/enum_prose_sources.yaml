@@ -447,6 +447,9 @@ google:
   google_compute_security_policy_rule.rate_limit_options.exceed_action:
     values: [redirect, 'deny(403)', 'deny(404)', 'deny(429)', 'deny(502)']
     source: no-enum
+  google_compute_shared_vpc_service_project.deletion_policy:
+    values: [ABANDON]
+    source: no-document
   google_compute_url_map.default_route_action.retry_policy.retry_conditions:
     values: [5xx, gateway-error, connect-failure, retriable-4xx, refused-stream, cancelled, deadline-exceeded, internal, resource-exhausted, unavailable]
     source: no-enum

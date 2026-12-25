@@ -208,6 +208,7 @@ final class GoogleDnsRecordSet extends Resource {
     super.localName, {
     required RefTo<GoogleDnsManagedZone> managedZone,
     required TfArg<String> name,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     TfArg<List<String>>? rrdatas,
     TfArg<num>? ttl,
@@ -222,6 +223,7 @@ final class GoogleDnsRecordSet extends Resource {
          argMap: {
            'managed_zone': managedZone.encodeAs('name'),
            'name': name,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            'rrdatas': ?rrdatas,
            'ttl': ?ttl,

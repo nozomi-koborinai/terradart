@@ -18,6 +18,7 @@ final class GoogleGkeHubNamespace extends Resource {
     required RefTo<GoogleGkeHubScope> scope,
     TfArg<Map<String, String>>? labels,
     TfArg<Map<String, String>>? namespaceLabels,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -31,6 +32,7 @@ final class GoogleGkeHubNamespace extends Resource {
            'scope': scope.encodeAs('name'),
            'labels': ?labels,
            'namespace_labels': ?namespaceLabels,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

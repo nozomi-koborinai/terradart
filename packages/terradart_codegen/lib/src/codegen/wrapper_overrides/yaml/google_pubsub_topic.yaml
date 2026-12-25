@@ -31,6 +31,7 @@ paramOrder:
   - ingestion_data_source_settings
   - message_transforms
   - tags
+  - deletion_policy
   - project
 
 extraImports:

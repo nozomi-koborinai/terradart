@@ -30,6 +30,7 @@ paramOrder:
   - cleanup_policy_dry_run
   - vulnerability_scanning_config
   - platform_logs_config
+  - deletion_policy
   - project
 
 dartTypeOverrides:

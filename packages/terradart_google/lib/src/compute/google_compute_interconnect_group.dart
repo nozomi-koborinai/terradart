@@ -98,6 +98,7 @@ final class GoogleComputeInterconnectGroup extends Resource {
     required ComputeInterconnectGroupIntent intent,
     List<ComputeInterconnectGroupInterconnects>? interconnects,
     TfArg<String>? description,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -113,6 +114,7 @@ final class GoogleComputeInterconnectGroup extends Resource {
                for (final e in interconnects) e.encode(),
              ]),
            'description': ?description,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

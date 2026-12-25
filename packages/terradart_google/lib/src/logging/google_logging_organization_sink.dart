@@ -74,6 +74,7 @@ final class GoogleLoggingOrganizationSink extends Resource {
     TfArg<bool>? interceptChildren,
     LoggingOrganizationSinkBigqueryOptions? bigqueryOptions,
     List<LoggingOrganizationSinkExclusion>? exclusions,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -95,6 +96,7 @@ final class GoogleLoggingOrganizationSink extends Resource {
              'exclusions': TfArg.literal(
                exclusions.map((e) => e.toArgMap()).toList(),
              ),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

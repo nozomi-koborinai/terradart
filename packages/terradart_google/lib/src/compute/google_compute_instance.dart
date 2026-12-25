@@ -1266,6 +1266,7 @@ final class GoogleComputeInstance extends Resource {
     ComputeInstanceReservationAffinity? reservationAffinity,
     ComputeInstanceParams? params,
     ComputeInstanceNetworkPerformanceConfig? networkPerformanceConfig,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     ComputeInstanceEncryptionKey? instanceEncryptionKey,
     ComputeInstanceWorkloadIdentityConfig? workloadIdentityConfig,
@@ -1334,6 +1335,7 @@ final class GoogleComputeInstance extends Resource {
              'network_performance_config': TfArg.literal(
                networkPerformanceConfig.encode(),
              ),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (instanceEncryptionKey != null)
              'instance_encryption_key': TfArg.literal(

@@ -30,6 +30,7 @@ final class GoogleComputeNetworkFirewallPolicy extends Resource {
     required TfArg<String> name,
     TfArg<String>? description,
     ComputeNetworkFirewallPolicyType? policyType,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -41,6 +42,7 @@ final class GoogleComputeNetworkFirewallPolicy extends Resource {
            'name': name,
            'description': ?description,
            'policy_type': ?policyType,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

@@ -17,6 +17,7 @@ paramOrder:
   - description
   - logging_query
   - ops_analytics_query
+  - deletion_policy
 
 curatedDoc: |-
   /// Saved Logging query (Logs Explorer or Ops Analytics). `definition` is

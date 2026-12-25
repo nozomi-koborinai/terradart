@@ -114,4 +114,5 @@ paramOrder:
   - overlaps
   - labels
   - migration
+  - deletion_policy
   - project

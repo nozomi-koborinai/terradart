@@ -362,6 +362,7 @@ final class GoogleContainerAwsNodePool extends Resource {
     ContainerAwsNodePoolKubeletConfig? kubeletConfig,
     ContainerAwsNodePoolUpdateSettings? updateSettings,
     TfArg<Map<String, String>>? annotations,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -385,6 +386,7 @@ final class GoogleContainerAwsNodePool extends Resource {
            if (updateSettings != null)
              'update_settings': TfArg.literal(updateSettings.encode()),
            'annotations': ?annotations,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

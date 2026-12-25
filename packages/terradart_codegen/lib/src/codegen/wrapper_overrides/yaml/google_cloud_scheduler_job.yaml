@@ -47,6 +47,7 @@ paramOrder:
   - paused
   - attempt_deadline
   - retry_config
+  - deletion_policy
   - project
 
 argMapOrder:
@@ -58,6 +59,7 @@ argMapOrder:
   - paused
   - attempt_deadline
   - retry_config
+  - deletion_policy
   - project
   - pubsub_target
   - http_target

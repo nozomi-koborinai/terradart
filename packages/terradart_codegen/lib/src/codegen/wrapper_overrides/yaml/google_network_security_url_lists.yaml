@@ -9,4 +9,5 @@ paramOrder:
   - location
   - values
   - description
+  - deletion_policy
   - project

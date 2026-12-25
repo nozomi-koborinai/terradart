@@ -367,6 +367,7 @@ final class GoogleBigqueryRoutine extends Resource {
     List<BigqueryRoutineArgument>? arguments,
     BigqueryRoutineRemoteFunctionOptions? remoteFunctionOptions,
     BigqueryRoutineSparkOptions? sparkOptions,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -397,6 +398,7 @@ final class GoogleBigqueryRoutine extends Resource {
              ]),
            if (sparkOptions != null)
              'spark_options': TfArg.literal([sparkOptions.toArgMap()]),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

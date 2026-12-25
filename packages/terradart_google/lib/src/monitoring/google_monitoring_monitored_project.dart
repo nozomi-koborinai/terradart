@@ -30,13 +30,18 @@ final class GoogleMonitoringMonitoredProject extends Resource {
     super.localName, {
     required TfArg<String> metricsScope,
     required TfArg<String> name,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'metrics_scope': metricsScope, 'name': name},
+         argMap: {
+           'metrics_scope': metricsScope,
+           'name': name,
+           'deletion_policy': ?deletionPolicy,
+         },
        );
 
   static const String tfType = 'google_monitoring_monitored_project';

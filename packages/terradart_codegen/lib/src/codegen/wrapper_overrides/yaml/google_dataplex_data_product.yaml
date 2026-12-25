@@ -13,6 +13,7 @@ paramOrder:
   - description
   - labels
   - access_approval_config
+  - deletion_policy
   - project
   - icon
   - access_groups

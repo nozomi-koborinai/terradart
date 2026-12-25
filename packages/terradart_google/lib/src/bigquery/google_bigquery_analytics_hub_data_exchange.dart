@@ -137,6 +137,7 @@ final class GoogleBigqueryAnalyticsHubDataExchange extends Resource {
     required TfArg<String> location,
     TfArg<bool>? logLinkedDatasetQueryUserEmail,
     TfArg<String>? primaryContact,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     BigqueryAnalyticsHubDataExchangeSharingEnvironmentConfig?
     sharingEnvironmentConfig,
@@ -157,6 +158,7 @@ final class GoogleBigqueryAnalyticsHubDataExchange extends Resource {
            'log_linked_dataset_query_user_email':
                ?logLinkedDatasetQueryUserEmail,
            'primary_contact': ?primaryContact,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (sharingEnvironmentConfig != null)
              'sharing_environment_config': TfArg.literal(

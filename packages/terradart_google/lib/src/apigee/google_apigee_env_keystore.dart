@@ -21,11 +21,19 @@ final class GoogleApigeeEnvKeystore extends Resource {
     super.localName, {
     required TfArg<String> name,
     required TfArg<String> envId,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'name': name, 'env_id': envId});
+  }) : super(
+         terraformType: tfType,
+         argMap: {
+           'name': name,
+           'env_id': envId,
+           'deletion_policy': ?deletionPolicy,
+         },
+       );
 
   static const String tfType = 'google_apigee_env_keystore';
 

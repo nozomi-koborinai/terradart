@@ -5,12 +5,34 @@ import 'package:terradart_core/terradart_core.dart';
 /// Sensitive field paths for `google_compute_shared_vpc_service_project`.
 const Set<String> _googleComputeSharedVpcServiceProjectSensitive = <String>{};
 
+/// Compute Shared Vpc Service Project Deletion enum for `deletion_policy`.
+extension type const ComputeSharedVpcServiceProjectDeletionPolicy._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  ComputeSharedVpcServiceProjectDeletionPolicy.variable(String name)
+    : this._(TfArg.variable(name));
+  ComputeSharedVpcServiceProjectDeletionPolicy.expression(String template)
+    : this._(TfArg.expression(template));
+  const ComputeSharedVpcServiceProjectDeletionPolicy.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const abandon = ComputeSharedVpcServiceProjectDeletionPolicy._(
+    TfArgLiteral('ABANDON'),
+  );
+
+  static const List<ComputeSharedVpcServiceProjectDeletionPolicy> values = [
+    abandon,
+  ];
+}
+
 /// Factory wrapper for `google_compute_shared_vpc_service_project`.
 final class GoogleComputeSharedVpcServiceProject extends Resource {
   GoogleComputeSharedVpcServiceProject(
     super.localName, {
     required TfArg<String> hostProject,
     required TfArg<String> serviceProject,
+    ComputeSharedVpcServiceProjectDeletionPolicy? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -20,6 +42,7 @@ final class GoogleComputeSharedVpcServiceProject extends Resource {
          argMap: {
            'host_project': hostProject,
            'service_project': serviceProject,
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

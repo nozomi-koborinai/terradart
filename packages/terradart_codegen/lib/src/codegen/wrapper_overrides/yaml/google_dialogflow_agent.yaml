@@ -68,4 +68,5 @@ paramOrder:
   - api_version
   - tier
   - supported_language_codes
+  - deletion_policy
   - project

@@ -71,6 +71,7 @@ final class GoogleNetworkConnectivityRegionalEndpoint extends Resource {
     TfArg<String>? address,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -88,6 +89,7 @@ final class GoogleNetworkConnectivityRegionalEndpoint extends Resource {
            'address': ?address,
            'description': ?description,
            'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

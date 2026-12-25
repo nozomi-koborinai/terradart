@@ -18,6 +18,7 @@ paramOrder:
   - description
   - desired_replica_state
   - kms_key_name
+  - deletion_policy
   - project
   - protocol
   - tags

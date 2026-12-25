@@ -322,6 +322,7 @@ final class GoogleRedisInstance extends Resource {
     TfArg<bool>? deletionProtection,
     RedisInstanceMaintenancePolicy? maintenancePolicy,
     RedisInstancePersistenceConfig? persistenceConfig,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -351,6 +352,7 @@ final class GoogleRedisInstance extends Resource {
              'persistence_config': TfArg.literal([
                persistenceConfig.toArgMap(),
              ]),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

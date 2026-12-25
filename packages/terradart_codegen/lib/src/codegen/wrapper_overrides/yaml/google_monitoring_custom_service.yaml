@@ -9,6 +9,7 @@ paramOrder:
   - display_name
   - user_labels
   - telemetry
+  - deletion_policy
   - project
 
 curatedDoc: |-

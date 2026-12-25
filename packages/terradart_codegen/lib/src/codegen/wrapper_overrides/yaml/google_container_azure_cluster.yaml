@@ -35,4 +35,5 @@ paramOrder:
   - client
   - description
   - annotations
+  - deletion_policy
   - project

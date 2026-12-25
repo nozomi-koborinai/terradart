@@ -98,6 +98,7 @@ final class GoogleMemorystoreInstanceDesiredUserCreatedEndpoints
     required TfArg<String> region,
     List<MemorystoreInstanceDesiredUserCreatedEndpoints>?
     desiredUserCreatedEndpoints,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -112,6 +113,7 @@ final class GoogleMemorystoreInstanceDesiredUserCreatedEndpoints
              'desired_user_created_endpoints': TfArg.literal([
                for (final e in desiredUserCreatedEndpoints) e.encode(),
              ]),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

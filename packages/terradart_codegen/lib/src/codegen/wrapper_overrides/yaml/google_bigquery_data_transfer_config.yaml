@@ -143,6 +143,7 @@ paramOrder:
   - sensitive_params
   - encryption_configuration
   - data_refresh_window_days
+  - deletion_policy
   - project
 
 # Schema-flagged `sensitive: true` on `sensitive_params.secret_access_key`

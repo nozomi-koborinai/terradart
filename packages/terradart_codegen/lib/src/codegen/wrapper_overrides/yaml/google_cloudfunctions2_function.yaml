@@ -84,6 +84,7 @@ paramOrder:
   - event_trigger
   - labels
   - kms_key_name
+  - deletion_policy
   - project
 
 extraImports:

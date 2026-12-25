@@ -68,6 +68,7 @@ paramOrder:
 - launch_stage
 - location
 - name
+- deletion_policy
 - project
 - binary_authorization
 - instance_splits

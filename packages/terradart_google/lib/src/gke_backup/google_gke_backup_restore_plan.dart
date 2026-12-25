@@ -783,6 +783,7 @@ final class GoogleGkeBackupRestorePlan extends Resource {
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
     required GkeBackupRestorePlanRestoreConfig restoreConfig,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -798,6 +799,7 @@ final class GoogleGkeBackupRestorePlan extends Resource {
            'description': ?description,
            'labels': ?labels,
            'restore_config': TfArg.literal(restoreConfig.encode()),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

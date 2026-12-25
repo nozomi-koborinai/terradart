@@ -25,4 +25,5 @@ paramOrder:
   - name
   - region
   - desired_user_created_endpoints
+  - deletion_policy
   - project

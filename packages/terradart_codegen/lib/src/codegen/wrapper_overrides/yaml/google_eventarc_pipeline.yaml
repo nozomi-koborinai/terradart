@@ -11,6 +11,7 @@ paramOrder:
   - labels
   - location
   - pipeline_id
+  - deletion_policy
   - project
   - destinations
   - input_payload_format

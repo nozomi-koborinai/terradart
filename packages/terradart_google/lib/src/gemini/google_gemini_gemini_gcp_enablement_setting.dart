@@ -72,6 +72,7 @@ final class GoogleGeminiGeminiGcpEnablementSetting extends Resource {
     GeminiGeminiGcpEnablementSettingWebGroundingType? webGroundingType,
     RefTo<GoogleStorageBucket>? gcsBucket,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -87,6 +88,7 @@ final class GoogleGeminiGeminiGcpEnablementSetting extends Resource {
            'web_grounding_type': ?webGroundingType,
            'gcs_bucket': ?gcsBucket?.encodeAs('name'),
            'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

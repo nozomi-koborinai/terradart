@@ -362,6 +362,7 @@ final class GoogleCloudTasksQueue extends Resource {
     CloudTasksQueueRetryConfig? retryConfig,
     CloudTasksQueueStackdriverLoggingConfig? stackdriverLoggingConfig,
     CloudTasksQueueHttpTarget? httpTarget,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     CloudTasksQueueDesiredState? desiredState,
     super.lifecycle,
@@ -387,6 +388,7 @@ final class GoogleCloudTasksQueue extends Resource {
              ),
            if (httpTarget != null)
              'http_target': TfArg.literal(httpTarget.encode()),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            'desired_state': ?desiredState,
          },

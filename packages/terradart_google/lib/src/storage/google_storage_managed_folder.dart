@@ -83,6 +83,7 @@ final class GoogleStorageManagedFolder extends Resource {
     TfArg<bool>? forceDestroy,
     required TfArg<String> name,
     StorageManagedFolderRapidCacheConfig? rapidCacheConfig,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -95,6 +96,7 @@ final class GoogleStorageManagedFolder extends Resource {
            'name': name,
            if (rapidCacheConfig != null)
              'rapid_cache_config': TfArg.literal(rapidCacheConfig.encode()),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

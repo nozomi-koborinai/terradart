@@ -125,6 +125,7 @@ final class GoogleComputeNetwork extends Resource {
     BgpInterRegionCost? bgpInterRegionCost,
     TfArg<String>? internalIpv6Range,
     ComputeNetworkParams? params,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -149,6 +150,7 @@ final class GoogleComputeNetwork extends Resource {
            'bgp_inter_region_cost': ?bgpInterRegionCost,
            'internal_ipv6_range': ?internalIpv6Range,
            if (params != null) 'params': TfArg.literal(params.encode()),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

@@ -158,6 +158,7 @@ final class GoogleComputeSslCertificate extends Resource {
     required ComputeSslCertificatePrivateKey privateKey,
     TfArg<String>? privateKeyWoVersion,
     TfArg<String>? description,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -172,6 +173,7 @@ final class GoogleComputeSslCertificate extends Resource {
            ...privateKey.argMap,
            'private_key_wo_version': ?privateKeyWoVersion,
            'description': ?description,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

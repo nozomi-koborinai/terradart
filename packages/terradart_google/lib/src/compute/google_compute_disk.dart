@@ -356,6 +356,7 @@ final class GoogleComputeDisk extends Resource {
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
     List<ComputeDiskGuestOsFeature>? guestOsFeatures,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     ComputeDiskEncryptionKey? diskEncryptionKey,
     ComputeDiskSourceImageEncryptionKey? sourceImageEncryptionKey,
@@ -381,6 +382,7 @@ final class GoogleComputeDisk extends Resource {
              'guest_os_features': TfArg.literal(
                guestOsFeatures.map((f) => f.toArgMap()).toList(),
              ),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (diskEncryptionKey != null)
              'disk_encryption_key': TfArg.literal(diskEncryptionKey.encode()),

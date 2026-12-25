@@ -111,6 +111,7 @@ final class GoogleDnsResponsePolicyRule extends Resource {
     required RefTo<GoogleDnsResponsePolicy> responsePolicy,
     required TfArg<String> ruleName,
     required TfArg<String> dnsName,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     DnsResponsePolicyRuleLocalData? localData,
     super.lifecycle,
@@ -123,6 +124,7 @@ final class GoogleDnsResponsePolicyRule extends Resource {
            'response_policy': responsePolicy.encodeAs('response_policy_name'),
            'rule_name': ruleName,
            'dns_name': dnsName,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (localData != null)
              'local_data': TfArg.literal([localData.encode()]),

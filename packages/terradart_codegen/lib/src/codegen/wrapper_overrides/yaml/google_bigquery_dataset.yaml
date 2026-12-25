@@ -68,6 +68,7 @@ paramOrder:
   - default_encryption_configuration
   - external_dataset_reference
   - external_catalog_dataset_options
+  - deletion_policy
   - project
 
 dartTypeOverrides:

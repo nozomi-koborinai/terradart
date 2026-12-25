@@ -104,6 +104,7 @@ paramOrder:
   - table_constraints
   - table_replication_info
   - biglake_configuration
+  - deletion_policy
   - project
   - external_catalog_table_options
   - schema_foreign_type_info

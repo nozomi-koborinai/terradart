@@ -129,6 +129,7 @@ final class GoogleComputeNetworkEndpointGroup extends Resource {
     NetworkEndpointGroupType? networkEndpointType,
     TfArg<num>? defaultPort,
     TfArg<String>? description,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -144,6 +145,7 @@ final class GoogleComputeNetworkEndpointGroup extends Resource {
            'network_endpoint_type': ?networkEndpointType,
            'default_port': ?defaultPort,
            'description': ?description,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

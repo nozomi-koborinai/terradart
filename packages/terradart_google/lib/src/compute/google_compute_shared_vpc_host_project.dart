@@ -9,12 +9,16 @@ const Set<String> _googleComputeSharedVpcHostProjectSensitive = <String>{};
 final class GoogleComputeSharedVpcHostProject extends Resource {
   GoogleComputeSharedVpcHostProject(
     super.localName, {
+    TfArg<String>? deletionPolicy,
     required TfArg<String> project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
-  }) : super(terraformType: tfType, argMap: {'project': project});
+  }) : super(
+         terraformType: tfType,
+         argMap: {'deletion_policy': ?deletionPolicy, 'project': project},
+       );
 
   static const String tfType = 'google_compute_shared_vpc_host_project';
 

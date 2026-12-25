@@ -1595,6 +1595,7 @@ final class GoogleSqlDatabaseInstance extends Resource {
     TfArg<List<String>>? replicaNames,
     TfArg<String>? finalBackupDescription,
     TfArg<String>? backupdrBackup,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     TfArg<bool>? enforceNewSqlNetworkArchitecture,
     TfArg<bool>? includeReplicasForMajorVersionUpgrade,
@@ -1631,6 +1632,7 @@ final class GoogleSqlDatabaseInstance extends Resource {
            'replica_names': ?replicaNames,
            'final_backup_description': ?finalBackupDescription,
            'backupdr_backup': ?backupdrBackup,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            'enforce_new_sql_network_architecture':
                ?enforceNewSqlNetworkArchitecture,

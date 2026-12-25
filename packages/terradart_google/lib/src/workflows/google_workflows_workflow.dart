@@ -95,6 +95,7 @@ final class GoogleWorkflowsWorkflow extends Resource {
     TfArg<Map<String, String>>? userEnvVars,
     TfArg<Map<String, String>>? labels,
     TfArg<bool>? deletionProtection,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -114,6 +115,7 @@ final class GoogleWorkflowsWorkflow extends Resource {
            'user_env_vars': ?userEnvVars,
            'labels': ?labels,
            'deletion_protection': ?deletionProtection,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

@@ -31,6 +31,7 @@ final class GoogleApigeeEnvironmentApiRevisionDeployment extends Resource {
     TfArg<bool>? override,
     TfArg<bool>? sequencedRollout,
     RefTo<GoogleServiceAccount>? serviceAccount,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -45,6 +46,7 @@ final class GoogleApigeeEnvironmentApiRevisionDeployment extends Resource {
            'override': ?override,
            'sequenced_rollout': ?sequencedRollout,
            'service_account': ?serviceAccount?.encodeAs('email'),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

@@ -22,6 +22,7 @@ paramOrder:
   - deletion_protection
   - maintenance_policy
   - persistence_config
+  - deletion_policy
 
 dartTypeOverrides:
   tier: RedisInstanceTier

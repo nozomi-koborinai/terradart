@@ -19,6 +19,7 @@ paramOrder:
   - description
   - preview
   - priority
+  - deletion_policy
   - project
   - security_policy
   - header_action

@@ -105,6 +105,7 @@ final class GoogleVmwareengineDatastore extends Resource {
     required TfArg<String> location,
     required VmwareengineDatastoreNfsDatastore nfsDatastore,
     TfArg<String>? description,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -116,6 +117,7 @@ final class GoogleVmwareengineDatastore extends Resource {
            'location': location,
            'nfs_datastore': TfArg.literal(nfsDatastore.encode()),
            'description': ?description,
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

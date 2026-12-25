@@ -135,6 +135,7 @@ paramOrder:
   - next_hop_instance_zone
   - tags
   - params
+  - deletion_policy
   - project
 
 argMapOrder:
@@ -146,6 +147,7 @@ argMapOrder:
   - next_hop_instance_zone
   - tags
   - params
+  - deletion_policy
   - project
   - next_hop
 

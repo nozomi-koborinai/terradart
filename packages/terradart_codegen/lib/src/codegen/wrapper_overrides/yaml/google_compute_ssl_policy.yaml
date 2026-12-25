@@ -75,6 +75,7 @@ paramOrder:
   - profile
   - min_tls_version
   - custom_features
+  - deletion_policy
   - project
 
 dartTypeOverrides:

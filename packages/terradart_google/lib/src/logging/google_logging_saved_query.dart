@@ -243,6 +243,7 @@ final class GoogleLoggingSavedQuery extends Resource {
     required LoggingSavedQueryVisibility visibility,
     TfArg<String>? description,
     required LoggingSavedQueryDefinition definition,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -257,6 +258,7 @@ final class GoogleLoggingSavedQuery extends Resource {
            'visibility': visibility,
            'description': ?description,
            ...definition.argMap,
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

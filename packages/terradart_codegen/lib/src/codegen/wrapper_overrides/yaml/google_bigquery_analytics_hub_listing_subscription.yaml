@@ -8,6 +8,7 @@ paramOrder:
   - data_exchange_id
   - listing_id
   - location
+  - deletion_policy
   - project
   - destination_dataset
   - destination_pubsub_subscription

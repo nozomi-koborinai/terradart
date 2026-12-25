@@ -47,6 +47,7 @@ paramOrder:
   - cloud_logging_config
   - labels
   - force_destroy
+  - deletion_policy
   - project
 
 dartTypeOverrides:

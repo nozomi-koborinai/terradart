@@ -49,6 +49,7 @@ final class GoogleVertexAiFeatureGroup extends Resource {
     VertexAiFeatureGroupBigQuery? bigQuery,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -62,6 +63,7 @@ final class GoogleVertexAiFeatureGroup extends Resource {
            if (bigQuery != null) 'big_query': TfArg.literal(bigQuery.encode()),
            'description': ?description,
            'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

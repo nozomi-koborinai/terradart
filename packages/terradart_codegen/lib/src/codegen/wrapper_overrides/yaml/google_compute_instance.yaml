@@ -77,6 +77,7 @@ paramOrder:
   - reservation_affinity
   - params
   - network_performance_config
+  - deletion_policy
   - project
   - instance_encryption_key
   - workload_identity_config

@@ -191,6 +191,7 @@ final class GoogleComputeRegionTargetHttpsProxy extends Resource {
     RefTo<GoogleComputeSslPolicy>? serverTlsPolicy,
     TfArg<num>? httpKeepAliveTimeoutSec,
     TfArg<String>? description,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -207,6 +208,7 @@ final class GoogleComputeRegionTargetHttpsProxy extends Resource {
            'server_tls_policy': ?serverTlsPolicy?.encodeAs('self_link'),
            'http_keep_alive_timeout_sec': ?httpKeepAliveTimeoutSec,
            'description': ?description,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

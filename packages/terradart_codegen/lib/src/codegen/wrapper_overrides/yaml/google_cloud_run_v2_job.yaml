@@ -44,6 +44,7 @@ paramOrder:
   - client
   - client_version
   - deletion_protection
+  - deletion_policy
   - project
   - run_execution_token
   - start_execution_token

@@ -9,5 +9,6 @@ paramOrder:
   - labels
   - location
   - name
+  - deletion_policy
   - project
   - third_party_provider

@@ -60,4 +60,5 @@ paramOrder:
   - document_id
   - fields
   - database
+  - deletion_policy
   - project

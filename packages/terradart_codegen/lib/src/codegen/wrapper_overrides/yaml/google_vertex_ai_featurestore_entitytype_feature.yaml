@@ -39,3 +39,4 @@ paramOrder:
   - value_type
   - description
   - labels
+  - deletion_policy

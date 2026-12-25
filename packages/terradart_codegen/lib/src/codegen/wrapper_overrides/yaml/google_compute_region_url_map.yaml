@@ -180,6 +180,7 @@ paramOrder:
   - default_url_redirect
   - header_action
   - default_route_action
+  - deletion_policy
   - project
 
 extraImports:

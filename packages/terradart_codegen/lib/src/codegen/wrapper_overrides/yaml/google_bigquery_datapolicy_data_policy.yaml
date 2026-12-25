@@ -42,5 +42,6 @@ paramOrder:
   - data_policy_type
   - location
   - policy_tag
+  - deletion_policy
   - project
   - data_masking_policy

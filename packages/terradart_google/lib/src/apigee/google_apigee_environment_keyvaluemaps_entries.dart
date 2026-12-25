@@ -24,6 +24,7 @@ final class GoogleApigeeEnvironmentKeyvaluemapsEntries extends Resource {
     required TfArg<String> name,
     required TfArg<String> envKeyvaluemapId,
     required TfArg<String> value,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -34,6 +35,7 @@ final class GoogleApigeeEnvironmentKeyvaluemapsEntries extends Resource {
            'name': name,
            'env_keyvaluemap_id': envKeyvaluemapId,
            'value': value,
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

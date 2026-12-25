@@ -328,6 +328,7 @@ final class GoogleComputeRegionDisk extends Resource {
     TfArg<Map<String, String>>? labels,
     List<ComputeRegionDiskGuestOsFeature>? guestOsFeatures,
     TfArg<String>? region,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     ComputeRegionDiskEncryptionKey? diskEncryptionKey,
     ComputeRegionDiskSourceImageEncryptionKey? sourceImageEncryptionKey,
@@ -352,6 +353,7 @@ final class GoogleComputeRegionDisk extends Resource {
                guestOsFeatures.map((f) => f.toArgMap()).toList(),
              ),
            'region': ?region,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (diskEncryptionKey != null)
              'disk_encryption_key': TfArg.literal(diskEncryptionKey.encode()),

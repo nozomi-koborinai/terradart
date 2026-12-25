@@ -45,6 +45,7 @@ paramOrder:
   - name
   - type
   - definition
+  - deletion_policy
   - project
 
 dartTypeOverrides:

@@ -45,6 +45,7 @@ final class GoogleFirestoreUserCreds extends Resource {
     super.localName, {
     required TfArg<String> name,
     required RefTo<GoogleFirestoreDatabase> database,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -55,6 +56,7 @@ final class GoogleFirestoreUserCreds extends Resource {
          argMap: {
            'name': name,
            'database': database.encodeAs('name'),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

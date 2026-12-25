@@ -23,6 +23,7 @@ paramOrder:
   - google_api_source_id
   - labels
   - location
+  - deletion_policy
   - project
   - logging_config
   - organization_subscription

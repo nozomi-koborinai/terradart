@@ -130,6 +130,7 @@ final class GoogleSpannerDatabase extends Resource {
     TfArg<bool>? deletionProtection,
     TfArg<String>? defaultTimeZone,
     TfArg<bool>? enableDropProtection,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     SpannerDatabaseEncryptionConfig? encryptionConfig,
     super.lifecycle,
@@ -147,6 +148,7 @@ final class GoogleSpannerDatabase extends Resource {
            'deletion_protection': ?deletionProtection,
            'default_time_zone': ?defaultTimeZone,
            'enable_drop_protection': ?enableDropProtection,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (encryptionConfig != null)
              'encryption_config': TfArg.literal(encryptionConfig.encode()),

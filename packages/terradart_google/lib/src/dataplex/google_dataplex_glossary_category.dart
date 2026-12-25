@@ -19,6 +19,7 @@ final class GoogleDataplexGlossaryCategory extends Resource {
     TfArg<String>? displayName,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -34,6 +35,7 @@ final class GoogleDataplexGlossaryCategory extends Resource {
            'display_name': ?displayName,
            'description': ?description,
            'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

@@ -290,6 +290,7 @@ final class GoogleMonitoringNotificationChannel extends Resource {
     TfArg<String>? description,
     TfArg<bool>? enabled,
     TfArg<bool>? forceDelete,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -307,6 +308,7 @@ final class GoogleMonitoringNotificationChannel extends Resource {
            'description': ?description,
            'enabled': ?enabled,
            'force_delete': ?forceDelete,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

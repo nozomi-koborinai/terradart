@@ -643,6 +643,7 @@ final class GoogleStorageBucket extends Resource {
     StorageBucketHierarchicalNamespace? hierarchicalNamespace,
     StorageBucketIpFilter? ipFilter,
     StorageBucketSoftDeletePolicy? softDeletePolicy,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -689,6 +690,7 @@ final class GoogleStorageBucket extends Resource {
            if (ipFilter != null) 'ip_filter': TfArg.literal(ipFilter.encode()),
            if (softDeletePolicy != null)
              'soft_delete_policy': TfArg.literal(softDeletePolicy.encode()),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

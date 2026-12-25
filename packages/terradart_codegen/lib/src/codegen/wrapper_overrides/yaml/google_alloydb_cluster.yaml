@@ -20,6 +20,7 @@ paramOrder:
   - annotations
   - database_version
   - etag
+  - deletion_policy
   - project
   - skip_await_major_version_upgrade
   - subscription_type

@@ -227,6 +227,7 @@ final class GoogleComputeNodeTemplate extends Resource {
     List<ComputeNodeTemplateDisks>? disks,
     ComputeNodeTemplateServerBinding? serverBinding,
     TfArg<String>? description,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -249,6 +250,7 @@ final class GoogleComputeNodeTemplate extends Resource {
            if (serverBinding != null)
              'server_binding': TfArg.literal(serverBinding.encode()),
            'description': ?description,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

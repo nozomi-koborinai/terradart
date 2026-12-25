@@ -16,6 +16,7 @@ final class GoogleNetworkSecurityUrlLists extends Resource {
     required TfArg<String> location,
     required TfArg<List<String>> values,
     TfArg<String>? description,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -28,6 +29,7 @@ final class GoogleNetworkSecurityUrlLists extends Resource {
            'location': location,
            'values': values,
            'description': ?description,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

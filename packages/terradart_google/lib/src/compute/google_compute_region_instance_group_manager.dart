@@ -940,6 +940,7 @@ final class GoogleComputeRegionInstanceGroupManager extends Resource {
     List<ComputeRegionInstanceGroupManagerStatefulDisk>? statefulDisks,
     List<ComputeRegionInstanceGroupManagerStatefulIp>? statefulInternalIps,
     List<ComputeRegionInstanceGroupManagerStatefulIp>? statefulExternalIps,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -1004,6 +1005,7 @@ final class GoogleComputeRegionInstanceGroupManager extends Resource {
              'stateful_external_ip': TfArg.literal(
                statefulExternalIps.map((i) => i.toArgMap()).toList(),
              ),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

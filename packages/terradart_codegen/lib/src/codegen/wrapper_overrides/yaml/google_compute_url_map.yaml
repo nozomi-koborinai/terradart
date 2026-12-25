@@ -157,6 +157,7 @@ paramOrder:
   - default_url_redirect
   - header_action
   - default_route_action
+  - deletion_policy
   - project
   - default_custom_error_response_policy
 

@@ -523,6 +523,7 @@ final class GooglePubsubTopic extends Resource {
     PubsubTopicIngestionDataSourceSettings? ingestionDataSourceSettings,
     List<PubsubTopicMessageTransforms>? messageTransforms,
     TfArg<Map<String, String>>? tags,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -550,6 +551,7 @@ final class GooglePubsubTopic extends Resource {
                for (final e in messageTransforms) e.encode(),
              ]),
            'tags': ?tags,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

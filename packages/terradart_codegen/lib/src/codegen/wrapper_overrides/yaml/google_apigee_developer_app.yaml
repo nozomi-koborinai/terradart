@@ -28,3 +28,4 @@ paramOrder:
   - consumer_key
   - consumer_secret
   - attributes
+  - deletion_policy

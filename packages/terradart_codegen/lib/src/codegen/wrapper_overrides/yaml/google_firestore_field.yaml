@@ -53,6 +53,7 @@ paramOrder:
   - database
   - index_config
   - ttl_config
+  - deletion_policy
   - project
   - skip_wait
 

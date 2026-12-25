@@ -314,6 +314,7 @@ final class GoogleContainerAttachedCluster extends Resource {
     ContainerAttachedClusterSecurityPostureConfig? securityPostureConfig,
     TfArg<String>? description,
     TfArg<Map<String, String>>? annotations,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -346,6 +347,7 @@ final class GoogleContainerAttachedCluster extends Resource {
              ),
            'description': ?description,
            'annotations': ?annotations,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

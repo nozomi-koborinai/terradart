@@ -174,6 +174,7 @@ final class GoogleFirestoreField extends Resource {
     RefTo<GoogleFirestoreDatabase>? database,
     FirestoreFieldIndexConfig? indexConfig,
     FirestoreFieldTtlConfig? ttlConfig,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     TfArg<bool>? skipWait,
     super.lifecycle,
@@ -190,6 +191,7 @@ final class GoogleFirestoreField extends Resource {
              'index_config': TfArg.literal(indexConfig.encode()),
            if (ttlConfig != null)
              'ttl_config': TfArg.literal(ttlConfig.encode()),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            'skip_wait': ?skipWait,
          },

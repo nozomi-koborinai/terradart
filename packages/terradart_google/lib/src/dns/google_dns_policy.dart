@@ -86,6 +86,7 @@ final class GoogleDnsPolicy extends Resource {
     TfArg<bool>? enableInboundForwarding,
     TfArg<bool>? enableLogging,
     required TfArg<String> name,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     DnsPolicyAlternativeNameServerConfig? alternativeNameServerConfig,
     DnsPolicyDns64Config? dns64Config,
@@ -101,6 +102,7 @@ final class GoogleDnsPolicy extends Resource {
            'enable_inbound_forwarding': ?enableInboundForwarding,
            'enable_logging': ?enableLogging,
            'name': name,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (alternativeNameServerConfig != null)
              'alternative_name_server_config': TfArg.literal([

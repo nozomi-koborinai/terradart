@@ -103,6 +103,7 @@ final class GoogleVertexAiFeaturestoreEntitytypeFeature extends Resource {
     required VertexAiFeaturestoreEntitytypeFeatureValueType valueType,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -115,6 +116,7 @@ final class GoogleVertexAiFeaturestoreEntitytypeFeature extends Resource {
            'value_type': valueType,
            'description': ?description,
            'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

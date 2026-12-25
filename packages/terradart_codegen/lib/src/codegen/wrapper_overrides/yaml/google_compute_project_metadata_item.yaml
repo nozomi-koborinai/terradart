@@ -7,4 +7,5 @@ deriveOutputGetters: true
 paramOrder:
   - key
   - value
+  - deletion_policy
   - project

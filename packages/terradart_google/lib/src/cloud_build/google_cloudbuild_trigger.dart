@@ -1625,6 +1625,7 @@ final class GoogleCloudbuildTrigger extends Resource {
     CloudbuildTriggerPubsubConfig? pubsubConfig,
     CloudbuildTriggerWebhookConfig? webhookConfig,
     CloudbuildTriggerApprovalConfig? approvalConfig,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -1667,6 +1668,7 @@ final class GoogleCloudbuildTrigger extends Resource {
              'webhook_config': TfArg.literal(webhookConfig.encode()),
            if (approvalConfig != null)
              'approval_config': TfArg.literal(approvalConfig.encode()),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            ...buildSpec.argMap,
          },

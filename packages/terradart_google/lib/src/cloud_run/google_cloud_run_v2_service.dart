@@ -1486,6 +1486,7 @@ final class GoogleCloudRunV2Service extends Resource {
     TfArg<bool>? invokerIamDisabled,
     TfArg<bool>? iapEnabled,
     TfArg<bool>? deletionProtection,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     TfArg<Map<String, String>>? tags,
     CloudRunV2ServiceBuildConfig? buildConfig,
@@ -1519,6 +1520,7 @@ final class GoogleCloudRunV2Service extends Resource {
            'invoker_iam_disabled': ?invokerIamDisabled,
            'iap_enabled': ?iapEnabled,
            'deletion_protection': ?deletionProtection,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            'tags': ?tags,
            if (buildConfig != null)

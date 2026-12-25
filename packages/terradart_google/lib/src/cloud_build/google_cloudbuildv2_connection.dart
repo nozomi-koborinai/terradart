@@ -541,6 +541,7 @@ final class GoogleCloudbuildv2Connection extends Resource {
     Cloudbuildv2ConnectionHost? host,
     TfArg<bool>? disabled,
     TfArg<Map<String, String>>? annotations,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -554,6 +555,7 @@ final class GoogleCloudbuildv2Connection extends Resource {
            ...?host?.argMap,
            'disabled': ?disabled,
            'annotations': ?annotations,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

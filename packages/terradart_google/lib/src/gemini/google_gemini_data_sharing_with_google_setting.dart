@@ -37,6 +37,7 @@ final class GoogleGeminiDataSharingWithGoogleSetting extends Resource {
     TfArg<bool>? enableDataSharing,
     TfArg<bool>? enablePreviewDataSharing,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -51,6 +52,7 @@ final class GoogleGeminiDataSharingWithGoogleSetting extends Resource {
            'enable_data_sharing': ?enableDataSharing,
            'enable_preview_data_sharing': ?enablePreviewDataSharing,
            'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

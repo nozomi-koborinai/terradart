@@ -446,6 +446,7 @@ final class GooglePubsubSubscription extends Resource {
     TfArg<bool>? enableExactlyOnceDelivery,
     List<PubsubSubscriptionMessageTransforms>? messageTransforms,
     TfArg<Map<String, String>>? tags,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -482,6 +483,7 @@ final class GooglePubsubSubscription extends Resource {
                for (final e in messageTransforms) e.encode(),
              ]),
            'tags': ?tags,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );
@@ -512,6 +514,10 @@ final class GooglePubsubSubscription extends Resource {
   /// Reference to `ack_deadline_seconds` attribute.
   TfRef<num> get ackDeadlineSeconds =>
       TfRef.attribute<num>(this, 'ack_deadline_seconds');
+
+  /// Reference to `deletion_policy` attribute.
+  TfRef<String> get deletionPolicy =>
+      TfRef.attribute<String>(this, 'deletion_policy');
 
   /// Reference to `enable_exactly_once_delivery` attribute.
   TfRef<bool> get enableExactlyOnceDelivery =>

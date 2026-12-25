@@ -19,6 +19,7 @@ paramOrder:
   - content_config
   - solution_types
   - skip_default_schema_creation
+  - deletion_policy
   - project
   - acl_enabled
   - create_advanced_site_search

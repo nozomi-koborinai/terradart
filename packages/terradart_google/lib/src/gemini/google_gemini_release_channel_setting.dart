@@ -40,6 +40,7 @@ final class GoogleGeminiReleaseChannelSetting extends Resource {
     required TfArg<String> location,
     GeminiReleaseChannelSettingReleaseChannel? releaseChannel,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -52,6 +53,7 @@ final class GoogleGeminiReleaseChannelSetting extends Resource {
            'location': location,
            'release_channel': ?releaseChannel,
            'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

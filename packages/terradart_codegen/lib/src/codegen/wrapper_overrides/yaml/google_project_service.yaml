@@ -52,6 +52,7 @@ curatedDoc: |-
 
 paramOrder:
   - service
+  - deletion_policy
   - project
   - disable_on_destroy
   - disable_dependent_services

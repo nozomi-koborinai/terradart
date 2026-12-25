@@ -1363,6 +1363,7 @@ final class GoogleComputeRegionBackendService extends Resource {
     networkPassThroughLbTrafficPolicy,
     ComputeRegionBackendServiceTlsSettings? tlsSettings,
     ComputeRegionBackendServiceParams? params,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -1422,6 +1423,7 @@ final class GoogleComputeRegionBackendService extends Resource {
            if (tlsSettings != null)
              'tls_settings': TfArg.literal(tlsSettings.encode()),
            if (params != null) 'params': TfArg.literal(params.encode()),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

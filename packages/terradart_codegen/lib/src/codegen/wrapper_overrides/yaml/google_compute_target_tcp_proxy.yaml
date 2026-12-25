@@ -23,6 +23,7 @@ paramOrder:
   - backend_service
   - description
   - name
+  - deletion_policy
   - project
   - proxy_bind
   - proxy_header

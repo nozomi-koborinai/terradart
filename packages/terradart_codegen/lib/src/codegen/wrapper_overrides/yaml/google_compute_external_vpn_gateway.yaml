@@ -15,6 +15,7 @@ paramOrder:
   - labels
   - interface
   - params
+  - deletion_policy
   - project
 
 extraGetters: |2

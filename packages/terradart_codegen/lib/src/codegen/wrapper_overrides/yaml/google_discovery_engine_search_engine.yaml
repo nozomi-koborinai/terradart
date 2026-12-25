@@ -14,6 +14,7 @@ paramOrder:
   - data_store_ids
   - search_engine_config
   - industry_vertical
+  - deletion_policy
   - project
   - app_type
   - disable_analytics

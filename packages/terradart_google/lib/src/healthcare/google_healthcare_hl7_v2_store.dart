@@ -119,6 +119,7 @@ final class GoogleHealthcareHl7V2Store extends Resource {
     TfArg<Map<String, String>>? labels,
     HealthcareHl7V2StoreNotificationConfig? notificationConfig,
     List<HealthcareHl7V2StoreNotificationConfigs>? notificationConfigs,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -138,6 +139,7 @@ final class GoogleHealthcareHl7V2Store extends Resource {
              'notification_configs': TfArg.literal([
                for (final e in notificationConfigs) e.encode(),
              ]),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

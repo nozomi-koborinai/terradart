@@ -12,6 +12,7 @@ paramOrder:
   - source_file_share
   - description
   - labels
+  - deletion_policy
 
 curatedDoc: |-
   /// Cloud Filestore backup — point-in-time copy of a file share.

@@ -21,6 +21,7 @@ paramOrder:
   - destination_project
   - description
   - labels
+  - deletion_policy
   - project
 
 extraGetters: |2

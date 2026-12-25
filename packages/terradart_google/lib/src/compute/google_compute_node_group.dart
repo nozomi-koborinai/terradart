@@ -177,6 +177,7 @@ final class GoogleComputeNodeGroup extends Resource {
     ComputeNodeGroupMaintenanceWindow? maintenanceWindow,
     ComputeNodeGroupShareSettings? shareSettings,
     TfArg<String>? description,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -197,6 +198,7 @@ final class GoogleComputeNodeGroup extends Resource {
            if (shareSettings != null)
              'share_settings': TfArg.literal(shareSettings.encode()),
            'description': ?description,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

@@ -135,6 +135,7 @@ final class GoogleComputeSslPolicy extends Resource {
     SslPolicyProfile? profile,
     SslPolicyMinTlsVersion? minTlsVersion,
     TfArg<List<String>>? customFeatures,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -148,6 +149,7 @@ final class GoogleComputeSslPolicy extends Resource {
            'profile': ?profile,
            'min_tls_version': ?minTlsVersion,
            'custom_features': ?customFeatures,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

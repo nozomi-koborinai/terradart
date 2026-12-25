@@ -84,6 +84,7 @@ final class GoogleMonitoringDashboard extends Resource {
   GoogleMonitoringDashboard(
     super.localName, {
     required TfArg<String> dashboardJson,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -91,7 +92,11 @@ final class GoogleMonitoringDashboard extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'dashboard_json': dashboardJson, 'project': ?project},
+         argMap: {
+           'dashboard_json': dashboardJson,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
+         },
        );
 
   static const String tfType = 'google_monitoring_dashboard';

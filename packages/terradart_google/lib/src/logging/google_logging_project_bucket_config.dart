@@ -63,6 +63,7 @@ final class GoogleLoggingProjectBucketConfig extends Resource {
     super.localName, {
     required TfArg<String> bucketId,
     required TfArg<String> location,
+    TfArg<String>? deletionPolicy,
     required TfArg<String> project,
     TfArg<String>? description,
     TfArg<bool>? enableAnalytics,
@@ -79,6 +80,7 @@ final class GoogleLoggingProjectBucketConfig extends Resource {
          argMap: {
            'bucket_id': bucketId,
            'location': location,
+           'deletion_policy': ?deletionPolicy,
            'project': project,
            'description': ?description,
            'enable_analytics': ?enableAnalytics,

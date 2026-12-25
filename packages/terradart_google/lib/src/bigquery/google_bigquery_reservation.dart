@@ -138,6 +138,7 @@ final class GoogleBigqueryReservation extends Resource {
     RefTo<GoogleBigqueryReservationGroup>? reservationGroup,
     BigqueryReservationAutoscale? autoscale,
     BigqueryReservationSchedulingPolicy? schedulingPolicy,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -158,6 +159,7 @@ final class GoogleBigqueryReservation extends Resource {
              'autoscale': TfArg.literal([autoscale.encode()]),
            if (schedulingPolicy != null)
              'scheduling_policy': TfArg.literal(schedulingPolicy.encode()),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

@@ -11,6 +11,7 @@ paramOrder:
   - labels
   - location
   - message_bus_id
+  - deletion_policy
   - project
   - logging_config
 

@@ -62,6 +62,7 @@ paramOrder:
   - allow_subnet_cidr_routes_overlap
   - description
   - params
+  - deletion_policy
   - project
 
 dartTypeOverrides:

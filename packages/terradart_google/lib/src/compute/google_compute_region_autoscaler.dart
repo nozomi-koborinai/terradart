@@ -495,6 +495,7 @@ final class GoogleComputeRegionAutoscaler extends Resource {
     required TfArg<String> target,
     required ComputeRegionAutoscalerAutoscalingPolicy autoscalingPolicy,
     TfArg<String>? description,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -508,6 +509,7 @@ final class GoogleComputeRegionAutoscaler extends Resource {
            'target': target,
            'autoscaling_policy': TfArg.literal([autoscalingPolicy.toArgMap()]),
            'description': ?description,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

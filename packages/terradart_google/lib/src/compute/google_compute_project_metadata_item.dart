@@ -11,6 +11,7 @@ final class GoogleComputeProjectMetadataItem extends Resource {
     super.localName, {
     required TfArg<String> key,
     required TfArg<String> value,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -18,7 +19,12 @@ final class GoogleComputeProjectMetadataItem extends Resource {
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'key': key, 'value': value, 'project': ?project},
+         argMap: {
+           'key': key,
+           'value': value,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
+         },
        );
 
   static const String tfType = 'google_compute_project_metadata_item';

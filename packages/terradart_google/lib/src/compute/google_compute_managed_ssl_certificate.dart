@@ -103,6 +103,7 @@ final class GoogleComputeManagedSslCertificate extends Resource {
     ComputeManagedSslCertificateConfig? managed,
     ManagedSslCertificateType? type,
     TfArg<String>? description,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -115,6 +116,7 @@ final class GoogleComputeManagedSslCertificate extends Resource {
            if (managed != null) 'managed': TfArg.literal([managed.toArgMap()]),
            'type': ?type,
            'description': ?description,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

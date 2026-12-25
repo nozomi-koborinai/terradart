@@ -170,6 +170,7 @@ final class GoogleFirestoreBackupSchedule extends Resource {
     RefTo<GoogleFirestoreDatabase>? database,
     required TfArg<String> retention,
     required FirestoreBackupScheduleBackupRecurrence recurrence,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -180,6 +181,7 @@ final class GoogleFirestoreBackupSchedule extends Resource {
          argMap: {
            'database': ?database?.encodeAs('name'),
            'retention': retention,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            recurrence.blockKey: TfArg.literal(recurrence.encode()),
          },

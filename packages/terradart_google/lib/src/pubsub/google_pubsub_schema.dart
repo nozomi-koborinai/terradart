@@ -69,6 +69,7 @@ final class GooglePubsubSchema extends Resource {
     required TfArg<String> name,
     PubsubSchemaType? type,
     TfArg<String>? definition,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -80,6 +81,7 @@ final class GooglePubsubSchema extends Resource {
            'name': name,
            'type': ?type,
            'definition': ?definition,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

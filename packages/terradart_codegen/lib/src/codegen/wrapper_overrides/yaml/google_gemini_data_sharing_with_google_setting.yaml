@@ -31,4 +31,5 @@ paramOrder:
   - enable_data_sharing
   - enable_preview_data_sharing
   - labels
+  - deletion_policy
   - project

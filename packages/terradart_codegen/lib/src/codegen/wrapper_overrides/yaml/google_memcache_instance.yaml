@@ -20,6 +20,7 @@ paramOrder:
   - labels
   - deletion_protection
   - memcache_parameters
+  - deletion_policy
 
 curatedDoc: |-
   /// Memorystore for Memcached instance — managed Memcached for session caches.

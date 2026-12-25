@@ -551,6 +551,7 @@ final class GoogleBigqueryDataset extends Resource {
     defaultEncryptionConfiguration,
     BigqueryDatasetExternalDatasetReference? externalDatasetReference,
     BigqueryDatasetExternalCatalogDatasetOptions? externalCatalogDatasetOptions,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -586,6 +587,7 @@ final class GoogleBigqueryDataset extends Resource {
              'external_catalog_dataset_options': TfArg.literal(
                externalCatalogDatasetOptions.encode(),
              ),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

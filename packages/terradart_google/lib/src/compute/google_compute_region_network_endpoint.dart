@@ -24,6 +24,7 @@ final class GoogleComputeRegionNetworkEndpoint extends Resource {
     RefTo<GoogleComputeInstance>? instance,
     TfArg<String>? ipAddress,
     required TfArg<num> port,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     TfArg<String>? region,
     required RefTo<GoogleComputeRegionNetworkEndpointGroup>
@@ -40,6 +41,7 @@ final class GoogleComputeRegionNetworkEndpoint extends Resource {
            'instance': ?instance?.encodeAs('name'),
            'ip_address': ?ipAddress,
            'port': port,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            'region': ?region,
            'region_network_endpoint_group': regionNetworkEndpointGroup.encodeAs(

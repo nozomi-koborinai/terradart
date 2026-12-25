@@ -203,6 +203,7 @@ final class GoogleVertexAiFeaturestoreEntitytype extends Resource {
     TfArg<String>? description,
     VertexAiFeaturestoreEntitytypeMonitoringConfig? monitoringConfig,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -216,6 +217,7 @@ final class GoogleVertexAiFeaturestoreEntitytype extends Resource {
            if (monitoringConfig != null)
              'monitoring_config': TfArg.literal(monitoringConfig.encode()),
            'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

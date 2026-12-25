@@ -47,6 +47,7 @@ final class GoogleComputeRegionNetworkFirewallPolicy extends Resource {
     TfArg<String>? region,
     TfArg<String>? description,
     ComputeRegionNetworkFirewallPolicyType? policyType,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -59,6 +60,7 @@ final class GoogleComputeRegionNetworkFirewallPolicy extends Resource {
            'region': ?region,
            'description': ?description,
            'policy_type': ?policyType,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

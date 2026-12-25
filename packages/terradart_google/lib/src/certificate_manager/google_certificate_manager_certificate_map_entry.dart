@@ -153,6 +153,7 @@ final class GoogleCertificateManagerCertificateMapEntry extends Resource {
     required CertificateManagerCertificateMapEntryMatch match,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -167,6 +168,7 @@ final class GoogleCertificateManagerCertificateMapEntry extends Resource {
            'description': ?description,
            'labels': ?labels,
            ...match.argMap,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

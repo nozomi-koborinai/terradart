@@ -82,6 +82,7 @@ paramOrder:
   - network
   - subnetwork
   - description
+  - deletion_policy
   - project
 
 extraImports:

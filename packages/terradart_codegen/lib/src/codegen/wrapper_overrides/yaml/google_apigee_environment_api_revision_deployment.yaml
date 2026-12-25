@@ -24,3 +24,4 @@ paramOrder:
   - override
   - sequenced_rollout
   - service_account
+  - deletion_policy

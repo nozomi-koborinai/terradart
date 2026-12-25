@@ -29,5 +29,6 @@ paramOrder:
   - location
   - log_linked_dataset_query_user_email
   - primary_contact
+  - deletion_policy
   - project
   - sharing_environment_config

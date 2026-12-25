@@ -594,6 +594,7 @@ final class GoogleComputeRegionHealthCheck extends Resource {
     TfArg<num>? unhealthyThreshold,
     required ComputeRegionHealthCheckProtocol protocol,
     ComputeRegionHealthCheckLogConfig? logConfig,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -611,6 +612,7 @@ final class GoogleComputeRegionHealthCheck extends Resource {
            'unhealthy_threshold': ?unhealthyThreshold,
            if (logConfig != null)
              'log_config': TfArg.literal([logConfig.toArgMap()]),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            protocol.blockKey: TfArg.literal(protocol.encode()),
          },

@@ -25,6 +25,7 @@ paramOrder:
   - channel_uri
   - status
   - attributes
+  - deletion_policy
 
 dartTypeOverrides:
   status: ApigeeAppGroupStatus

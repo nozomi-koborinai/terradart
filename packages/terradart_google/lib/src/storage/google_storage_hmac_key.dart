@@ -44,6 +44,7 @@ final class GoogleStorageHmacKey extends Resource {
     super.localName, {
     required RefTo<GoogleServiceAccount> serviceAccountEmail,
     StorageHmacKeyState? state,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -54,6 +55,7 @@ final class GoogleStorageHmacKey extends Resource {
          argMap: {
            'service_account_email': serviceAccountEmail.encodeAs('email'),
            'state': ?state,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

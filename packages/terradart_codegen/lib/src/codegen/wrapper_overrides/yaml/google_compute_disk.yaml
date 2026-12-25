@@ -15,6 +15,7 @@ paramOrder:
   - description
   - labels
   - guest_os_features
+  - deletion_policy
   - project
   - disk_encryption_key
   - source_image_encryption_key

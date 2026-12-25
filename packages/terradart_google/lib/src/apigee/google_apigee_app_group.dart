@@ -58,6 +58,7 @@ final class GoogleApigeeAppGroup extends Resource {
     TfArg<String>? channelUri,
     ApigeeAppGroupStatus? status,
     List<ApigeeAppGroupAttributes>? attributes,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -75,6 +76,7 @@ final class GoogleApigeeAppGroup extends Resource {
              'attributes': TfArg.literal([
                for (final e in attributes) e.encode(),
              ]),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

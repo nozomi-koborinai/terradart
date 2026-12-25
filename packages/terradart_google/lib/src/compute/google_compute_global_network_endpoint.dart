@@ -21,6 +21,7 @@ final class GoogleComputeGlobalNetworkEndpoint extends Resource {
     globalNetworkEndpointGroup,
     TfArg<String>? ipAddress,
     required TfArg<num> port,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -35,6 +36,7 @@ final class GoogleComputeGlobalNetworkEndpoint extends Resource {
            ),
            'ip_address': ?ipAddress,
            'port': port,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

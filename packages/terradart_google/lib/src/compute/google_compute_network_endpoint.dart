@@ -48,6 +48,7 @@ final class GoogleComputeNetworkEndpoint extends Resource {
     TfArg<num>? port,
     RefTo<GoogleComputeInstance>? instance,
     TfArg<String>? zone,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -61,6 +62,7 @@ final class GoogleComputeNetworkEndpoint extends Resource {
            'port': ?port,
            'instance': ?instance?.encodeAs('name'),
            'zone': ?zone,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

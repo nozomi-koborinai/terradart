@@ -56,6 +56,7 @@ final class GoogleFilestoreBackup extends Resource {
     required TfArg<String> sourceFileShare,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -69,6 +70,7 @@ final class GoogleFilestoreBackup extends Resource {
            'source_file_share': sourceFileShare,
            'description': ?description,
            'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

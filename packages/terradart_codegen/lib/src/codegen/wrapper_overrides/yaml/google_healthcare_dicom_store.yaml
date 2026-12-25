@@ -9,3 +9,4 @@ paramOrder:
   - dataset
   - labels
   - notification_config
+  - deletion_policy

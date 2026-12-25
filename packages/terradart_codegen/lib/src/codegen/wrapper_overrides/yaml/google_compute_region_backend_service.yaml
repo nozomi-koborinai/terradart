@@ -142,6 +142,7 @@ paramOrder:
   - network_pass_through_lb_traffic_policy
   - tls_settings
   - params
+  - deletion_policy
   - project
 
 extraImports:

@@ -342,6 +342,7 @@ final class GoogleEventarcPipeline extends Resource {
     TfArg<Map<String, String>>? labels,
     required TfArg<String> location,
     required TfArg<String> pipelineId,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     required List<EventarcPipelineDestinations> destinations,
     EventarcPipelineInputPayloadFormat? inputPayloadFormat,
@@ -361,6 +362,7 @@ final class GoogleEventarcPipeline extends Resource {
            'labels': ?labels,
            'location': location,
            'pipeline_id': pipelineId,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            'destinations': TfArg.literal([
              for (final e in destinations) e.encode(),

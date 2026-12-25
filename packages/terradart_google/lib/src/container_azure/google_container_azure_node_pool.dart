@@ -154,6 +154,7 @@ final class GoogleContainerAzureNodePool extends Resource {
     required ContainerAzureNodePoolMaxPodsConstraint maxPodsConstraint,
     ContainerAzureNodePoolManagement? management,
     TfArg<Map<String, String>>? annotations,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -173,6 +174,7 @@ final class GoogleContainerAzureNodePool extends Resource {
            if (management != null)
              'management': TfArg.literal(management.encode()),
            'annotations': ?annotations,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

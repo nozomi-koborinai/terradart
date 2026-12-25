@@ -23,6 +23,7 @@ final class GoogleEventarcEnrollment extends Resource {
     TfArg<Map<String, String>>? labels,
     required TfArg<String> location,
     required RefTo<GoogleEventarcMessageBus> messageBus,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -39,6 +40,7 @@ final class GoogleEventarcEnrollment extends Resource {
            'labels': ?labels,
            'location': location,
            'message_bus': messageBus.encodeAs('name'),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

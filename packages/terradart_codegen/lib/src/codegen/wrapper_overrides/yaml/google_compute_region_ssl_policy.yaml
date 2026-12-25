@@ -42,5 +42,6 @@ paramOrder:
   - min_tls_version
   - name
   - profile
+  - deletion_policy
   - project
   - region

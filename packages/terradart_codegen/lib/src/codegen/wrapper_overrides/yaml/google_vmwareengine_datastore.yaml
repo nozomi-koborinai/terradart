@@ -26,3 +26,4 @@ paramOrder:
   - location
   - nfs_datastore
   - description
+  - deletion_policy

@@ -17,13 +17,18 @@ final class GoogleTagsTagBinding extends Resource {
     super.localName, {
     required TfArg<String> parent,
     required RefTo<GoogleTagsTagValue> tagValue,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'parent': parent, 'tag_value': tagValue.encodeAs('id')},
+         argMap: {
+           'parent': parent,
+           'tag_value': tagValue.encodeAs('id'),
+           'deletion_policy': ?deletionPolicy,
+         },
        );
 
   static const String tfType = 'google_tags_tag_binding';

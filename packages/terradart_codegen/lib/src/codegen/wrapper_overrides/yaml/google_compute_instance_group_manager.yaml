@@ -119,6 +119,7 @@ paramOrder:
   - stateful_disks
   - stateful_internal_ips
   - stateful_external_ips
+  - deletion_policy
   - project
 
 extraImports:

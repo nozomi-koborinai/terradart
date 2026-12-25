@@ -14,6 +14,7 @@ final class GoogleGkeHubScope extends Resource {
     required TfArg<String> scopeId,
     TfArg<Map<String, String>>? labels,
     TfArg<Map<String, String>>? namespaceLabels,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -25,6 +26,7 @@ final class GoogleGkeHubScope extends Resource {
            'scope_id': scopeId,
            'labels': ?labels,
            'namespace_labels': ?namespaceLabels,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

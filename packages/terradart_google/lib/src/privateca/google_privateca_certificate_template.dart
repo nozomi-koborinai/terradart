@@ -468,6 +468,7 @@ final class GooglePrivatecaCertificateTemplate extends Resource {
     TfArg<Map<String, String>>? labels,
     PrivatecaCertificateTemplatePassthroughExtensions? passthroughExtensions,
     PrivatecaCertificateTemplatePredefinedValues? predefinedValues,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -489,6 +490,7 @@ final class GooglePrivatecaCertificateTemplate extends Resource {
              ),
            if (predefinedValues != null)
              'predefined_values': TfArg.literal(predefinedValues.encode()),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

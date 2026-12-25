@@ -1277,7 +1277,9 @@ export 'src/compute/google_compute_service_attachment.dart'
 export 'src/compute/google_compute_shared_vpc_host_project.dart'
     show GoogleComputeSharedVpcHostProject;
 export 'src/compute/google_compute_shared_vpc_service_project.dart'
-    show GoogleComputeSharedVpcServiceProject;
+    show
+        ComputeSharedVpcServiceProjectDeletionPolicy,
+        GoogleComputeSharedVpcServiceProject;
 export 'src/compute/google_compute_snapshot.dart'
     show
         ComputeSnapshotDiskSource,

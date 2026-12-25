@@ -108,6 +108,7 @@ paramOrder:
   - content_matchers
   - log_check_failures
   - user_labels
+  - deletion_policy
   - project
 
 argMapOrder:
@@ -121,6 +122,7 @@ argMapOrder:
   - content_matchers
   - log_check_failures
   - user_labels
+  - deletion_policy
   - project
   - monitored_resource
   - resource_group

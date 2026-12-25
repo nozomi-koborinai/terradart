@@ -29,4 +29,5 @@ paramOrder:
   - max_pods_constraint
   - management
   - annotations
+  - deletion_policy
   - project

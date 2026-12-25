@@ -21,6 +21,7 @@ final class GoogleContainerAzureClient extends Resource {
     required TfArg<String> location,
     required TfArg<String> applicationId,
     required TfArg<String> tenantId,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -33,6 +34,7 @@ final class GoogleContainerAzureClient extends Resource {
            'location': location,
            'application_id': applicationId,
            'tenant_id': tenantId,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

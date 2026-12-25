@@ -10,6 +10,7 @@ paramOrder:
   - port
   - instance
   - zone
+  - deletion_policy
   - project
 
 curatedDoc: |-

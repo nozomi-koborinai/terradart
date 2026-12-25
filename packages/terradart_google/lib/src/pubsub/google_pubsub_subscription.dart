@@ -692,6 +692,7 @@ final class GooglePubsubSubscription extends Resource {
     TfArg<bool>? enableExactlyOnceDelivery,
     List<PubsubSubscriptionMessageTransforms>? messageTransforms,
     TfArg<Map<String, String>>? tags,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -721,6 +722,7 @@ final class GooglePubsubSubscription extends Resource {
                for (final e in messageTransforms) e.encode(),
              ]),
            'tags': ?tags,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

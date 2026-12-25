@@ -100,6 +100,7 @@ final class GoogleKmsCryptoKeyVersion extends Resource {
     KmsCryptoKeyVersionState? state,
     KmsCryptoKeyVersionExternalProtectionLevelOptions?
     externalProtectionLevelOptions,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -113,6 +114,7 @@ final class GoogleKmsCryptoKeyVersion extends Resource {
              'external_protection_level_options': TfArg.literal(
                externalProtectionLevelOptions.encode(),
              ),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

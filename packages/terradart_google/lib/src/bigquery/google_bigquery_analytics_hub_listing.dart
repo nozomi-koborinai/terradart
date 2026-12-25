@@ -352,6 +352,7 @@ final class GoogleBigqueryAnalyticsHubListing extends Resource {
     required TfArg<String> location,
     TfArg<bool>? logLinkedDatasetQueryUserEmail,
     TfArg<String>? primaryContact,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     TfArg<String>? requestAccess,
     required BigqueryAnalyticsHubListingSource source,
@@ -379,6 +380,7 @@ final class GoogleBigqueryAnalyticsHubListing extends Resource {
            'log_linked_dataset_query_user_email':
                ?logLinkedDatasetQueryUserEmail,
            'primary_contact': ?primaryContact,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            'request_access': ?requestAccess,
            ...source.argMap,

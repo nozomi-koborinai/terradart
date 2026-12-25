@@ -182,6 +182,7 @@ customSlots:
 paramOrder:
 - managed_zone
 - name
+- deletion_policy
 - project
 - rrdatas
 - ttl

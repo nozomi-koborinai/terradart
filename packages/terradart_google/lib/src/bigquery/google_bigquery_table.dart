@@ -1147,6 +1147,7 @@ final class GoogleBigqueryTable extends Resource {
     BigqueryTableConstraints? tableConstraints,
     BigqueryTableReplicationInfo? tableReplicationInfo,
     BigqueryTableBiglakeConfiguration? biglakeConfiguration,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     BigqueryTableExternalCatalogTableOptions? externalCatalogTableOptions,
     BigqueryTableSchemaForeignTypeInfo? schemaForeignTypeInfo,
@@ -1197,6 +1198,7 @@ final class GoogleBigqueryTable extends Resource {
              'biglake_configuration': TfArg.literal(
                biglakeConfiguration.encode(),
              ),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (externalCatalogTableOptions != null)
              'external_catalog_table_options': TfArg.literal(

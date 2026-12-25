@@ -12,4 +12,5 @@ paramOrder:
   - display_name
   - description
   - labels
+  - deletion_policy
   - project

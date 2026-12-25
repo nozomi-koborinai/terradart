@@ -95,6 +95,7 @@ paramOrder:
   - server_tls_policy
   - http_keep_alive_timeout_sec
   - description
+  - deletion_policy
   - project
 
 requiredParams:

@@ -24,3 +24,4 @@ paramOrder:
   - first_name
   - last_name
   - attributes
+  - deletion_policy

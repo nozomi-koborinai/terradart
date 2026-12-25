@@ -1849,6 +1849,7 @@ final class GoogleComputeRegionUrlMap extends Resource {
     List<ComputeRegionUrlMapTest>? test,
     ComputeRegionUrlMapDefaultAction? defaultAction,
     ComputeRegionUrlMapHeaderAction? headerAction,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -1872,6 +1873,7 @@ final class GoogleComputeRegionUrlMap extends Resource {
            ...?defaultAction?.argMap,
            if (headerAction != null)
              'header_action': TfArg.literal(headerAction.encode()),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

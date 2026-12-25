@@ -871,6 +871,7 @@ final class GoogleMonitoringAlertPolicy extends Resource {
     TfArg<bool>? enabled,
     AlertSeverity? severity,
     TfArg<Map<String, String>>? userLabels,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -892,6 +893,7 @@ final class GoogleMonitoringAlertPolicy extends Resource {
            'enabled': ?enabled,
            'severity': ?severity,
            'user_labels': ?userLabels,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

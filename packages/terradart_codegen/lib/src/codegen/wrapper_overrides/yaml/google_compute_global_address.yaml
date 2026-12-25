@@ -58,6 +58,7 @@ paramOrder:
   - network
   - labels
   - description
+  - deletion_policy
   - project
 
 dartTypeOverrides:

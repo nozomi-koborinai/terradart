@@ -557,6 +557,7 @@ final class GoogleComputeRegionSecurityPolicy extends Resource {
     super.localName, {
     TfArg<String>? description,
     required TfArg<String> name,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     TfArg<String>? region,
     RegionSecurityPolicyType? type,
@@ -573,6 +574,7 @@ final class GoogleComputeRegionSecurityPolicy extends Resource {
          argMap: {
            'description': ?description,
            'name': name,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            'region': ?region,
            'type': ?type,

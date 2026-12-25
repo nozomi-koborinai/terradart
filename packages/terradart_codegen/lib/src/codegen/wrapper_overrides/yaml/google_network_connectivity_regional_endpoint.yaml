@@ -42,4 +42,5 @@ paramOrder:
   - address
   - description
   - labels
+  - deletion_policy
   - project

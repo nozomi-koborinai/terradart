@@ -35,13 +35,19 @@ final class GoogleCertificateManagerCertificateMap extends Resource {
     required TfArg<String> name,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'name': name, 'description': ?description, 'labels': ?labels},
+         argMap: {
+           'name': name,
+           'description': ?description,
+           'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
+         },
        );
 
   static const String tfType = 'google_certificate_manager_certificate_map';

@@ -52,5 +52,6 @@ paramOrder:
   - disabled
   - enable_logging
   - target_service_accounts
+  - deletion_policy
   - project
   - target_secure_tags

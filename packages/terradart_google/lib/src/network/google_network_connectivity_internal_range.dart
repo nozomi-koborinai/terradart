@@ -195,6 +195,7 @@ final class GoogleNetworkConnectivityInternalRange extends Resource {
     EnumList<NetworkConnectivityInternalRangeOverlaps>? overlaps,
     TfArg<Map<String, String>>? labels,
     NetworkConnectivityInternalRangeMigration? migration,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -217,6 +218,7 @@ final class GoogleNetworkConnectivityInternalRange extends Resource {
            'labels': ?labels,
            if (migration != null)
              'migration': TfArg.literal(migration.encode()),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

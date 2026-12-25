@@ -35,3 +35,4 @@ paramOrder:
   - source_ip_ranges
   - destination_ip_ranges
   - description
+  - deletion_policy

@@ -371,6 +371,7 @@ final class GoogleCloudSchedulerJob extends Resource {
     TfArg<bool>? paused,
     TfArg<String>? attemptDeadline,
     CloudSchedulerJobRetryConfig? retryConfig,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -388,6 +389,7 @@ final class GoogleCloudSchedulerJob extends Resource {
            'attempt_deadline': ?attemptDeadline,
            if (retryConfig != null)
              'retry_config': TfArg.literal(retryConfig.encode()),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            ...target.argMap,
          },

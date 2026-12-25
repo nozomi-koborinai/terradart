@@ -58,6 +58,7 @@ paramOrder:
   - display_name
   - basic_service
   - user_labels
+  - deletion_policy
   - project
 
 prelude: |

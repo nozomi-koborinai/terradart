@@ -117,6 +117,7 @@ final class GoogleApigeeSecurityFeedback extends Resource {
     TfArg<String>? comment,
     TfArg<String>? displayName,
     required List<ApigeeSecurityFeedbackContexts> feedbackContexts,
+    TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -133,6 +134,7 @@ final class GoogleApigeeSecurityFeedback extends Resource {
            'feedback_contexts': TfArg.literal([
              for (final e in feedbackContexts) e.encode(),
            ]),
+           'deletion_policy': ?deletionPolicy,
          },
        );
 

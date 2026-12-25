@@ -376,6 +376,7 @@ final class GoogleGkeBackupBackupPlan extends Resource {
     GkeBackupBackupPlanBackupConfig? backupConfig,
     GkeBackupBackupPlanBackupSchedule? backupSchedule,
     GkeBackupBackupPlanRetentionPolicy? retentionPolicy,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -396,6 +397,7 @@ final class GoogleGkeBackupBackupPlan extends Resource {
              'backup_schedule': TfArg.literal([backupSchedule.encode()]),
            if (retentionPolicy != null)
              'retention_policy': TfArg.literal(retentionPolicy.encode()),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

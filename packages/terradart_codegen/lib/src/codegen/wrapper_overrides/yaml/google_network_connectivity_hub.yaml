@@ -15,4 +15,5 @@ paramOrder:
   - preset_topology
   - export_psc
   - labels
+  - deletion_policy
   - project

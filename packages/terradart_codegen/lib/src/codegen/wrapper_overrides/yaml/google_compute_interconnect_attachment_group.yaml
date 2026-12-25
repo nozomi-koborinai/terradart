@@ -27,4 +27,5 @@ paramOrder:
   - interconnect_group
   - attachments
   - description
+  - deletion_policy
   - project

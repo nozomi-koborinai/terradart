@@ -13,4 +13,5 @@ paramOrder:
   - labels
   - location
   - message_bus
+  - deletion_policy
   - project

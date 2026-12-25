@@ -174,6 +174,7 @@ final class GoogleCloudbuildWorkerPool extends Resource {
     CloudbuildWorkerPoolWorkerConfig? workerConfig,
     CloudbuildWorkerPoolNetworkConfig? networkConfig,
     CloudbuildWorkerPoolPrivateServiceConnect? privateServiceConnect,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -194,6 +195,7 @@ final class GoogleCloudbuildWorkerPool extends Resource {
              'private_service_connect': TfArg.literal([
                privateServiceConnect.toArgMap(),
              ]),
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

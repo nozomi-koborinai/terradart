@@ -50,6 +50,7 @@ final class GoogleProjectService extends Resource {
   GoogleProjectService(
     super.localName, {
     required GoogleApi service,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     TfArg<bool>? disableOnDestroy,
     TfArg<bool>? disableDependentServices,
@@ -61,6 +62,7 @@ final class GoogleProjectService extends Resource {
          terraformType: tfType,
          argMap: {
            'service': service,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
            'disable_on_destroy': ?disableOnDestroy,
            'disable_dependent_services': ?disableDependentServices,
@@ -78,6 +80,10 @@ final class GoogleProjectService extends Resource {
 
   /// Reference to `id` attribute.
   TfRef<String> get id => TfRef.attribute<String>(this, 'id');
+
+  /// Reference to `deletion_policy` attribute.
+  TfRef<String> get deletionPolicy =>
+      TfRef.attribute<String>(this, 'deletion_policy');
 
   /// Reference to `disable_dependent_services` attribute.
   TfRef<bool> get disableDependentServices =>

@@ -294,6 +294,7 @@ final class GoogleDnsManagedZone extends Resource {
     DnsManagedZoneCloudLoggingConfig? cloudLoggingConfig,
     TfArg<Map<String, String>>? labels,
     TfArg<bool>? forceDestroy,
+    TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
@@ -322,6 +323,7 @@ final class GoogleDnsManagedZone extends Resource {
              ]),
            'labels': ?labels,
            'force_destroy': ?forceDestroy,
+           'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },
        );

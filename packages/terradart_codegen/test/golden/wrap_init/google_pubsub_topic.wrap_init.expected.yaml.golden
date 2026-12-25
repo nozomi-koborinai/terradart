@@ -12,6 +12,7 @@ deriveExactlyOne: true
 
 # paramOrder is commented; uncomment + reorder only if natural schema order needs override.
 # paramOrder:
+#   - deletion_policy
 #   - effective_labels
 #   - id
 #   - kms_key_name

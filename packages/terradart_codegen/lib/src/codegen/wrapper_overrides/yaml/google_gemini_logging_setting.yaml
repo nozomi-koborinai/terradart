@@ -10,4 +10,5 @@ paramOrder:
   - log_metadata
   - log_prompts_and_responses
   - labels
+  - deletion_policy
   - project
