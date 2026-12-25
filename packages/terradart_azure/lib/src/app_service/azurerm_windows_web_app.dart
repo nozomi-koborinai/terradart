@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_windows_web_app`.
 const Set<String> _azurermWindowsWebAppSensitive = <String>{
@@ -2620,7 +2621,7 @@ final class WindowsWebAppIpRestriction {
 
   final TfArg<String>? serviceTag;
 
-  final TfArg<String>? virtualNetworkSubnetId;
+  final RefTo<AzurermSubnet>? virtualNetworkSubnetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -2631,7 +2632,9 @@ final class WindowsWebAppIpRestriction {
     'name': ?name?.toTfJson(),
     'priority': ?priority?.toTfJson(),
     'service_tag': ?serviceTag?.toTfJson(),
-    'virtual_network_subnet_id': ?virtualNetworkSubnetId?.toTfJson(),
+    'virtual_network_subnet_id': ?virtualNetworkSubnetId
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -2681,7 +2684,7 @@ final class WindowsWebAppScmIpRestriction {
 
   final TfArg<String>? serviceTag;
 
-  final TfArg<String>? virtualNetworkSubnetId;
+  final RefTo<AzurermSubnet>? virtualNetworkSubnetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -2692,7 +2695,9 @@ final class WindowsWebAppScmIpRestriction {
     'name': ?name?.toTfJson(),
     'priority': ?priority?.toTfJson(),
     'service_tag': ?serviceTag?.toTfJson(),
-    'virtual_network_subnet_id': ?virtualNetworkSubnetId?.toTfJson(),
+    'virtual_network_subnet_id': ?virtualNetworkSubnetId
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -2836,7 +2841,7 @@ final class AzurermWindowsWebApp extends Resource {
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? virtualNetworkBackupRestoreEnabled,
     TfArg<bool>? virtualNetworkImagePullEnabled,
-    TfArg<String>? virtualNetworkSubnetId,
+    RefTo<AzurermSubnet>? virtualNetworkSubnetId,
     TfArg<bool>? webdeployPublishBasicAuthenticationEnabled,
     TfArg<String>? zipDeployFile,
     WindowsWebAppAuthSettings? authSettings,
@@ -2877,7 +2882,7 @@ final class AzurermWindowsWebApp extends Resource {
                ?virtualNetworkBackupRestoreEnabled,
            'virtual_network_image_pull_enabled':
                ?virtualNetworkImagePullEnabled,
-           'virtual_network_subnet_id': ?virtualNetworkSubnetId,
+           'virtual_network_subnet_id': ?virtualNetworkSubnetId?.encodeAs('id'),
            'webdeploy_publish_basic_authentication_enabled':
                ?webdeployPublishBasicAuthenticationEnabled,
            'zip_deploy_file': ?zipDeployFile,

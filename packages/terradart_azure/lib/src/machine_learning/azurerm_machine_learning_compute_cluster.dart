@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
+
 /// Sensitive field paths for `azurerm_machine_learning_compute_cluster`.
 const Set<String> _azurermMachineLearningComputeClusterSensitive = <String>{
   'ssh.admin_password',
@@ -111,7 +113,7 @@ final class AzurermMachineLearningComputeCluster extends Resource {
     required TfArg<String> name,
     TfArg<bool>? nodePublicIpEnabled,
     TfArg<bool>? sshPublicAccessEnabled,
-    TfArg<String>? subnetResourceId,
+    RefTo<AzurermSubnet>? subnetResourceId,
     TfArg<Map<String, String>>? tags,
     required MachineLearningComputeClusterVmPriority vmPriority,
     required TfArg<String> vmSize,
@@ -132,7 +134,7 @@ final class AzurermMachineLearningComputeCluster extends Resource {
            'name': name,
            'node_public_ip_enabled': ?nodePublicIpEnabled,
            'ssh_public_access_enabled': ?sshPublicAccessEnabled,
-           'subnet_resource_id': ?subnetResourceId,
+           'subnet_resource_id': ?subnetResourceId?.encodeAs('id'),
            'tags': ?tags,
            'vm_priority': vmPriority,
            'vm_size': vmSize,

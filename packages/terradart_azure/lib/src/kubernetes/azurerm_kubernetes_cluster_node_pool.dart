@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
+
 /// Sensitive field paths for `azurerm_kubernetes_cluster_node_pool`.
 const Set<String> _azurermKubernetesClusterNodePoolSensitive = <String>{};
 
@@ -857,7 +859,7 @@ final class AzurermKubernetesClusterNodePool extends Resource {
     KubernetesClusterNodePoolOsDiskType? osDiskType,
     KubernetesClusterNodePoolOsSku? osSku,
     KubernetesClusterNodePoolOsType? osType,
-    TfArg<String>? podSubnetId,
+    RefTo<AzurermSubnet>? podSubnetId,
     KubernetesClusterNodePoolPriority? priority,
     TfArg<String>? proximityPlacementGroupId,
     KubernetesClusterNodePoolScaleDownMode? scaleDownMode,
@@ -867,7 +869,7 @@ final class AzurermKubernetesClusterNodePool extends Resource {
     TfArg<String>? temporaryNameForRotation,
     TfArg<bool>? ultraSsdEnabled,
     TfArg<String>? vmSize,
-    TfArg<String>? vnetSubnetId,
+    RefTo<AzurermSubnet>? vnetSubnetId,
     KubernetesClusterNodePoolWorkloadRuntime? workloadRuntime,
     TfArg<List<String>>? zones,
     KubernetesClusterNodePoolKubeletConfig? kubeletConfig,
@@ -908,7 +910,7 @@ final class AzurermKubernetesClusterNodePool extends Resource {
            'os_disk_type': ?osDiskType,
            'os_sku': ?osSku,
            'os_type': ?osType,
-           'pod_subnet_id': ?podSubnetId,
+           'pod_subnet_id': ?podSubnetId?.encodeAs('id'),
            'priority': ?priority,
            'proximity_placement_group_id': ?proximityPlacementGroupId,
            'scale_down_mode': ?scaleDownMode,
@@ -918,7 +920,7 @@ final class AzurermKubernetesClusterNodePool extends Resource {
            'temporary_name_for_rotation': ?temporaryNameForRotation,
            'ultra_ssd_enabled': ?ultraSsdEnabled,
            'vm_size': ?vmSize,
-           'vnet_subnet_id': ?vnetSubnetId,
+           'vnet_subnet_id': ?vnetSubnetId?.encodeAs('id'),
            'workload_runtime': ?workloadRuntime,
            'zones': ?zones,
            if (kubeletConfig != null)

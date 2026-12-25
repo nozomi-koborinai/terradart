@@ -42,14 +42,14 @@ final class KubernetesAutomaticClusterHostedSystem {
     required this.systemNodeSubnetId,
   });
 
-  final TfArg<String> nodeSubnetId;
+  final RefTo<AzurermSubnet> nodeSubnetId;
 
-  final TfArg<String> systemNodeSubnetId;
+  final RefTo<AzurermSubnet> systemNodeSubnetId;
 
   @internal
   Map<String, Object?> encode() => {
-    'node_subnet_id': nodeSubnetId.toTfJson(),
-    'system_node_subnet_id': systemNodeSubnetId.toTfJson(),
+    'node_subnet_id': nodeSubnetId.encodeAs('id').toTfJson(),
+    'system_node_subnet_id': systemNodeSubnetId.encodeAs('id').toTfJson(),
   };
 }
 

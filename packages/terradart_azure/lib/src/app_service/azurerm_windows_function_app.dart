@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_windows_function_app`.
 const Set<String> _azurermWindowsFunctionAppSensitive = <String>{
@@ -2448,7 +2449,7 @@ final class WindowsFunctionAppIpRestriction {
 
   final TfArg<String>? serviceTag;
 
-  final TfArg<String>? virtualNetworkSubnetId;
+  final RefTo<AzurermSubnet>? virtualNetworkSubnetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -2459,7 +2460,9 @@ final class WindowsFunctionAppIpRestriction {
     'name': ?name?.toTfJson(),
     'priority': ?priority?.toTfJson(),
     'service_tag': ?serviceTag?.toTfJson(),
-    'virtual_network_subnet_id': ?virtualNetworkSubnetId?.toTfJson(),
+    'virtual_network_subnet_id': ?virtualNetworkSubnetId
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -2506,7 +2509,7 @@ final class WindowsFunctionAppScmIpRestriction {
 
   final TfArg<String>? serviceTag;
 
-  final TfArg<String>? virtualNetworkSubnetId;
+  final RefTo<AzurermSubnet>? virtualNetworkSubnetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -2517,7 +2520,9 @@ final class WindowsFunctionAppScmIpRestriction {
     'name': ?name?.toTfJson(),
     'priority': ?priority?.toTfJson(),
     'service_tag': ?serviceTag?.toTfJson(),
-    'virtual_network_subnet_id': ?virtualNetworkSubnetId?.toTfJson(),
+    'virtual_network_subnet_id': ?virtualNetworkSubnetId
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -2620,7 +2625,7 @@ final class AzurermWindowsFunctionApp extends Resource {
     required WindowsFunctionAppStorage storage,
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? virtualNetworkBackupRestoreEnabled,
-    TfArg<String>? virtualNetworkSubnetId,
+    RefTo<AzurermSubnet>? virtualNetworkSubnetId,
     TfArg<bool>? vnetImagePullEnabled,
     TfArg<bool>? webdeployPublishBasicAuthenticationEnabled,
     TfArg<String>? zipDeployFile,
@@ -2664,7 +2669,7 @@ final class AzurermWindowsFunctionApp extends Resource {
            'tags': ?tags,
            'virtual_network_backup_restore_enabled':
                ?virtualNetworkBackupRestoreEnabled,
-           'virtual_network_subnet_id': ?virtualNetworkSubnetId,
+           'virtual_network_subnet_id': ?virtualNetworkSubnetId?.encodeAs('id'),
            'vnet_image_pull_enabled': ?vnetImagePullEnabled,
            'webdeploy_publish_basic_authentication_enabled':
                ?webdeployPublishBasicAuthenticationEnabled,

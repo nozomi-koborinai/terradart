@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_spring_cloud_service`.
 const Set<String> _azurermSpringCloudServiceSensitive = <String>{
@@ -327,7 +328,7 @@ final class SpringCloudServiceNetwork {
 
   final TfArg<String>? appNetworkResourceGroup;
 
-  final TfArg<String> appSubnetId;
+  final RefTo<AzurermSubnet> appSubnetId;
 
   final TfArg<List<String>> cidrRanges;
 
@@ -337,18 +338,20 @@ final class SpringCloudServiceNetwork {
 
   final TfArg<String>? serviceRuntimeNetworkResourceGroup;
 
-  final TfArg<String> serviceRuntimeSubnetId;
+  final RefTo<AzurermSubnet> serviceRuntimeSubnetId;
 
   @internal
   Map<String, Object?> encode() => {
     'app_network_resource_group': ?appNetworkResourceGroup?.toTfJson(),
-    'app_subnet_id': appSubnetId.toTfJson(),
+    'app_subnet_id': appSubnetId.encodeAs('id').toTfJson(),
     'cidr_ranges': cidrRanges.toTfJson(),
     'outbound_type': ?outboundType?.toTfJson(),
     'read_timeout_seconds': ?readTimeoutSeconds?.toTfJson(),
     'service_runtime_network_resource_group':
         ?serviceRuntimeNetworkResourceGroup?.toTfJson(),
-    'service_runtime_subnet_id': serviceRuntimeSubnetId.toTfJson(),
+    'service_runtime_subnet_id': serviceRuntimeSubnetId
+        .encodeAs('id')
+        .toTfJson(),
   };
 }
 

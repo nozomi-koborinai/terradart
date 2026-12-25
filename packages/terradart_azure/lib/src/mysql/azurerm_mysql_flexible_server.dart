@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_mysql_flexible_server`.
 const Set<String> _azurermMysqlFlexibleServerSensitive = <String>{
@@ -331,7 +332,7 @@ final class AzurermMysqlFlexibleServer extends Resource {
     TfArg<num>? administratorPasswordWoVersion,
     TfArg<num>? backupRetentionDays,
     MysqlFlexibleServerCreateMode? createMode,
-    TfArg<String>? delegatedSubnetId,
+    RefTo<AzurermSubnet>? delegatedSubnetId,
     TfArg<bool>? geoRedundantBackupEnabled,
     required TfArg<String> location,
     required TfArg<String> name,
@@ -362,7 +363,7 @@ final class AzurermMysqlFlexibleServer extends Resource {
            'administrator_password_wo_version': ?administratorPasswordWoVersion,
            'backup_retention_days': ?backupRetentionDays,
            'create_mode': ?createMode,
-           'delegated_subnet_id': ?delegatedSubnetId,
+           'delegated_subnet_id': ?delegatedSubnetId?.encodeAs('id'),
            'geo_redundant_backup_enabled': ?geoRedundantBackupEnabled,
            'location': location,
            'name': name,

@@ -55,7 +55,7 @@ curatedDoc: |-
   ///     accessConfig: .new(
   ///       networkConfigs: [
   ///         .new(
-  ///           primarySubnet: subnet.id,
+  ///           primarySubnet: subnet.ref,
   ///         ),
   ///       ],
   ///     ),

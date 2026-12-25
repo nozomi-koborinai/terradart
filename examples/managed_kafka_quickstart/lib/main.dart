@@ -174,7 +174,7 @@ final class ManagedKafkaStack extends Stack {
           memoryBytes: .literal(minMemoryBytes),
         ),
         gcpConfig: ManagedKafkaConnectClusterGcpConfig(
-          accessConfig: .new(networkConfigs: [.new(primarySubnet: subnet.id)]),
+          accessConfig: .new(networkConfigs: [.new(primarySubnet: subnet.ref)]),
         ),
       ),
     );

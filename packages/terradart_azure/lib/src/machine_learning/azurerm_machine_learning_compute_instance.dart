@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
+
 /// Sensitive field paths for `azurerm_machine_learning_compute_instance`.
 const Set<String> _azurermMachineLearningComputeInstanceSensitive = <String>{};
 
@@ -89,7 +91,7 @@ final class AzurermMachineLearningComputeInstance extends Resource {
     required TfArg<String> machineLearningWorkspaceId,
     required TfArg<String> name,
     TfArg<bool>? nodePublicIpEnabled,
-    TfArg<String>? subnetResourceId,
+    RefTo<AzurermSubnet>? subnetResourceId,
     TfArg<Map<String, String>>? tags,
     required TfArg<String> virtualMachineSize,
     MachineLearningComputeInstanceAssignToUser? assignToUser,
@@ -108,7 +110,7 @@ final class AzurermMachineLearningComputeInstance extends Resource {
            'machine_learning_workspace_id': machineLearningWorkspaceId,
            'name': name,
            'node_public_ip_enabled': ?nodePublicIpEnabled,
-           'subnet_resource_id': ?subnetResourceId,
+           'subnet_resource_id': ?subnetResourceId?.encodeAs('id'),
            'tags': ?tags,
            'virtual_machine_size': virtualMachineSize,
            if (assignToUser != null)

@@ -2,13 +2,14 @@
 
 ## Unreleased
 
-### Azure inputs inside a block take `RefTo<R>`
+### Azure inputs that name another resource take `RefTo<R>`
 
 **Breaking (`terradart_azure`).** An input that names another resource now
 takes that resource's `ref` inside a nested block too, as `subnetId` on
-`AzurermPrivateEndpoint` already did. These 132 fields of nested helpers took a
-`TfArg<String>`. Pass the `ref` of the resource, or of the data source that
-reads it:
+`AzurermPrivateEndpoint` already did. So does every other input that takes a
+subnet ID, such as `virtualNetworkSubnetId`, inside a block or not. These 190
+inputs took a `TfArg<String>` or a `TfArg<List<String>>`. Pass the `ref` of the
+resource, or of the data source that reads it:
 
 - `.literal(...)`, `.variable(...)` and `.expression(...)` compile unchanged
   when you write them as dot shorthands outside a `const` expression. Drop an
@@ -16,6 +17,8 @@ reads it:
 - A `const` helper that holds a `.literal(...)` at one of these fields stops
   compiling, because `RefTo.literal` is not `const`. Drop the `const`.
 - Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
+- A list input (`virtualNetworkSubnetIds`, `subnetIds`) holds one `RefTo` per
+  entry, so each string in it needs its own `.literal(...)`.
 
 The Terraform JSON does not change for a Stack that passed the attribute
 listed below.
@@ -27,6 +30,10 @@ listed below.
 | `const BastionHostIpConfiguration(name: .literal('b'), publicIpAddressId: .literal('/subscriptions/s/publicIPAddresses/b'), subnetId: .literal('/subscriptions/s/subnets/app'))` | `BastionHostIpConfiguration(name: .literal('b'), publicIpAddressId: .literal('/subscriptions/s/publicIPAddresses/b'), subnetId: .literal('/subscriptions/s/subnets/app'))` |
 | `DataFactoryIntegrationRuntimeAzureSsisNetwork.subnetId(AzurermSubnet('app', ...).id)` | `DataFactoryIntegrationRuntimeAzureSsisNetwork.subnetId(AzurermSubnet('app', ...).ref)` |
 | `ServiceFabricClusterDiagnosticsConfig(storageAccountName: AzurermStorageAccount('logs', ...).name, ...)` | `ServiceFabricClusterDiagnosticsConfig(storageAccountName: AzurermStorageAccount('logs', ...).ref, ...)` |
+| `AzurermContainerAppEnvironment('app', infrastructureSubnetId: AzurermSubnet('app', ...).id, ...)` | `AzurermContainerAppEnvironment('app', infrastructureSubnetId: AzurermSubnet('app', ...).ref, ...)` |
+| `LinuxWebAppIpRestriction(virtualNetworkSubnetId: AzurermSubnet('app', ...).id)` | `LinuxWebAppIpRestriction(virtualNetworkSubnetId: AzurermSubnet('app', ...).ref)` |
+| `KeyVaultNetworkAcls(virtualNetworkSubnetIds: .literal(['/subscriptions/s/subnets/app']), ...)` | `KeyVaultNetworkAcls(virtualNetworkSubnetIds: .literal([.literal('/subscriptions/s/subnets/app')]), ...)` |
+| `ContainerGroupAddress.subnetIds(.literal(['/subscriptions/s/subnets/app']))` | `ContainerGroupAddress.subnetIds(.literal([.literal('/subscriptions/s/subnets/app')]))` |
 
 The fields, by the resource they name:
 
@@ -79,6 +86,63 @@ The fields, by the resource they name:
   `WorkloadsSapThreeTierVirtualInstanceApplicationServerConfiguration`,
   `WorkloadsSapThreeTierVirtualInstanceCentralServerConfiguration`,
   `WorkloadsSapThreeTierVirtualInstanceDatabaseServerConfiguration`.
+- `virtualNetworkSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `AzurermContainerRegistryAgentPool`, `AzurermFunctionAppFlexConsumption`,
+  `AzurermLinuxFunctionApp`, `AzurermLinuxFunctionAppSlot`,
+  `AzurermLinuxWebApp`, `AzurermLinuxWebAppSlot`, `AzurermLogicAppStandard`,
+  `AzurermWindowsFunctionApp`, `AzurermWindowsFunctionAppSlot`,
+  `AzurermWindowsWebApp`, `AzurermWindowsWebAppSlot`,
+  `FunctionAppFlexConsumptionIpRestriction`,
+  `FunctionAppFlexConsumptionScmIpRestriction`,
+  `LinuxFunctionAppIpRestriction`, `LinuxFunctionAppScmIpRestriction`,
+  `LinuxFunctionAppSlotIpRestriction`, `LinuxFunctionAppSlotScmIpRestriction`,
+  `LinuxWebAppIpRestriction`, `LinuxWebAppScmIpRestriction`,
+  `LinuxWebAppSlotIpRestriction`, `LinuxWebAppSlotScmIpRestriction`,
+  `LogicAppStandardIpRestriction`, `LogicAppStandardScmIpRestriction`,
+  `WindowsFunctionAppIpRestriction`, `WindowsFunctionAppScmIpRestriction`,
+  `WindowsFunctionAppSlotIpRestriction`,
+  `WindowsFunctionAppSlotScmIpRestriction`, `WindowsWebAppIpRestriction`,
+  `WindowsWebAppScmIpRestriction`, `WindowsWebAppSlotIpRestriction`,
+  `WindowsWebAppSlotScmIpRestriction`.
+- `trustedSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `PaloAltoNextGenerationFirewallVirtualNetworkLocalRulestackVnetConfiguration`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkPanoramaVnetConfiguration`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerVnetConfiguration`.
+- `untrustedSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `PaloAltoNextGenerationFirewallVirtualNetworkLocalRulestackVnetConfiguration`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkPanoramaVnetConfiguration`,
+  `PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerVnetConfiguration`.
+- `virtualNetworkSubnetIds` takes a list of `RefTo<AzurermSubnet>` and emits
+  each `id`: `AzurermStorageAccountNetworkRules`, `KeyVaultNetworkAcls`,
+  `StorageAccountNetworkRules`.
+- `delegatedManagementSubnetId` takes `RefTo<AzurermSubnet>` and emits its
+  `id`: `AzurermCosmosdbCassandraCluster`,
+  `AzurermCosmosdbCassandraDatacenter`.
+- `delegatedSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `AzurermMysqlFlexibleServer`, `AzurermPostgresqlFlexibleServer`.
+- `podSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `AzurermKubernetesClusterNodePool`, `KubernetesClusterDefaultNodePool`.
+- `subnetResourceId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `AzurermMachineLearningComputeCluster`,
+  `AzurermMachineLearningComputeInstance`.
+- `vnetSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `AzurermKubernetesClusterNodePool`, `KubernetesClusterDefaultNodePool`.
+- `appSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `SpringCloudServiceNetwork`.
+- `backendSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `AzurermApiManagementStandaloneGateway`.
+- `computeSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `AzurermSynapseWorkspace`.
+- `infrastructureSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `AzurermContainerAppEnvironment`.
+- `nodeSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `KubernetesAutomaticClusterHostedSystem`.
+- `serviceRuntimeSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `SpringCloudServiceNetwork`.
+- `subnetIds` takes a list of `RefTo<AzurermSubnet>` and emits each `id`:
+  `ContainerGroupAddressSubnetIds`.
+- `systemNodeSubnetId` takes `RefTo<AzurermSubnet>` and emits its `id`:
+  `KubernetesAutomaticClusterHostedSystem`.
 - `virtualNetworkId` takes `RefTo<AzurermVirtualNetwork>` and emits its `id`:
   `DatabricksWorkspaceCustomParameters`, `HdinsightHadoopClusterHeadNode`,
   `HdinsightHadoopClusterWorkerNode`, `HdinsightHadoopClusterZookeeperNode`,
@@ -137,6 +201,19 @@ The fields, by the resource they name:
   `name`: `ContainerGroupVolume`, `ServiceFabricClusterDiagnosticsConfig`.
 - `resourceGroupName` takes `RefTo<AzurermResourceGroup>` and emits its
   `name`: `DataShareDatasetBlobStorageAccount`.
+
+### Kafka Connect `primarySubnet` takes `RefTo<GoogleComputeSubnetwork>`
+
+**Breaking (`terradart_google`).**
+`ManagedKafkaConnectClusterNetworkConfigs.primarySubnet` takes the `ref` of the
+subnetwork in place of its `id`, like `subnet` on the Kafka cluster. It emits
+the `id`, `projects/{project}/regions/{region}/subnetworks/{subnet_id}`, so the
+Terraform JSON does not change. The rules above for `.literal(...)`, `const`
+and `.arg(...)` hold here too.
+
+| Before | After |
+|---|---|
+| `ManagedKafkaConnectClusterNetworkConfigs(primarySubnet: GoogleComputeSubnetwork('kafka', ...).id)` | `ManagedKafkaConnectClusterNetworkConfigs(primarySubnet: GoogleComputeSubnetwork('kafka', ...).ref)` |
 
 ## 0.38.x → 0.39.0
 

@@ -2,6 +2,8 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
+
 /// Sensitive field paths for `azurerm_cosmosdb_cassandra_datacenter`.
 const Set<String> _azurermCosmosdbCassandraDatacenterSensitive = <String>{};
 
@@ -15,7 +17,7 @@ final class AzurermCosmosdbCassandraDatacenter extends Resource {
     TfArg<String>? backupStorageCustomerKeyUri,
     TfArg<String>? base64EncodedYamlFragment,
     required TfArg<String> cassandraClusterId,
-    required TfArg<String> delegatedManagementSubnetId,
+    required RefTo<AzurermSubnet> delegatedManagementSubnetId,
     TfArg<num>? diskCount,
     TfArg<String>? diskSku,
     required TfArg<String> location,
@@ -34,7 +36,8 @@ final class AzurermCosmosdbCassandraDatacenter extends Resource {
            'backup_storage_customer_key_uri': ?backupStorageCustomerKeyUri,
            'base64_encoded_yaml_fragment': ?base64EncodedYamlFragment,
            'cassandra_cluster_id': cassandraClusterId,
-           'delegated_management_subnet_id': delegatedManagementSubnetId,
+           'delegated_management_subnet_id': delegatedManagementSubnetId
+               .encodeAs('id'),
            'disk_count': ?diskCount,
            'disk_sku': ?diskSku,
            'location': location,

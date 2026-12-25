@@ -593,7 +593,7 @@ final class KubernetesClusterDefaultNodePool {
 
   final TfArg<String>? osSku;
 
-  final TfArg<String>? podSubnetId;
+  final RefTo<AzurermSubnet>? podSubnetId;
 
   final TfArg<String>? proximityPlacementGroupId;
 
@@ -611,7 +611,7 @@ final class KubernetesClusterDefaultNodePool {
 
   final TfArg<String>? vmSize;
 
-  final TfArg<String>? vnetSubnetId;
+  final RefTo<AzurermSubnet>? vnetSubnetId;
 
   final TfArg<String>? workloadRuntime;
 
@@ -650,7 +650,7 @@ final class KubernetesClusterDefaultNodePool {
     'os_disk_size_gb': ?osDiskSizeGb?.toTfJson(),
     'os_disk_type': ?osDiskType?.toTfJson(),
     'os_sku': ?osSku?.toTfJson(),
-    'pod_subnet_id': ?podSubnetId?.toTfJson(),
+    'pod_subnet_id': ?podSubnetId?.encodeAs('id').toTfJson(),
     'proximity_placement_group_id': ?proximityPlacementGroupId?.toTfJson(),
     'scale_down_mode': ?scaleDownMode?.toTfJson(),
     'snapshot_id': ?snapshotId?.toTfJson(),
@@ -659,7 +659,7 @@ final class KubernetesClusterDefaultNodePool {
     'type': ?type?.toTfJson(),
     'ultra_ssd_enabled': ?ultraSsdEnabled?.toTfJson(),
     'vm_size': ?vmSize?.toTfJson(),
-    'vnet_subnet_id': ?vnetSubnetId?.toTfJson(),
+    'vnet_subnet_id': ?vnetSubnetId?.encodeAs('id').toTfJson(),
     'workload_runtime': ?workloadRuntime?.toTfJson(),
     'zones': ?zones?.toTfJson(),
     'kubelet_config': ?kubeletConfig?.encode(),
