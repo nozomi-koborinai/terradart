@@ -23,6 +23,7 @@ class ReleaseNotesInput {
     required this.version,
     required this.previous,
     required this.changelog,
+    required this.packageChangelogs,
     required this.migrating,
     required this.packageVersions,
     required this.catalogs,
@@ -38,6 +39,11 @@ class ReleaseNotesInput {
   /// The newest version below [version] that has a GitHub release.
   final String previous;
   final String changelog;
+
+  /// The CHANGELOG of every package users depend on, so not the maintainers'
+  /// terradart_codegen. The notes follow the root [changelog], the summary of
+  /// these, and only check that it leaves out no breaking change.
+  final Map<String, String> packageChangelogs;
   final String migrating;
 
   /// Every workspace package with its pubspec version, in workspace order.
@@ -76,8 +82,10 @@ List<_ChangelogEntry> _coveredEntries(
   final releases = headings.where((h) => h.level == 2).toList();
   final entries = <_ChangelogEntry>[];
   for (final (i, release) in releases.indexed) {
-    final name = RegExp(r'^\[(\S+)\]').firstMatch(release.title)?[1];
-    if (name == null || name == 'Unreleased') continue;
+    final name = RegExp(
+      r'^\[?(\d+\.\d+\.\d+[^\]\s]*)',
+    ).firstMatch(release.title)?[1];
+    if (name == null) continue;
     final parsed = Version.parse(name);
     if (parsed > version || parsed <= previous) continue;
     final end = i + 1 < releases.length
@@ -169,16 +177,18 @@ class _NotesBuilder {
   final problems = <String>[];
 
   late final String version = input.version;
-  late final List<_ChangelogEntry> entries = _coveredEntries(
-    input.changelog,
-    Version.parse(version),
-    Version.parse(input.previous),
-  );
+  late final List<_ChangelogEntry> entries = _covered(input.changelog);
 
   late final Map<String, List<CatalogEntryView>> newFactories = {
     for (final MapEntry(key: package, value: catalog) in input.catalogs.entries)
       package: _missingFrom(catalog, input.previousCatalogs[package]),
   };
+
+  List<_ChangelogEntry> _covered(String changelog) => _coveredEntries(
+    changelog,
+    Version.parse(version),
+    Version.parse(input.previous),
+  );
 
   ReleaseNotes build() {
     if (entries.firstOrNull?.version != version) {
@@ -223,7 +233,12 @@ class _NotesBuilder {
       for (final name in input.packageVersions.keys) '`$name`',
     ]);
     var intro = entries.first.intro.replaceAll(_noBreakingSentence, '');
-    final named = intro.replaceFirst(_packageCount, 'across $packages');
+    final named = intro.replaceFirstMapped(
+      _packageCount,
+      (m) => m[1] == 'workspace' && m[2]!.isEmpty
+          ? 'across the workspace ($packages)'
+          : 'across $packages',
+    );
     intro = named == intro
         ? 'Lockstep release across $packages.\n\n$intro'
         : named;
@@ -236,9 +251,7 @@ class _NotesBuilder {
 
   String _breakingStatement(List<_Change> changes) {
     final intros = entries.map((e) => e.intro).join('\n\n');
-    final breaking = changes
-        .where((c) => _breakingMark.hasMatch('### ${c.group}\n${c.text}'))
-        .toList();
+    final breaking = changes.where(_isBreaking).toList();
     final saysNone = intros.contains('**No breaking changes**');
     final saysBreaking = _breakingMark.hasMatch(intros);
     if (saysNone && !saysBreaking && breaking.isNotEmpty) {
@@ -250,6 +263,17 @@ class _NotesBuilder {
 
     final sections = _migratingSections();
     final isBreaking = saysBreaking || breaking.isNotEmpty;
+    if (!isBreaking) {
+      for (final MapEntry(key: package, value: changelog)
+          in input.packageChangelogs.entries) {
+        for (final entry in _covered(changelog).where(_marksBreaking)) {
+          problems.add(
+            'Opening: packages/$package/CHANGELOG.md marks a breaking change '
+            'in ${entry.version}, but CHANGELOG.md marks none.',
+          );
+        }
+      }
+    }
     if (isBreaking && sections.isEmpty) {
       final top = markdownHeadings(
         input.migrating,
@@ -277,8 +301,10 @@ class _NotesBuilder {
         ? null
         : 'Read MIGRATING.md ${_sentenceList(links)} before bumping.';
     final own = entries.first.intro.replaceAll(_noBreakingSentence, '');
+    final brokeEarlier = entries.skip(1).any(_marksBreaking);
     final statement =
-        own.contains('**No breaking changes**') || _breakingMark.hasMatch(own)
+        _breakingMark.hasMatch(own) ||
+            own.contains('**No breaking changes**') && !brokeEarlier
         ? null
         : isBreaking
         ? '**Breaking changes** vs `${input.previous}`.'
@@ -568,7 +594,7 @@ final _codeWithNote = RegExp(r'`([a-z][a-z0-9_]*)`(?: \(([^)]*)\))?');
 final _lockstepSentence = RegExp(
   r'^Lockstep release across the (?:workspace|\w+ packages)\.\s*',
 );
-final _packageCount = RegExp(r'across the (?:\w+ packages\b|workspace(?=\.))');
+final _packageCount = RegExp(r'across the (\w+ packages|workspace)\b(?=(\.?))');
 final _noBreakingSentence = RegExp(
   r'\*\*No breaking changes\*\* vs `[^`]+`\.\s*',
 );
@@ -585,6 +611,12 @@ final _catalogClaim = RegExp(
 final _toolingLead = RegExp(
   r'^- \*\*(?:CI|Release tooling|Tooling|Harness|Agent guide|Agent policy|Apply[- ]smoke)\b|^- \*\*[^*]+\*\* \([^)]*`tool/`',
 );
+
+bool _marksBreaking(_ChangelogEntry entry) =>
+    _breakingMark.hasMatch(entry.intro) || entry.changes.any(_isBreaking);
+
+bool _isBreaking(_Change change) =>
+    _breakingMark.hasMatch('### ${change.group}\n${change.text}');
 
 bool _isTooling(_Change change) =>
     _toolingLead.hasMatch(change.text) || change.group.contains('(maintainer)');
@@ -747,15 +779,21 @@ ReleaseNotesInput _readInput(String version, String since, String ref) {
       path.split('/').last,
   };
 
+  final packages = workspacePackageNames(read(ref, 'pubspec.yaml'));
   final catalogs = catalogsAt(ref);
   final previousCatalogs = catalogsAt(since);
   return ReleaseNotesInput(
     version: version,
     previous: since.replaceFirst(RegExp('^v'), ''),
     changelog: read(ref, 'CHANGELOG.md'),
+    packageChangelogs: {
+      for (final name in packages)
+        if (name != 'terradart_codegen')
+          name: read(ref, 'packages/$name/CHANGELOG.md'),
+    },
     migrating: read(ref, 'MIGRATING.md'),
     packageVersions: {
-      for (final name in workspacePackageNames(read(ref, 'pubspec.yaml')))
+      for (final name in packages)
         name: RegExp(
           r'^version: (\S+)',
           multiLine: true,

@@ -48,6 +48,7 @@ final _new = [
 
 ReleaseNotes _build({
   String? changelog,
+  String coreChangelog = '# Changelog\n',
   String migrating = '# Migrating\n',
   List<CatalogEntryView>? catalog,
   String googleVersion = '0.10.0',
@@ -59,6 +60,7 @@ ReleaseNotes _build({
     version: '0.10.0',
     previous: '0.9.0',
     changelog: changelog ?? _changelog(_noBreaking, '### Added\n\n$_wave'),
+    packageChangelogs: {'terradart_core': coreChangelog},
     migrating: migrating,
     packageVersions: {
       'terradart_core': '0.10.0',
@@ -175,6 +177,40 @@ Docs: [Coverage](https://terradart.dev/docs/coverage/google/) · [Getting starte
     );
   });
 
+  test('says breaking when only a bundled earlier version is', () {
+    final notes = _build(
+      changelog: _changelog(
+        'Lockstep release across the two packages. **No breaking changes** '
+            'since 0.9.1.',
+        '### Fixed\n\n- The workflow.',
+        older:
+            '\n## [0.9.1] - 2026-01-01\n\n**Breaking** for '
+            '`terradart_google`.\n\n### Changed\n\n- Widgets.\n',
+      ),
+      migrating: '# Migrating\n\n## 0.9.x → 0.9.1\n',
+    );
+    expect(notes.problems, isEmpty);
+    expect(notes.body, contains('**Breaking changes** vs `0.9.0`.'));
+  });
+
+  test('names the packages once when the lockstep sentence goes on', () {
+    final notes = _build(
+      changelog: _changelog(
+        'Lockstep release across the workspace, which grows to two packages.',
+        '### Fixed\n\n- A bug.',
+      ),
+    );
+    expect(notes.problems, isEmpty);
+    expect(
+      notes.body,
+      startsWith(
+        'Lockstep release across the workspace (`terradart_core` and '
+        '`terradart_google`), which grows to two packages. **No breaking '
+        'changes** vs `0.9.0`.\n',
+      ),
+    );
+  });
+
   test('links MIGRATING.md when only a bullet says breaking', () {
     final notes = _build(
       changelog: _changelog(
@@ -226,6 +262,16 @@ Docs: [Coverage](https://terradart.dev/docs/coverage/google/) · [Getting starte
         ),
         'says "No breaking changes", but a bullet is marked breaking: '
             '- **Breaking: widgets**.',
+      ),
+      'a breaking change only a package CHANGELOG marks': (
+        () => _build(
+          coreChangelog:
+              '# Changelog\n\n## 0.10.0 - 2026-01-02\n\n'
+              '- **Breaking:** `Stack` moves.\n\n'
+              '## 0.9.0 - 2026-01-01\n\n- First.\n',
+        ),
+        'packages/terradart_core/CHANGELOG.md marks a breaking change in '
+            '0.10.0, but CHANGELOG.md marks none.',
       ),
       'a link to a heading that does not exist': (
         () => _build(
