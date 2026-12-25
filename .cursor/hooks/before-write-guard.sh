@@ -18,9 +18,9 @@ esac
 [[ -n "$file_path" ]] || exit 0
 
 rel="$(hook_rel_path "$file_path" "$ROOT")"
-if hook_is_protected_write_path "$rel" "$ROOT"; then
+if reason="$(hook_protected_write_reason "$rel" "$ROOT")"; then
   hook_deny_shell \
-    "Direct edits to $rel are blocked. Regenerate with terradart wrap (wrappers, catalogs and the migration manifests under terradart_migrate/lib/src/manifest), or update goldens via the maintainer workflow for expected_output/." \
+    "Direct edits to $rel are blocked. $reason" \
     "Blocked: protected path $rel"
   exit 0
 fi
