@@ -12,9 +12,9 @@ terradart bumps every workspace package in lockstep (`tool/bump_version.sh`); al
   dart tool/release_ledger_check.dart --since v0.X.W
   ```
 
-  - `tool/sealed_name_debt.yaml` must be empty — the check fails otherwise, and so does the bump. A temporary `Or` name must not ship: once it is published, renaming it is a breaking change. Name each group with a `sealedNames` entry in its override and re-run `terradart-codegen wrap` (`AGENTS.md` **Generation Policy**).
+  - `tool/sealed_name_debt.yaml` must be empty — the check fails otherwise, and so does the bump. A temporary `Or` name must not ship: once it is published, renaming it is a breaking change. Name each group with a `sealedNames` entry in its override and re-run `terradart-codegen wrap`.
   - Every package `publish.yml` ships must be on pub.dev — the check fails otherwise, and so does the bump. Publish a new package by hand first ([Initial publish](#initial-publish-before-the-release)).
-  - `awaiting-example:` lines in `tool/example_debt.yaml` and entries in `tool/curation_backlog.yaml` are reported with the ones new since the last tag. Pay them down first (a Wave via [`terradart-ship-wave`](.agents/skills/terradart-ship-wave/SKILL.md), example backfill via [`terradart-backfill-examples`](.agents/skills/terradart-backfill-examples/SKILL.md)) or accept them explicitly by pasting the report into the release PR body. Normal PR CI never fails on a non-empty backlog.
+  - `awaiting-example:` lines in `tool/example_debt.yaml` and entries in `tool/curation_backlog.yaml` are reported with the ones new since the last tag. Pay them down first (a Wave, or an example backfill) or accept them explicitly by pasting the report into the release PR body. Normal PR CI never fails on a non-empty backlog.
 - [ ] Bump every pubspec to the target version with a single command:
 
   ```bash
@@ -109,11 +109,10 @@ Subsequent releases use the tag-driven flow above.
 
 If a phase succeeds for some packages but fails for the next (e.g. `publish-codegen` failed but `publish-no-deps` already shipped `terradart_core`):
 
-1. Fix the underlying issue (CHANGELOG, version, lib naming, etc.) and commit.
-2. Bump every package to the next version with `tool/bump_version.sh` (pub.dev rejects re-publishing an existing version).
-3. Tag the new version and push.
+1. Find why it failed: `gh run view <run id> --log-failed`, on the run the tag started.
+2. Re-run its failed jobs: `gh run rerun <run id> --failed`. `skip_if_published.sh` skips each package that pub.dev already has at this version, and the jobs that waited on the failed one run. No version bump is needed.
 
-   Every package will publish at the next version — successful packages from the previous attempt will simply receive a new bump (lockstep is preserved). There is no selective skip mechanism.
+   A re-run uses the tagged commit again. Only when that commit itself is wrong (CHANGELOG, version, lib naming, etc.), fix it on `main` and release the next version: pub.dev rejects re-publishing an existing one, and `tool/bump_version.sh` keeps the packages in lockstep. Do not start `publish.yml` by hand: it checks out the ref you pick, not the tag.
 
 ## Post-flight
 

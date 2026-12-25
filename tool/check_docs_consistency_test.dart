@@ -763,28 +763,24 @@ Built with [Astro](https://astro.build/)
     },
   );
 
-  test('publishPhaseProseViolations catches stale AGENTS.md publish.yml phase '
+  test('publishPhaseProseViolations catches stale publish.yml phase '
       'numbers and allows DAG references', () {
-    const staleAgents = '''
+    const stale = '''
 The package releases in lockstep and publishes as `publish.yml` Phase 5.
 The package releases in lockstep and publishes as `publish.yml` Phase 8, before `terradart_migrate`.
 Publishes in `publish.yml` Phase 10, after `terradart_migrate`.
 `publish.yml` publishes `terradart_hcl` in its own Phase 1 job and `terradart_migrate` in Phase 9.
 Phase 4.5 Wave 2 added Cloud DNS wrappers.
 ''';
-    final violations = publishPhaseProseViolations('AGENTS.md', staleAgents);
+    final violations = publishPhaseProseViolations('GUIDE.md', stale);
     expect(violations, hasLength(4));
-    expect(violations[0], startsWith('AGENTS.md:1:'));
-    expect(violations[1], startsWith('AGENTS.md:2:'));
-    expect(violations[2], startsWith('AGENTS.md:3:'));
-    expect(violations[3], startsWith('AGENTS.md:4:'));
+    expect(violations[0], startsWith('GUIDE.md:1:'));
+    expect(violations[1], startsWith('GUIDE.md:2:'));
+    expect(violations[2], startsWith('GUIDE.md:3:'));
+    expect(violations[3], startsWith('GUIDE.md:4:'));
 
-    expect(
-      publishPhaseProseViolations(
-        'AGENTS.md',
-        File('AGENTS.md').readAsStringSync(),
-      ),
-      isEmpty,
-    );
+    final release = File('RELEASE.md').readAsStringSync();
+    expect(release, contains('`publish.yml`'));
+    expect(publishPhaseProseViolations('RELEASE.md', release), isEmpty);
   });
 }

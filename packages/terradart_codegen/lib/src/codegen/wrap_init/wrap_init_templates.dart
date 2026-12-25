@@ -11,7 +11,7 @@ const String todoCuratedDoc =
 
 const String todoCuratedDocAuthoritativeIam =
     'every *_iam_binding / *_iam_policy override states its authoritative '
-    'replace semantics (AGENTS.md Generation Policy); refine the seed below.';
+    'replace semantics; refine the seed below.';
 
 String? authoritativeIamCuratedDoc(String terraformType) {
   final String suffix, what, replaced;

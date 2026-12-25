@@ -32,8 +32,6 @@ notApi:
 # Mentions that are not the Dart symbol: path (or directory ending in /) to
 # symbol to reason.
 mentions:
-  AGENTS.md:
-    ComputeSnapshotSnapshotType: the doubled name the naming rule forbids
   packages/terradart_core/README.md:
     TfArg.variable: documents the low-level runtime API and generated enum extension type shape
   packages/terradart_core/lib/src/ref_to.dart:

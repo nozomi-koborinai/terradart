@@ -24,10 +24,9 @@
 #       note: (optional, maintainer-added)
 #
 # This file is the queue for on-demand Waves: no scheduled agent reads it.
-# Ship entries with the terradart-ship-wave skill (by hand or via a cloud
-# agent), removing each shipped entry in that PR. An entry that needs a
-# design decision first (e.g. a sealed exactly_one_of slot) carries a
-# `note:` saying so. An empty list is normal.
+# Ship entries by hand or via a cloud agent, removing each shipped entry in
+# that PR. An entry that needs a design decision first (e.g. a sealed
+# exactly_one_of slot) carries a `note:` saying so. An empty list is normal.
 
 entries:
   - resource: appwrite_analytics_annotation

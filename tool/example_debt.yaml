@@ -567,7 +567,7 @@ GoogleIntegrationConnectorsManagedZone: requires never_apply Integration Connect
 GoogleOracleDatabaseCloudExadataInfrastructureExascaleConfig: gcp-cost Bare Metal Solution 6955-34DC-6EF3 All Flash NVMe Storage Iowa SKU A094-33FD-1ECD $115/mo per TB — never_apply; requires Exadata infrastructure + Oracle entitlement
 
 # Cloud Deploy IAM binding/policy — sibling *IamMember already in
-# clouddeploy_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# clouddeploy_quickstart (iam-adjunct-debt path).
 GoogleClouddeployTargetIamBinding: iam-adjunct-debt: sibling GoogleClouddeployTargetIamMember already in clouddeploy_quickstart; authoritative binding not needed in smoke
 GoogleClouddeployTargetIamPolicy: iam-adjunct-debt: sibling GoogleClouddeployTargetIamMember already in clouddeploy_quickstart; authoritative policy not needed in smoke
 GoogleClouddeployDeliveryPipelineIamBinding: iam-adjunct-debt: sibling GoogleClouddeployDeliveryPipelineIamMember already in clouddeploy_quickstart; authoritative binding not needed in smoke
@@ -576,7 +576,7 @@ GoogleClouddeployCustomTargetTypeIamBinding: iam-adjunct-debt: sibling GoogleClo
 GoogleClouddeployCustomTargetTypeIamPolicy: iam-adjunct-debt: sibling GoogleClouddeployCustomTargetTypeIamMember already in clouddeploy_quickstart; authoritative policy not needed in smoke
 
 # Cloud Run v2 IAM binding/policy — sibling *IamMember already in
-# cloud_run_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# cloud_run_quickstart (iam-adjunct-debt path).
 GoogleCloudRunV2ServiceIamBinding: iam-adjunct-debt: sibling GoogleCloudRunV2ServiceIamMember already in cloud_run_quickstart; authoritative binding not needed in smoke
 GoogleCloudRunV2ServiceIamPolicy: iam-adjunct-debt: sibling GoogleCloudRunV2ServiceIamMember already in cloud_run_quickstart; authoritative policy not needed in smoke
 GoogleCloudRunV2JobIamBinding: iam-adjunct-debt: sibling GoogleCloudRunV2JobIamMember already in cloud_run_quickstart; authoritative binding not needed in smoke
@@ -585,13 +585,13 @@ GoogleCloudRunV2WorkerPoolIamBinding: iam-adjunct-debt: sibling GoogleCloudRunV2
 GoogleCloudRunV2WorkerPoolIamPolicy: iam-adjunct-debt: sibling GoogleCloudRunV2WorkerPoolIamMember already in cloud_run_quickstart; authoritative policy not needed in smoke
 
 # Cloud KMS IAM binding/policy — sibling *IamMember already in
-# kms_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# kms_quickstart (iam-adjunct-debt path).
 GoogleKmsKeyRingIamBinding: iam-adjunct-debt: sibling GoogleKmsKeyRingIamMember already in kms_quickstart; authoritative binding not needed in smoke
 GoogleKmsKeyRingIamPolicy: iam-adjunct-debt: sibling GoogleKmsKeyRingIamMember already in kms_quickstart; authoritative policy not needed in smoke
 GoogleKmsCryptoKeyIamBinding: iam-adjunct-debt: sibling GoogleKmsCryptoKeyIamMember already in kms_quickstart; authoritative binding not needed in smoke
 GoogleKmsCryptoKeyIamPolicy: iam-adjunct-debt: sibling GoogleKmsCryptoKeyIamMember already in kms_quickstart; authoritative policy not needed in smoke
 
-# ncc_hub_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# ncc_hub_quickstart (iam-adjunct-debt path).
 GoogleNetworkConnectivityHubIamBinding: iam-adjunct-debt: sibling GoogleNetworkConnectivityHubIamMember already in ncc_hub_quickstart; authoritative binding not needed in smoke
 GoogleNetworkConnectivityHubIamPolicy: iam-adjunct-debt: sibling GoogleNetworkConnectivityHubIamMember already in ncc_hub_quickstart; authoritative policy not needed in smoke
 
@@ -604,7 +604,7 @@ GoogleKmsEkmConnectionIamBinding: authoritative IAM binding; requires a parent G
 GoogleKmsEkmConnectionIamPolicy: authoritative IAM policy; requires a parent GoogleKmsEkmConnection (never_apply); deferred with the connection
 
 # IAP App Engine IAM binding/policy — sibling *IamMember already in
-# iam_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# iam_quickstart (iam-adjunct-debt path).
 GoogleIapAppEngineServiceIamBinding: iam-adjunct-debt: sibling GoogleIapAppEngineServiceIamMember already in iam_quickstart; authoritative binding not needed in smoke
 GoogleIapAppEngineServiceIamPolicy: iam-adjunct-debt: sibling GoogleIapAppEngineServiceIamMember already in iam_quickstart; authoritative policy not needed in smoke
 GoogleIapAppEngineVersionIamBinding: iam-adjunct-debt: sibling GoogleIapAppEngineVersionIamMember already in iam_quickstart; authoritative binding not needed in smoke
@@ -692,7 +692,7 @@ GoogleComputeInstantSnapshotIamBinding: iam-adjunct-debt: sibling GoogleComputeI
 GoogleComputeInstantSnapshotIamPolicy: iam-adjunct-debt: sibling GoogleComputeInstantSnapshotIamMember already in compute_quickstart; authoritative policy not needed in smoke
 
 # Compute Engine IAM binding/policy — sibling *IamMember already in
-# compute_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# compute_quickstart (iam-adjunct-debt path).
 GoogleComputeDiskIamBinding: iam-adjunct-debt: sibling GoogleComputeDiskIamMember already in compute_quickstart; authoritative binding not needed in smoke
 GoogleComputeDiskIamPolicy: iam-adjunct-debt: sibling GoogleComputeDiskIamMember already in compute_quickstart; authoritative policy not needed in smoke
 GoogleComputeInstanceIamBinding: iam-adjunct-debt: sibling GoogleComputeInstanceIamMember already in compute_quickstart; authoritative binding not needed in smoke
@@ -708,14 +708,14 @@ GoogleComputeSubnetworkIamPolicy: iam-adjunct-debt: sibling GoogleComputeSubnetw
 GoogleBigtableSchemaBundle: Bigtable schema-bundle create returns 400 "Parent table is either creating or deleting" after table + GC + authorized-view settle waits (90s TimeSleep still failed on monthly sweep 2026-08-01); dropped from bigtable_quickstart rather than extending another flaky wait
 
 # Bigtable IAM binding/policy — sibling *IamMember already in
-# bigtable_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# bigtable_quickstart (iam-adjunct-debt path).
 GoogleBigtableInstanceIamBinding: iam-adjunct-debt: sibling GoogleBigtableInstanceIamMember already in bigtable_quickstart; authoritative binding not needed in smoke
 GoogleBigtableInstanceIamPolicy: iam-adjunct-debt: sibling GoogleBigtableInstanceIamMember already in bigtable_quickstart; authoritative policy not needed in smoke
 GoogleBigtableTableIamBinding: iam-adjunct-debt: sibling GoogleBigtableTableIamMember already in bigtable_quickstart; authoritative binding not needed in smoke
 GoogleBigtableTableIamPolicy: iam-adjunct-debt: sibling GoogleBigtableTableIamMember already in bigtable_quickstart; authoritative policy not needed in smoke
 
 # Cloud Healthcare IAM binding/policy — sibling *IamMember already in
-# healthcare_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# healthcare_quickstart (iam-adjunct-debt path).
 GoogleHealthcareDatasetIamBinding: iam-adjunct-debt: sibling GoogleHealthcareDatasetIamMember already in healthcare_quickstart; authoritative binding not needed in smoke
 GoogleHealthcareDatasetIamPolicy: iam-adjunct-debt: sibling GoogleHealthcareDatasetIamMember already in healthcare_quickstart; authoritative policy not needed in smoke
 GoogleHealthcareFhirStoreIamBinding: iam-adjunct-debt: sibling GoogleHealthcareFhirStoreIamMember already in healthcare_quickstart; authoritative binding not needed in smoke
@@ -729,7 +729,7 @@ GoogleHealthcareHl7V2StoreIamPolicy: iam-adjunct-debt: sibling GoogleHealthcareH
 
 
 # Dataproc Metastore IAM binding/policy — sibling *IamMember already in
-# dataproc_metastore_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# dataproc_metastore_quickstart (iam-adjunct-debt path).
 GoogleDataprocMetastoreServiceIamBinding: iam-adjunct-debt: sibling GoogleDataprocMetastoreServiceIamMember already in dataproc_metastore_quickstart; authoritative binding not needed in smoke
 GoogleDataprocMetastoreServiceIamPolicy: iam-adjunct-debt: sibling GoogleDataprocMetastoreServiceIamMember already in dataproc_metastore_quickstart; authoritative policy not needed in smoke
 GoogleDataprocMetastoreFederationIamBinding: iam-adjunct-debt: sibling GoogleDataprocMetastoreFederationIamMember already in dataproc_metastore_quickstart; authoritative binding not needed in smoke
@@ -746,7 +746,7 @@ GoogleDataprocMetastoreTableIamBinding: requires Hive table under GoogleDataproc
 GoogleDataprocMetastoreTableIamPolicy: requires Hive table under GoogleDataprocMetastoreService (sweep_only); deferred with sibling member
 
 # Cloud Endpoints service IAM binding/policy — sibling *IamMember is in
-# endpoints_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# endpoints_quickstart (iam-adjunct-debt path).
 # Consumer IAM still needs a second consumer project number.
 GoogleEndpointsServiceIamBinding: iam-adjunct-debt: sibling GoogleEndpointsServiceIamMember already in endpoints_quickstart; authoritative binding not needed in smoke
 GoogleEndpointsServiceIamPolicy: iam-adjunct-debt: sibling GoogleEndpointsServiceIamMember already in endpoints_quickstart; authoritative policy not needed in smoke
@@ -761,12 +761,12 @@ GoogleCloudfunctionsFunctionIamBinding: requires a parent google_cloudfunctions_
 GoogleCloudfunctionsFunctionIamPolicy: requires a parent google_cloudfunctions_function (uncurated 1st gen); deferred with sibling member
 
 # Cloud Run v1 IAM binding/policy — sibling *IamMember already in
-# cloud_run_v1_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# cloud_run_v1_quickstart (iam-adjunct-debt path).
 GoogleCloudRunServiceIamBinding: iam-adjunct-debt: sibling GoogleCloudRunServiceIamMember already in cloud_run_v1_quickstart; authoritative binding not needed in smoke
 GoogleCloudRunServiceIamPolicy: iam-adjunct-debt: sibling GoogleCloudRunServiceIamMember already in cloud_run_v1_quickstart; authoritative policy not needed in smoke
 
 # BigQuery dataset/table/connection IAM binding/policy — sibling *IamMember
-# already in bigquery_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# already in bigquery_quickstart (iam-adjunct-debt path).
 GoogleBigqueryDatapolicyv2DataPolicyIamBinding: iam-adjunct-debt: sibling GoogleBigqueryDatapolicyv2DataPolicyIamMember already in bigquery_datapolicyv2_quickstart; authoritative binding not needed in smoke
 GoogleBigqueryDatapolicyv2DataPolicyIamPolicy: iam-adjunct-debt: sibling GoogleBigqueryDatapolicyv2DataPolicyIamMember already in bigquery_datapolicyv2_quickstart; authoritative policy not needed in smoke
 GoogleDataCatalogEntryGroupIamBinding: iam-adjunct-debt: sibling GoogleDataCatalogEntryGroupIamMember already in data_catalog_quickstart; authoritative binding not needed in smoke
@@ -781,7 +781,7 @@ GoogleBigqueryConnectionIamBinding: iam-adjunct-debt: sibling GoogleBigqueryConn
 GoogleBigqueryConnectionIamPolicy: iam-adjunct-debt: sibling GoogleBigqueryConnectionIamMember already in bigquery_quickstart; authoritative policy not needed in smoke
 
 # BigQuery Analytics Hub + Datapolicy IAM binding/policy — sibling *IamMember
-# already in bigquery_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# already in bigquery_quickstart (iam-adjunct-debt path).
 GoogleBigqueryAnalyticsHubDataExchangeIamBinding: iam-adjunct-debt: sibling GoogleBigqueryAnalyticsHubDataExchangeIamMember already in bigquery_quickstart; authoritative binding not needed in smoke
 GoogleBigqueryAnalyticsHubDataExchangeIamPolicy: iam-adjunct-debt: sibling GoogleBigqueryAnalyticsHubDataExchangeIamMember already in bigquery_quickstart; authoritative policy not needed in smoke
 GoogleBigqueryAnalyticsHubListingIamBinding: iam-adjunct-debt: sibling GoogleBigqueryAnalyticsHubListingIamMember already in bigquery_quickstart; authoritative binding not needed in smoke
@@ -791,7 +791,7 @@ GoogleBigqueryDatapolicyDataPolicyIamBinding: iam-adjunct-debt: sibling GoogleBi
 GoogleBigqueryDatapolicyDataPolicyIamPolicy: iam-adjunct-debt: sibling GoogleBigqueryDatapolicyDataPolicyIamMember already in bigquery_quickstart; authoritative policy not needed in smoke
 
 # Dataplex lake/zone/asset IAM binding/policy — sibling *IamMember already in
-# dataplex_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# dataplex_quickstart (iam-adjunct-debt path).
 GoogleDataplexLakeIamBinding: iam-adjunct-debt: sibling GoogleDataplexLakeIamMember already in dataplex_quickstart; authoritative binding not needed in smoke
 GoogleDataplexLakeIamPolicy: iam-adjunct-debt: sibling GoogleDataplexLakeIamMember already in dataplex_quickstart; authoritative policy not needed in smoke
 GoogleDataplexZoneIamBinding: iam-adjunct-debt: sibling GoogleDataplexZoneIamMember already in dataplex_quickstart; authoritative binding not needed in smoke
@@ -800,7 +800,7 @@ GoogleDataplexAssetIamBinding: iam-adjunct-debt: sibling GoogleDataplexAssetIamM
 GoogleDataplexAssetIamPolicy: iam-adjunct-debt: sibling GoogleDataplexAssetIamMember already in dataplex_quickstart; authoritative policy not needed in smoke
 
 # Dataplex Universal Catalog type IAM binding/policy — sibling *IamMember
-# already in dataplex_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# already in dataplex_quickstart (iam-adjunct-debt path).
 GoogleDataplexEntryGroupIamBinding: iam-adjunct-debt: sibling GoogleDataplexEntryGroupIamMember already in dataplex_quickstart; authoritative binding not needed in smoke
 GoogleDataplexEntryGroupIamPolicy: iam-adjunct-debt: sibling GoogleDataplexEntryGroupIamMember already in dataplex_quickstart; authoritative policy not needed in smoke
 GoogleDataplexEntryTypeIamBinding: iam-adjunct-debt: sibling GoogleDataplexEntryTypeIamMember already in dataplex_quickstart; authoritative binding not needed in smoke
@@ -809,7 +809,7 @@ GoogleDataplexAspectTypeIamBinding: iam-adjunct-debt: sibling GoogleDataplexAspe
 GoogleDataplexAspectTypeIamPolicy: iam-adjunct-debt: sibling GoogleDataplexAspectTypeIamMember already in dataplex_quickstart; authoritative policy not needed in smoke
 
 # Dataplex glossary/datascan/task IAM binding/policy — sibling *IamMember
-# already in dataplex_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# already in dataplex_quickstart (iam-adjunct-debt path).
 GoogleDataplexGlossaryIamBinding: iam-adjunct-debt: sibling GoogleDataplexGlossaryIamMember already in dataplex_quickstart; authoritative binding not needed in smoke
 GoogleDataplexGlossaryIamPolicy: iam-adjunct-debt: sibling GoogleDataplexGlossaryIamMember already in dataplex_quickstart; authoritative policy not needed in smoke
 GoogleDataplexDatascanIamBinding: iam-adjunct-debt: sibling GoogleDataplexDatascanIamMember already in dataplex_quickstart; authoritative binding not needed in smoke
@@ -818,47 +818,47 @@ GoogleDataplexTaskIamBinding: iam-adjunct-debt: sibling GoogleDataplexTaskIamMem
 GoogleDataplexTaskIamPolicy: iam-adjunct-debt: sibling GoogleDataplexTaskIamMember already in dataplex_quickstart; authoritative policy not needed in smoke
 
 # Dataplex data product IAM binding/policy — sibling *IamMember already in
-# dataplex_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# dataplex_quickstart (iam-adjunct-debt path).
 GoogleDataplexDataProductIamBinding: iam-adjunct-debt: sibling GoogleDataplexDataProductIamMember already in dataplex_quickstart; authoritative binding not needed in smoke
 GoogleDataplexDataProductIamPolicy: iam-adjunct-debt: sibling GoogleDataplexDataProductIamMember already in dataplex_quickstart; authoritative policy not needed in smoke
 
 # Pub/Sub subscription IAM binding/policy — sibling *IamMember already in
-# iam_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# iam_quickstart (iam-adjunct-debt path).
 GooglePubsubSubscriptionIamBinding: iam-adjunct-debt: sibling GooglePubsubSubscriptionIamMember already in iam_quickstart; authoritative binding not needed in smoke
 GooglePubsubSubscriptionIamPolicy: iam-adjunct-debt: sibling GooglePubsubSubscriptionIamMember already in iam_quickstart; authoritative policy not needed in smoke
 
 # Artifact Registry repository IAM binding/policy — sibling *IamMember already
-# in cloud_build_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# in cloud_build_quickstart (iam-adjunct-debt path).
 GoogleArtifactRegistryRepositoryIamBinding: iam-adjunct-debt: sibling GoogleArtifactRegistryRepositoryIamMember already in cloud_build_quickstart; authoritative binding not needed in smoke
 GoogleArtifactRegistryRepositoryIamPolicy: iam-adjunct-debt: sibling GoogleArtifactRegistryRepositoryIamMember already in cloud_build_quickstart; authoritative policy not needed in smoke
 
 # Cloud Tasks queue IAM binding/policy — sibling *IamMember already in
-# cloud_tasks_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# cloud_tasks_quickstart (iam-adjunct-debt path).
 GoogleCloudTasksQueueIamBinding: iam-adjunct-debt: sibling GoogleCloudTasksQueueIamMember already in cloud_tasks_quickstart; authoritative binding not needed in smoke
 GoogleCloudTasksQueueIamPolicy: iam-adjunct-debt: sibling GoogleCloudTasksQueueIamMember already in cloud_tasks_quickstart; authoritative policy not needed in smoke
 
 # Cloud Functions (2nd gen) IAM binding/policy — sibling *IamMember already in
-# cloud_functions_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# cloud_functions_quickstart (iam-adjunct-debt path).
 GoogleCloudfunctions2FunctionIamBinding: iam-adjunct-debt: sibling GoogleCloudfunctions2FunctionIamMember already in cloud_functions_quickstart; authoritative binding not needed in smoke
 GoogleCloudfunctions2FunctionIamPolicy: iam-adjunct-debt: sibling GoogleCloudfunctions2FunctionIamMember already in cloud_functions_quickstart; authoritative policy not needed in smoke
 
 # Binary Authorization attestor IAM binding/policy — sibling *IamMember already
-# in vm_compliance_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# in vm_compliance_quickstart (iam-adjunct-debt path).
 GoogleBinaryAuthorizationAttestorIamBinding: iam-adjunct-debt: sibling GoogleBinaryAuthorizationAttestorIamMember already in vm_compliance_quickstart; authoritative binding not needed in smoke
 GoogleBinaryAuthorizationAttestorIamPolicy: iam-adjunct-debt: sibling GoogleBinaryAuthorizationAttestorIamMember already in vm_compliance_quickstart; authoritative policy not needed in smoke
 
 # Private CA pool IAM binding/policy — sibling *IamMember already in
-# compute_lb_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# compute_lb_quickstart (iam-adjunct-debt path).
 GooglePrivatecaCaPoolIamBinding: iam-adjunct-debt: sibling GooglePrivatecaCaPoolIamMember already in compute_lb_quickstart; authoritative binding not needed in smoke
 GooglePrivatecaCaPoolIamPolicy: iam-adjunct-debt: sibling GooglePrivatecaCaPoolIamMember already in compute_lb_quickstart; authoritative policy not needed in smoke
 
 # Cloud Source Repositories IAM binding/policy — sibling *IamMember already in
-# sourcerepo_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# sourcerepo_quickstart (iam-adjunct-debt path).
 GoogleSourcerepoRepositoryIamBinding: iam-adjunct-debt: sibling GoogleSourcerepoRepositoryIamMember already in sourcerepo_quickstart; authoritative binding not needed in smoke
 GoogleSourcerepoRepositoryIamPolicy: iam-adjunct-debt: sibling GoogleSourcerepoRepositoryIamMember already in sourcerepo_quickstart; authoritative policy not needed in smoke
 
 # BigLake Iceberg IAM binding/policy — sibling *IamMember already in
-# biglake_quickstart (iam-adjunct-debt path; AGENTS.md Wave shipping).
+# biglake_quickstart (iam-adjunct-debt path).
 GoogleBiglakeIcebergCatalogIamBinding: iam-adjunct-debt: sibling GoogleBiglakeIcebergCatalogIamMember already in biglake_quickstart; authoritative binding not needed in smoke
 GoogleBiglakeIcebergCatalogIamPolicy: iam-adjunct-debt: sibling GoogleBiglakeIcebergCatalogIamMember already in biglake_quickstart; authoritative policy not needed in smoke
 GoogleBiglakeIcebergNamespaceIamBinding: iam-adjunct-debt: sibling GoogleBiglakeIcebergNamespaceIamMember already in biglake_quickstart; authoritative binding not needed in smoke

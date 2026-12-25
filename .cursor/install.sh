@@ -3,9 +3,8 @@
 #
 # Referenced by .cursor/environment.json ("install"). Cursor runs this once on
 # VM boot and caches the result as a snapshot, so it MUST be idempotent: it can
-# run again on partially cached state. Mirrors the toolchain documented in
-# AGENTS.md "Cursor Cloud specific instructions" (Dart SDK stable +
-# Terraform + the managed OpenTofu).
+# run again on partially cached state. Toolchain: Dart SDK stable, Terraform
+# and the managed OpenTofu.
 set -euo pipefail
 
 # apt steps need root; the default cloud image may run install as a non-root

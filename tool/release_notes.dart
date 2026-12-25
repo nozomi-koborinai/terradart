@@ -671,9 +671,9 @@ String _firstLine(String text) {
 }
 
 const _usage = '''
-Writes the GitHub release body of a version to stdout, in the format of the
-terradart-ship-wave skill. Exits 1, with nothing on stdout, when a required
-section cannot be built. It creates no tag and no release.
+Writes the GitHub release body of a version to stdout. Exits 1, with nothing on
+stdout, when a required section cannot be built. It creates no tag and no
+release.
 
 Usage: dart tool/release_notes.dart <version> [options] > notes.md
 ''';

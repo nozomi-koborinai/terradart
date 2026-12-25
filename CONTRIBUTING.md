@@ -52,7 +52,7 @@ generated code. `tool/format_check.sh --fix` formats exactly the hand-written
 files CI checks (hand-written packages, provider packages' hand-written files,
 `tool/`, and `examples/`).
 
-**Agent skills (optional):** TerraDart maintainer workflows are committed under [`.agents/skills/`](.agents/skills/). Compatible agents discover them automatically. For generic Dart analyze/test workflows you may also install [dart-lang/skills](https://github.com/dart-lang/skills) with Node.js: `npx skills add dart-lang/skills --skill '*' --agent universal --yes`.
+**Agent skills (optional):** For generic Dart analyze/test workflows you may install [dart-lang/skills](https://github.com/dart-lang/skills) with Node.js: `npx skills add dart-lang/skills --skill '*' --agent universal --yes`.
 
 ## PR checklist
 
@@ -63,7 +63,7 @@ Before opening a PR:
 - [ ] `dart tool/migrate_roundtrip_gates.dart --reuse-tf-out`, `dart tool/migrate_fixture_gates.dart` and `dart tool/migrate_moved_gates.dart` pass when you touch `terradart_hcl` or `terradart_migrate` (all three run in `tool/agent_verify.sh` full mode; `UPDATE_GOLDENS=1 dart test test/golden_test.dart` in `packages/terradart_migrate` regenerates the fixture goldens when the output changes on purpose).
 - [ ] `tool/format_check.sh` passes (`--fix` formats the scoped files) — not `dart format .`.
 
-**Wave / new curated factories** (see [`.agents/skills/terradart-ship-wave/`](.agents/skills/terradart-ship-wave/SKILL.md)):
+**Wave / new curated factories:**
 
 - [ ] New or breaking factories have a runnable example (`examples/*_quickstart` or extended existing example).
 - [ ] Breaking API changes include `MIGRATING.md` and updated examples in the same PR.
@@ -100,7 +100,7 @@ These stay hand-edited. The agreement test fails if the lane is missing from the
 - The `cron` and the `workflow_dispatch` choice in `.github/workflows/schema-bump.yml`, when the lane has `bump:`.
 - A coverage-stack generator when `bump.exampleGenerator` is set. `tool/coverage_stack_test.dart` already requires that path to be a key of `kCoverageStacks`.
 - A provider guide under `website/src/content/docs/docs/providers/`, the sidebar in `website/astro.config.mjs`, and `website/src/lib/providers.ts` when the lane has a guide. The coverage sidebar entry is required for every lane.
-- The package name in `README.md`, this file's catalog paragraph, `AGENTS.md`, and `skills/terradart/SKILL.md`.
+- The package name in `README.md`, this file's catalog paragraph, and `skills/terradart/SKILL.md`.
 - `kTerraformOnlyProviders` in `packages/terradart_cli/lib/src/engine.dart` (aliased as `kNotOnOpenTofuRegistry` in `tool/validate_engine.dart`), when the OpenTofu registry does not host the provider. Today the set is `appwrite/appwrite`.
 - `providerPins` in `tool/plugin_cache_key.dart`, plus the path dev dependency in the root `pubspec.yaml`. The constraints are Dart constants on the provider classes, so the list cannot come from `tool/providers.yaml`. `hashicorp/time` is an extra pin because it is not a wrap lane. `tool/plugin_cache_key_test.dart` fails when a yaml `source` has no pin. The cache-key job does not name lanes.
 - `InitProvider` in `packages/terradart_cli/lib/src/init_templates.dart`, when `terradart init` should scaffold that provider. google-beta and time are not in that enum.
