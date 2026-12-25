@@ -17,6 +17,7 @@ extension type const TablesdbColumnType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const TablesdbColumnType.arg(TfArg<String> arg) : this._(arg);
 
+  static const string = TablesdbColumnType._(TfArgLiteral('string'));
   static const varchar = TablesdbColumnType._(TfArgLiteral('varchar'));
   static const text = TablesdbColumnType._(TfArgLiteral('text'));
   static const longtext = TablesdbColumnType._(TfArgLiteral('longtext'));
@@ -36,9 +37,9 @@ extension type const TablesdbColumnType._(TfArg<String> _)
   static const relationship = TablesdbColumnType._(
     TfArgLiteral('relationship'),
   );
-  static const string = TablesdbColumnType._(TfArgLiteral('string'));
 
   static const List<TablesdbColumnType> values = [
+    string,
     varchar,
     text,
     longtext,
@@ -56,7 +57,6 @@ extension type const TablesdbColumnType._(TfArg<String> _)
     line,
     polygon,
     relationship,
-    string,
   ];
 }
 
