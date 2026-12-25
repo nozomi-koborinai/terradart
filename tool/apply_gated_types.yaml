@@ -1,6 +1,7 @@
 # Terraform types a reader cannot apply for free on a plain standalone Google
 # Cloud project. An example may use one only when its README has a
-# `## Before you apply` section (AGENTS.md "Example verification").
+# `## Before you apply` section that says what a reader needs, or pays, to apply
+# it. An example without that section is one anyone can apply.
 # `dart tool/example_synth_gates.dart` checks every example's synth output
 # against this list; tool/example_gating_test.dart checks the list itself.
 #

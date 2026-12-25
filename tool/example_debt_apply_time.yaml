@@ -1,7 +1,8 @@
 # Factories tool/example_debt.yaml lists for a retired apply-time reason: a
 # cost, an entitlement, an organization, a failed apply. Examples are only
-# synthed and validated, so such a reason no longer keeps a factory out of the
-# examples (AGENTS.md "Example verification").
+# synthed and validated, never applied, so such a reason does not keep a factory
+# out of the examples: it goes in one whose README has a `## Before you apply`
+# section.
 #
 # This list only shrinks. tool/example_gating_test.dart fails when an entry of
 # tool/example_debt.yaml has such a reason and is not here, and when a name here

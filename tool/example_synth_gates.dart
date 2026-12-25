@@ -72,10 +72,11 @@ Future<void> runExampleSynthGates(
     if (json == null) continue;
     synthByExample[slug] = json;
     checkReadmeExcerpts(slug, json, errors);
+    final readme = File('examples/$slug/README.md');
     checkExampleGating(
       slug: slug,
       synth: json,
-      readme: File('examples/$slug/README.md').readAsStringSync(),
+      readme: readme.existsSync() ? readme.readAsStringSync() : '',
       gates: gates,
       errors: errors,
     );

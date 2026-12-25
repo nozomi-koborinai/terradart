@@ -97,8 +97,9 @@ void checkExampleGating({
       errors.add(
         'examples/$slug: $type cannot be applied on a plain standalone '
         'project ($pattern: ${gates.types[pattern]}), and the README has no '
-        '`## Before you apply` section. Move it to an example that has one, '
-        'or to a new example with one (AGENTS.md "Example verification")',
+        '`## Before you apply` section. Anyone can apply an example without '
+        'that section, so move the type to an example that has one, or to a '
+        'new example with one',
       );
     }
   }

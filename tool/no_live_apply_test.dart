@@ -11,13 +11,12 @@ import 'package:yaml/yaml.dart';
 
 import 'wrap_lanes.dart';
 
-// AGENTS.md "Example verification": examples are synthed and validated, never
-// applied. The only code that may run `apply` or `destroy` is the user command
+// The only code that may run `apply` or `destroy` is the user command
 // (packages/terradart_cli), and its e2e test applies one local-state Stack
 // without a cloud provider.
 const _policy =
-    'examples are only synthed and validated, never applied to a real project '
-    '(AGENTS.md "Example verification")';
+    'no workflow, tool or script may apply or destroy an example on a real '
+    'cloud project; examples are only synthed and validated';
 
 const _cliE2e = 'packages/terradart_cli/test/e2e_test.dart';
 
@@ -96,15 +95,21 @@ List<String> cliTestViolations(
   required Iterable<String> providerPackages,
 }) {
   final scan = _DartScan.of(source);
-  if (scan.verbs.isEmpty) return const [];
+  final commands = [
+    for (final literal in scan.processText)
+      '$path:${scan.line(literal)}: `${literal.toSource()}`: $_policy',
+  ];
+  if (scan.verbs.isEmpty) return commands;
   if (path != _cliE2e) {
     return [
+      ...commands,
       for (final node in scan.realRuns)
         '$path:${scan.line(node)}: this file runs `apply` or `destroy`, so '
             'pass a fake runner instead of a real process: $_policy',
     ];
   }
   return [
+    ...commands,
     for (final verb in scan.verbs)
       if (!_targetsQa(verb.parent))
         '$path:${scan.line(verb)}: `${verb.toSource()}` must pass '
@@ -359,6 +364,12 @@ $steps''');
     );
     expect(violations(unit, "runTerradartWith(['apply']);"), hasLength(1));
     expect(violations(unit, "runTerradartWith(['validate']);"), isEmpty);
+    for (final path in [unit, _cliE2e]) {
+      expect(
+        violations(path, "Process.run('sh', ['-c', 'tofu apply']);"),
+        hasLength(1),
+      );
+    }
     expect(
       violations(_cliE2e, "terradart(['apply', '--env', 'qa']);"),
       isEmpty,
