@@ -26,6 +26,7 @@ final class GoogleSccFolderSccBigQueryExport extends Resource {
     super.localName, {
     required TfArg<String> bigQueryExportId,
     required TfArg<String> dataset,
+    TfArg<bool>? deletionNotificationsEnabled,
     TfArg<String>? deletionPolicy,
     required TfArg<String> description,
     required TfArg<String> filter,
@@ -39,6 +40,7 @@ final class GoogleSccFolderSccBigQueryExport extends Resource {
          argMap: {
            'big_query_export_id': bigQueryExportId,
            'dataset': dataset,
+           'deletion_notifications_enabled': ?deletionNotificationsEnabled,
            'deletion_policy': ?deletionPolicy,
            'description': description,
            'filter': filter,

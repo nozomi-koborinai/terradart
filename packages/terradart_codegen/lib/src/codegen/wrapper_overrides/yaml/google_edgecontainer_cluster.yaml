@@ -67,6 +67,7 @@ paramOrder:
   - target_version
   - release_channel
   - labels
+  - default_max_pods_per_node
   - deletion_policy
   - project
 
@@ -83,6 +84,7 @@ argMapOrder:
   - target_version
   - release_channel
   - labels
+  - default_max_pods_per_node
   - deletion_policy
   - project
   - control_plane

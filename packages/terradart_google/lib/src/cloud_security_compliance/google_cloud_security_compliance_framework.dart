@@ -160,6 +160,7 @@ final class CloudSecurityComplianceFrameworkStringListValue {
 final class GoogleCloudSecurityComplianceFramework extends Resource {
   GoogleCloudSecurityComplianceFramework(
     super.localName, {
+    @Deprecated('Use `parent` instead.') TfArg<String>? organization,
     TfArg<String>? deletionPolicy,
     TfArg<String>? description,
     TfArg<String>? displayName,
@@ -175,6 +176,7 @@ final class GoogleCloudSecurityComplianceFramework extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
+           'organization': ?organization,
            'deletion_policy': ?deletionPolicy,
            'description': ?description,
            'display_name': ?displayName,

@@ -425,6 +425,7 @@ final class GoogleEdgecontainerCluster extends Resource {
     TfArg<String>? targetVersion,
     EdgecontainerClusterReleaseChannel? releaseChannel,
     TfArg<Map<String, String>>? labels,
+    TfArg<num>? defaultMaxPodsPerNode,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -452,6 +453,7 @@ final class GoogleEdgecontainerCluster extends Resource {
            'target_version': ?targetVersion,
            'release_channel': ?releaseChannel,
            'labels': ?labels,
+           'default_max_pods_per_node': ?defaultMaxPodsPerNode,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (controlPlane != null)

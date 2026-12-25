@@ -16,6 +16,7 @@ curatedDoc: |-
 
 paramOrder:
   - config_id
+  - deletion_notifications_enabled
   - deletion_policy
   - description
   - organization

@@ -55,5 +55,11 @@ paramOrder:
   - total_iops
   - hot_tier_size_gib
   - enable_hot_tier_auto_resize
+  - mode
+  - qos_type
+  - replica_zone
+  - scale_type
+  - type
+  - zone
   - deletion_policy
   - project

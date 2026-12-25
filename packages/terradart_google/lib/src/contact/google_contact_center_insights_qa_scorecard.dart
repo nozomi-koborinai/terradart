@@ -55,6 +55,7 @@ final class GoogleContactCenterInsightsQaScorecard extends Resource {
     TfArg<String>? description,
     ContactCenterInsightsQaScorecardSource? source,
     TfArg<String>? project,
+    TfArg<bool>? isDefault,
     TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
@@ -69,6 +70,7 @@ final class GoogleContactCenterInsightsQaScorecard extends Resource {
            'description': ?description,
            'source': ?source,
            'project': ?project,
+           'is_default': ?isDefault,
            'deletion_policy': ?deletionPolicy,
          },
        );

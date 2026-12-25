@@ -1,6 +1,7 @@
 outputDir: compute
 
 deriveClassDoc: true
+deriveEnums: true
 deriveExactlyOne: true
 deriveOutputGetters: true
 deriveNestedTypes: true
@@ -15,6 +16,15 @@ paramOrder:
   - labels
   - guest_os_features
   - region
+  - access_mode
+  - create_snapshot_before_destroy
+  - create_snapshot_before_destroy_prefix
+  - licenses
+  - physical_block_size_bytes
+  - provisioned_iops
+  - provisioned_throughput
+  - snapshot
+  - source_disk
   - deletion_policy
   - project
   - disk_encryption_key

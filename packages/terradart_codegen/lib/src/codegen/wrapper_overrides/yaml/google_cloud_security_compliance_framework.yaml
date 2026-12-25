@@ -16,6 +16,7 @@ curatedDoc: |-
   /// cannot supply. Do not apply.
 
 paramOrder:
+  - organization
   - deletion_policy
   - description
   - display_name
@@ -23,3 +24,6 @@ paramOrder:
   - location
   - parent
   - cloud_control_details
+
+deprecatedParams:
+  organization: 'Use `parent` instead.'

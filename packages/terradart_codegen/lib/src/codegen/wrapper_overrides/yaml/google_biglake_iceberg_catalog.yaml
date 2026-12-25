@@ -54,5 +54,6 @@ paramOrder:
   - default_location
   - federated_catalog_options
   - restricted_locations_config
+  - description
   - deletion_policy
   - project

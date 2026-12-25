@@ -314,6 +314,7 @@ final class GoogleOracleDatabaseCloudExadataInfrastructure extends Resource {
     TfArg<String>? displayName,
     OracleDatabaseCloudExadataInfrastructureProperties? properties,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? gcpOracleZone,
     OracleDatabaseCloudExadataInfrastructureDeletionPolicy? deletionPolicy,
     TfArg<bool>? deletionProtection,
     TfArg<String>? project,
@@ -330,6 +331,7 @@ final class GoogleOracleDatabaseCloudExadataInfrastructure extends Resource {
            if (properties != null)
              'properties': TfArg.literal(properties.encode()),
            'labels': ?labels,
+           'gcp_oracle_zone': ?gcpOracleZone,
            'deletion_policy': ?deletionPolicy,
            'deletion_protection': ?deletionProtection,
            'project': ?project,

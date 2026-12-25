@@ -70,6 +70,8 @@ final class GoogleBigtableTable extends Resource {
     required TfArg<String> name,
     List<BigtableTableColumnFamily>? columnFamily,
     BigtableTableAutomatedBackupPolicy? automatedBackupPolicy,
+    TfArg<String>? rowKeySchema,
+    TfArg<List<String>>? splitKeys,
     TfArg<String>? deletionPolicy,
     TfArg<String>? deletionProtection,
     TfArg<String>? changeStreamRetention,
@@ -91,6 +93,8 @@ final class GoogleBigtableTable extends Resource {
              'automated_backup_policy': TfArg.literal(
                automatedBackupPolicy.encode(),
              ),
+           'row_key_schema': ?rowKeySchema,
+           'split_keys': ?splitKeys,
            'deletion_policy': ?deletionPolicy,
            'deletion_protection': ?deletionProtection,
            'change_stream_retention': ?changeStreamRetention,

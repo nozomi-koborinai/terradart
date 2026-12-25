@@ -52,5 +52,6 @@ paramOrder:
   - labels
   - desired_state
   - instance_id
+  - enable_deletion_protection
   - deletion_policy
   - project

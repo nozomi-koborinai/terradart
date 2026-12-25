@@ -31,5 +31,6 @@ paramOrder:
   - max_custom_on_demand_retention_days
   - compute_instance_backup_plan_properties
   - disk_backup_plan_properties
+  - labels
   - deletion_policy
   - project

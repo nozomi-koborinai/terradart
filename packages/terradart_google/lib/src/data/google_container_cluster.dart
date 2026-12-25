@@ -16,13 +16,19 @@ final class DataGoogleContainerCluster extends Data {
     super.localName, {
     TfArg<String>? location,
     required TfArg<String> name,
+    TfArg<bool>? skipNodePoolRefresh,
     TfArg<String>? project,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'location': ?location, 'name': name, 'project': ?project},
+         argMap: {
+           'location': ?location,
+           'name': name,
+           'skip_node_pool_refresh': ?skipNodePoolRefresh,
+           'project': ?project,
+         },
        );
 
   static const String tfType = 'google_container_cluster';

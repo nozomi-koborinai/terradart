@@ -185,6 +185,7 @@ export 'src/bigquery/google_bigquery_dataset.dart'
         BigqueryDatasetAccessUserByEmail,
         BigqueryDatasetAccessView,
         BigqueryDatasetDefaultEncryptionConfiguration,
+        BigqueryDatasetDefaultRoundingMode,
         BigqueryDatasetExternalCatalogDatasetOptions,
         BigqueryDatasetExternalDatasetReference,
         BigqueryDatasetReference,

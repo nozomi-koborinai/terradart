@@ -35,6 +35,7 @@ curatedDoc: |-
 
 paramOrder:
   - display_name
+  - labels
   - deletion_policy
   - project
   - default_cluster_config

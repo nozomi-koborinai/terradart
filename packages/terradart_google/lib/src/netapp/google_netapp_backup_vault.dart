@@ -93,6 +93,7 @@ final class GoogleNetappBackupVault extends Resource {
     TfArg<String>? backupRegion,
     NetappBackupVaultType? backupVaultType,
     NetappBackupVaultBackupRetentionPolicy? backupRetentionPolicy,
+    TfArg<String>? kmsConfig,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -112,6 +113,7 @@ final class GoogleNetappBackupVault extends Resource {
              'backup_retention_policy': TfArg.literal(
                backupRetentionPolicy.encode(),
              ),
+           'kms_config': ?kmsConfig,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },

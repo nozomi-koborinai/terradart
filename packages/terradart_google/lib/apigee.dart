@@ -63,7 +63,10 @@ export 'src/apigee/google_apigee_datastore.dart'
 export 'src/apigee/google_apigee_developer.dart'
     show ApigeeDeveloperAttributes, GoogleApigeeDeveloper;
 export 'src/apigee/google_apigee_developer_app.dart'
-    show ApigeeDeveloperAppAttributes, GoogleApigeeDeveloperApp;
+    show
+        ApigeeDeveloperAppAttributes,
+        ApigeeDeveloperAppStatus,
+        GoogleApigeeDeveloperApp;
 export 'src/apigee/google_apigee_dns_zone.dart'
     show ApigeeDnsZonePeeringConfig, GoogleApigeeDnsZone;
 export 'src/apigee/google_apigee_endpoint_attachment.dart'

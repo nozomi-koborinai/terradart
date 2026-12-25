@@ -229,6 +229,7 @@ final class GoogleDiscoveryEngineAssistant extends Resource {
     DiscoveryEngineAssistantGenerationConfig? generationConfig,
     DiscoveryEngineAssistantCustomerPolicy? customerPolicy,
     DiscoveryEngineAssistantWebGroundingType? webGroundingType,
+    TfArg<bool>? defaultWebGroundingToggleOff,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -249,6 +250,7 @@ final class GoogleDiscoveryEngineAssistant extends Resource {
            if (customerPolicy != null)
              'customer_policy': TfArg.literal(customerPolicy.encode()),
            'web_grounding_type': ?webGroundingType,
+           'default_web_grounding_toggle_off': ?defaultWebGroundingToggleOff,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },

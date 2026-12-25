@@ -1100,6 +1100,8 @@ final class GoogleIntegrationConnectorsConnection extends Resource {
     List<IntegrationConnectorsConnectionTrafficShapingConfigs>?
     trafficShapingConfigs,
     TfArg<Map<String, String>>? labels,
+    TfArg<bool>? asyncOperationsEnabled,
+    TfArg<bool>? authOverrideEnabled,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -1141,6 +1143,8 @@ final class GoogleIntegrationConnectorsConnection extends Resource {
                for (final e in trafficShapingConfigs) e.encode(),
              ]),
            'labels': ?labels,
+           'async_operations_enabled': ?asyncOperationsEnabled,
+           'auth_override_enabled': ?authOverrideEnabled,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },

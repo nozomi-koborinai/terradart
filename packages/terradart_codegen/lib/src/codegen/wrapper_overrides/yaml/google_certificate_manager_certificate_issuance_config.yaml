@@ -18,6 +18,7 @@ paramOrder:
   - location
   - labels
   - deletion_policy
+  - project
 
 curatedDoc: |-
   /// Certificate issuance policy for Google-managed Certificate Manager certs.

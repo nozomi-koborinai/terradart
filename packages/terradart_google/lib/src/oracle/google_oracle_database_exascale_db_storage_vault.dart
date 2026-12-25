@@ -3,6 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../oracle/google_oracle_database_cloud_exadata_infrastructure.dart'
+    show GoogleOracleDatabaseCloudExadataInfrastructure;
+
 /// Sensitive field paths for `google_oracle_database_exascale_db_storage_vault`.
 const Set<String> _googleOracleDatabaseExascaleDbStorageVaultSensitive =
     <String>{};
@@ -106,6 +109,9 @@ final class GoogleOracleDatabaseExascaleDbStorageVault extends Resource {
     required TfArg<String> displayName,
     required OracleDatabaseExascaleDbStorageVaultProperties properties,
     TfArg<Map<String, String>>? labels,
+    RefTo<GoogleOracleDatabaseCloudExadataInfrastructure>?
+    exadataInfrastructure,
+    TfArg<String>? gcpOracleZone,
     OracleDatabaseExascaleDbStorageVaultDeletionPolicy? deletionPolicy,
     TfArg<bool>? deletionProtection,
     TfArg<String>? project,
@@ -121,6 +127,8 @@ final class GoogleOracleDatabaseExascaleDbStorageVault extends Resource {
            'display_name': displayName,
            'properties': TfArg.literal(properties.encode()),
            'labels': ?labels,
+           'exadata_infrastructure': ?exadataInfrastructure?.encodeAs('name'),
+           'gcp_oracle_zone': ?gcpOracleZone,
            'deletion_policy': ?deletionPolicy,
            'deletion_protection': ?deletionProtection,
            'project': ?project,

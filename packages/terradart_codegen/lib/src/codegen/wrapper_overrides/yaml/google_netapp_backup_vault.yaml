@@ -33,5 +33,6 @@ paramOrder:
   - backup_region
   - backup_vault_type
   - backup_retention_policy
+  - kms_config
   - deletion_policy
   - project

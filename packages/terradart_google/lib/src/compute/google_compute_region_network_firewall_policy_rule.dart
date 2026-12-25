@@ -305,6 +305,10 @@ final class GoogleComputeRegionNetworkFirewallPolicyRule extends Resource {
     TfArg<bool>? disabled,
     TfArg<bool>? enableLogging,
     TfArg<List<String>>? targetServiceAccounts,
+    TfArg<String>? securityProfileGroup,
+    TfArg<List<String>>? targetForwardingRules,
+    ComputeRegionNetworkFirewallPolicyRuleTargetType? targetType,
+    TfArg<bool>? tlsInspect,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     List<ComputeRegionNetworkFirewallPolicyRuleTargetSecureTags>?
@@ -327,6 +331,10 @@ final class GoogleComputeRegionNetworkFirewallPolicyRule extends Resource {
            'disabled': ?disabled,
            'enable_logging': ?enableLogging,
            'target_service_accounts': ?targetServiceAccounts,
+           'security_profile_group': ?securityProfileGroup,
+           'target_forwarding_rules': ?targetForwardingRules,
+           'target_type': ?targetType,
+           'tls_inspect': ?tlsInspect,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
            if (targetSecureTags != null)

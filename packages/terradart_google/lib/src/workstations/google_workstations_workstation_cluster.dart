@@ -82,6 +82,8 @@ final class GoogleWorkstationsWorkstationCluster extends Resource {
     TfArg<Map<String, String>>? tags,
     WorkstationsWorkstationClusterDomainConfig? domainConfig,
     WorkstationsWorkstationClusterPrivateClusterConfig? privateClusterConfig,
+    TfArg<String>? workstationAuthorizationUrl,
+    TfArg<String>? workstationLaunchUrl,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -105,6 +107,8 @@ final class GoogleWorkstationsWorkstationCluster extends Resource {
              'private_cluster_config': TfArg.literal(
                privateClusterConfig.encode(),
              ),
+           'workstation_authorization_url': ?workstationAuthorizationUrl,
+           'workstation_launch_url': ?workstationLaunchUrl,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },

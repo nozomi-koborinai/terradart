@@ -104,6 +104,7 @@ paramOrder:
   - invoker_iam_disabled
   - iap_enabled
   - deletion_protection
+  - ssh_enabled
   - deletion_policy
   - project
   - tags

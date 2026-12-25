@@ -34,5 +34,6 @@ paramOrder:
   - tls_feature_profile
   - custom_tls_features
   - exclude_public_ca_set
+  - certificate_issuance_mode
   - deletion_policy
   - project

@@ -10,6 +10,8 @@ paramOrder:
   - role
   - member
   - condition
+  - location
+  - project
 
 curatedDoc: |-
   /// Additive IAM member on a [GooglePrivatecaCaPool] (Certificate Authority Service).

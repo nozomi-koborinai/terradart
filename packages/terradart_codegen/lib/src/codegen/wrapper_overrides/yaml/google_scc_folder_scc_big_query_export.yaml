@@ -15,6 +15,7 @@ curatedDoc: |-
 paramOrder:
   - big_query_export_id
   - dataset
+  - deletion_notifications_enabled
   - deletion_policy
   - description
   - filter

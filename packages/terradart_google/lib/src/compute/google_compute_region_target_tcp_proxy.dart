@@ -8,6 +8,33 @@ import '../compute/google_compute_region_backend_service.dart'
 /// Sensitive field paths for `google_compute_region_target_tcp_proxy`.
 const Set<String> _googleComputeRegionTargetTcpProxySensitive = <String>{};
 
+/// Compute Region Target Tcp Proxy Load Balancing enum for `load_balancing_scheme`.
+extension type const ComputeRegionTargetTcpProxyLoadBalancingScheme._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  ComputeRegionTargetTcpProxyLoadBalancingScheme.variable(String name)
+    : this._(TfArg.variable(name));
+  ComputeRegionTargetTcpProxyLoadBalancingScheme.expression(String template)
+    : this._(TfArg.expression(template));
+  const ComputeRegionTargetTcpProxyLoadBalancingScheme.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const externalManaged =
+      ComputeRegionTargetTcpProxyLoadBalancingScheme._(
+        TfArgLiteral('EXTERNAL_MANAGED'),
+      );
+  static const internalManaged =
+      ComputeRegionTargetTcpProxyLoadBalancingScheme._(
+        TfArgLiteral('INTERNAL_MANAGED'),
+      );
+
+  static const List<ComputeRegionTargetTcpProxyLoadBalancingScheme> values = [
+    externalManaged,
+    internalManaged,
+  ];
+}
+
 extension type const RegionTargetTcpProxyProxyHeader._(TfArg<String> _)
     implements TfArg<String> {
   RegionTargetTcpProxyProxyHeader.variable(String name)
@@ -35,6 +62,7 @@ final class GoogleComputeRegionTargetTcpProxy extends Resource {
     RefTo<GoogleComputeRegionBackendService>? backendService,
     TfArg<String>? description,
     required TfArg<String> name,
+    ComputeRegionTargetTcpProxyLoadBalancingScheme? loadBalancingScheme,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     TfArg<bool>? proxyBind,
@@ -50,6 +78,7 @@ final class GoogleComputeRegionTargetTcpProxy extends Resource {
            'backend_service': ?backendService?.encodeAs('self_link'),
            'description': ?description,
            'name': name,
+           'load_balancing_scheme': ?loadBalancingScheme,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
            'proxy_bind': ?proxyBind,

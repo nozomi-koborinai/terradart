@@ -10,6 +10,7 @@ paramOrder:
   - description
   - labels
   - deletion_policy
+  - project
 
 curatedDoc: |-
   /// Certificate map — a hostname → certificate routing table consumed by

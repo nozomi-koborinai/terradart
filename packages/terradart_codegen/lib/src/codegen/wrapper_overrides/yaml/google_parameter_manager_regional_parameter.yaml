@@ -14,5 +14,6 @@ paramOrder:
   - format
   - kms_key
   - labels
+  - tags
   - deletion_policy
   - project

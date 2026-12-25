@@ -10,6 +10,7 @@ paramOrder:
   - name
   - description
   - region
+  - name_prefix
   - deletion_policy
   - project
   - private_key_wo

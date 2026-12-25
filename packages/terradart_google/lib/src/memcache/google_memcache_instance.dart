@@ -170,7 +170,10 @@ final class GoogleMemcacheInstance extends Resource {
     TfArg<Map<String, String>>? labels,
     TfArg<bool>? deletionProtection,
     MemcacheInstanceMemcacheParameters? memcacheParameters,
+    TfArg<List<String>>? reservedIpRangeId,
+    TfArg<List<String>>? zones,
     TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -193,7 +196,10 @@ final class GoogleMemcacheInstance extends Resource {
            'deletion_protection': ?deletionProtection,
            if (memcacheParameters != null)
              'memcache_parameters': TfArg.literal(memcacheParameters.encode()),
+           'reserved_ip_range_id': ?reservedIpRangeId,
+           'zones': ?zones,
            'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

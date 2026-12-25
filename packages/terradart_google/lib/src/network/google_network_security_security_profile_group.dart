@@ -35,6 +35,7 @@ final class GoogleNetworkSecuritySecurityProfileGroup extends Resource {
     TfArg<String>? customInterceptProfile,
     TfArg<String>? customMirroringProfile,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? wildfireAnalysisProfile,
     TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
@@ -52,6 +53,7 @@ final class GoogleNetworkSecuritySecurityProfileGroup extends Resource {
            'custom_intercept_profile': ?customInterceptProfile,
            'custom_mirroring_profile': ?customMirroringProfile,
            'labels': ?labels,
+           'wildfire_analysis_profile': ?wildfireAnalysisProfile,
            'deletion_policy': ?deletionPolicy,
          },
        );

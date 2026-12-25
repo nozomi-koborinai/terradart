@@ -13,5 +13,6 @@ paramOrder:
   - system
   - type_aliases
   - required_aspects
+  - labels
   - deletion_policy
   - project

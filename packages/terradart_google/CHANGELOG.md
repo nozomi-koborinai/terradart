@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- 397 inputs that no constructor took are optional arguments, on 288 resources and one data source. The Terraform JSON of an existing Stack does not change.
+  - 208 of them are `deletionPolicy`.
+  - The other 189 follow the types of the package: an enum where the provider or the Google API lists the values (`accessMode` on `GoogleComputeDisk`), a `RefTo` where the input names another resource (`customerManagedKey` on `GoogleRedisInstance` takes a `GoogleKmsCryptoKey`), and `TfArg` otherwise.
+  - `organization` on `GoogleCloudSecurityComplianceCloudControl`, `GoogleCloudSecurityComplianceFramework` and `GoogleCloudSecurityComplianceFrameworkDeployment` is deprecated upstream and carries `@Deprecated`. Use `parent`.
+
 ## 0.39.0 - 2026-12-24
 
 - No API changes and no provider pin moves (`hashicorp/google` 8.12.0). The generated files are reordered and carry no `// ignore:` comments.

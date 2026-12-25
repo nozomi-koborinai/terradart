@@ -17,6 +17,7 @@ paramOrder:
   - performance_data
   - signed_uri_destination
   - labels
+  - show_hidden
   - deletion_policy
   - project
 

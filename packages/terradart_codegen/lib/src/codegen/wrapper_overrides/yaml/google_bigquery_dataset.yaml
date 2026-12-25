@@ -1,6 +1,7 @@
 outputDir: bigquery
 
 deriveClassDoc: true
+deriveEnums: true
 deriveExactlyOne: true
 deriveOutputGetters: true
 deriveNestedTypes: true
@@ -68,6 +69,7 @@ paramOrder:
   - default_encryption_configuration
   - external_dataset_reference
   - external_catalog_dataset_options
+  - default_rounding_mode
   - deletion_policy
   - project
 

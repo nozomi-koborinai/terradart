@@ -53,6 +53,7 @@ paramOrder:
   - include_newly_created_buckets
   - description
   - link_dataset
+  - organization_number
   - deletion_policy
   - project
   - activity_data_retention_period_days
@@ -69,6 +70,7 @@ argMapOrder:
   - include_newly_created_buckets
   - description
   - link_dataset
+  - organization_number
   - deletion_policy
   - project
   - source

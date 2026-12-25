@@ -198,6 +198,8 @@ final class GoogleNetworkServicesGateway extends Resource {
     NetworkServicesGatewayEnvoyHeaders? envoyHeaders,
     TfArg<Map<String, String>>? labels,
     TfArg<bool>? deleteSwgAutogenRouterOnDestroy,
+    TfArg<List<String>>? addresses,
+    TfArg<bool>? allowGlobalAccess,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -224,6 +226,8 @@ final class GoogleNetworkServicesGateway extends Resource {
            'labels': ?labels,
            'delete_swg_autogen_router_on_destroy':
                ?deleteSwgAutogenRouterOnDestroy,
+           'addresses': ?addresses,
+           'allow_global_access': ?allowGlobalAccess,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },

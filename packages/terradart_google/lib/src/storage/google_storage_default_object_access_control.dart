@@ -69,6 +69,7 @@ final class GoogleStorageDefaultObjectAccessControl extends Resource {
     required RefTo<GoogleStorageBucket> bucket,
     required TfArg<String> entity,
     required StorageDefaultObjectAccessControlRole role,
+    TfArg<String>? object,
     TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
@@ -80,6 +81,7 @@ final class GoogleStorageDefaultObjectAccessControl extends Resource {
            'bucket': bucket.encodeAs('name'),
            'entity': entity,
            'role': role,
+           'object': ?object,
            'deletion_policy': ?deletionPolicy,
          },
        );

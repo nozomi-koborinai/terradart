@@ -8,6 +8,28 @@ import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
 /// Sensitive field paths for `google_bigquery_dataset`.
 const Set<String> _googleBigqueryDatasetSensitive = <String>{};
 
+/// Bigquery Dataset Default Rounding enum for `default_rounding_mode`.
+extension type const BigqueryDatasetDefaultRoundingMode._(TfArg<String> _)
+    implements TfArg<String> {
+  BigqueryDatasetDefaultRoundingMode.variable(String name)
+    : this._(TfArg.variable(name));
+  BigqueryDatasetDefaultRoundingMode.expression(String template)
+    : this._(TfArg.expression(template));
+  const BigqueryDatasetDefaultRoundingMode.arg(TfArg<String> arg) : this._(arg);
+
+  static const roundHalfAwayFromZero = BigqueryDatasetDefaultRoundingMode._(
+    TfArgLiteral('ROUND_HALF_AWAY_FROM_ZERO'),
+  );
+  static const roundHalfEven = BigqueryDatasetDefaultRoundingMode._(
+    TfArgLiteral('ROUND_HALF_EVEN'),
+  );
+
+  static const List<BigqueryDatasetDefaultRoundingMode> values = [
+    roundHalfAwayFromZero,
+    roundHalfEven,
+  ];
+}
+
 // ===========================================================================
 // Enums
 // ===========================================================================
@@ -551,6 +573,7 @@ final class GoogleBigqueryDataset extends Resource {
     defaultEncryptionConfiguration,
     BigqueryDatasetExternalDatasetReference? externalDatasetReference,
     BigqueryDatasetExternalCatalogDatasetOptions? externalCatalogDatasetOptions,
+    BigqueryDatasetDefaultRoundingMode? defaultRoundingMode,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -587,6 +610,7 @@ final class GoogleBigqueryDataset extends Resource {
              'external_catalog_dataset_options': TfArg.literal(
                externalCatalogDatasetOptions.encode(),
              ),
+           'default_rounding_mode': ?defaultRoundingMode,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },

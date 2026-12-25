@@ -1182,6 +1182,7 @@ final class GoogleAgenticApplicationsAnalystAgentPersona extends Resource {
     externalDataSources,
     List<AgenticApplicationsAnalystAgentPersonaMcpDataSources>? mcpDataSources,
     AgenticApplicationsAnalystAgentPersonaWebSearchConfig? webSearchConfig,
+    AgenticApplicationsAnalystAgentPersonaMathRenderingMode? mathRenderingMode,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -1223,6 +1224,7 @@ final class GoogleAgenticApplicationsAnalystAgentPersona extends Resource {
              ]),
            if (webSearchConfig != null)
              'web_search_config': TfArg.literal(webSearchConfig.encode()),
+           'math_rendering_mode': ?mathRenderingMode,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },

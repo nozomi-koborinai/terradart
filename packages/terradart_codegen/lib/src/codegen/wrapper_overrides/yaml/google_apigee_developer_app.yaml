@@ -1,4 +1,10 @@
 outputDir: apigee
+
+enumValues:
+  status:
+    - approved
+    - revoked
+
 deriveClassDoc: true
 deriveExactlyOne: true
 deriveOutputGetters: true
@@ -28,4 +34,6 @@ paramOrder:
   - consumer_key
   - consumer_secret
   - attributes
+  - app_family
+  - status
   - deletion_policy

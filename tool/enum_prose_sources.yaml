@@ -79,6 +79,9 @@ google:
   google_apigee_datastore.target_type:
     values: [gcs, bigquery]
     source: no-enum
+  google_apigee_developer_app.status:
+    values: [approved, revoked]
+    source: no-enum
   google_apigee_env_references.resource_type:
     values: [KeyStore, TrustStore]
     source: no-enum

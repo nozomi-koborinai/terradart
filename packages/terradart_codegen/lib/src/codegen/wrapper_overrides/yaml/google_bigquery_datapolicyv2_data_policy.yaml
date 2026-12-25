@@ -128,5 +128,6 @@ paramOrder:
   - grantees
   - data_masking_policy
   - data_governance_tag
+  - etag
   - deletion_policy
   - project

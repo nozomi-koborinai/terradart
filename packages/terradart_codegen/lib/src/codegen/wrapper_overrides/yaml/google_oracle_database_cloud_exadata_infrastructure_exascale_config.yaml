@@ -25,5 +25,6 @@ paramOrder:
   - cloud_exadata_infrastructure
   - location
   - total_storage_size_gb
+  - total_vm_storage_size_gb
   - deletion_policy
   - project

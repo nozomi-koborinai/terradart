@@ -29,5 +29,6 @@ paramOrder:
   - max_pods_constraint
   - management
   - annotations
+  - azure_availability_zone
   - deletion_policy
   - project

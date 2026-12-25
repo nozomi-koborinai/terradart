@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The `google` manifest covers the 397 inputs that `terradart_google` now takes, so a `google` resource that sets one of them, such as `deletion_policy`, is migrated to Dart instead of staying in Terraform.
+
 ## 0.39.0 - 2026-12-24
 
 - The `aws`, `azure`, `cloudflare` and `appwrite` manifests cover `hashicorp/aws` 6.75.0, `hashicorp/azurerm` 5.16.0, `cloudflare/cloudflare` 5.30.0 and `appwrite/appwrite` 2.9.0, including the optional `id` of 27 data sources.

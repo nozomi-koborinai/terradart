@@ -4,6 +4,12 @@ All notable changes to terradart are documented here. The format follows [Keep a
 
 Per-package changelogs live alongside each package and are the system of record for `terradart_core`, `terradart_codegen`, `terradart_google`, and `terradart_migrate` — this top-level file summarises cross-cutting milestones.
 
+## [Unreleased]
+
+### Added
+
+- **397 Google inputs that no constructor took** (`terradart_google`), on 288 resources and one data source. 208 of them are `deletionPolicy`, for example on `GooglePubsubTopic`, `GoogleStorageBucket` and `GoogleSqlDatabaseInstance`. The other 189 include `customerManagedKey` and `redisConfigs` on `GoogleRedisInstance`, `sourceDisk` and `provisionedIops` on `GoogleComputeDisk`, and `labels` on Dataplex types. Every argument is optional, so existing code compiles unchanged and the Terraform JSON stays the same.
+
 ## [0.39.0] - 2026-12-24
 
 Lockstep release across the twelve packages. Four provider packages follow their latest upstream schemas, 27 data sources take the lookup `id` they were missing, and the OpenTofu that `terradart` downloads moves to 1.13.13.

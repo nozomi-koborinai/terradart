@@ -40,5 +40,6 @@ paramOrder:
   - wire_format
   - description
   - labels
+  - forward_attributes
   - deletion_policy
   - project

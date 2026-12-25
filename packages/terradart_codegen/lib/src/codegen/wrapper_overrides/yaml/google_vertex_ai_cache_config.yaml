@@ -6,4 +6,5 @@ deriveOutputGetters: true
 
 paramOrder:
   - disable_cache
+  - region
   - project

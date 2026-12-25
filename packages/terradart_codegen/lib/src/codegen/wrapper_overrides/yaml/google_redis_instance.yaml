@@ -22,7 +22,15 @@ paramOrder:
   - deletion_protection
   - maintenance_policy
   - persistence_config
+  - alternative_location_id
+  - customer_managed_key
+  - location_id
+  - maintenance_version
+  - redis_configs
+  - reserved_ip_range
+  - secondary_ip_range
   - deletion_policy
+  - project
 
 dartTypeOverrides:
   tier: RedisInstanceTier

@@ -733,6 +733,7 @@ final class GoogleCloudSecurityComplianceCloudControl extends Resource {
     super.localName, {
     TfArg<List<String>>? categories,
     required TfArg<String> cloudControlId,
+    @Deprecated('Use `parent` instead.') TfArg<String>? organization,
     TfArg<String>? deletionPolicy,
     TfArg<String>? description,
     TfArg<String>? displayName,
@@ -753,6 +754,7 @@ final class GoogleCloudSecurityComplianceCloudControl extends Resource {
          argMap: {
            'categories': ?categories,
            'cloud_control_id': cloudControlId,
+           'organization': ?organization,
            'deletion_policy': ?deletionPolicy,
            'description': ?description,
            'display_name': ?displayName,

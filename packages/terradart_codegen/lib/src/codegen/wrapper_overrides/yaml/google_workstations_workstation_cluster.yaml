@@ -44,5 +44,7 @@ paramOrder:
   - tags
   - domain_config
   - private_cluster_config
+  - workstation_authorization_url
+  - workstation_launch_url
   - deletion_policy
   - project

@@ -32,6 +32,8 @@ paramOrder:
   - name
   - column_family
   - automated_backup_policy
+  - row_key_schema
+  - split_keys
   - deletion_policy
   - deletion_protection
   - change_stream_retention

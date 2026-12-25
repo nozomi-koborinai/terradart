@@ -20,6 +20,7 @@ final class GoogleParameterManagerRegionalParameterVersion extends Resource {
     required TfArg<String> parameterVersionId,
     required Sensitive<String> parameterData,
     TfArg<bool>? disabled,
+    TfArg<String>? dataCrc32c,
     TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
@@ -32,6 +33,7 @@ final class GoogleParameterManagerRegionalParameterVersion extends Resource {
            'parameter_version_id': parameterVersionId,
            'parameter_data': parameterData,
            'disabled': ?disabled,
+           'data_crc32c': ?dataCrc32c,
            'deletion_policy': ?deletionPolicy,
          },
        );

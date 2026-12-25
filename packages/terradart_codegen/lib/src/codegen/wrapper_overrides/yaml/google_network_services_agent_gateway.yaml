@@ -45,6 +45,7 @@ paramOrder:
   - registries
   - network_config
   - labels
+  - agent_connectivity_template
   - deletion_policy
   - project
 
@@ -56,6 +57,7 @@ argMapOrder:
   - registries
   - network_config
   - labels
+  - agent_connectivity_template
   - deletion_policy
   - project
   - deployment

@@ -28,6 +28,7 @@ paramOrder:
   - enable_proxy_protocol
   - name
   - nat_subnets
+  - nat_ips_per_endpoint
   - deletion_policy
   - project
   - propagated_connection_limit

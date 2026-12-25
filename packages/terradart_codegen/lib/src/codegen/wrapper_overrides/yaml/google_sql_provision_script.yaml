@@ -14,6 +14,8 @@ curatedDoc: |-
 
 paramOrder:
   - database
+  - password_secret_version
+  - user
   - deletion_policy
   - description
   - instance

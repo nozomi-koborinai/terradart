@@ -19,6 +19,7 @@ curatedDoc: |-
 paramOrder:
   - categories
   - cloud_control_id
+  - organization
   - deletion_policy
   - description
   - display_name
@@ -30,3 +31,6 @@ paramOrder:
   - supported_cloud_providers
   - parameter_spec
   - rules
+
+deprecatedParams:
+  organization: 'Use `parent` instead.'

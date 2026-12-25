@@ -15,6 +15,7 @@ paramOrder:
   - passthrough_extensions
   - predefined_values
   - deletion_policy
+  - project
 
 curatedDoc: |-
   /// Certificate Authority Service (CAS) certificate template — reusable X.509

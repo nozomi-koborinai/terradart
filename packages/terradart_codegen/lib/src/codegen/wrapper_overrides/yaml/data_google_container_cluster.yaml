@@ -11,4 +11,5 @@ curatedDoc: |-
 paramOrder:
   - location
   - name
+  - skip_node_pool_refresh
   - project

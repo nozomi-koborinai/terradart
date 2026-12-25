@@ -16,6 +16,7 @@ curatedDoc: |-
   /// cannot supply. Do not apply.
 
 paramOrder:
+  - organization
   - deletion_policy
   - description
   - framework_deployment_id
@@ -24,3 +25,6 @@ paramOrder:
   - cloud_control_metadata
   - framework
   - target_resource_config
+
+deprecatedParams:
+  organization: 'Use `parent` instead.'

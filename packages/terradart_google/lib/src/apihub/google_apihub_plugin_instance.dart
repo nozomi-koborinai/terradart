@@ -332,6 +332,7 @@ final class GoogleApihubPluginInstance extends Resource {
     TfArg<bool>? disable,
     ApihubPluginInstanceAuthConfig? authConfig,
     List<ApihubPluginInstanceActions>? actions,
+    TfArg<String>? sourceProjectId,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -350,6 +351,7 @@ final class GoogleApihubPluginInstance extends Resource {
              'auth_config': TfArg.literal(authConfig.encode()),
            if (actions != null)
              'actions': TfArg.literal([for (final e in actions) e.encode()]),
+           'source_project_id': ?sourceProjectId,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },

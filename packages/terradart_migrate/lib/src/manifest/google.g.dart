@@ -2834,6 +2834,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           helper: 'AgenticApplicationsAnalystAgentPersonaWebSearchConfig',
         ),
         MigrateSlot(
+          tfName: 'math_rendering_mode',
+          dartName: 'mathRenderingMode',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'AgenticApplicationsAnalystAgentPersonaMathRenderingMode',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -4186,6 +4193,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'database_roles',
+          dartName: 'databaseRoles',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -4305,6 +4319,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'labels',
+          dartName: 'labels',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'Map<String, String>',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -5152,6 +5173,20 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           helper: 'ApigeeDeveloperAppAttributes',
         ),
         MigrateSlot(
+          tfName: 'app_family',
+          dartName: 'appFamily',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'status',
+          dartName: 'status',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'ApigeeDeveloperAppStatus',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -5656,6 +5691,27 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           required: false,
           wrapped: false,
           helper: 'ApigeeEnvironmentClientIpResolutionConfig',
+        ),
+        MigrateSlot(
+          tfName: 'api_proxy_type',
+          dartName: 'apiProxyType',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'ApigeeEnvironmentApiProxyType',
+        ),
+        MigrateSlot(
+          tfName: 'deployment_type',
+          dartName: 'deploymentType',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'ApigeeEnvironmentDeploymentType',
+        ),
+        MigrateSlot(
+          tfName: 'type',
+          dartName: 'type',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'ApigeeEnvironmentType',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -8507,6 +8563,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           repeated: true,
           wrapped: false,
           helper: 'ApihubPluginInstanceActions',
+        ),
+        MigrateSlot(
+          tfName: 'source_project_id',
+          dartName: 'sourceProjectId',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -11559,6 +11622,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           helper: 'ArtifactRegistryRepositoryPlatformLogsConfig',
         ),
         MigrateSlot(
+          tfName: 'disallow_unspecified_mode',
+          dartName: 'disallowUnspecifiedMode',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -13117,6 +13187,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           helper: 'BackupDrBackupPlanDiskBackupPlanProperties',
         ),
         MigrateSlot(
+          tfName: 'labels',
+          dartName: 'labels',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'Map<String, String>',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -13696,6 +13773,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'ignore_inactive_datasources',
           dartName: 'ignoreInactiveDatasources',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'force_update_access_restriction',
+          dartName: 'forceUpdateAccessRestriction',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'bool',
@@ -16861,6 +16945,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           required: false,
           wrapped: false,
           helper: 'BiglakeIcebergCatalogRestrictedLocationsConfig',
+        ),
+        MigrateSlot(
+          tfName: 'description',
+          dartName: 'description',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -20623,6 +20714,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           helper: 'BigqueryDatapolicyv2DataPolicyDataGovernanceTag',
         ),
         MigrateSlot(
+          tfName: 'etag',
+          dartName: 'etag',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -21092,6 +21190,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           required: false,
           wrapped: false,
           helper: 'BigqueryDatasetExternalCatalogDatasetOptions',
+        ),
+        MigrateSlot(
+          tfName: 'default_rounding_mode',
+          dartName: 'defaultRoundingMode',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'BigqueryDatasetDefaultRoundingMode',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -21938,6 +22043,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           helper: 'BigqueryReservationSchedulingPolicy',
         ),
         MigrateSlot(
+          tfName: 'labels',
+          dartName: 'labels',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'Map<String, String>',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -22061,6 +22173,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'location',
           dartName: 'location',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'principal',
+          dartName: 'principal',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
@@ -24729,6 +24848,20 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           helper: 'BigtableTableAutomatedBackupPolicy',
         ),
         MigrateSlot(
+          tfName: 'row_key_schema',
+          dartName: 'rowKeySchema',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'split_keys',
+          dartName: 'splitKeys',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -26152,6 +26285,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           required: false,
           dartType: 'String',
         ),
+        MigrateSlot(
+          tfName: 'project',
+          dartName: 'project',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
       ],
       getters: <MigrateGetter>[
         MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
@@ -26248,6 +26388,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'project',
+          dartName: 'project',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
@@ -26579,8 +26726,22 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'Map<String, String>',
         ),
         MigrateSlot(
+          tfName: 'type',
+          dartName: 'type',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'CertificateManagerDnsAuthorizationType',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'project',
+          dartName: 'project',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
@@ -26770,6 +26931,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'project',
+          dartName: 'project',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
@@ -29705,6 +29873,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'parallel_instance',
+          dartName: 'parallelInstance',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -34802,6 +34977,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'bool',
         ),
         MigrateSlot(
+          tfName: 'ssh_enabled',
+          dartName: 'sshEnabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -36357,6 +36539,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'organization',
+          dartName: 'organization',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -36531,6 +36720,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
       kind: CatalogKind.resource,
       slots: <MigrateSlot>[
         MigrateSlot(
+          tfName: 'organization',
+          dartName: 'organization',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -36650,6 +36846,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
       barrel: 'cloud_security_compliance',
       kind: CatalogKind.resource,
       slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'organization',
+          dartName: 'organization',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
         MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
@@ -41657,6 +41860,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'kernel_name',
+          dartName: 'kernelName',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -44805,6 +45015,97 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           helper: 'ComputeDiskGuestOsFeature',
         ),
         MigrateSlot(
+          tfName: 'access_mode',
+          dartName: 'accessMode',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'ComputeDiskAccessMode',
+        ),
+        MigrateSlot(
+          tfName: 'architecture',
+          dartName: 'architecture',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'ComputeDiskArchitecture',
+        ),
+        MigrateSlot(
+          tfName: 'create_snapshot_before_destroy',
+          dartName: 'createSnapshotBeforeDestroy',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'create_snapshot_before_destroy_prefix',
+          dartName: 'createSnapshotBeforeDestroyPrefix',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'enable_confidential_compute',
+          dartName: 'enableConfidentialCompute',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'licenses',
+          dartName: 'licenses',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
+          tfName: 'physical_block_size_bytes',
+          dartName: 'physicalBlockSizeBytes',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'num',
+        ),
+        MigrateSlot(
+          tfName: 'provisioned_iops',
+          dartName: 'provisionedIops',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'num',
+        ),
+        MigrateSlot(
+          tfName: 'provisioned_throughput',
+          dartName: 'provisionedThroughput',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'num',
+        ),
+        MigrateSlot(
+          tfName: 'source_disk',
+          dartName: 'sourceDisk',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'source_instant_snapshot',
+          dartName: 'sourceInstantSnapshot',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'source_storage_object',
+          dartName: 'sourceStorageObject',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'storage_pool',
+          dartName: 'storagePool',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -47510,6 +47811,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'ip_addresses',
+          dartName: 'ipAddresses',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -53442,6 +53750,22 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'Map<String, String>',
         ),
         MigrateSlot(
+          tfName: 'ipsec_internal_addresses',
+          dartName: 'ipsecInternalAddresses',
+          kind: MigrateSlotKind.reference,
+          required: false,
+          repeated: true,
+          dartType: 'GoogleComputeAddress',
+          attribute: 'self_link',
+        ),
+        MigrateSlot(
+          tfName: 'subnet_length',
+          dartName: 'subnetLength',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'num',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -54788,6 +55112,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'zone',
           dartName: 'zone',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'ipv6_address',
+          dartName: 'ipv6Address',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
@@ -57856,6 +58187,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           helper: 'ComputeRegionBackendServiceParams',
         ),
         MigrateSlot(
+          tfName: 'service_lb_policy',
+          dartName: 'serviceLbPolicy',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -58524,6 +58862,70 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'region',
           dartName: 'region',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'access_mode',
+          dartName: 'accessMode',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'ComputeRegionDiskAccessMode',
+        ),
+        MigrateSlot(
+          tfName: 'create_snapshot_before_destroy',
+          dartName: 'createSnapshotBeforeDestroy',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'create_snapshot_before_destroy_prefix',
+          dartName: 'createSnapshotBeforeDestroyPrefix',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'licenses',
+          dartName: 'licenses',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
+          tfName: 'physical_block_size_bytes',
+          dartName: 'physicalBlockSizeBytes',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'num',
+        ),
+        MigrateSlot(
+          tfName: 'provisioned_iops',
+          dartName: 'provisionedIops',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'num',
+        ),
+        MigrateSlot(
+          tfName: 'provisioned_throughput',
+          dartName: 'provisionedThroughput',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'num',
+        ),
+        MigrateSlot(
+          tfName: 'snapshot',
+          dartName: 'snapshot',
+          kind: MigrateSlotKind.reference,
+          required: false,
+          dartType: 'GoogleComputeSnapshot',
+          attribute: 'self_link',
+        ),
+        MigrateSlot(
+          tfName: 'source_disk',
+          dartName: 'sourceDisk',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
@@ -61987,6 +62389,34 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'List<String>',
         ),
         MigrateSlot(
+          tfName: 'security_profile_group',
+          dartName: 'securityProfileGroup',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'target_forwarding_rules',
+          dartName: 'targetForwardingRules',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
+          tfName: 'target_type',
+          dartName: 'targetType',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'ComputeRegionNetworkFirewallPolicyRuleTargetType',
+        ),
+        MigrateSlot(
+          tfName: 'tls_inspect',
+          dartName: 'tlsInspect',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -62833,6 +63263,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'name_prefix',
+          dartName: 'namePrefix',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -63049,6 +63486,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           dartType: 'RegionSslPolicyProfile',
+        ),
+        MigrateSlot(
+          tfName: 'post_quantum_key_exchange',
+          dartName: 'postQuantumKeyExchange',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'ComputeRegionSslPolicyPostQuantumKeyExchange',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -63656,6 +64100,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: true,
           dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'load_balancing_scheme',
+          dartName: 'loadBalancingScheme',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'ComputeRegionTargetTcpProxyLoadBalancingScheme',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -66271,6 +66722,27 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'custom_learned_route_priority',
+          dartName: 'customLearnedRoutePriority',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'num',
+        ),
+        MigrateSlot(
+          tfName: 'zero_advertised_route_priority',
+          dartName: 'zeroAdvertisedRoutePriority',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'zero_custom_learned_route_priority',
+          dartName: 'zeroCustomLearnedRoutePriority',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -67031,6 +67503,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           repeated: true,
           dartType: 'GoogleComputeSubnetwork',
           attribute: 'self_link',
+        ),
+        MigrateSlot(
+          tfName: 'nat_ips_per_endpoint',
+          dartName: 'natIpsPerEndpoint',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'num',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -68302,6 +68781,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'List<String>',
+        ),
+        MigrateSlot(
+          tfName: 'post_quantum_key_exchange',
+          dartName: 'postQuantumKeyExchange',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'ComputeSslPolicyPostQuantumKeyExchange',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -70788,6 +71274,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'load_balancing_scheme',
+          dartName: 'loadBalancingScheme',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'ComputeTargetTcpProxyLoadBalancingScheme',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -72535,6 +73028,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'is_default',
+          dartName: 'isDefault',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -74212,6 +74712,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'Map<String, String>',
         ),
         MigrateSlot(
+          tfName: 'azure_availability_zone',
+          dartName: 'azureAvailabilityZone',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -75270,6 +75777,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: true,
           dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'skip_node_pool_refresh',
+          dartName: 'skipNodePoolRefresh',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
         ),
         MigrateSlot(
           tfName: 'project',
@@ -81267,6 +81781,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'DataplexAspectTypeDataClassification',
         ),
         MigrateSlot(
+          tfName: 'labels',
+          dartName: 'labels',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'Map<String, String>',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -83349,6 +83870,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'labels',
+          dartName: 'labels',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'Map<String, String>',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -83875,6 +84403,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           repeated: true,
           wrapped: false,
           helper: 'DataplexEntryTypeRequiredAspects',
+        ),
+        MigrateSlot(
+          tfName: 'labels',
+          dartName: 'labels',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'Map<String, String>',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -88518,6 +89053,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'tags',
+          dartName: 'tags',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'Map<String, String>',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -94611,6 +95153,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'tools',
+          dartName: 'tools',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -95220,6 +95769,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           dartType: 'DiscoveryEngineAssistantWebGroundingType',
+        ),
+        MigrateSlot(
+          tfName: 'default_web_grounding_toggle_off',
+          dartName: 'defaultWebGroundingToggleOff',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -96429,6 +96985,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'bool',
         ),
         MigrateSlot(
+          tfName: 'last_user_update_time',
+          dartName: 'lastUserUpdateTime',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'project',
           dartName: 'project',
           kind: MigrateSlotKind.scalar,
@@ -96512,6 +97075,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'provision_intent',
+          dartName: 'provisionIntent',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'DiscoveryEngineProjectProvisionIntent',
         ),
         MigrateSlot(
           tfName: 'project',
@@ -96821,6 +97391,20 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           dartType: 'DiscoveryEngineSearchEngineIndustryVertical',
+        ),
+        MigrateSlot(
+          tfName: 'model_configs',
+          dartName: 'modelConfigs',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'Map<String, String>',
+        ),
+        MigrateSlot(
+          tfName: 'procurement_contact_emails',
+          dartName: 'procurementContactEmails',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -99551,6 +100135,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'Map<String, String>',
         ),
         MigrateSlot(
+          tfName: 'default_max_pods_per_node',
+          dartName: 'defaultMaxPodsPerNode',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'num',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -102271,8 +102862,22 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'Map<String, String>',
         ),
         MigrateSlot(
+          tfName: 'tags',
+          dartName: 'tags',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'Map<String, String>',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'project',
+          dartName: 'project',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
@@ -102775,6 +103380,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'project',
+          dartName: 'project',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
@@ -107013,6 +107625,34 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'Map<String, String>',
         ),
         MigrateSlot(
+          tfName: 'gemini_enterprise_project',
+          dartName: 'geminiEnterpriseProject',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'has_custom_instructions',
+          dartName: 'hasCustomInstructions',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'mutations_enabled',
+          dartName: 'mutationsEnabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'release_channel',
+          dartName: 'releaseChannel',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'GeminiGeminiGcpEnablementSettingReleaseChannel',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -109980,6 +110620,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'labels',
+          dartName: 'labels',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'Map<String, String>',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -110906,6 +111553,20 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'Map<String, String>',
+        ),
+        MigrateSlot(
+          tfName: 'min_control_plane_version',
+          dartName: 'minControlPlaneVersion',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'min_node_version',
+          dartName: 'minNodeVersion',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -117480,6 +118141,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           },
         ),
         MigrateSlot(
+          tfName: 'actor_providers',
+          dartName: 'actorProviders',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -122806,6 +123474,20 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'Map<String, String>',
         ),
         MigrateSlot(
+          tfName: 'async_operations_enabled',
+          dartName: 'asyncOperationsEnabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'auth_override_enabled',
+          dartName: 'authOverrideEnabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -126155,6 +126837,20 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           helper: 'LoggingLinkedDatasetBigqueryDataset',
         ),
         MigrateSlot(
+          tfName: 'location',
+          dartName: 'location',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'parent',
+          dartName: 'parent',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -128227,6 +128923,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'Map<String, String>',
         ),
         MigrateSlot(
+          tfName: 'target_version',
+          dartName: 'targetVersion',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -128801,6 +129504,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           helper: 'ManagedKafkaClusterTlsConfig',
         ),
         MigrateSlot(
+          tfName: 'kafka_version',
+          dartName: 'kafkaVersion',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -129291,8 +130001,29 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           helper: 'MemcacheInstanceMemcacheParameters',
         ),
         MigrateSlot(
+          tfName: 'reserved_ip_range_id',
+          dartName: 'reservedIpRangeId',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
+          tfName: 'zones',
+          dartName: 'zones',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'project',
+          dartName: 'project',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
@@ -129815,6 +130546,41 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'acl_policy',
+          dartName: 'aclPolicy',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'engine_configs',
+          dartName: 'engineConfigs',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'Map<String, String>',
+        ),
+        MigrateSlot(
+          tfName: 'maintenance_version',
+          dartName: 'maintenanceVersion',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'server_ca_mode',
+          dartName: 'serverCaMode',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'MemorystoreInstanceServerCaMode',
+        ),
+        MigrateSlot(
+          tfName: 'server_ca_pool',
+          dartName: 'serverCaPool',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -130372,6 +131138,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'Map<String, String>',
         ),
         MigrateSlot(
+          tfName: 'show_hidden',
+          dartName: 'showHidden',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.enumValue,
@@ -130519,6 +131292,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'Map<String, String>',
+        ),
+        MigrateSlot(
+          tfName: 'expire_time',
+          dartName: 'expireTime',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -133866,6 +134646,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           helper: 'NetappBackupVaultBackupRetentionPolicy',
         ),
         MigrateSlot(
+          tfName: 'kms_config',
+          dartName: 'kmsConfig',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -134325,6 +135112,48 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'bool',
         ),
         MigrateSlot(
+          tfName: 'mode',
+          dartName: 'mode',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'NetappStoragePoolMode',
+        ),
+        MigrateSlot(
+          tfName: 'qos_type',
+          dartName: 'qosType',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'NetappStoragePoolQosType',
+        ),
+        MigrateSlot(
+          tfName: 'replica_zone',
+          dartName: 'replicaZone',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'scale_type',
+          dartName: 'scaleType',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'NetappStoragePoolScaleType',
+        ),
+        MigrateSlot(
+          tfName: 'type',
+          dartName: 'type',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'NetappStoragePoolType',
+        ),
+        MigrateSlot(
+          tfName: 'zone',
+          dartName: 'zone',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -134620,6 +135449,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
             'source_backup': 'NetappVolumeRestoreParametersSourceBackup',
             'source_snapshot': 'NetappVolumeRestoreParametersSourceSnapshot',
           },
+        ),
+        MigrateSlot(
+          tfName: 'snap_reserve',
+          dartName: 'snapReserve',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'num',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -136223,6 +137059,20 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           helper: 'NetworkConnectivityInternalRangeMigration',
         ),
         MigrateSlot(
+          tfName: 'exclude_cidr_ranges',
+          dartName: 'excludeCidrRanges',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
+          tfName: 'immutable',
+          dartName: 'immutable',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -137151,6 +138001,27 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'Map<String, String>',
         ),
         MigrateSlot(
+          tfName: 'auto_accept',
+          dartName: 'autoAccept',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'hub',
+          dartName: 'hub',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'psc_routing_enabled',
+          dartName: 'pscRoutingEnabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.enumValue,
@@ -137312,6 +138183,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'labels',
+          dartName: 'labels',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'Map<String, String>',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -140853,6 +141731,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'Map<String, String>',
         ),
         MigrateSlot(
+          tfName: 'wildfire_analysis_profile',
+          dartName: 'wildfireAnalysisProfile',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -141127,6 +142012,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'certificate_issuance_mode',
+          dartName: 'certificateIssuanceMode',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'NetworkSecurityTlsInspectionPolicyCertificateIssuanceMode',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -141694,6 +142586,20 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'Map<String, String>',
         ),
         MigrateSlot(
+          tfName: 'agent_compute',
+          dartName: 'agentCompute',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'NetworkServicesAgentConnectivityTemplateAgentCompute',
+        ),
+        MigrateSlot(
+          tfName: 'deployment_model',
+          dartName: 'deploymentModel',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'NetworkServicesAgentConnectivityTemplateDeploymentModel',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -141852,6 +142758,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'Map<String, String>',
+        ),
+        MigrateSlot(
+          tfName: 'agent_connectivity_template',
+          dartName: 'agentConnectivityTemplate',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -142028,6 +142941,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'Map<String, String>',
+        ),
+        MigrateSlot(
+          tfName: 'forward_attributes',
+          dartName: 'forwardAttributes',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -142864,6 +143784,20 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'delete_swg_autogen_router_on_destroy',
           dartName: 'deleteSwgAutogenRouterOnDestroy',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'addresses',
+          dartName: 'addresses',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
+        ),
+        MigrateSlot(
+          tfName: 'allow_global_access',
+          dartName: 'allowGlobalAccess',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'bool',
@@ -146945,6 +147879,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'Map<String, String>',
         ),
         MigrateSlot(
+          tfName: 'gcp_oracle_zone',
+          dartName: 'gcpOracleZone',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.enumValue,
@@ -147159,6 +148100,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'num',
         ),
         MigrateSlot(
+          tfName: 'total_vm_storage_size_gb',
+          dartName: 'totalVmStorageSizeGb',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'num',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -147320,6 +148268,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'Map<String, String>',
+        ),
+        MigrateSlot(
+          tfName: 'odb_dns_zone',
+          dartName: 'odbDnsZone',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -148143,6 +149098,21 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'Map<String, String>',
+        ),
+        MigrateSlot(
+          tfName: 'exadata_infrastructure',
+          dartName: 'exadataInfrastructure',
+          kind: MigrateSlotKind.reference,
+          required: false,
+          dartType: 'GoogleOracleDatabaseCloudExadataInfrastructure',
+          attribute: 'name',
+        ),
+        MigrateSlot(
+          tfName: 'gcp_oracle_zone',
+          dartName: 'gcpOracleZone',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -151386,6 +152356,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'Map<String, String>',
         ),
         MigrateSlot(
+          tfName: 'tags',
+          dartName: 'tags',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'Map<String, String>',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -151577,6 +152554,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'data_crc32c',
+          dartName: 'dataCrc32c',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -151851,6 +152835,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'Map<String, String>',
         ),
         MigrateSlot(
+          tfName: 'tags',
+          dartName: 'tags',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'Map<String, String>',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -152059,6 +153050,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'data_crc32c',
+          dartName: 'dataCrc32c',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -152477,6 +153475,20 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           wrapped: false,
           helper: 'PrivatecaCaPoolIamBindingCondition',
         ),
+        MigrateSlot(
+          tfName: 'location',
+          dartName: 'location',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'project',
+          dartName: 'project',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
       ],
       getters: <MigrateGetter>[
         MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
@@ -152540,6 +153552,20 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           wrapped: false,
           helper: 'PrivatecaCaPoolIamMemberCondition',
         ),
+        MigrateSlot(
+          tfName: 'location',
+          dartName: 'location',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'project',
+          dartName: 'project',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
       ],
       getters: <MigrateGetter>[
         MigrateGetter(tfName: 'id', dartName: 'id', dartType: 'String'),
@@ -152582,6 +153608,20 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartName: 'policyData',
           kind: MigrateSlotKind.scalar,
           required: true,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'location',
+          dartName: 'location',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'project',
+          dartName: 'project',
+          kind: MigrateSlotKind.scalar,
+          required: false,
           dartType: 'String',
         ),
       ],
@@ -152731,6 +153771,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'Map<String, String>',
+        ),
+        MigrateSlot(
+          tfName: 'requested_not_before_time',
+          dartName: 'requestedNotBeforeTime',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -153316,6 +154363,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'project',
+          dartName: 'project',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
@@ -157550,8 +158604,65 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           helper: 'RedisInstancePersistenceConfig',
         ),
         MigrateSlot(
+          tfName: 'alternative_location_id',
+          dartName: 'alternativeLocationId',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'customer_managed_key',
+          dartName: 'customerManagedKey',
+          kind: MigrateSlotKind.reference,
+          required: false,
+          dartType: 'GoogleKmsCryptoKey',
+          attribute: 'id',
+        ),
+        MigrateSlot(
+          tfName: 'location_id',
+          dartName: 'locationId',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'maintenance_version',
+          dartName: 'maintenanceVersion',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'redis_configs',
+          dartName: 'redisConfigs',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'Map<String, String>',
+        ),
+        MigrateSlot(
+          tfName: 'reserved_ip_range',
+          dartName: 'reservedIpRange',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'secondary_ip_range',
+          dartName: 'secondaryIpRange',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'project',
+          dartName: 'project',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
@@ -158115,6 +159226,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: true,
           dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'boundaries',
+          dartName: 'boundaries',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'List<String>',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -159611,6 +160729,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'deletion_notifications_enabled',
+          dartName: 'deletionNotificationsEnabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -159703,6 +160828,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: true,
           dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'deletion_notifications_enabled',
+          dartName: 'deletionNotificationsEnabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -160291,6 +161423,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'deletion_notifications_enabled',
+          dartName: 'deletionNotificationsEnabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -160510,6 +161649,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'deletion_notifications_enabled',
+          dartName: 'deletionNotificationsEnabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -160691,6 +161837,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'deletion_notifications_enabled',
+          dartName: 'deletionNotificationsEnabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -160787,6 +161940,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'deletion_notifications_enabled',
+          dartName: 'deletionNotificationsEnabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -161238,6 +162398,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'deletion_notifications_enabled',
+          dartName: 'deletionNotificationsEnabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -161342,6 +162509,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'deletion_notifications_enabled',
+          dartName: 'deletionNotificationsEnabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -161553,6 +162727,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'deletion_notifications_enabled',
+          dartName: 'deletionNotificationsEnabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -161661,6 +162842,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'deletion_notifications_enabled',
+          dartName: 'deletionNotificationsEnabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -161785,6 +162973,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'deletion_notifications_enabled',
+          dartName: 'deletionNotificationsEnabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -162289,6 +163484,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'deletion_notifications_enabled',
+          dartName: 'deletionNotificationsEnabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -162367,6 +163569,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'deletion_notifications_enabled',
+          dartName: 'deletionNotificationsEnabled',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -164526,6 +165735,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           required: false,
           wrapped: false,
           helper: 'SecureSourceManagerHookPushOption',
+        ),
+        MigrateSlot(
+          tfName: 'service_account_auth',
+          dartName: 'serviceAccountAuth',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -169359,6 +170575,20 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'database_center_integration',
+          dartName: 'databaseCenterIntegration',
+          kind: MigrateSlotKind.enumValue,
+          required: false,
+          dartType: 'SqlDatabaseInstanceDatabaseCenterIntegration',
+        ),
+        MigrateSlot(
+          tfName: 'encryption_confidential_mode',
+          dartName: 'encryptionConfidentialMode',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -169997,6 +171227,20 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'password_secret_version',
+          dartName: 'passwordSecretVersion',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'user',
+          dartName: 'user',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -170619,6 +171863,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'delete_protection',
           dartName: 'deleteProtection',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'dry_run',
+          dartName: 'dryRun',
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'bool',
@@ -172943,6 +174194,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'StorageDefaultObjectAccessControlRole',
         ),
         MigrateSlot(
+          tfName: 'object',
+          dartName: 'object',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -173506,6 +174764,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'bool',
         ),
         MigrateSlot(
+          tfName: 'organization_number',
+          dartName: 'organizationNumber',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -173820,6 +175085,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: false,
           dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'labels',
+          dartName: 'labels',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'Map<String, String>',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -176093,6 +177365,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'Map<String, String>',
         ),
         MigrateSlot(
+          tfName: 'skip_wait',
+          dartName: 'skipWait',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -176209,6 +177488,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.scalar,
           required: true,
           dartType: 'bool',
+        ),
+        MigrateSlot(
+          tfName: 'region',
+          dartName: 'region',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'project',
@@ -180704,6 +181990,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           required: false,
           dartType: 'String',
         ),
+        MigrateSlot(
+          tfName: 'project',
+          dartName: 'project',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
       ],
       getters: <MigrateGetter>[
         MigrateGetter(tfName: 'name', dartName: 'name', dartType: 'String'),
@@ -182630,6 +183923,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
+          tfName: 'enable_deletion_protection',
+          dartName: 'enableDeletionProtection',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'bool',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -183091,6 +184391,20 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           dartType: 'bool',
         ),
         MigrateSlot(
+          tfName: 'name_prefix',
+          dartName: 'namePrefix',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'tags',
+          dartName: 'tags',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'Map<String, String>',
+        ),
+        MigrateSlot(
           tfName: 'deletion_policy',
           dartName: 'deletionPolicy',
           kind: MigrateSlotKind.scalar,
@@ -183472,6 +184786,20 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
           required: false,
           wrapped: false,
           helper: 'WorkstationsWorkstationClusterPrivateClusterConfig',
+        ),
+        MigrateSlot(
+          tfName: 'workstation_authorization_url',
+          dartName: 'workstationAuthorizationUrl',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
+        ),
+        MigrateSlot(
+          tfName: 'workstation_launch_url',
+          dartName: 'workstationLaunchUrl',
+          kind: MigrateSlotKind.scalar,
+          required: false,
+          dartType: 'String',
         ),
         MigrateSlot(
           tfName: 'deletion_policy',
@@ -341957,6 +343285,10 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
       name: 'ApigeeDatastoreTargetType',
       members: <String, String>{'gcs': 'gcs', 'bigquery': 'bigquery'},
     ),
+    'ApigeeDeveloperAppStatus': MigrateEnum(
+      name: 'ApigeeDeveloperAppStatus',
+      members: <String, String>{'approved': 'approved', 'revoked': 'revoked'},
+    ),
     'ApigeeEnvReferencesResourceType': MigrateEnum(
       name: 'ApigeeEnvReferencesResourceType',
       members: <String, String>{
@@ -343302,6 +344634,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
     'BigqueryDatasetAccessTargetType': MigrateEnum(
       name: 'BigqueryDatasetAccessTargetType',
       members: <String, String>{'VIEWS': 'views', 'ROUTINES': 'routines'},
+    ),
+    'BigqueryDatasetDefaultRoundingMode': MigrateEnum(
+      name: 'BigqueryDatasetDefaultRoundingMode',
+      members: <String, String>{
+        'ROUND_HALF_AWAY_FROM_ZERO': 'roundHalfAwayFromZero',
+        'ROUND_HALF_EVEN': 'roundHalfEven',
+      },
     ),
     'BigqueryDatasetSpecialGroup': MigrateEnum(
       name: 'BigqueryDatasetSpecialGroup',
@@ -345233,6 +346572,18 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
         'MAGLEV': 'maglev',
       },
     ),
+    'ComputeDiskAccessMode': MigrateEnum(
+      name: 'ComputeDiskAccessMode',
+      members: <String, String>{
+        'READ_ONLY_MANY': 'readOnlyMany',
+        'READ_WRITE_MANY': 'readWriteMany',
+        'READ_WRITE_SINGLE': 'readWriteSingle',
+      },
+    ),
+    'ComputeDiskArchitecture': MigrateEnum(
+      name: 'ComputeDiskArchitecture',
+      members: <String, String>{'ARM64': 'arm64', 'X86_64': 'x8664'},
+    ),
     'ComputeDiskGuestOsFeatureType': MigrateEnum(
       name: 'ComputeDiskGuestOsFeatureType',
       members: <String, String>{
@@ -345997,6 +347348,14 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
         'STORAGE_OPTIMIZED_Z4DS': 'storageOptimizedZ4ds',
       },
     ),
+    'ComputeRegionDiskAccessMode': MigrateEnum(
+      name: 'ComputeRegionDiskAccessMode',
+      members: <String, String>{
+        'READ_ONLY_MANY': 'readOnlyMany',
+        'READ_WRITE_MANY': 'readWriteMany',
+        'READ_WRITE_SINGLE': 'readWriteSingle',
+      },
+    ),
     'ComputeRegionDiskGuestOsFeatureType': MigrateEnum(
       name: 'ComputeRegionDiskGuestOsFeatureType',
       members: <String, String>{
@@ -346294,6 +347653,21 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
         'throttle': 'throttle',
       },
     ),
+    'ComputeRegionSslPolicyPostQuantumKeyExchange': MigrateEnum(
+      name: 'ComputeRegionSslPolicyPostQuantumKeyExchange',
+      members: <String, String>{
+        'DEFAULT': 'defaultCase',
+        'ENABLED': 'enabled',
+        'DEFERRED': 'deferred',
+      },
+    ),
+    'ComputeRegionTargetTcpProxyLoadBalancingScheme': MigrateEnum(
+      name: 'ComputeRegionTargetTcpProxyLoadBalancingScheme',
+      members: <String, String>{
+        'EXTERNAL_MANAGED': 'externalManaged',
+        'INTERNAL_MANAGED': 'internalManaged',
+      },
+    ),
     'ComputeRegionUrlMapRetryConditions': MigrateEnum(
       name: 'ComputeRegionUrlMapRetryConditions',
       members: <String, String>{
@@ -346551,6 +347925,14 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
       name: 'ComputeSnapshotType',
       members: <String, String>{'ARCHIVE': 'archive', 'STANDARD': 'standard'},
     ),
+    'ComputeSslPolicyPostQuantumKeyExchange': MigrateEnum(
+      name: 'ComputeSslPolicyPostQuantumKeyExchange',
+      members: <String, String>{
+        'DEFAULT': 'defaultCase',
+        'ENABLED': 'enabled',
+        'DEFERRED': 'deferred',
+      },
+    ),
     'ComputeStoragePoolCapacityProvisioningType': MigrateEnum(
       name: 'ComputeStoragePoolCapacityProvisioningType',
       members: <String, String>{'STANDARD': 'standard', 'ADVANCED': 'advanced'},
@@ -346584,6 +347966,14 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
         'HTTP_COOKIE': 'httpCookie',
         'NONE': 'none',
         'STRONG_COOKIE_AFFINITY': 'strongCookieAffinity',
+      },
+    ),
+    'ComputeTargetTcpProxyLoadBalancingScheme': MigrateEnum(
+      name: 'ComputeTargetTcpProxyLoadBalancingScheme',
+      members: <String, String>{
+        'EXTERNAL': 'external',
+        'EXTERNAL_MANAGED': 'externalManaged',
+        'INTERNAL_MANAGED': 'internalManaged',
       },
     ),
     'ComputeUrlMapQueryParameterInterpretation': MigrateEnum(
@@ -349359,6 +350749,13 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
         'SUBSCRIPTION_TIER_ENTERPRISE': 'subscriptionTierEnterprise',
         'SUBSCRIPTION_TIER_EDU': 'subscriptionTierEdu',
         'SUBSCRIPTION_TIER_EDU_PRO': 'subscriptionTierEduPro',
+      },
+    ),
+    'DiscoveryEngineProjectProvisionIntent': MigrateEnum(
+      name: 'DiscoveryEngineProjectProvisionIntent',
+      members: <String, String>{
+        'PROVISION_INTENT_SOBI': 'provisionIntentSobi',
+        'PROVISION_INTENT_LEGACY': 'provisionIntentLegacy',
       },
     ),
     'DiscoveryEngineRecommendationEngineContextEventType': MigrateEnum(

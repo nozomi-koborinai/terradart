@@ -20,6 +20,8 @@ final class GoogleSqlProvisionScript extends Resource {
   GoogleSqlProvisionScript(
     super.localName, {
     TfArg<String>? database,
+    TfArg<String>? passwordSecretVersion,
+    TfArg<String>? user,
     TfArg<String>? deletionPolicy,
     TfArg<String>? description,
     required RefTo<GoogleSqlDatabaseInstance> instance,
@@ -33,6 +35,8 @@ final class GoogleSqlProvisionScript extends Resource {
          terraformType: tfType,
          argMap: {
            'database': ?database,
+           'password_secret_version': ?passwordSecretVersion,
+           'user': ?user,
            'deletion_policy': ?deletionPolicy,
            'description': ?description,
            'instance': instance.encodeAs('name'),

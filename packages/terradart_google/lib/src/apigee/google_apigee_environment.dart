@@ -188,6 +188,9 @@ final class GoogleApigeeEnvironment extends Resource {
     ApigeeEnvironmentNodeConfig? nodeConfig,
     ApigeeEnvironmentProperties? properties,
     ApigeeEnvironmentClientIpResolutionConfig? clientIpResolutionConfig,
+    ApigeeEnvironmentApiProxyType? apiProxyType,
+    ApigeeEnvironmentDeploymentType? deploymentType,
+    ApigeeEnvironmentType? type,
     TfArg<String>? deletionPolicy,
     super.lifecycle,
     super.dependsOn,
@@ -209,6 +212,9 @@ final class GoogleApigeeEnvironment extends Resource {
              'client_ip_resolution_config': TfArg.literal(
                clientIpResolutionConfig.encode(),
              ),
+           'api_proxy_type': ?apiProxyType,
+           'deployment_type': ?deploymentType,
+           'type': ?type,
            'deletion_policy': ?deletionPolicy,
          },
        );

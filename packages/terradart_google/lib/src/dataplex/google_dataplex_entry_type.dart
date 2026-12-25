@@ -32,6 +32,7 @@ final class GoogleDataplexEntryType extends Resource {
     TfArg<String>? system,
     TfArg<List<String>>? typeAliases,
     List<DataplexEntryTypeRequiredAspects>? requiredAspects,
+    TfArg<Map<String, String>>? labels,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -52,6 +53,7 @@ final class GoogleDataplexEntryType extends Resource {
              'required_aspects': TfArg.literal([
                for (final e in requiredAspects) e.encode(),
              ]),
+           'labels': ?labels,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },

@@ -202,6 +202,7 @@ final class GoogleNetworkServicesAgentGateway extends Resource {
     TfArg<List<String>>? registries,
     NetworkServicesAgentGatewayNetworkConfig? networkConfig,
     TfArg<Map<String, String>>? labels,
+    TfArg<String>? agentConnectivityTemplate,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -219,6 +220,7 @@ final class GoogleNetworkServicesAgentGateway extends Resource {
            if (networkConfig != null)
              'network_config': TfArg.literal(networkConfig.encode()),
            'labels': ?labels,
+           'agent_connectivity_template': ?agentConnectivityTemplate,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
            deployment.blockKey: TfArg.literal([deployment.encode()]),

@@ -754,6 +754,7 @@ final class GoogleNetappVolume extends Resource {
     NetappVolumeSnapshotPolicy? snapshotPolicy,
     NetappVolumeBackupConfig? backupConfig,
     NetappVolumeRestoreParameters? restoreParameters,
+    TfArg<num>? snapReserve,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     TfArg<bool>? largeCapacity,
@@ -793,6 +794,7 @@ final class GoogleNetappVolume extends Resource {
              'backup_config': TfArg.literal(backupConfig.encode()),
            if (restoreParameters != null)
              'restore_parameters': TfArg.literal(restoreParameters.encode()),
+           'snap_reserve': ?snapReserve,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
            'large_capacity': ?largeCapacity,

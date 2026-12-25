@@ -351,6 +351,7 @@ final class GoogleBackupDrBackupPlan extends Resource {
     BackupDrBackupPlanComputeInstanceBackupPlanProperties?
     computeInstanceBackupPlanProperties,
     BackupDrBackupPlanDiskBackupPlanProperties? diskBackupPlanProperties,
+    TfArg<Map<String, String>>? labels,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,
     super.lifecycle,
@@ -380,6 +381,7 @@ final class GoogleBackupDrBackupPlan extends Resource {
              'disk_backup_plan_properties': TfArg.literal(
                diskBackupPlanProperties.encode(),
              ),
+           'labels': ?labels,
            'deletion_policy': ?deletionPolicy,
            'project': ?project,
          },

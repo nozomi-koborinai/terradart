@@ -27,3 +27,4 @@ paramOrder:
   - nfs_datastore
   - description
   - deletion_policy
+  - project
