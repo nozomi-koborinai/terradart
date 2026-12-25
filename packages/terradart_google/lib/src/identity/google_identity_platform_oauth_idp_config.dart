@@ -51,7 +51,7 @@ final class IdentityPlatformOauthIdpConfigResponseType {
 /// GoogleIdentityPlatformOauthIdpConfig(
 ///   'project_oidc',
 ///   name: TfArg.literal('oidc.terradart-project'),
-///   displayName: TfArg.literal('TerraDart project dummy OIDC'),
+///   displayName: TfArg.literal('Terradart project dummy OIDC'),
 ///   issuer: TfArg.literal('https://accounts.example.com'),
 ///   clientId: TfArg.literal('terradart-dummy-client'),
 ///   enabled: TfArg.literal(false),

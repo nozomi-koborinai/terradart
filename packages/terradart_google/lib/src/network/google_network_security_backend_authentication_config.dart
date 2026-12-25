@@ -55,7 +55,7 @@ extension type const NetworkSecurityBackendAuthenticationConfigWellKnownRoots._(
 ///   'backend_auth',
 ///   name: TfArg.literal('terradart-backend-auth'),
 ///   location: TfArg.literal('global'),
-///   description: TfArg.literal('TerraDart smoke backend authentication'),
+///   description: TfArg.literal('Terradart smoke backend authentication'),
 ///   wellKnownRoots: NetworkSecurityBackendAuthenticationConfigWellKnownRoots.publicRoots,
 /// );
 /// ```

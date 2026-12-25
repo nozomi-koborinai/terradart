@@ -1,13 +1,13 @@
 ---
 title: Let an AI agent do it
-description: Have a coding agent write and check TerraDart for you — the TerraDart Agent Skill, terradart init, validate and plan, and the apply you approve.
+description: Have a coding agent write and check Terradart for you — the Terradart Agent Skill, terradart init, validate and plan, and the apply you approve.
 ---
 
-A coding agent can do the whole loop: create the project, write the Stack, check it, and show you the plan. TerraDart's factories are generated Dart in the provider packages, so the agent reads the exact constructor instead of guessing a name, and `terradart validate` checks its work without credentials. You decide the providers, the environments and where the state lives, and you approve every apply.
+A coding agent can do the whole loop: create the project, write the Stack, check it, and show you the plan. Terradart's factories are generated Dart in the provider packages, so the agent reads the exact constructor instead of guessing a name, and `terradart validate` checks its work without credentials. You decide the providers, the environments and where the state lives, and you approve every apply.
 
 ## 1. Give the agent the skill
 
-The **TerraDart Agent Skill** tells the agent where to look and which commands to run. The `terradart` command bundles the skill of its own release, so the agent learns that CLI and not whatever is on `main`.
+The **Terradart Agent Skill** tells the agent where to look and which commands to run. The `terradart` command bundles the skill of its own release, so the agent learns that CLI and not whatever is on `main`.
 
 In a project that already has a `pubspec.yaml`:
 
@@ -32,7 +32,7 @@ The skill is [`skills/terradart/SKILL.md`](https://github.com/nozomi-koborinai/t
 Decide three things before the agent runs anything: the providers, the environment names, and whether the state goes in a bucket. `terradart init` never picks them for an agent — without a terminal it refuses to run until the flags name all three — and the skill tells the agent to ask you. A prompt that answers them up front:
 
 ```text
-Create a TerraDart project in my_app with terradart init: Google Cloud,
+Create a Terradart project in my_app with terradart init: Google Cloud,
 environments dev and prd (projects my-app-dev and my-app-prd), local state,
 and the agent skill.
 Then run terradart validate --env dev.
@@ -85,7 +85,7 @@ In a terminal of your own, the apply shows the plan again and asks before it cha
 The migrator does the mechanical translation; the agent finishes what it kept in Terraform:
 
 ```text
-Migrate infra/ to TerraDart: run terradart migrate --report --dir infra,
+Migrate infra/ to Terradart: run terradart migrate --report --dir infra,
 then terradart migrate --dir infra --out infra_dart. Port the kept blocks
 listed in infra_dart/MIGRATION.md into the Stack one at a time, keeping
 each local name, and run terradart plan after each: it must report

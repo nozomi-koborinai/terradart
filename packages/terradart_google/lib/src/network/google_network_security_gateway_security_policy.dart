@@ -26,7 +26,7 @@ const Set<String> _googleNetworkSecurityGatewaySecurityPolicySensitive =
 ///   'swp',
 ///   name: TfArg.literal('terradart-gateway-policy'),
 ///   location: TfArg.literal('us-central1'),
-///   description: TfArg.literal('TerraDart smoke gateway security policy'),
+///   description: TfArg.literal('Terradart smoke gateway security policy'),
 /// );
 /// ```
 final class GoogleNetworkSecurityGatewaySecurityPolicy extends Resource {

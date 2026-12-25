@@ -7,7 +7,7 @@ A pure Dart front-end for Terraform configurations: an HCL native-syntax
 parser, a `*.tf.json` decoder, and a shared module model (`TfModule`) that
 both produce. It is the input side of `terradart migrate` (the HCL → Dart
 migrator, [#80](https://github.com/nozomi-koborinai/terradart/issues/80)) and
-depends on no other TerraDart package.
+depends on no other Terradart package.
 
 ## What it does
 
@@ -63,4 +63,4 @@ offline.
 
 ## Status
 
-Alpha, like the rest of TerraDart. Published to pub.dev in lockstep with the other packages.
+Alpha, like the rest of Terradart. Published to pub.dev in lockstep with the other packages.

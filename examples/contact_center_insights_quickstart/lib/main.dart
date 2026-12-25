@@ -63,7 +63,7 @@ final class ContactCenterInsightsStack extends Stack {
         'qa',
         location: .literal('us-central1'),
         qaScorecardId: .literal(scorecardId),
-        displayName: .literal('TerraDart QA'),
+        displayName: .literal('Terradart QA'),
         description: .literal('Quickstart scorecard'),
         source: .customerDefined,
         dependsOn: [apiInsights],

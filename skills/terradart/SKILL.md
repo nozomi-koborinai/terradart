@@ -1,14 +1,14 @@
 ---
 name: terradart
-description: Write TerraDart infrastructure code (Dart that synthesizes Terraform JSON). Use when a task mentions TerraDart, a Dart `Stack`, `terradart_google` / `terradart_aws` / `terradart_azure` / `terradart_cloudflare` / `terradart_appwrite` / `terradart_supabase` / `terradart_google_beta`, or translating Terraform (`.tf`) into Dart.
+description: Write Terradart infrastructure code (Dart that synthesizes Terraform JSON). Use when a task mentions Terradart, a Dart `Stack`, `terradart_google` / `terradart_aws` / `terradart_azure` / `terradart_cloudflare` / `terradart_appwrite` / `terradart_supabase` / `terradart_google_beta`, or translating Terraform (`.tf`) into Dart.
 metadata:
   terradart-version: "0.39.0"
-  terradart-sha256: "ffeeb0c2d13c3941a3abc8b54943f992b888bc85b4592c0f1220580b43baa6a4"
+  terradart-sha256: "21822b808aeaa87256979dcbf9db1405c51dbd60f0539efe5b1754b4f09affc9"
 ---
 
-# TerraDart
+# Terradart
 
-TerraDart factories are generated Dart classes, one per Terraform resource or data source. They are committed to the provider packages, so you can read the exact constructor, its doc comment and a runnable example instead of guessing a name.
+Terradart factories are generated Dart classes, one per Terraform resource or data source. They are committed to the provider packages, so you can read the exact constructor, its doc comment and a runnable example instead of guessing a name.
 
 ## Start a new project
 
@@ -42,7 +42,7 @@ Each package's `lib/src/_catalog.g.dart` has one entry per factory: its Terrafor
 
 ```bash
 # After `dart pub get`, package_config.json points at the package in the pub
-# cache (a file:// URI; inside the TerraDart repo it is a relative path).
+# cache (a file:// URI; inside the Terradart repo it is a relative path).
 PKG=$(jq -r '.packages[] | select(.name=="terradart_google") | .rootUri' \
   .dart_tool/package_config.json | sed 's#^file://##')
 

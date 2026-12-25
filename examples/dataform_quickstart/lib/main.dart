@@ -70,7 +70,7 @@ final class DataformStack extends Stack {
       GoogleServiceAccount(
         'workflow_runner',
         accountId: .literal('terradart-dataform-runner'),
-        displayName: .literal('TerraDart Dataform workflow runner'),
+        displayName: .literal('Terradart Dataform workflow runner'),
       ),
     );
 
@@ -79,7 +79,7 @@ final class DataformStack extends Stack {
         'analytics',
         name: .literal('terradart-analytics'),
         region: .literal('us-central1'),
-        displayName: .literal('TerraDart analytics'),
+        displayName: .literal('Terradart analytics'),
         serviceAccount: runner.ref,
         workspaceCompilationOverrides:
             DataformRepositoryWorkspaceCompilationOverrides(

@@ -1,4 +1,4 @@
-/// The `terradart` command: create a TerraDart project (`terradart init`),
+/// The `terradart` command: create a Terradart project (`terradart init`),
 /// synthesize its Stack, plan and apply it with OpenTofu or Terraform,
 /// migrate an existing Terraform tree (`terradart migrate`), and write its
 /// outputs as the

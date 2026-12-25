@@ -82,7 +82,7 @@ final class FleetStack extends Stack {
             soakDuration: .literal('60s'),
           ),
         ],
-        displayName: .literal('TerraDart upgrade sequence'),
+        displayName: .literal('Terradart upgrade sequence'),
         dependsOn: [apiGkeHub],
       ),
     );

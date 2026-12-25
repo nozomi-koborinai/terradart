@@ -56,7 +56,7 @@ final class ProjectIamAuditConfigStack extends Stack {
       GoogleServiceAccount(
         'denied',
         accountId: .literal('terradart-denied'),
-        displayName: .literal('TerraDart deny-policy target'),
+        displayName: .literal('Terradart deny-policy target'),
         dependsOn: [apiIam],
       ),
     );

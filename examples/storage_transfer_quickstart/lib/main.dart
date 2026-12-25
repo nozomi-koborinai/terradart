@@ -130,7 +130,7 @@ final class StorageTransferStack extends Stack {
       GoogleStorageTransferAgentPool(
         'pool',
         name: .literal('terradart-sts-pool'),
-        displayName: .literal('TerraDart smoke agent pool'),
+        displayName: .literal('Terradart smoke agent pool'),
         bandwidthLimit: StorageTransferAgentPoolBandwidthLimit(
           limitMbps: .literal('120'),
         ),

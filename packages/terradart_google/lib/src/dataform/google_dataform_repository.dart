@@ -200,7 +200,7 @@ final class DataformRepositoryWorkspaceCompilationOverrides {
 ///   'analytics',
 ///   name: TfArg.literal('terradart-analytics'),
 ///   region: TfArg.literal('us-central1'),
-///   displayName: TfArg.literal('TerraDart analytics'),
+///   displayName: TfArg.literal('Terradart analytics'),
 /// );
 /// ```
 final class GoogleDataformRepository extends Resource {

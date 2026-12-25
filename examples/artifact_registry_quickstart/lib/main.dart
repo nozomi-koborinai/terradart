@@ -62,7 +62,7 @@ final class ArtifactRegistryStack extends Stack {
         repositoryId: .literal(repositoryId),
         location: .literal(location),
         format: .docker,
-        description: .literal('TerraDart smoke Docker repository'),
+        description: .literal('Terradart smoke Docker repository'),
         dependsOn: [apiAr],
       ),
     );

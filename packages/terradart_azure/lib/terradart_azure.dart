@@ -1,6 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
-/// Curated **Azure** surface for TerraDart (official
+/// Curated **Azure** surface for Terradart (official
 /// `hashicorp/azurerm` Terraform provider).
 ///
 /// The catalog at the current provider pin

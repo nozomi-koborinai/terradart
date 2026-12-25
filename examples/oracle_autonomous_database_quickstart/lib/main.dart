@@ -79,7 +79,7 @@ final class OracleAutonomousDatabaseStack extends Stack {
         location: .literal(location),
         autonomousDatabaseId: .literal('terradart-adb'),
         database: .literal('terradartdb'),
-        displayName: .literal('TerraDart Autonomous Database'),
+        displayName: .literal('Terradart Autonomous Database'),
         adminPassword: .literal('Placeholder-Pass1'),
         odbSubnet: odbSubnet.ref,
         odbNetwork: odbNetwork.ref,

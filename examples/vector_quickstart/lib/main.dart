@@ -41,7 +41,7 @@ final class VectorSearchStack extends Stack {
         'docs',
         location: .literal(location),
         collectionId: .literal('terradart-docs'),
-        displayName: .literal('TerraDart docs'),
+        displayName: .literal('Terradart docs'),
         description: .literal('Vector Search collection + data object'),
         dataSchema: .literal(
           '{"type":"object","properties":{"title":{"type":"string"},'
@@ -65,7 +65,7 @@ final class VectorSearchStack extends Stack {
         collectionId: collection.ref,
         dataObjectId: .literal('terradart-sample-doc'),
         data: .literal(
-          '{"title":"TerraDart smoke","plot":"Schema coverage only"}',
+          '{"title":"Terradart smoke","plot":"Schema coverage only"}',
         ),
         vectors: [
           VectorSearchDataObjectVectors(

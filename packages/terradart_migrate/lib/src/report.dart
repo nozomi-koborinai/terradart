@@ -161,7 +161,7 @@ final class MigrationReport {
   /// that differs from the package pin, an undeclared variable, ...
   final List<String> warnings;
 
-  /// The TerraDart packages the Stack imports (`terradart_google`, ...).
+  /// The Terradart packages the Stack imports (`terradart_google`, ...).
   final List<String> packages;
 
   /// Provider local names the Stack registers (`google`, `time`, ...): their

@@ -1151,7 +1151,7 @@ final class AgenticApplicationsAnalystAgentPersonaWebSearchConfig {
 ///   'analyst',
 ///   location: TfArg.literal('us-central1'),
 ///   analystAgentPersonaId: TfArg.literal('terradart-analyst'),
-///   displayName: TfArg.literal('TerraDart treasury analyst'),
+///   displayName: TfArg.literal('Terradart treasury analyst'),
 ///   role: AgenticApplicationsAnalystAgentPersonaRole.treasuryAnalyst,
 ///   skills: [
 ///     AgenticApplicationsAnalystAgentPersonaSkills(

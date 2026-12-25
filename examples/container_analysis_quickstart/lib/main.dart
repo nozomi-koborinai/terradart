@@ -53,9 +53,9 @@ final class ContainerAnalysisStack extends Stack {
     final note = GoogleContainerAnalysisNote(
       'attestor',
       name: .literal('terradart-attestor-note'),
-      shortDescription: .literal('TerraDart Container Analysis note'),
+      shortDescription: .literal('Terradart Container Analysis note'),
       attestationAuthority: ContainerAnalysisNoteAttestationAuthority(
-        hint: .new(humanReadableName: .literal('TerraDart attestor')),
+        hint: .new(humanReadableName: .literal('Terradart attestor')),
       ),
       dependsOn: apiDeps,
     );

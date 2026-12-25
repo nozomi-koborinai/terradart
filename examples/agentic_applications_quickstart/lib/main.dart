@@ -63,9 +63,9 @@ final class AnalystPersonaStack extends Stack {
         'treasury',
         datasetId: .literal('terradart_treasury'),
         location: .literal('US'),
-        friendlyName: .literal('TerraDart treasury'),
+        friendlyName: .literal('Terradart treasury'),
         description: .literal(
-          'Grounding data for the TerraDart treasury analyst persona.',
+          'Grounding data for the Terradart treasury analyst persona.',
         ),
         deleteContentsOnDestroy: .literal(true),
         dependsOn: apiDeps,
@@ -102,17 +102,17 @@ final class AnalystPersonaStack extends Stack {
         'treasury_analyst',
         location: .literal('us-central1'),
         analystAgentPersonaId: .literal('terradart-treasury-analyst'),
-        displayName: .literal('TerraDart treasury analyst'),
+        displayName: .literal('Terradart treasury analyst'),
         role: .treasuryAnalyst,
         displayDescription: .literal(
-          'Answers cash-position and liquidity questions for TerraDart.',
+          'Answers cash-position and liquidity questions for Terradart.',
         ),
         modelDescription: .literal(
           'Treasury analyst for a mid-size SaaS company. Prefers same-day '
           'balances and always reports amounts in the account currency.',
         ),
         customerContext: .literal([
-          'TerraDart operates in USD, EUR and JPY.',
+          'Terradart operates in USD, EUR and JPY.',
           'The fiscal year ends on March 31.',
         ]),
         resources: [

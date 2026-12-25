@@ -1,4 +1,4 @@
-// TerraDart syntax themes (TextMate format), shared by the landing page's
+// Terradart syntax themes (TextMate format), shared by the landing page's
 // Shiki highlighting and the docs' Expressive Code blocks. Colours stay in
 // the brand corridor (branding/BRAND.md): Dart cyan / blue for structure,
 // paper or ink for types, one warm tone so strings read apart.

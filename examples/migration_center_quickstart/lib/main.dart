@@ -52,7 +52,7 @@ final class MigrationCenterStack extends Stack {
       'inventory',
       location: .literal(location),
       sourceId: .literal('terradart-source'),
-      displayName: .literal('TerraDart upload source'),
+      displayName: .literal('Terradart upload source'),
       type: .sourceTypeUpload,
       dependsOn: apiDeps,
     );
@@ -62,7 +62,7 @@ final class MigrationCenterStack extends Stack {
       'discovery',
       location: .literal(location),
       sourceId: .literal('terradart-discovery-source'),
-      displayName: .literal('TerraDart discovery source'),
+      displayName: .literal('Terradart discovery source'),
       type: .sourceTypeDiscoveryClient,
       dependsOn: apiDeps,
     );
@@ -85,7 +85,7 @@ final class MigrationCenterStack extends Stack {
         discoveryClientId: .literal('terradart-discovery'),
         source: discoverySource.ref,
         serviceAccount: discoverySa.ref,
-        displayName: .literal('TerraDart discovery client'),
+        displayName: .literal('Terradart discovery client'),
         dependsOn: [...apiDeps, discoverySource, discoverySa],
       ),
     );
@@ -95,7 +95,7 @@ final class MigrationCenterStack extends Stack {
       location: .literal(location),
       importJobId: .literal(importJobId),
       assetSource: uploadSource.ref,
-      displayName: .literal('TerraDart import job'),
+      displayName: .literal('Terradart import job'),
       dependsOn: [...apiDeps, uploadSource],
     );
     add(importJob);
@@ -109,7 +109,7 @@ final class MigrationCenterStack extends Stack {
         importJob: .literal(importJobId),
         importDataFileId: .literal('terradart-import-file'),
         format: .rvtoolsXlsx,
-        displayName: .literal('TerraDart import payload'),
+        displayName: .literal('Terradart import payload'),
         dependsOn: [...apiDeps, importJob],
       ),
     );
@@ -132,7 +132,7 @@ final class MigrationCenterStack extends Stack {
       'assets',
       location: .literal(location),
       groupId: .literal('terradart-group'),
-      displayName: .literal('TerraDart asset group'),
+      displayName: .literal('Terradart asset group'),
       dependsOn: apiDeps,
     );
     add(group);
@@ -141,7 +141,7 @@ final class MigrationCenterStack extends Stack {
       'defaults',
       location: .literal(location),
       preferenceSetId: .literal('terradart-prefs'),
-      displayName: .literal('TerraDart preference set'),
+      displayName: .literal('Terradart preference set'),
       dependsOn: apiDeps,
     );
     add(preferenceSet);
@@ -150,7 +150,7 @@ final class MigrationCenterStack extends Stack {
       'tco',
       location: .literal(location),
       reportConfigId: .literal(reportConfigId),
-      displayName: .literal('TerraDart report config'),
+      displayName: .literal('Terradart report config'),
       groupPreferencesetAssignments: [
         MigrationCenterReportConfigGroupPreferencesetAssignment(
           group: group.ref,
@@ -170,7 +170,7 @@ final class MigrationCenterStack extends Stack {
         reportConfig: .literal(reportConfigId),
         reportId: .literal('terradart-report'),
         type: .totalCostOfOwnership,
-        displayName: .literal('TerraDart assessment report'),
+        displayName: .literal('Terradart assessment report'),
         dependsOn: [...apiDeps, reportConfig],
       ),
     );

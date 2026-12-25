@@ -1,6 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
-/// Curated **Supabase** surface for TerraDart (official
+/// Curated **Supabase** surface for Terradart (official
 /// `supabase/supabase` Terraform provider).
 ///
 /// The provider is pinned at `kSupabaseProviderVersionConstraint`.

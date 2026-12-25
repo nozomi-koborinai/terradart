@@ -30,7 +30,7 @@ final class WifTrustDomainStack extends Stack {
       GoogleIamWorkloadIdentityPool(
         'trust',
         workloadIdentityPoolId: .literal(poolId),
-        displayName: .literal('TerraDart trust-domain pool'),
+        displayName: .literal('Terradart trust-domain pool'),
         description: .literal(
           'Smoke pool for namespace + managed identity factories.',
         ),
@@ -43,7 +43,7 @@ final class WifTrustDomainStack extends Stack {
         'apps',
         workloadIdentityPoolId: .literal(poolId),
         workloadIdentityPoolNamespaceId: .literal(namespaceId),
-        description: .literal('TerraDart apps namespace'),
+        description: .literal('Terradart apps namespace'),
         dependsOn: [pool],
       ),
     );
@@ -54,7 +54,7 @@ final class WifTrustDomainStack extends Stack {
         workloadIdentityPoolId: .literal(poolId),
         workloadIdentityPoolNamespaceId: .literal(namespaceId),
         workloadIdentityPoolManagedIdentityId: .literal(identityId),
-        description: .literal('TerraDart runner managed identity'),
+        description: .literal('Terradart runner managed identity'),
         dependsOn: [namespace],
       ),
     );

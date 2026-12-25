@@ -67,7 +67,7 @@ class WrapCommand extends Command<int> {
         'force',
         negatable: false,
         help:
-            'Overwrite files that are missing or have a non-TerraDart '
+            'Overwrite files that are missing or have a non-Terradart '
             'generated-file header (E401 is suppressed).',
       )
       ..addOption(

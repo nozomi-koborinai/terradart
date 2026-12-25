@@ -31,7 +31,7 @@ final class NetworkSecurityBackendAuthStack extends Stack {
         'backend_auth',
         name: .literal('terradart-backend-auth'),
         location: .literal('global'),
-        description: .literal('TerraDart smoke backend authentication'),
+        description: .literal('Terradart smoke backend authentication'),
         wellKnownRoots: .publicRoots,
         dependsOn: [apiNetworkSecurity],
       ),

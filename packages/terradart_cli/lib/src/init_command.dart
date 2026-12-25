@@ -130,7 +130,7 @@ final class InitCommand extends Command<int> {
 
   @override
   String get description =>
-      'Create a TerraDart project in [dir] (default: infra/): pubspec.yaml, '
+      'Create a Terradart project in [dir] (default: infra/): pubspec.yaml, '
       'an Env enum, a Stack, bin/infra.dart, README.md and AGENTS.md (and '
       'with --agent-skill the agent skill), then dart pub get. In a terminal it asks for what the flags leave out; '
       'without one it needs --provider, --env and --backend (or --defaults '
@@ -196,7 +196,7 @@ See also: terradart help environments, terradart help backends, terradart help a
             p.normalize(p.join(_cwd, found.keys.first)),
           ], _console);
         }
-        if (!_confirm('Scaffold a new TerraDart project anyway?', false)) {
+        if (!_confirm('Scaffold a new Terradart project anyway?', false)) {
           throw const CliException(_forceHint);
         }
         force = true;
@@ -755,7 +755,7 @@ See also: terradart help environments, terradart help backends, terradart help a
       ];
       b
         ..writeln(
-          'Found Terraform in ${shown.join(', ')}. Migrate it to TerraDart '
+          'Found Terraform in ${shown.join(', ')}. Migrate it to Terradart '
           'instead of starting over:',
         )
         ..writeln(

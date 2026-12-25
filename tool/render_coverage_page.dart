@@ -185,7 +185,7 @@ String renderOverviewPage(
     ..writeln('---')
     ..writeln('title: Coverage')
     ..writeln(
-      'description: Every curated factory of every TerraDart provider '
+      'description: Every curated factory of every Terradart provider '
       'package, its barrel import, and the runnable examples that exercise '
       'it.',
     )

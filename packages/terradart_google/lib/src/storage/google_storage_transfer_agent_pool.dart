@@ -36,7 +36,7 @@ final class StorageTransferAgentPoolBandwidthLimit {
 /// GoogleStorageTransferAgentPool(
 ///   'pool',
 ///   name: TfArg.literal('terradart-sts-pool'),
-///   displayName: TfArg.literal('TerraDart smoke agent pool'),
+///   displayName: TfArg.literal('Terradart smoke agent pool'),
 ///   bandwidthLimit: StorageTransferAgentPoolBandwidthLimit(
 ///     limitMbps: TfArg.literal('120'),
 ///   ),

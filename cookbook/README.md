@@ -1,4 +1,4 @@
-# TerraDart cookbook
+# Terradart cookbook
 
 Real-world Google Cloud recipes for [terradart](https://github.com/nozomi-koborinai/terradart), type-safe IaC for Dart.
 
@@ -33,7 +33,7 @@ Each recipe's README documents required env vars (e.g. `GCP_PROJECT_ID`, secrets
 
 ## Versions
 
-Recipes in this monorepo use Dart workspace resolution against the checked-out TerraDart packages. Published cookbook snippets should still follow the current `terradart_core` / `terradart_google` release line documented in the root README.
+Recipes in this monorepo use Dart workspace resolution against the checked-out Terradart packages. Published cookbook snippets should still follow the current `terradart_core` / `terradart_google` release line documented in the root README.
 
 ## How recipes feed back into terradart
 

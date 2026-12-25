@@ -21,7 +21,7 @@ final class TypeCoverage {
   /// Whether [type] is a resource or a data source type.
   final CatalogKind kind;
 
-  /// The curated factory for [type], or `null` when no TerraDart catalog
+  /// The curated factory for [type], or `null` when no Terradart catalog
   /// has one.
   final ({String className, String package, String barrel})? factory;
 
@@ -32,7 +32,7 @@ final class TypeCoverage {
   /// Blocks that stay in Terraform, each counted once.
   int kept = 0;
 
-  /// True when some TerraDart catalog curates [type].
+  /// True when some Terradart catalog curates [type].
   bool get inCatalog => factory != null;
 
   /// [translated] plus [kept].
@@ -184,7 +184,7 @@ final class MigrationCoverage {
   /// Resource and data blocks that become Dart, over every type.
   int get translated => types.fold(0, (n, t) => n + t.translated);
 
-  /// How many of [types] some TerraDart catalog curates.
+  /// How many of [types] some Terradart catalog curates.
   int get curatedTypes => types.where((t) => t.inCatalog).length;
 
   static int _pct(int part, int whole) =>

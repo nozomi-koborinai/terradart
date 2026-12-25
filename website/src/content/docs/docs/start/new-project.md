@@ -1,6 +1,6 @@
 ---
 title: Start from an empty directory
-description: Create a TerraDart project with terradart init, then validate, plan and apply it with the terradart command — Dart is the only thing to install.
+description: Create a Terradart project with terradart init, then validate, plan and apply it with the terradart command — Dart is the only thing to install.
 ---
 
 From an empty directory to applied infrastructure, with nothing to install but the Dart SDK. The `terradart` command writes the project, checks it, and runs the plan and the apply; it downloads a checksum-verified OpenTofu the first time it needs an engine.

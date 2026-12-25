@@ -153,7 +153,7 @@ output "label" {
         contains(
           'terraform {\n'
           '  required_providers {\n'
-          '    # terradart-migrate: provider "azuread" has no TerraDart factory\n'
+          '    # terradart-migrate: provider "azuread" has no Terradart factory\n'
           '    azuread = { source = "hashicorp/azuread", version = "~> 3.0" }\n'
           '  }\n'
           '}',

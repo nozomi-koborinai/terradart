@@ -30,7 +30,7 @@ final class NetworkSecurityGatewayPolicyStack extends Stack {
         'swp',
         name: .literal('terradart-gateway-policy'),
         location: .literal('us-central1'),
-        description: .literal('TerraDart smoke gateway security policy'),
+        description: .literal('Terradart smoke gateway security policy'),
         dependsOn: [apiNetworkSecurity],
       ),
     );

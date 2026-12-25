@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1072 320" width="1072" height="320" role="img" aria-label="TerraDart">
-  <title>TerraDart</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1072 320" width="1072" height="320" role="img" aria-label="Terradart">
+  <title>Terradart</title>
 
   <!-- Mark, 256 px square at left -->
   <g transform="translate(32, 32)">
@@ -15,5 +15,5 @@
         font-size="160"
         font-weight="400"
         letter-spacing="-1"
-        fill="#0F1116">TerraDart</text>
+        fill="#0F1116">Terradart</text>
 </svg>

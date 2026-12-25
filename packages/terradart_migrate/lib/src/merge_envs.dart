@@ -83,7 +83,7 @@ final class MergedEnvironment {
   /// The `Env` enum, empty when [refusal] is set.
   final String envSource;
 
-  /// The TerraDart packages the merged Stack imports, sorted.
+  /// The Terradart packages the merged Stack imports, sorted.
   final List<String> packages;
 
   /// File stems of the generated local-module wrappers the merged Stack

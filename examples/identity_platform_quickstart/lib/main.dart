@@ -47,7 +47,7 @@ final class IdentityPlatformStack extends Stack {
       GoogleIdentityPlatformTenant(
         'app',
         // API: start with a letter; letters/digits/hyphens only; 4–20 chars.
-        displayName: .literal('TerraDart-app'),
+        displayName: .literal('Terradart-app'),
         allowPasswordSignup: .literal(true),
         dependsOn: apiDeps,
       ),
@@ -59,7 +59,7 @@ final class IdentityPlatformStack extends Stack {
       GoogleIdentityPlatformOauthIdpConfig(
         'project_oidc',
         name: .literal('oidc.terradart-project'),
-        displayName: .literal('TerraDart project dummy OIDC'),
+        displayName: .literal('Terradart project dummy OIDC'),
         issuer: .literal('https://accounts.example.com'),
         clientId: .literal('terradart-dummy-client'),
         enabled: .literal(false),
@@ -75,7 +75,7 @@ final class IdentityPlatformStack extends Stack {
         'demo_oidc',
         name: .literal('oidc.terradart'),
         tenant: tenant.ref,
-        displayName: .literal('TerraDart dummy OIDC'),
+        displayName: .literal('Terradart dummy OIDC'),
         issuer: .literal('https://accounts.example.com'),
         clientId: .literal('terradart-dummy-client'),
         enabled: .literal(false),

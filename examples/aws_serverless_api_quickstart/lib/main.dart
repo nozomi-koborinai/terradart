@@ -171,7 +171,7 @@ final class AwsServerlessApiStack extends Stack {
         name: .literal(_name),
         protocolType: .http,
         description: .literal(
-          'Items API for the TerraDart serverless quickstart',
+          'Items API for the Terradart serverless quickstart',
         ),
         corsConfiguration: Apigatewayv2ApiCorsConfiguration(
           allowHeaders: .literal(['content-type']),

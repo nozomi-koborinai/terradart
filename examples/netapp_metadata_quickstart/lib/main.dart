@@ -39,7 +39,7 @@ final class NetappMetadataStack extends Stack {
         'vault',
         name: .literal('terradart-smoke-vault'),
         location: .literal(location),
-        description: .literal('Empty vault for TerraDart smoke (no backups)'),
+        description: .literal('Empty vault for Terradart smoke (no backups)'),
         dependsOn: [apiNetapp],
       ),
     );

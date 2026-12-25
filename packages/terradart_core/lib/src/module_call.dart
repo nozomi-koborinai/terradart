@@ -4,7 +4,7 @@ import 'tf_arg.dart';
 /// A `module "<localName>" { ... }` call as a Dart value.
 ///
 /// The call is a reference to a Terraform module that lives outside the
-/// Stack — a local directory, a registry entry, a git URL. TerraDart does not
+/// Stack — a local directory, a registry entry, a git URL. Terradart does not
 /// look inside it: [source] is copied verbatim, [inputs] are the module's
 /// variables, and its outputs are read back as [TfRef]s.
 ///

@@ -1,6 +1,6 @@
 # Example
 
-A TerraDart package whose `bin/infra.dart` calls `runStack` or `runEnvironments`:
+A Terradart package whose `bin/infra.dart` calls `runStack` or `runEnvironments`:
 
 ```bash
 dart install terradart_cli

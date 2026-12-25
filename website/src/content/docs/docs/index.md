@@ -1,9 +1,9 @@
 ---
 title: Documentation
-description: Guides for TerraDart — type-safe infrastructure-as-code for Dart, from the Stack to the app.
+description: Guides for Terradart — type-safe infrastructure-as-code for Dart, from the Stack to the app.
 ---
 
-TerraDart lets you write your infrastructure and your app in one typed Dart codebase. A `Stack` synthesizes standard Terraform JSON for Google Cloud, AWS, Azure, Cloudflare, Appwrite and Supabase, and the values your app needs reach it as a generated Dart file instead of copied strings.
+Terradart lets you write your infrastructure and your app in one typed Dart codebase. A `Stack` synthesizes standard Terraform JSON for Google Cloud, AWS, Azure, Cloudflare, Appwrite and Supabase, and the values your app needs reach it as a generated Dart file instead of copied strings.
 
 Guides track the **0.39.x** line on pub.dev. Every Dart snippet on this site compiles against it in CI.
 
@@ -14,9 +14,9 @@ Pick the guide for where you start. Each is one path you can paste, from `dart i
 - [Start from an existing Flutter app](/docs/start/flutter-app/) — add `infra/` beside the app, apply it, and build the app with the outputs, typed, through `--dart-define-from-file`
 - [Start from an empty directory](/docs/start/new-project/) — `terradart init`, then `validate`, `plan` and `apply`, with a default environment and the state moved to a bucket
 - [Migrate an existing Terraform project](/docs/start/migrate-terraform/) — `terradart migrate`, a plan that reports *No changes*, then Dart one resource at a time
-- [Let an AI agent do it](/docs/start/ai-agent/) — the TerraDart Agent Skill, and the plan you approve
+- [Let an AI agent do it](/docs/start/ai-agent/) — the Terradart Agent Skill, and the plan you approve
 - [Getting started](/docs/getting-started/) — the pieces built by hand: a Stack for your provider, synth, apply, and the values your app reads
-- [Why TerraDart](/docs/why-terradart/) — the problem, the design, and how it compares with HCL, CDKTF and Pulumi
+- [Why Terradart](/docs/why-terradart/) — the problem, the design, and how it compares with HCL, CDKTF and Pulumi
 
 ## Guides
 
@@ -44,8 +44,8 @@ Pick the guide for where you start. Each is one path you can paste, from `dart i
 
 ## Under the hood
 
-- [How TerraDart works](/docs/how-it-works/) — the loop from Stack to `*.tf.json` to OpenTofu or Terraform, synth issues, and the constants and outputs that cross into your app
-- [How TerraDart is built](/docs/how-its-built/) — the generation pipeline and verification harness behind the factories; the maintainer CLI is [`terradart_codegen`](https://pub.dev/packages/terradart_codegen) (`terradart-codegen wrap`)
+- [How Terradart works](/docs/how-it-works/) — the loop from Stack to `*.tf.json` to OpenTofu or Terraform, synth issues, and the constants and outputs that cross into your app
+- [How Terradart is built](/docs/how-its-built/) — the generation pipeline and verification harness behind the factories; the maintainer CLI is [`terradart_codegen`](https://pub.dev/packages/terradart_codegen) (`terradart-codegen wrap`)
 
 ## Project
 

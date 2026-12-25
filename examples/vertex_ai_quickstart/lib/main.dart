@@ -145,7 +145,7 @@ final class FeatureStack extends Stack {
         tensorboardExperimentId: .literal(experimentId),
         tensorboard: tensorboardShortId,
         location: .literal('us-central1'),
-        displayName: .literal('TerraDart training experiment'),
+        displayName: .literal('Terradart training experiment'),
         description: .literal('Demo experiment'),
         dependsOn: [tensorboard],
       ),
@@ -158,7 +158,7 @@ final class FeatureStack extends Stack {
         experiment: .literal(experimentId),
         tensorboard: tensorboardShortId,
         location: .literal('us-central1'),
-        displayName: .literal('TerraDart training run'),
+        displayName: .literal('Terradart training run'),
         dependsOn: [experiment],
       ),
     );

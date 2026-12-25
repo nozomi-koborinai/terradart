@@ -1,6 +1,6 @@
 ---
 title: Migrate an existing Terraform project
-description: Turn a Terraform tree into a TerraDart package with terradart migrate, prove it with a plan that reports No changes, and move to Dart one resource at a time.
+description: Turn a Terraform tree into a Terradart package with terradart migrate, prove it with a plan that reports No changes, and move to Dart one resource at a time.
 ---
 
 Bring an existing Terraform tree into Dart without a rewrite and without touching your infrastructure. `terradart migrate` translates what it can into typed Dart, keeps the rest in Terraform exactly as written, and keeps every resource address, so the first plan against your existing state reports *No changes*. From there you move the remaining blocks one at a time, with a plan after each.

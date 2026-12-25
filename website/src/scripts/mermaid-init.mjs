@@ -1,5 +1,5 @@
 /**
- * TerraDart docs — Mermaid themes aligned with BRAND.md (Dart cyan / blue).
+ * Terradart docs — Mermaid themes aligned with BRAND.md (Dart cyan / blue).
  * Re-renders when Starlight toggles data-theme.
  */
 import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";

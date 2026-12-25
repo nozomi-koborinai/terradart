@@ -1,5 +1,5 @@
 name: lunch_concierge_infra
-description: TerraDart infrastructure stack for the Lunch Concierge cookbook recipe.
+description: Terradart infrastructure stack for the Lunch Concierge cookbook recipe.
 publish_to: none
 
 environment:

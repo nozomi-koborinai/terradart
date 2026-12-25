@@ -87,7 +87,7 @@ final class ColabStack extends Stack {
       GoogleColabRuntimeTemplate(
         'basic',
         name: .literal('terradart-colab-rt'),
-        displayName: .literal('TerraDart Colab runtime template'),
+        displayName: .literal('Terradart Colab runtime template'),
         location: .literal(location),
         machineSpec: ColabRuntimeTemplateMachineSpec(
           machineType: .literal('e2-standard-4'),
@@ -148,7 +148,7 @@ final class ColabStack extends Stack {
         request: .createNotebookExecutionJobRequest(
           .new(
             notebookExecutionJob: .new(
-              displayName: .literal('TerraDart hello notebook'),
+              displayName: .literal('Terradart hello notebook'),
               source: .gcsNotebookSource(
                 .new(
                   uri: .expression(

@@ -1,11 +1,11 @@
 ---
-title: How TerraDart is built
+title: How Terradart is built
 description: The generation pipeline, the curation philosophy, the verification harness, and why a single-maintainer project can still be a safe dependency.
 ---
 
 import Mermaid from "../../../components/Mermaid.astro";
 
-If you are deciding whether to depend on TerraDart, two questions matter more
+If you are deciding whether to depend on Terradart, two questions matter more
 than any feature list: *why should I trust hundreds of generated factory
 classes?* and *why should I expect this project to keep up with its providers?*
 This page answers both with mechanisms you can inspect in the repository —
@@ -46,7 +46,7 @@ generator and its auditor cannot drift apart.
 
 ### Where the Google inputs come from
 
-Google generates its own Terraform provider from Magic Modules, and TerraDart
+Google generates its own Terraform provider from Magic Modules, and Terradart
 reads both ends of that pipeline:
 
 <Mermaid
@@ -67,7 +67,7 @@ generated from. Google tracking is pinned to GA `~> 8.0`; beta-only types live
 in `terradart_google_beta`, and names GA also has stay in `terradart_google`.
 
 The weekly loop under [Sustainability](#sustainability) refreshes these
-fixtures. You don't need to track it to use TerraDart; it is documented so
+fixtures. You don't need to track it to use Terradart; it is documented so
 that, when a release adds factories or shifts an existing one, you can see
 which upstream change drove it.
 
@@ -116,12 +116,12 @@ provider plugin, and the migrator round-trips every example — synthesize,
 migrate the JSON back to Dart, synthesize again — and requires identical
 output. CI does not apply examples to a live project; real-apply evidence is
 tracked through the cookbook (see [Status](/docs/status/)). When you upgrade
-TerraDart and your synthesized JSON is unchanged, that is not luck; it is the
+Terradart and your synthesized JSON is unchanged, that is not luck; it is the
 property this harness exists to protect.
 
 ## Sustainability
 
-TerraDart is a **single-maintainer project**, and you should weigh that
+Terradart is a **single-maintainer project**, and you should weigh that
 honestly. Here is what makes it a smaller risk than the label suggests: the
 routine work does not depend on the maintainer being present.
 
@@ -176,7 +176,7 @@ policy in the same spirit.
 
 ## Read more
 
-- [How TerraDart works](/docs/how-it-works/) — what a Stack becomes: synth,
+- [How Terradart works](/docs/how-it-works/) — what a Stack becomes: synth,
   plan and apply, and the constants and outputs your app reads.
 - [Coverage](/docs/coverage/) — every factory of every provider package and
   the examples that exercise it; the [provider pages](/docs/providers/google/)

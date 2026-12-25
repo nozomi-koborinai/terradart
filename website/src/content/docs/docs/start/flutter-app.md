@@ -3,7 +3,7 @@ title: Start from an existing Flutter app
 description: Add an infra/ package to a Flutter app with terradart init, apply it with the terradart command, and build the app with the outputs, typed, through dart-define.
 ---
 
-Your Flutter app needs values that exist only after an apply: a topic ID, an API URL, a bucket. Here they reach the app typed, through a reader class TerraDart generates and the `--dart-define-from-file` flag Flutter already has. Dart and Flutter are all you install; the `terradart` command downloads a checksum-verified OpenTofu the first time it needs an engine.
+Your Flutter app needs values that exist only after an apply: a topic ID, an API URL, a bucket. Here they reach the app typed, through a reader class Terradart generates and the `--dart-define-from-file` flag Flutter already has. Dart and Flutter are all you install; the `terradart` command downloads a checksum-verified OpenTofu the first time it needs an engine.
 
 The steps use Google Cloud, with two projects: one for `dev`, one for `prd`.
 
@@ -25,7 +25,7 @@ my_app/
     └── .terradart/            dart_defines.<env>.json, written by terradart apply
 ```
 
-It is a package of its own because it runs on the Dart VM (`dart run`, through the `terradart` command), where the app needs the Flutter SDK, and so the TerraDart packages never enter the app's dependencies or its binary. The two meet at one generated file: the Stack writes `lib/generated/infra.g.dart` into the app, and the app imports it.
+It is a package of its own because it runs on the Dart VM (`dart run`, through the `terradart` command), where the app needs the Flutter SDK, and so the Terradart packages never enter the app's dependencies or its binary. The two meet at one generated file: the Stack writes `lib/generated/infra.g.dart` into the app, and the app imports it.
 
 ## 1. Install the command
 

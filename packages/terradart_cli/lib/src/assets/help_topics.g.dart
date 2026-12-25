@@ -31,7 +31,7 @@ terradart also stops asking by itself in CI ($CI) and in a known agent's
 shell (AI_AGENT, CURSOR_AGENT, CLAUDECODE, GEMINI_CLI, CODEX_SANDBOX,
 CODEX_THREAD_ID, OPENCODE), and with TERRADART_NO_INPUT=1.
 
-The TerraDart Agent Skill tells an agent where the factories, the examples
+The Terradart Agent Skill tells an agent where the factories, the examples
 and these commands are. A project terradart init creates points at it from
 AGENTS.md; elsewhere, install it into the agent's skills directories
 (.agents/skills/, .claude/skills/) at this CLI's version, and keep it there:

@@ -1,4 +1,4 @@
-/// Building blocks for tools that generate or read TerraDart code — the
+/// Building blocks for tools that generate or read Terradart code — the
 /// `terradart wrap` generator and `terradart-migrate`. A Stack does not need
 /// them, and they change without a deprecation period.
 library;
