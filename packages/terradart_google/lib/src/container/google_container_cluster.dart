@@ -4737,7 +4737,7 @@ final class ContainerClusterPrivateClusterConfig {
 
   final TfArg<String>? masterIpv4CidrBlock;
 
-  final TfArg<String>? privateEndpointSubnetwork;
+  final RefTo<GoogleComputeSubnetwork>? privateEndpointSubnetwork;
 
   final ContainerClusterMasterGlobalAccessConfig? masterGlobalAccessConfig;
 
@@ -4746,7 +4746,9 @@ final class ContainerClusterPrivateClusterConfig {
     'enable_private_endpoint': ?enablePrivateEndpoint?.toTfJson(),
     'enable_private_nodes': ?enablePrivateNodes?.toTfJson(),
     'master_ipv4_cidr_block': ?masterIpv4CidrBlock?.toTfJson(),
-    'private_endpoint_subnetwork': ?privateEndpointSubnetwork?.toTfJson(),
+    'private_endpoint_subnetwork': ?privateEndpointSubnetwork
+        ?.encodeAs('id')
+        .toTfJson(),
     'master_global_access_config': ?masterGlobalAccessConfig?.encode(),
   };
 }

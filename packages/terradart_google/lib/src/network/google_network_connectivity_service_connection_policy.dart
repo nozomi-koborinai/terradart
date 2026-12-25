@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 
 /// Sensitive field paths for `google_network_connectivity_service_connection_policy`.
 const Set<String> _googleNetworkConnectivityServiceConnectionPolicySensitive =
@@ -27,7 +28,7 @@ final class NetworkConnectivityServiceConnectionPolicyPscConfig {
   final NetworkConnectivityServiceConnectionPolicyProducerInstanceLocation?
   producerInstanceLocation;
 
-  final TfArg<List<String>> subnetworks;
+  final TfArg<List<RefTo<GoogleComputeSubnetwork>>> subnetworks;
 
   @internal
   Map<String, Object?> encode() => {
@@ -35,7 +36,7 @@ final class NetworkConnectivityServiceConnectionPolicyPscConfig {
         ?allowedGoogleProducersResourceHierarchyLevel?.toTfJson(),
     'limit': ?limit?.toTfJson(),
     'producer_instance_location': ?producerInstanceLocation?.toTfJson(),
-    'subnetworks': subnetworks.toTfJson(),
+    'subnetworks': subnetworks.encodeAs('id').toTfJson(),
   };
 }
 
