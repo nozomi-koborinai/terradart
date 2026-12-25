@@ -273,23 +273,21 @@ Set<String> _rowNames(List<String> header, List<String> cells) {
       if (i != before && i != after) ..._identifiers(c),
     ...b.names,
     ...a.names,
-    for (final MapEntry(key: arg, value: names) in b.args.entries)
-      if (!a.args.containsKey(arg)) ...names,
-    for (final MapEntry(key: arg, value: names) in a.args.entries)
-      if (!b.args.containsKey(arg)) ...names,
+    for (final MapEntry(key: arg, :value) in {...b.args, ...a.args}.entries)
+      if (b.args[arg]?.count != a.args[arg]?.count) ...value.names,
   };
 }
 
-typedef _Argument = ({String call, String text});
+typedef _Arguments =
+    Map<({String call, String text}), ({int count, Set<String> names})>;
 
 /// The names outside every bracket of [cell], and those each argument at any
 /// depth has outside its own brackets. An argument is keyed by the call it is
-/// passed to, so moving it to another type is a change.
-({Set<String> names, Map<_Argument, Set<String>> args}) _parseCell(
-  String cell,
-) {
+/// passed to, so moving it to another type is a change, and counted, so an
+/// unchanged copy does not hide a changed one.
+({Set<String> names, _Arguments args}) _parseCell(String cell) {
   final code = cell.replaceAllMapped(_string, (m) => '"' * m[0]!.length);
-  final args = <_Argument, Set<String>>{};
+  final _Arguments args = {};
   final outer = <({String call, int start, StringBuffer own})>[];
   var own = StringBuffer();
   var call = '';
@@ -297,7 +295,11 @@ typedef _Argument = ({String call, String text});
   void closeArgument(int end) {
     final text = cell.substring(start, end).trim();
     if (text.isNotEmpty) {
-      args[(call: call, text: text)] = _identifiers('$own');
+      final arg = (call: call, text: text);
+      args[arg] = (
+        count: (args[arg]?.count ?? 0) + 1,
+        names: _identifiers('$own'),
+      );
     }
     own = StringBuffer();
     start = end + 1;

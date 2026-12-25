@@ -254,6 +254,11 @@ void main() {
 |---|---|
 | `Foo(topics: [GoogleTopic(name: ..., labels: ...)])` | `Foo(topics: [GoogleTopic(name: ...)])` |
 ''');
+    records('an argument one of two equal calls drops', '''
+| Before | After |
+|---|---|
+| `Foo(topics: [GoogleTopic(labels: ...), GoogleTopic(labels: ...)])` | `Foo(topics: [GoogleTopic(labels: ...), GoogleTopic()])` |
+''');
     records('an argument that moves to another type', '''
 | Before | After |
 |---|---|
