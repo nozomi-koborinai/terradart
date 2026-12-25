@@ -56,6 +56,8 @@ A topic without an ACL is open to every client that can connect. The first ACL e
 | `orders-producer` | `WRITE` | sends orders |
 | the Managed Kafka service agent | `READ` | the connector reads orders |
 
+This ACL covers `orders` only. The connector's consumer group and the topics Kafka Connect keeps for itself have no ACL, so they stay open to it. If you later add an ACL on `allTopics` or `allConsumerGroups`, [list the service agent there too](https://docs.cloud.google.com/managed-service-for-apache-kafka/docs/connect-cluster/create-connect-cluster).
+
 To add a consumer, give its service account `roles/managedkafka.client` and a `READ` entry in the same ACL. `GoogleManagedKafkaAcl` is authoritative: an apply removes entries that are not in the Stack.
 
 ## Try it
