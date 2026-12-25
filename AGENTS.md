@@ -32,7 +32,7 @@ TerraDart turns a Dart Stack into Terraform JSON. `terradart-codegen wrap` gener
 
 - Cost, an entitlement or an organization never excuses a missing example. Those matter only at apply time.
 - Extend the product's own quickstart before you add a new one.
-- Wire resources through `ref`s, not repeated strings. Everything except a leaf (forwarding rule, IAM member, one-shot job) should be referenced by a sibling. Then add the quickstart to `strict` in `tool/example_topology_allowlist.yaml`.
+- Wire resources through `ref`s, not repeated strings. Everything except a leaf (forwarding rule, IAM member, one-shot job) should be referenced by a sibling.
 - Prefer `*_iam_member`. A binding or a policy overwrites grants made elsewhere.
 
 These pass `terraform validate` and fail only at a real apply:

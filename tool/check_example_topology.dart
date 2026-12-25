@@ -22,77 +22,59 @@ Future<void> main(List<String> args) async {
     if (json == null) continue;
     unwired[slug] = _unwiredMustReference(json, config.mustBeReferenced);
   }
-  if (errors.isEmpty) errors.addAll(topologyErrors(config, unwired));
+  if (errors.isEmpty) {
+    errors.addAll(topologyErrors(config.exceptions, unwired));
+  }
 
   if (errors.isNotEmpty) {
     _fail(errors);
   }
   print(
-    'check_example_topology: OK (${config.strict.length} strict '
-    'quickstart(s), ${config.notStrict.length} listed with a reason)',
+    'check_example_topology: OK (${unwired.length} quickstart(s), '
+    '${config.exceptions.length} exception(s))',
   );
 }
 
 const _configPath = 'tool/example_topology_allowlist.yaml';
 
-typedef TopologyConfig = ({
-  Set<String> strict,
-  Map<String, String> notStrict,
-  Set<String> mustBeReferenced,
-});
-
-/// What breaks [config], given the resources of each quickstart that no
-/// sibling references (address to type; empty when all are wired).
+/// The errors for the resources of each quickstart that no sibling references
+/// ([unwired]: address to type; empty when all are wired).
 ///
-/// Every quickstart is in `strict` or in `not_strict` with a reason, so a new
-/// one cannot stay out of the check unseen. A `not_strict` line is stale once
-/// the quickstart is wired or gone.
+/// Every quickstart must be wired unless [exceptions] gives it a reason. A
+/// line there is stale once the quickstart is wired or gone.
 List<String> topologyErrors(
-  TopologyConfig config,
+  Map<String, String> exceptions,
   Map<String, Map<String, String>> unwired,
-) {
-  final (:strict, :notStrict, mustBeReferenced: _) = config;
-  return [
-    for (final MapEntry(key: slug, value: resources) in unwired.entries)
-      if (strict.contains(slug))
-        for (final MapEntry(key: address, value: type) in resources.entries)
-          'examples/$slug: $address is not referenced by any sibling '
-              '(expected incoming ref for $type); wire it through a `ref`'
-      else if (!notStrict.containsKey(slug))
-        if (resources.isEmpty)
-          'examples/$slug: add it to `strict` in $_configPath'
-        else
-          'examples/$slug: ${(resources.keys.toList()..sort()).join(', ')} '
-              'is not referenced by any sibling; wire it through a `ref` and '
-              'add the quickstart to `strict` in $_configPath',
-    for (final slug in strict)
-      if (!unwired.containsKey(slug))
-        '$_configPath: `strict` names $slug, which is not an example; remove '
-            'the line',
-    for (final MapEntry(key: slug, value: reason) in notStrict.entries)
-      if (!unwired.containsKey(slug))
-        '$_configPath: `not_strict` names $slug, which is not an example; '
-            'remove the line'
-      else if (strict.contains(slug))
-        '$_configPath: $slug is in `strict` and in `not_strict`; keep one'
-      else if (unwired[slug]!.isEmpty)
-        '$_configPath: the `not_strict` reason for $slug is stale, every '
-            'resource is wired now; move it to `strict`'
-      else if (reason.trim().isEmpty)
-        '$_configPath: `not_strict` needs a reason for $slug',
-  ];
-}
+) => [
+  for (final MapEntry(key: slug, value: resources) in unwired.entries)
+    if (!exceptions.containsKey(slug))
+      for (final MapEntry(key: address, value: type) in resources.entries)
+        'examples/$slug: $address is not referenced by any sibling (expected '
+            'incoming ref for $type); wire it through a `ref`, or give the '
+            'reason under `exceptions` in $_configPath',
+  for (final MapEntry(key: slug, value: reason) in exceptions.entries)
+    if (!unwired.containsKey(slug))
+      '$_configPath: `exceptions` names $slug, which is not an example; '
+          'remove the line'
+    else if (unwired[slug]!.isEmpty)
+      '$_configPath: the exception for $slug is stale, every resource is '
+          'wired now; remove the line'
+    else if (reason.trim().isEmpty)
+      '$_configPath: the exception for $slug needs a reason',
+];
 
-TopologyConfig _loadConfig(List<String> errors) {
+({Map<String, String> exceptions, Set<String> mustBeReferenced}) _loadConfig(
+  List<String> errors,
+) {
   final file = File(_configPath);
   if (!file.existsSync()) {
     errors.add('Missing ${file.path}');
-    return (strict: {}, notStrict: {}, mustBeReferenced: {});
+    return (exceptions: {}, mustBeReferenced: {});
   }
   final doc = loadYaml(file.readAsStringSync());
   if (doc is! YamlMap) {
     errors.add('$_configPath: expected a map');
-    return (strict: {}, notStrict: {}, mustBeReferenced: {});
+    return (exceptions: {}, mustBeReferenced: {});
   }
 
   Set<String> readList(String key) {
@@ -118,8 +100,7 @@ TopologyConfig _loadConfig(List<String> errors) {
   }
 
   return (
-    strict: readList('strict'),
-    notStrict: readReasons('not_strict'),
+    exceptions: readReasons('exceptions'),
     mustBeReferenced: readList('must_be_referenced'),
   );
 }
