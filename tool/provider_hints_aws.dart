@@ -11,8 +11,15 @@ bool isAwsProviderSource(Directory root) =>
     Directory(p.join(root.path, 'names')).existsSync();
 
 final class GoFunc {
-  const GoFunc({required this.body, required this.imports, required this.file});
+  const GoFunc({
+    required this.signature,
+    required this.body,
+    required this.imports,
+    required this.file,
+  });
 
+  /// The parameters and results.
+  final List<GoToken> signature;
   final List<GoToken> body;
   final Map<String, String> imports;
   final String file;
@@ -103,6 +110,7 @@ final class GoPackage {
     if (k >= toks.length) return k;
     final close = _matching(toks, k);
     funcs[receiver == null ? name : '$receiver.$name'] = GoFunc(
+      signature: toks.sublist(i + 1, k),
       body: toks.sublist(k + 1, close),
       imports: imports,
       file: file,
