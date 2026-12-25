@@ -6,11 +6,13 @@ import 'package:meta/meta.dart';
 import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
 
+import '../codegen/dropped_inputs.dart';
 import '../codegen/override_linter.dart';
 import '../codegen/wrapper_overrides/_registry.dart';
 import '../codegen/wrapper_overrides/wrapper_override.dart';
 import '../codegen/wrapper_overrides/yaml_loader.dart';
 import '../parser/mm_yaml_parser.dart';
+import '../parser/schema_parser.dart';
 import 'exit_codes.dart';
 
 class LintOverrideCommand extends Command<int> {
@@ -21,6 +23,15 @@ class LintOverrideCommand extends Command<int> {
         help:
             'Override-YAML directory to lint. Defaults to the bundled '
             'package:terradart_codegen registry.',
+        valueHelp: 'DIR',
+      )
+      ..addOption(
+        'source',
+        help:
+            'Directory of the lane\'s schema.json (`wrap --source`), which '
+            'the dropped-input rule reads. Defaults to '
+            'test/fixtures/wrap/source for the bundled registry; with --dir '
+            'and no --source the rule does not run.',
         valueHelp: 'DIR',
       )
       ..addOption(
@@ -50,6 +61,7 @@ class LintOverrideCommand extends Command<int> {
   @override
   Future<int> run() async {
     final dirArg = argResults!['dir'] as String?;
+    final sourceArg = argResults!['source'] as String?;
     final mmDirArg = argResults!['mm-dir'] as String?;
     final generatedArg = argResults!['generated'] as String?;
 
@@ -79,6 +91,12 @@ class LintOverrideCommand extends Command<int> {
       stderr.writeln('terradart lint-override: $e');
       return CliExitCodes.dataError;
     }
+    final bundled = dirArg == null || dirArg.isEmpty;
+    final sourceDir = sourceArg != null && sourceArg.isNotEmpty
+        ? sourceArg
+        : bundled
+        ? p.dirname(defaultMmFixtureDirForOverrideRoot(rootDir))
+        : null;
     final mmDir = (mmDirArg != null && mmDirArg.isNotEmpty)
         ? mmDirArg
         : defaultMmFixtureDirForOverrideRoot(rootDir);
@@ -143,6 +161,27 @@ class LintOverrideCommand extends Command<int> {
       rawSources: loaded.rawSourcesAsLintMap(),
       curationBacklog: backlogLintKeysFor(loaded, backlog),
     );
+    if (sourceDir == null) {
+      stdout.writeln(
+        'lint-override: no --source; the dropped-input rule did not run.',
+      );
+    } else {
+      final schema = File(p.join(sourceDir, 'schema.json'));
+      if (!schema.existsSync()) {
+        stderr.writeln('lint-override: ${schema.path} not found.');
+        return CliExitCodes.dataError;
+      }
+      violations.addAll(
+        lintDroppedInputs(
+          laneDroppedInputs(
+            loaded,
+            const SchemaJsonParser().parseString(schema.readAsStringSync()),
+          ),
+          laneKeys: lintBag.keys.toSet(),
+          debt: _loadLedger(droppedInputDebtPathForOverrideRoot(rootDir)),
+        ),
+      );
+    }
 
     if (violations.isEmpty) {
       stdout.writeln('lint-override: ${loaded.length} overrides clean.');
@@ -193,6 +232,12 @@ String? exactlyOneLintDebtPathForOverrideRoot(String overrideYamlRoot) =>
 
 String? migrateManifestDebtPathForOverrideRoot(String overrideYamlRoot) =>
     _ledgerPath(overrideYamlRoot, lintDebtLedgerFileNames[1]);
+
+/// Keyed by input rather than by override, so not in [lintDebtLedgerFileNames].
+const droppedInputDebtFileName = 'dropped_input_debt.yaml';
+
+String? droppedInputDebtPathForOverrideRoot(String overrideYamlRoot) =>
+    _ledgerPath(overrideYamlRoot, droppedInputDebtFileName);
 
 String? curationBacklogPathForOverrideRoot(String overrideYamlRoot) =>
     _ledgerPath(overrideYamlRoot, 'curation_backlog.yaml');

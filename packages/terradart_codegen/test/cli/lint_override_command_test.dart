@@ -50,6 +50,7 @@ void main() {
       reason: 'stdout:\n${result.stdout}\nstderr:\n${result.stderr}',
     );
     expect(result.stdout, contains('lint-override:'));
+    expect(result.stdout, isNot(contains('did not run')));
   });
 
   test('lint-override is a registered subcommand in --help', () {
@@ -120,6 +121,10 @@ prelude: |
     expect(
       exactlyOneLintDebtPathForOverrideRoot(root),
       '/repo/tool/exactly_one_lint_debt.yaml',
+    );
+    expect(
+      droppedInputDebtPathForOverrideRoot(root),
+      '/repo/tool/dropped_input_debt.yaml',
     );
     expect(
       curationBacklogPathForOverrideRoot(root),
@@ -301,6 +306,88 @@ entries:
         0,
         reason: 'stdout:\n${allowed.stdout}\nstderr:\n${allowed.stderr}',
       );
+    });
+  });
+
+  group('dropped inputs', () {
+    late Directory repo;
+    late String laneDir;
+
+    setUp(() {
+      repo = Directory.systemTemp.createTempSync('lint_dropped');
+      laneDir =
+          '${repo.path}/packages/terradart_codegen/lib/src/codegen/'
+          'wrapper_overrides/aws/yaml';
+      Directory(laneDir).createSync(recursive: true);
+      Directory('${repo.path}/tool').createSync();
+      Directory('${repo.path}/source').createSync();
+      File('${repo.path}/source/schema.json').writeAsStringSync('''
+{"provider_schemas": {"registry.terraform.io/hashicorp/aws": {
+  "resource_schemas": {"aws_thing": {"version": 0, "block": {"attributes": {
+    "name": {"type": "string", "required": true},
+    "mode": {"type": "string", "optional": true},
+    "tags_all": {"type": ["map", "string"], "optional": true, "computed": true}
+  }}}}
+}}}
+''');
+    });
+    tearDown(() => repo.deleteSync(recursive: true));
+
+    void overrideWith(List<String> paramOrder) =>
+        File('$laneDir/aws_thing.yaml').writeAsStringSync(
+          'outputDir: x\nparamOrder: [${paramOrder.join(', ')}]\n',
+        );
+    void ledger(String text) => File(
+      '${repo.path}/tool/$droppedInputDebtFileName',
+    ).writeAsStringSync(text);
+    ProcessResult lint({String? source = 'source'}) => runCli([
+      'lint-override',
+      '--dir',
+      laneDir,
+      if (source != null) ...['--source', '${repo.path}/$source'],
+    ]);
+
+    test('fails on a new drop, passes once the ledger or the constructor has '
+        'it, fails on the stale line', () {
+      overrideWith(['name']);
+      final dropped = lint();
+      expect(dropped.exitCode, 65);
+      expect(dropped.stderr, contains('lint-override: 1 violation(s):'));
+      expect(
+        dropped.stderr,
+        contains(
+          'aws_thing: [input-not-in-constructor] the provider schema takes '
+          '"mode"',
+        ),
+      );
+
+      ledger('aws_thing.mode: awaiting-decision: not exposed\n');
+      final recorded = lint();
+      expect(recorded.exitCode, 0, reason: '${recorded.stderr}');
+
+      overrideWith(['name', 'mode']);
+      final stale = lint();
+      expect(stale.exitCode, 65);
+      expect(
+        stale.stderr,
+        contains('[dropped-input-debt-stale] the "aws_thing.mode" line'),
+      );
+
+      ledger('');
+      final exposed = lint();
+      expect(exposed.exitCode, 0, reason: '${exposed.stderr}');
+    });
+
+    test('a --source without schema.json fails, and a run without --source '
+        'says the rule did not run', () {
+      overrideWith(['name']);
+      final missing = lint(source: 'nowhere');
+      expect(missing.exitCode, 65);
+      expect(missing.stderr, contains('nowhere/schema.json not found'));
+
+      final skipped = lint(source: null);
+      expect(skipped.exitCode, 0, reason: '${skipped.stderr}');
+      expect(skipped.stdout, contains('the dropped-input rule did not run'));
     });
   });
 

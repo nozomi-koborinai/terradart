@@ -111,12 +111,14 @@ void main() {
       expect(
         lint('google'),
         'lint-override --dir lib/src/codegen/wrapper_overrides/yaml '
+        '--source test/fixtures/wrap/source '
         '--mm-dir test/fixtures/wrap/source/mm '
         '--generated ../terradart_google/lib/src',
       );
       expect(
         lint('appwrite'),
         'lint-override --dir lib/src/codegen/wrapper_overrides/appwrite/yaml '
+        '--source test/fixtures/wrap/source_appwrite '
         '--mm-dir test/fixtures/wrap/source_appwrite/mm '
         '--generated ../terradart_appwrite/lib/src',
       );
@@ -755,6 +757,13 @@ providers:
       File(
         p.join(root.path, 'tool', 'migrate_manifest_debt.yaml'),
       ).writeAsStringSync('a_one: lane a owns it\n');
+      File(
+        p.join(root.path, 'tool', 'dropped_input_debt.yaml'),
+      ).writeAsStringSync(
+        'a_one.mode: lane a owns it\n'
+        'ghost.mode: owned by none\n'
+        'ghost.size: owned by none\n',
+      );
       expect(
         ledgerOwnershipFailures(
           lanes({'a': '$overrides/a/yaml', 'b': '$overrides/b/yaml'}),
@@ -763,6 +772,7 @@ providers:
         [
           'tool/exactly_one_lint_debt.yaml: ghost names no override in any '
               'lane',
+          'tool/dropped_input_debt.yaml: ghost names no override in any lane',
         ],
       );
     });

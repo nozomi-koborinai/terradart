@@ -120,6 +120,35 @@ entries:
     expect(clean.blocked, isFalse);
   });
 
+  test('undecided dropped inputs are reported and do not block', () {
+    ReleaseLedgerReport report(String? previous) => ReleaseLedgerReport.from(
+      since: 'v0.30.0',
+      sealedNameDebt: '{}\n',
+      exampleDebt: '',
+      curationBacklog: 'entries: []\n',
+      droppedInputDebt: '''
+# `awaiting-decision:` in the header is no line
+google_a.new: awaiting-decision: not exposed at hashicorp/google 8.4.0
+google_a.old: awaiting-decision: not exposed at hashicorp/google 8.1.0
+google_b.kept_out: deprecated by the provider
+''',
+      previousDroppedInputDebt: previous,
+    );
+
+    final next = report('google_a.old: awaiting-decision: not exposed\n');
+    expect(next.blocked, isFalse);
+    expect(next.newDropped, ['google_a.new']);
+    expect(
+      next.render(),
+      contains('`awaiting-decision:` lines: 2 (1 new since v0.30.0)'),
+    );
+    expect(next.render(), contains('  - google_a.new: awaiting-decision:'));
+
+    final first = report(null).render();
+    expect(first, contains('lines: 2 (no ledger at v0.30.0)'));
+    expect(first, isNot(contains('google_a.new')));
+  });
+
   test('a package pub.dev has no version of blocks the release', () {
     ReleaseLedgerReport report(List<String> unpublished) =>
         ReleaseLedgerReport.from(
