@@ -56,16 +56,13 @@ Iterable<String> _wrappersAndProviders(String source) sync* {
 }
 
 Set<String> _dependencies() {
-  final sections = RegExp(
-    r'^(?:dev_)?dependencies:\n((?:(?: .*)?\n)*)',
-    multiLine: true,
-  ).allMatches(File('pubspec.yaml').readAsStringSync());
-  return {
-    for (final section in sections)
-      for (final m in RegExp(
-        r'^ {2}(\w+):',
-        multiLine: true,
-      ).allMatches(section.group(1)!))
-        m.group(1)!,
-  };
+  final found = <String>{};
+  var section = '';
+  for (final line in File('pubspec.yaml').readAsLinesSync()) {
+    section = RegExp(r'^\w+').stringMatch(line) ?? section;
+    if (section != 'dependencies' && section != 'dev_dependencies') continue;
+    final name = RegExp(r'^ {2}(\w+):').firstMatch(line)?.group(1);
+    if (name != null) found.add(name);
+  }
+  return found;
 }
