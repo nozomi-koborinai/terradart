@@ -1,13 +1,11 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:terradart_google/terradart_google.dart';
 import 'package:test/test.dart';
 
+import '../../../terradart_core/test/helpers/golden.dart';
 import '../_helpers.dart';
 
 void main() {
-  test('Push subscription synth matches golden (1.3 narrative)', () async {
+  test('Push subscription synth matches golden (1.3 narrative)', () {
     final stack = TestStack(providers: const [GoogleProvider(project: 'demo')]);
     final orders = stack.add(
       GooglePubsubTopic('orders', name: const TfArg.literal('orders-prod')),
@@ -29,13 +27,6 @@ void main() {
     );
 
     final actual = stack.synth().tfJson;
-    final expected =
-        jsonDecode(
-              await File(
-                'test/golden/pubsub_subscription_push.tf.json',
-              ).readAsString(),
-            )
-            as Map<String, dynamic>;
-    expect(actual, equals(expected));
+    expectJsonGolden(actual, 'test/golden/pubsub_subscription_push.tf.json');
   });
 }

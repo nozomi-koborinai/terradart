@@ -24,10 +24,10 @@
         "name": "orders-push",
         "topic": "${google_pubsub_topic.orders.id}",
         "push_config": {
-          "push_endpoint": "https://app.example.com/push",
           "attributes": {
             "x-goog-version": "v1"
-          }
+          },
+          "push_endpoint": "https://app.example.com/push"
         }
       }
     }

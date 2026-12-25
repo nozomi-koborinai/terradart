@@ -1,18 +1,11 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:terradart_google/terradart_google.dart';
 import 'package:test/test.dart';
 
+import '../../terradart_core/test/helpers/golden.dart';
 import '_helpers.dart';
 
-Future<Map<String, dynamic>> _readGolden(String name) async {
-  final raw = await File('test/golden/$name').readAsString();
-  return jsonDecode(raw) as Map<String, dynamic>;
-}
-
 void main() {
-  test('pubsub_topic_iam_member golden', () async {
+  test('pubsub_topic_iam_member golden', () {
     final stack = TestStack(providers: const [GoogleProvider(project: 'demo')]);
     final orders = stack.add(
       GooglePubsubTopic('orders', name: const TfArg.literal('orders-prod')),
@@ -26,13 +19,13 @@ void main() {
       ),
     );
 
-    expect(
+    expectJsonGolden(
       stack.synth().tfJson,
-      equals(await _readGolden('pubsub_topic_iam_member.tf.json')),
+      'test/golden/pubsub_topic_iam_member.tf.json',
     );
   });
 
-  test('pubsub_subscription_iam_member golden', () async {
+  test('pubsub_subscription_iam_member golden', () {
     final stack = TestStack(providers: const [GoogleProvider(project: 'demo')]);
     final orders = stack.add(
       GooglePubsubTopic('orders', name: const TfArg.literal('orders-prod')),
@@ -53,13 +46,13 @@ void main() {
       ),
     );
 
-    expect(
+    expectJsonGolden(
       stack.synth().tfJson,
-      equals(await _readGolden('pubsub_subscription_iam_member.tf.json')),
+      'test/golden/pubsub_subscription_iam_member.tf.json',
     );
   });
 
-  test('cloud_tasks_queue golden', () async {
+  test('cloud_tasks_queue golden', () {
     final stack = TestStack(providers: const [GoogleProvider(project: 'demo')])
       ..add(
         GoogleCloudTasksQueue(
@@ -78,13 +71,13 @@ void main() {
         ),
       );
 
-    expect(
+    expectJsonGolden(
       stack.synth().tfJson,
-      equals(await _readGolden('cloud_tasks_queue.tf.json')),
+      'test/golden/cloud_tasks_queue.tf.json',
     );
   });
 
-  test('cloud_tasks_queue_iam_member golden', () async {
+  test('cloud_tasks_queue_iam_member golden', () {
     final stack = TestStack(providers: const [GoogleProvider(project: 'demo')]);
     final q = stack.add(
       GoogleCloudTasksQueue(
@@ -102,13 +95,13 @@ void main() {
       ),
     );
 
-    expect(
+    expectJsonGolden(
       stack.synth().tfJson,
-      equals(await _readGolden('cloud_tasks_queue_iam_member.tf.json')),
+      'test/golden/cloud_tasks_queue_iam_member.tf.json',
     );
   });
 
-  test('secret_manager_secret golden', () async {
+  test('secret_manager_secret golden', () {
     final stack = TestStack(providers: const [GoogleProvider(project: 'demo')])
       ..add(
         GoogleSecretManagerSecret(
@@ -118,15 +111,15 @@ void main() {
         ),
       );
 
-    expect(
+    expectJsonGolden(
       stack.synth().tfJson,
-      equals(await _readGolden('secret_manager_secret.tf.json')),
+      'test/golden/secret_manager_secret.tf.json',
     );
   });
 
   test(
     'secret_manager_secret_version golden — write_only secret_data_wo is not marked sensitive by provider',
-    () async {
+    () {
       final stack = TestStack(
         providers: const [GoogleProvider(project: 'demo')],
       );
@@ -148,14 +141,14 @@ void main() {
         ),
       );
 
-      expect(
+      expectJsonGolden(
         stack.synth().tfJson,
-        equals(await _readGolden('secret_manager_secret_version.tf.json')),
+        'test/golden/secret_manager_secret_version.tf.json',
       );
     },
   );
 
-  test('secret_manager_secret_iam_member golden', () async {
+  test('secret_manager_secret_iam_member golden', () {
     final stack = TestStack(providers: const [GoogleProvider(project: 'demo')]);
     final secret = stack.add(
       GoogleSecretManagerSecret(
@@ -173,13 +166,13 @@ void main() {
       ),
     );
 
-    expect(
+    expectJsonGolden(
       stack.synth().tfJson,
-      equals(await _readGolden('secret_manager_secret_iam_member.tf.json')),
+      'test/golden/secret_manager_secret_iam_member.tf.json',
     );
   });
 
-  test('cloud_scheduler_job_pubsub golden', () async {
+  test('cloud_scheduler_job_pubsub golden', () {
     final stack = TestStack(providers: const [GoogleProvider(project: 'demo')]);
     final orders = stack.add(
       GooglePubsubTopic('orders', name: const TfArg.literal('orders-prod')),
@@ -199,13 +192,13 @@ void main() {
       ),
     );
 
-    expect(
+    expectJsonGolden(
       stack.synth().tfJson,
-      equals(await _readGolden('cloud_scheduler_job_pubsub.tf.json')),
+      'test/golden/cloud_scheduler_job_pubsub.tf.json',
     );
   });
 
-  test('cloud_scheduler_job_http golden', () async {
+  test('cloud_scheduler_job_http golden', () {
     final stack = TestStack(providers: const [GoogleProvider(project: 'demo')])
       ..add(
         GoogleCloudSchedulerJob(
@@ -222,9 +215,9 @@ void main() {
         ),
       );
 
-    expect(
+    expectJsonGolden(
       stack.synth().tfJson,
-      equals(await _readGolden('cloud_scheduler_job_http.tf.json')),
+      'test/golden/cloud_scheduler_job_http.tf.json',
     );
   });
 }

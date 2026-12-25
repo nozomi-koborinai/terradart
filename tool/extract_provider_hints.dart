@@ -9,6 +9,7 @@ import 'package:terradart_codegen/src/codegen/wrapper_overrides/wrapper_override
 
 import 'package:yaml/yaml.dart';
 
+import 'fixture_digests.dart';
 import 'http_retry.dart';
 import 'provider_hints_aws.dart';
 import 'provider_hints_azurerm.dart';
@@ -1054,5 +1055,6 @@ HintsWriteReport writeProviderHints({
     );
   }
   File(p.join(root.path, 'README.md')).writeAsStringSync(readme);
+  recordFixture(schemaDir, FixturePart.hints);
   return report;
 }

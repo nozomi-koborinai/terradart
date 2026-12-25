@@ -111,6 +111,8 @@
 #                    extract — re-extract the full catalog with
 #                              tool/extract_schema_subset.dart
 #                              --all-resources --all-data-sources
+#                    `wrap_lanes.dart --gate regen` writes a schema.json that
+#                    does not match its digests.yaml again the same way
 #     dataSources:   (optional, default false) diff data sources too: the
 #                    lane wraps every data source at the pin
 #     scaffold:      how a new upstream type gets its default override

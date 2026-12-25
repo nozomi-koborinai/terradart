@@ -10,10 +10,9 @@ file retains its original license header. No modifications are made on sync:
 
 - **Per-file upstream URLs** live in the manifest,
   [`tool/mm_yaml_sources.yaml`](../../../../../../../tool/mm_yaml_sources.yaml).
-- Files whose manifest entry says `upstream: null` cover resources that are
-  handwritten in terraform-provider-google and have **no mmv1 counterpart**;
-  those YAML files are TerraDart-authored in the same format (not Google
-  copies).
+- A manifest row that says `upstream: null` covers a resource that is
+  handwritten in terraform-provider-google. It has **no mmv1 counterpart**, so
+  there is no file for it here.
 - Drift against upstream is audited by
   `tool/check_google_mm_fingerprint.dart` and refreshed by the weekly
   schema-bump workflow.

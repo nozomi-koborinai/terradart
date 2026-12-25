@@ -14,6 +14,8 @@ import 'package:terradart_codegen/src/ir/type_def.dart';
 import 'package:terradart_codegen/src/parser/schema_parser.dart';
 import 'package:test/test.dart';
 
+import '../../../terradart_core/test/helpers/golden.dart';
+
 ResourceDef _loadGooglePubsubTopicV7() {
   final json = File(
     'test/fixtures/schema/google_pubsub_topic_v7.schema.json',
@@ -478,11 +480,10 @@ void main() {
         );
       }
 
-      final expected = File(
+      expectGolden(
+        formatted,
         'test/golden/google_pubsub_topic.factory.expected.dart.golden',
-      ).readAsStringSync();
-
-      expect(formatted, equals(expected));
+      );
     });
 
     test(
@@ -501,10 +502,10 @@ void main() {
         } on FormatterException catch (e) {
           fail('Emitter output does not parse as Dart:\n$e\n--- raw ---\n$raw');
         }
-        final expected = File(
+        expectGolden(
+          formatted,
           'test/golden/google_project_service.factory.expected.dart.golden',
-        ).readAsStringSync();
-        expect(formatted, equals(expected));
+        );
       },
     );
 
@@ -524,10 +525,10 @@ void main() {
         } on FormatterException catch (e) {
           fail('Emitter output does not parse as Dart:\n$e\n--- raw ---\n$raw');
         }
-        final expected = File(
+        expectGolden(
+          formatted,
           'test/golden/google_pubsub_topic_iam_member.factory.expected.dart.golden',
-        ).readAsStringSync();
-        expect(formatted, equals(expected));
+        );
       },
     );
 
@@ -547,10 +548,10 @@ void main() {
         } on FormatterException catch (e) {
           fail('Emitter output does not parse as Dart:\n$e\n--- raw ---\n$raw');
         }
-        final expected = File(
+        expectGolden(
+          formatted,
           'test/golden/google_pubsub_subscription_iam_member.factory.expected.dart.golden',
-        ).readAsStringSync();
-        expect(formatted, equals(expected));
+        );
       },
     );
 
@@ -570,10 +571,10 @@ void main() {
         } on FormatterException catch (e) {
           fail('Emitter output does not parse as Dart:\n$e\n--- raw ---\n$raw');
         }
-        final expected = File(
+        expectGolden(
+          formatted,
           'test/golden/google_secret_manager_secret_iam_member.factory.expected.dart.golden',
-        ).readAsStringSync();
-        expect(formatted, equals(expected));
+        );
       },
     );
 
@@ -593,10 +594,10 @@ void main() {
         } on FormatterException catch (e) {
           fail('Emitter output does not parse as Dart:\n$e\n--- raw ---\n$raw');
         }
-        final expected = File(
+        expectGolden(
+          formatted,
           'test/golden/google_cloud_tasks_queue_iam_member.factory.expected.dart.golden',
-        ).readAsStringSync();
-        expect(formatted, equals(expected));
+        );
       },
     );
 
@@ -616,10 +617,10 @@ void main() {
         } on FormatterException catch (e) {
           fail('Emitter output does not parse as Dart:\n$e\n--- raw ---\n$raw');
         }
-        final expected = File(
+        expectGolden(
+          formatted,
           'test/golden/google_service_account.factory.expected.dart.golden',
-        ).readAsStringSync();
-        expect(formatted, equals(expected));
+        );
       },
     );
 
@@ -639,10 +640,10 @@ void main() {
         } on FormatterException catch (e) {
           fail('Emitter output does not parse as Dart:\n$e\n--- raw ---\n$raw');
         }
-        final expected = File(
+        expectGolden(
+          formatted,
           'test/golden/google_secret_manager_secret_version.factory.expected.dart.golden',
-        ).readAsStringSync();
-        expect(formatted, equals(expected));
+        );
       },
     );
 
@@ -662,10 +663,10 @@ void main() {
         } on FormatterException catch (e) {
           fail('Emitter output does not parse as Dart:\n$e\n--- raw ---\n$raw');
         }
-        final expected = File(
+        expectGolden(
+          formatted,
           'test/golden/google_cloud_scheduler_job.factory.expected.dart.golden',
-        ).readAsStringSync();
-        expect(formatted, equals(expected));
+        );
       },
     );
 
@@ -685,10 +686,10 @@ void main() {
         } on FormatterException catch (e) {
           fail('Emitter output does not parse as Dart:\n$e\n--- raw ---\n$raw');
         }
-        final expected = File(
+        expectGolden(
+          formatted,
           'test/golden/google_secret_manager_secret.factory.expected.dart.golden',
-        ).readAsStringSync();
-        expect(formatted, equals(expected));
+        );
       },
     );
 
@@ -708,10 +709,10 @@ void main() {
         } on FormatterException catch (e) {
           fail('Emitter output does not parse as Dart:\n$e\n--- raw ---\n$raw');
         }
-        final expected = File(
+        expectGolden(
+          formatted,
           'test/golden/google_pubsub_subscription.factory.expected.dart.golden',
-        ).readAsStringSync();
-        expect(formatted, equals(expected));
+        );
       },
     );
 
@@ -731,10 +732,10 @@ void main() {
         } on FormatterException catch (e) {
           fail('Emitter output does not parse as Dart:\n$e\n--- raw ---\n$raw');
         }
-        final expected = File(
+        expectGolden(
+          formatted,
           'test/golden/google_cloud_tasks_queue.factory.expected.dart.golden',
-        ).readAsStringSync();
-        expect(formatted, equals(expected));
+        );
       },
     );
 

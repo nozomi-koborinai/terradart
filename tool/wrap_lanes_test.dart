@@ -62,6 +62,24 @@ void main() {
       );
     });
 
+    test('a schema.json is written again the way its lane bumps it', () {
+      expect(
+        {
+          for (final MapEntry(:key, :value) in lanes.entries)
+            key: schemaScopeArgs(value).join(' '),
+        },
+        {
+          for (final lane in lanes.keys)
+            lane: '--all-resources --all-data-sources',
+          'google': '--full-dump',
+          'google-beta':
+              '--resources-from='
+              'packages/terradart_codegen/test/fixtures/wrap/source_beta/'
+              'schema.json',
+        },
+      );
+    });
+
     test('regen is the same wrap without --check', () {
       for (final lane in lanes.keys) {
         expect(

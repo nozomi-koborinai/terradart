@@ -11,6 +11,7 @@ import 'batch_data_source_overrides.dart'
     show dataSourceOverrideYaml, dataSourceParamOrder;
 import 'bump_plan.dart';
 import 'coverage_verdict.dart';
+import 'fixture_digests.dart';
 import 'sync_lane_mm_yaml.dart'
     show
         githubRaw,
@@ -444,6 +445,14 @@ Future<int> _scaffold(
       ? 'no new types'
       : '${result.stdout}${result.stderr}';
   if (result != null && code == 0) {
+    // Only now: after a failed scaffold the bump deletes the synced files.
+    if (lane.mm) {
+      recordFixture(
+        lane.lane.schemaDir,
+        FixturePart.mm,
+        written: {for (final type in resources) 'mm/$type.yaml'},
+      );
+    }
     final manifest = File(lane.lane.barrelsManifest);
     final text = manifest.readAsStringSync();
     final next = addMissingBarrels(

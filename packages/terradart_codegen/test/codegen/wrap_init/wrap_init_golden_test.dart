@@ -11,6 +11,8 @@ import 'package:terradart_codegen/src/parser/mm_yaml_parser.dart';
 import 'package:terradart_codegen/src/parser/schema_parser.dart';
 import 'package:test/test.dart';
 
+import '../../../../terradart_core/test/helpers/golden.dart';
+
 void main() {
   const rules = GoogleProviderRules();
   final generator = WrapInitGenerator(
@@ -30,15 +32,10 @@ void main() {
         generator: generator,
         emitter: emitter,
       );
-      final golden = File(
-        p.join(
-          'test',
-          'golden',
-          'wrap_init',
-          'google_pubsub_topic.wrap_init.expected.yaml.golden',
-        ),
-      ).readAsStringSync();
-      expect(yaml, equals(golden));
+      expectGolden(
+        yaml,
+        'test/golden/wrap_init/google_pubsub_topic.wrap_init.expected.yaml.golden',
+      );
     });
 
     test('L2-2: google_project data source matches golden', () {
@@ -50,15 +47,10 @@ void main() {
         generator: generator,
         emitter: emitter,
       );
-      final golden = File(
-        p.join(
-          'test',
-          'golden',
-          'wrap_init',
-          'google_project.wrap_init.expected.yaml.golden',
-        ),
-      ).readAsStringSync();
-      expect(yaml, equals(golden));
+      expectGolden(
+        yaml,
+        'test/golden/wrap_init/google_project.wrap_init.expected.yaml.golden',
+      );
     });
 
     test(
@@ -72,15 +64,10 @@ void main() {
           generator: generator,
           emitter: emitter,
         );
-        final golden = File(
-          p.join(
-            'test',
-            'golden',
-            'wrap_init',
-            'google_synthetic_widget.wrap_init.expected.yaml.golden',
-          ),
-        ).readAsStringSync();
-        expect(yaml, equals(golden));
+        expectGolden(
+          yaml,
+          'test/golden/wrap_init/google_synthetic_widget.wrap_init.expected.yaml.golden',
+        );
       },
     );
   });

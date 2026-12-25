@@ -40,3 +40,4 @@ packages/terradart_google/lib/src/iam/iam_principal.dart linguist-generated=fals
 packages/*/lib/src/*.g.dart linguist-generated=true
 packages/terradart_migrate/lib/src/manifest/*.g.dart linguist-generated=true
 *.golden linguist-generated=true
+packages/terradart_codegen/test/fixtures/wrap/*/digests.yaml linguist-generated=true

@@ -8,6 +8,7 @@ import 'package:terradart_codegen/src/parser/discovery_enums.dart';
 import 'package:terradart_codegen/src/parser/mm_yaml_parser.dart';
 import 'package:yaml/yaml.dart';
 
+import 'fixture_digests.dart';
 import 'http_retry.dart';
 import 'wrap_lanes.dart';
 
@@ -267,14 +268,16 @@ List<Uri> discoveryUrls(String baseUrl) {
 }
 
 Future<void> main(List<String> args) async {
-  final laneName = switch (args) {
+  const keepFlag = '--keep-documents';
+  final laneName = switch ([...args]..remove(keepFlag)) {
     ['--lane', final name] => name,
     [final a] when a.startsWith('--lane=') => a.substring(7),
     _ => null,
   };
   if (laneName == null) {
     print(
-      'usage: dart tool/fetch_discovery_enums.dart --lane google|google-beta',
+      'usage: dart tool/fetch_discovery_enums.dart --lane google|google-beta '
+      '[$keepFlag]',
     );
     exit(1);
   }
@@ -284,17 +287,156 @@ Future<void> main(List<String> args) async {
   final lane = parseWrapLanes(
     File(p.join(repoRoot, providersPath)).readAsStringSync(),
   ).firstWhere((l) => l.name == laneName);
-  final result = await fetchDiscovery(lane, repoRoot);
+  DiscoveryCopy? copy;
+  if (args.contains(keepFlag)) {
+    final refusal = discoveryCopyRefusal(lane, repoRoot);
+    if (refusal == null) {
+      copy = DiscoveryCopy.read(p.join(repoRoot, lane.schemaDir));
+    } else {
+      print(
+        'fetch_discovery_enums ($laneName): fetching every document: $refusal',
+      );
+    }
+  }
+  final result = await fetchDiscovery(lane, repoRoot, copy: copy);
   print(
     'fetch_discovery_enums ($laneName): ${result.docs} documents, '
     '${result.resolved} types resolved, ${result.unresolved} without a schema',
   );
 }
 
+/// Why the documents beside `roots.yaml` cannot be kept, or null when they can.
+///
+/// `digests.yaml` vouches for `roots.yaml`, which vouches for each document. A
+/// hand edit to either breaks that chain, so it is fetched over, never built on.
+String? discoveryCopyRefusal(WrapLane lane, String repoRoot) {
+  final schemaDir = p.join(repoRoot, lane.schemaDir);
+  for (final d in fixtureDrift(schemaDir)) {
+    if (d.part == FixturePart.discovery) {
+      return '${d.reason} (restore it from git first to keep the others)';
+    }
+  }
+  final dir = Directory(p.join(schemaDir, discoveryDirName));
+  final roots = File(p.join(dir.path, discoveryRootsFile));
+  if (!roots.existsSync()) return 'there is no $discoveryRootsFile yet';
+  final doc = loadYaml(roots.readAsStringSync()) as YamlMap;
+  final version = File(
+    p.join(schemaDir, 'provider_version.txt'),
+  ).readAsStringSync().trim();
+  if ('${doc['provider_version']}' != version) {
+    return 'the provider moved to $version';
+  }
+  final ref = mmSources(lane, repoRoot).ref;
+  if ('${doc['upstream_ref']}' != ref) return 'the MM ref moved to $ref';
+  return discoveryDigestDrift(dir, doc['digests']).firstOrNull;
+}
+
+/// The committed documents and what each type resolved to in them.
+class DiscoveryCopy {
+  DiscoveryCopy._(this._docOfUrl, this.digests, this._roots, this._reasons);
+
+  factory DiscoveryCopy.read(String schemaDir) {
+    final dir = Directory(p.join(schemaDir, discoveryDirName));
+    final text = File(p.join(dir.path, discoveryRootsFile)).readAsStringSync();
+    final parsed = parseDiscoveryRoots(text);
+    final reasons = <(bool, String), String>{};
+    var dataSource = false;
+    for (final line in text.split('\n')) {
+      if (!line.startsWith(' ')) dataSource = line == 'data_sources:';
+      if (_nullRoot.firstMatch(line) case final m?) {
+        reasons[(dataSource, m.group(1)!)] = m.group(2)!;
+      }
+    }
+    return DiscoveryCopy._(
+      {
+        for (final f in dir.listSync().whereType<File>())
+          if (f.path.endsWith('.json'))
+            '${(jsonDecode(f.readAsStringSync()) as Map)['sourceUrl']}': p
+                .basenameWithoutExtension(f.path),
+      },
+      {
+        for (final MapEntry(:key, :value)
+            in ((loadYaml(text) as YamlMap)['digests'] as YamlMap? ?? const {})
+                .entries)
+          '$key': '$value',
+      },
+      {
+        for (final (isData, section) in [
+          (false, parsed.resources),
+          (true, parsed.dataSources),
+        ])
+          for (final MapEntry(:key, :value) in section.entries)
+            (isData, key): (doc: value.doc, schema: value.schema),
+      },
+      reasons,
+    );
+  }
+
+  static final _nullRoot = RegExp(r'^  (\w+): null  # (.*)$');
+
+  final Map<String, String> _docOfUrl;
+  final Map<String, String> digests;
+  final Map<(bool, String), ({String doc, String schema})> _roots;
+  final Map<(bool, String), String> _reasons;
+
+  /// Whether the kept [doc] was pruned without [schema] as a root.
+  bool lacks(String doc, String schema) =>
+      digests.containsKey(doc) &&
+      !_roots.values.contains((doc: doc, schema: schema));
+
+  DiscoveryCopy without(Set<String> docs) => DiscoveryCopy._(
+    {
+      for (final MapEntry(:key, :value) in _docOfUrl.entries)
+        if (!docs.contains(value)) key: value,
+    },
+    {
+      for (final MapEntry(:key, :value) in digests.entries)
+        if (!docs.contains(key)) key: value,
+    },
+    _roots,
+    _reasons,
+  );
+
+  /// What [type] is without a fetch, or null when only the full document can
+  /// tell. A pruned document has every enum of its recorded roots and of no
+  /// other schema, so a [schema] that is not one of them needs the fetch. So
+  /// does a [byHand] name the copy has only as a suffix.
+  ({String doc, String? schema, String? reason})? resolve(
+    (bool, String) type,
+    List<Uri> urls,
+    String schema, {
+    required bool byHand,
+  }) {
+    final doc = urls.map((u) => _docOfUrl['$u']).nonNulls.firstOrNull;
+    if (doc == null || !_roots.values.contains((doc: doc, schema: schema))) {
+      if (_roots[type] case final root?
+          when !byHand && root.doc == doc && root.schema.endsWith(schema)) {
+        return (doc: root.doc, schema: root.schema, reason: null);
+      }
+      final api = doc ?? discoveryApiOf(urls.last);
+      final reason = _reasons[type];
+      return reason == _noDocument(urls) || reason == _noSchema(schema, api)
+          ? (doc: api, schema: null, reason: reason)
+          : null;
+    }
+    return (doc: doc, schema: schema, reason: null);
+  }
+}
+
+String _noDocument(List<Uri> urls) =>
+    'no public Discovery document at ${urls.join(' or ')}';
+
+String _noSchema(String schema, String doc) => 'no schema $schema in $doc';
+
+/// Writes the lane's Discovery copy. With [copy], a document whose roots stay
+/// the same is kept byte for byte, and only what the copy cannot answer is
+/// fetched.
 Future<({int docs, int resolved, int unresolved})> fetchDiscovery(
   WrapLane lane,
-  String repoRoot,
-) async {
+  String repoRoot, {
+  DiscoveryCopy? copy,
+  Future<String?> Function(Uri)? fetch,
+}) async {
   final schemaDir = p.join(repoRoot, lane.schemaDir);
   final version = File(
     p.join(schemaDir, 'provider_version.txt'),
@@ -310,6 +452,7 @@ Future<({int docs, int resolved, int unresolved})> fetchDiscovery(
 
   final cache = Platform.environment['DISCOVERY_CACHE'];
   Future<String?> get(Uri url) async {
+    if (fetch != null) return fetch(url);
     final cached = cache == null
         ? null
         : File(p.join(cache, base64Url.encode(utf8.encode('$url'))));
@@ -388,6 +531,7 @@ Future<({int docs, int resolved, int unresolved})> fetchDiscovery(
   final reasons = <(bool, String), String>{};
   final schemasByDoc = <String, Set<String>>{};
   final docBodies = <String, (Map<String, Object?>, Uri)>{};
+  final outgrown = <String>{};
 
   for (final (dataSource, type) in types) {
     final key = dataSource ? 'data_$type' : type;
@@ -434,11 +578,27 @@ Future<({int docs, int resolved, int unresolved})> fetchDiscovery(
       reasons[(dataSource, type)] = why;
       continue;
     }
+    final known = copy?.resolve(
+      (dataSource, type),
+      urls,
+      schema,
+      byHand: h?['schema'] != null,
+    );
+    if (known != null) {
+      final (:doc, schema: found, :reason) = known;
+      if (found == null) {
+        roots[(dataSource, type)] = null;
+        reasons[(dataSource, type)] = reason!;
+      } else {
+        roots[(dataSource, type)] = (doc: doc, schema: found, paths: paths);
+        schemasByDoc.putIfAbsent(doc, () => {}).add(found);
+      }
+      continue;
+    }
     final fetched = await document(urls);
     if (fetched == null) {
       roots[(dataSource, type)] = null;
-      reasons[(dataSource, type)] =
-          'no public Discovery document at ${urls.join(' or ')}';
+      reasons[(dataSource, type)] = _noDocument(urls);
       continue;
     }
     final (body, _) = fetched;
@@ -450,21 +610,41 @@ Future<({int docs, int resolved, int unresolved})> fetchDiscovery(
     );
     if (named == null) {
       roots[(dataSource, type)] = null;
-      reasons[(dataSource, type)] = 'no schema $schema in $docKey';
+      reasons[(dataSource, type)] = _noSchema(schema, docKey);
       continue;
     }
     schema = named;
+    if (copy?.lacks(docKey, schema) ?? false) outgrown.add(docKey);
     roots[(dataSource, type)] = (doc: docKey, schema: schema, paths: paths);
     schemasByDoc.putIfAbsent(docKey, () => {}).add(schema);
   }
   client.close();
+  if (outgrown.isNotEmpty) {
+    // The other types of these documents must resolve in the new text too.
+    return fetchDiscovery(
+      lane,
+      repoRoot,
+      copy: copy!.without(outgrown),
+      fetch: fetch,
+    );
+  }
 
-  final outDir = Directory(p.join(schemaDir, discoveryDirName));
-  if (outDir.existsSync()) outDir.deleteSync(recursive: true);
-  outDir.createSync(recursive: true);
+  bool keeps(String docKey) => copy?.digests.containsKey(docKey) ?? false;
+  final outDir = Directory(p.join(schemaDir, discoveryDirName))
+    ..createSync(recursive: true);
+  for (final f in outDir.listSync()) {
+    final docKey = p.basenameWithoutExtension(f.path);
+    if (!keeps(docKey) || !schemasByDoc.containsKey(docKey)) {
+      f.deleteSync(recursive: true);
+    }
+  }
   const encoder = JsonEncoder.withIndent('  ');
   final digests = <String, String>{};
   for (final MapEntry(key: docKey, value: schemas) in schemasByDoc.entries) {
+    if (keeps(docKey)) {
+      digests[docKey] = copy!.digests[docKey]!;
+      continue;
+    }
     final (body, url) = docBodies[docKey]!;
     final text =
         '${encoder.convert(pruneDiscoveryDoc(body, schemas, sourceUrl: '$url'))}\n';
@@ -482,6 +662,7 @@ Future<({int docs, int resolved, int unresolved})> fetchDiscovery(
       reasons: reasons,
     ),
   );
+  recordFixture(schemaDir, FixturePart.discovery);
   return (
     docs: schemasByDoc.length,
     resolved: roots.values.nonNulls.length,
