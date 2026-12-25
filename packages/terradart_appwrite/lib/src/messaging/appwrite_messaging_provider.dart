@@ -35,6 +35,8 @@ extension type const MessagingProviderType._(TfArg<String> _)
   static const textmagic = MessagingProviderType._(TfArgLiteral('textmagic'));
   static const apns = MessagingProviderType._(TfArgLiteral('apns'));
   static const fcm = MessagingProviderType._(TfArgLiteral('fcm'));
+  static const ses = MessagingProviderType._(TfArgLiteral('ses'));
+  static const appwrite = MessagingProviderType._(TfArgLiteral('appwrite'));
 
   static const List<MessagingProviderType> values = [
     sendgrid,
@@ -48,6 +50,8 @@ extension type const MessagingProviderType._(TfArg<String> _)
     textmagic,
     apns,
     fcm,
+    ses,
+    appwrite,
   ];
 }
 
