@@ -101,7 +101,9 @@ void main() {
       expect(reason(), 'changed since origin/main: $watched');
     });
 
-    test('makes agent_verify.sh add the tests, except under --quick', () {
+    /// Runs `agent_verify.sh` with every command it calls stubbed to print
+    /// itself.
+    String verify([String flag = '']) {
       for (final path in ['tool/agent_verify.sh', _script]) {
         write(path, File(path).readAsStringSync());
         _outputOf('chmod', ['+x', '$repo/$path']);
@@ -110,10 +112,13 @@ void main() {
         write('tool/$stub', '#!/bin/sh\necho "\$(basename "\$0") \$*"\n');
         _outputOf('chmod', ['+x', '$repo/tool/$stub']);
       }
-      String verify([String flag = '']) => _outputOf('bash', [
+      return _outputOf('bash', [
         '-c',
         'PATH="$repo/tool:\$PATH" "$repo/tool/agent_verify.sh" $flag',
       ]);
+    }
+
+    test('makes agent_verify.sh add the tests, except under --quick', () {
       const wrapInit = 'dart test --run-skipped -t e2e --name wrap-init';
       const wrapPromote = 'dart test --run-skipped -t e2e --name wrap-promote';
 
@@ -129,6 +134,19 @@ void main() {
       );
       expect(verify('--quick'), isNot(contains('e2e')));
       expect(verify('--quick --maintainer'), contains(wrapInit));
+    });
+
+    test('agent_verify.sh checks MIGRATING.md before the package tests', () {
+      expect(
+        verify().split('\n').where((l) => l.startsWith('dart ')),
+        containsAllInOrder([
+          startsWith('dart tool/check_migrating_entries.dart'),
+          'dart test --reporter=expanded',
+        ]),
+        reason:
+            'a missing entry must show up before the slow steps: keep the '
+            'check above them in tool/agent_verify.sh',
+      );
     });
 
     test('is given when origin/main is unknown', () {
