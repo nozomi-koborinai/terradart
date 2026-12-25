@@ -4,7 +4,6 @@ terradart bumps every workspace package in lockstep (`tool/bump_version.sh`); al
 
 ## Pre-flight (local)
 
-- [ ] CI green on main
 - [ ] **Pay down the schema-bump ledgers.** No scheduled agent pays them down; release preparation does. The weekly schema bump merges with placeholders a human still owes, and this check reports them (`tool/bump_version.sh` runs it first):
 
   ```bash
@@ -24,37 +23,23 @@ terradart bumps every workspace package in lockstep (`tool/bump_version.sh`); al
   This updates all 13 package pubspecs, the `terradart-migrate --version` const, their inter-package carets, the example pubspec carets, and the README + website pubspec samples in one shot. Idempotent: re-running with the same version is a no-op. Run `git diff --stat` afterwards to review.
 - [ ] Add `## <version> - YYYY-MM-DD` entry to root `CHANGELOG.md` and to each package `CHANGELOG.md` file. Release notes are prose — the bump script intentionally does not generate them.
 - [ ] If the release is breaking, rename the `## Unreleased` section of `MIGRATING.md` to `## 0.W.x → 0.X.Y`, where `0.W` is the previous release series, under the single `# Migrating terradart` title (`## 0.35.x → 0.36.0`). `tool/migrating_cells_test.dart` checks the top section under either heading, and compiles its Before cells against the newest `0.W` release on pub.dev. A package with no `0.W` release has no upgrading user, so the section has no row about it.
-- [ ] Run pana score check on each package (requires full marks in every category — `--exit-code-threshold 0` exits `127` whenever `maxPoints - grantedPoints > 0`, so any deduction such as the 10-point formatting check fails):
-
-  ```bash
-  dart pub global activate pana
-  (
-    set -e
-    for pkg in terradart_core terradart_hcl terradart_codegen terradart_time terradart_google terradart_google_beta terradart_appwrite terradart_cloudflare terradart_aws terradart_azure terradart_supabase terradart_migrate terradart_cli; do
-      (cd "packages/$pkg" && dart pub global run pana --exit-code-threshold 0)
-    done
-  )
-  ```
-
-  Note: run `pana` via `dart pub global activate` / `dart pub global run` rather than `dart install pana`; AOT-compiled `pana` cannot locate the Dart SDK or bundled SPDX license data without extra flags.
-
-- [ ] Run dry-run after the pre-publish pubspec mutation (the script edits in-place; restore via `git checkout` after):
-
-  ```bash
-  for pkg in terradart_core terradart_hcl terradart_codegen terradart_time terradart_google terradart_google_beta terradart_appwrite terradart_cloudflare terradart_aws terradart_azure terradart_supabase terradart_migrate terradart_cli; do
-    tool/prepare_publish.sh v0.X.Y "$pkg"
-    (cd "packages/$pkg" && dart pub publish --dry-run)
-  done
-  git checkout packages/*/pubspec.yaml  # restore
-  ```
-
-  Note: once `prepare_publish.sh` strips `resolution: workspace`, a package's dry-run may fail version-solving until the previous-phase packages are on pub.dev at the new version. This is the phase ordering in `publish.yml` and not a regression — only the `terradart_core` and `terradart_hcl` dry-runs must be clean locally. CI's `publish_dry_run` job runs the workspace dry-run on every PR.
 - [ ] Commit the bump + CHANGELOG + MIGRATING.md updates to a feature branch and open a release PR whose body carries the release ledger report.
+- [ ] Merge the release PR, then run the check before the tag on `main`:
+
+  ```bash
+  dart tool/release_preflight.dart 0.X.Y
+  ```
+
+  It checks CI on `main`, the ledgers, the versions, the CHANGELOG entries and the `MIGRATING.md` heading, and runs the publish dry-run and pana (full marks required) on every package. Fix each `UNMET` item before you tag. `--fast` skips the publish dry-run and pana, which take most of the time, and counts them as not met.
+
+  Run it on the release branch as well, to find a dry-run or pana problem before the merge. Only its `Checkout` item stays unmet there.
 
 ## Publish (preferred: tag-driven via `publish.yml`)
 
+When everything is met, the pre-flight prints these two commands with the commit it checked. The tag needs no message: neither `publish.yml` nor the release tools read one.
+
 ```bash
-git tag v0.X.Y
+git tag v0.X.Y <commit>
 git push origin v0.X.Y
 ```
 
@@ -79,45 +64,28 @@ pub.dev's OIDC trusted publisher only works for **previously published** package
 
 `terradart_supabase` was the last package to take these steps, at 0.39.0, so all 13 packages now have automated publishing.
 
-1. Publish the package from `main` at its current version, `v0.X.Y`. Its `terradart_*` dependencies are on pub.dev at that version since the last release, so nothing has to go first. `dart pub publish` asks for interactive auth (or reads `dart pub token add`):
+`dart tool/release_preflight.dart 0.X.Y`, with the version you are about to release, prints the steps for each package that pub.dev lacks: the commit to publish from, the commands to run, and the trusted publisher to set up.
 
-   ```bash
-   git checkout main && git pull
-   tool/prepare_publish.sh v0.X.Y <pkg>
-   (cd packages/<pkg> && dart pub publish --dry-run)
-   (cd packages/<pkg> && dart pub publish)
-   git checkout packages/<pkg>/pubspec.yaml
-   dart pub get                          # removes the lock file the dry run left
-   dart tool/release_ledger_check.dart   # no longer names <pkg>
-   ```
-
-   The dry run exits 65 with one expected warning, that `pubspec.yaml` is modified in git: `prepare_publish.sh` just edited it. Stop on any other warning.
-
-2. Set up its trusted publisher at `https://pub.dev/packages/<pkg>/admin`: **Automated publishing → Enable publishing from GitHub Actions**, repository `nozomi-koborinai/terradart`, tag pattern `v{{version}}` (prerelease tags match it too).
-
-### If the tag went out first
-
-The new package's job fails because pub.dev does not have the package, and `publish-migrate` and `publish-cli` wait for it.
-
-1. Once the jobs it depends on are green and pub.dev lists those packages at `v0.X.Y`, check out the tag and run the steps from `tool/prepare_publish.sh` on, as above.
-2. Re-run the failed jobs on the tag's workflow run. A fresh `workflow_dispatch` checks out the ref you dispatch, not the tag. `skip_if_published.sh` skips the version now on pub.dev, and the jobs that waited on it run.
-3. Set up its trusted publisher.
+If the tag went out first, the new package's job fails, and `publish-migrate` and `publish-cli` wait for it. Run the same command: it then prints the steps from the tag, and how to re-run the failed jobs afterwards.
 
 Subsequent releases use the tag-driven flow above.
 
 ## Manual recovery (`publish.yml` partially failed)
 
-If a phase succeeds for some packages but fails for the next (e.g. `publish-codegen` failed but `publish-no-deps` already shipped `terradart_core`):
+If a phase succeeds for some packages but fails for the next (e.g. `publish-codegen` failed but `publish-no-deps` already shipped `terradart_core`), run `dart tool/release_preflight.dart 0.X.Y` again. It names the packages that pub.dev lacks, and prints the commands that show the error and re-run the failed jobs of the run the tag started. `skip_if_published.sh` skips each package that pub.dev already has at this version, so no version bump is needed.
 
-1. Find why it failed: `gh run view <run id> --log-failed`, on the run the tag started.
-2. Re-run its failed jobs: `gh run rerun <run id> --failed`. `skip_if_published.sh` skips each package that pub.dev already has at this version, and the jobs that waited on the failed one run. No version bump is needed.
-
-   A re-run uses the tagged commit again. Only when that commit itself is wrong (CHANGELOG, version, lib naming, etc.), fix it on `main` and release the next version: pub.dev rejects re-publishing an existing one, and `tool/bump_version.sh` keeps the packages in lockstep. Do not start `publish.yml` by hand: it checks out the ref you pick, not the tag.
+A re-run uses the tagged commit again. Only when that commit itself is wrong (CHANGELOG, version, lib naming, etc.), fix it on `main` and release the next version: pub.dev rejects re-publishing an existing one, and `tool/bump_version.sh` keeps the packages in lockstep. Do not start `publish.yml` by hand: it checks out the ref you pick, not the tag.
 
 ## Post-flight
 
 - [ ] All 13 listings on pub.dev show the correct version
-- [ ] GitHub Release created (`gh release create v0.X.Y --notes ...`)
+- [ ] GitHub Release created, with the notes the tool writes and only the version as its title:
+
+  ```bash
+  dart tool/release_notes.dart 0.X.Y > notes.md
+  gh release create v0.X.Y --title v0.X.Y --notes-file notes.md
+  ```
+
 - [ ] Verified publisher badge appears on all 13 pub.dev pages
 - [ ] `terradart` install verified on a clean machine: `dart install terradart_cli && terradart migrate --version`, then one real tree migrates and plans with *No changes* per [Migrating from HCL](https://terradart.dev/docs/migrate-from-hcl/)
 - [ ] No doc still calls a package this release first published unpublished. Search with `rg -n -i 'not on pub\.dev|unpublished|not in the published|arrives in the next release|until its first publish' website/src/content/docs/docs README.md packages/*/README.md skills/` and fix every hit about that package in a docs PR. Leave historical upgrade sections as written.
