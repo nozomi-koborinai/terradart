@@ -16,7 +16,7 @@ The managed SFTP server (`google_storage_ftp_server`) only accepts connections f
 
 ## Layout
 
-```
+```text
 examples/storage_quickstart/
 ├── lib/main.dart        # AssetsStack: bucket + bucket_object
 ├── bin/infra.dart       # Synth entry

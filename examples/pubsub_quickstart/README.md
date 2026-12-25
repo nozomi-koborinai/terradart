@@ -10,7 +10,7 @@ The smallest end-to-end terradart example. Provisions a `google_pubsub_topic`, a
 
 ## Layout
 
-```
+```text
 examples/pubsub_quickstart/
 ├── lib/main.dart           # OrdersStack (topic + subscription + exports)
 ├── lib/subscriber_stub.dart # Imports generated constants (boundary demo)

@@ -12,7 +12,7 @@ conversation view (`medium="PHONE_CALL"`), and a customer-defined QA scorecard.
 
 ## Layout
 
-```
+```text
 examples/contact_center_insights_quickstart/
 ├── lib/main.dart       # ContactCenterInsightsStack
 ├── bin/infra.dart      # Synth: runStack → tf-out/

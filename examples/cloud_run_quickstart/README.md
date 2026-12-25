@@ -14,7 +14,7 @@ The Memorystore for Redis and Memcached instances bill hourly while they exist. 
 
 ## Layout
 
-```
+```text
 examples/cloud_run_quickstart/
 ├── lib/main.dart        # ApiServiceStack: secret + APIs + VPC + PSA + connector + Redis/Memcache + Cloud Run service
 ├── bin/infra.dart       # Synth entry

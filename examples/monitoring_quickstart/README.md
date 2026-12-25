@@ -10,7 +10,7 @@ End-to-end terradart example for a Cloud Monitoring alert policy. Provisions an 
 
 ## Layout
 
-```
+```text
 examples/monitoring_quickstart/
 ├── lib/main.dart        # LatencyAlertStack: alert policy
 ├── bin/infra.dart       # Synth entry

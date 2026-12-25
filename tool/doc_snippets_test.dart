@@ -51,6 +51,33 @@ final kept = 1;
       expect(s.map((x) => x.code), ['final kept = 1;']);
     });
 
+    test('flags a fence without a language', () {
+      const doc = '''
+```
+examples/x_quickstart/
+```
+
+```dart
+final a = 1;
+```
+
+- item
+
+  ~~~
+  a -> b
+  ~~~
+
+```a code span``` in prose
+''';
+      final unlabeled = <String>[];
+      final s = extractSnippets('d.md', doc, unlabeled: unlabeled);
+      expect(s.map((x) => x.line), [6]);
+      expect(unlabeled, [
+        allOf(startsWith('d.md:1: '), contains('```text')),
+        startsWith('d.md:11: '),
+      ]);
+    });
+
     test('reads no fence inside a block quote', () {
       const doc = '> ```dart\n> final quoted = 1;\n> ```\n';
       expect(extractSnippets('d.md', doc), isEmpty);
@@ -438,8 +465,19 @@ final url = outputs.apiUrl;
     expect(docs, contains('cookbook/single-project-app/README.md'));
   });
 
-  test('every Dart snippet in the READMEs, the website docs and the doc '
-      'comments compiles', () async {
+  test('a README fence without a language fails', () async {
+    final tmp = await Directory.systemTemp.createTemp('doc_snippets_fence_');
+    addTearDown(() => tmp.deleteSync(recursive: true));
+    final doc = p.join(tmp.path, 'README.md');
+    File(doc).writeAsStringSync('```\nlib/main.dart\n```\n');
+    expect(
+      await checkDocSnippets(Directory.current.path, docs: [doc], libs: []),
+      [startsWith('$doc:1: a code fence needs a language')],
+    );
+  });
+
+  test('every fence in the READMEs, the website docs and the doc comments '
+      'has a language, and every Dart one compiles', () async {
     final failures = await checkDocSnippets(Directory.current.path);
     expect(failures, isEmpty, reason: failures.join('\n'));
   });

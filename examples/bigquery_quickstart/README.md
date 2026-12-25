@@ -14,7 +14,7 @@ The data policy and Analytics Hub resources need a project that belongs to an or
 
 ## Layout
 
-```
+```text
 examples/bigquery_quickstart/
 ├── lib/main.dart        # AnalyticsStack: dataset + BigqueryDatasetAccess list
 ├── bin/infra.dart       # Synth entry

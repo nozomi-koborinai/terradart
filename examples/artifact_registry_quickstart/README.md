@@ -15,7 +15,7 @@ for the tag key and value.
 
 ## Layout
 
-```
+```text
 examples/artifact_registry_quickstart/
 ├── lib/main.dart       # ArtifactRegistryStack (API + config + repo + rule + tag)
 ├── bin/infra.dart      # Synth: runStack → tf-out/

@@ -17,7 +17,7 @@ GCP project plus discovered resource URIs and are not exercised here.
 
 ## Layout
 
-```
+```text
 examples/apphub_quickstart/
 ├── lib/main.dart       # ApphubStack
 ├── bin/infra.dart      # Synth: runStack → tf-out/

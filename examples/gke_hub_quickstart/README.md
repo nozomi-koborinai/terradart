@@ -10,7 +10,7 @@ End-to-end terradart example for GKE Hub fleet team management — **no cluster 
 
 ## Layout
 
-```
+```text
 examples/gke_hub_quickstart/
 ├── lib/main.dart       # FleetStack (API + scope + namespace + scope RBAC + rollout sequence)
 ├── bin/infra.dart      # Synth: runStack → tf-out/

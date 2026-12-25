@@ -17,7 +17,7 @@ The feature group's `big_query` config is passed as a structured map, matching t
 
 ## Layout
 
-```
+```text
 examples/vertex_ai_quickstart/
 ├── lib/main.dart       # FeatureStack (BQ dataset + table + feature group)
 ├── bin/infra.dart      # Synth: runStack → tf-out/

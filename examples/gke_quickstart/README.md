@@ -14,7 +14,7 @@ The GKE control plane fee and the node VMs bill hourly while the cluster exists.
 
 ## Layout
 
-```
+```text
 examples/gke_quickstart/
 ├── lib/main.dart        # GkeQuickstartStack
 ├── bin/infra.dart       # Synth entry: runStack → tf-out/

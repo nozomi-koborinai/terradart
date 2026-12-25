@@ -14,7 +14,7 @@ The folder- and organization-level log sinks need a real organization id and fol
 
 ## Layout
 
-```
+```text
 examples/ops_quickstart/
 ├── lib/main.dart        # AuditPipelineStack: dataset + project sink
 ├── bin/infra.dart       # Synth entry

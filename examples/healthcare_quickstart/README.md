@@ -14,7 +14,7 @@ returns 404 Method not found on terradart-validate; see
 
 ## Layout
 
-```
+```text
 examples/healthcare_quickstart/
 ├── lib/main.dart       # HealthcareStack (dataset + DICOM/consent/HL7v2/FHIR + IAM)
 ├── bin/infra.dart      # Synth: runStack → tf-out/

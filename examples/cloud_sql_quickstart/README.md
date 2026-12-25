@@ -20,7 +20,7 @@ The external source-replica setup needs the real replication password; the place
 
 ## Layout
 
-```
+```text
 examples/cloud_sql_quickstart/
 ├── lib/main.dart        # CloudSqlStack: VPC + global_address + svc_net +
 │                        #   sql_database_instance + sql_database + sql_user

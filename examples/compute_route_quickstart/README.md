@@ -10,7 +10,7 @@ End-to-end terradart example for free Compute networking extras. Enables the Com
 
 ## Layout
 
-```
+```text
 examples/compute_route_quickstart/
 ├── lib/main.dart       # NetworkRouteStack (VPC + route + metadata + exports)
 ├── bin/infra.dart      # Synth: runStack → tf-out/

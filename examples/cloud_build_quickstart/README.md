@@ -22,7 +22,7 @@ Needs a Secret Manager secret that holds a real GitHub App OAuth token, and a pe
 
 ## Dependency chain
 
-```
+```text
 cloudbuild_trigger (v2)
   -> cloudbuildv2_repository
        -> cloudbuildv2_connection      (GitHub App OAuth)

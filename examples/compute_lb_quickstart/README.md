@@ -19,7 +19,7 @@ Supply a real TLS certificate and private key, and a Certificate Authority Servi
 
 ## Dependency chain
 
-```
+```text
 global_forwarding_rule (:443)
   -> target_https_proxy   (terminates TLS via managed_ssl_certificate
                            and pins protocol via ssl_policy)
