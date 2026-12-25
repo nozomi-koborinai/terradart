@@ -290,7 +290,7 @@ final class DataplexCatalogStack extends Stack {
         ),
         filters: DataplexMetadataFeedFilters(
           entryTypes: .literal([
-            .literal(
+            .expression(
               'projects/${current.number.interpolation}/locations/us-central1'
               '/entryTypes/terradart-dataset',
             ),
