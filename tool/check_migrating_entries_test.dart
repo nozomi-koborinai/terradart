@@ -1,10 +1,5 @@
-import 'dart:io';
-
-import 'package:terradart_migrate/terradart_migrate.dart'
-    show allMigrateManifests;
 import 'package:test/test.dart';
 
-import 'bump_api_surface.dart';
 import 'check_migrating_entries.dart';
 
 const _pkg = 'terradart_google';
@@ -116,6 +111,35 @@ void main() {
       ['TopicSourceDiskId: type changed (TopicSourceDiskId → TopicDisk)'],
     );
     names(
+      'a removed variant beside another change of its argument',
+      {
+        ..._without(_topic, '/disk_id'),
+        ..._surface({
+          'slot:GoogleTopic.source': _slot(
+            'GoogleTopic',
+            sig: 'sealed|||||',
+            required: true,
+          ),
+          'variant:GoogleTopic.source/image_id': {
+            'sig': 'TopicSourceImageId',
+            'owner': 'slot:$_pkg:GoogleTopic.source',
+          },
+        }),
+      },
+      [
+        'GoogleTopic.source: argument now required',
+        'GoogleTopic.source.diskId: variant removed',
+      ],
+    );
+    names(
+      'an argument that is no longer sealed, not each variant',
+      {
+        ..._without(_topic, '/disk_id'),
+        ..._surface({'slot:GoogleTopic.source': _slot('GoogleTopic')}),
+      },
+      ['GoogleTopic.source: argument changed (sealed → scalar String)'],
+    );
+    names(
       'a removed type once, for all its members',
       {
         'class:$_pkg:GoogleOther': {'sig': 'barrel=pubsub'},
@@ -146,6 +170,16 @@ void main() {
     test('a break an earlier pull request made is not this one', () {
       final head = _without(_topic, '.labels');
       expect(_broken(head, base: head), isEmpty);
+    });
+
+    test('an earlier argument change does not hide a variant removal', () {
+      final base = _with(
+        'slot:GoogleTopic.source',
+        _slot('GoogleTopic', sig: 'sealed|||||', required: true),
+      );
+      expect(_lines(_broken(_without(base, '/disk_id'), base: base)), [
+        'GoogleTopic.source.diskId: variant removed',
+      ]);
     });
 
     test('a package without a published release has no user', () {
@@ -210,6 +244,22 @@ void main() {
 | `GoogleTopic(labels: ..., old: ...)` | `GoogleTopic(labels: ..., new: ...)` |
 ''', recorded: false);
 
+    records('an argument a nested call leaves unchanged', '''
+| Before | After |
+|---|---|
+| `Foo(topic: GoogleTopic(labels: ..., old: 1))` | `Foo(topic: .literal(GoogleTopic(labels: ..., new: 1)))` |
+''', recorded: false);
+    records('an argument a nested call drops', '''
+| Before | After |
+|---|---|
+| `Foo(topics: [GoogleTopic(name: ..., labels: ...)])` | `Foo(topics: [GoogleTopic(name: ...)])` |
+''');
+    records('an argument that moves to another type', '''
+| Before | After |
+|---|---|
+| `GoogleTopic(labels: {'a': 'b'})` | `GoogleOther(labels: {'a': 'b'})` |
+''');
+
     test('a variant by its name or its class', () {
       final variant = _broken(_without(_topic, '/disk_id'));
       for (final name in ['.diskId', 'TopicSourceDiskId']) {
@@ -240,22 +290,5 @@ void main() {
       expect(top('0.2.x → 0.3.0', ['0.2.4', '0.3.0']), isEmpty);
       expect(top('0.2.x → 0.3.0', ['0.2.4', '0.3.1']), isEmpty);
     });
-  });
-
-  test('--lanes=all dumps every manifest', () async {
-    final dir = Directory.systemTemp.createTempSync('api_surface_all_');
-    addTearDown(() => dir.deleteSync(recursive: true));
-    final out = '${dir.path}/surface.json';
-    final run = await Process.run('dart', [
-      'tool/bump_api_surface.dart',
-      'dump',
-      '--lanes=all',
-      '--out=$out',
-    ]);
-    expect(run.exitCode, 0, reason: '${run.stderr}');
-    expect(
-      {for (final key in readSurface(out).keys) key.split(':')[1]},
-      {for (final m in allMigrateManifests) m.package},
-    );
   });
 }

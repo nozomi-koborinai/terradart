@@ -17,7 +17,6 @@ import 'bump_api_surface.dart';
 import 'code_spans.dart';
 import 'migrating_cells.dart'
     show beforeRelease, migratingPath, publishedVersions;
-import 'refresh_migrating_cells.dart' show splitTopLevelArgs;
 import 'sandbox_pub.dart' show pubGetOfflineFirst;
 
 const _exitUsage = 64;
@@ -64,7 +63,8 @@ Set<String> _breakKeys(ApiSurface before, ApiSurface after) => {
 /// A package outside [published] has no user, so nothing in it counts. One
 /// that is published but that [release] lacks compares with [base]. A removed
 /// type stands for its members, for the helper types only it takes, and for
-/// the arguments that did nothing but follow its rename.
+/// the arguments that did nothing but follow its rename. An argument that
+/// lost all its variants stands for them.
 List<BrokenApi> brokenApis({
   required ApiSurface base,
   required ApiSurface head,
@@ -146,7 +146,12 @@ List<BrokenApi> brokenApis({
         ], 'type $how');
       case 'variant':
         final [slot, variant] = k.member.split('/');
-        if (broken.contains('slot:${k.package}:${k.type}.$slot')) continue;
+        final slotKey = 'slot:${k.package}:${k.type}.$slot';
+        final slotTells =
+            here.contains(slotKey) &&
+            broken.contains(slotKey) &&
+            !head.values.any((entry) => entry['owner'] == slotKey);
+        if (slotTells) continue;
         final type = before[b.key]!['sig'] as String;
         if (b.change == 'changed') {
           add(k.package, [
@@ -193,6 +198,7 @@ String _camelCase(String snake) => snake.replaceAllMapped(
 final _identifier = RegExp(r'[A-Za-z_]\w*');
 final _string = RegExp(r"'[^']*'");
 final _codeSpan = RegExp('`([^`]+)`');
+final _callee = RegExp(r'[\w.]+$');
 final _listItem = RegExp(r'^([-*+]|\d+[.)])\s');
 
 Set<String> _identifiers(String code) => {
@@ -260,31 +266,61 @@ Set<String> _rowNames(List<String> header, List<String> cells) {
   if (!pair || code.length <= before || code.length <= after) {
     return {for (final c in code) ..._identifiers(c)};
   }
-  ({String call, List<String> args}) split(String cell) {
-    final open = cell.indexOf('(');
-    final close = cell.lastIndexOf(')');
-    if (open < 0 || close < open) return (call: cell, args: const []);
-    return (
-      call: '${cell.substring(0, open)} ${cell.substring(close + 1)}',
-      args: [
-        for (final a in splitTopLevelArgs(cell.substring(open + 1, close)))
-          a.trim(),
-      ],
-    );
-  }
-
-  final b = split(code[before]);
-  final a = split(code[after]);
+  final b = _parseCell(code[before]);
+  final a = _parseCell(code[after]);
   return {
     for (final (i, c) in code.indexed)
       if (i != before && i != after) ..._identifiers(c),
-    ..._identifiers(b.call),
-    ..._identifiers(a.call),
-    for (final arg in b.args)
-      if (!a.args.contains(arg)) ..._identifiers(arg),
-    for (final arg in a.args)
-      if (!b.args.contains(arg)) ..._identifiers(arg),
+    ...b.names,
+    ...a.names,
+    for (final MapEntry(key: arg, value: names) in b.args.entries)
+      if (!a.args.containsKey(arg)) ...names,
+    for (final MapEntry(key: arg, value: names) in a.args.entries)
+      if (!b.args.containsKey(arg)) ...names,
   };
+}
+
+typedef _Argument = ({String call, String text});
+
+/// The names outside every bracket of [cell], and those each argument at any
+/// depth has outside its own brackets. An argument is keyed by the call it is
+/// passed to, so moving it to another type is a change.
+({Set<String> names, Map<_Argument, Set<String>> args}) _parseCell(
+  String cell,
+) {
+  final code = cell.replaceAllMapped(_string, (m) => '"' * m[0]!.length);
+  final args = <_Argument, Set<String>>{};
+  final outer = <({String call, int start, StringBuffer own})>[];
+  var own = StringBuffer();
+  var call = '';
+  var start = 0;
+  void closeArgument(int end) {
+    final text = cell.substring(start, end).trim();
+    if (text.isNotEmpty) {
+      args[(call: call, text: text)] = _identifiers('$own');
+    }
+    own = StringBuffer();
+    start = end + 1;
+  }
+
+  for (var i = 0; i < code.length; i++) {
+    final char = code[i];
+    if ('([{'.contains(char)) {
+      outer.add((call: call, start: start, own: own));
+      call = _callee.firstMatch('$own')?[0] ?? '';
+      own = StringBuffer();
+      start = i + 1;
+    } else if (')]}'.contains(char) && outer.isNotEmpty) {
+      closeArgument(i);
+      (:call, :start, :own) = outer.removeLast();
+      own.write(' ');
+    } else if (char == ',' && outer.isNotEmpty) {
+      closeArgument(i);
+    } else {
+      own.write(char);
+    }
+  }
+  return (names: _identifiers('$own'), args: args);
 }
 
 /// The breaks no block of [section] records.
