@@ -703,20 +703,30 @@ final _flag = RegExp(r'^--([a-z][\w-]*)');
 Set<String> dartScriptFlags(String source) {
   final visitor = _FlagVisitor();
   parseString(content: source, throwIfDiagnostics: false).unit.accept(visitor);
-  return {...visitor.flags, if (visitor.readsAny) ...visitor.keys};
+  return {
+    ...visitor.flags,
+    for (final (map, key) in visitor.reads)
+      if (visitor.splits.contains(map) ||
+          visitor.splits.contains(visitor.calls[map]))
+        key,
+  };
 }
 
 final class _FlagVisitor extends RecursiveAstVisitor<void> {
   final flags = <String>{};
 
-  /// Keys of `flags['name']` reads, the flags of a script that splits every
-  /// `--name=value` into a map ([readsAny]).
-  final keys = <String>{};
-  var readsAny = false;
+  /// Every `map['key']` read of a variable.
+  final reads = <(String, String)>{};
+
+  /// The variables and functions that split each `--name=value` into a map,
+  /// whose keys are flags.
+  final splits = <String>{};
+
+  /// Variables to the function that returns their value.
+  final calls = <String, String>{};
 
   void _add(AstNode? node) {
     if (node is! SimpleStringLiteral) return;
-    if (node.value == '--') readsAny = true;
     final flag = RegExp(r'^--([a-z][\w-]*)=?$').firstMatch(node.value);
     if (flag != null) flags.add(flag[1]!);
   }
@@ -735,8 +745,24 @@ final class _FlagVisitor extends RecursiveAstVisitor<void> {
 
   @override
   void visitIndexExpression(IndexExpression node) {
-    if (node.index case SimpleStringLiteral(:final value)) keys.add(value);
+    if ((node.target, node.index) case (
+      SimpleIdentifier(name: final map),
+      SimpleStringLiteral(value: final key),
+    )) {
+      reads.add((map, key));
+    }
     super.visitIndexExpression(node);
+  }
+
+  @override
+  void visitVariableDeclaration(VariableDeclaration node) {
+    if (node.initializer case MethodInvocation(
+      target: null,
+      :final methodName,
+    )) {
+      calls[node.name.lexeme] = methodName.name;
+    }
+    super.visitVariableDeclaration(node);
   }
 
   @override
@@ -745,6 +771,12 @@ final class _FlagVisitor extends RecursiveAstVisitor<void> {
     switch (node.methodName.name) {
       case 'contains' || 'indexOf' || 'startsWith':
         _add(first);
+        if (first case SimpleStringLiteral(value: '--')) {
+          final holder =
+              node.thisOrAncestorOfType<VariableDeclaration>()?.name ??
+              node.thisOrAncestorOfType<FunctionDeclaration>()?.name;
+          if (holder != null) splits.add(holder.lexeme);
+        }
       case 'addFlag' || 'addMultiOption' || 'addOption':
         if (first case SimpleStringLiteral(:final value)) flags.add(value);
     }
@@ -770,9 +802,10 @@ Future<Map<String, Set<String>>> terradartCommands() async {
   final codegen = buildCliRunner();
   final out = <String, Set<String>>{
     '': codegen.argParser.options.keys.toSet(),
-    'help': {'list'},
     for (final MapEntry(key: name, value: command) in codegen.commands.entries)
       name: command.argParser.options.keys.toSet(),
+    // `terradart` answers it before the parser, so no usage text names it.
+    'help': {'list'},
   };
   Future<void> read(List<String> path) async {
     final usage = StringBuffer();
@@ -902,14 +935,18 @@ List<String> checkDocCommands(
         while (depth > 0 && !commands.containsKey(path.take(depth).join(' '))) {
           depth--;
         }
-        if (depth == 0 &&
-            path.isNotEmpty &&
-            RegExp(r'^[a-z][\w-]*$').hasMatch(path.first)) {
-          violations.add('$doc:$line: `terradart ${path.first}` is no command');
+        final command = path.take(depth).join(' ');
+        final takesCommand =
+            depth == 0 || commands.keys.any((c) => c.startsWith('$command '));
+        if (takesCommand &&
+            depth < path.length &&
+            RegExp(r'^[a-z][\w-]*$').hasMatch(path[depth])) {
+          final given = path.take(depth + 1).join(' ');
+          violations.add('$doc:$line: `terradart $given` is no command');
           return;
         }
         name = ['terradart', ...path.take(depth)].join(' ');
-        known = {...commands['']!, ...commands[path.take(depth).join(' ')]!};
+        known = {...commands['']!, ...commands[command]!};
       } else if (toolFlags(program) case final script?
           when flags.isNotEmpty || program.contains('.')) {
         name = p.basename(program);
@@ -1211,7 +1248,8 @@ https://example.com/tool/gone.sh, (#80/#659), `Stack.synth`, e.g. this.
         check('''
 `terradart plan --env <name>`, `terradart state migrate --force --verbose`,
 `wrap --check`, `--no-format`, `dart tool/lanes.dart --gate wrap`,
-`verify.sh --quick`, `terradart <command>`, `--other`
+`verify.sh --quick`, `terradart <command>`, `--other`, `terradart state`,
+`terradart state <subcommand>`, `terradart plan prod --env x`
 
 ```bash
 cd x && dart run terradart_codegen:terradart wrap \\
@@ -1228,7 +1266,7 @@ tool/verify.sh --quick
       expect(
         check('''
 `terradart codegen`, `terradart --env <name>`, `wrap --gone`,
-`dart tool/lanes.dart --lane`, `--nowhere`
+`dart tool/lanes.dart --lane`, `--nowhere`, `terradart state nope`
 
 ```bash
 cd x && dart run bin/terradart.dart wrap \\
@@ -1241,6 +1279,7 @@ tool/verify.sh --full
           'GUIDE.md:1: `terradart` has no flag `--env`',
           'GUIDE.md:1: `terradart wrap` has no flag `--gone`',
           'GUIDE.md:2: `lanes.dart` has no flag `--lane`',
+          'GUIDE.md:2: `terradart state nope` is no command',
           'GUIDE.md:2: no command or tool/ script has a flag `--nowhere`',
           'GUIDE.md:5: `terradart wrap` has no flag `--stale`',
           'GUIDE.md:7: `verify.sh` has no flag `--full`',
@@ -1264,12 +1303,29 @@ void main(List<String> args) {
 '''),
         {'fix', 'all', 'lane', 'gate', 'output'},
       );
+    });
+
+    test('reads the flags a script splits into a map, not the keys of its '
+        'other maps', () {
+      const split = "{for (final a in args) if (a.startsWith('--')) a: a}";
       expect(
         dartScriptFlags('''
 void main(List<String> args) {
-  final flags = {for (final a in args) if (a.startsWith('--')) a: a};
-  flags['base'];
+  final flags = $split;
+  final doc = loadYaml(flags['base']);
+  print(doc['providers']);
 }
+'''),
+        {'base'},
+      );
+      expect(
+        dartScriptFlags('''
+void main(List<String> args) {
+  final given = _split(args);
+  print(jsonDecode(given['base'])['added']);
+}
+
+Map<String, String> _split(List<String> args) => $split;
 '''),
         {'base'},
       );
@@ -1280,6 +1336,7 @@ void main(List<String> args) {
       expect(commands['wrap'], containsAll(['check', 'provider']));
       expect(commands['plan'], contains('env'));
       expect(commands, contains('state migrate'));
+      expect(commands['help'], contains('list'));
       expect(commands, isNot(contains('codegen')));
     });
   });
