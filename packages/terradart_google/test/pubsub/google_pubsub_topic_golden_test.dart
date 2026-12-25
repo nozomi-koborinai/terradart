@@ -1,13 +1,11 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:terradart_google/terradart_google.dart';
 import 'package:test/test.dart';
 
+import '../../../terradart_core/test/helpers/golden.dart';
 import '../_helpers.dart';
 
 void main() {
-  test('GooglePubsubTopic synth matches golden', () async {
+  test('GooglePubsubTopic synth matches golden', () {
     final stack = TestStack(providers: const [GoogleProvider(project: 'demo')])
       ..add(
         GooglePubsubTopic(
@@ -21,11 +19,6 @@ void main() {
       );
 
     final actual = stack.synth().tfJson;
-    final expected =
-        jsonDecode(
-              await File('test/golden/pubsub_topic.tf.json').readAsString(),
-            )
-            as Map<String, dynamic>;
-    expect(actual, equals(expected));
+    expectJsonGolden(actual, 'test/golden/pubsub_topic.tf.json');
   });
 }

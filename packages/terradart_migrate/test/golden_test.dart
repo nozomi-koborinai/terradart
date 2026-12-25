@@ -5,9 +5,10 @@ import 'package:terradart_hcl/terradart_hcl.dart';
 import 'package:terradart_migrate/terradart_migrate.dart';
 import 'package:test/test.dart';
 
+import '../../terradart_core/test/helpers/golden.dart';
+
 const _fixtures = 'test/fixtures';
 const _goldenRoot = 'test/golden';
-final _update = Platform.environment['UPDATE_GOLDENS'] == '1';
 
 void main() {
   const cases = <({String golden, String fixture, bool mergeEnvs})>[
@@ -29,7 +30,7 @@ void main() {
           e.key: e.value.replaceAll(packageVersion, '{{version}}'),
       };
       final dir = Directory('$_goldenRoot/$fixture');
-      if (_update) {
+      if (updateGoldens) {
         if (dir.existsSync()) dir.deleteSync(recursive: true);
         for (final e in actual.entries) {
           final f = File(p.join(dir.path, '${e.key}.golden'));
@@ -43,14 +44,13 @@ void main() {
         expected[rel.substring(0, rel.length - '.golden'.length)] = f
             .readAsStringSync();
       }
-      const hint = 'run `UPDATE_GOLDENS=1 dart test test/golden_test.dart`';
       expect(
         actual.keys.toList()..sort(),
         expected.keys.toList()..sort(),
-        reason: 'the file set changed; $hint',
+        reason: 'the file set changed; $goldenHint',
       );
       for (final e in expected.entries) {
-        expect(actual[e.key], e.value, reason: '${e.key} changed; $hint');
+        expect(actual[e.key], e.value, reason: '${e.key} changed; $goldenHint');
       }
       expect(project.copies, isEmpty);
     });
@@ -70,17 +70,7 @@ void main() {
         packageVersion,
         '{{version}}',
       );
-      final golden = File('$_goldenRoot/shapes/$lane.dart.golden');
-      if (_update) {
-        golden
-          ..parent.createSync(recursive: true)
-          ..writeAsStringSync(actual);
-      }
-      expect(
-        actual,
-        golden.readAsStringSync(),
-        reason: 'run `UPDATE_GOLDENS=1 dart test test/golden_test.dart`',
-      );
+      expectGolden(actual, '$_goldenRoot/shapes/$lane.dart.golden');
     });
   }
 }

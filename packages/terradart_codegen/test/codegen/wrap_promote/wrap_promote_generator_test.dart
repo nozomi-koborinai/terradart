@@ -10,6 +10,8 @@ import 'package:terradart_codegen/src/parser/mm_yaml_parser.dart';
 import 'package:terradart_codegen/src/parser/schema_parser.dart';
 import 'package:test/test.dart';
 
+import '../../../../terradart_core/test/helpers/golden.dart';
+
 void main() {
   group('WrapPromoteGenerator', () {
     test(
@@ -50,15 +52,10 @@ void main() {
         schemaFile: 'google_synthetic_choice_v7.schema.json',
         mmFile: 'google_synthetic_choice.yaml',
       );
-      final golden = File(
-        p.join(
-          'test',
-          'golden',
-          'wrap_promote',
-          'google_synthetic_choice.wrap_promote.expected.yaml.golden',
-        ),
-      ).readAsStringSync();
-      expect(yaml, equals(golden));
+      expectGolden(
+        yaml,
+        'test/golden/wrap_promote/google_synthetic_choice.wrap_promote.expected.yaml.golden',
+      );
     });
 
     test('L2-2: google_pubsub_subscription (enum_values) matches golden', () {
@@ -67,15 +64,10 @@ void main() {
         schemaFile: 'google_pubsub_subscription_v7.schema.json',
         mmFile: 'google_pubsub_subscription.yaml',
       );
-      final golden = File(
-        p.join(
-          'test',
-          'golden',
-          'wrap_promote',
-          'google_pubsub_subscription.wrap_promote.expected.yaml.golden',
-        ),
-      ).readAsStringSync();
-      expect(yaml, equals(golden));
+      expectGolden(
+        yaml,
+        'test/golden/wrap_promote/google_pubsub_subscription.wrap_promote.expected.yaml.golden',
+      );
     });
   });
 

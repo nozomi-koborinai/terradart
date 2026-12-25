@@ -19,6 +19,8 @@ import 'package:terradart_codegen/src/ir/type_def.dart';
 import 'package:terradart_codegen/src/parser/schema_parser.dart';
 import 'package:test/test.dart';
 
+import '../../../terradart_core/test/helpers/golden.dart';
+
 late final ResourceDef _googleProject;
 
 void main() {
@@ -69,11 +71,10 @@ void main() {
         } on FormatterException catch (e) {
           fail('Emitter output does not parse as Dart:\n$e\n--- raw ---\n$raw');
         }
-        final actual = '$generatedFileHeader$formatted';
-        final expected = File(
+        expectGolden(
+          '$generatedFileHeader$formatted',
           'test/golden/google_project.factory.expected.dart.golden',
-        ).readAsStringSync();
-        expect(actual, equals(expected));
+        );
       },
     );
 

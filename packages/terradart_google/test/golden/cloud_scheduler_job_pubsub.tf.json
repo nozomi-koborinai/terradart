@@ -25,8 +25,8 @@
         "region": "us-central1",
         "schedule": "0 0 * * *",
         "pubsub_target": {
-          "topic_name": "${google_pubsub_topic.orders.id}",
-          "data": "dHJpZ2dlcg=="
+          "data": "dHJpZ2dlcg==",
+          "topic_name": "${google_pubsub_topic.orders.id}"
         }
       }
     }

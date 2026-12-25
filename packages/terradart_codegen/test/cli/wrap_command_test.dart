@@ -18,6 +18,7 @@ import 'package:terradart_codegen/src/codegen/wrapper_overrides/yaml_loader.dart
 import 'package:terradart_codegen/src/parser/schema_parser.dart';
 import 'package:test/test.dart';
 
+import '../../../terradart_core/test/helpers/golden.dart';
 import '../support/test_helpers.dart';
 
 String _libSrcOut(Directory tmp) => p.join(tmp.path, 'lib', 'src');
@@ -891,14 +892,7 @@ paramOrder:
                 ? rel.substring(0, rel.length - '.golden'.length)
                 : rel;
             final actualPath = p.join(_libSrcOut(tmpOut), actualRel);
-            final actual = File(
-              actualPath,
-            ).readAsStringSync().replaceAll('\r\n', '\n');
-            final expected = fixFile.readAsStringSync().replaceAll(
-              '\r\n',
-              '\n',
-            );
-            expect(actual, expected, reason: actualRel);
+            expectGolden(File(actualPath).readAsStringSync(), fixFile.path);
             checked++;
           }
           expect(

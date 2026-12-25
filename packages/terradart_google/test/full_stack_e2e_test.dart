@@ -1,15 +1,13 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:terradart_google/terradart_google.dart';
 import 'package:test/test.dart';
 
+import '../../terradart_core/test/helpers/golden.dart';
 import '_helpers.dart';
 
 void main() {
   test(
     'all 9 curated resources + DataGoogleProject synth into a single tf.json',
-    () async {
+    () {
       final stack = TestStack(
         providers: const [GoogleProvider(project: 'demo')],
       );
@@ -117,12 +115,7 @@ void main() {
       );
 
       final actual = stack.synth().tfJson;
-      final golden =
-          jsonDecode(
-                await File('test/golden/full_stack.tf.json').readAsString(),
-              )
-              as Map<String, dynamic>;
-      expect(actual, equals(golden));
+      expectJsonGolden(actual, 'test/golden/full_stack.tf.json');
 
       final data = (actual['data'] as Map)['google_project'] as Map;
       expect(data.containsKey('current'), isTrue);
