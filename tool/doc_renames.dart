@@ -10,7 +10,8 @@ import 'package:yaml/yaml.dart';
 
 import 'code_spans.dart';
 import 'dart_exports.dart' show entrypointNamespaces, packageEntrypoints;
-import 'doc_snippets.dart' show docCommentPackages, snippetDocuments;
+import 'doc_snippets.dart'
+    show agentDocuments, docCommentPackages, snippetDocuments;
 import 'migrating_cells.dart'
     show PublishedVersionsLookup, previousRelease, publishedVersions;
 import 'sandbox_pub.dart' show pubGetOfflineFirst;
@@ -25,6 +26,15 @@ const supersededSymbols = <String, String>{
   'TfArg.variable':
       'use the handle from Stack.variable<T>() (or .variable(...) where needed)',
   'TfRef.resource': 'pass the Resource directly instead',
+};
+
+/// Commands and installs that are gone, each with what to say instead. Any
+/// mention fails, a warning against it included, because a check cannot tell
+/// the two apart.
+const retiredGuidance = <String, String>{
+  'terradart codegen': 'users import a provider package\'s curated factories',
+  'terradart-coverage': 'use `terradart migrate --report`',
+  'nozomi-koborinai/tap': 'use `dart install terradart_cli`',
 };
 
 const _note = r'(?: *\([^()|]*\))?';
@@ -908,9 +918,21 @@ Set<int> publicDocLines(
   return out;
 }
 
+/// The [retiredGuidance] phrases [text] holds, wrapped across lines or not.
+List<StaleMention> retiredMentions(String file, String text) => [
+  for (final phrase in retiredGuidance.keys)
+    for (final m in RegExp(
+      '(?<![\\w-])${phrase.split(' ').map(RegExp.escape).join(r'\s+')}(?![\\w-])',
+    ).allMatches(text))
+      (
+        file: file,
+        line: '\n'.allMatches(text.substring(0, m.start)).length + 1,
+        symbol: phrase,
+      ),
+];
+
 ({List<String> docs, List<String> libs}) renameScanTargets(String root) {
   final help = Directory(p.join(root, 'packages', 'terradart_cli', 'help'));
-  final agentSkills = Directory(p.join(root, '.agents', 'skills'));
   final libs = <String>[
     for (final pkg in docCommentPackages) 'packages/$pkg/lib',
   ];
@@ -933,11 +955,9 @@ Set<int> publicDocLines(
   return (
     docs: [
       ...snippetDocuments(root),
+      ...agentDocuments(root),
       if (help.existsSync())
         for (final f in help.listSync().whereType<File>())
-          if (f.path.endsWith('.md')) p.relative(f.path, from: root),
-      if (agentSkills.existsSync())
-        for (final f in agentSkills.listSync(recursive: true).whereType<File>())
           if (f.path.endsWith('.md')) p.relative(f.path, from: root),
     ]..sort(),
     libs: libs..sort(),
@@ -1013,13 +1033,29 @@ Future<List<String>> checkDocRenames(
     }
   }
   final forbidden = {...internal, ...supersededSymbols, ...removed};
+  // The root guides and rules explain lib/src/, so they may name what is there.
+  final guides = {
+    for (final doc in agentDocuments(root))
+      if (!doc.startsWith('.agents/skills/')) doc,
+  };
+  final gone = {
+    ...supersededSymbols,
+    for (final MapEntry(:key, :value) in removed.entries)
+      if (!internal.containsKey(key)) key: value,
+  };
   final targets = docs != null && libs != null
       ? (docs: docs, libs: libs)
       : renameScanTargets(root);
   final mentions = <StaleMention>[];
   for (final doc in docs ?? targets.docs) {
-    final file = File(p.isAbsolute(doc) ? doc : p.join(root, doc));
-    mentions.addAll(staleMentions(doc, file.readAsStringSync(), forbidden));
+    final text = File(
+      p.isAbsolute(doc) ? doc : p.join(root, doc),
+    ).readAsStringSync();
+    mentions
+      ..addAll(
+        staleMentions(doc, text, guides.contains(doc) ? gone : forbidden),
+      )
+      ..addAll(retiredMentions(doc, text));
   }
   final unresolved = <StaleMention>[];
   for (final dir in libs ?? targets.libs) {
@@ -1090,6 +1126,9 @@ Future<List<String>> checkDocRenames(
           : supersededSymbols.containsKey(m.symbol)
           ? '${m.file}:${m.line}: `${m.symbol}` was superseded '
                 '(${supersededSymbols[m.symbol]})'
+          : retiredGuidance.containsKey(m.symbol)
+          ? '${m.file}:${m.line}: `${m.symbol}` was retired '
+                '(${retiredGuidance[m.symbol]})'
           : '${m.file}:${m.line}: `${m.symbol}` is internal '
                 '(${internal[m.symbol]}); name the public API',
     );

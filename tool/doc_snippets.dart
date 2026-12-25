@@ -33,6 +33,29 @@ List<String> snippetDocuments(String root) {
   return docs;
 }
 
+/// Root guides for users, records, and the gitignored `RESUME.md`. Any other
+/// root `*.md` is written for maintainers or agents.
+const _otherRootDocs = {
+  'CHANGELOG.md',
+  'MIGRATING.md',
+  'README.md',
+  'RESUME.md',
+  'SECURITY.md',
+};
+
+/// Every document written for maintainers or agents, found by pattern: the
+/// root guides, `.agents/skills/**` and `.cursor/rules/**`.
+List<String> agentDocuments(String root) => [
+  for (final f in Directory(root).listSync().whereType<File>())
+    if (f.path.endsWith('.md') && !_otherRootDocs.contains(p.basename(f.path)))
+      p.basename(f.path),
+  for (final dir in ['.agents/skills', '.cursor/rules'])
+    if (Directory(p.join(root, dir)) case final d when d.existsSync())
+      for (final f in d.listSync(recursive: true).whereType<File>())
+        if (f.path.endsWith('.md') || f.path.endsWith('.mdc'))
+          p.relative(f.path, from: root).replaceAll(r'\', '/'),
+]..sort();
+
 final class Snippet {
   Snippet({required this.doc, required this.line, required this.code});
 
