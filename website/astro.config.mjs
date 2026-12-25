@@ -22,9 +22,9 @@ export default defineConfig({
   site: SITE,
   integrations: [
     starlight({
-      title: "TerraDart",
+      title: "Terradart",
       description:
-        "Documentation for TerraDart — type-safe infrastructure-as-code for Dart.",
+        "Documentation for Terradart — type-safe infrastructure-as-code for Dart.",
       defaultLocale: "root",
       locales: {
         root: { label: "English", lang: "en" },

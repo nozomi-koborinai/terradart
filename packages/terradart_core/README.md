@@ -4,9 +4,9 @@
 [![Dart SDK](https://img.shields.io/badge/Dart-%E2%89%A53.12-blue.svg)](https://dart.dev)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://github.com/nozomi-koborinai/terradart/blob/main/LICENSE)
 
-Core runtime for [TerraDart](https://terradart.dev) — a Dart-first infrastructure-as-code layer for Terraform that produces drop-in `main.tf.json` for the standard `terraform` CLI.
+Core runtime for [Terradart](https://terradart.dev) — a Dart-first infrastructure-as-code layer for Terraform that produces drop-in `main.tf.json` for the standard `terraform` CLI.
 
-This package ships the small set of primitives every TerraDart Stack uses:
+This package ships the small set of primitives every Terradart Stack uses:
 
 - `Stack` — abstract base for your infrastructure module. You subclass it (`final class MyStack extends Stack`) and register `Resource` / `Data` instances via `add(...)`.
 - `runStack` / `runEnvironments` — the entry point in `bin/infra.dart`. `runStack(args, NetworkStack.new)` writes one Stack's `main.tf.json` to `tf-out/`; `runEnvironments` takes an enum of your environments and writes one Stack per member. Both tell the `terradart` command what they wrote.

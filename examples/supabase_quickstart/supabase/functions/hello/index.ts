@@ -1,1 +1,1 @@
-Deno.serve(() => Response.json({ message: "Hello from TerraDart" }));
+Deno.serve(() => Response.json({ message: "Hello from Terradart" }));

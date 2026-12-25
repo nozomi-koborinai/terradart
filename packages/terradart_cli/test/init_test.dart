@@ -741,7 +741,7 @@ void main() {
     expect(
       r.err,
       contains(
-        'Found Terraform in envs/dev, modules/net. Migrate it to TerraDart',
+        'Found Terraform in envs/dev, modules/net. Migrate it to Terradart',
       ),
     );
     expect(r.err, contains('terradart migrate --report --dir .'));

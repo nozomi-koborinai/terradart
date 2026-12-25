@@ -1,5 +1,5 @@
 name: terradart_cli
-description: The terradart command — synth, plan, apply and migrate a TerraDart Stack or an existing Terraform tree, and write outputs as a --dart-define-from-file JSON.
+description: The terradart command — synth, plan, apply and migrate a Terradart Stack or an existing Terraform tree, and write outputs as a --dart-define-from-file JSON.
 version: 0.39.0
 homepage: https://terradart.dev
 repository: https://github.com/nozomi-koborinai/terradart

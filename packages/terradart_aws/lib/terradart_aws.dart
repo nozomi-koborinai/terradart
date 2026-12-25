@@ -1,6 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
-/// Curated **AWS** surface for TerraDart (`hashicorp/aws` Terraform
+/// Curated **AWS** surface for Terradart (`hashicorp/aws` Terraform
 /// provider, pinned exactly at `kAwsProviderVersionConstraint`).
 ///
 /// The catalog at that pin is filled: every resource and data source in

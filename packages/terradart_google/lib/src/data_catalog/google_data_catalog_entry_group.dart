@@ -26,8 +26,8 @@ const Set<String> _googleDataCatalogEntryGroupSensitive = <String>{};
 ///   'group',
 ///   entryGroupId: TfArg.literal('terradart_entry_group'),
 ///   region: TfArg.literal('us-central1'),
-///   displayName: TfArg.literal('TerraDart entry group'),
-///   description: TfArg.literal('TerraDart smoke Data Catalog entry group'),
+///   displayName: TfArg.literal('Terradart entry group'),
+///   description: TfArg.literal('Terradart smoke Data Catalog entry group'),
 /// );
 /// ```
 final class GoogleDataCatalogEntryGroup extends Resource {

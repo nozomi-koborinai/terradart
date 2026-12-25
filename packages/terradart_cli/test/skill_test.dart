@@ -29,7 +29,7 @@ void main() {
       project.run(args, FakeRunner());
 
   final older = withSkillMarker(
-    bundledSkillMd.replaceFirst('# TerraDart', '# TerraDart (old)'),
+    bundledSkillMd.replaceFirst('# Terradart', '# Terradart (old)'),
     '0.1.0',
   );
 
@@ -194,8 +194,8 @@ void main() {
       final r = await run(['skill', 'update', '--dry-run']);
       expect(r.code, 0, reason: r.err);
       expect(r.out, contains('would update'));
-      expect(r.out, contains('-# TerraDart (old)'));
-      expect(r.out, contains('+# TerraDart'));
+      expect(r.out, contains('-# Terradart (old)'));
+      expect(r.out, contains('+# Terradart'));
       expect(skill(agentsSkill).readAsStringSync(), older);
     });
 

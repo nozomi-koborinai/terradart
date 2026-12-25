@@ -1,4 +1,4 @@
-> Part of the [TerraDart cookbook](../README.md). Library: [terradart](https://github.com/nozomi-koborinai/terradart).
+> Part of the [Terradart cookbook](../README.md). Library: [terradart](https://github.com/nozomi-koborinai/terradart).
 >
 > **Status:** Last applied end to end on terradart v0.11.0, when recipes still ran `terraform` directly; the steps below use the `terradart` command. See [FRICTIONS.md](./FRICTIONS.md) for dogfood findings.
 

@@ -1,6 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
-/// Curated **Appwrite** surface for TerraDart (official
+/// Curated **Appwrite** surface for Terradart (official
 /// `appwrite/appwrite` Terraform provider).
 ///
 /// The catalog at the current provider pin

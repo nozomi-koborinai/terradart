@@ -1,6 +1,6 @@
 ---
 title: Upgrading
-description: Upgrade notes for every TerraDart package — the 0.34.x → 0.35.0, 0.33.x → 0.34.0, 0.32.x → 0.33.0 and 0.31.x → 0.32.0 changes, and where to find older ones.
+description: Upgrade notes for every Terradart package — the 0.34.x → 0.35.0, 0.33.x → 0.34.0, 0.32.x → 0.33.0 and 0.31.x → 0.32.0 changes, and where to find older ones.
 ---
 
 Read this page before every **minor** bump. Breaking changes land only on minor releases, and every one has a section in [MIGRATING.md on GitHub](https://github.com/nozomi-koborinai/terradart/blob/main/MIGRATING.md), which stays the full, canonical history. This page summarizes the recent ones.
@@ -9,16 +9,16 @@ Read this page before every **minor** bump. Breaking changes land only on minor 
 
 0.35.0 changes no Stack code: the Dart API, synth output and every provider pin stay as they were. It changes how the `terradart` command behaves in CI and scripts.
 
-1. **Raise every TerraDart constraint to `^0.35.0` by hand**, then run `dart pub upgrade`, and `dart install terradart_cli` ([PATH setup](/docs/cli/#install)) for the new command.
+1. **Raise every Terradart constraint to `^0.35.0` by hand**, then run `dart pub upgrade`, and `dart install terradart_cli` ([PATH setup](/docs/cli/#install)) for the new command.
 2. **Pass `--auto-approve` where nobody can answer.** Without a terminal — or with `--no-input`, `CI`, or in an AI agent's shell — `terradart apply` and `terradart destroy` stop before `init` with exit code 3 instead of starting the engine. A script that piped `yes` into them passes `--auto-approve` instead.
 3. **Check exit codes against the new table.** A failed engine step exits 12 (the engine's own code is `error.engineExitCode` under `--json`), a failed entry point 10, an unknown `--env` 65. A script that tested `$? -eq 1` tests `$? -ne 0`, or reads `error.code` from `--json`. See [JSON and exit codes](/docs/cli/#json-and-exit-codes).
-4. **Optional: install the agent skill.** `terradart skill install` writes the TerraDart Agent Skill of the CLI's release into the project; `terradart skill status --check` keeps it current in CI. See [Let an AI agent do it](/docs/start/ai-agent/).
+4. **Optional: install the agent skill.** `terradart skill install` writes the Terradart Agent Skill of the CLI's release into the project; `terradart skill status --check` keeps it current in CI. See [Let an AI agent do it](/docs/start/ai-agent/).
 
 ## 0.33.x → 0.34.0
 
 0.34.0 changes no Stack code: the Dart API, synth output and every provider pin stay as they were.
 
-1. **Raise every TerraDart constraint to `^0.34.0` by hand**, then run `dart pub upgrade`, and `dart install terradart_cli` ([PATH setup](/docs/cli/#install)) for the new command.
+1. **Raise every Terradart constraint to `^0.34.0` by hand**, then run `dart pub upgrade`, and `dart install terradart_cli` ([PATH setup](/docs/cli/#install)) for the new command.
 2. **Optional: name a default environment.** Passing a `defaultEnv` member to `runEnvironments` lets `terradart plan` run without `--env`; `TERRADART_ENV` overrides it. See [Environments](/docs/environments/).
 3. **Appwrite Stacks run on Terraform.** The `terradart` command now picks the `terraform` on `PATH` for a Stack that uses `terradart_appwrite`, and stops before `init` when there is none or OpenTofu is asked for.
 4. **A state another engine wrote now needs an answer.** When `.terradart/engines.json` has no record (a fresh clone, or right after a migration), `plan`, `apply` and `destroy` read the state first. If the engine the command picked by itself is not the one that wrote the state, they ask on a terminal. Without a terminal they stop with exit code 64; pass `--engine`, or set the `engine` of the `terradart` section in `pubspec.yaml`, in CI.
@@ -27,7 +27,7 @@ Read this page before every **minor** bump. Breaking changes land only on minor 
 
 0.33.0 adds the [`terradart` command](/docs/cli/) (`terradart_cli`) and changes no Stack code: the provider packages keep their Dart API, no provider pin moves, and synth output is unchanged.
 
-1. **Raise every TerraDart constraint to `^0.33.0` by hand**, then run `dart pub upgrade`:
+1. **Raise every Terradart constraint to `^0.33.0` by hand**, then run `dart pub upgrade`:
 
    ```yaml
    dependencies:
@@ -47,7 +47,7 @@ Read this page before every **minor** bump. Breaking changes land only on minor 
 
 ### Upgrade steps
 
-1. **Raise every TerraDart constraint to `^0.32.0` by hand**, then run `dart pub upgrade`. The Dart SDK minimum stays 3.10:
+1. **Raise every Terradart constraint to `^0.32.0` by hand**, then run `dart pub upgrade`. The Dart SDK minimum stays 3.10:
 
    ```yaml
    dependencies:

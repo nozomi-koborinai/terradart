@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="branding/png/logo-horizontal-dark-1024.png">
-    <img src="branding/png/logo-horizontal-1024.png" alt="TerraDart — Type-safe IaC for full-stack Dart" width="480">
+    <img src="branding/png/logo-horizontal-1024.png" alt="Terradart — Type-safe IaC for full-stack Dart" width="480">
   </picture>
 
 [![CI](https://github.com/nozomi-koborinai/terradart/actions/workflows/ci.yml/badge.svg)](https://github.com/nozomi-koborinai/terradart/actions/workflows/ci.yml)
@@ -16,7 +16,7 @@
 
 **Type-safe IaC for full-stack Dart.** Define your cloud infrastructure in Dart and use its outputs in your Flutter app as typed code.
 
-Write stacks for Google Cloud, AWS, Azure, Cloudflare, Appwrite, and Supabase in one Dart codebase with compiler-checked resource references, enums, and sealed choices. TerraDart synthesizes standard Terraform JSON and runs `plan` and `apply` with the `tofu` or `terraform` on your `PATH`, or downloads a pinned OpenTofu automatically.
+Write stacks for Google Cloud, AWS, Azure, Cloudflare, Appwrite, and Supabase in one Dart codebase with compiler-checked resource references, enums, and sealed choices. Terradart synthesizes standard Terraform JSON and runs `plan` and `apply` with the `tofu` or `terraform` on your `PATH`, or downloads a pinned OpenTofu automatically.
 
 ```dart
 // lib/app_stack.dart
@@ -144,7 +144,7 @@ Per-provider guides: [Google Cloud](https://terradart.dev/docs/providers/google/
 
 ## Already on Terraform?
 
-[`terradart migrate`](packages/terradart_cli/) turns an existing Terraform source tree into a TerraDart package: one `Stack` per module directory, a `tf-out/` tree mirroring the source, and a **leftover sidecar** beside each `main.tf.json` holding, verbatim and with a reason, every block it cannot translate yet. Resource addresses are preserved, so `terradart plan` against your existing state reports *No changes* — move one resource at a time, no big-bang rewrite. It reads `.tf` / `.tf.json` only: no Terraform run, no state access.
+[`terradart migrate`](packages/terradart_cli/) turns an existing Terraform source tree into a Terradart package: one `Stack` per module directory, a `tf-out/` tree mirroring the source, and a **leftover sidecar** beside each `main.tf.json` holding, verbatim and with a reason, every block it cannot translate yet. Resource addresses are preserved, so `terradart plan` against your existing state reports *No changes* — move one resource at a time, no big-bang rewrite. It reads `.tf` / `.tf.json` only: no Terraform run, no state access.
 
 ```sh
 dart install terradart_cli
@@ -347,7 +347,7 @@ More on each row: [Writing arguments](https://terradart.dev/docs/arguments/).
 | [`terradart_hcl`](packages/terradart_hcl) | A pure Dart HCL / `*.tf.json` parser and Terraform module model — the migrator's input side. | [![pub](https://img.shields.io/pub/v/terradart_hcl.svg)](https://pub.dev/packages/terradart_hcl) |
 | [`terradart_codegen`](packages/terradart_codegen) | The maintainer generation CLI (`terradart-codegen wrap`) that produces the provider packages. | [![pub](https://img.shields.io/pub/v/terradart_codegen.svg)](https://pub.dev/packages/terradart_codegen) |
 
-**Coding agents.** The factories are generated Dart committed to the provider packages, so an agent can read the exact constructor, its doc comment and a CI-validated example instead of guessing. The [TerraDart Agent Skill](skills/terradart/SKILL.md) tells it where to look (each package's `lib/src/_catalog.g.dart`, [`examples/`](examples/), [`/llms.txt`](https://terradart.dev/llms.txt)):
+**Coding agents.** The factories are generated Dart committed to the provider packages, so an agent can read the exact constructor, its doc comment and a CI-validated example instead of guessing. The [Terradart Agent Skill](skills/terradart/SKILL.md) tells it where to look (each package's `lib/src/_catalog.g.dart`, [`examples/`](examples/), [`/llms.txt`](https://terradart.dev/llms.txt)):
 
 ```sh
 terradart skill install   # .agents/skills/ and .claude/skills/, the skill of this CLI's release
@@ -361,18 +361,18 @@ Docs: [Let an AI agent do it](https://terradart.dev/docs/start/ai-agent/).
 
 ## Non-goals
 
-- **Not a Terraform replacement.** TerraDart synthesizes Terraform JSON, and OpenTofu or Terraform plans and applies it as before. State stays where you already keep it.
+- **Not a Terraform replacement.** Terradart synthesizes Terraform JSON, and OpenTofu or Terraform plans and applies it as before. State stays where you already keep it.
 - **Not a multi-cloud abstraction layer.** Curated wrappers faithfully mirror provider schemas rather than imposing cross-cloud abstractions.
 - **Not a constructs framework.** Composite abstractions are out of scope for the pre-1.0 cycle.
-- **Not a module system.** `addModule(ModuleCall(...))` calls an existing Terraform module by its `source`, and HCL files beside the generated `*.tf.json` feed the same apply; TerraDart does not turn modules into Dart.
+- **Not a module system.** `addModule(ModuleCall(...))` calls an existing Terraform module by its `source`, and HCL files beside the generated `*.tf.json` feed the same apply; Terradart does not turn modules into Dart.
 
-How TerraDart compares with HCL, CDKTF and Pulumi: [Why TerraDart](https://terradart.dev/docs/why-terradart/).
+How Terradart compares with HCL, CDKTF and Pulumi: [Why Terradart](https://terradart.dev/docs/why-terradart/).
 
 ---
 
 ## Status
 
-**Alpha** (0.39.x) is where TerraDart gets into people's hands and their feedback shapes the API. There is no SemVer until v1.0.0. Breaking changes land only on **minor** bumps, each with a section in [`MIGRATING.md`](MIGRATING.md). Pin `^0.39.0` and take patch releases freely. **Beta** starts when the API shape is settled. The beta gates are checks the maintainer runs, listed under [path to beta](https://terradart.dev/docs/status/#path-to-beta). **1.0.0** follows beta, after two minor releases in a row ship with no breaking changes. Stable SemVer then covers `terradart_core`, every provider package (`terradart_azure` included) and `terradart_cli`.
+**Alpha** (0.39.x) is where Terradart gets into people's hands and their feedback shapes the API. There is no SemVer until v1.0.0. Breaking changes land only on **minor** bumps, each with a section in [`MIGRATING.md`](MIGRATING.md). Pin `^0.39.0` and take patch releases freely. **Beta** starts when the API shape is settled. The beta gates are checks the maintainer runs, listed under [path to beta](https://terradart.dev/docs/status/#path-to-beta). **1.0.0** follows beta, after two minor releases in a row ship with no breaking changes. Stable SemVer then covers `terradart_core`, every provider package (`terradart_azure` included) and `terradart_cli`.
 
 ## Contributing
 
@@ -384,11 +384,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). For security issues, use the [GitHub pri
 
 Dart™ and the related logo are trademarks of Google LLC. We are not endorsed by or affiliated with Google LLC.
 
-TerraDart is an independent open-source project and is not affiliated with, endorsed by, or sponsored by HashiCorp or Google.
+Terradart is an independent open-source project and is not affiliated with, endorsed by, or sponsored by HashiCorp or Google.
 
 ## Sponsor
 
-[TerraDart is an independent project built by @nozomi-koborinai. If it's useful to you, sponsoring helps me keep pushing it forward.](https://github.com/sponsors/nozomi-koborinai)
+[Terradart is an independent project built by @nozomi-koborinai. If it's useful to you, sponsoring helps me keep pushing it forward.](https://github.com/sponsors/nozomi-koborinai)
 
 ## License & acknowledgements
 

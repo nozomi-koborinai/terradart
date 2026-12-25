@@ -3,7 +3,7 @@ title: Cloudflare
 description: terradart_cloudflare — every cloudflare/cloudflare resource and data source as typed Dart, for the DNS and edge in front of your Dart app.
 ---
 
-[`terradart_cloudflare`](https://pub.dev/packages/terradart_cloudflare) wraps the official `cloudflare/cloudflare` provider (v5) — every resource and data source at its pinned version. Its place in a TerraDart project is the edge around your Dart app: the zone, DNS records, rules and certificates in front of a backend on Cloud Run, AWS or Firebase Hosting, in the same Dart codebase as that backend.
+[`terradart_cloudflare`](https://pub.dev/packages/terradart_cloudflare) wraps the official `cloudflare/cloudflare` provider (v5) — every resource and data source at its pinned version. Its place in a Terradart project is the edge around your Dart app: the zone, DNS records, rules and certificates in front of a backend on Cloud Run, AWS or Firebase Hosting, in the same Dart codebase as that backend.
 
 ## Install
 

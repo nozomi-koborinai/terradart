@@ -54,7 +54,7 @@ final class VpcFlowLogsStack extends Stack {
           'projects/${current.number.interpolation}/global/networks/'
           '${network.name.interpolation}',
         ),
-        description: .literal('TerraDart smoke VPC Flow Logs config'),
+        description: .literal('Terradart smoke VPC Flow Logs config'),
         state: .enabled,
         flowSampling: .literal(0.5),
         metadata: .excludeAllMetadata,

@@ -155,6 +155,60 @@ List<String> exampleReadmeVersionViolations(
   return errors;
 }
 
+/// The product name's old spelling, in two literals so that this file does not
+/// hold it.
+const _oldProductName =
+    'Terra'
+    'Dart';
+
+/// Returns an error for each line of `git grep -nF` [grepOutput] that spells
+/// the product name the old way. The CHANGELOGs and every section of
+/// [migrating] (the text of `MIGRATING.md`) but the unreleased one are records,
+/// and keep the spelling that they were released with.
+List<String> oldProductNameViolations(String grepOutput, String migrating) {
+  final lines = migrating.split('\n');
+  final top = lines.indexWhere((line) => line.startsWith('## '));
+  final next = top < 0
+      ? -1
+      : lines.indexWhere((line) => line.startsWith('## '), top + 1);
+  final unreleasedEnd = top < 0 || lines[top] != '## Unreleased'
+      ? 0
+      : (next < 0 ? lines.length : next);
+  final errors = <String>[];
+  for (final hit in grepOutput.split('\n')) {
+    final match = RegExp(r'^([^:]+):(\d+):').firstMatch(hit);
+    if (match == null) continue;
+    final path = match.group(1)!;
+    if (path.split('/').last == 'CHANGELOG.md') continue;
+    final line = int.parse(match.group(2)!);
+    if (path == 'MIGRATING.md' && line > unreleasedEnd) continue;
+    errors.add(
+      '$path:$line: the product name is "Terradart", not "$_oldProductName"; '
+      'in a generated file, fix the source and regenerate',
+    );
+  }
+  return errors;
+}
+
+void _checkProductName(List<String> errors) {
+  final grep = Process.runSync('git', const [
+    'grep',
+    '-nIF',
+    _oldProductName,
+  ], stdoutEncoding: utf8);
+  // git grep exits 1 when nothing matches.
+  if (grep.exitCode > 1) {
+    errors.add('git grep failed: ${grep.stderr}');
+    return;
+  }
+  errors.addAll(
+    oldProductNameViolations(
+      grep.stdout as String,
+      File('MIGRATING.md').readAsStringSync(),
+    ),
+  );
+}
+
 final _placeholderIssuePattern = RegExp(
   r'(?:[A-Za-z0-9_.-]+/)?[A-Za-z0-9_.-]*#(?:[Xx]{3,}|TBD|TODO)\b',
 );
@@ -662,6 +716,8 @@ Future<void> main(List<String> args) async {
     final text = File(readme).readAsStringSync();
     errors.addAll(exampleReadmeVersionViolations(readme, text, minor));
   }
+
+  _checkProductName(errors);
 
   if (errors.isEmpty) {
     print('check_docs_consistency: OK');

@@ -1,6 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
-/// Curated **google-beta** surface for TerraDart.
+/// Curated **google-beta** surface for Terradart.
 ///
 /// Beta-only `google_*` types from `hashicorp/google-beta`. GA resources
 /// live in `package:terradart_google`. Both packages share

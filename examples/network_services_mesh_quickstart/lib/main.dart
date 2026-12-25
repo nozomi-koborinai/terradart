@@ -32,7 +32,7 @@ final class NetworkServicesMeshStack extends Stack {
         'app',
         name: .literal('terradart-mesh'),
         location: .literal('global'),
-        description: .literal('TerraDart smoke mesh'),
+        description: .literal('Terradart smoke mesh'),
         dependsOn: [apiNetworkServices],
       ),
     );

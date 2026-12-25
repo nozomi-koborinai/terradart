@@ -271,12 +271,12 @@ Map<String, String> renderProject(InitPlan plan) => {
 };
 
 String _skillInstalled(List<SkillTarget> targets) =>
-    'The TerraDart Agent Skill (the API and its argument forms) is in '
+    'The Terradart Agent Skill (the API and its argument forms) is in '
     '${targets.map((t) => '`${t.dir}/terradart/`').join(', ')}. After '
     'upgrading the `terradart` command, run `terradart skill update`.';
 
 const _skillToInstall =
-    '''Install the TerraDart Agent Skill for the API and its argument forms:
+    '''Install the Terradart Agent Skill for the API and its argument forms:
 
 ```bash
 terradart skill install
@@ -289,7 +289,7 @@ String _agents(InitPlan plan) {
   return '''
 # Agent guide
 
-A [TerraDart](https://terradart.dev) project: infrastructure written in Dart, synthesized to Terraform JSON, and planned and applied by the `terradart` command, which downloads OpenTofu itself. Do not install or call `terraform` / `tofu` directly.
+A [Terradart](https://terradart.dev) project: infrastructure written in Dart, synthesized to Terraform JSON, and planned and applied by the `terradart` command, which downloads OpenTofu itself. Do not install or call `terraform` / `tofu` directly.
 
 ${plan.skillTargets.isEmpty ? _skillToInstall : _skillInstalled(plan.skillTargets)}
 
@@ -670,7 +670,7 @@ flutter run --dart-define-from-file=${app.defineFile.replaceAll('<env>', env)}
   return '''
 # ${plan.packageName}
 
-Infrastructure in Dart with [TerraDart](https://terradart.dev). ${plan.has(InitProvider.appwrite) ? 'The `terradart` command synthesizes the Stack and plans and applies it with Terraform, which must be on your `PATH`: the Appwrite provider is published to the Terraform registry only, so OpenTofu cannot install it.' : 'The `terradart` command synthesizes the Stack and plans and applies it with OpenTofu, which it downloads on first use — nothing else to install.'}
+Infrastructure in Dart with [Terradart](https://terradart.dev). ${plan.has(InitProvider.appwrite) ? 'The `terradart` command synthesizes the Stack and plans and applies it with Terraform, which must be on your `PATH`: the Appwrite provider is published to the Terraform registry only, so OpenTofu cannot install it.' : 'The `terradart` command synthesizes the Stack and plans and applies it with OpenTofu, which it downloads on first use — nothing else to install.'}
 
 | File | Holds |
 |---|---|

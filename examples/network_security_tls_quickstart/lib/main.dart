@@ -30,7 +30,7 @@ final class NetworkSecurityTlsStack extends Stack {
         'backend',
         name: .literal('terradart-client-tls'),
         location: .literal('global'),
-        description: .literal('TerraDart smoke client TLS policy'),
+        description: .literal('Terradart smoke client TLS policy'),
         dependsOn: [apiNetworkSecurity],
       ),
     );
@@ -40,7 +40,7 @@ final class NetworkSecurityTlsStack extends Stack {
         'frontend',
         name: .literal('terradart-server-tls'),
         location: .literal('global'),
-        description: .literal('TerraDart smoke server TLS policy'),
+        description: .literal('Terradart smoke server TLS policy'),
         allowOpen: .literal(true),
         dependsOn: [apiNetworkSecurity],
       ),

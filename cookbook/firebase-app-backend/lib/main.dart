@@ -11,7 +11,7 @@ import 'package:terradart_google_beta/firebase.dart';
 import 'package:terradart_google_beta/provider.dart';
 
 /// Recipe demonstrating composition of Google Cloud (GA) and Firebase (Beta)
-/// in a single TerraDart [Stack].
+/// in a single Terradart [Stack].
 ///
 /// Resources:
 ///   - 4 [GoogleProjectService] API activations (firebase, firestore, run, storage)

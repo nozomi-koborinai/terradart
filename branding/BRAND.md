@@ -1,4 +1,4 @@
-# TerraDart — Brand & Visual System
+# Terradart — Brand & Visual System
 
 > **Type-safe IaC for Dart.**
 
@@ -6,15 +6,15 @@
 
 ## 1. Philosophy
 
-TerraDart's job is to remove the last non-Dart layer from a Dart developer's stack. Flutter handles the UI in Dart. Firebase Functions handles the server in Dart. TerraDart re-implements Terraform's authoring surface in Dart — type-safe, refactor-safe, IDE-aware — so infrastructure stops being the one HCL-shaped hole in an otherwise pure-Dart codebase. The visual system says exactly this, and nothing else.
+Terradart's job is to remove the last non-Dart layer from a Dart developer's stack. Flutter handles the UI in Dart. Firebase Functions handles the server in Dart. Terradart re-implements Terraform's authoring surface in Dart — type-safe, refactor-safe, IDE-aware — so infrastructure stops being the one HCL-shaped hole in an otherwise pure-Dart codebase. The visual system says exactly this, and nothing else.
 
-The mark belongs to the **Dart visual lineage**. Two overlapping planes, the family signature of Dart's own logo, are repurposed here as a **descending glyph** — the dart points down, into the infrastructure layer. The choice of *descent over diagonal* is the brand's single, deliberate departure from the parent family: where Dart runs sideways across a runtime, TerraDart goes *down*, into territory the language has not previously occupied. The visual hierarchy is the same as the project's mission.
+The mark belongs to the **Dart visual lineage**. Two overlapping planes, the family signature of Dart's own logo, are repurposed here as a **descending glyph** — the dart points down, into the infrastructure layer. The choice of *descent over diagonal* is the brand's single, deliberate departure from the parent family: where Dart runs sideways across a runtime, Terradart goes *down*, into territory the language has not previously occupied. The visual hierarchy is the same as the project's mission.
 
 Embedded in the upper plane, cutting straight across the cyan, is a single **Terra stratum** — a recessive indigo bar that names the territory the dart now reaches. The stratum is *inside* the Dart glyph on purpose: Terraform's surface is no longer adjacent, it has been *absorbed* into the Dart shape. One stratum is enough; two would over-explain, none would lose the meaning. The proportion is calibrated so the stratum reads as load-bearing, not decorative.
 
 Color is held to a narrow corridor — a **Dart cyan** for the upper plane (the body of the dart), a **deep Dart blue** for the lower plane (the descent), a **Terra indigo** for the single stratum, and ink and paper. The corridor is narrow on purpose; discipline is the brand. The cyan/blue split echoes the Dart language's own palette so the mark sits beside `dart`, `flutter`, and `pub` without explanation. The indigo stratum is the only foreign note, and it appears exactly once.
 
-Typography is a humanist geometric sans set in **Regular** weight, with the wordmark `TerraDart` always in CamelCase — never `terradart`, never `terra-dart`, never `Terra Dart`. The two capitals are load-bearing: the **T** stands for the legacy surface being re-implemented, the **D** for the language now doing the re-implementing. The lowercase letters between them are the work of compiling one into the other.
+Typography is a humanist geometric sans set in **Regular** weight, with the wordmark `Terradart` always one word with one capital — never `terradart`, never `terra-dart`, never `Terra Dart`. No second capital marks where *Terra* ends and *dart* begins: the name, like the mark, is a single shape.
 
 Composition is restrained and section-drawing in spirit: the dart vertical, the stratum strictly horizontal, every margin measured. Negative space is structural. No gradients, no glow, no faux-3D, no rotation. The work is the product of a builder who finishes their joints — anyone glancing at the mark should feel they have seen the work of someone at the top of their craft choosing to say only what needs saying.
 
@@ -48,7 +48,7 @@ Two overlapping planes descending into a point. A single Terra stratum cuts acro
 
 ## 3. The Wordmark
 
-`TerraDart` — CamelCase, one word, no separator.
+`Terradart` — one word, one capital, no separator.
 
 - **Type stack:** `"Inter", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif`
 - **Weight:** 400 (Regular) at all sizes — the lighter weight used previously fights the mark's geometric weight; Regular sits with it
@@ -58,7 +58,7 @@ Two overlapping planes descending into a point. A single Terra stratum cuts acro
 **Horizontal lockup:**
 
 ```
-[ MARK ]  TerraDart
+[ MARK ]  Terradart
 ```
 
 One stroke-width of clear space between mark and wordmark. Nothing else may sit between them.
@@ -116,13 +116,13 @@ branding/
     └── favicon.ico                       (multi-size)
 ```
 
-`og-card.png` and everything under `favicon/` are rendered from `app-icon.svg` / `og-card.svg` by `website/scripts/render-branding.mjs` (`cd website && node scripts/render-branding.mjs`); `website/scripts/sync-branding.mjs` copies them into `website/public/` before every dev and build.
+`og-card.png`, `logo-horizontal-*.png`, `hero-*.png` and everything under `favicon/` are rendered from their SVGs by `website/scripts/render-branding.mjs` (`cd website && node scripts/render-branding.mjs`); `website/scripts/sync-branding.mjs` copies them into `website/public/` before every dev and build.
 
 ---
 
 ## 6. Don'ts
 
-- No `terradart`, no `terra-dart`, no `TERRADART` — always `TerraDart`.
+- No `terradart`, no `terra-dart`, no `TERRADART`, no capital inside the word — always `Terradart`.
 - No globe, rocket, orbit, or terraforming planet imagery.
 - No `T + D` letterform mashup as a substitute for the mark.
 - No gradient on the mark, ever.

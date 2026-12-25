@@ -69,7 +69,7 @@ final class VmComplianceStack extends Stack {
     add(
       GoogleBinaryAuthorizationPolicy(
         'project_policy',
-        description: .literal('TerraDart quickstart admission policy'),
+        description: .literal('Terradart quickstart admission policy'),
         defaultAdmissionRule: BinaryAuthorizationPolicyDefaultAdmissionRule(
           evaluationMode: BinaryAuthorizationPolicyEvaluationMode.alwaysAllow,
           enforcementMode:
@@ -89,7 +89,7 @@ final class VmComplianceStack extends Stack {
               noteReference: .literal('projects/$projectId/notes/ci-attestor'),
               publicKeys: [
                 .new(
-                  comment: .literal('TerraDart quickstart test key'),
+                  comment: .literal('Terradart quickstart test key'),
                   asciiArmoredPgpPublicKey: .literal(_quickstartPgpPublicKey),
                 ),
               ],

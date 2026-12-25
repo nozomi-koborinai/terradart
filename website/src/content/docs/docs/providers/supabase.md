@@ -94,7 +94,7 @@ A secret key bypasses Row Level Security, so keep it on the server. Supabase cre
 
 ## Limitations
 
-TerraDart has no ephemeral resources, so the provider's ephemeral `supabase_branch` has no factory.
+Terradart has no ephemeral resources, so the provider's ephemeral `supabase_branch` has no factory.
 
 ## Examples
 

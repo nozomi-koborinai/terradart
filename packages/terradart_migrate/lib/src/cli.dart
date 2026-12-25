@@ -282,7 +282,7 @@ ArgParser _parser() {
 String _usage(ArgParser parser) => '''
 Usage: terradart migrate --dir <terraform dir> --out <package dir> [options]
 
-Migrates a Terraform source tree into a TerraDart package: one Stack per
+Migrates a Terraform source tree into a Terradart package: one Stack per
 module directory (child-module mode for directories a `module` block points
 at), a Terraform directory per module under tf-out/ mirroring the tree, a
 leftover sidecar next to each main.tf.json for what stays in Terraform, and

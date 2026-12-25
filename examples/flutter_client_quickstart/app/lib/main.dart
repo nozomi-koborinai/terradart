@@ -17,9 +17,9 @@ class FlutterClientApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'TerraDart outputs',
+      title: 'Terradart outputs',
       home: Scaffold(
-        appBar: AppBar(title: const Text('TerraDart outputs')),
+        appBar: AppBar(title: const Text('Terradart outputs')),
         body: const Padding(padding: EdgeInsets.all(24), child: _Outputs()),
       ),
     );

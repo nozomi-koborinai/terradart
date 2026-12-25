@@ -1062,11 +1062,11 @@ resource "google_pubsub_topic" "x" {
       expect(r.stackSource, isNot(contains('addConfigurationAlias')));
     });
 
-    test('a provider with no TerraDart factory', () {
+    test('a provider with no Terradart factory', () {
       final r = _migrateJson(module({'name': 'x', 'provider': 'azuread'}));
       expect(
         reasonOf(r, 'google_pubsub_topic.x'),
-        contains('provider "azuread" has no TerraDart factory'),
+        contains('provider "azuread" has no Terradart factory'),
       );
     });
 

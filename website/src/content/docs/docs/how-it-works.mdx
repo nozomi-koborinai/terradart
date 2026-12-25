@@ -1,9 +1,9 @@
 ---
-title: How TerraDart works
+title: How Terradart works
 description: A Stack in Dart is synthesized to Terraform JSON, planned and applied by OpenTofu or Terraform through the terradart command, and the values your app needs come back to it as typed Dart.
 ---
 
-TerraDart is an authoring layer over Terraform. You describe infrastructure as a Dart `Stack`; TerraDart turns it into standard Terraform JSON, and OpenTofu or Terraform plan and apply it exactly as they would hand-written configuration. Dart gives you types, refactoring and `dart analyze`; state, planning and apply stay with the engine.
+Terradart is an authoring layer over Terraform. You describe infrastructure as a Dart `Stack`; Terradart turns it into standard Terraform JSON, and OpenTofu or Terraform plan and apply it exactly as they would hand-written configuration. Dart gives you types, refactoring and `dart analyze`; state, planning and apply stay with the engine.
 
 The same synth also writes a Dart file your app imports, so the values that cross from infrastructure to app — a topic name, a service URL — are typed and never copied by hand.
 
@@ -103,7 +103,7 @@ final class AppInfraStack extends Stack {
 
 ## Plan, apply and state
 
-TerraDart never reads or writes state itself. The Stack declares where state lives — `LocalBackend`, `GcsBackend`, `S3Backend`, or a partial backend completed per environment — and the engine keeps it there. The `terradart` command picks the engine: the one named in `pubspec.yaml` or on the command line, the one that last applied this state, `tofu` or `terraform` on `PATH`, or a pinned OpenTofu release it downloads and checks against its SHA-256 ([The engine](/docs/cli/#the-engine)).
+Terradart never reads or writes state itself. The Stack declares where state lives — `LocalBackend`, `GcsBackend`, `S3Backend`, or a partial backend completed per environment — and the engine keeps it there. The `terradart` command picks the engine: the one named in `pubspec.yaml` or on the command line, the one that last applied this state, `tofu` or `terraform` on `PATH`, or a pinned OpenTofu release it downloads and checks against its SHA-256 ([The engine](/docs/cli/#the-engine)).
 
 Because the output is standard Terraform JSON, everything around the engine stays as it is: remote state, `-target`, `moved` blocks (`addMoved`), existing modules called with `addModule`, and HCL files beside `main.tf.json` that feed the same apply. With [environments](/docs/environments/), each one gets its own Terraform directory and state, selected with `--env`.
 
@@ -260,14 +260,14 @@ Each provider package wraps one official Terraform provider, and its factories m
 
 **[`terradart_time`](https://pub.dev/packages/terradart_time)** is a small hand-written package beside them: `TimeProvider` / `TimeSleep` for HashiCorp [`time`](https://registry.terraform.io/providers/hashicorp/time/latest), usable from a Stack on any provider. One Stack can mix packages.
 
-Each provider has a page under Providers — [Google Cloud](/docs/providers/google/), [AWS](/docs/providers/aws/), [Azure](/docs/providers/azure/), [Cloudflare](/docs/providers/cloudflare/), [Appwrite](/docs/providers/appwrite/), [Supabase](/docs/providers/supabase/) — and [How TerraDart is built](/docs/how-its-built/) covers how the factories are generated from the provider schemas and kept current.
+Each provider has a page under Providers — [Google Cloud](/docs/providers/google/), [AWS](/docs/providers/aws/), [Azure](/docs/providers/azure/), [Cloudflare](/docs/providers/cloudflare/), [Appwrite](/docs/providers/appwrite/), [Supabase](/docs/providers/supabase/) — and [How Terradart is built](/docs/how-its-built/) covers how the factories are generated from the provider schemas and kept current.
 
 ## Non-goals
 
 - Not a Terraform replacement — state and apply stay in OpenTofu or Terraform.
 - Not a multi-cloud abstraction layer — wrappers faithfully mirror provider schemas rather than imposing cross-cloud abstractions.
 - Not a constructs framework in the pre-1.0 cycle.
-- Not a module system — `addModule(ModuleCall(...))` calls an existing Terraform module by its `source`, and HCL files beside the generated `*.tf.json` feed the same apply; TerraDart does not turn modules into Dart.
+- Not a module system — `addModule(ModuleCall(...))` calls an existing Terraform module by its `source`, and HCL files beside the generated `*.tf.json` feed the same apply; Terradart does not turn modules into Dart.
 
 See [README — Non-goals](https://github.com/nozomi-koborinai/terradart#non-goals) for the canonical list.
 
@@ -276,6 +276,6 @@ See [README — Non-goals](https://github.com/nozomi-koborinai/terradart#non-goa
 - [The terradart command](/docs/cli/) — every command, the entry point, the engine.
 - [Environments](/docs/environments/) — one Stack per environment, each with its own state and define file.
 - [Outputs in client apps](/docs/client-outputs/) — the define file and the reader, step 4 in depth.
-- [How TerraDart is built](/docs/how-its-built/) — the generation pipeline and verification harness behind the factories.
+- [How Terradart is built](/docs/how-its-built/) — the generation pipeline and verification harness behind the factories.
 - [`terradart_core` on pub.dev](https://pub.dev/packages/terradart_core) — the `Stack`, `TfArg` and `AppConstant` API reference.
 - [`examples/` on GitHub](https://github.com/nozomi-koborinai/terradart/tree/main/examples) — runnable quickstart Stacks.

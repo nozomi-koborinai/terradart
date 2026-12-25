@@ -19,7 +19,7 @@ final class TerradartRunner extends CommandRunner<int> {
   TerradartRunner()
     : super(
         'terradart',
-        'Create, synthesize, validate, plan and apply a TerraDart Stack with '
+        'Create, synthesize, validate, plan and apply a Terradart Stack with '
             'OpenTofu or Terraform, and migrate an existing Terraform tree.',
       );
 

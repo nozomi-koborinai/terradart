@@ -1,4 +1,4 @@
-> Part of the [TerraDart cookbook](../README.md). Library: [terradart](https://github.com/nozomi-koborinai/terradart).
+> Part of the [Terradart cookbook](../README.md). Library: [terradart](https://github.com/nozomi-koborinai/terradart).
 >
 > **Status:** Full-stack demo recipe — Flutter Web + Dart server + Genkit (Agent Platform) + Cloud Run + private Cloud SQL, all authored in Dart. Tracks the workspace packages (`terradart_core` / `terradart_google` 0.39.x).
 
@@ -6,7 +6,7 @@
 
 A full-stack app where **every layer is Dart** — the Flutter Web UI, the
 server, the Genkit AI flow, and the infrastructure itself. You describe the
-Cloud Run + Cloud SQL + Agent Platform surface in Dart with TerraDart, and the
+Cloud Run + Cloud SQL + Agent Platform surface in Dart with Terradart, and the
 values that infrastructure owns cross into application code as **typed Dart
 constants** instead of hand-copied strings.
 
@@ -28,7 +28,7 @@ removes that boundary in two concrete places:
   `LunchResponse`) live once in `shared/` as [schemantic](https://pub.dev/packages/schemantic)
   schemas. The Flutter client and the Genkit flow speak the *same* schema, so
   the wire contract is compiled, not stringly-typed.
-- **infra → app** — the TerraDart Stack *generates* the values it owns
+- **infra → app** — the Terradart Stack *generates* the values it owns
   (project id, region, database name, database user, Cloud SQL connection
   name) into `shared/` as `LunchStackConstants`. The server imports them as
   constants. No `.env` file re-typing what Terraform already knows.
@@ -42,7 +42,7 @@ values to the rest of the codebase.
 ### Authoring — one Dart codebase, typed hand-offs
 
 ```text
-infra/  (TerraDart Stack, Dart)
+infra/  (Terradart Stack, Dart)
   │  terradart synth
   ├──► tf-out/main.tf.json ──► terradart apply ──► Google Cloud
   └──► shared/lib/generated/lunch_stack.app.dart   (LunchStackConstants)
@@ -56,7 +56,7 @@ shared/  (schemantic types: LunchRequest / LunchResponse)
 
 ### Runtime — the deployed GCP topology
 
-![Lunch Concierge on Google Cloud — IAP, Cloud Run (app + cloud-sql-proxy), Direct VPC egress to private Cloud SQL, Agent Platform, provisioned by a TerraDart Stack](docs/architecture.png)
+![Lunch Concierge on Google Cloud — IAP, Cloud Run (app + cloud-sql-proxy), Direct VPC egress to private Cloud SQL, Agent Platform, provisioned by a Terradart Stack](docs/architecture.png)
 
 Solid edges are the runtime path (browser → IAP → Cloud Run → Agent Platform /
 Cloud SQL via Direct VPC egress). Dashed edges are provisioning (`terradart`
@@ -93,13 +93,13 @@ cookbook/lunch-concierge/
 ├── client/   # Flutter Web (app / lunch_page / theme / widgets)
 ├── server/   # shelf app (routes, optional IAP JWT, Genkit, postgres)
 ├── shared/   # schemantic schemas + generated LunchStackConstants
-├── infra/    # TerraDart Stack
+├── infra/    # Terradart Stack
 └── docs/     # architecture diagram for this README
 ```
 
 `client/`, `server/`, `shared/`, and `infra/` are separate Dart packages. The
 Flutter client is intentionally **not** a root Dart workspace member because
-the TerraDart monorepo agent environment does not install Flutter; the Docker
+the Terradart monorepo agent environment does not install Flutter; the Docker
 build uses a Flutter builder image for the client stage and detaches
 `shared/` + `server/` from the workspace so they can `pub get` standalone in
 the image.

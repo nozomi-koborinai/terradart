@@ -204,7 +204,7 @@ final class NetworkSecurityServerTlsPolicyServerCertificate {
 ///   'frontend',
 ///   name: TfArg.literal('terradart-server-tls'),
 ///   location: TfArg.literal('global'),
-///   description: TfArg.literal('TerraDart smoke server TLS policy'),
+///   description: TfArg.literal('Terradart smoke server TLS policy'),
 ///   allowOpen: TfArg.literal(true),
 /// );
 /// ```

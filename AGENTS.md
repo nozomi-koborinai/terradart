@@ -1,6 +1,6 @@
 # Agent Guide
 
-TerraDart turns a Dart Stack into Terraform JSON. `terradart-codegen wrap` generates the provider packages from the checked-in provider schemas and the YAML overrides. The repository's checks cover its other rules and say how to fix a failure. This file holds only what no check can catch.
+Terradart turns a Dart Stack into Terraform JSON. `terradart-codegen wrap` generates the provider packages from the checked-in provider schemas and the YAML overrides. The repository's checks cover its other rules and say how to fix a failure. This file holds only what no check can catch.
 
 ## Work
 

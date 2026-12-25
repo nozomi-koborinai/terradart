@@ -46,7 +46,7 @@ final class DialogflowEsStack extends Stack {
         displayName: .literal('terradart-es-agent'),
         defaultLanguageCode: .literal('en'),
         timeZone: .literal('America/New_York'),
-        description: .literal('TerraDart Dialogflow ES smoke agent'),
+        description: .literal('Terradart Dialogflow ES smoke agent'),
         matchMode: .hybrid,
         apiVersion: .v2,
         tier: .standard,

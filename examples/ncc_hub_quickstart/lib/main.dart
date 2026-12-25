@@ -66,7 +66,7 @@ final class NccHubStack extends Stack {
       GoogleNetworkConnectivityHub(
         'hub',
         name: .literal('terradart-ncc-hub'),
-        description: .literal('TerraDart NCC hub'),
+        description: .literal('Terradart NCC hub'),
         policyMode: .preset,
         presetTopology: .star,
         dependsOn: apiDeps,
@@ -154,7 +154,7 @@ final class NccHubStack extends Stack {
           NetworkConnectivityPolicyBasedRouteNextHopOtherRoutes.defaultRouting,
         ),
         scope: .virtualMachine(.new(tags: .literal(['terradart-pbr']))),
-        description: .literal('TerraDart PBR smoke (DEFAULT_ROUTING)'),
+        description: .literal('Terradart PBR smoke (DEFAULT_ROUTING)'),
         dependsOn: [...apiDeps, vpc],
       ),
     );

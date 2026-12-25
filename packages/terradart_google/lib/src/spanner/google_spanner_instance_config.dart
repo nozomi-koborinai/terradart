@@ -80,7 +80,7 @@ extension type const SpannerInstanceConfigReplicasType._(TfArg<String> _)
 /// GoogleSpannerInstanceConfig(
 ///   'custom_nam11',
 ///   name: TfArg.literal('custom-td-nam11-ro'),
-///   displayName: TfArg.literal('TerraDart nam11 + us-west1 RO'),
+///   displayName: TfArg.literal('Terradart nam11 + us-west1 RO'),
 ///   baseConfig: TfArg.literal('nam11'),
 ///   replicas: [
 ///     SpannerInstanceConfigReplicas(

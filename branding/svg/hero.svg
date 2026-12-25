@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" width="1600" height="800" role="img" aria-label="TerraDart — Type-safe IaC for Dart.">
-  <title>TerraDart</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" width="1600" height="800" role="img" aria-label="Terradart — Type-safe IaC for Dart.">
+  <title>Terradart</title>
   <desc>Hero composition for README and social cards.</desc>
 
   <!-- Paper ground -->
@@ -20,7 +20,7 @@
         font-size="170"
         font-weight="400"
         letter-spacing="-1"
-        fill="#0F1116">TerraDart</text>
+        fill="#0F1116">Terradart</text>
 
   <!-- Tagline, centered horizontally below wordmark -->
   <text x="800" y="694"

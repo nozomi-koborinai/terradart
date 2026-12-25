@@ -101,7 +101,7 @@ final class NetworkSecurityClientTlsPolicyServerValidationCa {
 ///   'backend',
 ///   name: TfArg.literal('terradart-client-tls'),
 ///   location: TfArg.literal('global'),
-///   description: TfArg.literal('TerraDart smoke client TLS policy'),
+///   description: TfArg.literal('Terradart smoke client TLS policy'),
 /// );
 /// ```
 final class GoogleNetworkSecurityClientTlsPolicy extends Resource {

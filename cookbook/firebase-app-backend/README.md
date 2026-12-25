@@ -1,14 +1,14 @@
 # firebase-app-backend
 
-> Part of the [TerraDart cookbook](../README.md). Library: [terradart](https://github.com/nozomi-koborinai/terradart).
+> Part of the [Terradart cookbook](../README.md). Library: [terradart](https://github.com/nozomi-koborinai/terradart).
 
-A full-stack recipe demonstrating how to combine **Firebase (beta)** and **Google Cloud (GA)** resources in a single TerraDart `Stack`.
+A full-stack recipe demonstrating how to combine **Firebase (beta)** and **Google Cloud (GA)** resources in a single Terradart `Stack`.
 
 ## Pattern demonstrated
 
 Many modern Dart & Flutter applications leverage Firebase for client-facing app integration (Firebase Web/Mobile Apps, Auth, Hosting) alongside Google Cloud infrastructure for the backend datastore and containerized microservices.
 
-In Terraform, Firebase resources are provided by `hashicorp/google-beta`, while core Google Cloud resources reside in `hashicorp/google`. TerraDart enables you to compose both in one typed `Stack` without manual provider block gymnastics.
+In Terraform, Firebase resources are provided by `hashicorp/google-beta`, while core Google Cloud resources reside in `hashicorp/google`. Terradart enables you to compose both in one typed `Stack` without manual provider block gymnastics.
 
 ### Architecture
 

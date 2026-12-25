@@ -1,6 +1,6 @@
 // GENERATED FILE - DO NOT EDIT
 // Run `terradart wrap` to regenerate.
-/// Curated **Cloudflare** surface for TerraDart (official
+/// Curated **Cloudflare** surface for Terradart (official
 /// `cloudflare/cloudflare` Terraform provider).
 ///
 /// The catalog at the current provider pin

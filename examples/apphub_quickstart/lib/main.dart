@@ -52,7 +52,7 @@ final class ApphubStack extends Stack {
         'orders',
         location: .literal('us-central1'),
         applicationId: .literal('terradart-orders'),
-        displayName: .literal('TerraDart orders app'),
+        displayName: .literal('Terradart orders app'),
         scope: ApphubApplicationScope(type: .regional),
         dependsOn: apiDeps,
       ),

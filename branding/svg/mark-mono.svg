@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="TerraDart mark (monochrome)">
-  <title>TerraDart</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Terradart mark (monochrome)">
+  <title>Terradart</title>
   <desc>Single-ink fallback. Two ink planes at different opacities preserve the two-quadrilateral structure; the Terra stratum is reversed out to paper.</desc>
 
   <!-- Upper plane (ink, lighter opacity) -->

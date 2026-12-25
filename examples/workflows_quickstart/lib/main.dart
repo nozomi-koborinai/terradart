@@ -44,7 +44,7 @@ final class WorkflowStack extends Stack {
 main:
   steps:
     - sayHello:
-        return: "Hello from TerraDart"
+        return: "Hello from Terradart"
 '''),
         dependsOn: [apiWorkflows],
       ),

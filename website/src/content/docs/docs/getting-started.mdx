@@ -1,11 +1,11 @@
 ---
 title: Getting started
-description: Create a TerraDart project with terradart init, then see each piece by hand — the Stack, the synthesized *.tf.json, and the typed file your app imports.
+description: Create a Terradart project with terradart init, then see each piece by hand — the Stack, the synthesized *.tf.json, and the typed file your app imports.
 ---
 
 import { CardGrid, LinkCard, Tabs, TabItem } from '@astrojs/starlight/components';
 
-This guide matches the [README quickstart](https://github.com/nozomi-koborinai/terradart#quickstart) for the **0.39.x** line. TerraDart is in **alpha**, the phase where it gets into people's hands and their feedback shapes the API. Breaking changes land only on **minor** bumps. See [Status & versioning](/docs/status/) for the change policy and the [path to beta](/docs/status/#path-to-beta).
+This guide matches the [README quickstart](https://github.com/nozomi-koborinai/terradart#quickstart) for the **0.39.x** line. Terradart is in **alpha**, the phase where it gets into people's hands and their feedback shapes the API. Breaking changes land only on **minor** bumps. See [Status & versioning](/docs/status/) for the change policy and the [path to beta](/docs/status/#path-to-beta).
 
 ## Choose your path
 
@@ -15,7 +15,7 @@ Each of these is one path you can paste, from installing the `terradart` command
   <LinkCard title="Start from an existing Flutter app" description="infra/ beside the app, and the outputs typed in the app through dart-define." href="/docs/start/flutter-app/" />
   <LinkCard title="Start from an empty directory" description="terradart init, validate, plan and apply." href="/docs/start/new-project/" />
   <LinkCard title="Migrate an existing Terraform project" description="terradart migrate and a plan that reports No changes." href="/docs/start/migrate-terraform/" />
-  <LinkCard title="Let an AI agent do it" description="The TerraDart Agent Skill, and the plan you approve." href="/docs/start/ai-agent/" />
+  <LinkCard title="Let an AI agent do it" description="The Terradart Agent Skill, and the plan you approve." href="/docs/start/ai-agent/" />
 </CardGrid>
 
 ## Prerequisites
@@ -433,7 +433,7 @@ Each command synthesizes first, then runs `init` and `plan` or `apply` in `tf-ou
 
 On a new Google Cloud project every API is off, so the first apply fails with a 403 until the Stack turns on the ones it uses, one `GoogleProjectService` each — see [Enabling APIs](/docs/providers/google/#enabling-apis). The project `terradart init` writes does it already.
 
-The output is ordinary Terraform JSON, so your existing remote state backend and modules stay unchanged — TerraDart only replaces HCL/JSON authoring.
+The output is ordinary Terraform JSON, so your existing remote state backend and modules stay unchanged — Terradart only replaces HCL/JSON authoring.
 
 ## 5. Read it from your app
 
@@ -462,14 +462,14 @@ flutter build web --dart-define-from-file=.terradart/dart_defines.json
 
 With [environments](/docs/environments/), each one gets its own file: `terradart apply --env prod` writes `.terradart/dart_defines.prod.json`. The client reads each value with its type through the same `OrdersStackOutputs` reader; see [Outputs in client apps](/docs/client-outputs/).
 
-Rename `orders-prod` in the Stack and the subscriber follows on the next synth — there is no second copy of the string to update. Rename or remove the constant and `dart analyze` fails. See [How TerraDart works — the app boundary](/docs/how-it-works/#the-app-boundary-constants-and-outputs) and the runnable [pubsub quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/pubsub_quickstart) (`lib/subscriber_stub.dart`).
+Rename `orders-prod` in the Stack and the subscriber follows on the next synth — there is no second copy of the string to update. Rename or remove the constant and `dart analyze` fails. See [How Terradart works — the app boundary](/docs/how-it-works/#the-app-boundary-constants-and-outputs) and the runnable [pubsub quickstart](https://github.com/nozomi-koborinai/terradart/tree/main/examples/pubsub_quickstart) (`lib/subscriber_stub.dart`).
 
 ## Next steps
 
-- [Why TerraDart](/docs/why-terradart/) — motivation and comparisons
+- [Why Terradart](/docs/why-terradart/) — motivation and comparisons
 - [Outputs in client apps](/docs/client-outputs/) — build a Flutter or web client with the values of an apply
 - [Environments](/docs/environments/) — dev, staging and prod as a Dart enum, one define file each
-- [How TerraDart works](/docs/how-it-works/) — synth, plan and apply, and the values your app reads back
+- [How Terradart works](/docs/how-it-works/) — synth, plan and apply, and the values your app reads back
 - [Coverage](/docs/coverage/) — every factory of every provider package, its barrel, and runnable examples
 - Providers: [Google Cloud](/docs/providers/google/) (with google-beta and Firebase), [AWS](/docs/providers/aws/), [Azure](/docs/providers/azure/), [Cloudflare](/docs/providers/cloudflare/), [Appwrite](/docs/providers/appwrite/), [Supabase](/docs/providers/supabase/)
 - [Migrating from HCL](/docs/migrate-from-hcl/) — bring an existing Terraform tree over

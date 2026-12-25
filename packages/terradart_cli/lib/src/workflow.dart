@@ -362,7 +362,7 @@ final class Workflow {
     final where = _show(dir);
     if (recorded == env) return;
     final detail = recorded == null
-        ? 'TerraDart cannot tell which environment last initialized $where.'
+        ? 'Terradart cannot tell which environment last initialized $where.'
         : 'The last init of $where was environment "$recorded", not "$env".';
     throw CliException(
       '$detail Run `terradart plan --env $env` first so state migrate '

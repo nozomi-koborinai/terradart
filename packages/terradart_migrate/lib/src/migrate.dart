@@ -53,7 +53,7 @@ final class MigratedStack {
   /// every block stays in Terraform, in the sidecar.
   final bool hasStack;
 
-  /// The TerraDart packages the Stack imports, sorted.
+  /// The Terradart packages the Stack imports, sorted.
   final List<String> packages;
 
   /// File stems of the generated local-module wrappers the Stack imports

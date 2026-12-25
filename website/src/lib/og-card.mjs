@@ -14,10 +14,10 @@ const font = (file, wght) => {
   if (f.variationAxes.wght?.default !== wght) throw new Error(`og-card: ${file} default weight is not ${wght}`);
   return f;
 };
-const inter = font("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2", 400);
+export const inter = font("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2", 400);
 const mono = font("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2", 400);
 
-const advance = (f, s, size) => (f.layout(s).advanceWidth * size) / f.unitsPerEm;
+export const advance = (f, s, size) => (f.layout(s).advanceWidth * size) / f.unitsPerEm;
 
 const W = 1200;
 const H = 630;
@@ -26,18 +26,18 @@ const MAX_WIDTH = W - 2 * X;
 
 const ink = { paper: "#F6F3EC", ground: "#0B0D12", muted: "#9AA0AE", cyan: "#4DD0FE", blue: "#0F8FD8", indigo: "#3B4A82" };
 
-function text(f, s, x, y, size, fill) {
+export function text(f, s, x, y, size, fill, tracking = 0) {
   const { glyphs, positions } = f.layout(s);
+  const scale = size / f.unitsPerEm;
   let pen = 0;
   const d = glyphs
     .map((glyph, i) => {
       const { xAdvance, xOffset, yOffset } = positions[i];
       const path = glyph.path.translate(pen + xOffset, yOffset).toSVG();
-      pen += xAdvance;
+      pen += xAdvance + tracking / scale;
       return path;
     })
     .join("");
-  const scale = size / f.unitsPerEm;
   return `<path fill="${fill}" transform="translate(${x} ${y}) scale(${scale} ${-scale})" d="${d}"/>`;
 }
 
@@ -93,7 +93,7 @@ function ogCardSvg({ title, kicker, path }) {
 <polygon points="76,152 180,152 128,232" fill="${ink.blue}"/>
 <rect x="60" y="92" width="136" height="14" fill="${ink.indigo}"/>
 </g>
-${text(inter, "TerraDart", X + 64, MARGIN + 44, 40, ink.paper)}
+${text(inter, "Terradart", X + 64, MARGIN + 44, 40, ink.paper)}
 ${kicker ? text(mono, kicker.toUpperCase(), X, top + CAP * KICKER_SIZE, KICKER_SIZE, ink.cyan) : ""}
 ${lines.map((line, i) => text(inter, line, X - size * 0.04, firstBaseline + i * lineHeight, size, ink.paper)).join("\n")}
 <rect x="0" y="${STRIPE_Y}" width="${W}" height="14" fill="${ink.indigo}"/>

@@ -39,8 +39,8 @@ final class DataCatalogStack extends Stack {
         'group',
         entryGroupId: .literal('terradart_entry_group'),
         region: .literal('us-central1'),
-        displayName: .literal('TerraDart entry group'),
-        description: .literal('TerraDart smoke Data Catalog entry group'),
+        displayName: .literal('Terradart entry group'),
+        description: .literal('Terradart smoke Data Catalog entry group'),
         dependsOn: [apiDataCatalog],
       ),
     );
@@ -51,8 +51,8 @@ final class DataCatalogStack extends Stack {
         entryGroup: group.ref,
         entryId: .literal('terradart_entry'),
         entryKind: .customType(.literal('terradart_custom_type')),
-        userSpecifiedSystem: .literal('TerraDart'),
-        displayName: .literal('TerraDart custom entry'),
+        userSpecifiedSystem: .literal('Terradart'),
+        displayName: .literal('Terradart custom entry'),
         dependsOn: [group],
       ),
     );
@@ -83,7 +83,7 @@ final class DataCatalogStack extends Stack {
         'demo',
         tagTemplateId: .literal('terradart_template'),
         region: .literal('us-central1'),
-        displayName: .literal('TerraDart Tag Template'),
+        displayName: .literal('Terradart Tag Template'),
         fields: [
           DataCatalogTagTemplateField(
             fieldId: .literal('source'),

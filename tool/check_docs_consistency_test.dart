@@ -11,6 +11,7 @@ import 'check_docs_consistency.dart'
         existingGitBranches,
         kNoStaleVersionLineFiles,
         kNoStaleVersionLineGlobs,
+        oldProductNameViolations,
         parseGitBranchRefs,
         placeholderDocFiles,
         publishPhaseProseViolations,
@@ -610,6 +611,26 @@ final note = 'on branch `not-a-branch`';
     },
   );
 
+  test('the old product name fails everywhere but in the records', () {
+    const old =
+        'Terra'
+        'Dart';
+    String hits(String migratingHeading) => oldProductNameViolations(
+      [
+        'README.md:3:$old turns a Stack into Terraform JSON.',
+        'CHANGELOG.md:7:$old 0.1.0',
+        'packages/terradart_core/CHANGELOG.md:7:$old 0.1.0',
+        'MIGRATING.md:5:$old, not released yet',
+        'MIGRATING.md:9:$old, released',
+        '',
+      ].join('\n'),
+      '# Migrating terradart\n\n## $migratingHeading\n\nnew\n\n## 0.1.x → 0.2.0\n\nold\n',
+    ).map((error) => error.split(': ').first).join(' ');
+
+    expect(hits('Unreleased'), 'README.md:3 MIGRATING.md:5');
+    expect(hits('0.2.x → 0.3.0'), 'README.md:3');
+  });
+
   test('repo docs have no stale placeholders or missing branch references', () {
     final docs = placeholderDocFiles();
     expect(
@@ -635,7 +656,7 @@ final note = 'on branch `not-a-branch`';
     'websiteReadmeStackViolations catches stale Astro 6 and Tailwind CSS v4',
     () {
       const staleReadme = '''
-# TerraDart site (`terradart.dev`)
+# Terradart site (`terradart.dev`)
 
 - [Astro](https://astro.build/) 6 + [Starlight](https://starlight.astro.build/) (minimal docs)
 - [Tailwind CSS](https://tailwindcss.com/) v4

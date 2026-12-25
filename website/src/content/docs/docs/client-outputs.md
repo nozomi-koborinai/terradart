@@ -3,7 +3,7 @@ title: Outputs in client apps
 description: Build a Flutter, Dart web or command-line client with the values Terraform knows only after apply — a URL, a bucket, a list of hosts — typed, from a define file the Stack declares, on every provider.
 ---
 
-A client app needs values that exist only after apply: the URL of the API it calls, the bucket it uploads to. TerraDart hands them over without a copied string and without tying the app's release to the apply. The Stack declares one more output, the **define file**; `terradart apply` or `terradart outputs` writes it from the applied state, the client's build compiles it in with `--dart-define-from-file`, and reads each value with its type through the generated `<Stack>Outputs` reader.
+A client app needs values that exist only after apply: the URL of the API it calls, the bucket it uploads to. Terradart hands them over without a copied string and without tying the app's release to the apply. The Stack declares one more output, the **define file**; `terradart apply` or `terradart outputs` writes it from the applied state, the client's build compiles it in with `--dart-define-from-file`, and reads each value with its type through the generated `<Stack>Outputs` reader.
 
 It works the same on every provider package — Google Cloud, AWS, Azure, Cloudflare, Appwrite, Supabase — because it lives on `Stack`, not on a provider.
 
@@ -214,4 +214,4 @@ AppStackOutputs appliedOutputs() {
 }
 ```
 
-See [How TerraDart works — the app boundary](/docs/how-it-works/#the-app-boundary-constants-and-outputs) for `addOutput`, `outputEnvironment()` and the constants a Stack knows at synth, which need no define at all.
+See [How Terradart works — the app boundary](/docs/how-it-works/#the-app-boundary-constants-and-outputs) for `addOutput`, `outputEnvironment()` and the constants a Stack knows at synth, which need no define at all.

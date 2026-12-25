@@ -68,7 +68,7 @@ final class ContainerAnalysisNoteRelatedUrl {
 ///   name: TfArg.literal('terradart-attestor-note'),
 ///   attestationAuthority: ContainerAnalysisNoteAttestationAuthority(
 ///     hint: .new(
-///       humanReadableName: TfArg.literal('TerraDart attestor'),
+///       humanReadableName: TfArg.literal('Terradart attestor'),
 ///     ),
 ///   ),
 /// );

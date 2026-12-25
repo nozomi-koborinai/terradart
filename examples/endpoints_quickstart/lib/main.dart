@@ -23,8 +23,8 @@ String _openapiConfig(String host) {
   return '''
 swagger: "2.0"
 info:
-  description: "TerraDart leftover — metadata-only OpenAPI config."
-  title: "TerraDart Endpoints leftover"
+  description: "Terradart leftover — metadata-only OpenAPI config."
+  title: "Terradart Endpoints leftover"
   version: "1.0.0"
 host: "$host"
 consumes:

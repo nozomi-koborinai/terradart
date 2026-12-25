@@ -80,7 +80,7 @@ final class OracleGoldengateStack extends Stack {
       'replication',
       location: .literal(location),
       goldengateDeploymentId: .literal(deploymentId),
-      displayName: .literal('TerraDart GoldenGate deployment'),
+      displayName: .literal('Terradart GoldenGate deployment'),
       odbSubnet: odbSubnet.ref,
       odbNetwork: odbNetwork.ref,
       properties: OracleDatabaseGoldengateDeploymentProperties(
@@ -102,7 +102,7 @@ final class OracleGoldengateStack extends Stack {
       goldengateConnectionId: .literal(connectionId),
       properties: OracleDatabaseGoldengateConnectionProperties(
         connectionType: .generic,
-        displayName: .literal('TerraDart generic connection'),
+        displayName: .literal('Terradart generic connection'),
         genericConnectionProperties: .new(
           host: .literal('db.example.com'),
           technologyType: .literal('GENERIC'),
@@ -121,7 +121,7 @@ final class OracleGoldengateStack extends Stack {
           goldengateConnection: connection.ref,
           goldengateDeployment: deployment.ref,
         ),
-        displayName: .literal('TerraDart connection assignment'),
+        displayName: .literal('Terradart connection assignment'),
         dependsOn: [...apiDeps, deployment, connection],
       ),
     );

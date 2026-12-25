@@ -1,5 +1,5 @@
 name: terradart_migrate
-description: HCL → Dart migrator library behind terradart migrate. Turns Terraform modules into TerraDart Stacks via the curated catalogs.
+description: HCL → Dart migrator library behind terradart migrate. Turns Terraform modules into Terradart Stacks via the curated catalogs.
 version: 0.39.0
 homepage: https://github.com/nozomi-koborinai/terradart
 repository: https://github.com/nozomi-koborinai/terradart

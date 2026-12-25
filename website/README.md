@@ -1,6 +1,6 @@
-# TerraDart site (`terradart.dev`)
+# Terradart site (`terradart.dev`)
 
-Landing page and docs for [TerraDart](https://terradart.dev).
+Landing page and docs for [Terradart](https://terradart.dev).
 
 - [Astro](https://astro.build/) 7 + [Starlight](https://starlight.astro.build/) (minimal docs)
 - [starlight-llms-txt](https://github.com/adrian-ub/starlight-llms-txt) → `/llms.txt`

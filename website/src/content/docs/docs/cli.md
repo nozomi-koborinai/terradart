@@ -3,7 +3,7 @@ title: The terradart command
 description: Synthesize, plan and apply a Stack with one command, per environment, with OpenTofu or Terraform — downloaded and checksum-verified when neither is installed — and write the define file a Flutter client builds with.
 ---
 
-`terradart` runs the whole loop of a TerraDart project: it runs the entry point that synthesizes the Stack, then `init` and `plan` or `apply` in the directory it wrote, then writes the [define file](/docs/client-outputs/) the client builds with.
+`terradart` runs the whole loop of a Terradart project: it runs the entry point that synthesizes the Stack, then `init` and `plan` or `apply` in the directory it wrote, then writes the [define file](/docs/client-outputs/) the client builds with.
 
 You never install or call Terraform yourself: `terradart` downloads a pinned OpenTofu release, checks it against the release's SHA-256, and keeps it in your user cache. A `tofu` or `terraform` already on your `PATH` is used instead.
 
@@ -221,7 +221,7 @@ When the Stack changes its backend — `LocalBackend()` to `GcsBackend(...)`, on
 terradart state migrate --env prod
 ```
 
-It synthesizes, names the full source and target configuration (the bucket and prefix, not only `gcs` → `gcs`), asks, and runs the engine's `init -migrate-state` in that environment's directory, with its `backendConfig`. Without a terminal it stops unless `--auto-approve` is given. Run it before the next `plan` or `apply` of that environment: those reconfigure the directory onto the new backend without copying. When several environments share the directory and pass `backendConfig`, the copy is the state of the environment that last initialized it. If that was another environment, or TerraDart has no record, it stops and tells you to run `terradart plan --env <name>` first; `--auto-approve` does not skip that.
+It synthesizes, names the full source and target configuration (the bucket and prefix, not only `gcs` → `gcs`), asks, and runs the engine's `init -migrate-state` in that environment's directory, with its `backendConfig`. Without a terminal it stops unless `--auto-approve` is given. Run it before the next `plan` or `apply` of that environment: those reconfigure the directory onto the new backend without copying. When several environments share the directory and pass `backendConfig`, the copy is the state of the environment that last initialized it. If that was another environment, or Terradart has no record, it stops and tells you to run `terradart plan --env <name>` first; `--auto-approve` does not skip that.
 
 ## The define file
 
@@ -267,7 +267,7 @@ terradart: Stopped before running OpenTofu on a state Terraform wrote. Pass --en
 
 ## The agent skill
 
-`terradart_cli` bundles the [TerraDart Agent Skill](/docs/start/ai-agent/) of its own release, so a coding agent learns the CLI it runs and not the one on `main`. `terradart skill install` writes it to the project (the directory holding `pubspec.yaml`, or `--project <dir>`):
+`terradart_cli` bundles the [Terradart Agent Skill](/docs/start/ai-agent/) of its own release, so a coding agent learns the CLI it runs and not the one on `main`. `terradart skill install` writes it to the project (the directory holding `pubspec.yaml`, or `--project <dir>`):
 
 ```text
 .agents/skills/terradart/SKILL.md   Cursor, Codex, Gemini CLI, GitHub Copilot and most other agents

@@ -24,7 +24,7 @@ const Set<String> _googleNetworkServicesMeshSensitive = <String>{};
 ///   'app',
 ///   name: TfArg.literal('terradart-mesh'),
 ///   location: TfArg.literal('global'),
-///   description: TfArg.literal('TerraDart smoke mesh'),
+///   description: TfArg.literal('Terradart smoke mesh'),
 /// );
 /// ```
 final class GoogleNetworkServicesMesh extends Resource {

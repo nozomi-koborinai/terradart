@@ -3,7 +3,7 @@ title: Environments
 description: Declare dev, staging and prod as a Dart enum, give each its own project and state, and build each client with that environment's define file.
 ---
 
-A TerraDart project declares its environments in Dart: an enum of your own, one member per environment, each carrying that environment's values. `runEnvironments` builds one Stack per member, and `terradart apply --env <name>` runs one of them and writes that environment's [define file](/docs/client-outputs/) for the client. Nothing is configured in `pubspec.yaml`.
+A Terradart project declares its environments in Dart: an enum of your own, one member per environment, each carrying that environment's values. `runEnvironments` builds one Stack per member, and `terradart apply --env <name>` runs one of them and writes that environment's [define file](/docs/client-outputs/) for the client. Nothing is configured in `pubspec.yaml`.
 
 ## Declare the environments
 
@@ -174,7 +174,7 @@ An environment's backend is Dart too, so moving its state starts with a change t
 terradart state migrate --env stg
 ```
 
-It synthesizes `stg`, names the full source and target configuration (the bucket and prefix, not only the backend type), asks, and runs the engine's `init -migrate-state` in `stg`'s directory with its `backendConfig`. `--auto-approve` skips the question, and is required when it cannot ask (no terminal, `--no-input`, CI or an agent). Run it before the next `plan` or `apply` of `stg`: those reconfigure the directory onto the new backend without copying. When environments share that directory, the copy is the state of the environment that last initialized it. If that was another environment, or TerraDart has no record of which one, it stops and tells you to run `terradart plan --env stg` first — it does not copy, and `--auto-approve` does not skip the stop. The other environments are not touched.
+It synthesizes `stg`, names the full source and target configuration (the bucket and prefix, not only the backend type), asks, and runs the engine's `init -migrate-state` in `stg`'s directory with its `backendConfig`. `--auto-approve` skips the question, and is required when it cannot ask (no terminal, `--no-input`, CI or an agent). Run it before the next `plan` or `apply` of `stg`: those reconfigure the directory onto the new backend without copying. When environments share that directory, the copy is the state of the environment that last initialized it. If that was another environment, or Terradart has no record of which one, it stops and tells you to run `terradart plan --env stg` first — it does not copy, and `--auto-approve` does not skip the stop. The other environments are not touched.
 
 ## Migrated environments
 

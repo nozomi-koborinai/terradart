@@ -82,7 +82,7 @@ final class OracleDbSystemStack extends Stack {
         'base_db',
         location: .literal(location),
         dbSystemId: .literal('terradart-dbs'),
-        displayName: .literal('TerraDart DB System'),
+        displayName: .literal('Terradart DB System'),
         odbSubnet: odbSubnet.ref,
         odbNetwork: odbNetwork.ref,
         properties: OracleDatabaseDbSystemProperties(

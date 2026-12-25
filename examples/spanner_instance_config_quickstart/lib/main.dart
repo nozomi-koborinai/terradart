@@ -30,7 +30,7 @@ final class SpannerInstanceConfigStack extends Stack {
       GoogleSpannerInstanceConfig(
         'custom_nam11',
         name: .literal('custom-td-nam11-ro'),
-        displayName: .literal('TerraDart nam11 + us-west1 RO'),
+        displayName: .literal('Terradart nam11 + us-west1 RO'),
         baseConfig: .literal('nam11'),
         replicas: [
           SpannerInstanceConfigReplicas(

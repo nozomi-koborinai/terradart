@@ -47,7 +47,7 @@ final class CesStack extends Stack {
         location: .literal('us'),
         appId: .literal('terradart-ces'),
         displayName: .literal('terradart-ces'),
-        description: .literal('TerraDart CES smoke app'),
+        description: .literal('Terradart CES smoke app'),
         languageSettings: CesAppLanguageSettings(
           defaultLanguageCode: .literal('en-US'),
           supportedLanguageCodes: .literal(['es-ES']),
@@ -83,7 +83,7 @@ final class CesStack extends Stack {
           openApiSchema: .literal(
             'openapi: 3.0.0\n'
             'info:\n'
-            '  title: TerraDart CES smoke API\n'
+            '  title: Terradart CES smoke API\n'
             '  version: 1.0.0\n'
             'paths:\n'
             '  /health:\n'
@@ -157,7 +157,7 @@ final class CesStack extends Stack {
         app: app.ref,
         exampleId: .literal('terradart-ces-example'),
         displayName: .literal('terradart-ces-example'),
-        description: .literal('TerraDart CES smoke few-shot'),
+        description: .literal('Terradart CES smoke few-shot'),
         entryAgent: agent.ref,
         messages: [
           CesExampleMessages(

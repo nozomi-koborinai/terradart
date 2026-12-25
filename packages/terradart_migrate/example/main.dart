@@ -19,7 +19,7 @@ resource "google_pubsub_subscription" "orders_worker" {
 }
 ''';
 
-/// Minimal example: migrate one Terraform module to a TerraDart Stack and
+/// Minimal example: migrate one Terraform module to a Terradart Stack and
 /// print the report and the generated Stack.
 ///
 /// To migrate a whole directory tree instead, run the CLI:

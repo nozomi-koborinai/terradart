@@ -63,7 +63,7 @@ final class IdentityPlatformTenantOauthIdpConfigResponseType {
 ///   'demo_oidc',
 ///   name: TfArg.literal('oidc.terradart'),
 ///   tenant: tenant.ref,
-///   displayName: TfArg.literal('TerraDart dummy OIDC'),
+///   displayName: TfArg.literal('Terradart dummy OIDC'),
 ///   issuer: TfArg.literal('https://accounts.example.com'),
 ///   clientId: TfArg.literal('terradart-dummy-client'),
 ///   enabled: TfArg.literal(false),

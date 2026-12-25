@@ -69,7 +69,7 @@ final class DataprocMetastoreStack extends Stack {
       GoogleServiceAccount(
         'metastore_viewer',
         accountId: .literal('td-metastore-viewer'),
-        displayName: .literal('TerraDart Metastore viewer'),
+        displayName: .literal('Terradart Metastore viewer'),
       ),
     );
 

@@ -783,12 +783,12 @@ final class StackEmitter {
           final values = objectMap(bodyAsObject(p.body)) ?? {};
           for (final key in values.keys.where(dropped.contains)) {
             _warnings.add(
-              'provider "$name": argument "$key" has no TerraDart '
+              'provider "$name": argument "$key" has no Terradart '
               'parameter and was dropped',
             );
           }
         }
-        _keep('provider.$name', 'provider "$name" has no TerraDart factory');
+        _keep('provider.$name', 'provider "$name" has no Terradart factory');
         continue;
       }
       final configs = module.providers.where((p) => p.name == name).toList();
@@ -1462,7 +1462,7 @@ final class StackEmitter {
         final alias = dot < 0 ? null : selected.substring(dot + 1);
         if (!_providerRecipes.containsKey(name)) {
           throw MigrateBlocker(
-            'provider = $selected: provider "$name" has no TerraDart factory',
+            'provider = $selected: provider "$name" has no Terradart factory',
           );
         }
         if (alias != null) {
@@ -1681,7 +1681,7 @@ final class StackEmitter {
       final alias = dot < 0 ? null : ref.substring(dot + 1);
       if (!_providerRecipes.containsKey(name)) {
         throw MigrateBlocker(
-          'providers.${entry.key} = $ref: provider "$name" has no TerraDart '
+          'providers.${entry.key} = $ref: provider "$name" has no Terradart '
           'factory',
         );
       }
@@ -2085,7 +2085,7 @@ final class StackEmitter {
               droppedProviderArguments['azurerm'] ?? const <String>{};
           for (final key in values.keys.where(dropped.contains)) {
             _warnings.add(
-              'backend "azurerm": argument "$key" has no TerraDart '
+              'backend "azurerm": argument "$key" has no Terradart '
               'parameter and was dropped',
             );
           }
@@ -2110,12 +2110,12 @@ final class StackEmitter {
           final dropped = droppedProviderArguments[type] ?? const <String>{};
           for (final key in values.keys.where(dropped.contains)) {
             _warnings.add(
-              'backend "$type": argument "$key" has no TerraDart '
+              'backend "$type": argument "$key" has no Terradart '
               'parameter and was dropped',
             );
           }
           throw MigrateBlocker(
-            'backend "$type" has no TerraDart type; it stays in backend.tf',
+            'backend "$type" has no Terradart type; it stays in backend.tf',
           );
       }
     } on MigrateBlocker catch (e) {

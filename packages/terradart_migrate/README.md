@@ -3,11 +3,11 @@
 [![Dart SDK](https://img.shields.io/badge/Dart-%E2%89%A53.12-blue.svg)](https://dart.dev)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://github.com/nozomi-koborinai/terradart/blob/main/LICENSE)
 
-The HCL → Dart migrator library behind `terradart migrate` ([#80](https://github.com/nozomi-koborinai/terradart/issues/80)). Reads a Terraform module through [`terradart_hcl`](../terradart_hcl/) and rewrites what the curated [TerraDart](https://terradart.dev) factories cover as a Dart `Stack`, leaving the rest in a Terraform sidecar.
+The HCL → Dart migrator library behind `terradart migrate` ([#80](https://github.com/nozomi-koborinai/terradart/issues/80)). Reads a Terraform module through [`terradart_hcl`](../terradart_hcl/) and rewrites what the curated [Terradart](https://terradart.dev) factories cover as a Dart `Stack`, leaving the rest in a Terraform sidecar.
 
 ## Status
 
-**Alpha** — same expectations as the rest of TerraDart (pin versions, read release notes). The library migrates a Terraform source tree (`*.tf` and `*.tf.json`, through `terradart_hcl`) into a Dart package with a leftover sidecar per directory. It reads files only: no Terraform run, no state access, nothing written into the source tree or outside `--out`. The user command is `terradart migrate` in [`terradart_cli`](../terradart_cli/). This package stays a library: the migration manifests and `migrateModule` / `migrateTree` are what the command and the gates call. The `terradart-migrate` executable still runs, and prints that it is deprecated.
+**Alpha** — same expectations as the rest of Terradart (pin versions, read release notes). The library migrates a Terraform source tree (`*.tf` and `*.tf.json`, through `terradart_hcl`) into a Dart package with a leftover sidecar per directory. It reads files only: no Terraform run, no state access, nothing written into the source tree or outside `--out`. The user command is `terradart migrate` in [`terradart_cli`](../terradart_cli/). This package stays a library: the migration manifests and `migrateModule` / `migrateTree` are what the command and the gates call. The `terradart-migrate` executable still runs, and prints that it is deprecated.
 
 ## Install
 

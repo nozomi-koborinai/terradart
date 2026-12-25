@@ -36,7 +36,7 @@ final class ComputeRolloutStack extends Stack {
       GoogleComputeRolloutPlan(
         'smoke_plan',
         name: .literal('terradart-smoke-rollout'),
-        description: .literal('TerraDart smoke rollout plan'),
+        description: .literal('Terradart smoke rollout plan'),
         locationScope: .zonal,
         waves: [
           ComputeRolloutPlanWaves(
