@@ -101,6 +101,7 @@ void main() {
       'feat add a factory',
       'feat:add a factory',
       'feat(): add a factory',
+      'feat( ): add a factory',
       'feat: ',
       'feat: add a factory.',
       '[WIP] feat: add a factory',

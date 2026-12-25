@@ -15,7 +15,7 @@ const TITLE_TYPES = [
 ];
 
 const TITLE_FORMAT = new RegExp(
-  `^(${TITLE_TYPES.join('|')})(\\([^()]+\\))?!?: \\S.*(?<![.\\s])$`,
+  `^(${TITLE_TYPES.join('|')})(\\([^()\\s][^()]*\\))?!?: \\S.*(?<![.\\s])$`,
 );
 
 /** Why `title` is not a Conventional Commit, or null when it is one. */
