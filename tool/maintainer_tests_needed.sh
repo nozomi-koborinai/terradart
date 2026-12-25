@@ -10,12 +10,14 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-# What those tests run on, as git pathspecs, whose `*` also matches `/`.
+# What those tests run on, as git pathspecs, whose `*` also matches `/`
+# except under `:(glob)`: a schema.json there would win over schema/.
 # tool/maintainer_tests_needed_test.dart checks the list against the tests.
 paths=(
   'packages/terradart_codegen/lib/*.dart'
   'packages/terradart_codegen/test/*wrap_init*'
   'packages/terradart_codegen/test/*wrap_promote*'
+  ':(glob)packages/terradart_codegen/test/fixtures/*'
   'packages/terradart_codegen/test/fixtures/schema/*'
   'packages/terradart_codegen/test/fixtures/mm/*'
   'packages/terradart_codegen/dart_test.yaml'

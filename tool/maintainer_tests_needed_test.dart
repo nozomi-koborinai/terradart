@@ -79,7 +79,7 @@ void main() {
       expect(reason(), isEmpty);
       write(other, '2');
       git(['commit', '-qam', 'override']);
-      write('README.md', 'new');
+      write('$_codegen/test/fixtures/wrap/source/schema.json', 'new');
       expect(reason(), isEmpty);
     });
 
@@ -92,7 +92,7 @@ void main() {
     test('names an uncommitted change and counts the rest', () {
       write(watched, '2');
       git(['add', '-A']);
-      write('$_codegen/lib/new.dart', 'new');
+      write('$_codegen/test/fixtures/schema.json', 'new');
       expect(reason(), 'changed since origin/main: $watched and 1 more');
     });
 
