@@ -428,7 +428,7 @@ String _rewriteArgs(
   for (final r in slotMap.values) {
     if (r.positional) positionalRenames[r.oldType] = r.newType;
   }
-  final parts = _splitTopLevelArgs(argsBody);
+  final parts = splitTopLevelArgs(argsBody);
   var changed = false;
   final rebuilt = <String>[];
   for (final part in parts) {
@@ -466,7 +466,7 @@ String _rewriteArgs(
   return changed ? rebuilt.join(',') : argsBody;
 }
 
-List<String> _splitTopLevelArgs(String src) {
+List<String> splitTopLevelArgs(String src) {
   final out = <String>[];
   var start = 0;
   var depth = 0;
