@@ -46,7 +46,7 @@ jobs:
           script: |
             const { pathToFileURL } = await import('node:url');
             const { resolve } = await import('node:path');
-            const { syncPrLabels } = await import(
+            const { syncPrLabels, titleProblem } = await import(
               pathToFileURL(
                 resolve(
                   process.env.GITHUB_WORKSPACE,
@@ -55,12 +55,14 @@ jobs:
               ).href,
             );
             const issue_number = context.payload.pull_request.number;
-            await syncPrLabels(
+            const title = await syncPrLabels(
               github,
               context.repo.owner,
               context.repo.repo,
               issue_number,
             );
+            const problem = titleProblem(title);
+            if (problem) core.setFailed(problem);
 
   backfill-list:
     name: list PRs for backfill
