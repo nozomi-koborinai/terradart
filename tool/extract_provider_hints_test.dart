@@ -848,7 +848,7 @@ func (r *gadgetResource) ConfigValidators(context.Context) []resource.ConfigVali
     );
   });
 
-  for (final provider in ['azurerm', 'supabase']) {
+  for (final provider in ['appwrite', 'azurerm', 'cloudflare', 'supabase']) {
     test('the $provider unresolved ledger gives every entry a reason', () {
       final ledger = readUnresolvedLedger(provider);
       expect(ledger.values.where((r) => r.trim().length < 20), isEmpty);
