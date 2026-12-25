@@ -15,8 +15,8 @@ curatedDoc: |-
   /// **Cost:** Cloud Billing Catalog service `9544-7B1C-811D` bills **Data
   /// Compute Units** (us-central1 SKU `2837-8C0C-F431` **$0.09/h**) plus
   /// local storage (SKU `1533-0F96-68AD` **$0.17/GiBy·mo**) while the
-  /// cluster exists. Destroy stops compute charges. Too expensive for
-  /// apply-smoke — factories ship without a quickstart.
+  /// cluster exists. Destroy stops compute charges. Covered by
+  /// `managed_kafka_quickstart`.
   ///
   /// Requires [capacityConfig] (vCPU + memory) and [gcpConfig] (VPC subnet
   /// under `access_config.network_configs`). Enable

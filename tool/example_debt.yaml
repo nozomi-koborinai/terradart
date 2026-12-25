@@ -186,16 +186,6 @@ GoogleSecureSourceManagerRepositoryIamPolicy: authoritative IAM policy; requires
 # example (never_apply in apply_cost_denylist.yaml).
 GoogleLicenseManagerConfiguration: Office SPLA (Office2021ProfessionalPlus) bills per license_count as a 30-day subscription charged in full on creation, no VM attached — never_apply in apply_cost_denylist.yaml; quickstart removed after the cost spike so the resource cannot be applied from any checkout
 
-# Managed Service for Apache Kafka clusters bill Data Compute Units hourly
-# (us-central1 SKU 2837-8C0C-F431 $0.09/h) plus storage; Connect clusters bill
-# Connect DCU (12FB-6837-84CF $0.12/h). A quickstart would force
-# apply_smoke_pr_skip and block wave auto-merge — factories ship without an example.
-GoogleManagedKafkaCluster: gcp-cost Managed Kafka 9544-7B1C-811D Data Compute Units us-central1 SKU 2837-8C0C-F431 $0.09/h + Local Storage 1533-0F96-68AD $0.17/GiBy.mo — sweep_only capacity; no applyable quickstart on terradart-validate
-GoogleManagedKafkaTopic: requires a parent GoogleManagedKafkaCluster (sweep_only capacity); deferred with the cluster
-GoogleManagedKafkaAcl: requires a parent GoogleManagedKafkaCluster (sweep_only capacity); deferred with the cluster
-GoogleManagedKafkaConnectCluster: gcp-cost Managed Kafka Connect DCU us-central1 SKU 12FB-6837-84CF $0.12/h — sweep_only; deferred without apply-smoke quickstart
-GoogleManagedKafkaConnector: requires a parent GoogleManagedKafkaConnectCluster (sweep_only); deferred with Connect
-
 # Google Cloud NetApp Volumes storage pools bill capacity while they exist
 # (us-central1 Standard SKU C2DF-4710-FFE1 $0.2/GiBy.mo; typical min TiB-scale).
 # A quickstart would force apply_smoke_skip (never_apply) and block wave

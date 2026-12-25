@@ -33,8 +33,8 @@ final class ManagedKafkaConnectorTaskRestartPolicy {
 /// Kafka Connect **connector** on a [GoogleManagedKafkaConnectCluster].
 ///
 /// **Cost:** no separate Cloud Billing Catalog SKU — connector config on
-/// the parent Connect cluster (Connect DCU bills). Deferred with Connect
-/// (no apply-smoke quickstart).
+/// the parent Connect cluster (Connect DCU bills). Covered by
+/// `managed_kafka_quickstart`.
 ///
 /// Example:
 /// ```dart
