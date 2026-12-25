@@ -22,7 +22,9 @@ const _fix =
 /// reference: a getter's `.interpolation`, or a `${...}` Terraform evaluates.
 ///
 /// A list or a map is a literal whatever its members hold. A string kept in a
-/// variable of the same file counts where that variable is passed.
+/// variable counts where the variable is passed, if every declaration of that
+/// name in the file holds a reference. A name shared with a plain string is
+/// missed, which costs less here than resolving scopes.
 List<int> literalReferences(String source) {
   final parsed = parseString(
     content: source,
@@ -35,75 +37,77 @@ List<int> literalReferences(String source) {
   parsed.unit.accept(arguments);
   return [
     for (final a in arguments.found)
-      if (_holdsReference(a, names))
+      if (_holdsReference(a, names.values))
         parsed.lineInfo.getLocation(a.offset).lineNumber,
   ];
 }
 
-bool _holdsReference(Expression e, _DeclaredNames names) => switch (e) {
-  SimpleStringLiteral(:final value) => value.contains(_template),
-  AdjacentStrings(:final strings) => strings.any(
-    (s) => _holdsReference(s, names),
-  ),
-  StringInterpolation(:final elements) =>
-    elements.whereType<InterpolationExpression>().any(
-          (i) => _holdsReference(i.expression, names),
-        ) ||
-        elements.whereType<InterpolationString>().any(
-          (s) => s.value.contains(_template),
-        ),
-  PropertyAccess(:final propertyName) => propertyName.name == 'interpolation',
-  PrefixedIdentifier(:final identifier) => identifier.name == 'interpolation',
-  SimpleIdentifier() => switch (names.initializerOf(e)) {
-    final value? => _holdsReference(value, names),
-    null => false,
-  },
-  _ => false,
-};
+bool _holdsReference(
+  Expression e,
+  Map<String, List<Expression?>> declared, [
+  Set<String> followed = const {},
+]) {
+  bool holds(Expression e) => _holdsReference(e, declared, followed);
+  return switch (e) {
+    SimpleStringLiteral(:final value) => value.contains(_template),
+    AdjacentStrings(:final strings) => strings.any(holds),
+    StringInterpolation(:final elements) => elements.any(
+      (element) => switch (element) {
+        InterpolationExpression(:final expression) => holds(expression),
+        InterpolationString(:final value) => value.contains(_template),
+      },
+    ),
+    PropertyAccess(:final propertyName) => propertyName.name == 'interpolation',
+    PrefixedIdentifier(:final identifier) => identifier.name == 'interpolation',
+    SimpleIdentifier(:final name) =>
+      !followed.contains(name) &&
+          (declared[name]?.every(
+                (value) =>
+                    value != null &&
+                    _holdsReference(value, declared, {...followed, name}),
+              ) ??
+              false),
+    _ => false,
+  };
+}
 
-/// Each scope's names, with the initializer of a variable and null for a
-/// parameter or a loop variable, whose value the source does not give.
+/// Every declaration of a name in the file: a variable's initializer, or null
+/// where the source does not give the value.
 final class _DeclaredNames extends GeneralizingAstVisitor<void> {
-  final _scopes = <AstNode, Map<String, Expression?>>{};
+  final values = <String, List<Expression?>>{};
 
-  Expression? initializerOf(SimpleIdentifier use) {
-    for (AstNode? node = use; node != null; node = node.parent) {
-      final names = _scopes[node];
-      if (names != null && names.containsKey(use.name)) return names[use.name];
-    }
-    return null;
-  }
-
-  void _declare(AstNode node, String? name, [Expression? initializer]) {
-    final scope = node.parent!.thisOrAncestorMatching(
-      (n) =>
-          n is Block ||
-          n is FunctionExpression ||
-          n is ClassMember && n is! FieldDeclaration ||
-          n is ForStatement ||
-          n is ForElement ||
-          n is ClassDeclaration ||
-          n is CompilationUnit,
-    )!;
-    if (name != null) (_scopes[scope] ??= {})[name] = initializer;
+  void _declare(String? name, [Expression? value]) {
+    if (name != null) (values[name] ??= []).add(value);
   }
 
   @override
   void visitVariableDeclaration(VariableDeclaration node) {
-    _declare(node, node.name.lexeme, node.initializer);
+    _declare(node.name.lexeme, node.initializer);
     super.visitVariableDeclaration(node);
   }
 
   @override
   void visitFormalParameter(FormalParameter node) {
-    _declare(node, node.name?.lexeme);
+    _declare(node.name?.lexeme);
     super.visitFormalParameter(node);
   }
 
   @override
   void visitDeclaredIdentifier(DeclaredIdentifier node) {
-    _declare(node, node.name.lexeme);
+    _declare(node.name.lexeme);
     super.visitDeclaredIdentifier(node);
+  }
+
+  @override
+  void visitDeclaredVariablePattern(DeclaredVariablePattern node) {
+    _declare(node.name.lexeme);
+    super.visitDeclaredVariablePattern(node);
+  }
+
+  @override
+  void visitCatchClauseParameter(CatchClauseParameter node) {
+    _declare(node.name.lexeme);
+    super.visitCatchClauseParameter(node);
   }
 }
 
@@ -170,38 +174,38 @@ void main() {
     }
   });
 
-  group('a variable is the one in scope', () {
+  group('a variable', () {
     const holds = r"final a = 'b/${x.interpolation}';";
+    const pass = 'g(.literal(a));';
 
-    for (final (name, source, lines) in [
+    for (final (name, source) in [
+      ('in a field', 'class C { $holds void f() { $pass } }'),
+      ('in an enum field', 'enum E { e; $holds void f() { $pass } }'),
       (
-        'not a later one of another function',
-        "void f() {\n$holds\ng(.literal(a));\n}\nvoid h() { final a = 'b'; }",
-        [3],
-      ),
-      (
-        'not one of another function',
-        "void f() { final a = 'b'; g(.literal(a)); }\nvoid h() { $holds }",
-        <int>[],
-      ),
-      (
-        'the closest one',
-        "$holds\nvoid f() { final a = 'b'; g(.literal(a)); }",
-        <int>[],
-      ),
-      ('a field', "class C {\n$holds\nvoid f() {\ng(.literal(a));\n}\n}", [4]),
-      (
-        'not one a parameter hides',
-        '$holds\nvoid f(String a) => g(.literal(a));',
-        <int>[],
-      ),
-      (
-        'not one a loop variable hides',
-        "$holds\nvoid f() { for (final a in ['b']) g(.literal(a)); }",
-        <int>[],
+        'that holds one in each function',
+        'void f() { $holds $pass } void h() { $holds }',
       ),
     ]) {
-      test(name, () => expect(literalReferences(source), lines));
+      test('counts $name', () => expect(literalReferences(source), [1]));
+    }
+
+    for (final (name, source) in [
+      (
+        'another function sets to a plain string',
+        "void f() { final a = 'b'; $pass } void h() { $holds }",
+      ),
+      ('a parameter hides', '$holds void f(String a) { $pass }'),
+      ('a loop hides', "$holds void f() { for (final a in ['b']) $pass }"),
+      ('a pattern hides', "$holds void f() { final (a, _) = ('b', 1); $pass }"),
+      ('a catch hides', '$holds void f() { try {} catch (a) { $pass } }'),
+      (
+        'its own initializer names',
+        r"void f(String b) { { final a = '$a/c'; g(.literal(a)); } }",
+      ),
+    ]) {
+      test('is left alone when $name', () {
+        expect(literalReferences(source), isEmpty);
+      });
     }
   });
 
