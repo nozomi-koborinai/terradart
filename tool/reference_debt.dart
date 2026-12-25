@@ -6,19 +6,12 @@ import 'package:yaml/yaml.dart';
 
 import 'bump_api_surface.dart' show laneManifests;
 import 'google_enum_sources.dart' show stringInputs;
-import 'wrap_lanes.dart' show referenceTargetsPath;
+import 'wrap_lanes.dart' show referenceDebtLanes, referenceTargetsPath;
 
 const referenceDebtPath = 'tool/reference_debt.yaml';
 
 /// The one reason `--fix` writes: a new input nobody has looked at yet.
 const awaitingReviewPrefix = 'awaiting-review:';
-
-/// Lanes the check covers, each with the lanes whose factories its inputs
-/// may name.
-const referenceDebtLanes = {
-  'google': ['google'],
-  'google-beta': ['google-beta', 'google'],
-};
 
 /// A project, folder or billing account comes from the environment, not from
 /// a resource of the same Stack.

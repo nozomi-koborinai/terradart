@@ -4,6 +4,7 @@ import 'package:terradart_migrate/terradart_migrate.dart';
 import 'package:test/test.dart';
 
 import 'reference_debt.dart';
+import 'wrap_lanes.dart' show referenceDebtLanes;
 
 const _catalog = {
   'google_compute_instance',

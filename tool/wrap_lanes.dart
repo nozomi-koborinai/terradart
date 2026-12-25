@@ -15,7 +15,6 @@ import 'fetch_discovery_enums.dart' show mmYamlSourcesPath, staleDiscovery;
 import 'fixture_digests.dart';
 import 'migrate_fixture_pins.dart';
 import 'record_dropped_inputs.dart';
-import 'reference_debt.dart' show referenceDebtLanes;
 import 'refresh_migrating_cells.dart';
 import 'retire_removed_overrides.dart';
 import 'self_heal_overrides.dart';
@@ -31,6 +30,14 @@ const mmSourcesFile = 'mm_sources.yaml';
 typedef MmSync = ({String providerRepo, String servicesDir});
 
 const referenceTargetsPath = 'tool/reference_targets.yaml';
+
+/// Lanes `tool/reference_debt.dart` checks, each with the lanes whose
+/// factories its inputs may name. Declared here because importing that file
+/// compiles every migration manifest into each tool that reads this one.
+const referenceDebtLanes = {
+  'google': ['google'],
+  'google-beta': ['google-beta', 'google'],
+};
 
 enum ReferenceMode { check, typed }
 
