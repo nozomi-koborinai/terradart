@@ -445,6 +445,14 @@ Future<int> _scaffold(
       ? 'no new types'
       : '${result.stdout}${result.stderr}';
   if (result != null && code == 0) {
+    // Only now: after a failed scaffold the bump deletes the synced files.
+    if (lane.mm) {
+      recordFixture(
+        lane.lane.schemaDir,
+        FixturePart.mm,
+        written: {for (final type in resources) 'mm/$type.yaml'},
+      );
+    }
     final manifest = File(lane.lane.barrelsManifest);
     final text = manifest.readAsStringSync();
     final next = addMissingBarrels(
@@ -490,14 +498,6 @@ Future<ProcessResult> _wrapInit(
         goHeader: googleGoHeader(lane.lane),
       );
       print('MM upstreams: $upstreams');
-      recordFixture(
-        lane.lane.schemaDir,
-        FixturePart.mm,
-        written: {
-          for (final MapEntry(key: type, value: path) in upstreams.entries)
-            if (path != null) 'mm/$type.yaml',
-        },
-      );
       sources.writeAsStringSync(
         addMmSourceRows(sources.readAsStringSync(), upstreams),
       );
