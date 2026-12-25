@@ -8,6 +8,9 @@
 #                                      # package suites, cookbook).
 #                                      # Run the FULL gate before opening a PR.
 #   tool/agent_verify.sh --maintainer  # add wrap-init / wrap-promote e2e tests
+#                                      # whatever changed; without it the full
+#                                      # gate adds them when the changed paths
+#                                      # need them, and says why.
 #
 # Does not run the full terraform_validate example matrix; GitHub Actions still
 # enforces that on merge.
@@ -23,7 +26,7 @@ for arg in "$@"; do
     --quick) QUICK=1 ;;
     --maintainer) WITH_MAINTAINER=1 ;;
     -h | --help)
-      sed -n '2,13p' "$0"
+      sed -n '2,16p' "$0"
       exit 0
       ;;
     *)
@@ -111,6 +114,14 @@ dart tool/check_google_enum_gaps.dart --strict-nested
 
 echo ">> google lane: check_google_mm_fingerprint"
 dart tool/check_google_mm_fingerprint.dart
+
+if [[ "$QUICK" == "0" && "$WITH_MAINTAINER" == "0" ]]; then
+  reason="$(tool/maintainer_tests_needed.sh)"
+  if [[ -n "$reason" ]]; then
+    echo ">> wrap-init / wrap-promote e2e: ADDED ($reason)"
+    WITH_MAINTAINER=1
+  fi
+fi
 
 if [[ "$WITH_MAINTAINER" == "1" ]]; then
   echo ">> wrap-init e2e"
