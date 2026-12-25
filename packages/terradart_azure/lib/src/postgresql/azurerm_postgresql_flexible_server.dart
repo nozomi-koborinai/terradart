@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_postgresql_flexible_server`.
 const Set<String> _azurermPostgresqlFlexibleServerSensitive = <String>{
@@ -410,7 +411,7 @@ final class AzurermPostgresqlFlexibleServer extends Resource {
     TfArg<bool>? autoGrowEnabled,
     TfArg<num>? backupRetentionDays,
     PostgresqlFlexibleServerCreateMode? createMode,
-    TfArg<String>? delegatedSubnetId,
+    RefTo<AzurermSubnet>? delegatedSubnetId,
     TfArg<bool>? geoRedundantBackupEnabled,
     required TfArg<String> location,
     required TfArg<String> name,
@@ -448,7 +449,7 @@ final class AzurermPostgresqlFlexibleServer extends Resource {
            'auto_grow_enabled': ?autoGrowEnabled,
            'backup_retention_days': ?backupRetentionDays,
            'create_mode': ?createMode,
-           'delegated_subnet_id': ?delegatedSubnetId,
+           'delegated_subnet_id': ?delegatedSubnetId?.encodeAs('id'),
            'geo_redundant_backup_enabled': ?geoRedundantBackupEnabled,
            'location': location,
            'name': name,

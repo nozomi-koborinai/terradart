@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_storage_account_network_rules`.
 const Set<String> _azurermStorageAccountNetworkRulesSensitive = <String>{};
@@ -89,7 +90,7 @@ final class AzurermStorageAccountNetworkRules extends Resource {
     required StorageAccountNetworkRulesDefaultAction defaultAction,
     TfArg<List<String>>? ipRules,
     required RefTo<AzurermStorageAccount> storageAccountId,
-    TfArg<List<String>>? virtualNetworkSubnetIds,
+    TfArg<List<RefTo<AzurermSubnet>>>? virtualNetworkSubnetIds,
     List<StorageAccountNetworkRulesPrivateLinkAccess>? privateLinkAccess,
     super.lifecycle,
     super.dependsOn,
@@ -102,7 +103,9 @@ final class AzurermStorageAccountNetworkRules extends Resource {
            'default_action': defaultAction,
            'ip_rules': ?ipRules,
            'storage_account_id': storageAccountId.encodeAs('id'),
-           'virtual_network_subnet_ids': ?virtualNetworkSubnetIds,
+           'virtual_network_subnet_ids': ?virtualNetworkSubnetIds?.encodeAs(
+             'id',
+           ),
            if (privateLinkAccess != null)
              'private_link_access': TfArg.literal([
                for (final e in privateLinkAccess) e.encode(),

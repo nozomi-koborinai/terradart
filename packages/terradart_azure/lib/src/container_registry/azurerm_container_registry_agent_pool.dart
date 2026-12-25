@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_container_registry_agent_pool`.
 const Set<String> _azurermContainerRegistryAgentPoolSensitive = <String>{};
@@ -37,7 +38,7 @@ final class AzurermContainerRegistryAgentPool extends Resource {
     required RefTo<AzurermResourceGroup> resourceGroupName,
     TfArg<Map<String, String>>? tags,
     ContainerRegistryAgentPoolTier? tier,
-    TfArg<String>? virtualNetworkSubnetId,
+    RefTo<AzurermSubnet>? virtualNetworkSubnetId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -52,7 +53,7 @@ final class AzurermContainerRegistryAgentPool extends Resource {
            'resource_group_name': resourceGroupName.encodeAs('name'),
            'tags': ?tags,
            'tier': ?tier,
-           'virtual_network_subnet_id': ?virtualNetworkSubnetId,
+           'virtual_network_subnet_id': ?virtualNetworkSubnetId?.encodeAs('id'),
          },
        );
 

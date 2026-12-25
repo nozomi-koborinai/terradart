@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_logic_app_standard`.
 const Set<String> _azurermLogicAppStandardSensitive = <String>{
@@ -559,7 +560,7 @@ final class LogicAppStandardIpRestriction {
 
   final TfArg<String>? serviceTag;
 
-  final TfArg<String>? virtualNetworkSubnetId;
+  final RefTo<AzurermSubnet>? virtualNetworkSubnetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -570,7 +571,9 @@ final class LogicAppStandardIpRestriction {
     'name': ?name?.toTfJson(),
     'priority': ?priority?.toTfJson(),
     'service_tag': ?serviceTag?.toTfJson(),
-    'virtual_network_subnet_id': ?virtualNetworkSubnetId?.toTfJson(),
+    'virtual_network_subnet_id': ?virtualNetworkSubnetId
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -617,7 +620,7 @@ final class LogicAppStandardScmIpRestriction {
 
   final TfArg<String>? serviceTag;
 
-  final TfArg<String>? virtualNetworkSubnetId;
+  final RefTo<AzurermSubnet>? virtualNetworkSubnetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -628,7 +631,9 @@ final class LogicAppStandardScmIpRestriction {
     'name': ?name?.toTfJson(),
     'priority': ?priority?.toTfJson(),
     'service_tag': ?serviceTag?.toTfJson(),
-    'virtual_network_subnet_id': ?virtualNetworkSubnetId?.toTfJson(),
+    'virtual_network_subnet_id': ?virtualNetworkSubnetId
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -656,7 +661,7 @@ final class AzurermLogicAppStandard extends Resource {
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? useExtensionBundle,
     TfArg<String>? version,
-    TfArg<String>? virtualNetworkSubnetId,
+    RefTo<AzurermSubnet>? virtualNetworkSubnetId,
     TfArg<bool>? vnetContentShareEnabled,
     List<LogicAppStandardConnectionString>? connectionString,
     LogicAppStandardIdentity? identity,
@@ -690,7 +695,7 @@ final class AzurermLogicAppStandard extends Resource {
            'tags': ?tags,
            'use_extension_bundle': ?useExtensionBundle,
            'version': ?version,
-           'virtual_network_subnet_id': ?virtualNetworkSubnetId,
+           'virtual_network_subnet_id': ?virtualNetworkSubnetId?.encodeAs('id'),
            'vnet_content_share_enabled': ?vnetContentShareEnabled,
            if (connectionString != null)
              'connection_string': TfArg.literal([

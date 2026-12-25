@@ -1,8 +1,10 @@
 import 'dart:io';
 
+import 'package:terradart_azure/app_service.dart';
 import 'package:terradart_azure/catalog.dart';
 import 'package:terradart_azure/compute.dart';
 import 'package:terradart_azure/data.dart';
+import 'package:terradart_azure/key_vault.dart';
 import 'package:terradart_azure/network.dart';
 import 'package:terradart_azure/provider.dart';
 import 'package:terradart_azure/resource.dart';
@@ -173,6 +175,35 @@ final class _NestedReferenceStack extends Stack {
         resourceGroupName: group.ref,
       ),
     );
+    add(
+      AzurermLinuxWebApp(
+        'app',
+        location: const .literal('eastus'),
+        name: const .literal('app'),
+        resourceGroupName: group.ref,
+        servicePlanId: const .literal('plan'),
+        siteConfig: .new(
+          ipRestriction: [.new(virtualNetworkSubnetId: subnet.ref)],
+        ),
+        virtualNetworkSubnetId: subnet.ref,
+      ),
+    );
+    add(
+      AzurermKeyVault(
+        'app',
+        location: const .literal('eastus'),
+        name: const .literal('app'),
+        networkAcls: .new(
+          bypass: .azureservices,
+          defaultAction: .deny,
+          virtualNetworkSubnetIds: .literal([subnet.ref, shared.ref]),
+        ),
+        rbacAuthorizationEnabled: const .literal(true),
+        resourceGroupName: group.ref,
+        skuName: .standard,
+        tenantId: const .literal('tenant'),
+      ),
+    );
   }
 }
 
@@ -325,6 +356,24 @@ void main() {
         'arg': r'${azurerm_subnet.app.id}',
       },
     );
+  });
+
+  test('a subnet input of another name takes a reference, in a list too', () {
+    final resources =
+        _NestedReferenceStack().synth().tfJson['resource']
+            as Map<String, dynamic>;
+    final app = (resources['azurerm_linux_web_app'] as Map)['app'] as Map;
+    expect(app['virtual_network_subnet_id'], r'${azurerm_subnet.app.id}');
+    expect(app['site_config'], {
+      'ip_restriction': [
+        {'virtual_network_subnet_id': r'${azurerm_subnet.app.id}'},
+      ],
+    });
+    final vault = (resources['azurerm_key_vault'] as Map)['app'] as Map;
+    expect((vault['network_acls'] as Map)['virtual_network_subnet_ids'], [
+      r'${azurerm_subnet.app.id}',
+      r'${data.azurerm_subnet.shared.id}',
+    ]);
   });
 
   test('features is always emitted, including when omitted', () {

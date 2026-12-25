@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_synapse_workspace`.
 const Set<String> _azurermSynapseWorkspaceSensitive = <String>{
@@ -209,7 +210,7 @@ final class AzurermSynapseWorkspace extends Resource {
   AzurermSynapseWorkspace(
     super.localName, {
     TfArg<bool>? azureadAuthenticationOnly,
-    TfArg<String>? computeSubnetId,
+    RefTo<AzurermSubnet>? computeSubnetId,
     TfArg<bool>? dataExfiltrationProtectionEnabled,
     TfArg<List<String>>? linkingAllowedForAadTenantIds,
     required TfArg<String> location,
@@ -235,7 +236,7 @@ final class AzurermSynapseWorkspace extends Resource {
          terraformType: tfType,
          argMap: {
            'azuread_authentication_only': ?azureadAuthenticationOnly,
-           'compute_subnet_id': ?computeSubnetId,
+           'compute_subnet_id': ?computeSubnetId?.encodeAs('id'),
            'data_exfiltration_protection_enabled':
                ?dataExfiltrationProtectionEnabled,
            'linking_allowed_for_aad_tenant_ids': ?linkingAllowedForAadTenantIds,

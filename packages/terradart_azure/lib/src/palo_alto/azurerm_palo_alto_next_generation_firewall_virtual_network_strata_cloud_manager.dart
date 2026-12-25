@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_palo_alto_next_generation_firewall_virtual_network_strata_cloud_manager`.
 const Set<String>
@@ -235,16 +236,16 @@ final class PaloAltoNextGenerationFirewallVirtualNetworkStrataCloudManagerVnetCo
     required this.virtualNetworkId,
   });
 
-  final TfArg<String>? trustedSubnetId;
+  final RefTo<AzurermSubnet>? trustedSubnetId;
 
-  final TfArg<String>? untrustedSubnetId;
+  final RefTo<AzurermSubnet>? untrustedSubnetId;
 
   final RefTo<AzurermVirtualNetwork> virtualNetworkId;
 
   @internal
   Map<String, Object?> encode() => {
-    'trusted_subnet_id': ?trustedSubnetId?.toTfJson(),
-    'untrusted_subnet_id': ?untrustedSubnetId?.toTfJson(),
+    'trusted_subnet_id': ?trustedSubnetId?.encodeAs('id').toTfJson(),
+    'untrusted_subnet_id': ?untrustedSubnetId?.encodeAs('id').toTfJson(),
     'virtual_network_id': virtualNetworkId.encodeAs('id').toTfJson(),
   };
 }

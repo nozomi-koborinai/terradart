@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
+
 /// Sensitive field paths for `azurerm_windows_web_app_slot`.
 const Set<String> _azurermWindowsWebAppSlotSensitive = <String>{
   'auth_settings.active_directory.client_secret',
@@ -2692,7 +2694,7 @@ final class WindowsWebAppSlotIpRestriction {
 
   final TfArg<String>? serviceTag;
 
-  final TfArg<String>? virtualNetworkSubnetId;
+  final RefTo<AzurermSubnet>? virtualNetworkSubnetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -2703,7 +2705,9 @@ final class WindowsWebAppSlotIpRestriction {
     'name': ?name?.toTfJson(),
     'priority': ?priority?.toTfJson(),
     'service_tag': ?serviceTag?.toTfJson(),
-    'virtual_network_subnet_id': ?virtualNetworkSubnetId?.toTfJson(),
+    'virtual_network_subnet_id': ?virtualNetworkSubnetId
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -2759,7 +2763,7 @@ final class WindowsWebAppSlotScmIpRestriction {
 
   final TfArg<String>? serviceTag;
 
-  final TfArg<String>? virtualNetworkSubnetId;
+  final RefTo<AzurermSubnet>? virtualNetworkSubnetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -2770,7 +2774,9 @@ final class WindowsWebAppSlotScmIpRestriction {
     'name': ?name?.toTfJson(),
     'priority': ?priority?.toTfJson(),
     'service_tag': ?serviceTag?.toTfJson(),
-    'virtual_network_subnet_id': ?virtualNetworkSubnetId?.toTfJson(),
+    'virtual_network_subnet_id': ?virtualNetworkSubnetId
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -2897,7 +2903,7 @@ final class AzurermWindowsWebAppSlot extends Resource {
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? virtualNetworkBackupRestoreEnabled,
     TfArg<bool>? virtualNetworkImagePullEnabled,
-    TfArg<String>? virtualNetworkSubnetId,
+    RefTo<AzurermSubnet>? virtualNetworkSubnetId,
     TfArg<bool>? webdeployPublishBasicAuthenticationEnabled,
     TfArg<String>? zipDeployFile,
     WindowsWebAppSlotAuthSettings? authSettings,
@@ -2936,7 +2942,7 @@ final class AzurermWindowsWebAppSlot extends Resource {
                ?virtualNetworkBackupRestoreEnabled,
            'virtual_network_image_pull_enabled':
                ?virtualNetworkImagePullEnabled,
-           'virtual_network_subnet_id': ?virtualNetworkSubnetId,
+           'virtual_network_subnet_id': ?virtualNetworkSubnetId?.encodeAs('id'),
            'webdeploy_publish_basic_authentication_enabled':
                ?webdeployPublishBasicAuthenticationEnabled,
            'zip_deploy_file': ?zipDeployFile,

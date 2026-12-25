@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_api_management_standalone_gateway`.
 const Set<String> _azurermApiManagementStandaloneGatewaySensitive = <String>{};
@@ -74,7 +75,7 @@ extension type const ApiManagementStandaloneGatewaySkuName._(TfArg<String> _)
 final class AzurermApiManagementStandaloneGateway extends Resource {
   AzurermApiManagementStandaloneGateway(
     super.localName, {
-    TfArg<String>? backendSubnetId,
+    RefTo<AzurermSubnet>? backendSubnetId,
     required TfArg<String> location,
     required TfArg<String> name,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -88,7 +89,7 @@ final class AzurermApiManagementStandaloneGateway extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'backend_subnet_id': ?backendSubnetId,
+           'backend_subnet_id': ?backendSubnetId?.encodeAs('id'),
            'location': location,
            'name': name,
            'resource_group_name': resourceGroupName.encodeAs('name'),

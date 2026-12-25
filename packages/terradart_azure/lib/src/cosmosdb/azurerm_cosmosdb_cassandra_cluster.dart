@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_cosmosdb_cassandra_cluster`.
 const Set<String> _azurermCosmosdbCassandraClusterSensitive = <String>{
@@ -78,7 +79,7 @@ final class AzurermCosmosdbCassandraCluster extends Resource {
     CosmosdbCassandraClusterAuthenticationMethod? authenticationMethod,
     TfArg<List<String>>? clientCertificatePems,
     required Sensitive<String> defaultAdminPassword,
-    required TfArg<String> delegatedManagementSubnetId,
+    required RefTo<AzurermSubnet> delegatedManagementSubnetId,
     TfArg<List<String>>? externalGossipCertificatePems,
     TfArg<List<String>>? externalSeedNodeIpAddresses,
     TfArg<num>? hoursBetweenBackups,
@@ -99,7 +100,8 @@ final class AzurermCosmosdbCassandraCluster extends Resource {
            'authentication_method': ?authenticationMethod,
            'client_certificate_pems': ?clientCertificatePems,
            'default_admin_password': defaultAdminPassword,
-           'delegated_management_subnet_id': delegatedManagementSubnetId,
+           'delegated_management_subnet_id': delegatedManagementSubnetId
+               .encodeAs('id'),
            'external_gossip_certificate_pems': ?externalGossipCertificatePems,
            'external_seed_node_ip_addresses': ?externalSeedNodeIpAddresses,
            'hours_between_backups': ?hoursBetweenBackups,

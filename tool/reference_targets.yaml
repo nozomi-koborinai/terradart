@@ -175,7 +175,7 @@ hashicorp/google:
       - google_service_directory_endpoint.network
   - target: google_compute_subnetwork
     attribute: id
-    slots: '(^|\.)(subnetwork|subnet|subnetwork_self_link|subnetwork_uri)$'
+    slots: '(^|\.)(subnetwork|subnet|primary_subnet|subnetwork_self_link|subnetwork_uri)$'
     attributes:
       google_cloudfunctions2_function.service_config.direct_vpc_network_interface.subnetwork: name
       google_container_cluster.node_pool.network_config.additional_node_network_configs.subnetwork: name
@@ -831,7 +831,7 @@ hashicorp/azurerm:
     slots: '(^|\.)resource_group_name$'
   - target: azurerm_subnet
     attribute: id
-    slots: '(^|\.)subnet_id$'
+    slots: '(^|[._])subnet_(id|ids|resource_id)$'
     exclude:
       # A Stack HCI logical network.
       - azurerm_stack_hci_network_interface.ip_configuration.subnet_id

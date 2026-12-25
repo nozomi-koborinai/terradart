@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
+
 /// Sensitive field paths for `google_managed_kafka_connect_cluster`.
 const Set<String> _googleManagedKafkaConnectClusterSensitive = <String>{};
 
@@ -66,13 +68,13 @@ final class ManagedKafkaConnectClusterNetworkConfigs {
 
   final TfArg<List<String>>? dnsDomainNames;
 
-  final TfArg<String> primarySubnet;
+  final RefTo<GoogleComputeSubnetwork> primarySubnet;
 
   @internal
   Map<String, Object?> encode() => {
     'additional_subnets': ?additionalSubnets?.toTfJson(),
     'dns_domain_names': ?dnsDomainNames?.toTfJson(),
-    'primary_subnet': primarySubnet.toTfJson(),
+    'primary_subnet': primarySubnet.encodeAs('id').toTfJson(),
   };
 }
 
@@ -126,7 +128,7 @@ final class ManagedKafkaConnectClusterNetworkConfigs {
 ///     accessConfig: .new(
 ///       networkConfigs: [
 ///         .new(
-///           primarySubnet: subnet.id,
+///           primarySubnet: subnet.ref,
 ///         ),
 ///       ],
 ///     ),

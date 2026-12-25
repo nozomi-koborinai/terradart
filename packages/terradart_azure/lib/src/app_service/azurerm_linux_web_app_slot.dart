@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
+
 /// Sensitive field paths for `azurerm_linux_web_app_slot`.
 const Set<String> _azurermLinuxWebAppSlotSensitive = <String>{
   'auth_settings.active_directory.client_secret',
@@ -2619,7 +2621,7 @@ final class LinuxWebAppSlotIpRestriction {
 
   final TfArg<String>? serviceTag;
 
-  final TfArg<String>? virtualNetworkSubnetId;
+  final RefTo<AzurermSubnet>? virtualNetworkSubnetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -2630,7 +2632,9 @@ final class LinuxWebAppSlotIpRestriction {
     'name': ?name?.toTfJson(),
     'priority': ?priority?.toTfJson(),
     'service_tag': ?serviceTag?.toTfJson(),
-    'virtual_network_subnet_id': ?virtualNetworkSubnetId?.toTfJson(),
+    'virtual_network_subnet_id': ?virtualNetworkSubnetId
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -2682,7 +2686,7 @@ final class LinuxWebAppSlotScmIpRestriction {
 
   final TfArg<String>? serviceTag;
 
-  final TfArg<String>? virtualNetworkSubnetId;
+  final RefTo<AzurermSubnet>? virtualNetworkSubnetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -2693,7 +2697,9 @@ final class LinuxWebAppSlotScmIpRestriction {
     'name': ?name?.toTfJson(),
     'priority': ?priority?.toTfJson(),
     'service_tag': ?serviceTag?.toTfJson(),
-    'virtual_network_subnet_id': ?virtualNetworkSubnetId?.toTfJson(),
+    'virtual_network_subnet_id': ?virtualNetworkSubnetId
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -2775,7 +2781,7 @@ final class AzurermLinuxWebAppSlot extends Resource {
     TfArg<String>? servicePlanId,
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? virtualNetworkBackupRestoreEnabled,
-    TfArg<String>? virtualNetworkSubnetId,
+    RefTo<AzurermSubnet>? virtualNetworkSubnetId,
     TfArg<bool>? vnetImagePullEnabled,
     TfArg<bool>? webdeployPublishBasicAuthenticationEnabled,
     TfArg<String>? zipDeployFile,
@@ -2813,7 +2819,7 @@ final class AzurermLinuxWebAppSlot extends Resource {
            'tags': ?tags,
            'virtual_network_backup_restore_enabled':
                ?virtualNetworkBackupRestoreEnabled,
-           'virtual_network_subnet_id': ?virtualNetworkSubnetId,
+           'virtual_network_subnet_id': ?virtualNetworkSubnetId?.encodeAs('id'),
            'vnet_image_pull_enabled': ?vnetImagePullEnabled,
            'webdeploy_publish_basic_authentication_enabled':
                ?webdeployPublishBasicAuthenticationEnabled,

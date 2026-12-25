@@ -5,6 +5,7 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_container_group`.
 const Set<String> _azurermContainerGroupSensitive = <String>{
@@ -157,8 +158,9 @@ sealed class ContainerGroupAddress {
       ContainerGroupAddressDnsNameLabel;
 
   /// Sets `subnet_ids`.
-  const factory ContainerGroupAddress.subnetIds(TfArg<List<String>> subnetIds) =
-      ContainerGroupAddressSubnetIds;
+  const factory ContainerGroupAddress.subnetIds(
+    TfArg<List<RefTo<AzurermSubnet>>> subnetIds,
+  ) = ContainerGroupAddressSubnetIds;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -196,7 +198,7 @@ final class ContainerGroupAddressDnsNameLabel extends ContainerGroupAddress {
 final class ContainerGroupAddressSubnetIds extends ContainerGroupAddress {
   const ContainerGroupAddressSubnetIds(this.subnetIds);
 
-  final TfArg<List<String>> subnetIds;
+  final TfArg<List<RefTo<AzurermSubnet>>> subnetIds;
 
   @internal
   @override
@@ -204,11 +206,15 @@ final class ContainerGroupAddressSubnetIds extends ContainerGroupAddress {
 
   @internal
   @override
-  Map<String, Object?> encode() => {'subnet_ids': subnetIds.toTfJson()};
+  Map<String, Object?> encode() => {
+    'subnet_ids': subnetIds.encodeAs('id').toTfJson(),
+  };
 
   @internal
   @override
-  Map<String, TfArg<Object?>> get argMap => {'subnet_ids': subnetIds};
+  Map<String, TfArg<Object?>> get argMap => {
+    'subnet_ids': subnetIds.encodeAs('id'),
+  };
 }
 
 /// Typed helper for the `container` block of

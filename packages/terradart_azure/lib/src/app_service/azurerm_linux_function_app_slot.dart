@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_linux_function_app_slot`.
 const Set<String> _azurermLinuxFunctionAppSlotSensitive = <String>{
@@ -2604,7 +2605,7 @@ final class LinuxFunctionAppSlotIpRestriction {
 
   final TfArg<String>? serviceTag;
 
-  final TfArg<String>? virtualNetworkSubnetId;
+  final RefTo<AzurermSubnet>? virtualNetworkSubnetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -2615,7 +2616,9 @@ final class LinuxFunctionAppSlotIpRestriction {
     'name': ?name?.toTfJson(),
     'priority': ?priority?.toTfJson(),
     'service_tag': ?serviceTag?.toTfJson(),
-    'virtual_network_subnet_id': ?virtualNetworkSubnetId?.toTfJson(),
+    'virtual_network_subnet_id': ?virtualNetworkSubnetId
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -2663,7 +2666,7 @@ final class LinuxFunctionAppSlotScmIpRestriction {
 
   final TfArg<String>? serviceTag;
 
-  final TfArg<String>? virtualNetworkSubnetId;
+  final RefTo<AzurermSubnet>? virtualNetworkSubnetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -2674,7 +2677,9 @@ final class LinuxFunctionAppSlotScmIpRestriction {
     'name': ?name?.toTfJson(),
     'priority': ?priority?.toTfJson(),
     'service_tag': ?serviceTag?.toTfJson(),
-    'virtual_network_subnet_id': ?virtualNetworkSubnetId?.toTfJson(),
+    'virtual_network_subnet_id': ?virtualNetworkSubnetId
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -2762,7 +2767,7 @@ final class AzurermLinuxFunctionAppSlot extends Resource {
     required LinuxFunctionAppSlotStorage storage,
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? virtualNetworkBackupRestoreEnabled,
-    TfArg<String>? virtualNetworkSubnetId,
+    RefTo<AzurermSubnet>? virtualNetworkSubnetId,
     TfArg<bool>? vnetImagePullEnabled,
     TfArg<bool>? webdeployPublishBasicAuthenticationEnabled,
     LinuxFunctionAppSlotAuthSettings? authSettings,
@@ -2803,7 +2808,7 @@ final class AzurermLinuxFunctionAppSlot extends Resource {
            'tags': ?tags,
            'virtual_network_backup_restore_enabled':
                ?virtualNetworkBackupRestoreEnabled,
-           'virtual_network_subnet_id': ?virtualNetworkSubnetId,
+           'virtual_network_subnet_id': ?virtualNetworkSubnetId?.encodeAs('id'),
            'vnet_image_pull_enabled': ?vnetImagePullEnabled,
            'webdeploy_publish_basic_authentication_enabled':
                ?webdeployPublishBasicAuthenticationEnabled,

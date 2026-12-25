@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_function_app_flex_consumption`.
 const Set<String> _azurermFunctionAppFlexConsumptionSensitive = <String>{
@@ -1975,7 +1976,7 @@ final class FunctionAppFlexConsumptionIpRestriction {
 
   final TfArg<String>? serviceTag;
 
-  final TfArg<String>? virtualNetworkSubnetId;
+  final RefTo<AzurermSubnet>? virtualNetworkSubnetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1986,7 +1987,9 @@ final class FunctionAppFlexConsumptionIpRestriction {
     'name': ?name?.toTfJson(),
     'priority': ?priority?.toTfJson(),
     'service_tag': ?serviceTag?.toTfJson(),
-    'virtual_network_subnet_id': ?virtualNetworkSubnetId?.toTfJson(),
+    'virtual_network_subnet_id': ?virtualNetworkSubnetId
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -2036,7 +2039,7 @@ final class FunctionAppFlexConsumptionScmIpRestriction {
 
   final TfArg<String>? serviceTag;
 
-  final TfArg<String>? virtualNetworkSubnetId;
+  final RefTo<AzurermSubnet>? virtualNetworkSubnetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -2047,7 +2050,9 @@ final class FunctionAppFlexConsumptionScmIpRestriction {
     'name': ?name?.toTfJson(),
     'priority': ?priority?.toTfJson(),
     'service_tag': ?serviceTag?.toTfJson(),
-    'virtual_network_subnet_id': ?virtualNetworkSubnetId?.toTfJson(),
+    'virtual_network_subnet_id': ?virtualNetworkSubnetId
+        ?.encodeAs('id')
+        .toTfJson(),
   };
 }
 
@@ -2099,7 +2104,7 @@ final class AzurermFunctionAppFlexConsumption extends Resource {
     storageContainerType,
     TfArg<String>? storageUserAssignedIdentityId,
     TfArg<Map<String, String>>? tags,
-    TfArg<String>? virtualNetworkSubnetId,
+    RefTo<AzurermSubnet>? virtualNetworkSubnetId,
     TfArg<bool>? webdeployPublishBasicAuthenticationEnabled,
     TfArg<String>? zipDeployFile,
     List<FunctionAppFlexConsumptionAlwaysReady>? alwaysReady,
@@ -2139,7 +2144,7 @@ final class AzurermFunctionAppFlexConsumption extends Resource {
            'storage_container_type': storageContainerType,
            'storage_user_assigned_identity_id': ?storageUserAssignedIdentityId,
            'tags': ?tags,
-           'virtual_network_subnet_id': ?virtualNetworkSubnetId,
+           'virtual_network_subnet_id': ?virtualNetworkSubnetId?.encodeAs('id'),
            'webdeploy_publish_basic_authentication_enabled':
                ?webdeployPublishBasicAuthenticationEnabled,
            'zip_deploy_file': ?zipDeployFile,

@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_container_app_environment`.
 const Set<String> _azurermContainerAppEnvironmentSensitive = <String>{
@@ -184,7 +185,7 @@ final class AzurermContainerAppEnvironment extends Resource {
     super.localName, {
     Sensitive<String>? daprApplicationInsightsConnectionString,
     TfArg<String>? infrastructureResourceGroupName,
-    TfArg<String>? infrastructureSubnetId,
+    RefTo<AzurermSubnet>? infrastructureSubnetId,
     TfArg<bool>? internalLoadBalancerEnabled,
     required TfArg<String> location,
     TfArg<String>? logAnalyticsWorkspaceId,
@@ -208,7 +209,7 @@ final class AzurermContainerAppEnvironment extends Resource {
                ?daprApplicationInsightsConnectionString,
            'infrastructure_resource_group_name':
                ?infrastructureResourceGroupName,
-           'infrastructure_subnet_id': ?infrastructureSubnetId,
+           'infrastructure_subnet_id': ?infrastructureSubnetId?.encodeAs('id'),
            'internal_load_balancer_enabled': ?internalLoadBalancerEnabled,
            'location': location,
            'log_analytics_workspace_id': ?logAnalyticsWorkspaceId,
