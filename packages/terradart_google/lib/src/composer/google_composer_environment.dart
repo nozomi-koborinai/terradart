@@ -488,7 +488,7 @@ final class ComposerEnvironmentPrivateEnvironmentConfig {
     this.webServerIpv4CidrBlock,
   });
 
-  final TfArg<String>? cloudComposerConnectionSubnetwork;
+  final RefTo<GoogleComputeSubnetwork>? cloudComposerConnectionSubnetwork;
 
   final TfArg<String>? cloudComposerNetworkIpv4CidrBlock;
 
@@ -507,7 +507,8 @@ final class ComposerEnvironmentPrivateEnvironmentConfig {
   @internal
   Map<String, Object?> encode() => {
     'cloud_composer_connection_subnetwork': ?cloudComposerConnectionSubnetwork
-        ?.toTfJson(),
+        ?.encodeAs('id')
+        .toTfJson(),
     'cloud_composer_network_ipv4_cidr_block': ?cloudComposerNetworkIpv4CidrBlock
         ?.toTfJson(),
     'cloud_sql_ipv4_cidr_block': ?cloudSqlIpv4CidrBlock?.toTfJson(),

@@ -226969,9 +226969,10 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cloud_composer_connection_subnetwork',
           dartName: 'cloudComposerConnectionSubnetwork',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'GoogleComputeSubnetwork',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'cloud_composer_network_ipv4_cidr_block',
@@ -252075,9 +252076,10 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'private_endpoint_subnetwork',
           dartName: 'privateEndpointSubnetwork',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'GoogleComputeSubnetwork',
+          attribute: 'id',
         ),
         MigrateSlot(
           tfName: 'master_global_access_config',
@@ -267538,9 +267540,10 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'sub_network',
           dartName: 'subNetwork',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'GoogleComputeSubnetwork',
+          attribute: 'id',
         ),
       ],
     ),
@@ -306698,9 +306701,11 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'subnetworks',
           dartName: 'subnetworks',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'GoogleComputeSubnetwork',
+          attribute: 'id',
         ),
       ],
     ),
@@ -341582,9 +341587,10 @@ const MigrateManifest googleMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'name',
           dartName: 'name',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.reference,
           required: false,
-          dartType: 'String',
+          dartType: 'GoogleComputeSubnetwork',
+          attribute: 'name',
         ),
         MigrateSlot(
           tfName: 'project_id',

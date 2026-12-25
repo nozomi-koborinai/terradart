@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 import '../dataplex/google_dataplex_lake.dart' show GoogleDataplexLake;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
@@ -228,13 +229,13 @@ final class DataplexTaskVpcNetwork {
 
   final TfArg<List<String>>? networkTags;
 
-  final TfArg<String>? subNetwork;
+  final RefTo<GoogleComputeSubnetwork>? subNetwork;
 
   @internal
   Map<String, Object?> encode() => {
     'network': ?network?.encodeAs('id').toTfJson(),
     'network_tags': ?networkTags?.toTfJson(),
-    'sub_network': ?subNetwork?.toTfJson(),
+    'sub_network': ?subNetwork?.encodeAs('id').toTfJson(),
   };
 }
 

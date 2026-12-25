@@ -202,18 +202,38 @@ The fields, by the resource they name:
 - `resourceGroupName` takes `RefTo<AzurermResourceGroup>` and emits its
   `name`: `DataShareDatasetBlobStorageAccount`.
 
-### Kafka Connect `primarySubnet` takes `RefTo<GoogleComputeSubnetwork>`
+### Google subnetwork inputs take `RefTo<GoogleComputeSubnetwork>`
 
-**Breaking (`terradart_google`).**
-`ManagedKafkaConnectClusterNetworkConfigs.primarySubnet` takes the `ref` of the
-subnetwork in place of its `id`, like `subnet` on the Kafka cluster. It emits
-the `id`, `projects/{project}/regions/{region}/subnetworks/{subnet_id}`, so the
-Terraform JSON does not change. The rules above for `.literal(...)`, `const`
-and `.arg(...)` hold here too.
+**Breaking (`terradart_google`).** Every input that names a Compute Engine
+subnetwork takes the subnetwork's `ref`, like `subnetwork` on
+`ComputeInstanceNetworkInterface`. These inputs took a `TfArg<String>` or a
+`TfArg<List<String>>`:
+
+- `ManagedKafkaConnectClusterNetworkConfigs.primarySubnet` emits the `id`.
+- `ContainerClusterPrivateClusterConfig.privateEndpointSubnetwork` emits the
+  `id`.
+- `ComposerEnvironmentPrivateEnvironmentConfig.cloudComposerConnectionSubnetwork`
+  emits the `id`.
+- `NetworkConnectivityServiceConnectionPolicyPscConfig.subnetworks`, a list,
+  emits each `id`.
+- `DataplexTaskVpcNetwork.subNetwork` emits the `id`.
+- `VpcAccessConnectorSubnet.name` emits the `name`, because the connector takes
+  no path.
+
+The `id` is `projects/{project}/regions/{region}/subnetworks/{subnet_id}`. The
+Terraform JSON does not change for a Stack that passed the attribute listed
+above. The rules above for `.literal(...)`, `const` and `.arg(...)` hold here
+too, and each string in the `subnetworks` list needs its own `.literal(...)`.
 
 | Before | After |
 |---|---|
 | `ManagedKafkaConnectClusterNetworkConfigs(primarySubnet: GoogleComputeSubnetwork('kafka', ...).id)` | `ManagedKafkaConnectClusterNetworkConfigs(primarySubnet: GoogleComputeSubnetwork('kafka', ...).ref)` |
+| `ContainerClusterPrivateClusterConfig(privateEndpointSubnetwork: GoogleComputeSubnetwork('gke', ...).id)` | `ContainerClusterPrivateClusterConfig(privateEndpointSubnetwork: GoogleComputeSubnetwork('gke', ...).ref)` |
+| `ComposerEnvironmentPrivateEnvironmentConfig(cloudComposerConnectionSubnetwork: GoogleComputeSubnetwork('composer', ...).id)` | `ComposerEnvironmentPrivateEnvironmentConfig(cloudComposerConnectionSubnetwork: GoogleComputeSubnetwork('composer', ...).ref)` |
+| `NetworkConnectivityServiceConnectionPolicyPscConfig(subnetworks: .literal([GoogleComputeSubnetwork('psc', ...).id.interpolation]))` | `NetworkConnectivityServiceConnectionPolicyPscConfig(subnetworks: .literal([GoogleComputeSubnetwork('psc', ...).ref]))` |
+| `NetworkConnectivityServiceConnectionPolicyPscConfig(subnetworks: .literal(['projects/p/regions/us-central1/subnetworks/psc']))` | `NetworkConnectivityServiceConnectionPolicyPscConfig(subnetworks: .literal([.literal('projects/p/regions/us-central1/subnetworks/psc')]))` |
+| `DataplexTaskVpcNetwork(subNetwork: GoogleComputeSubnetwork('jobs', ...).id)` | `DataplexTaskVpcNetwork(subNetwork: GoogleComputeSubnetwork('jobs', ...).ref)` |
+| `VpcAccessConnectorSubnet(name: GoogleComputeSubnetwork('connector', ...).name)` | `VpcAccessConnectorSubnet(name: GoogleComputeSubnetwork('connector', ...).ref)` |
 
 ## 0.38.x → 0.39.0
 

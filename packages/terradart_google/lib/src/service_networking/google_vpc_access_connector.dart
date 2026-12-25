@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
+import '../compute/google_compute_subnetwork.dart' show GoogleComputeSubnetwork;
 
 /// Sensitive field paths for `google_vpc_access_connector`.
 const Set<String> _googleVpcAccessConnectorSensitive = <String>{};
@@ -14,15 +15,15 @@ const Set<String> _googleVpcAccessConnectorSensitive = <String>{};
 class VpcAccessConnectorSubnet {
   const VpcAccessConnectorSubnet({this.name, this.projectId});
 
-  /// Relative subnet name (not the full self_link).
-  final TfArg<String>? name;
+  /// The subnetwork, by its bare name (not the full self_link).
+  final RefTo<GoogleComputeSubnetwork>? name;
 
   /// Host project when the subnet lives in a Shared VPC host project.
   final TfArg<String>? projectId;
 
   @internal
   Map<String, Object?> encode() => {
-    if (name != null) 'name': name!.toTfJson(),
+    if (name != null) 'name': name!.encodeAs('name').toTfJson(),
     if (projectId != null) 'project_id': projectId!.toTfJson(),
   };
 }
@@ -182,7 +183,7 @@ final class VpcAccessConnectorMaxCapacityMaxThroughput
 /// 1. **Dedicated CIDR** — set [ipCidrRange] (a `/28` RFC 4632 range) and
 ///    [network] (VPC name or self_link). GCP creates a connector subnet.
 /// 2. **Existing subnet** — set [subnet] ([VpcAccessConnectorSubnet]) with
-///    the relative subnet name (and optional host [projectId] for Shared VPC).
+///    the subnetwork's `ref` (and optional host [projectId] for Shared VPC).
 ///
 /// Downstream serverless resources reference the connector's [selfLink]
 /// (full `projects/.../locations/.../connectors/...` path). For example,

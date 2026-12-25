@@ -175,9 +175,13 @@ hashicorp/google:
       - google_service_directory_endpoint.network
   - target: google_compute_subnetwork
     attribute: id
-    slots: '(^|\.)(subnetwork|subnet|primary_subnet|subnetwork_self_link|subnetwork_uri)$'
+    # Any name that ends in a subnetwork, so a later pin's input is typed or
+    # excluded here, never left a string unseen. `odb_subnet` has its own rule.
+    slots: '(^|[._])(?<!odb_)sub_?net(work)?s?(_self_link|_uri)?$|^subnet\.name$'
     attributes:
       google_cloudfunctions2_function.service_config.direct_vpc_network_interface.subnetwork: name
+      google_compute_network_attachment.subnetworks: self_link
+      google_compute_service_attachment.nat_subnets: self_link
       google_container_cluster.node_pool.network_config.additional_node_network_configs.subnetwork: name
       google_container_cluster.node_pool.network_config.additional_pod_network_configs.subnetwork: name
       google_container_node_pool.network_config.additional_node_network_configs.subnetwork: name
@@ -186,7 +190,18 @@ hashicorp/google:
       google_data_pipeline_pipeline.workload.dataflow_launch_template_request.launch_parameters.environment.subnetwork: self_link
       google_dataflow_flex_template_job.subnetwork: self_link
       google_dataflow_job.subnetwork: self_link
+      google_vpc_access_connector.subnet.name: name
     exclude:
+      # CIDR ranges.
+      - google_access_context_manager_access_level.basic.conditions.ip_subnetworks
+      - google_access_context_manager_access_level.basic.conditions.vpc_network_sources.vpc_subnetwork.vpc_ip_subnetworks
+      - google_access_context_manager_access_level_condition.ip_subnetworks
+      - google_access_context_manager_access_level_condition.vpc_network_sources.vpc_subnetwork.vpc_ip_subnetworks
+      - google_access_context_manager_access_levels.access_levels.basic.conditions.ip_subnetworks
+      - google_access_context_manager_access_levels.access_levels.basic.conditions.vpc_network_sources.vpc_subnetwork.vpc_ip_subnetworks
+      - google_compute_interconnect_attachment.candidate_subnets
+      # Deprecated upstream.
+      - google_managed_kafka_connect_cluster.gcp_config.access_config.network_configs.additional_subnets
       # A free CIDR range for peering.
       - google_database_migration_service_private_connection.vpc_peering_config.subnet
       - google_datastream_private_connection.vpc_peering_config.subnet
