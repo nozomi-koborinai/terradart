@@ -689,6 +689,35 @@ providers:
     }
   });
 
+  test('no override of a providerEnums lane hand-writes an enum', () {
+    final handWritten = <String>[];
+    var checked = 0;
+    for (final lane in parseWrapLanes(File(providersPath).readAsStringSync())) {
+      if (!lane.providerEnums) continue;
+      checked++;
+      final loaded = loadWrapperOverrides(rootDir: lane.overridesRoot);
+      for (final (type, prelude) in [
+        for (final e in loaded.resources.entries) (e.key, e.value.prelude),
+        for (final e in loaded.dataSources.entries) (e.key, e.value.prelude),
+      ]) {
+        for (final m in RegExp(
+          r'extension type (?:const )?(\w+)[^{]*\bimplements TfArg<',
+        ).allMatches(prelude ?? '')) {
+          handWritten.add('${lane.name}: $type ${m.group(1)}');
+        }
+      }
+    }
+    expect(checked, greaterThan(0));
+    expect(
+      handWritten,
+      isEmpty,
+      reason:
+          'No schema bump refreshes a hand-written enum. Delete it, and make '
+          'tool/extract_provider_hints.dart read the set from the provider '
+          'source instead.',
+    );
+  });
+
   test('every committed lane resolves the shared lint ledgers under tool/', () {
     for (final lane in parseWrapLanes(File(providersPath).readAsStringSync())) {
       expect(

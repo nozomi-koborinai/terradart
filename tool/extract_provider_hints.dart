@@ -14,6 +14,7 @@ import 'http_retry.dart';
 import 'provider_hints_aws.dart';
 import 'provider_hints_azurerm.dart';
 import 'provider_hints_framework_flat.dart';
+import 'provider_hints_switch.dart';
 
 const _exitUsage = 64;
 const _exitData = 65;
@@ -168,7 +169,7 @@ GoValueSet? _readLiteralOneOf(List<GoToken> toks, int i) {
     if (u.kind == GoTok.string && depth == 1) values.add(u.text);
   }
   return (
-    values: values,
+    values: values.isEmpty ? null : values,
     caseInsensitive: at(i + 2, 'OneOfCaseInsensitive'),
     end: j,
   );
@@ -615,7 +616,8 @@ dart tool/extract_provider_hints.dart \\
 
 const _frameworkSources =
     '`stringvalidator.OneOf` / `OneOfCaseInsensitive` in the resource\n'
-    'schemas under `internal/services/`';
+    'schemas under `internal/services/`, and the `switch` over an attribute\n'
+    'in `Create` whose `default:` is an error';
 const _flatFrameworkSources =
     '`stringvalidator.OneOf` / `OneOfCaseInsensitive` in the resource\n'
     'schemas under `internal/provider/`, also through a helper function or a\n'
@@ -866,6 +868,8 @@ Future<void> main(List<String> args) async {
         '${root.path}',
       );
     }
+    final unread = <String>[];
+    final unresolvedSites = <String>[];
     final dirs = services.listSync().whereType<Directory>().toList()
       ..sort((a, b) => a.path.compareTo(b.path));
     for (final dir in dirs) {
@@ -885,10 +889,24 @@ Future<void> main(List<String> args) async {
         }
         groupValidators += scan.groups.length + scan.atMostOne.length;
         unresolvedGroups += scan.unresolved;
+        final switches = scanCreateSwitches(source.typeName);
+        final validated = {
+          for (final h in scan.hints) h.dotted,
+          ...scan.unresolvedSites,
+        };
         for (final type in types) {
+          unread.addAll([for (final s in scan.unresolvedSites) '$type.$s']);
+          unresolvedSites.addAll([
+            for (final s in switches.unresolvedSites)
+              if (!validated.contains(s)) '$type $s',
+          ]);
           found.resources[type] = (
             sourcePath: sourcePath,
-            hints: scan.hints,
+            hints: [
+              ...scan.hints,
+              for (final h in switches.hints)
+                if (!validated.contains(h.dotted)) h,
+            ],
             groups: scan.groups,
             atMostOne: scan.atMostOne,
           );
@@ -898,11 +916,21 @@ Future<void> main(List<String> args) async {
         }
       }
     }
+    final unresolved = unresolvedSiteErrors(
+      unresolvedSites,
+      readUnresolvedLedger(provider),
+    );
+    if (unresolved.isNotEmpty) {
+      _fail(_exitData, unresolved.join('\n'));
+    }
     print(
       'extract_provider_hints: $groupValidators exactly-one / '
       'at-most-one group(s) in resource schemas, $unresolvedGroups '
       'relation validator(s) not evaluable (dropped)',
     );
+    for (final s in unread) {
+      print('skipped: $s (a value-set validator without literal values)');
+    }
   }
 
   final HintsWriteReport report;
