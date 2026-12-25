@@ -294,3 +294,44 @@ Iterable<FencedMarkdownLine> scanFencedMarkdownLines(
     yield (lineNumber: i + 1, text: line, fenceLang: null);
   }
 }
+
+typedef MarkdownHeading = ({int line, int level, String title, String anchor});
+
+final _atxHeading = RegExp(r'^ {0,3}(#{1,6})\s+(.+?)\s*#*\s*$');
+
+/// Lists the ATX headings of a markdown document's prose, each with its
+/// 1-based line and the anchor GitHub gives it (`-1`, `-2` on repeats).
+List<MarkdownHeading> markdownHeadings(String text) {
+  final headings = <MarkdownHeading>[];
+  final counts = <String, int>{};
+  final lines = text.split('\n');
+  var start = 0;
+  if (lines.first.trim() == '---') {
+    final end = lines.indexWhere((l) => l.trim() == '---', 1);
+    if (end > 0) start = end + 1;
+  }
+  for (final entry in scanFencedMarkdownLines(text, startLine: start)) {
+    if (entry.fenceLang != null) continue;
+    final match = _atxHeading.firstMatch(entry.text);
+    if (match == null) continue;
+    final title = match.group(2)!;
+    final slug = _headingSlug(title);
+    final seen = counts[slug] ?? 0;
+    counts[slug] = seen + 1;
+    headings.add((
+      line: entry.lineNumber,
+      level: match.group(1)!.length,
+      title: title,
+      anchor: seen == 0 || slug.isEmpty ? slug : '$slug-$seen',
+    ));
+  }
+  return headings;
+}
+
+String _headingSlug(String title) => title
+    .replaceAllMapped(RegExp(r'\[([^\]]+)\]\([^)]+\)'), (m) => m.group(1)!)
+    .replaceAll(RegExp('[`*]'), '')
+    .trim()
+    .toLowerCase()
+    .replaceAll(RegExp('[^a-z0-9_ -]'), '')
+    .replaceAll(' ', '-');

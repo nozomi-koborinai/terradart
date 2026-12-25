@@ -8,7 +8,6 @@ import 'wrap_lanes.dart';
 
 typedef MarkdownLink = ({int line, String target, bool inMarkdownFence});
 
-final _atxHeading = RegExp(r'^ {0,3}#{1,6}\s+(.+?)\s*#*\s*$');
 final _refDefinition = RegExp(r'^\s*\[[^\]]+\]:\s*(?:<([^>\n]+)>|([^\s]+))');
 final _scheme = RegExp(r'^[a-zA-Z][a-zA-Z0-9+.-]*:');
 final _bareDocsUrl = RegExp(r'https?://terradart\.dev/docs(?:/[^\s<>)\]`]*)?');
@@ -257,50 +256,10 @@ void _scanInlineLinks(
 }
 
 /// Computes GitHub-style heading anchor slugs from a markdown document's prose.
-Set<String> headingAnchors(String text) {
-  final anchors = <String>{};
-  final counts = <String, int>{};
-  final lines = text.split('\n');
-  var start = 0;
-  if (lines.isNotEmpty && lines.first.trim() == '---') {
-    for (var i = 1; i < lines.length; i++) {
-      if (lines[i].trim() == '---') {
-        start = i + 1;
-        break;
-      }
-    }
-  }
-  for (final entry in scanFencedMarkdownLines(text, startLine: start)) {
-    if (entry.fenceLang != null) continue;
-    final heading = _atxHeading.firstMatch(entry.text);
-    if (heading == null) continue;
-    final slug = _slugifyHeading(heading.group(1)!);
-    if (slug.isEmpty) continue;
-    final seen = counts[slug] ?? 0;
-    counts[slug] = seen + 1;
-    anchors.add(seen == 0 ? slug : '$slug-$seen');
-  }
-  return anchors;
-}
-
-String _slugifyHeading(String raw) {
-  final plain = raw
-      .replaceAllMapped(RegExp(r'\[([^\]]+)\]\([^)]+\)'), (m) => m.group(1)!)
-      .replaceAll('`', '')
-      .replaceAll('*', '')
-      .trim()
-      .toLowerCase();
-  final buf = StringBuffer();
-  for (final rune in plain.runes) {
-    final ch = String.fromCharCode(rune);
-    if (RegExp(r'[a-z0-9_-]').hasMatch(ch)) {
-      buf.write(ch);
-    } else if (ch == ' ') {
-      buf.write('-');
-    }
-  }
-  return buf.toString();
-}
+Set<String> headingAnchors(String text) => {
+  for (final heading in markdownHeadings(text))
+    if (heading.anchor.isNotEmpty) heading.anchor,
+};
 
 File? resolveDocsSitePage(String repoRoot, String urlPath) {
   final String decoded;
