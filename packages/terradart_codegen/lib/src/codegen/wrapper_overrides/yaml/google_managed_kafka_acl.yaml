@@ -12,7 +12,7 @@ curatedDoc: |-
   /// Kafka **ACL** entry set on a [GoogleManagedKafkaCluster].
   ///
   /// **Cost:** no separate Cloud Billing Catalog SKU — ACL metadata on the
-  /// parent cluster. Deferred with the cluster (no apply-smoke quickstart).
+  /// parent cluster. Covered by `managed_kafka_quickstart`.
   ///
   /// [aclId] encodes the resource pattern (see provider docs). Provide at
   /// least one [aclEntries] principal/operation.
@@ -48,7 +48,7 @@ curatedDoc: |-
   ///   location: TfArg.literal('us-central1'),
   ///   aclEntries: [
   ///     ManagedKafkaAclEntries(
-  ///       principal: TfArg.literal('User:serviceAccount:sa@proj.iam.gserviceaccount.com'),
+  ///       principal: TfArg.literal('User:sa@proj.iam.gserviceaccount.com'),
   ///       operation: .all,
   ///       permissionType: .allow,
   ///     ),

@@ -13,8 +13,8 @@ curatedDoc: |-
   ///
   /// **Cost:** Cloud Billing Catalog bills **Managed Kafka Connect Data
   /// Compute Units** (us-central1 SKU `12FB-6837-84CF` **$0.12/h**) while
-  /// the Connect cluster exists. Destroy stops compute charges. Too
-  /// expensive for apply-smoke — factories ship without a quickstart.
+  /// the Connect cluster exists. Destroy stops compute charges. Covered
+  /// by `managed_kafka_quickstart`.
   ///
   /// Requires [capacityConfig] and [gcpConfig] (primary subnet). Enable
   /// `managedkafka.googleapis.com` via [GoogleProjectService] before apply.

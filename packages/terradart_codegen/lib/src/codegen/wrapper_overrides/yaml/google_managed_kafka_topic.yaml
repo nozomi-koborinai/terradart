@@ -10,8 +10,8 @@ curatedDoc: |-
   ///
   /// **Cost:** no separate Cloud Billing Catalog SKU under Managed Service
   /// for Apache Kafka (`9544-7B1C-811D`) — topics are metadata on the parent
-  /// cluster (cluster compute/storage bills). Deferred with the cluster
-  /// (no apply-smoke quickstart).
+  /// cluster (cluster compute/storage bills). Covered by
+  /// `managed_kafka_quickstart`.
   ///
   /// Example:
   /// ```dart
