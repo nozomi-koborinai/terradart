@@ -11,6 +11,7 @@ import 'batch_data_source_overrides.dart'
     show dataSourceOverrideYaml, dataSourceParamOrder;
 import 'bump_plan.dart';
 import 'coverage_verdict.dart';
+import 'fixture_digests.dart';
 import 'sync_lane_mm_yaml.dart'
     show
         githubRaw,
@@ -489,6 +490,14 @@ Future<ProcessResult> _wrapInit(
         goHeader: googleGoHeader(lane.lane),
       );
       print('MM upstreams: $upstreams');
+      recordFixture(
+        lane.lane.schemaDir,
+        FixturePart.mm,
+        written: {
+          for (final MapEntry(key: type, value: path) in upstreams.entries)
+            if (path != null) 'mm/$type.yaml',
+        },
+      );
       sources.writeAsStringSync(
         addMmSourceRows(sources.readAsStringSync(), upstreams),
       );

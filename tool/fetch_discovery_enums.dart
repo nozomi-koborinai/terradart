@@ -8,6 +8,7 @@ import 'package:terradart_codegen/src/parser/discovery_enums.dart';
 import 'package:terradart_codegen/src/parser/mm_yaml_parser.dart';
 import 'package:yaml/yaml.dart';
 
+import 'fixture_digests.dart';
 import 'http_retry.dart';
 import 'wrap_lanes.dart';
 
@@ -482,6 +483,7 @@ Future<({int docs, int resolved, int unresolved})> fetchDiscovery(
       reasons: reasons,
     ),
   );
+  recordFixture(schemaDir, FixturePart.discovery);
   return (
     docs: schemasByDoc.length,
     resolved: roots.values.nonNulls.length,

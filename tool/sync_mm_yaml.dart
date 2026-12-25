@@ -2,7 +2,10 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
+import 'package:path/path.dart' as p;
 import 'package:yaml/yaml.dart';
+
+import 'fixture_digests.dart';
 
 const _exitUsage = 64;
 const _exitManifest = 65;
@@ -43,6 +46,7 @@ Future<void> main(List<String> args) async {
   final changed = <Map<String, String>>[];
   final failed = <Map<String, String>>[];
   var unchanged = 0;
+  final fetched = <String>{};
 
   for (final entry in manifest.files.entries) {
     final localBasename = entry.key;
@@ -60,6 +64,7 @@ Future<void> main(List<String> args) async {
       continue;
     }
 
+    fetched.add('mm/$localBasename.yaml');
     final remoteBytes = response.bodyBytes;
     final localBytes = localFile.existsSync()
         ? localFile.readAsBytesSync()
@@ -87,6 +92,12 @@ Future<void> main(List<String> args) async {
 
   final refFile = manifest.providerPin?.refFile;
   if (refFile != null) File(refFile).writeAsStringSync('$ref\n');
+  recordFixture(
+    p.dirname(parsed.targetDir),
+    FixturePart.mm,
+    written: {...fetched, if (refFile != null) p.basename(refFile)},
+    failed: {for (final f in failed) 'mm/${f['file']}'},
+  );
   stdout.writeln(report);
 }
 

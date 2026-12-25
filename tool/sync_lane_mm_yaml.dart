@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:http/http.dart' as http;
 import 'package:path/path.dart' as p;
 
+import 'fixture_digests.dart';
 import 'sync_mm_yaml.dart' show Manifest, ProviderPin, resolveUpstreamRef;
 import 'wrap_lanes.dart';
 
@@ -215,6 +216,7 @@ Future<void> main(List<String> args) async {
       sources: sources,
     ),
   );
+  recordFixture(lane.schemaDir, FixturePart.mm);
   final resolved = sources.values.where((s) => s.upstream != null).length;
   print(
     'sync_lane_mm_yaml: $resolved of ${types.length} resources have MM '

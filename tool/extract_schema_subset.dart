@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'fixture_digests.dart';
 import 'validate_engine.dart' show kPluginCacheEnv;
 
 const _exitUsage = 64;
@@ -163,6 +164,7 @@ Future<void> main(List<String> args) async {
   var dataSources = const <String>[];
   var allResources = false;
   var allDataSources = false;
+  var fullDump = false;
   for (final a in args) {
     if (a.startsWith('--provider=')) {
       provider = a.substring('--provider='.length);
@@ -186,6 +188,8 @@ Future<void> main(List<String> args) async {
       allResources = true;
     } else if (a == '--all-data-sources') {
       allDataSources = true;
+    } else if (a == '--full-dump') {
+      fullDump = true;
     } else {
       stderr.writeln('unknown argument: $a');
       exit(_exitUsage);
@@ -202,11 +206,14 @@ Future<void> main(List<String> args) async {
       ...dataSources,
     }.toList()..sort();
   }
-  if (provider == null || out == null || (!allResources && resources.isEmpty)) {
+  if (provider == null ||
+      out == null ||
+      (!fullDump && !allResources && resources.isEmpty)) {
     stderr.writeln(
       'Usage: dart tool/extract_schema_subset.dart --provider=NS/NAME '
       '--version=X.Y.Z (--resources=a,b | --resources-from=FIXTURE.json '
       '| --all-resources) [--data-sources=a,b | --all-data-sources] '
+      '| --full-dump '
       '--out=DIR [--schema-json=FILE]',
     );
     exit(_exitUsage);
@@ -271,6 +278,25 @@ terraform {
     rawSchema = raw;
   }
 
+  void write(String schemaJson) {
+    Directory(out!).createSync(recursive: true);
+    File('$out/schema.json').writeAsStringSync(schemaJson);
+    if (version != null) {
+      File('$out/provider_version.txt').writeAsStringSync('$version\n');
+    }
+    recordFixture(
+      out,
+      FixturePart.schema,
+      written: {'schema.json', if (version != null) 'provider_version.txt'},
+    );
+  }
+
+  if (fullDump) {
+    write(rawSchema);
+    print('extract_schema_subset: wrote the full $provider schema to $out');
+    return;
+  }
+
   final decoded = jsonDecode(rawSchema) as Map<String, dynamic>;
   if (allResources) {
     resources = resourceNamesFromFixture(decoded);
@@ -299,14 +325,8 @@ terraform {
     exit(_exitExtract);
   }
 
-  final outDir = Directory(out)..createSync(recursive: true);
-  File(
-    '${outDir.path}/schema.json',
-  ).writeAsStringSync('${jsonEncode(subset)}\n');
-  if (version != null) {
-    File('${outDir.path}/provider_version.txt').writeAsStringSync('$version\n');
-  }
-  File('${outDir.path}/README.md').writeAsStringSync(
+  write('${jsonEncode(subset)}\n');
+  File('$out/README.md').writeAsStringSync(
     fixtureReadme(
       provider: provider,
       version: version,
@@ -322,6 +342,6 @@ terraform {
   print(
     'extract_schema_subset: wrote ${resources.length} resource(s)'
     '${dataSources.isEmpty ? '' : ' + ${dataSources.length} data source(s)'} '
-    'to ${outDir.path}',
+    'to $out',
   );
 }

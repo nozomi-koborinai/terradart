@@ -10,7 +10,8 @@ import 'package:terradart_codegen/src/codegen/wrapper_overrides/wrapper_override
 import 'package:terradart_codegen/src/codegen/wrapper_overrides/yaml_loader.dart';
 import 'package:yaml/yaml.dart';
 
-import 'fetch_discovery_enums.dart' show staleDiscovery;
+import 'fetch_discovery_enums.dart' show mmYamlSourcesPath, staleDiscovery;
+import 'fixture_digests.dart';
 import 'migrate_fixture_pins.dart';
 import 'refresh_migrating_cells.dart';
 import 'retire_removed_overrides.dart';
@@ -46,6 +47,7 @@ class WrapLane {
     this.discovery = false,
     this.mmSync,
     this.hintsRepo,
+    this.schemaRefresh,
     this.references,
     this.referenceLane,
     this.requiredApis,
@@ -68,6 +70,10 @@ class WrapLane {
   final bool discovery;
   final MmSync? mmSync;
   final String? hintsRepo;
+
+  /// `bump.refresh`: how the weekly bump writes `schema.json`. Null on a lane
+  /// whose curated set is its own `schema.json` (google-beta).
+  final String? schemaRefresh;
   final ReferenceMode? references;
   final WrapLane? referenceLane;
   final String? requiredApis;
@@ -90,6 +96,7 @@ class WrapLane {
     discovery: discovery,
     mmSync: mmSync,
     hintsRepo: hintsRepo,
+    schemaRefresh: schemaRefresh,
     references: references,
     referenceLane: lane,
     requiredApis: requiredApis,
@@ -255,6 +262,7 @@ WrapLane _parseLane(String name, Object? entry) {
   };
   final bump = entry['bump'];
   final hintsRepo = bump is YamlMap ? bump['repo'] : null;
+  final schemaRefresh = bump is YamlMap ? bump['refresh'] : null;
   String? optionalString(String key) {
     final value = entry[key];
     if (value == null) return null;
@@ -277,6 +285,7 @@ WrapLane _parseLane(String name, Object? entry) {
     discovery: discovery,
     mmSync: mmSync,
     hintsRepo: hintsRepo is String ? hintsRepo : null,
+    schemaRefresh: schemaRefresh is String ? schemaRefresh : null,
     references: references,
     requiredApis: optionalString('requiredApis'),
     typePrefix: optionalString('typePrefix'),
@@ -421,6 +430,44 @@ List<String> ledgerOwnershipFailures(List<WrapLane> lanes, String repoRoot) {
   ];
 }
 
+Future<int> _runTool(
+  String repoRoot,
+  String tool,
+  List<String> args, {
+  required String label,
+}) async {
+  print('>> $label');
+  final process = await Process.start(
+    Platform.resolvedExecutable,
+    ['run', tool, ...args],
+    workingDirectory: repoRoot,
+    mode: ProcessStartMode.inheritStdio,
+  );
+  return process.exitCode;
+}
+
+String _pinnedVersion(WrapLane lane, String repoRoot) => File(
+  p.join(repoRoot, lane.schemaDir, 'provider_version.txt'),
+).readAsStringSync().trim();
+
+/// Which of the provider's types `extract_schema_subset.dart` writes for
+/// [lane]: what the weekly bump keeps, or the curated set of a lane without one.
+List<String> schemaScopeArgs(WrapLane lane) => switch (lane.schemaRefresh) {
+  'dump' => const ['--full-dump'],
+  null => ['--resources-from=${lane.schemaDir}/schema.json'],
+  _ => const ['--all-resources', '--all-data-sources'],
+};
+
+Future<int> _rewriteSchema(WrapLane lane, String repoRoot) {
+  final version = _pinnedVersion(lane, repoRoot);
+  return _runTool(repoRoot, 'tool/extract_schema_subset.dart', [
+    '--provider=${lane.source}',
+    '--version=$version',
+    ...schemaScopeArgs(lane),
+    '--out=${lane.schemaDir}',
+  ], label: 'extract_schema_subset (${lane.source} $version)');
+}
+
 Future<int> _reextractHints(WrapLane lane, String repoRoot) async {
   final repo = lane.hintsRepo;
   if (repo == null) {
@@ -430,57 +477,71 @@ Future<int> _reextractHints(WrapLane lane, String repoRoot) async {
     );
     return 1;
   }
+  final version = _pinnedVersion(lane, repoRoot);
+  return _runTool(repoRoot, 'tool/extract_provider_hints.dart', [
+    '--repo=$repo',
+    '--version=$version',
+    '--schema-dir=${lane.schemaDir}',
+  ], label: 'extract_provider_hints ($repo $version)');
+}
+
+Future<int> _resyncMm(WrapLane lane, String repoRoot) => lane.mmSync != null
+    ? _runTool(repoRoot, 'tool/sync_lane_mm_yaml.dart', [
+        '--lane=${lane.name}',
+      ], label: 'sync_lane_mm_yaml (${lane.name})')
+    : _runTool(repoRoot, 'tool/sync_mm_yaml.dart', [
+        '--manifest=$mmYamlSourcesPath',
+        '--target-dir=${lane.schemaDir}/mm',
+      ], label: 'sync_mm_yaml (${lane.name})');
+
+/// Runs the tool of every fixture part that is stale or that something other
+/// than its tool changed. Returns what failed, or null.
+Future<String?> _refreshFixture(WrapLane lane, String repoRoot) async {
   final schemaDir = p.join(repoRoot, lane.schemaDir);
-  final version = File(
-    p.join(schemaDir, 'provider_version.txt'),
-  ).readAsStringSync().trim();
-  print('>> extract_provider_hints ($repo $version)');
-  final process = await Process.start(
-    Platform.resolvedExecutable,
-    [
-      'run',
-      'tool/extract_provider_hints.dart',
-      '--repo=$repo',
-      '--version=$version',
-      '--schema-dir=${lane.schemaDir}',
-    ],
-    workingDirectory: repoRoot,
-    mode: ProcessStartMode.inheritStdio,
-  );
-  return process.exitCode;
+  final drift = fixtureDrift(schemaDir);
+  _logDrift(lane, drift, print);
+  bool drifted(FixturePart part) => drift.any((d) => d.part == part);
+
+  if (drifted(.schema)) {
+    final code = await _rewriteSchema(lane, repoRoot);
+    if (code != 0) return 'schema, exit $code';
+  }
+  if (lane.providerEnums &&
+      (drifted(.hints) || staleHints(schemaDir).isNotEmpty)) {
+    final code = await _reextractHints(lane, repoRoot);
+    if (code != 0) return 'hints, exit $code';
+  }
+  if ((lane.mmHints || lane.mmGroups) &&
+      (drifted(.mm) ||
+          (lane.mmSync != null && staleMmSync(schemaDir).isNotEmpty))) {
+    final code = await _resyncMm(lane, repoRoot);
+    if (code != 0) return 'mm sync, exit $code';
+  }
+  if (lane.discovery &&
+      (drifted(.discovery) || staleDiscovery(lane, repoRoot).isNotEmpty)) {
+    final code = await _runTool(repoRoot, 'tool/fetch_discovery_enums.dart', [
+      '--lane=${lane.name}',
+    ], label: 'fetch_discovery_enums (${lane.name})');
+    if (code != 0) return 'discovery, exit $code';
+  }
+  if (drift.isEmpty) return null;
+  final left = fixtureDrift(schemaDir);
+  _logDrift(lane, left, print);
+  return left.isEmpty ? null : 'fixture digests';
 }
 
-Future<int> _resyncMm(WrapLane lane, String repoRoot) async {
-  print('>> sync_lane_mm_yaml (${lane.name})');
-  final process = await Process.start(
-    Platform.resolvedExecutable,
-    ['run', 'tool/sync_lane_mm_yaml.dart', '--lane=${lane.name}'],
-    workingDirectory: repoRoot,
-    mode: ProcessStartMode.inheritStdio,
-  );
-  return process.exitCode;
-}
-
-Future<int> _refetchDiscovery(WrapLane lane, String repoRoot) async {
-  print('>> fetch_discovery_enums (${lane.name})');
-  final process = await Process.start(
-    Platform.resolvedExecutable,
-    ['run', 'tool/fetch_discovery_enums.dart', '--lane=${lane.name}'],
-    workingDirectory: repoRoot,
-    mode: ProcessStartMode.inheritStdio,
-  );
-  return process.exitCode;
-}
-
-Future<int> _recordProseSources(String repoRoot) async {
-  print('>> google_enum_sources --fix');
-  final process = await Process.start(
-    Platform.resolvedExecutable,
-    ['run', 'tool/google_enum_sources.dart', '--fix'],
-    workingDirectory: repoRoot,
-    mode: ProcessStartMode.inheritStdio,
-  );
-  return process.exitCode;
+void _logDrift(
+  WrapLane lane,
+  List<FixtureDrift> drift,
+  void Function(String) log,
+) {
+  const shown = 10;
+  for (final d in drift.take(shown)) {
+    log('wrap_lanes: lane ${lane.name}: ${lane.schemaDir}/${d.reason}');
+  }
+  if (drift.length > shown) {
+    log('wrap_lanes: lane ${lane.name}: and ${drift.length - shown} more');
+  }
 }
 
 Never _usage(String message) {
@@ -496,6 +557,16 @@ String? _staleCheckFailure(
   String repoRoot,
   void Function(String) log,
 ) {
+  final drift = fixtureDrift(p.join(repoRoot, lane.schemaDir));
+  if (drift.isNotEmpty) {
+    _logDrift(lane, drift, log);
+    log(
+      'wrap_lanes: lane ${lane.name}: only the tools that write the fixture '
+      'may change it; to write it again from upstream run '
+      'dart tool/wrap_lanes.dart --lane ${lane.name} --gate regen',
+    );
+    return '${lane.name} (fixture digests)';
+  }
   if (lane.mmSync != null) {
     final stale = staleMmSync(p.join(repoRoot, lane.schemaDir));
     if (stale.isNotEmpty) {
@@ -675,36 +746,12 @@ Future<void> main(List<String> args) async {
             continue;
           }
         }
-        if (gate == WrapGate.regen &&
-            lane.providerEnums &&
-            staleHints(p.join(repoRoot, lane.schemaDir)).isNotEmpty) {
-          final code = await _reextractHints(lane, repoRoot);
-          if (code != 0) {
-            failed.add('${lane.name} (hints, exit $code)');
+        if (gate == WrapGate.regen) {
+          final failure = await _refreshFixture(lane, repoRoot);
+          if (failure != null) {
+            failed.add('${lane.name} ($failure)');
             continue;
           }
-        }
-        if (gate == WrapGate.regen && lane.mmSync != null) {
-          final stale = staleMmSync(p.join(repoRoot, lane.schemaDir));
-          if (stale.isNotEmpty) {
-            final code = await _resyncMm(lane, repoRoot);
-            if (code != 0) {
-              failed.add('${lane.name} (mm sync, exit $code)');
-              continue;
-            }
-          }
-        }
-        if (gate == WrapGate.regen && lane.discovery) {
-          final stale = staleDiscovery(lane, repoRoot);
-          if (stale.isNotEmpty) {
-            final code = await _refetchDiscovery(lane, repoRoot);
-            if (code != 0) {
-              failed.add('${lane.name} (discovery, exit $code)');
-              continue;
-            }
-          }
-        }
-        if (gate == WrapGate.regen) {
           final schemaDir = p.join(repoRoot, lane.schemaDir);
           final retired = retireRemovedOverrides(
             schemaPath: p.join(schemaDir, 'schema.json'),
@@ -791,7 +838,12 @@ Future<void> main(List<String> args) async {
             }
           }
           if (lane.discovery) {
-            final code = await _recordProseSources(repoRoot);
+            final code = await _runTool(
+              repoRoot,
+              'tool/google_enum_sources.dart',
+              ['--fix'],
+              label: 'google_enum_sources --fix',
+            );
             if (code != 0) {
               failed.add('${lane.name} (prose sources, exit $code)');
             }

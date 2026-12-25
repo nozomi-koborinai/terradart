@@ -8,6 +8,8 @@ import 'package:terradart_codegen/src/codegen/wrapper_overrides/wrapper_override
 import 'package:terradart_codegen/src/codegen/wrapper_overrides/yaml_loader.dart';
 import 'package:yaml/yaml.dart';
 
+import 'fixture_digests.dart';
+
 class RetiredOverrides {
   const RetiredOverrides({
     required this.resources,
@@ -75,6 +77,9 @@ RetiredOverrides retireRemovedOverrides({
     }
   }
   hints.sort();
+  if (hints.isNotEmpty) {
+    recordFixture(p.dirname(schemaPath), FixturePart.hints, written: const {});
+  }
 
   final used = _usedBarrels(
     overridesRoot,
