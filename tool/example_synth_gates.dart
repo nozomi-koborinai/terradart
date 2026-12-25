@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:terradart_google/project.dart' show requiredApiForTerraformType;
 import 'package:yaml/yaml.dart';
 
+import 'example_gating.dart';
 import 'example_synth_env.dart';
 import 'lane_surface.dart';
 import 'quickstart_slugs.dart';
@@ -63,6 +64,7 @@ Future<void> runExampleSynthGates(
     await Future.wait([for (var w = 0; w < workers; w++) worker()]);
   }
 
+  final gates = loadApplyGates();
   for (final slug in quickstarts) {
     final result = synthResults[slug]!;
     errors.addAll(result.errors);
@@ -70,6 +72,13 @@ Future<void> runExampleSynthGates(
     if (json == null) continue;
     synthByExample[slug] = json;
     checkReadmeExcerpts(slug, json, errors);
+    checkExampleGating(
+      slug: slug,
+      synth: json,
+      readme: File('examples/$slug/README.md').readAsStringSync(),
+      gates: gates,
+      errors: errors,
+    );
     allResourceTypes.addAll(_resourceTfTypes(json));
     allDataTypes.addAll(_dataTfTypes(json));
   }
@@ -244,7 +253,7 @@ void _checkSynthCoverage(
     }
   }
 
-  final debt = _exampleDebt(errors);
+  final debt = exampleDebt(errors);
   final classToTfType = {for (final f in factories) f.className: f.tfType};
   var covered = 0;
   for (final f in factories) {
@@ -373,7 +382,7 @@ void checkIamAdjunctDebtEntry({
   }
 }
 
-Map<String, String> _exampleDebt(List<String> errors) {
+Map<String, String> exampleDebt(List<String> errors) {
   final file = File('tool/example_debt.yaml');
   if (!file.existsSync()) return const {};
   final entries = <String, String>{};

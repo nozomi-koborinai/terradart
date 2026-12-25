@@ -1,0 +1,284 @@
+# Terraform types a reader cannot apply for free on a plain standalone Google
+# Cloud project. An example may use one only when its README has a
+# `## Before you apply` section (AGENTS.md "Example verification").
+# `dart tool/example_synth_gates.dart` checks every example's synth output
+# against this list; tool/example_gating_test.dart checks the list itself.
+#
+# A type belongs here when applying it needs any of:
+#   - payment: it bills by the hour or month, or for provisioned capacity,
+#     while it exists, or one apply starts a paid job or purchase. Metered
+#     usage that a demo leaves near zero (storage, requests) does not count.
+#   - an entitlement, a subscription, or an allowlist
+#   - an organization, a folder, a billing account, or a second project
+#   - something Terraform cannot create: hardware, a carrier or partner, a
+#     domain you own, another database, a source archive
+#   - a permanent side effect: it cannot be deleted, or its name stays taken
+#     after a destroy
+# When in doubt, list it: a needless entry costs one README section, a missing
+# one costs the reader a bill.
+#
+# `*` matches any characters, so a family entry also takes the types a later
+# provider pin adds. An entry covers the resource, the data source of the same
+# name, and the type's `_iam_*` adjuncts. An entry that matches no type of any
+# catalog fails.
+types:
+  # --- Accounts other than the Google Cloud project ---
+  appwrite_*: needs an Appwrite project and its API key
+  aws_*: needs an AWS account with billing
+  azurerm_*: needs an Azure subscription
+  cloudflare_*: needs a Cloudflare account, and a domain you own for most types
+  supabase_*: needs a Supabase organization; a branch needs the Pro plan
+
+  # --- Organization, folder, billing account or second project ---
+  google_access_approval_*: Access Approval needs Access Transparency on an organization with a paid support plan
+  google_access_context_manager_*: access policies live under an organization
+  google_active_folder: needs a folder
+  google_apphub_service_project_attachment: attaches a second project
+  google_assured_workloads_*: creates a compliance folder in an organization
+  google_billing_*: needs a billing account you administer
+  google_cloud_asset_folder_feed: needs a folder
+  google_cloud_asset_organization_feed: needs an organization
+  google_cloud_identity_*: needs a Cloud Identity or Google Workspace organization
+  google_cloud_security_compliance_*: Compliance Manager works on an organization
+  google_cloud_support_*: needs an organization with a paid support plan
+  google_compute_firewall_policy*: a hierarchical firewall policy needs an organization or folder
+  google_compute_organization_security_policy*: needs an organization
+  google_compute_shared_vpc_*: Shared VPC needs an organization and a second project
+  google_folder*: needs an organization
+  google_gke_backup_backup_channel: connects two different projects
+  google_iam_access_boundary_policy: private feature that Google support enables
+  google_iam_deny_policy: roles/iam.denyAdmin can be granted only on an organization
+  google_iam_folder_access_policy: needs a folder
+  google_iam_folders_policy_binding: needs a folder
+  google_iam_oauth_client*: serves workforce identity federation, which needs an organization
+  google_iam_organization_access_policy: needs an organization
+  google_iam_organizations_policy_binding: needs an organization
+  google_iam_principal_access_boundary_policy: needs an organization
+  google_iam_projects_policy_binding: binds a principal access boundary policy, which needs an organization
+  google_iam_workforce_pool*: workforce pools live under an organization
+  google_kms_autokey_config: folder-level setting
+  google_kms_folder_kaj_policy_config: folder-level setting
+  google_kms_organization_kaj_policy_config: organization-level setting
+  google_logging_billing_account_*: needs a billing account you administer
+  google_logging_folder_*: needs a folder
+  google_logging_organization_*: needs an organization
+  google_monitoring_monitored_project: adds a second project to the metrics scope
+  google_network_management_organization_vpc_flow_logs_config: needs an organization
+  google_observability_folder_settings: needs a folder
+  google_observability_organization_settings: needs an organization
+  google_org_policy_*: roles/orgpolicy.policyAdmin can be granted only on an organization
+  google_organization*: needs an organization
+  google_os_config_v2_policy_orchestrator_for_folder: needs a folder
+  google_os_config_v2_policy_orchestrator_for_organization: needs an organization
+  google_privileged_access_manager_*: the API rejects a project outside an organization (ORGLESS_RESOURCE)
+  google_project_access_approval_settings: Access Approval needs Access Transparency on an organization with a paid support plan
+  google_project_organization_policy: roles/orgpolicy.policyAdmin can be granted only on an organization
+  google_resource_manager_capability: enables a capability on a folder
+  google_scc_*: needs an organization or folder with Security Command Center activated
+  google_securityposture_*: needs an organization with Security Command Center Premium
+  google_storage_control_folder_intelligence_*: needs a folder
+  google_storage_control_organization_intelligence_*: needs an organization
+
+  # --- Entitlement, subscription, allowlist or closed product ---
+  google_agent_identity_*: needs Agent Identity set up first, which a standalone project lacks
+  google_agent_registry_*: needs Agent Identity set up first, which a standalone project lacks
+  google_beyondcorp_*: needs Chrome Enterprise Premium, billed per user
+  google_bigquery_analytics_hub_*: the API rejects a project outside an organization
+  google_bigquery_datapolicy_*: the API rejects a project outside an organization
+  google_bigquery_reservation_group: needs reservation-based fairness, which Terraform cannot enable
+  google_chronicle_*: needs a Google SecOps instance under contract
+  google_container_registry: Container Registry is shut down
+  google_data_catalog_*: Data Catalog is deprecated and rejects writes on some projects
+  google_firebase_app_check_*: needs a project registered with Firebase and real App Check credentials
+  google_firebase_app_hosting_*: needs a project registered with Firebase and a connected repository
+  google_firebase_data_connect_*: needs a project registered with Firebase
+  google_firebase_remote_config_*: needs a project registered with Firebase
+  google_firestore_user_creds: needs an Enterprise edition database
+  google_gemini_code_*: needs a Gemini Code Assist subscription
+  google_gemini_repository_group: needs a Gemini Code Assist subscription
+  google_healthcare_workspace: the API answers 404 on a project without Data Mapper access
+  google_identity_platform_*: needs Identity Platform on a project linked to Firebase Authentication
+  google_license_manager_*: bills per license while the configuration exists
+  google_network_security_sac_*: needs a Secure Access Connect partner subscription
+  google_oracle_database_*: needs an Oracle Database@Google Cloud entitlement
+  google_sourcerepo_*: Cloud Source Repositories is closed to new projects
+  google_vertex_ai_model_garden_*: needs the model publisher's terms accepted
+
+  # --- Hardware, partners, domains and other inputs Terraform cannot create ---
+  google_app_engine_domain_mapping: needs a domain you own
+  google_cloud_run_domain_mapping: needs a domain you own
+  google_cloudbuild_bitbucket_server_config: needs a Bitbucket Server host and its tokens
+  google_cloudbuildv2_*: needs a GitHub App token or another connected Git host
+  google_clouddomains_registration: buys a domain
+  google_cloudfunctions2_function: needs a source archive, which synth does not build
+  google_cloudfunctions_function: needs a source archive, which synth does not build
+  google_compute_cross_site_network: needs an interconnect circuit, billed by the hour
+  google_compute_interconnect*: needs a physical circuit, billed by the hour
+  google_compute_public_advertised_prefix: needs a public IP range you own
+  google_compute_public_delegated_prefix: needs a public IP range you own
+  google_compute_wire_group: needs an interconnect circuit, billed by the hour
+  google_config_deployment: applies a second Terraform blueprint with network admin rights
+  google_container_attached_cluster: needs a Kubernetes cluster outside Google Cloud
+  google_container_aws_*: needs an AWS account
+  google_container_azure_*: needs an Azure subscription
+  google_database_migration_service_*: needs a source database, and a running job bills for the copy
+  google_dataproc_gdc_*: needs a Google Distributed Cloud cluster
+  google_datastream_*: needs a source database, and a running stream bills for the copy
+  google_developer_connect_connection: needs a connected Git host account
+  google_developer_connect_git_repository_link: needs a connected Git host account
+  google_dialogflow_sip_trunk: needs a carrier's TLS peer certificate
+  google_edgecontainer_*: needs Google Distributed Cloud hardware, from about $3,600 a month
+  google_edgenetwork_*: needs Google Distributed Cloud hardware, from about $3,600 a month
+  google_gkeonprem_*: needs bare-metal or vSphere hardware
+  google_kms_ekm_connection: needs an external key manager
+  google_network_connectivity_destination: needs a cross-cloud interconnect
+  google_network_connectivity_gateway_advertised_route: needs a gateway spoke, billed for its capacity
+  google_network_connectivity_multicloud_data_transfer_config: needs a cross-cloud interconnect
+  google_network_connectivity_transport: needs a partner account and its transport profile
+  google_network_services_wasm_plugin: needs a plugin image, which synth does not build
+  google_site_verification_*: needs a domain or site you own
+  google_sql_source_representation_instance: needs an external database and its password
+
+  # --- Permanent side effects ---
+  google_apikeys_key: a deleted key keeps its name for 30 days
+  google_app_engine_application: one per project, and it cannot be deleted
+  google_cloud_quotas_*: Terraform cannot undo a quota request
+  google_cloud_tasks_queue: a deleted queue keeps its name for about seven days
+  google_iam_workload_identity_pool*: a deleted pool keeps its id for 30 days
+  google_kms_crypto_key: a key can never be deleted
+  google_kms_crypto_key_version: a key version can never be deleted, only destroyed
+  google_kms_key_handle: creates a key that can never be deleted
+  google_kms_key_ring: a key ring can never be deleted
+  google_kms_key_ring_import_job: an import job can never be deleted
+  google_project_default_service_accounts: changes or deletes service accounts the stack does not own
+  google_project_iam_member_remove: removes a grant the stack does not own, and destroy does not restore it
+
+  # --- Compute and networking that bill while they exist ---
+  google_app_engine_flexible_app_version: runs VMs, billed by the hour
+  google_cloud_run_v2_worker_pool: instances run, and bill, with no traffic
+  google_compute_bulk_per_instance_config: creates a VM in the instance group
+  google_compute_disk_async_replication: bills for replication and the secondary disk
+  google_compute_forwarding_rule: billed by the hour
+  google_compute_future_reservation: commits to paid VM capacity
+  google_compute_global_forwarding_rule: billed by the hour
+  google_compute_instance: a VM, billed while it runs
+  google_compute_instance_from_*: a VM, billed while it runs
+  google_compute_instance_group_manager: creates VMs, billed while they run
+  google_compute_node_group: sole-tenant nodes, billed by the hour
+  google_compute_node_template: exists only for sole-tenant nodes, billed by the hour
+  google_compute_packet_mirroring: bills for the mirrored traffic
+  google_compute_per_instance_config: creates a VM in the instance group
+  google_compute_region_commitment: commits to a one-year or three-year payment
+  google_compute_region_instance_group_manager: creates VMs, billed while they run
+  google_compute_region_per_instance_config: creates a VM in the instance group
+  google_compute_region_resize_request: provisions GPU VMs
+  google_compute_reservation: reserved VM capacity bills whether used or not
+  google_compute_resize_request: provisions GPU VMs
+  google_compute_router_nat*: Cloud NAT gateways and their addresses bill by the hour
+  google_compute_storage_pool: provisioned disk capacity
+  google_compute_vpn_tunnel: billed by the hour
+  google_network_security_dns_threat_detector: DNS Armor bills per workload and query
+  google_network_security_firewall_endpoint*: firewall endpoints bill by the hour
+  google_network_security_intercept_*: network security integration bills by the hour
+  google_network_security_mirroring_*: network security integration bills by the hour
+  google_network_security_security_profile*: used only by hourly-billed firewall endpoints
+  google_network_security_tls_inspection_policy: used only by hourly-billed firewall endpoints
+  google_network_security_ull_*: needs an hourly-billed forwarding rule to mirror
+  google_network_services_agent_gateway: a gateway of the hourly-billed Secure Web Proxy family
+  google_network_services_edge_cache_*: Media CDN needs a contract for its capacity
+  google_network_services_gateway: a Secure Web Proxy gateway bills by the hour
+  google_network_services_multicast_*: multicast domains bill from activation
+  google_tpu_v2_*: TPU capacity, billed by the hour
+  google_vpc_access_connector: runs at least two VMs, billed by the hour
+
+  # --- Databases, caches and storage that bill while they exist ---
+  google_alloydb_*: AlloyDB clusters bill for provisioned instances
+  google_backup_dr_*: Backup and DR bills for protected resources and stored backups
+  google_biglake_iceberg_table: table management bills by the hour
+  google_bigtable_*: Bigtable nodes bill by the hour
+  google_filestore_*: Filestore bills for provisioned capacity
+  google_lustre_*: Managed Lustre bills for provisioned capacity
+  google_memcache_*: Memorystore nodes bill by the hour
+  google_memorystore_*: Memorystore nodes bill by the hour
+  google_netapp_active_directory: used only by volumes of a paid storage pool
+  google_netapp_backup: stored backups of a paid volume
+  google_netapp_kmsconfig: used only by a paid storage pool
+  google_netapp_storage_pool: provisioned capacity
+  google_netapp_volume*: needs a storage pool, billed for provisioned capacity
+  google_parallelstore_*: Parallelstore bills for provisioned capacity
+  google_redis_*: Memorystore nodes bill by the hour
+  google_spanner_backup_schedule: needs a Spanner instance, billed by the hour
+  google_spanner_database: needs a Spanner instance, billed by the hour
+  google_spanner_instance: Spanner compute capacity bills by the hour
+  google_spanner_instance_partition: Spanner compute capacity bills by the hour
+  google_sql_*: Cloud SQL instances bill by the hour
+  google_storage_anywhere_cache: cached data bills by the hour
+  google_storage_insights_dataset_config: needs the paid Storage Intelligence edition
+  google_vector_search_data_object: every write and the stored data are billed
+  google_vector_search_index: index capacity bills by the hour
+
+  # --- Data, AI and platform services that bill while they exist ---
+  google_active_directory_*: Managed Microsoft AD domains bill by the hour
+  google_apigee_*: needs an Apigee organization, whose environments bill by the hour
+  google_apihub_*: needs an API hub instance, which Terraform cannot delete
+  google_bigquery_bi_reservation: BI Engine memory bills by the hour
+  google_bigquery_capacity_commitment: commits to paid slots
+  google_bigquery_reservation: slots bill by the hour
+  google_bigquery_reservation_assignment: needs a slot reservation, billed by the hour
+  google_blockchain_node_engine_*: nodes bill by the hour
+  google_cloud_ids_endpoint: endpoints bill by the hour
+  google_colab_notebook_execution: starts a paid runtime
+  google_colab_runtime: runs a VM, billed by the hour
+  google_composer_*: Composer environments bill by the hour
+  google_container_cluster: the control plane and the nodes bill by the hour
+  google_container_node_pool: nodes bill by the hour
+  google_data_fusion_*: Data Fusion instances bill by the hour
+  google_data_loss_prevention_discovery_config: discovery scans whole data estates, billed per byte or by subscription
+  google_data_pipeline_pipeline: starts Dataflow jobs
+  google_dataflow_flex_template_job: starts Dataflow workers
+  google_dataflow_job: starts Dataflow workers
+  google_dataproc_batch: starts paid Spark compute
+  google_dataproc_cluster: cluster VMs bill by the hour
+  google_dataproc_job: needs a Dataproc cluster, billed by the hour
+  google_dataproc_metastore_*: Metastore services bill by the hour
+  google_dataproc_session_template: its sessions run paid Spark compute
+  google_deployment_manager_deployment: can create any billable resource
+  google_dialogflow_cx_*: agent sessions are billed per session
+  google_discovery_engine_*: search and Gemini Enterprise seats are billed, and a deleted data store keeps its id for hours
+  google_gke_backup_*: needs a GKE cluster, billed by the hour
+  google_gke_hub_feature_membership: needs a GKE cluster, billed by the hour
+  google_gke_hub_membership*: needs a GKE cluster, billed by the hour
+  google_healthcare_pipeline_job: bills for the data it processes
+  google_hypercomputecluster_*: provisions GPU or TPU clusters
+  google_integration_connectors_*: connection nodes bill by the hour
+  google_looker_*: Looker instances cost from about $5,000 a month
+  google_managed_kafka_*: Kafka clusters bill by the hour
+  google_privateca_certificate_authority: a certificate authority bills by the month
+  google_pubsub_lite_*: Pub/Sub Lite bills for provisioned throughput
+  google_secure_source_manager_*: needs an instance, about $1,000 a month
+  google_transcoder_job: transcodes media, billed per output minute
+  google_vertex_ai_custom_job: runs paid training VMs
+  google_vertex_ai_deployment_resource_pool: serving nodes bill by the hour
+  google_vertex_ai_endpoint_with_model_garden_deployment: serving nodes bill by the hour
+  google_vertex_ai_feature_online_store*: online serving nodes bill by the hour
+  google_vertex_ai_featurestore*: online serving nodes bill by the hour
+  google_vertex_ai_index: building the index bills per GiB
+  google_vertex_ai_index_endpoint_deployed_index: serving nodes bill by the hour
+  google_vertex_ai_persistent_resource: training VMs bill by the hour
+  google_vertex_ai_pipeline_job: starts a paid pipeline run
+  google_vertex_ai_rag_engine_config: the managed vector database bills while it exists
+  google_vertex_ai_reasoning_engine: the agent runtime bills for CPU and memory
+  google_vertex_ai_semantic_governance_policy*: needs a policy engine, billed for its compute
+  google_vertex_ai_training_pipeline: runs paid training VMs
+  google_vmwareengine_*: private cloud nodes cost about $15 an hour each
+  google_workbench_*: Workbench instances are VMs, billed while they run
+  google_workstations_*: Workstations clusters bill by the hour
+
+# Examples that broke the rule when it became a check: example, then type,
+# then reason. Fix the example and delete the entry; add none. An entry whose
+# example no longer uses the type, or now has the section, fails.
+known_violations:
+  project_iam_audit_config_quickstart:
+    google_iam_deny_policy: >-
+      the README lists roles/iam.denyAdmin as a prerequisite but has no
+      `## Before you apply` section; a standalone project cannot grant it
