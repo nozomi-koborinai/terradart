@@ -183,8 +183,8 @@ final class AccessControlsStack extends Stack {
     add(
       GoogleAccessContextManagerAuthorizedOrgsDesc(
         'demo_orgs',
-        parent: .literal('accessPolicies/${policy.name.interpolation}'),
-        name: .literal(
+        parent: .expression('accessPolicies/${policy.name.interpolation}'),
+        name: .expression(
           'accessPolicies/${policy.name.interpolation}'
           '/authorizedOrgsDescs/terradart_desc',
         ),
@@ -205,7 +205,7 @@ final class AccessControlsStack extends Stack {
         parent: policy.name,
         accessLevels: [
           AccessContextManagerAccessLevels(
-            name: .literal(
+            name: .expression(
               'accessPolicies/${policy.name.interpolation}'
               '/accessLevels/bulk_eu',
             ),
@@ -227,7 +227,7 @@ final class AccessControlsStack extends Stack {
         parent: policy.name,
         servicePerimeters: [
           AccessContextManagerServicePerimeters(
-            name: .literal(
+            name: .expression(
               'accessPolicies/${policy.name.interpolation}'
               '/servicePerimeters/bulk_storage',
             ),
@@ -330,7 +330,7 @@ final class AccessControlsStack extends Stack {
     add(
       GoogleAccessContextManagerIngressPolicy(
         'legacy_ingress',
-        ingressPolicyName: .literal(
+        ingressPolicyName: .expression(
           '${attach.name.interpolation}/ingressPolicies/legacy',
         ),
         resource: .literal('projects/987654323'),
@@ -342,7 +342,7 @@ final class AccessControlsStack extends Stack {
     add(
       GoogleAccessContextManagerEgressPolicy(
         'legacy_egress',
-        egressPolicyName: .literal(
+        egressPolicyName: .expression(
           '${attach.name.interpolation}/egressPolicies/legacy',
         ),
         resource: .literal('projects/987654323'),

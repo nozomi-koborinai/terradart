@@ -15,7 +15,7 @@ Stage a real function source zip in the source bucket before applying; synth doe
 
 ## Layout
 
-```
+```text
 examples/cloud_functions_quickstart/
 ├── lib/main.dart        # HttpFunctionStack: bucket + object + SA + function
 ├── bin/infra.dart       # Synth entry

@@ -49,7 +49,7 @@ extension type const GeminiLoggingSettingBindingProduct._(TfArg<String> _)
 ///   loggingSettingId: .literal('terradart-logging'),
 ///   settingBindingId: TfArg.literal('terradart-logging-bind'),
 ///   location: TfArg.literal('global'),
-///   target: TfArg.literal('projects/${current.number.interpolation}'),
+///   target: TfArg.expression('projects/${current.number.interpolation}'),
 /// );
 /// ```
 final class GoogleGeminiLoggingSettingBinding extends Resource {

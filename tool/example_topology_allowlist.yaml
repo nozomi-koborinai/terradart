@@ -4,9 +4,11 @@
 # its address must appear at least twice in main.tf.json (referenced by a
 # sibling). Natural leaf types (forwarding rules, IAM members, one-shot jobs)
 # are intentionally omitted.
-strict:
-  - compute_lb_quickstart
-  - managed_kafka_quickstart
+#
+# `exceptions`: a quickstart that leaves one unreferenced on purpose, with the
+# reason (`x_quickstart: why`). Every other quickstart is checked without being
+# listed, and a line that no longer holds fails.
+exceptions: {}
 
 must_be_referenced:
   - google_compute_ssl_certificate

@@ -18,7 +18,7 @@ KMS key rings, keys, and import jobs can never be deleted. Applying leaves them 
 
 ## Layout
 
-```
+```text
 examples/kms_quickstart/
 ├── lib/main.dart        # CryptoStack: key ring
 ├── bin/infra.dart       # Synth entry

@@ -12,7 +12,7 @@ Parameter *versions* (which hold the payload) are tracked in `tool/example_debt.
 
 ## Layout
 
-```
+```text
 examples/parameter_manager_quickstart/
 ├── lib/main.dart       # ParamsStack (API enablement + global + regional parameters)
 ├── bin/infra.dart      # Synth: runStack → tf-out/

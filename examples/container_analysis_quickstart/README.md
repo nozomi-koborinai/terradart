@@ -17,7 +17,7 @@ Binary Authorization payload material and are not exercised here.
 
 ## Layout
 
-```
+```text
 examples/container_analysis_quickstart/
 ├── lib/main.dart       # ContainerAnalysisStack
 ├── bin/infra.dart      # Synth: runStack → tf-out/

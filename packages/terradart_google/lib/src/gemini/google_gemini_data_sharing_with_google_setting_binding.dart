@@ -35,7 +35,7 @@ const Set<String> _googleGeminiDataSharingWithGoogleSettingBindingSensitive =
 ///   dataSharingWithGoogleSettingId: .literal('terradart-sharing'),
 ///   settingBindingId: TfArg.literal('terradart-sharing-bind'),
 ///   location: TfArg.literal('global'),
-///   target: TfArg.literal('projects/${current.number.interpolation}'),
+///   target: TfArg.expression('projects/${current.number.interpolation}'),
 /// );
 /// ```
 final class GoogleGeminiDataSharingWithGoogleSettingBinding extends Resource {

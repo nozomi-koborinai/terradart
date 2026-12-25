@@ -21,7 +21,7 @@ The Hive metastore stores catalog metadata only, but the Iceberg table incurs Bi
 
 ## Layout
 
-```
+```text
 examples/biglake_quickstart/
 ├── lib/main.dart       # MetastoreStack (Hive + Iceberg trees)
 ├── bin/infra.dart      # Synth: runStack → tf-out/

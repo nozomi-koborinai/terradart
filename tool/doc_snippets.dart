@@ -101,13 +101,15 @@ List<Snippet> extractSnippets(
   String doc,
   String text, {
   List<Snippet>? skipped,
+  List<String>? unlabeled,
 }) {
   final lines = text.split('\n');
   final out = <Snippet>[];
-  final open = RegExp(r'^(\s*)(`{3,}|~{3,})dart\b');
+  final open = RegExp(r'^(\s*)(`{3,}(?=[^`]*$)|~{3,})\s*(\w*)');
   for (var i = 0; i < lines.length; i++) {
     final m = open.firstMatch(lines[i]);
     if (m == null) continue;
+    final language = m.group(3)!;
     final skip = i > 0 && _skip.firstMatch(lines[i - 1]) != null;
     final indent = m.group(1)!.length;
     final fence = m.group(2)!;
@@ -124,8 +126,15 @@ List<Snippet> extractSnippets(
             : l.trimLeft(),
       );
     }
-    final snippet = Snippet(doc: doc, line: i + 2, code: body.join('\n'));
-    (skip ? skipped : out)?.add(snippet);
+    if (language.isEmpty) {
+      unlabeled?.add(
+        '$doc:${i + 1}: a code fence needs a language (use ```text for a file '
+        'tree or a diagram)',
+      );
+    } else if (language == 'dart') {
+      final snippet = Snippet(doc: doc, line: i + 2, code: body.join('\n'));
+      (skip ? skipped : out)?.add(snippet);
+    }
     i = j;
   }
   return out;
@@ -365,6 +374,7 @@ Future<List<String>> checkDocSnippets(
           doc,
           File(p.join(root, doc)).readAsStringSync(),
           skipped: skipped,
+          unlabeled: failures,
         ),
         docComments: false,
         package: null,

@@ -213,7 +213,7 @@ final class DataplexCatalogStack extends Stack {
         entryGroupId: .literal('terradart-catalog'),
         entryId: .literal('customer-dataset'),
         location: .literal('us-central1'),
-        entryType: .literal(
+        entryType: .expression(
           'projects/${current.number.interpolation}/locations/us-central1'
           '/entryTypes/terradart-dataset',
         ),
@@ -368,11 +368,11 @@ final class DataplexCatalogStack extends Stack {
         ),
         entryReferences: [
           DataplexEntryLinkEntryReferences(
-            name: .literal(customerDatasetEntry.name.interpolation),
+            name: customerDatasetEntry.name,
             type: .source,
           ),
           DataplexEntryLinkEntryReferences(
-            name: .literal(
+            name: .expression(
               'projects/${current.number.interpolation}/locations/us-central1'
               '/entryGroups/@dataplex/entries'
               '/projects/${current.number.interpolation}/locations/us-central1'
@@ -543,7 +543,7 @@ final class DataplexCatalogStack extends Stack {
         workload: .spark(.new(sqlScript: .literal('SELECT 1'))),
         triggerSpec: DataplexTaskTriggerSpec(type: .onDemand),
         executionSpec: DataplexTaskExecutionSpec(
-          serviceAccount: .literal(reader.email.interpolation),
+          serviceAccount: reader.ref,
           // Spark-SQL tasks require an output location, passed via TASK_ARGS.
           args: .literal({
             'TASK_ARGS':

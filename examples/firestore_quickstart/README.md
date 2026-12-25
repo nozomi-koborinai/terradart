@@ -11,7 +11,7 @@ End-to-end terradart example for a Cloud Firestore Native-mode database with poi
 
 ## Layout
 
-```
+```text
 examples/firestore_quickstart/
 ├── lib/main.dart        # MessagesStack: database + composite index
 ├── bin/infra.dart       # Synth entry

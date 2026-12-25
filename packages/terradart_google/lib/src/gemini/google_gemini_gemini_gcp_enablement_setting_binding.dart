@@ -35,7 +35,7 @@ const Set<String> _googleGeminiGeminiGcpEnablementSettingBindingSensitive =
 ///   geminiGcpEnablementSettingId: .literal('terradart-enablement'),
 ///   settingBindingId: TfArg.literal('terradart-enablement-bind'),
 ///   location: TfArg.literal('global'),
-///   target: TfArg.literal('projects/${current.number.interpolation}'),
+///   target: TfArg.expression('projects/${current.number.interpolation}'),
 /// );
 /// ```
 final class GoogleGeminiGeminiGcpEnablementSettingBinding extends Resource {

@@ -10,7 +10,7 @@ End-to-end terradart example for Document AI. Enables the Document AI API and pr
 
 ## Layout
 
-```
+```text
 examples/document_ai_quickstart/
 ├── lib/main.dart       # DocAiStack (API + OCR processor + default version + schema + exports)
 ├── bin/infra.dart      # Synth: runStack → tf-out/

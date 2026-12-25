@@ -10,7 +10,7 @@ End-to-end terradart example for Gemini for Google Cloud (Gemini Code Assist). E
 
 ## Layout
 
-```
+```text
 examples/gemini_quickstart/
 ├── lib/main.dart       # GeminiStack (enablement + logging + release-channel + data-sharing)
 ├── bin/infra.dart      # Synth: runStack → tf-out/

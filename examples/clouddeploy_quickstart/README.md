@@ -12,7 +12,7 @@ Nested config blocks are passed as structured maps (`TfArg<Map<String, dynamic>>
 
 ## Layout
 
-```
+```text
 examples/clouddeploy_quickstart/
 ├── lib/main.dart       # DeployStack (target + pipeline + custom type + automation + policy + IAM)
 ├── bin/infra.dart      # Synth: runStack → tf-out/

@@ -18,7 +18,7 @@ const Set<String> _googleApphubBoundarySensitive = <String>{};
 /// GoogleApphubBoundary(
 ///   'host',
 ///   location: TfArg.literal('global'),
-///   crmNode: TfArg.literal('projects/${current.number.interpolation}'),
+///   crmNode: TfArg.expression('projects/${current.number.interpolation}'),
 /// );
 /// ```
 final class GoogleApphubBoundary extends Resource {

@@ -32,7 +32,7 @@ const Set<String> _googleWorkloadIdentityServiceAgentSensitive = <String>{};
 /// final current = add(DataGoogleProject('current'));
 /// GoogleWorkloadIdentityServiceAgent(
 ///   'pubsub_agents',
-///   parent: TfArg.literal(
+///   parent: TfArg.expression(
 ///     'projects/${current.number.interpolation}/locations/global/serviceProducers/pubsub.googleapis.com',
 ///   ),
 /// );

@@ -445,7 +445,7 @@ final class IamShowcaseStack extends Stack {
     add(
       GoogleWorkloadIdentityServiceAgent(
         'pubsub_agents',
-        parent: .literal(
+        parent: .expression(
           'projects/${current.number.interpolation}/locations/global/serviceProducers/pubsub.googleapis.com',
         ),
         dependsOn: [apiWorkloadIdentity],

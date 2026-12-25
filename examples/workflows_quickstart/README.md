@@ -10,7 +10,7 @@ End-to-end terradart example for Workflows. Enables the Workflows API and provis
 
 ## Layout
 
-```
+```text
 examples/workflows_quickstart/
 ├── lib/main.dart       # WorkflowStack (API enablement + workflow + exports)
 ├── bin/infra.dart      # Synth: runStack → tf-out/

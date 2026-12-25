@@ -22,6 +22,7 @@ Pick the form by where the value comes from. The argument's type tells you which
 | a Terraform variable | the handle `variable<T>()` returns |
 | a variable in an enum or `RefTo<R>` input | `.arg(handle)` |
 | a secret (a `Sensitive<T>` input) | a sensitive variable, never a literal |
+| a string with a reference inside | `.expression(...)` around the getter's `.interpolation` |
 | a reference inside a literal list or map | the getter's `.interpolation` |
 | anything else Terraform evaluates | `.expression(...)` |
 
@@ -69,7 +70,8 @@ add(
 add(
   AwsSsmParameter(
     'db_password',
-    name: .literal('/hello/db_password'),
+    // a string with a reference inside
+    name: .expression('/${role.name.interpolation}/db_password'),
     type: .securestring, // one of a fixed set
     keyId: .literal('alias/aws/ssm'), // a resource outside this Stack
     value: .value(dbPassword), // a secret
@@ -245,6 +247,8 @@ add(
 ## Expressions and references inside literals
 
 Anything Terraform has to evaluate — a function call, a conditional, `terraform.workspace` — is `.expression(...)`, written as a Terraform template. Use a raw string (`r'...'`) so Dart leaves `${` alone.
+
+A string built around a reference is an expression too. Take the getter's `.interpolation` in an ordinary Dart string: `.expression('User:${producer.email.interpolation}')`.
 
 A literal list or map holds plain values, so a reference inside one goes in as the getter's `.interpolation` (`${aws_iam_role.hello.arn}`), as the function's `environment` variables do in the fence under [the rules](#the-rules).
 

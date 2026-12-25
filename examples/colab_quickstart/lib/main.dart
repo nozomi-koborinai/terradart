@@ -151,16 +151,18 @@ final class ColabStack extends Stack {
               displayName: .literal('TerraDart hello notebook'),
               source: .gcsNotebookSource(
                 .new(
-                  uri: .literal(
+                  uri: .expression(
                     'gs://${bucket.name.interpolation}/${notebook.name.interpolation}',
                   ),
-                  generation: .literal(notebook.generation.interpolation),
+                  generation: .expression(notebook.generation.interpolation),
                 ),
               ),
               compute: .notebookRuntimeTemplateResourceName(
-                .literal(templateResourceName),
+                .expression(templateResourceName),
               ),
-              gcsOutputUri: .literal('gs://${bucket.name.interpolation}/out'),
+              gcsOutputUri: .expression(
+                'gs://${bucket.name.interpolation}/out',
+              ),
               identity: .serviceAccount(.of(runner)),
             ),
           ),

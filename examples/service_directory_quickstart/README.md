@@ -10,7 +10,7 @@ End-to-end terradart example for Service Directory. Provisions a `google_service
 
 ## Layout
 
-```
+```text
 examples/service_directory_quickstart/
 ├── lib/main.dart       # RegistryStack (namespace + service + endpoint + IAM + exports)
 ├── bin/infra.dart      # Synth: runStack → tf-out/

@@ -10,7 +10,7 @@ End-to-end terradart example for Resource Manager Tags. Provisions a project-sco
 
 ## Layout
 
-```
+```text
 examples/tags_quickstart/
 ├── lib/main.dart       # TagsStack (tag key + value + binding + IAM + exports)
 ├── bin/infra.dart      # Synth: runStack → tf-out/

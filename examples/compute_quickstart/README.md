@@ -14,7 +14,7 @@ Beyond the network basics described above, this stack provisions Compute Engine 
 
 ## Layout
 
-```
+```text
 examples/compute_quickstart/
 ├── lib/main.dart        # NetworkStack: VPC + load-balancer VIP
 ├── bin/infra.dart       # Synth entry: runStack → tf-out/

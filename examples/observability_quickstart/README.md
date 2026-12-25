@@ -10,7 +10,7 @@ End-to-end terradart example for Cloud Observability. Enables the Cloud Observab
 
 ## Layout
 
-```
+```text
 examples/observability_quickstart/
 ├── lib/main.dart       # ObservabilityStack (API enablement + trace scope + exports)
 ├── bin/infra.dart      # Synth: runStack → tf-out/

@@ -3,7 +3,7 @@ name: terradart
 description: Write TerraDart infrastructure code (Dart that synthesizes Terraform JSON). Use when a task mentions TerraDart, a Dart `Stack`, `terradart_google` / `terradart_aws` / `terradart_azure` / `terradart_cloudflare` / `terradart_appwrite` / `terradart_supabase` / `terradart_google_beta`, or translating Terraform (`.tf`) into Dart.
 metadata:
   terradart-version: "0.39.0"
-  terradart-sha256: "18fb673bc01c62d63c2316adc40b4cfe59a36254b8705821bab4f00440fdc532"
+  terradart-sha256: "ffeeb0c2d13c3941a3abc8b54943f992b888bc85b4592c0f1220580b43baa6a4"
 ---
 
 # TerraDart
@@ -90,6 +90,7 @@ Pick the form by where the value comes from. The argument's type tells you which
 | a Terraform variable | the handle `variable<T>()` returns |
 | a variable in an enum or `RefTo<R>` input | `.arg(handle)` |
 | a secret (a `Sensitive<T>` input) | a sensitive variable, never a literal |
+| a string with a reference inside | `.expression(...)` around the getter's `.interpolation` |
 | a reference inside a literal list or map | the getter's `.interpolation` |
 | anything else Terraform evaluates | `.expression(...)` |
 
@@ -137,7 +138,8 @@ add(
 add(
   AwsSsmParameter(
     'db_password',
-    name: .literal('/hello/db_password'),
+    // a string with a reference inside
+    name: .expression('/${role.name.interpolation}/db_password'),
     type: .securestring, // one of a fixed set
     keyId: .literal('alias/aws/ssm'), // a resource outside this Stack
     value: .value(dbPassword), // a secret

@@ -10,7 +10,7 @@ End-to-end terradart example for a private Cloud DNS managed zone. Provisions a 
 
 ## Layout
 
-```
+```text
 examples/dns_quickstart/
 ├── lib/main.dart        # InternalDnsStack: VPC + private zone
 ├── bin/infra.dart       # Synth entry

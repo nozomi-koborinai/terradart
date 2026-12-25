@@ -90,7 +90,7 @@ final class ComputeRolloutStack extends Stack {
           ),
         ],
         rolloutOperation: ComputeGlobalVmExtensionPolicyRolloutOperation(
-          rolloutInput: .new(plan: .name(.literal(planResourceName))),
+          rolloutInput: .new(plan: .name(.expression(planResourceName))),
         ),
         dependsOn: [apiCompute, plan],
       ),

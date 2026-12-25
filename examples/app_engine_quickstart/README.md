@@ -14,7 +14,7 @@ Stage `app.zip` in the deploy bucket and use a domain you can verify for the dom
 
 ## Layout
 
-```
+```text
 examples/app_engine_quickstart/
 ├── lib/main.dart       # AppEngineStack
 ├── bin/infra.dart      # Synth: runStack → tf-out/

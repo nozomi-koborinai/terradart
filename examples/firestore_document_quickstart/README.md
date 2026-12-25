@@ -20,7 +20,7 @@ Creates the project's `(default)` Firestore database. A project has only one, so
 
 ## Layout
 
-```
+```text
 examples/firestore_document_quickstart/
 ├── lib/main.dart        # FirestoreDocumentQuickstart stack
 ├── bin/infra.dart       # Synth entry

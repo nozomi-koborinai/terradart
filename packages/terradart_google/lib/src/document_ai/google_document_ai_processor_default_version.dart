@@ -39,7 +39,7 @@ const Set<String> _googleDocumentAiProcessorDefaultVersionSensitive =
 /// GoogleDocumentAiProcessorDefaultVersion(
 ///   'ocr_default',
 ///   processor: ocr.ref,
-///   version: TfArg.literal(
+///   version: TfArg.expression(
 ///     '${ocr.id.interpolation}/processorVersions/stable',
 ///   ),
 /// );

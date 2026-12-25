@@ -10,7 +10,7 @@ End-to-end terradart example for Network Security reusable lists. Enables the Ne
 
 ## Layout
 
-```
+```text
 examples/network_security_lists_quickstart/
 ├── lib/main.dart       # ListsStack (API enablement + address group + URL list)
 ├── bin/infra.dart      # Synth: runStack → tf-out/

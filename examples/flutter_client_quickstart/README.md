@@ -17,7 +17,7 @@ The define file carries non-sensitive outputs only. A sensitive output is left o
 
 ## Layout
 
-```
+```text
 examples/flutter_client_quickstart/
 ├── lib/env.dart            # Env.dev / Env.prod
 ├── lib/main.dart           # FlutterClientStack
