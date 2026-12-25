@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
+
 /// Sensitive field paths for `azurerm_mssql_virtual_machine_availability_group_listener`.
 const Set<String>
 _azurermMssqlVirtualMachineAvailabilityGroupListenerSensitive = <String>{};
@@ -121,7 +123,7 @@ final class MssqlVirtualMachineAvailabilityGroupListenerLoadBalancerConfiguratio
 
   final TfArg<List<String>> sqlVirtualMachineIds;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -129,7 +131,7 @@ final class MssqlVirtualMachineAvailabilityGroupListenerLoadBalancerConfiguratio
     'private_ip_address': privateIpAddress.toTfJson(),
     'probe_port': probePort.toTfJson(),
     'sql_virtual_machine_ids': sqlVirtualMachineIds.toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -147,13 +149,13 @@ final class MssqlVirtualMachineAvailabilityGroupListenerMultiSubnetIpConfigurati
 
   final TfArg<String> sqlVirtualMachineId;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   @internal
   Map<String, Object?> encode() => {
     'private_ip_address': privateIpAddress.toTfJson(),
     'sql_virtual_machine_id': sqlVirtualMachineId.toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
   };
 }
 

@@ -3,7 +3,11 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
+import '../network/azurerm_network_security_group.dart'
+    show AzurermNetworkSecurityGroup;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_linux_virtual_machine_scale_set`.
 const Set<String> _azurermLinuxVirtualMachineScaleSetSensitive = <String>{
@@ -741,7 +745,7 @@ final class LinuxVirtualMachineScaleSetNetworkInterface {
 
   final TfArg<String> name;
 
-  final TfArg<String>? networkSecurityGroupId;
+  final RefTo<AzurermNetworkSecurityGroup>? networkSecurityGroupId;
 
   final TfArg<bool>? primary;
 
@@ -755,7 +759,9 @@ final class LinuxVirtualMachineScaleSetNetworkInterface {
     'dns_servers': ?dnsServers?.toTfJson(),
     'ip_forwarding_enabled': ?ipForwardingEnabled?.toTfJson(),
     'name': name.toTfJson(),
-    'network_security_group_id': ?networkSecurityGroupId?.toTfJson(),
+    'network_security_group_id': ?networkSecurityGroupId
+        ?.encodeAs('id')
+        .toTfJson(),
     'primary': ?primary?.toTfJson(),
     'ip_configuration': [for (final e in ipConfiguration) e.encode()],
   };
@@ -844,7 +850,7 @@ final class LinuxVirtualMachineScaleSetIpConfiguration {
 
   final TfArg<bool>? primary;
 
-  final TfArg<String>? subnetId;
+  final RefTo<AzurermSubnet>? subnetId;
 
   final LinuxVirtualMachineScaleSetVersion? version;
 
@@ -861,7 +867,7 @@ final class LinuxVirtualMachineScaleSetIpConfiguration {
         ?.toTfJson(),
     'name': name.toTfJson(),
     'primary': ?primary?.toTfJson(),
-    'subnet_id': ?subnetId?.toTfJson(),
+    'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
     'version': ?version?.toTfJson(),
     if (publicIpAddress != null)
       'public_ip_address': [for (final e in publicIpAddress!) e.encode()],
@@ -1305,13 +1311,13 @@ final class LinuxVirtualMachineScaleSetSecret {
     required this.certificate,
   });
 
-  final TfArg<String> keyVaultId;
+  final RefTo<AzurermKeyVault> keyVaultId;
 
   final List<LinuxVirtualMachineScaleSetCertificate> certificate;
 
   @internal
   Map<String, Object?> encode() => {
-    'key_vault_id': keyVaultId.toTfJson(),
+    'key_vault_id': keyVaultId.encodeAs('id').toTfJson(),
     'certificate': [for (final e in certificate) e.encode()],
   };
 }

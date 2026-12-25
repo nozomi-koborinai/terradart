@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_servicebus_namespace`.
 const Set<String> _azurermServicebusNamespaceSensitive = <String>{
@@ -151,13 +152,13 @@ final class ServicebusNamespaceNetworkRules {
 
   final TfArg<bool>? ignoreMissingVnetServiceEndpoint;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   @internal
   Map<String, Object?> encode() => {
     'ignore_missing_vnet_service_endpoint': ?ignoreMissingVnetServiceEndpoint
         ?.toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
   };
 }
 

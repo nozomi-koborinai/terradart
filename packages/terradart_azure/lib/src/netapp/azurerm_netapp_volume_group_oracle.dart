@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_netapp_volume_group_oracle`.
 const Set<String> _azurermNetappVolumeGroupOracleSensitive = <String>{};
@@ -57,7 +58,7 @@ final class NetappVolumeGroupOracleVolume {
 
   final TfArg<num> storageQuotaInGb;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   final TfArg<Map<String, String>>? tags;
 
@@ -90,7 +91,7 @@ final class NetappVolumeGroupOracleVolume {
     'service_level': serviceLevel.toTfJson(),
     'snapshot_directory_visible': snapshotDirectoryVisible.toTfJson(),
     'storage_quota_in_gb': storageQuotaInGb.toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
     'tags': ?tags?.toTfJson(),
     'throughput_in_mibps': throughputInMibps.toTfJson(),
     'volume_path': volumePath.toTfJson(),

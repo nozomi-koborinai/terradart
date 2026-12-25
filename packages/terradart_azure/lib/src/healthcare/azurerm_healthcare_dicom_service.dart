@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+
 /// Sensitive field paths for `azurerm_healthcare_dicom_service`.
 const Set<String> _azurermHealthcareDicomServiceSensitive = <String>{};
 
@@ -66,12 +68,12 @@ final class HealthcareDicomServiceStorage {
 
   final TfArg<String> fileSystemName;
 
-  final TfArg<String> storageAccountId;
+  final RefTo<AzurermStorageAccount> storageAccountId;
 
   @internal
   Map<String, Object?> encode() => {
     'file_system_name': fileSystemName.toTfJson(),
-    'storage_account_id': storageAccountId.toTfJson(),
+    'storage_account_id': storageAccountId.encodeAs('id').toTfJson(),
   };
 }
 

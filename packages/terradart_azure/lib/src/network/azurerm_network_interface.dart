@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_network_interface`.
 const Set<String> _azurermNetworkInterfaceSensitive = <String>{};
@@ -80,7 +81,7 @@ final class NetworkInterfaceIpConfiguration {
 
   final TfArg<String>? publicIpAddressId;
 
-  final TfArg<String>? subnetId;
+  final RefTo<AzurermSubnet>? subnetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -92,7 +93,7 @@ final class NetworkInterfaceIpConfiguration {
     'private_ip_address_allocation': privateIpAddressAllocation.toTfJson(),
     'private_ip_address_version': ?privateIpAddressVersion?.toTfJson(),
     'public_ip_address_id': ?publicIpAddressId?.toTfJson(),
-    'subnet_id': ?subnetId?.toTfJson(),
+    'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
   };
 }
 

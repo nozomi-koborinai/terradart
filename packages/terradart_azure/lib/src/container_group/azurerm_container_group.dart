@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_container_group`.
 const Set<String> _azurermContainerGroupSensitive = <String>{
@@ -478,7 +479,7 @@ final class ContainerGroupVolume {
 
   final Sensitive<String>? storageAccountKey;
 
-  final TfArg<String>? storageAccountName;
+  final RefTo<AzurermStorageAccount>? storageAccountName;
 
   final ContainerGroupGitRepo? gitRepo;
 
@@ -491,7 +492,7 @@ final class ContainerGroupVolume {
     'secret': ?secret?.toTfJson(),
     'share_name': ?shareName?.toTfJson(),
     'storage_account_key': ?storageAccountKey?.toTfJson(),
-    'storage_account_name': ?storageAccountName?.toTfJson(),
+    'storage_account_name': ?storageAccountName?.encodeAs('name').toTfJson(),
     'git_repo': ?gitRepo?.encode(),
   };
 }

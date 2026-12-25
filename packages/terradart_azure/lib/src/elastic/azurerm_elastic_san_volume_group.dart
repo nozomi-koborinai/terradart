@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
+
 /// Sensitive field paths for `azurerm_elastic_san_volume_group`.
 const Set<String> _azurermElasticSanVolumeGroupSensitive = <String>{};
 
@@ -92,12 +94,12 @@ final class ElasticSanVolumeGroupNetworkRule {
 
   final ElasticSanVolumeGroupAction? action;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   @internal
   Map<String, Object?> encode() => {
     'action': ?action?.toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
   };
 }
 

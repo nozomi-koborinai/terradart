@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_application_gateway`.
 const Set<String> _azurermApplicationGatewaySensitive = <String>{
@@ -358,7 +359,7 @@ final class ApplicationGatewayFrontendIpConfiguration {
 
   final TfArg<String>? publicIpAddressId;
 
-  final TfArg<String>? subnetId;
+  final RefTo<AzurermSubnet>? subnetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -368,7 +369,7 @@ final class ApplicationGatewayFrontendIpConfiguration {
     'private_link_configuration_name': ?privateLinkConfigurationName
         ?.toTfJson(),
     'public_ip_address_id': ?publicIpAddressId?.toTfJson(),
-    'subnet_id': ?subnetId?.toTfJson(),
+    'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -428,12 +429,12 @@ final class ApplicationGatewayIpConfiguration {
 
   final TfArg<String> name;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   @internal
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -615,7 +616,7 @@ final class ApplicationGatewayPrivateLinkConfigurationIpConfiguration {
 
   final ApplicationGatewayPrivateIpAddressAllocation privateIpAddressAllocation;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   @internal
   Map<String, Object?> encode() => {
@@ -623,7 +624,7 @@ final class ApplicationGatewayPrivateLinkConfigurationIpConfiguration {
     'primary': primary.toTfJson(),
     'private_ip_address': ?privateIpAddress?.toTfJson(),
     'private_ip_address_allocation': privateIpAddressAllocation.toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
   };
 }
 

@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_batch_pool`.
 const Set<String> _azurermBatchPoolSensitive = <String>{
@@ -523,7 +524,7 @@ final class BatchPoolNetworkConfiguration {
 
   final TfArg<List<String>>? publicIps;
 
-  final TfArg<String>? subnetId;
+  final RefTo<AzurermSubnet>? subnetId;
 
   final List<BatchPoolEndpointConfiguration>? endpointConfiguration;
 
@@ -534,7 +535,7 @@ final class BatchPoolNetworkConfiguration {
     'public_address_provisioning_type': ?publicAddressProvisioningType
         ?.toTfJson(),
     'public_ips': ?publicIps?.toTfJson(),
-    'subnet_id': ?subnetId?.toTfJson(),
+    'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
     if (endpointConfiguration != null)
       'endpoint_configuration': [
         for (final e in endpointConfiguration!) e.encode(),

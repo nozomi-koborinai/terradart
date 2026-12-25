@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_dedicated_hardware_security_module`.
 const Set<String> _azurermDedicatedHardwareSecurityModuleSensitive = <String>{};
@@ -90,13 +91,13 @@ final class DedicatedHardwareSecurityModuleManagementNetworkProfile {
 
   final TfArg<List<String>> networkInterfacePrivateIpAddresses;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   @internal
   Map<String, Object?> encode() => {
     'network_interface_private_ip_addresses': networkInterfacePrivateIpAddresses
         .toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -111,13 +112,13 @@ final class DedicatedHardwareSecurityModuleNetworkProfile {
 
   final TfArg<List<String>> networkInterfacePrivateIpAddresses;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   @internal
   Map<String, Object?> encode() => {
     'network_interface_private_ip_addresses': networkInterfacePrivateIpAddresses
         .toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
   };
 }
 

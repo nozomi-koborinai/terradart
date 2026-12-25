@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
+
 /// Sensitive field paths for `azurerm_data_factory_integration_runtime_azure_ssis`.
 const Set<String> _azurermDataFactoryIntegrationRuntimeAzureSsisSensitive =
     <String>{
@@ -739,10 +741,12 @@ final class DataFactoryIntegrationRuntimeAzureSsisExpressVnetIntegration {
     required this.subnetId,
   });
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   @internal
-  Map<String, Object?> encode() => {'subnet_id': subnetId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `package_store` block of
@@ -848,7 +852,7 @@ sealed class DataFactoryIntegrationRuntimeAzureSsisNetwork {
 
   /// Sets `subnet_id`.
   const factory DataFactoryIntegrationRuntimeAzureSsisNetwork.subnetId(
-    TfArg<String> subnetId,
+    RefTo<AzurermSubnet> subnetId,
   ) = DataFactoryIntegrationRuntimeAzureSsisNetworkSubnetId;
 
   /// Sets `vnet_id`.
@@ -869,7 +873,7 @@ final class DataFactoryIntegrationRuntimeAzureSsisNetworkSubnetId
     extends DataFactoryIntegrationRuntimeAzureSsisNetwork {
   const DataFactoryIntegrationRuntimeAzureSsisNetworkSubnetId(this.subnetId);
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   @internal
   @override
@@ -877,7 +881,9 @@ final class DataFactoryIntegrationRuntimeAzureSsisNetworkSubnetId
 
   @internal
   @override
-  Map<String, Object?> encode() => {'subnet_id': subnetId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
+  };
 }
 
 /// The [DataFactoryIntegrationRuntimeAzureSsisNetwork.vnetId] choice: sets `vnet_id`.

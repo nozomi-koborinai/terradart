@@ -3,7 +3,10 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_network_security_group.dart'
+    show AzurermNetworkSecurityGroup;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_virtual_machine_scale_set`.
 const Set<String> _azurermVirtualMachineScaleSetSensitive = <String>{
@@ -202,7 +205,7 @@ final class VirtualMachineScaleSetNetworkProfile {
 
   final TfArg<String> name;
 
-  final TfArg<String>? networkSecurityGroupId;
+  final RefTo<AzurermNetworkSecurityGroup>? networkSecurityGroupId;
 
   final TfArg<bool> primary;
 
@@ -215,7 +218,9 @@ final class VirtualMachineScaleSetNetworkProfile {
     'accelerated_networking': ?acceleratedNetworking?.toTfJson(),
     'ip_forwarding': ?ipForwarding?.toTfJson(),
     'name': name.toTfJson(),
-    'network_security_group_id': ?networkSecurityGroupId?.toTfJson(),
+    'network_security_group_id': ?networkSecurityGroupId
+        ?.encodeAs('id')
+        .toTfJson(),
     'primary': primary.toTfJson(),
     'dns_settings': ?dnsSettings?.encode(),
     'ip_configuration': [for (final e in ipConfiguration) e.encode()],
@@ -261,7 +266,7 @@ final class VirtualMachineScaleSetIpConfiguration {
 
   final TfArg<bool> primary;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   final VirtualMachineScaleSetPublicIpAddressConfiguration?
   publicIpAddressConfiguration;
@@ -277,7 +282,7 @@ final class VirtualMachineScaleSetIpConfiguration {
         ?.toTfJson(),
     'name': name.toTfJson(),
     'primary': primary.toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
     'public_ip_address_configuration': ?publicIpAddressConfiguration?.encode(),
   };
 }

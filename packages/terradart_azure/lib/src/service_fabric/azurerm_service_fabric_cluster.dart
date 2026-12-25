@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_service_fabric_cluster`.
 const Set<String> _azurermServiceFabricClusterSensitive = <String>{};
@@ -432,7 +433,7 @@ final class ServiceFabricClusterDiagnosticsConfig {
 
   final TfArg<String> queueEndpoint;
 
-  final TfArg<String> storageAccountName;
+  final RefTo<AzurermStorageAccount> storageAccountName;
 
   final TfArg<String> tableEndpoint;
 
@@ -441,7 +442,7 @@ final class ServiceFabricClusterDiagnosticsConfig {
     'blob_endpoint': blobEndpoint.toTfJson(),
     'protected_account_key_name': protectedAccountKeyName.toTfJson(),
     'queue_endpoint': queueEndpoint.toTfJson(),
-    'storage_account_name': storageAccountName.toTfJson(),
+    'storage_account_name': storageAccountName.encodeAs('name').toTfJson(),
     'table_endpoint': tableEndpoint.toTfJson(),
   };
 }

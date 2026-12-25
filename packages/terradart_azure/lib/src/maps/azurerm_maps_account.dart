@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_maps_account`.
 const Set<String> _azurermMapsAccountSensitive = <String>{
@@ -46,13 +47,13 @@ final class MapsAccountCors {
 final class MapsAccountDataStore {
   const MapsAccountDataStore({this.storageAccountId, required this.uniqueName});
 
-  final TfArg<String>? storageAccountId;
+  final RefTo<AzurermStorageAccount>? storageAccountId;
 
   final TfArg<String> uniqueName;
 
   @internal
   Map<String, Object?> encode() => {
-    'storage_account_id': ?storageAccountId?.toTfJson(),
+    'storage_account_id': ?storageAccountId?.encodeAs('id').toTfJson(),
     'unique_name': uniqueName.toTfJson(),
   };
 }

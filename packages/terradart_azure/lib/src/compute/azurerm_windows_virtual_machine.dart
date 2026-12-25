@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_windows_virtual_machine`.
@@ -863,13 +864,13 @@ final class WindowsVirtualMachineSecret {
     required this.certificate,
   });
 
-  final TfArg<String> keyVaultId;
+  final RefTo<AzurermKeyVault> keyVaultId;
 
   final List<WindowsVirtualMachineCertificate> certificate;
 
   @internal
   Map<String, Object?> encode() => {
-    'key_vault_id': keyVaultId.toTfJson(),
+    'key_vault_id': keyVaultId.encodeAs('id').toTfJson(),
     'certificate': [for (final e in certificate) e.encode()],
   };
 }

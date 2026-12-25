@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
+
 /// Sensitive field paths for `azurerm_private_dns_resolver_inbound_endpoint`.
 const Set<String> _azurermPrivateDnsResolverInboundEndpointSensitive =
     <String>{};
@@ -22,13 +24,13 @@ final class PrivateDnsResolverInboundEndpointIpConfigurations {
   final PrivateDnsResolverInboundEndpointPrivateIpAllocationMethod?
   privateIpAllocationMethod;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   @internal
   Map<String, Object?> encode() => {
     'private_ip_address': ?privateIpAddress?.toTfJson(),
     'private_ip_allocation_method': ?privateIpAllocationMethod?.toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
   };
 }
 

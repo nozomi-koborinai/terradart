@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+
 /// Sensitive field paths for `azurerm_mssql_database`.
 const Set<String> _azurermMssqlDatabaseSensitive = <String>{
   'import.administrator_login_password',
@@ -634,7 +636,7 @@ final class MssqlDatabaseImport {
 
   final MssqlDatabaseAuthenticationType authenticationType;
 
-  final TfArg<String>? storageAccountId;
+  final RefTo<AzurermStorageAccount>? storageAccountId;
 
   final Sensitive<String> storageKey;
 
@@ -647,7 +649,7 @@ final class MssqlDatabaseImport {
     'administrator_login': administratorLogin.toTfJson(),
     'administrator_login_password': administratorLoginPassword.toTfJson(),
     'authentication_type': authenticationType.toTfJson(),
-    'storage_account_id': ?storageAccountId?.toTfJson(),
+    'storage_account_id': ?storageAccountId?.encodeAs('id').toTfJson(),
     'storage_key': storageKey.toTfJson(),
     'storage_key_type': storageKeyType.toTfJson(),
     'storage_uri': storageUri.toTfJson(),

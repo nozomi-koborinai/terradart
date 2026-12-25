@@ -41,14 +41,14 @@ final class AiFoundryEncryption {
 
   final TfArg<String> keyId;
 
-  final TfArg<String> keyVaultId;
+  final RefTo<AzurermKeyVault> keyVaultId;
 
   final TfArg<String>? userAssignedIdentityId;
 
   @internal
   Map<String, Object?> encode() => {
     'key_id': keyId.toTfJson(),
-    'key_vault_id': keyVaultId.toTfJson(),
+    'key_vault_id': keyVaultId.encodeAs('id').toTfJson(),
     'user_assigned_identity_id': ?userAssignedIdentityId?.toTfJson(),
   };
 }

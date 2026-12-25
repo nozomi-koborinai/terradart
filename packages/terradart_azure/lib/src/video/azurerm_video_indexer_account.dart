@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
 
 /// Sensitive field paths for `azurerm_video_indexer_account`.
 const Set<String> _azurermVideoIndexerAccountSensitive = <String>{};
@@ -57,13 +58,13 @@ final class VideoIndexerAccountStorage {
     this.userAssignedIdentityId,
   });
 
-  final TfArg<String> storageAccountId;
+  final RefTo<AzurermStorageAccount> storageAccountId;
 
   final TfArg<String>? userAssignedIdentityId;
 
   @internal
   Map<String, Object?> encode() => {
-    'storage_account_id': storageAccountId.toTfJson(),
+    'storage_account_id': storageAccountId.encodeAs('id').toTfJson(),
     'user_assigned_identity_id': ?userAssignedIdentityId?.toTfJson(),
   };
 }

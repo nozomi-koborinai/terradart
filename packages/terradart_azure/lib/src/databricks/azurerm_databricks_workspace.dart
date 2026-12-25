@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../network/azurerm_virtual_network.dart' show AzurermVirtualNetwork;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 
 /// Sensitive field paths for `azurerm_databricks_workspace`.
@@ -93,7 +94,7 @@ final class DatabricksWorkspaceCustomParameters {
 
   final TfArg<String>? storageAccountSkuName;
 
-  final TfArg<String>? virtualNetworkId;
+  final RefTo<AzurermVirtualNetwork>? virtualNetworkId;
 
   final TfArg<String>? vnetAddressPrefix;
 
@@ -111,7 +112,7 @@ final class DatabricksWorkspaceCustomParameters {
         ?publicSubnetNetworkSecurityGroupAssociationId?.toTfJson(),
     'storage_account_name': ?storageAccountName?.toTfJson(),
     'storage_account_sku_name': ?storageAccountSkuName?.toTfJson(),
-    'virtual_network_id': ?virtualNetworkId?.toTfJson(),
+    'virtual_network_id': ?virtualNetworkId?.encodeAs('id').toTfJson(),
     'vnet_address_prefix': ?vnetAddressPrefix?.toTfJson(),
   };
 }

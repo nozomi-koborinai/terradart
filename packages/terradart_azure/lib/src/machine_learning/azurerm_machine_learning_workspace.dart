@@ -6,6 +6,7 @@ import 'package:terradart_core/terradart_core.dart';
 import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
 import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_machine_learning_workspace`.
 const Set<String> _azurermMachineLearningWorkspaceSensitive = <String>{};
@@ -83,14 +84,14 @@ final class MachineLearningWorkspaceEncryption {
 
   final TfArg<String> keyId;
 
-  final TfArg<String> keyVaultId;
+  final RefTo<AzurermKeyVault> keyVaultId;
 
   final TfArg<String>? userAssignedIdentityId;
 
   @internal
   Map<String, Object?> encode() => {
     'key_id': keyId.toTfJson(),
-    'key_vault_id': keyVaultId.toTfJson(),
+    'key_vault_id': keyVaultId.encodeAs('id').toTfJson(),
     'user_assigned_identity_id': ?userAssignedIdentityId?.toTfJson(),
   };
 }
@@ -198,12 +199,12 @@ final class MachineLearningWorkspaceServerlessCompute {
 
   final TfArg<bool>? publicIpEnabled;
 
-  final TfArg<String>? subnetId;
+  final RefTo<AzurermSubnet>? subnetId;
 
   @internal
   Map<String, Object?> encode() => {
     'public_ip_enabled': ?publicIpEnabled?.toTfJson(),
-    'subnet_id': ?subnetId?.toTfJson(),
+    'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
   };
 }
 

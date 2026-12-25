@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_cognitive_account`.
 const Set<String> _azurermCognitiveAccountSensitive = <String>{
@@ -312,13 +314,13 @@ final class CognitiveAccountVirtualNetworkRules {
 
   final TfArg<bool>? ignoreMissingVnetServiceEndpoint;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   @internal
   Map<String, Object?> encode() => {
     'ignore_missing_vnet_service_endpoint': ?ignoreMissingVnetServiceEndpoint
         ?.toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -333,12 +335,12 @@ final class CognitiveAccountNetworkInjection {
 
   final CognitiveAccountScenario scenario;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   @internal
   Map<String, Object?> encode() => {
     'scenario': scenario.toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -366,12 +368,12 @@ final class CognitiveAccountStorage {
 
   final TfArg<String>? identityClientId;
 
-  final TfArg<String> storageAccountId;
+  final RefTo<AzurermStorageAccount> storageAccountId;
 
   @internal
   Map<String, Object?> encode() => {
     'identity_client_id': ?identityClientId?.toTfJson(),
-    'storage_account_id': storageAccountId.toTfJson(),
+    'storage_account_id': storageAccountId.encodeAs('id').toTfJson(),
   };
 }
 

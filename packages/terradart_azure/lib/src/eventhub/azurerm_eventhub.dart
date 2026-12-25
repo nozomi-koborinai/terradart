@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../storage/azurerm_storage_account.dart' show AzurermStorageAccount;
+
 /// Sensitive field paths for `azurerm_eventhub`.
 const Set<String> _azurermEventhubSensitive = <String>{};
 
@@ -166,7 +168,7 @@ final class EventhubDestination {
 
   final EventhubDestinationName name;
 
-  final TfArg<String> storageAccountId;
+  final RefTo<AzurermStorageAccount> storageAccountId;
 
   final TfArg<String>? storageAuthenticationId;
 
@@ -177,7 +179,7 @@ final class EventhubDestination {
     'archive_name_format': archiveNameFormat.toTfJson(),
     'blob_container_name': blobContainerName.toTfJson(),
     'name': name.toTfJson(),
-    'storage_account_id': storageAccountId.toTfJson(),
+    'storage_account_id': storageAccountId.encodeAs('id').toTfJson(),
     'storage_authentication_id': ?storageAuthenticationId?.toTfJson(),
     'storage_authentication_type': ?storageAuthenticationType?.toTfJson(),
   };

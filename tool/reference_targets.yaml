@@ -62,9 +62,11 @@
 #
 # wrap fails on an entry the schema no longer supports: a rule that matches
 # no input, an `attributes` or `exclude` entry the rule does not match, an
-# attribute the target (or its data source) does not export, or an input two
-# rules match. Enum-typed inputs and inputs an override types by hand stay
-# as they are; a member of a sealed group is typed inside its variant.
+# attribute the target (or its data source) does not export, an input two
+# rules match, or a pattern that asks for a literal backslash (`\\.` in single
+# quotes, where `\.` is the dot). Enum-typed inputs and inputs an override
+# types by hand stay as they are; a member of a sealed group is typed inside
+# its variant.
 # Sensitive inputs stay `Sensitive<String>` and match no rule: a `RefTo`
 # takes the `.literal` synth rejects at a sensitive path.
 # wrap also fails on a matched input that stays a string
@@ -826,22 +828,32 @@ hashicorp/google-beta:
 hashicorp/azurerm:
   - target: azurerm_resource_group
     attribute: name
-    slots: '(^|\\.)resource_group_name$'
+    slots: '(^|\.)resource_group_name$'
   - target: azurerm_subnet
     attribute: id
-    slots: '(^|\\.)subnet_id$'
+    slots: '(^|\.)subnet_id$'
+    exclude:
+      # A Stack HCI logical network.
+      - azurerm_stack_hci_network_interface.ip_configuration.subnet_id
   - target: azurerm_virtual_network
     attribute: id
-    slots: '(^|\\.)virtual_network_id$'
+    slots: '(^|\.)virtual_network_id$'
+    exclude:
+      # A System Center Virtual Machine Manager virtual network.
+      - azurerm_system_center_virtual_machine_manager_virtual_machine_instance.network_interface.virtual_network_id
   - target: azurerm_network_security_group
     attribute: id
-    slots: '(^|\\.)network_security_group_id$'
+    slots: '(^|\.)network_security_group_id$'
   - target: azurerm_key_vault
     attribute: id
-    slots: '(^|\\.)key_vault_id$'
+    slots: '(^|\.)key_vault_id$'
   - target: azurerm_storage_account
     attribute: name
-    slots: '(^|\\.)storage_account_name$'
+    slots: '(^|\.)storage_account_name$'
+    exclude:
+      # The name of an account the service creates.
+      - azurerm_databricks_workspace.custom_parameters.storage_account_name
+      - azurerm_workloads_sap_three_tier_virtual_instance.three_tier_configuration.transport_create_and_mount.storage_account_name
   - target: azurerm_storage_account
     attribute: id
-    slots: '(^|\\.)storage_account_id$'
+    slots: '(^|\.)storage_account_id$'

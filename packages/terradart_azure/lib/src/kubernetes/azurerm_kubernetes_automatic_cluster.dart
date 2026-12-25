@@ -3,7 +3,9 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../key_vault/azurerm_key_vault.dart' show AzurermKeyVault;
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_kubernetes_automatic_cluster`.
 const Set<String> _azurermKubernetesAutomaticClusterSensitive = <String>{
@@ -22,12 +24,12 @@ final class KubernetesAutomaticClusterApiServerAccess {
 
   final TfArg<List<String>>? authorizedIpRanges;
 
-  final TfArg<String>? subnetId;
+  final RefTo<AzurermSubnet>? subnetId;
 
   @internal
   Map<String, Object?> encode() => {
     'authorized_ip_ranges': ?authorizedIpRanges?.toTfJson(),
-    'subnet_id': ?subnetId?.toTfJson(),
+    'subnet_id': ?subnetId?.encodeAs('id').toTfJson(),
   };
 }
 
@@ -171,7 +173,7 @@ final class KubernetesAutomaticClusterCertificateAuthority {
 
   final TfArg<String> keyObjectName;
 
-  final TfArg<String> keyVaultId;
+  final RefTo<AzurermKeyVault> keyVaultId;
 
   final TfArg<String> rootCertificateObjectName;
 
@@ -180,7 +182,7 @@ final class KubernetesAutomaticClusterCertificateAuthority {
     'certificate_chain_object_name': certificateChainObjectName.toTfJson(),
     'certificate_object_name': certificateObjectName.toTfJson(),
     'key_object_name': keyObjectName.toTfJson(),
-    'key_vault_id': keyVaultId.toTfJson(),
+    'key_vault_id': keyVaultId.encodeAs('id').toTfJson(),
     'root_certificate_object_name': rootCertificateObjectName.toTfJson(),
   };
 }

@@ -3,6 +3,8 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+
 /// Sensitive field paths for `azurerm_data_share_dataset_blob_storage`.
 const Set<String> _azurermDataShareDatasetBlobStorageSensitive = <String>{};
 
@@ -89,14 +91,14 @@ final class DataShareDatasetBlobStorageAccount {
 
   final TfArg<String> name;
 
-  final TfArg<String> resourceGroupName;
+  final RefTo<AzurermResourceGroup> resourceGroupName;
 
   final TfArg<String> subscriptionId;
 
   @internal
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
-    'resource_group_name': resourceGroupName.toTfJson(),
+    'resource_group_name': resourceGroupName.encodeAs('name').toTfJson(),
     'subscription_id': subscriptionId.toTfJson(),
   };
 }

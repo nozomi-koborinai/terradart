@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../subnet/azurerm_subnet.dart' show AzurermSubnet;
 
 /// Sensitive field paths for `azurerm_nginx_deployment`.
 const Set<String> _azurermNginxDeploymentSensitive = <String>{};
@@ -222,13 +223,13 @@ final class NginxDeploymentFrontendPrivate {
 
   final TfArg<String> ipAddress;
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   @internal
   Map<String, Object?> encode() => {
     'allocation_method': allocationMethod.toTfJson(),
     'ip_address': ipAddress.toTfJson(),
-    'subnet_id': subnetId.toTfJson(),
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -286,10 +287,12 @@ final class NginxDeploymentIdentity {
 final class NginxDeploymentNetworkInterface {
   const NginxDeploymentNetworkInterface({required this.subnetId});
 
-  final TfArg<String> subnetId;
+  final RefTo<AzurermSubnet> subnetId;
 
   @internal
-  Map<String, Object?> encode() => {'subnet_id': subnetId.toTfJson()};
+  Map<String, Object?> encode() => {
+    'subnet_id': subnetId.encodeAs('id').toTfJson(),
+  };
 }
 
 /// Typed helper for the `web_application_firewall` block of
