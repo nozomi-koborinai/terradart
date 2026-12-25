@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 import 'package:terradart_codegen/src/cli/lint_override_command.dart';
+import 'package:terradart_codegen/src/codegen/dropped_inputs.dart';
 import 'package:terradart_codegen/src/codegen/provider_enums.dart';
 import 'package:terradart_codegen/src/codegen/sealed_name_debt.dart';
 import 'package:terradart_codegen/src/codegen/wrapper_overrides/_registry.dart';
@@ -12,6 +13,7 @@ import 'package:yaml/yaml.dart';
 
 import 'fetch_discovery_enums.dart' show staleDiscovery;
 import 'migrate_fixture_pins.dart';
+import 'record_dropped_inputs.dart';
 import 'refresh_migrating_cells.dart';
 import 'retire_removed_overrides.dart';
 import 'self_heal_overrides.dart';
@@ -162,6 +164,8 @@ enum WrapGate {
         'lint-override',
         '--dir',
         rel(lane.overridesRoot),
+        '--source',
+        rel(lane.schemaDir),
         '--mm-dir',
         rel(p.join(lane.schemaDir, 'mm')),
         '--generated',
@@ -412,6 +416,12 @@ List<String> ledgerOwnershipFailures(List<WrapLane> lanes, String repoRoot) {
     ...unownedLedgerEntries({
       for (final file in lintDebtLedgerFileNames)
         'tool/$file': loadLintDebtLedger(p.join(toolDir, file)).keys,
+      droppedInputDebtPath: {
+        for (final key in loadLintDebtLedger(
+          p.join(repoRoot, droppedInputDebtPath),
+        ).keys)
+          splitDroppedInputKey(key).type,
+      },
       if (sealedDebt.existsSync())
         sealedNameDebtPath: parseSealedNameDebt(
           sealedDebt.readAsStringSync(),
@@ -753,6 +763,12 @@ Future<void> main(List<String> args) async {
           final version = File(
             p.join(repoRoot, lane.schemaDir, 'provider_version.txt'),
           ).readAsStringSync().trim();
+          final dropped = recordDroppedInputs(lane, allLanes, repoRoot);
+          if (dropped.isNotEmpty) {
+            print(
+              '>> record dropped inputs (${lane.name}): ${dropped.join(', ')}',
+            );
+          }
           final moved = repinLaneFixtures(
             repoRoot,
             source: lane.source,

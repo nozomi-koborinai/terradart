@@ -1,11 +1,13 @@
 import 'dart:io';
 
+import 'package:terradart_codegen/src/codegen/dropped_inputs.dart';
 import 'package:terradart_codegen/src/codegen/sealed_name_debt.dart';
 import 'package:yaml/yaml.dart';
 
 import 'bump_new_factories.dart'
     show awaitingExampleToken, curationBacklogPath, exampleDebtPath;
 import 'migrating_cells.dart' show publishedVersions;
+import 'record_dropped_inputs.dart' show droppedInputDebtPath;
 import 'wrap_lanes.dart' show sealedNameDebtPath;
 
 const publishWorkflowPath = '.github/workflows/publish.yml';
@@ -26,13 +28,19 @@ List<String> sealedNameEntries(String source) => [
     for (final key in groups.keys) '$type [$key]',
 ]..sort();
 
-Map<String, String> awaitingExampleLines(String source) => {
+Map<String, String> awaitingExampleLines(String source) =>
+    _linesWith(awaitingExampleToken, source);
+
+Map<String, String> awaitingDecisionLines(String source) =>
+    _linesWith(droppedInputDebtPrefix, source);
+
+Map<String, String> _linesWith(String token, String source) => {
   for (final raw in source.split('\n'))
     if (raw.trim() case final line
         when line.isNotEmpty &&
             !line.startsWith('#') &&
             line.indexOf(':') > 0 &&
-            line.contains(awaitingExampleToken))
+            line.contains(token))
       line.substring(0, line.indexOf(':')).trim(): line
           .substring(line.indexOf(':') + 1)
           .trim(),
@@ -75,6 +83,8 @@ class ReleaseLedgerReport {
     required this.newAwaiting,
     required this.backlog,
     required this.newBacklog,
+    required this.dropped,
+    required this.newDropped,
     required this.unpublished,
   });
 
@@ -85,6 +95,8 @@ class ReleaseLedgerReport {
     required String curationBacklog,
     String? previousExampleDebt,
     String? previousCurationBacklog,
+    String droppedInputDebt = '',
+    String? previousDroppedInputDebt,
     List<String> unpublished = const [],
   }) {
     final awaiting = awaitingExampleLines(exampleDebt);
@@ -95,6 +107,10 @@ class ReleaseLedgerReport {
     final oldBacklog = previousCurationBacklog == null
         ? const <String, String>{}
         : backlogEntries(previousCurationBacklog);
+    final dropped = awaitingDecisionLines(droppedInputDebt);
+    final oldDropped = previousDroppedInputDebt == null
+        ? null
+        : awaitingDecisionLines(previousDroppedInputDebt);
     return ReleaseLedgerReport(
       since: since,
       sealed: sealedNameEntries(sealedNameDebt),
@@ -108,6 +124,13 @@ class ReleaseLedgerReport {
         for (final k in backlog.keys)
           if (!oldBacklog.containsKey(k)) k,
       ],
+      dropped: dropped,
+      newDropped: oldDropped == null
+          ? null
+          : [
+              for (final k in dropped.keys)
+                if (!oldDropped.containsKey(k)) k,
+            ],
       unpublished: unpublished,
     );
   }
@@ -118,6 +141,11 @@ class ReleaseLedgerReport {
   final List<String> newAwaiting;
   final Map<String, String> backlog;
   final List<String> newBacklog;
+  final Map<String, String> dropped;
+
+  /// Null when [since] has no ledger to compare with, so that the release
+  /// after the ledger was added does not list every input as new.
+  final List<String>? newDropped;
 
   /// Packages [publishWorkflowPath] ships that pub.dev has no version of.
   final List<String> unpublished;
@@ -158,11 +186,19 @@ class ReleaseLedgerReport {
       separator: ': ',
     );
     _section(buf, '`$curationBacklogPath` entries', backlog, newBacklog);
+    _section(
+      buf,
+      '`$droppedInputDebtPath` `$droppedInputDebtPrefix` lines',
+      dropped,
+      newDropped,
+      separator: ': ',
+    );
     buf
       ..writeln()
       ..writeln(
-        'Pay the example and backlog entries down before tagging, or accept '
-        'them by keeping this report in the release PR body.',
+        'Pay the example, backlog and dropped-input entries down before '
+        'tagging, or accept them by keeping this report in the release PR '
+        'body.',
       );
     return buf.toString();
   }
@@ -171,9 +207,13 @@ class ReleaseLedgerReport {
     StringBuffer buf,
     String title,
     Map<String, String> all,
-    List<String> added, {
+    List<String>? added, {
     String separator = ' ',
   }) {
+    if (added == null) {
+      buf.writeln('- $title: ${all.length} (no ledger at ${since ?? 'start'})');
+      return;
+    }
     buf.writeln(
       '- $title: ${all.length} (${added.length} new since '
       '${since ?? 'the start'})${added.isEmpty ? '' : ':'}',
@@ -239,6 +279,8 @@ Future<void> main(List<String> args) async {
     curationBacklog: File(curationBacklogPath).readAsStringSync(),
     previousExampleDebt: showAt(since, exampleDebtPath),
     previousCurationBacklog: showAt(since, curationBacklogPath),
+    droppedInputDebt: File(droppedInputDebtPath).readAsStringSync(),
+    previousDroppedInputDebt: showAt(since, droppedInputDebtPath),
     unpublished: [
       for (final MapEntry(key: package, value: versions) in published.entries)
         if (versions.isEmpty) package,

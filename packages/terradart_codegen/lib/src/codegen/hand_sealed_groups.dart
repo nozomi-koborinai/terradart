@@ -48,6 +48,32 @@ List<HandSealedGroup> handSealedGroups(WrapperOverride override) {
   return out;
 }
 
+/// The top-level Terraform inputs the custom slots of [override] write.
+Set<String> customSlotInputs(WrapperOverride override) {
+  final extraction = const HelperClassExtractor().extract(
+    override.prelude ?? '',
+  );
+  final out = <String>{};
+  for (final slot in (override.customSlots ?? const {}).values) {
+    final parsed = parseCustomSlot(slot);
+    if (parsed.tfKey case final key?) out.add(key);
+    if (!parsed.merged) continue;
+    final variants = extraction.variantsOf(
+      _elementName(parsed.typeSource) ?? '',
+    );
+    if (variants == null) continue;
+    out.addAll(variants.keys);
+    // A spread variant writes its fields at the top level, not in a block.
+    if (!parsed.spread) continue;
+    for (final name in variants.values) {
+      for (final field in extraction.helpers[name]!.fields) {
+        if (field.tfKey case final key?) out.add(key);
+      }
+    }
+  }
+  return out;
+}
+
 bool coversGroup(
   List<HandSealedGroup> sealed,
   String path,
