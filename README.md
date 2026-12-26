@@ -242,7 +242,7 @@ Future<void> main(List<String> args) =>
 ### Writing arguments
 
 <details>
-<summary>Quick reference table and annotated example (full guide: <a href="https://terradart.dev/docs/arguments/">Writing arguments</a>)</summary>
+<summary>Quick reference table and annotated example</summary>
 
 <!-- argument-rules:start -->
 Pick the form by where the value comes from. The argument's type tells you which forms it takes, and a dot shorthand (`.literal`, `.new`, `.providedAl2023`) names the constructor of that type.
