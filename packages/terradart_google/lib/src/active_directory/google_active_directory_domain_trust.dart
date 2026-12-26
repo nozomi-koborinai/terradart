@@ -2,6 +2,9 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../active_directory/google_active_directory_domain.dart'
+    show GoogleActiveDirectoryDomain;
+
 /// Sensitive field paths for `google_active_directory_domain_trust`.
 const Set<String> _googleActiveDirectoryDomainTrustSensitive = <String>{
   'trust_handshake_secret',
@@ -67,7 +70,7 @@ final class GoogleActiveDirectoryDomainTrust extends Resource {
   GoogleActiveDirectoryDomainTrust(
     super.localName, {
     TfArg<String>? deletionPolicy,
-    required TfArg<String> domain,
+    required RefTo<GoogleActiveDirectoryDomain> domain,
     TfArg<String>? project,
     TfArg<bool>? selectiveAuthentication,
     required TfArg<List<String>> targetDnsIpAddresses,
@@ -83,7 +86,7 @@ final class GoogleActiveDirectoryDomainTrust extends Resource {
          terraformType: tfType,
          argMap: {
            'deletion_policy': ?deletionPolicy,
-           'domain': domain,
+           'domain': domain.encodeAs('domain_name'),
            'project': ?project,
            'selective_authentication': ?selectiveAuthentication,
            'target_dns_ip_addresses': targetDnsIpAddresses,

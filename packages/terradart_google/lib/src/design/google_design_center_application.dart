@@ -3,6 +3,7 @@
 import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
+import '../design/google_design_center_space.dart' show GoogleDesignCenterSpace;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 
 /// Sensitive field paths for `google_design_center_application`.
@@ -488,7 +489,7 @@ final class GoogleDesignCenterApplication extends Resource {
     required TfArg<String> location,
     TfArg<String>? project,
     RefTo<GoogleServiceAccount>? serviceAccount,
-    required TfArg<String> space,
+    required RefTo<GoogleDesignCenterSpace> space,
     List<DesignCenterApplicationAppParameters>? appParameters,
     DesignCenterApplicationAttributes? attributes,
     List<DesignCenterApplicationComponentParameters>? componentParameters,
@@ -515,7 +516,7 @@ final class GoogleDesignCenterApplication extends Resource {
            'location': location,
            'project': ?project,
            'service_account': ?serviceAccount?.encodeAs('email'),
-           'space': space,
+           'space': space.encodeAs('space_id'),
            if (appParameters != null)
              'app_parameters': TfArg.literal([
                for (final e in appParameters) e.encode(),
