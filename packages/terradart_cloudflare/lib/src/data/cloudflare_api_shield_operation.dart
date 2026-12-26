@@ -17,6 +17,8 @@ extension type const DataApiShieldOperationFeature._(TfArg<String> _)
   DataApiShieldOperationFeature.expression(String template)
     : this._(TfArg.expression(template));
   const DataApiShieldOperationFeature.arg(TfArg<String> arg) : this._(arg);
+  DataApiShieldOperationFeature.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const thresholds = DataApiShieldOperationFeature._(
     TfArgLiteral('thresholds'),
@@ -128,7 +130,7 @@ final class DataApiShieldOperationFilter {
 
   final TfArg<String>? endpoint;
 
-  final EnumList<DataApiShieldOperationFilterFeature>? feature;
+  final List<DataApiShieldOperationFilterFeature>? feature;
 
   final TfArg<List<String>>? host;
 
@@ -171,6 +173,8 @@ extension type const DataApiShieldOperationFilterFeature._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DataApiShieldOperationFilterFeature.arg(TfArg<String> arg)
     : this._(arg);
+  DataApiShieldOperationFilterFeature.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const thresholds = DataApiShieldOperationFilterFeature._(
     TfArgLiteral('thresholds'),
@@ -228,7 +232,7 @@ extension type const DataApiShieldOperationOrder._(TfArg<String> _)
 final class DataCloudflareApiShieldOperation extends Data {
   DataCloudflareApiShieldOperation(
     super.localName, {
-    EnumList<DataApiShieldOperationFeature>? feature,
+    List<DataApiShieldOperationFeature>? feature,
     required DataApiShieldOperationLookup lookup,
     TfArg<bool>? withSchemas,
     RefTo<CloudflareZone>? zoneId,
@@ -238,7 +242,7 @@ final class DataCloudflareApiShieldOperation extends Data {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'feature': ?feature,
+           'feature': ?feature?.encode(),
            ...lookup.argMap,
            'with_schemas': ?withSchemas,
            'zone_id': ?zoneId?.encodeAs('id'),

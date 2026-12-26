@@ -21,6 +21,8 @@ extension type const DataZeroTrustTunnelCloudflaredRoutesTunTypes._(
     : this._(TfArg.expression(template));
   const DataZeroTrustTunnelCloudflaredRoutesTunTypes.arg(TfArg<String> arg)
     : this._(arg);
+  DataZeroTrustTunnelCloudflaredRoutesTunTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const cfdTunnel = DataZeroTrustTunnelCloudflaredRoutesTunTypes._(
     TfArgLiteral('cfd_tunnel'),
@@ -72,7 +74,7 @@ final class DataCloudflareZeroTrustTunnelCloudflaredRoutes extends Data {
     TfArg<String>? networkSubset,
     TfArg<String>? networkSuperset,
     TfArg<String>? routeId,
-    EnumList<DataZeroTrustTunnelCloudflaredRoutesTunTypes>? tunTypes,
+    List<DataZeroTrustTunnelCloudflaredRoutesTunTypes>? tunTypes,
     TfArg<String>? tunnelId,
     RefTo<CloudflareZeroTrustTunnelCloudflaredVirtualNetwork>? virtualNetworkId,
     super.dependsOn,
@@ -89,7 +91,7 @@ final class DataCloudflareZeroTrustTunnelCloudflaredRoutes extends Data {
            'network_subset': ?networkSubset,
            'network_superset': ?networkSuperset,
            'route_id': ?routeId,
-           'tun_types': ?tunTypes,
+           'tun_types': ?tunTypes?.encode(),
            'tunnel_id': ?tunnelId,
            'virtual_network_id': ?virtualNetworkId?.encodeAs('id'),
          },

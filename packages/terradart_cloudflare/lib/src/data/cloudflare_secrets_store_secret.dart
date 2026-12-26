@@ -96,7 +96,7 @@ final class DataSecretsStoreSecretFilter {
 
   final DataSecretsStoreSecretOrder? order;
 
-  final EnumList<DataSecretsStoreSecretFilterScopes>? scopes;
+  final List<DataSecretsStoreSecretFilterScopes>? scopes;
 
   final TfArg<String>? search;
 
@@ -158,6 +158,8 @@ extension type const DataSecretsStoreSecretFilterScopes._(TfArg<String> _)
   DataSecretsStoreSecretFilterScopes.expression(String template)
     : this._(TfArg.expression(template));
   const DataSecretsStoreSecretFilterScopes.arg(TfArg<String> arg) : this._(arg);
+  DataSecretsStoreSecretFilterScopes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const workers = DataSecretsStoreSecretFilterScopes._(
     TfArgLiteral('workers'),

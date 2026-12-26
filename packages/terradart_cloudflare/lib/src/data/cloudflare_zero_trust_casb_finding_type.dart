@@ -108,17 +108,17 @@ final class DataZeroTrustCasbFindingTypeFilter {
 
   final DataZeroTrustCasbFindingTypeOrder? order;
 
-  final EnumList<DataZeroTrustCasbFindingTypeOrigins>? origins;
+  final List<DataZeroTrustCasbFindingTypeOrigins>? origins;
 
   final TfArg<bool>? quarantined;
 
   final TfArg<String>? search;
 
-  final EnumList<DataZeroTrustCasbFindingTypeSeverities>? severities;
+  final List<DataZeroTrustCasbFindingTypeSeverities>? severities;
 
-  final EnumList<DataZeroTrustCasbFindingTypeTypes>? types;
+  final List<DataZeroTrustCasbFindingTypeTypes>? types;
 
-  final EnumList<DataZeroTrustCasbFindingTypeVendors>? vendors;
+  final List<DataZeroTrustCasbFindingTypeVendors>? vendors;
 
   @internal
   Map<String, Object?> encode() => {
@@ -206,6 +206,8 @@ extension type const DataZeroTrustCasbFindingTypeOrigins._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DataZeroTrustCasbFindingTypeOrigins.arg(TfArg<String> arg)
     : this._(arg);
+  DataZeroTrustCasbFindingTypeOrigins.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const custom = DataZeroTrustCasbFindingTypeOrigins._(
     TfArgLiteral('custom'),
@@ -229,6 +231,8 @@ extension type const DataZeroTrustCasbFindingTypeSeverities._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DataZeroTrustCasbFindingTypeSeverities.arg(TfArg<String> arg)
     : this._(arg);
+  DataZeroTrustCasbFindingTypeSeverities.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const critical = DataZeroTrustCasbFindingTypeSeverities._(
     TfArgLiteral('critical'),
@@ -259,6 +263,8 @@ extension type const DataZeroTrustCasbFindingTypeTypes._(TfArg<String> _)
   DataZeroTrustCasbFindingTypeTypes.expression(String template)
     : this._(TfArg.expression(template));
   const DataZeroTrustCasbFindingTypeTypes.arg(TfArg<String> arg) : this._(arg);
+  DataZeroTrustCasbFindingTypeTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const content = DataZeroTrustCasbFindingTypeTypes._(
     TfArgLiteral('Content'),
@@ -282,6 +288,8 @@ extension type const DataZeroTrustCasbFindingTypeVendors._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DataZeroTrustCasbFindingTypeVendors.arg(TfArg<String> arg)
     : this._(arg);
+  DataZeroTrustCasbFindingTypeVendors.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const anthropic = DataZeroTrustCasbFindingTypeVendors._(
     TfArgLiteral('ANTHROPIC'),

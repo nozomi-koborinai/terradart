@@ -114,7 +114,7 @@ final class DataShareFilter {
 
   final DataShareOrder? order;
 
-  final EnumList<DataShareResourceTypes>? resourceTypes;
+  final List<DataShareResourceTypes>? resourceTypes;
 
   final DataShareFilterStatus? status;
 
@@ -201,6 +201,8 @@ extension type const DataShareResourceTypes._(TfArg<String> _)
   DataShareResourceTypes.expression(String template)
     : this._(TfArg.expression(template));
   const DataShareResourceTypes.arg(TfArg<String> arg) : this._(arg);
+  DataShareResourceTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const customRuleset = DataShareResourceTypes._(
     TfArgLiteral('custom-ruleset'),

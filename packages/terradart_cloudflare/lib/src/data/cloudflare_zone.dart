@@ -100,7 +100,7 @@ final class DataZoneFilter {
 
   final DataZoneFilterStatus? status;
 
-  final EnumList<DataZoneFilterType>? type;
+  final List<DataZoneFilterType>? type;
 
   final DataZoneAccount? account;
 
@@ -195,6 +195,7 @@ extension type const DataZoneFilterType._(TfArg<String> _)
   DataZoneFilterType.expression(String template)
     : this._(TfArg.expression(template));
   const DataZoneFilterType.arg(TfArg<String> arg) : this._(arg);
+  DataZoneFilterType.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
 
   static const full = DataZoneFilterType._(TfArgLiteral('full'));
   static const partial = DataZoneFilterType._(TfArgLiteral('partial'));

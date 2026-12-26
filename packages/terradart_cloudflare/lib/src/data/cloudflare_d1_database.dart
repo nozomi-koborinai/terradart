@@ -16,6 +16,8 @@ extension type const DataD1DatabaseFields._(TfArg<String> _)
   DataD1DatabaseFields.expression(String template)
     : this._(TfArg.expression(template));
   const DataD1DatabaseFields.arg(TfArg<String> arg) : this._(arg);
+  DataD1DatabaseFields.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const uuid = DataD1DatabaseFields._(TfArgLiteral('uuid'));
   static const name = DataD1DatabaseFields._(TfArgLiteral('name'));
@@ -120,7 +122,7 @@ final class DataD1DatabaseLookupFilter extends DataD1DatabaseLookup {
 final class DataD1DatabaseFilter {
   const DataD1DatabaseFilter({this.fields, this.name});
 
-  final EnumList<DataD1DatabaseFilterFields>? fields;
+  final List<DataD1DatabaseFilterFields>? fields;
 
   final TfArg<String>? name;
 
@@ -139,6 +141,8 @@ extension type const DataD1DatabaseFilterFields._(TfArg<String> _)
   DataD1DatabaseFilterFields.expression(String template)
     : this._(TfArg.expression(template));
   const DataD1DatabaseFilterFields.arg(TfArg<String> arg) : this._(arg);
+  DataD1DatabaseFilterFields.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const uuid = DataD1DatabaseFilterFields._(TfArgLiteral('uuid'));
   static const name = DataD1DatabaseFilterFields._(TfArgLiteral('name'));
@@ -181,7 +185,7 @@ final class DataCloudflareD1Database extends Data {
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
     required DataD1DatabaseLookup lookup,
-    EnumList<DataD1DatabaseFields>? fields,
+    List<DataD1DatabaseFields>? fields,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -190,7 +194,7 @@ final class DataCloudflareD1Database extends Data {
          argMap: {
            'account_id': ?accountId?.encodeAs('id'),
            ...lookup.argMap,
-           'fields': ?fields,
+           'fields': ?fields?.encode(),
          },
        );
 

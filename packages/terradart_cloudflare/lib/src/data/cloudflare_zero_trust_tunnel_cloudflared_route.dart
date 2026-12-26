@@ -109,7 +109,7 @@ final class DataZeroTrustTunnelCloudflaredRouteFilter {
 
   final TfArg<String>? networkSuperset;
 
-  final EnumList<DataZeroTrustTunnelCloudflaredRouteTunTypes>? tunTypes;
+  final List<DataZeroTrustTunnelCloudflaredRouteTunTypes>? tunTypes;
 
   final TfArg<String>? tunnelId;
 
@@ -140,6 +140,8 @@ extension type const DataZeroTrustTunnelCloudflaredRouteTunTypes._(
     : this._(TfArg.expression(template));
   const DataZeroTrustTunnelCloudflaredRouteTunTypes.arg(TfArg<String> arg)
     : this._(arg);
+  DataZeroTrustTunnelCloudflaredRouteTunTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const cfdTunnel = DataZeroTrustTunnelCloudflaredRouteTunTypes._(
     TfArgLiteral('cfd_tunnel'),

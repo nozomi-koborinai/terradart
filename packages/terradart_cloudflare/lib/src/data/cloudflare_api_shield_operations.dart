@@ -30,6 +30,8 @@ extension type const DataApiShieldOperationsFeature._(TfArg<String> _)
   DataApiShieldOperationsFeature.expression(String template)
     : this._(TfArg.expression(template));
   const DataApiShieldOperationsFeature.arg(TfArg<String> arg) : this._(arg);
+  DataApiShieldOperationsFeature.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const thresholds = DataApiShieldOperationsFeature._(
     TfArgLiteral('thresholds'),
@@ -89,7 +91,7 @@ final class DataCloudflareApiShieldOperations extends Data {
     super.localName, {
     DataApiShieldOperationsDirection? direction,
     TfArg<String>? endpoint,
-    EnumList<DataApiShieldOperationsFeature>? feature,
+    List<DataApiShieldOperationsFeature>? feature,
     TfArg<List<String>>? host,
     TfArg<num>? maxItems,
     TfArg<List<String>>? method,
@@ -103,7 +105,7 @@ final class DataCloudflareApiShieldOperations extends Data {
          argMap: {
            'direction': ?direction,
            'endpoint': ?endpoint,
-           'feature': ?feature,
+           'feature': ?feature?.encode(),
            'host': ?host,
            'max_items': ?maxItems,
            'method': ?method,

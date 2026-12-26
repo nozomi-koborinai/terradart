@@ -71,6 +71,8 @@ extension type const DataSharesResourceTypes._(TfArg<String> _)
   DataSharesResourceTypes.expression(String template)
     : this._(TfArg.expression(template));
   const DataSharesResourceTypes.arg(TfArg<String> arg) : this._(arg);
+  DataSharesResourceTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const customRuleset = DataSharesResourceTypes._(
     TfArgLiteral('custom-ruleset'),
@@ -152,7 +154,7 @@ final class DataCloudflareShares extends Data {
     DataSharesKind? kind,
     TfArg<num>? maxItems,
     DataSharesOrder? order,
-    EnumList<DataSharesResourceTypes>? resourceTypes,
+    List<DataSharesResourceTypes>? resourceTypes,
     DataSharesStatus? status,
     TfArg<List<String>>? tag,
     DataSharesTargetType? targetType,
@@ -170,7 +172,7 @@ final class DataCloudflareShares extends Data {
            'kind': ?kind,
            'max_items': ?maxItems,
            'order': ?order,
-           'resource_types': ?resourceTypes,
+           'resource_types': ?resourceTypes?.encode(),
            'status': ?status,
            'tag': ?tag,
            'target_type': ?targetType,

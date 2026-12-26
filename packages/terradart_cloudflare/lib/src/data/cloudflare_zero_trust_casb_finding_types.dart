@@ -85,6 +85,8 @@ extension type const DataZeroTrustCasbFindingTypesOrigins._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DataZeroTrustCasbFindingTypesOrigins.arg(TfArg<String> arg)
     : this._(arg);
+  DataZeroTrustCasbFindingTypesOrigins.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const custom = DataZeroTrustCasbFindingTypesOrigins._(
     TfArgLiteral('custom'),
@@ -108,6 +110,8 @@ extension type const DataZeroTrustCasbFindingTypesSeverities._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DataZeroTrustCasbFindingTypesSeverities.arg(TfArg<String> arg)
     : this._(arg);
+  DataZeroTrustCasbFindingTypesSeverities.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const critical = DataZeroTrustCasbFindingTypesSeverities._(
     TfArgLiteral('critical'),
@@ -138,6 +142,8 @@ extension type const DataZeroTrustCasbFindingTypes._(TfArg<String> _)
   DataZeroTrustCasbFindingTypes.expression(String template)
     : this._(TfArg.expression(template));
   const DataZeroTrustCasbFindingTypes.arg(TfArg<String> arg) : this._(arg);
+  DataZeroTrustCasbFindingTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const content = DataZeroTrustCasbFindingTypes._(
     TfArgLiteral('Content'),
@@ -158,6 +164,8 @@ extension type const DataZeroTrustCasbFindingTypesVendors._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DataZeroTrustCasbFindingTypesVendors.arg(TfArg<String> arg)
     : this._(arg);
+  DataZeroTrustCasbFindingTypesVendors.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const anthropic = DataZeroTrustCasbFindingTypesVendors._(
     TfArgLiteral('ANTHROPIC'),
@@ -242,12 +250,12 @@ final class DataCloudflareZeroTrustCasbFindingTypes extends Data {
     TfArg<String>? maxUpdatedAt,
     TfArg<String>? minUpdatedAt,
     DataZeroTrustCasbFindingTypesOrder? order,
-    EnumList<DataZeroTrustCasbFindingTypesOrigins>? origins,
+    List<DataZeroTrustCasbFindingTypesOrigins>? origins,
     TfArg<bool>? quarantined,
     TfArg<String>? search,
-    EnumList<DataZeroTrustCasbFindingTypesSeverities>? severities,
-    EnumList<DataZeroTrustCasbFindingTypes>? types,
-    EnumList<DataZeroTrustCasbFindingTypesVendors>? vendors,
+    List<DataZeroTrustCasbFindingTypesSeverities>? severities,
+    List<DataZeroTrustCasbFindingTypes>? types,
+    List<DataZeroTrustCasbFindingTypesVendors>? vendors,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -260,12 +268,12 @@ final class DataCloudflareZeroTrustCasbFindingTypes extends Data {
            'max_updated_at': ?maxUpdatedAt,
            'min_updated_at': ?minUpdatedAt,
            'order': ?order,
-           'origins': ?origins,
+           'origins': ?origins?.encode(),
            'quarantined': ?quarantined,
            'search': ?search,
-           'severities': ?severities,
-           'types': ?types,
-           'vendors': ?vendors,
+           'severities': ?severities?.encode(),
+           'types': ?types?.encode(),
+           'vendors': ?vendors?.encode(),
          },
        );
 
