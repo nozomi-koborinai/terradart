@@ -17797,9 +17797,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'file_format',
           dartName: 'fileFormat',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'BillingAccountCostManagementExportFileFormat',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -17825,9 +17825,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recurrence_type',
           dartName: 'recurrenceType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'BillingAccountCostManagementExportRecurrenceType',
         ),
         MigrateSlot(
           tfName: 'export_data_options',
@@ -23898,9 +23898,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'time_grain',
           dartName: 'timeGrain',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'ConsumptionBudgetManagementGroupTimeGrain',
         ),
         MigrateSlot(
           tfName: 'filter',
@@ -23983,9 +23983,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'time_grain',
           dartName: 'timeGrain',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'ConsumptionBudgetResourceGroupTimeGrain',
         ),
         MigrateSlot(
           tfName: 'filter',
@@ -24120,9 +24120,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'time_grain',
           dartName: 'timeGrain',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'ConsumptionBudgetSubscriptionTimeGrain',
         ),
         MigrateSlot(
           tfName: 'filter',
@@ -89868,11 +89868,17 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       kind: CatalogKind.resource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'file_system_cifs_username',
-          dartName: 'fileSystemCifsUsername',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'fileSystem',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'file_system_cifs_username':
+                'NetappVolumeBucketFileSystemCifsUsername',
+            'file_system_nfs_user': 'NetappVolumeBucketFileSystemNfsUserChoice',
+          },
         ),
         MigrateSlot(
           tfName: 'name',
@@ -89891,9 +89897,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'permissions',
           dartName: 'permissions',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'NetappVolumeBucketPermissions',
         ),
         MigrateSlot(
           tfName: 'volume_id',
@@ -89902,14 +89908,6 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
           required: true,
           dartType: 'AzurermNetappVolume',
           attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'file_system_nfs_user',
-          dartName: 'fileSystemNfsUser',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'NetappVolumeBucketFileSystemNfsUser',
         ),
         MigrateSlot(
           tfName: 'key_vault',
@@ -90033,11 +90031,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       kind: CatalogKind.resource,
       slots: <MigrateSlot>[
         MigrateSlot(
-          tfName: 'file_system_cifs_username',
-          dartName: 'fileSystemCifsUsername',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'fileSystem',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'file_system_cifs_username':
+                'NetappVolumeBucketWithServerFileSystemCifsUsername',
+            'file_system_nfs_user':
+                'NetappVolumeBucketWithServerFileSystemNfsUserChoice',
+          },
         ),
         MigrateSlot(
           tfName: 'name',
@@ -90056,9 +90061,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'permissions',
           dartName: 'permissions',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'NetappVolumeBucketWithServerPermissions',
         ),
         MigrateSlot(
           tfName: 'volume_id',
@@ -90067,14 +90072,6 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
           required: true,
           dartType: 'AzurermNetappVolume',
           attribute: 'id',
-        ),
-        MigrateSlot(
-          tfName: 'file_system_nfs_user',
-          dartName: 'fileSystemNfsUser',
-          kind: MigrateSlotKind.helper,
-          required: false,
-          wrapped: false,
-          helper: 'NetappVolumeBucketWithServerFileSystemNfsUser',
         ),
         MigrateSlot(
           tfName: 'key_vault',
@@ -108588,9 +108585,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cleanup_preference',
           dartName: 'cleanupPreference',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'ResourceDeploymentScriptAzureCliCleanupPreference',
         ),
         MigrateSlot(
           tfName: 'command_line',
@@ -108621,11 +108618,17 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
-          tfName: 'primary_script_uri',
-          dartName: 'primaryScriptUri',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'script',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'primary_script_uri':
+                'ResourceDeploymentScriptAzureCliScriptPrimaryScriptUri',
+            'script_content': 'ResourceDeploymentScriptAzureCliScriptContent',
+          },
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -108640,13 +108643,6 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
           dartName: 'retentionInterval',
           kind: MigrateSlotKind.scalar,
           required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'script_content',
-          dartName: 'scriptContent',
-          kind: MigrateSlotKind.scalar,
-          required: false,
           dartType: 'String',
         ),
         MigrateSlot(
@@ -108790,9 +108786,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'cleanup_preference',
           dartName: 'cleanupPreference',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'ResourceDeploymentScriptAzurePowerShellCleanupPreference',
         ),
         MigrateSlot(
           tfName: 'command_line',
@@ -108823,11 +108819,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
           dartType: 'String',
         ),
         MigrateSlot(
-          tfName: 'primary_script_uri',
-          dartName: 'primaryScriptUri',
-          kind: MigrateSlotKind.scalar,
-          required: false,
-          dartType: 'String',
+          tfName: '',
+          dartName: 'script',
+          kind: MigrateSlotKind.sealed,
+          required: true,
+          wrapped: false,
+          merged: true,
+          variants: <String, String>{
+            'primary_script_uri':
+                'ResourceDeploymentScriptAzurePowerShellScriptPrimaryScriptUri',
+            'script_content':
+                'ResourceDeploymentScriptAzurePowerShellScriptContent',
+          },
         ),
         MigrateSlot(
           tfName: 'resource_group_name',
@@ -108842,13 +108845,6 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
           dartName: 'retentionInterval',
           kind: MigrateSlotKind.scalar,
           required: true,
-          dartType: 'String',
-        ),
-        MigrateSlot(
-          tfName: 'script_content',
-          dartName: 'scriptContent',
-          kind: MigrateSlotKind.scalar,
-          required: false,
           dartType: 'String',
         ),
         MigrateSlot(
@@ -109088,9 +109084,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'file_format',
           dartName: 'fileFormat',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'ResourceGroupCostManagementExportFileFormat',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -109116,9 +109112,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recurrence_type',
           dartName: 'recurrenceType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ResourceGroupCostManagementExportRecurrenceType',
         ),
         MigrateSlot(
           tfName: 'resource_group_id',
@@ -109192,9 +109188,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'chart_type',
           dartName: 'chartType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ResourceGroupCostManagementViewChartType',
         ),
         MigrateSlot(
           tfName: 'display_name',
@@ -109213,9 +109209,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'report_type',
           dartName: 'reportType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ResourceGroupCostManagementViewReportType',
         ),
         MigrateSlot(
           tfName: 'resource_group_id',
@@ -109228,9 +109224,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'timeframe',
           dartName: 'timeframe',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ResourceGroupCostManagementViewTimeframe',
         ),
         MigrateSlot(
           tfName: 'dataset',
@@ -133855,9 +133851,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'file_format',
           dartName: 'fileFormat',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'SubscriptionCostManagementExportFileFormat',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -133883,9 +133879,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'recurrence_type',
           dartName: 'recurrenceType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'SubscriptionCostManagementExportRecurrenceType',
         ),
         MigrateSlot(
           tfName: 'subscription_id',
@@ -133958,9 +133954,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'chart_type',
           dartName: 'chartType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'SubscriptionCostManagementViewChartType',
         ),
         MigrateSlot(
           tfName: 'display_name',
@@ -133979,9 +133975,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'report_type',
           dartName: 'reportType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'SubscriptionCostManagementViewReportType',
         ),
         MigrateSlot(
           tfName: 'subscription_id',
@@ -133993,9 +133989,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'timeframe',
           dartName: 'timeframe',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'SubscriptionCostManagementViewTimeframe',
         ),
         MigrateSlot(
           tfName: 'dataset',
@@ -157856,16 +157852,16 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'time_frame',
           dartName: 'timeFrame',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'BillingAccountCostManagementExportTimeFrame',
         ),
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'BillingAccountCostManagementExportType',
         ),
       ],
     ),
@@ -161994,16 +161990,16 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'name',
           dartName: 'name',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ConsumptionBudgetManagementGroupDimensionName',
         ),
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'ConsumptionBudgetManagementGroupDimensionOperator',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -162090,9 +162086,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'ConsumptionBudgetManagementGroupDimensionOperator',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -162128,16 +162124,16 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'name',
           dartName: 'name',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ConsumptionBudgetResourceGroupDimensionName',
         ),
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'ConsumptionBudgetResourceGroupDimensionOperator',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -162207,9 +162203,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ConsumptionBudgetResourceGroupOperator',
         ),
         MigrateSlot(
           tfName: 'threshold',
@@ -162221,9 +162217,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'threshold_type',
           dartName: 'thresholdType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'ConsumptionBudgetResourceGroupThresholdType',
         ),
       ],
     ),
@@ -162240,9 +162236,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'ConsumptionBudgetResourceGroupDimensionOperator',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -162278,16 +162274,16 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'name',
           dartName: 'name',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ConsumptionBudgetSubscriptionDimensionName',
         ),
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'ConsumptionBudgetSubscriptionDimensionOperator',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -162357,9 +162353,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ConsumptionBudgetSubscriptionOperator',
         ),
         MigrateSlot(
           tfName: 'threshold',
@@ -162371,9 +162367,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'threshold_type',
           dartName: 'thresholdType',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'ConsumptionBudgetSubscriptionThresholdType',
         ),
       ],
     ),
@@ -162390,9 +162386,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'ConsumptionBudgetSubscriptionDimensionOperator',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -201179,9 +201175,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ManagementGroupPolicyAssignmentType',
         ),
       ],
     ),
@@ -201238,9 +201234,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'kind',
           dartName: 'kind',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'ManagementGroupPolicyAssignmentOverridesKind',
         ),
         MigrateSlot(
           tfName: 'not_in',
@@ -201285,9 +201281,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'kind',
           dartName: 'kind',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ManagementGroupPolicyAssignmentResourceSelectorsKind',
         ),
         MigrateSlot(
           tfName: 'not_in',
@@ -202452,9 +202448,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MonitorAlertProcessingRuleActionGroupAlertContextOperator',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -202471,9 +202467,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MonitorAlertProcessingRuleActionGroupAlertContextOperator',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -202490,9 +202486,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MonitorAlertProcessingRuleActionGroupAlertContextOperator',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -202602,9 +202598,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MonitorAlertProcessingRuleActionGroupAlertContextOperator',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -202640,16 +202636,19 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType:
+              'MonitorAlertProcessingRuleActionGroupMonitorConditionOperator',
         ),
         MigrateSlot(
           tfName: 'values',
           dartName: 'values',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType:
+              'MonitorAlertProcessingRuleActionGroupMonitorConditionValues',
         ),
       ],
     ),
@@ -202659,16 +202658,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType:
+              'MonitorAlertProcessingRuleActionGroupMonitorConditionOperator',
         ),
         MigrateSlot(
           tfName: 'values',
           dartName: 'values',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'MonitorAlertProcessingRuleActionGroupMonitorServiceValues',
         ),
       ],
     ),
@@ -202770,16 +202771,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType:
+              'MonitorAlertProcessingRuleActionGroupMonitorConditionOperator',
         ),
         MigrateSlot(
           tfName: 'values',
           dartName: 'values',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'MonitorAlertProcessingRuleActionGroupSeverityValues',
         ),
       ],
     ),
@@ -202789,16 +202792,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType:
+              'MonitorAlertProcessingRuleActionGroupMonitorConditionOperator',
         ),
         MigrateSlot(
           tfName: 'values',
           dartName: 'values',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'MonitorAlertProcessingRuleActionGroupSignalTypeValues',
         ),
       ],
     ),
@@ -202808,9 +202813,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MonitorAlertProcessingRuleActionGroupAlertContextOperator',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -202827,9 +202832,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MonitorAlertProcessingRuleActionGroupAlertContextOperator',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -202846,9 +202851,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType:
+              'MonitorAlertProcessingRuleActionGroupMonitorConditionOperator',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -202891,9 +202897,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MonitorAlertProcessingRuleSuppressionAlertContextOperator',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -202910,9 +202916,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MonitorAlertProcessingRuleSuppressionAlertContextOperator',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -202929,9 +202935,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MonitorAlertProcessingRuleSuppressionAlertContextOperator',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -203041,9 +203047,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MonitorAlertProcessingRuleSuppressionAlertContextOperator',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -203079,16 +203085,19 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType:
+              'MonitorAlertProcessingRuleSuppressionMonitorConditionOperator',
         ),
         MigrateSlot(
           tfName: 'values',
           dartName: 'values',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType:
+              'MonitorAlertProcessingRuleSuppressionMonitorConditionValues',
         ),
       ],
     ),
@@ -203098,16 +203107,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType:
+              'MonitorAlertProcessingRuleSuppressionMonitorConditionOperator',
         ),
         MigrateSlot(
           tfName: 'values',
           dartName: 'values',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'MonitorAlertProcessingRuleSuppressionMonitorServiceValues',
         ),
       ],
     ),
@@ -203209,16 +203220,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType:
+              'MonitorAlertProcessingRuleSuppressionMonitorConditionOperator',
         ),
         MigrateSlot(
           tfName: 'values',
           dartName: 'values',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'MonitorAlertProcessingRuleSuppressionSeverityValues',
         ),
       ],
     ),
@@ -203228,16 +203241,18 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType:
+              'MonitorAlertProcessingRuleSuppressionMonitorConditionOperator',
         ),
         MigrateSlot(
           tfName: 'values',
           dartName: 'values',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'List<String>',
+          repeated: true,
+          dartType: 'MonitorAlertProcessingRuleSuppressionSignalTypeValues',
         ),
       ],
     ),
@@ -203247,9 +203262,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MonitorAlertProcessingRuleSuppressionAlertContextOperator',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -203266,9 +203281,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'MonitorAlertProcessingRuleSuppressionAlertContextOperator',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -203285,9 +203300,10 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'operator',
           dartName: 'operator',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType:
+              'MonitorAlertProcessingRuleSuppressionMonitorConditionOperator',
         ),
         MigrateSlot(
           tfName: 'values',
@@ -207269,6 +207285,20 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         ),
       ],
     ),
+    'NetappVolumeBucketFileSystemCifsUsername': MigrateHelper(
+      className: 'NetappVolumeBucketFileSystemCifsUsername',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'file_system_cifs_username',
+          dartName: 'fileSystemCifsUsername',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'fileSystemCifsUsername',
+    ),
     'NetappVolumeBucketFileSystemNfsUser': MigrateHelper(
       className: 'NetappVolumeBucketFileSystemNfsUser',
       slots: <MigrateSlot>[
@@ -207287,6 +207317,21 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
           dartType: 'num',
         ),
       ],
+    ),
+    'NetappVolumeBucketFileSystemNfsUserChoice': MigrateHelper(
+      className: 'NetappVolumeBucketFileSystemNfsUserChoice',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'file_system_nfs_user',
+          dartName: 'fileSystemNfsUser',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'NetappVolumeBucketFileSystemNfsUser',
+        ),
+      ],
+      shorthand: 'fileSystemNfsUser',
     ),
     'NetappVolumeBucketKeyVault': MigrateHelper(
       className: 'NetappVolumeBucketKeyVault',
@@ -207341,11 +207386,25 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'on_certificate_conflict_action',
           dartName: 'onCertificateConflictAction',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
+          dartType: 'NetappVolumeBucketWithServerOnCertificateConflictAction',
+        ),
+      ],
+    ),
+    'NetappVolumeBucketWithServerFileSystemCifsUsername': MigrateHelper(
+      className: 'NetappVolumeBucketWithServerFileSystemCifsUsername',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'file_system_cifs_username',
+          dartName: 'fileSystemCifsUsername',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
           dartType: 'String',
         ),
       ],
+      shorthand: 'fileSystemCifsUsername',
     ),
     'NetappVolumeBucketWithServerFileSystemNfsUser': MigrateHelper(
       className: 'NetappVolumeBucketWithServerFileSystemNfsUser',
@@ -207365,6 +207424,21 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
           dartType: 'num',
         ),
       ],
+    ),
+    'NetappVolumeBucketWithServerFileSystemNfsUserChoice': MigrateHelper(
+      className: 'NetappVolumeBucketWithServerFileSystemNfsUserChoice',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'file_system_nfs_user',
+          dartName: 'fileSystemNfsUser',
+          kind: MigrateSlotKind.helper,
+          required: true,
+          wrapped: false,
+          positional: true,
+          helper: 'NetappVolumeBucketWithServerFileSystemNfsUser',
+        ),
+      ],
+      shorthand: 'fileSystemNfsUser',
     ),
     'NetappVolumeBucketWithServerKeyVault': MigrateHelper(
       className: 'NetappVolumeBucketWithServerKeyVault',
@@ -213731,11 +213805,39 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
+          kind: MigrateSlotKind.enumValue,
+          required: true,
+          dartType: 'ResourceDeploymentScriptAzureCliType',
+        ),
+      ],
+    ),
+    'ResourceDeploymentScriptAzureCliScriptContent': MigrateHelper(
+      className: 'ResourceDeploymentScriptAzureCliScriptContent',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'script_content',
+          dartName: 'scriptContent',
           kind: MigrateSlotKind.scalar,
           required: true,
+          positional: true,
           dartType: 'String',
         ),
       ],
+      shorthand: 'scriptContent',
+    ),
+    'ResourceDeploymentScriptAzureCliScriptPrimaryScriptUri': MigrateHelper(
+      className: 'ResourceDeploymentScriptAzureCliScriptPrimaryScriptUri',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'primary_script_uri',
+          dartName: 'primaryScriptUri',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'primaryScriptUri',
     ),
     'ResourceDeploymentScriptAzureCliStorageAccount': MigrateHelper(
       className: 'ResourceDeploymentScriptAzureCliStorageAccount',
@@ -213810,12 +213912,42 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ResourceDeploymentScriptAzurePowerShellType',
         ),
       ],
     ),
+    'ResourceDeploymentScriptAzurePowerShellScriptContent': MigrateHelper(
+      className: 'ResourceDeploymentScriptAzurePowerShellScriptContent',
+      slots: <MigrateSlot>[
+        MigrateSlot(
+          tfName: 'script_content',
+          dartName: 'scriptContent',
+          kind: MigrateSlotKind.scalar,
+          required: true,
+          positional: true,
+          dartType: 'String',
+        ),
+      ],
+      shorthand: 'scriptContent',
+    ),
+    'ResourceDeploymentScriptAzurePowerShellScriptPrimaryScriptUri':
+        MigrateHelper(
+          className:
+              'ResourceDeploymentScriptAzurePowerShellScriptPrimaryScriptUri',
+          slots: <MigrateSlot>[
+            MigrateSlot(
+              tfName: 'primary_script_uri',
+              dartName: 'primaryScriptUri',
+              kind: MigrateSlotKind.scalar,
+              required: true,
+              positional: true,
+              dartType: 'String',
+            ),
+          ],
+          shorthand: 'primaryScriptUri',
+        ),
     'ResourceDeploymentScriptAzurePowerShellStorageAccount': MigrateHelper(
       className: 'ResourceDeploymentScriptAzurePowerShellStorageAccount',
       slots: <MigrateSlot>[
@@ -213842,16 +213974,16 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'time_frame',
           dartName: 'timeFrame',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ResourceGroupCostManagementExportTimeFrame',
         ),
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ResourceGroupCostManagementExportType',
         ),
       ],
     ),
@@ -213900,9 +214032,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'granularity',
           dartName: 'granularity',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ResourceGroupCostManagementViewGranularity',
         ),
         MigrateSlot(
           tfName: 'aggregation',
@@ -213946,9 +214078,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ResourceGroupCostManagementViewPivotType',
         ),
       ],
     ),
@@ -213958,9 +214090,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ResourceGroupCostManagementViewKpiType',
         ),
       ],
     ),
@@ -213977,9 +214109,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ResourceGroupCostManagementViewPivotType',
         ),
       ],
     ),
@@ -213989,9 +214121,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'direction',
           dartName: 'direction',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ResourceGroupCostManagementViewDirection',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -214017,9 +214149,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ResourceGroupPolicyAssignmentType',
         ),
       ],
     ),
@@ -214076,9 +214208,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'kind',
           dartName: 'kind',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'ResourceGroupPolicyAssignmentOverridesKind',
         ),
         MigrateSlot(
           tfName: 'not_in',
@@ -214123,9 +214255,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'kind',
           dartName: 'kind',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ResourceGroupPolicyAssignmentResourceSelectorsKind',
         ),
         MigrateSlot(
           tfName: 'not_in',
@@ -214179,9 +214311,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ResourcePolicyAssignmentType',
         ),
       ],
     ),
@@ -214238,9 +214370,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'kind',
           dartName: 'kind',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'ResourcePolicyAssignmentOverridesKind',
         ),
         MigrateSlot(
           tfName: 'not_in',
@@ -214285,9 +214417,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'kind',
           dartName: 'kind',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'ResourcePolicyAssignmentResourceSelectorsKind',
         ),
         MigrateSlot(
           tfName: 'not_in',
@@ -222126,16 +222258,16 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'time_frame',
           dartName: 'timeFrame',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'SubscriptionCostManagementExportTimeFrame',
         ),
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'SubscriptionCostManagementExportType',
         ),
       ],
     ),
@@ -222184,9 +222316,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'granularity',
           dartName: 'granularity',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'SubscriptionCostManagementViewGranularity',
         ),
         MigrateSlot(
           tfName: 'aggregation',
@@ -222230,9 +222362,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'SubscriptionCostManagementViewPivotType',
         ),
       ],
     ),
@@ -222242,9 +222374,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'SubscriptionCostManagementViewKpiType',
         ),
       ],
     ),
@@ -222261,9 +222393,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'SubscriptionCostManagementViewPivotType',
         ),
       ],
     ),
@@ -222273,9 +222405,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'direction',
           dartName: 'direction',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'SubscriptionCostManagementViewDirection',
         ),
         MigrateSlot(
           tfName: 'name',
@@ -222301,9 +222433,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'type',
           dartName: 'type',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'SubscriptionPolicyAssignmentType',
         ),
       ],
     ),
@@ -222360,9 +222492,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'kind',
           dartName: 'kind',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: false,
-          dartType: 'String',
+          dartType: 'SubscriptionPolicyAssignmentOverridesKind',
         ),
         MigrateSlot(
           tfName: 'not_in',
@@ -222407,9 +222539,9 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         MigrateSlot(
           tfName: 'kind',
           dartName: 'kind',
-          kind: MigrateSlotKind.scalar,
+          kind: MigrateSlotKind.enumValue,
           required: true,
-          dartType: 'String',
+          dartType: 'SubscriptionPolicyAssignmentResourceSelectorsKind',
         ),
         MigrateSlot(
           tfName: 'not_in',
@@ -239486,6 +239618,44 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'TaskWorkingDirectory': 'taskWorkingDirectory',
       },
     ),
+    'BillingAccountCostManagementExportFileFormat': MigrateEnum(
+      name: 'BillingAccountCostManagementExportFileFormat',
+      members: <String, String>{'Csv': 'csv', 'Parquet': 'parquet'},
+    ),
+    'BillingAccountCostManagementExportRecurrenceType': MigrateEnum(
+      name: 'BillingAccountCostManagementExportRecurrenceType',
+      members: <String, String>{
+        'Annually': 'annually',
+        'Daily': 'daily',
+        'Monthly': 'monthly',
+        'Weekly': 'weekly',
+      },
+    ),
+    'BillingAccountCostManagementExportTimeFrame': MigrateEnum(
+      name: 'BillingAccountCostManagementExportTimeFrame',
+      members: <String, String>{
+        'Custom': 'custom',
+        'BillingMonthToDate': 'billingMonthToDate',
+        'TheLastBillingMonth': 'theLastBillingMonth',
+        'TheLastMonth': 'theLastMonth',
+        'WeekToDate': 'weekToDate',
+        'MonthToDate': 'monthToDate',
+        'TheLast7Days': 'theLast7days',
+      },
+    ),
+    'BillingAccountCostManagementExportType': MigrateEnum(
+      name: 'BillingAccountCostManagementExportType',
+      members: <String, String>{
+        'ActualCost': 'actualCost',
+        'AmortizedCost': 'amortizedCost',
+        'FocusCost': 'focusCost',
+        'PriceSheet': 'priceSheet',
+        'ReservationDetails': 'reservationDetails',
+        'ReservationRecommendations': 'reservationRecommendations',
+        'ReservationTransactions': 'reservationTransactions',
+        'Usage': 'usage',
+      },
+    ),
     'BlueprintAssignmentIdentityType': MigrateEnum(
       name: 'BlueprintAssignmentIdentityType',
       members: <String, String>{
@@ -240446,6 +240616,39 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'ConfidentialLedgerType',
       members: <String, String>{'Private': 'private', 'Public': 'public'},
     ),
+    'ConsumptionBudgetManagementGroupDimensionName': MigrateEnum(
+      name: 'ConsumptionBudgetManagementGroupDimensionName',
+      members: <String, String>{
+        'ChargeType': 'chargeType',
+        'Frequency': 'frequency',
+        'InvoiceId': 'invoiceId',
+        'Meter': 'meter',
+        'MeterCategory': 'meterCategory',
+        'MeterSubCategory': 'meterSubCategory',
+        'PartNumber': 'partNumber',
+        'PricingModel': 'pricingModel',
+        'Product': 'product',
+        'ProductOrderId': 'productOrderId',
+        'ProductOrderName': 'productOrderName',
+        'PublisherType': 'publisherType',
+        'ReservationId': 'reservationId',
+        'ReservationName': 'reservationName',
+        'ResourceGroupName': 'resourceGroupName',
+        'ResourceGuid': 'resourceGuid',
+        'ResourceId': 'resourceId',
+        'ResourceLocation': 'resourceLocation',
+        'ResourceType': 'resourceType',
+        'ServiceFamily': 'serviceFamily',
+        'ServiceName': 'serviceName',
+        'SubscriptionID': 'subscriptionId',
+        'SubscriptionName': 'subscriptionName',
+        'UnitOfMeasure': 'unitOfMeasure',
+      },
+    ),
+    'ConsumptionBudgetManagementGroupDimensionOperator': MigrateEnum(
+      name: 'ConsumptionBudgetManagementGroupDimensionOperator',
+      members: <String, String>{'In': 'inCase'},
+    ),
     'ConsumptionBudgetManagementGroupOperator': MigrateEnum(
       name: 'ConsumptionBudgetManagementGroupOperator',
       members: <String, String>{
@@ -240457,6 +240660,129 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'ConsumptionBudgetManagementGroupThresholdType': MigrateEnum(
       name: 'ConsumptionBudgetManagementGroupThresholdType',
       members: <String, String>{'Actual': 'actual', 'Forecasted': 'forecasted'},
+    ),
+    'ConsumptionBudgetManagementGroupTimeGrain': MigrateEnum(
+      name: 'ConsumptionBudgetManagementGroupTimeGrain',
+      members: <String, String>{
+        'Annually': 'annually',
+        'BillingAnnual': 'billingAnnual',
+        'BillingMonth': 'billingMonth',
+        'BillingQuarter': 'billingQuarter',
+        'Monthly': 'monthly',
+        'Quarterly': 'quarterly',
+      },
+    ),
+    'ConsumptionBudgetResourceGroupDimensionName': MigrateEnum(
+      name: 'ConsumptionBudgetResourceGroupDimensionName',
+      members: <String, String>{
+        'ChargeType': 'chargeType',
+        'Frequency': 'frequency',
+        'InvoiceId': 'invoiceId',
+        'Meter': 'meter',
+        'MeterCategory': 'meterCategory',
+        'MeterSubCategory': 'meterSubCategory',
+        'PartNumber': 'partNumber',
+        'PricingModel': 'pricingModel',
+        'Product': 'product',
+        'ProductOrderId': 'productOrderId',
+        'ProductOrderName': 'productOrderName',
+        'PublisherType': 'publisherType',
+        'ReservationId': 'reservationId',
+        'ReservationName': 'reservationName',
+        'ResourceGroupName': 'resourceGroupName',
+        'ResourceGuid': 'resourceGuid',
+        'ResourceId': 'resourceId',
+        'ResourceLocation': 'resourceLocation',
+        'ResourceType': 'resourceType',
+        'ServiceFamily': 'serviceFamily',
+        'ServiceName': 'serviceName',
+        'SubscriptionID': 'subscriptionId',
+        'SubscriptionName': 'subscriptionName',
+        'UnitOfMeasure': 'unitOfMeasure',
+      },
+    ),
+    'ConsumptionBudgetResourceGroupDimensionOperator': MigrateEnum(
+      name: 'ConsumptionBudgetResourceGroupDimensionOperator',
+      members: <String, String>{'In': 'inCase'},
+    ),
+    'ConsumptionBudgetResourceGroupOperator': MigrateEnum(
+      name: 'ConsumptionBudgetResourceGroupOperator',
+      members: <String, String>{
+        'EqualTo': 'equalTo',
+        'GreaterThan': 'greaterThan',
+        'GreaterThanOrEqualTo': 'greaterThanOrEqualTo',
+      },
+    ),
+    'ConsumptionBudgetResourceGroupThresholdType': MigrateEnum(
+      name: 'ConsumptionBudgetResourceGroupThresholdType',
+      members: <String, String>{'Actual': 'actual', 'Forecasted': 'forecasted'},
+    ),
+    'ConsumptionBudgetResourceGroupTimeGrain': MigrateEnum(
+      name: 'ConsumptionBudgetResourceGroupTimeGrain',
+      members: <String, String>{
+        'Annually': 'annually',
+        'BillingAnnual': 'billingAnnual',
+        'BillingMonth': 'billingMonth',
+        'BillingQuarter': 'billingQuarter',
+        'Monthly': 'monthly',
+        'Quarterly': 'quarterly',
+      },
+    ),
+    'ConsumptionBudgetSubscriptionDimensionName': MigrateEnum(
+      name: 'ConsumptionBudgetSubscriptionDimensionName',
+      members: <String, String>{
+        'ChargeType': 'chargeType',
+        'Frequency': 'frequency',
+        'InvoiceId': 'invoiceId',
+        'Meter': 'meter',
+        'MeterCategory': 'meterCategory',
+        'MeterSubCategory': 'meterSubCategory',
+        'PartNumber': 'partNumber',
+        'PricingModel': 'pricingModel',
+        'Product': 'product',
+        'ProductOrderId': 'productOrderId',
+        'ProductOrderName': 'productOrderName',
+        'PublisherType': 'publisherType',
+        'ReservationId': 'reservationId',
+        'ReservationName': 'reservationName',
+        'ResourceGroupName': 'resourceGroupName',
+        'ResourceGuid': 'resourceGuid',
+        'ResourceId': 'resourceId',
+        'ResourceLocation': 'resourceLocation',
+        'ResourceType': 'resourceType',
+        'ServiceFamily': 'serviceFamily',
+        'ServiceName': 'serviceName',
+        'SubscriptionID': 'subscriptionId',
+        'SubscriptionName': 'subscriptionName',
+        'UnitOfMeasure': 'unitOfMeasure',
+      },
+    ),
+    'ConsumptionBudgetSubscriptionDimensionOperator': MigrateEnum(
+      name: 'ConsumptionBudgetSubscriptionDimensionOperator',
+      members: <String, String>{'In': 'inCase'},
+    ),
+    'ConsumptionBudgetSubscriptionOperator': MigrateEnum(
+      name: 'ConsumptionBudgetSubscriptionOperator',
+      members: <String, String>{
+        'EqualTo': 'equalTo',
+        'GreaterThan': 'greaterThan',
+        'GreaterThanOrEqualTo': 'greaterThanOrEqualTo',
+      },
+    ),
+    'ConsumptionBudgetSubscriptionThresholdType': MigrateEnum(
+      name: 'ConsumptionBudgetSubscriptionThresholdType',
+      members: <String, String>{'Actual': 'actual', 'Forecasted': 'forecasted'},
+    ),
+    'ConsumptionBudgetSubscriptionTimeGrain': MigrateEnum(
+      name: 'ConsumptionBudgetSubscriptionTimeGrain',
+      members: <String, String>{
+        'Annually': 'annually',
+        'BillingAnnual': 'billingAnnual',
+        'BillingMonth': 'billingMonth',
+        'BillingQuarter': 'billingQuarter',
+        'Monthly': 'monthly',
+        'Quarterly': 'quarterly',
+      },
     ),
     'ContainerAppAction': MigrateEnum(
       name: 'ContainerAppAction',
@@ -247788,6 +248114,28 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'SystemAssigned, UserAssigned': 'systemAssignedUserAssigned',
       },
     ),
+    'ManagementGroupPolicyAssignmentOverridesKind': MigrateEnum(
+      name: 'ManagementGroupPolicyAssignmentOverridesKind',
+      members: <String, String>{
+        'policyDefinitionReferenceId': 'policyDefinitionReferenceId',
+        'resourceLocation': 'resourceLocation',
+      },
+    ),
+    'ManagementGroupPolicyAssignmentResourceSelectorsKind': MigrateEnum(
+      name: 'ManagementGroupPolicyAssignmentResourceSelectorsKind',
+      members: <String, String>{
+        'resourceLocation': 'resourceLocation',
+        'resourceType': 'resourceType',
+        'resourceWithoutLocation': 'resourceWithoutLocation',
+      },
+    ),
+    'ManagementGroupPolicyAssignmentType': MigrateEnum(
+      name: 'ManagementGroupPolicyAssignmentType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+      },
+    ),
     'ManagementGroupPolicySetDefinitionPolicyType': MigrateEnum(
       name: 'ManagementGroupPolicySetDefinitionPolicyType',
       members: <String, String>{
@@ -247990,6 +248338,134 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'High': 'high',
         'Medium': 'medium',
         'Low': 'low',
+      },
+    ),
+    'MonitorAlertProcessingRuleActionGroupAlertContextOperator': MigrateEnum(
+      name: 'MonitorAlertProcessingRuleActionGroupAlertContextOperator',
+      members: <String, String>{
+        'Contains': 'contains',
+        'DoesNotContain': 'doesNotContain',
+        'Equals': 'equals',
+        'NotEquals': 'notEquals',
+      },
+    ),
+    'MonitorAlertProcessingRuleActionGroupMonitorConditionOperator':
+        MigrateEnum(
+          name: 'MonitorAlertProcessingRuleActionGroupMonitorConditionOperator',
+          members: <String, String>{
+            'Equals': 'equals',
+            'NotEquals': 'notEquals',
+          },
+        ),
+    'MonitorAlertProcessingRuleActionGroupMonitorConditionValues': MigrateEnum(
+      name: 'MonitorAlertProcessingRuleActionGroupMonitorConditionValues',
+      members: <String, String>{'Fired': 'fired', 'Resolved': 'resolved'},
+    ),
+    'MonitorAlertProcessingRuleActionGroupMonitorServiceValues': MigrateEnum(
+      name: 'MonitorAlertProcessingRuleActionGroupMonitorServiceValues',
+      members: <String, String>{
+        'ActivityLog Administrative': 'activityLogAdministrative',
+        'ActivityLog Autoscale': 'activityLogAutoscale',
+        'ActivityLog Policy': 'activityLogPolicy',
+        'ActivityLog Recommendation': 'activityLogRecommendation',
+        'ActivityLog Security': 'activityLogSecurity',
+        'Application Insights': 'applicationInsights',
+        'Azure Backup': 'azureBackup',
+        'Azure Stack Edge': 'azureStackEdge',
+        'Azure Stack Hub': 'azureStackHub',
+        'Custom': 'custom',
+        'Data Box Gateway': 'dataBoxGateway',
+        'Health Platform': 'healthPlatform',
+        'Log Alerts V2': 'logAlertsV2',
+        'Log Analytics': 'logAnalytics',
+        'Platform': 'platform',
+        'Prometheus': 'prometheus',
+        'Resource Health': 'resourceHealth',
+        'Smart Detector': 'smartDetector',
+        'VM Insights - Health': 'vmInsightsHealth',
+      },
+    ),
+    'MonitorAlertProcessingRuleActionGroupSeverityValues': MigrateEnum(
+      name: 'MonitorAlertProcessingRuleActionGroupSeverityValues',
+      members: <String, String>{
+        'Sev0': 'sev0',
+        'Sev1': 'sev1',
+        'Sev2': 'sev2',
+        'Sev3': 'sev3',
+        'Sev4': 'sev4',
+      },
+    ),
+    'MonitorAlertProcessingRuleActionGroupSignalTypeValues': MigrateEnum(
+      name: 'MonitorAlertProcessingRuleActionGroupSignalTypeValues',
+      members: <String, String>{
+        'Metric': 'metric',
+        'Log': 'log',
+        'Unknown': 'unknown',
+        'Health': 'health',
+      },
+    ),
+    'MonitorAlertProcessingRuleSuppressionAlertContextOperator': MigrateEnum(
+      name: 'MonitorAlertProcessingRuleSuppressionAlertContextOperator',
+      members: <String, String>{
+        'Contains': 'contains',
+        'DoesNotContain': 'doesNotContain',
+        'Equals': 'equals',
+        'NotEquals': 'notEquals',
+      },
+    ),
+    'MonitorAlertProcessingRuleSuppressionMonitorConditionOperator':
+        MigrateEnum(
+          name: 'MonitorAlertProcessingRuleSuppressionMonitorConditionOperator',
+          members: <String, String>{
+            'Equals': 'equals',
+            'NotEquals': 'notEquals',
+          },
+        ),
+    'MonitorAlertProcessingRuleSuppressionMonitorConditionValues': MigrateEnum(
+      name: 'MonitorAlertProcessingRuleSuppressionMonitorConditionValues',
+      members: <String, String>{'Fired': 'fired', 'Resolved': 'resolved'},
+    ),
+    'MonitorAlertProcessingRuleSuppressionMonitorServiceValues': MigrateEnum(
+      name: 'MonitorAlertProcessingRuleSuppressionMonitorServiceValues',
+      members: <String, String>{
+        'ActivityLog Administrative': 'activityLogAdministrative',
+        'ActivityLog Autoscale': 'activityLogAutoscale',
+        'ActivityLog Policy': 'activityLogPolicy',
+        'ActivityLog Recommendation': 'activityLogRecommendation',
+        'ActivityLog Security': 'activityLogSecurity',
+        'Application Insights': 'applicationInsights',
+        'Azure Backup': 'azureBackup',
+        'Azure Stack Edge': 'azureStackEdge',
+        'Azure Stack Hub': 'azureStackHub',
+        'Custom': 'custom',
+        'Data Box Gateway': 'dataBoxGateway',
+        'Health Platform': 'healthPlatform',
+        'Log Alerts V2': 'logAlertsV2',
+        'Log Analytics': 'logAnalytics',
+        'Platform': 'platform',
+        'Prometheus': 'prometheus',
+        'Resource Health': 'resourceHealth',
+        'Smart Detector': 'smartDetector',
+        'VM Insights - Health': 'vmInsightsHealth',
+      },
+    ),
+    'MonitorAlertProcessingRuleSuppressionSeverityValues': MigrateEnum(
+      name: 'MonitorAlertProcessingRuleSuppressionSeverityValues',
+      members: <String, String>{
+        'Sev0': 'sev0',
+        'Sev1': 'sev1',
+        'Sev2': 'sev2',
+        'Sev3': 'sev3',
+        'Sev4': 'sev4',
+      },
+    ),
+    'MonitorAlertProcessingRuleSuppressionSignalTypeValues': MigrateEnum(
+      name: 'MonitorAlertProcessingRuleSuppressionSignalTypeValues',
+      members: <String, String>{
+        'Metric': 'metric',
+        'Log': 'log',
+        'Unknown': 'unknown',
+        'Health': 'health',
       },
     ),
     'MonitorAutoscaleSettingDays': MigrateEnum(
@@ -249025,6 +249501,24 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'NetappVolumeAcceptGrowCapacityPoolForShortTermCloneSplit': MigrateEnum(
       name: 'NetappVolumeAcceptGrowCapacityPoolForShortTermCloneSplit',
       members: <String, String>{'Accepted': 'accepted', 'Declined': 'declined'},
+    ),
+    'NetappVolumeBucketPermissions': MigrateEnum(
+      name: 'NetappVolumeBucketPermissions',
+      members: <String, String>{
+        'ReadOnly': 'readOnly',
+        'ReadWrite': 'readWrite',
+      },
+    ),
+    'NetappVolumeBucketWithServerOnCertificateConflictAction': MigrateEnum(
+      name: 'NetappVolumeBucketWithServerOnCertificateConflictAction',
+      members: <String, String>{'Fail': 'fail', 'Update': 'update'},
+    ),
+    'NetappVolumeBucketWithServerPermissions': MigrateEnum(
+      name: 'NetappVolumeBucketWithServerPermissions',
+      members: <String, String>{
+        'ReadOnly': 'readOnly',
+        'ReadWrite': 'readWrite',
+      },
     ),
     'NetappVolumeEncryptionKeySource': MigrateEnum(
       name: 'NetappVolumeEncryptionKeySource',
@@ -250169,6 +250663,132 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
       name: 'RelayNamespaceSkuName',
       members: <String, String>{'Standard': 'standard'},
     ),
+    'ResourceDeploymentScriptAzureCliCleanupPreference': MigrateEnum(
+      name: 'ResourceDeploymentScriptAzureCliCleanupPreference',
+      members: <String, String>{
+        'Always': 'always',
+        'OnExpiration': 'onExpiration',
+        'OnSuccess': 'onSuccess',
+      },
+    ),
+    'ResourceDeploymentScriptAzureCliType': MigrateEnum(
+      name: 'ResourceDeploymentScriptAzureCliType',
+      members: <String, String>{'UserAssigned': 'userAssigned'},
+    ),
+    'ResourceDeploymentScriptAzurePowerShellCleanupPreference': MigrateEnum(
+      name: 'ResourceDeploymentScriptAzurePowerShellCleanupPreference',
+      members: <String, String>{
+        'Always': 'always',
+        'OnExpiration': 'onExpiration',
+        'OnSuccess': 'onSuccess',
+      },
+    ),
+    'ResourceDeploymentScriptAzurePowerShellType': MigrateEnum(
+      name: 'ResourceDeploymentScriptAzurePowerShellType',
+      members: <String, String>{'UserAssigned': 'userAssigned'},
+    ),
+    'ResourceGroupCostManagementExportFileFormat': MigrateEnum(
+      name: 'ResourceGroupCostManagementExportFileFormat',
+      members: <String, String>{'Csv': 'csv', 'Parquet': 'parquet'},
+    ),
+    'ResourceGroupCostManagementExportRecurrenceType': MigrateEnum(
+      name: 'ResourceGroupCostManagementExportRecurrenceType',
+      members: <String, String>{
+        'Annually': 'annually',
+        'Daily': 'daily',
+        'Monthly': 'monthly',
+        'Weekly': 'weekly',
+      },
+    ),
+    'ResourceGroupCostManagementExportTimeFrame': MigrateEnum(
+      name: 'ResourceGroupCostManagementExportTimeFrame',
+      members: <String, String>{
+        'Custom': 'custom',
+        'BillingMonthToDate': 'billingMonthToDate',
+        'TheLastBillingMonth': 'theLastBillingMonth',
+        'TheLastMonth': 'theLastMonth',
+        'WeekToDate': 'weekToDate',
+        'MonthToDate': 'monthToDate',
+        'TheLast7Days': 'theLast7days',
+      },
+    ),
+    'ResourceGroupCostManagementExportType': MigrateEnum(
+      name: 'ResourceGroupCostManagementExportType',
+      members: <String, String>{
+        'ActualCost': 'actualCost',
+        'AmortizedCost': 'amortizedCost',
+        'FocusCost': 'focusCost',
+        'PriceSheet': 'priceSheet',
+        'ReservationDetails': 'reservationDetails',
+        'ReservationRecommendations': 'reservationRecommendations',
+        'ReservationTransactions': 'reservationTransactions',
+        'Usage': 'usage',
+      },
+    ),
+    'ResourceGroupCostManagementViewChartType': MigrateEnum(
+      name: 'ResourceGroupCostManagementViewChartType',
+      members: <String, String>{
+        'Area': 'area',
+        'GroupedColumn': 'groupedColumn',
+        'Line': 'line',
+        'StackedColumn': 'stackedColumn',
+        'Table': 'table',
+      },
+    ),
+    'ResourceGroupCostManagementViewDirection': MigrateEnum(
+      name: 'ResourceGroupCostManagementViewDirection',
+      members: <String, String>{
+        'Ascending': 'ascending',
+        'Descending': 'descending',
+      },
+    ),
+    'ResourceGroupCostManagementViewGranularity': MigrateEnum(
+      name: 'ResourceGroupCostManagementViewGranularity',
+      members: <String, String>{'Daily': 'daily', 'Monthly': 'monthly'},
+    ),
+    'ResourceGroupCostManagementViewKpiType': MigrateEnum(
+      name: 'ResourceGroupCostManagementViewKpiType',
+      members: <String, String>{'Budget': 'budget', 'Forecast': 'forecast'},
+    ),
+    'ResourceGroupCostManagementViewPivotType': MigrateEnum(
+      name: 'ResourceGroupCostManagementViewPivotType',
+      members: <String, String>{'Dimension': 'dimension', 'TagKey': 'tagKey'},
+    ),
+    'ResourceGroupCostManagementViewReportType': MigrateEnum(
+      name: 'ResourceGroupCostManagementViewReportType',
+      members: <String, String>{'Usage': 'usage'},
+    ),
+    'ResourceGroupCostManagementViewTimeframe': MigrateEnum(
+      name: 'ResourceGroupCostManagementViewTimeframe',
+      members: <String, String>{
+        'Custom': 'custom',
+        'MonthToDate': 'monthToDate',
+        'WeekToDate': 'weekToDate',
+        'YearToDate': 'yearToDate',
+      },
+    ),
+    'ResourceGroupPolicyAssignmentOverridesKind': MigrateEnum(
+      name: 'ResourceGroupPolicyAssignmentOverridesKind',
+      members: <String, String>{
+        'policyDefinitionReferenceId': 'policyDefinitionReferenceId',
+        'resourceLocation': 'resourceLocation',
+      },
+    ),
+    'ResourceGroupPolicyAssignmentResourceSelectorsKind': MigrateEnum(
+      name: 'ResourceGroupPolicyAssignmentResourceSelectorsKind',
+      members: <String, String>{
+        'resourceLocation': 'resourceLocation',
+        'resourceType': 'resourceType',
+        'resourceWithoutLocation': 'resourceWithoutLocation',
+      },
+    ),
+    'ResourceGroupPolicyAssignmentType': MigrateEnum(
+      name: 'ResourceGroupPolicyAssignmentType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+      },
+    ),
     'ResourceGroupPolicyRemediationResourceDiscoveryMode': MigrateEnum(
       name: 'ResourceGroupPolicyRemediationResourceDiscoveryMode',
       members: <String, String>{
@@ -250183,6 +250803,28 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
         'requestContent': 'requestContent',
         'responseContent': 'responseContent',
         'requestContent, responseContent': 'requestContentResponseContent',
+      },
+    ),
+    'ResourcePolicyAssignmentOverridesKind': MigrateEnum(
+      name: 'ResourcePolicyAssignmentOverridesKind',
+      members: <String, String>{
+        'policyDefinitionReferenceId': 'policyDefinitionReferenceId',
+        'resourceLocation': 'resourceLocation',
+      },
+    ),
+    'ResourcePolicyAssignmentResourceSelectorsKind': MigrateEnum(
+      name: 'ResourcePolicyAssignmentResourceSelectorsKind',
+      members: <String, String>{
+        'resourceLocation': 'resourceLocation',
+        'resourceType': 'resourceType',
+        'resourceWithoutLocation': 'resourceWithoutLocation',
+      },
+    ),
+    'ResourcePolicyAssignmentType': MigrateEnum(
+      name: 'ResourcePolicyAssignmentType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
       },
     ),
     'ResourcePolicyRemediationResourceDiscoveryMode': MigrateEnum(
@@ -252340,6 +252982,108 @@ const MigrateManifest azureMigrateManifest = MigrateManifest(
     'SubnetSharingScope': MigrateEnum(
       name: 'SubnetSharingScope',
       members: <String, String>{'Tenant': 'tenant'},
+    ),
+    'SubscriptionCostManagementExportFileFormat': MigrateEnum(
+      name: 'SubscriptionCostManagementExportFileFormat',
+      members: <String, String>{'Csv': 'csv', 'Parquet': 'parquet'},
+    ),
+    'SubscriptionCostManagementExportRecurrenceType': MigrateEnum(
+      name: 'SubscriptionCostManagementExportRecurrenceType',
+      members: <String, String>{
+        'Annually': 'annually',
+        'Daily': 'daily',
+        'Monthly': 'monthly',
+        'Weekly': 'weekly',
+      },
+    ),
+    'SubscriptionCostManagementExportTimeFrame': MigrateEnum(
+      name: 'SubscriptionCostManagementExportTimeFrame',
+      members: <String, String>{
+        'Custom': 'custom',
+        'BillingMonthToDate': 'billingMonthToDate',
+        'TheLastBillingMonth': 'theLastBillingMonth',
+        'TheLastMonth': 'theLastMonth',
+        'WeekToDate': 'weekToDate',
+        'MonthToDate': 'monthToDate',
+        'TheLast7Days': 'theLast7days',
+      },
+    ),
+    'SubscriptionCostManagementExportType': MigrateEnum(
+      name: 'SubscriptionCostManagementExportType',
+      members: <String, String>{
+        'ActualCost': 'actualCost',
+        'AmortizedCost': 'amortizedCost',
+        'FocusCost': 'focusCost',
+        'PriceSheet': 'priceSheet',
+        'ReservationDetails': 'reservationDetails',
+        'ReservationRecommendations': 'reservationRecommendations',
+        'ReservationTransactions': 'reservationTransactions',
+        'Usage': 'usage',
+      },
+    ),
+    'SubscriptionCostManagementViewChartType': MigrateEnum(
+      name: 'SubscriptionCostManagementViewChartType',
+      members: <String, String>{
+        'Area': 'area',
+        'GroupedColumn': 'groupedColumn',
+        'Line': 'line',
+        'StackedColumn': 'stackedColumn',
+        'Table': 'table',
+      },
+    ),
+    'SubscriptionCostManagementViewDirection': MigrateEnum(
+      name: 'SubscriptionCostManagementViewDirection',
+      members: <String, String>{
+        'Ascending': 'ascending',
+        'Descending': 'descending',
+      },
+    ),
+    'SubscriptionCostManagementViewGranularity': MigrateEnum(
+      name: 'SubscriptionCostManagementViewGranularity',
+      members: <String, String>{'Daily': 'daily', 'Monthly': 'monthly'},
+    ),
+    'SubscriptionCostManagementViewKpiType': MigrateEnum(
+      name: 'SubscriptionCostManagementViewKpiType',
+      members: <String, String>{'Budget': 'budget', 'Forecast': 'forecast'},
+    ),
+    'SubscriptionCostManagementViewPivotType': MigrateEnum(
+      name: 'SubscriptionCostManagementViewPivotType',
+      members: <String, String>{'Dimension': 'dimension', 'TagKey': 'tagKey'},
+    ),
+    'SubscriptionCostManagementViewReportType': MigrateEnum(
+      name: 'SubscriptionCostManagementViewReportType',
+      members: <String, String>{'Usage': 'usage'},
+    ),
+    'SubscriptionCostManagementViewTimeframe': MigrateEnum(
+      name: 'SubscriptionCostManagementViewTimeframe',
+      members: <String, String>{
+        'Custom': 'custom',
+        'MonthToDate': 'monthToDate',
+        'WeekToDate': 'weekToDate',
+        'YearToDate': 'yearToDate',
+      },
+    ),
+    'SubscriptionPolicyAssignmentOverridesKind': MigrateEnum(
+      name: 'SubscriptionPolicyAssignmentOverridesKind',
+      members: <String, String>{
+        'policyDefinitionReferenceId': 'policyDefinitionReferenceId',
+        'resourceLocation': 'resourceLocation',
+      },
+    ),
+    'SubscriptionPolicyAssignmentResourceSelectorsKind': MigrateEnum(
+      name: 'SubscriptionPolicyAssignmentResourceSelectorsKind',
+      members: <String, String>{
+        'resourceLocation': 'resourceLocation',
+        'resourceType': 'resourceType',
+        'resourceWithoutLocation': 'resourceWithoutLocation',
+      },
+    ),
+    'SubscriptionPolicyAssignmentType': MigrateEnum(
+      name: 'SubscriptionPolicyAssignmentType',
+      members: <String, String>{
+        'UserAssigned': 'userAssigned',
+        'SystemAssigned': 'systemAssigned',
+      },
     ),
     'SubscriptionPolicyRemediationResourceDiscoveryMode': MigrateEnum(
       name: 'SubscriptionPolicyRemediationResourceDiscoveryMode',

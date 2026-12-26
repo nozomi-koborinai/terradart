@@ -1059,8 +1059,6 @@ AzurermMssqlServer: provider rejected the coverage stack: "administrator_login":
 AzurermMssqlVirtualMachineAvailabilityGroupListener: provider rejected the coverage stack: ID was missing the `virtualNetworks` element
 AzurermMssqlVirtualMachineGroup: provider rejected the coverage stack: invalid value for sql_image_offer (should be in the form SQL<SQLversion>-WS<OSversion>, for example SQL2019-WS2019)
 AzurermNetappAccountEncryption: provider rejected the coverage stack: expected 2 or 3 path segments, found 1 segment(s) in `leftover`
-AzurermNetappVolumeBucket: provider rejected the coverage stack: "file_system_cifs_username": one of `file_system_cifs_username,file_system_nfs_user` must be specified
-AzurermNetappVolumeBucketWithServer: provider rejected the coverage stack: "file_system_cifs_username": one of `file_system_cifs_username,file_system_nfs_user` must be specified
 AzurermNetappVolumeGroupSapHana: provider rejected the coverage stack: expected length of application_identifier to be in the range (1 - 3), got leftover
 AzurermNetworkInterfaceApplicationGatewayBackendAddressPoolAssociation: provider rejected the coverage stack: ID was missing the `applicationGateways` element
 AzurermNetworkManagerSubscriptionConnection: provider rejected the coverage stack: parsing "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover": unexpected segment "resourceGroups/leftover" present at the end of the URI (input "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover")
@@ -1078,8 +1076,7 @@ AzurermPowerbiEmbedded: provider rejected the coverage stack: expected "administ
 AzurermPrivateEndpoint: provider rejected the coverage stack: invalid value for private_service_connection.0.private_connection_resource_alias (expected to have suffix `.azure.privatelinkservice`)
 AzurermRedhatOpenshiftCluster: provider rejected the coverage stack: "identity": all of `identity,platform_workload_identity_profile` must be specified
 AzurermRedisFirewallRule: provider rejected the coverage stack: expected end_ip to contain a valid IP, got: leftover
-AzurermResourceDeploymentScriptAzureCli: provider rejected the coverage stack: "primary_script_uri": one of `primary_script_uri,script_content` must be specified
-AzurermResourceDeploymentScriptAzurePowerShell: provider rejected the coverage stack: "primary_script_uri": one of `primary_script_uri,script_content` must be specified
+AzurermResourceDeploymentScriptAzureCli: provider rejected the coverage stack: invalid value for version (should be in the format `X.Y.Z` (e.g. `2.30.0`))
 AzurermResourceGroupPolicyAssignment: provider rejected the coverage stack: cannot parse "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover" as a Policy Set Definition ID: unable to parse Policy Set Definition ID "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover"
 AzurermResourceGroupPolicyExemption: provider rejected the coverage stack: cannot parse "policy_assignment_id" as a Policy Assignment ID: unable to parse Policy Assignment ID "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover"
 AzurermResourceGroupPolicyRemediation: provider rejected the coverage stack: cannot parse "policy_assignment_id" as a Policy Assignment ID: unable to parse Policy Assignment ID "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/leftover"

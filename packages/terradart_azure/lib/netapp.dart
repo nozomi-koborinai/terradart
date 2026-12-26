@@ -85,14 +85,23 @@ export 'src/netapp/azurerm_netapp_volume.dart'
 export 'src/netapp/azurerm_netapp_volume_bucket.dart'
     show
         AzurermNetappVolumeBucket,
+        NetappVolumeBucketFileSystem,
+        NetappVolumeBucketFileSystemCifsUsername,
         NetappVolumeBucketFileSystemNfsUser,
-        NetappVolumeBucketKeyVault;
+        NetappVolumeBucketFileSystemNfsUserChoice,
+        NetappVolumeBucketKeyVault,
+        NetappVolumeBucketPermissions;
 export 'src/netapp/azurerm_netapp_volume_bucket_with_server.dart'
     show
         AzurermNetappVolumeBucketWithServer,
         NetappVolumeBucketWithServer,
+        NetappVolumeBucketWithServerFileSystem,
+        NetappVolumeBucketWithServerFileSystemCifsUsername,
         NetappVolumeBucketWithServerFileSystemNfsUser,
-        NetappVolumeBucketWithServerKeyVault;
+        NetappVolumeBucketWithServerFileSystemNfsUserChoice,
+        NetappVolumeBucketWithServerKeyVault,
+        NetappVolumeBucketWithServerOnCertificateConflictAction,
+        NetappVolumeBucketWithServerPermissions;
 export 'src/netapp/azurerm_netapp_volume_group_oracle.dart'
     show
         AzurermNetappVolumeGroupOracle,

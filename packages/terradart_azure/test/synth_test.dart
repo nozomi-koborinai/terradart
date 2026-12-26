@@ -543,4 +543,52 @@ void main() {
       'identity': {'type': 'SystemAssigned, UserAssigned'},
     });
   });
+
+  test(
+    'policy assignment identity enum and deployment script sealed group synthesize wire values',
+    () {
+      final policy = AzurermResourcePolicyAssignment(
+        'enforce',
+        identity: const ResourcePolicyAssignmentIdentity(type: .systemAssigned),
+        location: const .literal('eastus'),
+        name: const .literal('enforce-policy'),
+        policyDefinitionId: const .literal(
+          '/providers/Microsoft.Authorization/policyDefinitions/00000000-0000-0000-0000-000000000000',
+        ),
+        resourceId: const .literal(
+          '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/app/providers/Microsoft.Storage/storageAccounts/appstorage',
+        ),
+      );
+      expect(_synthedArgs(policy, const {'identity'}), {
+        'identity': {'type': 'SystemAssigned'},
+      });
+
+      final script = AzurermResourceDeploymentScriptAzureCli(
+        'run',
+        cleanupPreference: .onSuccess,
+        identity: const ResourceDeploymentScriptAzureCliIdentity(
+          type: .userAssigned,
+          identityIds: .literal([]),
+        ),
+        location: const .literal('eastus'),
+        name: const .literal('run-script'),
+        resourceGroupName: .literal('app'),
+        retentionInterval: const .literal('P1D'),
+        script: const .scriptContent(.literal('echo ok')),
+        version: const .literal('2.40.0'),
+      );
+      expect(
+        _synthedArgs(script, const {
+          'cleanup_preference',
+          'identity',
+          'script_content',
+        }),
+        {
+          'cleanup_preference': 'OnSuccess',
+          'identity': {'type': 'UserAssigned', 'identity_ids': <Object>[]},
+          'script_content': 'echo ok',
+        },
+      );
+    },
+  );
 }
