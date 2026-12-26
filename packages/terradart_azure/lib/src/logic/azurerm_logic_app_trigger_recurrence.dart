@@ -58,7 +58,7 @@ final class LogicAppTriggerRecurrenceSchedule {
 
   final TfArg<List<num>>? atTheseMinutes;
 
-  final EnumList<LogicAppTriggerRecurrenceOnTheseDays>? onTheseDays;
+  final List<LogicAppTriggerRecurrenceOnTheseDays>? onTheseDays;
 
   @internal
   Map<String, Object?> encode() => {
@@ -77,6 +77,8 @@ extension type const LogicAppTriggerRecurrenceOnTheseDays._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const LogicAppTriggerRecurrenceOnTheseDays.arg(TfArg<String> arg)
     : this._(arg);
+  LogicAppTriggerRecurrenceOnTheseDays.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const monday = LogicAppTriggerRecurrenceOnTheseDays._(
     TfArgLiteral('Monday'),

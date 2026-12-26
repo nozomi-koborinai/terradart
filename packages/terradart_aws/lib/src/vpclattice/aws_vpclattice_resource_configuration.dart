@@ -35,6 +35,39 @@ extension type const VpclatticeResourceConfigurationProtocol._(TfArg<String> _)
   ];
 }
 
+/// Vpclattice Resource Configuration enum for `type`.
+extension type const VpclatticeResourceConfigurationType._(TfArg<String> _)
+    implements TfArg<String> {
+  VpclatticeResourceConfigurationType.variable(String name)
+    : this._(TfArg.variable(name));
+  VpclatticeResourceConfigurationType.expression(String template)
+    : this._(TfArg.expression(template));
+  const VpclatticeResourceConfigurationType.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const group = VpclatticeResourceConfigurationType._(
+    TfArgLiteral('GROUP'),
+  );
+  static const child = VpclatticeResourceConfigurationType._(
+    TfArgLiteral('CHILD'),
+  );
+  static const single = VpclatticeResourceConfigurationType._(
+    TfArgLiteral('SINGLE'),
+  );
+  static const arn = VpclatticeResourceConfigurationType._(TfArgLiteral('ARN'));
+  static const cidr = VpclatticeResourceConfigurationType._(
+    TfArgLiteral('CIDR'),
+  );
+
+  static const List<VpclatticeResourceConfigurationType> values = [
+    group,
+    child,
+    single,
+    arn,
+    cidr,
+  ];
+}
+
 /// Exactly one of `resource_configuration_group_id`, `resource_gateway_identifier` on `aws_vpclattice_resource_configuration`: the provider rejects
 /// none and more than one, so each variant sets one of them.
 ///
@@ -132,22 +165,22 @@ sealed class VpclatticeResourceConfigurationDefinition {
 
   /// Sets `arn_resource`.
   const factory VpclatticeResourceConfigurationDefinition.arnResource(
-    List<VpclatticeResourceConfigurationArnResource> arnResource,
+    VpclatticeResourceConfigurationArnResource arnResource,
   ) = VpclatticeResourceConfigurationDefinitionArnResource;
 
   /// Sets `cidr_resource`.
   const factory VpclatticeResourceConfigurationDefinition.cidrResource(
-    List<VpclatticeResourceConfigurationCidrResource> cidrResource,
+    VpclatticeResourceConfigurationCidrResource cidrResource,
   ) = VpclatticeResourceConfigurationDefinitionCidrResource;
 
   /// Sets `dns_resource`.
   const factory VpclatticeResourceConfigurationDefinition.dnsResource(
-    List<VpclatticeResourceConfigurationDnsResource> dnsResource,
+    VpclatticeResourceConfigurationDnsResource dnsResource,
   ) = VpclatticeResourceConfigurationDefinitionDnsResource;
 
   /// Sets `ip_resource`.
   const factory VpclatticeResourceConfigurationDefinition.ipResource(
-    List<VpclatticeResourceConfigurationIpResource> ipResource,
+    VpclatticeResourceConfigurationIpResource ipResource,
   ) = VpclatticeResourceConfigurationDefinitionIpResource;
 
   /// The Terraform argument this choice sets.
@@ -163,7 +196,7 @@ final class VpclatticeResourceConfigurationDefinitionArnResource
     extends VpclatticeResourceConfigurationDefinition {
   const VpclatticeResourceConfigurationDefinitionArnResource(this.arnResource);
 
-  final List<VpclatticeResourceConfigurationArnResource> arnResource;
+  final VpclatticeResourceConfigurationArnResource arnResource;
 
   @internal
   @override
@@ -172,7 +205,7 @@ final class VpclatticeResourceConfigurationDefinitionArnResource
   @internal
   @override
   Map<String, Object?> encode() => {
-    'arn_resource': [for (final e in arnResource) e.encode()],
+    'arn_resource': [arnResource.encode()],
   };
 }
 
@@ -183,7 +216,7 @@ final class VpclatticeResourceConfigurationDefinitionCidrResource
     this.cidrResource,
   );
 
-  final List<VpclatticeResourceConfigurationCidrResource> cidrResource;
+  final VpclatticeResourceConfigurationCidrResource cidrResource;
 
   @internal
   @override
@@ -192,7 +225,7 @@ final class VpclatticeResourceConfigurationDefinitionCidrResource
   @internal
   @override
   Map<String, Object?> encode() => {
-    'cidr_resource': [for (final e in cidrResource) e.encode()],
+    'cidr_resource': [cidrResource.encode()],
   };
 }
 
@@ -201,7 +234,7 @@ final class VpclatticeResourceConfigurationDefinitionDnsResource
     extends VpclatticeResourceConfigurationDefinition {
   const VpclatticeResourceConfigurationDefinitionDnsResource(this.dnsResource);
 
-  final List<VpclatticeResourceConfigurationDnsResource> dnsResource;
+  final VpclatticeResourceConfigurationDnsResource dnsResource;
 
   @internal
   @override
@@ -210,7 +243,7 @@ final class VpclatticeResourceConfigurationDefinitionDnsResource
   @internal
   @override
   Map<String, Object?> encode() => {
-    'dns_resource': [for (final e in dnsResource) e.encode()],
+    'dns_resource': [dnsResource.encode()],
   };
 }
 
@@ -219,7 +252,7 @@ final class VpclatticeResourceConfigurationDefinitionIpResource
     extends VpclatticeResourceConfigurationDefinition {
   const VpclatticeResourceConfigurationDefinitionIpResource(this.ipResource);
 
-  final List<VpclatticeResourceConfigurationIpResource> ipResource;
+  final VpclatticeResourceConfigurationIpResource ipResource;
 
   @internal
   @override
@@ -228,7 +261,7 @@ final class VpclatticeResourceConfigurationDefinitionIpResource
   @internal
   @override
   Map<String, Object?> encode() => {
-    'ip_resource': [for (final e in ipResource) e.encode()],
+    'ip_resource': [ipResource.encode()],
   };
 }
 
@@ -326,9 +359,8 @@ final class AwsVpclatticeResourceConfiguration extends Resource {
     TfArg<String>? region,
     required VpclatticeResourceConfigurationParent parent,
     TfArg<Map<String, String>>? tags,
-    TfArg<String>? type,
-    List<VpclatticeResourceConfigurationDefinition>?
-    resourceConfigurationDefinition,
+    VpclatticeResourceConfigurationType? type,
+    VpclatticeResourceConfigurationDefinition? resourceConfigurationDefinition,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -349,7 +381,7 @@ final class AwsVpclatticeResourceConfiguration extends Resource {
            'type': ?type,
            if (resourceConfigurationDefinition != null)
              'resource_configuration_definition': TfArg.literal([
-               for (final e in resourceConfigurationDefinition) e.encode(),
+               resourceConfigurationDefinition.encode(),
              ]),
          },
        );

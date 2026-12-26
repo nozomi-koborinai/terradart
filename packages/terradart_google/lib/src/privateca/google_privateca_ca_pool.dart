@@ -581,7 +581,7 @@ final class PrivatecaCaPoolPassthroughExtensions {
     this.additionalExtensions,
   });
 
-  final EnumList<PrivatecaCaPoolKnownExtensions>? knownExtensions;
+  final List<PrivatecaCaPoolKnownExtensions>? knownExtensions;
 
   final List<PrivatecaCaPoolPassthroughExtensionsAdditionalExtensions>?
   additionalExtensions;
@@ -604,6 +604,8 @@ extension type const PrivatecaCaPoolKnownExtensions._(TfArg<String> _)
   PrivatecaCaPoolKnownExtensions.expression(String template)
     : this._(TfArg.expression(template));
   const PrivatecaCaPoolKnownExtensions.arg(TfArg<String> arg) : this._(arg);
+  PrivatecaCaPoolKnownExtensions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const baseKeyUsage = PrivatecaCaPoolKnownExtensions._(
     TfArgLiteral('BASE_KEY_USAGE'),

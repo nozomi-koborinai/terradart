@@ -309,7 +309,7 @@ final class CodepipelineBeforeEntry {
 final class CodepipelineCondition {
   const CodepipelineCondition({this.result, required this.rule});
 
-  final TfArg<String>? result;
+  final CodepipelineResult? result;
 
   final List<CodepipelineRule> rule;
 
@@ -318,6 +318,22 @@ final class CodepipelineCondition {
     'result': ?result?.toTfJson(),
     'rule': [for (final e in rule) e.encode()],
   };
+}
+
+/// `result` — derived from the provider schema description.
+extension type const CodepipelineResult._(TfArg<String> _)
+    implements TfArg<String> {
+  CodepipelineResult.variable(String name) : this._(TfArg.variable(name));
+  CodepipelineResult.expression(String template)
+    : this._(TfArg.expression(template));
+  const CodepipelineResult.arg(TfArg<String> arg) : this._(arg);
+
+  static const rollback = CodepipelineResult._(TfArgLiteral('ROLLBACK'));
+  static const fail = CodepipelineResult._(TfArgLiteral('FAIL'));
+  static const retry = CodepipelineResult._(TfArgLiteral('RETRY'));
+  static const skip = CodepipelineResult._(TfArgLiteral('SKIP'));
+
+  static const List<CodepipelineResult> values = [rollback, fail, retry, skip];
 }
 
 /// Typed helper for the `stage.before_entry.condition.rule` block of
@@ -377,9 +393,9 @@ final class CodepipelineRuleTypeId {
     this.version,
   });
 
-  final TfArg<String> category;
+  final CodepipelineRuleTypeIdCategory category;
 
-  final TfArg<String>? owner;
+  final CodepipelineRuleTypeIdOwner? owner;
 
   final TfArg<String> provider;
 
@@ -392,6 +408,34 @@ final class CodepipelineRuleTypeId {
     'provider': provider.toTfJson(),
     'version': ?version?.toTfJson(),
   };
+}
+
+/// `category` — derived from the provider schema description.
+extension type const CodepipelineRuleTypeIdCategory._(TfArg<String> _)
+    implements TfArg<String> {
+  CodepipelineRuleTypeIdCategory.variable(String name)
+    : this._(TfArg.variable(name));
+  CodepipelineRuleTypeIdCategory.expression(String template)
+    : this._(TfArg.expression(template));
+  const CodepipelineRuleTypeIdCategory.arg(TfArg<String> arg) : this._(arg);
+
+  static const rule = CodepipelineRuleTypeIdCategory._(TfArgLiteral('Rule'));
+
+  static const List<CodepipelineRuleTypeIdCategory> values = [rule];
+}
+
+/// `owner` — derived from the provider schema description.
+extension type const CodepipelineRuleTypeIdOwner._(TfArg<String> _)
+    implements TfArg<String> {
+  CodepipelineRuleTypeIdOwner.variable(String name)
+    : this._(TfArg.variable(name));
+  CodepipelineRuleTypeIdOwner.expression(String template)
+    : this._(TfArg.expression(template));
+  const CodepipelineRuleTypeIdOwner.arg(TfArg<String> arg) : this._(arg);
+
+  static const aws = CodepipelineRuleTypeIdOwner._(TfArgLiteral('AWS'));
+
+  static const List<CodepipelineRuleTypeIdOwner> values = [aws];
 }
 
 /// Typed helper for the `stage.on_failure` block of
@@ -416,22 +460,6 @@ final class CodepipelineOnFailure {
     'condition': ?condition?.encode(),
     'retry_configuration': ?retryConfiguration?.encode(),
   };
-}
-
-/// `result` — derived from the provider schema description.
-extension type const CodepipelineResult._(TfArg<String> _)
-    implements TfArg<String> {
-  CodepipelineResult.variable(String name) : this._(TfArg.variable(name));
-  CodepipelineResult.expression(String template)
-    : this._(TfArg.expression(template));
-  const CodepipelineResult.arg(TfArg<String> arg) : this._(arg);
-
-  static const rollback = CodepipelineResult._(TfArgLiteral('ROLLBACK'));
-  static const fail = CodepipelineResult._(TfArgLiteral('FAIL'));
-  static const retry = CodepipelineResult._(TfArgLiteral('RETRY'));
-  static const skip = CodepipelineResult._(TfArgLiteral('SKIP'));
-
-  static const List<CodepipelineResult> values = [rollback, fail, retry, skip];
 }
 
 /// Typed helper for the `stage.on_failure.retry_configuration` block of
@@ -485,7 +513,7 @@ final class CodepipelineTrigger {
     required this.gitConfiguration,
   });
 
-  final TfArg<String> providerType;
+  final CodepipelineProviderType providerType;
 
   final CodepipelineGitConfiguration gitConfiguration;
 
@@ -494,6 +522,23 @@ final class CodepipelineTrigger {
     'provider_type': providerType.toTfJson(),
     'git_configuration': gitConfiguration.encode(),
   };
+}
+
+/// `provider_type` — derived from the provider schema description.
+extension type const CodepipelineProviderType._(TfArg<String> _)
+    implements TfArg<String> {
+  CodepipelineProviderType.variable(String name) : this._(TfArg.variable(name));
+  CodepipelineProviderType.expression(String template)
+    : this._(TfArg.expression(template));
+  const CodepipelineProviderType.arg(TfArg<String> arg) : this._(arg);
+
+  static const codeStarSourceConnection = CodepipelineProviderType._(
+    TfArgLiteral('CodeStarSourceConnection'),
+  );
+
+  static const List<CodepipelineProviderType> values = [
+    codeStarSourceConnection,
+  ];
 }
 
 /// Typed helper for the `trigger.git_configuration` block of
@@ -527,7 +572,7 @@ final class CodepipelineGitConfiguration {
 final class CodepipelinePullRequest {
   const CodepipelinePullRequest({this.events, this.branches, this.filePaths});
 
-  final TfArg<List<String>>? events;
+  final List<CodepipelineEvents>? events;
 
   final CodepipelineBranches? branches;
 
@@ -539,6 +584,22 @@ final class CodepipelinePullRequest {
     'branches': ?branches?.encode(),
     'file_paths': ?filePaths?.encode(),
   };
+}
+
+/// `events` — derived from the provider schema description.
+extension type const CodepipelineEvents._(TfArg<String> _)
+    implements TfArg<String> {
+  CodepipelineEvents.variable(String name) : this._(TfArg.variable(name));
+  CodepipelineEvents.expression(String template)
+    : this._(TfArg.expression(template));
+  const CodepipelineEvents.arg(TfArg<String> arg) : this._(arg);
+  CodepipelineEvents.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
+
+  static const open = CodepipelineEvents._(TfArgLiteral('OPEN'));
+  static const updated = CodepipelineEvents._(TfArgLiteral('UPDATED'));
+  static const closed = CodepipelineEvents._(TfArgLiteral('CLOSED'));
+
+  static const List<CodepipelineEvents> values = [open, updated, closed];
 }
 
 /// Typed helper for the `trigger.git_configuration.pull_request.branches` block of

@@ -47,6 +47,8 @@ extension type const NetworkServicesEdgeCacheOriginRetryConditions._(
     : this._(TfArg.expression(template));
   const NetworkServicesEdgeCacheOriginRetryConditions.arg(TfArg<String> arg)
     : this._(arg);
+  NetworkServicesEdgeCacheOriginRetryConditions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const connectFailure = NetworkServicesEdgeCacheOriginRetryConditions._(
     TfArgLiteral('CONNECT_FAILURE'),
@@ -199,7 +201,7 @@ final class NetworkServicesEdgeCacheOriginUrlRewrite {
 final class NetworkServicesEdgeCacheOriginRedirect {
   const NetworkServicesEdgeCacheOriginRedirect({this.redirectConditions});
 
-  final EnumList<NetworkServicesEdgeCacheOriginRedirectConditions>?
+  final List<NetworkServicesEdgeCacheOriginRedirectConditions>?
   redirectConditions;
 
   @internal
@@ -219,6 +221,9 @@ extension type const NetworkServicesEdgeCacheOriginRedirectConditions._(
     : this._(TfArg.expression(template));
   const NetworkServicesEdgeCacheOriginRedirectConditions.arg(TfArg<String> arg)
     : this._(arg);
+  NetworkServicesEdgeCacheOriginRedirectConditions.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const movedPermanently =
       NetworkServicesEdgeCacheOriginRedirectConditions._(
@@ -301,7 +306,7 @@ final class GoogleNetworkServicesEdgeCacheOrigin extends Resource {
     NetworkServicesEdgeCacheOriginProtocol? protocol,
     TfArg<num>? port,
     TfArg<num>? maxAttempts,
-    EnumList<NetworkServicesEdgeCacheOriginRetryConditions>? retryConditions,
+    List<NetworkServicesEdgeCacheOriginRetryConditions>? retryConditions,
     RefTo<GoogleNetworkServicesEdgeCacheOrigin>? failoverOrigin,
     NetworkServicesEdgeCacheOriginTimeout? timeout,
     NetworkServicesEdgeCacheOriginAwsV4Authentication? awsV4Authentication,
@@ -324,7 +329,7 @@ final class GoogleNetworkServicesEdgeCacheOrigin extends Resource {
            'protocol': ?protocol,
            'port': ?port,
            'max_attempts': ?maxAttempts,
-           'retry_conditions': ?retryConditions,
+           'retry_conditions': ?retryConditions?.encode(),
            'failover_origin': ?failoverOrigin?.encodeAs('id'),
            if (timeout != null) 'timeout': TfArg.literal(timeout.encode()),
            if (awsV4Authentication != null)

@@ -24,11 +24,11 @@ final class DataplexMetadataFeedFilters {
     this.entryTypes,
   });
 
-  final TfArg<List<RefTo<GoogleDataplexAspectType>>>? aspectTypes;
+  final List<RefTo<GoogleDataplexAspectType>>? aspectTypes;
 
-  final EnumList<DataplexMetadataFeedChangeTypes>? changeTypes;
+  final List<DataplexMetadataFeedChangeTypes>? changeTypes;
 
-  final TfArg<List<RefTo<GoogleDataplexEntryType>>>? entryTypes;
+  final List<RefTo<GoogleDataplexEntryType>>? entryTypes;
 
   @internal
   Map<String, Object?> encode() => {
@@ -46,6 +46,8 @@ extension type const DataplexMetadataFeedChangeTypes._(TfArg<String> _)
   DataplexMetadataFeedChangeTypes.expression(String template)
     : this._(TfArg.expression(template));
   const DataplexMetadataFeedChangeTypes.arg(TfArg<String> arg) : this._(arg);
+  DataplexMetadataFeedChangeTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const create = DataplexMetadataFeedChangeTypes._(
     TfArgLiteral('CREATE'),
@@ -74,7 +76,7 @@ final class DataplexMetadataFeedScope {
     this.projects,
   });
 
-  final TfArg<List<RefTo<GoogleDataplexEntryGroup>>>? entryGroups;
+  final List<RefTo<GoogleDataplexEntryGroup>>? entryGroups;
 
   final TfArg<bool>? organizationLevel;
 

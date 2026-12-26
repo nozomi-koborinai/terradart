@@ -219,7 +219,7 @@ sealed class ElasticacheReplicationGroupAuth {
 
   /// Sets `user_group_ids`.
   const factory ElasticacheReplicationGroupAuth.userGroupIds(
-    TfArg<List<RefTo<AwsElasticacheUserGroup>>> userGroupIds,
+    List<RefTo<AwsElasticacheUserGroup>> userGroupIds,
   ) = ElasticacheReplicationGroupAuthUserGroupIds;
 
   /// The Terraform argument this choice sets.
@@ -280,7 +280,7 @@ final class ElasticacheReplicationGroupAuthUserGroupIds
     extends ElasticacheReplicationGroupAuth {
   const ElasticacheReplicationGroupAuthUserGroupIds(this.userGroupIds);
 
-  final TfArg<List<RefTo<AwsElasticacheUserGroup>>> userGroupIds;
+  final List<RefTo<AwsElasticacheUserGroup>> userGroupIds;
 
   @internal
   @override
@@ -557,7 +557,7 @@ final class AwsElasticacheReplicationGroup extends Resource {
     TfArg<String>? region,
     TfArg<num>? replicasPerNodeGroup,
     required TfArg<String> replicationGroupId,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? securityGroupIds,
     TfArg<List<String>>? securityGroupNames,
     TfArg<List<String>>? snapshotArns,
     TfArg<String>? snapshotName,

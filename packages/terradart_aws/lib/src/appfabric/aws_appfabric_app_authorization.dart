@@ -44,14 +44,14 @@ final class AppfabricAppAuthorizationCredential {
 
   final List<AppfabricAppAuthorizationApiKeyCredential>? apiKeyCredential;
 
-  final List<AppfabricAppAuthorizationOauth2Credential>? oauth2Credential;
+  final AppfabricAppAuthorizationOauth2Credential? oauth2Credential;
 
   @internal
   Map<String, Object?> encode() => {
     if (apiKeyCredential != null)
       'api_key_credential': [for (final e in apiKeyCredential!) e.encode()],
     if (oauth2Credential != null)
-      'oauth2_credential': [for (final e in oauth2Credential!) e.encode()],
+      'oauth2_credential': [oauth2Credential!.encode()],
   };
 }
 
@@ -116,8 +116,8 @@ final class AwsAppfabricAppAuthorization extends Resource {
     required AppfabricAppAuthorizationAuthType authType,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<AppfabricAppAuthorizationCredential>? credential,
-    List<AppfabricAppAuthorizationTenant>? tenant,
+    required AppfabricAppAuthorizationCredential credential,
+    required List<AppfabricAppAuthorizationTenant> tenant,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -130,12 +130,8 @@ final class AwsAppfabricAppAuthorization extends Resource {
            'auth_type': authType,
            'region': ?region,
            'tags': ?tags,
-           if (credential != null)
-             'credential': TfArg.literal([
-               for (final e in credential) e.encode(),
-             ]),
-           if (tenant != null)
-             'tenant': TfArg.literal([for (final e in tenant) e.encode()]),
+           'credential': TfArg.literal([credential.encode()]),
+           'tenant': TfArg.literal([for (final e in tenant) e.encode()]),
          },
        );
 

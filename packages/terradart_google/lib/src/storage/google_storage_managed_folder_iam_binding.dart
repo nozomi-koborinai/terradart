@@ -48,7 +48,7 @@ final class GoogleStorageManagedFolderIamBinding extends Resource {
     TfArg<String>? bucket,
     required RefTo<GoogleStorageManagedFolder> managedFolder,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     StorageManagedFolderIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -60,7 +60,7 @@ final class GoogleStorageManagedFolderIamBinding extends Resource {
            'bucket': ?(bucket ?? managedFolder.alsoAs('bucket')),
            'managed_folder': managedFolder.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

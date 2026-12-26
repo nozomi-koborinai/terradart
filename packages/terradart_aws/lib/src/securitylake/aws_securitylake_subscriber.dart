@@ -38,21 +38,16 @@ final class SecuritylakeSubscriberSource {
     this.customLogSourceResource,
   });
 
-  final List<SecuritylakeSubscriberAwsLogSourceResource>? awsLogSourceResource;
+  final SecuritylakeSubscriberAwsLogSourceResource? awsLogSourceResource;
 
-  final List<SecuritylakeSubscriberCustomLogSourceResource>?
-  customLogSourceResource;
+  final SecuritylakeSubscriberCustomLogSourceResource? customLogSourceResource;
 
   @internal
   Map<String, Object?> encode() => {
     if (awsLogSourceResource != null)
-      'aws_log_source_resource': [
-        for (final e in awsLogSourceResource!) e.encode(),
-      ],
+      'aws_log_source_resource': [awsLogSourceResource!.encode()],
     if (customLogSourceResource != null)
-      'custom_log_source_resource': [
-        for (final e in customLogSourceResource!) e.encode(),
-      ],
+      'custom_log_source_resource': [customLogSourceResource!.encode()],
   };
 }
 
@@ -169,8 +164,8 @@ final class AwsSecuritylakeSubscriber extends Resource {
     TfArg<String>? subscriberDescription,
     TfArg<String>? subscriberName,
     TfArg<Map<String, String>>? tags,
-    List<SecuritylakeSubscriberSource>? source,
-    List<SecuritylakeSubscriberIdentity>? subscriberIdentity,
+    required List<SecuritylakeSubscriberSource> source,
+    required SecuritylakeSubscriberIdentity subscriberIdentity,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -183,12 +178,8 @@ final class AwsSecuritylakeSubscriber extends Resource {
            'subscriber_description': ?subscriberDescription,
            'subscriber_name': ?subscriberName,
            'tags': ?tags,
-           if (source != null)
-             'source': TfArg.literal([for (final e in source) e.encode()]),
-           if (subscriberIdentity != null)
-             'subscriber_identity': TfArg.literal([
-               for (final e in subscriberIdentity) e.encode(),
-             ]),
+           'source': TfArg.literal([for (final e in source) e.encode()]),
+           'subscriber_identity': TfArg.literal([subscriberIdentity.encode()]),
          },
        );
 

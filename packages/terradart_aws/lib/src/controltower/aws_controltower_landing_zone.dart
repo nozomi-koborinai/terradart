@@ -14,6 +14,8 @@ extension type const ControltowerLandingZoneRemediationTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ControltowerLandingZoneRemediationTypes.arg(TfArg<String> arg)
     : this._(arg);
+  ControltowerLandingZoneRemediationTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const inheritanceDrift = ControltowerLandingZoneRemediationTypes._(
     TfArgLiteral('INHERITANCE_DRIFT'),
@@ -30,7 +32,7 @@ final class AwsControltowerLandingZone extends Resource {
     super.localName, {
     required TfArg<String> manifestJson,
     TfArg<String>? region,
-    EnumList<ControltowerLandingZoneRemediationTypes>? remediationTypes,
+    List<ControltowerLandingZoneRemediationTypes>? remediationTypes,
     TfArg<Map<String, String>>? tags,
     required TfArg<String> version,
     super.lifecycle,
@@ -42,7 +44,7 @@ final class AwsControltowerLandingZone extends Resource {
          argMap: {
            'manifest_json': manifestJson,
            'region': ?region,
-           'remediation_types': ?remediationTypes,
+           'remediation_types': ?remediationTypes?.encode(),
            'tags': ?tags,
            'version': version,
          },

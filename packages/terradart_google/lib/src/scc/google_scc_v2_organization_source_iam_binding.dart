@@ -47,7 +47,7 @@ final class GoogleSccV2OrganizationSourceIamBinding extends Resource {
     required RefTo<GoogleSccV2OrganizationSource> source,
     TfArg<String>? organization,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     SccV2OrganizationSourceIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -59,7 +59,7 @@ final class GoogleSccV2OrganizationSourceIamBinding extends Resource {
            'source': source.encodeAs('name'),
            'organization': ?(organization ?? source.alsoAs('organization')),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

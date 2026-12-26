@@ -46,7 +46,7 @@ final class GoogleHealthcareFhirStoreIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleHealthcareFhirStore> fhirStore,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     HealthcareFhirStoreIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -57,7 +57,7 @@ final class GoogleHealthcareFhirStoreIamBinding extends Resource {
          argMap: {
            'fhir_store_id': fhirStore.encodeAs('id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

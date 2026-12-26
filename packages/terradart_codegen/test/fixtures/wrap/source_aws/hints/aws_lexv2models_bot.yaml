@@ -7,3 +7,5 @@ properties:
     enum_values:
       - "Bot"
       - "BotNetwork"
+required_blocks:
+  - "data_privacy"

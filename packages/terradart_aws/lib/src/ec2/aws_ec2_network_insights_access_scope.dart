@@ -16,17 +16,16 @@ final class Ec2NetworkInsightsAccessScopeExcludePaths {
     this.throughResources,
   });
 
-  final List<Ec2NetworkInsightsAccessScopeDestination>? destination;
+  final Ec2NetworkInsightsAccessScopeDestination? destination;
 
-  final List<Ec2NetworkInsightsAccessScopeSource>? source;
+  final Ec2NetworkInsightsAccessScopeSource? source;
 
   final List<Ec2NetworkInsightsAccessScopeThroughResources>? throughResources;
 
   @internal
   Map<String, Object?> encode() => {
-    if (destination != null)
-      'destination': [for (final e in destination!) e.encode()],
-    if (source != null) 'source': [for (final e in source!) e.encode()],
+    if (destination != null) 'destination': [destination!.encode()],
+    if (source != null) 'source': [source!.encode()],
     if (throughResources != null)
       'through_resources': [for (final e in throughResources!) e.encode()],
   };
@@ -42,19 +41,17 @@ final class Ec2NetworkInsightsAccessScopeDestination {
     this.resourceStatement,
   });
 
-  final List<Ec2NetworkInsightsAccessScopePacketHeaderStatement>?
+  final Ec2NetworkInsightsAccessScopePacketHeaderStatement?
   packetHeaderStatement;
 
-  final List<Ec2NetworkInsightsAccessScopeResourceStatement>? resourceStatement;
+  final Ec2NetworkInsightsAccessScopeResourceStatement? resourceStatement;
 
   @internal
   Map<String, Object?> encode() => {
     if (packetHeaderStatement != null)
-      'packet_header_statement': [
-        for (final e in packetHeaderStatement!) e.encode(),
-      ],
+      'packet_header_statement': [packetHeaderStatement!.encode()],
     if (resourceStatement != null)
-      'resource_statement': [for (final e in resourceStatement!) e.encode()],
+      'resource_statement': [resourceStatement!.encode()],
   };
 }
 
@@ -130,19 +127,17 @@ final class Ec2NetworkInsightsAccessScopeSource {
     this.resourceStatement,
   });
 
-  final List<Ec2NetworkInsightsAccessScopePacketHeaderStatement>?
+  final Ec2NetworkInsightsAccessScopePacketHeaderStatement?
   packetHeaderStatement;
 
-  final List<Ec2NetworkInsightsAccessScopeResourceStatement>? resourceStatement;
+  final Ec2NetworkInsightsAccessScopeResourceStatement? resourceStatement;
 
   @internal
   Map<String, Object?> encode() => {
     if (packetHeaderStatement != null)
-      'packet_header_statement': [
-        for (final e in packetHeaderStatement!) e.encode(),
-      ],
+      'packet_header_statement': [packetHeaderStatement!.encode()],
     if (resourceStatement != null)
-      'resource_statement': [for (final e in resourceStatement!) e.encode()],
+      'resource_statement': [resourceStatement!.encode()],
   };
 }
 
@@ -152,12 +147,12 @@ final class Ec2NetworkInsightsAccessScopeSource {
 final class Ec2NetworkInsightsAccessScopeThroughResources {
   const Ec2NetworkInsightsAccessScopeThroughResources({this.resourceStatement});
 
-  final List<Ec2NetworkInsightsAccessScopeResourceStatement>? resourceStatement;
+  final Ec2NetworkInsightsAccessScopeResourceStatement? resourceStatement;
 
   @internal
   Map<String, Object?> encode() => {
     if (resourceStatement != null)
-      'resource_statement': [for (final e in resourceStatement!) e.encode()],
+      'resource_statement': [resourceStatement!.encode()],
   };
 }
 
@@ -170,15 +165,14 @@ final class Ec2NetworkInsightsAccessScopeMatchPaths {
     this.source,
   });
 
-  final List<Ec2NetworkInsightsAccessScopeDestination>? destination;
+  final Ec2NetworkInsightsAccessScopeDestination? destination;
 
-  final List<Ec2NetworkInsightsAccessScopeSource>? source;
+  final Ec2NetworkInsightsAccessScopeSource? source;
 
   @internal
   Map<String, Object?> encode() => {
-    if (destination != null)
-      'destination': [for (final e in destination!) e.encode()],
-    if (source != null) 'source': [for (final e in source!) e.encode()],
+    if (destination != null) 'destination': [destination!.encode()],
+    if (source != null) 'source': [source!.encode()],
   };
 }
 

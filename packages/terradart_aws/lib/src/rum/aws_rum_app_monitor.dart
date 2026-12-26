@@ -104,7 +104,7 @@ final class RumAppMonitorConfiguration {
 
   final TfArg<num>? sessionSampleRate;
 
-  final EnumList<RumAppMonitorTelemetries>? telemetries;
+  final List<RumAppMonitorTelemetries>? telemetries;
 
   @internal
   Map<String, Object?> encode() => {
@@ -127,6 +127,8 @@ extension type const RumAppMonitorTelemetries._(TfArg<String> _)
   RumAppMonitorTelemetries.expression(String template)
     : this._(TfArg.expression(template));
   const RumAppMonitorTelemetries.arg(TfArg<String> arg) : this._(arg);
+  RumAppMonitorTelemetries.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const errors = RumAppMonitorTelemetries._(TfArgLiteral('errors'));
   static const performance = RumAppMonitorTelemetries._(

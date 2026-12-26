@@ -735,7 +735,7 @@ final class LinuxVirtualMachineScaleSetIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final LinuxVirtualMachineScaleSetType type;
 
@@ -895,13 +895,13 @@ final class LinuxVirtualMachineScaleSetIpConfiguration {
 
   final TfArg<List<String>>? applicationGatewayBackendAddressPoolIds;
 
-  final TfArg<List<RefTo<AzurermApplicationSecurityGroup>>>?
+  final List<RefTo<AzurermApplicationSecurityGroup>>?
   applicationSecurityGroupIds;
 
-  final TfArg<List<RefTo<AzurermLbBackendAddressPool>>>?
+  final List<RefTo<AzurermLbBackendAddressPool>>?
   loadBalancerBackendAddressPoolIds;
 
-  final TfArg<List<RefTo<AzurermLbNatPool>>>? loadBalancerInboundNatRulesIds;
+  final List<RefTo<AzurermLbNatPool>>? loadBalancerInboundNatRulesIds;
 
   final TfArg<String> name;
 

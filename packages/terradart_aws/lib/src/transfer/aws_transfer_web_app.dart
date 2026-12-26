@@ -34,11 +34,11 @@ extension type const TransferWebAppEndpointPolicy._(TfArg<String> _)
 final class TransferWebAppEndpointDetails {
   const TransferWebAppEndpointDetails({this.vpc});
 
-  final List<TransferWebAppVpc>? vpc;
+  final TransferWebAppVpc? vpc;
 
   @internal
   Map<String, Object?> encode() => {
-    if (vpc != null) 'vpc': [for (final e in vpc!) e.encode()],
+    if (vpc != null) 'vpc': [vpc!.encode()],
   };
 }
 
@@ -52,9 +52,9 @@ final class TransferWebAppVpc {
     required this.vpcId,
   });
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   final RefTo<AwsVpc> vpcId;
 
@@ -72,14 +72,12 @@ final class TransferWebAppVpc {
 final class TransferWebAppIdentityProviderDetails {
   const TransferWebAppIdentityProviderDetails({this.identityCenterConfig});
 
-  final List<TransferWebAppIdentityCenterConfig>? identityCenterConfig;
+  final TransferWebAppIdentityCenterConfig? identityCenterConfig;
 
   @internal
   Map<String, Object?> encode() => {
     if (identityCenterConfig != null)
-      'identity_center_config': [
-        for (final e in identityCenterConfig!) e.encode(),
-      ],
+      'identity_center_config': [identityCenterConfig!.encode()],
   };
 }
 
@@ -109,8 +107,8 @@ final class AwsTransferWebApp extends Resource {
     TfArg<Map<String, String>>? tags,
     TransferWebAppEndpointPolicy? webAppEndpointPolicy,
     TfArg<List<Map<String, Object?>>>? webAppUnits,
-    List<TransferWebAppEndpointDetails>? endpointDetails,
-    List<TransferWebAppIdentityProviderDetails>? identityProviderDetails,
+    TransferWebAppEndpointDetails? endpointDetails,
+    required TransferWebAppIdentityProviderDetails identityProviderDetails,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -124,13 +122,10 @@ final class AwsTransferWebApp extends Resource {
            'web_app_endpoint_policy': ?webAppEndpointPolicy,
            'web_app_units': ?webAppUnits,
            if (endpointDetails != null)
-             'endpoint_details': TfArg.literal([
-               for (final e in endpointDetails) e.encode(),
-             ]),
-           if (identityProviderDetails != null)
-             'identity_provider_details': TfArg.literal([
-               for (final e in identityProviderDetails) e.encode(),
-             ]),
+             'endpoint_details': TfArg.literal([endpointDetails.encode()]),
+           'identity_provider_details': TfArg.literal([
+             identityProviderDetails.encode(),
+           ]),
          },
        );
 

@@ -190,7 +190,7 @@ extension type const DataFactoryGlobalParameterType._(TfArg<String> _)
 final class DataFactoryIdentity {
   const DataFactoryIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final DataFactoryIdentityType type;
 

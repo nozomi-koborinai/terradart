@@ -27,45 +27,149 @@ const Set<String> _awsBedrockagentKnowledgeBaseSensitive = <String>{};
 final class BedrockagentKnowledgeBaseConfiguration {
   const BedrockagentKnowledgeBaseConfiguration({
     required this.type,
-    this.kendraKnowledgeBaseConfiguration,
-    this.managedKnowledgeBaseConfiguration,
-    this.sqlKnowledgeBaseConfiguration,
-    this.vectorKnowledgeBaseConfiguration,
+    required this.knowledgeBaseConfiguration,
   });
 
   final BedrockagentKnowledgeBaseConfigurationType type;
 
-  final List<BedrockagentKnowledgeBaseKendraKnowledgeBaseConfiguration>?
-  kendraKnowledgeBaseConfiguration;
-
-  final List<BedrockagentKnowledgeBaseManagedKnowledgeBaseConfiguration>?
-  managedKnowledgeBaseConfiguration;
-
-  final List<BedrockagentKnowledgeBaseSqlKnowledgeBaseConfiguration>?
-  sqlKnowledgeBaseConfiguration;
-
-  final List<BedrockagentKnowledgeBaseVectorKnowledgeBaseConfiguration>?
-  vectorKnowledgeBaseConfiguration;
+  final BedrockagentKnowledgeBaseKnowledgeBaseConfiguration
+  knowledgeBaseConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     'type': type.toTfJson(),
-    if (kendraKnowledgeBaseConfiguration != null)
-      'kendra_knowledge_base_configuration': [
-        for (final e in kendraKnowledgeBaseConfiguration!) e.encode(),
-      ],
-    if (managedKnowledgeBaseConfiguration != null)
-      'managed_knowledge_base_configuration': [
-        for (final e in managedKnowledgeBaseConfiguration!) e.encode(),
-      ],
-    if (sqlKnowledgeBaseConfiguration != null)
-      'sql_knowledge_base_configuration': [
-        for (final e in sqlKnowledgeBaseConfiguration!) e.encode(),
-      ],
-    if (vectorKnowledgeBaseConfiguration != null)
-      'vector_knowledge_base_configuration': [
-        for (final e in vectorKnowledgeBaseConfiguration!) e.encode(),
-      ],
+    ...knowledgeBaseConfiguration.encode(),
+  };
+}
+
+/// Exactly one of `kendra_knowledge_base_configuration`, `managed_knowledge_base_configuration`, `sql_knowledge_base_configuration`, `vector_knowledge_base_configuration` on the `knowledge_base_configuration` block of `aws_bedrockagent_knowledge_base`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.kendraKnowledgeBaseConfiguration(...)`.
+sealed class BedrockagentKnowledgeBaseKnowledgeBaseConfiguration {
+  const BedrockagentKnowledgeBaseKnowledgeBaseConfiguration();
+
+  /// Sets `kendra_knowledge_base_configuration`.
+  const factory BedrockagentKnowledgeBaseKnowledgeBaseConfiguration.kendraKnowledgeBaseConfiguration(
+    BedrockagentKnowledgeBaseKendraKnowledgeBaseConfiguration
+    kendraKnowledgeBaseConfiguration,
+  ) = BedrockagentKnowledgeBaseKendraKnowledgeBaseConfigurationChoice;
+
+  /// Sets `managed_knowledge_base_configuration`.
+  const factory BedrockagentKnowledgeBaseKnowledgeBaseConfiguration.managedKnowledgeBaseConfiguration(
+    BedrockagentKnowledgeBaseManagedKnowledgeBaseConfiguration
+    managedKnowledgeBaseConfiguration,
+  ) = BedrockagentKnowledgeBaseManagedKnowledgeBaseConfigurationChoice;
+
+  /// Sets `sql_knowledge_base_configuration`.
+  const factory BedrockagentKnowledgeBaseKnowledgeBaseConfiguration.sqlKnowledgeBaseConfiguration(
+    BedrockagentKnowledgeBaseSqlKnowledgeBaseConfiguration
+    sqlKnowledgeBaseConfiguration,
+  ) = BedrockagentKnowledgeBaseSqlKnowledgeBaseConfigurationChoice;
+
+  /// Sets `vector_knowledge_base_configuration`.
+  const factory BedrockagentKnowledgeBaseKnowledgeBaseConfiguration.vectorKnowledgeBaseConfiguration(
+    BedrockagentKnowledgeBaseVectorKnowledgeBaseConfiguration
+    vectorKnowledgeBaseConfiguration,
+  ) = BedrockagentKnowledgeBaseVectorKnowledgeBaseConfigurationChoice;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentKnowledgeBaseKnowledgeBaseConfiguration.kendraKnowledgeBaseConfiguration] choice: sets `kendra_knowledge_base_configuration`.
+final class BedrockagentKnowledgeBaseKendraKnowledgeBaseConfigurationChoice
+    extends BedrockagentKnowledgeBaseKnowledgeBaseConfiguration {
+  const BedrockagentKnowledgeBaseKendraKnowledgeBaseConfigurationChoice(
+    this.kendraKnowledgeBaseConfiguration,
+  );
+
+  final BedrockagentKnowledgeBaseKendraKnowledgeBaseConfiguration
+  kendraKnowledgeBaseConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'kendra_knowledge_base_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'kendra_knowledge_base_configuration': [
+      kendraKnowledgeBaseConfiguration.encode(),
+    ],
+  };
+}
+
+/// The [BedrockagentKnowledgeBaseKnowledgeBaseConfiguration.managedKnowledgeBaseConfiguration] choice: sets `managed_knowledge_base_configuration`.
+final class BedrockagentKnowledgeBaseManagedKnowledgeBaseConfigurationChoice
+    extends BedrockagentKnowledgeBaseKnowledgeBaseConfiguration {
+  const BedrockagentKnowledgeBaseManagedKnowledgeBaseConfigurationChoice(
+    this.managedKnowledgeBaseConfiguration,
+  );
+
+  final BedrockagentKnowledgeBaseManagedKnowledgeBaseConfiguration
+  managedKnowledgeBaseConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'managed_knowledge_base_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'managed_knowledge_base_configuration': [
+      managedKnowledgeBaseConfiguration.encode(),
+    ],
+  };
+}
+
+/// The [BedrockagentKnowledgeBaseKnowledgeBaseConfiguration.sqlKnowledgeBaseConfiguration] choice: sets `sql_knowledge_base_configuration`.
+final class BedrockagentKnowledgeBaseSqlKnowledgeBaseConfigurationChoice
+    extends BedrockagentKnowledgeBaseKnowledgeBaseConfiguration {
+  const BedrockagentKnowledgeBaseSqlKnowledgeBaseConfigurationChoice(
+    this.sqlKnowledgeBaseConfiguration,
+  );
+
+  final BedrockagentKnowledgeBaseSqlKnowledgeBaseConfiguration
+  sqlKnowledgeBaseConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'sql_knowledge_base_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'sql_knowledge_base_configuration': [
+      sqlKnowledgeBaseConfiguration.encode(),
+    ],
+  };
+}
+
+/// The [BedrockagentKnowledgeBaseKnowledgeBaseConfiguration.vectorKnowledgeBaseConfiguration] choice: sets `vector_knowledge_base_configuration`.
+final class BedrockagentKnowledgeBaseVectorKnowledgeBaseConfigurationChoice
+    extends BedrockagentKnowledgeBaseKnowledgeBaseConfiguration {
+  const BedrockagentKnowledgeBaseVectorKnowledgeBaseConfigurationChoice(
+    this.vectorKnowledgeBaseConfiguration,
+  );
+
+  final BedrockagentKnowledgeBaseVectorKnowledgeBaseConfiguration
+  vectorKnowledgeBaseConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'vector_knowledge_base_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'vector_knowledge_base_configuration': [
+      vectorKnowledgeBaseConfiguration.encode(),
+    ],
   };
 }
 
@@ -133,10 +237,10 @@ final class BedrockagentKnowledgeBaseManagedKnowledgeBaseConfiguration {
 
   final BedrockagentKnowledgeBaseEmbeddingModelType? embeddingModelType;
 
-  final List<BedrockagentKnowledgeBaseEmbeddingModelConfiguration>?
+  final BedrockagentKnowledgeBaseEmbeddingModelConfiguration?
   embeddingModelConfiguration;
 
-  final List<BedrockagentKnowledgeBaseServerSideEncryptionConfiguration>?
+  final BedrockagentKnowledgeBaseServerSideEncryptionConfiguration?
   serverSideEncryptionConfiguration;
 
   @internal
@@ -144,12 +248,10 @@ final class BedrockagentKnowledgeBaseManagedKnowledgeBaseConfiguration {
     'embedding_model_arn': ?embeddingModelArn?.toTfJson(),
     'embedding_model_type': ?embeddingModelType?.toTfJson(),
     if (embeddingModelConfiguration != null)
-      'embedding_model_configuration': [
-        for (final e in embeddingModelConfiguration!) e.encode(),
-      ],
+      'embedding_model_configuration': [embeddingModelConfiguration!.encode()],
     if (serverSideEncryptionConfiguration != null)
       'server_side_encryption_configuration': [
-        for (final e in serverSideEncryptionConfiguration!) e.encode(),
+        serverSideEncryptionConfiguration!.encode(),
       ],
   };
 }
@@ -188,14 +290,14 @@ final class BedrockagentKnowledgeBaseEmbeddingModelConfiguration {
     this.bedrockEmbeddingModelConfiguration,
   });
 
-  final List<BedrockagentKnowledgeBaseBedrockEmbeddingModelConfiguration>?
+  final BedrockagentKnowledgeBaseBedrockEmbeddingModelConfiguration?
   bedrockEmbeddingModelConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (bedrockEmbeddingModelConfiguration != null)
       'bedrock_embedding_model_configuration': [
-        for (final e in bedrockEmbeddingModelConfiguration!) e.encode(),
+        bedrockEmbeddingModelConfiguration!.encode(),
       ],
   };
 }
@@ -216,16 +318,16 @@ final class BedrockagentKnowledgeBaseBedrockEmbeddingModelConfiguration {
 
   final BedrockagentKnowledgeBaseEmbeddingDataType? embeddingDataType;
 
-  final List<BedrockagentKnowledgeBaseAudio>? audio;
+  final BedrockagentKnowledgeBaseAudio? audio;
 
-  final List<BedrockagentKnowledgeBaseVideo>? video;
+  final BedrockagentKnowledgeBaseVideo? video;
 
   @internal
   Map<String, Object?> encode() => {
     'dimensions': ?dimensions?.toTfJson(),
     'embedding_data_type': ?embeddingDataType?.toTfJson(),
-    if (audio != null) 'audio': [for (final e in audio!) e.encode()],
-    if (video != null) 'video': [for (final e in video!) e.encode()],
+    if (audio != null) 'audio': [audio!.encode()],
+    if (video != null) 'video': [video!.encode()],
   };
 }
 
@@ -259,17 +361,16 @@ extension type const BedrockagentKnowledgeBaseEmbeddingDataType._(
 /// Shared by every block of this shape in the resource.
 @immutable
 final class BedrockagentKnowledgeBaseAudio {
-  const BedrockagentKnowledgeBaseAudio({this.segmentationConfiguration});
+  const BedrockagentKnowledgeBaseAudio({
+    required this.segmentationConfiguration,
+  });
 
-  final List<BedrockagentKnowledgeBaseSegmentationConfiguration>?
+  final BedrockagentKnowledgeBaseSegmentationConfiguration
   segmentationConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
-    if (segmentationConfiguration != null)
-      'segmentation_configuration': [
-        for (final e in segmentationConfiguration!) e.encode(),
-      ],
+    'segmentation_configuration': [segmentationConfiguration.encode()],
   };
 }
 
@@ -295,17 +396,16 @@ final class BedrockagentKnowledgeBaseSegmentationConfiguration {
 /// Shared by every block of this shape in the resource.
 @immutable
 final class BedrockagentKnowledgeBaseVideo {
-  const BedrockagentKnowledgeBaseVideo({this.segmentationConfiguration});
+  const BedrockagentKnowledgeBaseVideo({
+    required this.segmentationConfiguration,
+  });
 
-  final List<BedrockagentKnowledgeBaseSegmentationConfiguration>?
+  final BedrockagentKnowledgeBaseSegmentationConfiguration
   segmentationConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
-    if (segmentationConfiguration != null)
-      'segmentation_configuration': [
-        for (final e in segmentationConfiguration!) e.encode(),
-      ],
+    'segmentation_configuration': [segmentationConfiguration.encode()],
   };
 }
 
@@ -336,16 +436,13 @@ final class BedrockagentKnowledgeBaseSqlKnowledgeBaseConfiguration {
 
   final BedrockagentKnowledgeBaseSqlKnowledgeBaseConfigurationType type;
 
-  final List<BedrockagentKnowledgeBaseRedshiftConfiguration>?
-  redshiftConfiguration;
+  final BedrockagentKnowledgeBaseRedshiftConfiguration? redshiftConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     'type': type.toTfJson(),
     if (redshiftConfiguration != null)
-      'redshift_configuration': [
-        for (final e in redshiftConfiguration!) e.encode(),
-      ],
+      'redshift_configuration': [redshiftConfiguration!.encode()],
   };
 }
 
@@ -378,36 +475,28 @@ extension type const BedrockagentKnowledgeBaseSqlKnowledgeBaseConfigurationType.
 @immutable
 final class BedrockagentKnowledgeBaseRedshiftConfiguration {
   const BedrockagentKnowledgeBaseRedshiftConfiguration({
-    this.queryEngineConfiguration,
+    required this.queryEngineConfiguration,
     this.queryGenerationConfiguration,
-    this.storageConfiguration,
+    required this.storageConfiguration,
   });
 
-  final List<BedrockagentKnowledgeBaseQueryEngineConfiguration>?
+  final BedrockagentKnowledgeBaseQueryEngineConfiguration
   queryEngineConfiguration;
 
-  final List<BedrockagentKnowledgeBaseQueryGenerationConfiguration>?
+  final BedrockagentKnowledgeBaseQueryGenerationConfiguration?
   queryGenerationConfiguration;
 
-  final List<
-    BedrockagentKnowledgeBaseRedshiftConfigurationStorageConfiguration
-  >?
+  final BedrockagentKnowledgeBaseRedshiftConfigurationStorageConfiguration
   storageConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
-    if (queryEngineConfiguration != null)
-      'query_engine_configuration': [
-        for (final e in queryEngineConfiguration!) e.encode(),
-      ],
+    'query_engine_configuration': [queryEngineConfiguration.encode()],
     if (queryGenerationConfiguration != null)
       'query_generation_configuration': [
-        for (final e in queryGenerationConfiguration!) e.encode(),
+        queryGenerationConfiguration!.encode(),
       ],
-    if (storageConfiguration != null)
-      'storage_configuration': [
-        for (final e in storageConfiguration!) e.encode(),
-      ],
+    'storage_configuration': [storageConfiguration.encode()],
   };
 }
 
@@ -417,29 +506,84 @@ final class BedrockagentKnowledgeBaseRedshiftConfiguration {
 final class BedrockagentKnowledgeBaseQueryEngineConfiguration {
   const BedrockagentKnowledgeBaseQueryEngineConfiguration({
     required this.type,
-    this.provisionedConfiguration,
-    this.serverlessConfiguration,
+    required this.engine,
   });
 
   final BedrockagentKnowledgeBaseQueryEngineConfigurationType type;
 
-  final List<BedrockagentKnowledgeBaseProvisionedConfiguration>?
-  provisionedConfiguration;
-
-  final List<BedrockagentKnowledgeBaseServerlessConfiguration>?
-  serverlessConfiguration;
+  final BedrockagentKnowledgeBaseEngine engine;
 
   @internal
   Map<String, Object?> encode() => {
     'type': type.toTfJson(),
-    if (provisionedConfiguration != null)
-      'provisioned_configuration': [
-        for (final e in provisionedConfiguration!) e.encode(),
-      ],
-    if (serverlessConfiguration != null)
-      'serverless_configuration': [
-        for (final e in serverlessConfiguration!) e.encode(),
-      ],
+    ...engine.encode(),
+  };
+}
+
+/// Exactly one of `provisioned_configuration`, `serverless_configuration` on the `knowledge_base_configuration.sql_knowledge_base_configuration.redshift_configuration.query_engine_configuration` block of `aws_bedrockagent_knowledge_base`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.provisionedConfiguration(...)`.
+sealed class BedrockagentKnowledgeBaseEngine {
+  const BedrockagentKnowledgeBaseEngine();
+
+  /// Sets `provisioned_configuration`.
+  const factory BedrockagentKnowledgeBaseEngine.provisionedConfiguration(
+    BedrockagentKnowledgeBaseProvisionedConfiguration provisionedConfiguration,
+  ) = BedrockagentKnowledgeBaseEngineProvisionedConfiguration;
+
+  /// Sets `serverless_configuration`.
+  const factory BedrockagentKnowledgeBaseEngine.serverlessConfiguration(
+    BedrockagentKnowledgeBaseServerlessConfiguration serverlessConfiguration,
+  ) = BedrockagentKnowledgeBaseEngineServerlessConfiguration;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentKnowledgeBaseEngine.provisionedConfiguration] choice: sets `provisioned_configuration`.
+final class BedrockagentKnowledgeBaseEngineProvisionedConfiguration
+    extends BedrockagentKnowledgeBaseEngine {
+  const BedrockagentKnowledgeBaseEngineProvisionedConfiguration(
+    this.provisionedConfiguration,
+  );
+
+  final BedrockagentKnowledgeBaseProvisionedConfiguration
+  provisionedConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'provisioned_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'provisioned_configuration': [provisionedConfiguration.encode()],
+  };
+}
+
+/// The [BedrockagentKnowledgeBaseEngine.serverlessConfiguration] choice: sets `serverless_configuration`.
+final class BedrockagentKnowledgeBaseEngineServerlessConfiguration
+    extends BedrockagentKnowledgeBaseEngine {
+  const BedrockagentKnowledgeBaseEngineServerlessConfiguration(
+    this.serverlessConfiguration,
+  );
+
+  final BedrockagentKnowledgeBaseServerlessConfiguration
+  serverlessConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'serverless_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'serverless_configuration': [serverlessConfiguration.encode()],
   };
 }
 
@@ -476,14 +620,12 @@ extension type const BedrockagentKnowledgeBaseQueryEngineConfigurationType._(
 final class BedrockagentKnowledgeBaseProvisionedConfiguration {
   const BedrockagentKnowledgeBaseProvisionedConfiguration({
     required this.clusterIdentifier,
-    this.authConfiguration,
+    required this.authConfiguration,
   });
 
   final RefTo<AwsRedshiftCluster> clusterIdentifier;
 
-  final List<
-    BedrockagentKnowledgeBaseProvisionedConfigurationAuthConfiguration
-  >?
+  final BedrockagentKnowledgeBaseProvisionedConfigurationAuthConfiguration
   authConfiguration;
 
   @internal
@@ -491,8 +633,7 @@ final class BedrockagentKnowledgeBaseProvisionedConfiguration {
     'cluster_identifier': clusterIdentifier
         .encodeAs('cluster_identifier')
         .toTfJson(),
-    if (authConfiguration != null)
-      'auth_configuration': [for (final e in authConfiguration!) e.encode()],
+    'auth_configuration': [authConfiguration.encode()],
   };
 }
 
@@ -556,19 +697,18 @@ extension type const BedrockagentKnowledgeBaseProvisionedConfigurationType._(
 final class BedrockagentKnowledgeBaseServerlessConfiguration {
   const BedrockagentKnowledgeBaseServerlessConfiguration({
     required this.workgroupArn,
-    this.authConfiguration,
+    required this.authConfiguration,
   });
 
   final RefTo<AwsRedshiftserverlessWorkgroup> workgroupArn;
 
-  final List<BedrockagentKnowledgeBaseServerlessConfigurationAuthConfiguration>?
+  final BedrockagentKnowledgeBaseServerlessConfigurationAuthConfiguration
   authConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     'workgroup_arn': workgroupArn.encodeAs('arn').toTfJson(),
-    if (authConfiguration != null)
-      'auth_configuration': [for (final e in authConfiguration!) e.encode()],
+    'auth_configuration': [authConfiguration.encode()],
   };
 }
 
@@ -629,13 +769,13 @@ final class BedrockagentKnowledgeBaseQueryGenerationConfiguration {
 
   final TfArg<num>? executionTimeoutSeconds;
 
-  final List<BedrockagentKnowledgeBaseGenerationContext>? generationContext;
+  final BedrockagentKnowledgeBaseGenerationContext? generationContext;
 
   @internal
   Map<String, Object?> encode() => {
     'execution_timeout_seconds': ?executionTimeoutSeconds?.toTfJson(),
     if (generationContext != null)
-      'generation_context': [for (final e in generationContext!) e.encode()],
+      'generation_context': [generationContext!.encode()],
   };
 }
 
@@ -760,31 +900,86 @@ final class BedrockagentKnowledgeBaseColumn {
 final class BedrockagentKnowledgeBaseRedshiftConfigurationStorageConfiguration {
   const BedrockagentKnowledgeBaseRedshiftConfigurationStorageConfiguration({
     required this.type,
-    this.awsDataCatalogConfiguration,
-    this.redshiftConfiguration,
+    required this.storage,
   });
 
   final BedrockagentKnowledgeBaseRedshiftConfigurationType type;
 
-  final List<BedrockagentKnowledgeBaseAwsDataCatalogConfiguration>?
-  awsDataCatalogConfiguration;
-
-  final List<
-    BedrockagentKnowledgeBaseStorageConfigurationRedshiftConfiguration
-  >?
-  redshiftConfiguration;
+  final BedrockagentKnowledgeBaseStorage storage;
 
   @internal
   Map<String, Object?> encode() => {
     'type': type.toTfJson(),
-    if (awsDataCatalogConfiguration != null)
-      'aws_data_catalog_configuration': [
-        for (final e in awsDataCatalogConfiguration!) e.encode(),
-      ],
-    if (redshiftConfiguration != null)
-      'redshift_configuration': [
-        for (final e in redshiftConfiguration!) e.encode(),
-      ],
+    ...storage.encode(),
+  };
+}
+
+/// Exactly one of `aws_data_catalog_configuration`, `redshift_configuration` on the `knowledge_base_configuration.sql_knowledge_base_configuration.redshift_configuration.storage_configuration` block of `aws_bedrockagent_knowledge_base`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.awsDataCatalogConfiguration(...)`.
+sealed class BedrockagentKnowledgeBaseStorage {
+  const BedrockagentKnowledgeBaseStorage();
+
+  /// Sets `aws_data_catalog_configuration`.
+  const factory BedrockagentKnowledgeBaseStorage.awsDataCatalogConfiguration(
+    BedrockagentKnowledgeBaseAwsDataCatalogConfiguration
+    awsDataCatalogConfiguration,
+  ) = BedrockagentKnowledgeBaseStorageAwsDataCatalogConfiguration;
+
+  /// Sets `redshift_configuration`.
+  const factory BedrockagentKnowledgeBaseStorage.redshiftConfiguration(
+    BedrockagentKnowledgeBaseStorageConfigurationRedshiftConfiguration
+    redshiftConfiguration,
+  ) = BedrockagentKnowledgeBaseStorageRedshiftConfiguration;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentKnowledgeBaseStorage.awsDataCatalogConfiguration] choice: sets `aws_data_catalog_configuration`.
+final class BedrockagentKnowledgeBaseStorageAwsDataCatalogConfiguration
+    extends BedrockagentKnowledgeBaseStorage {
+  const BedrockagentKnowledgeBaseStorageAwsDataCatalogConfiguration(
+    this.awsDataCatalogConfiguration,
+  );
+
+  final BedrockagentKnowledgeBaseAwsDataCatalogConfiguration
+  awsDataCatalogConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'aws_data_catalog_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'aws_data_catalog_configuration': [awsDataCatalogConfiguration.encode()],
+  };
+}
+
+/// The [BedrockagentKnowledgeBaseStorage.redshiftConfiguration] choice: sets `redshift_configuration`.
+final class BedrockagentKnowledgeBaseStorageRedshiftConfiguration
+    extends BedrockagentKnowledgeBaseStorage {
+  const BedrockagentKnowledgeBaseStorageRedshiftConfiguration(
+    this.redshiftConfiguration,
+  );
+
+  final BedrockagentKnowledgeBaseStorageConfigurationRedshiftConfiguration
+  redshiftConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'redshift_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'redshift_configuration': [redshiftConfiguration.encode()],
   };
 }
 
@@ -853,22 +1048,20 @@ final class BedrockagentKnowledgeBaseVectorKnowledgeBaseConfiguration {
 
   final TfArg<String> embeddingModelArn;
 
-  final List<BedrockagentKnowledgeBaseEmbeddingModelConfiguration>?
+  final BedrockagentKnowledgeBaseEmbeddingModelConfiguration?
   embeddingModelConfiguration;
 
-  final List<BedrockagentKnowledgeBaseSupplementalDataStorageConfiguration>?
+  final BedrockagentKnowledgeBaseSupplementalDataStorageConfiguration?
   supplementalDataStorageConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     'embedding_model_arn': embeddingModelArn.toTfJson(),
     if (embeddingModelConfiguration != null)
-      'embedding_model_configuration': [
-        for (final e in embeddingModelConfiguration!) e.encode(),
-      ],
+      'embedding_model_configuration': [embeddingModelConfiguration!.encode()],
     if (supplementalDataStorageConfiguration != null)
       'supplemental_data_storage_configuration': [
-        for (final e in supplementalDataStorageConfiguration!) e.encode(),
+        supplementalDataStorageConfiguration!.encode(),
       ],
   };
 }
@@ -878,15 +1071,14 @@ final class BedrockagentKnowledgeBaseVectorKnowledgeBaseConfiguration {
 @immutable
 final class BedrockagentKnowledgeBaseSupplementalDataStorageConfiguration {
   const BedrockagentKnowledgeBaseSupplementalDataStorageConfiguration({
-    this.storageLocation,
+    required this.storageLocation,
   });
 
-  final List<BedrockagentKnowledgeBaseStorageLocation>? storageLocation;
+  final BedrockagentKnowledgeBaseStorageLocation storageLocation;
 
   @internal
   Map<String, Object?> encode() => {
-    if (storageLocation != null)
-      'storage_location': [for (final e in storageLocation!) e.encode()],
+    'storage_location': [storageLocation.encode()],
   };
 }
 
@@ -901,13 +1093,12 @@ final class BedrockagentKnowledgeBaseStorageLocation {
 
   final BedrockagentKnowledgeBaseStorageLocationType type;
 
-  final List<BedrockagentKnowledgeBaseS3Location>? s3Location;
+  final BedrockagentKnowledgeBaseS3Location? s3Location;
 
   @internal
   Map<String, Object?> encode() => {
     'type': type.toTfJson(),
-    if (s3Location != null)
-      's3_location': [for (final e in s3Location!) e.encode()],
+    if (s3Location != null) 's3_location': [s3Location!.encode()],
   };
 }
 
@@ -948,74 +1139,248 @@ final class BedrockagentKnowledgeBaseS3Location {
 final class BedrockagentKnowledgeBaseStorageConfiguration {
   const BedrockagentKnowledgeBaseStorageConfiguration({
     required this.type,
-    this.mongoDbAtlasConfiguration,
-    this.neptuneAnalyticsConfiguration,
-    this.opensearchManagedClusterConfiguration,
-    this.opensearchServerlessConfiguration,
-    this.pineconeConfiguration,
-    this.rdsConfiguration,
-    this.redisEnterpriseCloudConfiguration,
-    this.s3VectorsConfiguration,
+    required this.vectorStore,
   });
 
   final BedrockagentKnowledgeBaseStorageConfigurationType type;
 
-  final List<BedrockagentKnowledgeBaseMongoDbAtlasConfiguration>?
-  mongoDbAtlasConfiguration;
-
-  final List<BedrockagentKnowledgeBaseNeptuneAnalyticsConfiguration>?
-  neptuneAnalyticsConfiguration;
-
-  final List<BedrockagentKnowledgeBaseOpensearchManagedClusterConfiguration>?
-  opensearchManagedClusterConfiguration;
-
-  final List<BedrockagentKnowledgeBaseOpensearchServerlessConfiguration>?
-  opensearchServerlessConfiguration;
-
-  final List<BedrockagentKnowledgeBasePineconeConfiguration>?
-  pineconeConfiguration;
-
-  final List<BedrockagentKnowledgeBaseRdsConfiguration>? rdsConfiguration;
-
-  final List<BedrockagentKnowledgeBaseRedisEnterpriseCloudConfiguration>?
-  redisEnterpriseCloudConfiguration;
-
-  final List<BedrockagentKnowledgeBaseS3VectorsConfiguration>?
-  s3VectorsConfiguration;
+  final BedrockagentKnowledgeBaseVectorStore vectorStore;
 
   @internal
   Map<String, Object?> encode() => {
     'type': type.toTfJson(),
-    if (mongoDbAtlasConfiguration != null)
-      'mongo_db_atlas_configuration': [
-        for (final e in mongoDbAtlasConfiguration!) e.encode(),
-      ],
-    if (neptuneAnalyticsConfiguration != null)
-      'neptune_analytics_configuration': [
-        for (final e in neptuneAnalyticsConfiguration!) e.encode(),
-      ],
-    if (opensearchManagedClusterConfiguration != null)
-      'opensearch_managed_cluster_configuration': [
-        for (final e in opensearchManagedClusterConfiguration!) e.encode(),
-      ],
-    if (opensearchServerlessConfiguration != null)
-      'opensearch_serverless_configuration': [
-        for (final e in opensearchServerlessConfiguration!) e.encode(),
-      ],
-    if (pineconeConfiguration != null)
-      'pinecone_configuration': [
-        for (final e in pineconeConfiguration!) e.encode(),
-      ],
-    if (rdsConfiguration != null)
-      'rds_configuration': [for (final e in rdsConfiguration!) e.encode()],
-    if (redisEnterpriseCloudConfiguration != null)
-      'redis_enterprise_cloud_configuration': [
-        for (final e in redisEnterpriseCloudConfiguration!) e.encode(),
-      ],
-    if (s3VectorsConfiguration != null)
-      's3_vectors_configuration': [
-        for (final e in s3VectorsConfiguration!) e.encode(),
-      ],
+    ...vectorStore.encode(),
+  };
+}
+
+/// Exactly one of `mongo_db_atlas_configuration`, `neptune_analytics_configuration`, `opensearch_managed_cluster_configuration`, `opensearch_serverless_configuration`, `pinecone_configuration`, `rds_configuration`, `redis_enterprise_cloud_configuration`, `s3_vectors_configuration` on the `storage_configuration` block of `aws_bedrockagent_knowledge_base`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.mongoDbAtlasConfiguration(...)`.
+sealed class BedrockagentKnowledgeBaseVectorStore {
+  const BedrockagentKnowledgeBaseVectorStore();
+
+  /// Sets `mongo_db_atlas_configuration`.
+  const factory BedrockagentKnowledgeBaseVectorStore.mongoDbAtlasConfiguration(
+    BedrockagentKnowledgeBaseMongoDbAtlasConfiguration
+    mongoDbAtlasConfiguration,
+  ) = BedrockagentKnowledgeBaseVectorStoreMongoDbAtlasConfiguration;
+
+  /// Sets `neptune_analytics_configuration`.
+  const factory BedrockagentKnowledgeBaseVectorStore.neptuneAnalyticsConfiguration(
+    BedrockagentKnowledgeBaseNeptuneAnalyticsConfiguration
+    neptuneAnalyticsConfiguration,
+  ) = BedrockagentKnowledgeBaseVectorStoreNeptuneAnalyticsConfiguration;
+
+  /// Sets `opensearch_managed_cluster_configuration`.
+  const factory BedrockagentKnowledgeBaseVectorStore.opensearchManagedClusterConfiguration(
+    BedrockagentKnowledgeBaseOpensearchManagedClusterConfiguration
+    opensearchManagedClusterConfiguration,
+  ) = BedrockagentKnowledgeBaseVectorStoreOpensearchManagedClusterConfiguration;
+
+  /// Sets `opensearch_serverless_configuration`.
+  const factory BedrockagentKnowledgeBaseVectorStore.opensearchServerlessConfiguration(
+    BedrockagentKnowledgeBaseOpensearchServerlessConfiguration
+    opensearchServerlessConfiguration,
+  ) = BedrockagentKnowledgeBaseVectorStoreOpensearchServerlessConfiguration;
+
+  /// Sets `pinecone_configuration`.
+  const factory BedrockagentKnowledgeBaseVectorStore.pineconeConfiguration(
+    BedrockagentKnowledgeBasePineconeConfiguration pineconeConfiguration,
+  ) = BedrockagentKnowledgeBaseVectorStorePineconeConfiguration;
+
+  /// Sets `rds_configuration`.
+  const factory BedrockagentKnowledgeBaseVectorStore.rdsConfiguration(
+    BedrockagentKnowledgeBaseRdsConfiguration rdsConfiguration,
+  ) = BedrockagentKnowledgeBaseVectorStoreRdsConfiguration;
+
+  /// Sets `redis_enterprise_cloud_configuration`.
+  const factory BedrockagentKnowledgeBaseVectorStore.redisEnterpriseCloudConfiguration(
+    BedrockagentKnowledgeBaseRedisEnterpriseCloudConfiguration
+    redisEnterpriseCloudConfiguration,
+  ) = BedrockagentKnowledgeBaseVectorStoreRedisEnterpriseCloudConfiguration;
+
+  /// Sets `s3_vectors_configuration`.
+  const factory BedrockagentKnowledgeBaseVectorStore.s3VectorsConfiguration(
+    BedrockagentKnowledgeBaseS3VectorsConfiguration s3VectorsConfiguration,
+  ) = BedrockagentKnowledgeBaseVectorStoreS3VectorsConfiguration;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [BedrockagentKnowledgeBaseVectorStore.mongoDbAtlasConfiguration] choice: sets `mongo_db_atlas_configuration`.
+final class BedrockagentKnowledgeBaseVectorStoreMongoDbAtlasConfiguration
+    extends BedrockagentKnowledgeBaseVectorStore {
+  const BedrockagentKnowledgeBaseVectorStoreMongoDbAtlasConfiguration(
+    this.mongoDbAtlasConfiguration,
+  );
+
+  final BedrockagentKnowledgeBaseMongoDbAtlasConfiguration
+  mongoDbAtlasConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'mongo_db_atlas_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'mongo_db_atlas_configuration': [mongoDbAtlasConfiguration.encode()],
+  };
+}
+
+/// The [BedrockagentKnowledgeBaseVectorStore.neptuneAnalyticsConfiguration] choice: sets `neptune_analytics_configuration`.
+final class BedrockagentKnowledgeBaseVectorStoreNeptuneAnalyticsConfiguration
+    extends BedrockagentKnowledgeBaseVectorStore {
+  const BedrockagentKnowledgeBaseVectorStoreNeptuneAnalyticsConfiguration(
+    this.neptuneAnalyticsConfiguration,
+  );
+
+  final BedrockagentKnowledgeBaseNeptuneAnalyticsConfiguration
+  neptuneAnalyticsConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'neptune_analytics_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'neptune_analytics_configuration': [neptuneAnalyticsConfiguration.encode()],
+  };
+}
+
+/// The [BedrockagentKnowledgeBaseVectorStore.opensearchManagedClusterConfiguration] choice: sets `opensearch_managed_cluster_configuration`.
+final class BedrockagentKnowledgeBaseVectorStoreOpensearchManagedClusterConfiguration
+    extends BedrockagentKnowledgeBaseVectorStore {
+  const BedrockagentKnowledgeBaseVectorStoreOpensearchManagedClusterConfiguration(
+    this.opensearchManagedClusterConfiguration,
+  );
+
+  final BedrockagentKnowledgeBaseOpensearchManagedClusterConfiguration
+  opensearchManagedClusterConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'opensearch_managed_cluster_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'opensearch_managed_cluster_configuration': [
+      opensearchManagedClusterConfiguration.encode(),
+    ],
+  };
+}
+
+/// The [BedrockagentKnowledgeBaseVectorStore.opensearchServerlessConfiguration] choice: sets `opensearch_serverless_configuration`.
+final class BedrockagentKnowledgeBaseVectorStoreOpensearchServerlessConfiguration
+    extends BedrockagentKnowledgeBaseVectorStore {
+  const BedrockagentKnowledgeBaseVectorStoreOpensearchServerlessConfiguration(
+    this.opensearchServerlessConfiguration,
+  );
+
+  final BedrockagentKnowledgeBaseOpensearchServerlessConfiguration
+  opensearchServerlessConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'opensearch_serverless_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'opensearch_serverless_configuration': [
+      opensearchServerlessConfiguration.encode(),
+    ],
+  };
+}
+
+/// The [BedrockagentKnowledgeBaseVectorStore.pineconeConfiguration] choice: sets `pinecone_configuration`.
+final class BedrockagentKnowledgeBaseVectorStorePineconeConfiguration
+    extends BedrockagentKnowledgeBaseVectorStore {
+  const BedrockagentKnowledgeBaseVectorStorePineconeConfiguration(
+    this.pineconeConfiguration,
+  );
+
+  final BedrockagentKnowledgeBasePineconeConfiguration pineconeConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'pinecone_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'pinecone_configuration': [pineconeConfiguration.encode()],
+  };
+}
+
+/// The [BedrockagentKnowledgeBaseVectorStore.rdsConfiguration] choice: sets `rds_configuration`.
+final class BedrockagentKnowledgeBaseVectorStoreRdsConfiguration
+    extends BedrockagentKnowledgeBaseVectorStore {
+  const BedrockagentKnowledgeBaseVectorStoreRdsConfiguration(
+    this.rdsConfiguration,
+  );
+
+  final BedrockagentKnowledgeBaseRdsConfiguration rdsConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'rds_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'rds_configuration': [rdsConfiguration.encode()],
+  };
+}
+
+/// The [BedrockagentKnowledgeBaseVectorStore.redisEnterpriseCloudConfiguration] choice: sets `redis_enterprise_cloud_configuration`.
+final class BedrockagentKnowledgeBaseVectorStoreRedisEnterpriseCloudConfiguration
+    extends BedrockagentKnowledgeBaseVectorStore {
+  const BedrockagentKnowledgeBaseVectorStoreRedisEnterpriseCloudConfiguration(
+    this.redisEnterpriseCloudConfiguration,
+  );
+
+  final BedrockagentKnowledgeBaseRedisEnterpriseCloudConfiguration
+  redisEnterpriseCloudConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 'redis_enterprise_cloud_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'redis_enterprise_cloud_configuration': [
+      redisEnterpriseCloudConfiguration.encode(),
+    ],
+  };
+}
+
+/// The [BedrockagentKnowledgeBaseVectorStore.s3VectorsConfiguration] choice: sets `s3_vectors_configuration`.
+final class BedrockagentKnowledgeBaseVectorStoreS3VectorsConfiguration
+    extends BedrockagentKnowledgeBaseVectorStore {
+  const BedrockagentKnowledgeBaseVectorStoreS3VectorsConfiguration(
+    this.s3VectorsConfiguration,
+  );
+
+  final BedrockagentKnowledgeBaseS3VectorsConfiguration s3VectorsConfiguration;
+
+  @internal
+  @override
+  String get blockKey => 's3_vectors_configuration';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    's3_vectors_configuration': [s3VectorsConfiguration.encode()],
   };
 }
 
@@ -1086,7 +1451,7 @@ final class BedrockagentKnowledgeBaseMongoDbAtlasConfiguration {
     this.endpointServiceName,
     this.textIndexName,
     required this.vectorIndexName,
-    this.fieldMapping,
+    required this.fieldMapping,
   });
 
   final TfArg<String> collectionName;
@@ -1103,7 +1468,7 @@ final class BedrockagentKnowledgeBaseMongoDbAtlasConfiguration {
 
   final TfArg<String> vectorIndexName;
 
-  final List<BedrockagentKnowledgeBaseMongoDbAtlasConfigurationFieldMapping>?
+  final BedrockagentKnowledgeBaseMongoDbAtlasConfigurationFieldMapping
   fieldMapping;
 
   @internal
@@ -1115,8 +1480,7 @@ final class BedrockagentKnowledgeBaseMongoDbAtlasConfiguration {
     'endpoint_service_name': ?endpointServiceName?.toTfJson(),
     'text_index_name': ?textIndexName?.toTfJson(),
     'vector_index_name': vectorIndexName.toTfJson(),
-    if (fieldMapping != null)
-      'field_mapping': [for (final e in fieldMapping!) e.encode()],
+    'field_mapping': [fieldMapping.encode()],
   };
 }
 
@@ -1151,21 +1515,18 @@ final class BedrockagentKnowledgeBaseMongoDbAtlasConfigurationFieldMapping {
 final class BedrockagentKnowledgeBaseNeptuneAnalyticsConfiguration {
   const BedrockagentKnowledgeBaseNeptuneAnalyticsConfiguration({
     required this.graphArn,
-    this.fieldMapping,
+    required this.fieldMapping,
   });
 
   final RefTo<AwsNeptunegraphGraph> graphArn;
 
-  final List<
-    BedrockagentKnowledgeBaseNeptuneAnalyticsConfigurationFieldMapping
-  >?
+  final BedrockagentKnowledgeBaseNeptuneAnalyticsConfigurationFieldMapping
   fieldMapping;
 
   @internal
   Map<String, Object?> encode() => {
     'graph_arn': graphArn.encodeAs('arn').toTfJson(),
-    if (fieldMapping != null)
-      'field_mapping': [for (final e in fieldMapping!) e.encode()],
+    'field_mapping': [fieldMapping.encode()],
   };
 }
 
@@ -1198,7 +1559,7 @@ final class BedrockagentKnowledgeBaseOpensearchManagedClusterConfiguration {
     required this.domainArn,
     required this.domainEndpoint,
     required this.vectorIndexName,
-    this.fieldMapping,
+    required this.fieldMapping,
   });
 
   final RefTo<AwsOpensearchDomain> domainArn;
@@ -1207,7 +1568,7 @@ final class BedrockagentKnowledgeBaseOpensearchManagedClusterConfiguration {
 
   final TfArg<String> vectorIndexName;
 
-  final List<BedrockagentKnowledgeBaseMongoDbAtlasConfigurationFieldMapping>?
+  final BedrockagentKnowledgeBaseMongoDbAtlasConfigurationFieldMapping
   fieldMapping;
 
   @internal
@@ -1215,8 +1576,7 @@ final class BedrockagentKnowledgeBaseOpensearchManagedClusterConfiguration {
     'domain_arn': domainArn.encodeAs('arn').toTfJson(),
     'domain_endpoint': domainEndpoint.toTfJson(),
     'vector_index_name': vectorIndexName.toTfJson(),
-    if (fieldMapping != null)
-      'field_mapping': [for (final e in fieldMapping!) e.encode()],
+    'field_mapping': [fieldMapping.encode()],
   };
 }
 
@@ -1227,22 +1587,21 @@ final class BedrockagentKnowledgeBaseOpensearchServerlessConfiguration {
   const BedrockagentKnowledgeBaseOpensearchServerlessConfiguration({
     required this.collectionArn,
     required this.vectorIndexName,
-    this.fieldMapping,
+    required this.fieldMapping,
   });
 
   final RefTo<AwsOpensearchserverlessCollection> collectionArn;
 
   final TfArg<String> vectorIndexName;
 
-  final List<BedrockagentKnowledgeBaseMongoDbAtlasConfigurationFieldMapping>?
+  final BedrockagentKnowledgeBaseMongoDbAtlasConfigurationFieldMapping
   fieldMapping;
 
   @internal
   Map<String, Object?> encode() => {
     'collection_arn': collectionArn.encodeAs('arn').toTfJson(),
     'vector_index_name': vectorIndexName.toTfJson(),
-    if (fieldMapping != null)
-      'field_mapping': [for (final e in fieldMapping!) e.encode()],
+    'field_mapping': [fieldMapping.encode()],
   };
 }
 
@@ -1254,7 +1613,7 @@ final class BedrockagentKnowledgeBasePineconeConfiguration {
     required this.connectionString,
     required this.credentialsSecretArn,
     this.namespace,
-    this.fieldMapping,
+    required this.fieldMapping,
   });
 
   final TfArg<String> connectionString;
@@ -1263,9 +1622,7 @@ final class BedrockagentKnowledgeBasePineconeConfiguration {
 
   final TfArg<String>? namespace;
 
-  final List<
-    BedrockagentKnowledgeBaseNeptuneAnalyticsConfigurationFieldMapping
-  >?
+  final BedrockagentKnowledgeBaseNeptuneAnalyticsConfigurationFieldMapping
   fieldMapping;
 
   @internal
@@ -1273,8 +1630,7 @@ final class BedrockagentKnowledgeBasePineconeConfiguration {
     'connection_string': connectionString.toTfJson(),
     'credentials_secret_arn': credentialsSecretArn.toTfJson(),
     'namespace': ?namespace?.toTfJson(),
-    if (fieldMapping != null)
-      'field_mapping': [for (final e in fieldMapping!) e.encode()],
+    'field_mapping': [fieldMapping.encode()],
   };
 }
 
@@ -1287,7 +1643,7 @@ final class BedrockagentKnowledgeBaseRdsConfiguration {
     required this.databaseName,
     required this.resourceArn,
     required this.tableName,
-    this.fieldMapping,
+    required this.fieldMapping,
   });
 
   final TfArg<String> credentialsSecretArn;
@@ -1298,8 +1654,7 @@ final class BedrockagentKnowledgeBaseRdsConfiguration {
 
   final TfArg<String> tableName;
 
-  final List<BedrockagentKnowledgeBaseRdsConfigurationFieldMapping>?
-  fieldMapping;
+  final BedrockagentKnowledgeBaseRdsConfigurationFieldMapping fieldMapping;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1307,8 +1662,7 @@ final class BedrockagentKnowledgeBaseRdsConfiguration {
     'database_name': databaseName.encodeAs('database_name').toTfJson(),
     'resource_arn': resourceArn.encodeAs('arn').toTfJson(),
     'table_name': tableName.toTfJson(),
-    if (fieldMapping != null)
-      'field_mapping': [for (final e in fieldMapping!) e.encode()],
+    'field_mapping': [fieldMapping.encode()],
   };
 }
 
@@ -1352,7 +1706,7 @@ final class BedrockagentKnowledgeBaseRedisEnterpriseCloudConfiguration {
     required this.credentialsSecretArn,
     required this.endpoint,
     required this.vectorIndexName,
-    this.fieldMapping,
+    required this.fieldMapping,
   });
 
   final TfArg<String> credentialsSecretArn;
@@ -1361,9 +1715,7 @@ final class BedrockagentKnowledgeBaseRedisEnterpriseCloudConfiguration {
 
   final TfArg<String> vectorIndexName;
 
-  final List<
-    BedrockagentKnowledgeBaseRedisEnterpriseCloudConfigurationFieldMapping
-  >?
+  final BedrockagentKnowledgeBaseRedisEnterpriseCloudConfigurationFieldMapping
   fieldMapping;
 
   @internal
@@ -1371,8 +1723,7 @@ final class BedrockagentKnowledgeBaseRedisEnterpriseCloudConfiguration {
     'credentials_secret_arn': credentialsSecretArn.toTfJson(),
     'endpoint': endpoint.toTfJson(),
     'vector_index_name': vectorIndexName.toTfJson(),
-    if (fieldMapping != null)
-      'field_mapping': [for (final e in fieldMapping!) e.encode()],
+    'field_mapping': [fieldMapping.encode()],
   };
 }
 
@@ -1435,8 +1786,8 @@ final class AwsBedrockagentKnowledgeBase extends Resource {
     TfArg<String>? region,
     required RefTo<AwsIamRole> roleArn,
     TfArg<Map<String, String>>? tags,
-    List<BedrockagentKnowledgeBaseConfiguration>? knowledgeBaseConfiguration,
-    List<BedrockagentKnowledgeBaseStorageConfiguration>? storageConfiguration,
+    required BedrockagentKnowledgeBaseConfiguration knowledgeBaseConfiguration,
+    BedrockagentKnowledgeBaseStorageConfiguration? storageConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -1449,13 +1800,12 @@ final class AwsBedrockagentKnowledgeBase extends Resource {
            'region': ?region,
            'role_arn': roleArn.encodeAs('arn'),
            'tags': ?tags,
-           if (knowledgeBaseConfiguration != null)
-             'knowledge_base_configuration': TfArg.literal([
-               for (final e in knowledgeBaseConfiguration) e.encode(),
-             ]),
+           'knowledge_base_configuration': TfArg.literal([
+             knowledgeBaseConfiguration.encode(),
+           ]),
            if (storageConfiguration != null)
              'storage_configuration': TfArg.literal([
-               for (final e in storageConfiguration) e.encode(),
+               storageConfiguration.encode(),
              ]),
          },
        );

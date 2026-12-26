@@ -44,7 +44,7 @@ final class NetworkServicesMeshStack extends Stack {
         'http',
         name: .literal('terradart-http-route'),
         hostnames: .literal(['example']),
-        meshes: .literal([mesh.ref]),
+        meshes: [mesh.ref],
         rules: [
           NetworkServicesHttpRouteRules(
             matches: [
@@ -69,7 +69,7 @@ final class NetworkServicesMeshStack extends Stack {
         'grpc',
         name: .literal('terradart-grpc-route'),
         hostnames: .literal(['example.com']),
-        meshes: .literal([mesh.ref]),
+        meshes: [mesh.ref],
         rules: [
           NetworkServicesGrpcRouteRules(
             matches: [
@@ -83,7 +83,7 @@ final class NetworkServicesMeshStack extends Stack {
             action: .new(
               retryPolicy: .new(
                 numRetries: .literal(1),
-                retryConditions: .literal([.connectFailure]),
+                retryConditions: [.connectFailure],
               ),
             ),
           ),
@@ -99,7 +99,7 @@ final class NetworkServicesMeshStack extends Stack {
       GoogleNetworkServicesTcpRoute(
         'tcp',
         name: .literal('terradart-tcp-route'),
-        meshes: .literal([mesh.ref]),
+        meshes: [mesh.ref],
         rules: [
           NetworkServicesTcpRouteRules(
             matches: [

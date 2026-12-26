@@ -47,11 +47,11 @@ extension type const EksCapabilityType._(TfArg<String> _)
 final class EksCapabilityConfiguration {
   const EksCapabilityConfiguration({this.argoCd});
 
-  final List<EksCapabilityArgoCd>? argoCd;
+  final EksCapabilityArgoCd? argoCd;
 
   @internal
   Map<String, Object?> encode() => {
-    if (argoCd != null) 'argo_cd': [for (final e in argoCd!) e.encode()],
+    if (argoCd != null) 'argo_cd': [argoCd!.encode()],
   };
 }
 
@@ -61,25 +61,24 @@ final class EksCapabilityConfiguration {
 final class EksCapabilityArgoCd {
   const EksCapabilityArgoCd({
     this.namespace,
-    this.awsIdc,
+    required this.awsIdc,
     this.networkAccess,
     this.rbacRoleMapping,
   });
 
   final TfArg<String>? namespace;
 
-  final List<EksCapabilityAwsIdc>? awsIdc;
+  final EksCapabilityAwsIdc awsIdc;
 
-  final List<EksCapabilityNetworkAccess>? networkAccess;
+  final EksCapabilityNetworkAccess? networkAccess;
 
   final List<EksCapabilityRbacRoleMapping>? rbacRoleMapping;
 
   @internal
   Map<String, Object?> encode() => {
     'namespace': ?namespace?.toTfJson(),
-    if (awsIdc != null) 'aws_idc': [for (final e in awsIdc!) e.encode()],
-    if (networkAccess != null)
-      'network_access': [for (final e in networkAccess!) e.encode()],
+    'aws_idc': [awsIdc.encode()],
+    if (networkAccess != null) 'network_access': [networkAccess!.encode()],
     if (rbacRoleMapping != null)
       'rbac_role_mapping': [for (final e in rbacRoleMapping!) e.encode()],
   };
@@ -118,16 +117,19 @@ final class EksCapabilityNetworkAccess {
 /// `aws_eks_capability` (derived from provider schema).
 @immutable
 final class EksCapabilityRbacRoleMapping {
-  const EksCapabilityRbacRoleMapping({required this.role, this.identity});
+  const EksCapabilityRbacRoleMapping({
+    required this.role,
+    required this.identity,
+  });
 
   final EksCapabilityRole role;
 
-  final List<EksCapabilityIdentity>? identity;
+  final List<EksCapabilityIdentity> identity;
 
   @internal
   Map<String, Object?> encode() => {
     'role': role.toTfJson(),
-    if (identity != null) 'identity': [for (final e in identity!) e.encode()],
+    'identity': [for (final e in identity) e.encode()],
   };
 }
 
@@ -191,7 +193,7 @@ final class AwsEksCapability extends Resource {
     required RefTo<AwsIamRole> roleArn,
     TfArg<Map<String, String>>? tags,
     required EksCapabilityType type,
-    List<EksCapabilityConfiguration>? configuration,
+    EksCapabilityConfiguration? configuration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -207,9 +209,7 @@ final class AwsEksCapability extends Resource {
            'tags': ?tags,
            'type': type,
            if (configuration != null)
-             'configuration': TfArg.literal([
-               for (final e in configuration) e.encode(),
-             ]),
+             'configuration': TfArg.literal([configuration.encode()]),
          },
        );
 

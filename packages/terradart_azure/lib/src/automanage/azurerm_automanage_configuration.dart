@@ -351,7 +351,7 @@ final class AutomanageConfigurationSchedulePolicy {
 
   final AutomanageConfigurationSchedulePolicyType? schedulePolicyType;
 
-  final EnumList<AutomanageConfigurationScheduleRunDays>? scheduleRunDays;
+  final List<AutomanageConfigurationScheduleRunDays>? scheduleRunDays;
 
   final AutomanageConfigurationScheduleRunFrequency? scheduleRunFrequency;
 
@@ -397,6 +397,8 @@ extension type const AutomanageConfigurationScheduleRunDays._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const AutomanageConfigurationScheduleRunDays.arg(TfArg<String> arg)
     : this._(arg);
+  AutomanageConfigurationScheduleRunDays.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const sunday = AutomanageConfigurationScheduleRunDays._(
     TfArgLiteral('Sunday'),

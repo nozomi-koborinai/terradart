@@ -23,6 +23,8 @@ extension type const DocdbClusterEnabledCloudwatchLogsExports._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DocdbClusterEnabledCloudwatchLogsExports.arg(TfArg<String> arg)
     : this._(arg);
+  DocdbClusterEnabledCloudwatchLogsExports.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const audit = DocdbClusterEnabledCloudwatchLogsExports._(
     TfArgLiteral('audit'),
@@ -478,7 +480,7 @@ final class AwsDocdbCluster extends Resource {
     TfArg<String>? dbClusterParameterGroupName,
     RefTo<AwsDocdbSubnetGroup>? dbSubnetGroupName,
     TfArg<bool>? deletionProtection,
-    EnumList<DocdbClusterEnabledCloudwatchLogsExports>?
+    List<DocdbClusterEnabledCloudwatchLogsExports>?
     enabledCloudwatchLogsExports,
     DocdbClusterEngine? engine,
     TfArg<String>? engineVersion,
@@ -498,7 +500,7 @@ final class AwsDocdbCluster extends Resource {
     TfArg<bool>? storageEncrypted,
     DocdbClusterStorageType? storageType,
     TfArg<Map<String, String>>? tags,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? vpcSecurityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? vpcSecurityGroupIds,
     DocdbClusterServerlessV2ScalingConfiguration?
     serverlessV2ScalingConfiguration,
     super.lifecycle,
@@ -517,7 +519,8 @@ final class AwsDocdbCluster extends Resource {
            'db_cluster_parameter_group_name': ?dbClusterParameterGroupName,
            'db_subnet_group_name': ?dbSubnetGroupName?.encodeAs('name'),
            'deletion_protection': ?deletionProtection,
-           'enabled_cloudwatch_logs_exports': ?enabledCloudwatchLogsExports,
+           'enabled_cloudwatch_logs_exports': ?enabledCloudwatchLogsExports
+               ?.encode(),
            'engine': ?engine,
            'engine_version': ?engineVersion,
            'final_snapshot_identifier': ?finalSnapshotIdentifier,

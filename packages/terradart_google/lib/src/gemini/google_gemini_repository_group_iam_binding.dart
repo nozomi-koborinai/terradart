@@ -46,7 +46,7 @@ final class GoogleGeminiRepositoryGroupIamBinding extends Resource {
     required RefTo<GoogleGeminiRepositoryGroup> repositoryGroup,
     TfArg<String>? codeRepositoryIndex,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     GeminiRepositoryGroupIamBindingCondition? condition,
     TfArg<String>? location,
     TfArg<String>? project,
@@ -64,7 +64,7 @@ final class GoogleGeminiRepositoryGroupIamBinding extends Resource {
                ?(codeRepositoryIndex ??
                repositoryGroup.alsoAs('code_repository_index')),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'location': ?(location ?? repositoryGroup.alsoAs('location')),

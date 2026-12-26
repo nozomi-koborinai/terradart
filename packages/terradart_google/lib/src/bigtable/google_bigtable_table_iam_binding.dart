@@ -45,7 +45,7 @@ final class GoogleBigtableTableIamBinding extends Resource {
     TfArg<String>? instanceName,
     required RefTo<GoogleBigtableTable> table,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     BigtableTableIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -58,7 +58,7 @@ final class GoogleBigtableTableIamBinding extends Resource {
            'instance_name': ?(instanceName ?? table.alsoAs('instance_name')),
            'table': table.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?(project ?? table.alsoAs('project')),

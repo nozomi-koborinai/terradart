@@ -7,3 +7,10 @@ properties:
     enum_values:
       - "FIPS"
       - "STANDARD"
+required_blocks:
+  - "identity_provider_details"
+single_blocks:
+  - "endpoint_details"
+  - "endpoint_details.vpc"
+  - "identity_provider_details"
+  - "identity_provider_details.identity_center_config"

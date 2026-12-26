@@ -50,7 +50,7 @@ final class Resiliencehubv2ServiceAssociatedSystem {
 
   final RefTo<AwsResiliencehubv2System> systemArn;
 
-  final TfArg<List<RefTo<AwsResiliencehubv2UserJourney>>>? userJourneyIds;
+  final List<RefTo<AwsResiliencehubv2UserJourney>>? userJourneyIds;
 
   @internal
   Map<String, Object?> encode() => {
@@ -113,7 +113,7 @@ final class AwsResiliencehubv2Service extends Resource {
     required TfArg<List<String>> regions,
     TfArg<Map<String, String>>? tags,
     List<Resiliencehubv2ServiceAssociatedSystem>? associatedSystem,
-    List<Resiliencehubv2ServicePermissionModel>? permissionModel,
+    required Resiliencehubv2ServicePermissionModel permissionModel,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -133,10 +133,7 @@ final class AwsResiliencehubv2Service extends Resource {
              'associated_system': TfArg.literal([
                for (final e in associatedSystem) e.encode(),
              ]),
-           if (permissionModel != null)
-             'permission_model': TfArg.literal([
-               for (final e in permissionModel) e.encode(),
-             ]),
+           'permission_model': TfArg.literal([permissionModel.encode()]),
          },
        );
 

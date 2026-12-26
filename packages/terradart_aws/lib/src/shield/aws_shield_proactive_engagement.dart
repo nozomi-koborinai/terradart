@@ -35,7 +35,7 @@ final class AwsShieldProactiveEngagement extends Resource {
   AwsShieldProactiveEngagement(
     super.localName, {
     required TfArg<bool> enabled,
-    List<ShieldProactiveEngagementEmergencyContact>? emergencyContact,
+    required List<ShieldProactiveEngagementEmergencyContact> emergencyContact,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -44,10 +44,9 @@ final class AwsShieldProactiveEngagement extends Resource {
          terraformType: tfType,
          argMap: {
            'enabled': enabled,
-           if (emergencyContact != null)
-             'emergency_contact': TfArg.literal([
-               for (final e in emergencyContact) e.encode(),
-             ]),
+           'emergency_contact': TfArg.literal([
+             for (final e in emergencyContact) e.encode(),
+           ]),
          },
        );
 

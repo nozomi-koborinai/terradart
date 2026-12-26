@@ -26,7 +26,7 @@ final class GkeHubRolloutSequenceAutoUpgradeConfig {
 final class GkeHubRolloutSequenceRolloutCreationScope {
   const GkeHubRolloutSequenceRolloutCreationScope({this.upgradeTypes});
 
-  final EnumList<GkeHubRolloutSequenceUpgradeTypes>? upgradeTypes;
+  final List<GkeHubRolloutSequenceUpgradeTypes>? upgradeTypes;
 
   @internal
   Map<String, Object?> encode() => {'upgrade_types': ?upgradeTypes?.toTfJson()};
@@ -40,6 +40,8 @@ extension type const GkeHubRolloutSequenceUpgradeTypes._(TfArg<String> _)
   GkeHubRolloutSequenceUpgradeTypes.expression(String template)
     : this._(TfArg.expression(template));
   const GkeHubRolloutSequenceUpgradeTypes.arg(TfArg<String> arg) : this._(arg);
+  GkeHubRolloutSequenceUpgradeTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const controlPlaneMinor = GkeHubRolloutSequenceUpgradeTypes._(
     TfArgLiteral('CONTROL_PLANE_MINOR'),

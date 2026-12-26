@@ -52,7 +52,7 @@ final class GoogleComputeNetworkAttachment extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     required ComputeNetworkAttachmentConnectionPreference connectionPreference,
-    required TfArg<List<RefTo<GoogleComputeSubnetwork>>> subnetworks,
+    required List<RefTo<GoogleComputeSubnetwork>> subnetworks,
     TfArg<String>? description,
     TfArg<List<String>>? producerAcceptLists,
     TfArg<List<String>>? producerRejectLists,

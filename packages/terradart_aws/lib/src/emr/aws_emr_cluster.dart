@@ -27,6 +27,8 @@ extension type const EmrClusterListStepsStates._(TfArg<String> _)
   EmrClusterListStepsStates.expression(String template)
     : this._(TfArg.expression(template));
   const EmrClusterListStepsStates.arg(TfArg<String> arg) : this._(arg);
+  EmrClusterListStepsStates.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const pending = EmrClusterListStepsStates._(TfArgLiteral('PENDING'));
   static const cancelPending = EmrClusterListStepsStates._(
@@ -345,12 +347,37 @@ final class EmrClusterLaunchSpecifications {
 final class EmrClusterOnDemandSpecification {
   const EmrClusterOnDemandSpecification({required this.allocationStrategy});
 
-  final TfArg<String> allocationStrategy;
+  final EmrClusterOnDemandSpecificationAllocationStrategy allocationStrategy;
 
   @internal
   Map<String, Object?> encode() => {
     'allocation_strategy': allocationStrategy.toTfJson(),
   };
+}
+
+/// `allocation_strategy` — derived from the provider schema description.
+extension type const EmrClusterOnDemandSpecificationAllocationStrategy._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  EmrClusterOnDemandSpecificationAllocationStrategy.variable(String name)
+    : this._(TfArg.variable(name));
+  EmrClusterOnDemandSpecificationAllocationStrategy.expression(String template)
+    : this._(TfArg.expression(template));
+  const EmrClusterOnDemandSpecificationAllocationStrategy.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const lowestPrice =
+      EmrClusterOnDemandSpecificationAllocationStrategy._(
+        TfArgLiteral('lowest-price'),
+      );
+  static const prioritized =
+      EmrClusterOnDemandSpecificationAllocationStrategy._(
+        TfArgLiteral('prioritized'),
+      );
+
+  static const List<EmrClusterOnDemandSpecificationAllocationStrategy> values =
+      [lowestPrice, prioritized];
 }
 
 /// Typed helper for the `core_instance_fleet.launch_specifications.spot_specification` block of
@@ -365,11 +392,11 @@ final class EmrClusterSpotSpecification {
     required this.timeoutDurationMinutes,
   });
 
-  final TfArg<String> allocationStrategy;
+  final EmrClusterSpotSpecificationAllocationStrategy allocationStrategy;
 
   final TfArg<num>? blockDurationMinutes;
 
-  final TfArg<String> timeoutAction;
+  final EmrClusterTimeoutAction timeoutAction;
 
   final TfArg<num> timeoutDurationMinutes;
 
@@ -380,6 +407,67 @@ final class EmrClusterSpotSpecification {
     'timeout_action': timeoutAction.toTfJson(),
     'timeout_duration_minutes': timeoutDurationMinutes.toTfJson(),
   };
+}
+
+/// `allocation_strategy` — derived from the provider schema description.
+extension type const EmrClusterSpotSpecificationAllocationStrategy._(
+  TfArg<String> _
+)
+    implements TfArg<String> {
+  EmrClusterSpotSpecificationAllocationStrategy.variable(String name)
+    : this._(TfArg.variable(name));
+  EmrClusterSpotSpecificationAllocationStrategy.expression(String template)
+    : this._(TfArg.expression(template));
+  const EmrClusterSpotSpecificationAllocationStrategy.arg(TfArg<String> arg)
+    : this._(arg);
+
+  static const capacityOptimized =
+      EmrClusterSpotSpecificationAllocationStrategy._(
+        TfArgLiteral('capacity-optimized'),
+      );
+  static const priceCapacityOptimized =
+      EmrClusterSpotSpecificationAllocationStrategy._(
+        TfArgLiteral('price-capacity-optimized'),
+      );
+  static const lowestPrice = EmrClusterSpotSpecificationAllocationStrategy._(
+    TfArgLiteral('lowest-price'),
+  );
+  static const diversified = EmrClusterSpotSpecificationAllocationStrategy._(
+    TfArgLiteral('diversified'),
+  );
+  static const capacityOptimizedPrioritized =
+      EmrClusterSpotSpecificationAllocationStrategy._(
+        TfArgLiteral('capacity-optimized-prioritized'),
+      );
+
+  static const List<EmrClusterSpotSpecificationAllocationStrategy> values = [
+    capacityOptimized,
+    priceCapacityOptimized,
+    lowestPrice,
+    diversified,
+    capacityOptimizedPrioritized,
+  ];
+}
+
+/// `timeout_action` — derived from the provider schema description.
+extension type const EmrClusterTimeoutAction._(TfArg<String> _)
+    implements TfArg<String> {
+  EmrClusterTimeoutAction.variable(String name) : this._(TfArg.variable(name));
+  EmrClusterTimeoutAction.expression(String template)
+    : this._(TfArg.expression(template));
+  const EmrClusterTimeoutAction.arg(TfArg<String> arg) : this._(arg);
+
+  static const switchToOnDemand = EmrClusterTimeoutAction._(
+    TfArgLiteral('SWITCH_TO_ON_DEMAND'),
+  );
+  static const terminateCluster = EmrClusterTimeoutAction._(
+    TfArgLiteral('TERMINATE_CLUSTER'),
+  );
+
+  static const List<EmrClusterTimeoutAction> values = [
+    switchToOnDemand,
+    terminateCluster,
+  ];
 }
 
 /// Typed helper for the `core_instance_group` block of
@@ -519,9 +607,8 @@ sealed class EmrClusterSubnet {
       EmrClusterSubnetId;
 
   /// Sets `subnet_ids`.
-  const factory EmrClusterSubnet.subnetIds(
-    TfArg<List<RefTo<AwsSubnet>>> subnetIds,
-  ) = EmrClusterSubnetIds;
+  const factory EmrClusterSubnet.subnetIds(List<RefTo<AwsSubnet>> subnetIds) =
+      EmrClusterSubnetIds;
 
   /// The Terraform argument this choice sets.
   @internal
@@ -552,7 +639,7 @@ final class EmrClusterSubnetId extends EmrClusterSubnet {
 final class EmrClusterSubnetIds extends EmrClusterSubnet {
   const EmrClusterSubnetIds(this.subnetIds);
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   @internal
   @override
@@ -677,7 +764,7 @@ final class AwsEmrCluster extends Resource {
     RefTo<AwsAmi>? customAmiId,
     TfArg<num>? ebsRootVolumeSize,
     TfArg<bool>? keepJobFlowAliveWhenNoSteps,
-    EnumList<EmrClusterListStepsStates>? listStepsStates,
+    List<EmrClusterListStepsStates>? listStepsStates,
     RefTo<AwsKmsKey>? logEncryptionKmsKeyId,
     TfArg<String>? logUri,
     required TfArg<String> name,
@@ -716,7 +803,7 @@ final class AwsEmrCluster extends Resource {
            'custom_ami_id': ?customAmiId?.encodeAs('id'),
            'ebs_root_volume_size': ?ebsRootVolumeSize,
            'keep_job_flow_alive_when_no_steps': ?keepJobFlowAliveWhenNoSteps,
-           'list_steps_states': ?listStepsStates,
+           'list_steps_states': ?listStepsStates?.encode(),
            'log_encryption_kms_key_id': ?logEncryptionKmsKeyId?.encodeAs('arn'),
            'log_uri': ?logUri,
            'name': name,

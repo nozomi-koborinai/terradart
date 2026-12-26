@@ -46,7 +46,7 @@ final class GoogleHealthcareDicomStoreIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleHealthcareDicomStore> dicomStore,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     HealthcareDicomStoreIamBindingCondition? condition,
     super.lifecycle,
     super.dependsOn,
@@ -57,7 +57,7 @@ final class GoogleHealthcareDicomStoreIamBinding extends Resource {
          argMap: {
            'dicom_store_id': dicomStore.encodeAs('id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
          },

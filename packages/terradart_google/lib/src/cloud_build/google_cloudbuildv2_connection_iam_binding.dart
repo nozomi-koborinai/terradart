@@ -46,7 +46,7 @@ final class GoogleCloudbuildv2ConnectionIamBinding extends Resource {
     required RefTo<GoogleCloudbuildv2Connection> connection,
     TfArg<String>? location,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     Cloudbuildv2ConnectionIamBindingCondition? condition,
     super.lifecycle,
@@ -59,7 +59,7 @@ final class GoogleCloudbuildv2ConnectionIamBinding extends Resource {
            'name': connection.encodeAs('name'),
            'location': ?(location ?? connection.alsoAs('location')),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? connection.alsoAs('project')),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),

@@ -14,8 +14,8 @@ final class AwsWorkspaceswebNetworkSettings extends Resource {
   AwsWorkspaceswebNetworkSettings(
     super.localName, {
     TfArg<String>? region,
-    required TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupIds,
-    required TfArg<List<RefTo<AwsSubnet>>> subnetIds,
+    required List<RefTo<AwsSecurityGroup>> securityGroupIds,
+    required List<RefTo<AwsSubnet>> subnetIds,
     TfArg<Map<String, String>>? tags,
     required RefTo<AwsVpc> vpcId,
     super.lifecycle,

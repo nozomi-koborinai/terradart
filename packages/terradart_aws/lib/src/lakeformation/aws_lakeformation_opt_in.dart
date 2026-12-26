@@ -59,12 +59,12 @@ sealed class LakeformationOptInResourceData {
 
   /// Sets `database`.
   const factory LakeformationOptInResourceData.database(
-    List<LakeformationOptInDatabase> database,
+    LakeformationOptInDatabase database,
   ) = LakeformationOptInResourceDataDatabase;
 
   /// Sets `lf_tag`.
   const factory LakeformationOptInResourceData.lfTag(
-    List<LakeformationOptInLfTag> lfTag,
+    LakeformationOptInLfTag lfTag,
   ) = LakeformationOptInResourceDataLfTag;
 
   /// Sets `lf_tag_expression`.
@@ -79,12 +79,12 @@ sealed class LakeformationOptInResourceData {
 
   /// Sets `table`.
   const factory LakeformationOptInResourceData.table(
-    List<LakeformationOptInTable> table,
+    LakeformationOptInTable table,
   ) = LakeformationOptInResourceDataTable;
 
   /// Sets `table_with_columns`.
   const factory LakeformationOptInResourceData.tableWithColumns(
-    List<LakeformationOptInTableWithColumns> tableWithColumns,
+    LakeformationOptInTableWithColumns tableWithColumns,
   ) = LakeformationOptInResourceDataTableWithColumns;
 
   /// The Terraform argument this choice sets.
@@ -154,7 +154,7 @@ final class LakeformationOptInResourceDataDatabase
     extends LakeformationOptInResourceData {
   const LakeformationOptInResourceDataDatabase(this.database);
 
-  final List<LakeformationOptInDatabase> database;
+  final LakeformationOptInDatabase database;
 
   @internal
   @override
@@ -163,7 +163,7 @@ final class LakeformationOptInResourceDataDatabase
   @internal
   @override
   Map<String, Object?> encode() => {
-    'database': [for (final e in database) e.encode()],
+    'database': [database.encode()],
   };
 }
 
@@ -172,7 +172,7 @@ final class LakeformationOptInResourceDataLfTag
     extends LakeformationOptInResourceData {
   const LakeformationOptInResourceDataLfTag(this.lfTag);
 
-  final List<LakeformationOptInLfTag> lfTag;
+  final LakeformationOptInLfTag lfTag;
 
   @internal
   @override
@@ -181,7 +181,7 @@ final class LakeformationOptInResourceDataLfTag
   @internal
   @override
   Map<String, Object?> encode() => {
-    'lf_tag': [for (final e in lfTag) e.encode()],
+    'lf_tag': [lfTag.encode()],
   };
 }
 
@@ -226,7 +226,7 @@ final class LakeformationOptInResourceDataTable
     extends LakeformationOptInResourceData {
   const LakeformationOptInResourceDataTable(this.table);
 
-  final List<LakeformationOptInTable> table;
+  final LakeformationOptInTable table;
 
   @internal
   @override
@@ -235,7 +235,7 @@ final class LakeformationOptInResourceDataTable
   @internal
   @override
   Map<String, Object?> encode() => {
-    'table': [for (final e in table) e.encode()],
+    'table': [table.encode()],
   };
 }
 
@@ -244,7 +244,7 @@ final class LakeformationOptInResourceDataTableWithColumns
     extends LakeformationOptInResourceData {
   const LakeformationOptInResourceDataTableWithColumns(this.tableWithColumns);
 
-  final List<LakeformationOptInTableWithColumns> tableWithColumns;
+  final LakeformationOptInTableWithColumns tableWithColumns;
 
   @internal
   @override
@@ -253,7 +253,7 @@ final class LakeformationOptInResourceDataTableWithColumns
   @internal
   @override
   Map<String, Object?> encode() => {
-    'table_with_columns': [for (final e in tableWithColumns) e.encode()],
+    'table_with_columns': [tableWithColumns.encode()],
   };
 }
 
@@ -451,7 +451,7 @@ final class LakeformationOptInTableWithColumns {
 
   final TfArg<String> name;
 
-  final List<LakeformationOptInColumnWildcard>? columnWildcard;
+  final LakeformationOptInColumnWildcard? columnWildcard;
 
   @internal
   Map<String, Object?> encode() => {
@@ -459,8 +459,7 @@ final class LakeformationOptInTableWithColumns {
     'column_names': ?columnNames?.toTfJson(),
     'database_name': databaseName.toTfJson(),
     'name': name.toTfJson(),
-    if (columnWildcard != null)
-      'column_wildcard': [for (final e in columnWildcard!) e.encode()],
+    if (columnWildcard != null) 'column_wildcard': [columnWildcard!.encode()],
   };
 }
 
@@ -484,7 +483,7 @@ final class AwsLakeformationOptIn extends Resource {
     super.localName, {
     TfArg<String>? region,
     List<LakeformationOptInCondition>? condition,
-    List<LakeformationOptInPrincipal>? principal,
+    required LakeformationOptInPrincipal principal,
     List<LakeformationOptInResourceData>? resourceData,
     super.lifecycle,
     super.dependsOn,
@@ -498,10 +497,7 @@ final class AwsLakeformationOptIn extends Resource {
              'condition': TfArg.literal([
                for (final e in condition) e.encode(),
              ]),
-           if (principal != null)
-             'principal': TfArg.literal([
-               for (final e in principal) e.encode(),
-             ]),
+           'principal': TfArg.literal([principal.encode()]),
            if (resourceData != null)
              'resource_data': TfArg.literal([
                for (final e in resourceData) e.encode(),

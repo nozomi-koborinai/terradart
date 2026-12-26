@@ -16,7 +16,7 @@ final class CloudfrontVpcOriginEndpointConfig {
     required this.httpsPort,
     required this.name,
     required this.originProtocolPolicy,
-    this.originSslProtocols,
+    required this.originSslProtocols,
   });
 
   final TfArg<String> arn;
@@ -29,7 +29,7 @@ final class CloudfrontVpcOriginEndpointConfig {
 
   final CloudfrontVpcOriginProtocolPolicy originProtocolPolicy;
 
-  final List<CloudfrontVpcOriginSslProtocols>? originSslProtocols;
+  final CloudfrontVpcOriginSslProtocols originSslProtocols;
 
   @internal
   Map<String, Object?> encode() => {
@@ -38,8 +38,7 @@ final class CloudfrontVpcOriginEndpointConfig {
     'https_port': httpsPort.toTfJson(),
     'name': name.toTfJson(),
     'origin_protocol_policy': originProtocolPolicy.toTfJson(),
-    if (originSslProtocols != null)
-      'origin_ssl_protocols': [for (final e in originSslProtocols!) e.encode()],
+    'origin_ssl_protocols': [originSslProtocols.encode()],
   };
 }
 
@@ -94,7 +93,7 @@ final class AwsCloudfrontVpcOrigin extends Resource {
   AwsCloudfrontVpcOrigin(
     super.localName, {
     TfArg<Map<String, String>>? tags,
-    List<CloudfrontVpcOriginEndpointConfig>? vpcOriginEndpointConfig,
+    required CloudfrontVpcOriginEndpointConfig vpcOriginEndpointConfig,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -103,10 +102,9 @@ final class AwsCloudfrontVpcOrigin extends Resource {
          terraformType: tfType,
          argMap: {
            'tags': ?tags,
-           if (vpcOriginEndpointConfig != null)
-             'vpc_origin_endpoint_config': TfArg.literal([
-               for (final e in vpcOriginEndpointConfig) e.encode(),
-             ]),
+           'vpc_origin_endpoint_config': TfArg.literal([
+             vpcOriginEndpointConfig.encode(),
+           ]),
          },
        );
 

@@ -88,7 +88,7 @@ final class LatencyAlertStack extends Stack {
             }),
           ),
         ),
-        selectedRegions: .literal([.usa, .europe, .asiaPacific]),
+        selectedRegions: [.usa, .europe, .asiaPacific],
         dependsOn: [apiMonitoring, publicUrls],
       ),
     );
@@ -173,7 +173,7 @@ final class LatencyAlertStack extends Stack {
         // <numeric-id>` (server-assigned), NOT its display name. Reference the
         // in-stack channel's `id` so the alert policy gets the real path
         // instead of a hardcoded `.../oncall-email` (404 at apply).
-        notificationChannels: .literal([oncallEmail.ref]),
+        notificationChannels: [oncallEmail.ref],
         conditions: [
           MonitoringAlertPolicyConditions(
             displayName: .literal('p95 > 1500ms for 5m'),
@@ -230,7 +230,7 @@ final class LatencyAlertStack extends Stack {
         parent: .literal('projects/$projectId'),
         email: .literal('platform-notices@example.com'),
         languageTag: .literal('en-US'),
-        notificationCategorySubscriptions: .literal([.technical]),
+        notificationCategorySubscriptions: [.technical],
         dependsOn: [apiEssentialContacts],
       ),
     );

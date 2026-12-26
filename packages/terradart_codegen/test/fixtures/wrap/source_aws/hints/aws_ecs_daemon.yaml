@@ -11,3 +11,6 @@ properties:
     enum_values:
       - "ACTIVE"
       - "DELETE_IN_PROGRESS"
+single_blocks:
+  - "deployment_configuration"
+  - "deployment_configuration.alarms"

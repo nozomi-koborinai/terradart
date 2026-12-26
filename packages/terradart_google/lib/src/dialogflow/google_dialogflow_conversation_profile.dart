@@ -76,7 +76,7 @@ final class DialogflowConversationProfileEndUserSuggestionConfig {
 
   final TfArg<bool>? disableHighLatencyFeaturesSyncDelivery;
 
-  final TfArg<List<RefTo<GoogleDialogflowGenerator>>>? generators;
+  final List<RefTo<GoogleDialogflowGenerator>>? generators;
 
   final TfArg<bool>? groupSuggestionResponses;
 
@@ -331,7 +331,7 @@ final class DialogflowConversationProfileKnowledgeBaseQuerySource {
 final class DialogflowConversationProfileSections {
   const DialogflowConversationProfileSections({this.sectionTypes});
 
-  final EnumList<DialogflowConversationProfileSectionTypes>? sectionTypes;
+  final List<DialogflowConversationProfileSectionTypes>? sectionTypes;
 
   @internal
   Map<String, Object?> encode() => {'section_types': ?sectionTypes?.toTfJson()};
@@ -348,6 +348,8 @@ extension type const DialogflowConversationProfileSectionTypes._(
     : this._(TfArg.expression(template));
   const DialogflowConversationProfileSectionTypes.arg(TfArg<String> arg)
     : this._(arg);
+  DialogflowConversationProfileSectionTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const sectionTypeUnspecified =
       DialogflowConversationProfileSectionTypes._(
@@ -468,7 +470,7 @@ final class DialogflowConversationProfileHumanAgentSuggestionConfig {
 
   final TfArg<bool>? disableHighLatencyFeaturesSyncDelivery;
 
-  final TfArg<List<RefTo<GoogleDialogflowGenerator>>>? generators;
+  final List<RefTo<GoogleDialogflowGenerator>>? generators;
 
   final TfArg<bool>? groupSuggestionResponses;
 

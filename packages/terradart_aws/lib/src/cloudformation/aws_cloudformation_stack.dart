@@ -16,6 +16,8 @@ extension type const CloudformationStackCapabilities._(TfArg<String> _)
   CloudformationStackCapabilities.expression(String template)
     : this._(TfArg.expression(template));
   const CloudformationStackCapabilities.arg(TfArg<String> arg) : this._(arg);
+  CloudformationStackCapabilities.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const capabilityIam = CloudformationStackCapabilities._(
     TfArgLiteral('CAPABILITY_IAM'),
@@ -62,11 +64,11 @@ extension type const CloudformationStackOnFailure._(TfArg<String> _)
 final class AwsCloudformationStack extends Resource {
   AwsCloudformationStack(
     super.localName, {
-    EnumList<CloudformationStackCapabilities>? capabilities,
+    List<CloudformationStackCapabilities>? capabilities,
     TfArg<bool>? disableRollback,
     RefTo<AwsIamRole>? iamRoleArn,
     required TfArg<String> name,
-    TfArg<List<RefTo<AwsSnsTopic>>>? notificationArns,
+    List<RefTo<AwsSnsTopic>>? notificationArns,
     CloudformationStackOnFailure? onFailure,
     TfArg<Map<String, String>>? parameters,
     TfArg<String>? policyBody,
@@ -83,7 +85,7 @@ final class AwsCloudformationStack extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'capabilities': ?capabilities,
+           'capabilities': ?capabilities?.encode(),
            'disable_rollback': ?disableRollback,
            'iam_role_arn': ?iamRoleArn?.encodeAs('arn'),
            'name': name,

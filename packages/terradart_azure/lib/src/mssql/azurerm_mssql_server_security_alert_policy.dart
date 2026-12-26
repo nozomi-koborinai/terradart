@@ -22,6 +22,8 @@ extension type const MssqlServerSecurityAlertPolicyDisabledAlerts._(
     : this._(TfArg.expression(template));
   const MssqlServerSecurityAlertPolicyDisabledAlerts.arg(TfArg<String> arg)
     : this._(arg);
+  MssqlServerSecurityAlertPolicyDisabledAlerts.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const sqlInjection = MssqlServerSecurityAlertPolicyDisabledAlerts._(
     TfArgLiteral('Sql_Injection'),
@@ -79,7 +81,7 @@ extension type const MssqlServerSecurityAlertPolicyState._(TfArg<String> _)
 final class AzurermMssqlServerSecurityAlertPolicy extends Resource {
   AzurermMssqlServerSecurityAlertPolicy(
     super.localName, {
-    EnumList<MssqlServerSecurityAlertPolicyDisabledAlerts>? disabledAlerts,
+    List<MssqlServerSecurityAlertPolicyDisabledAlerts>? disabledAlerts,
     TfArg<bool>? emailAccountAdminsEnabled,
     TfArg<List<String>>? emailAddresses,
     required RefTo<AzurermResourceGroup> resourceGroupName,
@@ -95,7 +97,7 @@ final class AzurermMssqlServerSecurityAlertPolicy extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'disabled_alerts': ?disabledAlerts,
+           'disabled_alerts': ?disabledAlerts?.encode(),
            'email_account_admins_enabled': ?emailAccountAdminsEnabled,
            'email_addresses': ?emailAddresses,
            'resource_group_name': resourceGroupName.encodeAs('name'),

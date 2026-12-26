@@ -46,7 +46,7 @@ final class GoogleComputeInstanceTemplateIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleComputeInstanceTemplate> instanceTemplate,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     ComputeInstanceTemplateIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -58,7 +58,7 @@ final class GoogleComputeInstanceTemplateIamBinding extends Resource {
          argMap: {
            'name': instanceTemplate.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?(project ?? instanceTemplate.alsoAs('project')),

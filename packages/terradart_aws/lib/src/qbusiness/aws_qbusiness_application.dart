@@ -74,9 +74,9 @@ final class AwsQbusinessApplication extends Resource {
     required TfArg<String> identityCenterInstanceArn,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<QbusinessApplicationAttachmentsConfiguration>?
+    required QbusinessApplicationAttachmentsConfiguration
     attachmentsConfiguration,
-    List<QbusinessApplicationEncryptionConfiguration>? encryptionConfiguration,
+    QbusinessApplicationEncryptionConfiguration? encryptionConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -90,13 +90,12 @@ final class AwsQbusinessApplication extends Resource {
            'identity_center_instance_arn': identityCenterInstanceArn,
            'region': ?region,
            'tags': ?tags,
-           if (attachmentsConfiguration != null)
-             'attachments_configuration': TfArg.literal([
-               for (final e in attachmentsConfiguration) e.encode(),
-             ]),
+           'attachments_configuration': TfArg.literal([
+             attachmentsConfiguration.encode(),
+           ]),
            if (encryptionConfiguration != null)
              'encryption_configuration': TfArg.literal([
-               for (final e in encryptionConfiguration) e.encode(),
+               encryptionConfiguration.encode(),
              ]),
          },
        );

@@ -43,7 +43,7 @@ final class GoogleComputeRegionHealthSource extends Resource {
     required TfArg<String> region,
     required ComputeRegionHealthSourceType sourceType,
     RefTo<GoogleComputeRegionHealthAggregationPolicy>? healthAggregationPolicy,
-    TfArg<List<RefTo<GoogleComputeRegionBackendService>>>? sources,
+    List<RefTo<GoogleComputeRegionBackendService>>? sources,
     TfArg<String>? description,
     TfArg<String>? deletionPolicy,
     TfArg<String>? project,

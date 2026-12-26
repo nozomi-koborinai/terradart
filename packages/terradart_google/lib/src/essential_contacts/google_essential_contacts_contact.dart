@@ -19,6 +19,9 @@ extension type const EssentialContactsContactNotificationCategorySubscriptions._
   const EssentialContactsContactNotificationCategorySubscriptions.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  EssentialContactsContactNotificationCategorySubscriptions.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const all =
       EssentialContactsContactNotificationCategorySubscriptions._(
@@ -75,7 +78,7 @@ final class GoogleEssentialContactsContact extends Resource {
     required TfArg<String> parent,
     required TfArg<String> email,
     required TfArg<String> languageTag,
-    required EnumList<EssentialContactsContactNotificationCategorySubscriptions>
+    required List<EssentialContactsContactNotificationCategorySubscriptions>
     notificationCategorySubscriptions,
     TfArg<String>? deletionPolicy,
     super.lifecycle,
@@ -89,7 +92,7 @@ final class GoogleEssentialContactsContact extends Resource {
            'email': email,
            'language_tag': languageTag,
            'notification_category_subscriptions':
-               notificationCategorySubscriptions,
+               notificationCategorySubscriptions.encode(),
            'deletion_policy': ?deletionPolicy,
          },
        );

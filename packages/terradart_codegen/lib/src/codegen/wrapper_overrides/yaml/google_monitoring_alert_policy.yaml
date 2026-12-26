@@ -43,7 +43,7 @@ curatedDoc: |-
   ///       ),
   ///     ),
   ///   ],
-  ///   notificationChannels: .literal([]),
+  ///   notificationChannels: [],
   ///   alertStrategy: const MonitoringAlertPolicyAlertStrategy(autoClose: TfArgLiteral('1800s')),
   ///   severity: AlertSeverity.warning,
   /// );

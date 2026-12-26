@@ -89,7 +89,7 @@ final class AwsDatasyncLocationAzureBlob extends Resource {
   AwsDatasyncLocationAzureBlob(
     super.localName, {
     DatasyncLocationAzureBlobAccessTier? accessTier,
-    required TfArg<List<RefTo<AwsDatasyncAgent>>> agentArns,
+    required List<RefTo<AwsDatasyncAgent>> agentArns,
     required DatasyncLocationAzureBlobAuthenticationType authenticationType,
     DatasyncLocationAzureBlobType? blobType,
     required TfArg<String> containerUrl,

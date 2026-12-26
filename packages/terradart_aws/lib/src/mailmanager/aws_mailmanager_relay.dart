@@ -17,9 +17,9 @@ sealed class MailmanagerRelayAuthentication {
   const MailmanagerRelayAuthentication();
 
   /// Sets `no_authentication`.
-  const factory MailmanagerRelayAuthentication.noAuthentication(
-    List<MailmanagerRelayNoAuthentication> noAuthentication,
-  ) = MailmanagerRelayNoAuthenticationChoice;
+  const factory MailmanagerRelayAuthentication.noAuthentication([
+    MailmanagerRelayNoAuthentication noAuthentication,
+  ]) = MailmanagerRelayNoAuthenticationChoice;
 
   /// Sets `secret_arn`.
   const factory MailmanagerRelayAuthentication.secretArn(
@@ -37,9 +37,11 @@ sealed class MailmanagerRelayAuthentication {
 /// The [MailmanagerRelayAuthentication.noAuthentication] choice: sets `no_authentication`.
 final class MailmanagerRelayNoAuthenticationChoice
     extends MailmanagerRelayAuthentication {
-  const MailmanagerRelayNoAuthenticationChoice(this.noAuthentication);
+  const MailmanagerRelayNoAuthenticationChoice([
+    this.noAuthentication = const MailmanagerRelayNoAuthentication(),
+  ]);
 
-  final List<MailmanagerRelayNoAuthentication> noAuthentication;
+  final MailmanagerRelayNoAuthentication noAuthentication;
 
   @internal
   @override
@@ -48,7 +50,7 @@ final class MailmanagerRelayNoAuthenticationChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'no_authentication': [for (final e in noAuthentication) e.encode()],
+    'no_authentication': [noAuthentication.encode()],
   };
 }
 
@@ -89,7 +91,7 @@ final class AwsMailmanagerRelay extends Resource {
     required TfArg<String> serverName,
     required TfArg<num> serverPort,
     TfArg<Map<String, String>>? tags,
-    List<MailmanagerRelayAuthentication>? authentication,
+    MailmanagerRelayAuthentication? authentication,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -103,9 +105,7 @@ final class AwsMailmanagerRelay extends Resource {
            'server_port': serverPort,
            'tags': ?tags,
            if (authentication != null)
-             'authentication': TfArg.literal([
-               for (final e in authentication) e.encode(),
-             ]),
+             'authentication': TfArg.literal([authentication.encode()]),
          },
        );
 

@@ -28,7 +28,7 @@ final class DbProxyDefaultTargetGroupConnectionPoolConfig {
 
   final TfArg<num>? maxIdleConnectionsPercent;
 
-  final EnumList<DbProxyDefaultTargetGroupSessionPinningFilters>?
+  final List<DbProxyDefaultTargetGroupSessionPinningFilters>?
   sessionPinningFilters;
 
   @internal
@@ -52,6 +52,9 @@ extension type const DbProxyDefaultTargetGroupSessionPinningFilters._(
     : this._(TfArg.expression(template));
   const DbProxyDefaultTargetGroupSessionPinningFilters.arg(TfArg<String> arg)
     : this._(arg);
+  DbProxyDefaultTargetGroupSessionPinningFilters.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const excludeVariableSets =
       DbProxyDefaultTargetGroupSessionPinningFilters._(

@@ -11,3 +11,6 @@ properties:
             enum_values:
               - "ENABLED"
               - "DISABLED"
+required_blocks:
+  - "event_sources"
+  - "event_sources.amazon_code_guru_profiler"

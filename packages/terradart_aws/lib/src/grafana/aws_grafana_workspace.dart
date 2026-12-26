@@ -46,6 +46,8 @@ extension type const GrafanaWorkspaceAuthenticationProviders._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const GrafanaWorkspaceAuthenticationProviders.arg(TfArg<String> arg)
     : this._(arg);
+  GrafanaWorkspaceAuthenticationProviders.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const awsSso = GrafanaWorkspaceAuthenticationProviders._(
     TfArgLiteral('AWS_SSO'),
@@ -68,6 +70,8 @@ extension type const GrafanaWorkspaceDataSources._(TfArg<String> _)
   GrafanaWorkspaceDataSources.expression(String template)
     : this._(TfArg.expression(template));
   const GrafanaWorkspaceDataSources.arg(TfArg<String> arg) : this._(arg);
+  GrafanaWorkspaceDataSources.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const amazonOpensearchService = GrafanaWorkspaceDataSources._(
     TfArgLiteral('AMAZON_OPENSEARCH_SERVICE'),
@@ -115,6 +119,8 @@ extension type const GrafanaWorkspaceNotificationDestinations._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const GrafanaWorkspaceNotificationDestinations.arg(TfArg<String> arg)
     : this._(arg);
+  GrafanaWorkspaceNotificationDestinations.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const sns = GrafanaWorkspaceNotificationDestinations._(
     TfArgLiteral('SNS'),
@@ -154,9 +160,9 @@ final class GrafanaWorkspaceNetworkAccessControl {
     required this.vpceIds,
   });
 
-  final TfArg<List<RefTo<AwsEc2ManagedPrefixList>>> prefixListIds;
+  final List<RefTo<AwsEc2ManagedPrefixList>> prefixListIds;
 
-  final TfArg<List<RefTo<AwsVpcEndpoint>>> vpceIds;
+  final List<RefTo<AwsVpcEndpoint>> vpceIds;
 
   @internal
   Map<String, Object?> encode() => {
@@ -174,9 +180,9 @@ final class GrafanaWorkspaceVpcConfiguration {
     required this.subnetIds,
   });
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>> securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   @internal
   Map<String, Object?> encode() => {
@@ -190,18 +196,17 @@ final class AwsGrafanaWorkspace extends Resource {
   AwsGrafanaWorkspace(
     super.localName, {
     required GrafanaWorkspaceAccountAccessType accountAccessType,
-    required EnumList<GrafanaWorkspaceAuthenticationProviders>
+    required List<GrafanaWorkspaceAuthenticationProviders>
     authenticationProviders,
     TfArg<String>? configuration,
-    EnumList<GrafanaWorkspaceDataSources>? dataSources,
+    List<GrafanaWorkspaceDataSources>? dataSources,
     TfArg<String>? description,
     TfArg<String>? grafanaVersion,
     RefTo<AwsKmsKey>? kmsKeyId,
     TfArg<String>? name,
-    EnumList<GrafanaWorkspaceNotificationDestinations>?
-    notificationDestinations,
+    List<GrafanaWorkspaceNotificationDestinations>? notificationDestinations,
     TfArg<String>? organizationRoleName,
-    TfArg<List<RefTo<AwsOrganizationsOrganizationalUnit>>>? organizationalUnits,
+    List<RefTo<AwsOrganizationsOrganizationalUnit>>? organizationalUnits,
     required GrafanaWorkspacePermissionType permissionType,
     TfArg<String>? region,
     RefTo<AwsIamRole>? roleArn,
@@ -217,14 +222,14 @@ final class AwsGrafanaWorkspace extends Resource {
          terraformType: tfType,
          argMap: {
            'account_access_type': accountAccessType,
-           'authentication_providers': authenticationProviders,
+           'authentication_providers': authenticationProviders.encode(),
            'configuration': ?configuration,
-           'data_sources': ?dataSources,
+           'data_sources': ?dataSources?.encode(),
            'description': ?description,
            'grafana_version': ?grafanaVersion,
            'kms_key_id': ?kmsKeyId?.encodeAs('arn'),
            'name': ?name,
-           'notification_destinations': ?notificationDestinations,
+           'notification_destinations': ?notificationDestinations?.encode(),
            'organization_role_name': ?organizationRoleName,
            'organizational_units': ?organizationalUnits?.encodeAs('id'),
            'permission_type': permissionType,

@@ -63,7 +63,7 @@ final class AwsBedrockagentAgentCollaborator extends Resource {
     TfArg<String>? region,
     BedrockagentAgentCollaboratorRelayConversationHistory?
     relayConversationHistory,
-    List<BedrockagentAgentCollaboratorAgentDescriptor>? agentDescriptor,
+    required BedrockagentAgentCollaboratorAgentDescriptor agentDescriptor,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -78,10 +78,7 @@ final class AwsBedrockagentAgentCollaborator extends Resource {
            'prepare_agent': ?prepareAgent,
            'region': ?region,
            'relay_conversation_history': ?relayConversationHistory,
-           if (agentDescriptor != null)
-             'agent_descriptor': TfArg.literal([
-               for (final e in agentDescriptor) e.encode(),
-             ]),
+           'agent_descriptor': TfArg.literal([agentDescriptor.encode()]),
          },
        );
 

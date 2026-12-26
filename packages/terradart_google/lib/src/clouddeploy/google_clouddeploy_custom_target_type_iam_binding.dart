@@ -47,7 +47,7 @@ final class GoogleClouddeployCustomTargetTypeIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleClouddeployCustomTargetType> customTargetType,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     ClouddeployCustomTargetTypeIamBindingCondition? condition,
     TfArg<String>? location,
     TfArg<String>? project,
@@ -60,7 +60,7 @@ final class GoogleClouddeployCustomTargetTypeIamBinding extends Resource {
          argMap: {
            'name': customTargetType.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'location': ?(location ?? customTargetType.alsoAs('location')),

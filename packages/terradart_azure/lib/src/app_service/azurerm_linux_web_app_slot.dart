@@ -1480,7 +1480,7 @@ extension type const LinuxWebAppSlotConnectionStringType._(TfArg<String> _)
 final class LinuxWebAppSlotIdentity {
   const LinuxWebAppSlotIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final LinuxWebAppSlotIdentityType type;
 

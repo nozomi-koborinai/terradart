@@ -14,21 +14,63 @@ import '../prometheus/aws_prometheus_workspace.dart'
 /// Sensitive field paths for `aws_prometheus_scraper`.
 const Set<String> _awsPrometheusScraperSensitive = <String>{};
 
-/// Typed helper for the `destination` block of
-/// `aws_prometheus_scraper` (derived from provider schema).
-@immutable
-final class PrometheusScraperDestination {
-  const PrometheusScraperDestination({this.amp, this.cloudwatch});
+/// Exactly one of `amp`, `cloudwatch` on the `destination` block of `aws_prometheus_scraper`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.amp(...)`.
+sealed class PrometheusScraperDestination {
+  const PrometheusScraperDestination();
 
-  final List<PrometheusScraperAmp>? amp;
+  /// Sets `amp`.
+  const factory PrometheusScraperDestination.amp(PrometheusScraperAmp amp) =
+      PrometheusScraperDestinationAmp;
 
-  final List<PrometheusScraperCloudwatch>? cloudwatch;
+  /// Sets `cloudwatch`.
+  const factory PrometheusScraperDestination.cloudwatch(
+    PrometheusScraperCloudwatch cloudwatch,
+  ) = PrometheusScraperDestinationCloudwatch;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [PrometheusScraperDestination.amp] choice: sets `amp`.
+final class PrometheusScraperDestinationAmp
+    extends PrometheusScraperDestination {
+  const PrometheusScraperDestinationAmp(this.amp);
+
+  final PrometheusScraperAmp amp;
+
+  @internal
+  @override
+  String get blockKey => 'amp';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (amp != null) 'amp': [for (final e in amp!) e.encode()],
-    if (cloudwatch != null)
-      'cloudwatch': [for (final e in cloudwatch!) e.encode()],
+    'amp': [amp.encode()],
+  };
+}
+
+/// The [PrometheusScraperDestination.cloudwatch] choice: sets `cloudwatch`.
+final class PrometheusScraperDestinationCloudwatch
+    extends PrometheusScraperDestination {
+  const PrometheusScraperDestinationCloudwatch(this.cloudwatch);
+
+  final PrometheusScraperCloudwatch cloudwatch;
+
+  @internal
+  @override
+  String get blockKey => 'cloudwatch';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'cloudwatch': [cloudwatch.encode()],
   };
 }
 
@@ -62,14 +104,13 @@ final class PrometheusScraperCloudwatch {
 /// `aws_prometheus_scraper` (derived from provider schema).
 @immutable
 final class PrometheusScraperExporter {
-  const PrometheusScraperExporter({this.opensearch});
+  const PrometheusScraperExporter({required this.opensearch});
 
-  final List<PrometheusScraperOpensearch>? opensearch;
+  final PrometheusScraperOpensearch opensearch;
 
   @internal
   Map<String, Object?> encode() => {
-    if (opensearch != null)
-      'opensearch': [for (final e in opensearch!) e.encode()],
+    'opensearch': [opensearch.encode()],
   };
 }
 
@@ -107,20 +148,60 @@ final class PrometheusScraperRoleConfiguration {
   };
 }
 
-/// Typed helper for the `source` block of
-/// `aws_prometheus_scraper` (derived from provider schema).
-@immutable
-final class PrometheusScraperSource {
-  const PrometheusScraperSource({this.eks, this.vpc});
+/// Exactly one of `eks`, `vpc` on the `source` block of `aws_prometheus_scraper`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.eks(...)`.
+sealed class PrometheusScraperSource {
+  const PrometheusScraperSource();
 
-  final List<PrometheusScraperEks>? eks;
+  /// Sets `eks`.
+  const factory PrometheusScraperSource.eks(PrometheusScraperEks eks) =
+      PrometheusScraperSourceEks;
 
-  final List<PrometheusScraperVpc>? vpc;
+  /// Sets `vpc`.
+  const factory PrometheusScraperSource.vpc(PrometheusScraperVpc vpc) =
+      PrometheusScraperSourceVpc;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [PrometheusScraperSource.eks] choice: sets `eks`.
+final class PrometheusScraperSourceEks extends PrometheusScraperSource {
+  const PrometheusScraperSourceEks(this.eks);
+
+  final PrometheusScraperEks eks;
+
+  @internal
+  @override
+  String get blockKey => 'eks';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (eks != null) 'eks': [for (final e in eks!) e.encode()],
-    if (vpc != null) 'vpc': [for (final e in vpc!) e.encode()],
+    'eks': [eks.encode()],
+  };
+}
+
+/// The [PrometheusScraperSource.vpc] choice: sets `vpc`.
+final class PrometheusScraperSourceVpc extends PrometheusScraperSource {
+  const PrometheusScraperSourceVpc(this.vpc);
+
+  final PrometheusScraperVpc vpc;
+
+  @internal
+  @override
+  String get blockKey => 'vpc';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'vpc': [vpc.encode()],
   };
 }
 
@@ -136,9 +217,9 @@ final class PrometheusScraperEks {
 
   final RefTo<AwsEksCluster> clusterArn;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   @internal
   Map<String, Object?> encode() => {
@@ -157,9 +238,9 @@ final class PrometheusScraperVpc {
     required this.subnetIds,
   });
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>> securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnetIds;
+  final List<RefTo<AwsSubnet>> subnetIds;
 
   @internal
   Map<String, Object?> encode() => {
@@ -176,10 +257,10 @@ final class AwsPrometheusScraper extends Resource {
     TfArg<String>? region,
     required TfArg<String> scrapeConfiguration,
     TfArg<Map<String, String>>? tags,
-    List<PrometheusScraperDestination>? destination,
-    List<PrometheusScraperExporter>? exporter,
-    List<PrometheusScraperRoleConfiguration>? roleConfiguration,
-    List<PrometheusScraperSource>? source,
+    required PrometheusScraperDestination destination,
+    PrometheusScraperExporter? exporter,
+    PrometheusScraperRoleConfiguration? roleConfiguration,
+    PrometheusScraperSource? source,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -191,18 +272,11 @@ final class AwsPrometheusScraper extends Resource {
            'region': ?region,
            'scrape_configuration': scrapeConfiguration,
            'tags': ?tags,
-           if (destination != null)
-             'destination': TfArg.literal([
-               for (final e in destination) e.encode(),
-             ]),
-           if (exporter != null)
-             'exporter': TfArg.literal([for (final e in exporter) e.encode()]),
+           'destination': TfArg.literal([destination.encode()]),
+           if (exporter != null) 'exporter': TfArg.literal([exporter.encode()]),
            if (roleConfiguration != null)
-             'role_configuration': TfArg.literal([
-               for (final e in roleConfiguration) e.encode(),
-             ]),
-           if (source != null)
-             'source': TfArg.literal([for (final e in source) e.encode()]),
+             'role_configuration': TfArg.literal([roleConfiguration.encode()]),
+           if (source != null) 'source': TfArg.literal([source.encode()]),
          },
        );
 

@@ -47,7 +47,7 @@ final class GoogleDataprocMetastoreTableIamBinding extends Resource {
     required TfArg<String> databaseId,
     required TfArg<String> table,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? location,
     DataprocMetastoreTableIamBindingCondition? condition,
     TfArg<String>? project,
@@ -62,7 +62,7 @@ final class GoogleDataprocMetastoreTableIamBinding extends Resource {
            'database_id': databaseId,
            'table': table,
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'location': ?location,
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),

@@ -29,13 +29,13 @@ final class BedrockagentcoreBrowserSigning {
 /// `aws_bedrockagentcore_browser` (derived from provider schema).
 @immutable
 final class BedrockagentcoreBrowserCertificate {
-  const BedrockagentcoreBrowserCertificate({this.location});
+  const BedrockagentcoreBrowserCertificate({required this.location});
 
-  final List<BedrockagentcoreBrowserCertificateLocation>? location;
+  final BedrockagentcoreBrowserCertificateLocation location;
 
   @internal
   Map<String, Object?> encode() => {
-    if (location != null) 'location': [for (final e in location!) e.encode()],
+    'location': [location.encode()],
   };
 }
 
@@ -45,12 +45,11 @@ final class BedrockagentcoreBrowserCertificate {
 final class BedrockagentcoreBrowserCertificateLocation {
   const BedrockagentcoreBrowserCertificateLocation({this.secretsManager});
 
-  final List<BedrockagentcoreBrowserSecretsManager>? secretsManager;
+  final BedrockagentcoreBrowserSecretsManager? secretsManager;
 
   @internal
   Map<String, Object?> encode() => {
-    if (secretsManager != null)
-      'secrets_manager': [for (final e in secretsManager!) e.encode()],
+    if (secretsManager != null) 'secrets_manager': [secretsManager!.encode()],
   };
 }
 
@@ -72,16 +71,19 @@ final class BedrockagentcoreBrowserSecretsManager {
 /// `aws_bedrockagentcore_browser` (derived from provider schema).
 @immutable
 final class BedrockagentcoreBrowserEnterprisePolicy {
-  const BedrockagentcoreBrowserEnterprisePolicy({this.type, this.location});
+  const BedrockagentcoreBrowserEnterprisePolicy({
+    this.type,
+    required this.location,
+  });
 
   final BedrockagentcoreBrowserType? type;
 
-  final List<BedrockagentcoreBrowserEnterprisePolicyLocation>? location;
+  final BedrockagentcoreBrowserEnterprisePolicyLocation location;
 
   @internal
   Map<String, Object?> encode() => {
     'type': ?type?.toTfJson(),
-    if (location != null) 'location': [for (final e in location!) e.encode()],
+    'location': [location.encode()],
   };
 }
 
@@ -111,11 +113,11 @@ extension type const BedrockagentcoreBrowserType._(TfArg<String> _)
 final class BedrockagentcoreBrowserEnterprisePolicyLocation {
   const BedrockagentcoreBrowserEnterprisePolicyLocation({this.s3});
 
-  final List<BedrockagentcoreBrowserS3>? s3;
+  final BedrockagentcoreBrowserS3? s3;
 
   @internal
   Map<String, Object?> encode() => {
-    if (s3 != null) 's3': [for (final e in s3!) e.encode()],
+    if (s3 != null) 's3': [s3!.encode()],
   };
 }
 
@@ -154,13 +156,12 @@ final class BedrockagentcoreBrowserNetworkConfiguration {
 
   final BedrockagentcoreBrowserNetworkMode networkMode;
 
-  final List<BedrockagentcoreBrowserVpcConfig>? vpcConfig;
+  final BedrockagentcoreBrowserVpcConfig? vpcConfig;
 
   @internal
   Map<String, Object?> encode() => {
     'network_mode': networkMode.toTfJson(),
-    if (vpcConfig != null)
-      'vpc_config': [for (final e in vpcConfig!) e.encode()],
+    if (vpcConfig != null) 'vpc_config': [vpcConfig!.encode()],
   };
 }
 
@@ -190,9 +191,9 @@ final class BedrockagentcoreBrowserVpcConfig {
     required this.subnets,
   });
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroups;
+  final List<RefTo<AwsSecurityGroup>> securityGroups;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnets;
+  final List<RefTo<AwsSubnet>> subnets;
 
   @internal
   Map<String, Object?> encode() => {
@@ -209,13 +210,12 @@ final class BedrockagentcoreBrowserRecording {
 
   final TfArg<bool>? enabled;
 
-  final List<BedrockagentcoreBrowserS3Location>? s3Location;
+  final BedrockagentcoreBrowserS3Location? s3Location;
 
   @internal
   Map<String, Object?> encode() => {
     'enabled': ?enabled?.toTfJson(),
-    if (s3Location != null)
-      's3_location': [for (final e in s3Location!) e.encode()],
+    if (s3Location != null) 's3_location': [s3Location!.encode()],
   };
 }
 
@@ -248,11 +248,11 @@ final class AwsBedrockagentcoreBrowser extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<BedrockagentcoreBrowserSigning>? browserSigning,
+    BedrockagentcoreBrowserSigning? browserSigning,
     List<BedrockagentcoreBrowserCertificate>? certificate,
     List<BedrockagentcoreBrowserEnterprisePolicy>? enterprisePolicy,
-    List<BedrockagentcoreBrowserNetworkConfiguration>? networkConfiguration,
-    List<BedrockagentcoreBrowserRecording>? recording,
+    required BedrockagentcoreBrowserNetworkConfiguration networkConfiguration,
+    BedrockagentcoreBrowserRecording? recording,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -266,9 +266,7 @@ final class AwsBedrockagentcoreBrowser extends Resource {
            'region': ?region,
            'tags': ?tags,
            if (browserSigning != null)
-             'browser_signing': TfArg.literal([
-               for (final e in browserSigning) e.encode(),
-             ]),
+             'browser_signing': TfArg.literal([browserSigning.encode()]),
            if (certificate != null)
              'certificate': TfArg.literal([
                for (final e in certificate) e.encode(),
@@ -277,14 +275,11 @@ final class AwsBedrockagentcoreBrowser extends Resource {
              'enterprise_policy': TfArg.literal([
                for (final e in enterprisePolicy) e.encode(),
              ]),
-           if (networkConfiguration != null)
-             'network_configuration': TfArg.literal([
-               for (final e in networkConfiguration) e.encode(),
-             ]),
+           'network_configuration': TfArg.literal([
+             networkConfiguration.encode(),
+           ]),
            if (recording != null)
-             'recording': TfArg.literal([
-               for (final e in recording) e.encode(),
-             ]),
+             'recording': TfArg.literal([recording.encode()]),
          },
        );
 

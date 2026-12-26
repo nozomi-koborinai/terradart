@@ -47,7 +47,7 @@ final class GoogleBiglakeIcebergCatalogIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleBiglakeIcebergCatalog> catalog,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     BiglakeIcebergCatalogIamBindingCondition? condition,
     super.lifecycle,
@@ -59,7 +59,7 @@ final class GoogleBiglakeIcebergCatalogIamBinding extends Resource {
          argMap: {
            'name': catalog.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? catalog.alsoAs('project')),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),

@@ -39,6 +39,7 @@ export 'src/odb/aws_odb_autonomous_database.dart'
         OdbAutonomousDatabaseAdminPasswordSource,
         OdbAutonomousDatabaseAdminPasswordSourceChoice,
         OdbAutonomousDatabaseAdminPasswordWo,
+        OdbAutonomousDatabaseAutonomousMaintenanceScheduleType,
         OdbAutonomousDatabaseClone,
         OdbAutonomousDatabaseCloneToRefreshable,
         OdbAutonomousDatabaseCloneToRefreshableMode,
@@ -50,16 +51,30 @@ export 'src/odb/aws_odb_autonomous_database.dart'
         OdbAutonomousDatabaseCustomerManagedAwsSecret,
         OdbAutonomousDatabaseDayOfWeek,
         OdbAutonomousDatabaseDbToolsDetails,
+        OdbAutonomousDatabaseDbWorkload,
+        OdbAutonomousDatabaseEdition,
         OdbAutonomousDatabaseEncryptionKeyProvider,
         OdbAutonomousDatabaseExternalIdType,
+        OdbAutonomousDatabaseLicenseModel,
         OdbAutonomousDatabaseLongTermBackupSchedule,
+        OdbAutonomousDatabaseOpenMode,
+        OdbAutonomousDatabasePermissionLevel,
         OdbAutonomousDatabasePointInTimeRestore,
+        OdbAutonomousDatabaseRefreshableMode,
         OdbAutonomousDatabaseRemoteDisasterRecoveryType,
         OdbAutonomousDatabaseRepeatCadence,
         OdbAutonomousDatabaseResourcePoolSummary,
         OdbAutonomousDatabaseRestoreFromBackup,
         OdbAutonomousDatabaseScheduledOperations,
+        OdbAutonomousDatabaseSource,
         OdbAutonomousDatabaseSourceConfiguration,
+        OdbAutonomousDatabaseSourceConfigurationCloneToRefreshable,
+        OdbAutonomousDatabaseSourceConfigurationCrossRegionDataGuard,
+        OdbAutonomousDatabaseSourceConfigurationCrossRegionDisasterRecovery,
+        OdbAutonomousDatabaseSourceConfigurationDatabaseClone,
+        OdbAutonomousDatabaseSourceConfigurationPointInTimeRestore,
+        OdbAutonomousDatabaseSourceConfigurationRestoreFromBackup,
+        OdbAutonomousDatabaseStandbyAllowlistedIpsSource,
         OdbAutonomousDatabaseTransportableTablespace;
 export 'src/odb/aws_odb_autonomous_database_secrets_manager_integration.dart'
     show AwsOdbAutonomousDatabaseSecretsManagerIntegration;
@@ -76,7 +91,10 @@ export 'src/odb/aws_odb_cloud_exadata_infrastructure.dart'
         OdbCloudExadataInfrastructurePatchingMode,
         OdbCloudExadataInfrastructurePreference;
 export 'src/odb/aws_odb_cloud_vm_cluster.dart'
-    show AwsOdbCloudVmCluster, OdbCloudVmClusterDataCollectionOptions;
+    show
+        AwsOdbCloudVmCluster,
+        OdbCloudVmClusterDataCollectionOptions,
+        OdbCloudVmClusterLicenseModel;
 export 'src/odb/aws_odb_iam_role_association.dart'
     show AwsOdbIamRoleAssociation;
 export 'src/odb/aws_odb_network.dart'

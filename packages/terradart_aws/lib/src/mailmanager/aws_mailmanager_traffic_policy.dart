@@ -77,28 +77,25 @@ final class MailmanagerTrafficPolicyCondition {
     this.tlsExpression,
   });
 
-  final List<MailmanagerTrafficPolicyBooleanExpression>? booleanExpression;
+  final MailmanagerTrafficPolicyBooleanExpression? booleanExpression;
 
-  final List<MailmanagerTrafficPolicyIpExpression>? ipExpression;
+  final MailmanagerTrafficPolicyIpExpression? ipExpression;
 
-  final List<MailmanagerTrafficPolicyIpv6Expression>? ipv6Expression;
+  final MailmanagerTrafficPolicyIpv6Expression? ipv6Expression;
 
-  final List<MailmanagerTrafficPolicyStringExpression>? stringExpression;
+  final MailmanagerTrafficPolicyStringExpression? stringExpression;
 
-  final List<MailmanagerTrafficPolicyTlsExpression>? tlsExpression;
+  final MailmanagerTrafficPolicyTlsExpression? tlsExpression;
 
   @internal
   Map<String, Object?> encode() => {
     if (booleanExpression != null)
-      'boolean_expression': [for (final e in booleanExpression!) e.encode()],
-    if (ipExpression != null)
-      'ip_expression': [for (final e in ipExpression!) e.encode()],
-    if (ipv6Expression != null)
-      'ipv6_expression': [for (final e in ipv6Expression!) e.encode()],
+      'boolean_expression': [booleanExpression!.encode()],
+    if (ipExpression != null) 'ip_expression': [ipExpression!.encode()],
+    if (ipv6Expression != null) 'ipv6_expression': [ipv6Expression!.encode()],
     if (stringExpression != null)
-      'string_expression': [for (final e in stringExpression!) e.encode()],
-    if (tlsExpression != null)
-      'tls_expression': [for (final e in tlsExpression!) e.encode()],
+      'string_expression': [stringExpression!.encode()],
+    if (tlsExpression != null) 'tls_expression': [tlsExpression!.encode()],
   };
 }
 
@@ -113,12 +110,12 @@ final class MailmanagerTrafficPolicyBooleanExpression {
 
   final MailmanagerTrafficPolicyBooleanExpressionOperator operator;
 
-  final List<MailmanagerTrafficPolicyBooleanExpressionEvaluate>? evaluate;
+  final MailmanagerTrafficPolicyBooleanExpressionEvaluate? evaluate;
 
   @internal
   Map<String, Object?> encode() => {
     'operator': operator.toTfJson(),
-    if (evaluate != null) 'evaluate': [for (final e in evaluate!) e.encode()],
+    if (evaluate != null) 'evaluate': [evaluate!.encode()],
   };
 }
 
@@ -154,15 +151,15 @@ final class MailmanagerTrafficPolicyBooleanExpressionEvaluate {
     this.isInAddressList,
   });
 
-  final List<MailmanagerTrafficPolicyAnalysis>? analysis;
+  final MailmanagerTrafficPolicyAnalysis? analysis;
 
-  final List<MailmanagerTrafficPolicyIsInAddressList>? isInAddressList;
+  final MailmanagerTrafficPolicyIsInAddressList? isInAddressList;
 
   @internal
   Map<String, Object?> encode() => {
-    if (analysis != null) 'analysis': [for (final e in analysis!) e.encode()],
+    if (analysis != null) 'analysis': [analysis!.encode()],
     if (isInAddressList != null)
-      'is_in_address_list': [for (final e in isInAddressList!) e.encode()],
+      'is_in_address_list': [isInAddressList!.encode()],
   };
 }
 
@@ -241,13 +238,13 @@ final class MailmanagerTrafficPolicyIpExpression {
 
   final TfArg<List<String>> values;
 
-  final List<MailmanagerTrafficPolicyIpExpressionEvaluate>? evaluate;
+  final MailmanagerTrafficPolicyIpExpressionEvaluate? evaluate;
 
   @internal
   Map<String, Object?> encode() => {
     'operator': operator.toTfJson(),
     'values': values.toTfJson(),
-    if (evaluate != null) 'evaluate': [for (final e in evaluate!) e.encode()],
+    if (evaluate != null) 'evaluate': [evaluate!.encode()],
   };
 }
 
@@ -323,13 +320,13 @@ final class MailmanagerTrafficPolicyIpv6Expression {
 
   final TfArg<List<String>> values;
 
-  final List<MailmanagerTrafficPolicyIpv6ExpressionEvaluate>? evaluate;
+  final MailmanagerTrafficPolicyIpv6ExpressionEvaluate? evaluate;
 
   @internal
   Map<String, Object?> encode() => {
     'operator': operator.toTfJson(),
     'values': values.toTfJson(),
-    if (evaluate != null) 'evaluate': [for (final e in evaluate!) e.encode()],
+    if (evaluate != null) 'evaluate': [evaluate!.encode()],
   };
 }
 
@@ -382,13 +379,13 @@ final class MailmanagerTrafficPolicyStringExpression {
 
   final TfArg<List<String>> values;
 
-  final List<MailmanagerTrafficPolicyStringExpressionEvaluate>? evaluate;
+  final MailmanagerTrafficPolicyStringExpressionEvaluate? evaluate;
 
   @internal
   Map<String, Object?> encode() => {
     'operator': operator.toTfJson(),
     'values': values.toTfJson(),
-    if (evaluate != null) 'evaluate': [for (final e in evaluate!) e.encode()],
+    if (evaluate != null) 'evaluate': [evaluate!.encode()],
   };
 }
 
@@ -438,7 +435,7 @@ sealed class MailmanagerTrafficPolicyStringExpressionEvaluate {
 
   /// Sets `analysis`.
   const factory MailmanagerTrafficPolicyStringExpressionEvaluate.analysis(
-    List<MailmanagerTrafficPolicyAnalysis> analysis,
+    MailmanagerTrafficPolicyAnalysis analysis,
   ) = MailmanagerTrafficPolicyStringExpressionEvaluateAnalysis;
 
   /// Sets `attribute`.
@@ -459,7 +456,7 @@ final class MailmanagerTrafficPolicyStringExpressionEvaluateAnalysis
     extends MailmanagerTrafficPolicyStringExpressionEvaluate {
   const MailmanagerTrafficPolicyStringExpressionEvaluateAnalysis(this.analysis);
 
-  final List<MailmanagerTrafficPolicyAnalysis> analysis;
+  final MailmanagerTrafficPolicyAnalysis analysis;
 
   @internal
   @override
@@ -468,7 +465,7 @@ final class MailmanagerTrafficPolicyStringExpressionEvaluateAnalysis
   @internal
   @override
   Map<String, Object?> encode() => {
-    'analysis': [for (final e in analysis) e.encode()],
+    'analysis': [analysis.encode()],
   };
 }
 
@@ -504,13 +501,13 @@ final class MailmanagerTrafficPolicyTlsExpression {
 
   final MailmanagerTrafficPolicyValue value;
 
-  final List<MailmanagerTrafficPolicyTlsExpressionEvaluate>? evaluate;
+  final MailmanagerTrafficPolicyTlsExpressionEvaluate? evaluate;
 
   @internal
   Map<String, Object?> encode() => {
     'operator': operator.toTfJson(),
     'value': value.toTfJson(),
-    if (evaluate != null) 'evaluate': [for (final e in evaluate!) e.encode()],
+    if (evaluate != null) 'evaluate': [evaluate!.encode()],
   };
 }
 

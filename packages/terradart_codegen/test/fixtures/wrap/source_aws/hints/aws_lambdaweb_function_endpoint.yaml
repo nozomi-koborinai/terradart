@@ -16,3 +16,6 @@ properties:
       - "HomeRegion"
       - "MultiRegion"
       - "PerRegion"
+single_blocks:
+  - "scaling_config"
+  - "throttle_config"

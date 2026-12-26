@@ -115,7 +115,7 @@ final class IdentityPlatformConfigMfa {
     this.providerConfigs,
   });
 
-  final EnumList<IdentityPlatformConfigEnabledProviders>? enabledProviders;
+  final List<IdentityPlatformConfigEnabledProviders>? enabledProviders;
 
   final IdentityPlatformConfigState? state;
 
@@ -139,6 +139,8 @@ extension type const IdentityPlatformConfigEnabledProviders._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const IdentityPlatformConfigEnabledProviders.arg(TfArg<String> arg)
     : this._(arg);
+  IdentityPlatformConfigEnabledProviders.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const phoneSms = IdentityPlatformConfigEnabledProviders._(
     TfArgLiteral('PHONE_SMS'),

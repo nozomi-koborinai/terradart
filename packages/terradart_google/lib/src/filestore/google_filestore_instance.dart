@@ -330,7 +330,7 @@ final class FilestoreInstanceNetworks {
 
   final FilestoreInstanceConnectMode? connectMode;
 
-  final EnumList<FilestoreInstanceModes> modes;
+  final List<FilestoreInstanceModes> modes;
 
   final RefTo<GoogleComputeNetwork> network;
 
@@ -355,6 +355,8 @@ extension type const FilestoreInstanceModes._(TfArg<String> _)
   FilestoreInstanceModes.expression(String template)
     : this._(TfArg.expression(template));
   const FilestoreInstanceModes.arg(TfArg<String> arg) : this._(arg);
+  FilestoreInstanceModes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const addressModeUnspecified = FilestoreInstanceModes._(
     TfArgLiteral('ADDRESS_MODE_UNSPECIFIED'),
@@ -456,7 +458,7 @@ final class FilestoreInstanceIopsPerTb {
 ///   networks: [
 ///     FilestoreInstanceNetworks(
 ///       network: vpc.ref,
-///       modes: .literal([.modeIpv4]),
+///       modes: [.modeIpv4],
 ///     ),
 ///   ],
 /// );

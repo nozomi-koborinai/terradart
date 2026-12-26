@@ -47,7 +47,7 @@ final class GoogleDataprocMetastoreFederationIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleDataprocMetastoreFederation> federation,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? location,
     DataprocMetastoreFederationIamBindingCondition? condition,
     TfArg<String>? project,
@@ -60,7 +60,7 @@ final class GoogleDataprocMetastoreFederationIamBinding extends Resource {
          argMap: {
            'federation_id': federation.encodeAs('federation_id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'location': ?(location ?? federation.alsoAs('location')),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),

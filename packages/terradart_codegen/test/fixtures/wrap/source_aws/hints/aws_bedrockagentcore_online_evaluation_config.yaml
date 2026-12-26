@@ -21,3 +21,16 @@ properties:
               - "LessThanOrEqual"
               - "Contains"
               - "NotContains"
+required_blocks:
+  - "data_source_config"
+  - "evaluator"
+  - "rule"
+  - "rule.filter.value"
+  - "rule.sampling_config"
+single_blocks:
+  - "data_source_config"
+  - "data_source_config.cloudwatch_logs"
+  - "rule"
+  - "rule.filter.value"
+  - "rule.sampling_config"
+  - "rule.session_config"

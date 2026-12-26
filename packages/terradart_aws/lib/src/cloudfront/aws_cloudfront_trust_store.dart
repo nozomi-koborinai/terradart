@@ -14,18 +14,17 @@ const Set<String> _awsCloudfrontTrustStoreSensitive = <String>{};
 @immutable
 final class CloudfrontTrustStoreCaCertificatesBundleSource {
   const CloudfrontTrustStoreCaCertificatesBundleSource({
-    this.caCertificatesBundleS3Location,
+    required this.caCertificatesBundleS3Location,
   });
 
-  final List<CloudfrontTrustStoreCaCertificatesBundleS3Location>?
+  final CloudfrontTrustStoreCaCertificatesBundleS3Location
   caCertificatesBundleS3Location;
 
   @internal
   Map<String, Object?> encode() => {
-    if (caCertificatesBundleS3Location != null)
-      'ca_certificates_bundle_s3_location': [
-        for (final e in caCertificatesBundleS3Location!) e.encode(),
-      ],
+    'ca_certificates_bundle_s3_location': [
+      caCertificatesBundleS3Location.encode(),
+    ],
   };
 }
 
@@ -63,7 +62,7 @@ final class AwsCloudfrontTrustStore extends Resource {
     super.localName, {
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
-    List<CloudfrontTrustStoreCaCertificatesBundleSource>?
+    required CloudfrontTrustStoreCaCertificatesBundleSource
     caCertificatesBundleSource,
     super.lifecycle,
     super.dependsOn,
@@ -74,10 +73,9 @@ final class AwsCloudfrontTrustStore extends Resource {
          argMap: {
            'name': name,
            'tags': ?tags,
-           if (caCertificatesBundleSource != null)
-             'ca_certificates_bundle_source': TfArg.literal([
-               for (final e in caCertificatesBundleSource) e.encode(),
-             ]),
+           'ca_certificates_bundle_source': TfArg.literal([
+             caCertificatesBundleSource.encode(),
+           ]),
          },
        );
 

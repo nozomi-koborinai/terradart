@@ -12,12 +12,11 @@ const Set<String> _awsXrayIndexingRuleSensitive = <String>{};
 final class XrayIndexingRule {
   const XrayIndexingRule({this.probabilistic});
 
-  final List<XrayIndexingRuleProbabilistic>? probabilistic;
+  final XrayIndexingRuleProbabilistic? probabilistic;
 
   @internal
   Map<String, Object?> encode() => {
-    if (probabilistic != null)
-      'probabilistic': [for (final e in probabilistic!) e.encode()],
+    if (probabilistic != null) 'probabilistic': [probabilistic!.encode()],
   };
 }
 
@@ -43,7 +42,7 @@ final class AwsXrayIndexingRule extends Resource {
     super.localName, {
     required TfArg<String> name,
     TfArg<String>? region,
-    List<XrayIndexingRule>? rule,
+    required XrayIndexingRule rule,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -53,8 +52,7 @@ final class AwsXrayIndexingRule extends Resource {
          argMap: {
            'name': name,
            'region': ?region,
-           if (rule != null)
-             'rule': TfArg.literal([for (final e in rule) e.encode()]),
+           'rule': TfArg.literal([rule.encode()]),
          },
        );
 

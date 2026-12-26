@@ -150,7 +150,7 @@ final class ProdStack extends Stack {
         'backups_admins',
         bucket: backups.ref,
         role: .literal('roles/storage.objectAdmin'),
-        members: .literal([.arg(saWorker.member)]),
+        members: [.arg(saWorker.member)],
       ),
     );
     add(

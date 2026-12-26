@@ -196,7 +196,7 @@ final class MonitorAlertProcessingRuleActionGroupMonitorCondition {
 
   final MonitorAlertProcessingRuleActionGroupMonitorConditionOperator operator;
 
-  final EnumList<MonitorAlertProcessingRuleActionGroupMonitorConditionValues>
+  final List<MonitorAlertProcessingRuleActionGroupMonitorConditionValues>
   values;
 
   @internal
@@ -250,6 +250,9 @@ extension type const MonitorAlertProcessingRuleActionGroupMonitorConditionValues
   const MonitorAlertProcessingRuleActionGroupMonitorConditionValues.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  MonitorAlertProcessingRuleActionGroupMonitorConditionValues.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const fired =
       MonitorAlertProcessingRuleActionGroupMonitorConditionValues._(
@@ -275,8 +278,7 @@ final class MonitorAlertProcessingRuleActionGroupMonitorService {
 
   final MonitorAlertProcessingRuleActionGroupMonitorConditionOperator operator;
 
-  final EnumList<MonitorAlertProcessingRuleActionGroupMonitorServiceValues>
-  values;
+  final List<MonitorAlertProcessingRuleActionGroupMonitorServiceValues> values;
 
   @internal
   Map<String, Object?> encode() => {
@@ -299,6 +301,9 @@ extension type const MonitorAlertProcessingRuleActionGroupMonitorServiceValues._
   const MonitorAlertProcessingRuleActionGroupMonitorServiceValues.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  MonitorAlertProcessingRuleActionGroupMonitorServiceValues.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const activityLogAdministrative =
       MonitorAlertProcessingRuleActionGroupMonitorServiceValues._(
@@ -412,7 +417,7 @@ final class MonitorAlertProcessingRuleActionGroupSeverity {
 
   final MonitorAlertProcessingRuleActionGroupMonitorConditionOperator operator;
 
-  final EnumList<MonitorAlertProcessingRuleActionGroupSeverityValues> values;
+  final List<MonitorAlertProcessingRuleActionGroupSeverityValues> values;
 
   @internal
   Map<String, Object?> encode() => {
@@ -434,6 +439,9 @@ extension type const MonitorAlertProcessingRuleActionGroupSeverityValues._(
   const MonitorAlertProcessingRuleActionGroupSeverityValues.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  MonitorAlertProcessingRuleActionGroupSeverityValues.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const sev0 = MonitorAlertProcessingRuleActionGroupSeverityValues._(
     TfArgLiteral('Sev0'),
@@ -466,7 +474,7 @@ final class MonitorAlertProcessingRuleActionGroupSignalType {
 
   final MonitorAlertProcessingRuleActionGroupMonitorConditionOperator operator;
 
-  final EnumList<MonitorAlertProcessingRuleActionGroupSignalTypeValues> values;
+  final List<MonitorAlertProcessingRuleActionGroupSignalTypeValues> values;
 
   @internal
   Map<String, Object?> encode() => {
@@ -488,6 +496,9 @@ extension type const MonitorAlertProcessingRuleActionGroupSignalTypeValues._(
   const MonitorAlertProcessingRuleActionGroupSignalTypeValues.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  MonitorAlertProcessingRuleActionGroupSignalTypeValues.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const metric = MonitorAlertProcessingRuleActionGroupSignalTypeValues._(
     TfArgLiteral('Metric'),
@@ -691,7 +702,7 @@ final class MonitorAlertProcessingRuleActionGroupWeekly {
 final class AzurermMonitorAlertProcessingRuleActionGroup extends Resource {
   AzurermMonitorAlertProcessingRuleActionGroup(
     super.localName, {
-    required TfArg<List<RefTo<AzurermMonitorActionGroup>>> addActionGroupIds,
+    required List<RefTo<AzurermMonitorActionGroup>> addActionGroupIds,
     TfArg<String>? description,
     TfArg<bool>? enabled,
     required TfArg<String> name,

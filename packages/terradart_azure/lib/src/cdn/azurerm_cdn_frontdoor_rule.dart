@@ -644,7 +644,7 @@ final class CdnFrontdoorRuleDeviceType {
 
   final CdnFrontdoorRuleDeviceTypeOperator operator;
 
-  final EnumList<CdnFrontdoorRuleDeviceTypeValues> values;
+  final List<CdnFrontdoorRuleDeviceTypeValues> values;
 
   @internal
   Map<String, Object?> encode() => {
@@ -683,6 +683,8 @@ extension type const CdnFrontdoorRuleDeviceTypeValues._(TfArg<String> _)
   CdnFrontdoorRuleDeviceTypeValues.expression(String template)
     : this._(TfArg.expression(template));
   const CdnFrontdoorRuleDeviceTypeValues.arg(TfArg<String> arg) : this._(arg);
+  CdnFrontdoorRuleDeviceTypeValues.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const desktop = CdnFrontdoorRuleDeviceTypeValues._(
     TfArgLiteral('Desktop'),
@@ -709,7 +711,7 @@ final class CdnFrontdoorRuleHostName {
 
   final CdnFrontdoorRuleClientPortOperator operator;
 
-  final EnumList<CdnFrontdoorRuleTransforms>? transforms;
+  final List<CdnFrontdoorRuleTransforms>? transforms;
 
   final TfArg<List<String>>? values;
 
@@ -729,6 +731,8 @@ extension type const CdnFrontdoorRuleTransforms._(TfArg<String> _)
   CdnFrontdoorRuleTransforms.expression(String template)
     : this._(TfArg.expression(template));
   const CdnFrontdoorRuleTransforms.arg(TfArg<String> arg) : this._(arg);
+  CdnFrontdoorRuleTransforms.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const lowercase = CdnFrontdoorRuleTransforms._(
     TfArgLiteral('Lowercase'),
@@ -768,7 +772,7 @@ final class CdnFrontdoorRuleHttpVersion {
 
   final CdnFrontdoorRuleDeviceTypeOperator operator;
 
-  final EnumList<CdnFrontdoorRuleHttpVersionValues> values;
+  final List<CdnFrontdoorRuleHttpVersionValues> values;
 
   @internal
   Map<String, Object?> encode() => {
@@ -785,6 +789,8 @@ extension type const CdnFrontdoorRuleHttpVersionValues._(TfArg<String> _)
   CdnFrontdoorRuleHttpVersionValues.expression(String template)
     : this._(TfArg.expression(template));
   const CdnFrontdoorRuleHttpVersionValues.arg(TfArg<String> arg) : this._(arg);
+  CdnFrontdoorRuleHttpVersionValues.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const v2p0 = CdnFrontdoorRuleHttpVersionValues._(TfArgLiteral('2.0'));
   static const v1p1 = CdnFrontdoorRuleHttpVersionValues._(TfArgLiteral('1.1'));
@@ -814,7 +820,7 @@ final class CdnFrontdoorRulePostArgument {
 
   final CdnFrontdoorRuleClientPortOperator operator;
 
-  final EnumList<CdnFrontdoorRuleTransforms>? transforms;
+  final List<CdnFrontdoorRuleTransforms>? transforms;
 
   final TfArg<List<String>>? values;
 
@@ -839,7 +845,7 @@ final class CdnFrontdoorRuleQueryString {
 
   final CdnFrontdoorRuleClientPortOperator operator;
 
-  final EnumList<CdnFrontdoorRuleTransforms>? transforms;
+  final List<CdnFrontdoorRuleTransforms>? transforms;
 
   final TfArg<List<String>>? values;
 
@@ -914,7 +920,7 @@ final class CdnFrontdoorRuleRequestBody {
 
   final CdnFrontdoorRuleClientPortOperator operator;
 
-  final EnumList<CdnFrontdoorRuleTransforms>? transforms;
+  final List<CdnFrontdoorRuleTransforms>? transforms;
 
   final TfArg<List<String>>? values;
 
@@ -941,7 +947,7 @@ final class CdnFrontdoorRuleRequestCookies {
 
   final CdnFrontdoorRuleClientPortOperator operator;
 
-  final EnumList<CdnFrontdoorRuleTransforms>? transforms;
+  final List<CdnFrontdoorRuleTransforms>? transforms;
 
   final TfArg<List<String>>? values;
 
@@ -966,7 +972,7 @@ final class CdnFrontdoorRuleRequestFileExtension {
 
   final CdnFrontdoorRuleClientPortOperator operator;
 
-  final EnumList<CdnFrontdoorRuleTransforms>? transforms;
+  final List<CdnFrontdoorRuleTransforms>? transforms;
 
   final TfArg<List<String>>? values;
 
@@ -990,7 +996,7 @@ final class CdnFrontdoorRuleRequestFilename {
 
   final CdnFrontdoorRuleClientPortOperator operator;
 
-  final EnumList<CdnFrontdoorRuleTransforms>? transforms;
+  final List<CdnFrontdoorRuleTransforms>? transforms;
 
   final TfArg<List<String>>? values;
 
@@ -1017,7 +1023,7 @@ final class CdnFrontdoorRuleRequestHeader {
 
   final CdnFrontdoorRuleClientPortOperator operator;
 
-  final EnumList<CdnFrontdoorRuleTransforms>? transforms;
+  final List<CdnFrontdoorRuleTransforms>? transforms;
 
   final TfArg<List<String>>? values;
 
@@ -1041,7 +1047,7 @@ final class CdnFrontdoorRuleRequestMethod {
 
   final CdnFrontdoorRuleDeviceTypeOperator operator;
 
-  final EnumList<CdnFrontdoorRuleRequestMethodValues> values;
+  final List<CdnFrontdoorRuleRequestMethodValues> values;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1059,6 +1065,8 @@ extension type const CdnFrontdoorRuleRequestMethodValues._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CdnFrontdoorRuleRequestMethodValues.arg(TfArg<String> arg)
     : this._(arg);
+  CdnFrontdoorRuleRequestMethodValues.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const delete = CdnFrontdoorRuleRequestMethodValues._(
     TfArgLiteral('DELETE'),
@@ -1101,7 +1109,7 @@ final class CdnFrontdoorRuleRequestPath {
 
   final CdnFrontdoorRuleRequestPathOperator operator;
 
-  final EnumList<CdnFrontdoorRuleTransforms>? transforms;
+  final List<CdnFrontdoorRuleTransforms>? transforms;
 
   final TfArg<List<String>>? values;
 
@@ -1225,7 +1233,7 @@ final class CdnFrontdoorRuleRequestScheme {
 
   final CdnFrontdoorRuleDeviceTypeOperator operator;
 
-  final EnumList<CdnFrontdoorRuleRequestSchemeValues> values;
+  final List<CdnFrontdoorRuleRequestSchemeValues> values;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1243,6 +1251,8 @@ extension type const CdnFrontdoorRuleRequestSchemeValues._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CdnFrontdoorRuleRequestSchemeValues.arg(TfArg<String> arg)
     : this._(arg);
+  CdnFrontdoorRuleRequestSchemeValues.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const http = CdnFrontdoorRuleRequestSchemeValues._(
     TfArgLiteral('HTTP'),
@@ -1266,7 +1276,7 @@ final class CdnFrontdoorRuleRequestUrl {
 
   final CdnFrontdoorRuleClientPortOperator operator;
 
-  final EnumList<CdnFrontdoorRuleTransforms>? transforms;
+  final List<CdnFrontdoorRuleTransforms>? transforms;
 
   final TfArg<List<String>>? values;
 
@@ -1286,7 +1296,7 @@ final class CdnFrontdoorRuleServerPort {
 
   final CdnFrontdoorRuleClientPortOperator operator;
 
-  final EnumList<CdnFrontdoorRuleServerPortValues>? values;
+  final List<CdnFrontdoorRuleServerPortValues>? values;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1303,6 +1313,8 @@ extension type const CdnFrontdoorRuleServerPortValues._(TfArg<String> _)
   CdnFrontdoorRuleServerPortValues.expression(String template)
     : this._(TfArg.expression(template));
   const CdnFrontdoorRuleServerPortValues.arg(TfArg<String> arg) : this._(arg);
+  CdnFrontdoorRuleServerPortValues.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const v80 = CdnFrontdoorRuleServerPortValues._(TfArgLiteral('80'));
   static const v443 = CdnFrontdoorRuleServerPortValues._(TfArgLiteral('443'));
@@ -1364,7 +1376,7 @@ final class CdnFrontdoorRuleSslProtocol {
 
   final CdnFrontdoorRuleDeviceTypeOperator operator;
 
-  final EnumList<CdnFrontdoorRuleSslProtocolValues> values;
+  final List<CdnFrontdoorRuleSslProtocolValues> values;
 
   @internal
   Map<String, Object?> encode() => {
@@ -1381,6 +1393,8 @@ extension type const CdnFrontdoorRuleSslProtocolValues._(TfArg<String> _)
   CdnFrontdoorRuleSslProtocolValues.expression(String template)
     : this._(TfArg.expression(template));
   const CdnFrontdoorRuleSslProtocolValues.arg(TfArg<String> arg) : this._(arg);
+  CdnFrontdoorRuleSslProtocolValues.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const tlsv1 = CdnFrontdoorRuleSslProtocolValues._(
     TfArgLiteral('TLSv1'),

@@ -9,3 +9,9 @@ properties:
         enum_values:
           - "CUSTOMER"
           - "SERVICE"
+single_blocks:
+  - "buffer_options"
+  - "encryption_at_rest_options"
+  - "log_publishing_options"
+  - "log_publishing_options.cloudwatch_log_destination"
+  - "vpc_options"

@@ -19,6 +19,8 @@ extension type const ApplicationInsightsApiKeyReadPermissions._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ApplicationInsightsApiKeyReadPermissions.arg(TfArg<String> arg)
     : this._(arg);
+  ApplicationInsightsApiKeyReadPermissions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const agentconfig = ApplicationInsightsApiKeyReadPermissions._(
     TfArgLiteral('agentconfig'),
@@ -60,6 +62,8 @@ extension type const ApplicationInsightsApiKeyWritePermissions._(
     : this._(TfArg.expression(template));
   const ApplicationInsightsApiKeyWritePermissions.arg(TfArg<String> arg)
     : this._(arg);
+  ApplicationInsightsApiKeyWritePermissions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const annotations = ApplicationInsightsApiKeyWritePermissions._(
     TfArgLiteral('annotations'),
@@ -78,8 +82,8 @@ final class AzurermApplicationInsightsApiKey extends Resource {
     super.localName, {
     required RefTo<AzurermApplicationInsights> applicationInsightsId,
     required TfArg<String> name,
-    EnumList<ApplicationInsightsApiKeyReadPermissions>? readPermissions,
-    EnumList<ApplicationInsightsApiKeyWritePermissions>? writePermissions,
+    List<ApplicationInsightsApiKeyReadPermissions>? readPermissions,
+    List<ApplicationInsightsApiKeyWritePermissions>? writePermissions,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -89,8 +93,8 @@ final class AzurermApplicationInsightsApiKey extends Resource {
          argMap: {
            'application_insights_id': applicationInsightsId.encodeAs('id'),
            'name': name,
-           'read_permissions': ?readPermissions,
-           'write_permissions': ?writePermissions,
+           'read_permissions': ?readPermissions?.encode(),
+           'write_permissions': ?writePermissions?.encode(),
          },
        );
 

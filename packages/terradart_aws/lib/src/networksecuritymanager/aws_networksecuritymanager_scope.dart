@@ -34,44 +34,100 @@ extension type const NetworksecuritymanagerScopeSpecializedScopeType._(
 final class NetworksecuritymanagerScopeConfiguration {
   const NetworksecuritymanagerScopeConfiguration({
     this.accountFilter,
-    this.resourceScope,
+    required this.resourceScope,
   });
 
-  final List<NetworksecuritymanagerScopeAccountFilter>? accountFilter;
+  final NetworksecuritymanagerScopeAccountFilter? accountFilter;
 
-  final List<NetworksecuritymanagerScopeResourceScope>? resourceScope;
+  final List<NetworksecuritymanagerScopeResourceScope> resourceScope;
 
   @internal
   Map<String, Object?> encode() => {
-    if (accountFilter != null)
-      'account_filter': [for (final e in accountFilter!) e.encode()],
-    if (resourceScope != null)
-      'resource_scope': [for (final e in resourceScope!) e.encode()],
+    if (accountFilter != null) 'account_filter': [accountFilter!.encode()],
+    'resource_scope': [for (final e in resourceScope) e.encode()],
   };
 }
 
-/// Typed helper for the `scope_configuration.account_filter` block of
-/// `aws_networksecuritymanager_scope` (derived from provider schema).
-@immutable
-final class NetworksecuritymanagerScopeAccountFilter {
-  const NetworksecuritymanagerScopeAccountFilter({
-    this.includeAll,
-    this.exclude,
-    this.include,
-  });
+/// Exactly one of `exclude`, `include`, `include_all` on the `scope_configuration.account_filter` block of `aws_networksecuritymanager_scope`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.exclude(...)`.
+sealed class NetworksecuritymanagerScopeAccountFilter {
+  const NetworksecuritymanagerScopeAccountFilter();
 
-  final TfArg<bool>? includeAll;
+  /// Sets `exclude`.
+  const factory NetworksecuritymanagerScopeAccountFilter.exclude(
+    NetworksecuritymanagerScopeAccountFilterExclude exclude,
+  ) = NetworksecuritymanagerScopeAccountFilterExcludeChoice;
 
-  final List<NetworksecuritymanagerScopeAccountFilterExclude>? exclude;
+  /// Sets `include`.
+  const factory NetworksecuritymanagerScopeAccountFilter.include(
+    NetworksecuritymanagerScopeAccountFilterInclude include,
+  ) = NetworksecuritymanagerScopeAccountFilterIncludeChoice;
 
-  final List<NetworksecuritymanagerScopeAccountFilterInclude>? include;
+  /// Sets `include_all`.
+  const factory NetworksecuritymanagerScopeAccountFilter.includeAll(
+    TfArg<bool> includeAll,
+  ) = NetworksecuritymanagerScopeAccountFilterIncludeAll;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [NetworksecuritymanagerScopeAccountFilter.exclude] choice: sets `exclude`.
+final class NetworksecuritymanagerScopeAccountFilterExcludeChoice
+    extends NetworksecuritymanagerScopeAccountFilter {
+  const NetworksecuritymanagerScopeAccountFilterExcludeChoice(this.exclude);
+
+  final NetworksecuritymanagerScopeAccountFilterExclude exclude;
+
+  @internal
+  @override
+  String get blockKey => 'exclude';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    'include_all': ?includeAll?.toTfJson(),
-    if (exclude != null) 'exclude': [for (final e in exclude!) e.encode()],
-    if (include != null) 'include': [for (final e in include!) e.encode()],
+    'exclude': [exclude.encode()],
   };
+}
+
+/// The [NetworksecuritymanagerScopeAccountFilter.include] choice: sets `include`.
+final class NetworksecuritymanagerScopeAccountFilterIncludeChoice
+    extends NetworksecuritymanagerScopeAccountFilter {
+  const NetworksecuritymanagerScopeAccountFilterIncludeChoice(this.include);
+
+  final NetworksecuritymanagerScopeAccountFilterInclude include;
+
+  @internal
+  @override
+  String get blockKey => 'include';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'include': [include.encode()],
+  };
+}
+
+/// The [NetworksecuritymanagerScopeAccountFilter.includeAll] choice: sets `include_all`.
+final class NetworksecuritymanagerScopeAccountFilterIncludeAll
+    extends NetworksecuritymanagerScopeAccountFilter {
+  const NetworksecuritymanagerScopeAccountFilterIncludeAll(this.includeAll);
+
+  final TfArg<bool> includeAll;
+
+  @internal
+  @override
+  String get blockKey => 'include_all';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'include_all': includeAll.toTfJson()};
 }
 
 /// Typed helper for the `scope_configuration.account_filter.exclude` block of
@@ -119,27 +175,111 @@ final class NetworksecuritymanagerScopeAccountFilterInclude {
 @immutable
 final class NetworksecuritymanagerScopeResourceScope {
   const NetworksecuritymanagerScopeResourceScope({
-    this.includeAll,
+    required this.excludeOrIncludeOrIncludeAll,
     required this.resourceType,
-    this.exclude,
-    this.include,
   });
 
-  final TfArg<bool>? includeAll;
+  final NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll
+  excludeOrIncludeOrIncludeAll;
 
   final NetworksecuritymanagerScopeResourceType resourceType;
 
-  final List<NetworksecuritymanagerScopeResourceScopeExclude>? exclude;
-
-  final List<NetworksecuritymanagerScopeResourceScopeInclude>? include;
-
   @internal
   Map<String, Object?> encode() => {
-    'include_all': ?includeAll?.toTfJson(),
+    ...excludeOrIncludeOrIncludeAll.encode(),
     'resource_type': resourceType.toTfJson(),
-    if (exclude != null) 'exclude': [for (final e in exclude!) e.encode()],
-    if (include != null) 'include': [for (final e in include!) e.encode()],
   };
+}
+
+/// Exactly one of `exclude`, `include`, `include_all` on the `scope_configuration.resource_scope` block of `aws_networksecuritymanager_scope`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.exclude(...)`.
+sealed class NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll {
+  const NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll();
+
+  /// Sets `exclude`.
+  const factory NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll.exclude(
+    NetworksecuritymanagerScopeResourceScopeExclude exclude,
+  ) = NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllExclude;
+
+  /// Sets `include`.
+  const factory NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll.include(
+    NetworksecuritymanagerScopeResourceScopeInclude include,
+  ) = NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllInclude;
+
+  /// Sets `include_all`.
+  const factory NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll.includeAll(
+    TfArg<bool> includeAll,
+  ) = NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllChoice;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll.exclude] choice: sets `exclude`.
+final class NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllExclude
+    extends
+        NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll {
+  const NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllExclude(
+    this.exclude,
+  );
+
+  final NetworksecuritymanagerScopeResourceScopeExclude exclude;
+
+  @internal
+  @override
+  String get blockKey => 'exclude';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'exclude': [exclude.encode()],
+  };
+}
+
+/// The [NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll.include] choice: sets `include`.
+final class NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllInclude
+    extends
+        NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll {
+  const NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllInclude(
+    this.include,
+  );
+
+  final NetworksecuritymanagerScopeResourceScopeInclude include;
+
+  @internal
+  @override
+  String get blockKey => 'include';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'include': [include.encode()],
+  };
+}
+
+/// The [NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll.includeAll] choice: sets `include_all`.
+final class NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllChoice
+    extends
+        NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAll {
+  const NetworksecuritymanagerScopeResourceScopeExcludeOrIncludeOrIncludeAllChoice(
+    this.includeAll,
+  );
+
+  final TfArg<bool> includeAll;
+
+  @internal
+  @override
+  String get blockKey => 'include_all';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'include_all': includeAll.toTfJson()};
 }
 
 /// `resource_type` — derived from the provider schema description.
@@ -199,62 +339,179 @@ final class NetworksecuritymanagerScopeResourceScopeExclude {
 
   final TfArg<List<String>>? explicitArns;
 
-  final List<NetworksecuritymanagerScopeExpression>? expression;
+  final NetworksecuritymanagerScopeExpression? expression;
 
   @internal
   Map<String, Object?> encode() => {
     'explicit_arns': ?explicitArns?.toTfJson(),
-    if (expression != null)
-      'expression': [for (final e in expression!) e.encode()],
+    if (expression != null) 'expression': [expression!.encode()],
   };
 }
 
-/// Typed helper for the `scope_configuration.resource_scope.exclude.expression` block of
-/// `aws_networksecuritymanager_scope` (derived from provider schema).
-/// Shared by every block of this shape in the resource.
-@immutable
-final class NetworksecuritymanagerScopeExpression {
-  const NetworksecuritymanagerScopeExpression({
-    this.and,
-    this.criteria,
-    this.not,
-    this.or,
-  });
+/// Exactly one of `and`, `criteria`, `not`, `or` on the `scope_configuration.resource_scope.exclude.expression` block of `aws_networksecuritymanager_scope`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.and(...)`.
+sealed class NetworksecuritymanagerScopeExpression {
+  const NetworksecuritymanagerScopeExpression();
 
-  final List<NetworksecuritymanagerScopeAnd>? and;
+  /// Sets `and`.
+  const factory NetworksecuritymanagerScopeExpression.and(
+    List<NetworksecuritymanagerScopeAnd> and,
+  ) = NetworksecuritymanagerScopeExpressionAnd;
 
-  final List<NetworksecuritymanagerScopeCriteria>? criteria;
+  /// Sets `criteria`.
+  const factory NetworksecuritymanagerScopeExpression.criteria(
+    NetworksecuritymanagerScopeCriteria criteria,
+  ) = NetworksecuritymanagerScopeExpressionCriteria;
 
-  final List<NetworksecuritymanagerScopeNot>? not;
+  /// Sets `not`.
+  const factory NetworksecuritymanagerScopeExpression.not(
+    NetworksecuritymanagerScopeNot not,
+  ) = NetworksecuritymanagerScopeExpressionNot;
 
-  final List<NetworksecuritymanagerScopeOr>? or;
+  /// Sets `or`.
+  const factory NetworksecuritymanagerScopeExpression.or(
+    List<NetworksecuritymanagerScopeOr> or,
+  ) = NetworksecuritymanagerScopeExpressionOr;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [NetworksecuritymanagerScopeExpression.and] choice: sets `and`.
+final class NetworksecuritymanagerScopeExpressionAnd
+    extends NetworksecuritymanagerScopeExpression {
+  const NetworksecuritymanagerScopeExpressionAnd(this.and);
+
+  final List<NetworksecuritymanagerScopeAnd> and;
+
+  @internal
+  @override
+  String get blockKey => 'and';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (and != null) 'and': [for (final e in and!) e.encode()],
-    if (criteria != null) 'criteria': [for (final e in criteria!) e.encode()],
-    if (not != null) 'not': [for (final e in not!) e.encode()],
-    if (or != null) 'or': [for (final e in or!) e.encode()],
+    'and': [for (final e in and) e.encode()],
   };
 }
 
-/// Typed helper for the `scope_configuration.resource_scope.exclude.expression.and` block of
-/// `aws_networksecuritymanager_scope` (derived from provider schema).
-/// Shared by every block of this shape in the resource.
-@immutable
-final class NetworksecuritymanagerScopeAnd {
-  const NetworksecuritymanagerScopeAnd({this.tags, this.albConfig});
+/// The [NetworksecuritymanagerScopeExpression.criteria] choice: sets `criteria`.
+final class NetworksecuritymanagerScopeExpressionCriteria
+    extends NetworksecuritymanagerScopeExpression {
+  const NetworksecuritymanagerScopeExpressionCriteria(this.criteria);
 
-  final TfArg<Map<String, String>>? tags;
-
-  final List<NetworksecuritymanagerScopeAlbConfig>? albConfig;
+  final NetworksecuritymanagerScopeCriteria criteria;
 
   @internal
+  @override
+  String get blockKey => 'criteria';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    'tags': ?tags?.toTfJson(),
-    if (albConfig != null)
-      'alb_config': [for (final e in albConfig!) e.encode()],
+    'criteria': [criteria.encode()],
   };
+}
+
+/// The [NetworksecuritymanagerScopeExpression.not] choice: sets `not`.
+final class NetworksecuritymanagerScopeExpressionNot
+    extends NetworksecuritymanagerScopeExpression {
+  const NetworksecuritymanagerScopeExpressionNot(this.not);
+
+  final NetworksecuritymanagerScopeNot not;
+
+  @internal
+  @override
+  String get blockKey => 'not';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'not': [not.encode()],
+  };
+}
+
+/// The [NetworksecuritymanagerScopeExpression.or] choice: sets `or`.
+final class NetworksecuritymanagerScopeExpressionOr
+    extends NetworksecuritymanagerScopeExpression {
+  const NetworksecuritymanagerScopeExpressionOr(this.or);
+
+  final List<NetworksecuritymanagerScopeOr> or;
+
+  @internal
+  @override
+  String get blockKey => 'or';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'or': [for (final e in or) e.encode()],
+  };
+}
+
+/// Exactly one of `alb_config`, `tags` on the `scope_configuration.resource_scope.exclude.expression.and` block of `aws_networksecuritymanager_scope`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.albConfig(...)`.
+sealed class NetworksecuritymanagerScopeAnd {
+  const NetworksecuritymanagerScopeAnd();
+
+  /// Sets `alb_config`.
+  const factory NetworksecuritymanagerScopeAnd.albConfig(
+    NetworksecuritymanagerScopeAlbConfig albConfig,
+  ) = NetworksecuritymanagerScopeAndAlbConfig;
+
+  /// Sets `tags`.
+  const factory NetworksecuritymanagerScopeAnd.tags(
+    TfArg<Map<String, String>> tags,
+  ) = NetworksecuritymanagerScopeAndTags;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [NetworksecuritymanagerScopeAnd.albConfig] choice: sets `alb_config`.
+final class NetworksecuritymanagerScopeAndAlbConfig
+    extends NetworksecuritymanagerScopeAnd {
+  const NetworksecuritymanagerScopeAndAlbConfig(this.albConfig);
+
+  final NetworksecuritymanagerScopeAlbConfig albConfig;
+
+  @internal
+  @override
+  String get blockKey => 'alb_config';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'alb_config': [albConfig.encode()],
+  };
+}
+
+/// The [NetworksecuritymanagerScopeAnd.tags] choice: sets `tags`.
+final class NetworksecuritymanagerScopeAndTags
+    extends NetworksecuritymanagerScopeAnd {
+  const NetworksecuritymanagerScopeAndTags(this.tags);
+
+  final TfArg<Map<String, String>> tags;
+
+  @internal
+  @override
+  String get blockKey => 'tags';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'tags': tags.toTfJson()};
 }
 
 /// Typed helper for the `scope_configuration.resource_scope.exclude.expression.and.alb_config` block of
@@ -325,61 +582,181 @@ extension type const NetworksecuritymanagerScopeScheme._(TfArg<String> _)
   ];
 }
 
-/// Typed helper for the `scope_configuration.resource_scope.exclude.expression.criteria` block of
-/// `aws_networksecuritymanager_scope` (derived from provider schema).
-/// Shared by every block of this shape in the resource.
-@immutable
-final class NetworksecuritymanagerScopeCriteria {
-  const NetworksecuritymanagerScopeCriteria({this.tags, this.albConfig});
+/// Exactly one of `alb_config`, `tags` on the `scope_configuration.resource_scope.exclude.expression.criteria` block of `aws_networksecuritymanager_scope`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.albConfig(...)`.
+sealed class NetworksecuritymanagerScopeCriteria {
+  const NetworksecuritymanagerScopeCriteria();
 
-  final TfArg<Map<String, String>>? tags;
+  /// Sets `alb_config`.
+  const factory NetworksecuritymanagerScopeCriteria.albConfig(
+    NetworksecuritymanagerScopeAlbConfig albConfig,
+  ) = NetworksecuritymanagerScopeCriteriaAlbConfig;
 
-  final List<NetworksecuritymanagerScopeAlbConfig>? albConfig;
+  /// Sets `tags`.
+  const factory NetworksecuritymanagerScopeCriteria.tags(
+    TfArg<Map<String, String>> tags,
+  ) = NetworksecuritymanagerScopeCriteriaTags;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [NetworksecuritymanagerScopeCriteria.albConfig] choice: sets `alb_config`.
+final class NetworksecuritymanagerScopeCriteriaAlbConfig
+    extends NetworksecuritymanagerScopeCriteria {
+  const NetworksecuritymanagerScopeCriteriaAlbConfig(this.albConfig);
+
+  final NetworksecuritymanagerScopeAlbConfig albConfig;
+
+  @internal
+  @override
+  String get blockKey => 'alb_config';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    'tags': ?tags?.toTfJson(),
-    if (albConfig != null)
-      'alb_config': [for (final e in albConfig!) e.encode()],
+    'alb_config': [albConfig.encode()],
   };
 }
 
-/// Typed helper for the `scope_configuration.resource_scope.exclude.expression.not` block of
-/// `aws_networksecuritymanager_scope` (derived from provider schema).
-/// Shared by every block of this shape in the resource.
-@immutable
-final class NetworksecuritymanagerScopeNot {
-  const NetworksecuritymanagerScopeNot({this.tags, this.albConfig});
+/// The [NetworksecuritymanagerScopeCriteria.tags] choice: sets `tags`.
+final class NetworksecuritymanagerScopeCriteriaTags
+    extends NetworksecuritymanagerScopeCriteria {
+  const NetworksecuritymanagerScopeCriteriaTags(this.tags);
 
-  final TfArg<Map<String, String>>? tags;
-
-  final List<NetworksecuritymanagerScopeAlbConfig>? albConfig;
+  final TfArg<Map<String, String>> tags;
 
   @internal
+  @override
+  String get blockKey => 'tags';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'tags': tags.toTfJson()};
+}
+
+/// Exactly one of `alb_config`, `tags` on the `scope_configuration.resource_scope.exclude.expression.not` block of `aws_networksecuritymanager_scope`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.albConfig(...)`.
+sealed class NetworksecuritymanagerScopeNot {
+  const NetworksecuritymanagerScopeNot();
+
+  /// Sets `alb_config`.
+  const factory NetworksecuritymanagerScopeNot.albConfig(
+    NetworksecuritymanagerScopeAlbConfig albConfig,
+  ) = NetworksecuritymanagerScopeNotAlbConfig;
+
+  /// Sets `tags`.
+  const factory NetworksecuritymanagerScopeNot.tags(
+    TfArg<Map<String, String>> tags,
+  ) = NetworksecuritymanagerScopeNotTags;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [NetworksecuritymanagerScopeNot.albConfig] choice: sets `alb_config`.
+final class NetworksecuritymanagerScopeNotAlbConfig
+    extends NetworksecuritymanagerScopeNot {
+  const NetworksecuritymanagerScopeNotAlbConfig(this.albConfig);
+
+  final NetworksecuritymanagerScopeAlbConfig albConfig;
+
+  @internal
+  @override
+  String get blockKey => 'alb_config';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    'tags': ?tags?.toTfJson(),
-    if (albConfig != null)
-      'alb_config': [for (final e in albConfig!) e.encode()],
+    'alb_config': [albConfig.encode()],
   };
 }
 
-/// Typed helper for the `scope_configuration.resource_scope.exclude.expression.or` block of
-/// `aws_networksecuritymanager_scope` (derived from provider schema).
-/// Shared by every block of this shape in the resource.
-@immutable
-final class NetworksecuritymanagerScopeOr {
-  const NetworksecuritymanagerScopeOr({this.tags, this.albConfig});
+/// The [NetworksecuritymanagerScopeNot.tags] choice: sets `tags`.
+final class NetworksecuritymanagerScopeNotTags
+    extends NetworksecuritymanagerScopeNot {
+  const NetworksecuritymanagerScopeNotTags(this.tags);
 
-  final TfArg<Map<String, String>>? tags;
-
-  final List<NetworksecuritymanagerScopeAlbConfig>? albConfig;
+  final TfArg<Map<String, String>> tags;
 
   @internal
+  @override
+  String get blockKey => 'tags';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'tags': tags.toTfJson()};
+}
+
+/// Exactly one of `alb_config`, `tags` on the `scope_configuration.resource_scope.exclude.expression.or` block of `aws_networksecuritymanager_scope`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.albConfig(...)`.
+sealed class NetworksecuritymanagerScopeOr {
+  const NetworksecuritymanagerScopeOr();
+
+  /// Sets `alb_config`.
+  const factory NetworksecuritymanagerScopeOr.albConfig(
+    NetworksecuritymanagerScopeAlbConfig albConfig,
+  ) = NetworksecuritymanagerScopeOrAlbConfig;
+
+  /// Sets `tags`.
+  const factory NetworksecuritymanagerScopeOr.tags(
+    TfArg<Map<String, String>> tags,
+  ) = NetworksecuritymanagerScopeOrTags;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
+
+  @internal
+  Map<String, Object?> encode();
+}
+
+/// The [NetworksecuritymanagerScopeOr.albConfig] choice: sets `alb_config`.
+final class NetworksecuritymanagerScopeOrAlbConfig
+    extends NetworksecuritymanagerScopeOr {
+  const NetworksecuritymanagerScopeOrAlbConfig(this.albConfig);
+
+  final NetworksecuritymanagerScopeAlbConfig albConfig;
+
+  @internal
+  @override
+  String get blockKey => 'alb_config';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    'tags': ?tags?.toTfJson(),
-    if (albConfig != null)
-      'alb_config': [for (final e in albConfig!) e.encode()],
+    'alb_config': [albConfig.encode()],
   };
+}
+
+/// The [NetworksecuritymanagerScopeOr.tags] choice: sets `tags`.
+final class NetworksecuritymanagerScopeOrTags
+    extends NetworksecuritymanagerScopeOr {
+  const NetworksecuritymanagerScopeOrTags(this.tags);
+
+  final TfArg<Map<String, String>> tags;
+
+  @internal
+  @override
+  String get blockKey => 'tags';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {'tags': tags.toTfJson()};
 }
 
 /// Typed helper for the `scope_configuration.resource_scope.include` block of
@@ -393,13 +770,12 @@ final class NetworksecuritymanagerScopeResourceScopeInclude {
 
   final TfArg<List<String>>? explicitArns;
 
-  final List<NetworksecuritymanagerScopeExpression>? expression;
+  final NetworksecuritymanagerScopeExpression? expression;
 
   @internal
   Map<String, Object?> encode() => {
     'explicit_arns': ?explicitArns?.toTfJson(),
-    if (expression != null)
-      'expression': [for (final e in expression!) e.encode()],
+    if (expression != null) 'expression': [expression!.encode()],
   };
 }
 
@@ -413,7 +789,7 @@ final class AwsNetworksecuritymanagerScope extends Resource {
     TfArg<String>? region,
     NetworksecuritymanagerScopeSpecializedScopeType? specializedScopeType,
     TfArg<Map<String, String>>? tags,
-    List<NetworksecuritymanagerScopeConfiguration>? scopeConfiguration,
+    required NetworksecuritymanagerScopeConfiguration scopeConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -427,10 +803,7 @@ final class AwsNetworksecuritymanagerScope extends Resource {
            'region': ?region,
            'specialized_scope_type': ?specializedScopeType,
            'tags': ?tags,
-           if (scopeConfiguration != null)
-             'scope_configuration': TfArg.literal([
-               for (final e in scopeConfiguration) e.encode(),
-             ]),
+           'scope_configuration': TfArg.literal([scopeConfiguration.encode()]),
          },
        );
 

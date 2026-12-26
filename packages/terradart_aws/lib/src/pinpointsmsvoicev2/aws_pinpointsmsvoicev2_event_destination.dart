@@ -27,6 +27,9 @@ extension type const Pinpointsmsvoicev2EventDestinationMatchingEventTypes._(
   const Pinpointsmsvoicev2EventDestinationMatchingEventTypes.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  Pinpointsmsvoicev2EventDestinationMatchingEventTypes.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const all = Pinpointsmsvoicev2EventDestinationMatchingEventTypes._(
     TfArgLiteral('ALL'),
@@ -298,19 +301,19 @@ sealed class Pinpointsmsvoicev2EventDestinationTarget {
 
   /// Sets `cloudwatch_logs_destination`.
   const factory Pinpointsmsvoicev2EventDestinationTarget.cloudwatchLogsDestination(
-    List<Pinpointsmsvoicev2EventDestinationCloudwatchLogsDestination>
+    Pinpointsmsvoicev2EventDestinationCloudwatchLogsDestination
     cloudwatchLogsDestination,
   ) = Pinpointsmsvoicev2EventDestinationTargetCloudwatchLogsDestination;
 
   /// Sets `kinesis_firehose_destination`.
   const factory Pinpointsmsvoicev2EventDestinationTarget.kinesisFirehoseDestination(
-    List<Pinpointsmsvoicev2EventDestinationKinesisFirehoseDestination>
+    Pinpointsmsvoicev2EventDestinationKinesisFirehoseDestination
     kinesisFirehoseDestination,
   ) = Pinpointsmsvoicev2EventDestinationTargetKinesisFirehoseDestination;
 
   /// Sets `sns_destination`.
   const factory Pinpointsmsvoicev2EventDestinationTarget.snsDestination(
-    List<Pinpointsmsvoicev2EventDestinationSnsDestination> snsDestination,
+    Pinpointsmsvoicev2EventDestinationSnsDestination snsDestination,
   ) = Pinpointsmsvoicev2EventDestinationTargetSnsDestination;
 
   /// The Terraform argument this choice sets.
@@ -333,7 +336,7 @@ final class Pinpointsmsvoicev2EventDestinationTargetCloudwatchLogsDestination
     this.cloudwatchLogsDestination,
   );
 
-  final List<Pinpointsmsvoicev2EventDestinationCloudwatchLogsDestination>
+  final Pinpointsmsvoicev2EventDestinationCloudwatchLogsDestination
   cloudwatchLogsDestination;
 
   @internal
@@ -343,16 +346,14 @@ final class Pinpointsmsvoicev2EventDestinationTargetCloudwatchLogsDestination
   @internal
   @override
   Map<String, Object?> encode() => {
-    'cloudwatch_logs_destination': [
-      for (final e in cloudwatchLogsDestination) e.encode(),
-    ],
+    'cloudwatch_logs_destination': [cloudwatchLogsDestination.encode()],
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
     'cloudwatch_logs_destination': TfArg.literal([
-      for (final e in cloudwatchLogsDestination) e.encode(),
+      cloudwatchLogsDestination.encode(),
     ]),
   };
 }
@@ -364,7 +365,7 @@ final class Pinpointsmsvoicev2EventDestinationTargetKinesisFirehoseDestination
     this.kinesisFirehoseDestination,
   );
 
-  final List<Pinpointsmsvoicev2EventDestinationKinesisFirehoseDestination>
+  final Pinpointsmsvoicev2EventDestinationKinesisFirehoseDestination
   kinesisFirehoseDestination;
 
   @internal
@@ -374,16 +375,14 @@ final class Pinpointsmsvoicev2EventDestinationTargetKinesisFirehoseDestination
   @internal
   @override
   Map<String, Object?> encode() => {
-    'kinesis_firehose_destination': [
-      for (final e in kinesisFirehoseDestination) e.encode(),
-    ],
+    'kinesis_firehose_destination': [kinesisFirehoseDestination.encode()],
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
     'kinesis_firehose_destination': TfArg.literal([
-      for (final e in kinesisFirehoseDestination) e.encode(),
+      kinesisFirehoseDestination.encode(),
     ]),
   };
 }
@@ -395,7 +394,7 @@ final class Pinpointsmsvoicev2EventDestinationTargetSnsDestination
     this.snsDestination,
   );
 
-  final List<Pinpointsmsvoicev2EventDestinationSnsDestination> snsDestination;
+  final Pinpointsmsvoicev2EventDestinationSnsDestination snsDestination;
 
   @internal
   @override
@@ -404,15 +403,13 @@ final class Pinpointsmsvoicev2EventDestinationTargetSnsDestination
   @internal
   @override
   Map<String, Object?> encode() => {
-    'sns_destination': [for (final e in snsDestination) e.encode()],
+    'sns_destination': [snsDestination.encode()],
   };
 
   @internal
   @override
   Map<String, TfArg<Object?>> get argMap => {
-    'sns_destination': TfArg.literal([
-      for (final e in snsDestination) e.encode(),
-    ]),
+    'sns_destination': TfArg.literal([snsDestination.encode()]),
   };
 }
 
@@ -479,7 +476,7 @@ final class AwsPinpointsmsvoicev2EventDestination extends Resource {
     required RefTo<AwsPinpointsmsvoicev2ConfigurationSet> configurationSetName,
     TfArg<bool>? enabled,
     required TfArg<String> eventDestinationName,
-    required EnumList<Pinpointsmsvoicev2EventDestinationMatchingEventTypes>
+    required List<Pinpointsmsvoicev2EventDestinationMatchingEventTypes>
     matchingEventTypes,
     TfArg<String>? region,
     required Pinpointsmsvoicev2EventDestinationTarget target,
@@ -493,7 +490,7 @@ final class AwsPinpointsmsvoicev2EventDestination extends Resource {
            'configuration_set_name': configurationSetName.encodeAs('name'),
            'enabled': ?enabled,
            'event_destination_name': eventDestinationName,
-           'matching_event_types': matchingEventTypes,
+           'matching_event_types': matchingEventTypes.encode(),
            'region': ?region,
            ...target.argMap,
          },

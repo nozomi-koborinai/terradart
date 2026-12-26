@@ -43,7 +43,7 @@ final class GoogleDataprocJobIamBinding extends Resource {
     super.localName, {
     required TfArg<String> jobId,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     DataprocJobIamBindingCondition? condition,
     TfArg<String>? region,
     TfArg<String>? project,
@@ -56,7 +56,7 @@ final class GoogleDataprocJobIamBinding extends Resource {
          argMap: {
            'job_id': jobId,
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'region': ?region,

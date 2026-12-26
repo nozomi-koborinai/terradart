@@ -23,7 +23,7 @@ final class NetworkSecurityServerTlsPolicyMtlsPolicy {
   final NetworkSecurityServerTlsPolicyClientValidationMode?
   clientValidationMode;
 
-  final EnumList<NetworkSecurityServerTlsPolicyClientValidationRelaxations>?
+  final List<NetworkSecurityServerTlsPolicyClientValidationRelaxations>?
   clientValidationRelaxations;
 
   final RefTo<GoogleCertificateManagerTrustConfig>? clientValidationTrustConfig;
@@ -96,6 +96,9 @@ extension type const NetworkSecurityServerTlsPolicyClientValidationRelaxations._
   const NetworkSecurityServerTlsPolicyClientValidationRelaxations.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  NetworkSecurityServerTlsPolicyClientValidationRelaxations.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const allowMissingEku =
       NetworkSecurityServerTlsPolicyClientValidationRelaxations._(

@@ -41,7 +41,7 @@ final class AwsPinpointsmsvoicev2Pool extends Resource {
     TfArg<String>? isoCountryCode,
     required Pinpointsmsvoicev2PoolMessageType messageType,
     RefTo<AwsPinpointsmsvoicev2OptOutList>? optOutListName,
-    required TfArg<List<RefTo<AwsPinpointsmsvoicev2PhoneNumber>>>
+    required List<RefTo<AwsPinpointsmsvoicev2PhoneNumber>>
     originationIdentities,
     TfArg<String>? region,
     TfArg<bool>? selfManagedOptOutsEnabled,

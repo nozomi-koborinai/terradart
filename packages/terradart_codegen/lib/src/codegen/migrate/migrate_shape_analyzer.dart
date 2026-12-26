@@ -80,52 +80,25 @@ SlotShape _classify(
   if (principalTypes.containsKey(type.name) &&
       type.args.isEmpty &&
       !type.nullable) {
-    return repeated
-        ? SlotShape.manual('bare list of principals `${type.render()}`')
-        : SlotShape(kind: MigrateSlotKind.principal, dartType: type.name);
+    return SlotShape(
+      kind: MigrateSlotKind.principal,
+      dartType: type.name,
+      repeated: repeated,
+      wrapped: !repeated,
+    );
   }
   if (_referenceTarget(type) case final target?) {
-    return repeated
-        ? SlotShape.manual('bare list of references `${type.render()}`')
-        : SlotShape(kind: MigrateSlotKind.reference, dartType: target);
+    return SlotShape(
+      kind: MigrateSlotKind.reference,
+      dartType: target,
+      repeated: repeated,
+      wrapped: !repeated,
+    );
   }
   if ((type.name == 'TfArg' || type.name == 'Sensitive') &&
       type.args.length == 1) {
     final payload = type.args.single.nonNullable;
-    if (payload.name == 'List' && payload.args.length == 1) {
-      final element = payload.args.single;
-      if (principalTypes.containsKey(element.name) && element.args.isEmpty) {
-        return repeated
-            ? SlotShape.manual('list of principal lists `${type.render()}`')
-            : SlotShape(
-                kind: MigrateSlotKind.principal,
-                dartType: element.name,
-                repeated: true,
-              );
-      }
-      final target = _referenceTarget(element);
-      if (target != null) {
-        return repeated
-            ? SlotShape.manual('list of reference lists `${type.render()}`')
-            : SlotShape(
-                kind: MigrateSlotKind.reference,
-                dartType: target,
-                repeated: true,
-              );
-      }
-    }
     return _payload(payload, repeated: repeated);
-  }
-  if (type.name == 'EnumList' && type.args.length == 1 && !repeated) {
-    final element = type.args.single;
-    if (element.args.isEmpty && ctx.enumNames.contains(element.name)) {
-      return SlotShape(
-        kind: MigrateSlotKind.enumValue,
-        dartType: element.name,
-        repeated: true,
-      );
-    }
-    return SlotShape.manual('enum list of a non-enum `${type.render()}`');
   }
   if (type.name == 'List' && type.args.length == 1) {
     if (repeated) {
@@ -216,6 +189,7 @@ SlotShape withAttribute(SlotShape shape, String entry) {
     kind: MigrateSlotKind.reference,
     dartType: shape.dartType,
     repeated: shape.repeated,
+    wrapped: shape.wrapped,
     attribute: attribute,
   );
 }

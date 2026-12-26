@@ -40,8 +40,46 @@ properties:
               - "AWS"
               - "ThirdParty"
               - "Custom"
+      - api_name: before_entry
+        properties:
+          - api_name: condition
+            properties:
+              - api_name: result
+                enum_values:
+                  - "ROLLBACK"
+                  - "FAIL"
+                  - "RETRY"
+                  - "SKIP"
+              - api_name: rule
+                properties:
+                  - api_name: rule_type_id
+                    properties:
+                      - api_name: category
+                        enum_values:
+                          - "Rule"
+                      - api_name: owner
+                        enum_values:
+                          - "AWS"
       - api_name: on_failure
         properties:
+          - api_name: condition
+            properties:
+              - api_name: result
+                enum_values:
+                  - "ROLLBACK"
+                  - "FAIL"
+                  - "RETRY"
+                  - "SKIP"
+              - api_name: rule
+                properties:
+                  - api_name: rule_type_id
+                    properties:
+                      - api_name: category
+                        enum_values:
+                          - "Rule"
+                      - api_name: owner
+                        enum_values:
+                          - "AWS"
           - api_name: result
             enum_values:
               - "ROLLBACK"
@@ -54,3 +92,37 @@ properties:
                 enum_values:
                   - "FAILED_ACTIONS"
                   - "ALL_ACTIONS"
+      - api_name: on_success
+        properties:
+          - api_name: condition
+            properties:
+              - api_name: result
+                enum_values:
+                  - "ROLLBACK"
+                  - "FAIL"
+                  - "RETRY"
+                  - "SKIP"
+              - api_name: rule
+                properties:
+                  - api_name: rule_type_id
+                    properties:
+                      - api_name: category
+                        enum_values:
+                          - "Rule"
+                      - api_name: owner
+                        enum_values:
+                          - "AWS"
+  - api_name: trigger
+    properties:
+      - api_name: git_configuration
+        properties:
+          - api_name: pull_request
+            properties:
+              - api_name: events
+                enum_values:
+                  - "OPEN"
+                  - "UPDATED"
+                  - "CLOSED"
+      - api_name: provider_type
+        enum_values:
+          - "CodeStarSourceConnection"

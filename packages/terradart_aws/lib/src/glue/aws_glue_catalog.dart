@@ -73,21 +73,18 @@ final class GlueCatalogProperties {
 
   final TfArg<Map<String, String>>? customProperties;
 
-  final List<GlueCatalogDataLakeAccessProperties>? dataLakeAccessProperties;
+  final GlueCatalogDataLakeAccessProperties? dataLakeAccessProperties;
 
-  final List<GlueCatalogIcebergOptimizationProperties>?
-  icebergOptimizationProperties;
+  final GlueCatalogIcebergOptimizationProperties? icebergOptimizationProperties;
 
   @internal
   Map<String, Object?> encode() => {
     'custom_properties': ?customProperties?.toTfJson(),
     if (dataLakeAccessProperties != null)
-      'data_lake_access_properties': [
-        for (final e in dataLakeAccessProperties!) e.encode(),
-      ],
+      'data_lake_access_properties': [dataLakeAccessProperties!.encode()],
     if (icebergOptimizationProperties != null)
       'iceberg_optimization_properties': [
-        for (final e in icebergOptimizationProperties!) e.encode(),
+        icebergOptimizationProperties!.encode(),
       ],
   };
 }
@@ -159,13 +156,12 @@ final class GlueCatalogCreateDatabaseDefaultPermissions {
 
   final TfArg<List<String>>? permissions;
 
-  final List<GlueCatalogPrincipal>? principal;
+  final GlueCatalogPrincipal? principal;
 
   @internal
   Map<String, Object?> encode() => {
     'permissions': ?permissions?.toTfJson(),
-    if (principal != null)
-      'principal': [for (final e in principal!) e.encode()],
+    if (principal != null) 'principal': [principal!.encode()],
   };
 }
 
@@ -195,13 +191,12 @@ final class GlueCatalogCreateTableDefaultPermissions {
 
   final TfArg<List<String>>? permissions;
 
-  final List<GlueCatalogPrincipal>? principal;
+  final GlueCatalogPrincipal? principal;
 
   @internal
   Map<String, Object?> encode() => {
     'permissions': ?permissions?.toTfJson(),
-    if (principal != null)
-      'principal': [for (final e in principal!) e.encode()],
+    if (principal != null) 'principal': [principal!.encode()],
   };
 }
 
@@ -254,13 +249,13 @@ final class AwsGlueCatalog extends Resource {
     TfArg<Map<String, String>>? parameters,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<GlueCatalogProperties>? catalogProperties,
+    GlueCatalogProperties? catalogProperties,
     List<GlueCatalogCreateDatabaseDefaultPermissions>?
     createDatabaseDefaultPermissions,
     List<GlueCatalogCreateTableDefaultPermissions>?
     createTableDefaultPermissions,
-    List<GlueCatalogFederatedCatalog>? federatedCatalog,
-    List<GlueCatalogTargetRedshiftCatalog>? targetRedshiftCatalog,
+    GlueCatalogFederatedCatalog? federatedCatalog,
+    GlueCatalogTargetRedshiftCatalog? targetRedshiftCatalog,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -278,9 +273,7 @@ final class AwsGlueCatalog extends Resource {
            'region': ?region,
            'tags': ?tags,
            if (catalogProperties != null)
-             'catalog_properties': TfArg.literal([
-               for (final e in catalogProperties) e.encode(),
-             ]),
+             'catalog_properties': TfArg.literal([catalogProperties.encode()]),
            if (createDatabaseDefaultPermissions != null)
              'create_database_default_permissions': TfArg.literal([
                for (final e in createDatabaseDefaultPermissions) e.encode(),
@@ -290,12 +283,10 @@ final class AwsGlueCatalog extends Resource {
                for (final e in createTableDefaultPermissions) e.encode(),
              ]),
            if (federatedCatalog != null)
-             'federated_catalog': TfArg.literal([
-               for (final e in federatedCatalog) e.encode(),
-             ]),
+             'federated_catalog': TfArg.literal([federatedCatalog.encode()]),
            if (targetRedshiftCatalog != null)
              'target_redshift_catalog': TfArg.literal([
-               for (final e in targetRedshiftCatalog) e.encode(),
+               targetRedshiftCatalog.encode(),
              ]),
          },
        );

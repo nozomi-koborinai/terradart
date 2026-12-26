@@ -21,3 +21,10 @@ properties:
               - "S3_DATA"
               - "EKS_AUDIT"
               - "WAF"
+required_blocks:
+  - "source"
+  - "subscriber_identity"
+single_blocks:
+  - "source.aws_log_source_resource"
+  - "source.custom_log_source_resource"
+  - "subscriber_identity"

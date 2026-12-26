@@ -393,7 +393,7 @@ final class GkeHubFeatureMembershipPolicyController {
 final class GkeHubFeatureMembershipMonitoring {
   const GkeHubFeatureMembershipMonitoring({this.backends});
 
-  final EnumList<GkeHubFeatureMembershipBackends>? backends;
+  final List<GkeHubFeatureMembershipBackends>? backends;
 
   @internal
   Map<String, Object?> encode() => {'backends': ?backends?.toTfJson()};
@@ -407,6 +407,8 @@ extension type const GkeHubFeatureMembershipBackends._(TfArg<String> _)
   GkeHubFeatureMembershipBackends.expression(String template)
     : this._(TfArg.expression(template));
   const GkeHubFeatureMembershipBackends.arg(TfArg<String> arg) : this._(arg);
+  GkeHubFeatureMembershipBackends.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const prometheus = GkeHubFeatureMembershipBackends._(
     TfArgLiteral('PROMETHEUS'),

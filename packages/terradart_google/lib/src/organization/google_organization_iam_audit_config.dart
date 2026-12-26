@@ -17,13 +17,13 @@ final class OrganizationIamAuditConfigAuditLogConfig {
     required this.logType,
   });
 
-  final TfArg<List<IamPrincipal>>? exemptedMembers;
+  final List<IamPrincipal>? exemptedMembers;
 
   final OrganizationIamAuditConfigLogType logType;
 
   @internal
   Map<String, Object?> encode() => {
-    'exempted_members': ?exemptedMembers?.toTfJson(),
+    'exempted_members': ?exemptedMembers?.encode().toTfJson(),
     'log_type': logType.toTfJson(),
   };
 }

@@ -15,16 +15,13 @@ const Set<String> _awsDataexchangeEventActionSensitive = <String>{};
 /// `aws_dataexchange_event_action` (derived from provider schema).
 @immutable
 final class DataexchangeEventAction {
-  const DataexchangeEventAction({this.exportRevisionToS3});
+  const DataexchangeEventAction({required this.exportRevisionToS3});
 
-  final List<DataexchangeEventActionExportRevisionToS3>? exportRevisionToS3;
+  final DataexchangeEventActionExportRevisionToS3 exportRevisionToS3;
 
   @internal
   Map<String, Object?> encode() => {
-    if (exportRevisionToS3 != null)
-      'export_revision_to_s3': [
-        for (final e in exportRevisionToS3!) e.encode(),
-      ],
+    'export_revision_to_s3': [exportRevisionToS3.encode()],
   };
 }
 
@@ -34,21 +31,17 @@ final class DataexchangeEventAction {
 final class DataexchangeEventActionExportRevisionToS3 {
   const DataexchangeEventActionExportRevisionToS3({
     this.encryption,
-    this.revisionDestination,
+    required this.revisionDestination,
   });
 
-  final List<DataexchangeEventActionEncryption>? encryption;
+  final DataexchangeEventActionEncryption? encryption;
 
-  final List<DataexchangeEventActionRevisionDestination>? revisionDestination;
+  final DataexchangeEventActionRevisionDestination revisionDestination;
 
   @internal
   Map<String, Object?> encode() => {
-    if (encryption != null)
-      'encryption': [for (final e in encryption!) e.encode()],
-    if (revisionDestination != null)
-      'revision_destination': [
-        for (final e in revisionDestination!) e.encode(),
-      ],
+    if (encryption != null) 'encryption': [encryption!.encode()],
+    'revision_destination': [revisionDestination.encode()],
   };
 }
 
@@ -108,14 +101,13 @@ final class DataexchangeEventActionRevisionDestination {
 /// `aws_dataexchange_event_action` (derived from provider schema).
 @immutable
 final class DataexchangeEventActionEvent {
-  const DataexchangeEventActionEvent({this.revisionPublished});
+  const DataexchangeEventActionEvent({required this.revisionPublished});
 
-  final List<DataexchangeEventActionRevisionPublished>? revisionPublished;
+  final DataexchangeEventActionRevisionPublished revisionPublished;
 
   @internal
   Map<String, Object?> encode() => {
-    if (revisionPublished != null)
-      'revision_published': [for (final e in revisionPublished!) e.encode()],
+    'revision_published': [revisionPublished.encode()],
   };
 }
 
@@ -138,8 +130,8 @@ final class AwsDataexchangeEventAction extends Resource {
   AwsDataexchangeEventAction(
     super.localName, {
     TfArg<String>? region,
-    List<DataexchangeEventAction>? action,
-    List<DataexchangeEventActionEvent>? event,
+    required DataexchangeEventAction action,
+    required DataexchangeEventActionEvent event,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -148,10 +140,8 @@ final class AwsDataexchangeEventAction extends Resource {
          terraformType: tfType,
          argMap: {
            'region': ?region,
-           if (action != null)
-             'action': TfArg.literal([for (final e in action) e.encode()]),
-           if (event != null)
-             'event': TfArg.literal([for (final e in event) e.encode()]),
+           'action': TfArg.literal([action.encode()]),
+           'event': TfArg.literal([event.encode()]),
          },
        );
 

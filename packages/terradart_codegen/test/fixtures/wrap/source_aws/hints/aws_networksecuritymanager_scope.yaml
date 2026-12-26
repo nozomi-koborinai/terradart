@@ -131,3 +131,40 @@ properties:
   - api_name: specialized_scope_type
     enum_values:
       - "IGW_FIREWALL_SUBNET_CONNECTIVITY_OVERRIDE"
+exactly_one_of_groups:
+  - ["scope_configuration.account_filter.exclude", "scope_configuration.account_filter.include", "scope_configuration.account_filter.include_all"]
+  - ["scope_configuration.resource_scope.exclude", "scope_configuration.resource_scope.include", "scope_configuration.resource_scope.include_all"]
+  - ["scope_configuration.resource_scope.exclude.expression.and", "scope_configuration.resource_scope.exclude.expression.criteria", "scope_configuration.resource_scope.exclude.expression.not", "scope_configuration.resource_scope.exclude.expression.or"]
+  - ["scope_configuration.resource_scope.exclude.expression.and.alb_config", "scope_configuration.resource_scope.exclude.expression.and.tags"]
+  - ["scope_configuration.resource_scope.exclude.expression.criteria.alb_config", "scope_configuration.resource_scope.exclude.expression.criteria.tags"]
+  - ["scope_configuration.resource_scope.exclude.expression.not.alb_config", "scope_configuration.resource_scope.exclude.expression.not.tags"]
+  - ["scope_configuration.resource_scope.exclude.expression.or.alb_config", "scope_configuration.resource_scope.exclude.expression.or.tags"]
+  - ["scope_configuration.resource_scope.include.expression.and", "scope_configuration.resource_scope.include.expression.criteria", "scope_configuration.resource_scope.include.expression.not", "scope_configuration.resource_scope.include.expression.or"]
+  - ["scope_configuration.resource_scope.include.expression.and.alb_config", "scope_configuration.resource_scope.include.expression.and.tags"]
+  - ["scope_configuration.resource_scope.include.expression.criteria.alb_config", "scope_configuration.resource_scope.include.expression.criteria.tags"]
+  - ["scope_configuration.resource_scope.include.expression.not.alb_config", "scope_configuration.resource_scope.include.expression.not.tags"]
+  - ["scope_configuration.resource_scope.include.expression.or.alb_config", "scope_configuration.resource_scope.include.expression.or.tags"]
+required_blocks:
+  - "scope_configuration"
+  - "scope_configuration.resource_scope"
+single_blocks:
+  - "scope_configuration"
+  - "scope_configuration.account_filter"
+  - "scope_configuration.account_filter.exclude"
+  - "scope_configuration.account_filter.include"
+  - "scope_configuration.resource_scope.exclude"
+  - "scope_configuration.resource_scope.exclude.expression"
+  - "scope_configuration.resource_scope.exclude.expression.and.alb_config"
+  - "scope_configuration.resource_scope.exclude.expression.criteria"
+  - "scope_configuration.resource_scope.exclude.expression.criteria.alb_config"
+  - "scope_configuration.resource_scope.exclude.expression.not"
+  - "scope_configuration.resource_scope.exclude.expression.not.alb_config"
+  - "scope_configuration.resource_scope.exclude.expression.or.alb_config"
+  - "scope_configuration.resource_scope.include"
+  - "scope_configuration.resource_scope.include.expression"
+  - "scope_configuration.resource_scope.include.expression.and.alb_config"
+  - "scope_configuration.resource_scope.include.expression.criteria"
+  - "scope_configuration.resource_scope.include.expression.criteria.alb_config"
+  - "scope_configuration.resource_scope.include.expression.not"
+  - "scope_configuration.resource_scope.include.expression.not.alb_config"
+  - "scope_configuration.resource_scope.include.expression.or.alb_config"

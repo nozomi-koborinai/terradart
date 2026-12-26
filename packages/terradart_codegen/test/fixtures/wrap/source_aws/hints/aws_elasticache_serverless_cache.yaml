@@ -19,3 +19,6 @@ properties:
       - "ipv4"
       - "ipv6"
       - "dual_stack"
+single_blocks:
+  - "cache_usage_limits"
+  - "cache_usage_limits.data_storage"

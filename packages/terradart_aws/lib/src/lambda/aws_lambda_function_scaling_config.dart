@@ -35,7 +35,7 @@ final class AwsLambdaFunctionScalingConfig extends Resource {
     required RefTo<AwsLambdaFunction> functionName,
     required TfArg<String> qualifier,
     TfArg<String>? region,
-    List<LambdaFunctionScalingConfig>? functionScalingConfig,
+    required LambdaFunctionScalingConfig functionScalingConfig,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -46,10 +46,9 @@ final class AwsLambdaFunctionScalingConfig extends Resource {
            'function_name': functionName.encodeAs('function_name'),
            'qualifier': qualifier,
            'region': ?region,
-           if (functionScalingConfig != null)
-             'function_scaling_config': TfArg.literal([
-               for (final e in functionScalingConfig) e.encode(),
-             ]),
+           'function_scaling_config': TfArg.literal([
+             functionScalingConfig.encode(),
+           ]),
          },
        );
 

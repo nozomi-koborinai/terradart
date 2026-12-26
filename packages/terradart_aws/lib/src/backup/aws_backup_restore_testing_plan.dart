@@ -24,7 +24,7 @@ final class BackupRestoreTestingPlanRecoveryPointSelection {
 
   final TfArg<List<String>> includeVaults;
 
-  final EnumList<BackupRestoreTestingPlanRecoveryPointTypes> recoveryPointTypes;
+  final List<BackupRestoreTestingPlanRecoveryPointTypes> recoveryPointTypes;
 
   final TfArg<num>? selectionWindowDays;
 
@@ -71,6 +71,8 @@ extension type const BackupRestoreTestingPlanRecoveryPointTypes._(
     : this._(TfArg.expression(template));
   const BackupRestoreTestingPlanRecoveryPointTypes.arg(TfArg<String> arg)
     : this._(arg);
+  BackupRestoreTestingPlanRecoveryPointTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const continuous = BackupRestoreTestingPlanRecoveryPointTypes._(
     TfArgLiteral('CONTINUOUS'),
@@ -95,7 +97,7 @@ final class AwsBackupRestoreTestingPlan extends Resource {
     TfArg<String>? scheduleExpressionTimezone,
     TfArg<num>? startWindowHours,
     TfArg<Map<String, String>>? tags,
-    List<BackupRestoreTestingPlanRecoveryPointSelection>?
+    required BackupRestoreTestingPlanRecoveryPointSelection
     recoveryPointSelection,
     super.lifecycle,
     super.dependsOn,
@@ -110,10 +112,9 @@ final class AwsBackupRestoreTestingPlan extends Resource {
            'schedule_expression_timezone': ?scheduleExpressionTimezone,
            'start_window_hours': ?startWindowHours,
            'tags': ?tags,
-           if (recoveryPointSelection != null)
-             'recovery_point_selection': TfArg.literal([
-               for (final e in recoveryPointSelection) e.encode(),
-             ]),
+           'recovery_point_selection': TfArg.literal([
+             recoveryPointSelection.encode(),
+           ]),
          },
        );
 

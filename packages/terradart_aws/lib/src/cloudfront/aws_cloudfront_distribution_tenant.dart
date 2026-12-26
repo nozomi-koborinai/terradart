@@ -23,19 +23,17 @@ final class CloudfrontDistributionTenantCustomizations {
     this.webAcl,
   });
 
-  final List<CloudfrontDistributionTenantCertificate>? certificate;
+  final CloudfrontDistributionTenantCertificate? certificate;
 
-  final List<CloudfrontDistributionTenantGeoRestriction>? geoRestriction;
+  final CloudfrontDistributionTenantGeoRestriction? geoRestriction;
 
-  final List<CloudfrontDistributionTenantWebAcl>? webAcl;
+  final CloudfrontDistributionTenantWebAcl? webAcl;
 
   @internal
   Map<String, Object?> encode() => {
-    if (certificate != null)
-      'certificate': [for (final e in certificate!) e.encode()],
-    if (geoRestriction != null)
-      'geo_restriction': [for (final e in geoRestriction!) e.encode()],
-    if (webAcl != null) 'web_acl': [for (final e in webAcl!) e.encode()],
+    if (certificate != null) 'certificate': [certificate!.encode()],
+    if (geoRestriction != null) 'geo_restriction': [geoRestriction!.encode()],
+    if (webAcl != null) 'web_acl': [webAcl!.encode()],
   };
 }
 
@@ -262,9 +260,9 @@ final class AwsCloudfrontDistributionTenant extends Resource {
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
     TfArg<bool>? waitForDeployment,
-    List<CloudfrontDistributionTenantCustomizations>? customizations,
+    CloudfrontDistributionTenantCustomizations? customizations,
     List<CloudfrontDistributionTenantDomain>? domain,
-    List<CloudfrontDistributionTenantManagedCertificateRequest>?
+    CloudfrontDistributionTenantManagedCertificateRequest?
     managedCertificateRequest,
     List<CloudfrontDistributionTenantParameter>? parameter,
     super.lifecycle,
@@ -281,14 +279,12 @@ final class AwsCloudfrontDistributionTenant extends Resource {
            'tags': ?tags,
            'wait_for_deployment': ?waitForDeployment,
            if (customizations != null)
-             'customizations': TfArg.literal([
-               for (final e in customizations) e.encode(),
-             ]),
+             'customizations': TfArg.literal([customizations.encode()]),
            if (domain != null)
              'domain': TfArg.literal([for (final e in domain) e.encode()]),
            if (managedCertificateRequest != null)
              'managed_certificate_request': TfArg.literal([
-               for (final e in managedCertificateRequest) e.encode(),
+               managedCertificateRequest.encode(),
              ]),
            if (parameter != null)
              'parameter': TfArg.literal([

@@ -406,3 +406,17 @@ properties:
     enum_values:
       - "ENABLED"
       - "DISABLED"
+required_blocks:
+  - "actions"
+  - "criteria"
+single_blocks:
+  - "actions.finding_fields_update"
+  - "actions.finding_fields_update.note"
+  - "actions.finding_fields_update.severity"
+  - "actions.finding_fields_update.workflow"
+  - "criteria"
+  - "criteria.created_at.date_range"
+  - "criteria.first_observed_at.date_range"
+  - "criteria.last_observed_at.date_range"
+  - "criteria.note_updated_at.date_range"
+  - "criteria.updated_at.date_range"

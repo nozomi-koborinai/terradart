@@ -46,7 +46,7 @@ final class GoogleBigqueryTableIamBinding extends Resource {
     TfArg<String>? datasetId,
     required RefTo<GoogleBigqueryTable> table,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     BigqueryTableIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -59,7 +59,7 @@ final class GoogleBigqueryTableIamBinding extends Resource {
            'dataset_id': ?(datasetId ?? table.alsoAs('dataset_id')),
            'table_id': table.encodeAs('table_id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?(project ?? table.alsoAs('project')),

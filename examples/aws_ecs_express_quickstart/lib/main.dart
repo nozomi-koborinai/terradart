@@ -109,20 +109,18 @@ final class AwsEcsExpressStack extends Stack {
         cpu: .literal('256'),
         memory: .literal('512'),
         healthCheckPath: .literal('/'),
-        primaryContainer: [
-          EcsExpressGatewayServicePrimaryContainer(
-            image: TfArg.expression(
-              '${repo.repositoryUrl.interpolation}:$imageTag',
-            ),
-            containerPort: .literal(_port),
-            environment: [
-              .new(name: .literal('PORT'), value: .literal('$_port')),
-            ],
-            awsLogsConfiguration: .literal([
-              {'log_group': logs.name, 'log_stream_prefix': 'server'},
-            ]),
+        primaryContainer: EcsExpressGatewayServicePrimaryContainer(
+          image: TfArg.expression(
+            '${repo.repositoryUrl.interpolation}:$imageTag',
           ),
-        ],
+          containerPort: .literal(_port),
+          environment: [
+            .new(name: .literal('PORT'), value: .literal('$_port')),
+          ],
+          awsLogsConfiguration: .literal([
+            {'log_group': logs.name, 'log_stream_prefix': 'server'},
+          ]),
+        ),
         dependsOn: [execution.attachment, infrastructure.attachment],
       ),
     );

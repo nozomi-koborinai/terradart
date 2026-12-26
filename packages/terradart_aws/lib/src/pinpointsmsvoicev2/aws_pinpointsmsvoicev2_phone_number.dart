@@ -43,6 +43,8 @@ extension type const Pinpointsmsvoicev2PhoneNumberCapabilities._(
     : this._(TfArg.expression(template));
   const Pinpointsmsvoicev2PhoneNumberCapabilities.arg(TfArg<String> arg)
     : this._(arg);
+  Pinpointsmsvoicev2PhoneNumberCapabilities.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const sms = Pinpointsmsvoicev2PhoneNumberCapabilities._(
     TfArgLiteral('SMS'),
@@ -103,8 +105,7 @@ final class AwsPinpointsmsvoicev2PhoneNumber extends Resource {
     TfArg<bool>? forceDisassociate,
     required TfArg<String> isoCountryCode,
     required Pinpointsmsvoicev2PhoneNumberMessageType messageType,
-    required EnumList<Pinpointsmsvoicev2PhoneNumberCapabilities>
-    numberCapabilities,
+    required List<Pinpointsmsvoicev2PhoneNumberCapabilities> numberCapabilities,
     required Pinpointsmsvoicev2PhoneNumberType numberType,
     RefTo<AwsPinpointsmsvoicev2OptOutList>? optOutListName,
     TfArg<String>? region,
@@ -126,7 +127,7 @@ final class AwsPinpointsmsvoicev2PhoneNumber extends Resource {
            'force_disassociate': ?forceDisassociate,
            'iso_country_code': isoCountryCode,
            'message_type': messageType,
-           'number_capabilities': numberCapabilities,
+           'number_capabilities': numberCapabilities.encode(),
            'number_type': numberType,
            'opt_out_list_name': ?optOutListName?.encodeAs('name'),
            'region': ?region,

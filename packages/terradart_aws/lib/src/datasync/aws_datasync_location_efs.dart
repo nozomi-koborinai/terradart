@@ -43,7 +43,7 @@ final class DatasyncLocationEfsEc2Config {
     required this.subnetArn,
   });
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupArns;
+  final List<RefTo<AwsSecurityGroup>> securityGroupArns;
 
   final RefTo<AwsSubnet> subnetArn;
 

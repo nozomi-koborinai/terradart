@@ -181,7 +181,7 @@ final class BackupPolicyFileShareRetentionMonthly {
 
   final TfArg<List<String>>? weekdays;
 
-  final EnumList<BackupPolicyFileShareWeeks>? weeks;
+  final List<BackupPolicyFileShareWeeks>? weeks;
 
   @internal
   Map<String, Object?> encode() => {
@@ -201,6 +201,8 @@ extension type const BackupPolicyFileShareWeeks._(TfArg<String> _)
   BackupPolicyFileShareWeeks.expression(String template)
     : this._(TfArg.expression(template));
   const BackupPolicyFileShareWeeks.arg(TfArg<String> arg) : this._(arg);
+  BackupPolicyFileShareWeeks.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const first = BackupPolicyFileShareWeeks._(TfArgLiteral('First'));
   static const second = BackupPolicyFileShareWeeks._(TfArgLiteral('Second'));
@@ -260,7 +262,7 @@ final class BackupPolicyFileShareRetentionYearly {
 
   final TfArg<List<String>>? weekdays;
 
-  final EnumList<BackupPolicyFileShareWeeks>? weeks;
+  final List<BackupPolicyFileShareWeeks>? weeks;
 
   @internal
   Map<String, Object?> encode() => {

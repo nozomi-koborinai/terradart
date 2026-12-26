@@ -7,3 +7,9 @@ properties:
     enum_values:
       - "oauth2"
       - "apiKey"
+required_blocks:
+  - "credential"
+  - "tenant"
+single_blocks:
+  - "credential"
+  - "credential.oauth2_credential"

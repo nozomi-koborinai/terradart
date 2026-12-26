@@ -31,7 +31,7 @@ final class SagemakerLabelingJobHumanTaskConfig {
     required this.workteamArn,
     this.annotationConsolidationConfig,
     this.publicWorkforceTaskPrice,
-    this.uiConfig,
+    required this.uiConfig,
   });
 
   final TfArg<num>? maxConcurrentTaskCount;
@@ -52,13 +52,12 @@ final class SagemakerLabelingJobHumanTaskConfig {
 
   final RefTo<AwsSagemakerWorkteam> workteamArn;
 
-  final List<SagemakerLabelingJobAnnotationConsolidationConfig>?
+  final SagemakerLabelingJobAnnotationConsolidationConfig?
   annotationConsolidationConfig;
 
-  final List<SagemakerLabelingJobPublicWorkforceTaskPrice>?
-  publicWorkforceTaskPrice;
+  final SagemakerLabelingJobPublicWorkforceTaskPrice? publicWorkforceTaskPrice;
 
-  final List<SagemakerLabelingJobUiConfig>? uiConfig;
+  final SagemakerLabelingJobUiConfig uiConfig;
 
   @internal
   Map<String, Object?> encode() => {
@@ -75,13 +74,11 @@ final class SagemakerLabelingJobHumanTaskConfig {
     'workteam_arn': workteamArn.encodeAs('arn').toTfJson(),
     if (annotationConsolidationConfig != null)
       'annotation_consolidation_config': [
-        for (final e in annotationConsolidationConfig!) e.encode(),
+        annotationConsolidationConfig!.encode(),
       ],
     if (publicWorkforceTaskPrice != null)
-      'public_workforce_task_price': [
-        for (final e in publicWorkforceTaskPrice!) e.encode(),
-      ],
-    if (uiConfig != null) 'ui_config': [for (final e in uiConfig!) e.encode()],
+      'public_workforce_task_price': [publicWorkforceTaskPrice!.encode()],
+    'ui_config': [uiConfig.encode()],
   };
 }
 
@@ -108,12 +105,11 @@ final class SagemakerLabelingJobAnnotationConsolidationConfig {
 final class SagemakerLabelingJobPublicWorkforceTaskPrice {
   const SagemakerLabelingJobPublicWorkforceTaskPrice({this.amountInUsd});
 
-  final List<SagemakerLabelingJobAmountInUsd>? amountInUsd;
+  final SagemakerLabelingJobAmountInUsd? amountInUsd;
 
   @internal
   Map<String, Object?> encode() => {
-    if (amountInUsd != null)
-      'amount_in_usd': [for (final e in amountInUsd!) e.encode()],
+    if (amountInUsd != null) 'amount_in_usd': [amountInUsd!.encode()],
   };
 }
 
@@ -165,18 +161,19 @@ final class SagemakerLabelingJobUiConfig {
 /// `aws_sagemaker_labeling_job` (derived from provider schema).
 @immutable
 final class SagemakerLabelingJobInputConfig {
-  const SagemakerLabelingJobInputConfig({this.dataAttributes, this.dataSource});
+  const SagemakerLabelingJobInputConfig({
+    this.dataAttributes,
+    required this.dataSource,
+  });
 
-  final List<SagemakerLabelingJobDataAttributes>? dataAttributes;
+  final SagemakerLabelingJobDataAttributes? dataAttributes;
 
-  final List<SagemakerLabelingJobDataSource>? dataSource;
+  final SagemakerLabelingJobDataSource dataSource;
 
   @internal
   Map<String, Object?> encode() => {
-    if (dataAttributes != null)
-      'data_attributes': [for (final e in dataAttributes!) e.encode()],
-    if (dataSource != null)
-      'data_source': [for (final e in dataSource!) e.encode()],
+    if (dataAttributes != null) 'data_attributes': [dataAttributes!.encode()],
+    'data_source': [dataSource.encode()],
   };
 }
 
@@ -186,7 +183,7 @@ final class SagemakerLabelingJobInputConfig {
 final class SagemakerLabelingJobDataAttributes {
   const SagemakerLabelingJobDataAttributes({this.contentClassifiers});
 
-  final EnumList<SagemakerLabelingJobContentClassifiers>? contentClassifiers;
+  final List<SagemakerLabelingJobContentClassifiers>? contentClassifiers;
 
   @internal
   Map<String, Object?> encode() => {
@@ -203,6 +200,8 @@ extension type const SagemakerLabelingJobContentClassifiers._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const SagemakerLabelingJobContentClassifiers.arg(TfArg<String> arg)
     : this._(arg);
+  SagemakerLabelingJobContentClassifiers.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const freeOfPersonallyIdentifiableInformation =
       SagemakerLabelingJobContentClassifiers._(
@@ -224,16 +223,14 @@ extension type const SagemakerLabelingJobContentClassifiers._(TfArg<String> _)
 final class SagemakerLabelingJobDataSource {
   const SagemakerLabelingJobDataSource({this.s3DataSource, this.snsDataSource});
 
-  final List<SagemakerLabelingJobS3DataSource>? s3DataSource;
+  final SagemakerLabelingJobS3DataSource? s3DataSource;
 
-  final List<SagemakerLabelingJobSnsDataSource>? snsDataSource;
+  final SagemakerLabelingJobSnsDataSource? snsDataSource;
 
   @internal
   Map<String, Object?> encode() => {
-    if (s3DataSource != null)
-      's3_data_source': [for (final e in s3DataSource!) e.encode()],
-    if (snsDataSource != null)
-      'sns_data_source': [for (final e in snsDataSource!) e.encode()],
+    if (s3DataSource != null) 's3_data_source': [s3DataSource!.encode()],
+    if (snsDataSource != null) 'sns_data_source': [snsDataSource!.encode()],
   };
 }
 
@@ -279,7 +276,7 @@ final class SagemakerLabelingJobAlgorithmsConfig {
 
   final TfArg<String> labelingJobAlgorithmSpecificationArn;
 
-  final List<SagemakerLabelingJobResourceConfig>? labelingJobResourceConfig;
+  final SagemakerLabelingJobResourceConfig? labelingJobResourceConfig;
 
   @internal
   Map<String, Object?> encode() => {
@@ -288,9 +285,7 @@ final class SagemakerLabelingJobAlgorithmsConfig {
     'labeling_job_algorithm_specification_arn':
         labelingJobAlgorithmSpecificationArn.toTfJson(),
     if (labelingJobResourceConfig != null)
-      'labeling_job_resource_config': [
-        for (final e in labelingJobResourceConfig!) e.encode(),
-      ],
+      'labeling_job_resource_config': [labelingJobResourceConfig!.encode()],
   };
 }
 
@@ -305,13 +300,12 @@ final class SagemakerLabelingJobResourceConfig {
 
   final TfArg<String>? volumeKmsKeyId;
 
-  final List<SagemakerLabelingJobVpcConfig>? vpcConfig;
+  final SagemakerLabelingJobVpcConfig? vpcConfig;
 
   @internal
   Map<String, Object?> encode() => {
     'volume_kms_key_id': ?volumeKmsKeyId?.toTfJson(),
-    if (vpcConfig != null)
-      'vpc_config': [for (final e in vpcConfig!) e.encode()],
+    if (vpcConfig != null) 'vpc_config': [vpcConfig!.encode()],
   };
 }
 
@@ -324,9 +318,9 @@ final class SagemakerLabelingJobVpcConfig {
     required this.subnets,
   });
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>> securityGroupIds;
+  final List<RefTo<AwsSecurityGroup>> securityGroupIds;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnets;
+  final List<RefTo<AwsSubnet>> subnets;
 
   @internal
   Map<String, Object?> encode() => {
@@ -370,10 +364,10 @@ final class AwsSagemakerLabelingJob extends Resource {
     required RefTo<AwsIamRole> roleArn,
     TfArg<List<Map<String, Object?>>>? stoppingConditions,
     TfArg<Map<String, String>>? tags,
-    List<SagemakerLabelingJobHumanTaskConfig>? humanTaskConfig,
-    List<SagemakerLabelingJobInputConfig>? inputConfig,
-    List<SagemakerLabelingJobAlgorithmsConfig>? labelingJobAlgorithmsConfig,
-    List<SagemakerLabelingJobOutputConfig>? outputConfig,
+    required SagemakerLabelingJobHumanTaskConfig humanTaskConfig,
+    required SagemakerLabelingJobInputConfig inputConfig,
+    SagemakerLabelingJobAlgorithmsConfig? labelingJobAlgorithmsConfig,
+    required SagemakerLabelingJobOutputConfig outputConfig,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -388,22 +382,13 @@ final class AwsSagemakerLabelingJob extends Resource {
            'role_arn': roleArn.encodeAs('arn'),
            'stopping_conditions': ?stoppingConditions,
            'tags': ?tags,
-           if (humanTaskConfig != null)
-             'human_task_config': TfArg.literal([
-               for (final e in humanTaskConfig) e.encode(),
-             ]),
-           if (inputConfig != null)
-             'input_config': TfArg.literal([
-               for (final e in inputConfig) e.encode(),
-             ]),
+           'human_task_config': TfArg.literal([humanTaskConfig.encode()]),
+           'input_config': TfArg.literal([inputConfig.encode()]),
            if (labelingJobAlgorithmsConfig != null)
              'labeling_job_algorithms_config': TfArg.literal([
-               for (final e in labelingJobAlgorithmsConfig) e.encode(),
+               labelingJobAlgorithmsConfig.encode(),
              ]),
-           if (outputConfig != null)
-             'output_config': TfArg.literal([
-               for (final e in outputConfig) e.encode(),
-             ]),
+           'output_config': TfArg.literal([outputConfig.encode()]),
          },
        );
 

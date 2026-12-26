@@ -201,6 +201,7 @@ export 'src/wafv2/aws_wafv2_web_acl_rule.dart'
         Wafv2WebAclRuleManagedRuleGroupStatementRuleActionOverride,
         Wafv2WebAclRuleNamed,
         Wafv2WebAclRuleNotStatement,
+        Wafv2WebAclRuleNotStatementNotStatement,
         Wafv2WebAclRuleNotStatementStatement,
         Wafv2WebAclRuleOrStatement,
         Wafv2WebAclRuleOrStatementStatement,

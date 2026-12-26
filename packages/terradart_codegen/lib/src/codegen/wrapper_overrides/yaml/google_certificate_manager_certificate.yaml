@@ -54,7 +54,7 @@ curatedDoc: |-
   ///   provisioning: .managed(
   ///     .new(
   ///       domains: .literal(['app.example.com']),
-  ///       dnsAuthorizations: .literal([dnsAuth.ref]),
+  ///       dnsAuthorizations: [dnsAuth.ref],
   ///     ),
   ///   ),
   /// );

@@ -23,6 +23,8 @@ extension type const DialogflowCxSecuritySettingsPurgeDataTypes._(
     : this._(TfArg.expression(template));
   const DialogflowCxSecuritySettingsPurgeDataTypes.arg(TfArg<String> arg)
     : this._(arg);
+  DialogflowCxSecuritySettingsPurgeDataTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const dialogflowHistory = DialogflowCxSecuritySettingsPurgeDataTypes._(
     TfArgLiteral('DIALOGFLOW_HISTORY'),
@@ -280,7 +282,7 @@ final class GoogleDialogflowCxSecuritySettings extends Resource {
     RefTo<GoogleDataLossPreventionInspectTemplate>? inspectTemplate,
     RefTo<GoogleDataLossPreventionDeidentifyTemplate>? deidentifyTemplate,
     DialogflowCxSecuritySettingsRetention? retention,
-    EnumList<DialogflowCxSecuritySettingsPurgeDataTypes>? purgeDataTypes,
+    List<DialogflowCxSecuritySettingsPurgeDataTypes>? purgeDataTypes,
     DialogflowCxSecuritySettingsAudioExportSettings? audioExportSettings,
     DialogflowCxSecuritySettingsInsightsExportSettings? insightsExportSettings,
     TfArg<String>? deletionPolicy,
@@ -299,7 +301,7 @@ final class GoogleDialogflowCxSecuritySettings extends Resource {
            'inspect_template': ?inspectTemplate?.encodeAs('id'),
            'deidentify_template': ?deidentifyTemplate?.encodeAs('id'),
            ...?retention?.argMap,
-           'purge_data_types': ?purgeDataTypes,
+           'purge_data_types': ?purgeDataTypes?.encode(),
            if (audioExportSettings != null)
              'audio_export_settings': TfArg.literal(
                audioExportSettings.encode(),

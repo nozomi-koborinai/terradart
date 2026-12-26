@@ -897,7 +897,7 @@ final class AwsSagemakerNotebookInstance extends Resource {
     TfArg<String>? region,
     required RefTo<AwsIamRole> roleArn,
     SagemakerNotebookInstanceRootAccess? rootAccess,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups,
+    List<RefTo<AwsSecurityGroup>>? securityGroups,
     RefTo<AwsSubnet>? subnetId,
     TfArg<Map<String, String>>? tags,
     TfArg<num>? volumeSize,

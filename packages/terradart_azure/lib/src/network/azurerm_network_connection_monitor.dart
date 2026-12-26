@@ -494,8 +494,7 @@ final class AzurermNetworkConnectionMonitor extends Resource {
     required TfArg<String> name,
     required RefTo<AzurermNetworkWatcher> networkWatcherId,
     TfArg<String>? notes,
-    TfArg<List<RefTo<AzurermLogAnalyticsWorkspace>>>?
-    outputWorkspaceResourceIds,
+    List<RefTo<AzurermLogAnalyticsWorkspace>>? outputWorkspaceResourceIds,
     TfArg<Map<String, String>>? tags,
     required List<NetworkConnectionMonitorEndpoint> endpoint,
     required List<NetworkConnectionMonitorTestConfiguration> testConfiguration,

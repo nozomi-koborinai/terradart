@@ -47,7 +47,7 @@ final class GooglePrivatecaCertificateTemplateIamBinding extends Resource {
     required RefTo<GooglePrivatecaCertificateTemplate> certificateTemplate,
     TfArg<String>? location,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     PrivatecaCertificateTemplateIamBindingCondition? condition,
     super.lifecycle,
@@ -60,7 +60,7 @@ final class GooglePrivatecaCertificateTemplateIamBinding extends Resource {
            'certificate_template': certificateTemplate.encodeAs('name'),
            'location': ?(location ?? certificateTemplate.alsoAs('location')),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? certificateTemplate.alsoAs('project')),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),

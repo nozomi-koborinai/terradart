@@ -926,7 +926,7 @@ final class KubernetesClusterNodeNetworkProfile {
     this.allowedHostPorts,
   });
 
-  final TfArg<List<RefTo<AzurermApplicationSecurityGroup>>>?
+  final List<RefTo<AzurermApplicationSecurityGroup>>?
   applicationSecurityGroupIds;
 
   final TfArg<Map<String, String>>? nodePublicIpTags;
@@ -1047,7 +1047,7 @@ final class KubernetesClusterHttpProxyConfig {
 final class KubernetesClusterIdentity {
   const KubernetesClusterIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final KubernetesClusterType type;
 
@@ -1604,7 +1604,7 @@ final class KubernetesClusterNetworkProfile {
 
   final TfArg<String>? dnsServiceIp;
 
-  final EnumList<KubernetesClusterIpVersions>? ipVersions;
+  final List<KubernetesClusterIpVersions>? ipVersions;
 
   final KubernetesClusterLoadBalancerSku? loadBalancerSku;
 
@@ -1663,6 +1663,8 @@ extension type const KubernetesClusterIpVersions._(TfArg<String> _)
   KubernetesClusterIpVersions.expression(String template)
     : this._(TfArg.expression(template));
   const KubernetesClusterIpVersions.arg(TfArg<String> arg) : this._(arg);
+  KubernetesClusterIpVersions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const ipv4 = KubernetesClusterIpVersions._(TfArgLiteral('IPv4'));
   static const ipv6 = KubernetesClusterIpVersions._(TfArgLiteral('IPv6'));
@@ -1867,9 +1869,9 @@ final class KubernetesClusterLoadBalancerProfile {
 
   final TfArg<num>? managedOutboundIpv6Count;
 
-  final TfArg<List<RefTo<AzurermPublicIp>>>? outboundIpAddressIds;
+  final List<RefTo<AzurermPublicIp>>? outboundIpAddressIds;
 
-  final TfArg<List<RefTo<AzurermPublicIpPrefix>>>? outboundIpPrefixIds;
+  final List<RefTo<AzurermPublicIpPrefix>>? outboundIpPrefixIds;
 
   final TfArg<num>? outboundPortsAllocated;
 
@@ -2175,7 +2177,7 @@ final class KubernetesClusterWebAppRouting {
 
   final KubernetesClusterDefaultNginxController? defaultNginxController;
 
-  final TfArg<List<RefTo<AzurermDnsZone>>> dnsZoneIds;
+  final List<RefTo<AzurermDnsZone>> dnsZoneIds;
 
   @internal
   Map<String, Object?> encode() => {

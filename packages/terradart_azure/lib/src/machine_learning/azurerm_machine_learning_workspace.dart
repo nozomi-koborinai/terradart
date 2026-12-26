@@ -138,7 +138,7 @@ final class MachineLearningWorkspaceIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final MachineLearningWorkspaceType type;
 

@@ -110,7 +110,7 @@ These stay hand-edited. The agreement test fails if the lane is missing from the
 
 Debt files such as `tool/type_name_length_debt.yaml` and `tool/example_debt.yaml` are shared. A new lane does not edit them until a generated name or a missing example trips a gate.
 
-Google-only checks stay Google-only. `tool/check_google_enum_gaps.dart` and `tool/check_google_mm_fingerprint.dart` exist because the GA lane hand-promotes enums and records Magic Modules paths. `tool/provider_hints_aws.dart` resolves aws-sdk-go-v2 enums, and `tool/provider_hints_framework_flat.dart` reads a plugin-framework provider that keeps its resources in `internal/provider/*_resource.go`. The hint extractor selects each by the shape of the provider tree, not by the lane name.
+Google-only checks stay Google-only. `tool/check_google_enum_gaps.dart` and `tool/check_google_mm_fingerprint.dart` exist because the GA lane hand-promotes enums and records Magic Modules paths. `tool/provider_hints_aws.dart` resolves aws-sdk-go-v2 enums, `tool/provider_hints_aws_blocks.dart` reads the limits that aws framework validators put on a block, and `tool/provider_hints_framework_flat.dart` reads a plugin-framework provider that keeps its resources in `internal/provider/*_resource.go`. The hint extractor selects each by the shape of the provider tree, not by the lane name.
 
 ## Review cadence
 

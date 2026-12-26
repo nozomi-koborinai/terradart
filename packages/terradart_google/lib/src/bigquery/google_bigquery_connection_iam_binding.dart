@@ -47,7 +47,7 @@ final class GoogleBigqueryConnectionIamBinding extends Resource {
     required RefTo<GoogleBigqueryConnection> connection,
     TfArg<String>? location,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     BigqueryConnectionIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -60,7 +60,7 @@ final class GoogleBigqueryConnectionIamBinding extends Resource {
            'connection_id': connection.encodeAs('connection_id'),
            'location': ?(location ?? connection.alsoAs('location')),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?(project ?? connection.alsoAs('project')),

@@ -108,7 +108,7 @@ final class AppConfigurationEncryption {
 final class AppConfigurationIdentity {
   const AppConfigurationIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final AppConfigurationType type;
 

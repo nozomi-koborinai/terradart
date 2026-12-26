@@ -413,7 +413,7 @@ final class AlloydbClusterWeeklySchedule {
     required this.startTimes,
   });
 
-  final EnumList<AlloydbClusterDaysOfWeek>? daysOfWeek;
+  final List<AlloydbClusterDaysOfWeek>? daysOfWeek;
 
   final List<AlloydbClusterStartTimes> startTimes;
 
@@ -431,6 +431,8 @@ extension type const AlloydbClusterDaysOfWeek._(TfArg<String> _)
   AlloydbClusterDaysOfWeek.expression(String template)
     : this._(TfArg.expression(template));
   const AlloydbClusterDaysOfWeek.arg(TfArg<String> arg) : this._(arg);
+  AlloydbClusterDaysOfWeek.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const monday = AlloydbClusterDaysOfWeek._(TfArgLiteral('MONDAY'));
   static const tuesday = AlloydbClusterDaysOfWeek._(TfArgLiteral('TUESDAY'));
@@ -796,7 +798,7 @@ final class AlloydbClusterSecondaryConfig {
 ///   'psa',
 ///   network: vpc.ref,
 ///   service: .literal('servicenetworking.googleapis.com'),
-///   reservedPeeringRanges: .literal([.literal('psa-range')]),
+///   reservedPeeringRanges: [.literal('psa-range')],
 /// ));
 /// GoogleAlloydbCluster(
 ///   'app',

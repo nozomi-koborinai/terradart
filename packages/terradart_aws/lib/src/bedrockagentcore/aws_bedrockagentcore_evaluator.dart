@@ -44,12 +44,12 @@ sealed class BedrockagentcoreEvaluatorConfig {
 
   /// Sets `code_based`.
   const factory BedrockagentcoreEvaluatorConfig.codeBased(
-    List<BedrockagentcoreEvaluatorCodeBased> codeBased,
+    BedrockagentcoreEvaluatorCodeBased codeBased,
   ) = BedrockagentcoreEvaluatorConfigCodeBased;
 
   /// Sets `llm_as_a_judge`.
   const factory BedrockagentcoreEvaluatorConfig.llmAsAJudge(
-    List<BedrockagentcoreEvaluatorLlmAsAJudge> llmAsAJudge,
+    BedrockagentcoreEvaluatorLlmAsAJudge llmAsAJudge,
   ) = BedrockagentcoreEvaluatorConfigLlmAsAJudge;
 
   /// The Terraform argument this choice sets.
@@ -65,7 +65,7 @@ final class BedrockagentcoreEvaluatorConfigCodeBased
     extends BedrockagentcoreEvaluatorConfig {
   const BedrockagentcoreEvaluatorConfigCodeBased(this.codeBased);
 
-  final List<BedrockagentcoreEvaluatorCodeBased> codeBased;
+  final BedrockagentcoreEvaluatorCodeBased codeBased;
 
   @internal
   @override
@@ -74,7 +74,7 @@ final class BedrockagentcoreEvaluatorConfigCodeBased
   @internal
   @override
   Map<String, Object?> encode() => {
-    'code_based': [for (final e in codeBased) e.encode()],
+    'code_based': [codeBased.encode()],
   };
 }
 
@@ -83,7 +83,7 @@ final class BedrockagentcoreEvaluatorConfigLlmAsAJudge
     extends BedrockagentcoreEvaluatorConfig {
   const BedrockagentcoreEvaluatorConfigLlmAsAJudge(this.llmAsAJudge);
 
-  final List<BedrockagentcoreEvaluatorLlmAsAJudge> llmAsAJudge;
+  final BedrockagentcoreEvaluatorLlmAsAJudge llmAsAJudge;
 
   @internal
   @override
@@ -92,7 +92,7 @@ final class BedrockagentcoreEvaluatorConfigLlmAsAJudge
   @internal
   @override
   Map<String, Object?> encode() => {
-    'llm_as_a_judge': [for (final e in llmAsAJudge) e.encode()],
+    'llm_as_a_judge': [llmAsAJudge.encode()],
   };
 }
 
@@ -102,12 +102,11 @@ final class BedrockagentcoreEvaluatorConfigLlmAsAJudge
 final class BedrockagentcoreEvaluatorCodeBased {
   const BedrockagentcoreEvaluatorCodeBased({this.lambdaConfig});
 
-  final List<BedrockagentcoreEvaluatorLambdaConfig>? lambdaConfig;
+  final BedrockagentcoreEvaluatorLambdaConfig? lambdaConfig;
 
   @internal
   Map<String, Object?> encode() => {
-    if (lambdaConfig != null)
-      'lambda_config': [for (final e in lambdaConfig!) e.encode()],
+    if (lambdaConfig != null) 'lambda_config': [lambdaConfig!.encode()],
   };
 }
 
@@ -137,23 +136,21 @@ final class BedrockagentcoreEvaluatorLambdaConfig {
 final class BedrockagentcoreEvaluatorLlmAsAJudge {
   const BedrockagentcoreEvaluatorLlmAsAJudge({
     required this.instructions,
-    this.modelConfig,
-    this.ratingScale,
+    required this.modelConfig,
+    required this.ratingScale,
   });
 
   final Sensitive<String> instructions;
 
-  final List<BedrockagentcoreEvaluatorModelConfig>? modelConfig;
+  final BedrockagentcoreEvaluatorModelConfig modelConfig;
 
-  final List<BedrockagentcoreEvaluatorRatingScale>? ratingScale;
+  final BedrockagentcoreEvaluatorRatingScale ratingScale;
 
   @internal
   Map<String, Object?> encode() => {
     'instructions': instructions.toTfJson(),
-    if (modelConfig != null)
-      'model_config': [for (final e in modelConfig!) e.encode()],
-    if (ratingScale != null)
-      'rating_scale': [for (final e in ratingScale!) e.encode()],
+    'model_config': [modelConfig.encode()],
+    'rating_scale': [ratingScale.encode()],
   };
 }
 
@@ -165,15 +162,13 @@ final class BedrockagentcoreEvaluatorModelConfig {
     this.bedrockEvaluatorModelConfig,
   });
 
-  final List<BedrockagentcoreEvaluatorBedrockEvaluatorModelConfig>?
+  final BedrockagentcoreEvaluatorBedrockEvaluatorModelConfig?
   bedrockEvaluatorModelConfig;
 
   @internal
   Map<String, Object?> encode() => {
     if (bedrockEvaluatorModelConfig != null)
-      'bedrock_evaluator_model_config': [
-        for (final e in bedrockEvaluatorModelConfig!) e.encode(),
-      ],
+      'bedrock_evaluator_model_config': [bedrockEvaluatorModelConfig!.encode()],
   };
 }
 
@@ -191,7 +186,7 @@ final class BedrockagentcoreEvaluatorBedrockEvaluatorModelConfig {
 
   final TfArg<String> modelId;
 
-  final List<BedrockagentcoreEvaluatorInferenceConfig>? inferenceConfig;
+  final BedrockagentcoreEvaluatorInferenceConfig? inferenceConfig;
 
   @internal
   Map<String, Object?> encode() => {
@@ -199,7 +194,7 @@ final class BedrockagentcoreEvaluatorBedrockEvaluatorModelConfig {
         ?.toTfJson(),
     'model_id': modelId.toTfJson(),
     if (inferenceConfig != null)
-      'inference_config': [for (final e in inferenceConfig!) e.encode()],
+      'inference_config': [inferenceConfig!.encode()],
   };
 }
 
@@ -346,7 +341,7 @@ final class AwsBedrockagentcoreEvaluator extends Resource {
     required BedrockagentcoreEvaluatorLevel level,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<BedrockagentcoreEvaluatorConfig>? evaluatorConfig,
+    required BedrockagentcoreEvaluatorConfig evaluatorConfig,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -360,10 +355,7 @@ final class AwsBedrockagentcoreEvaluator extends Resource {
            'level': level,
            'region': ?region,
            'tags': ?tags,
-           if (evaluatorConfig != null)
-             'evaluator_config': TfArg.literal([
-               for (final e in evaluatorConfig) e.encode(),
-             ]),
+           'evaluator_config': TfArg.literal([evaluatorConfig.encode()]),
          },
        );
 

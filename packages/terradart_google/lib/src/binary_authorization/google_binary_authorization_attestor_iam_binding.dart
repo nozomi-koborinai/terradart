@@ -47,7 +47,7 @@ final class GoogleBinaryAuthorizationAttestorIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleBinaryAuthorizationAttestor> attestor,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     BinaryAuthorizationAttestorIamBindingCondition? condition,
     super.lifecycle,
@@ -59,7 +59,7 @@ final class GoogleBinaryAuthorizationAttestorIamBinding extends Resource {
          argMap: {
            'attestor': attestor.encodeAs('name'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? attestor.alsoAs('project')),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),

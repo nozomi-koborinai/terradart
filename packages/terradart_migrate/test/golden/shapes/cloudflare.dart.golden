@@ -20,7 +20,7 @@ final class ShapesCloudflareStack extends Stack {
       ) {
     variable<String>('member_status');
     variable<String>('action');
-    variable<List<String>>('filters');
+    final filters = variable<List<String>>('filters');
     final zone = add(
       CloudflareZone(
         'zone',
@@ -61,7 +61,7 @@ final class ShapesCloudflareStack extends Stack {
         'literal',
         accountId: .literal('shapes-account'),
         action: .expression(r'${lower(var.action)}'),
-        filters: .literal([.dns]),
+        filters: [.dns],
         name: .literal('literal'),
       ),
     );
@@ -70,7 +70,7 @@ final class ShapesCloudflareStack extends Stack {
         'variable',
         accountId: .literal('shapes-account'),
         action: .block,
-        filters: .variable('filters'),
+        filters: [.allOf(filters)],
         name: .literal('variable'),
       ),
     );
@@ -79,7 +79,7 @@ final class ShapesCloudflareStack extends Stack {
         'expression',
         accountId: .literal('shapes-account'),
         action: .block,
-        filters: .expression(r'${distinct(var.filters)}'),
+        filters: [.allOf(.expression(r'${distinct(var.filters)}'))],
         name: .literal('expression'),
       ),
     );
@@ -88,7 +88,7 @@ final class ShapesCloudflareStack extends Stack {
         'unlisted',
         accountId: .literal('shapes-account'),
         action: .arg(.literal('unlisted')),
-        filters: .literal([.dns]),
+        filters: [.dns],
         name: .literal('unlisted'),
       ),
     );

@@ -201,7 +201,7 @@ final class GlueConnectionPhysicalConnectionRequirements {
 
   final TfArg<String>? availabilityZone;
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIdList;
+  final List<RefTo<AwsSecurityGroup>>? securityGroupIdList;
 
   final RefTo<AwsSubnet>? subnetId;
 

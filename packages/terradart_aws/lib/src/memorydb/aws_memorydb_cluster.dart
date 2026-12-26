@@ -231,7 +231,7 @@ final class AwsMemorydbCluster extends Resource {
     RefTo<AwsMemorydbParameterGroup>? parameterGroupName,
     TfArg<num>? port,
     TfArg<String>? region,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
+    List<RefTo<AwsSecurityGroup>>? securityGroupIds,
     MemorydbClusterSnapshot? snapshot,
     TfArg<num>? snapshotRetentionLimit,
     TfArg<String>? snapshotWindow,

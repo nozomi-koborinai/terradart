@@ -49,7 +49,7 @@ final class GoogleBigqueryAnalyticsHubListingIamBinding extends Resource {
     required RefTo<GoogleBigqueryAnalyticsHubListing> listing,
     TfArg<String>? location,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     BigqueryAnalyticsHubListingIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -64,7 +64,7 @@ final class GoogleBigqueryAnalyticsHubListingIamBinding extends Resource {
            'listing_id': listing.encodeAs('listing_id'),
            'location': ?(location ?? listing.alsoAs('location')),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?(project ?? listing.alsoAs('project')),

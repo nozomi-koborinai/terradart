@@ -15,6 +15,8 @@ extension type const ProjectEnvironmentResources._(TfArg<String> _)
   ProjectEnvironmentResources.expression(String template)
     : this._(TfArg.expression(template));
   const ProjectEnvironmentResources.arg(TfArg<String> arg) : this._(arg);
+  ProjectEnvironmentResources.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const user = ProjectEnvironmentResources._(TfArgLiteral('user'));
   static const team = ProjectEnvironmentResources._(TfArgLiteral('team'));
@@ -145,7 +147,7 @@ final class AppwriteProjectEnvironment extends Resource {
     super.localName, {
     required TfArg<String> name,
     RefTo<AppwriteProject>? projectId,
-    EnumList<ProjectEnvironmentResources>? resources,
+    List<ProjectEnvironmentResources>? resources,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -155,7 +157,7 @@ final class AppwriteProjectEnvironment extends Resource {
          argMap: {
            'name': name,
            'project_id': ?projectId?.encodeAs('id'),
-           'resources': ?resources,
+           'resources': ?resources?.encode(),
          },
        );
 

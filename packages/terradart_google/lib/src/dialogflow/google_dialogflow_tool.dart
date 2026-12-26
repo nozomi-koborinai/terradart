@@ -512,18 +512,22 @@ final class DialogflowToolCaCerts {
 ///
 /// Provides a list of actions available to a Generator (e.g., OpenAPI call,
 /// Function call, Connector call).
+///
+/// An API key, a client secret or a bearer token given as a value is stored
+/// in the Terraform state in plain text. Each has a `secret_version_for_*`
+/// input beside it that takes a Secret Manager version instead.
 final class GoogleDialogflowTool extends Resource {
   GoogleDialogflowTool(
     super.localName, {
+    TfArg<String>? toolId,
+    required TfArg<String> location,
+    required TfArg<String> toolKey,
+    TfArg<String>? displayName,
+    TfArg<String>? description,
+    required DialogflowToolSpecification specification,
     TfArg<Map<String, String>>? actionConfirmationRequirement,
     TfArg<String>? deletionPolicy,
-    TfArg<String>? description,
-    TfArg<String>? displayName,
-    required TfArg<String> location,
     TfArg<String>? project,
-    TfArg<String>? toolId,
-    required TfArg<String> toolKey,
-    required DialogflowToolSpecification specification,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -531,15 +535,15 @@ final class GoogleDialogflowTool extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
+           'tool_id': ?toolId,
+           'location': location,
+           'tool_key': toolKey,
+           'display_name': ?displayName,
+           'description': ?description,
+           ...specification.argMap,
            'action_confirmation_requirement': ?actionConfirmationRequirement,
            'deletion_policy': ?deletionPolicy,
-           'description': ?description,
-           'display_name': ?displayName,
-           'location': location,
            'project': ?project,
-           'tool_id': ?toolId,
-           'tool_key': toolKey,
-           ...specification.argMap,
          },
        );
 

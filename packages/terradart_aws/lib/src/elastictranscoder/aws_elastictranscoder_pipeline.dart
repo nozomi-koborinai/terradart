@@ -64,7 +64,7 @@ final class ElastictranscoderPipelineContentConfigPermissions {
     this.granteeType,
   });
 
-  final EnumList<ElastictranscoderPipelineAccess>? access;
+  final List<ElastictranscoderPipelineAccess>? access;
 
   final TfArg<String>? grantee;
 
@@ -86,6 +86,8 @@ extension type const ElastictranscoderPipelineAccess._(TfArg<String> _)
   ElastictranscoderPipelineAccess.expression(String template)
     : this._(TfArg.expression(template));
   const ElastictranscoderPipelineAccess.arg(TfArg<String> arg) : this._(arg);
+  ElastictranscoderPipelineAccess.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const read = ElastictranscoderPipelineAccess._(TfArgLiteral('Read'));
   static const readAcp = ElastictranscoderPipelineAccess._(
@@ -191,7 +193,7 @@ final class ElastictranscoderPipelineThumbnailConfigPermissions {
     this.granteeType,
   });
 
-  final EnumList<ElastictranscoderPipelineAccess>? access;
+  final List<ElastictranscoderPipelineAccess>? access;
 
   final TfArg<String>? grantee;
 

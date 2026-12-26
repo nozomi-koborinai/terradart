@@ -103,7 +103,7 @@ final class GoogleDialogflowCxPlaybook extends Resource {
     required TfArg<String> goal,
     RefTo<GoogleDialogflowCxAgent>? parent,
     DialogflowCxPlaybookType? playbookType,
-    TfArg<List<RefTo<GoogleDialogflowCxTool>>>? referencedTools,
+    List<RefTo<GoogleDialogflowCxTool>>? referencedTools,
     DialogflowCxPlaybookInstruction? instruction,
     DialogflowCxPlaybookLlmModelSettings? llmModelSettings,
     TfArg<String>? deletionPolicy,

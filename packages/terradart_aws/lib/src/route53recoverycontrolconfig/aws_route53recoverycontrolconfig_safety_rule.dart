@@ -21,14 +21,12 @@ sealed class Route53recoverycontrolconfigSafetyRuleControls {
 
   /// Sets `asserted_controls`.
   const factory Route53recoverycontrolconfigSafetyRuleControls.assertedControls(
-    TfArg<List<RefTo<AwsRoute53recoverycontrolconfigRoutingControl>>>
-    assertedControls,
+    List<RefTo<AwsRoute53recoverycontrolconfigRoutingControl>> assertedControls,
   ) = Route53recoverycontrolconfigSafetyRuleAssertedControls;
 
   /// Sets `gating_controls`.
   const factory Route53recoverycontrolconfigSafetyRuleControls.gatingControls(
-    TfArg<List<RefTo<AwsRoute53recoverycontrolconfigRoutingControl>>>
-    gatingControls,
+    List<RefTo<AwsRoute53recoverycontrolconfigRoutingControl>> gatingControls,
   ) = Route53recoverycontrolconfigSafetyRuleGatingControls;
 
   /// The Terraform argument this choice sets.
@@ -51,7 +49,7 @@ final class Route53recoverycontrolconfigSafetyRuleAssertedControls
     this.assertedControls,
   );
 
-  final TfArg<List<RefTo<AwsRoute53recoverycontrolconfigRoutingControl>>>
+  final List<RefTo<AwsRoute53recoverycontrolconfigRoutingControl>>
   assertedControls;
 
   @internal
@@ -78,7 +76,7 @@ final class Route53recoverycontrolconfigSafetyRuleGatingControls
     this.gatingControls,
   );
 
-  final TfArg<List<RefTo<AwsRoute53recoverycontrolconfigRoutingControl>>>
+  final List<RefTo<AwsRoute53recoverycontrolconfigRoutingControl>>
   gatingControls;
 
   @internal
@@ -159,8 +157,7 @@ final class AwsRoute53recoverycontrolconfigSafetyRule extends Resource {
     required RefTo<AwsRoute53recoverycontrolconfigControlPanel> controlPanelArn,
     required TfArg<String> name,
     TfArg<Map<String, String>>? tags,
-    TfArg<List<RefTo<AwsRoute53recoverycontrolconfigRoutingControl>>>?
-    targetControls,
+    List<RefTo<AwsRoute53recoverycontrolconfigRoutingControl>>? targetControls,
     required TfArg<num> waitPeriodMs,
     required Route53recoverycontrolconfigSafetyRuleConfig ruleConfig,
     super.lifecycle,

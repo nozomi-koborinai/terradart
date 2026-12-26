@@ -194,7 +194,7 @@ final class MonitorAlertProcessingRuleSuppressionMonitorCondition {
 
   final MonitorAlertProcessingRuleSuppressionMonitorConditionOperator operator;
 
-  final EnumList<MonitorAlertProcessingRuleSuppressionMonitorConditionValues>
+  final List<MonitorAlertProcessingRuleSuppressionMonitorConditionValues>
   values;
 
   @internal
@@ -248,6 +248,9 @@ extension type const MonitorAlertProcessingRuleSuppressionMonitorConditionValues
   const MonitorAlertProcessingRuleSuppressionMonitorConditionValues.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  MonitorAlertProcessingRuleSuppressionMonitorConditionValues.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const fired =
       MonitorAlertProcessingRuleSuppressionMonitorConditionValues._(
@@ -273,8 +276,7 @@ final class MonitorAlertProcessingRuleSuppressionMonitorService {
 
   final MonitorAlertProcessingRuleSuppressionMonitorConditionOperator operator;
 
-  final EnumList<MonitorAlertProcessingRuleSuppressionMonitorServiceValues>
-  values;
+  final List<MonitorAlertProcessingRuleSuppressionMonitorServiceValues> values;
 
   @internal
   Map<String, Object?> encode() => {
@@ -297,6 +299,9 @@ extension type const MonitorAlertProcessingRuleSuppressionMonitorServiceValues._
   const MonitorAlertProcessingRuleSuppressionMonitorServiceValues.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  MonitorAlertProcessingRuleSuppressionMonitorServiceValues.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const activityLogAdministrative =
       MonitorAlertProcessingRuleSuppressionMonitorServiceValues._(
@@ -410,7 +415,7 @@ final class MonitorAlertProcessingRuleSuppressionSeverity {
 
   final MonitorAlertProcessingRuleSuppressionMonitorConditionOperator operator;
 
-  final EnumList<MonitorAlertProcessingRuleSuppressionSeverityValues> values;
+  final List<MonitorAlertProcessingRuleSuppressionSeverityValues> values;
 
   @internal
   Map<String, Object?> encode() => {
@@ -432,6 +437,9 @@ extension type const MonitorAlertProcessingRuleSuppressionSeverityValues._(
   const MonitorAlertProcessingRuleSuppressionSeverityValues.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  MonitorAlertProcessingRuleSuppressionSeverityValues.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const sev0 = MonitorAlertProcessingRuleSuppressionSeverityValues._(
     TfArgLiteral('Sev0'),
@@ -464,7 +472,7 @@ final class MonitorAlertProcessingRuleSuppressionSignalType {
 
   final MonitorAlertProcessingRuleSuppressionMonitorConditionOperator operator;
 
-  final EnumList<MonitorAlertProcessingRuleSuppressionSignalTypeValues> values;
+  final List<MonitorAlertProcessingRuleSuppressionSignalTypeValues> values;
 
   @internal
   Map<String, Object?> encode() => {
@@ -486,6 +494,9 @@ extension type const MonitorAlertProcessingRuleSuppressionSignalTypeValues._(
   const MonitorAlertProcessingRuleSuppressionSignalTypeValues.arg(
     TfArg<String> arg,
   ) : this._(arg);
+  MonitorAlertProcessingRuleSuppressionSignalTypeValues.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const metric = MonitorAlertProcessingRuleSuppressionSignalTypeValues._(
     TfArgLiteral('Metric'),

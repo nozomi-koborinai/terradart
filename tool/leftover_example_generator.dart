@@ -208,6 +208,7 @@ final class _LeftoverRenderer {
   final _sealedVariants = <String, List<String>>{};
   final _enums = <String, List<(String, String)>>{};
   final _usedKeys = <String>{};
+  final _alreadyRequired = <String>{};
   var _insideHelper = false;
 
   RenderedStack render({required Set<String> exclude}) {
@@ -384,7 +385,7 @@ final class _LeftoverRenderer {
   }
 
   _ParsedFile _parseFile(File file) {
-    final src = readWrapperSource(file);
+    final src = file.readAsStringSync();
     final classes = <String, _ClassInfo>{};
     for (final m in RegExp(r'sealed class (\w+)').allMatches(src)) {
       _sealedVariants[m.group(1)!] = [];
@@ -451,8 +452,13 @@ final class _LeftoverRenderer {
     for (final name in extras) {
       if (_isSealedMember(required, name, helpers)) continue;
       if (required.any((p) => p.name == name)) {
-        if (strict) {
-          throw StateError('$owner.$name is not an optional parameter');
+        // A provider bump can make any of these required, so it costs a note
+        // and not the render.
+        if (strict && _alreadyRequired.add('$owner.$name')) {
+          stderr.writeln(
+            '${config.slug}: $owner.$name is a required parameter now; '
+            'drop it from _requiredAtValidate',
+          );
         }
         continue;
       }
@@ -717,6 +723,16 @@ final class _LeftoverRenderer {
     }
     if (t.startsWith('List<') && t.endsWith('>')) {
       final inner = t.substring(5, t.length - 1);
+      if (inner.startsWith('RefTo<') || _enums.containsKey(inner)) {
+        return _literalInner(
+          t,
+          helpers,
+          depth: depth,
+          name: name,
+          sensitive: sensitive,
+          owner: owner,
+        );
+      }
       final item = _dummyForType(
         inner,
         helpers,
@@ -869,11 +885,8 @@ final class _LeftoverRenderer {
       if (t.startsWith('RefTo')) return 'RefTo.literal($dart)';
       return t.startsWith('TfArg') ? 'TfArg.literal($dart)' : dart;
     }
-    final enumType = _enumSlotType(type);
-    if (enumType != null) {
-      if (!value.isString) return null;
-      final member = _enumFor(enumType, dart);
-      return t.startsWith('List<') ? '[$member,]' : member;
+    if (_enums.containsKey(t)) {
+      return value.isString ? _enumFor(t, dart) : null;
     }
     if (t.startsWith('RefTo<')) {
       return value.isString ? 'RefTo.literal($dart)' : null;
@@ -963,14 +976,6 @@ final class _LeftoverRenderer {
       _ => t.startsWith('List<') && json is List,
     };
     return fits ? value.dart : null;
-  }
-
-  String? _enumSlotType(String type) {
-    final m = RegExp(
-      r'^(?:List<)?(\w+)>?\??$',
-    ).firstMatch(type.replaceAll(RegExp(r'\s+'), ''));
-    final name = m?.group(1);
-    return name != null && _enums.containsKey(name) ? name : null;
   }
 
   String? _listEnum(String t) {
@@ -1180,7 +1185,8 @@ Map<String, String> _parseFields(String body) {
   Map<String, String> fields,
 ) {
   final positional = RegExp(
-    'const ${RegExp.escape(className)}\\(\\s*this\\.(\\w+),?\\s*\\);',
+    'const ${RegExp.escape(className)}\\(\\s*\\[?\\s*this\\.(\\w+)'
+    r'(?:\s*=\s*const\s+\w+\(\))?,?\s*\]?\s*\);',
   ).firstMatch(body);
   if (positional != null) {
     final name = positional.group(1)!;

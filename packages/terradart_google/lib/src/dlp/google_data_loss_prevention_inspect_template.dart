@@ -23,8 +23,7 @@ final class DataLossPreventionInspectTemplateInspectConfig {
     this.ruleSet,
   });
 
-  final EnumList<DataLossPreventionInspectTemplateContentOptions>?
-  contentOptions;
+  final List<DataLossPreventionInspectTemplateContentOptions>? contentOptions;
 
   final TfArg<bool>? excludeInfoTypes;
 
@@ -73,6 +72,9 @@ extension type const DataLossPreventionInspectTemplateContentOptions._(
     : this._(TfArg.expression(template));
   const DataLossPreventionInspectTemplateContentOptions.arg(TfArg<String> arg)
     : this._(arg);
+  DataLossPreventionInspectTemplateContentOptions.allOf(
+    TfArg<List<String>> whole,
+  ) : this._(TfArgAll(whole));
 
   static const contentText = DataLossPreventionInspectTemplateContentOptions._(
     TfArgLiteral('CONTENT_TEXT'),

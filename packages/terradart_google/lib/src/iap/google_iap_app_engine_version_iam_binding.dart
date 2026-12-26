@@ -46,7 +46,7 @@ final class GoogleIapAppEngineVersionIamBinding extends Resource {
     required TfArg<String> service,
     required TfArg<String> versionId,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     IapAppEngineVersionIamBindingCondition? condition,
     TfArg<String>? project,
     super.lifecycle,
@@ -60,7 +60,7 @@ final class GoogleIapAppEngineVersionIamBinding extends Resource {
            'service': service,
            'version_id': versionId,
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'project': ?project,

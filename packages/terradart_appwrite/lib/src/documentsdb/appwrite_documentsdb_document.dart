@@ -24,7 +24,7 @@ final class AppwriteDocumentsdbDocument extends Resource {
     required RefTo<AppwriteDocumentsdb> databaseId,
     required RefTo<AppwriteDocumentsdbCollection> collectionId,
     required TfArg<String> data,
-    TfArg<List<AppwritePermission>>? permissions,
+    List<AppwritePermission>? permissions,
     RefTo<AppwriteProject>? projectId,
     super.lifecycle,
     super.dependsOn,
@@ -36,7 +36,7 @@ final class AppwriteDocumentsdbDocument extends Resource {
            'database_id': databaseId.encodeAs('id'),
            'collection_id': collectionId.encodeAs('id'),
            'data': data,
-           'permissions': ?permissions,
+           'permissions': ?permissions?.encode(),
            'project_id': ?projectId?.encodeAs('id'),
          },
        );

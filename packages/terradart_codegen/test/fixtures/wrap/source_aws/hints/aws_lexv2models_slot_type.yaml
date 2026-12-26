@@ -15,3 +15,5 @@ properties:
           - "OriginalValue"
           - "TopResolution"
           - "Concatenation"
+single_blocks:
+  - "value_selection_setting"

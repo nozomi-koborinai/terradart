@@ -18,7 +18,7 @@ final class ResourcePolicyAssignmentIdentity {
     required this.type,
   });
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final ResourcePolicyAssignmentType type;
 

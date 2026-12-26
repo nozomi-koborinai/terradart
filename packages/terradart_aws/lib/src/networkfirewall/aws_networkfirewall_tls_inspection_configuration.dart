@@ -14,20 +14,17 @@ const Set<String> _awsNetworkfirewallTlsInspectionConfigurationSensitive =
 @immutable
 final class NetworkfirewallTlsInspectionConfiguration {
   const NetworkfirewallTlsInspectionConfiguration({
-    this.serverCertificateConfiguration,
+    required this.serverCertificateConfiguration,
   });
 
-  final List<
-    NetworkfirewallTlsInspectionConfigurationServerCertificateConfiguration
-  >?
+  final NetworkfirewallTlsInspectionConfigurationServerCertificateConfiguration
   serverCertificateConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
-    if (serverCertificateConfiguration != null)
-      'server_certificate_configuration': [
-        for (final e in serverCertificateConfiguration!) e.encode(),
-      ],
+    'server_certificate_configuration': [
+      serverCertificateConfiguration.encode(),
+    ],
   };
 }
 
@@ -38,18 +35,16 @@ final class NetworkfirewallTlsInspectionConfigurationServerCertificateConfigurat
   const NetworkfirewallTlsInspectionConfigurationServerCertificateConfiguration({
     this.certificateAuthorityArn,
     this.checkCertificateRevocationStatus,
-    this.scope,
+    required this.scope,
     this.serverCertificate,
   });
 
   final RefTo<AwsAcmCertificate>? certificateAuthorityArn;
 
-  final List<
-    NetworkfirewallTlsInspectionConfigurationCheckCertificateRevocationStatus
-  >?
+  final NetworkfirewallTlsInspectionConfigurationCheckCertificateRevocationStatus?
   checkCertificateRevocationStatus;
 
-  final List<NetworkfirewallTlsInspectionConfigurationScope>? scope;
+  final List<NetworkfirewallTlsInspectionConfigurationScope> scope;
 
   final List<NetworkfirewallTlsInspectionConfigurationServerCertificate>?
   serverCertificate;
@@ -61,9 +56,9 @@ final class NetworkfirewallTlsInspectionConfigurationServerCertificateConfigurat
         .toTfJson(),
     if (checkCertificateRevocationStatus != null)
       'check_certificate_revocation_status': [
-        for (final e in checkCertificateRevocationStatus!) e.encode(),
+        checkCertificateRevocationStatus!.encode(),
       ],
-    if (scope != null) 'scope': [for (final e in scope!) e.encode()],
+    'scope': [for (final e in scope) e.encode()],
     if (serverCertificate != null)
       'server_certificate': [for (final e in serverCertificate!) e.encode()],
   };
@@ -165,7 +160,7 @@ extension type const NetworkfirewallTlsInspectionConfigurationUnknownStatusActio
 final class NetworkfirewallTlsInspectionConfigurationScope {
   const NetworkfirewallTlsInspectionConfigurationScope({
     required this.protocols,
-    this.destination,
+    required this.destination,
     this.destinationPorts,
     this.source,
     this.sourcePorts,
@@ -173,7 +168,7 @@ final class NetworkfirewallTlsInspectionConfigurationScope {
 
   final TfArg<List<num>> protocols;
 
-  final List<NetworkfirewallTlsInspectionConfigurationDestination>? destination;
+  final List<NetworkfirewallTlsInspectionConfigurationDestination> destination;
 
   final List<NetworkfirewallTlsInspectionConfigurationDestinationPorts>?
   destinationPorts;
@@ -185,8 +180,7 @@ final class NetworkfirewallTlsInspectionConfigurationScope {
   @internal
   Map<String, Object?> encode() => {
     'protocols': protocols.toTfJson(),
-    if (destination != null)
-      'destination': [for (final e in destination!) e.encode()],
+    'destination': [for (final e in destination) e.encode()],
     if (destinationPorts != null)
       'destination_ports': [for (final e in destinationPorts!) e.encode()],
     if (source != null) 'source': [for (final e in source!) e.encode()],
@@ -292,7 +286,8 @@ final class AwsNetworkfirewallTlsInspectionConfiguration extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<NetworkfirewallTlsInspectionConfiguration>? tlsInspectionConfiguration,
+    required NetworkfirewallTlsInspectionConfiguration
+    tlsInspectionConfiguration,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -305,10 +300,9 @@ final class AwsNetworkfirewallTlsInspectionConfiguration extends Resource {
            'name': name,
            'region': ?region,
            'tags': ?tags,
-           if (tlsInspectionConfiguration != null)
-             'tls_inspection_configuration': TfArg.literal([
-               for (final e in tlsInspectionConfiguration) e.encode(),
-             ]),
+           'tls_inspection_configuration': TfArg.literal([
+             tlsInspectionConfiguration.encode(),
+           ]),
          },
        );
 

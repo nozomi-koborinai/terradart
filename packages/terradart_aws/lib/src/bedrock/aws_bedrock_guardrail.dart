@@ -49,7 +49,7 @@ final class BedrockGuardrailContentPolicyConfigFiltersConfig {
 
   final TfArg<bool>? inputEnabled;
 
-  final EnumList<BedrockGuardrailInputModalities>? inputModalities;
+  final List<BedrockGuardrailInputModalities>? inputModalities;
 
   final BedrockGuardrailInputStrength inputStrength;
 
@@ -57,7 +57,7 @@ final class BedrockGuardrailContentPolicyConfigFiltersConfig {
 
   final TfArg<bool>? outputEnabled;
 
-  final EnumList<BedrockGuardrailOutputModalities>? outputModalities;
+  final List<BedrockGuardrailOutputModalities>? outputModalities;
 
   final BedrockGuardrailOutputStrength outputStrength;
 
@@ -108,6 +108,8 @@ extension type const BedrockGuardrailInputModalities._(TfArg<String> _)
   BedrockGuardrailInputModalities.expression(String template)
     : this._(TfArg.expression(template));
   const BedrockGuardrailInputModalities.arg(TfArg<String> arg) : this._(arg);
+  BedrockGuardrailInputModalities.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const text = BedrockGuardrailInputModalities._(TfArgLiteral('TEXT'));
   static const image = BedrockGuardrailInputModalities._(TfArgLiteral('IMAGE'));
@@ -170,6 +172,8 @@ extension type const BedrockGuardrailOutputModalities._(TfArg<String> _)
   BedrockGuardrailOutputModalities.expression(String template)
     : this._(TfArg.expression(template));
   const BedrockGuardrailOutputModalities.arg(TfArg<String> arg) : this._(arg);
+  BedrockGuardrailOutputModalities.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const text = BedrockGuardrailOutputModalities._(TfArgLiteral('TEXT'));
   static const image = BedrockGuardrailOutputModalities._(
@@ -822,14 +826,14 @@ final class AwsBedrockGuardrail extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<BedrockGuardrailContentPolicyConfig>? contentPolicyConfig,
-    List<BedrockGuardrailContextualGroundingPolicyConfig>?
+    BedrockGuardrailContentPolicyConfig? contentPolicyConfig,
+    BedrockGuardrailContextualGroundingPolicyConfig?
     contextualGroundingPolicyConfig,
-    List<BedrockGuardrailCrossRegionConfig>? crossRegionConfig,
-    List<BedrockGuardrailSensitiveInformationPolicyConfig>?
+    BedrockGuardrailCrossRegionConfig? crossRegionConfig,
+    BedrockGuardrailSensitiveInformationPolicyConfig?
     sensitiveInformationPolicyConfig,
-    List<BedrockGuardrailTopicPolicyConfig>? topicPolicyConfig,
-    List<BedrockGuardrailWordPolicyConfig>? wordPolicyConfig,
+    BedrockGuardrailTopicPolicyConfig? topicPolicyConfig,
+    BedrockGuardrailWordPolicyConfig? wordPolicyConfig,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -846,28 +850,22 @@ final class AwsBedrockGuardrail extends Resource {
            'tags': ?tags,
            if (contentPolicyConfig != null)
              'content_policy_config': TfArg.literal([
-               for (final e in contentPolicyConfig) e.encode(),
+               contentPolicyConfig.encode(),
              ]),
            if (contextualGroundingPolicyConfig != null)
              'contextual_grounding_policy_config': TfArg.literal([
-               for (final e in contextualGroundingPolicyConfig) e.encode(),
+               contextualGroundingPolicyConfig.encode(),
              ]),
            if (crossRegionConfig != null)
-             'cross_region_config': TfArg.literal([
-               for (final e in crossRegionConfig) e.encode(),
-             ]),
+             'cross_region_config': TfArg.literal([crossRegionConfig.encode()]),
            if (sensitiveInformationPolicyConfig != null)
              'sensitive_information_policy_config': TfArg.literal([
-               for (final e in sensitiveInformationPolicyConfig) e.encode(),
+               sensitiveInformationPolicyConfig.encode(),
              ]),
            if (topicPolicyConfig != null)
-             'topic_policy_config': TfArg.literal([
-               for (final e in topicPolicyConfig) e.encode(),
-             ]),
+             'topic_policy_config': TfArg.literal([topicPolicyConfig.encode()]),
            if (wordPolicyConfig != null)
-             'word_policy_config': TfArg.literal([
-               for (final e in wordPolicyConfig) e.encode(),
-             ]),
+             'word_policy_config': TfArg.literal([wordPolicyConfig.encode()]),
          },
        );
 

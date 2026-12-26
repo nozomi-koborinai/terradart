@@ -509,7 +509,10 @@ export 'src/sagemaker/aws_sagemaker_studio_lifecycle_config.dart'
 export 'src/sagemaker/aws_sagemaker_training_job.dart'
     show
         AwsSagemakerTrainingJob,
+        SagemakerTrainingJobAlgorithm,
+        SagemakerTrainingJobAlgorithmName,
         SagemakerTrainingJobAlgorithmSpecification,
+        SagemakerTrainingJobAlgorithmTrainingImage,
         SagemakerTrainingJobCheckpointConfig,
         SagemakerTrainingJobCollectionConfigurations,
         SagemakerTrainingJobCustomizationTechnique,

@@ -8,3 +8,5 @@ properties:
       - "ENABLED"
       - "DRAFT"
       - "DISABLED"
+single_blocks:
+  - "identities"

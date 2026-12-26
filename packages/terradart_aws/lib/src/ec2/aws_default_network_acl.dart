@@ -110,7 +110,7 @@ final class AwsDefaultNetworkAcl extends Resource {
     super.localName, {
     required TfArg<String> defaultNetworkAclId,
     TfArg<String>? region,
-    TfArg<List<RefTo<AwsSubnet>>>? subnetIds,
+    List<RefTo<AwsSubnet>>? subnetIds,
     TfArg<Map<String, String>>? tags,
     List<DefaultNetworkAclEgress>? egress,
     List<DefaultNetworkAclIngress>? ingress,

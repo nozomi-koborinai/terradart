@@ -174,6 +174,45 @@ ExampleQueueScope.zoneId: 'unjudged'
     expect(dummies.stale.map((k) => k.value), ['ExampleQueue.queueName']);
   });
 
+  test('an include of a parameter that is required now is stale', () {
+    const manifest = MigrateManifest(
+      package: 'terradart_example',
+      enums: {},
+      helpers: {},
+      entries: [
+        MigrateEntry(
+          tfType: 'example_route',
+          className: 'ExampleRoute',
+          barrel: 'example',
+          kind: CatalogKind.resource,
+          getters: [],
+          slots: [
+            MigrateSlot(
+              tfName: 'config',
+              dartName: 'config',
+              kind: MigrateSlotKind.scalar,
+              required: true,
+            ),
+            MigrateSlot(
+              tfName: 'filter',
+              dartName: 'filter',
+              kind: MigrateSlotKind.scalar,
+              required: false,
+            ),
+          ],
+        ),
+      ],
+    );
+    final dummies = CoverageDummies.parse(
+      'ExampleRoute.config:\n  include: true\n'
+      'ExampleRoute.filter:\n  include: true\n',
+      path: 'ledger.yaml',
+      manifest: manifest,
+      bindings: const {},
+    );
+    expect(dummies.stale.map((k) => k.value), ['ExampleRoute.config']);
+  });
+
   group('keyAt', () {
     const manifest = MigrateManifest(
       package: 'terradart_example',

@@ -69,3 +69,30 @@ properties:
   - api_name: protocol_type
     enum_values:
       - "MCP"
+exactly_one_of_groups:
+  - ["authorizer_configuration.custom_jwt_authorizer.private_endpoint.managed_vpc_resource", "authorizer_configuration.custom_jwt_authorizer.private_endpoint.self_managed_lattice_resource"]
+  - ["authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides.private_endpoint.managed_vpc_resource", "authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides.private_endpoint.self_managed_lattice_resource"]
+required_blocks:
+  - "authorizer_configuration.custom_jwt_authorizer.custom_claim.authorizing_claim_match_value"
+  - "authorizer_configuration.custom_jwt_authorizer.custom_claim.authorizing_claim_match_value.claim_match_value"
+  - "authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides.private_endpoint"
+single_blocks:
+  - "authorizer_configuration"
+  - "authorizer_configuration.custom_jwt_authorizer"
+  - "authorizer_configuration.custom_jwt_authorizer.allowed_workload_configuration"
+  - "authorizer_configuration.custom_jwt_authorizer.custom_claim.authorizing_claim_match_value"
+  - "authorizer_configuration.custom_jwt_authorizer.custom_claim.authorizing_claim_match_value.claim_match_value"
+  - "authorizer_configuration.custom_jwt_authorizer.private_endpoint"
+  - "authorizer_configuration.custom_jwt_authorizer.private_endpoint.managed_vpc_resource"
+  - "authorizer_configuration.custom_jwt_authorizer.private_endpoint.self_managed_lattice_resource"
+  - "authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides.private_endpoint"
+  - "authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides.private_endpoint.managed_vpc_resource"
+  - "authorizer_configuration.custom_jwt_authorizer.private_endpoint_overrides.private_endpoint.self_managed_lattice_resource"
+  - "interceptor_configuration.input_configuration"
+  - "interceptor_configuration.interceptor"
+  - "interceptor_configuration.interceptor.lambda"
+  - "policy_engine_configuration"
+  - "protocol_configuration"
+  - "protocol_configuration.mcp"
+  - "protocol_configuration.mcp.session_configuration"
+  - "protocol_configuration.mcp.streaming_configuration"

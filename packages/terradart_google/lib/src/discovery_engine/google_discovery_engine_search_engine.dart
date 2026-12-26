@@ -163,7 +163,7 @@ final class DiscoveryEngineSearchEngineConfig {
   final DiscoveryEngineSearchEngineRequiredSubscriptionTier?
   requiredSubscriptionTier;
 
-  final EnumList<DiscoveryEngineSearchEngineConfigSearchAddOns>? searchAddOns;
+  final List<DiscoveryEngineSearchEngineConfigSearchAddOns>? searchAddOns;
 
   final DiscoveryEngineSearchEngineTier? searchTier;
 
@@ -271,6 +271,8 @@ extension type const DiscoveryEngineSearchEngineConfigSearchAddOns._(
     : this._(TfArg.expression(template));
   const DiscoveryEngineSearchEngineConfigSearchAddOns.arg(TfArg<String> arg)
     : this._(arg);
+  DiscoveryEngineSearchEngineConfigSearchAddOns.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const searchAddOnLlm = DiscoveryEngineSearchEngineConfigSearchAddOns._(
     TfArgLiteral('SEARCH_ADD_ON_LLM'),
@@ -292,7 +294,7 @@ final class GoogleDiscoveryEngineSearchEngine extends Resource {
     required TfArg<String> collectionId,
     required TfArg<String> engineId,
     required TfArg<String> displayName,
-    required TfArg<List<RefTo<GoogleDiscoveryEngineDataStore>>> dataStoreIds,
+    required List<RefTo<GoogleDiscoveryEngineDataStore>> dataStoreIds,
     required DiscoveryEngineSearchEngineConfig searchEngineConfig,
     DiscoveryEngineSearchEngineIndustryVertical? industryVertical,
     TfArg<Map<String, String>>? modelConfigs,

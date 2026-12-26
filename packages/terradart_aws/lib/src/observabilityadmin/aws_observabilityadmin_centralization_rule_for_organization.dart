@@ -15,20 +15,19 @@ _awsObservabilityadminCentralizationRuleForOrganizationSensitive = <String>{};
 @immutable
 final class ObservabilityadminCentralizationRuleForOrganizationRule {
   const ObservabilityadminCentralizationRuleForOrganizationRule({
-    this.destination,
-    this.source,
+    required this.destination,
+    required this.source,
   });
 
-  final List<ObservabilityadminCentralizationRuleForOrganizationDestination>?
+  final ObservabilityadminCentralizationRuleForOrganizationDestination
   destination;
 
-  final List<ObservabilityadminCentralizationRuleForOrganizationSource>? source;
+  final ObservabilityadminCentralizationRuleForOrganizationSource source;
 
   @internal
   Map<String, Object?> encode() => {
-    if (destination != null)
-      'destination': [for (final e in destination!) e.encode()],
-    if (source != null) 'source': [for (final e in source!) e.encode()],
+    'destination': [destination.encode()],
+    'source': [source.encode()],
   };
 }
 
@@ -47,14 +46,10 @@ final class ObservabilityadminCentralizationRuleForOrganizationDestination {
 
   final TfArg<String> region;
 
-  final List<
-    ObservabilityadminCentralizationRuleForOrganizationDestinationLogsConfiguration
-  >?
+  final ObservabilityadminCentralizationRuleForOrganizationDestinationLogsConfiguration?
   destinationLogsConfiguration;
 
-  final List<
-    ObservabilityadminCentralizationRuleForOrganizationDestinationMetricsConfiguration
-  >?
+  final ObservabilityadminCentralizationRuleForOrganizationDestinationMetricsConfiguration?
   destinationMetricsConfiguration;
 
   @internal
@@ -63,11 +58,11 @@ final class ObservabilityadminCentralizationRuleForOrganizationDestination {
     'region': region.toTfJson(),
     if (destinationLogsConfiguration != null)
       'destination_logs_configuration': [
-        for (final e in destinationLogsConfiguration!) e.encode(),
+        destinationLogsConfiguration!.encode(),
       ],
     if (destinationMetricsConfiguration != null)
       'destination_metrics_configuration': [
-        for (final e in destinationMetricsConfiguration!) e.encode(),
+        destinationMetricsConfiguration!.encode(),
       ],
   };
 }
@@ -83,44 +78,28 @@ final class ObservabilityadminCentralizationRuleForOrganizationDestinationLogsCo
     this.tagPropagationConfiguration,
   });
 
-  final List<
-    ObservabilityadminCentralizationRuleForOrganizationLogsBackupConfiguration
-  >?
+  final ObservabilityadminCentralizationRuleForOrganizationLogsBackupConfiguration?
   backupConfiguration;
 
-  final List<
-    ObservabilityadminCentralizationRuleForOrganizationLogGroupNameConfiguration
-  >?
+  final ObservabilityadminCentralizationRuleForOrganizationLogGroupNameConfiguration?
   logGroupNameConfiguration;
 
-  final List<
-    ObservabilityadminCentralizationRuleForOrganizationLogsEncryptionConfiguration
-  >?
+  final ObservabilityadminCentralizationRuleForOrganizationLogsEncryptionConfiguration?
   logsEncryptionConfiguration;
 
-  final List<
-    ObservabilityadminCentralizationRuleForOrganizationTagPropagationConfiguration
-  >?
+  final ObservabilityadminCentralizationRuleForOrganizationTagPropagationConfiguration?
   tagPropagationConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (backupConfiguration != null)
-      'backup_configuration': [
-        for (final e in backupConfiguration!) e.encode(),
-      ],
+      'backup_configuration': [backupConfiguration!.encode()],
     if (logGroupNameConfiguration != null)
-      'log_group_name_configuration': [
-        for (final e in logGroupNameConfiguration!) e.encode(),
-      ],
+      'log_group_name_configuration': [logGroupNameConfiguration!.encode()],
     if (logsEncryptionConfiguration != null)
-      'logs_encryption_configuration': [
-        for (final e in logsEncryptionConfiguration!) e.encode(),
-      ],
+      'logs_encryption_configuration': [logsEncryptionConfiguration!.encode()],
     if (tagPropagationConfiguration != null)
-      'tag_propagation_configuration': [
-        for (final e in tagPropagationConfiguration!) e.encode(),
-      ],
+      'tag_propagation_configuration': [tagPropagationConfiguration!.encode()],
   };
 }
 
@@ -346,17 +325,13 @@ final class ObservabilityadminCentralizationRuleForOrganizationDestinationMetric
     this.backupConfiguration,
   });
 
-  final List<
-    ObservabilityadminCentralizationRuleForOrganizationMetricsBackupConfiguration
-  >?
+  final ObservabilityadminCentralizationRuleForOrganizationMetricsBackupConfiguration?
   backupConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (backupConfiguration != null)
-      'backup_configuration': [
-        for (final e in backupConfiguration!) e.encode(),
-      ],
+      'backup_configuration': [backupConfiguration!.encode()],
   };
 }
 
@@ -389,14 +364,10 @@ final class ObservabilityadminCentralizationRuleForOrganizationSource {
 
   final TfArg<String> scope;
 
-  final List<
-    ObservabilityadminCentralizationRuleForOrganizationSourceLogsConfiguration
-  >?
+  final ObservabilityadminCentralizationRuleForOrganizationSourceLogsConfiguration?
   sourceLogsConfiguration;
 
-  final List<
-    ObservabilityadminCentralizationRuleForOrganizationSourceMetricsConfiguration
-  >?
+  final ObservabilityadminCentralizationRuleForOrganizationSourceMetricsConfiguration?
   sourceMetricsConfiguration;
 
   @internal
@@ -404,13 +375,9 @@ final class ObservabilityadminCentralizationRuleForOrganizationSource {
     'regions': regions.toTfJson(),
     'scope': scope.toTfJson(),
     if (sourceLogsConfiguration != null)
-      'source_logs_configuration': [
-        for (final e in sourceLogsConfiguration!) e.encode(),
-      ],
+      'source_logs_configuration': [sourceLogsConfiguration!.encode()],
     if (sourceMetricsConfiguration != null)
-      'source_metrics_configuration': [
-        for (final e in sourceMetricsConfiguration!) e.encode(),
-      ],
+      'source_metrics_configuration': [sourceMetricsConfiguration!.encode()],
   };
 }
 
@@ -493,7 +460,7 @@ final class AwsObservabilityadminCentralizationRuleForOrganization
     TfArg<String>? region,
     required TfArg<String> ruleName,
     TfArg<Map<String, String>>? tags,
-    List<ObservabilityadminCentralizationRuleForOrganizationRule>? rule,
+    required ObservabilityadminCentralizationRuleForOrganizationRule rule,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -504,8 +471,7 @@ final class AwsObservabilityadminCentralizationRuleForOrganization
            'region': ?region,
            'rule_name': ruleName,
            'tags': ?tags,
-           if (rule != null)
-             'rule': TfArg.literal([for (final e in rule) e.encode()]),
+           'rule': TfArg.literal([rule.encode()]),
          },
        );
 

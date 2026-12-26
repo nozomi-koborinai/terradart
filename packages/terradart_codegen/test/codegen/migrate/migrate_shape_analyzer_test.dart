@@ -92,6 +92,20 @@ void main() {
       expect(c('List<List<Helper>>').isManual, isTrue);
     });
 
+    test('lists of enums, references and principals are bare', () {
+      for (final (type, kind) in const [
+        ('Color', MigrateSlotKind.enumValue),
+        ('RefTo<GoogleXNetwork>', MigrateSlotKind.reference),
+        ('IamPrincipal', MigrateSlotKind.principal),
+      ]) {
+        final one = c('$type?');
+        expect((one.kind, one.repeated, one.wrapped), (kind, false, true));
+        final list = c('List<$type>?');
+        expect((list.kind, list.repeated, list.wrapped), (kind, true, false));
+        expect(list.dartType, one.dartType);
+      }
+    });
+
     test('keyed helper maps', () {
       final keyed = c('Map<String, Helper>?');
       expect(keyed.kind, MigrateSlotKind.helper);

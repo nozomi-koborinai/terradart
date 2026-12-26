@@ -17,8 +17,7 @@ final class AzurermNetworkManagerAdminRuleCollection extends Resource {
     super.localName, {
     TfArg<String>? description,
     required TfArg<String> name,
-    required TfArg<List<RefTo<AzurermNetworkManagerNetworkGroup>>>
-    networkGroupIds,
+    required List<RefTo<AzurermNetworkManagerNetworkGroup>> networkGroupIds,
     required RefTo<AzurermNetworkManagerSecurityAdminConfiguration>
     securityAdminConfigurationId,
     super.lifecycle,

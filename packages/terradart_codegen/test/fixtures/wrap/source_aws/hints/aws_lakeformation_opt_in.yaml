@@ -4,3 +4,12 @@
 provider_version: "6.75.0"
 exactly_one_of_groups:
   - ["resource_data.catalog", "resource_data.data_cells_filter", "resource_data.data_location", "resource_data.database", "resource_data.lf_tag", "resource_data.lf_tag_expression", "resource_data.lf_tag_policy", "resource_data.table", "resource_data.table_with_columns"]
+required_blocks:
+  - "principal"
+single_blocks:
+  - "principal"
+  - "resource_data.database"
+  - "resource_data.lf_tag"
+  - "resource_data.table"
+  - "resource_data.table_with_columns"
+  - "resource_data.table_with_columns.column_wildcard"

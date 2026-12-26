@@ -25,7 +25,8 @@ export 'src/rekognition/aws_rekognition_stream_processor.dart'
         RekognitionStreamProcessorLabels,
         RekognitionStreamProcessorNotificationChannel,
         RekognitionStreamProcessorOutput,
-        RekognitionStreamProcessorOutputKinesisDataStream,
+        RekognitionStreamProcessorOutputDestination,
+        RekognitionStreamProcessorOutputDestinationKinesisDataStream,
         RekognitionStreamProcessorOutputS3Destination,
         RekognitionStreamProcessorPolygon,
         RekognitionStreamProcessorRegionsOfInterest,
@@ -33,5 +34,6 @@ export 'src/rekognition/aws_rekognition_stream_processor.dart'
         RekognitionStreamProcessorRegionsOfInterestPolygon,
         RekognitionStreamProcessorS3Destination,
         RekognitionStreamProcessorSettings,
-        RekognitionStreamProcessorSettingsConnectedHome,
-        RekognitionStreamProcessorSettingsFaceSearch;
+        RekognitionStreamProcessorSettingsAnalysis,
+        RekognitionStreamProcessorSettingsAnalysisConnectedHome,
+        RekognitionStreamProcessorSettingsAnalysisFaceSearch;

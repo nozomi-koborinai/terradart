@@ -115,9 +115,9 @@ final class AwsS3controlAccessGrant extends Resource {
     TfArg<String>? region,
     S3controlAccessGrantS3PrefixType? s3PrefixType,
     TfArg<Map<String, String>>? tags,
-    List<S3controlAccessGrantAccessGrantsLocationConfiguration>?
+    S3controlAccessGrantAccessGrantsLocationConfiguration?
     accessGrantsLocationConfiguration,
-    List<S3controlAccessGrantGrantee>? grantee,
+    required S3controlAccessGrantGrantee grantee,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -135,10 +135,9 @@ final class AwsS3controlAccessGrant extends Resource {
            'tags': ?tags,
            if (accessGrantsLocationConfiguration != null)
              'access_grants_location_configuration': TfArg.literal([
-               for (final e in accessGrantsLocationConfiguration) e.encode(),
+               accessGrantsLocationConfiguration.encode(),
              ]),
-           if (grantee != null)
-             'grantee': TfArg.literal([for (final e in grantee) e.encode()]),
+           'grantee': TfArg.literal([grantee.encode()]),
          },
        );
 

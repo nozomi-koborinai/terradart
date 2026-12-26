@@ -15,11 +15,11 @@ final class GoogleGeminiDataAnalyticsDataAgentIamMember extends Resource {
   GoogleGeminiDataAnalyticsDataAgentIamMember(
     super.localName, {
     required RefTo<GoogleGeminiDataAnalyticsDataAgent> dataAgent,
-    TfArg<String>? location,
-    required IamPrincipal member,
-    TfArg<String>? project,
     required TfArg<String> role,
+    required IamPrincipal member,
     TfArg<Map<String, dynamic>>? condition,
+    TfArg<String>? location,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -28,11 +28,11 @@ final class GoogleGeminiDataAnalyticsDataAgentIamMember extends Resource {
          terraformType: tfType,
          argMap: {
            'data_agent_id': dataAgent.encodeAs('data_agent_id'),
-           'location': ?(location ?? dataAgent.alsoAs('location')),
-           'member': member,
-           'project': ?(project ?? dataAgent.alsoAs('project')),
            'role': role,
+           'member': member,
            'condition': ?condition,
+           'location': ?(location ?? dataAgent.alsoAs('location')),
+           'project': ?(project ?? dataAgent.alsoAs('project')),
          },
        );
 

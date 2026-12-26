@@ -373,7 +373,7 @@ final class BigqueryTableExternalDataConfiguration {
 
   final RefTo<GoogleBigqueryConnection>? connectionId;
 
-  final EnumList<BigqueryTableDecimalTargetTypes>? decimalTargetTypes;
+  final List<BigqueryTableDecimalTargetTypes>? decimalTargetTypes;
 
   final FileSetSpecType? fileSetSpecType;
 
@@ -443,6 +443,8 @@ extension type const BigqueryTableDecimalTargetTypes._(TfArg<String> _)
   BigqueryTableDecimalTargetTypes.expression(String template)
     : this._(TfArg.expression(template));
   const BigqueryTableDecimalTargetTypes.arg(TfArg<String> arg) : this._(arg);
+  BigqueryTableDecimalTargetTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const numeric = BigqueryTableDecimalTargetTypes._(
     TfArgLiteral('NUMERIC'),

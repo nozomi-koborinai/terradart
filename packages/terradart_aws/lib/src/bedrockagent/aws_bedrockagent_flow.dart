@@ -55,7 +55,7 @@ final class BedrockagentFlowConnection {
 
   final BedrockagentFlowConnectionType type;
 
-  final List<BedrockagentFlowConnectionConfiguration>? configuration;
+  final BedrockagentFlowConnectionConfiguration? configuration;
 
   @internal
   Map<String, Object?> encode() => {
@@ -63,8 +63,7 @@ final class BedrockagentFlowConnection {
     'source': source.toTfJson(),
     'target': target.toTfJson(),
     'type': type.toTfJson(),
-    if (configuration != null)
-      'configuration': [for (final e in configuration!) e.encode()],
+    if (configuration != null) 'configuration': [configuration!.encode()],
   };
 }
 
@@ -97,12 +96,12 @@ sealed class BedrockagentFlowConnectionConfiguration {
 
   /// Sets `conditional`.
   const factory BedrockagentFlowConnectionConfiguration.conditional(
-    List<BedrockagentFlowConditional> conditional,
+    BedrockagentFlowConditional conditional,
   ) = BedrockagentFlowConnectionConfigurationConditional;
 
   /// Sets `data`.
   const factory BedrockagentFlowConnectionConfiguration.data(
-    List<BedrockagentFlowData> data,
+    BedrockagentFlowData data,
   ) = BedrockagentFlowConnectionConfigurationData;
 
   /// The Terraform argument this choice sets.
@@ -118,7 +117,7 @@ final class BedrockagentFlowConnectionConfigurationConditional
     extends BedrockagentFlowConnectionConfiguration {
   const BedrockagentFlowConnectionConfigurationConditional(this.conditional);
 
-  final List<BedrockagentFlowConditional> conditional;
+  final BedrockagentFlowConditional conditional;
 
   @internal
   @override
@@ -127,7 +126,7 @@ final class BedrockagentFlowConnectionConfigurationConditional
   @internal
   @override
   Map<String, Object?> encode() => {
-    'conditional': [for (final e in conditional) e.encode()],
+    'conditional': [conditional.encode()],
   };
 }
 
@@ -136,7 +135,7 @@ final class BedrockagentFlowConnectionConfigurationData
     extends BedrockagentFlowConnectionConfiguration {
   const BedrockagentFlowConnectionConfigurationData(this.data);
 
-  final List<BedrockagentFlowData> data;
+  final BedrockagentFlowData data;
 
   @internal
   @override
@@ -145,7 +144,7 @@ final class BedrockagentFlowConnectionConfigurationData
   @internal
   @override
   Map<String, Object?> encode() => {
-    'data': [for (final e in data) e.encode()],
+    'data': [data.encode()],
   };
 }
 
@@ -197,7 +196,7 @@ final class BedrockagentFlowNode {
 
   final BedrockagentFlowNodeType type;
 
-  final List<BedrockagentFlowNodeConfiguration>? configuration;
+  final BedrockagentFlowNodeConfiguration? configuration;
 
   final List<BedrockagentFlowInput>? input;
 
@@ -207,8 +206,7 @@ final class BedrockagentFlowNode {
   Map<String, Object?> encode() => {
     'name': name.toTfJson(),
     'type': type.toTfJson(),
-    if (configuration != null)
-      'configuration': [for (final e in configuration!) e.encode()],
+    if (configuration != null) 'configuration': [configuration!.encode()],
     if (input != null) 'input': [for (final e in input!) e.encode()],
     if (output != null) 'output': [for (final e in output!) e.encode()],
   };
@@ -284,67 +282,66 @@ sealed class BedrockagentFlowNodeConfiguration {
 
   /// Sets `agent`.
   const factory BedrockagentFlowNodeConfiguration.agent(
-    List<BedrockagentFlowAgent> agent,
+    BedrockagentFlowAgent agent,
   ) = BedrockagentFlowNodeConfigurationAgent;
 
   /// Sets `collector`.
-  const factory BedrockagentFlowNodeConfiguration.collector(
-    List<BedrockagentFlowCollector> collector,
-  ) = BedrockagentFlowNodeConfigurationCollector;
+  const factory BedrockagentFlowNodeConfiguration.collector([
+    BedrockagentFlowCollector collector,
+  ]) = BedrockagentFlowNodeConfigurationCollector;
 
   /// Sets `condition`.
   const factory BedrockagentFlowNodeConfiguration.condition(
-    List<BedrockagentFlowCondition> condition,
+    BedrockagentFlowCondition condition,
   ) = BedrockagentFlowNodeConfigurationCondition;
 
   /// Sets `inline_code`.
   const factory BedrockagentFlowNodeConfiguration.inlineCode(
-    List<BedrockagentFlowInlineCode> inlineCode,
+    BedrockagentFlowInlineCode inlineCode,
   ) = BedrockagentFlowNodeConfigurationInlineCode;
 
   /// Sets `input`.
-  const factory BedrockagentFlowNodeConfiguration.input(
-    List<BedrockagentFlowConfigurationInput> input,
-  ) = BedrockagentFlowNodeConfigurationInput;
+  const factory BedrockagentFlowNodeConfiguration.input([
+    BedrockagentFlowConfigurationInput input,
+  ]) = BedrockagentFlowNodeConfigurationInput;
 
   /// Sets `iterator`.
-  const factory BedrockagentFlowNodeConfiguration.iterator(
-    List<BedrockagentFlowIterator> iterator,
-  ) = BedrockagentFlowNodeConfigurationIterator;
+  const factory BedrockagentFlowNodeConfiguration.iterator([
+    BedrockagentFlowIterator iterator,
+  ]) = BedrockagentFlowNodeConfigurationIterator;
 
   /// Sets `knowledge_base`.
   const factory BedrockagentFlowNodeConfiguration.knowledgeBase(
-    List<BedrockagentFlowKnowledgeBase> knowledgeBase,
+    BedrockagentFlowKnowledgeBase knowledgeBase,
   ) = BedrockagentFlowNodeConfigurationKnowledgeBase;
 
   /// Sets `lambda_function`.
   const factory BedrockagentFlowNodeConfiguration.lambdaFunction(
-    List<BedrockagentFlowLambdaFunction> lambdaFunction,
+    BedrockagentFlowLambdaFunction lambdaFunction,
   ) = BedrockagentFlowNodeConfigurationLambdaFunction;
 
   /// Sets `lex`.
-  const factory BedrockagentFlowNodeConfiguration.lex(
-    List<BedrockagentFlowLex> lex,
-  ) = BedrockagentFlowNodeConfigurationLex;
+  const factory BedrockagentFlowNodeConfiguration.lex(BedrockagentFlowLex lex) =
+      BedrockagentFlowNodeConfigurationLex;
 
   /// Sets `output`.
-  const factory BedrockagentFlowNodeConfiguration.output(
-    List<BedrockagentFlowConfigurationOutput> output,
-  ) = BedrockagentFlowNodeConfigurationOutput;
+  const factory BedrockagentFlowNodeConfiguration.output([
+    BedrockagentFlowConfigurationOutput output,
+  ]) = BedrockagentFlowNodeConfigurationOutput;
 
   /// Sets `prompt`.
   const factory BedrockagentFlowNodeConfiguration.prompt(
-    List<BedrockagentFlowPrompt> prompt,
+    BedrockagentFlowPrompt prompt,
   ) = BedrockagentFlowNodeConfigurationPrompt;
 
   /// Sets `retrieval`.
   const factory BedrockagentFlowNodeConfiguration.retrieval(
-    List<BedrockagentFlowRetrieval> retrieval,
+    BedrockagentFlowRetrieval retrieval,
   ) = BedrockagentFlowNodeConfigurationRetrieval;
 
   /// Sets `storage`.
   const factory BedrockagentFlowNodeConfiguration.storage(
-    List<BedrockagentFlowStorage> storage,
+    BedrockagentFlowStorage storage,
   ) = BedrockagentFlowNodeConfigurationStorage;
 
   /// The Terraform argument this choice sets.
@@ -360,7 +357,7 @@ final class BedrockagentFlowNodeConfigurationAgent
     extends BedrockagentFlowNodeConfiguration {
   const BedrockagentFlowNodeConfigurationAgent(this.agent);
 
-  final List<BedrockagentFlowAgent> agent;
+  final BedrockagentFlowAgent agent;
 
   @internal
   @override
@@ -369,16 +366,18 @@ final class BedrockagentFlowNodeConfigurationAgent
   @internal
   @override
   Map<String, Object?> encode() => {
-    'agent': [for (final e in agent) e.encode()],
+    'agent': [agent.encode()],
   };
 }
 
 /// The [BedrockagentFlowNodeConfiguration.collector] choice: sets `collector`.
 final class BedrockagentFlowNodeConfigurationCollector
     extends BedrockagentFlowNodeConfiguration {
-  const BedrockagentFlowNodeConfigurationCollector(this.collector);
+  const BedrockagentFlowNodeConfigurationCollector([
+    this.collector = const BedrockagentFlowCollector(),
+  ]);
 
-  final List<BedrockagentFlowCollector> collector;
+  final BedrockagentFlowCollector collector;
 
   @internal
   @override
@@ -387,7 +386,7 @@ final class BedrockagentFlowNodeConfigurationCollector
   @internal
   @override
   Map<String, Object?> encode() => {
-    'collector': [for (final e in collector) e.encode()],
+    'collector': [collector.encode()],
   };
 }
 
@@ -396,7 +395,7 @@ final class BedrockagentFlowNodeConfigurationCondition
     extends BedrockagentFlowNodeConfiguration {
   const BedrockagentFlowNodeConfigurationCondition(this.condition);
 
-  final List<BedrockagentFlowCondition> condition;
+  final BedrockagentFlowCondition condition;
 
   @internal
   @override
@@ -405,7 +404,7 @@ final class BedrockagentFlowNodeConfigurationCondition
   @internal
   @override
   Map<String, Object?> encode() => {
-    'condition': [for (final e in condition) e.encode()],
+    'condition': [condition.encode()],
   };
 }
 
@@ -414,7 +413,7 @@ final class BedrockagentFlowNodeConfigurationInlineCode
     extends BedrockagentFlowNodeConfiguration {
   const BedrockagentFlowNodeConfigurationInlineCode(this.inlineCode);
 
-  final List<BedrockagentFlowInlineCode> inlineCode;
+  final BedrockagentFlowInlineCode inlineCode;
 
   @internal
   @override
@@ -423,16 +422,18 @@ final class BedrockagentFlowNodeConfigurationInlineCode
   @internal
   @override
   Map<String, Object?> encode() => {
-    'inline_code': [for (final e in inlineCode) e.encode()],
+    'inline_code': [inlineCode.encode()],
   };
 }
 
 /// The [BedrockagentFlowNodeConfiguration.input] choice: sets `input`.
 final class BedrockagentFlowNodeConfigurationInput
     extends BedrockagentFlowNodeConfiguration {
-  const BedrockagentFlowNodeConfigurationInput(this.input);
+  const BedrockagentFlowNodeConfigurationInput([
+    this.input = const BedrockagentFlowConfigurationInput(),
+  ]);
 
-  final List<BedrockagentFlowConfigurationInput> input;
+  final BedrockagentFlowConfigurationInput input;
 
   @internal
   @override
@@ -441,16 +442,18 @@ final class BedrockagentFlowNodeConfigurationInput
   @internal
   @override
   Map<String, Object?> encode() => {
-    'input': [for (final e in input) e.encode()],
+    'input': [input.encode()],
   };
 }
 
 /// The [BedrockagentFlowNodeConfiguration.iterator] choice: sets `iterator`.
 final class BedrockagentFlowNodeConfigurationIterator
     extends BedrockagentFlowNodeConfiguration {
-  const BedrockagentFlowNodeConfigurationIterator(this.iterator);
+  const BedrockagentFlowNodeConfigurationIterator([
+    this.iterator = const BedrockagentFlowIterator(),
+  ]);
 
-  final List<BedrockagentFlowIterator> iterator;
+  final BedrockagentFlowIterator iterator;
 
   @internal
   @override
@@ -459,7 +462,7 @@ final class BedrockagentFlowNodeConfigurationIterator
   @internal
   @override
   Map<String, Object?> encode() => {
-    'iterator': [for (final e in iterator) e.encode()],
+    'iterator': [iterator.encode()],
   };
 }
 
@@ -468,7 +471,7 @@ final class BedrockagentFlowNodeConfigurationKnowledgeBase
     extends BedrockagentFlowNodeConfiguration {
   const BedrockagentFlowNodeConfigurationKnowledgeBase(this.knowledgeBase);
 
-  final List<BedrockagentFlowKnowledgeBase> knowledgeBase;
+  final BedrockagentFlowKnowledgeBase knowledgeBase;
 
   @internal
   @override
@@ -477,7 +480,7 @@ final class BedrockagentFlowNodeConfigurationKnowledgeBase
   @internal
   @override
   Map<String, Object?> encode() => {
-    'knowledge_base': [for (final e in knowledgeBase) e.encode()],
+    'knowledge_base': [knowledgeBase.encode()],
   };
 }
 
@@ -486,7 +489,7 @@ final class BedrockagentFlowNodeConfigurationLambdaFunction
     extends BedrockagentFlowNodeConfiguration {
   const BedrockagentFlowNodeConfigurationLambdaFunction(this.lambdaFunction);
 
-  final List<BedrockagentFlowLambdaFunction> lambdaFunction;
+  final BedrockagentFlowLambdaFunction lambdaFunction;
 
   @internal
   @override
@@ -495,7 +498,7 @@ final class BedrockagentFlowNodeConfigurationLambdaFunction
   @internal
   @override
   Map<String, Object?> encode() => {
-    'lambda_function': [for (final e in lambdaFunction) e.encode()],
+    'lambda_function': [lambdaFunction.encode()],
   };
 }
 
@@ -504,7 +507,7 @@ final class BedrockagentFlowNodeConfigurationLex
     extends BedrockagentFlowNodeConfiguration {
   const BedrockagentFlowNodeConfigurationLex(this.lex);
 
-  final List<BedrockagentFlowLex> lex;
+  final BedrockagentFlowLex lex;
 
   @internal
   @override
@@ -513,16 +516,18 @@ final class BedrockagentFlowNodeConfigurationLex
   @internal
   @override
   Map<String, Object?> encode() => {
-    'lex': [for (final e in lex) e.encode()],
+    'lex': [lex.encode()],
   };
 }
 
 /// The [BedrockagentFlowNodeConfiguration.output] choice: sets `output`.
 final class BedrockagentFlowNodeConfigurationOutput
     extends BedrockagentFlowNodeConfiguration {
-  const BedrockagentFlowNodeConfigurationOutput(this.output);
+  const BedrockagentFlowNodeConfigurationOutput([
+    this.output = const BedrockagentFlowConfigurationOutput(),
+  ]);
 
-  final List<BedrockagentFlowConfigurationOutput> output;
+  final BedrockagentFlowConfigurationOutput output;
 
   @internal
   @override
@@ -531,7 +536,7 @@ final class BedrockagentFlowNodeConfigurationOutput
   @internal
   @override
   Map<String, Object?> encode() => {
-    'output': [for (final e in output) e.encode()],
+    'output': [output.encode()],
   };
 }
 
@@ -540,7 +545,7 @@ final class BedrockagentFlowNodeConfigurationPrompt
     extends BedrockagentFlowNodeConfiguration {
   const BedrockagentFlowNodeConfigurationPrompt(this.prompt);
 
-  final List<BedrockagentFlowPrompt> prompt;
+  final BedrockagentFlowPrompt prompt;
 
   @internal
   @override
@@ -549,7 +554,7 @@ final class BedrockagentFlowNodeConfigurationPrompt
   @internal
   @override
   Map<String, Object?> encode() => {
-    'prompt': [for (final e in prompt) e.encode()],
+    'prompt': [prompt.encode()],
   };
 }
 
@@ -558,7 +563,7 @@ final class BedrockagentFlowNodeConfigurationRetrieval
     extends BedrockagentFlowNodeConfiguration {
   const BedrockagentFlowNodeConfigurationRetrieval(this.retrieval);
 
-  final List<BedrockagentFlowRetrieval> retrieval;
+  final BedrockagentFlowRetrieval retrieval;
 
   @internal
   @override
@@ -567,7 +572,7 @@ final class BedrockagentFlowNodeConfigurationRetrieval
   @internal
   @override
   Map<String, Object?> encode() => {
-    'retrieval': [for (final e in retrieval) e.encode()],
+    'retrieval': [retrieval.encode()],
   };
 }
 
@@ -576,7 +581,7 @@ final class BedrockagentFlowNodeConfigurationStorage
     extends BedrockagentFlowNodeConfiguration {
   const BedrockagentFlowNodeConfigurationStorage(this.storage);
 
-  final List<BedrockagentFlowStorage> storage;
+  final BedrockagentFlowStorage storage;
 
   @internal
   @override
@@ -585,7 +590,7 @@ final class BedrockagentFlowNodeConfigurationStorage
   @internal
   @override
   Map<String, Object?> encode() => {
-    'storage': [for (final e in storage) e.encode()],
+    'storage': [storage.encode()],
   };
 }
 
@@ -719,9 +724,9 @@ final class BedrockagentFlowKnowledgeBase {
 
   final TfArg<num>? numberOfResults;
 
-  final List<BedrockagentFlowGuardrailConfiguration>? guardrailConfiguration;
+  final BedrockagentFlowGuardrailConfiguration? guardrailConfiguration;
 
-  final List<BedrockagentFlowInferenceConfiguration>? inferenceConfiguration;
+  final BedrockagentFlowInferenceConfiguration? inferenceConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
@@ -729,13 +734,9 @@ final class BedrockagentFlowKnowledgeBase {
     'model_id': modelId.toTfJson(),
     'number_of_results': ?numberOfResults?.toTfJson(),
     if (guardrailConfiguration != null)
-      'guardrail_configuration': [
-        for (final e in guardrailConfiguration!) e.encode(),
-      ],
+      'guardrail_configuration': [guardrailConfiguration!.encode()],
     if (inferenceConfiguration != null)
-      'inference_configuration': [
-        for (final e in inferenceConfiguration!) e.encode(),
-      ],
+      'inference_configuration': [inferenceConfiguration!.encode()],
   };
 }
 
@@ -767,11 +768,11 @@ final class BedrockagentFlowGuardrailConfiguration {
 final class BedrockagentFlowInferenceConfiguration {
   const BedrockagentFlowInferenceConfiguration({this.text});
 
-  final List<BedrockagentFlowText>? text;
+  final BedrockagentFlowText? text;
 
   @internal
   Map<String, Object?> encode() => {
-    if (text != null) 'text': [for (final e in text!) e.encode()],
+    if (text != null) 'text': [text!.encode()],
   };
 }
 
@@ -857,20 +858,16 @@ final class BedrockagentFlowPrompt {
     this.sourceConfiguration,
   });
 
-  final List<BedrockagentFlowGuardrailConfiguration>? guardrailConfiguration;
+  final BedrockagentFlowGuardrailConfiguration? guardrailConfiguration;
 
-  final List<BedrockagentFlowSourceConfiguration>? sourceConfiguration;
+  final BedrockagentFlowSourceConfiguration? sourceConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (guardrailConfiguration != null)
-      'guardrail_configuration': [
-        for (final e in guardrailConfiguration!) e.encode(),
-      ],
+      'guardrail_configuration': [guardrailConfiguration!.encode()],
     if (sourceConfiguration != null)
-      'source_configuration': [
-        for (final e in sourceConfiguration!) e.encode(),
-      ],
+      'source_configuration': [sourceConfiguration!.encode()],
   };
 }
 
@@ -883,12 +880,12 @@ sealed class BedrockagentFlowSourceConfiguration {
 
   /// Sets `inline`.
   const factory BedrockagentFlowSourceConfiguration.inline(
-    List<BedrockagentFlowInline> inline,
+    BedrockagentFlowInline inline,
   ) = BedrockagentFlowSourceConfigurationInline;
 
   /// Sets `resource`.
   const factory BedrockagentFlowSourceConfiguration.resource(
-    List<BedrockagentFlowResource> resource,
+    BedrockagentFlowResource resource,
   ) = BedrockagentFlowSourceConfigurationResource;
 
   /// The Terraform argument this choice sets.
@@ -904,7 +901,7 @@ final class BedrockagentFlowSourceConfigurationInline
     extends BedrockagentFlowSourceConfiguration {
   const BedrockagentFlowSourceConfigurationInline(this.inline);
 
-  final List<BedrockagentFlowInline> inline;
+  final BedrockagentFlowInline inline;
 
   @internal
   @override
@@ -913,7 +910,7 @@ final class BedrockagentFlowSourceConfigurationInline
   @internal
   @override
   Map<String, Object?> encode() => {
-    'inline': [for (final e in inline) e.encode()],
+    'inline': [inline.encode()],
   };
 }
 
@@ -922,7 +919,7 @@ final class BedrockagentFlowSourceConfigurationResource
     extends BedrockagentFlowSourceConfiguration {
   const BedrockagentFlowSourceConfigurationResource(this.resource);
 
-  final List<BedrockagentFlowResource> resource;
+  final BedrockagentFlowResource resource;
 
   @internal
   @override
@@ -931,7 +928,7 @@ final class BedrockagentFlowSourceConfigurationResource
   @internal
   @override
   Map<String, Object?> encode() => {
-    'resource': [for (final e in resource) e.encode()],
+    'resource': [resource.encode()],
   };
 }
 
@@ -953,9 +950,9 @@ final class BedrockagentFlowInline {
 
   final BedrockagentFlowTemplateType templateType;
 
-  final List<BedrockagentFlowInferenceConfiguration>? inferenceConfiguration;
+  final BedrockagentFlowInferenceConfiguration? inferenceConfiguration;
 
-  final List<BedrockagentFlowTemplateConfiguration>? templateConfiguration;
+  final BedrockagentFlowTemplateConfiguration? templateConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
@@ -964,13 +961,9 @@ final class BedrockagentFlowInline {
     'model_id': modelId.toTfJson(),
     'template_type': templateType.toTfJson(),
     if (inferenceConfiguration != null)
-      'inference_configuration': [
-        for (final e in inferenceConfiguration!) e.encode(),
-      ],
+      'inference_configuration': [inferenceConfiguration!.encode()],
     if (templateConfiguration != null)
-      'template_configuration': [
-        for (final e in templateConfiguration!) e.encode(),
-      ],
+      'template_configuration': [templateConfiguration!.encode()],
   };
 }
 
@@ -998,12 +991,12 @@ sealed class BedrockagentFlowTemplateConfiguration {
 
   /// Sets `chat`.
   const factory BedrockagentFlowTemplateConfiguration.chat(
-    List<BedrockagentFlowChat> chat,
+    BedrockagentFlowChat chat,
   ) = BedrockagentFlowTemplateConfigurationChat;
 
   /// Sets `text`.
   const factory BedrockagentFlowTemplateConfiguration.text(
-    List<BedrockagentFlowTemplateConfigurationText> text,
+    BedrockagentFlowTemplateConfigurationText text,
   ) = BedrockagentFlowTemplateConfigurationTextChoice;
 
   /// The Terraform argument this choice sets.
@@ -1019,7 +1012,7 @@ final class BedrockagentFlowTemplateConfigurationChat
     extends BedrockagentFlowTemplateConfiguration {
   const BedrockagentFlowTemplateConfigurationChat(this.chat);
 
-  final List<BedrockagentFlowChat> chat;
+  final BedrockagentFlowChat chat;
 
   @internal
   @override
@@ -1028,7 +1021,7 @@ final class BedrockagentFlowTemplateConfigurationChat
   @internal
   @override
   Map<String, Object?> encode() => {
-    'chat': [for (final e in chat) e.encode()],
+    'chat': [chat.encode()],
   };
 }
 
@@ -1037,7 +1030,7 @@ final class BedrockagentFlowTemplateConfigurationTextChoice
     extends BedrockagentFlowTemplateConfiguration {
   const BedrockagentFlowTemplateConfigurationTextChoice(this.text);
 
-  final List<BedrockagentFlowTemplateConfigurationText> text;
+  final BedrockagentFlowTemplateConfigurationText text;
 
   @internal
   @override
@@ -1046,7 +1039,7 @@ final class BedrockagentFlowTemplateConfigurationTextChoice
   @internal
   @override
   Map<String, Object?> encode() => {
-    'text': [for (final e in text) e.encode()],
+    'text': [text.encode()],
   };
 }
 
@@ -1056,27 +1049,27 @@ final class BedrockagentFlowTemplateConfigurationTextChoice
 final class BedrockagentFlowChat {
   const BedrockagentFlowChat({
     this.inputVariable,
-    this.message,
+    required this.message,
     this.system,
     this.toolConfiguration,
   });
 
   final List<BedrockagentFlowInputVariable>? inputVariable;
 
-  final List<BedrockagentFlowMessage>? message;
+  final List<BedrockagentFlowMessage> message;
 
   final List<BedrockagentFlowSystem>? system;
 
-  final List<BedrockagentFlowToolConfiguration>? toolConfiguration;
+  final BedrockagentFlowToolConfiguration? toolConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (inputVariable != null)
       'input_variable': [for (final e in inputVariable!) e.encode()],
-    if (message != null) 'message': [for (final e in message!) e.encode()],
+    'message': [for (final e in message) e.encode()],
     if (system != null) 'system': [for (final e in system!) e.encode()],
     if (toolConfiguration != null)
-      'tool_configuration': [for (final e in toolConfiguration!) e.encode()],
+      'tool_configuration': [toolConfiguration!.encode()],
   };
 }
 
@@ -1101,12 +1094,12 @@ final class BedrockagentFlowMessage {
 
   final BedrockagentFlowRole role;
 
-  final List<BedrockagentFlowContent>? content;
+  final BedrockagentFlowContent? content;
 
   @internal
   Map<String, Object?> encode() => {
     'role': role.toTfJson(),
-    if (content != null) 'content': [for (final e in content!) e.encode()],
+    if (content != null) 'content': [content!.encode()],
   };
 }
 
@@ -1133,7 +1126,7 @@ sealed class BedrockagentFlowContent {
 
   /// Sets `cache_point`.
   const factory BedrockagentFlowContent.cachePoint(
-    List<BedrockagentFlowCachePoint> cachePoint,
+    BedrockagentFlowCachePoint cachePoint,
   ) = BedrockagentFlowContentCachePoint;
 
   /// Sets `text`.
@@ -1152,7 +1145,7 @@ sealed class BedrockagentFlowContent {
 final class BedrockagentFlowContentCachePoint extends BedrockagentFlowContent {
   const BedrockagentFlowContentCachePoint(this.cachePoint);
 
-  final List<BedrockagentFlowCachePoint> cachePoint;
+  final BedrockagentFlowCachePoint cachePoint;
 
   @internal
   @override
@@ -1161,7 +1154,7 @@ final class BedrockagentFlowContentCachePoint extends BedrockagentFlowContent {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'cache_point': [for (final e in cachePoint) e.encode()],
+    'cache_point': [cachePoint.encode()],
   };
 }
 
@@ -1218,7 +1211,7 @@ sealed class BedrockagentFlowSystem {
 
   /// Sets `cache_point`.
   const factory BedrockagentFlowSystem.cachePoint(
-    List<BedrockagentFlowCachePoint> cachePoint,
+    BedrockagentFlowCachePoint cachePoint,
   ) = BedrockagentFlowSystemCachePoint;
 
   /// Sets `text`.
@@ -1237,7 +1230,7 @@ sealed class BedrockagentFlowSystem {
 final class BedrockagentFlowSystemCachePoint extends BedrockagentFlowSystem {
   const BedrockagentFlowSystemCachePoint(this.cachePoint);
 
-  final List<BedrockagentFlowCachePoint> cachePoint;
+  final BedrockagentFlowCachePoint cachePoint;
 
   @internal
   @override
@@ -1246,7 +1239,7 @@ final class BedrockagentFlowSystemCachePoint extends BedrockagentFlowSystem {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'cache_point': [for (final e in cachePoint) e.encode()],
+    'cache_point': [cachePoint.encode()],
   };
 }
 
@@ -1273,13 +1266,12 @@ final class BedrockagentFlowToolConfiguration {
 
   final List<BedrockagentFlowTool>? tool;
 
-  final List<BedrockagentFlowToolChoice>? toolChoice;
+  final BedrockagentFlowToolChoice? toolChoice;
 
   @internal
   Map<String, Object?> encode() => {
     if (tool != null) 'tool': [for (final e in tool!) e.encode()],
-    if (toolChoice != null)
-      'tool_choice': [for (final e in toolChoice!) e.encode()],
+    if (toolChoice != null) 'tool_choice': [toolChoice!.encode()],
   };
 }
 
@@ -1292,12 +1284,12 @@ sealed class BedrockagentFlowTool {
 
   /// Sets `cache_point`.
   const factory BedrockagentFlowTool.cachePoint(
-    List<BedrockagentFlowCachePoint> cachePoint,
+    BedrockagentFlowCachePoint cachePoint,
   ) = BedrockagentFlowToolCachePoint;
 
   /// Sets `tool_spec`.
   const factory BedrockagentFlowTool.toolSpec(
-    List<BedrockagentFlowToolSpec> toolSpec,
+    BedrockagentFlowToolSpec toolSpec,
   ) = BedrockagentFlowToolSpecChoice;
 
   /// The Terraform argument this choice sets.
@@ -1312,7 +1304,7 @@ sealed class BedrockagentFlowTool {
 final class BedrockagentFlowToolCachePoint extends BedrockagentFlowTool {
   const BedrockagentFlowToolCachePoint(this.cachePoint);
 
-  final List<BedrockagentFlowCachePoint> cachePoint;
+  final BedrockagentFlowCachePoint cachePoint;
 
   @internal
   @override
@@ -1321,7 +1313,7 @@ final class BedrockagentFlowToolCachePoint extends BedrockagentFlowTool {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'cache_point': [for (final e in cachePoint) e.encode()],
+    'cache_point': [cachePoint.encode()],
   };
 }
 
@@ -1329,7 +1321,7 @@ final class BedrockagentFlowToolCachePoint extends BedrockagentFlowTool {
 final class BedrockagentFlowToolSpecChoice extends BedrockagentFlowTool {
   const BedrockagentFlowToolSpecChoice(this.toolSpec);
 
-  final List<BedrockagentFlowToolSpec> toolSpec;
+  final BedrockagentFlowToolSpec toolSpec;
 
   @internal
   @override
@@ -1338,7 +1330,7 @@ final class BedrockagentFlowToolSpecChoice extends BedrockagentFlowTool {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'tool_spec': [for (final e in toolSpec) e.encode()],
+    'tool_spec': [toolSpec.encode()],
   };
 }
 
@@ -1356,14 +1348,13 @@ final class BedrockagentFlowToolSpec {
 
   final TfArg<String> name;
 
-  final List<BedrockagentFlowInputSchema>? inputSchema;
+  final BedrockagentFlowInputSchema? inputSchema;
 
   @internal
   Map<String, Object?> encode() => {
     'description': ?description?.toTfJson(),
     'name': name.toTfJson(),
-    if (inputSchema != null)
-      'input_schema': [for (final e in inputSchema!) e.encode()],
+    if (inputSchema != null) 'input_schema': [inputSchema!.encode()],
   };
 }
 
@@ -1387,17 +1378,16 @@ sealed class BedrockagentFlowToolChoice {
   const BedrockagentFlowToolChoice();
 
   /// Sets `any`.
-  const factory BedrockagentFlowToolChoice.any(List<BedrockagentFlowAny> any) =
+  const factory BedrockagentFlowToolChoice.any([BedrockagentFlowAny any]) =
       BedrockagentFlowToolChoiceAny;
 
   /// Sets `auto`.
-  const factory BedrockagentFlowToolChoice.auto(
-    List<BedrockagentFlowAuto> auto,
-  ) = BedrockagentFlowToolChoiceAuto;
+  const factory BedrockagentFlowToolChoice.auto([BedrockagentFlowAuto auto]) =
+      BedrockagentFlowToolChoiceAuto;
 
   /// Sets `tool`.
   const factory BedrockagentFlowToolChoice.tool(
-    List<BedrockagentFlowToolChoiceTool> tool,
+    BedrockagentFlowToolChoiceTool tool,
   ) = BedrockagentFlowToolChoiceToolOption;
 
   /// The Terraform argument this choice sets.
@@ -1410,9 +1400,9 @@ sealed class BedrockagentFlowToolChoice {
 
 /// The [BedrockagentFlowToolChoice.any] choice: sets `any`.
 final class BedrockagentFlowToolChoiceAny extends BedrockagentFlowToolChoice {
-  const BedrockagentFlowToolChoiceAny(this.any);
+  const BedrockagentFlowToolChoiceAny([this.any = const BedrockagentFlowAny()]);
 
-  final List<BedrockagentFlowAny> any;
+  final BedrockagentFlowAny any;
 
   @internal
   @override
@@ -1421,15 +1411,17 @@ final class BedrockagentFlowToolChoiceAny extends BedrockagentFlowToolChoice {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'any': [for (final e in any) e.encode()],
+    'any': [any.encode()],
   };
 }
 
 /// The [BedrockagentFlowToolChoice.auto] choice: sets `auto`.
 final class BedrockagentFlowToolChoiceAuto extends BedrockagentFlowToolChoice {
-  const BedrockagentFlowToolChoiceAuto(this.auto);
+  const BedrockagentFlowToolChoiceAuto([
+    this.auto = const BedrockagentFlowAuto(),
+  ]);
 
-  final List<BedrockagentFlowAuto> auto;
+  final BedrockagentFlowAuto auto;
 
   @internal
   @override
@@ -1438,7 +1430,7 @@ final class BedrockagentFlowToolChoiceAuto extends BedrockagentFlowToolChoice {
   @internal
   @override
   Map<String, Object?> encode() => {
-    'auto': [for (final e in auto) e.encode()],
+    'auto': [auto.encode()],
   };
 }
 
@@ -1447,7 +1439,7 @@ final class BedrockagentFlowToolChoiceToolOption
     extends BedrockagentFlowToolChoice {
   const BedrockagentFlowToolChoiceToolOption(this.tool);
 
-  final List<BedrockagentFlowToolChoiceTool> tool;
+  final BedrockagentFlowToolChoiceTool tool;
 
   @internal
   @override
@@ -1456,7 +1448,7 @@ final class BedrockagentFlowToolChoiceToolOption
   @internal
   @override
   Map<String, Object?> encode() => {
-    'tool': [for (final e in tool) e.encode()],
+    'tool': [tool.encode()],
   };
 }
 
@@ -1504,15 +1496,14 @@ final class BedrockagentFlowTemplateConfigurationText {
 
   final TfArg<String> text;
 
-  final List<BedrockagentFlowCachePoint>? cachePoint;
+  final BedrockagentFlowCachePoint? cachePoint;
 
   final List<BedrockagentFlowInputVariable>? inputVariable;
 
   @internal
   Map<String, Object?> encode() => {
     'text': text.toTfJson(),
-    if (cachePoint != null)
-      'cache_point': [for (final e in cachePoint!) e.encode()],
+    if (cachePoint != null) 'cache_point': [cachePoint!.encode()],
     if (inputVariable != null)
       'input_variable': [for (final e in inputVariable!) e.encode()],
   };
@@ -1538,14 +1529,12 @@ final class BedrockagentFlowResource {
 final class BedrockagentFlowRetrieval {
   const BedrockagentFlowRetrieval({this.serviceConfiguration});
 
-  final List<BedrockagentFlowServiceConfiguration>? serviceConfiguration;
+  final BedrockagentFlowServiceConfiguration? serviceConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (serviceConfiguration != null)
-      'service_configuration': [
-        for (final e in serviceConfiguration!) e.encode(),
-      ],
+      'service_configuration': [serviceConfiguration!.encode()],
   };
 }
 
@@ -1556,11 +1545,11 @@ final class BedrockagentFlowRetrieval {
 final class BedrockagentFlowServiceConfiguration {
   const BedrockagentFlowServiceConfiguration({this.s3});
 
-  final List<BedrockagentFlowS3>? s3;
+  final BedrockagentFlowS3? s3;
 
   @internal
   Map<String, Object?> encode() => {
-    if (s3 != null) 's3': [for (final e in s3!) e.encode()],
+    if (s3 != null) 's3': [s3!.encode()],
   };
 }
 
@@ -1585,14 +1574,12 @@ final class BedrockagentFlowS3 {
 final class BedrockagentFlowStorage {
   const BedrockagentFlowStorage({this.serviceConfiguration});
 
-  final List<BedrockagentFlowServiceConfiguration>? serviceConfiguration;
+  final BedrockagentFlowServiceConfiguration? serviceConfiguration;
 
   @internal
   Map<String, Object?> encode() => {
     if (serviceConfiguration != null)
-      'service_configuration': [
-        for (final e in serviceConfiguration!) e.encode(),
-      ],
+      'service_configuration': [serviceConfiguration!.encode()],
   };
 }
 
@@ -1698,7 +1685,7 @@ final class AwsBedrockagentFlow extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<BedrockagentFlowDefinition>? definition,
+    BedrockagentFlowDefinition? definition,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -1715,9 +1702,7 @@ final class AwsBedrockagentFlow extends Resource {
            'region': ?region,
            'tags': ?tags,
            if (definition != null)
-             'definition': TfArg.literal([
-               for (final e in definition) e.encode(),
-             ]),
+             'definition': TfArg.literal([definition.encode()]),
          },
        );
 

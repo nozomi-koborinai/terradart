@@ -45,7 +45,7 @@ final class GoogleVertexAiFeatureOnlineStoreFeatureviewIamBinding
     super.localName, {
     TfArg<String>? featureOnlineStore,
     required RefTo<GoogleVertexAiFeatureOnlineStoreFeatureview> featureView,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     TfArg<String>? region,
     required TfArg<String> role,
@@ -61,7 +61,7 @@ final class GoogleVertexAiFeatureOnlineStoreFeatureviewIamBinding
                ?(featureOnlineStore ??
                featureView.alsoAs('feature_online_store')),
            'feature_view': featureView.encodeAs('name'),
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? featureView.alsoAs('project')),
            'region': ?(region ?? featureView.alsoAs('region')),
            'role': role,

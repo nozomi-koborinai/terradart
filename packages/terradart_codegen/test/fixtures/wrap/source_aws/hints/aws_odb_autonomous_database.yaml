@@ -12,10 +12,36 @@ properties:
               - "database_ocid"
               - "compartment_ocid"
               - "tenant_ocid"
+  - api_name: autonomous_maintenance_schedule_type
+    enum_values:
+      - "EARLY"
+      - "REGULAR"
+  - api_name: compute_model
+    enum_values:
+      - "ECPU"
+      - "OCPU"
+  - api_name: database_edition
+    enum_values:
+      - "STANDARD_EDITION"
+      - "ENTERPRISE_EDITION"
+  - api_name: database_type
+    enum_values:
+      - "REGULAR"
+      - "CLONE"
+  - api_name: db_workload
+    enum_values:
+      - "OLTP"
+      - "AJD"
+      - "APEX"
+      - "LH"
   - api_name: encryption_key_provider
     enum_values:
       - "ORACLE_MANAGED"
       - "AWS_KMS"
+  - api_name: license_model
+    enum_values:
+      - "BRING_YOUR_OWN_LICENSE"
+      - "LICENSE_INCLUDED"
   - api_name: long_term_backup_schedule
     properties:
       - api_name: repeat_cadence
@@ -24,6 +50,18 @@ properties:
           - "WEEKLY"
           - "MONTHLY"
           - "YEARLY"
+  - api_name: open_mode
+    enum_values:
+      - "READ_ONLY"
+      - "READ_WRITE"
+  - api_name: permission_level
+    enum_values:
+      - "RESTRICTED"
+      - "UNRESTRICTED"
+  - api_name: refreshable_mode
+    enum_values:
+      - "AUTOMATIC"
+      - "MANUAL"
   - api_name: scheduled_operations
     properties:
       - api_name: day_of_week
@@ -35,6 +73,15 @@ properties:
           - "FRIDAY"
           - "SATURDAY"
           - "SUNDAY"
+  - api_name: source
+    enum_values:
+      - "NONE"
+      - "DATABASE"
+      - "BACKUP_FROM_ID"
+      - "BACKUP_FROM_TIMESTAMP"
+      - "CROSS_REGION_DATAGUARD"
+      - "CROSS_REGION_DISASTER_RECOVERY"
+      - "CLONE_TO_REFRESHABLE"
   - api_name: source_configuration
     properties:
       - api_name: clone_to_refreshable
@@ -79,5 +126,49 @@ properties:
               - "FULL"
               - "METADATA"
               - "PARTIAL"
+  - api_name: standby_allowlisted_ips_source
+    enum_values:
+      - "PRIMARY"
+      - "SEPARATE"
+      - "NOT_APPLICABLE"
+  - api_name: status
+    enum_values:
+      - "AVAILABLE"
+      - "FAILED"
+      - "PROVISIONING"
+      - "TERMINATED"
+      - "TERMINATING"
+      - "UPDATING"
+      - "MAINTENANCE_IN_PROGRESS"
+      - "STOPPING"
+      - "STOPPED"
+      - "STARTING"
+      - "UNAVAILABLE"
+      - "RESTORE_IN_PROGRESS"
+      - "RESTORE_FAILED"
+      - "BACKUP_IN_PROGRESS"
+      - "SCALE_IN_PROGRESS"
+      - "AVAILABLE_NEEDS_ATTENTION"
+      - "RESTARTING"
+      - "RECREATING"
+      - "ROLE_CHANGE_IN_PROGRESS"
+      - "UPGRADING"
+      - "INACCESSIBLE"
+      - "STANDBY"
+exactly_one_of_groups:
+  - ["source_configuration.clone_to_refreshable", "source_configuration.cross_region_data_guard", "source_configuration.cross_region_disaster_recovery", "source_configuration.database_clone", "source_configuration.point_in_time_restore", "source_configuration.restore_from_backup"]
 at_most_one_of_groups:
   - ["admin_password", "admin_password_source", "admin_password_wo"]
+single_blocks:
+  - "admin_password_source"
+  - "admin_password_source.customer_managed_aws_secret"
+  - "long_term_backup_schedule"
+  - "resource_pool_summary"
+  - "source_configuration"
+  - "source_configuration.clone_to_refreshable"
+  - "source_configuration.cross_region_data_guard"
+  - "source_configuration.cross_region_disaster_recovery"
+  - "source_configuration.database_clone"
+  - "source_configuration.point_in_time_restore"
+  - "source_configuration.restore_from_backup"
+  - "transportable_tablespace"

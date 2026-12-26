@@ -44,7 +44,7 @@ final class GoogleRuntimeconfigConfigIamBinding extends Resource {
   GoogleRuntimeconfigConfigIamBinding(
     super.localName, {
     required RefTo<GoogleRuntimeconfigConfig> config,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     TfArg<String>? project,
     required TfArg<String> role,
     RuntimeconfigConfigIamBindingCondition? condition,
@@ -56,7 +56,7 @@ final class GoogleRuntimeconfigConfigIamBinding extends Resource {
          terraformType: tfType,
          argMap: {
            'config': config.encodeAs('name'),
-           'members': members,
+           'members': members.encode(),
            'project': ?(project ?? config.alsoAs('project')),
            'role': role,
            if (condition != null)

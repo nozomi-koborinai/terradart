@@ -382,6 +382,7 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'IamPrincipal',
         ),
         MigrateSlot(
@@ -580,6 +581,7 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'IamPrincipal',
         ),
         MigrateSlot(
@@ -855,6 +857,7 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'IamPrincipal',
         ),
         MigrateSlot(
@@ -1576,6 +1579,7 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'IamPrincipal',
         ),
         MigrateSlot(
@@ -1743,6 +1747,7 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'IamPrincipal',
         ),
         MigrateSlot(
@@ -2283,6 +2288,7 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.reference,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'GoogleComputeResourcePolicy',
           attribute: 'self_link',
         ),
@@ -2713,6 +2719,7 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'IamPrincipal',
         ),
         MigrateSlot(
@@ -3151,6 +3158,7 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'IamPrincipal',
         ),
         MigrateSlot(
@@ -3345,6 +3353,7 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'IamPrincipal',
         ),
         MigrateSlot(
@@ -6069,6 +6078,7 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'IamPrincipal',
         ),
         MigrateSlot(
@@ -6364,6 +6374,7 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.enumValue,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'SecurityScannerScanConfigTargetPlatforms',
         ),
         MigrateSlot(
@@ -6909,6 +6920,7 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'IamPrincipal',
         ),
         MigrateSlot(
@@ -7119,6 +7131,7 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'IamPrincipal',
         ),
         MigrateSlot(
@@ -7333,6 +7346,7 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'IamPrincipal',
         ),
         MigrateSlot(
@@ -7570,6 +7584,7 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'IamPrincipal',
         ),
         MigrateSlot(
@@ -7784,6 +7799,7 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'IamPrincipal',
         ),
         MigrateSlot(
@@ -7955,6 +7971,7 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.principal,
           required: true,
           repeated: true,
+          wrapped: false,
           dartType: 'IamPrincipal',
         ),
         MigrateSlot(
@@ -11423,6 +11440,7 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
               kind: MigrateSlotKind.enumValue,
               required: false,
               repeated: true,
+              wrapped: false,
               dartType: 'KmsFolderKajPolicyConfigAllowedAccessReasons',
             ),
           ],
@@ -11438,6 +11456,7 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
               kind: MigrateSlotKind.enumValue,
               required: false,
               repeated: true,
+              wrapped: false,
               dartType: 'KmsOrganizationKajPolicyConfigAllowedAccessReasons',
             ),
           ],
@@ -11453,6 +11472,7 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
               kind: MigrateSlotKind.enumValue,
               required: false,
               repeated: true,
+              wrapped: false,
               dartType: 'KmsProjectKajPolicyConfigAllowedAccessReasons',
             ),
           ],
@@ -11700,6 +11720,7 @@ const MigrateManifest googleBetaMigrateManifest = MigrateManifest(
           kind: MigrateSlotKind.reference,
           required: false,
           repeated: true,
+          wrapped: false,
           dartType: 'GoogleComputeInstance',
           attribute: 'id',
         ),

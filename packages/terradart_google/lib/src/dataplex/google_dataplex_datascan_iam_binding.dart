@@ -44,7 +44,7 @@ final class GoogleDataplexDatascanIamBinding extends Resource {
     super.localName, {
     required RefTo<GoogleDataplexDatascan> dataScan,
     required TfArg<String> role,
-    required TfArg<List<IamPrincipal>> members,
+    required List<IamPrincipal> members,
     DataplexDatascanIamBindingCondition? condition,
     TfArg<String>? location,
     TfArg<String>? project,
@@ -57,7 +57,7 @@ final class GoogleDataplexDatascanIamBinding extends Resource {
          argMap: {
            'data_scan_id': dataScan.encodeAs('data_scan_id'),
            'role': role,
-           'members': members,
+           'members': members.encode(),
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
            'location': ?(location ?? dataScan.alsoAs('location')),

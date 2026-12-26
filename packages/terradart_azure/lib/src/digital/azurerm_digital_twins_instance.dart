@@ -16,7 +16,7 @@ const Set<String> _azurermDigitalTwinsInstanceSensitive = <String>{};
 final class DigitalTwinsInstanceIdentity {
   const DigitalTwinsInstanceIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final DigitalTwinsInstanceType type;
 

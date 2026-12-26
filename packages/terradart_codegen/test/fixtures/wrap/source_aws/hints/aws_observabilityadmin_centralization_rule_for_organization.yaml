@@ -38,3 +38,20 @@ properties:
                 enum_values:
                   - "ALLOW"
                   - "SKIP"
+required_blocks:
+  - "rule"
+  - "rule.destination"
+  - "rule.source"
+single_blocks:
+  - "rule"
+  - "rule.destination"
+  - "rule.destination.destination_logs_configuration"
+  - "rule.destination.destination_logs_configuration.backup_configuration"
+  - "rule.destination.destination_logs_configuration.log_group_name_configuration"
+  - "rule.destination.destination_logs_configuration.logs_encryption_configuration"
+  - "rule.destination.destination_logs_configuration.tag_propagation_configuration"
+  - "rule.destination.destination_metrics_configuration"
+  - "rule.destination.destination_metrics_configuration.backup_configuration"
+  - "rule.source"
+  - "rule.source.source_logs_configuration"
+  - "rule.source.source_metrics_configuration"

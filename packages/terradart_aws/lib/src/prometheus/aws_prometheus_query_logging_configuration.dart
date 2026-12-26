@@ -15,19 +15,18 @@ const Set<String> _awsPrometheusQueryLoggingConfigurationSensitive = <String>{};
 @immutable
 final class PrometheusQueryLoggingConfigurationDestination {
   const PrometheusQueryLoggingConfigurationDestination({
-    this.cloudwatchLogs,
-    this.filters,
+    required this.cloudwatchLogs,
+    required this.filters,
   });
 
-  final List<PrometheusQueryLoggingConfigurationCloudwatchLogs>? cloudwatchLogs;
+  final PrometheusQueryLoggingConfigurationCloudwatchLogs cloudwatchLogs;
 
-  final List<PrometheusQueryLoggingConfigurationFilters>? filters;
+  final PrometheusQueryLoggingConfigurationFilters filters;
 
   @internal
   Map<String, Object?> encode() => {
-    if (cloudwatchLogs != null)
-      'cloudwatch_logs': [for (final e in cloudwatchLogs!) e.encode()],
-    if (filters != null) 'filters': [for (final e in filters!) e.encode()],
+    'cloudwatch_logs': [cloudwatchLogs.encode()],
+    'filters': [filters.encode()],
   };
 }
 
@@ -67,7 +66,7 @@ final class AwsPrometheusQueryLoggingConfiguration extends Resource {
     super.localName, {
     TfArg<String>? region,
     required RefTo<AwsPrometheusWorkspace> workspaceId,
-    List<PrometheusQueryLoggingConfigurationDestination>? destination,
+    required List<PrometheusQueryLoggingConfigurationDestination> destination,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -77,10 +76,9 @@ final class AwsPrometheusQueryLoggingConfiguration extends Resource {
          argMap: {
            'region': ?region,
            'workspace_id': workspaceId.encodeAs('id'),
-           if (destination != null)
-             'destination': TfArg.literal([
-               for (final e in destination) e.encode(),
-             ]),
+           'destination': TfArg.literal([
+             for (final e in destination) e.encode(),
+           ]),
          },
        );
 

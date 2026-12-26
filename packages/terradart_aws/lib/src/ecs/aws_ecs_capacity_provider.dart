@@ -408,12 +408,12 @@ final class EcsCapacityProviderInstanceRequirements {
     required this.vcpuCount,
   });
 
-  final EnumList<EcsCapacityProviderAcceleratorManufacturers>?
+  final List<EcsCapacityProviderAcceleratorManufacturers>?
   acceleratorManufacturers;
 
-  final EnumList<EcsCapacityProviderAcceleratorNames>? acceleratorNames;
+  final List<EcsCapacityProviderAcceleratorNames>? acceleratorNames;
 
-  final EnumList<EcsCapacityProviderAcceleratorTypes>? acceleratorTypes;
+  final List<EcsCapacityProviderAcceleratorTypes>? acceleratorTypes;
 
   final TfArg<List<String>>? allowedInstanceTypes;
 
@@ -421,15 +421,15 @@ final class EcsCapacityProviderInstanceRequirements {
 
   final EcsCapacityProviderBurstablePerformance? burstablePerformance;
 
-  final EnumList<EcsCapacityProviderCpuManufacturers>? cpuManufacturers;
+  final List<EcsCapacityProviderCpuManufacturers>? cpuManufacturers;
 
   final TfArg<List<String>>? excludedInstanceTypes;
 
-  final EnumList<EcsCapacityProviderInstanceGenerations>? instanceGenerations;
+  final List<EcsCapacityProviderInstanceGenerations>? instanceGenerations;
 
   final EcsCapacityProviderLocalStorage? localStorage;
 
-  final EnumList<EcsCapacityProviderLocalStorageTypes>? localStorageTypes;
+  final List<EcsCapacityProviderLocalStorageTypes>? localStorageTypes;
 
   final TfArg<num>? maxSpotPriceAsPercentageOfOptimalOnDemandPrice;
 
@@ -500,6 +500,8 @@ extension type const EcsCapacityProviderAcceleratorManufacturers._(
     : this._(TfArg.expression(template));
   const EcsCapacityProviderAcceleratorManufacturers.arg(TfArg<String> arg)
     : this._(arg);
+  EcsCapacityProviderAcceleratorManufacturers.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const amazonWebServices =
       EcsCapacityProviderAcceleratorManufacturers._(
@@ -536,6 +538,8 @@ extension type const EcsCapacityProviderAcceleratorNames._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const EcsCapacityProviderAcceleratorNames.arg(TfArg<String> arg)
     : this._(arg);
+  EcsCapacityProviderAcceleratorNames.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const a100 = EcsCapacityProviderAcceleratorNames._(
     TfArgLiteral('a100'),
@@ -591,6 +595,8 @@ extension type const EcsCapacityProviderAcceleratorTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const EcsCapacityProviderAcceleratorTypes.arg(TfArg<String> arg)
     : this._(arg);
+  EcsCapacityProviderAcceleratorTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const gpu = EcsCapacityProviderAcceleratorTypes._(TfArgLiteral('gpu'));
   static const fpga = EcsCapacityProviderAcceleratorTypes._(
@@ -669,6 +675,8 @@ extension type const EcsCapacityProviderCpuManufacturers._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const EcsCapacityProviderCpuManufacturers.arg(TfArg<String> arg)
     : this._(arg);
+  EcsCapacityProviderCpuManufacturers.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const intel = EcsCapacityProviderCpuManufacturers._(
     TfArgLiteral('intel'),
@@ -694,6 +702,8 @@ extension type const EcsCapacityProviderInstanceGenerations._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const EcsCapacityProviderInstanceGenerations.arg(TfArg<String> arg)
     : this._(arg);
+  EcsCapacityProviderInstanceGenerations.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const current = EcsCapacityProviderInstanceGenerations._(
     TfArgLiteral('current'),
@@ -743,6 +753,8 @@ extension type const EcsCapacityProviderLocalStorageTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const EcsCapacityProviderLocalStorageTypes.arg(TfArg<String> arg)
     : this._(arg);
+  EcsCapacityProviderLocalStorageTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const hdd = EcsCapacityProviderLocalStorageTypes._(
     TfArgLiteral('hdd'),
@@ -930,9 +942,9 @@ final class EcsCapacityProviderNetworkConfiguration {
     required this.subnets,
   });
 
-  final TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups;
+  final List<RefTo<AwsSecurityGroup>>? securityGroups;
 
-  final TfArg<List<RefTo<AwsSubnet>>> subnets;
+  final List<RefTo<AwsSubnet>> subnets;
 
   @internal
   Map<String, Object?> encode() => {

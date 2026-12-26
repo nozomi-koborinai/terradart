@@ -7,3 +7,5 @@ properties:
     enum_values:
       - "AUTO_STOP"
       - "ALWAYS_ON"
+single_blocks:
+  - "capacity"

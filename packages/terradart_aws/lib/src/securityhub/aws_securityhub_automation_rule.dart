@@ -36,15 +36,13 @@ final class SecurityhubAutomationRuleActions {
 
   final SecurityhubAutomationRuleActionsType? type;
 
-  final List<SecurityhubAutomationRuleFindingFieldsUpdate>? findingFieldsUpdate;
+  final SecurityhubAutomationRuleFindingFieldsUpdate? findingFieldsUpdate;
 
   @internal
   Map<String, Object?> encode() => {
     'type': ?type?.toTfJson(),
     if (findingFieldsUpdate != null)
-      'finding_fields_update': [
-        for (final e in findingFieldsUpdate!) e.encode(),
-      ],
+      'finding_fields_update': [findingFieldsUpdate!.encode()],
   };
 }
 
@@ -94,13 +92,13 @@ final class SecurityhubAutomationRuleFindingFieldsUpdate {
   final SecurityhubAutomationRuleFindingFieldsUpdateVerificationState?
   verificationState;
 
-  final List<SecurityhubAutomationRuleNote>? note;
+  final SecurityhubAutomationRuleNote? note;
 
   final List<SecurityhubAutomationRuleRelatedFindings>? relatedFindings;
 
-  final List<SecurityhubAutomationRuleSeverity>? severity;
+  final SecurityhubAutomationRuleSeverity? severity;
 
-  final List<SecurityhubAutomationRuleWorkflow>? workflow;
+  final SecurityhubAutomationRuleWorkflow? workflow;
 
   @internal
   Map<String, Object?> encode() => {
@@ -109,11 +107,11 @@ final class SecurityhubAutomationRuleFindingFieldsUpdate {
     'types': ?types?.toTfJson(),
     'user_defined_fields': ?userDefinedFields?.toTfJson(),
     'verification_state': ?verificationState?.toTfJson(),
-    if (note != null) 'note': [for (final e in note!) e.encode()],
+    if (note != null) 'note': [note!.encode()],
     if (relatedFindings != null)
       'related_findings': [for (final e in relatedFindings!) e.encode()],
-    if (severity != null) 'severity': [for (final e in severity!) e.encode()],
-    if (workflow != null) 'workflow': [for (final e in workflow!) e.encode()],
+    if (severity != null) 'severity': [severity!.encode()],
+    if (workflow != null) 'workflow': [workflow!.encode()],
   };
 }
 
@@ -713,14 +711,13 @@ final class SecurityhubAutomationRuleCreatedAt {
 
   final TfArg<String>? start;
 
-  final List<SecurityhubAutomationRuleDateRange>? dateRange;
+  final SecurityhubAutomationRuleDateRange? dateRange;
 
   @internal
   Map<String, Object?> encode() => {
     'end': ?end?.toTfJson(),
     'start': ?start?.toTfJson(),
-    if (dateRange != null)
-      'date_range': [for (final e in dateRange!) e.encode()],
+    if (dateRange != null) 'date_range': [dateRange!.encode()],
   };
 }
 
@@ -825,14 +822,13 @@ final class SecurityhubAutomationRuleFirstObservedAt {
 
   final TfArg<String>? start;
 
-  final List<SecurityhubAutomationRuleDateRange>? dateRange;
+  final SecurityhubAutomationRuleDateRange? dateRange;
 
   @internal
   Map<String, Object?> encode() => {
     'end': ?end?.toTfJson(),
     'start': ?start?.toTfJson(),
-    if (dateRange != null)
-      'date_range': [for (final e in dateRange!) e.encode()],
+    if (dateRange != null) 'date_range': [dateRange!.encode()],
   };
 }
 
@@ -890,14 +886,13 @@ final class SecurityhubAutomationRuleLastObservedAt {
 
   final TfArg<String>? start;
 
-  final List<SecurityhubAutomationRuleDateRange>? dateRange;
+  final SecurityhubAutomationRuleDateRange? dateRange;
 
   @internal
   Map<String, Object?> encode() => {
     'end': ?end?.toTfJson(),
     'start': ?start?.toTfJson(),
-    if (dateRange != null)
-      'date_range': [for (final e in dateRange!) e.encode()],
+    if (dateRange != null) 'date_range': [dateRange!.encode()],
   };
 }
 
@@ -935,14 +930,13 @@ final class SecurityhubAutomationRuleNoteUpdatedAt {
 
   final TfArg<String>? start;
 
-  final List<SecurityhubAutomationRuleDateRange>? dateRange;
+  final SecurityhubAutomationRuleDateRange? dateRange;
 
   @internal
   Map<String, Object?> encode() => {
     'end': ?end?.toTfJson(),
     'start': ?start?.toTfJson(),
-    if (dateRange != null)
-      'date_range': [for (final e in dateRange!) e.encode()],
+    if (dateRange != null) 'date_range': [dateRange!.encode()],
   };
 }
 
@@ -1363,14 +1357,13 @@ final class SecurityhubAutomationRuleUpdatedAt {
 
   final TfArg<String>? start;
 
-  final List<SecurityhubAutomationRuleDateRange>? dateRange;
+  final SecurityhubAutomationRuleDateRange? dateRange;
 
   @internal
   Map<String, Object?> encode() => {
     'end': ?end?.toTfJson(),
     'start': ?start?.toTfJson(),
-    if (dateRange != null)
-      'date_range': [for (final e in dateRange!) e.encode()],
+    if (dateRange != null) 'date_range': [dateRange!.encode()],
   };
 }
 
@@ -1449,8 +1442,8 @@ final class AwsSecurityhubAutomationRule extends Resource {
     required TfArg<num> ruleOrder,
     SecurityhubAutomationRuleStatus? ruleStatus,
     TfArg<Map<String, String>>? tags,
-    List<SecurityhubAutomationRuleActions>? actions,
-    List<SecurityhubAutomationRuleCriteria>? criteria,
+    required List<SecurityhubAutomationRuleActions> actions,
+    required SecurityhubAutomationRuleCriteria criteria,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -1465,10 +1458,8 @@ final class AwsSecurityhubAutomationRule extends Resource {
            'rule_order': ruleOrder,
            'rule_status': ?ruleStatus,
            'tags': ?tags,
-           if (actions != null)
-             'actions': TfArg.literal([for (final e in actions) e.encode()]),
-           if (criteria != null)
-             'criteria': TfArg.literal([for (final e in criteria) e.encode()]),
+           'actions': TfArg.literal([for (final e in actions) e.encode()]),
+           'criteria': TfArg.literal([criteria.encode()]),
          },
        );
 

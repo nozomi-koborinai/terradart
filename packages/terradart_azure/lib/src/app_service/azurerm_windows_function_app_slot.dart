@@ -1666,7 +1666,7 @@ extension type const WindowsFunctionAppSlotConnectionStringType._(
 final class WindowsFunctionAppSlotIdentity {
   const WindowsFunctionAppSlotIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final WindowsFunctionAppSlotIdentityType type;
 

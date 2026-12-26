@@ -71,11 +71,11 @@ final class CloudSqlStack extends Stack {
         'psa',
         network: vpc.ref,
         service: .literal('servicenetworking.googleapis.com'),
-        reservedPeeringRanges: .literal([
+        reservedPeeringRanges: [
           // ServiceNetworking expects the *name* of the global_address, not
           // its self_link. Wrap in a list for the schema's repeated string.
           psaRange.ref,
-        ]),
+        ],
       ),
     );
 

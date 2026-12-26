@@ -18,7 +18,7 @@ final class AzurermCdnFrontdoorCustomDomainAssociation extends Resource {
   AzurermCdnFrontdoorCustomDomainAssociation(
     super.localName, {
     required RefTo<AzurermCdnFrontdoorCustomDomain> cdnFrontdoorCustomDomainId,
-    required TfArg<List<RefTo<AzurermCdnFrontdoorRoute>>> cdnFrontdoorRouteIds,
+    required List<RefTo<AzurermCdnFrontdoorRoute>> cdnFrontdoorRouteIds,
     super.lifecycle,
     super.dependsOn,
     super.provider,

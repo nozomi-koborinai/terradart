@@ -69,3 +69,13 @@ properties:
       - "ACTIVE"
       - "DELETE_IN_PROGRESS"
       - "DELETED"
+required_blocks:
+  - "container_definition"
+single_blocks:
+  - "container_definition.firelens_configuration"
+  - "container_definition.health_check"
+  - "container_definition.linux_parameters"
+  - "container_definition.linux_parameters.capabilities"
+  - "container_definition.log_configuration"
+  - "container_definition.repository_credentials"
+  - "container_definition.restart_policy"

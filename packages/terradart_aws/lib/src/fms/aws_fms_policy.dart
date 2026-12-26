@@ -245,7 +245,7 @@ final class FmsPolicyFirstEntry {
 
   final TfArg<String> protocol;
 
-  final TfArg<String> ruleAction;
+  final FmsPolicyRuleAction ruleAction;
 
   final List<FmsPolicyIcmpTypeCode>? icmpTypeCode;
 
@@ -263,6 +263,20 @@ final class FmsPolicyFirstEntry {
     if (portRange != null)
       'port_range': [for (final e in portRange!) e.encode()],
   };
+}
+
+/// `rule_action` — derived from the provider schema description.
+extension type const FmsPolicyRuleAction._(TfArg<String> _)
+    implements TfArg<String> {
+  FmsPolicyRuleAction.variable(String name) : this._(TfArg.variable(name));
+  FmsPolicyRuleAction.expression(String template)
+    : this._(TfArg.expression(template));
+  const FmsPolicyRuleAction.arg(TfArg<String> arg) : this._(arg);
+
+  static const allow = FmsPolicyRuleAction._(TfArgLiteral('allow'));
+  static const deny = FmsPolicyRuleAction._(TfArgLiteral('deny'));
+
+  static const List<FmsPolicyRuleAction> values = [allow, deny];
 }
 
 /// Typed helper for the `security_service_policy_data.policy_option.network_acl_common_policy.network_acl_entry_set.first_entry.icmp_type_code` block of
@@ -323,7 +337,7 @@ final class FmsPolicyLastEntry {
 
   final TfArg<String> protocol;
 
-  final TfArg<String> ruleAction;
+  final FmsPolicyRuleAction ruleAction;
 
   final List<FmsPolicyIcmpTypeCode>? icmpTypeCode;
 
@@ -404,7 +418,7 @@ final class AwsFmsPolicy extends Resource {
     required TfArg<String> name,
     TfArg<String>? region,
     TfArg<bool>? remediationEnabled,
-    TfArg<List<RefTo<AwsFmsResourceSet>>>? resourceSetIds,
+    List<RefTo<AwsFmsResourceSet>>? resourceSetIds,
     FmsPolicyResourceTagLogicalOperator? resourceTagLogicalOperator,
     TfArg<Map<String, String>>? resourceTags,
     FmsPolicyResourceType? resourceType,

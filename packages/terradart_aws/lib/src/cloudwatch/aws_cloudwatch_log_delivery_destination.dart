@@ -95,7 +95,7 @@ final class AwsCloudwatchLogDeliveryDestination extends Resource {
     CloudwatchLogDeliveryDestinationOutputFormat? outputFormat,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<CloudwatchLogDeliveryDestinationConfiguration>?
+    CloudwatchLogDeliveryDestinationConfiguration?
     deliveryDestinationConfiguration,
     super.lifecycle,
     super.dependsOn,
@@ -111,7 +111,7 @@ final class AwsCloudwatchLogDeliveryDestination extends Resource {
            'tags': ?tags,
            if (deliveryDestinationConfiguration != null)
              'delivery_destination_configuration': TfArg.literal([
-               for (final e in deliveryDestinationConfiguration) e.encode(),
+               deliveryDestinationConfiguration.encode(),
              ]),
          },
        );

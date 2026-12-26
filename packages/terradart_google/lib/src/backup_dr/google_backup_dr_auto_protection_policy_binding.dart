@@ -14,16 +14,20 @@ const Set<String> _googleBackupDrAutoProtectionPolicyBindingSensitive =
 /// An AutoProtectionPolicyBinding applies an AutoProtectionPolicy to a scope,
 /// such as a project. Once bound, the policy automatically protects the
 /// eligible resources in that scope that match its criteria.
+///
+/// Deleting a binding returns before the API has unprotected its resources,
+/// and the policy cannot be deleted until then. Set [waitForDelete] when the
+/// same destroy also removes the policy.
 final class GoogleBackupDrAutoProtectionPolicyBinding extends Resource {
   GoogleBackupDrAutoProtectionPolicyBinding(
     super.localName, {
     required TfArg<String> autoProtectionPolicyBindingId,
     required RefTo<GoogleBackupDrAutoProtectionPolicy> autoProtectionPolicyId,
-    TfArg<String>? deletionPolicy,
     required TfArg<String> location,
-    TfArg<String>? project,
     required TfArg<String> scope,
     TfArg<bool>? waitForDelete,
+    TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -35,11 +39,11 @@ final class GoogleBackupDrAutoProtectionPolicyBinding extends Resource {
            'auto_protection_policy_id': autoProtectionPolicyId.encodeAs(
              'auto_protection_policy_id',
            ),
-           'deletion_policy': ?deletionPolicy,
            'location': location,
-           'project': ?project,
            'scope': scope,
            'wait_for_delete': ?waitForDelete,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

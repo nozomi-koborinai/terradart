@@ -17,7 +17,7 @@ final class MonitoringSnoozeCriteria {
 
   final TfArg<String>? filter;
 
-  final TfArg<List<RefTo<GoogleMonitoringAlertPolicy>>>? policies;
+  final List<RefTo<GoogleMonitoringAlertPolicy>>? policies;
 
   @internal
   Map<String, Object?> encode() => {

@@ -49,29 +49,91 @@ final class RedshiftIdcApplicationAuthorizedTokenIssuer {
   };
 }
 
-/// Typed helper for the `service_integration` block of
-/// `aws_redshift_idc_application` (derived from provider schema).
-@immutable
-final class RedshiftIdcApplicationServiceIntegration {
-  const RedshiftIdcApplicationServiceIntegration({
-    this.lakeFormation,
-    this.redshift,
-    this.s3AccessGrants,
-  });
+/// Exactly one of `lake_formation`, `redshift`, `s3_access_grants` on the `service_integration` block of `aws_redshift_idc_application`: the provider rejects
+/// none and more than one, so each variant sets one of them.
+///
+/// Pick one with a dot shorthand: `.lakeFormation(...)`.
+sealed class RedshiftIdcApplicationServiceIntegration {
+  const RedshiftIdcApplicationServiceIntegration();
 
-  final List<RedshiftIdcApplicationLakeFormation>? lakeFormation;
+  /// Sets `lake_formation`.
+  const factory RedshiftIdcApplicationServiceIntegration.lakeFormation(
+    RedshiftIdcApplicationLakeFormation lakeFormation,
+  ) = RedshiftIdcApplicationServiceIntegrationLakeFormation;
 
-  final List<RedshiftIdcApplicationRedshift>? redshift;
+  /// Sets `redshift`.
+  const factory RedshiftIdcApplicationServiceIntegration.redshift(
+    RedshiftIdcApplicationRedshift redshift,
+  ) = RedshiftIdcApplicationServiceIntegrationRedshift;
 
-  final List<RedshiftIdcApplicationS3AccessGrants>? s3AccessGrants;
+  /// Sets `s3_access_grants`.
+  const factory RedshiftIdcApplicationServiceIntegration.s3AccessGrants(
+    RedshiftIdcApplicationS3AccessGrants s3AccessGrants,
+  ) = RedshiftIdcApplicationServiceIntegrationS3AccessGrants;
+
+  /// The Terraform argument this choice sets.
+  @internal
+  String get blockKey;
 
   @internal
+  Map<String, Object?> encode();
+}
+
+/// The [RedshiftIdcApplicationServiceIntegration.lakeFormation] choice: sets `lake_formation`.
+final class RedshiftIdcApplicationServiceIntegrationLakeFormation
+    extends RedshiftIdcApplicationServiceIntegration {
+  const RedshiftIdcApplicationServiceIntegrationLakeFormation(
+    this.lakeFormation,
+  );
+
+  final RedshiftIdcApplicationLakeFormation lakeFormation;
+
+  @internal
+  @override
+  String get blockKey => 'lake_formation';
+
+  @internal
+  @override
   Map<String, Object?> encode() => {
-    if (lakeFormation != null)
-      'lake_formation': [for (final e in lakeFormation!) e.encode()],
-    if (redshift != null) 'redshift': [for (final e in redshift!) e.encode()],
-    if (s3AccessGrants != null)
-      's3_access_grants': [for (final e in s3AccessGrants!) e.encode()],
+    'lake_formation': [lakeFormation.encode()],
+  };
+}
+
+/// The [RedshiftIdcApplicationServiceIntegration.redshift] choice: sets `redshift`.
+final class RedshiftIdcApplicationServiceIntegrationRedshift
+    extends RedshiftIdcApplicationServiceIntegration {
+  const RedshiftIdcApplicationServiceIntegrationRedshift(this.redshift);
+
+  final RedshiftIdcApplicationRedshift redshift;
+
+  @internal
+  @override
+  String get blockKey => 'redshift';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    'redshift': [redshift.encode()],
+  };
+}
+
+/// The [RedshiftIdcApplicationServiceIntegration.s3AccessGrants] choice: sets `s3_access_grants`.
+final class RedshiftIdcApplicationServiceIntegrationS3AccessGrants
+    extends RedshiftIdcApplicationServiceIntegration {
+  const RedshiftIdcApplicationServiceIntegrationS3AccessGrants(
+    this.s3AccessGrants,
+  );
+
+  final RedshiftIdcApplicationS3AccessGrants s3AccessGrants;
+
+  @internal
+  @override
+  String get blockKey => 's3_access_grants';
+
+  @internal
+  @override
+  Map<String, Object?> encode() => {
+    's3_access_grants': [s3AccessGrants.encode()],
   };
 }
 
@@ -81,12 +143,12 @@ final class RedshiftIdcApplicationServiceIntegration {
 final class RedshiftIdcApplicationLakeFormation {
   const RedshiftIdcApplicationLakeFormation({this.lakeFormationQuery});
 
-  final List<RedshiftIdcApplicationLakeFormationQuery>? lakeFormationQuery;
+  final RedshiftIdcApplicationLakeFormationQuery? lakeFormationQuery;
 
   @internal
   Map<String, Object?> encode() => {
     if (lakeFormationQuery != null)
-      'lake_formation_query': [for (final e in lakeFormationQuery!) e.encode()],
+      'lake_formation_query': [lakeFormationQuery!.encode()],
   };
 }
 
@@ -131,11 +193,11 @@ extension type const RedshiftIdcApplicationAuthorization._(TfArg<String> _)
 final class RedshiftIdcApplicationRedshift {
   const RedshiftIdcApplicationRedshift({this.connect});
 
-  final List<RedshiftIdcApplicationConnect>? connect;
+  final RedshiftIdcApplicationConnect? connect;
 
   @internal
   Map<String, Object?> encode() => {
-    if (connect != null) 'connect': [for (final e in connect!) e.encode()],
+    if (connect != null) 'connect': [connect!.encode()],
   };
 }
 
@@ -157,12 +219,12 @@ final class RedshiftIdcApplicationConnect {
 final class RedshiftIdcApplicationS3AccessGrants {
   const RedshiftIdcApplicationS3AccessGrants({this.readWriteAccess});
 
-  final List<RedshiftIdcApplicationReadWriteAccess>? readWriteAccess;
+  final RedshiftIdcApplicationReadWriteAccess? readWriteAccess;
 
   @internal
   Map<String, Object?> encode() => {
     if (readWriteAccess != null)
-      'read_write_access': [for (final e in readWriteAccess!) e.encode()],
+      'read_write_access': [readWriteAccess!.encode()],
   };
 }
 
@@ -190,7 +252,7 @@ final class AwsRedshiftIdcApplication extends Resource {
     required TfArg<String> redshiftIdcApplicationName,
     TfArg<String>? region,
     TfArg<Map<String, String>>? tags,
-    List<RedshiftIdcApplicationAuthorizedTokenIssuer>? authorizedTokenIssuer,
+    RedshiftIdcApplicationAuthorizedTokenIssuer? authorizedTokenIssuer,
     List<RedshiftIdcApplicationServiceIntegration>? serviceIntegration,
     super.lifecycle,
     super.dependsOn,
@@ -209,7 +271,7 @@ final class AwsRedshiftIdcApplication extends Resource {
            'tags': ?tags,
            if (authorizedTokenIssuer != null)
              'authorized_token_issuer': TfArg.literal([
-               for (final e in authorizedTokenIssuer) e.encode(),
+               authorizedTokenIssuer.encode(),
              ]),
            if (serviceIntegration != null)
              'service_integration': TfArg.literal([

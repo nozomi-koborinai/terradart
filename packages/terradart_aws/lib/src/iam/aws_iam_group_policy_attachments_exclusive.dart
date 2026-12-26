@@ -12,7 +12,7 @@ final class AwsIamGroupPolicyAttachmentsExclusive extends Resource {
   AwsIamGroupPolicyAttachmentsExclusive(
     super.localName, {
     required TfArg<String> groupName,
-    required TfArg<List<RefTo<AwsIamPolicy>>> policyArns,
+    required List<RefTo<AwsIamPolicy>> policyArns,
     super.lifecycle,
     super.dependsOn,
     super.provider,

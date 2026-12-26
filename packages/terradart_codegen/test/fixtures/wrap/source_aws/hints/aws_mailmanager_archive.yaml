@@ -27,3 +27,5 @@ properties:
           - "NINE_YEARS"
           - "TEN_YEARS"
           - "PERMANENT"
+single_blocks:
+  - "retention"

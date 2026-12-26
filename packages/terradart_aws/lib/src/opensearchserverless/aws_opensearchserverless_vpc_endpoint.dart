@@ -15,8 +15,8 @@ final class AwsOpensearchserverlessVpcEndpoint extends Resource {
     super.localName, {
     required TfArg<String> name,
     TfArg<String>? region,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroupIds,
-    required TfArg<List<RefTo<AwsSubnet>>> subnetIds,
+    List<RefTo<AwsSecurityGroup>>? securityGroupIds,
+    required List<RefTo<AwsSubnet>> subnetIds,
     required RefTo<AwsVpc> vpcId,
     super.lifecycle,
     super.dependsOn,

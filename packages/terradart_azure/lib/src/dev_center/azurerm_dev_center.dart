@@ -16,7 +16,7 @@ const Set<String> _azurermDevCenterSensitive = <String>{};
 final class DevCenterIdentity {
   const DevCenterIdentity({this.identityIds, required this.type});
 
-  final TfArg<List<RefTo<AzurermUserAssignedIdentity>>>? identityIds;
+  final List<RefTo<AzurermUserAssignedIdentity>>? identityIds;
 
   final DevCenterType type;
 

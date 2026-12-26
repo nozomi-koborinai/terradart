@@ -27,7 +27,7 @@ final class AwsS3BucketAbac extends Resource {
     required RefTo<AwsS3Bucket> bucket,
     TfArg<String>? expectedBucketOwner,
     TfArg<String>? region,
-    List<S3BucketAbacStatus>? abacStatus,
+    required S3BucketAbacStatus abacStatus,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -38,10 +38,7 @@ final class AwsS3BucketAbac extends Resource {
            'bucket': bucket.encodeAs('id'),
            'expected_bucket_owner': ?expectedBucketOwner,
            'region': ?region,
-           if (abacStatus != null)
-             'abac_status': TfArg.literal([
-               for (final e in abacStatus) e.encode(),
-             ]),
+           'abac_status': TfArg.literal([abacStatus.encode()]),
          },
        );
 

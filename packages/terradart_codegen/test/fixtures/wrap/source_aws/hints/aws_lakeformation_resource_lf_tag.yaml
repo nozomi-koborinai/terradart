@@ -4,3 +4,11 @@
 provider_version: "6.75.0"
 exactly_one_of_groups:
   - ["database", "table", "table_with_columns"]
+required_blocks:
+  - "lf_tag"
+single_blocks:
+  - "database"
+  - "lf_tag"
+  - "table"
+  - "table_with_columns"
+  - "table_with_columns.column_wildcard"

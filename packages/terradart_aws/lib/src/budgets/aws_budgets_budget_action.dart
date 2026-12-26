@@ -161,7 +161,7 @@ final class BudgetsBudgetActionIamActionDefinition {
 
   final RefTo<AwsIamPolicy> policyArn;
 
-  final TfArg<List<RefTo<AwsIamRole>>>? roles;
+  final List<RefTo<AwsIamRole>>? roles;
 
   final TfArg<List<String>>? users;
 

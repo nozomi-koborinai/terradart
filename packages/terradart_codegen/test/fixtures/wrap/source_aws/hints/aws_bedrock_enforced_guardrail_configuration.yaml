@@ -16,3 +16,6 @@ properties:
         enum_values:
           - "SELECTIVE"
           - "COMPREHENSIVE"
+single_blocks:
+  - "model_enforcement"
+  - "selective_content_guarding"

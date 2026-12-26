@@ -22,6 +22,8 @@ export 'src/verifiedpermissions/aws_verifiedpermissions_policy.dart'
     show
         AwsVerifiedpermissionsPolicy,
         VerifiedpermissionsPolicyDefinition,
+        VerifiedpermissionsPolicyDefinitionStatic,
+        VerifiedpermissionsPolicyDefinitionTemplateLinked,
         VerifiedpermissionsPolicyPrincipal,
         VerifiedpermissionsPolicyResource,
         VerifiedpermissionsPolicyStatic,

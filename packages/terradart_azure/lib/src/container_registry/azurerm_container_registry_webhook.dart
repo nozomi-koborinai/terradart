@@ -17,6 +17,8 @@ extension type const ContainerRegistryWebhookActions._(TfArg<String> _)
   ContainerRegistryWebhookActions.expression(String template)
     : this._(TfArg.expression(template));
   const ContainerRegistryWebhookActions.arg(TfArg<String> arg) : this._(arg);
+  ContainerRegistryWebhookActions.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const chartDelete = ContainerRegistryWebhookActions._(
     TfArgLiteral('chart_delete'),
@@ -69,7 +71,7 @@ extension type const ContainerRegistryWebhookStatus._(TfArg<String> _)
 final class AzurermContainerRegistryWebhook extends Resource {
   AzurermContainerRegistryWebhook(
     super.localName, {
-    required EnumList<ContainerRegistryWebhookActions> actions,
+    required List<ContainerRegistryWebhookActions> actions,
     TfArg<Map<String, String>>? customHeaders,
     required TfArg<String> location,
     required TfArg<String> name,
@@ -86,7 +88,7 @@ final class AzurermContainerRegistryWebhook extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'actions': actions,
+           'actions': actions.encode(),
            'custom_headers': ?customHeaders,
            'location': location,
            'name': name,

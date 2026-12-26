@@ -40,6 +40,8 @@ extension type const ComputeRouterNatEndpointTypes._(TfArg<String> _)
   ComputeRouterNatEndpointTypes.expression(String template)
     : this._(TfArg.expression(template));
   const ComputeRouterNatEndpointTypes.arg(TfArg<String> arg) : this._(arg);
+  ComputeRouterNatEndpointTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const endpointTypeManagedProxyLb = ComputeRouterNatEndpointTypes._(
     TfArgLiteral('ENDPOINT_TYPE_MANAGED_PROXY_LB'),
@@ -246,13 +248,13 @@ final class ComputeRouterNatAction {
     this.sourceNatDrainRanges,
   });
 
-  final TfArg<List<RefTo<GoogleComputeAddress>>>? sourceNatActiveIps;
+  final List<RefTo<GoogleComputeAddress>>? sourceNatActiveIps;
 
-  final TfArg<List<RefTo<GoogleComputeSubnetwork>>>? sourceNatActiveRanges;
+  final List<RefTo<GoogleComputeSubnetwork>>? sourceNatActiveRanges;
 
-  final TfArg<List<RefTo<GoogleComputeAddress>>>? sourceNatDrainIps;
+  final List<RefTo<GoogleComputeAddress>>? sourceNatDrainIps;
 
-  final TfArg<List<RefTo<GoogleComputeSubnetwork>>>? sourceNatDrainRanges;
+  final List<RefTo<GoogleComputeSubnetwork>>? sourceNatDrainRanges;
 
   @internal
   Map<String, Object?> encode() => {
@@ -285,7 +287,7 @@ final class ComputeRouterNatSubnetwork {
 
   final TfArg<List<String>>? secondaryIpRangeNames;
 
-  final EnumList<ComputeRouterNatSourceIpRangesToNat> sourceIpRangesToNat;
+  final List<ComputeRouterNatSourceIpRangesToNat> sourceIpRangesToNat;
 
   @internal
   Map<String, Object?> encode() => {
@@ -304,6 +306,8 @@ extension type const ComputeRouterNatSourceIpRangesToNat._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ComputeRouterNatSourceIpRangesToNat.arg(TfArg<String> arg)
     : this._(arg);
+  ComputeRouterNatSourceIpRangesToNat.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const allIpRanges = ComputeRouterNatSourceIpRangesToNat._(
     TfArgLiteral('ALL_IP_RANGES'),
@@ -343,9 +347,9 @@ final class GoogleComputeRouterNat extends Resource {
     sourceSubnetworkIpRangesToNat,
     ComputeRouterNatIpAllocateOption? natIpAllocateOption,
     ComputeRouterNatType? type,
-    TfArg<List<RefTo<GoogleComputeAddress>>>? natIps,
-    TfArg<List<RefTo<GoogleComputeAddress>>>? initialNatIps,
-    TfArg<List<RefTo<GoogleComputeAddress>>>? drainNatIps,
+    List<RefTo<GoogleComputeAddress>>? natIps,
+    List<RefTo<GoogleComputeAddress>>? initialNatIps,
+    List<RefTo<GoogleComputeAddress>>? drainNatIps,
     TfArg<num>? minPortsPerVm,
     TfArg<num>? maxPortsPerVm,
     TfArg<bool>? enableDynamicPortAllocation,
@@ -356,7 +360,7 @@ final class GoogleComputeRouterNat extends Resource {
     TfArg<num>? tcpTimeWaitTimeoutSec,
     TfArg<num>? udpIdleTimeoutSec,
     ComputeRouterNatAutoNetworkTier? autoNetworkTier,
-    EnumList<ComputeRouterNatEndpointTypes>? endpointTypes,
+    List<ComputeRouterNatEndpointTypes>? endpointTypes,
     ComputeRouterNatSourceSubnetworkIpRangesToNat64?
     sourceSubnetworkIpRangesToNat64,
     TfArg<String>? deletionPolicy,
@@ -392,7 +396,7 @@ final class GoogleComputeRouterNat extends Resource {
            'tcp_time_wait_timeout_sec': ?tcpTimeWaitTimeoutSec,
            'udp_idle_timeout_sec': ?udpIdleTimeoutSec,
            'auto_network_tier': ?autoNetworkTier,
-           'endpoint_types': ?endpointTypes,
+           'endpoint_types': ?endpointTypes?.encode(),
            'source_subnetwork_ip_ranges_to_nat64':
                ?sourceSubnetworkIpRangesToNat64,
            'deletion_policy': ?deletionPolicy,

@@ -505,7 +505,7 @@ final class ComputeInstanceInitializeParams {
 
   final TfArg<Map<String, String>>? resourceManagerTags;
 
-  final TfArg<List<RefTo<GoogleComputeResourcePolicy>>>? resourcePolicies;
+  final List<RefTo<GoogleComputeResourcePolicy>>? resourcePolicies;
 
   final TfArg<num>? size;
 
@@ -1257,7 +1257,7 @@ final class GoogleComputeInstance extends Resource {
     ComputeInstanceDesiredStatus? desiredStatus,
     TfArg<String>? minCpuPlatform,
     TfArg<bool>? enableDisplay,
-    TfArg<List<RefTo<GoogleComputeResourcePolicy>>>? resourcePolicies,
+    List<RefTo<GoogleComputeResourcePolicy>>? resourcePolicies,
     ComputeInstanceKeyRevocationActionType? keyRevocationActionType,
     required ComputeInstanceBootDisk bootDisk,
     required List<ComputeInstanceNetworkInterface> networkInterface,

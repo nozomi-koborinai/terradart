@@ -38,12 +38,12 @@ final class CloudRunV2InstanceIamMemberCondition {
 final class GoogleCloudRunV2InstanceIamMember extends Resource {
   GoogleCloudRunV2InstanceIamMember(
     super.localName, {
-    TfArg<String>? location,
-    required IamPrincipal member,
     required RefTo<GoogleCloudRunV2Instance> instance,
-    TfArg<String>? project,
     required TfArg<String> role,
+    required IamPrincipal member,
     CloudRunV2InstanceIamMemberCondition? condition,
+    TfArg<String>? location,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -51,13 +51,13 @@ final class GoogleCloudRunV2InstanceIamMember extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'location': ?(location ?? instance.alsoAs('location')),
-           'member': member,
            'name': instance.encodeAs('name'),
-           'project': ?(project ?? instance.alsoAs('project')),
            'role': role,
+           'member': member,
            if (condition != null)
              'condition': TfArg.literal(condition.encode()),
+           'location': ?(location ?? instance.alsoAs('location')),
+           'project': ?(project ?? instance.alsoAs('project')),
          },
        );
 

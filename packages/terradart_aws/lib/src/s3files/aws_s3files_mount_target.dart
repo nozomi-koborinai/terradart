@@ -44,7 +44,7 @@ final class AwsS3filesMountTarget extends Resource {
     TfArg<String>? ipv4Address,
     TfArg<String>? ipv6Address,
     TfArg<String>? region,
-    TfArg<List<RefTo<AwsSecurityGroup>>>? securityGroups,
+    List<RefTo<AwsSecurityGroup>>? securityGroups,
     required RefTo<AwsSubnet> subnetId,
     super.lifecycle,
     super.dependsOn,

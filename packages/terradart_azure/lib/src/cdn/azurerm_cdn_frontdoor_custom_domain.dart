@@ -132,9 +132,9 @@ extension type const CdnFrontdoorCustomDomainType._(TfArg<String> _)
 final class CdnFrontdoorCustomDomainCustomCiphers {
   const CdnFrontdoorCustomDomainCustomCiphers({this.tls12, this.tls13});
 
-  final EnumList<CdnFrontdoorCustomDomainTls12>? tls12;
+  final List<CdnFrontdoorCustomDomainTls12>? tls12;
 
-  final EnumList<CdnFrontdoorCustomDomainTls13>? tls13;
+  final List<CdnFrontdoorCustomDomainTls13>? tls13;
 
   @internal
   Map<String, Object?> encode() => {
@@ -151,6 +151,8 @@ extension type const CdnFrontdoorCustomDomainTls12._(TfArg<String> _)
   CdnFrontdoorCustomDomainTls12.expression(String template)
     : this._(TfArg.expression(template));
   const CdnFrontdoorCustomDomainTls12.arg(TfArg<String> arg) : this._(arg);
+  CdnFrontdoorCustomDomainTls12.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const ecdheRsaAes128GcmSha256 = CdnFrontdoorCustomDomainTls12._(
     TfArgLiteral('ECDHE_RSA_AES128_GCM_SHA256'),
@@ -181,6 +183,8 @@ extension type const CdnFrontdoorCustomDomainTls13._(TfArg<String> _)
   CdnFrontdoorCustomDomainTls13.expression(String template)
     : this._(TfArg.expression(template));
   const CdnFrontdoorCustomDomainTls13.arg(TfArg<String> arg) : this._(arg);
+  CdnFrontdoorCustomDomainTls13.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const tlsAes128GcmSha256 = CdnFrontdoorCustomDomainTls13._(
     TfArgLiteral('TLS_AES_128_GCM_SHA256'),

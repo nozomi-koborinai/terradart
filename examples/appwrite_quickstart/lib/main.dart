@@ -74,10 +74,10 @@ final class AppwriteDemoStack extends Stack {
         name: .literal('uploads'),
         fileSecurity: .literal(true),
         maximumFileSize: .literal(10485760),
-        permissions: .literal([
+        permissions: [
           .read(.any),
           .write(.team(team.ref, role: 'owner')),
-        ]),
+        ],
       ),
     );
     add(
@@ -86,7 +86,7 @@ final class AppwriteDemoStack extends Stack {
         bucketId: bucket.ref,
         filePath: .literal('seed.txt'),
         name: .literal('seed.txt'),
-        permissions: .literal([.read(.user(user.ref))]),
+        permissions: [.read(.user(user.ref))],
       ),
     );
 
@@ -96,10 +96,7 @@ final class AppwriteDemoStack extends Stack {
         'users',
         databaseId: db.ref,
         name: .literal('users'),
-        permissions: .literal([
-          .read(.users()),
-          .create(.users(verified: true)),
-        ]),
+        permissions: [.read(.users()), .create(.users(verified: true))],
       ),
     );
     add(
@@ -119,7 +116,7 @@ final class AppwriteDemoStack extends Stack {
         databaseId: db.ref,
         tableId: table.ref,
         type: .literal('key'),
-        columns: .literal([.literal('name')]),
+        columns: [.literal('name')],
         key: .literal('name_idx'),
       ),
     );
@@ -129,7 +126,7 @@ final class AppwriteDemoStack extends Stack {
         databaseId: db.ref,
         tableId: table.ref,
         data: .literal('{"name":"demo"}'),
-        permissions: .literal([.read(.any), .update(.label('admin'))]),
+        permissions: [.read(.any), .update(.label('admin'))],
       ),
     );
 

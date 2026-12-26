@@ -65,37 +65,66 @@ extension type const DataflowFlexTemplateJobIpConfiguration._(TfArg<String> _)
   ];
 }
 
+/// Dataflow Flex Template Job On enum for `on_delete`.
+extension type const DataflowFlexTemplateJobOnDelete._(TfArg<String> _)
+    implements TfArg<String> {
+  DataflowFlexTemplateJobOnDelete.variable(String name)
+    : this._(TfArg.variable(name));
+  DataflowFlexTemplateJobOnDelete.expression(String template)
+    : this._(TfArg.expression(template));
+  const DataflowFlexTemplateJobOnDelete.arg(TfArg<String> arg) : this._(arg);
+
+  static const cancel = DataflowFlexTemplateJobOnDelete._(
+    TfArgLiteral('cancel'),
+  );
+  static const drain = DataflowFlexTemplateJobOnDelete._(TfArgLiteral('drain'));
+
+  static const List<DataflowFlexTemplateJobOnDelete> values = [cancel, drain];
+}
+
 /// Factory wrapper for `google_dataflow_flex_template_job`.
+///
+/// Launches a Dataflow job from a Flex Template (`container_spec_gcs_path`).
+///
+/// A job that reaches a terminal state is launched again on the next apply.
+/// This suits a streaming job and surprises with a batch job.
+///
+/// Destroying the resource cancels the job. With [onDelete] set to `drain`,
+/// the job first processes the data it already took in, so a destroy can take
+/// long.
+///
+/// Set workers, network, locations and the service account with the arguments
+/// of this class. The provider rejects a value that is also in [parameters].
 final class GoogleDataflowFlexTemplateJob extends Resource {
   GoogleDataflowFlexTemplateJob(
     super.localName, {
+    required TfArg<String> name,
+    required TfArg<String> containerSpecGcsPath,
+    TfArg<String>? region,
+    TfArg<Map<String, String>>? parameters,
+    TfArg<String>? tempLocation,
+    TfArg<String>? stagingLocation,
+    RefTo<GoogleServiceAccount>? serviceAccountEmail,
+    RefTo<GoogleComputeNetwork>? network,
+    RefTo<GoogleComputeSubnetwork>? subnetwork,
+    DataflowFlexTemplateJobIpConfiguration? ipConfiguration,
+    TfArg<num>? numWorkers,
+    TfArg<num>? maxWorkers,
+    TfArg<String>? machineType,
+    TfArg<String>? launcherMachineType,
+    DataflowFlexTemplateJobAutoscalingAlgorithm? autoscalingAlgorithm,
+    TfArg<bool>? enableStreamingEngine,
+    TfArg<String>? sdkContainerImage,
+    RefTo<GoogleKmsCryptoKey>? kmsKeyName,
     TfArg<List<String>>? additionalExperiments,
     TfArg<List<String>>? additionalPipelineOptions,
-    DataflowFlexTemplateJobAutoscalingAlgorithm? autoscalingAlgorithm,
-    required TfArg<String> containerSpecGcsPath,
+    TfArg<Map<String, String>>? transformNameMapping,
+    TfArg<Map<String, String>>? labels,
+    DataflowFlexTemplateJobOnDelete? onDelete,
+    TfArg<bool>? skipWaitOnJobTermination,
     TfArg<bool>? createIgnoreAlreadyExists,
     TfArg<String>? deletionPolicy,
-    TfArg<bool>? enableStreamingEngine,
-    DataflowFlexTemplateJobIpConfiguration? ipConfiguration,
-    RefTo<GoogleKmsCryptoKey>? kmsKeyName,
-    TfArg<Map<String, String>>? labels,
-    TfArg<String>? launcherMachineType,
-    TfArg<String>? machineType,
-    TfArg<num>? maxWorkers,
-    required TfArg<String> name,
-    RefTo<GoogleComputeNetwork>? network,
-    TfArg<num>? numWorkers,
-    TfArg<String>? onDelete,
-    TfArg<Map<String, String>>? parameters,
     TfArg<String>? project,
-    TfArg<String>? region,
-    TfArg<String>? sdkContainerImage,
-    RefTo<GoogleServiceAccount>? serviceAccountEmail,
-    TfArg<bool>? skipWaitOnJobTermination,
-    TfArg<String>? stagingLocation,
-    RefTo<GoogleComputeSubnetwork>? subnetwork,
-    TfArg<String>? tempLocation,
-    TfArg<Map<String, String>>? transformNameMapping,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -103,33 +132,33 @@ final class GoogleDataflowFlexTemplateJob extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
+           'name': name,
+           'container_spec_gcs_path': containerSpecGcsPath,
+           'region': ?region,
+           'parameters': ?parameters,
+           'temp_location': ?tempLocation,
+           'staging_location': ?stagingLocation,
+           'service_account_email': ?serviceAccountEmail?.encodeAs('email'),
+           'network': ?network?.encodeAs('name'),
+           'subnetwork': ?subnetwork?.encodeAs('self_link'),
+           'ip_configuration': ?ipConfiguration,
+           'num_workers': ?numWorkers,
+           'max_workers': ?maxWorkers,
+           'machine_type': ?machineType,
+           'launcher_machine_type': ?launcherMachineType,
+           'autoscaling_algorithm': ?autoscalingAlgorithm,
+           'enable_streaming_engine': ?enableStreamingEngine,
+           'sdk_container_image': ?sdkContainerImage,
+           'kms_key_name': ?kmsKeyName?.encodeAs('id'),
            'additional_experiments': ?additionalExperiments,
            'additional_pipeline_options': ?additionalPipelineOptions,
-           'autoscaling_algorithm': ?autoscalingAlgorithm,
-           'container_spec_gcs_path': containerSpecGcsPath,
+           'transform_name_mapping': ?transformNameMapping,
+           'labels': ?labels,
+           'on_delete': ?onDelete,
+           'skip_wait_on_job_termination': ?skipWaitOnJobTermination,
            'create_ignore_already_exists': ?createIgnoreAlreadyExists,
            'deletion_policy': ?deletionPolicy,
-           'enable_streaming_engine': ?enableStreamingEngine,
-           'ip_configuration': ?ipConfiguration,
-           'kms_key_name': ?kmsKeyName?.encodeAs('id'),
-           'labels': ?labels,
-           'launcher_machine_type': ?launcherMachineType,
-           'machine_type': ?machineType,
-           'max_workers': ?maxWorkers,
-           'name': name,
-           'network': ?network?.encodeAs('name'),
-           'num_workers': ?numWorkers,
-           'on_delete': ?onDelete,
-           'parameters': ?parameters,
            'project': ?project,
-           'region': ?region,
-           'sdk_container_image': ?sdkContainerImage,
-           'service_account_email': ?serviceAccountEmail?.encodeAs('email'),
-           'skip_wait_on_job_termination': ?skipWaitOnJobTermination,
-           'staging_location': ?stagingLocation,
-           'subnetwork': ?subnetwork?.encodeAs('self_link'),
-           'temp_location': ?tempLocation,
-           'transform_name_mapping': ?transformNameMapping,
          },
        );
 

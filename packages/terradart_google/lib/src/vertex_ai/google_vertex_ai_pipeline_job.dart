@@ -148,24 +148,27 @@ final class VertexAiPipelineJobInputArtifacts {
 ///
 /// An instance of a machine learning PipelineJob. A PipelineJob runs a pipeline
 /// created using Kubeflow Pipelines or Vertex AI Pipelines.
+///
+/// No input can change in place. A change replaces the resource, which starts
+/// a new run. Destroying it cancels a run that is still active.
 final class GoogleVertexAiPipelineJob extends Resource {
   GoogleVertexAiPipelineJob(
     super.localName, {
-    TfArg<String>? deletionPolicy,
-    TfArg<String>? displayName,
-    TfArg<Map<String, String>>? labels,
-    RefTo<GoogleComputeNetwork>? network,
     TfArg<String>? pipelineJobId,
-    TfArg<String>? pipelineSpec,
-    TfArg<bool>? preflightValidations,
-    TfArg<String>? project,
+    TfArg<String>? displayName,
     TfArg<String>? region,
-    TfArg<List<RefTo<GoogleComputeGlobalAddress>>>? reservedIpRanges,
-    RefTo<GoogleServiceAccount>? serviceAccount,
+    TfArg<String>? pipelineSpec,
     TfArg<String>? templateUri,
-    VertexAiPipelineJobEncryptionSpec? encryptionSpec,
-    VertexAiPipelineJobPscInterfaceConfig? pscInterfaceConfig,
     VertexAiPipelineJobRuntimeConfig? runtimeConfig,
+    RefTo<GoogleServiceAccount>? serviceAccount,
+    RefTo<GoogleComputeNetwork>? network,
+    List<RefTo<GoogleComputeGlobalAddress>>? reservedIpRanges,
+    VertexAiPipelineJobPscInterfaceConfig? pscInterfaceConfig,
+    VertexAiPipelineJobEncryptionSpec? encryptionSpec,
+    TfArg<bool>? preflightValidations,
+    TfArg<Map<String, String>>? labels,
+    TfArg<String>? deletionPolicy,
+    TfArg<String>? project,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -173,24 +176,24 @@ final class GoogleVertexAiPipelineJob extends Resource {
   }) : super(
          terraformType: tfType,
          argMap: {
-           'deletion_policy': ?deletionPolicy,
-           'display_name': ?displayName,
-           'labels': ?labels,
-           'network': ?network?.encodeAs('id'),
            'pipeline_job_id': ?pipelineJobId,
-           'pipeline_spec': ?pipelineSpec,
-           'preflight_validations': ?preflightValidations,
-           'project': ?project,
+           'display_name': ?displayName,
            'region': ?region,
-           'reserved_ip_ranges': ?reservedIpRanges?.encodeAs('name'),
-           'service_account': ?serviceAccount?.encodeAs('email'),
+           'pipeline_spec': ?pipelineSpec,
            'template_uri': ?templateUri,
-           if (encryptionSpec != null)
-             'encryption_spec': TfArg.literal(encryptionSpec.encode()),
-           if (pscInterfaceConfig != null)
-             'psc_interface_config': TfArg.literal(pscInterfaceConfig.encode()),
            if (runtimeConfig != null)
              'runtime_config': TfArg.literal(runtimeConfig.encode()),
+           'service_account': ?serviceAccount?.encodeAs('email'),
+           'network': ?network?.encodeAs('id'),
+           'reserved_ip_ranges': ?reservedIpRanges?.encodeAs('name'),
+           if (pscInterfaceConfig != null)
+             'psc_interface_config': TfArg.literal(pscInterfaceConfig.encode()),
+           if (encryptionSpec != null)
+             'encryption_spec': TfArg.literal(encryptionSpec.encode()),
+           'preflight_validations': ?preflightValidations,
+           'labels': ?labels,
+           'deletion_policy': ?deletionPolicy,
+           'project': ?project,
          },
        );
 

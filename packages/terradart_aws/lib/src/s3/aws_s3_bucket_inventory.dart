@@ -40,6 +40,8 @@ extension type const S3BucketInventoryOptionalFields._(TfArg<String> _)
   S3BucketInventoryOptionalFields.expression(String template)
     : this._(TfArg.expression(template));
   const S3BucketInventoryOptionalFields.arg(TfArg<String> arg) : this._(arg);
+  S3BucketInventoryOptionalFields.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const size = S3BucketInventoryOptionalFields._(TfArgLiteral('Size'));
   static const lastModifiedDate = S3BucketInventoryOptionalFields._(
@@ -307,7 +309,7 @@ final class AwsS3BucketInventory extends Resource {
     TfArg<bool>? enabled,
     required S3BucketInventoryIncludedObjectVersions includedObjectVersions,
     required TfArg<String> name,
-    EnumList<S3BucketInventoryOptionalFields>? optionalFields,
+    List<S3BucketInventoryOptionalFields>? optionalFields,
     TfArg<String>? region,
     required S3BucketInventoryDestination destination,
     S3BucketInventoryFilter? filter,
@@ -323,7 +325,7 @@ final class AwsS3BucketInventory extends Resource {
            'enabled': ?enabled,
            'included_object_versions': includedObjectVersions,
            'name': name,
-           'optional_fields': ?optionalFields,
+           'optional_fields': ?optionalFields?.encode(),
            'region': ?region,
            'destination': TfArg.literal(destination.encode()),
            if (filter != null) 'filter': TfArg.literal(filter.encode()),

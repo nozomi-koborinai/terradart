@@ -67,6 +67,9 @@ export 'src/redshift/aws_redshift_idc_application.dart'
         RedshiftIdcApplicationRedshift,
         RedshiftIdcApplicationS3AccessGrants,
         RedshiftIdcApplicationServiceIntegration,
+        RedshiftIdcApplicationServiceIntegrationLakeFormation,
+        RedshiftIdcApplicationServiceIntegrationRedshift,
+        RedshiftIdcApplicationServiceIntegrationS3AccessGrants,
         RedshiftIdcApplicationType;
 export 'src/redshift/aws_redshift_integration.dart' show AwsRedshiftIntegration;
 export 'src/redshift/aws_redshift_logging.dart'
