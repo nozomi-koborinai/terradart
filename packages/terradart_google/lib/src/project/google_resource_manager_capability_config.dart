@@ -17,6 +17,8 @@ extension type const ResourceManagerCapabilityConfigTypes._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ResourceManagerCapabilityConfigTypes.arg(TfArg<String> arg)
     : this._(arg);
+  ResourceManagerCapabilityConfigTypes.allOf(TfArg<List<String>> whole)
+    : this._(TfArgAll(whole));
 
   static const appManagement = ResourceManagerCapabilityConfigTypes._(
     TfArgLiteral('APP_MANAGEMENT'),
@@ -44,8 +46,8 @@ final class GoogleResourceManagerCapabilityConfig extends Resource {
     super.localName, {
     required TfArg<String> capabilityConfigId,
     required TfArg<String> parent,
-    required EnumList<ResourceManagerCapabilityConfigTypes> types,
-    TfArg<List<RefTo<GoogleResourceManagerBoundary>>>? boundaries,
+    required List<ResourceManagerCapabilityConfigTypes> types,
+    List<RefTo<GoogleResourceManagerBoundary>>? boundaries,
     TfArg<String>? managementProject,
     TfArg<String>? displayName,
     TfArg<String>? deletionPolicy,
@@ -58,7 +60,7 @@ final class GoogleResourceManagerCapabilityConfig extends Resource {
          argMap: {
            'capability_config_id': capabilityConfigId,
            'parent': parent,
-           'types': types,
+           'types': types.encode(),
            'boundaries': ?boundaries?.encodeAs('name'),
            'management_project': ?managementProject,
            'display_name': ?displayName,
