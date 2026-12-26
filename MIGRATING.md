@@ -8634,6 +8634,148 @@ attribute its `ref` emits, and the inputs that take it.
   `DataCloudflareZeroTrustTunnelCloudflaredRoutes.virtualNetworkId`,
   `DataZeroTrustTunnelCloudflaredRouteFilter.virtualNetworkId`.
 
+### More Azure inputs that name another resource take `RefTo<R>`
+
+**Breaking (`terradart_azure`).** 52 more schema inputs (50 Dart arguments) of
+`terradart_azure` that took a `TfArg<String>` or a `TfArg<List<String>>` now
+take the `ref` of the resource they name, or of the data source that reads it.
+To rewrite a call:
+
+1. Pass the `ref` where you passed an attribute of the resource. It emits the
+   attribute listed below. For the same Terraform JSON with another attribute,
+   wrap the attribute in `.arg(...)`.
+2. Leave `.literal(...)`, `.variable(...)` and `.expression(...)` as they are.
+   Drop an explicit `TfArg` from them, and drop a `const` around them, because
+   `RefTo.literal` is not `const`.
+3. Wrap any other `TfArg<String>`, such as a module output, in `.arg(...)`.
+4. In a list, give each string its own `.literal(...)`.
+
+| Before | After |
+|---|---|
+| `AzurermLinuxFunctionAppSlot('staging', functionAppId: AzurermLinuxFunctionApp('app', ...).id, ...)` | `AzurermLinuxFunctionAppSlot('staging', functionAppId: AzurermLinuxFunctionApp('app', ...).ref, ...)` |
+| `AzurermLinuxFunctionAppSlot('staging', functionAppId: TfArg.variable('function_app_id'), ...)` | `AzurermLinuxFunctionAppSlot('staging', functionAppId: .variable('function_app_id'), ...)` |
+| `AzurermRoleAssignment('assign', principalId: ..., roleDefinition: .roleDefinitionId(AzurermRoleDefinition('custom', ...).roleDefinitionResourceId), scope: ...)` | `AzurermRoleAssignment('assign', principalId: ..., roleDefinition: .roleDefinitionId(AzurermRoleDefinition('custom', ...).ref), scope: ...)` |
+| `NetworkManagerScope(managementGroupIds: .literal(['/providers/Microsoft.Management/managementGroups/prod']))` | `NetworkManagerScope(managementGroupIds: .literal([.literal('/providers/Microsoft.Management/managementGroups/prod')]))` |
+
+The inputs follow by library. Each line gives the resource to pass, the
+attribute its `ref` emits, and the inputs that take it.
+
+#### `terradart_azure/api_management.dart`
+
+- `AzurermApiManagementApiSchema`, `schema_id`:
+  `ApiManagementApiOperationFormParameter.schemaId`,
+  `ApiManagementApiOperationQueryParameter.schemaId`,
+  `ApiManagementApiOperationRepresentation.schemaId`,
+  `ApiManagementApiOperationTemplateParameter.schemaId`.
+- `AzurermApiManagementCertificate`, `thumbprint`:
+  `ApiManagementBackendCredentials.certificate`.
+
+#### `terradart_azure/app_service.dart`
+
+- `AzurermApiManagementApi`, `id`:
+  `FunctionAppFlexConsumptionSiteConfig.apiManagementApiId`,
+  `LinuxFunctionAppSiteConfig.apiManagementApiId`,
+  `LinuxFunctionAppSlotSiteConfig.apiManagementApiId`,
+  `LinuxWebAppSiteConfig.apiManagementApiId`,
+  `LinuxWebAppSlotSiteConfig.apiManagementApiId`,
+  `WindowsFunctionAppSiteConfig.apiManagementApiId`,
+  `WindowsFunctionAppSlotSiteConfig.apiManagementApiId`,
+  `WindowsWebAppSiteConfig.apiManagementApiId`,
+  `WindowsWebAppSlotSiteConfig.apiManagementApiId`.
+- `AzurermLinuxFunctionApp`, `id`: `AzurermLinuxFunctionAppSlot.functionAppId`.
+
+#### `terradart_azure/batch.dart`
+
+- `AzurermUserAssignedIdentity`, `id`:
+  `BatchPoolRegistry.userAssignedIdentityId`.
+
+#### `terradart_azure/cdn.dart`
+
+- `AzurermCdnFrontdoorSecret`, `id`:
+  `CdnFrontdoorCustomDomainTls.cdnFrontdoorSecretId`.
+
+#### `terradart_azure/compute.dart`
+
+- `AzurermAvailabilitySet`, `id`:
+  `VirtualMachinePlacementAvailabilitySetId.availabilitySetId`.
+- `AzurermCapacityReservationGroup`, `id`:
+  `AzurermLinuxVirtualMachine.capacityReservationGroupId`,
+  `AzurermWindowsVirtualMachine.capacityReservationGroupId`,
+  `LinuxVirtualMachineScaleSetCapacityReservationGroupId.capacityReservationGroupId`,
+  `WindowsVirtualMachineScaleSetCapacityReservationGroupId.capacityReservationGroupId`.
+- `AzurermDiskEncryptionSet`, `id`: `ImageDataDisk.diskEncryptionSetId`,
+  `ImageOsDisk.diskEncryptionSetId`,
+  `OrchestratedVirtualMachineScaleSetDataDisk.diskEncryptionSetId`,
+  `OrchestratedVirtualMachineScaleSetOsDisk.diskEncryptionSetId`.
+- `AzurermManagedDisk`, `id`: `ImageDataDisk.managedDiskId`,
+  `VirtualMachineStorageOsDisk.managedDiskId`.
+- `AzurermPublicIpPrefix`, `id`:
+  `OrchestratedVirtualMachineScaleSetPublicIpAddress.publicIpPrefixId`.
+
+#### `terradart_azure/container_group.dart`
+
+- `AzurermUserAssignedIdentity`, `id`:
+  `ContainerGroupImageRegistryCredential.userAssignedIdentityId`.
+
+#### `terradart_azure/container_registry.dart`
+
+- `AzurermContainerRegistryAgentPool`, `name`:
+  `ContainerRegistryTaskAgentPoolName.agentPoolName`.
+- `AzurermContainerRegistryCredentialSet`, `id`:
+  `AzurermContainerRegistryCacheRule.credentialSetId`.
+
+#### `terradart_azure/data.dart`
+
+- `AzurermCdnFrontdoorProfile`, `name`:
+  `DataAzurermCdnFrontdoorSecret.profileName`.
+- `AzurermManagementGroup`, `name`:
+  `DataAzurermPolicyDefinition.managementGroupName`,
+  `DataAzurermPolicyDefinitionBuiltIn.managementGroupName`,
+  `DataAzurermPolicySetDefinition.managementGroupName`.
+- `AzurermServicebusNamespace`, `name`:
+  `DataAzurermServicebusTopicAuthorizationRule.namespaceName`.
+- `AzurermServicebusTopic`, `name`:
+  `DataAzurermServicebusTopicAuthorizationRule.topicName`.
+
+#### `terradart_azure/hdinsight.dart`
+
+- `AzurermKeyVaultKey`, `id`:
+  `HdinsightHadoopClusterDiskEncryption.keyVaultKeyId`,
+  `HdinsightHbaseClusterDiskEncryption.keyVaultKeyId`,
+  `HdinsightInteractiveQueryClusterDiskEncryption.keyVaultKeyId`,
+  `HdinsightKafkaClusterDiskEncryption.keyVaultKeyId`,
+  `HdinsightSparkClusterDiskEncryption.keyVaultKeyId`.
+
+#### `terradart_azure/kubernetes.dart`
+
+- `AzurermProximityPlacementGroup`, `id`:
+  `KubernetesClusterDefaultNodePool.proximityPlacementGroupId`.
+
+#### `terradart_azure/managed_application.dart`
+
+- `AzurermRoleDefinition`, `role_definition_id`:
+  `ManagedApplicationDefinitionAuthorization.roleDefinitionId`.
+
+#### `terradart_azure/marketplace.dart`
+
+- `AzurermRoleDefinition`, `name`:
+  `MarketplaceRoleAssignmentRoleDefinitionName.roleDefinitionName`.
+
+#### `terradart_azure/network.dart`
+
+- `AzurermCustomIpPrefix`, `id`: `AzurermPublicIpPrefix.customIpPrefixId`.
+- `AzurermManagementGroup`, `id`: `NetworkManagerScope.managementGroupIds`.
+
+#### `terradart_azure/role.dart`
+
+- `AzurermRoleDefinition`, `role_definition_resource_id`:
+  `RoleAssignmentRoleDefinitionId.roleDefinitionId`.
+
+#### `terradart_azure/spring_cloud.dart`
+
+- `AzurermSpringCloudStorage`, `name`:
+  `SpringCloudAppCustomPersistentDisk.storageName`.
+
 ## 0.38.x → 0.39.0
 
 ### Cloudflare provider 5.30.0

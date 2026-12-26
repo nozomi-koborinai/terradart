@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../resource/azurerm_resource_group.dart' show AzurermResourceGroup;
+import '../role/azurerm_role_definition.dart' show AzurermRoleDefinition;
 
 /// Sensitive field paths for `azurerm_managed_application_definition`.
 const Set<String> _azurermManagedApplicationDefinitionSensitive = <String>{};
@@ -44,13 +45,15 @@ final class ManagedApplicationDefinitionAuthorization {
     required this.servicePrincipalId,
   });
 
-  final TfArg<String> roleDefinitionId;
+  final RefTo<AzurermRoleDefinition> roleDefinitionId;
 
   final TfArg<String> servicePrincipalId;
 
   @internal
   Map<String, Object?> encode() => {
-    'role_definition_id': roleDefinitionId.toTfJson(),
+    'role_definition_id': roleDefinitionId
+        .encodeAs('role_definition_id')
+        .toTfJson(),
     'service_principal_id': servicePrincipalId.toTfJson(),
   };
 }
