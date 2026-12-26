@@ -601,7 +601,7 @@ final class ValueEmitter {
       final items = [
         for (final e in value.elements) _referenceValue(slot, e, path: path),
       ];
-      return _arg('literal([${items.join(', ')}])');
+      return '[${items.join(', ')}]';
     }
     if (value is LiteralExpr || value.constantString != null) {
       throw MigrateBlocker(
@@ -614,13 +614,13 @@ final class ValueEmitter {
         'argument "$path" expects a list of references but is an object',
       );
     }
-    if (singleReference(value) case final ref?) {
-      if (classifyTraversal(ref) case VariableReference(:final name)) {
-        usedVariables.add(name);
-        return _arg('variable(${dartString(name)})');
-      }
-    }
-    return _expression(value);
+    return '[${_refTo('allOf(${_wholeList(value)})')}]';
+  }
+
+  String _wholeList(Expr value) {
+    final ref = singleReference(value);
+    return (ref == null ? null : _refArg(ref, type: 'List<String>')) ??
+        _expression(value);
   }
 
   String _referenceValue(MigrateSlot slot, Expr value, {required String path}) {
@@ -695,7 +695,7 @@ final class ValueEmitter {
     if (!slot.repeated) return one(value);
     if (value is TupleExpr) {
       final items = [for (final e in value.elements) one(e)];
-      return _arg('literal([${items.join(', ')}])');
+      return '[${items.join(', ')}]';
     }
     if (value is LiteralExpr ||
         value is ObjectExpr ||
@@ -705,13 +705,8 @@ final class ValueEmitter {
         '${_describe(value)}',
       );
     }
-    if (singleReference(value) case final ref?) {
-      if (classifyTraversal(ref) case VariableReference(:final name)) {
-        usedVariables.add(name);
-        return _arg('variable(${dartString(name)})');
-      }
-    }
-    return _expression(value);
+    final call = 'allOf(${_wholeList(value)})';
+    return '[${appwrite ? _permissionCall(call) : _principalCall(call)}]';
   }
 
   String _principalValue(Expr value, {required String path}) {
@@ -980,10 +975,10 @@ final class ValueEmitter {
       return enumCall(_inPosition(true, () => _expression(e)));
     }
 
-    if (slot.repeated && slot.wrapped) {
+    if (slot.repeated) {
       if (value is TupleExpr) {
         shapes.add(MigratedShape.enumListLiteral);
-        return _arg('literal([${value.elements.map(element).join(', ')}])');
+        return '[${value.elements.map(element).join(', ')}]';
       }
       if (!isExpression(value)) {
         throw MigrateBlocker(
@@ -991,27 +986,14 @@ final class ValueEmitter {
           '${_describe(value)}',
         );
       }
-      if (singleReference(value) case final ref?) {
-        if (classifyTraversal(ref) case VariableReference(:final name)) {
-          usedVariables.add(name);
-          shapes.add(MigratedShape.enumListVariable);
-          return _arg('variable(${dartString(name)})');
-        }
-      }
-      shapes.add(MigratedShape.enumListExpression);
-      return _expression(value);
-    }
-    if (slot.repeated) {
-      if (value is! TupleExpr && isExpression(value)) {
-        throw MigrateBlocker(
-          'argument "$path" takes a list of $enumName values, not a '
-          'reference to a whole list',
-        );
-      }
-      if (value is! TupleExpr) {
-        throw MigrateBlocker('argument "$path" expects a list of $enumName');
-      }
-      return '[${value.elements.map(element).join(', ')}]';
+      final ref = singleReference(value);
+      shapes.add(
+        ref != null && classifyTraversal(ref) is VariableReference
+            ? MigratedShape.enumListVariable
+            : MigratedShape.enumListExpression,
+      );
+      final call = '.allOf(${_wholeList(value)})';
+      return '[${_typed ? call : '$enumName$call'}]';
     }
     final envExpr = envValues[path];
     if (envExpr != null) {

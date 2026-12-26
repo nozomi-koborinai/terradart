@@ -19,7 +19,7 @@ final class ShapesAwsStack extends Stack {
         requiredVersion: '>= 1.11.0',
       ) {
     variable<String>('on_failure');
-    variable<List<String>>('capabilities');
+    final capabilities = variable<List<String>>('capabilities');
     final stack = add(
       AwsIamRole(
         'stack',
@@ -30,7 +30,7 @@ final class ShapesAwsStack extends Stack {
     final literal = add(
       AwsCloudformationStack(
         'literal',
-        capabilities: .literal([.capabilityIam]),
+        capabilities: [.capabilityIam],
         iamRoleArn: stack.ref,
         name: .literal('literal'),
         onFailure: .delete,
@@ -39,7 +39,7 @@ final class ShapesAwsStack extends Stack {
     add(
       AwsCloudformationStack(
         'variable',
-        capabilities: .variable('capabilities'),
+        capabilities: [.allOf(capabilities)],
         name: .literal('variable'),
         onFailure: .variable('on_failure'),
       ),
@@ -47,7 +47,7 @@ final class ShapesAwsStack extends Stack {
     add(
       AwsCloudformationStack(
         'expression',
-        capabilities: .expression(r'${distinct(var.capabilities)}'),
+        capabilities: [.allOf(.expression(r'${distinct(var.capabilities)}'))],
         name: .literal('expression'),
         onFailure: .expression(r'${upper(var.on_failure)}'),
       ),
@@ -55,7 +55,7 @@ final class ShapesAwsStack extends Stack {
     add(
       AwsCloudformationStack(
         'unlisted',
-        capabilities: .literal([.capabilityIam]),
+        capabilities: [.capabilityIam],
         iamRoleArn: stack.ref,
         name: .literal('unlisted'),
         onFailure: .arg(.literal('UNLISTED')),

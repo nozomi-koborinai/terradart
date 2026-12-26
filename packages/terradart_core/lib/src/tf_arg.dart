@@ -190,6 +190,8 @@ sealed class TfArg<T> {
   /// - `TfRef`           → an interpolation string `'${...}'`
   /// - `TfArgVariable`   → an interpolation string `'${var.<name>}'`
   /// - `TfArgExpression` → its template string, verbatim
+  /// - `TfArgAll`        → throws: it is no value of its own, see
+  ///   [TfArgAll.join]
   Object? toTfJson();
 }
 
@@ -313,4 +315,58 @@ final class TfArgExpression<T> extends TfArg<T> implements Sensitive<T> {
 
   @override
   Object? toTfJson() => template;
+}
+
+/// Every element of [whole], a list Terraform resolves, as one element of a
+/// Dart list argument. The `.allOf` of a `RefTo`, a principal and each enum a
+/// list argument takes builds one:
+///
+/// ```dart
+/// final sharedIds = variable<List<String>>('shared_subnet_ids');
+/// LambdaFunctionVpcConfig(
+///   subnetIds: [subnet.ref, .allOf(sharedIds)],
+///   securityGroupIds: [sg.ref],
+/// );
+/// ```
+@immutable
+final class TfArgAll extends TfArg<String> {
+  const TfArgAll(this.whole);
+
+  final TfArg<List<String>> whole;
+
+  /// The value of a list argument that holds [items]: a literal list without
+  /// a [TfArgAll], the whole list itself where that is the only item, and
+  /// otherwise one `flatten([...])` expression. `concat` would reject a set.
+  static TfArg<Object?> join(List<TfArg<String>> items) {
+    final elements = <TfArg<String>>[
+      for (final item in items)
+        if (item case TfArgAll(whole: TfArgLiteral(:final value)))
+          for (final e in value) TfArgLiteral(e)
+        else
+          item,
+    ];
+    if (elements case [TfArgAll(:final whole)]) return whole;
+    if (!elements.any((e) => e is TfArgAll)) return TfArg.literal(elements);
+    final parts = [
+      for (final e in elements)
+        templateExpression((e is TfArgAll ? e.whole : e).toTfJson()! as String),
+    ];
+    return TfArg.expression('\${flatten([${parts.join(', ')}])}');
+  }
+
+  @override
+  Object? toTfJson() => throw StateError(
+    '.allOf(...) stands for the elements of a whole list (${whole.toTfJson()}) '
+    'and fits only inside a list argument. A single argument takes one value.',
+  );
+}
+
+/// A list argument of enum members, principals or permissions, each a
+/// `TfArg<String>`: `[.read, .variable('extra'), .allOf(handle)]`.
+extension ArgList on List<TfArg<String>> {
+  /// The argument value, joined as [TfArgAll.join] does.
+  TfArg<Object?> encode() => TfArgAll.join(this);
+
+  /// The value [encode] writes into Terraform JSON.
+  Object? toTfJson() => encode().toTfJson();
 }

@@ -191,7 +191,7 @@ class WrapCommand extends Command<int> {
         negatable: false,
         help:
             'Type the inputs --reference-targets matches as `RefTo<Target>` '
-            '(`TfArg<List<RefTo<Target>>>` for a list).',
+            '(`List<RefTo<Target>>` for a list).',
       )
       ..addOption(
         'required-apis',

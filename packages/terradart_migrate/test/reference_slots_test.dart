@@ -271,8 +271,7 @@ void main() {
       expect(
         _stack(r),
         contains(
-          "networks: .literal([main.ref, main.ref.pinned('id'), "
-          ".literal('default')])",
+          "networks: [main.ref, main.ref.pinned('id'), .literal('default')]",
         ),
       );
     });
@@ -287,11 +286,17 @@ void main() {
             },
           ),
         ),
-        contains("networks: .variable('networks')"),
+        contains('networks: [.allOf(networks)]'),
       );
       expect(
         _stack(_migrate({'networks': r'${concat([], [])}'})),
-        contains('networks: .expression('),
+        contains('networks: [.allOf(.expression('),
+      );
+      expect(
+        _stack(_migrate({'networks': r'${google_x_network.main.peers}'})),
+        contains(
+          "networks: [.allOf(TfRef.attribute<List<String>>(main, 'peers'))]",
+        ),
       );
     });
   });

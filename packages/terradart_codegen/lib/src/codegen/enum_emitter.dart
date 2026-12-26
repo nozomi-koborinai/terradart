@@ -13,6 +13,7 @@ String emitEnumDeclaration(EnumName name) {
     name: name.dartName,
     members: name.dartMembers,
     rawValues: name.rawValues,
+    inList: name.inList,
   );
 }
 
@@ -21,6 +22,7 @@ String renderTerraformEnum({
   required String name,
   required List<String> members,
   required List<String> rawValues,
+  bool inList = false,
 }) {
   final buf = StringBuffer()
     ..writeln('/// $doc')
@@ -34,8 +36,13 @@ String renderTerraformEnum({
       '  $name.expression(String template) '
       ': this._(TfArg.expression(template));',
     )
-    ..writeln('  const $name.arg(TfArg<String> arg) : this._(arg);')
-    ..writeln();
+    ..writeln('  const $name.arg(TfArg<String> arg) : this._(arg);');
+  if (inList) {
+    buf.writeln(
+      '  $name.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));',
+    );
+  }
+  buf.writeln();
   for (var i = 0; i < members.length; i++) {
     buf.writeln(
       "  static const ${members[i]} = "

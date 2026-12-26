@@ -46,7 +46,7 @@ final class ShapesAppwriteStack extends Stack {
         'literal',
         name: .literal('literal'),
         compression: .gzip,
-        permissions: .literal([.read(.any), .write(.users())]),
+        permissions: [.read(.any), .write(.users())],
       ),
     );
     add(
@@ -68,7 +68,7 @@ final class ShapesAppwriteStack extends Stack {
         'unlisted',
         name: .literal('unlisted'),
         compression: .arg(.literal('unlisted')),
-        permissions: .literal([.read(.any), .write(.users())]),
+        permissions: [.read(.any), .write(.users())],
       ),
     );
     final mongo = add(AppwriteMongoDatabase('mongo', name: .literal('shapes')));

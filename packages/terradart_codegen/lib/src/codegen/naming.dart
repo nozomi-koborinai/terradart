@@ -39,12 +39,16 @@ class EnumName {
     required this.dartMembers,
     required this.rawValues,
     required this.fieldPath,
+    this.inList = false,
   });
 
   final String dartName;
   final List<String> dartMembers;
   final List<String> rawValues;
   final String fieldPath;
+
+  /// Whether an argument takes a list of this enum's members.
+  final bool inList;
 }
 
 String shortResourcePascal(String terraformType, {Iterable<String>? prefixes}) {
@@ -84,6 +88,7 @@ EnumName enumName({
   required String fieldPath,
   required List<String> members,
   String? dartName,
+  bool inList = false,
 }) {
   final leaf = fieldPath.split('.').last;
   final leafPascal = snakeToPascal(leaf);
@@ -93,6 +98,7 @@ EnumName enumName({
     dartMembers: dartMembers,
     rawValues: List<String>.from(members),
     fieldPath: fieldPath,
+    inList: inList,
   );
 }
 

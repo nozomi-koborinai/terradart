@@ -75,6 +75,10 @@ extension type const IamPrincipal._(TfArg<String> _arg)
   /// output (`.arg(sa.output('member'))`), an attribute of another block.
   const IamPrincipal.arg(TfArg<String> arg) : this._(arg);
 
+  /// Every principal of a list Terraform resolves, inside a list argument:
+  /// `members: [.allOf(handle)]`. It fits no single `member`.
+  IamPrincipal.allOf(TfArg<List<String>> whole) : this._(TfArgAll(whole));
+
   /// Everyone on the internet, signed in or not.
   static const IamPrincipal allUsers = IamPrincipal._(
     TfArgLiteral<String>('allUsers'),

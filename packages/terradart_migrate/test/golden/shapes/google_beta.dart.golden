@@ -30,7 +30,7 @@ final class ShapesGoogleBetaStack extends Stack {
       ) {
     variable<String>('user_agent');
     variable<String>('export');
-    variable<List<String>>('target_platforms');
+    final targetPlatforms = variable<List<String>>('target_platforms');
     final assets = add(
       GoogleStorageBucket(
         'assets',
@@ -53,7 +53,7 @@ final class ShapesGoogleBetaStack extends Stack {
         displayName: backendComputeRegionBackendBucket.name,
         exportToSecurityCommandCenter: .expression(r'${upper(var.export)}'),
         startingUrls: .literal(['https://shapes.example.com']),
-        targetPlatforms: .literal([.compute]),
+        targetPlatforms: [.compute],
         userAgent: .variable('user_agent'),
       ),
     );
@@ -62,7 +62,7 @@ final class ShapesGoogleBetaStack extends Stack {
         'variable',
         displayName: .literal('variable'),
         startingUrls: .literal(['https://shapes.example.com']),
-        targetPlatforms: .variable('target_platforms'),
+        targetPlatforms: [.allOf(targetPlatforms)],
       ),
     );
     add(
@@ -70,7 +70,9 @@ final class ShapesGoogleBetaStack extends Stack {
         'expression',
         displayName: .literal('expression'),
         startingUrls: .literal(['https://shapes.example.com']),
-        targetPlatforms: .expression(r'${distinct(var.target_platforms)}'),
+        targetPlatforms: [
+          .allOf(.expression(r'${distinct(var.target_platforms)}')),
+        ],
       ),
     );
     add(
@@ -79,7 +81,7 @@ final class ShapesGoogleBetaStack extends Stack {
         displayName: backendComputeRegionBackendBucket.name,
         exportToSecurityCommandCenter: .arg(.literal('UNLISTED_EXPORT')),
         startingUrls: .literal(['https://shapes.example.com']),
-        targetPlatforms: .literal([.compute]),
+        targetPlatforms: [.compute],
         userAgent: .variable('user_agent'),
       ),
     );

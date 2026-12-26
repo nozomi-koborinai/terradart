@@ -254,7 +254,7 @@ WrapperOverride _derive(
         ident: ident,
         fieldType: argTypeFor(dartType, sensitive: takesSensitive(attr)),
         encodeExpr: '$ident.toTfJson()',
-        argMapExpr: ident,
+        argMapExpr: isEnumListType(dartType) ? '$ident.encode()' : ident,
         deprecation: deprecation,
         defaultValue: null,
       );

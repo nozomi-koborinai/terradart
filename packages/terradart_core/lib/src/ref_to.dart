@@ -125,6 +125,11 @@ extension type const RefTo<R extends Resource>._(_RefSource _source) {
   const RefTo.arg(TfArg<String> arg)
     : this._((owner: null, attribute: null, arg: arg));
 
+  /// Every element of a list Terraform resolves (a `variable<List<String>>`
+  /// handle, a data source's `ids`), inside a list argument:
+  /// `subnetIds: [.allOf(subnets.ids)]`. It fits no single argument.
+  factory RefTo.allOf(TfArg<List<String>> whole) => RefTo.arg(TfArgAll(whole));
+
   /// This reference, emitting [attribute] of the referenced block whatever
   /// the argument would pick — for a configuration that must keep emitting,
   /// say, `id` where the argument emits `self_link`. A reference built from a
@@ -157,18 +162,14 @@ extension type const RefTo<R extends Resource>._(_RefSource _source) {
   };
 }
 
-/// A list-valued reference argument (`security_group_ids`, `subnet_ids`):
-/// a literal list of [RefTo]s, or one value that is the whole list
-/// (`TfArg.variable('subnet_ids')`, `TfArg.expression(...)`).
-extension RefToList<R extends Resource> on TfArg<List<RefTo<R>>> {
-  /// The argument value: each element's [RefTo.encodeAs] for a literal
-  /// list, the value itself otherwise.
-  TfArg<Object?> encodeAs(String attribute) => switch (this) {
-    TfArgLiteral(:final value) => TfArg<Object?>.literal([
-      for (final ref in value) ref.encodeAs(attribute),
-    ]),
-    final whole => whole,
-  };
+/// A list-valued reference argument (`security_group_ids`, `subnet_ids`): a
+/// Dart list of [RefTo]s, `[a.ref, .literal('subnet-0a1b')]`, where
+/// [RefTo.allOf] stands for a whole list Terraform resolves.
+extension RefToList<R extends Resource> on List<RefTo<R>> {
+  /// The argument value: each element's [RefTo.encodeAs], joined as
+  /// [TfArgAll.join] does.
+  TfArg<Object?> encodeAs(String attribute) =>
+      TfArgAll.join([for (final ref in this) ref.encodeAs(attribute)]);
 }
 
 typedef _RefSource = ({
