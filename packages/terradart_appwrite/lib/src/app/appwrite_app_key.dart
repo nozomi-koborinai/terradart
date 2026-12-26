@@ -14,6 +14,8 @@ const Set<String> _appwriteAppKeySensitive = <String>{'secret'};
 /// app's backend sends it in the X-Appwrite-Key header, with the app ID in
 /// X-Appwrite-App, to list the app's installations and create installation
 /// access tokens. Destroying it revokes it.
+///
+/// The key's [secret] is stored in Terraform state.
 final class AppwriteAppKey extends Resource {
   AppwriteAppKey(
     super.localName, {

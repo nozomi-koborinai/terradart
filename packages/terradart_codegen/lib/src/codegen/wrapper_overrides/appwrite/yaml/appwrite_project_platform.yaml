@@ -4,3 +4,24 @@ deriveOutputGetters: true
 deriveNestedTypes: true
 deriveEnums: true
 deriveExactlyOne: true
+
+curatedDoc: |-
+  /// [type] decides which `identifier` applies: `web` takes `.hostname`,
+  /// `android` `.applicationId`, `apple` `.bundleIdentifier`, `linux`
+  /// `.packageName` and `windows` `.packageIdentifierName`.
+
+exactlyOneOf:
+  - "application_id, bundle_identifier, hostname, package_identifier_name, package_name"
+
+sealedNames:
+  "application_id, bundle_identifier, hostname, package_identifier_name, package_name": identifier
+
+paramOrder:
+  - name
+  - type
+  - application_id
+  - bundle_identifier
+  - hostname
+  - package_identifier_name
+  - package_name
+  - project_id

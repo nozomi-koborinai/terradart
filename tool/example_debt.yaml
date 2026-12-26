@@ -1203,5 +1203,4 @@ GoogleSaasRuntimeTenant: awaiting-example: google_saas_runtime_tenant added in h
 GoogleSaasRuntimeUnit: awaiting-example: google_saas_runtime_unit added in hashicorp/google 8.12.0 (schema bump 2026-11-23)
 GoogleSaasRuntimeUnitKind: awaiting-example: google_saas_runtime_unit_kind added in hashicorp/google 8.12.0 (schema bump 2026-11-23)
 GoogleSaasRuntimeUnitOperation: awaiting-example: google_saas_runtime_unit_operation added in hashicorp/google 8.12.0 (schema bump 2026-11-23)
-AppwriteEscalation: awaiting-example: appwrite_escalation added in appwrite/appwrite 2.8.1 (schema bump 2026-12-03); the coverage stack left it out: steps: required List<EscalationSteps> is outside the flat vocabulary
-AppwriteMonitor: awaiting-example: appwrite_monitor added in appwrite/appwrite 2.8.1 (schema bump 2026-12-03); the coverage stack left it out: appwrite_monitor.monitor.type rejected leftover: Attribute type value must be one of: ["http" "dns" "tcp" "smtp" "usage"], got: "leftover"
+AppwriteEscalation: the coverage stack cannot build steps, a required List<EscalationSteps>.
