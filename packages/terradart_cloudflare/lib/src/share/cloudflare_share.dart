@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../account/cloudflare_organization.dart' show CloudflareOrganization;
 
 /// Sensitive field paths for `cloudflare_share`.
 const Set<String> _cloudflareShareSensitive = <String>{};
@@ -42,13 +43,13 @@ final class ShareExcludedRecipients {
 final class ShareRecipients {
   const ShareRecipients({this.organizationId, this.recipientAccountId});
 
-  final TfArg<String>? organizationId;
+  final RefTo<CloudflareOrganization>? organizationId;
 
   final TfArg<String>? recipientAccountId;
 
   @internal
   Map<String, Object?> encode() => {
-    'organization_id': ?organizationId?.toTfJson(),
+    'organization_id': ?organizationId?.encodeAs('id').toTfJson(),
     'recipient_account_id': ?recipientAccountId?.toTfJson(),
   };
 }

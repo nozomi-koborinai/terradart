@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_cws_basic_auth_credential.dart'
+    show CloudflareZeroTrustCwsBasicAuthCredential;
 import '../zero_trust/cloudflare_zero_trust_cws_basic_auth_secret.dart';
 
 /// Sensitive field paths for `cloudflare_zero_trust_cws_basic_auth_secret`.
@@ -71,7 +73,7 @@ final class DataCloudflareZeroTrustCwsBasicAuthSecret extends Data {
   DataCloudflareZeroTrustCwsBasicAuthSecret(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<String> credentialId,
+    required RefTo<CloudflareZeroTrustCwsBasicAuthCredential> credentialId,
     TfArg<String>? secretId,
     DataZeroTrustCwsBasicAuthSecretFilter? filter,
     super.dependsOn,
@@ -81,7 +83,7 @@ final class DataCloudflareZeroTrustCwsBasicAuthSecret extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'credential_id': credentialId,
+           'credential_id': credentialId.encodeAs('id'),
            'secret_id': ?secretId,
            if (filter != null) 'filter': TfArg.literal(filter.encode()),
          },

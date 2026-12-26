@@ -194,12 +194,12 @@ final class ZeroTrustAccessGroupAzureAd {
 
   final TfArg<String> id;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'id': id.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -397,12 +397,12 @@ final class ZeroTrustAccessGroupGsuite {
 
   final TfArg<String> email;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'email': email.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -473,13 +473,13 @@ final class ZeroTrustAccessGroupOidc {
 
   final TfArg<String> claimValue;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'claim_name': claimName.toTfJson(),
     'claim_value': claimValue.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 
@@ -493,13 +493,13 @@ final class ZeroTrustAccessGroupOkta {
     required this.name,
   });
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   final TfArg<String> name;
 
   @internal
   Map<String, Object?> encode() => {
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
     'name': name.toTfJson(),
   };
 }
@@ -519,13 +519,13 @@ final class ZeroTrustAccessGroupSaml {
 
   final TfArg<String> attributeValue;
 
-  final TfArg<String> identityProviderId;
+  final RefTo<CloudflareZeroTrustAccessIdentityProvider> identityProviderId;
 
   @internal
   Map<String, Object?> encode() => {
     'attribute_name': attributeName.toTfJson(),
     'attribute_value': attributeValue.toTfJson(),
-    'identity_provider_id': identityProviderId.toTfJson(),
+    'identity_provider_id': identityProviderId.encodeAs('id').toTfJson(),
   };
 }
 

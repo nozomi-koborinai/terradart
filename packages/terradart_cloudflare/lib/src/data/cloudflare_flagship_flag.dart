@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../flagship/cloudflare_flagship_app.dart' show CloudflareFlagshipApp;
 import '../flagship/cloudflare_flagship_flag.dart';
 
 /// Sensitive field paths for `cloudflare_flagship_flag`.
@@ -30,7 +31,7 @@ final class DataCloudflareFlagshipFlag extends Data {
   DataCloudflareFlagshipFlag(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<String> appId,
+    required RefTo<CloudflareFlagshipApp> appId,
     TfArg<String>? flagKey,
     DataFlagshipFlagFilter? filter,
     super.dependsOn,
@@ -40,7 +41,7 @@ final class DataCloudflareFlagshipFlag extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'app_id': appId,
+           'app_id': appId.encodeAs('id'),
            'flag_key': ?flagKey,
            if (filter != null) 'filter': TfArg.literal(filter.encode()),
          },

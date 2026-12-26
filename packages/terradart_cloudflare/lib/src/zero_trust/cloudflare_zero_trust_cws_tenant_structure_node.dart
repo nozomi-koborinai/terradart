@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_cws_tenant_structure.dart'
+    show CloudflareZeroTrustCwsTenantStructure;
 
 /// Sensitive field paths for `cloudflare_zero_trust_cws_tenant_structure_node`.
 const Set<String> _cloudflareZeroTrustCwsTenantStructureNodeSensitive =
@@ -17,7 +19,7 @@ final class CloudflareZeroTrustCwsTenantStructureNode extends Resource {
     required TfArg<String> nativeId,
     required TfArg<String> nodeKind,
     TfArg<String>? parent,
-    required TfArg<String> structureId,
+    required RefTo<CloudflareZeroTrustCwsTenantStructure> structureId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -30,7 +32,7 @@ final class CloudflareZeroTrustCwsTenantStructureNode extends Resource {
            'native_id': nativeId,
            'node_kind': nodeKind,
            'parent': ?parent,
-           'structure_id': structureId,
+           'structure_id': structureId.encodeAs('id'),
          },
        );
 

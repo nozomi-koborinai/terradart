@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../r2/cloudflare_r2_bucket.dart' show CloudflareR2Bucket;
 
 /// Sensitive field paths for `cloudflare_r2_bucket_sippy`.
 const Set<String> _cloudflareR2BucketSippySensitive = <String>{
@@ -168,7 +169,7 @@ final class CloudflareR2BucketSippy extends Resource {
   CloudflareR2BucketSippy(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<String> bucketName,
+    required RefTo<CloudflareR2Bucket> bucketName,
     R2BucketSippyJurisdiction? jurisdiction,
     R2BucketSippyDestination? destination,
     R2BucketSippySource? source,
@@ -180,7 +181,7 @@ final class CloudflareR2BucketSippy extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'bucket_name': bucketName,
+           'bucket_name': bucketName.encodeAs('name'),
            'jurisdiction': ?jurisdiction,
            if (destination != null)
              'destination': TfArg.literal(destination.encode()),

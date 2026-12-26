@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../zero_trust/cloudflare_zero_trust_device_subnet.dart'
+    show CloudflareZeroTrustDeviceSubnet;
 
 /// Sensitive field paths for `cloudflare_zero_trust_device_ip_profile`.
 const Set<String> _cloudflareZeroTrustDeviceIpProfileSensitive = <String>{};
@@ -21,7 +23,7 @@ final class CloudflareZeroTrustDeviceIpProfile extends Resource {
     required TfArg<String> match,
     required TfArg<String> name,
     required TfArg<num> precedence,
-    required TfArg<String> subnetId,
+    required RefTo<CloudflareZeroTrustDeviceSubnet> subnetId,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -35,7 +37,7 @@ final class CloudflareZeroTrustDeviceIpProfile extends Resource {
            'match': match,
            'name': name,
            'precedence': precedence,
-           'subnet_id': subnetId,
+           'subnet_id': subnetId.encodeAs('id'),
          },
        );
 

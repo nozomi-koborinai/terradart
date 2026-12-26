@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../ssl/cloudflare_mtls_certificate.dart' show CloudflareMtlsCertificate;
 import '../zero_trust/cloudflare_zero_trust_tunnel_cloudflared.dart'
     show CloudflareZeroTrustTunnelCloudflared;
 
@@ -126,13 +127,13 @@ final class ConnectivityDirectoryServiceTlsSettings {
 
   final TfArg<String>? certificateAuthority;
 
-  final TfArg<String>? clientCertificate;
+  final RefTo<CloudflareMtlsCertificate>? clientCertificate;
 
   @internal
   Map<String, Object?> encode() => {
     'cert_verification_mode': certVerificationMode.toTfJson(),
     'certificate_authority': ?certificateAuthority?.toTfJson(),
-    'client_certificate': ?clientCertificate?.toTfJson(),
+    'client_certificate': ?clientCertificate?.encodeAs('id').toTfJson(),
   };
 }
 

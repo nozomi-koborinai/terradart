@@ -25,7 +25,7 @@ final class CloudflareWorkersCustomDomain extends Resource {
     TfArg<bool>? previewsEnabled,
     required TfArg<String> service,
     RefTo<CloudflareZone>? zoneId,
-    TfArg<String>? zoneName,
+    RefTo<CloudflareZone>? zoneName,
     super.lifecycle,
     super.dependsOn,
     super.provider,
@@ -40,7 +40,7 @@ final class CloudflareWorkersCustomDomain extends Resource {
            'previews_enabled': ?previewsEnabled,
            'service': service,
            'zone_id': ?zoneId?.encodeAs('id'),
-           'zone_name': ?zoneName,
+           'zone_name': ?zoneName?.encodeAs('name'),
          },
        );
 

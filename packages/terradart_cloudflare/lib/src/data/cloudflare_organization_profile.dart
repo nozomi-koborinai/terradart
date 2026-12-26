@@ -2,6 +2,7 @@
 // Run `terradart wrap` to regenerate.
 import 'package:terradart_core/terradart_core.dart';
 
+import '../account/cloudflare_organization.dart' show CloudflareOrganization;
 import '../account/cloudflare_organization_profile.dart';
 
 /// Sensitive field paths for `cloudflare_organization_profile`.
@@ -11,13 +12,13 @@ const Set<String> _cloudflareOrganizationProfileSensitive = <String>{};
 final class DataCloudflareOrganizationProfile extends Data {
   DataCloudflareOrganizationProfile(
     super.localName, {
-    required TfArg<String> organizationId,
+    required RefTo<CloudflareOrganization> organizationId,
     super.dependsOn,
     super.provider,
     super.timeouts,
   }) : super(
          terraformType: tfType,
-         argMap: {'organization_id': organizationId},
+         argMap: {'organization_id': organizationId.encodeAs('id')},
        );
 
   static const String tfType = 'cloudflare_organization_profile';

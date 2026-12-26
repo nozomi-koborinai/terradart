@@ -4,6 +4,7 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../ai/cloudflare_ai_gateway.dart' show CloudflareAiGateway;
 import '../ai/cloudflare_ai_search_namespace.dart'
     show CloudflareAiSearchNamespace;
 import '../ai/cloudflare_ai_search_token.dart' show CloudflareAiSearchToken;
@@ -719,7 +720,7 @@ final class CloudflareAiSearchInstance extends Resource {
   CloudflareAiSearchInstance(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    TfArg<String>? aiGatewayId,
+    RefTo<CloudflareAiGateway>? aiGatewayId,
     TfArg<String>? aisearchModel,
     TfArg<bool>? cache,
     AiSearchInstanceCacheThreshold? cacheThreshold,
@@ -763,7 +764,7 @@ final class CloudflareAiSearchInstance extends Resource {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'ai_gateway_id': ?aiGatewayId,
+           'ai_gateway_id': ?aiGatewayId?.encodeAs('id'),
            'aisearch_model': ?aisearchModel,
            'cache': ?cache,
            'cache_threshold': ?cacheThreshold,

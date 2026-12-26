@@ -3,6 +3,7 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../ssl/cloudflare_certificate_authorities_hostname_associations.dart';
+import '../ssl/cloudflare_mtls_certificate.dart' show CloudflareMtlsCertificate;
 import '../zone/cloudflare_zone.dart' show CloudflareZone;
 
 /// Sensitive field paths for `cloudflare_certificate_authorities_hostname_associations`.
@@ -18,7 +19,7 @@ final class DataCloudflareCertificateAuthoritiesHostnameAssociations
     extends Data {
   DataCloudflareCertificateAuthoritiesHostnameAssociations(
     super.localName, {
-    TfArg<String>? mtlsCertificateId,
+    RefTo<CloudflareMtlsCertificate>? mtlsCertificateId,
     RefTo<CloudflareZone>? zoneId,
     super.dependsOn,
     super.provider,
@@ -26,7 +27,7 @@ final class DataCloudflareCertificateAuthoritiesHostnameAssociations
   }) : super(
          terraformType: tfType,
          argMap: {
-           'mtls_certificate_id': ?mtlsCertificateId,
+           'mtls_certificate_id': ?mtlsCertificateId?.encodeAs('id'),
            'zone_id': ?zoneId?.encodeAs('id'),
          },
        );

@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../magic/cloudflare_magic_transit_site.dart'
+    show CloudflareMagicTransitSite;
 
 /// Sensitive field paths for `cloudflare_magic_transit_site_wans`.
 const Set<String> _cloudflareMagicTransitSiteWansSensitive = <String>{};
@@ -18,7 +20,7 @@ final class DataCloudflareMagicTransitSiteWans extends Data {
     super.localName, {
     RefTo<CloudflareAccount>? accountId,
     TfArg<num>? maxItems,
-    required TfArg<String> siteId,
+    required RefTo<CloudflareMagicTransitSite> siteId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -27,7 +29,7 @@ final class DataCloudflareMagicTransitSiteWans extends Data {
          argMap: {
            'account_id': ?accountId?.encodeAs('id'),
            'max_items': ?maxItems,
-           'site_id': siteId,
+           'site_id': siteId.encodeAs('id'),
          },
        );
 

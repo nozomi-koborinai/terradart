@@ -4,6 +4,8 @@ import 'package:meta/meta.dart';
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../magic/cloudflare_magic_transit_site.dart'
+    show CloudflareMagicTransitSite;
 
 /// Sensitive field paths for `cloudflare_magic_transit_site_lan`.
 const Set<String> _cloudflareMagicTransitSiteLanSensitive = <String>{};
@@ -213,7 +215,7 @@ final class CloudflareMagicTransitSiteLan extends Resource {
     TfArg<bool>? isPrioritized,
     TfArg<String>? name,
     TfArg<num>? physport,
-    required TfArg<String> siteId,
+    required RefTo<CloudflareMagicTransitSite> siteId,
     TfArg<num>? vlanTag,
     MagicTransitSiteLanNat? nat,
     List<MagicTransitSiteLanRemoteSubnets>? remoteSubnets,
@@ -233,7 +235,7 @@ final class CloudflareMagicTransitSiteLan extends Resource {
            'is_prioritized': ?isPrioritized,
            'name': ?name,
            'physport': ?physport,
-           'site_id': siteId,
+           'site_id': siteId.encodeAs('id'),
            'vlan_tag': ?vlanTag,
            if (nat != null) 'nat': TfArg.literal(nat.encode()),
            if (remoteSubnets != null)

@@ -3,6 +3,8 @@
 import 'package:terradart_core/terradart_core.dart';
 
 import '../account/cloudflare_account.dart' show CloudflareAccount;
+import '../queues/cloudflare_queue.dart' show CloudflareQueue;
+import '../r2/cloudflare_r2_bucket.dart' show CloudflareR2Bucket;
 import '../r2/cloudflare_r2_bucket_event_notification.dart';
 
 /// Sensitive field paths for `cloudflare_r2_bucket_event_notification`.
@@ -19,8 +21,8 @@ final class DataCloudflareR2BucketEventNotification extends Data {
   DataCloudflareR2BucketEventNotification(
     super.localName, {
     required RefTo<CloudflareAccount> accountId,
-    required TfArg<String> bucketName,
-    required TfArg<String> queueId,
+    required RefTo<CloudflareR2Bucket> bucketName,
+    required RefTo<CloudflareQueue> queueId,
     super.dependsOn,
     super.provider,
     super.timeouts,
@@ -28,8 +30,8 @@ final class DataCloudflareR2BucketEventNotification extends Data {
          terraformType: tfType,
          argMap: {
            'account_id': accountId.encodeAs('id'),
-           'bucket_name': bucketName,
-           'queue_id': queueId,
+           'bucket_name': bucketName.encodeAs('name'),
+           'queue_id': queueId.encodeAs('id'),
          },
        );
 
