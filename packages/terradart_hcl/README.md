@@ -63,4 +63,4 @@ offline.
 
 ## Status
 
-Alpha, like the rest of Terradart. Published to pub.dev in lockstep with the other packages.
+Beta, like the rest of Terradart. Published to pub.dev in lockstep with the other packages.

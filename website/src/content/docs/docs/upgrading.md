@@ -1,9 +1,45 @@
 ---
 title: Upgrading
-description: Upgrade notes for every Terradart package — the 0.34.x → 0.35.0, 0.33.x → 0.34.0, 0.32.x → 0.33.0 and 0.31.x → 0.32.0 changes, and where to find older ones.
+description: Upgrade notes for every Terradart package — the 0.39.x → 0.40.0 changes, the 0.31.x to 0.35.0 ones, and where to find the rest.
 ---
 
-Read this page before every **minor** bump. Breaking changes land only on minor releases, and every one has a section in [MIGRATING.md on GitHub](https://github.com/nozomi-koborinai/terradart/blob/main/MIGRATING.md), which stays the full, canonical history. This page summarizes the recent ones.
+Read this page before every **minor** bump. Breaking changes land only on minor releases, and every one has a section in [MIGRATING.md on GitHub](https://github.com/nozomi-koborinai/terradart/blob/main/MIGRATING.md), which stays the full, canonical history. This page summarizes some of them.
+
+## 0.39.x → 0.40.0
+
+0.40.0 is the first beta. About 5,300 inputs that name another resource take that resource's `ref` instead of a string, on every provider package except `terradart_supabase` and `terradart_time`. No provider pin moves, and the Terraform JSON stays the same when the attribute you passed is the one the `ref` emits.
+
+1. **Raise every Terradart constraint to `^0.40.0` by hand**, then run `dart pub upgrade`, and `dart install terradart_cli` for the new command.
+2. **Pass the `ref` where the compiler reports a `TfArg<String>`.** [MIGRATING.md](https://github.com/nozomi-koborinai/terradart/blob/main/MIGRATING.md#039x--0400) lists every input with the attribute its `ref` emits. To keep another attribute, or to pass a module output, wrap the value in `.arg(...)`.
+3. **Give each string in a list its own `.literal(...)`**, and drop a `const` around a helper that holds a literal at one of these inputs.
+4. **Read `terradart plan` before you apply.** It shows any input whose `ref` emits a different attribute than the one you passed.
+
+```dart
+// lib/items_stack.dart
+import 'package:terradart_aws/apigatewayv2.dart';
+import 'package:terradart_aws/provider.dart';
+
+final class ItemsStack extends Stack {
+  ItemsStack() : super(providers: [AwsProvider(region: 'ap-northeast-1')]) {
+    final api = add(
+      AwsApigatewayv2Api(
+        'items',
+        name: .literal('items'),
+        protocolType: .http,
+      ),
+    );
+    add(
+      AwsApigatewayv2Route(
+        'get',
+        apiId: api.ref, // was api.id
+        routeKey: .literal('GET /items'),
+      ),
+    );
+  }
+}
+```
+
+0.36.0 through 0.39.0 also have breaking changes. When you upgrade across them, read their sections in [MIGRATING.md](https://github.com/nozomi-koborinai/terradart/blob/main/MIGRATING.md) too.
 
 ## 0.34.x → 0.35.0
 
@@ -181,5 +217,5 @@ Every earlier breaking change — sealed arguments, typed references, typed nest
 
 ## Next steps
 
-- [Status & versioning](/docs/status/) — alpha expectations and change policy
+- [Status & versioning](/docs/status/) — what beta promises, and the change policy
 - [Examples](https://github.com/nozomi-koborinai/terradart/tree/main/examples) — every quickstart is on the current API

@@ -99,7 +99,7 @@ Terradart fits teams already centered on **Dart**, already running **Terraform**
 | Type-safe handoff to your app | Yes, compile-time | No (`terraform output` + parse) | No Dart | No typed Dart export |
 | Runs on OpenTofu / Terraform | Yes | Yes | Yes | Different model |
 | Curated Dart factories | Yes | No | No | No |
-| Project status | Alpha | Mature | Archived 2025 | Active |
+| Project status | Beta | Mature | Archived 2025 | Active |
 
 HCL has provider schema types; CDKTF bindings are typed in TypeScript and other languages. Terradart's difference is **Dart-native authoring** without replacing your Terraform execution pipeline.
 
@@ -129,4 +129,4 @@ Each provider has its own page — [Google Cloud](/docs/providers/google/), [AWS
 - [How Terradart works](/docs/how-it-works/) — synth, plan and apply, and the constants and outputs your app reads
 - [Getting started](/docs/getting-started/) — install and first `*.tf.json` output
 - [How it's built](/docs/how-its-built/) — generation pipeline, verification, sustainability
-- [Status](/docs/status/) — alpha expectations
+- [Status](/docs/status/) — what beta promises

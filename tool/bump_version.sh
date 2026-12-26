@@ -47,9 +47,9 @@
 #   (doc pins are the minor-line caret ^X.Y.0: minor bumps move them, patch bumps do not)
 #   - website/src/content/docs/docs/getting-started.mdx  (pubspec sample caret note + version line)
 #   - website/src/content/docs/docs/providers/*.md                (pubspec sample carets)
-#   - .github/ISSUE_TEMPLATE/bug.yml              (alpha banner version)
-#   - .github/ISSUE_TEMPLATE/feature.yml          (alpha banner version)
-#   - .github/ISSUE_TEMPLATE/question.yml         (alpha banner version)
+#   - .github/ISSUE_TEMPLATE/bug.yml              (status banner version)
+#   - .github/ISSUE_TEMPLATE/feature.yml          (status banner version)
+#   - .github/ISSUE_TEMPLATE/question.yml         (status banner version)
 #
 # What it does NOT touch (write these by hand after the bump):
 #   - CHANGELOG.md (root + per-package) — release notes are prose
@@ -266,7 +266,7 @@ for tpl in .github/ISSUE_TEMPLATE/bug.yml \
   fi
 done
 
-# Minor-line caret samples + alpha banner: the pubspec samples, the
+# Minor-line caret samples + status banner: the pubspec samples, the
 # `dart install` lines and the "Pin `^X.Y.0`" prose in the
 # READMEs, the website and the codegen example.
 echo "  Minor-line (^X.Y.0) caret samples + banner:"

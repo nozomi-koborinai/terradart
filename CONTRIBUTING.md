@@ -1,6 +1,6 @@
 # Contributing to terradart
 
-Thanks for taking time to look at this. terradart is an **alpha** single-maintainer project (0.40.x today). Alpha is where Terradart gets into people's hands and their feedback shapes the API. Breaking changes land only on minor bumps. Beta starts when the API shape is settled. See the [path to beta](https://terradart.dev/docs/status/#path-to-beta). Contributions are welcome on a best-effort basis.
+Thanks for taking time to look at this. terradart is a **beta** single-maintainer project (0.40.x today). Beta means the API shape is settled; see the [beta criteria](https://terradart.dev/docs/status/#beta-criteria). Breaking changes land only on minor bumps. Contributions are welcome on a best-effort basis.
 
 ## What kind of contribution?
 
@@ -9,7 +9,7 @@ terradart ships two consumer surfaces:
 - **Curated factories** — the `google_*` factory wrappers in [`terradart_google`](packages/terradart_google/README.md) (**1422 curated resource factories + 476 data sources** as of 0.40.x) and the beta-only catalog in [`terradart_google_beta`](packages/terradart_google_beta/README.md) (**99 resource factories**), plus the filled catalogs of [`terradart_appwrite`](packages/terradart_appwrite/README.md), [`terradart_cloudflare`](packages/terradart_cloudflare/README.md), [`terradart_aws`](packages/terradart_aws/README.md), [`terradart_azure`](packages/terradart_azure/README.md), and [`terradart_supabase`](packages/terradart_supabase/README.md). Bug fixes, tests, and doc improvements welcome. The GA catalog is filled; new beta-only types that appear after the current provider pin still land via `terradart-codegen wrap` overrides — open an issue first to discuss scope.
 - **The `terradart` command and the migrator** — [`terradart_cli`](packages/terradart_cli/README.md) (`terradart synth`, `validate`, `plan`, `apply`, `destroy`, `outputs`, `migrate`), [`terradart_migrate`](packages/terradart_migrate/README.md) and [`terradart_hcl`](packages/terradart_hcl/README.md). Bug fixes, tests, and migration fixtures from real Terraform trees welcome.
 
-Within a **minor** line (`^0.40.0`), no breaking public API changes. Across **minors**, breaking changes are allowed with `MIGRATING.md` coverage (the alpha change policy — see [status](https://terradart.dev/docs/status/)).
+Within a **minor** line (`^0.40.0`), no breaking public API changes. Across **minors**, breaking changes are allowed with `MIGRATING.md` coverage (the change policy until 1.0.0 — see [status](https://terradart.dev/docs/status/)).
 
 Bug reports / questions / feature requests: pick a template when [opening an issue](https://github.com/nozomi-koborinai/terradart/issues/new/choose).
 
@@ -114,7 +114,7 @@ Google-only checks stay Google-only. `tool/check_google_enum_gaps.dart` and `too
 
 ## Review cadence
 
-terradart is a single-maintainer project (alpha). Issue triage and PR
+terradart is a single-maintainer project (beta). Issue triage and PR
 review are best-effort — expect a few weeks of latency, not a defined SLA.
 If a PR sits untouched for 30 days, ping with a comment.
 

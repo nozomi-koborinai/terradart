@@ -65,7 +65,7 @@ flowchart LR
 
 **Get started:** Install the CLI and scaffold a project with `dart install terradart_cli && terradart init`, or jump to [Quickstart](#quickstart), [Start from a Flutter app](https://terradart.dev/docs/start/flutter-app/), or [terradart.dev/docs](https://terradart.dev/docs/).
 
-> **Alpha (0.40.x):** Pre-1.0 — breaking changes land only on minor bumps; pin `^0.40.0` and check [`MIGRATING.md`](MIGRATING.md) ([status](https://terradart.dev/docs/status/)).
+> **Beta (0.40.x):** The API shape is settled, but this is still pre-1.0 — breaking changes land only on minor bumps; pin `^0.40.0` and check [`MIGRATING.md`](MIGRATING.md) ([status](https://terradart.dev/docs/status/)).
 
 ---
 
@@ -364,7 +364,7 @@ How Terradart compares with HCL, CDKTF and Pulumi: [Why Terradart](https://terra
 
 ## Status
 
-**Alpha** (0.40.x) is where Terradart gets into people's hands and their feedback shapes the API. There is no SemVer until v1.0.0. Breaking changes land only on **minor** bumps, each with a section in [`MIGRATING.md`](MIGRATING.md). Pin `^0.40.0` and take patch releases freely. **Beta** starts when the API shape is settled. The beta gates are checks the maintainer runs, listed under [path to beta](https://terradart.dev/docs/status/#path-to-beta). **1.0.0** follows beta, after two minor releases in a row ship with no breaking changes. Stable SemVer then covers `terradart_core`, every provider package (`terradart_azure` included) and `terradart_cli`.
+**Beta** (0.40.x) means the API shape is settled and CI checks the [beta criteria](https://terradart.dev/docs/status/#beta-criteria) on every pull request. There is no SemVer until v1.0.0. Breaking changes land only on **minor** bumps, each with a section in [`MIGRATING.md`](MIGRATING.md). Pin `^0.40.0` and take patch releases freely. **1.0.0** follows after two minor releases in a row ship with no breaking changes. Stable SemVer then covers `terradart_core`, every provider package (`terradart_azure` included) and `terradart_cli`.
 
 ## Contributing
 
