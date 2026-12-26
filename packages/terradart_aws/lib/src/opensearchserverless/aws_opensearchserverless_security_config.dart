@@ -212,16 +212,16 @@ extension type const OpensearchserverlessSecurityConfigGroupAttribute._(
   const OpensearchserverlessSecurityConfigGroupAttribute.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const groupid = OpensearchserverlessSecurityConfigGroupAttribute._(
+  static const groupId = OpensearchserverlessSecurityConfigGroupAttribute._(
     TfArgLiteral('GroupId'),
   );
-  static const groupname = OpensearchserverlessSecurityConfigGroupAttribute._(
+  static const groupName = OpensearchserverlessSecurityConfigGroupAttribute._(
     TfArgLiteral('GroupName'),
   );
 
   static const List<OpensearchserverlessSecurityConfigGroupAttribute> values = [
-    groupid,
-    groupname,
+    groupId,
+    groupName,
   ];
 }
 
@@ -237,10 +237,10 @@ extension type const OpensearchserverlessSecurityConfigUserAttribute._(
   const OpensearchserverlessSecurityConfigUserAttribute.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const userid = OpensearchserverlessSecurityConfigUserAttribute._(
+  static const userId = OpensearchserverlessSecurityConfigUserAttribute._(
     TfArgLiteral('UserId'),
   );
-  static const username = OpensearchserverlessSecurityConfigUserAttribute._(
+  static const userName = OpensearchserverlessSecurityConfigUserAttribute._(
     TfArgLiteral('UserName'),
   );
   static const email = OpensearchserverlessSecurityConfigUserAttribute._(
@@ -248,8 +248,8 @@ extension type const OpensearchserverlessSecurityConfigUserAttribute._(
   );
 
   static const List<OpensearchserverlessSecurityConfigUserAttribute> values = [
-    userid,
-    username,
+    userId,
+    userName,
     email,
   ];
 }

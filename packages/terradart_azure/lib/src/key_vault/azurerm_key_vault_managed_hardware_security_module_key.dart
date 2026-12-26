@@ -63,13 +63,13 @@ extension type const KeyVaultManagedHardwareSecurityModuleKeyOpts._(
   static const sign = KeyVaultManagedHardwareSecurityModuleKeyOpts._(
     TfArgLiteral('sign'),
   );
-  static const unwrapkey = KeyVaultManagedHardwareSecurityModuleKeyOpts._(
+  static const unwrapKey = KeyVaultManagedHardwareSecurityModuleKeyOpts._(
     TfArgLiteral('unwrapKey'),
   );
   static const verify = KeyVaultManagedHardwareSecurityModuleKeyOpts._(
     TfArgLiteral('verify'),
   );
-  static const wrapkey = KeyVaultManagedHardwareSecurityModuleKeyOpts._(
+  static const wrapKey = KeyVaultManagedHardwareSecurityModuleKeyOpts._(
     TfArgLiteral('wrapKey'),
   );
   static const import = KeyVaultManagedHardwareSecurityModuleKeyOpts._(
@@ -80,9 +80,9 @@ extension type const KeyVaultManagedHardwareSecurityModuleKeyOpts._(
     decrypt,
     encrypt,
     sign,
-    unwrapkey,
+    unwrapKey,
     verify,
-    wrapkey,
+    wrapKey,
     import,
   ];
 }

@@ -417,11 +417,11 @@ extension type const DlmLifecyclePolicyEventType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DlmLifecyclePolicyEventType.arg(TfArg<String> arg) : this._(arg);
 
-  static const sharesnapshot = DlmLifecyclePolicyEventType._(
+  static const shareSnapshot = DlmLifecyclePolicyEventType._(
     TfArgLiteral('shareSnapshot'),
   );
 
-  static const List<DlmLifecyclePolicyEventType> values = [sharesnapshot];
+  static const List<DlmLifecyclePolicyEventType> values = [shareSnapshot];
 }
 
 /// Typed helper for the `policy_details.exclusions` block of

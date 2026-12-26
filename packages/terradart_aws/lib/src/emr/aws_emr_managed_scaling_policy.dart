@@ -73,7 +73,7 @@ extension type const EmrManagedScalingPolicyUnitType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const EmrManagedScalingPolicyUnitType.arg(TfArg<String> arg) : this._(arg);
 
-  static const instancefleetunits = EmrManagedScalingPolicyUnitType._(
+  static const instanceFleetUnits = EmrManagedScalingPolicyUnitType._(
     TfArgLiteral('InstanceFleetUnits'),
   );
   static const instances = EmrManagedScalingPolicyUnitType._(
@@ -82,7 +82,7 @@ extension type const EmrManagedScalingPolicyUnitType._(TfArg<String> _)
   static const vcpu = EmrManagedScalingPolicyUnitType._(TfArgLiteral('VCPU'));
 
   static const List<EmrManagedScalingPolicyUnitType> values = [
-    instancefleetunits,
+    instanceFleetUnits,
     instances,
     vcpu,
   ];

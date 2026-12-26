@@ -23,16 +23,16 @@ extension type const ContainerAppEnvironmentStorageAccessMode._(TfArg<String> _)
   const ContainerAppEnvironmentStorageAccessMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const readonly = ContainerAppEnvironmentStorageAccessMode._(
+  static const readOnly = ContainerAppEnvironmentStorageAccessMode._(
     TfArgLiteral('ReadOnly'),
   );
-  static const readwrite = ContainerAppEnvironmentStorageAccessMode._(
+  static const readWrite = ContainerAppEnvironmentStorageAccessMode._(
     TfArgLiteral('ReadWrite'),
   );
 
   static const List<ContainerAppEnvironmentStorageAccessMode> values = [
-    readonly,
-    readwrite,
+    readOnly,
+    readWrite,
   ];
 }
 

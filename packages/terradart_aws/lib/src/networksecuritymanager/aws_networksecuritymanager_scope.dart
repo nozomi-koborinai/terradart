@@ -152,21 +152,21 @@ extension type const NetworksecuritymanagerScopeResourceType._(TfArg<String> _)
   const NetworksecuritymanagerScopeResourceType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const awsApigatewayStage = NetworksecuritymanagerScopeResourceType._(
+  static const awsApiGatewayStage = NetworksecuritymanagerScopeResourceType._(
     TfArgLiteral('AWS::ApiGateway::Stage'),
   );
-  static const awsCloudfrontDistribution =
+  static const awsCloudFrontDistribution =
       NetworksecuritymanagerScopeResourceType._(
         TfArgLiteral('AWS::CloudFront::Distribution'),
       );
   static const awsEc2Eip = NetworksecuritymanagerScopeResourceType._(
     TfArgLiteral('AWS::EC2::EIP'),
   );
-  static const awsElasticloadbalancingv2LoadbalancerApplication =
+  static const awsElasticLoadBalancingV2LoadBalancerApplication =
       NetworksecuritymanagerScopeResourceType._(
         TfArgLiteral('AWS::ElasticLoadBalancingV2::LoadBalancer::application'),
       );
-  static const awsElasticloadbalancingLoadbalancer =
+  static const awsElasticLoadBalancingLoadBalancer =
       NetworksecuritymanagerScopeResourceType._(
         TfArgLiteral('AWS::ElasticLoadBalancing::LoadBalancer'),
       );
@@ -178,11 +178,11 @@ extension type const NetworksecuritymanagerScopeResourceType._(TfArg<String> _)
   );
 
   static const List<NetworksecuritymanagerScopeResourceType> values = [
-    awsApigatewayStage,
-    awsCloudfrontDistribution,
+    awsApiGatewayStage,
+    awsCloudFrontDistribution,
     awsEc2Eip,
-    awsElasticloadbalancingv2LoadbalancerApplication,
-    awsElasticloadbalancingLoadbalancer,
+    awsElasticLoadBalancingV2LoadBalancerApplication,
+    awsElasticLoadBalancingLoadBalancer,
     awsEc2Vpc,
     awsEc2Subnet,
   ];

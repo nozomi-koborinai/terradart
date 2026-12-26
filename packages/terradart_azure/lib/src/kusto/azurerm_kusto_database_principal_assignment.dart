@@ -58,7 +58,7 @@ extension type const KustoDatabasePrincipalAssignmentRole._(TfArg<String> _)
   static const monitor = KustoDatabasePrincipalAssignmentRole._(
     TfArgLiteral('Monitor'),
   );
-  static const unrestrictedviewer = KustoDatabasePrincipalAssignmentRole._(
+  static const unrestrictedViewer = KustoDatabasePrincipalAssignmentRole._(
     TfArgLiteral('UnrestrictedViewer'),
   );
   static const user = KustoDatabasePrincipalAssignmentRole._(
@@ -72,7 +72,7 @@ extension type const KustoDatabasePrincipalAssignmentRole._(TfArg<String> _)
     admin,
     ingestor,
     monitor,
-    unrestrictedviewer,
+    unrestrictedViewer,
     user,
     viewer,
   ];

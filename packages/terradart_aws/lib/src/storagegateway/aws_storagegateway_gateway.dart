@@ -78,25 +78,25 @@ extension type const StoragegatewayGatewaySmbSecurityStrategy._(TfArg<String> _)
   const StoragegatewayGatewaySmbSecurityStrategy.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const clientspecified = StoragegatewayGatewaySmbSecurityStrategy._(
+  static const clientSpecified = StoragegatewayGatewaySmbSecurityStrategy._(
     TfArgLiteral('ClientSpecified'),
   );
-  static const mandatorysigning = StoragegatewayGatewaySmbSecurityStrategy._(
+  static const mandatorySigning = StoragegatewayGatewaySmbSecurityStrategy._(
     TfArgLiteral('MandatorySigning'),
   );
-  static const mandatoryencryption = StoragegatewayGatewaySmbSecurityStrategy._(
+  static const mandatoryEncryption = StoragegatewayGatewaySmbSecurityStrategy._(
     TfArgLiteral('MandatoryEncryption'),
   );
-  static const mandatoryencryptionnoaes128 =
+  static const mandatoryEncryptionNoAes128 =
       StoragegatewayGatewaySmbSecurityStrategy._(
         TfArgLiteral('MandatoryEncryptionNoAes128'),
       );
 
   static const List<StoragegatewayGatewaySmbSecurityStrategy> values = [
-    clientspecified,
-    mandatorysigning,
-    mandatoryencryption,
-    mandatoryencryptionnoaes128,
+    clientSpecified,
+    mandatorySigning,
+    mandatoryEncryption,
+    mandatoryEncryptionNoAes128,
   ];
 }
 

@@ -18,24 +18,24 @@ extension type const RouteNextHopType._(TfArg<String> _)
 
   static const internet = RouteNextHopType._(TfArgLiteral('Internet'));
   static const none = RouteNextHopType._(TfArgLiteral('None'));
-  static const virtualappliance = RouteNextHopType._(
+  static const virtualAppliance = RouteNextHopType._(
     TfArgLiteral('VirtualAppliance'),
   );
-  static const virtualapplianceecmp = RouteNextHopType._(
+  static const virtualApplianceEcmp = RouteNextHopType._(
     TfArgLiteral('VirtualApplianceEcmp'),
   );
-  static const virtualnetworkgateway = RouteNextHopType._(
+  static const virtualNetworkGateway = RouteNextHopType._(
     TfArgLiteral('VirtualNetworkGateway'),
   );
-  static const vnetlocal = RouteNextHopType._(TfArgLiteral('VnetLocal'));
+  static const vnetLocal = RouteNextHopType._(TfArgLiteral('VnetLocal'));
 
   static const List<RouteNextHopType> values = [
     internet,
     none,
-    virtualappliance,
-    virtualapplianceecmp,
-    virtualnetworkgateway,
-    vnetlocal,
+    virtualAppliance,
+    virtualApplianceEcmp,
+    virtualNetworkGateway,
+    vnetLocal,
   ];
 }
 

@@ -89,29 +89,29 @@ extension type const DataProtectionBackupPolicyBlobStorageAbsoluteCriteria._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const allbackup =
+  static const allBackup =
       DataProtectionBackupPolicyBlobStorageAbsoluteCriteria._(
         TfArgLiteral('AllBackup'),
       );
-  static const firstofday =
+  static const firstOfDay =
       DataProtectionBackupPolicyBlobStorageAbsoluteCriteria._(
         TfArgLiteral('FirstOfDay'),
       );
-  static const firstofmonth =
+  static const firstOfMonth =
       DataProtectionBackupPolicyBlobStorageAbsoluteCriteria._(
         TfArgLiteral('FirstOfMonth'),
       );
-  static const firstofweek =
+  static const firstOfWeek =
       DataProtectionBackupPolicyBlobStorageAbsoluteCriteria._(
         TfArgLiteral('FirstOfWeek'),
       );
-  static const firstofyear =
+  static const firstOfYear =
       DataProtectionBackupPolicyBlobStorageAbsoluteCriteria._(
         TfArgLiteral('FirstOfYear'),
       );
 
   static const List<DataProtectionBackupPolicyBlobStorageAbsoluteCriteria>
-  values = [allbackup, firstofday, firstofmonth, firstofweek, firstofyear];
+  values = [allBackup, firstOfDay, firstOfMonth, firstOfWeek, firstOfYear];
 }
 
 /// `weeks_of_month` — derived from the provider schema description.
@@ -179,13 +179,13 @@ extension type const DataProtectionBackupPolicyBlobStorageDataStoreType._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const vaultstore =
+  static const vaultStore =
       DataProtectionBackupPolicyBlobStorageDataStoreType._(
         TfArgLiteral('VaultStore'),
       );
 
   static const List<DataProtectionBackupPolicyBlobStorageDataStoreType> values =
-      [vaultstore];
+      [vaultStore];
 }
 
 /// Factory wrapper for `azurerm_data_protection_backup_policy_blob_storage`.

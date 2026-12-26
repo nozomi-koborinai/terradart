@@ -23,20 +23,20 @@ extension type const MachineLearningInferenceClusterPurpose._(TfArg<String> _)
   const MachineLearningInferenceClusterPurpose.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const denseprod = MachineLearningInferenceClusterPurpose._(
+  static const denseProd = MachineLearningInferenceClusterPurpose._(
     TfArgLiteral('DenseProd'),
   );
-  static const devtest = MachineLearningInferenceClusterPurpose._(
+  static const devTest = MachineLearningInferenceClusterPurpose._(
     TfArgLiteral('DevTest'),
   );
-  static const fastprod = MachineLearningInferenceClusterPurpose._(
+  static const fastProd = MachineLearningInferenceClusterPurpose._(
     TfArgLiteral('FastProd'),
   );
 
   static const List<MachineLearningInferenceClusterPurpose> values = [
-    denseprod,
-    devtest,
-    fastprod,
+    denseProd,
+    devTest,
+    fastProd,
   ];
 }
 

@@ -76,51 +76,51 @@ extension type const ApiGatewayDomainNameSecurityPolicy._(TfArg<String> _)
   static const tls12 = ApiGatewayDomainNameSecurityPolicy._(
     TfArgLiteral('TLS_1_2'),
   );
-  static const securitypolicyTls1313202509 =
+  static const securityPolicyTls1313202509 =
       ApiGatewayDomainNameSecurityPolicy._(
         TfArgLiteral('SecurityPolicy_TLS13_1_3_2025_09'),
       );
-  static const securitypolicyTls1313Fips202509 =
+  static const securityPolicyTls1313Fips202509 =
       ApiGatewayDomainNameSecurityPolicy._(
         TfArgLiteral('SecurityPolicy_TLS13_1_3_FIPS_2025_09'),
       );
-  static const securitypolicyTls1312PfsPq202509 =
+  static const securityPolicyTls1312PfsPq202509 =
       ApiGatewayDomainNameSecurityPolicy._(
         TfArgLiteral('SecurityPolicy_TLS13_1_2_PFS_PQ_2025_09'),
       );
-  static const securitypolicyTls1312FipsPq202509 =
+  static const securityPolicyTls1312FipsPq202509 =
       ApiGatewayDomainNameSecurityPolicy._(
         TfArgLiteral('SecurityPolicy_TLS13_1_2_FIPS_PQ_2025_09'),
       );
-  static const securitypolicyTls1312FipsPfsPq202509 =
+  static const securityPolicyTls1312FipsPfsPq202509 =
       ApiGatewayDomainNameSecurityPolicy._(
         TfArgLiteral('SecurityPolicy_TLS13_1_2_FIPS_PFS_PQ_2025_09'),
       );
-  static const securitypolicyTls1312Ext2Pq202509 =
+  static const securityPolicyTls1312Ext2Pq202509 =
       ApiGatewayDomainNameSecurityPolicy._(
         TfArgLiteral('SecurityPolicy_TLS13_1_2_Ext2_PQ_2025_09'),
       );
-  static const securitypolicyTls1312Ext2FipsPq202509 =
+  static const securityPolicyTls1312Ext2FipsPq202509 =
       ApiGatewayDomainNameSecurityPolicy._(
         TfArgLiteral('SecurityPolicy_TLS13_1_2_Ext2_FIPS_PQ_2025_09'),
       );
-  static const securitypolicyTls1312Pq202509 =
+  static const securityPolicyTls1312Pq202509 =
       ApiGatewayDomainNameSecurityPolicy._(
         TfArgLiteral('SecurityPolicy_TLS13_1_2_PQ_2025_09'),
       );
-  static const securitypolicyTls1312202106 =
+  static const securityPolicyTls1312202106 =
       ApiGatewayDomainNameSecurityPolicy._(
         TfArgLiteral('SecurityPolicy_TLS13_1_2_2021_06'),
       );
-  static const securitypolicyTls132025Edge =
+  static const securityPolicyTls132025Edge =
       ApiGatewayDomainNameSecurityPolicy._(
         TfArgLiteral('SecurityPolicy_TLS13_2025_EDGE'),
       );
-  static const securitypolicyTls12Pfs2025Edge =
+  static const securityPolicyTls12Pfs2025Edge =
       ApiGatewayDomainNameSecurityPolicy._(
         TfArgLiteral('SecurityPolicy_TLS12_PFS_2025_EDGE'),
       );
-  static const securitypolicyTls122018Edge =
+  static const securityPolicyTls122018Edge =
       ApiGatewayDomainNameSecurityPolicy._(
         TfArgLiteral('SecurityPolicy_TLS12_2018_EDGE'),
       );
@@ -128,18 +128,18 @@ extension type const ApiGatewayDomainNameSecurityPolicy._(TfArg<String> _)
   static const List<ApiGatewayDomainNameSecurityPolicy> values = [
     tls10,
     tls12,
-    securitypolicyTls1313202509,
-    securitypolicyTls1313Fips202509,
-    securitypolicyTls1312PfsPq202509,
-    securitypolicyTls1312FipsPq202509,
-    securitypolicyTls1312FipsPfsPq202509,
-    securitypolicyTls1312Ext2Pq202509,
-    securitypolicyTls1312Ext2FipsPq202509,
-    securitypolicyTls1312Pq202509,
-    securitypolicyTls1312202106,
-    securitypolicyTls132025Edge,
-    securitypolicyTls12Pfs2025Edge,
-    securitypolicyTls122018Edge,
+    securityPolicyTls1313202509,
+    securityPolicyTls1313Fips202509,
+    securityPolicyTls1312PfsPq202509,
+    securityPolicyTls1312FipsPq202509,
+    securityPolicyTls1312FipsPfsPq202509,
+    securityPolicyTls1312Ext2Pq202509,
+    securityPolicyTls1312Ext2FipsPq202509,
+    securityPolicyTls1312Pq202509,
+    securityPolicyTls1312202106,
+    securityPolicyTls132025Edge,
+    securityPolicyTls12Pfs2025Edge,
+    securityPolicyTls122018Edge,
   ];
 }
 

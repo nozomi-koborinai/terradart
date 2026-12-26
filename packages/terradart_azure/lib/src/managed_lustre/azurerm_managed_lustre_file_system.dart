@@ -208,11 +208,11 @@ extension type const ManagedLustreFileSystemMode._(TfArg<String> _)
   const ManagedLustreFileSystemMode.arg(TfArg<String> arg) : this._(arg);
 
   static const all = ManagedLustreFileSystemMode._(TfArgLiteral('All'));
-  static const rootonly = ManagedLustreFileSystemMode._(
+  static const rootOnly = ManagedLustreFileSystemMode._(
     TfArgLiteral('RootOnly'),
   );
 
-  static const List<ManagedLustreFileSystemMode> values = [all, rootonly];
+  static const List<ManagedLustreFileSystemMode> values = [all, rootOnly];
 }
 
 /// Factory wrapper for `azurerm_managed_lustre_file_system`.

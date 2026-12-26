@@ -19,16 +19,16 @@ extension type const BackupPolicyVmWorkloadType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BackupPolicyVmWorkloadType.arg(TfArg<String> arg) : this._(arg);
 
-  static const sqldatabase = BackupPolicyVmWorkloadType._(
+  static const sqldataBase = BackupPolicyVmWorkloadType._(
     TfArgLiteral('SQLDataBase'),
   );
-  static const saphanadatabase = BackupPolicyVmWorkloadType._(
+  static const saphanaDatabase = BackupPolicyVmWorkloadType._(
     TfArgLiteral('SAPHanaDatabase'),
   );
 
   static const List<BackupPolicyVmWorkloadType> values = [
-    sqldatabase,
-    saphanadatabase,
+    sqldataBase,
+    saphanaDatabase,
   ];
 }
 

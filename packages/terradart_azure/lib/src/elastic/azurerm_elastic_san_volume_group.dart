@@ -21,18 +21,18 @@ extension type const ElasticSanVolumeGroupEncryptionType._(TfArg<String> _)
   const ElasticSanVolumeGroupEncryptionType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const encryptionatrestwithcustomermanagedkey =
+  static const encryptionAtRestWithCustomerManagedKey =
       ElasticSanVolumeGroupEncryptionType._(
         TfArgLiteral('EncryptionAtRestWithCustomerManagedKey'),
       );
-  static const encryptionatrestwithplatformkey =
+  static const encryptionAtRestWithPlatformKey =
       ElasticSanVolumeGroupEncryptionType._(
         TfArgLiteral('EncryptionAtRestWithPlatformKey'),
       );
 
   static const List<ElasticSanVolumeGroupEncryptionType> values = [
-    encryptionatrestwithcustomermanagedkey,
-    encryptionatrestwithplatformkey,
+    encryptionAtRestWithCustomerManagedKey,
+    encryptionAtRestWithPlatformKey,
   ];
 }
 

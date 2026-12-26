@@ -67,13 +67,13 @@ extension type const Route53ResolverRuleProtocol._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const Route53ResolverRuleProtocol.arg(TfArg<String> arg) : this._(arg);
 
-  static const doh = Route53ResolverRuleProtocol._(TfArgLiteral('DoH'));
+  static const doH = Route53ResolverRuleProtocol._(TfArgLiteral('DoH'));
   static const do53 = Route53ResolverRuleProtocol._(TfArgLiteral('Do53'));
-  static const dohFips = Route53ResolverRuleProtocol._(
+  static const doHFips = Route53ResolverRuleProtocol._(
     TfArgLiteral('DoH-FIPS'),
   );
 
-  static const List<Route53ResolverRuleProtocol> values = [doh, do53, dohFips];
+  static const List<Route53ResolverRuleProtocol> values = [doH, do53, doHFips];
 }
 
 /// Factory wrapper for `aws_route53_resolver_rule`.

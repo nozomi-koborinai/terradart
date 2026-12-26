@@ -40,18 +40,18 @@ extension type const SagemakerMlflowAppModelRegistrationMode._(TfArg<String> _)
   const SagemakerMlflowAppModelRegistrationMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const automodelregistrationenabled =
+  static const autoModelRegistrationEnabled =
       SagemakerMlflowAppModelRegistrationMode._(
         TfArgLiteral('AutoModelRegistrationEnabled'),
       );
-  static const automodelregistrationdisabled =
+  static const autoModelRegistrationDisabled =
       SagemakerMlflowAppModelRegistrationMode._(
         TfArgLiteral('AutoModelRegistrationDisabled'),
       );
 
   static const List<SagemakerMlflowAppModelRegistrationMode> values = [
-    automodelregistrationenabled,
-    automodelregistrationdisabled,
+    autoModelRegistrationEnabled,
+    autoModelRegistrationDisabled,
   ];
 }
 

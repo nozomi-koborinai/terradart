@@ -33,21 +33,21 @@ extension type const DatabricksWorkspaceNetworkSecurityGroupRulesRequired._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const allrules =
+  static const allRules =
       DatabricksWorkspaceNetworkSecurityGroupRulesRequired._(
         TfArgLiteral('AllRules'),
       );
-  static const noazuredatabricksrules =
+  static const noAzureDatabricksRules =
       DatabricksWorkspaceNetworkSecurityGroupRulesRequired._(
         TfArgLiteral('NoAzureDatabricksRules'),
       );
-  static const noazureservicerules =
+  static const noAzureServiceRules =
       DatabricksWorkspaceNetworkSecurityGroupRulesRequired._(
         TfArgLiteral('NoAzureServiceRules'),
       );
 
   static const List<DatabricksWorkspaceNetworkSecurityGroupRulesRequired>
-  values = [allrules, noazuredatabricksrules, noazureservicerules];
+  values = [allRules, noAzureDatabricksRules, noAzureServiceRules];
 }
 
 /// Databricks Workspace enum for `sku`.

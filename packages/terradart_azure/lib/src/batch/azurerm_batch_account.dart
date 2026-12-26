@@ -28,18 +28,18 @@ extension type const BatchAccountAllowedAuthenticationModes._(TfArg<String> _)
   static const aad = BatchAccountAllowedAuthenticationModes._(
     TfArgLiteral('AAD'),
   );
-  static const sharedkey = BatchAccountAllowedAuthenticationModes._(
+  static const sharedKey = BatchAccountAllowedAuthenticationModes._(
     TfArgLiteral('SharedKey'),
   );
-  static const taskauthenticationtoken =
+  static const taskAuthenticationToken =
       BatchAccountAllowedAuthenticationModes._(
         TfArgLiteral('TaskAuthenticationToken'),
       );
 
   static const List<BatchAccountAllowedAuthenticationModes> values = [
     aad,
-    sharedkey,
-    taskauthenticationtoken,
+    sharedKey,
+    taskAuthenticationToken,
   ];
 }
 
@@ -52,16 +52,16 @@ extension type const BatchAccountPoolAllocationMode._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BatchAccountPoolAllocationMode.arg(TfArg<String> arg) : this._(arg);
 
-  static const batchservice = BatchAccountPoolAllocationMode._(
+  static const batchService = BatchAccountPoolAllocationMode._(
     TfArgLiteral('BatchService'),
   );
-  static const usersubscription = BatchAccountPoolAllocationMode._(
+  static const userSubscription = BatchAccountPoolAllocationMode._(
     TfArgLiteral('UserSubscription'),
   );
 
   static const List<BatchAccountPoolAllocationMode> values = [
-    batchservice,
-    usersubscription,
+    batchService,
+    userSubscription,
   ];
 }
 
@@ -77,17 +77,17 @@ extension type const BatchAccountStorageAccountAuthenticationMode._(
   const BatchAccountStorageAccountAuthenticationMode.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const batchaccountmanagedidentity =
+  static const batchAccountManagedIdentity =
       BatchAccountStorageAccountAuthenticationMode._(
         TfArgLiteral('BatchAccountManagedIdentity'),
       );
-  static const storagekeys = BatchAccountStorageAccountAuthenticationMode._(
+  static const storageKeys = BatchAccountStorageAccountAuthenticationMode._(
     TfArgLiteral('StorageKeys'),
   );
 
   static const List<BatchAccountStorageAccountAuthenticationMode> values = [
-    batchaccountmanagedidentity,
-    storagekeys,
+    batchAccountManagedIdentity,
+    storageKeys,
   ];
 }
 

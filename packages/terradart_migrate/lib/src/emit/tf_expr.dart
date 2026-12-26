@@ -115,6 +115,8 @@ final class OtherReference extends ReferenceTarget {
   const OtherReference();
 }
 
+final _identifier = RegExp(r'^[A-Za-z_][\w-]*$');
+
 ReferenceTarget classifyTraversal(TraversalExpr t) {
   final steps = t.steps;
   String attrPath(int from) {
@@ -127,7 +129,12 @@ ReferenceTarget classifyTraversal(TraversalExpr t) {
           buf.write(name);
         case IndexStep(:final index):
           final v = index.value;
-          buf.write(v is String ? '["$v"]' : '[$v]');
+          if (v is String && buf.isEmpty && _identifier.hasMatch(v)) {
+            // `x.y["id"]` reads what `x.y.id` reads.
+            buf.write(v);
+          } else {
+            buf.write(v is String ? '["$v"]' : '[$v]');
+          }
       }
     }
     return buf.toString();
@@ -154,9 +161,8 @@ ReferenceTarget classifyTraversal(TraversalExpr t) {
     case 'module':
       final name = attrName(0);
       if (name == null) return const OtherReference();
-      final attribute = attrPath(1);
-      if (attribute.startsWith('[')) return const OtherReference();
-      return ModuleReference(address: 'module.$name', attribute: attribute);
+      if (steps.elementAtOrNull(1) is IndexStep) return const OtherReference();
+      return ModuleReference(address: 'module.$name', attribute: attrPath(1));
     case 'local' || 'each' || 'count' || 'path' || 'terraform' || 'self':
       return const OtherReference();
     default:

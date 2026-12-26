@@ -14,7 +14,7 @@ extension type const DataOracleGiVersionsShape._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const DataOracleGiVersionsShape.arg(TfArg<String> arg) : this._(arg);
 
-  static const exadbxs = DataOracleGiVersionsShape._(TfArgLiteral('ExaDbXS'));
+  static const exaDbXs = DataOracleGiVersionsShape._(TfArgLiteral('ExaDbXS'));
   static const exadataX9m = DataOracleGiVersionsShape._(
     TfArgLiteral('Exadata.X9M'),
   );
@@ -23,7 +23,7 @@ extension type const DataOracleGiVersionsShape._(TfArg<String> _)
   );
 
   static const List<DataOracleGiVersionsShape> values = [
-    exadbxs,
+    exaDbXs,
     exadataX9m,
     exadataX11m,
   ];

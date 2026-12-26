@@ -76,20 +76,20 @@ extension type const DedicatedHostSkuName._(TfArg<String> _)
   static const fxmdsType1 = DedicatedHostSkuName._(TfArgLiteral('FXmds-Type1'));
   static const lsv2Type1 = DedicatedHostSkuName._(TfArgLiteral('LSv2-Type1'));
   static const lsv3Type1 = DedicatedHostSkuName._(TfArgLiteral('LSv3-Type1'));
-  static const mdmsv2medmemType1 = DedicatedHostSkuName._(
+  static const mdmsv2medMemType1 = DedicatedHostSkuName._(
     TfArgLiteral('MDMSv2MedMem-Type1'),
   );
-  static const mdsv2medmemType1 = DedicatedHostSkuName._(
+  static const mdsv2medMemType1 = DedicatedHostSkuName._(
     TfArgLiteral('MDSv2MedMem-Type1'),
   );
-  static const mmsv2medmemType1 = DedicatedHostSkuName._(
+  static const mmsv2medMemType1 = DedicatedHostSkuName._(
     TfArgLiteral('MMSv2MedMem-Type1'),
   );
   static const msType1 = DedicatedHostSkuName._(TfArgLiteral('MS-Type1'));
   static const msmType1 = DedicatedHostSkuName._(TfArgLiteral('MSm-Type1'));
   static const msmv2Type1 = DedicatedHostSkuName._(TfArgLiteral('MSmv2-Type1'));
   static const msv2Type1 = DedicatedHostSkuName._(TfArgLiteral('MSv2-Type1'));
-  static const msv2medmemType1 = DedicatedHostSkuName._(
+  static const msv2medMemType1 = DedicatedHostSkuName._(
     TfArgLiteral('MSv2MedMem-Type1'),
   );
   static const nvasv4Type1 = DedicatedHostSkuName._(
@@ -133,14 +133,14 @@ extension type const DedicatedHostSkuName._(TfArg<String> _)
     fxmdsType1,
     lsv2Type1,
     lsv3Type1,
-    mdmsv2medmemType1,
-    mdsv2medmemType1,
-    mmsv2medmemType1,
+    mdmsv2medMemType1,
+    mdsv2medMemType1,
+    mmsv2medMemType1,
     msType1,
     msmType1,
     msmv2Type1,
     msv2Type1,
-    msv2medmemType1,
+    msv2medMemType1,
     nvasv4Type1,
     nvsv3Type1,
   ];

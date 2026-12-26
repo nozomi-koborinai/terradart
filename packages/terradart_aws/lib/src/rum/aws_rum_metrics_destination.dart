@@ -16,10 +16,10 @@ extension type const RumMetricsDestination._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const RumMetricsDestination.arg(TfArg<String> arg) : this._(arg);
 
-  static const cloudwatch = RumMetricsDestination._(TfArgLiteral('CloudWatch'));
+  static const cloudWatch = RumMetricsDestination._(TfArgLiteral('CloudWatch'));
   static const evidently = RumMetricsDestination._(TfArgLiteral('Evidently'));
 
-  static const List<RumMetricsDestination> values = [cloudwatch, evidently];
+  static const List<RumMetricsDestination> values = [cloudWatch, evidently];
 }
 
 /// Factory wrapper for `aws_rum_metrics_destination`.

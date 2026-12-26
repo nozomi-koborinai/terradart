@@ -18,16 +18,16 @@ extension type const ChimesdkvoiceSipRuleTriggerType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const ChimesdkvoiceSipRuleTriggerType.arg(TfArg<String> arg) : this._(arg);
 
-  static const tophonenumber = ChimesdkvoiceSipRuleTriggerType._(
+  static const toPhoneNumber = ChimesdkvoiceSipRuleTriggerType._(
     TfArgLiteral('ToPhoneNumber'),
   );
-  static const requesturihostname = ChimesdkvoiceSipRuleTriggerType._(
+  static const requestUriHostname = ChimesdkvoiceSipRuleTriggerType._(
     TfArgLiteral('RequestUriHostname'),
   );
 
   static const List<ChimesdkvoiceSipRuleTriggerType> values = [
-    tophonenumber,
-    requesturihostname,
+    toPhoneNumber,
+    requestUriHostname,
   ];
 }
 

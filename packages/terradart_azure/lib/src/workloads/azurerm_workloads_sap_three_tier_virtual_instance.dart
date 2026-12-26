@@ -28,7 +28,7 @@ extension type const WorkloadsSapThreeTierVirtualInstanceEnvironment._(
   const WorkloadsSapThreeTierVirtualInstanceEnvironment.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const nonprod = WorkloadsSapThreeTierVirtualInstanceEnvironment._(
+  static const nonProd = WorkloadsSapThreeTierVirtualInstanceEnvironment._(
     TfArgLiteral('NonProd'),
   );
   static const prod = WorkloadsSapThreeTierVirtualInstanceEnvironment._(
@@ -36,7 +36,7 @@ extension type const WorkloadsSapThreeTierVirtualInstanceEnvironment._(
   );
 
   static const List<WorkloadsSapThreeTierVirtualInstanceEnvironment> values = [
-    nonprod,
+    nonProd,
     prod,
   ];
 }
@@ -183,17 +183,17 @@ extension type const WorkloadsSapThreeTierVirtualInstanceHighAvailabilityType._(
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const availabilityset =
+  static const availabilitySet =
       WorkloadsSapThreeTierVirtualInstanceHighAvailabilityType._(
         TfArgLiteral('AvailabilitySet'),
       );
-  static const availabilityzone =
+  static const availabilityZone =
       WorkloadsSapThreeTierVirtualInstanceHighAvailabilityType._(
         TfArgLiteral('AvailabilityZone'),
       );
 
   static const List<WorkloadsSapThreeTierVirtualInstanceHighAvailabilityType>
-  values = [availabilityset, availabilityzone];
+  values = [availabilitySet, availabilityZone];
 }
 
 /// Typed helper for the `three_tier_configuration.application_server_configuration` block of
@@ -287,7 +287,7 @@ extension type const WorkloadsSapThreeTierVirtualInstancePublisher._(
   const WorkloadsSapThreeTierVirtualInstancePublisher.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const redhat = WorkloadsSapThreeTierVirtualInstancePublisher._(
+  static const redHat = WorkloadsSapThreeTierVirtualInstancePublisher._(
     TfArgLiteral('RedHat'),
   );
   static const suse = WorkloadsSapThreeTierVirtualInstancePublisher._(
@@ -295,7 +295,7 @@ extension type const WorkloadsSapThreeTierVirtualInstancePublisher._(
   );
 
   static const List<WorkloadsSapThreeTierVirtualInstancePublisher> values = [
-    redhat,
+    redHat,
     suse,
   ];
 }
@@ -455,7 +455,7 @@ extension type const WorkloadsSapThreeTierVirtualInstanceSkuName._(
   static const premiumLrs = WorkloadsSapThreeTierVirtualInstanceSkuName._(
     TfArgLiteral('Premium_LRS'),
   );
-  static const premiumv2Lrs = WorkloadsSapThreeTierVirtualInstanceSkuName._(
+  static const premiumV2Lrs = WorkloadsSapThreeTierVirtualInstanceSkuName._(
     TfArgLiteral('PremiumV2_LRS'),
   );
   static const premiumZrs = WorkloadsSapThreeTierVirtualInstanceSkuName._(
@@ -464,24 +464,24 @@ extension type const WorkloadsSapThreeTierVirtualInstanceSkuName._(
   static const standardLrs = WorkloadsSapThreeTierVirtualInstanceSkuName._(
     TfArgLiteral('Standard_LRS'),
   );
-  static const standardssdLrs = WorkloadsSapThreeTierVirtualInstanceSkuName._(
+  static const standardSsdLrs = WorkloadsSapThreeTierVirtualInstanceSkuName._(
     TfArgLiteral('StandardSSD_LRS'),
   );
-  static const standardssdZrs = WorkloadsSapThreeTierVirtualInstanceSkuName._(
+  static const standardSsdZrs = WorkloadsSapThreeTierVirtualInstanceSkuName._(
     TfArgLiteral('StandardSSD_ZRS'),
   );
-  static const ultrassdLrs = WorkloadsSapThreeTierVirtualInstanceSkuName._(
+  static const ultraSsdLrs = WorkloadsSapThreeTierVirtualInstanceSkuName._(
     TfArgLiteral('UltraSSD_LRS'),
   );
 
   static const List<WorkloadsSapThreeTierVirtualInstanceSkuName> values = [
     premiumLrs,
-    premiumv2Lrs,
+    premiumV2Lrs,
     premiumZrs,
     standardLrs,
-    standardssdLrs,
-    standardssdZrs,
-    ultrassdLrs,
+    standardSsdLrs,
+    standardSsdZrs,
+    ultraSsdLrs,
   ];
 }
 
@@ -813,19 +813,19 @@ extension type const WorkloadsSapThreeTierVirtualInstanceDatabaseServerVolumeNam
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const hanadata =
+  static const hanaData =
       WorkloadsSapThreeTierVirtualInstanceDatabaseServerVolumeName._(
         TfArgLiteral('hanaData'),
       );
-  static const hanalog =
+  static const hanaLog =
       WorkloadsSapThreeTierVirtualInstanceDatabaseServerVolumeName._(
         TfArgLiteral('hanaLog'),
       );
-  static const hanashared =
+  static const hanaShared =
       WorkloadsSapThreeTierVirtualInstanceDatabaseServerVolumeName._(
         TfArgLiteral('hanaShared'),
       );
-  static const usrsap =
+  static const usrSap =
       WorkloadsSapThreeTierVirtualInstanceDatabaseServerVolumeName._(
         TfArgLiteral('usrSap'),
       );
@@ -833,7 +833,7 @@ extension type const WorkloadsSapThreeTierVirtualInstanceDatabaseServerVolumeNam
   static const List<
     WorkloadsSapThreeTierVirtualInstanceDatabaseServerVolumeName
   >
-  values = [hanadata, hanalog, hanashared, usrsap];
+  values = [hanaData, hanaLog, hanaShared, usrSap];
 }
 
 /// Typed helper for the `three_tier_configuration.resource_names.shared_storage` block of

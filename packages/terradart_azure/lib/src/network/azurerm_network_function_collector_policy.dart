@@ -38,12 +38,12 @@ extension type const NetworkFunctionCollectorPolicyDestinationTypes._(
   const NetworkFunctionCollectorPolicyDestinationTypes.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const azuremonitor = NetworkFunctionCollectorPolicyDestinationTypes._(
+  static const azureMonitor = NetworkFunctionCollectorPolicyDestinationTypes._(
     TfArgLiteral('AzureMonitor'),
   );
 
   static const List<NetworkFunctionCollectorPolicyDestinationTypes> values = [
-    azuremonitor,
+    azureMonitor,
   ];
 }
 

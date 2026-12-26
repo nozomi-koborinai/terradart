@@ -15,17 +15,17 @@ extension type const IamOrganizationsFeaturesEnabledFeatures._(TfArg<String> _)
   const IamOrganizationsFeaturesEnabledFeatures.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const rootcredentialsmanagement =
+  static const rootCredentialsManagement =
       IamOrganizationsFeaturesEnabledFeatures._(
         TfArgLiteral('RootCredentialsManagement'),
       );
-  static const rootsessions = IamOrganizationsFeaturesEnabledFeatures._(
+  static const rootSessions = IamOrganizationsFeaturesEnabledFeatures._(
     TfArgLiteral('RootSessions'),
   );
 
   static const List<IamOrganizationsFeaturesEnabledFeatures> values = [
-    rootcredentialsmanagement,
-    rootsessions,
+    rootCredentialsManagement,
+    rootSessions,
   ];
 }
 

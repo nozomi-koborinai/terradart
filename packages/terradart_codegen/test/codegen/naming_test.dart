@@ -182,5 +182,48 @@ void main() {
     test('dedupes collisions in value order', () {
       expect(enumMemberNames(['a b', 'a.b', 'a/b']), ['aB', 'aB2', 'aB3']);
     });
+    test('keeps lower-to-upper word breaks without touching anything else', () {
+      expect(
+        enumMemberNames([
+          'ReadWrite',
+          'FileStorage',
+          'rateLimit',
+          'HTTPSOnly',
+          'S3Bucket',
+          'SystemAssigned, UserAssigned',
+          'AWS::SecretsManager::Secret',
+        ]),
+        [
+          'readWrite',
+          'fileStorage',
+          'rateLimit',
+          'httpsonly',
+          's3bucket',
+          'systemAssignedUserAssigned',
+          'awsSecretsManagerSecret',
+        ],
+      );
+    });
+    test(
+      'handles word-break collisions with siblings and reserved members',
+      () {
+        expect(
+          enumMemberNames([
+            'ReadWrite',
+            'read_write',
+            'HashCode',
+            'ToString',
+            'to_string',
+          ]),
+          [
+            'readWrite',
+            'readWrite2',
+            'hashCodeCase',
+            'toStringCase',
+            'toStringCase2',
+          ],
+        );
+      },
+    );
   });
 }

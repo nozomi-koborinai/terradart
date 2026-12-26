@@ -21,7 +21,7 @@ extension type const WorkloadsSapDiscoveryVirtualInstanceEnvironment._(
   const WorkloadsSapDiscoveryVirtualInstanceEnvironment.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const nonprod = WorkloadsSapDiscoveryVirtualInstanceEnvironment._(
+  static const nonProd = WorkloadsSapDiscoveryVirtualInstanceEnvironment._(
     TfArgLiteral('NonProd'),
   );
   static const prod = WorkloadsSapDiscoveryVirtualInstanceEnvironment._(
@@ -29,7 +29,7 @@ extension type const WorkloadsSapDiscoveryVirtualInstanceEnvironment._(
   );
 
   static const List<WorkloadsSapDiscoveryVirtualInstanceEnvironment> values = [
-    nonprod,
+    nonProd,
     prod,
   ];
 }

@@ -18,16 +18,16 @@ extension type const BedrockEvaluationJobApplicationType._(TfArg<String> _)
   const BedrockEvaluationJobApplicationType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const modelevaluation = BedrockEvaluationJobApplicationType._(
+  static const modelEvaluation = BedrockEvaluationJobApplicationType._(
     TfArgLiteral('ModelEvaluation'),
   );
-  static const ragevaluation = BedrockEvaluationJobApplicationType._(
+  static const ragEvaluation = BedrockEvaluationJobApplicationType._(
     TfArgLiteral('RagEvaluation'),
   );
 
   static const List<BedrockEvaluationJobApplicationType> values = [
-    modelevaluation,
-    ragevaluation,
+    modelEvaluation,
+    ragEvaluation,
   ];
 }
 
@@ -338,7 +338,7 @@ extension type const BedrockEvaluationJobTaskType._(TfArg<String> _)
   static const classification = BedrockEvaluationJobTaskType._(
     TfArgLiteral('Classification'),
   );
-  static const questionandanswer = BedrockEvaluationJobTaskType._(
+  static const questionAndAnswer = BedrockEvaluationJobTaskType._(
     TfArgLiteral('QuestionAndAnswer'),
   );
   static const generation = BedrockEvaluationJobTaskType._(
@@ -349,7 +349,7 @@ extension type const BedrockEvaluationJobTaskType._(TfArg<String> _)
   static const List<BedrockEvaluationJobTaskType> values = [
     summarization,
     classification,
-    questionandanswer,
+    questionAndAnswer,
     generation,
     custom,
   ];
@@ -451,28 +451,28 @@ extension type const BedrockEvaluationJobRatingMethod._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const BedrockEvaluationJobRatingMethod.arg(TfArg<String> arg) : this._(arg);
 
-  static const thumbsupdown = BedrockEvaluationJobRatingMethod._(
+  static const thumbsUpDown = BedrockEvaluationJobRatingMethod._(
     TfArgLiteral('ThumbsUpDown'),
   );
-  static const individuallikertscale = BedrockEvaluationJobRatingMethod._(
+  static const individualLikertScale = BedrockEvaluationJobRatingMethod._(
     TfArgLiteral('IndividualLikertScale'),
   );
-  static const comparisonlikertscale = BedrockEvaluationJobRatingMethod._(
+  static const comparisonLikertScale = BedrockEvaluationJobRatingMethod._(
     TfArgLiteral('ComparisonLikertScale'),
   );
-  static const comparisonchoice = BedrockEvaluationJobRatingMethod._(
+  static const comparisonChoice = BedrockEvaluationJobRatingMethod._(
     TfArgLiteral('ComparisonChoice'),
   );
-  static const comparisonrank = BedrockEvaluationJobRatingMethod._(
+  static const comparisonRank = BedrockEvaluationJobRatingMethod._(
     TfArgLiteral('ComparisonRank'),
   );
 
   static const List<BedrockEvaluationJobRatingMethod> values = [
-    thumbsupdown,
-    individuallikertscale,
-    comparisonlikertscale,
-    comparisonchoice,
-    comparisonrank,
+    thumbsUpDown,
+    individualLikertScale,
+    comparisonLikertScale,
+    comparisonChoice,
+    comparisonRank,
   ];
 }
 

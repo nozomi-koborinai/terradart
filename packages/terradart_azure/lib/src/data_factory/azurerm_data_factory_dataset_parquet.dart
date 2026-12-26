@@ -30,10 +30,10 @@ extension type const DataFactoryDatasetParquetCompressionCodec._(
   static const deflate = DataFactoryDatasetParquetCompressionCodec._(
     TfArgLiteral('deflate'),
   );
-  static const zipdeflate = DataFactoryDatasetParquetCompressionCodec._(
+  static const zipDeflate = DataFactoryDatasetParquetCompressionCodec._(
     TfArgLiteral('ZipDeflate'),
   );
-  static const targzip = DataFactoryDatasetParquetCompressionCodec._(
+  static const tarGzip = DataFactoryDatasetParquetCompressionCodec._(
     TfArgLiteral('TarGzip'),
   );
   static const tar = DataFactoryDatasetParquetCompressionCodec._(
@@ -50,8 +50,8 @@ extension type const DataFactoryDatasetParquetCompressionCodec._(
     bzip2,
     gzip,
     deflate,
-    zipdeflate,
-    targzip,
+    zipDeflate,
+    tarGzip,
     tar,
     snappy,
     lz4,
@@ -342,10 +342,10 @@ extension type const DataFactoryDatasetParquetType._(TfArg<String> _)
     TfArgLiteral('Boolean'),
   );
   static const date = DataFactoryDatasetParquetType._(TfArgLiteral('Date'));
-  static const datetime = DataFactoryDatasetParquetType._(
+  static const dateTime = DataFactoryDatasetParquetType._(
     TfArgLiteral('DateTime'),
   );
-  static const datetimeoffset = DataFactoryDatasetParquetType._(
+  static const dateTimeOffset = DataFactoryDatasetParquetType._(
     TfArgLiteral('DateTimeOffset'),
   );
   static const decimal = DataFactoryDatasetParquetType._(
@@ -358,7 +358,7 @@ extension type const DataFactoryDatasetParquetType._(TfArg<String> _)
   static const int64 = DataFactoryDatasetParquetType._(TfArgLiteral('Int64'));
   static const single = DataFactoryDatasetParquetType._(TfArgLiteral('Single'));
   static const string = DataFactoryDatasetParquetType._(TfArgLiteral('String'));
-  static const timespan = DataFactoryDatasetParquetType._(
+  static const timeSpan = DataFactoryDatasetParquetType._(
     TfArgLiteral('TimeSpan'),
   );
 
@@ -367,8 +367,8 @@ extension type const DataFactoryDatasetParquetType._(TfArg<String> _)
     byte2,
     boolean,
     date,
-    datetime,
-    datetimeoffset,
+    dateTime,
+    dateTimeOffset,
     decimal,
     double,
     guid,
@@ -377,7 +377,7 @@ extension type const DataFactoryDatasetParquetType._(TfArg<String> _)
     int64,
     single,
     string,
-    timespan,
+    timeSpan,
   ];
 }
 

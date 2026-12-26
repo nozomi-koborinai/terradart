@@ -23,13 +23,13 @@ extension type const LogAnalyticsWorkspaceTableMicrosoftName._(TfArg<String> _)
   static const alert = LogAnalyticsWorkspaceTableMicrosoftName._(
     TfArgLiteral('Alert'),
   );
-  static const appcentererror = LogAnalyticsWorkspaceTableMicrosoftName._(
+  static const appCenterError = LogAnalyticsWorkspaceTableMicrosoftName._(
     TfArgLiteral('AppCenterError'),
   );
-  static const computergroup = LogAnalyticsWorkspaceTableMicrosoftName._(
+  static const computerGroup = LogAnalyticsWorkspaceTableMicrosoftName._(
     TfArgLiteral('ComputerGroup'),
   );
-  static const insightsmetrics = LogAnalyticsWorkspaceTableMicrosoftName._(
+  static const insightsMetrics = LogAnalyticsWorkspaceTableMicrosoftName._(
     TfArgLiteral('InsightsMetrics'),
   );
   static const operation = LogAnalyticsWorkspaceTableMicrosoftName._(
@@ -41,9 +41,9 @@ extension type const LogAnalyticsWorkspaceTableMicrosoftName._(TfArg<String> _)
 
   static const List<LogAnalyticsWorkspaceTableMicrosoftName> values = [
     alert,
-    appcentererror,
-    computergroup,
-    insightsmetrics,
+    appCenterError,
+    computerGroup,
+    insightsMetrics,
     operation,
     usage,
   ];
@@ -98,7 +98,7 @@ extension type const LogAnalyticsWorkspaceTableMicrosoftType._(TfArg<String> _)
   static const boolean = LogAnalyticsWorkspaceTableMicrosoftType._(
     TfArgLiteral('boolean'),
   );
-  static const datetime = LogAnalyticsWorkspaceTableMicrosoftType._(
+  static const dateTime = LogAnalyticsWorkspaceTableMicrosoftType._(
     TfArgLiteral('dateTime'),
   );
   static const dynamic = LogAnalyticsWorkspaceTableMicrosoftType._(
@@ -122,7 +122,7 @@ extension type const LogAnalyticsWorkspaceTableMicrosoftType._(TfArg<String> _)
 
   static const List<LogAnalyticsWorkspaceTableMicrosoftType> values = [
     boolean,
-    datetime,
+    dateTime,
     dynamic,
     guid,
     int,

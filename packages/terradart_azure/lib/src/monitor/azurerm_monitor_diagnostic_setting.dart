@@ -31,13 +31,13 @@ extension type const MonitorDiagnosticSettingLogAnalyticsDestinationType._(
       MonitorDiagnosticSettingLogAnalyticsDestinationType._(
         TfArgLiteral('Dedicated'),
       );
-  static const azurediagnostics =
+  static const azureDiagnostics =
       MonitorDiagnosticSettingLogAnalyticsDestinationType._(
         TfArgLiteral('AzureDiagnostics'),
       );
 
   static const List<MonitorDiagnosticSettingLogAnalyticsDestinationType>
-  values = [dedicated, azurediagnostics];
+  values = [dedicated, azureDiagnostics];
 }
 
 /// Typed helper for the `enabled_log` block of

@@ -411,16 +411,16 @@ extension type const SchedulerSchedulePlacementConstraintsType._(
   const SchedulerSchedulePlacementConstraintsType.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const distinctinstance = SchedulerSchedulePlacementConstraintsType._(
+  static const distinctInstance = SchedulerSchedulePlacementConstraintsType._(
     TfArgLiteral('distinctInstance'),
   );
-  static const memberof = SchedulerSchedulePlacementConstraintsType._(
+  static const memberOf = SchedulerSchedulePlacementConstraintsType._(
     TfArgLiteral('memberOf'),
   );
 
   static const List<SchedulerSchedulePlacementConstraintsType> values = [
-    distinctinstance,
-    memberof,
+    distinctInstance,
+    memberOf,
   ];
 }
 

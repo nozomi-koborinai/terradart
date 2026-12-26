@@ -71,7 +71,7 @@ extension type const ApiManagementAuthorizationServerBearerTokenSendingMethods._
     TfArg<String> arg,
   ) : this._(arg);
 
-  static const authorizationheader =
+  static const authorizationHeader =
       ApiManagementAuthorizationServerBearerTokenSendingMethods._(
         TfArgLiteral('authorizationHeader'),
       );
@@ -81,7 +81,7 @@ extension type const ApiManagementAuthorizationServerBearerTokenSendingMethods._
       );
 
   static const List<ApiManagementAuthorizationServerBearerTokenSendingMethods>
-  values = [authorizationheader, query];
+  values = [authorizationHeader, query];
 }
 
 /// Api Management Authorization Server Client Authentication enum for `client_authentication_method`.
@@ -124,25 +124,25 @@ extension type const ApiManagementAuthorizationServerGrantTypes._(
   const ApiManagementAuthorizationServerGrantTypes.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const authorizationcode = ApiManagementAuthorizationServerGrantTypes._(
+  static const authorizationCode = ApiManagementAuthorizationServerGrantTypes._(
     TfArgLiteral('authorizationCode'),
   );
-  static const clientcredentials = ApiManagementAuthorizationServerGrantTypes._(
+  static const clientCredentials = ApiManagementAuthorizationServerGrantTypes._(
     TfArgLiteral('clientCredentials'),
   );
   static const implicit = ApiManagementAuthorizationServerGrantTypes._(
     TfArgLiteral('implicit'),
   );
-  static const resourceownerpassword =
+  static const resourceOwnerPassword =
       ApiManagementAuthorizationServerGrantTypes._(
         TfArgLiteral('resourceOwnerPassword'),
       );
 
   static const List<ApiManagementAuthorizationServerGrantTypes> values = [
-    authorizationcode,
-    clientcredentials,
+    authorizationCode,
+    clientCredentials,
     implicit,
-    resourceownerpassword,
+    resourceOwnerPassword,
   ];
 }
 

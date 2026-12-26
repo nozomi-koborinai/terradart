@@ -41,11 +41,11 @@ extension type const CloudwatchEventPermissionKey._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CloudwatchEventPermissionKey.arg(TfArg<String> arg) : this._(arg);
 
-  static const awsPrincipalorgid = CloudwatchEventPermissionKey._(
+  static const awsPrincipalOrgId = CloudwatchEventPermissionKey._(
     TfArgLiteral('aws:PrincipalOrgID'),
   );
 
-  static const List<CloudwatchEventPermissionKey> values = [awsPrincipalorgid];
+  static const List<CloudwatchEventPermissionKey> values = [awsPrincipalOrgId];
 }
 
 /// `type` — derived from the provider schema description.
@@ -57,11 +57,11 @@ extension type const CloudwatchEventPermissionType._(TfArg<String> _)
     : this._(TfArg.expression(template));
   const CloudwatchEventPermissionType.arg(TfArg<String> arg) : this._(arg);
 
-  static const stringequals = CloudwatchEventPermissionType._(
+  static const stringEquals = CloudwatchEventPermissionType._(
     TfArgLiteral('StringEquals'),
   );
 
-  static const List<CloudwatchEventPermissionType> values = [stringequals];
+  static const List<CloudwatchEventPermissionType> values = [stringEquals];
 }
 
 /// Factory wrapper for `aws_cloudwatch_event_permission`.

@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'coverage_dummies.dart';
 import 'coverage_stack.dart';
+import 'coverage_verdict.dart' show FactoryKind;
 import 'dot_shorthands.dart';
 
 const appwriteLeftoverStack = AppwriteLeftoverGenerator();
@@ -16,6 +17,15 @@ final class AppwriteLeftoverGenerator implements CoverageStackGenerator {
 
   @override
   String get slug => 'appwrite_leftover';
+
+  @override
+  String get dummiesName => 'appwrite';
+
+  @override
+  Set<FactoryKind> get coveredKinds => const {
+    FactoryKind.resource,
+    FactoryKind.dataSource,
+  };
 
   @override
   Set<String> get bindings => const {};

@@ -19,41 +19,41 @@ extension type const DedicatedHardwareSecurityModuleSkuName._(TfArg<String> _)
   const DedicatedHardwareSecurityModuleSkuName.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const payshield10kLmk1Cps60 = DedicatedHardwareSecurityModuleSkuName._(
+  static const payShield10kLmk1Cps60 = DedicatedHardwareSecurityModuleSkuName._(
     TfArgLiteral('payShield10K_LMK1_CPS60'),
   );
-  static const payshield10kLmk1Cps250 =
+  static const payShield10kLmk1Cps250 =
       DedicatedHardwareSecurityModuleSkuName._(
         TfArgLiteral('payShield10K_LMK1_CPS250'),
       );
-  static const payshield10kLmk1Cps2500 =
+  static const payShield10kLmk1Cps2500 =
       DedicatedHardwareSecurityModuleSkuName._(
         TfArgLiteral('payShield10K_LMK1_CPS2500'),
       );
-  static const payshield10kLmk2Cps60 = DedicatedHardwareSecurityModuleSkuName._(
+  static const payShield10kLmk2Cps60 = DedicatedHardwareSecurityModuleSkuName._(
     TfArgLiteral('payShield10K_LMK2_CPS60'),
   );
-  static const payshield10kLmk2Cps250 =
+  static const payShield10kLmk2Cps250 =
       DedicatedHardwareSecurityModuleSkuName._(
         TfArgLiteral('payShield10K_LMK2_CPS250'),
       );
-  static const payshield10kLmk2Cps2500 =
+  static const payShield10kLmk2Cps2500 =
       DedicatedHardwareSecurityModuleSkuName._(
         TfArgLiteral('payShield10K_LMK2_CPS2500'),
       );
-  static const safenetLunaNetworkHsmA790 =
+  static const safeNetLunaNetworkHsmA790 =
       DedicatedHardwareSecurityModuleSkuName._(
         TfArgLiteral('SafeNet Luna Network HSM A790'),
       );
 
   static const List<DedicatedHardwareSecurityModuleSkuName> values = [
-    payshield10kLmk1Cps60,
-    payshield10kLmk1Cps250,
-    payshield10kLmk1Cps2500,
-    payshield10kLmk2Cps60,
-    payshield10kLmk2Cps250,
-    payshield10kLmk2Cps2500,
-    safenetLunaNetworkHsmA790,
+    payShield10kLmk1Cps60,
+    payShield10kLmk1Cps250,
+    payShield10kLmk1Cps2500,
+    payShield10kLmk2Cps60,
+    payShield10kLmk2Cps250,
+    payShield10kLmk2Cps2500,
+    safeNetLunaNetworkHsmA790,
   ];
 }
 

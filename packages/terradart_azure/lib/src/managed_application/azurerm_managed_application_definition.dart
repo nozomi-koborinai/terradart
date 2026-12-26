@@ -19,20 +19,20 @@ extension type const ManagedApplicationDefinitionLockLevel._(TfArg<String> _)
   const ManagedApplicationDefinitionLockLevel.arg(TfArg<String> arg)
     : this._(arg);
 
-  static const cannotdelete = ManagedApplicationDefinitionLockLevel._(
+  static const canNotDelete = ManagedApplicationDefinitionLockLevel._(
     TfArgLiteral('CanNotDelete'),
   );
   static const none = ManagedApplicationDefinitionLockLevel._(
     TfArgLiteral('None'),
   );
-  static const readonly = ManagedApplicationDefinitionLockLevel._(
+  static const readOnly = ManagedApplicationDefinitionLockLevel._(
     TfArgLiteral('ReadOnly'),
   );
 
   static const List<ManagedApplicationDefinitionLockLevel> values = [
-    cannotdelete,
+    canNotDelete,
     none,
-    readonly,
+    readOnly,
   ];
 }
 
