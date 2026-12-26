@@ -5,6 +5,8 @@ import 'package:terradart_core/terradart_core.dart';
 
 import '../compute/google_compute_cross_site_network.dart'
     show GoogleComputeCrossSiteNetwork;
+import '../compute/google_compute_interconnect.dart'
+    show GoogleComputeInterconnect;
 
 /// Sensitive field paths for `google_compute_wire_group`.
 const Set<String> _googleComputeWireGroupSensitive = <String>{};
@@ -37,7 +39,7 @@ final class ComputeWireGroupInterconnects {
     this.vlanTags,
   });
 
-  final TfArg<String>? interconnect;
+  final RefTo<GoogleComputeInterconnect>? interconnect;
 
   final TfArg<String> interconnectName;
 
@@ -45,7 +47,7 @@ final class ComputeWireGroupInterconnects {
 
   @internal
   Map<String, Object?> encode() => {
-    'interconnect': ?interconnect?.toTfJson(),
+    'interconnect': ?interconnect?.encodeAs('id').toTfJson(),
     'interconnect_name': interconnectName.toTfJson(),
     'vlan_tags': ?vlanTags?.toTfJson(),
   };

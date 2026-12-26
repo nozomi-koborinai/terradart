@@ -10,6 +10,8 @@ import '../compute/google_compute_network_attachment.dart'
     show GoogleComputeNetworkAttachment;
 import '../iam/google_service_account.dart' show GoogleServiceAccount;
 import '../kms/google_kms_crypto_key.dart' show GoogleKmsCryptoKey;
+import '../vertex_ai/google_vertex_ai_persistent_resource.dart'
+    show GoogleVertexAiPersistentResource;
 import '../vertex_ai/google_vertex_ai_tensorboard.dart'
     show GoogleVertexAiTensorboard;
 
@@ -64,7 +66,7 @@ final class VertexAiCustomJobSpec {
 
   final RefTo<GoogleComputeNetwork>? network;
 
-  final TfArg<String>? persistentResourceId;
+  final RefTo<GoogleVertexAiPersistentResource>? persistentResourceId;
 
   final TfArg<String>? protectedArtifactLocationId;
 
@@ -90,7 +92,9 @@ final class VertexAiCustomJobSpec {
     'experiment_run': ?experimentRun?.toTfJson(),
     'models': ?models?.toTfJson(),
     'network': ?network?.encodeAs('id').toTfJson(),
-    'persistent_resource_id': ?persistentResourceId?.toTfJson(),
+    'persistent_resource_id': ?persistentResourceId
+        ?.encodeAs('name')
+        .toTfJson(),
     'protected_artifact_location_id': ?protectedArtifactLocationId?.toTfJson(),
     'reserved_ip_ranges': ?reservedIpRanges?.encodeAs('name').toTfJson(),
     'service_account': ?serviceAccount?.encodeAs('email').toTfJson(),

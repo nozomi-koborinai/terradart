@@ -401,7 +401,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleBackupDrDataSources(
         'backup_dr_data_sources',
-        backupVaultId: TfArg.literal(leftover),
+        backupVaultId: RefTo.literal(leftover),
         location: TfArg.literal(leftover),
       ),
     );
@@ -2312,7 +2312,7 @@ final class DataSourceLeftoverStack extends Stack {
     add(
       DataGoogleOracleDatabaseDbNodes(
         'oracle_database_db_nodes',
-        cloudVmCluster: TfArg.literal(leftover),
+        cloudVmCluster: RefTo.literal(leftover),
         location: TfArg.literal(leftover),
       ),
     );

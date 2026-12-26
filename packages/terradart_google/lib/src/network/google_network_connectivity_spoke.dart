@@ -8,6 +8,8 @@ import '../compute/google_compute_interconnect_attachment.dart'
     show GoogleComputeInterconnectAttachment;
 import '../compute/google_compute_network.dart' show GoogleComputeNetwork;
 import '../compute/google_compute_vpn_tunnel.dart' show GoogleComputeVpnTunnel;
+import '../network/google_network_connectivity_group.dart'
+    show GoogleNetworkConnectivityGroup;
 import '../network/google_network_connectivity_hub.dart'
     show GoogleNetworkConnectivityHub;
 
@@ -496,7 +498,7 @@ final class GoogleNetworkConnectivitySpoke extends Resource {
     required TfArg<String> location,
     required RefTo<GoogleNetworkConnectivityHub> hub,
     required NetworkConnectivitySpokeAttachment attachment,
-    TfArg<String>? group,
+    RefTo<GoogleNetworkConnectivityGroup>? group,
     TfArg<String>? description,
     TfArg<Map<String, String>>? labels,
     TfArg<String>? deletionPolicy,
@@ -512,7 +514,7 @@ final class GoogleNetworkConnectivitySpoke extends Resource {
            'location': location,
            'hub': hub.encodeAs('id'),
            ...attachment.argMap,
-           'group': ?group,
+           'group': ?group?.encodeAs('id'),
            'description': ?description,
            'labels': ?labels,
            'deletion_policy': ?deletionPolicy,
